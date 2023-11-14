@@ -1,45 +1,85 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pyperf: 2.6.1 -> 2.6.2
-Date: Tue, 14 Nov 2023 07:54:36 +0000
-Message-ID: <267392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pyperf: 2.6.1 -> 2.6.2
+Date: Tue, 14 Nov 2023 07:54:37 +0000
+Message-ID: <267392.patch.28cc46dbdb0f@nixpkgs.nixlore.dev>
+In-Reply-To: <267392@nixpkgs.nixlore.dev>
+References: <267392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267392/commits/28cc46dbdb0fe14a3628b4054a805e07ee833ddb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/psf/pyperf/releases/tag/2.6.2
-
-## Description of changes
-Fix build (https://hydra.nixos.org/build/238984129)
-
-ZHF: #265948
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267392
-base-commit: 599fefe03acaed5bfe6e2e76e03590546014b295
+ .../python-modules/pyperf/default.nix         | 31 +++++++++++--------
+ 1 file changed, 18 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyperf/default.nix b/pkgs/development/python-modules/pyperf/default.nix
+index fc87620c6b9c..16ff853422bf 100644
+--- a/pkgs/development/python-modules/pyperf/default.nix
++++ b/pkgs/development/python-modules/pyperf/default.nix
+@@ -1,30 +1,26 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+ , pythonOlder
+ , psutil
+ , unittestCheckHook
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyperf";
+-  version = "2.6.1";
+-  format = "setuptools";
++  version = "2.6.2";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Fxrqabjv3mEhDlEhZth2Tndlqcdni3aAUhdLAfNJ8kc=";
++    hash = "sha256-ZNj63OanT0ePKYMsHqoqBIVmVev/FyktUjf8gxfDo8U=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-pythonpath-in-tests.patch";
+-      url = "https://github.com/psf/pyperf/commit/d373c5e56c0257d2d7abd705b676bea25cf66566.patch";
+-      hash = "sha256-2q1fTf+uU3qj3BG8P5otX4f7mSTnQxm4sfmmgIUuszA=";
+-    })
++  nativeBuildInputs = [
++    setuptools
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -35,12 +31,21 @@ buildPythonPackage rec {
+     unittestCheckHook
+   ];
+ 
+-  unittestFlagsArray = [ "-s" "pyperf/tests/" "-v" ];
++  unittestFlagsArray = [
++    "-s"
++    "pyperf/tests/"
++    "-v"
++  ];
++
++  pythonImportsCheck = [
++    "pyperf"
++  ];
+ 
+   meta = with lib; {
+     description = "Python module to generate and modify perf";
+     homepage = "https://pyperf.readthedocs.io/";
++    changelog = "https://github.com/psf/pyperf/releases/tag/${version}";
+     license = licenses.mit;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ ];
+   };
+ }

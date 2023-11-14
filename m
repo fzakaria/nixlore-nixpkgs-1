@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: proposal: nixos-stable branch
-Date: Tue, 14 Nov 2023 14:55:26 +0000
-Message-ID: <266149.c1810382428@nixpkgs.nixlore.dev>
-In-Reply-To: <266149@nixpkgs.nixlore.dev>
-References: <266149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update
+Date: Tue, 14 Nov 2023 15:42:47 +0000
+Message-ID: <266490.r1730059268@nixpkgs.nixlore.dev>
+In-Reply-To: <266490@nixpkgs.nixlore.dev>
+References: <266490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266149#issuecomment-1810382428
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266490#pullrequestreview-1730059268
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A related thread started in 2019: https://discourse.nixos.org/t/why-is-there-no-rolling-stable-channel/3322
+Approved.
+
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>

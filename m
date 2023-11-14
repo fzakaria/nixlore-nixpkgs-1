@@ -1,41 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.transformers: 4.35.0 -> 4.35.1
-Date: Tue, 14 Nov 2023 16:07:22 +0000
-Message-ID: <267479.patch.bae35b3d2856@nixpkgs.nixlore.dev>
-In-Reply-To: <267479@nixpkgs.nixlore.dev>
-References: <267479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-preview: init at 0.9.0
+Date: Tue, 14 Nov 2023 16:13:09 +0000
+Message-ID: <267362.c1810581503@nixpkgs.nixlore.dev>
+In-Reply-To: <267362@nixpkgs.nixlore.dev>
+References: <267362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267479/commits/bae35b3d28567c4ec1d486e1d163a13bd78640dd
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267362#issuecomment-1810581503
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/huggingface/transformers/releases/tag/v4.35.1
----
- pkgs/development/python-modules/transformers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This issue:
 
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index 3c4fda87976f..aca851a22f89 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -51,7 +51,7 @@
- 
- buildPythonPackage rec {
-   pname = "transformers";
--  version = "4.35.0";
-+  version = "4.35.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -60,7 +60,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = "transformers";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-f66Y6kcAm//Z2UyCl/iEBDP+6nm3QJ5EtwpAnBn4gbc=";
-+    hash = "sha256-ayHx3U/Jpo8K189M6qjRvRbFa9QEpx2uqG85hB8zC/Y=";
-   };
- 
-   propagatedBuildInputs = [
+```
+     >    Compiling typst-preview v0.9.0 (/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source)
+       > error: linking with `/nix/store/2ldr4s30zvv1lnf95g88nr9y14w7nm6h-clang-wrapper-11.1.0/bin/cc` failed: exit status: 1
+       >   |
+       >   = note: LC_ALL="C" PATH="/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/bin:/nix/store/80ky4iqiwxiw6sicd3cmv08rwsnf34al-cargo-1.72.1/bin:/nix/store/zpapgw7ibixlz5zsfh2ms110wppdy97x-cargo-auditable-0.6.1/bin:/nix/store/gwdv583zx056kvr64x4cvksbfv3vpcjx-auditable-cargo-1.72.1/bin:/nix/store/80ky4iqiwxiw6sicd3cmv08rwsnf34al-cargo-1.72.1/bin:/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/bin:/nix/store/2ldr4s30zvv1lnf95g88nr9y14w7nm6h-clang-wrapper-11.1.0/bin:/nix/store/m9ss04fbwfd8544pdk6aan7k8sk85zgm-clang-11.1.0/bin:/nix/store/hcil3fgcjav0y458ff4m98zgcqky00gk-coreutils-9.3/bin:/nix/store/zr335yx742gfrkankw5dnndh96wmni55-cctools-binutils-darwin-wrapper-11.1.0-973.0.1/bin:/nix/store/nshpjjndkd8x0nkjpl8p2pljjfplz1h7-cctools-binutils-darwin-11.1.0-973.0.1/bin:/nix/store/hcil3fgcjav0y458ff4m98zgcqky00gk-coreutils-9.3/bin:/nix/store/xyaf13n6x0q7m5wvvlqjvsqyqjpw10b0-findutils-4.9.0/bin:/nix/store/x9h23ixd3x35n0sm244qc3b64ppg67dp-diffutils-3.10/bin:/nix/store/4qm1gw0w2zpdg16jya88r82f8bxl33np-gnused-4.9/bin:/nix/store/hfjfxp1x0rc6d7vizwrhsx4y6dhf9pda-gnugrep-3.11/bin:/nix/store/4pvhzm0pd1skad8wkszdc0g77zy70vh7-gawk-5.2.2/bin:/nix/store/4ifdvs7fjczlvyssp1h91139n4yb57d3-gnutar-1.35/bin:/nix/store/7mq4n3fjyg42qsaxd8yk4w0z4x8yrhms-gzip-1.13/bin:/nix/store/n66a4pzpv5lqrvd3xi6v2gy947bcgb9v-bzip2-1.0.8-bin/bin:/nix/store/x5yxhfzpj4vwb42pxbvyxvijwz88gfiz-gnumake-4.4.1/bin:/nix/store/v2s6lw54klm8qvff4209125bhf99yifk-bash-5.2-p15/bin:/nix/store/z81njmbg6db5011g4hgi8m5r0yh81lpl-patch-2.7.6/bin:/nix/store/1595k4ndj99y757yf4rfssds357nypqz-xz-5.4.4-bin/bin:/nix/store/162rzwan1c3s1czwdjf8mxb4hafr1wih-file-5.45/bin" VSLANG="1033" ZERO_AR_DATE="1" "/nix/store/2ldr4s30zvv1lnf95g88nr9y14w7nm6h-clang-wrapper-11.1.0/bin/cc" "-arch" "x86_64" "-m64" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/rustcEC6kIO/symbols.o" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/build/typst-preview-d07bbaf1682088b5/build_script_build-d07bbaf1682088b5.build_script_build.ce8160bfd712fe64-cgu.0.rcgu.o" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/build/typst-preview-d07bbaf1682088b5/build_script_build-d07bbaf1682088b5.31oo9xzu3ew5os8v.rcgu.o" "-L" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps" "-L" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/build/libgit2-sys-adb1a4b0faacb7dc/out/build" "-L" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/build/libz-sys-a2d7dd542f252e9a/out/lib" "-L" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/build/libz-sys-a2d7dd542f252e9a/out/lib" "-L" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libvergen-2f9962f246496eed.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/librustc_version-39e2330348e52774.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libsemver-cb27128ab7711c6f.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libgit2-c0ff75757901d523.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/liburl-1ac67042c8e90091.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libidna-a2a7162151b2b02c.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libunicode_normalization-04129b9a96dedf08.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libtinyvec-e156c150b433f0ca.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libtinyvec_macros-34c43722baaae1d4.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libunicode_bidi-fdbc4923882d14c5.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libform_urlencoded-c7924cc63efd80c2.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libpercent_encoding-59ba6dd3e0e423ad.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/liblog-bbe010f8c3a4cec5.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/liblibgit2_sys-dee564f8ed256db7.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/liblibz_sys-8c3d66b9e6e25e0e.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libbitflags-1b752f8c9ad6b346.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libtime-00eb7a7bc23f33f5.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libnum_threads-d84df5f617ea24f4.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/liblibc-b223c41ce6ffdaaa.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libitoa-3d5bae1e085479b4.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libtime_core-3c705f819c8e7f31.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libderanged-ddb2704ced1a16bc.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libpowerfmt-a018697266ecf949.rlib" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/deps/libanyhow-738a443ca5f63400.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libstd-5efb1afbc357a860.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libpanic_unwind-fdcf3c12fe1fffe0.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libobject-9934c228153ade24.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libmemchr-02133b82c03d99e2.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libaddr2line-f97847265046ec72.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libgimli-36bd300d6ba487a6.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/librustc_demangle-652081ab32d040cd.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libstd_detect-6c253502cc893f48.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libhashbrown-803e2ada253aba93.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/librustc_std_workspace_alloc-113847ee48abbac5.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libminiz_oxide-bf1c53167d958e71.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libadler-fff1b10e213fba69.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libunwind-09752d9140f4f444.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libcfg_if-c6ff4815ac2483ba.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/liblibc-f420bf1b5f1a13b1.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/liballoc-44ce7669d94bfc3e.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/librustc_std_workspace_core-00352822f816fd86.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libcore-7d08a1805a7218ba.rlib" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib/libcompiler_builtins-fbf04098a808021a.rlib" "-liconv" "-framework" "Security" "-framework" "CoreFoundation" "-liconv" "-lSystem" "-lc" "-lm" "-L" "/nix/store/khislvcrbgv3xm5i9f9nmmvrmrw73rjz-rustc-1.72.1/lib/rustlib/x86_64-apple-darwin/lib" "-o" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/build/typst-preview-d07bbaf1682088b5/build_script_build-d07bbaf1682088b5" "-Wl,-dead_strip" "-nodefaultlibs" "/private/tmp/nix-build-typst-preview-0.9.0.drv-0/source/target/release/build/typst-preview-d07bbaf1682088b5/build_script_build_audit_data.o" "-Wl,-u,_AUDITABLE_VERSION_INFO"
+       >   = note: ld: framework not found Security
+       >           clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
+       >           
+       >
+       > error: could not compile `typst-preview` (build script) due to previous error
+       For full logs, run 'nix log /nix/store/bj4dh7xb2lcrl0wfh2y5rs2295w433kn-typst-preview-0.9.0.drv'.
+```
+
+Link: https://github.com/NixOS/nixpkgs/pull/267362/checks?check_run_id=18655355515

@@ -1,27 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
-Date: Tue, 14 Nov 2023 21:12:13 +0000
-Message-ID: <265771.rc1393296784@nixpkgs.nixlore.dev>
-In-Reply-To: <265771.rc1391078533@nixpkgs.nixlore.dev>
-References: <265771@nixpkgs.nixlore.dev> <265771.rc1391078533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-gtk: add dev output
+Date: Tue, 14 Nov 2023 21:18:30 +0000
+Message-ID: <265982.merged.1699996710@nixpkgs.nixlore.dev>
+In-Reply-To: <265982@nixpkgs.nixlore.dev>
+References: <265982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1393296784
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265982
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
-> @@ -1,65 +1,190 @@
-> [...]
-> +        tauri.conf.json
-> 
-> -    runHook postInstall
-> +
-> +        substituteInPlace src/util/helpers.rs \
-> +          --replace '"shelter.js"' '"browser.js"'
-> +
-> +        (cd $cargoDepsCopy/tauri-utils-* && patch -p3 <${./tauri-env-resource-dir.patch})
-
-Is this ready to merge?
+Merged into master as 0369e58dfa676ac83223a2aad952004281ba90ca.

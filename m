@@ -1,30 +1,27 @@
-From: "dotemup" <dotemup@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wsjtx: unvendor hamlib
-Date: Tue, 14 Nov 2023 23:22:35 +0000
-Message-ID: <266355.c1811549518@nixpkgs.nixlore.dev>
-In-Reply-To: <266355@nixpkgs.nixlore.dev>
-References: <266355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-osd: init at unstable-2023-11-15
+Date: Tue, 14 Nov 2023 23:31:21 +0000
+Message-ID: <266323.rc1393439273@nixpkgs.nixlore.dev>
+In-Reply-To: <266323.rc1393401867@nixpkgs.nixlore.dev>
+References: <266323@nixpkgs.nixlore.dev> <266323.rc1393401867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266355#issuecomment-1811549518
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266323#discussion_r1393439273
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdblack98 Latest worked somewhat, just feels a little slow on TX. Starts maybe 2-2.5s into the 15s cycle. I'll capture a wsjtx debug shortly and follow up. 
+> diff --git a/pkgs/by-name/co/cosmic-osd/package.nix b/pkgs/by-name/co/cosmic-osd/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      "softbuffer-0.2.0" = "sha256-VD2GmxC58z7Qfu/L+sfENE+T8L40mvUKKSfgLmCTmjY=";
+> +      "taffy-0.3.11" = "sha256-0hXOEj6IjSW8e1t+rvxBFX6V9XRum3QO2Des1XlHJEw=";
+> +    };
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ libxkbcommon wayland udev ];
+> +
 
-Something interesting is the split frequency tries to set with an offset 1000hz like normal, but then on switch changes back to center. Then sticks to the 1000hz offset. Not sure if that's 100% working as expected. For example on 2m where I'm testing it usually shows, 144.174 / 144.175 when working in the top half of the sideband. 144.174 / 144.173 when working in the lower half of the sideband. 
-
-Perhaps part of this is the 2s delay.
-
-It feels like it's trying to fake it while using split. Change the current VFO frequency as well as changing VFO.
-
-Pulled at this commit https://github.com/Hamlib/Hamlib/commit/d868f1a545a753f1b8b1c47b30ae0383b3ff4483
-```
-  src = fetchgit {
-    url = "https://github.com/${pname}/${pname}.git";
-    rev = "d868f1a545a753f1b8b1c47b30ae0383b3ff4483";
-    sha256 = "sha256-rce0pQ1M8loLtkaD7SGOLjIo2ZhUuTk2Y9K2+AI1XR8=";
-  };
-```
+done

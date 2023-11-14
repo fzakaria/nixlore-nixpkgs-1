@@ -1,90 +1,61 @@
-From: "mairs8" <mairs8@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android Emulator not working on NixOS unstable
-Date: Tue, 14 Nov 2023 20:47:52 +0000
-Message-ID: <267176.c1811252116@nixpkgs.nixlore.dev>
-In-Reply-To: <267176@nixpkgs.nixlore.dev>
-References: <267176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.reuse: make a python library
+Date: Tue, 14 Nov 2023 20:51:51 +0000
+Message-ID: <267527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267176#issuecomment-1811252116
-X-GitHub-Login: mairs8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267527
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MikaelFangel so i managed to get an error log by running android studio from the terminal and launching the emulator:
+reuse actually can also be used as a python library: https://github.com/fsfe/reuse-tool/blob/main/src/reuse/__init__.py#L11-L12
 
+This change allows composing a python with `reuse` in `PYTHONPATH`:
 ```
-CompileCommand: exclude com/intellij/openapi/vfs/impl/FilePartNodeRoot.trieDescend bool exclude = true
-2023-11-14 20:46:58,645 [   1196]   WARN - #c.i.u.j.JBCefApp - JCEF runtime library is not a JBR module (Use JBR bundled with the IDE)
-2023-11-14 20:46:58,834 [   1385]   WARN - #c.i.e.RunManager - Must be not called before project components initialized
-2023-11-14 20:46:59,115 [   1666]   WARN - #com.android.ddmlib - * daemon not running; starting now at tcp:5037
-2023-11-14 20:46:59,548 [   2099]   WARN - #com.android.tools.idea.avdmanager.AvdManagerConnection - Unable to determine if Pixel_3a_API_34_extension_level_7_x86_64 is online, assuming it's not
-2023-11-14 20:46:59,549 [   2100]   WARN - #com.android.tools.idea.avdmanager.AvdManagerConnection - Unable to determine if Pixel_6_API_34 is online, assuming it's not
-2023-11-14 20:46:59,549 [   2100]   WARN - #com.android.tools.idea.avdmanager.AvdManagerConnection - Unable to determine if Pixel_5_API_33 is online, assuming it's not
-2023-11-14 20:47:00,226 [   2777]   WARN - #com.android.ddmlib - * daemon started successfully
-2023-11-14 20:47:05,675 [   8226]   WARN - #c.i.u.x.Binding - no accessors for com.intellij.ide.util.TipsUsageManager$State
-2023-11-14 20:48:09,460 [  72011]   WARN - Emulator: Pixel 5 API 33 - Failed to process .ini file /home/billy/.android/avd/Pixel_5_API_33.avd/quickbootChoice.ini for reading.
-2023-11-14 20:48:10,494 [  73045] SEVERE - Emulator: Pixel 5 API 33 - Emulator terminated with exit code 134
-java.lang.Throwable: Emulator terminated with exit code 134
-	at com.intellij.openapi.diagnostic.Logger.error(Logger.java:202)
-	at com.android.tools.idea.avdmanager.EmulatorProcessHandler$ConsoleListener.onTextAvailable(EmulatorProcessHandler.kt:89)
-	at jdk.internal.reflect.GeneratedMethodAccessor68.invoke(Unknown Source)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
-	at com.intellij.execution.process.ProcessHandler$2.invoke(ProcessHandler.java:248)
-	at jdk.proxy2/jdk.proxy2.$Proxy38.onTextAvailable(Unknown Source)
-	at com.intellij.execution.process.ProcessHandler.notifyTextAvailable(ProcessHandler.java:222)
-	at com.intellij.execution.process.ProcessTerminatedListener.processTerminated(ProcessTerminatedListener.java:54)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
-	at com.intellij.execution.process.ProcessHandler$2.invoke(ProcessHandler.java:248)
-	at jdk.proxy2/jdk.proxy2.$Proxy38.processTerminated(Unknown Source)
-	at com.intellij.execution.process.ProcessHandler.lambda$notifyTerminated$2(ProcessHandler.java:206)
-	at com.intellij.execution.process.ProcessHandler$TasksRunner.execute(ProcessHandler.java:281)
-	at com.intellij.execution.process.ProcessHandler.notifyTerminated(ProcessHandler.java:189)
-	at com.intellij.execution.process.ProcessHandler.notifyProcessTerminated(ProcessHandler.java:185)
-	at com.intellij.execution.process.BaseProcessHandler.onOSProcessTerminated(BaseProcessHandler.java:61)
-	at com.intellij.execution.process.BaseOSProcessHandler$1.lambda$startNotified$0(BaseOSProcessHandler.java:98)
-	at com.intellij.execution.process.ProcessWaitFor.lambda$new$0(ProcessWaitFor.java:45)
-	at com.intellij.util.ConcurrencyUtil.runUnderThreadName(ConcurrencyUtil.java:212)
-	at com.intellij.execution.process.ProcessWaitFor.lambda$new$1(ProcessWaitFor.java:23)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	at java.base/java.util.concurrent.Executors$PrivilegedThreadFactory$1$1.run(Executors.java:702)
-	at java.base/java.util.concurrent.Executors$PrivilegedThreadFactory$1$1.run(Executors.java:699)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
-	at java.base/java.util.concurrent.Executors$PrivilegedThreadFactory$1.run(Executors.java:699)
-	at java.base/java.lang.Thread.run(Thread.java:833)
-2023-11-14 20:48:10,495 [  73046] SEVERE - Emulator: Pixel 5 API 33 - Android Studio Giraffe | 2022.3.1 Patch 1  Build #AI-223.8836.35.2231.10671973
-2023-11-14 20:48:10,496 [  73047] SEVERE - Emulator: Pixel 5 API 33 - JDK: 17.0.6; VM: OpenJDK 64-Bit Server VM; Vendor: JetBrains s.r.o.
-2023-11-14 20:48:10,496 [  73047] SEVERE - Emulator: Pixel 5 API 33 - OS: Linux
-2023-11-14 20:48:10,673 [  73224]   WARN - #c.i.u.x.Binding - no accessors for org.jetbrains.kotlin.idea.projectConfiguration.KotlinNotConfiguredSuppressedModulesState
-2023-11-14 20:48:14,109 [  76660] SEVERE - #c.i.o.p.Task - The emulator process for AVD Pixel_5_API_33 has terminated.
-java.lang.RuntimeException: The emulator process for AVD Pixel_5_API_33 has terminated.
-	at com.android.tools.idea.avdmanager.EmulatorConnectionListener$WaitForEmulatorTask.run(EmulatorConnectionListener.java:92)
-	at com.intellij.openapi.application.impl.ApplicationImpl$1.run(ApplicationImpl.java:246)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	at java.base/java.util.concurrent.Executors$PrivilegedThreadFactory$1$1.run(Executors.java:702)
-	at java.base/java.util.concurrent.Executors$PrivilegedThreadFactory$1$1.run(Executors.java:699)
-	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
-	at java.base/java.util.concurrent.Executors$PrivilegedThreadFactory$1.run(Executors.java:699)
-	at java.base/java.lang.Thread.run(Thread.java:833)
-2023-11-14 20:48:14,109 [  76660] SEVERE - #c.i.o.p.Task - Android Studio Giraffe | 2022.3.1 Patch 1  Build #AI-223.8836.35.2231.10671973
-2023-11-14 20:48:14,109 [  76660] SEVERE - #c.i.o.p.Task - JDK: 17.0.6; VM: OpenJDK 64-Bit Server VM; Vendor: JetBrains s.r.o.
-2023-11-14 20:48:14,109 [  76660] SEVERE - #c.i.o.p.Task - OS: Linux
+$(nix-build -E "with import ./. {}; (python3.withPackages (ps: [ps.reuse]))")/bin/python
+Python 3.11.5 (main, Aug 24 2023, 12:23:19) [GCC 12.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import reuse
+>>> reuse.__doc__
+'reuse is a tool for compliance with the REUSE recommendations.\n\nAlthough the API is documented, it is **NOT** guaranteed stable between minor or\neven patch releases. The semantic versioning of this program pertains\nexclusively to the reuse CLI command. If you want to use reuse as a Python\nlibrary, you should pin reuse to an exact version.\n\nHaving given the above disclaimer, the API has been relatively stable\nnevertheless, and we (the maintainers) do make some efforts to not needlessly\nchange the public API.\n'
 ```
+vs before:
+```
+❯ $(nix-build -E "with import ./. {}; (python3.withPackages (_: [ reuse]))")/bin/python
+Python 3.11.5 (main, Aug 24 2023, 12:23:19) [GCC 12.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import reuse
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'reuse'
+```
+## Description of changes
 
+## Things done
 
-Also by going to Android/Sdk/emulator and running `./emulator @Pixel_5_API_33`. It gives me the below output:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-`Android/Sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64: error while loading shared libraries: libpulse.so.0: cannot open shared object file: No such file or directory`
-
-Note sure if this second one is a showstopper or not.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267527
+base-commit: 5c1d2b0d06241279e6a70e276397a5e40e867499

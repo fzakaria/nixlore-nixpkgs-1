@@ -1,15 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baboossh: fix build
-Date: Tue, 14 Nov 2023 15:32:05 +0000
-Message-ID: <267353.merged.1699975925@nixpkgs.nixlore.dev>
-In-Reply-To: <267353@nixpkgs.nixlore.dev>
-References: <267353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marcel: init at 0.22.2
+Date: Tue, 14 Nov 2023 15:32:13 +0000
+Message-ID: <267461.rc1392790410@nixpkgs.nixlore.dev>
+In-Reply-To: <267461.r1730032574@nixpkgs.nixlore.dev>
+References: <267461@nixpkgs.nixlore.dev> <267461.r1730032574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267353
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1392790410
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fe04a944244bdfc0bce830dfb7dad9cb445533a.
+> diff --git a/pkgs/shells/marcel/default.nix b/pkgs/shells/marcel/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +, psutil
+> +, makeWrapper
+> +, python3
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "marcel";
+> +  version = "0.17.0-unstable-2023-11-11";
+
+```suggestion
+  version = "unstable-2023-11-11";
+```
+any reason we can't use the stable version though?

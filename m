@@ -1,28 +1,19 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gitea_1.20.5_=E2=86=92_1.21.1?=
-Date: Tue, 14 Nov 2023 19:54:59 +0000
-Message-ID: <267517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5: fix mistake
+Date: Tue, 14 Nov 2023 19:56:50 +0000
+Message-ID: <267503.r1730653623@nixpkgs.nixlore.dev>
+In-Reply-To: <267503@nixpkgs.nixlore.dev>
+References: <267503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267517
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267503#pullrequestreview-1730653623
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: gitea
-- Latest released version: 1.21.1 ([go-gitea/gitea v1.21.1 release](https://github.com/go-gitea/gitea/releases/tag/v1.21.1))
+Approved.
 
-- Current version on the unstable channel: 1.20.5
-- Current version on the stable/release channel: 1.19.4
+nixos-unstable-small is currently broken by this (`plasma5Packages` doesn't contain several required members, like `plasma5`), and the fix works
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**: @disassembler @kolaente @Ma27 @techknowlogick
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/267517
+Reviewed-by: andrevmatos <andrevmatos@users.noreply.github.com>

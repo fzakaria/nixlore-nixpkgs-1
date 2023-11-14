@@ -1,61 +1,44 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "cu1ch3n" <cu1ch3n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] amazon-ssm-agent: add darwin support
-Date: Tue, 14 Nov 2023 08:30:54 +0000
-Message-ID: <267399.patch.f263c6090826@nixpkgs.nixlore.dev>
-In-Reply-To: <267399@nixpkgs.nixlore.dev>
-References: <267399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lngen: init at unstable-2023-10-17
+Date: Tue, 14 Nov 2023 08:33:38 +0000
+Message-ID: <267400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267399/commits/f263c60908265008e3799d605bc2d7e08bfebe04
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267400
+X-GitHub-Login: cu1ch3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amazon-ssm-agent/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/am/amazon-ssm-agent/package.nix b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-index 42318be05baf..a6a8a690d538 100644
---- a/pkgs/by-name/am/amazon-ssm-agent/package.nix
-+++ b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-@@ -2,6 +2,7 @@
- , writeShellScriptBin
- , buildGoModule
- , makeWrapper
-+, darwin
- , fetchFromGitHub
- , coreutils
- , nettools
-@@ -60,7 +61,11 @@ buildGoModule rec {
-     ./0002-version-gen-don-t-use-unnecessary-constants.patch
-   ];
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.DarwinTools
-+  ];
- 
-   # See the list https://github.com/aws/amazon-ssm-agent/blob/3.2.1630.0/makefile#L120-L138
-   # The updater is not built because it cannot work on NixOS
-@@ -149,6 +154,8 @@ buildGoModule rec {
-     };
-   };
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = with lib; {
-     description = "Agent to enable remote management of your Amazon EC2 instance configuration";
-     changelog = "https://github.com/aws/amazon-ssm-agent/releases/tag/${version}";
-@@ -156,8 +163,5 @@ buildGoModule rec {
-     license = licenses.asl20;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ copumpkin manveru anthonyroussel ];
--
--    # Darwin support is broken
--    broken = stdenv.isDarwin;
-   };
- }
+lngen is a tool for generating Locally Nameless definitions and proofs in Coq, working together with Ott.
+
+Homepage: https://github.com/plclub/lngen
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267400
+base-commit: 38f8b29c929c4a65ebed79ee419590e540610bfe

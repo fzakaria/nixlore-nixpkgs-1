@@ -1,44 +1,56 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maven: improve buildMavenPackage offline mode
-Date: Tue, 14 Nov 2023 11:27:47 +0000
-Message-ID: <267433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maven: improve buildMavenPackage offline mode
+Date: Tue, 14 Nov 2023 11:27:48 +0000
+Message-ID: <267433.patch.3ac1c95cfa84@nixpkgs.nixlore.dev>
+In-Reply-To: <267433@nixpkgs.nixlore.dev>
+References: <267433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267433/commits/3ac1c95cfa84b3b31880935f69a612da246b1025
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The maven `dependency:go-offline` plugin has various issues
+(see https://issues.apache.org/jira/browse/MDEP-204 and other
+issues in that tracker), which the dedicated plugin from
+https://github.com/qaware/go-offline-maven-plugin largely
+fixes. I have confirmed that for an application I'm packaging
+outside of nixpkgs, dependency-track, this indeed makes the
+build work while it didn't with `dependency:go-offline`.
 
-The maven `dependency:go-offline` plugin has various issues (see https://issues.apache.org/jira/browse/MDEP-204 and other issues in that tracker), which the dedicated plugin from https://github.com/qaware/go-offline-maven-plugin largely fixes. I have confirmed that for an application I'm packaging outside of nixpkgs, dependency-track, this indeed makes the build work while it didn't with `dependency:go-offline`.
-
-The offline mode is only used in one place in nixpkgs, for lemminx. That build still succeeds and the program starts, though I haven't tested further.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The offline mode is only used in one place in nixpkgs, for
+lemminx. That build still succeeds and the program starts, though
+I haven't tested further.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267433
-base-commit: 9651f87d665ebbc7fffa757c2caa98e58582fd65
+ pkgs/by-name/le/lemminx/package.nix                             | 2 +-
+ .../tools/build-managers/apache-maven/build-package.nix         | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/le/lemminx/package.nix b/pkgs/by-name/le/lemminx/package.nix
+index 11fe3f070bba..816f095e8ce5 100644
+--- a/pkgs/by-name/le/lemminx/package.nix
++++ b/pkgs/by-name/le/lemminx/package.nix
+@@ -35,7 +35,7 @@ maven.buildMavenPackage rec {
+     "org.junit.platform:junit-platform-launcher:1.10.0"
+   ];
+ 
+-  mvnHash = "sha256-sIiCp1AorVQXt13Tq0vw9jGioG3zcQMqqKS/Q0Tf4MQ=";
++  mvnHash = "sha256-LSnClLdAuqSyyT7O4f4aVaPBxdkkZQz60wTmqwQuzdU=";
+ 
+   buildOffline = true;
+ 
+diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
+index e069b5a4daaa..49c217dbc91c 100644
+--- a/pkgs/development/tools/build-managers/apache-maven/build-package.nix
++++ b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
+@@ -32,7 +32,7 @@ let
+     buildPhase = ''
+       runHook preBuild
+     '' + lib.optionalString buildOffline ''
+-      mvn dependency:go-offline -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}
++      mvn de.qaware.maven:go-offline-maven-plugin:1.2.8:resolve-dependencies -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}
+ 
+       for artifactId in ${builtins.toString manualMvnArtifacts}
+       do

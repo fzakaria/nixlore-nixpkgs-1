@@ -1,12 +1,12 @@
 From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.torch: Suppress spammy warnings
-Date: Tue, 14 Nov 2023 02:08:51 +0000
-Message-ID: <266995.rc1391894634@nixpkgs.nixlore.dev>
+Date: Tue, 14 Nov 2023 02:09:52 +0000
+Message-ID: <266995.rc1391895225@nixpkgs.nixlore.dev>
 In-Reply-To: <266995.rc1391806941@nixpkgs.nixlore.dev>
 References: <266995@nixpkgs.nixlore.dev> <266995.rc1391806941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266995#discussion_r1391894634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266995#discussion_r1391895225
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-Wno-uninitialized"
 > +    "-Wno-array-bounds"
 
-I only got rid of the absolute worst spammy warnings, I see no reason to get rid of them all.
+Also I think getting rid of all the warning options could be prone to breakage, so best avoided.

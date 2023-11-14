@@ -1,15 +1,17 @@
-From: "eryngion" <eryngion@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] qt5: cross compile with a clean separation of build and host binaries
-Date: Tue, 14 Nov 2023 18:29:48 +0000
-Message-ID: <267311.c1810894103@nixpkgs.nixlore.dev>
-In-Reply-To: <267311@nixpkgs.nixlore.dev>
-References: <267311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.versioneer: Fix hash
+Date: Tue, 14 Nov 2023 18:31:46 +0000
+Message-ID: <267492.c1810896684@nixpkgs.nixlore.dev>
+In-Reply-To: <267492@nixpkgs.nixlore.dev>
+References: <267492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311#issuecomment-1810894103
-X-GitHub-Login: eryngion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267492#issuecomment-1810896684
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`goldendict` now builds and runs, which is a good sign.
+> I diffed the new source with the cached source and the only difference is the following:
+
+Can you put that in the commit message? (Tip: If you start out with patch descriptions in git, it will be automatically copied to the PR message.)

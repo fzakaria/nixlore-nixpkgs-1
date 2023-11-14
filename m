@@ -1,20 +1,28 @@
-From: "asifakonjee" <asifakonjee@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openbangla keyboard does not work with fcitx5
-Date: Tue, 14 Nov 2023 10:45:30 +0000
-Message-ID: <267424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openai-triton-llvm: fix aarch64 and cross-compilation
+Date: Tue, 14 Nov 2023 10:45:48 +0000
+Message-ID: <267209.rc1392383893@nixpkgs.nixlore.dev>
+In-Reply-To: <267209.rc1391241177@nixpkgs.nixlore.dev>
+References: <267209@nixpkgs.nixlore.dev> <267209.rc1391241177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267424
-X-GitHub-Login: asifakonjee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267209#discussion_r1392383893
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openbangla keyboard installed from the unstable channel does not integrate with fcitx5. It installs just fine but does not integrate with fcitx5. Fcitx5 does not autostart too. 
-OS: NixOS Stable
-DE: KDE Plasma
+> diff --git a/pkgs/by-name/op/openai-triton-llvm/package.nix b/pkgs/by-name/op/openai-triton-llvm/package.nix
+> @@ -69,57 +93,83 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    (lib.cmakeBool "SPHINX_OUTPUT_MAN" buildMan)
+> +    (lib.cmakeBool "SPHINX_WARNINGS_AS_ERRORS" false)
+> +    (lib.cmakeBool "LLVM_INCLUDE_TESTS" buildTests)
+> +    (lib.cmakeBool "MLIR_INCLUDE_TESTS" buildTests)
+> +    (lib.cmakeBool "LLVM_BUILD_TESTS" buildTests)
+> +  ] ++ lib.optionals (!isNative) (let
+> +    nativeToolchainFlags = let
+> +      nativeCC = pkgsBuildBuild.targetPackages.stdenv.cc;
 
-![Screenshot_2023-11-13-23-20-18](https://github.com/NixOS/nixpkgs/assets/121393032/7f956c4b-0a4d-4021-aff8-195751052828)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/267424
+Specifically, ``pkgsTargetTarget`` seems to be used when the architecture can't be hot-plugged at runtime and you need to specify variations ahead of time in the derivation.
+I think that should more or less resolve this question.

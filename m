@@ -1,34 +1,44 @@
-From: "eryngion" <eryngion@users.noreply.github.com>
+From: "franciscod" <franciscod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libsForQt5:_fix_using_`pkgsCross.aarch64-multip?= =?utf-8?q?latform.pkgsBuildTarge=E2=80=A6?=
-Date: Tue, 14 Nov 2023 15:51:36 +0000
-Message-ID: <267323.c1810501131@nixpkgs.nixlore.dev>
-In-Reply-To: <267323@nixpkgs.nixlore.dev>
-References: <267323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tweak: extend platforms (linux -> unix)
+Date: Tue, 14 Nov 2023 15:52:59 +0000
+Message-ID: <267476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267323#issuecomment-1810501131
-X-GitHub-Login: eryngion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267476
+X-GitHub-Login: franciscod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh. This breaks splicing for me in context of #267311. I get
+## Description of changes
 
-```
-these 12 derivations will be built:
-  /nix/store/1h7xrwmani4j6xfl6q2jq3c153105agh-wrap-qt5-apps-hook.drv
-  /nix/store/3rl93xqmpkd8ckns32hssh41gp84170k-qtwebchannel-5.15.10.drv
-  /nix/store/a9f9sscsf9606l24agzlbrj5qxzcvmy2-qtx11extras-5.15.10.drv
-  /nix/store/pa7kmvp0zi2dkzn225z9byq0vasdkj3s-qtmultimedia-5.15.10.drv
-  /nix/store/sll8wswvfnc9xv774ayz9iqj9fcxgwyj-qtlocation-5.15.10.drv
-  /nix/store/y6wzvabl844pcsnfcw5pwvrzjyhf4r31-qtsensors-5.15.10.drv
-  /nix/store/i0vgnq5x7zvr3gc000d1iyrh3wvbwymk-qtwebkit-5.212.0-alpha4.drv
-  /nix/store/n44cbggvv24gynpny8wsk9frafncw9yw-qttools-5.15.10.drv
-  /nix/store/7kdlzgrgdi3v3hhk26yhmdpvdvq9m06l-goldendict-aarch64-unknown-linux-gnu-1.5.0.drv
-```
-Instead of
-```
-these 5 derivations will be built:
-  /nix/store/3hmsnj0rvbv9jmh8r9srhzkvw8gimcy1-qttools-aarch64-unknown-linux-gnu-5.15.10.drv
-  /nix/store/i9mgvr7ghz0d0g6m94jppwm4rxz2m00f-goldendict-aarch64-unknown-linux-gnu-1.5.0.drv
-```
+I wanted to try out [tweak](https://www.chiark.greenend.org.uk/~sgtatham/tweak/), but it wasn't building on aarch64-darwin.
+
+Changed the platform to unix, but also had to add `gcc` manually, which was a bit suspicious to me... Any suggestions welcome.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267476
+base-commit: 6dd9d9a0fa56dd5017f65cbae6579057714efb91

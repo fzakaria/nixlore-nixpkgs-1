@@ -1,67 +1,53 @@
-From: "Anna Lee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xbps: 0.59.1 -> 0.59.2; fix build
-Date: Tue, 14 Nov 2023 06:56:33 +0000
-Message-ID: <267383.patch.8da26616fd2d@nixpkgs.nixlore.dev>
-In-Reply-To: <267383@nixpkgs.nixlore.dev>
-References: <267383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] `fileset.fileFilter`: Restrict second argument to paths
+Date: Tue, 14 Nov 2023 07:01:30 +0000
+Message-ID: <267384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267383/commits/8da26616fd2d83d6359e3f3e9917fd578b3007de
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267384
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-treat all warnings as warnings to prevent compile failure due to openssl
-depereciated api
+> **Note**
+> This PR was dependent on https://github.com/NixOS/nixpkgs/pull/267381
 
-changelog: https://github.com/void-linux/xbps/releases/tag/0.59.2
+## Description of changes
+
+Currently [`fileFilter`](https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.fileset.fileFilter) has the type
+```
+(Attrs -> Bool) -> Fileset -> Fileset
+```
+
+The predicate function currently supports properties `name` and `type` of the file. However, it might be really useful to allow filtering files by their path. But for the sake of reproducibility, we shouln't allow the absolute path. So instead it should be a subpath instead. But then the question is, what should it be relative to?
+
+So I propose to change the type signature of `fileFilter` to
+```
+(Attrs -> Bool) -> Path -> Fileset
+```
+
+instead, because it allows us to use the `Path` as the base for the subpath, allowing a future interface like this:
+```nix
+fileFilter (file: elem "target" file.components) ./.
+```
+
+While this change is backwards-incompatible, I think it's okay because:
+- The `fileFilter` function is not yet in a stable NixOS release, it was only merged about [a month ago](https://github.com/NixOS/nixpkgs/pull/257356).
+  - All public uses of the function on GitHub only pass a path
+- Any `fileFilter pred fileset` can also be expressed as `intersection fileset (fileFilter pred path)` without loss of functionality.
+  - This is furthermore pointed out in the new error message when a file set is passed
+- Once fully stable, we can still relax the restriction, but it's harder to add new restrictions.
+
+Ping @roberth @fricklerhandwerk 
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+## Things done
+- [x] Added tests
+- [x] Updated docs
+- [x] Updated design document
+
 ---
- pkgs/tools/package-management/xbps/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/tools/package-management/xbps/default.nix b/pkgs/tools/package-management/xbps/default.nix
-index c948c66b47f1..07aa1a7accc1 100644
---- a/pkgs/tools/package-management/xbps/default.nix
-+++ b/pkgs/tools/package-management/xbps/default.nix
-@@ -1,14 +1,14 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, which, zlib, openssl, libarchive }:
-+{ lib, stdenv, fetchFromGitHub, pkg-config, which, zlib, openssl, libarchive }:
- 
- stdenv.mkDerivation rec {
-   pname = "xbps";
--  version = "0.59.1";
-+  version = "0.59.2";
- 
-   src = fetchFromGitHub {
-     owner = "void-linux";
-     repo = "xbps";
-     rev = version;
--    sha256 = "0pab3xf97y4wqlyrb92zxd3cfsrbnlx6pssbw4brgwcxccw9jrhy";
-+    hash = "sha256-3+LzFLDZ1zfRPBETMlpEn66zsfHRHQLlgeZPdMtmA14=";
-   };
- 
-   nativeBuildInputs = [ pkg-config which ];
-@@ -17,16 +17,17 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./cert-paths.patch
--    # fix openssl 3
--    (fetchpatch {
--      url = "https://github.com/void-linux/xbps/commit/db1766986c4389eb7e17c0e0076971b711617ef9.patch";
--      hash = "sha256-CmyZdsHStPsELdEgeJBWIbXIuVeBhv7VYb2uGYxzUWQ=";
--    })
-   ];
- 
-   env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-result -Wno-error=deprecated-declarations";
- 
-   postPatch = ''
-+    # _BSD_SOURCE causes cpp warning
-+    # https://github.com/void-linux/xbps/issues/576
-+    substituteInPlace bin/xbps-fbulk/main.c lib/util.c lib/external/dewey.c lib/external/fexec.c \
-+      --replace 'define _BSD_SOURCE' 'define _DEFAULT_SOURCE' \
-+      --replace '# define _BSD_SOURCE' '#define _DEFAULT_SOURCE'
-+
-     # fix unprefixed ranlib (needed on cross)
-     substituteInPlace lib/Makefile \
-       --replace 'SILENT}ranlib ' 'SILENT}$(RANLIB) '
+GitHub: https://github.com/NixOS/nixpkgs/pull/267384
+base-commit: b5953ae45d2de05b33eba1e7b2c2a198f12e0c29

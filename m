@@ -1,91 +1,81 @@
-From: "fmhoeger" <fmhoeger@mirsem.org>
+From: "Sean Link" <sean.link@lightdeckdx.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python311Packages.flask-sock: init at 0.7.0
-Date: Tue, 14 Nov 2023 04:22:36 +0000
-Message-ID: <267356.patch.ce254feab5be@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] srt: Add mingw32 build support
+Date: Tue, 14 Nov 2023 04:22:37 +0000
+Message-ID: <267356.patch.c5bd1529ac79@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/ce254feab5bea961e778f8755aed68e3f0c25001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/c5bd1529ac791d3f1020e6c7214843e7d77a4358
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WebSocket support for Flask
 ---
- .../python-modules/flask-sock/default.nix     | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-sock/default.nix
+ pkgs/development/libraries/srt/default.nix    | 23 +++++++++++++++----
+ .../srt/no-msvc-compat-headers.patch          | 10 ++++++++
+ 2 files changed, 28 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/libraries/srt/no-msvc-compat-headers.patch
 
-diff --git a/pkgs/development/python-modules/flask-sock/default.nix b/pkgs/development/python-modules/flask-sock/default.nix
-new file mode 100644
-index 000000000000..36ef8a093e1e
---- /dev/null
-+++ b/pkgs/development/python-modules/flask-sock/default.nix
-@@ -0,0 +1,51 @@
+diff --git a/pkgs/development/libraries/srt/default.nix b/pkgs/development/libraries/srt/default.nix
+index 73bf5c25ae54..d25aab35da22 100644
+--- a/pkgs/development/libraries/srt/default.nix
++++ b/pkgs/development/libraries/srt/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, openssl
 +{ lib
-+, buildPythonPackage
-+, pytestCheckHook
-+, pythonOlder
++, stdenv
 +, fetchFromGitHub
-+, flask
-+, setuptools
-+, simple-websocket
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "flask-sock";
-+  version = "0.7.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "miguelgrinberg";
-+    repo = "flask-sock";
-+    rev = "v${version}";
-+    hash = "sha256-GKfOVdeLPag2IKGCWrMjQp4NTL1/9GiyLhXhf9jQKhQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    flask
-+    simple-websocket
-+  ];
-+
-+  pytestFlagsArray = [
-+    "tests/test_flask_sock.py"
-+  ];
-+
-+  pythonImportsCheck = [ "flask_sock" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    description = "WebSocket support for Flask";
-+    homepage = "https://github.com/miguelgrinberg/flask-sock/";
-+    changelog = "https://github.com/miguelgrinberg/flask-sock/blob/main/CHANGES.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fmhoeger ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5991dc9ed754..d1bcceccafb3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4077,6 +4077,8 @@ self: super: with self; {
++, cmake
++, openssl
++, windows
+ }:
  
-   flask-silk = callPackage ../development/python-modules/flask-silk { };
+ stdenv.mkDerivation rec {
+@@ -14,7 +19,15 @@ stdenv.mkDerivation rec {
  
-+  flask-sock = callPackage ../development/python-modules/flask-sock { };
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ openssl ];
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.hostPlatform.isMinGW [
++    windows.mingw_w64_pthreads
++  ];
 +
-   flask-socketio = callPackage ../development/python-modules/flask-socketio { };
++  patches = lib.optionals stdenv.hostPlatform.isMinGW [
++    ./no-msvc-compat-headers.patch
++  ];
  
-   flask-sockets = callPackage ../development/python-modules/flask-sockets { };
+   cmakeFlags = [
+     # the cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR correctly
+@@ -29,9 +42,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Secure, Reliable, Transport";
+-    homepage    = "https://github.com/Haivision/srt";
+-    license     = licenses.mpl20;
++    homepage = "https://github.com/Haivision/srt";
++    license = licenses.mpl20;
+     maintainers = with maintainers; [ nh2 ];
+-    platforms   = platforms.all;
++    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/srt/no-msvc-compat-headers.patch b/pkgs/development/libraries/srt/no-msvc-compat-headers.patch
+new file mode 100644
+index 000000000000..ffededc7d54e
+--- /dev/null
++++ b/pkgs/development/libraries/srt/no-msvc-compat-headers.patch
+@@ -0,0 +1,10 @@
++--- srt-1.3.2/common/filelist_win32.maf.orig	2018-06-15 21:44:11.000000000 +0200
+++++ srt-1.3.2/common/filelist_win32.maf	2018-09-25 20:26:36.903688700 +0200
++@@ -4,7 +4,6 @@
++ #
++ # These are included by platform_sys.h header contained in ../srtcore/filelist.maf
++ #
++-win/unistd.h
++ 
++ SOURCES
++ win_time.cpp

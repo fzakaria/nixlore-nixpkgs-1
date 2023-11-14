@@ -1,44 +1,39 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signalbackup-tools: 20231107-1 -> 20231114
-Date: Tue, 14 Nov 2023 21:27:56 +0000
-Message-ID: <267533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signalbackup-tools: 20231107-1 -> 20231114
+Date: Tue, 14 Nov 2023 21:27:57 +0000
+Message-ID: <267533.patch.2ae03d52f0f6@nixpkgs.nixlore.dev>
+In-Reply-To: <267533@nixpkgs.nixlore.dev>
+References: <267533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267533/commits/2ae03d52f0f6ef3e1373bb69985c09d348f0b24d
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to latest version. No changes that effect build.
-
 Diff: https://github.com/bepaald/signalbackup-tools/compare/20231107-1...20231114
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267533
-base-commit: 85b3fae1710f8ad09722cca3f14008a00a8a3776
+ .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+index 9d639817c39f..91be487a264f 100644
+--- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+@@ -2,13 +2,13 @@
+ 
+ (if stdenv.isDarwin then darwin.apple_sdk_11_0.llvmPackages_14.stdenv else stdenv).mkDerivation rec {
+   pname = "signalbackup-tools";
+-  version = "20231107-1";
++  version = "20231114";
+ 
+   src = fetchFromGitHub {
+     owner = "bepaald";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-5JF/cU2yz1TDKUSAiZJ5LQfvsGSQtuww543O03gkZ+Y=";
++    hash = "sha256-5ZDHAv8le1MLS394fto4Rg19J/b2QkZZ70Sn0Yap/hs=";
+   };
+ 
+   postPatch = ''

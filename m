@@ -1,42 +1,45 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wordpress6_4: init at 6.4.1; wordpressPackages: update
-Date: Tue, 14 Nov 2023 17:25:48 +0000
-Message-ID: <267490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wordpress6_4: init at 6.4.1
+Date: Tue, 14 Nov 2023 17:25:49 +0000
+Message-ID: <267490.patch.c57e514e8717@nixpkgs.nixlore.dev>
+In-Reply-To: <267490@nixpkgs.nixlore.dev>
+References: <267490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267490/commits/c57e514e87175e4c16b3f365122cda722b94621c
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-add new wordpress version 6.4 and update wordpressPackages
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267490
-base-commit: bcc70105efa411cfc125949b57ff60c4ff05c589
+ pkgs/servers/web-apps/wordpress/default.nix | 4 ++++
+ pkgs/top-level/all-packages.nix             | 2 +-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index 48c59db1cc30..77d85bc81ef4 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -4,4 +4,8 @@
+     version = "6.3.2";
+     hash = "sha256-Jo2/Vlm4Ml24ucPI6ZHs2mkbpY2rZB1dofmGXNPweA8=";
+   };
++  wordpress6_4 = {
++    version = "6.4.1";
++    hash = "sha256-NF3tvVNUYlKPvtvJZzM7djGflOUT4VUlm4AyHPFzfdw=";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb085c1fb66e..f4cfca9ec3b5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41407,7 +41407,7 @@ with pkgs;
+   wmutils-opt = callPackage ../tools/X11/wmutils-opt { };
+ 
+   inherit (callPackage ../servers/web-apps/wordpress {})
+-    wordpress wordpress6_3;
++    wordpress wordpress6_3 wordpress6_4;
+ 
+   wordpressPackages = ( callPackage ../servers/web-apps/wordpress/packages {
+     plugins = lib.importJSON ../servers/web-apps/wordpress/packages/plugins.json;

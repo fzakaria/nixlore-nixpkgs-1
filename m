@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] storj-uplink: 1.90.1 -> 1.90.2
-Date: Tue, 14 Nov 2023 05:12:28 +0000
-Message-ID: <267364.patch.cb6aaf0e35d6@nixpkgs.nixlore.dev>
-In-Reply-To: <267364@nixpkgs.nixlore.dev>
-References: <267364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] nixos/state: initialize requirements document
+Date: Tue, 14 Nov 2023 05:13:28 +0000
+Message-ID: <267365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267364/commits/cb6aaf0e35d67c7f3211457c07ed207642953eb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267365
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sync/storj-uplink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/sync/storj-uplink/default.nix b/pkgs/applications/networking/sync/storj-uplink/default.nix
-index f1cf8489c808..154906bf2eea 100644
---- a/pkgs/applications/networking/sync/storj-uplink/default.nix
-+++ b/pkgs/applications/networking/sync/storj-uplink/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "storj-uplink";
--  version = "1.90.1";
-+  version = "1.90.2";
- 
-   src = fetchFromGitHub {
-     owner = "storj";
-     repo = "storj";
-     rev = "v${version}";
--    hash = "sha256-LJtNsemNbN+TLyUxSgB/wftKxOfI/y/t+qv1TjcsXzQ=";
-+    hash = "sha256-VEO9LV6hzEd4IDnSPE5H0CDlwgRFEg4cheDx/RUGQug=";
-   };
- 
-   subPackages = [ "cmd/uplink" ];
+Sketch out possible requirements document for a holistic approach towards state management in nixos.
+
+This branch is subject to rebase on NixOS/nixpkgs/master.
+
+This branch is in my fork for now, but if there's interest, I'm happy to maintain it within NixOS, in order to allow maintainers to directly write to the documents.
+
+## Things done
+
+- Create a requirements document, check out rendered version: https://github.com/bendlas/nixpkgs/blob/nixos-state-management/nixos/state/requirements.md
+
+## References
+
+- [RFC for `ensure`-style options](https://github.com/NixOS/nixpkgs/issues/206467)
+- [RFC for NixOS migrations](https://github.com/NixOS/rfcs/pull/155)
+
+## FAQ
+
+Q: Why can this work?
+A: Because it doesn't try to invent anything new, but instead work with what's there.
+
+Q: Is this guaranteed to work?
+A: No, there are still plenty of hairy details, see document.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267365
+base-commit: 7eddbf56907e20b14a2996597cfc6619d1c18aed

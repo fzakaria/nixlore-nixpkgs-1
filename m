@@ -1,52 +1,50 @@
-From: "Lena" <126529524+acuteenvy@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] tlrc: 1.7.1 -> 1.8.0
-Date: Tue, 14 Nov 2023 04:23:22 +0000
-Message-ID: <267356.patch.87890435f9f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] auctex: 12.3 -> 13.2
+Date: Tue, 14 Nov 2023 04:23:23 +0000
+Message-ID: <267356.patch.97b9fe2a1f78@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/87890435f9f12edabd90fa0796ec4870969d9e5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/97b9fe2a1f78f1619c757fb8ff745b2b7074a690
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tl/tlrc/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Version 13.2 can[1] be built using Emacs 29.
 
-diff --git a/pkgs/by-name/tl/tlrc/package.nix b/pkgs/by-name/tl/tlrc/package.nix
-index e74ea6e558af..29c7eed2f480 100644
---- a/pkgs/by-name/tl/tlrc/package.nix
-+++ b/pkgs/by-name/tl/tlrc/package.nix
-@@ -6,24 +6,24 @@
+[1]: https://git.savannah.gnu.org/cgit/auctex.git/commit/?id=19a2607b423f0a0eeb7530e3123cb3b70ccacd6f
+---
+ pkgs/tools/typesetting/tex/auctex/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/auctex/default.nix b/pkgs/tools/typesetting/tex/auctex/default.nix
+index b0fcc3b4d476..fe053e41be1e 100644
+--- a/pkgs/tools/typesetting/tex/auctex/default.nix
++++ b/pkgs/tools/typesetting/tex/auctex/default.nix
+@@ -4,14 +4,14 @@ let auctex = stdenv.mkDerivation ( rec {
+   # Make this a valid tex(live-new) package;
+   # the pkgs attribute is provided with a hack below.
+   pname = "auctex";
+-  version = "12.3";
++  version = "13.2";
+   tlType = "run";
  
- rustPlatform.buildRustPackage rec {
-   pname = "tlrc";
--  version = "1.7.1";
-+  version = "1.8.0";
+   outputs = [ "out" "tex" ];
  
-   src = fetchFromGitHub {
-     owner = "tldr-pages";
-     repo = "tlrc";
-     rev = "v${version}";
--    hash = "sha256-Jdie9ESSbRV07SHjITfQPwDKTedHMbY01FdEMlNOr50=";
-+    hash = "sha256-wHAPlBNVhIytquEAUdrbxE4m0njVRPxxlYlwjqG9Zlw=";
+   src = fetchurl {
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-L9T+MLaUV8knf+IE0+g8hHK89QDI/kqBDXREBhdMqd0=";
++    hash = "sha256-Hn5AKrz4RmlOuncZklvwlcI+8zpeZgIgHHS2ymCUQDU=";
    };
  
--  cargoHash = "sha256-2OXyPtgdRGIIc7jIES9zhRpFiaodcEnaK88k+rUVSJo=";
-+  cargoHash = "sha256-BymyjSVNwS3HPNnZcaAu1xUssV2iXmECtpKXPdZpM3g=";
+   buildInputs = [
+@@ -22,6 +22,7 @@ let auctex = stdenv.mkDerivation ( rec {
  
-   nativeBuildInputs = [ installShellFiles ];
- 
-   postInstall = ''
-     installManPage tldr.1
- 
--    installShellCompletion \
--      --name tldr --bash $releaseDir/build/tlrc-*/out/tldr.bash \
-+    installShellCompletion --name tldr \
-+      --bash $releaseDir/build/tlrc-*/out/tldr.bash \
-       --zsh $releaseDir/build/tlrc-*/out/_tldr \
-       --fish $releaseDir/build/tlrc-*/out/tldr.fish
+   preConfigure = ''
+     mkdir -p "$tex"
++    export HOME=$(mktemp -d)
    '';
+ 
+   configureFlags = [

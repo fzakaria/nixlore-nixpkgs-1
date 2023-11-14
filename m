@@ -1,44 +1,33 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "Stephen Huan" <stephen03.huan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blis: fix so version
-Date: Tue, 14 Nov 2023 04:49:50 +0000
-Message-ID: <267360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blis: fix so version
+Date: Tue, 14 Nov 2023 04:49:51 +0000
+Message-ID: <267360.patch.3a7da7501176@nixpkgs.nixlore.dev>
+In-Reply-To: <267360@nixpkgs.nixlore.dev>
+References: <267360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267360/commits/3a7da75011762c512755f5c72c61c4f8dbde4391
 X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-After the [0.9.0 release](https://github.com/flame/blis/releases/tag/0.9.0), the [so version](https://github.com/flame/blis/blob/14c86f66b20901b60ee276da355c1b62642c18d2/so_version) is 4. This breaks the existing symlinks.
-
-@markuskowa sorry for the ping, but the package is orphaned and you maintain similar scientific packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267360
-base-commit: 7eddbf56907e20b14a2996597cfc6619d1c18aed
+ pkgs/development/libraries/science/math/blis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/blis/default.nix b/pkgs/development/libraries/science/math/blis/default.nix
+index 5b78afc15ed4..2c9aa745ba12 100644
+--- a/pkgs/development/libraries/science/math/blis/default.nix
++++ b/pkgs/development/libraries/science/math/blis/default.nix
+@@ -48,8 +48,8 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = ''
+-    ln -s $out/lib/libblis.so.3 $out/lib/libblas.so.3
+-    ln -s $out/lib/libblis.so.3 $out/lib/libcblas.so.3
++    ln -s $out/lib/libblis.so.4 $out/lib/libblas.so.3
++    ln -s $out/lib/libblis.so.4 $out/lib/libcblas.so.3
+     ln -s $out/lib/libblas.so.3 $out/lib/libblas.so
+     ln -s $out/lib/libcblas.so.3 $out/lib/libcblas.so
+   '';

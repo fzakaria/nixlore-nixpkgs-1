@@ -1,102 +1,79 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Tony Zorman" <soliditsallgood@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] nixos/anki-sync-server: minor cleanup
-Date: Tue, 14 Nov 2023 04:22:57 +0000
-Message-ID: <267356.patch.ba414f31a5ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] nixos/emacs: Remove absolute paths from documentation
+Date: Tue, 14 Nov 2023 04:22:58 +0000
+Message-ID: <267356.patch.6a3e4a4515c5@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/ba414f31a5ba6de4f7380f44e2d25c2c4ecca74b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/6a3e4a4515c5c0a791e63cf690421c15b849033e
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/misc/anki-sync-server.nix        | 24 +++++++------------
- 1 file changed, 9 insertions(+), 15 deletions(-)
+Apart from being bad practice, absolute paths may be confusing;
+especially the `services.emacs.package` definition in the "Running
+Emacs as a service" section. Remove them.
 
-diff --git a/nixos/modules/services/misc/anki-sync-server.nix b/nixos/modules/services/misc/anki-sync-server.nix
-index d4805253834b..a65382009417 100644
---- a/nixos/modules/services/misc/anki-sync-server.nix
-+++ b/nixos/modules/services/misc/anki-sync-server.nix
-@@ -2,7 +2,6 @@
-   config,
-   lib,
-   pkgs,
--  utils,
-   ...
- }:
- with lib; let
-@@ -41,19 +40,14 @@ with lib; let
-   '';
- in {
-   options.services.anki-sync-server = {
--    enable = mkEnableOption (lib.mdDoc "anki-sync-server");
-+    enable = mkEnableOption "anki-sync-server";
+Supersedes: https://github.com/NixOS/nixpkgs/pull/192019
+
+Co-authored-by: Alexander Bantyev <balsoft@balsoft.ru>
+---
+ nixos/modules/services/editors/emacs.md | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/editors/emacs.md b/nixos/modules/services/editors/emacs.md
+index 9db1bd594175..02f47b098d86 100644
+--- a/nixos/modules/services/editors/emacs.md
++++ b/nixos/modules/services/editors/emacs.md
+@@ -172,9 +172,9 @@ nix-env -f "<nixpkgs>" -qaP -A emacs.pkgs.orgPackages
+ :::
  
--    package = mkOption {
--      type = types.package;
--      default = pkgs.anki-sync-server;
--      defaultText = literalExpression "pkgs.anki-sync-server";
--      description = lib.mdDoc "The package to use for the anki-sync-server command.";
--    };
-+    package = mkPackageOption pkgs "anki-sync-server" { };
+ If you are on NixOS, you can install this particular Emacs for all users by
+-adding it to the list of system packages (see
+-[](#sec-declarative-package-mgmt)). Simply modify your file
+-{file}`configuration.nix` to make it contain:
++putting the `emacs.nix` file in `/etc/nixos` and adding it to the list of
++system packages (see [](#sec-declarative-package-mgmt)). Simply modify your
++file {file}`configuration.nix` to make it contain:
+ ::: {.example #module-services-emacs-configuration-nix}
+ ### Custom Emacs in `configuration.nix`
  
-     address = mkOption {
-       type = types.str;
-       default = "::1";
--      description = lib.mdDoc ''
-+      description = ''
-         IP address anki-sync-server listens to.
-         Note host names are not resolved.
-       '';
-@@ -62,13 +56,13 @@ in {
-     port = mkOption {
-       type = types.port;
-       default = 27701;
--      description = lib.mdDoc "port anki-sync-server listens to";
-+      description = "Port number anki-sync-server listens to.";
-     };
+@@ -182,7 +182,7 @@ adding it to the list of system packages (see
+ {
+  environment.systemPackages = [
+    # [...]
+-   (import /path/to/emacs.nix { inherit pkgs; })
++   (import ./emacs.nix { inherit pkgs; })
+   ];
+ }
+ ```
+@@ -197,8 +197,8 @@ https://nixos.org/nixpkgs/manual/#sec-modify-via-packageOverrides
+ -->
  
-     openFirewall = mkOption {
-       default = false;
-       type = types.bool;
--      description = lib.mdDoc "Whether to open the firewall for the specified port.";
-+      description = "Whether to open the firewall for the specified port.";
-     };
- 
-     users = mkOption {
-@@ -77,12 +71,12 @@ in {
-           options = {
-             username = mkOption {
-               type = str;
--              description = lib.mdDoc "User name accepted by anki-sync-server.";
-+              description = "User name accepted by anki-sync-server.";
-             };
-             password = mkOption {
-               type = nullOr str;
-               default = null;
--              description = lib.mdDoc ''
-+              description = ''
-                 Password accepted by anki-sync-server for the associated username.
-                 **WARNING**: This option is **not secure**. This password will
-                 be stored in *plaintext* and will be visible to *all users*.
-@@ -93,7 +87,7 @@ in {
-             passwordFile = mkOption {
-               type = nullOr path;
-               default = null;
--              description = lib.mdDoc ''
-+              description = ''
-                 File containing the password accepted by anki-sync-server for
-                 the associated username.  Make sure to make readable only by
-                 root.
-@@ -101,7 +95,7 @@ in {
-             };
-           };
-         });
--      description = lib.mdDoc "List of user-password pairs to provide to the sync server.";
-+      description = "List of user-password pairs to provide to the sync server.";
-     };
+ If you are not on NixOS or want to install this particular Emacs only for
+-yourself, you can do so by adding it to your
+-{file}`~/.config/nixpkgs/config.nix` (see
++yourself, you can do so by putting `emacs.nix` in `~/.config/nixpkgs` and
++adding it to your {file}`~/.config/nixpkgs/config.nix` (see
+ [Nixpkgs manual](https://nixos.org/nixpkgs/manual/#sec-modify-via-packageOverrides)):
+ ::: {.example #module-services-emacs-config-nix}
+ ### Custom Emacs in `~/.config/nixpkgs/config.nix`
+@@ -206,7 +206,7 @@ yourself, you can do so by adding it to your
+ ```
+ {
+   packageOverrides = super: let self = super.pkgs; in {
+-    myemacs = import /path/to/emacs.nix { pkgs = self; };
++    myemacs = import ./emacs.nix { pkgs = self; };
    };
+ }
+ ```
+@@ -264,7 +264,6 @@ To install and enable the {command}`systemd` user service for Emacs
+ daemon, add the following to your {file}`configuration.nix`:
+ ```
+ services.emacs.enable = true;
+-services.emacs.package = import /home/cassou/.emacs.d { pkgs = pkgs; };
+ ```
  
+ The {var}`services.emacs.package` option allows a custom

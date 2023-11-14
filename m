@@ -1,15 +1,30 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] win-dll-links: also copy dll from dependencies
-Date: Tue, 14 Nov 2023 17:08:32 +0000
-Message-ID: <267487.c1810712111@nixpkgs.nixlore.dev>
-In-Reply-To: <267487@nixpkgs.nixlore.dev>
-References: <267487@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_openshot-qt_3.0.0_=E2=86=92_3.1.1?=
+Date: Tue, 14 Nov 2023 17:09:41 +0000
+Message-ID: <267488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267487#issuecomment-1810712111
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267488
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I need this for building Nix with Windows and not having to collect all the dependency DLLs by hand.)
+- Package name: openshot-qt
+- Latest released version: 3.1.1
+- Current version on the unstable channel: 3.0.0
+- Current version on the stable/release channel: 3.0.0
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@AndersonTorres
+
+https://github.com/OpenShot/openshot-qt/releases/tag/v3.1.1
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/267488

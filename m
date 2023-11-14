@@ -1,36 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] closurecompiler: 20230802 -> 20231112
-Date: Tue, 14 Nov 2023 07:24:53 +0000
-Message-ID: <267386.patch.ded74cdb9d53@nixpkgs.nixlore.dev>
-In-Reply-To: <267386@nixpkgs.nixlore.dev>
-References: <267386@nixpkgs.nixlore.dev>
+Subject: `lib.fileset`: Implicitly coerce lists to unions
+Date: Tue, 14 Nov 2023 07:27:22 +0000
+Message-ID: <267387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267386/commits/ded74cdb9d53a72b1dc26a8cf32f3b96fe8c59f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267387
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/closure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For all `lib.fileset` functions taking file sets as arguments, it would be possible to implicitly coerce list types to the union of their elements. So e.g.
 
-diff --git a/pkgs/development/compilers/closure/default.nix b/pkgs/development/compilers/closure/default.nix
-index 02fff2b3d9b3..39dfa67d23e4 100644
---- a/pkgs/development/compilers/closure/default.nix
-+++ b/pkgs/development/compilers/closure/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "closure-compiler";
--  version = "20230802";
-+  version = "20231112";
- 
-   src = fetchurl {
-     url = "mirror://maven/com/google/javascript/closure-compiler/v${version}/closure-compiler-v${version}.jar";
--    sha256 = "sha256-IwqeBain2dqgg7H26G7bpusexkAqaiWEMv5CRc3EqV8=";
-+    sha256 = "sha256-oH1/QZX8cF9sZikP5XpNdfsMepJrgW+uX0OGHhJVbmw=";
-   };
- 
-   dontUnpack = true;
+```nix
+let
+  fs = lib.fileset;
+in
+fs.toSource {
+  root = ./.;
+  fileset = fs.difference
+    (fs.unions [
+      ./Makefile
+      ./src
+    ])
+    (fs.unions [
+      ./src/tests
+      ./src/main.o
+    ]);
+}
+``` 
+
+could be shortened to
+
+```nix
+let
+  fs = lib.fileset;
+in
+fs.toSource {
+  root = ./.;
+  fileset = fs.difference
+    [
+      ./Makefile
+      ./src
+    ]
+    [
+      ./src/tests
+      ./src/main.o
+    ];
+}
+```
+
+I did think of this while developing the library, but held back because I wasn't sure about the implications, especially regarding the duality of `union` and `intersection`.
+
+But now that we decided [against having a list version of `intersection`](https://github.com/NixOS/nixpkgs/tree/master/lib/fileset#no-intersection-for-lists), it has become pretty clear that union is the one and only operation that would make sense to use by default for lists.
+
+@alyssais would [probably like this](https://github.com/NixOS/nixpkgs/issues/266106#issuecomment-1806331439).
+
+This issue is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/267387

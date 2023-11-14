@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "spacefault" <74156492+spacefault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] firewalld: 2.0.1 -> 2.0.2
-Date: Tue, 14 Nov 2023 04:23:39 +0000
-Message-ID: <267356.patch.c6832334bfcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] osu-lazer-bin: 2023.1114.1 -> 2023.1130.0
+Date: Tue, 14 Nov 2023 04:23:40 +0000
+Message-ID: <267356.patch.dec05db14785@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/c6832334bfcd54866757ee84745fe51e0b3bec48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/dec05db14785f3022df0fee8cb7390cee29a43fc
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit updates osu-lazer-bin from version 2023.1114.1 to
+2023.1130.0. The changelogs for this update can be viewed here:
+https://github.com/ppy/osu/releases/tag/2023.1130.0
 ---
- pkgs/applications/networking/firewalld/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/osu-lazer/bin.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/firewalld/default.nix b/pkgs/applications/networking/firewalld/default.nix
-index 6b96332a6f90..0af5c0c9caac 100644
---- a/pkgs/applications/networking/firewalld/default.nix
-+++ b/pkgs/applications/networking/firewalld/default.nix
-@@ -31,13 +31,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "firewalld";
--  version = "2.0.1";
-+  version = "2.0.2";
+diff --git a/pkgs/games/osu-lazer/bin.nix b/pkgs/games/osu-lazer/bin.nix
+index f28a702933e9..16f1b122ec8d 100644
+--- a/pkgs/games/osu-lazer/bin.nix
++++ b/pkgs/games/osu-lazer/bin.nix
+@@ -7,22 +7,22 @@
  
-   src = fetchFromGitHub {
-     owner = "firewalld";
-     repo = "firewalld";
-     rev = "v${version}";
--    sha256 = "sha256-hGMO3uqUlh5h4HYmJiFdfZZw+y1yjprlSadYvix2LIU=";
-+    sha256 = "sha256-nCCIi+UAQqvx+IqQDr6tQj42OHYamvCnKeBJOm6XjZE=";
-   };
+ let
+   pname = "osu-lazer-bin";
+-  version = "2023.1114.1";
++  version = "2023.1130.0";
  
-   patches = [
+   src = {
+     aarch64-darwin = fetchzip {
+       url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
+-      hash = "sha256-MQkHbodSkAQQpjaBP+Q35afcCrgcie6UoUldc+vjRA0=";
++      hash = "sha256-7lQVc517QEtQDdSF5FxR+kgw1TVpr8H3whzURelABIY=";
+       stripRoot = false;
+     };
+     x86_64-darwin = fetchzip {
+       url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Intel.zip";
+-      hash = "sha256-40ylXbn9jV9v+ve1hFwhT5/jhzNfWHjL2WIplVUD2qk=";
++      hash = "sha256-BOpW8QP4TLKzdTDnjjT/t4k+3Q2w2MWA0IDnXH+/mBU=";
+       stripRoot = false;
+     };
+     x86_64-linux = fetchurl {
+       url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
+-      hash = "sha256-Q2z2Js0Zc9nvyQNxzLuuV7TcwiNIRo+RMRER6ZYgh74=";
++      hash = "sha256-dQuyKjCZaIl3uaI81qRMt5NzBxfmyROVbJrVAqzuZxg=";
+     };
+   }.${stdenv.system} or (throw "${pname}-${version}: ${stdenv.system} is unsupported.");
+ 

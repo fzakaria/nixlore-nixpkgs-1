@@ -1,42 +1,65 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atlas: 0.14.1 -> 0.15.0
-Date: Tue, 14 Nov 2023 09:30:33 +0000
-Message-ID: <267409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atlas: 0.14.1 -> 0.15.0
+Date: Tue, 14 Nov 2023 09:30:34 +0000
+Message-ID: <267409.patch.e841a9d9f661@nixpkgs.nixlore.dev>
+In-Reply-To: <267409@nixpkgs.nixlore.dev>
+References: <267409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267409/commits/e841a9d9f661bc757af625deb5832002f2c4010c
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #267136
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267409
-base-commit: 4e904232543c886393d510c48b829143878725f5
+ .../tools/database/atlas/default.nix            | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/database/atlas/default.nix b/pkgs/development/tools/database/atlas/default.nix
+index 337f0393dca9..7afa8b43a855 100644
+--- a/pkgs/development/tools/database/atlas/default.nix
++++ b/pkgs/development/tools/database/atlas/default.nix
+@@ -1,24 +1,23 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles, testers, atlas }:
+ 
+ buildGoModule rec {
+   pname = "atlas";
+-  version = "0.14.1";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ariga";
+     repo = "atlas";
+     rev = "v${version}";
+-    hash = "sha256-dOqL/9sJUbaHqF3N5PEL7f6LxQQWNL0FvaH5BxQp4Xg=";
++    hash = "sha256-qEui+Y7auNFJwLSUT90jJH7IPgNW06phbJel9y3C1bk=";
+   };
+ 
+   modRoot = "cmd/atlas";
+ 
+-  vendorHash = "sha256-1Hhl2TzJWWXk4du9nbJTPXdYuss4TWfUIOw2DaAJQis=";
++  proxyVendor = true;
++  vendorHash = "sha256-BJB+ZwrfZsYlyVX0G3qNQW8KexxMmc1Y9m2TRbOX6Tc=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  env.GOWORK = "off";
+-
+   ldflags = [ "-s" "-w" "-X ariga.io/atlas/cmd/atlas/internal/cmdapi.version=v${version}" ];
+ 
+   subPackages = [ "." ];
+@@ -30,6 +29,12 @@ buildGoModule rec {
+       --zsh <($out/bin/atlas completion zsh)
+   '';
+ 
++  passthru.tests.version = testers.testVersion {
++    package = atlas;
++    command = "atlas version";
++    version = "v${version}";
++  };
++
+   meta = with lib; {
+     description = "A modern tool for managing database schemas";
+     homepage = "https://atlasgo.io/";

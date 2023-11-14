@@ -1,15 +1,15 @@
-From: "chmanie" <chmanie@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/podman: use given package for dockerCompat
-Date: Tue, 14 Nov 2023 14:17:46 +0000
-Message-ID: <267321.c1810301259@nixpkgs.nixlore.dev>
-In-Reply-To: <267321@nixpkgs.nixlore.dev>
-References: <267321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra_unstable: 2023-08-23 -> 2023-10-20
+Date: Tue, 14 Nov 2023 14:22:43 +0000
+Message-ID: <267303.merged.1699971763@nixpkgs.nixlore.dev>
+In-Reply-To: <267303@nixpkgs.nixlore.dev>
+References: <267303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267321#issuecomment-1810301259
-X-GitHub-Login: chmanie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267303
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for pinging. I accidentally rebased on the wrong branch.
+Merged into master as 235a62303520ebad4a89aaeac035b355489e00d3.

@@ -1,34 +1,54 @@
-From: "eth3lbert" <eth3lbert+dev@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] luaPackages.magick: fix libMagickWand-7.Q16HDRI path on darwin
-Date: Tue, 14 Nov 2023 04:23:19 +0000
-Message-ID: <267356.patch.245ce5d66aee@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] freefilesync: 13.1 -> 13.2
+Date: Tue, 14 Nov 2023 04:23:20 +0000
+Message-ID: <267356.patch.076d328f4981@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/245ce5d66aee6333082843435c79a7598e58001b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/076d328f4981a9c6dd80a703af679f82852d311f
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin uses .dylib as the extension for dynamic libraries. Replace the
-hardcoded extension with stdenv.hostPlatform.extensions.sharedLibrary
-to fix magick support on darwin.
 ---
- pkgs/development/lua-modules/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/freefilesync/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index e62b32ce6b60..d6b95eb6593d 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -501,7 +501,7 @@ with prev;
+diff --git a/pkgs/applications/networking/freefilesync/default.nix b/pkgs/applications/networking/freefilesync/default.nix
+index 0727848f8a8a..b705b55723a5 100644
+--- a/pkgs/applications/networking/freefilesync/default.nix
++++ b/pkgs/applications/networking/freefilesync/default.nix
+@@ -24,7 +24,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "freefilesync";
+-  version = "13.1";
++  version = "13.2";
  
-     postPatch = ''
-       substituteInPlace magick/wand/lib.lua \
--        --replace @nix_wand@ ${imagemagick}/lib/libMagickWand-7.Q16HDRI.so
-+        --replace @nix_wand@ ${imagemagick}/lib/libMagickWand-7.Q16HDRI${stdenv.hostPlatform.extensions.sharedLibrary}
+   src = fetchurl {
+     url = "https://freefilesync.org/download/FreeFileSync_${finalAttrs.version}_Source.zip";
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+       rm -f $out
+       tryDownload "$url"
      '';
+-    hash = "sha256-xuJQOegmZHPsCmJU2akTD4nQh05M+rpnjQVEer33SCk=";
++    hash = "sha256-Hb3DkHdINtg5vNs6IcCHKxgSiN5u/2kY8V8Fnq5yFCM=";
+   };
  
-     # Requires ffi
+   sourceRoot = ".";
+@@ -45,10 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://sources.debian.org/data/main/f/freefilesync/12.0-2/debian/patches/ffs_devuan.patch";
+       postFetch = ''
+         substituteInPlace $out \
+-          --replace "-std=c++2b" "-std=c++23"
++          --replace "-std=c++2b" "-std=c++23" \
++          --replace "imageWidth," "wxsizeToScreen(imageWidth),"
+       '';
+       excludes = [ "FreeFileSync/Source/ffs_paths.cpp" ];
+-      hash = "sha256-CtUC94AoYTxoqSMWZrzuO3jTD46rj11JnbNyXtWckCo=";
++      hash = "sha256-LH549fJWGpJ0p6/0YNda1zZHGs/QRl1CYLC/vYKdkO4=";
+     })
+     # Fix build with GTK 3
+     (fetchpatch {

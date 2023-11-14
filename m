@@ -1,22 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mitmproxy: fix macos build
-Date: Tue, 14 Nov 2023 09:28:57 +0000
-Message-ID: <267280.rc1392270686@nixpkgs.nixlore.dev>
-In-Reply-To: <267280.patch.0dd2238ac7fb@nixpkgs.nixlore.dev>
-References: <267280@nixpkgs.nixlore.dev> <267280.patch.0dd2238ac7fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgt-puzzles: 20230918.2d9e414 -> 20231025.35f7965
+Date: Tue, 14 Nov 2023 09:29:36 +0000
+Message-ID: <267282.r1729294688@nixpkgs.nixlore.dev>
+In-Reply-To: <267282@nixpkgs.nixlore.dev>
+References: <267282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267280#discussion_r1392270686
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267282#pullrequestreview-1729294688
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mitmproxy-macos/default.nix b/pkgs/development/python-modules/mitmproxy-macos/default.nix
-> @@ -0,0 +1,32 @@
-> +{  buildPythonPackage
+Approved.
 
-```suggestion
-{ lib
-, buildPythonPackage
-```
+Reviewed-by: tomfitzhenry <tomfitzhenry@users.noreply.github.com>

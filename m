@@ -1,30 +1,30 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] svgbob: add `meta.mainProgram` attribute
-Date: Tue, 14 Nov 2023 17:58:30 +0000
-Message-ID: <267498.patch.2619a13794a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] plantuml: add `meta.mainProgram` attribute
+Date: Tue, 14 Nov 2023 17:58:31 +0000
+Message-ID: <267498.patch.a33ae98e815d@nixpkgs.nixlore.dev>
 In-Reply-To: <267498@nixpkgs.nixlore.dev>
 References: <267498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267498/commits/2619a13794a318bbb7385d125bf84452aae05616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267498/commits/a33ae98e815d98c114f8b90105425179ca5982ae
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/svgbob/default.nix | 1 +
+ pkgs/tools/misc/plantuml/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
-index e5974d04e1ae..ba90e2c70daf 100644
---- a/pkgs/tools/graphics/svgbob/default.nix
-+++ b/pkgs/tools/graphics/svgbob/default.nix
-@@ -21,6 +21,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/ivanceras/svgbob";
-     changelog = "https://github.com/ivanceras/svgbob/raw/${version}/Changelog.md";
-     license = licenses.asl20;
-+    mainProgram = "svgbob";
-     maintainers = [ maintainers.marsam ];
+diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
+index eb6cfb7ebcbe..420376184b57 100644
+--- a/pkgs/tools/misc/plantuml/default.nix
++++ b/pkgs/tools/misc/plantuml/default.nix
+@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with sourceTypes; [ binaryBytecode ];
+     # "plantuml -license" says GPLv3 or later
+     license = licenses.gpl3Plus;
++    mainProgram = "plantuml";
+     maintainers = with maintainers; [ bjornfor Mogria ];
+     platforms = platforms.unix;
    };
- }

@@ -1,30 +1,47 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openai-triton-llvm: fix aarch64 and cross-compilation
-Date: Tue, 14 Nov 2023 15:02:15 +0000
-Message-ID: <267209.rc1392738187@nixpkgs.nixlore.dev>
-In-Reply-To: <267209.rc1391241177@nixpkgs.nixlore.dev>
-References: <267209@nixpkgs.nixlore.dev> <267209.rc1391241177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libusbsio: Add darwin support
+Date: Tue, 14 Nov 2023 15:02:31 +0000
+Message-ID: <267466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267209#discussion_r1392738187
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267466
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openai-triton-llvm/package.nix b/pkgs/by-name/op/openai-triton-llvm/package.nix
-> @@ -69,57 +93,83 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    (lib.cmakeBool "SPHINX_OUTPUT_MAN" buildMan)
-> +    (lib.cmakeBool "SPHINX_WARNINGS_AS_ERRORS" false)
-> +    (lib.cmakeBool "LLVM_INCLUDE_TESTS" buildTests)
-> +    (lib.cmakeBool "MLIR_INCLUDE_TESTS" buildTests)
-> +    (lib.cmakeBool "LLVM_BUILD_TESTS" buildTests)
-> +  ] ++ lib.optionals (!isNative) (let
-> +    nativeToolchainFlags = let
-> +      nativeCC = pkgsBuildBuild.targetPackages.stdenv.cc;
+## Description of changes
 
-I somehow managed to not even look at the code this comment is on.
-Okay, I think I understand why you asked this now.
-The last comment still stands, and AFAIK this (``pkgsBuildBuild.targetPackages``) should be correct usage.
-I wonder if it might be a legacy thing, shouldn't ``pkgsBuildTarget`` work just as well?
+Motivation: allow pynitrokey to work on Darwin.
+
+* Patch the makefile so that:
+  * The cc and gcc values can be overridden
+  * The binary does not go into a folder per architecture
+* Include libudev on linux and Apple frameworks on darwin
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267466
+base-commit: 19e27c3547b51e8705855879a4f55846c75ee5fb

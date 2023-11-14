@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-node-exporter: 1.6.1 -> 1.7.0
-Date: Tue, 14 Nov 2023 09:01:12 +0000
-Message-ID: <267138.r1729222743@nixpkgs.nixlore.dev>
-In-Reply-To: <267138@nixpkgs.nixlore.dev>
-References: <267138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-tui: 0.11.0 -> 0.12.0
+Date: Tue, 14 Nov 2023 09:01:13 +0000
+Message-ID: <267154.merged.1699952473@nixpkgs.nixlore.dev>
+In-Reply-To: <267154@nixpkgs.nixlore.dev>
+References: <267154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267138#pullrequestreview-1729222743
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267154
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Merged into master as 4914db6d7918ccaf5179aed04100270e970d5380.

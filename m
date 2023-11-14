@@ -1,15 +1,15 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FLDIGI 4.2.00 not starting under normal user on nixos unstable
-Date: Tue, 14 Nov 2023 01:11:18 +0000
-Message-ID: <266823.c1809383099@nixpkgs.nixlore.dev>
-In-Reply-To: <266823@nixpkgs.nixlore.dev>
-References: <266823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: 13.0.0 -> 14.0.1
+Date: Tue, 14 Nov 2023 01:25:54 +0000
+Message-ID: <266814.c1809393888@nixpkgs.nixlore.dev>
+In-Reply-To: <266814@nixpkgs.nixlore.dev>
+References: <266814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266823#issuecomment-1809383099
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266814#issuecomment-1809393888
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try renaming your `~/.fldigi` folder. I've seen fldigi fail to start when there is a corrupted config. It probably works as root because that changes where it looks for `.fldigi`.
+`nixpkgs-review` reveals no new failures, macos 10.15

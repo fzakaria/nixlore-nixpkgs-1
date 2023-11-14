@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pysuez: init at 0.2.0
-Date: Tue, 14 Nov 2023 12:05:56 +0000
-Message-ID: <266210.merged.1699963556@nixpkgs.nixlore.dev>
-In-Reply-To: <266210@nixpkgs.nixlore.dev>
-References: <266210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web,desktop}: 1.11.47 -> 1.11.50
+Date: Tue, 14 Nov 2023 13:04:22 +0000
+Message-ID: <266296.c1810167346@nixpkgs.nixlore.dev>
+In-Reply-To: <266296@nixpkgs.nixlore.dev>
+References: <266296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266210
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266296#issuecomment-1810167346
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27fc728a6c38a7698dd06c2e913f12e85d1ac44e.
+might as well update straight to [1.11.49](https://github.com/vector-im/element-web/releases/tag/v1.11.49)

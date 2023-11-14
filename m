@@ -1,36 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "narang99" <narang99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aviatrix: 3.1.2 -> 3.1.3
-Date: Tue, 14 Nov 2023 17:50:05 +0000
-Message-ID: <267494.patch.27bdedb012ee@nixpkgs.nixlore.dev>
-In-Reply-To: <267494@nixpkgs.nixlore.dev>
-References: <267494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] remove cov-core, nose-cov and fix their dependencies
+Date: Tue, 14 Nov 2023 17:50:07 +0000
+Message-ID: <267495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267494/commits/27bdedb012ee393e65e5ab0207c383754697a7be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267495
+X-GitHub-Login: narang99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
+was meant to be a patch for: https://github.com/NixOS/nixpkgs/issues/245383
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 9caf5d07ff60..dac4d1fd178f 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -110,11 +110,11 @@
-     "vendorHash": "sha256-vORXHX6VKP/JHP/InB2b9Rqej2JIIDOzS3r05wO2I+c="
-   },
-   "aviatrix": {
--    "hash": "sha256-T/GPJBcKxWhBxB7fVACkkwRm6dqixQpkAzi6UYw6TRw=",
-+    "hash": "sha256-PRYtkq4CLEbUJ7YOSlvDyz+z4icLi0DBkDCTs/tNoIQ=",
-     "homepage": "https://registry.terraform.io/providers/AviatrixSystems/aviatrix",
-     "owner": "AviatrixSystems",
-     "repo": "terraform-provider-aviatrix",
--    "rev": "v3.1.2",
-+    "rev": "v3.1.3",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+- removed cov-core since its outdated
+- removed nose-cov since its outdated
+- removed them as deps in dyn and pylti
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Extra stuff:
+- Tested by installing both cov-core and covCore in local nix-env using my local repository
+- Ran this command `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
+   - got inside a nix shell
+   - ran python and `import cov_core`
+   - `core_core.__file__` looks like this: `/nix/store/2g0dkhywpawpnbqw5aijxpik6si3wq4f-python3.11-cov-core-1.15.0/lib/python3.11/site-packages/cov_core.py`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267495
+base-commit: db3bd72ed27a5b2b96c3e6cca463117d27bb052b

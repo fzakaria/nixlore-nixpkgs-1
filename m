@@ -1,28 +1,18 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texturepacker: init at 7.1.0
-Date: Tue, 14 Nov 2023 11:34:44 +0000
-Message-ID: <266915.rc1392449893@nixpkgs.nixlore.dev>
-In-Reply-To: <266915.patch.eb4f8daaabdd@nixpkgs.nixlore.dev>
-References: <266915@nixpkgs.nixlore.dev> <266915.patch.eb4f8daaabdd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Added games/gnoll dice roller
+Date: Tue, 14 Nov 2023 11:42:49 +0000
+Message-ID: <266976.r1729552187@nixpkgs.nixlore.dev>
+In-Reply-To: <266976@nixpkgs.nixlore.dev>
+References: <266976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266915#discussion_r1392449893
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266976#pullrequestreview-1729552187
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/texturepacker/default.nix b/pkgs/applications/graphics/texturepacker/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  buildInputs = [
-> +    qtbase
-> +    qtdeclarative
-> +    qtsvg
-> +  ];
-> +
-> +  installPhase = ''
-> +    ls -la usr
+One more note, the usual convention is to use the following commit messages:
 
-```suggestion
-```
+maintainers: add 0x4d6165
+gnoll: init at 4.3.4

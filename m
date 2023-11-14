@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts-cjk-serif: 2.001 -> 0.002
-Date: Tue, 14 Nov 2023 09:59:02 +0000
-Message-ID: <267252.merged.1699955942@nixpkgs.nixlore.dev>
-In-Reply-To: <267252@nixpkgs.nixlore.dev>
-References: <267252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mitmproxy: fix macos build
+Date: Tue, 14 Nov 2023 10:00:10 +0000
+Message-ID: <267280.rc1392317207@nixpkgs.nixlore.dev>
+In-Reply-To: <267280.patch.0dd2238ac7fb@nixpkgs.nixlore.dev>
+References: <267280@nixpkgs.nixlore.dev> <267280.patch.0dd2238ac7fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267252
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267280#discussion_r1392317207
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76c3be5e508ed4f33ed9f5449c84c59e1371ca0a.
+> diff --git a/pkgs/development/python-modules/mitmproxy-macos/default.nix b/pkgs/development/python-modules/mitmproxy-macos/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "The MacOS Rust bits in mitmproxy";
+> +    homepage = "https://github.com/mitmproxy/mitmproxy_rs/tree/main/mitmproxy-macos";
+> +    changelog = "https://github.com/mitmproxy/mitmproxy_rs/blob/${src.rev}/CHANGELOG.md";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ fab ];
+
+Would you like to add yourself as a maintainer?

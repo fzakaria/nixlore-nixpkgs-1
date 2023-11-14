@@ -1,57 +1,74 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] rio: 0.0.27 -> 0.0.28
-Date: Tue, 14 Nov 2023 04:23:44 +0000
-Message-ID: <267356.patch.9ef43e9a2dde@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] qrtool: 0.8.4 -> 0.8.5
+Date: Tue, 14 Nov 2023 04:23:45 +0000
+Message-ID: <267356.patch.5f949409857c@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/9ef43e9a2ddecd0d4992c44d1fd8f6eeaa1c3d0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/5f949409857cb5670dda29a3dcefa075dfea131d
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- nixos/tests/terminal-emulators.nix                   | 2 +-
- pkgs/applications/terminal-emulators/rio/default.nix | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+I added `asciidoctor` to the nativeBuildInputs as I saw warnings that it
+wasn't found as I built the tool.
 
-diff --git a/nixos/tests/terminal-emulators.nix b/nixos/tests/terminal-emulators.nix
-index b52801c898eb..2306c03c18e7 100644
---- a/nixos/tests/terminal-emulators.nix
-+++ b/nixos/tests/terminal-emulators.nix
-@@ -76,7 +76,7 @@ let tests = {
- 
-       rio.pkg = p: p.rio;
-       rio.cmd = "rio -e $command";
--      rio.pinkValue = "#FF1261";
-+      rio.colourTest = false; # the rendering is changing too much so colors change every release.
- 
-       roxterm.pkg = p: p.roxterm;
-       roxterm.cmd = "roxterm -e $command";
-diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
-index 6ebd8f6f521d..0aeed26fb5be 100644
---- a/pkgs/applications/terminal-emulators/rio/default.nix
-+++ b/pkgs/applications/terminal-emulators/rio/default.nix
-@@ -49,16 +49,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "rio";
--  version = "0.0.27";
-+  version = "0.0.28";
+I also stopped using `rec` syntax as the nixpkgs manual recommends
+[against it](https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes).
+
+However, `rustPlatform.buildRustPackage` doesn't allow the use of
+`mkDerivation (finalAttrs: {` form, so it's just a simple `let` binding
+here.
+---
+ pkgs/by-name/qr/qrtool/package.nix | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
+index 32cf7960825b..182bd1a4ea57 100644
+--- a/pkgs/by-name/qr/qrtool/package.nix
++++ b/pkgs/by-name/qr/qrtool/package.nix
+@@ -2,27 +2,31 @@
+ , stdenv
+ , fetchFromGitHub
+ , rustPlatform
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "qrtool";
+-  version = "0.8.4";
++, asciidoctor
++}: let
++  name = "qrtool";
++  version = "0.8.5";
++in rustPlatform.buildRustPackage {
++  pname = name;
++  inherit version;
  
    src = fetchFromGitHub {
-     owner = "raphamorim";
-     repo = "rio";
+     owner = "sorairolake";
+-    repo = "qrtool";
++    repo = name;
      rev = "v${version}";
--    hash = "sha256-q3Wq7jIYE4g1uPAlpzNWvwUvMy9eN6NQNmPNC4cFmYg=";
-+    hash = "sha256-OkJYGX/yWOUb4cDwacDgDRgzc/fkAnNcCzUrHimiVgM=";
+-    sha256 = "sha256-FoWUGhNfVILpYxmsnSzRIM1+R9/xFxCF7W1sdiHaAiA=";
++    sha256 = "sha256-jrvNZGO1VIDo6Mz3NKda1C7qZUtF9T00CAFK8yoGWjc=";
    };
  
--  cargoHash = "sha256-SP85se+H4jL/cXyvfbFS2lxpNSjuptAIPs3/htcrMcw=";
-+  cargoHash = "sha256-vcIv3EGM8LEdg//FM/d+gDLLQFWukEE1/wfLVTXqN9w=";
+-  cargoSha256 = "sha256-mtejnHCkN2krgFAneyyBpvbv5PZO3GigM2DJqrbHim4=";
++  cargoSha256 = "sha256-JOnvlabCr3fZsIIRc2qTjf50Ga83zL8Aoo2sqzMBs7g=";
++
++  nativeBuildInputs = [ asciidoctor ];
  
-   nativeBuildInputs = [
-     ncurses
+   meta = with lib; {
+     maintainers = with maintainers; [ philiptaron ];
+     description = "An utility for encoding or decoding QR code";
+     license = licenses.asl20;
+-    homepage = "https://sorairolake.github.io/qrtool/book/index.html";
+-    changelog = "https://sorairolake.github.io/qrtool/book/changelog.html";
+-    mainProgram = "qrtool";
++    homepage = "https://sorairolake.github.io/${name}/book/index.html";
++    changelog = "https://sorairolake.github.io/${name}/book/changelog.html";
++    mainProgram = name;
+   };
+ }

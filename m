@@ -1,39 +1,27 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: 20231107-1 -> 20231114
-Date: Tue, 14 Nov 2023 21:27:57 +0000
-Message-ID: <267533.patch.2ae03d52f0f6@nixpkgs.nixlore.dev>
-In-Reply-To: <267533@nixpkgs.nixlore.dev>
-References: <267533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xdg: fetch from PyPI instead of GitHub
+Date: Tue, 14 Nov 2023 21:35:02 +0000
+Message-ID: <267436.rc1393325817@nixpkgs.nixlore.dev>
+In-Reply-To: <267436.patch.7565e18097c7@nixpkgs.nixlore.dev>
+References: <267436@nixpkgs.nixlore.dev> <267436.patch.7565e18097c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267533/commits/2ae03d52f0f6ef3e1373bb69985c09d348f0b24d
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267436#discussion_r1393325817
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bepaald/signalbackup-tools/compare/20231107-1...20231114
----
- .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/xdg/default.nix b/pkgs/development/python-modules/xdg/default.nix
+> @@ -1,20 +1,23 @@
+> [...]
+> -  src = fetchFromGitHub {
+> -    owner = "srstevenson";
+> -    repo = pname;
+> -    rev = "refs/tags/${version}";
+> -    hash = "sha256-yVuruSKv99IZGNCpY9cKwAe6gJNAWjL+Lol2D1/0hiI=";
+> +  # the github source uses `xdg_base_dirs`, but pypi's sdist maintains `xdg` for compatibility.
+> +  # there are actually breaking changes in xdg_base_dirs,
+> +  # and libraries that want to support python 3.10 and below need to use xdg.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index 9d639817c39f..91be487a264f 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -2,13 +2,13 @@
- 
- (if stdenv.isDarwin then darwin.apple_sdk_11_0.llvmPackages_14.stdenv else stdenv).mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20231107-1";
-+  version = "20231114";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = pname;
-     rev = version;
--    hash = "sha256-5JF/cU2yz1TDKUSAiZJ5LQfvsGSQtuww543O03gkZ+Y=";
-+    hash = "sha256-5ZDHAv8le1MLS394fto4Rg19J/b2QkZZ70Sn0Yap/hs=";
-   };
- 
-   postPatch = ''
+Nitpick, but I think you mean Python 3.9 and below. `xdg-base-dirs` claims to work with Python 3.10.

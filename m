@@ -1,45 +1,17 @@
-From: "eryngion" <eryngion@protonmail.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qt5.qtwebkit: add missing optional deps
-Date: Tue, 14 Nov 2023 19:03:46 +0000
-Message-ID: <267514.patch.4261eb73de18@nixpkgs.nixlore.dev>
-In-Reply-To: <267514@nixpkgs.nixlore.dev>
-References: <267514@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lunarml:_0.0.20230924_=E2=86=92_0.0.20231113?=
+Date: Tue, 14 Nov 2023 19:06:02 +0000
+Message-ID: <267273.r1730532509@nixpkgs.nixlore.dev>
+In-Reply-To: <267273@nixpkgs.nixlore.dev>
+References: <267273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267514/commits/4261eb73de18f51d95a00f153be97cacf1fd2d19
-X-GitHub-Login: eryngion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267273#pullrequestreview-1730532509
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will use the bundled woff2 lib if we don't provide a system one.
-And "DWARF optimization and duplicate removal tool" is just nice to
-have, I guess.
----
- pkgs/development/libraries/qt-5/modules/qtwebkit.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-index 1494bcc994b2..71db228f6f13 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-@@ -3,16 +3,16 @@
- , fontconfig, libwebp, libxml2, libxslt
- , sqlite, systemd, glib, gst_all_1, cmake
- , bison, flex, gdb, gperf, perl, pkg-config, python38, ruby
--, ICU, OpenGL, hyphen
-+, ICU, OpenGL, hyphen, woff2, dwz
- }:
- 
- qtModule {
-   pname = "qtwebkit";
-   propagatedBuildInputs = [ qtbase qtdeclarative qtlocation qtsensors qtwebchannel ]
-     ++ lib.optional stdenv.isDarwin qtmultimedia;
--  buildInputs = [ fontconfig libwebp libxml2 libxslt sqlite glib gst_all_1.gstreamer gst_all_1.gst-plugins-base hyphen ]
-+  buildInputs = [ fontconfig libwebp libxml2 libxslt sqlite glib gst_all_1.gstreamer gst_all_1.gst-plugins-base hyphen woff2 ]
-     ++ lib.optionals stdenv.isDarwin [ ICU OpenGL ];
--  nativeBuildInputs = [ bison flex gdb gperf perl pkg-config python38 ruby cmake ];
-+  nativeBuildInputs = [ bison flex gdb gperf perl pkg-config python38 ruby cmake dwz ];
- 
-   cmakeFlags = [ "-DPORT=Qt" ]
-     ++ lib.optionals stdenv.isDarwin [
+Reviewed-by: ratsclub <ratsclub@users.noreply.github.com>

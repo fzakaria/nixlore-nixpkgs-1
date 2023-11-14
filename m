@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbls: 1.70.2 -> 1.71.0
-Date: Tue, 14 Nov 2023 12:47:08 +0000
-Message-ID: <267443.patch.e368961f0f7d@nixpkgs.nixlore.dev>
-In-Reply-To: <267443@nixpkgs.nixlore.dev>
-References: <267443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: add pam support on linux
+Date: Tue, 14 Nov 2023 12:52:17 +0000
+Message-ID: <267393.c1810148517@nixpkgs.nixlore.dev>
+In-Reply-To: <267393@nixpkgs.nixlore.dev>
+References: <267393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267443/commits/e368961f0f7da0b5cf0dcf3318d04a16e137ae71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267393#issuecomment-1810148517
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tbls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/tbls/default.nix b/pkgs/tools/misc/tbls/default.nix
-index 8c3f840a6e22..f9f334fb1036 100644
---- a/pkgs/tools/misc/tbls/default.nix
-+++ b/pkgs/tools/misc/tbls/default.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "tbls";
--  version = "1.70.2";
-+  version = "1.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "tbls";
-     rev = "v${version}";
--    hash = "sha256-LSICkg99veFHLmdcQZmnyfTbdqx7k2XI13W7Cjuj3qA=";
-+    hash = "sha256-cV5t4gNhPODGzJoLZdft6/9gBBVio50BJKYEI24a8qg=";
-   };
- 
--  vendorHash = "sha256-84h+LQzk/xy/Gapy7IxB8IPvsVGRsJP7udd9HhLskew=";
-+  vendorHash = "sha256-1w1pQyHTuEJ1w01lJIZhXuEArFigjoFKGvi0cpFd8m0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Could pam enabled be the default possibly? Any reason not to?

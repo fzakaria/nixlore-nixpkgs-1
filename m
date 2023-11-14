@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant: update disabled tests
-Date: Tue, 14 Nov 2023 14:57:47 +0000
-Message-ID: <267465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant: update disabled tests
+Date: Tue, 14 Nov 2023 14:57:48 +0000
+Message-ID: <267465.patch.d653ad690280@nixpkgs.nixlore.dev>
+In-Reply-To: <267465@nixpkgs.nixlore.dev>
+References: <267465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267465/commits/d653ad6902808836643b957c70d46c8f72eb6375
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,74 @@ Content-Transfer-Encoding: 8bit
 
 The test on sma has been failing since the 2023.10.0 release.
 
-The telegram_bot tests have had a failing dependency since we updated urllib3>=2.0 and it's too much of a hassle to override this dependency.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The telegram_bot tests have had a failing dependency since we updated
+urllib3>=2.0 and it's too much of a hassle to override this dependency.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267465
-base-commit: a2b6873f0b7f1468fa4a3e759c426b28dae8908d
+ pkgs/servers/home-assistant/default.nix | 29 -------------------------
+ pkgs/servers/home-assistant/tests.nix   |  6 +++++
+ 2 files changed, 6 insertions(+), 29 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 08d005313915..119c9af546f2 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -279,35 +279,6 @@ let
+         };
+       });
+ 
+-      python-telegram-bot = super.python-telegram-bot.overridePythonAttrs (oldAttrs: rec {
+-        version = "13.15";
+-        src = fetchFromGitHub {
+-          owner = "python-telegram-bot";
+-          repo = "python-telegram-bot";
+-          rev = "v${version}";
+-          hash = "sha256-EViSjr/nnuJIDTwV8j/O50hJkWV3M5aTNnWyzrinoyg=";
+-        };
+-        propagatedBuildInputs = [
+-          self.apscheduler
+-          self.cachetools
+-          self.certifi
+-          self.cryptography
+-          self.decorator
+-          self.future
+-          self.tornado
+-          self.urllib3
+-        ];
+-        setupPyGlobalFlags = [ "--with-upstream-urllib3" ];
+-        postPatch = ''
+-          rm -r telegram/vendor
+-          substituteInPlace requirements.txt \
+-            --replace "APScheduler==3.6.3" "APScheduler" \
+-            --replace "cachetools==4.2.2" "cachetools" \
+-            --replace "tornado==6.1" "tornado"
+-        '';
+-        doCheck = false;
+-      });
+-
+       # Pinned due to API changes ~1.0
+       vultr = super.vultr.overridePythonAttrs (oldAttrs: rec {
+         version = "0.1.2";
+diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
+index e4561cdcc3ed..63cd9558a69d 100644
+--- a/pkgs/servers/home-assistant/tests.nix
++++ b/pkgs/servers/home-assistant/tests.nix
+@@ -49,6 +49,10 @@ let
+       # tries to retrieve file from github
+       "test_non_text_stdout_capture"
+     ];
++    sma = [
++      # missing operating_status attribute in entity
++      "test_sensor_entities"
++    ];
+     vesync = [
+       # homeassistant.components.vesync:config_validation.py:863 The 'vesync' option has been removed, please remove it from your configuration
+       "test_async_get_config_entry_diagnostics__single_humidifier"
+@@ -128,6 +132,8 @@ in lib.listToAttrs (map (component: lib.nameValuePair component (
+ 
+     meta = old.meta // {
+       broken = lib.elem component [
++        # pinned version incompatible with urllib3>=2.0
++        "telegram_bot"
+       ];
+       # upstream only tests on Linux, so do we.
+       platforms = lib.platforms.linux;

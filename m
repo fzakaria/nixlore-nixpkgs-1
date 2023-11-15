@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] tektoncd-cli: 0.32.1 -> 0.32.2
-Date: Wed, 15 Nov 2023 09:29:33 +0000
-Message-ID: <267639.patch.448ad8108cf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] docs/hooks/qt-4: remove
+Date: Wed, 15 Nov 2023 09:29:34 +0000
+Message-ID: <267639.patch.2b08a064e110@nixpkgs.nixlore.dev>
 In-Reply-To: <267639@nixpkgs.nixlore.dev>
 References: <267639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267639/commits/448ad8108cf4b557f2ceb0005510581dcad4556f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267639/commits/2b08a064e11062e6ef3d995fe3c30c2ad671abd5
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+was missed when qt4 was removed
 ---
- pkgs/applications/networking/cluster/tektoncd-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/hooks/index.md        | 1 -
+ doc/hooks/qt-4.section.md | 3 ---
+ 2 files changed, 4 deletions(-)
+ delete mode 100644 doc/hooks/qt-4.section.md
 
-diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-index a729e62783b1..9bda0fedf0b1 100644
---- a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-+++ b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tektoncd-cli";
--  version = "0.32.1";
-+  version = "0.32.2";
- 
-   src = fetchFromGitHub {
-     owner = "tektoncd";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-qxKWyNQRWc0krdIfG6Mkn8ZZSkCkb0V41nIUsN5azGo=";
-+    sha256 = "sha256-CNjZpiIKkky4BVmz6pN5tdADIt6hlnWY8ig9Rdt6qmI=";
-   };
- 
-   vendorHash = null;
+diff --git a/doc/hooks/index.md b/doc/hooks/index.md
+index 363d627e5258..1534ef85ccb9 100644
+--- a/doc/hooks/index.md
++++ b/doc/hooks/index.md
+@@ -25,7 +25,6 @@ perl.section.md
+ pkg-config.section.md
+ postgresql-test-hook.section.md
+ python.section.md
+-qt-4.section.md
+ scons.section.md
+ tetex-tex-live.section.md
+ unzip.section.md
+diff --git a/doc/hooks/qt-4.section.md b/doc/hooks/qt-4.section.md
+deleted file mode 100644
+index 4b704df49597..000000000000
+--- a/doc/hooks/qt-4.section.md
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# Qt 4 {#qt-4}
+-
+-Sets the `QTDIR` environment variable to Qt’s path.

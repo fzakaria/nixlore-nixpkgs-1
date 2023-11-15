@@ -1,15 +1,19 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fixup note on dhall-to-nixpkgs example
-Date: Wed, 15 Nov 2023 07:26:29 +0000
-Message-ID: <265053.merged.1700033189@nixpkgs.nixlore.dev>
-In-Reply-To: <265053@nixpkgs.nixlore.dev>
-References: <265053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: respect the dataDir option
+Date: Wed, 15 Nov 2023 07:31:12 +0000
+Message-ID: <264753.r1731397448@nixpkgs.nixlore.dev>
+In-Reply-To: <264753@nixpkgs.nixlore.dev>
+References: <264753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265053
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264753#pullrequestreview-1731397448
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f13f42bb66d083c0e3002a3bc800fbc705956c0.
+The commit message says
+
+> nixos/syncthing: use separate dir arguments
+
+But based on the PR message I think this is more like "respect the dataDir option"?

@@ -1,67 +1,33 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mkosi: add man page
-Date: Wed, 15 Nov 2023 17:39:45 +0000
-Message-ID: <267707.patch.3f5b64f3c751@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mkosi: add importsCheck
+Date: Wed, 15 Nov 2023 17:39:46 +0000
+Message-ID: <267707.patch.fdb0b82f5c55@nixpkgs.nixlore.dev>
 In-Reply-To: <267707@nixpkgs.nixlore.dev>
 References: <267707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267707/commits/3f5b64f3c751a02e920c5b296811b0dffbcf2d9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267707/commits/fdb0b82f5c5501814edbb59acdfef478a9a66ab7
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/virtualization/mkosi/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/tools/virtualization/mkosi/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
-index 6b23aeeb9e02..9e56a1b425af 100644
+index 9e56a1b425af..38ffb1cd4838 100644
 --- a/pkgs/tools/virtualization/mkosi/default.nix
 +++ b/pkgs/tools/virtualization/mkosi/default.nix
-@@ -5,6 +5,7 @@
- , python3
- , bubblewrap
- , systemd
-+, pandoc
- 
-   # Python packages
- , setuptools
-@@ -63,6 +64,8 @@ buildPythonApplication rec {
-   version = "19";
-   format = "pyproject";
- 
-+  outputs = [ "out" "man" ];
-+
-   src = fetchFromGitHub {
-     owner = "systemd";
-     repo = "mkosi";
-@@ -84,6 +87,7 @@ buildPythonApplication rec {
-   '';
- 
-   nativeBuildInputs = [
-+    pandoc
-     setuptools
-     setuptools-scm
-     wheel
-@@ -96,10 +100,19 @@ buildPythonApplication rec {
-     qemu
-   ];
- 
-+  postBuild = ''
-+    ./tools/make-man-page.sh
-+  '';
-+
-   checkInputs = [
+@@ -108,6 +108,10 @@ buildPythonApplication rec {
      pytestCheckHook
    ];
  
-+  postInstall = ''
-+    mkdir -p $out/share/man/man1
-+    mv mkosi/resources/mkosi.1 $out/share/man/man1/
-+  '';
++  pythonImportsCheck = [
++    "mkosi"
++  ];
 +
-   makeWrapperArgs = [
-     "--set MKOSI_INTERPRETER ${python3pefile}/bin/python3"
-     "--prefix PYTHONPATH : \"$PYTHONPATH\""
+   postInstall = ''
+     mkdir -p $out/share/man/man1
+     mv mkosi/resources/mkosi.1 $out/share/man/man1/

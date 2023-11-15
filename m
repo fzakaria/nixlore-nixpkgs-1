@@ -1,27 +1,45 @@
-From: "gesperon" <gesperon@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] universal-android-debloater: unstable-2023-04-10
-Date: Wed, 15 Nov 2023 22:10:11 +0000
-Message-ID: <267729.rc1394889738@nixpkgs.nixlore.dev>
-In-Reply-To: <267729.rc1394802350@nixpkgs.nixlore.dev>
-References: <267729@nixpkgs.nixlore.dev> <267729.rc1394802350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] outline: 0.72.2 -> 0.73.1
+Date: Wed, 15 Nov 2023 22:10:24 +0000
+Message-ID: <267752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267729#discussion_r1394889738
-X-GitHub-Login: gesperon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267752
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/universal-android-debloater/default.nix b/pkgs/misc/universal-android-debloater/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  buildFeatures = [ "iced/glow" ];
-> +  postInstall = with pkgs; ''
-> +    wrapProgram $out/bin/uad_gui \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ fontconfig freetype libglvnd xorg.libX11 xorg.libXcursor xorg.libXrandr xorg.libXi ]} \
-> +      --suffix PATH : ${lib.makeBinPath [ android-tools ]}
-> +    '';
-> +
-> +  meta = with lib; {
+## Description of changes
 
-Thank you. I just added the commit
+Update Outline 0.72.2 -> 0.73.1
+
+https://github.com/outline/outline/releases/tag/v0.73.0
+https://github.com/outline/outline/releases/tag/v0.73.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267752
+base-commit: 9c1bd826948a7f77cac825c9de43e0ab8ff2b3d3

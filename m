@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/49] terraform-providers.grafana: 2.3.3 -> 2.6.1
-Date: Wed, 15 Nov 2023 01:25:19 +0000
-Message-ID: <267571.patch.81ef763f0e61@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/49] terraform-providers.hcloud: 1.42.1 -> 1.44.1
+Date: Wed, 15 Nov 2023 01:25:20 +0000
+Message-ID: <267571.patch.a95dc7fec262@nixpkgs.nixlore.dev>
 In-Reply-To: <267571@nixpkgs.nixlore.dev>
 References: <267571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267571/commits/81ef763f0e612f1e6b2b79fd4307d2124581b49e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267571/commits/a95dc7fec26214da9b1e9fa7b9910291290ad08c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 49678e4ba9ad..bfe89524d256 100644
+index bfe89524d256..4740f67c05e7 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -492,13 +492,13 @@
-     "vendorHash": "sha256-fqVBnAivVekV+4tpkl+E6eNA3wi8mhLevJRCs3W7L2g="
+@@ -510,13 +510,13 @@
+     "vendorHash": null
    },
-   "grafana": {
--    "hash": "sha256-3KVJ7mP6ehJnU0DxzR9rvMylw8VNFTTM+C/NBz2C1+E=",
-+    "hash": "sha256-8GBhJvv0JYHh98l1IRMsodYlFAkW5Lt1dJ03mPzTcts=",
-     "homepage": "https://registry.terraform.io/providers/grafana/grafana",
-     "owner": "grafana",
-     "repo": "terraform-provider-grafana",
--    "rev": "v2.3.3",
-+    "rev": "v2.6.1",
+   "hcloud": {
+-    "hash": "sha256-kuC4tm8ob9bg7iLcUaGEHMYh6XaZp4rQiVlnbo1Xzek=",
++    "hash": "sha256-9yW3VbxtD+oSxmc2R9yzZisMTAOwjzyCzvZBRdFdH/w=",
+     "homepage": "https://registry.terraform.io/providers/hetznercloud/hcloud",
+     "owner": "hetznercloud",
+     "repo": "terraform-provider-hcloud",
+-    "rev": "v1.42.1",
++    "rev": "v1.44.1",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-kYNlClQoeU4s8j2dk1x33YtNkjs8a2KMPkzm4z/e0Z4="
-+    "vendorHash": "sha256-DOkDVQPTwB0l1VlfbvwJYiKRi/GE85cPzaY4JKnewaA="
+-    "vendorHash": "sha256-r8njRjQGYESeHuD8pF6rRUe1j2VVMwoDITFi2StC5bk="
++    "vendorHash": "sha256-oGABaZRnwZdS5qPmksT4x7Tin2WpU2Jk9pejeHbghm8="
    },
-   "gridscale": {
-     "hash": "sha256-gyUDWG7h3fRU0l0uyfmxd0Oi1TtQHnJutqahDoPZWgM=",
+   "helm": {
+     "hash": "sha256-pgV1xXhg8WIyF4RhJwAenTI6eAmtINveO8zqrKzLajQ=",

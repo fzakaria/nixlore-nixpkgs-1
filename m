@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8188eus: unstable-2022-03-19 -> unstable-2023-09-21
-Date: Wed, 15 Nov 2023 16:05:46 +0000
-Message-ID: <266311.r1732381447@nixpkgs.nixlore.dev>
-In-Reply-To: <266311@nixpkgs.nixlore.dev>
-References: <266311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/unifi: Add the ability to specify extra JVM options
+Date: Wed, 15 Nov 2023 16:52:44 +0000
+Message-ID: <266528.c1812904922@nixpkgs.nixlore.dev>
+In-Reply-To: <266528@nixpkgs.nixlore.dev>
+References: <266528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266311#pullrequestreview-1732381447
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266528#issuecomment-1812904922
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please restore the PR template from https://github.com/NixOS/nixpkgs/blob/master/.github/PULL_REQUEST_TEMPLATE.md?plain=1 and fill it out to the best of your knowledge.
+I'll merge it.
+
+Would you also like to have a look at https://github.com/NixOS/nixpkgs/issues/195448#issuecomment-1785337014, as I assume you are an active UniFi user? It would be nice if we could upgrade to MongoDB 5.0 for the upcoming release.

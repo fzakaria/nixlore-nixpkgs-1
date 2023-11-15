@@ -1,55 +1,40 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "cu1ch3n" <cu1ch3n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ugrep: 4.3.2 -> 4.3.3
+Subject: [PATCH 0/1] cherrytree: 1.0.1 -> 1.0.2
 Date: Wed, 15 Nov 2023 18:14:41 +0000
-Message-ID: <267713.patch.679115ab2921@nixpkgs.nixlore.dev>
-In-Reply-To: <267713@nixpkgs.nixlore.dev>
-References: <267713@nixpkgs.nixlore.dev>
+Message-ID: <267714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267713/commits/679115ab2921fa6c346f0999bd9044f89bcb2f11
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267714
+X-GitHub-Login: cu1ch3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ugrep/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
-index c347ac967cc8..49bf80ed8a5b 100644
---- a/pkgs/tools/text/ugrep/default.nix
-+++ b/pkgs/tools/text/ugrep/default.nix
-@@ -2,7 +2,9 @@
- , stdenv
- , fetchFromGitHub
- , boost
-+, brotli
- , bzip2
-+, bzip3
- , lz4
- , pcre2
- , xz
-@@ -12,18 +14,20 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ugrep";
--  version = "4.3.2";
-+  version = "4.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "Genivia";
-     repo = "ugrep";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-0yg68lBEHiyRD3FE5oe67hMhhEHOFf7/PMA+88J9LuI=";
-+    hash = "sha256-GYqIunSApnBfct+olre0eGy8KuOtbaiPvW0tQIcBRLQ=";
-   };
- 
-   buildInputs = [
-     boost
-+    brotli
-     bzip2
-+    bzip3
-     lz4
-     pcre2
-     xz
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267714
+base-commit: 2bd35aaae67490580bdf6c0cb3eef790bfdb8d57

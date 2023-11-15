@@ -1,28 +1,42 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoist-electron: 8.9.3 -> 8.10.1
-Date: Wed, 15 Nov 2023 20:01:01 +0000
-Message-ID: <267602.c1813180613@nixpkgs.nixlore.dev>
-In-Reply-To: <267602@nixpkgs.nixlore.dev>
-References: <267602@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_python311Packages.sentry-sdk:_1.33.1_->_1.35.0,_add?= =?utf-8?q?_pysocks_dependenc=E2=80=A6?=
+Date: Wed, 15 Nov 2023 20:03:51 +0000
+Message-ID: <267731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267602#issuecomment-1813180613
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267731
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get a build failure:
+…y to fix tests
 
-```
-error: builder for '/nix/store/vk5lrg3yizbvgpx19bfn0w07rhkakixj-todoist-electron.drv' failed with exit code 1;
-       last 2 log lines:
-       > mv: missing destination file operand after '/nix/store/qlrag7vpjadv6b1lkgb32dm95km3bzdj-todoist-electron/bin/todoist-electron'
-       > Try 'mv --help' for more information.
-       For full logs, run 'nix log /nix/store/vk5lrg3yizbvgpx19bfn0w07rhkakixj-todoist-electron.drv'.
-error: 1 dependencies of derivation '/nix/store/gw15951bhwg9l2cj88sv959bnqzhmdww-review-shell.drv' failed to build
-```
+## Description of changes
 
-but the pname thing does appear to be fixed, thanks :)
+## Things done
 
-I found #262506 in the meantime which seems like it might fix the underlying problem.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267731
+base-commit: eba04b34853b367e577138767ba1d0500922855b

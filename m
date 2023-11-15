@@ -1,27 +1,15 @@
 From: "YanniPapandreou" <YanniPapandreou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.textual-dev: init at 1.2.1
-Date: Wed, 15 Nov 2023 22:57:53 +0000
-Message-ID: <267542.rc1394955760@nixpkgs.nixlore.dev>
-In-Reply-To: <267542.rc1393663000@nixpkgs.nixlore.dev>
-References: <267542@nixpkgs.nixlore.dev> <267542.rc1393663000@nixpkgs.nixlore.dev>
+Date: Wed, 15 Nov 2023 22:58:32 +0000
+Message-ID: <267542.c1813399644@nixpkgs.nixlore.dev>
+In-Reply-To: <267542@nixpkgs.nixlore.dev>
+References: <267542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267542#discussion_r1394955760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267542#issuecomment-1813399644
 X-GitHub-Login: YanniPapandreou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/textual-dev/default.nix b/pkgs/development/python-modules/textual-dev/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  version = "1.2.1";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.7";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Textualize";
-> +    repo = pname;
-
-Ah okay thanks again, I've set `repo = "textual-dev"` explicitly
+Thanks for all the comments, I've incorporated these changes, please let me know if there is anything else :)

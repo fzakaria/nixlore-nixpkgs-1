@@ -1,27 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "YanniPapandreou" <YanniPapandreou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: updated the 11-15-2023
-Date: Wed, 15 Nov 2023 22:10:34 +0000
-Message-ID: <267226.rc1394890101@nixpkgs.nixlore.dev>
-In-Reply-To: <267226.patch.b826cacac7f5@nixpkgs.nixlore.dev>
-References: <267226@nixpkgs.nixlore.dev> <267226.patch.b826cacac7f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.textual-dev: init at 1.2.1
+Date: Wed, 15 Nov 2023 22:12:33 +0000
+Message-ID: <267542.rc1394892255@nixpkgs.nixlore.dev>
+In-Reply-To: <267542.rc1393663000@nixpkgs.nixlore.dev>
+References: <267542@nixpkgs.nixlore.dev> <267542.rc1393663000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267226#discussion_r1394890101
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267542#discussion_r1394892255
+X-GitHub-Login: YanniPapandreou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-> @@ -2121,12 +2121,12 @@
+> diff --git a/pkgs/development/python-modules/textual-dev/default.nix b/pkgs/development/python-modules/textual-dev/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> -    version = "0.0.0+rev=5f928f4";
-> +    version = "0.0.0+rev=9fe5aea";
->      src = fetchFromGitHub {
->        owner = "derekstride";
->        repo = "tree-sitter-sql";
-> -      rev = "5f928f404d2aa024abce8657778fc10c03f1511f";
-> -      hash = "sha256-7W6vuaZjDZgoaxJexPPBjJZlutlTT+hTFL1dq9k2NSo=";
-> +      rev = "9fe5aeaa8d58d00cc31c20a3ae923ae695ce2ce7";
+> +  version = "1.2.1";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Textualize";
+> +    repo = pname;
 
-can you please update again to include d8fffdf0902bf55994fd2e8a0a46e221ca988589 thanks !
+I am not sure I follow this. I was basing my derivation on this one [here](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/textual/default.nix#L80) of textual. In that derivation they use `pname` for the `repo` name?

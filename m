@@ -1,40 +1,42 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quartus-prime-lite: expose all modelsim programs
-Date: Wed, 15 Nov 2023 21:31:57 +0000
-Message-ID: <267749.patch.e15270a710e8@nixpkgs.nixlore.dev>
-In-Reply-To: <267749@nixpkgs.nixlore.dev>
-References: <267749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spicetify-cli: 2.27.0 -> 2.27.1
+Date: Wed, 15 Nov 2023 21:32:33 +0000
+Message-ID: <267750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267749/commits/e15270a710e84d7a612f422658b866010fc2d944
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267750
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just because nixpkgs can split upstream packages and hide certain
-programs doesn't mean we should. Upstream documents that users should
-add the ModelSim bin/ path to $PATH:
-https://www.intel.com/content/www/us/en/docs/programmable/683200/1-2-1-and-2-0-1/setting-up-the-environment.html
+## Description of changes
 
-This answers the comment "Should we install all executables?" -- yes.
+Small version bump: https://github.com/spicetify/spicetify-cli/releases/tag/v2.27.1
 
-(cherry picked from commit b4d6f8af7076d9e8776d6d6cbf834b81bceec726)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/editors/quartus-prime/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
-index 71333bb80150..d48877129cb6 100644
---- a/pkgs/applications/editors/quartus-prime/default.nix
-+++ b/pkgs/applications/editors/quartus-prime/default.nix
-@@ -75,8 +75,7 @@ in buildFHSEnv rec {
-     progs_to_wrap=(
-       "${unwrapped}"/quartus/bin/*
-       "${unwrapped}"/quartus/sopc_builder/bin/qsys-{generate,edit,script}
--      # Should we install all executables?
--      "${unwrapped}"/modelsim_ase/bin/{vsim,vlog,vlib,vcom,vdel,vmap}
-+      "${unwrapped}"/modelsim_ase/bin/*
-       "${unwrapped}"/modelsim_ase/linuxaloem/lmutil
-     )
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/267750
+base-commit: 9008bc4eb62c878d0812105ea1b34255d651df88

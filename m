@@ -1,36 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/49] terraform-providers.exoscale: 0.53.0 -> 0.53.1
+Subject: [PATCH 1/1] zuo: unstable-2023-10-17 -> unstable-2023-11-10
 Date: Wed, 15 Nov 2023 01:25:13 +0000
-Message-ID: <267571.patch.b41ed166f74b@nixpkgs.nixlore.dev>
-In-Reply-To: <267571@nixpkgs.nixlore.dev>
-References: <267571@nixpkgs.nixlore.dev>
+Message-ID: <267572.patch.d5c364011f38@nixpkgs.nixlore.dev>
+In-Reply-To: <267572@nixpkgs.nixlore.dev>
+References: <267572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267571/commits/b41ed166f74b9879abca87031b74a8d75acfbe0b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267572/commits/d5c364011f387d35b8b477d31306ac5554e1cc9d
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/racket/zuo/compare/493e9cd08147add01bba9247f36759f095b87678...9e2aa26b0574b4ac53c838f6b59fd78f952c3923
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/zuo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 55685af1d30e..e1fdc180819c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -390,11 +390,11 @@
-     "vendorHash": "sha256-nq380VsSog+nsL+U1KXkVUJqq3t4dJkrfbBH8tHm48E="
-   },
-   "exoscale": {
--    "hash": "sha256-KtuGrHPSNSyuwAXYpOHiVX2svWj5+6EkXb/wZAnW/6E=",
-+    "hash": "sha256-Fc2/IT8L1jn0Oh8zT0C/Am4eoumQe0VRYqBDc/enEuY=",
-     "homepage": "https://registry.terraform.io/providers/exoscale/exoscale",
-     "owner": "exoscale",
-     "repo": "terraform-provider-exoscale",
--    "rev": "v0.53.0",
-+    "rev": "v0.53.1",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+diff --git a/pkgs/development/interpreters/zuo/default.nix b/pkgs/development/interpreters/zuo/default.nix
+index 95c05c3cf63c..ef302aacc739 100644
+--- a/pkgs/development/interpreters/zuo/default.nix
++++ b/pkgs/development/interpreters/zuo/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zuo";
+-  version = "unstable-2023-10-17";
++  version = "unstable-2023-11-10";
+ 
+   src = fetchFromGitHub {
+     owner = "racket";
+     repo = "zuo";
+-    rev = "493e9cd08147add01bba9247f36759f095b87678";
+-    hash = "sha256-gsCjB3V+A0kMZJZ9onZ57R6b1Ha0K+Q383DQoVGfY7I=";
++    rev = "9e2aa26b0574b4ac53c838f6b59fd78f952c3923";
++    hash = "sha256-wF+jj4+4uFofW9KhVqRF7EoWViRny2KuSfX/l6UN+yY=";
+   };
+ 
+   doCheck = true;

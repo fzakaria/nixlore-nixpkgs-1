@@ -1,15 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager: SPICE console no longer works
-Date: Wed, 15 Nov 2023 18:33:12 +0000
-Message-ID: <267579.c1813053131@nixpkgs.nixlore.dev>
-In-Reply-To: <267579@nixpkgs.nixlore.dev>
-References: <267579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/bcachefs: soft-deprecate 'linuxPackages_testing_bcachefs'
+Date: Wed, 15 Nov 2023 18:33:54 +0000
+Message-ID: <267640.c1813054898@nixpkgs.nixlore.dev>
+In-Reply-To: <267640@nixpkgs.nixlore.dev>
+References: <267640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267579#issuecomment-1813053131
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267640#issuecomment-1813054898
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that reverting https://github.com/NixOS/nixpkgs/commit/ba1389029e2e9933b514fb1a8123c7c0eeb8ae47 fixes the issue.
+shouldn't it be possible to completely remove the Cargo.lock now that it's checked into git upstream?

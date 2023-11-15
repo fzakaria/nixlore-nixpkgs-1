@@ -1,19 +1,15 @@
-From: "dotemup" <dotemup@users.noreply.github.com>
+From: "lucasbergman" <lucasbergman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wsjtx: unvendor hamlib
-Date: Wed, 15 Nov 2023 15:05:44 +0000
-Message-ID: <266355.c1812707850@nixpkgs.nixlore.dev>
-In-Reply-To: <266355@nixpkgs.nixlore.dev>
-References: <266355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/unifi: Add the ability to specify extra JVM options
+Date: Wed, 15 Nov 2023 15:17:52 +0000
+Message-ID: <266528.c1812729392@nixpkgs.nixlore.dev>
+In-Reply-To: <266528@nixpkgs.nixlore.dev>
+References: <266528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266355#issuecomment-1812707850
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266528#issuecomment-1812729392
+X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdblack98 Thanks, I'll try the latest here in a few hours at lunch and i'll try directly in wsjtx too.
-
-Will that bug fix correct the offset frequency issue described?
-
-Will post results here as soon as I can.
+Hi @wegank or anyone else, do I need to do anything else for this to get merged?

@@ -1,119 +1,219 @@
-From: "dustinlyons" <dustinlyons@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: docker on `aarch64-darwin`
-Date: Wed, 15 Nov 2023 15:03:31 +0000
-Message-ID: <267685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esphome: 2023.10.6 -> 2023.11.0
+Date: Wed, 15 Nov 2023 15:04:58 +0000
+Message-ID: <267673.c1812706407@nixpkgs.nixlore.dev>
+In-Reply-To: <267673@nixpkgs.nixlore.dev>
+References: <267673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267685
-X-GitHub-Login: dustinlyons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267673#issuecomment-1812706407
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Failures are already on the target branch.
 
-Steps to reproduce the behavior:
-```
-$ nix build nixpkgs#docker
-```
-### Build log
-```
-error: Package ‘glibc-nolibgcc-2.38-23’ in /nix/store/r3h2w095mh5rdwh1j345llkbq89fr160-source/pkgs/development/libraries/glibc/default.nix:183 is not available on the requested hostPlatform:
-         hostPlatform.config = "aarch64-apple-darwin"
-         package.meta.platforms = [
-           "aarch64-linux"
-           "armv5tel-linux"
-           "armv6l-linux"
-           "armv7a-linux"
-           "armv7l-linux"
-           "i686-linux"
-           "loongarch64-linux"
-           "m68k-linux"
-           "microblaze-linux"
-           "microblazeel-linux"
-           "mips-linux"
-           "mips64-linux"
-           "mips64el-linux"
-           "mipsel-linux"
-           "powerpc64-linux"
-           "powerpc64le-linux"
-           "riscv32-linux"
-           "riscv64-linux"
-           "s390-linux"
-           "s390x-linux"
-           "x86_64-linux"
-         ]
-         package.meta.badPlatforms = [ ]
-       , refusing to evaluate.
+Result of `nixpkgs-review pr 267673` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
-          for a single invocation of the nix tools.
+  2 packages marked as broken and skipped:
 
-            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+- cwltool
+- cwltool.dist
 
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
+  4 packages failed to build:
 
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowUnsupportedSystem = true; }
-       in configuration.nix to override this.
+- apache-airflow
+- apache-airflow.dist
+- pubs
+- pubs.dist
 
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowUnsupportedSystem = true; }
-       to ~/.config/nixpkgs/config.nix.
-(use '--show-trace' to show detailed location information)
+  187 packages built:
 
-```
-```
-$ NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix build nixpkgs#docker --impure
-
-error: builder for '/nix/store/d20vsmbkvs93qcdhlaliig2g4bz38lsw-glibc-nolibgcc-2.38-23.drv' failed with exit code 1;
-       last 10 log lines:
-       > checking for egrep... /nix/store/kxbn7dv0i7p0ylsbr53j7z0gf45kim78-gnugrep-3.11/bin/grep -E
-       > mips nios2 or1k powerpc riscv s390 sh checking for grep that handles long lines and -e... (cached) /nix/store/kxbn7dv0i7p0ylsbr53j7z0gf45kim78-gnugrep-3.11/bin/grep
-       > checking for egrep... (cached) /nix/store/kxbn7dv0i7p0ylsbr53j7z0gf45kim78-gnugrep-3.11/bin/grep -E
-       > sparc x86_64
-       > configure: error:
-       > *** The GNU C library is currently unavailable for this platform.
-       > *** If you are interested in seeing glibc on this platform visit
-       > *** the "How to submit a new port" in the wiki:
-       > ***   https://sourceware.org/glibc/wiki/#Development
-       > *** and join the community!
-       For full logs, run 'nix log /nix/store/d20vsmbkvs93qcdhlaliig2g4bz38lsw-glibc-nolibgcc-2.38-23.drv'.
-error: 1 dependencies of derivation '/nix/store/58r8sb4ik6rmfmnfc20x21f9cxlml680-docker-24.0.5.drv' failed to build
-```
-
-
-
-### Additional context
-
-Previous good commit: `b682e25fbbf4cdc54a76c5aad9dcd9aa03bafdd8` (11-09)
-Bad commit: `e5e3346f3a20b590a6f3328ee16b846143b1390c` (11-14)
-
-I can try and do a `git bisect` if I get time later.
-
-This is a `docker` change in the time window of 11-09 to 11-14:
-https://github.com/NixOS/nixpkgs/commit/2318de70529d5b15293037943e470c1d77c4cb2c
-
-### Notify maintainers
-
-@AndersonTorres @otavio 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.2.0, macOS 14.2`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.3`
- - channels(dustin): `"darwin, nixpkgs-21.11pre332842.8afc4e54366"`
- - channels(root): `"nixpkgs-21.11pre332842.8afc4e54366"`
- - nixpkgs: `/Users/dustin/.nix-defexpr/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/267685
+- azure-cli
+- azure-cli.dist
+- backblaze-b2
+- backblaze-b2.dist
+- barman
+- barman.dist
+- bitbake-language-server
+- bitbake-language-server.dist
+- checkov
+- checkov.dist
+- clickable
+- clickable.dist
+- cloud-custodian
+- cloud-custodian.dist
+- cmake-language-server
+- cmake-language-server.dist
+- commitizen
+- commitizen.dist
+- dart-sass
+- datalad
+- datalad.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- discourse
+- discourseAllPlugins
+- domine
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- esphome
+- esphome.dist
+- expidus.file-manager
+- firmware-updater
+- fluffychat
+- gallia
+- gallia.dist
+- git-aggregator
+- git-aggregator.dist
+- gitless
+- gitless.dist
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.private_ble_device
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- lenovo-legion
+- lenovo-legion.dist
+- linkchecker
+- linkchecker.dist
+- meraki-cli
+- meraki-cli.dist
+- nix-update
+- nix-update.dist
+- nixpkgs-review
+- nixpkgs-review.dist
+- nuget-to-nix
+- pipx (python311Packages.pipx)
+- pipx.dist (python311Packages.pipx.dist)
+- protoc-gen-dart
+- python310Packages.aioesphomeapi
+- python310Packages.aioesphomeapi.dist
+- python310Packages.amcrest
+- python310Packages.amcrest.dist
+- python310Packages.argcomplete
+- python310Packages.argcomplete.dist
+- python310Packages.censys
+- python310Packages.censys.dist
+- python310Packages.dvc-azure
+- python310Packages.dvc-azure.dist
+- python310Packages.heudiconv
+- python310Packages.heudiconv.dist
+- python310Packages.jedi-language-server
+- python310Packages.jedi-language-server.dist
+- python310Packages.knack
+- python310Packages.knack.dist
+- python310Packages.lsprotocol
+- python310Packages.lsprotocol.dist
+- python310Packages.milc
+- python310Packages.milc.dist
+- python310Packages.nbdev
+- python310Packages.nbdev.dist
+- python310Packages.nox
+- python310Packages.nox.dist
+- python310Packages.pipx
+- python310Packages.pipx.dist
+- python310Packages.pygls
+- python310Packages.pygls.dist
+- python310Packages.python-lsp-ruff
+- python310Packages.python-lsp-ruff.dist
+- python310Packages.sdkmanager
+- python310Packages.sdkmanager.dist
+- python310Packages.yq
+- python310Packages.yq.dist
+- python311Packages.aioesphomeapi
+- python311Packages.aioesphomeapi.dist
+- python311Packages.amcrest
+- python311Packages.amcrest.dist
+- python311Packages.argcomplete
+- python311Packages.argcomplete.dist
+- python311Packages.censys
+- python311Packages.censys.dist
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist
+- python311Packages.heudiconv
+- python311Packages.heudiconv.dist
+- python311Packages.jedi-language-server
+- python311Packages.jedi-language-server.dist
+- python311Packages.knack
+- python311Packages.knack.dist
+- python311Packages.lsprotocol
+- python311Packages.lsprotocol.dist
+- python311Packages.milc
+- python311Packages.milc.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python311Packages.nox
+- python311Packages.nox.dist
+- python311Packages.pygls
+- python311Packages.pygls.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- sdkmanager (python311Packages.sdkmanager)
+- sdkmanager.dist (python311Packages.sdkmanager.dist)
+- yq (python311Packages.yq)
+- yq.dist (python311Packages.yq.dist)
+- qmk
+- qmk.dist
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- ruff-lsp
+- ruff-lsp.dist
+- shopware-cli
+- ssh-mitm
+- ssh-mitm.dist
+- stubby
+- stubby.man
+- stubby.stubbyExampleJson
+- styx
+- styx.lib
+- styx.themes
+- theharvester
+- theharvester.dist
+- tockloader
+- tockloader.dist
+- vimPlugins.YouCompleteMe
+- vscode-extensions.ms-python.python
+- wlc
+- wlc.dist
+- ycmd
+- yubioath-flutter

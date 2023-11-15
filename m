@@ -1,19 +1,22 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hledger-utils
-Date: Wed, 15 Nov 2023 19:57:05 +0000
-Message-ID: <267682.c1813174670@nixpkgs.nixlore.dev>
-In-Reply-To: <267682@nixpkgs.nixlore.dev>
-References: <267682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-manager: add missing gstreamer dependencies
+Date: Wed, 15 Nov 2023 20:00:02 +0000
+Message-ID: <267722.rc1394730845@nixpkgs.nixlore.dev>
+In-Reply-To: <267722.rc1394654839@nixpkgs.nixlore.dev>
+References: <267722@nixpkgs.nixlore.dev> <267722.rc1394654839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267682#issuecomment-1813174670
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267722#discussion_r1394730845
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A first bisection (`--first-parent`) has identified c2f3ec724ca79b02b9aaf3b33ea8a47c47a424c4, which would even make kind of sense, if we accept that an update of GHC and the runtime might have changed the behaviour of `hledger` itself in a sense.
+> diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
+> @@ -89,16 +88,18 @@ stdenv.mkDerivation rec {
+>      python3.pkgs.pyparsing
+>      python3.pkgs.six
+>      vala
+> -    wrapGAppsHook
 
-Still, I will now do a finer bisection between c2f3ec724ca79b02b9aaf3b33ea8a47c47a424c4 (bad) and 358cf64673eac99324857a186bf0b514febcd4e9 (good). Which are the last good/bad commits that have been seen by `--first-parent`.
-
-From long time bisection experience over `nixpkgs` with python packages or haskell involved, this might take a while on the hardware I have available.
+@Mic92 Thanks for the help! You led me on the right track, and I have changed the pr to propose a fix instead.

@@ -1,27 +1,15 @@
-From: "vancluever" <vancluever@users.noreply.github.com>
+From: "stnert" <stnert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xscreensaver: Add service module and suid wrapper patch
-Date: Wed, 15 Nov 2023 16:39:06 +0000
-Message-ID: <267697.c1812881881@nixpkgs.nixlore.dev>
-In-Reply-To: <267697@nixpkgs.nixlore.dev>
-References: <267697@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Wazuh Agent
+Date: Wed, 15 Nov 2023 16:41:28 +0000
+Message-ID: <267698.closed.1700066488@nixpkgs.nixlore.dev>
+In-Reply-To: <267698@nixpkgs.nixlore.dev>
+References: <267698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267697#issuecomment-1812881881
-X-GitHub-Login: vancluever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267698
+X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  5 packages built:
-
-- caffeine-ng
-- deepin.deepin-screensaver
-- lumina.lumina
-- xscreensaver
-- xsecurelock
+Closed as not planned.

@@ -1,12 +1,12 @@
 From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] tests.dotnet: add test for publishing a trimmed binary
-Date: Wed, 15 Nov 2023 20:50:38 +0000
-Message-ID: <267743.patch.0880a91cbb52@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] tests.dotnet: add a test that checks basic building
+Date: Wed, 15 Nov 2023 20:50:39 +0000
+Message-ID: <267743.patch.4deed6032bbd@nixpkgs.nixlore.dev>
 In-Reply-To: <267743@nixpkgs.nixlore.dev>
 References: <267743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267743/commits/0880a91cbb5231848d4bc599c5574f3ac4d6faca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267743/commits/4deed6032bbdb6045182dbea9395c2e39b345b52
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,53 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/test/dotnet/default.nix                  |  1 +
- .../publish-trimmed/application/Program.cs    |  1 +
- .../application/application.csproj            |  7 +++++
- pkgs/test/dotnet/publish-trimmed/default.nix  | 31 +++++++++++++++++++
- .../dotnet/publish-trimmed/nuget-deps.nix     |  5 +++
- 5 files changed, 45 insertions(+)
- create mode 100644 pkgs/test/dotnet/publish-trimmed/application/Program.cs
- create mode 100644 pkgs/test/dotnet/publish-trimmed/application/application.csproj
- create mode 100644 pkgs/test/dotnet/publish-trimmed/default.nix
- create mode 100644 pkgs/test/dotnet/publish-trimmed/nuget-deps.nix
+ .../simple-build/application/Program.cs       |  1 +
+ .../application/application.csproj            |  6 +++++
+ pkgs/test/dotnet/simple-build/default.nix     | 26 +++++++++++++++++++
+ pkgs/test/dotnet/simple-build/nuget-deps.nix  |  5 ++++
+ 5 files changed, 39 insertions(+)
+ create mode 100644 pkgs/test/dotnet/simple-build/application/Program.cs
+ create mode 100644 pkgs/test/dotnet/simple-build/application/application.csproj
+ create mode 100644 pkgs/test/dotnet/simple-build/default.nix
+ create mode 100644 pkgs/test/dotnet/simple-build/nuget-deps.nix
 
 diff --git a/pkgs/test/dotnet/default.nix b/pkgs/test/dotnet/default.nix
-index 7592b09d76e3..8688e6b3af79 100644
+index 8688e6b3af79..7cb2befa7784 100644
 --- a/pkgs/test/dotnet/default.nix
 +++ b/pkgs/test/dotnet/default.nix
-@@ -2,4 +2,5 @@
+@@ -1,6 +1,7 @@
+ { callPackage }:
  
  {
++  simple-build = callPackage ./simple-build { };
    project-references = callPackage ./project-references { };
-+  publish-trimmed = callPackage ./publish-trimmed { };
+   publish-trimmed = callPackage ./publish-trimmed { };
  }
-diff --git a/pkgs/test/dotnet/publish-trimmed/application/Program.cs b/pkgs/test/dotnet/publish-trimmed/application/Program.cs
+diff --git a/pkgs/test/dotnet/simple-build/application/Program.cs b/pkgs/test/dotnet/simple-build/application/Program.cs
 new file mode 100644
 index 000000000000..b0d812427e99
 --- /dev/null
-+++ b/pkgs/test/dotnet/publish-trimmed/application/Program.cs
++++ b/pkgs/test/dotnet/simple-build/application/Program.cs
 @@ -0,0 +1 @@
 +Console.WriteLine("Hello, World!");
-diff --git a/pkgs/test/dotnet/publish-trimmed/application/application.csproj b/pkgs/test/dotnet/publish-trimmed/application/application.csproj
+diff --git a/pkgs/test/dotnet/simple-build/application/application.csproj b/pkgs/test/dotnet/simple-build/application/application.csproj
 new file mode 100644
-index 000000000000..0ddba049b755
+index 000000000000..18ef23863069
 --- /dev/null
-+++ b/pkgs/test/dotnet/publish-trimmed/application/application.csproj
-@@ -0,0 +1,7 @@
++++ b/pkgs/test/dotnet/simple-build/application/application.csproj
+@@ -0,0 +1,6 @@
 +<Project Sdk="Microsoft.NET.Sdk">
 +    <PropertyGroup>
 +        <OutputType>Exe</OutputType>
 +        <ImplicitUsings>true</ImplicitUsings>
-+        <PublishTrimmed>true</PublishTrimmed>
 +    </PropertyGroup>
 +</Project>
-diff --git a/pkgs/test/dotnet/publish-trimmed/default.nix b/pkgs/test/dotnet/publish-trimmed/default.nix
+diff --git a/pkgs/test/dotnet/simple-build/default.nix b/pkgs/test/dotnet/simple-build/default.nix
 new file mode 100644
-index 000000000000..d194b575151a
+index 000000000000..77d217d8f61c
 --- /dev/null
-+++ b/pkgs/test/dotnet/publish-trimmed/default.nix
-@@ -0,0 +1,31 @@
-+# Tests that projects build properly with -p:PublishTrimmed=true
++++ b/pkgs/test/dotnet/simple-build/default.nix
+@@ -0,0 +1,26 @@
++# Simple test to validate the most basic building works
 +
 +{ lib
 +, dotnet-sdk
@@ -74,28 +75,23 @@ index 000000000000..d194b575151a
 +  TargetFramework = "net${lib.versions.majorMinor (lib.getVersion dotnet-sdk)}";
 +
 +  application = buildDotnetModule {
-+    name = "publish-trimmed-test-application";
++    name = "simple-build-test-application";
 +    src = ./application;
 +    nugetDeps = ./nuget-deps.nix;
-+
-+    # PublishTrimmed requires self-contained build.
-+    # Without this set to true, buildDotnetModule overrides
-+    # the PublishTrimmed property to avoid errors.
-+    selfContainedBuild = true;
 +
 +    inherit TargetFramework;
 +  };
 +in
 +
-+runCommand "publish-trimmed-test" { } ''
++runCommand "simple-build-test" { } ''
 +  ${application}/bin/application
 +  touch $out
 +''
-diff --git a/pkgs/test/dotnet/publish-trimmed/nuget-deps.nix b/pkgs/test/dotnet/publish-trimmed/nuget-deps.nix
+diff --git a/pkgs/test/dotnet/simple-build/nuget-deps.nix b/pkgs/test/dotnet/simple-build/nuget-deps.nix
 new file mode 100644
 index 000000000000..f3a17967e25c
 --- /dev/null
-+++ b/pkgs/test/dotnet/publish-trimmed/nuget-deps.nix
++++ b/pkgs/test/dotnet/simple-build/nuget-deps.nix
 @@ -0,0 +1,5 @@
 +# This file was automatically generated by passthru.fetch-deps.
 +# Please dont edit it manually, your changes might get overwritten!

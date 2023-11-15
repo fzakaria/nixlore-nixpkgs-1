@@ -1,10 +1,12 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] leftwm: 0.4.2 -> 0.5.1
-Date: Wed, 15 Nov 2023 13:35:53 +0000
-Message-ID: <267667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leftwm: 0.4.2 -> 0.5.1
+Date: Wed, 15 Nov 2023 13:35:54 +0000
+Message-ID: <267667.patch.f91146ba0238@nixpkgs.nixlore.dev>
+In-Reply-To: <267667@nixpkgs.nixlore.dev>
+References: <267667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267667/commits/f91146ba02382fc669b009310c4108edbb3bc942
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,67 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/leftwm/leftwm/compare/0.4.2...0.5.1
 
 Changelog: https://github.com/leftwm/leftwm/blob/0.5.1/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267667
-base-commit: 6d1c5c20eb207f0937444aa9c45ef670ab8e92d9
+ .../window-managers/leftwm/default.nix        | 27 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/leftwm/default.nix b/pkgs/applications/window-managers/leftwm/default.nix
+index 91a13df5c21e..bbf1cefacd4c 100644
+--- a/pkgs/applications/window-managers/leftwm/default.nix
++++ b/pkgs/applications/window-managers/leftwm/default.nix
+@@ -1,4 +1,9 @@
+-{ stdenv, lib, fetchFromGitHub, rustPlatform, libX11, libXinerama }:
++{ lib
++, fetchFromGitHub
++, rustPlatform
++, libX11
++, libXinerama
++}:
+ 
+ let
+   rpathLibs = [ libXinerama libX11 ];
+@@ -6,16 +11,16 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "leftwm";
+-  version = "0.4.2";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "leftwm";
+     repo = "leftwm";
+-    rev = version;
+-    sha256 = "sha256-SjEp0gQHwq3Omhx/EPnyLeQJ50Ov0rHDxmYVWBwIDBs=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-wn5DurPWFwSUtc5naEL4lBSQpKWTJkugpN9mKx+Ed2Y=";
+   };
+ 
+-  cargoSha256 = "sha256-kdGqnfzO+Ev9QeZcZqISPTehEXZzCWT5S8p6JbTBreE=";
++  cargoHash = "sha256-TylRxdpAVuGtZ3Lm8je6FZ0JUwetBi6mOGRoT2M3Jyk=";
+ 
+   buildInputs = rpathLibs;
+ 
+@@ -23,16 +28,18 @@ rustPlatform.buildRustPackage rec {
+     for p in $out/bin/left*; do
+       patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}" $p
+     done
++
++    install -D -m 0555 leftwm/doc/leftwm.1 $out/share/man/man1/leftwm.1
+   '';
+ 
+   dontPatchELF = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A tiling window manager for the adventurer";
+     homepage = "https://github.com/leftwm/leftwm";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ yanganto ];
+-    changelog = "https://github.com/leftwm/leftwm/blob/${version}/CHANGELOG";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ yanganto ];
++    changelog = "https://github.com/leftwm/leftwm/blob/${version}/CHANGELOG.md";
+   };
+ }

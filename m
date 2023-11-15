@@ -1,30 +1,29 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] maintainers-list.nix: Document (current) invitation process, add get-maintainer.sh
-Date: Wed, 15 Nov 2023 14:39:49 +0000
-Message-ID: <267084.rc1394298803@nixpkgs.nixlore.dev>
-In-Reply-To: <267084.rc1393865240@nixpkgs.nixlore.dev>
-References: <267084@nixpkgs.nixlore.dev> <267084.rc1393865240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/invoiceplane: add nginx as a webserver option
+Date: Wed, 15 Nov 2023 14:47:38 +0000
+Message-ID: <267519.rc1394310932@nixpkgs.nixlore.dev>
+In-Reply-To: <267519.patch.a7f4774e55b6@nixpkgs.nixlore.dev>
+References: <267519@nixpkgs.nixlore.dev> <267519.patch.a7f4774e55b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267084#discussion_r1394298803
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267519#discussion_r1394310932
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/reinvite-maintainers.yml b/.github/workflows/reinvite-maintainers.yml
-> @@ -0,0 +1,57 @@
+> diff --git a/nixos/modules/services/web-apps/invoiceplane.nix b/nixos/modules/services/web-apps/invoiceplane.nix
+> @@ -222,11 +222,10 @@ in
 > [...]
-> +        uses: actions/github-script@v6
-> +        with:
-> +          script: |
-> +            github.rest.teams.addOrUpdateMembershipForUserInOrg({
-> +              context.repo.owner,
-> +              'nixpkgs-maintainers',
-> +              context.payload.comment.user.login,
-> +            });
+>          options.webserver = mkOption {
+> -          type = types.enum [ "caddy" ];
+> +          type = types.enum [ "caddy" "nginx" ];
+>            default = "caddy";
+>            description = lib.mdDoc ''
+> -            Which webserver to use for virtual host management. Currently only
+> -            caddy is supported.
+> +            Which webserver to use for virtual host management. Currently caddy and nginx are supported.
 
-PS: Looks like some of the docs were (as expected) misleading; the page about making API calls as a GitHub app within a repo clearly states:
->  should use the built-in `GITHUB_TOKEN` if possible. However, the `GITHUB_TOKEN` can only access resources within the workflow's repository
-
-That's fine, creating an org-scoped token was the workaround I had in mind anyhow.
+```suggestion
+            Which webserver to use for virtual host management.
+```

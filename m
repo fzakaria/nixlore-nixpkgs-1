@@ -1,72 +1,52 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.zipc: init at 0.1.0
-Date: Wed, 15 Nov 2023 07:51:05 +0000
-Message-ID: <267616.patch.e7ee9fa3f18a@nixpkgs.nixlore.dev>
-In-Reply-To: <267616@nixpkgs.nixlore.dev>
-References: <267616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] dotnet-sdk: 6.0.416 -> 6.0.417, dotnet-sdk_7: 7.0.403 -> 7.0.404, dotnet-sdk_8: 8.0.100-rc.2.23502.2 -> 8.0.100
+Date: Wed, 15 Nov 2023 07:55:49 +0000
+Message-ID: <267617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267616/commits/e7ee9fa3f18a260db28a2781697a1fcb2fdaa046
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267617
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/zipc/default.nix            | 33 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/zipc/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/zipc/default.nix b/pkgs/development/ocaml-modules/zipc/default.nix
-new file mode 100644
-index 000000000000..a4b22de3e94b
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/zipc/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, stdenv, fetchurl
-+, ocaml, findlib, ocamlbuild, topkg, cmdliner
-+}:
-+
-+lib.throwIfNot (lib.versionAtLeast ocaml.version "4.14")
-+  "zipc is not available for OCaml ${ocaml.version}"
-+
-+stdenv.mkDerivation rec {
-+  pname = "ocaml${ocaml.version}-zipc";
-+  version = "0.1.0";
-+
-+  src = fetchurl {
-+    url = "https://erratique.ch/software/zipc/releases/zipc-${version}.tbz";
-+    hash = "sha256-vU4AGW1MjQ31xjwvyRKSn1AwS0X6gjLvaJGYKqzFRpk=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    ocaml findlib ocamlbuild
-+  ];
-+
-+  buildInputs = [ cmdliner topkg ];
-+
-+  inherit (topkg) buildPhase installPhase;
-+
-+  meta = {
-+    description = "ZIP archive and deflate codec for OCaml";
-+    homepage = "https://erratique.ch/software/zipc";
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.vbgl ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 635a8d71c2e2..40087ce539e3 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1892,6 +1892,8 @@ let
- 
-     zelus-gtk = callPackage ../development/ocaml-modules/zelus-gtk { };
- 
-+    zipc = callPackage ../development/ocaml-modules/zipc { };
-+
-     zmq = callPackage ../development/ocaml-modules/zmq { };
- 
-     zmq-lwt = callPackage ../development/ocaml-modules/zmq/lwt.nix { };
+Celebrating the launch of .NET 8.0! 🎉
+
+https://github.com/dotnet/core/blob/main/release-notes/6.0/6.0.25/6.0.25.md
+
+https://github.com/dotnet/core/blob/main/release-notes/7.0/7.0.14/7.0.14.md
+
+https://github.com/dotnet/core/blob/main/release-notes/8.0/8.0.0/8.0.0.md
+
+Marked as security since the above updates fix several CVEs
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@NixOS/dotnet
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267617
+base-commit: 61202fc8677a6e9e0a82eb6610eeef28852fc790

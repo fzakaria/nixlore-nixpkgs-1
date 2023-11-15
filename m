@@ -1,27 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trunk-ng: 0.17.10 -> 0.17.11
-Date: Wed, 15 Nov 2023 12:01:01 +0000
-Message-ID: <267586.c1812414795@nixpkgs.nixlore.dev>
-In-Reply-To: <267586@nixpkgs.nixlore.dev>
-References: <267586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso-cli: 0.87.1 -> 0.87.2
+Date: Wed, 15 Nov 2023 12:01:13 +0000
+Message-ID: <267587.merged.1700049673@nixpkgs.nixlore.dev>
+In-Reply-To: <267587@nixpkgs.nixlore.dev>
+References: <267587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267586#issuecomment-1812414795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267587
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on darwin
-```
-To use vendored sources, add this to your .cargo/config.toml for this project:
-
-installing
-post-installation fixup
-checking for references to /private/tmp/nix-build-trunk-ng-0.17.11-vendor.tar.gz.drv-0/ in /nix/store/aypjhk6d0s607b62m09s5cgl5lhjm4ll-trunk-ng-0.17.11-vendor.tar.gz...
-patching script interpreter paths in /nix/store/aypjhk6d0s607b62m09s5cgl5lhjm4ll-trunk-ng-0.17.11-vendor.tar.gz
-error: hash mismatch in fixed-output derivation '/nix/store/8a6zvjqqgsz9bhln5qnh170n2yrx0vbh-trunk-ng-0.17.11-vendor.tar.gz.drv':
-         specified: sha256-O3e8v0r76VeMYODah2RYTmwr9WNAX+HPhYVmDuP2gfg=
-            got:    sha256-SkcoICqTk9QndveCouE29OMD89swiw6JmByb9Lc0KzM=
-error: 1 dependencies of derivation '/nix/store/ps4bsf7qbw313f9g5wnccv784xai4bzr-trunk-ng-0.17.11.drv' failed to build
-```
+Merged into master as cdc9fc87a3be875d258c88184c6b0bff1d7ca3e4.

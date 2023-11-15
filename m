@@ -1,45 +1,44 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virt-manager: add missing gstreamer dependencies
-Date: Wed, 15 Nov 2023 18:52:16 +0000
-Message-ID: <267722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virt-manager: add missing gstreamer dependencies
+Date: Wed, 15 Nov 2023 18:52:17 +0000
+Message-ID: <267722.patch.a0ff671b9648@nixpkgs.nixlore.dev>
+In-Reply-To: <267722@nixpkgs.nixlore.dev>
+References: <267722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267722/commits/a0ff671b9648bd7a488eb14a15ab644dec057b38
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #267579
-
-nixpr-review result on linux x86-64
-
-2 packages built:
-virt-manager virt-manager.dist
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267722
-base-commit: 61202fc8677a6e9e0a82eb6610eeef28852fc790
+ pkgs/applications/virtualization/virt-manager/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
+index 4e4d7e7d0a92..b32256332894 100644
+--- a/pkgs/applications/virtualization/virt-manager/default.nix
++++ b/pkgs/applications/virtualization/virt-manager/default.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchFromGitHub, python3, intltool, file, wrapGAppsHook, gtk-vnc
+ , vte, avahi, dconf, gobject-introspection, libvirt-glib, system-libvirt
+-, gsettings-desktop-schemas, libosinfo, gnome, gtksourceview4, docutils, cpio
++, gsettings-desktop-schemas, gst_all_1, libosinfo, gnome, gtksourceview4, docutils, cpio
+ , e2fsprogs, findutils, gzip, cdrtools, xorriso, fetchpatch
+ , desktopToDarwinBundle, stdenv
+ , spiceSupport ? true, spice-gtk ? null
+@@ -21,10 +21,12 @@ python3.pkgs.buildPythonApplication rec {
+     intltool file
+     gobject-introspection # for setup hook populating GI_TYPELIB_PATH
+     docutils
++    wrapGAppsHook
+   ] ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
+ 
+   buildInputs = [
+-    wrapGAppsHook
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
+     libvirt-glib vte dconf gtk-vnc gnome.adwaita-icon-theme avahi
+     gsettings-desktop-schemas libosinfo gtksourceview4
+   ] ++ lib.optional spiceSupport spice-gtk;

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mjolnir: 1.6.4 -> 1.6.5
-Date: Wed, 15 Nov 2023 23:24:43 +0000
-Message-ID: <267668.merged.1700090683@nixpkgs.nixlore.dev>
-In-Reply-To: <267668@nixpkgs.nixlore.dev>
-References: <267668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.psycopg: disable timing related test
+Date: Wed, 15 Nov 2023 23:32:41 +0000
+Message-ID: <267739.c1813457563@nixpkgs.nixlore.dev>
+In-Reply-To: <267739@nixpkgs.nixlore.dev>
+References: <267739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267668
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267739#issuecomment-1813457563
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a46b20424232db6795600db5ceb683acf37e2ce.
+will be fixed once v3.2.0 is released.

@@ -1,69 +1,44 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: hledger-utils
-Date: Wed, 15 Nov 2023 14:55:06 +0000
-Message-ID: <267682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 1.26.0 -> 1.26.1
+Date: Wed, 15 Nov 2023 14:58:17 +0000
+Message-ID: <267683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267682
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267683
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-Steps to reproduce the behavior:
-1. `cd nixpkgs && git checkout 592047fc9e4f7b74a4dc85d1b9f5243dfe4899e3`  # nixpkgs-unstable @ 2023-11-15
-2. `nix-build -A hledger-utils`
+## Description of changes
+Diff: https://github.com/syncthing/syncthing/compare/v1.26.0...v1.26.1
+Changelog: https://github.com/syncthing/syncthing/releases/tag/v1.26.1
 
-### Build log
-```
-Executing pythonImportsCheckPhase                                                                                                                                                                                                             
-unittestCheckPhase                                                                                                                                                                                                                            
-Executing unittestCheckPhase                                                                                                                                                                                                                  
-Matplotlib created a temporary cache directory at /build/matplotlib-ki68f7uw because the default path (/homeless-shelter/.config/matplotlib) is not a writable directory; it is highly recommended to set the MPLCONFIGDIR environment variabl
-e to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.                                                                                                                          
-..F...........<frozen runpy>:128: RuntimeWarning: 'hledger_utils.commands.plot' found in sys.modules after import of package 'hledger_utils.commands', but prior to execution of 'hledger_utils.commands.plot'; this may result in unpredictab
-le behaviour                                                                                                                                                                                                                                  
-...                                                                                                                                                                                                                                           
-======================================================================                                                                                                                                                                        
-FAIL: test_hledger_edit_forecasted_not_edited (tests.test_hledger_edit.HledgerEditTest.test_hledger_edit_forecasted_not_edited)                                                                                                               
-----------------------------------------------------------------------                                                                                                                                                                        
-Traceback (most recent call last):                         
-  File "/build/source/tests/test_hledger_edit.py", line 392, in test_hledger_edit_forecasted_not_edited                                                                                                                                       
-    self.assert_hledger_edit(                              
-  File "/build/source/tests/test_hledger_edit.py", line 93, in assert_hledger_edit                                                                                                                                                            
-    self.assertEqual(                                      
-AssertionError: '\n20[65 chars]    SNAACKSSSSS!!!\n    Cash                -2[31 chars]!!\n' != '\n20[65 chars]    Snacks\n    Cash                -20 €\n   [15 chars]ks\n'
-                                                           
-  2022-12-12  Food                                         
-      Cash        -30 €                                    
-      Cost:Food                                            
-                                                           
-- ~ monthly    SNAACKSSSSS!!!                              
-+ ~ monthly    Snacks                                      
-      Cash                -20 €                            
--     Cost:Food:SNAACKSSSSS!!!                             
-+     Cost:Food:Snacks                                     
- : File 1 ('/build/hledger-edit-test-knzjzf7o.hledger') has wrong content after hledger-edit                                                                                                                                                  
+## Things done
 
-----------------------------------------------------------------------                                                 
-Ran 17 tests in 2.280s                                     
-
-FAILED (failures=1)                                        
-/nix/store/bbxdw4rgwwl3gnajri82yidr1nlsfskf-stdenv-linux/setup: line 1596: pop_var_context: head of shell_variables not a function context                                                                                                    
-```
-### Additional context
-
-It seems to have been broken since august: https://hydra.nixos.org/build/240874754
-
-### Notify maintainers
-
-@NobbZ
-
-### Metadata
-
-NixOS x86_64-linux.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/267682
+GitHub: https://github.com/NixOS/nixpkgs/pull/267683
+base-commit: 375a3817d40a4a8cd4edf2cb701fa4ec23ce84ec

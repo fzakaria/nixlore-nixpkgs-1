@@ -1,44 +1,64 @@
-From: "AlephNought0" <AlephNought0@users.noreply.github.com>
+From: "RadovanSk" <radkohruska@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xp-pen-deco-01-v2-driver: 3.2.3.230215-1 -> 3.4.9-231023
-Date: Wed, 15 Nov 2023 22:18:18 +0000
-Message-ID: <267753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xp-pen-deco-01-v2-driver: 3.2.3.230215-1 -> 3.4.9-231023
+Date: Wed, 15 Nov 2023 22:18:19 +0000
+Message-ID: <267753.patch.12afc8f19ee0@nixpkgs.nixlore.dev>
+In-Reply-To: <267753@nixpkgs.nixlore.dev>
+References: <267753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267753/commits/12afc8f19ee09147e6592fa23c3bde7aecc90042
 X-GitHub-Login: AlephNought0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I have noticed that the xp pen driver package for deco 01 v2 drawing tablets had an incorrect link. I also found out that the executable name was changed in the newest package too and so I have made these changes that can be visible in the commit. This is actually my first pull request and I am not 100% sure if I am doing everything correctly. I'd appreciate some feedback!
-
-Fixes #266416
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267753
-base-commit: b43ce4670531b0c07a299a224014c007e00424eb
+ .../linux/xp-pen-drivers/deco-01-v2/default.nix   | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix b/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix
+index 8ae426269a86..18aa86282567 100644
+--- a/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix
++++ b/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix
+@@ -21,12 +21,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "xp-pen-deco-01-v2-driver";
+-  version = "3.2.3.230215-1";
++  version = "3.4.9-231023";
+ 
+   src = fetchzip {
+-    url = "https://download01.xp-pen.com/file/2023/03/XPPen-pentablet-${version}.x86_64.tar.gz";
++    url = "https://www.xp-pen.com/download/file/id/1936/pid/440/ext/gz.html#.tar.gz";
+     name = "xp-pen-deco-01-v2-driver-${version}.tar.gz";
+-    sha256 = "sha256-CV4ZaGCFFcfy2J0O8leYgcyzFVwJQFQJsShOv9B7jfI=";
++    sha256 = "sha256-A/dv6DpelH0NHjlGj32tKv37S+9q3F8cYByiYlMuqLg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -56,16 +56,16 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+ 
+     mkdir -p $out/{opt,bin}
+-    cp -r App/usr/lib/pentablet/{pentablet,resource.rcc,conf} $out/opt
+-    chmod +x $out/opt/pentablet
++    cp -r App/usr/lib/pentablet/{PenTablet,resource.rcc,conf} $out/opt
++    chmod +x $out/opt/PenTablet
+     cp -r App/lib $out/lib
+-    sed -i 's#usr/lib/pentablet#${dataDir}#g' $out/opt/pentablet
++    sed -i 's#usr/lib/pentablet#${dataDir}#g' $out/opt/PenTablet
+ 
+     runHook postInstall
+   '';
+ 
+   postFixup = ''
+-    makeWrapper $out/opt/pentablet $out/bin/xp-pen-deco-01-v2-driver \
++    makeWrapper $out/opt/PenTablet $out/bin/xp-pen-deco-01-v2-driver \
+       "''${qtWrapperArgs[@]}" \
+       --run 'if [ "$EUID" -ne 0 ]; then echo "Please run as root."; exit 1; fi' \
+       --run 'if [ ! -d /${dataDir} ]; then mkdir -p /${dataDir}; cp -r '$out'/opt/conf /${dataDir}; chmod u+w -R /${dataDir}; fi'
+@@ -80,4 +80,3 @@ stdenv.mkDerivation rec {
+     license = licenses.unfree;
+   };
+ }
+-

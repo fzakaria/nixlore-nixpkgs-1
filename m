@@ -1,42 +1,24 @@
-From: "hensou" <hensou@users.noreply.github.com>
+From: "selfuryon" <selfuryon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager: SPICE console no longer works
-Date: Wed, 15 Nov 2023 18:42:20 +0000
-Message-ID: <267579.c1813070603@nixpkgs.nixlore.dev>
-In-Reply-To: <267579@nixpkgs.nixlore.dev>
-References: <267579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenlayer: init at 0.5.0
+Date: Wed, 15 Nov 2023 18:43:52 +0000
+Message-ID: <267696.rc1394637661@nixpkgs.nixlore.dev>
+In-Reply-To: <267696.rc1394513728@nixpkgs.nixlore.dev>
+References: <267696@nixpkgs.nixlore.dev> <267696.rc1394513728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267579#issuecomment-1813070603
-X-GitHub-Login: hensou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267696#discussion_r1394637661
+X-GitHub-Login: selfuryon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @MikaelFangel, could you show me how you do this revert it?
+> diff --git a/pkgs/by-name/ei/eigenlayer-cli/package.nix b/pkgs/by-name/ei/eigenlayer-cli/package.nix
+> @@ -0,0 +1,40 @@
+> +{
+> +  lib,
+> +  buildGo121Module,
+> +  fetchFromGitHub,
+> +}:
+> +buildGo121Module rec {
 
-I did like the following:
-
-```nix
-    (virt-manager.overrideAttrs (old: {
-      propagatedBuildInputs = [
-        gst_all_1.gst-plugins-base
-        gst_all_1.gst-plugins-good
-      ];
-
-      nativeBuildInputs = lib.lists.subtractLists [ wrapGAppsHook ] old.nativeBuildInputs;
-      buildInputs = lib.lists.subtractLists [
-        gst_all_1.gst-plugins-base
-        gst_all_1.gst-plugins-good
-      ]
-        old.buildInputs
-      ++ [
-        python3.pkgs.pygobject3
-        python3.pkgs.libvirt
-        python3.pkgs.libxml2
-        python3.pkgs.requests
-      ];
-
-    }))
-```
-
-But since I'm not yet very familiar with nix, I was wondering if there is a right way to do that.
+Fixed!

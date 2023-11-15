@@ -1,18 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.textual-dev: init at 1.2.1
-Date: Wed, 15 Nov 2023 05:35:43 +0000
-Message-ID: <267542.r1731266574@nixpkgs.nixlore.dev>
-In-Reply-To: <267542@nixpkgs.nixlore.dev>
-References: <267542@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.gappalib:_1.5.3_=E2=86=92_1.5.4?=
+Date: Wed, 15 Nov 2023 05:38:59 +0000
+Message-ID: <267378.merged.1700026739@nixpkgs.nixlore.dev>
+In-Reply-To: <267378@nixpkgs.nixlore.dev>
+References: <267378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267542#pullrequestreview-1731266574
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267378
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here are some general comments about the derivation 😊
-
-**EDIT**
-Also make sure you follow the contribution guidelines for commit messages (:
+Merged into master as e8ad54f562b4621c7c080b4a3ddbafe4735bcb86.

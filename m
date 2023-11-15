@@ -1,40 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dendrite: disable tests on x86_64-darwin
-Date: Wed, 15 Nov 2023 17:43:28 +0000
-Message-ID: <267708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dendrite: disable tests on x86_64-darwin
+Date: Wed, 15 Nov 2023 17:43:29 +0000
+Message-ID: <267708.patch.afad8bd6fcdb@nixpkgs.nixlore.dev>
+In-Reply-To: <267708@nixpkgs.nixlore.dev>
+References: <267708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267708/commits/afad8bd6fcdb2f7731f422b254e0669e744f50e1
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267708
-base-commit: 38f8b29c929c4a65ebed79ee419590e540610bfe
+ pkgs/servers/dendrite/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
+index d722f6beb0ab..4dfe4b33318c 100644
+--- a/pkgs/servers/dendrite/default.nix
++++ b/pkgs/servers/dendrite/default.nix
+@@ -1,5 +1,12 @@
+-{ lib, buildGoModule, fetchFromGitHub, nix-update-script
+-, nixosTests, postgresql, postgresqlTestHook }:
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++, nix-update-script
++, nixosTests
++, postgresql
++, postgresqlTestHook
++}:
+ 
+ buildGoModule rec {
+   pname = "matrix-dendrite";
+@@ -44,6 +51,9 @@ buildGoModule rec {
+     rm roomserver/internal/input/input_test.go
+   '';
+ 
++  # PostgreSQL's request for a shared memory segment exceeded your kernel's SHMALL parameter
++  doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
++
+   passthru.tests = {
+     inherit (nixosTests) dendrite;
+   };

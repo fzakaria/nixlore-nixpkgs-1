@@ -1,56 +1,26 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-wrapper: fix linking against GCC libs for non-GCC
-Date: Wed, 15 Nov 2023 20:20:00 +0000
-Message-ID: <267737.patch.cefdf8fb8673@nixpkgs.nixlore.dev>
-In-Reply-To: <267737@nixpkgs.nixlore.dev>
-References: <267737@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hledger-utils
+Date: Wed, 15 Nov 2023 20:20:10 +0000
+Message-ID: <267682.c1813203449@nixpkgs.nixlore.dev>
+In-Reply-To: <267682@nixpkgs.nixlore.dev>
+References: <267682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267737/commits/cefdf8fb8673f3512ad085c3d926d362df3800cb
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267682#issuecomment-1813203449
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, clang++ statically links against libstdc++ instead of
-dynamically links, because the -L path included in the cc-wrapper is
-incorrect. The gccForLibs.lib output only contains the architecture
-subdirectory if the target and host platform are not the same. (See
-targetConfig set in gcc/<version>/default.nix and the gcc/builder.nix)
+Quicker than I thought, sadly, I had to skip several commits due to failing evaluation.
 
-This fixes the incorrect linking by using the correct path for both the
-cross and native cases. This also matches the cc_solib set above in
-cc-wrapper/default.nix
+* possible first bad commit: [1008860a08aa835682e86169d995d0e55450b462] haskellPackages.foldable1-classes-compat: Disable tests to break recursion cycle
+* possible first bad commit: [28cd493da3a155c59a08717f16c2a9d8e01a2276] haskellPackages: drop more obsolete overrides
+* possible first bad commit: [bfe0cb4ebdd87f3995af37344c6dc3e19b474ac6] haskellPackages: drop more obsolete overrides
+* possible first bad commit: [29c342186d0852cfeca2f4fa9410f579dbc7ec58] haskellPackages: drop more outdated overrides
+* possible first bad commit: [871fdf1dcb5afc41c59f76e8e585d91849053015] haskellPackages: Remove obsolete aeson_2_1_2_1 overrides
+* possible first bad commit: [d75e7e5edeeaebb5b1679acd88b5584f232f83ca] Merge master into haskell-updates
+* possible first bad commit: [59e94be9fea7441abd0fef034b019e3f392bd89f] ghc: update default version 9.2.x -> 9.4.x
+* possible first bad commit: [ff11be7cbff74717137360c919fd0ee8859d56cd] haskellPackages: regenerate package set based on current config
 
-Tested by compiling a simple cpp binary and noting that it now correctly
-dynamically links against libstdc++, natively on x86_64 and arm64, as
-well as x86_64 -> arm64 cross compilation.
-
-Co-Authored-By: Sebastian Ullrich <sebasti@nullri.ch>
-(cherry picked from commit 2946b819c209f4a1a9e87a725fc9e5ed2452c178)
----
- pkgs/build-support/cc-wrapper/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index f922c86d1143..a2f710a6c825 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -101,6 +101,8 @@ let
-     && !(stdenv.targetPlatform.useAndroidPrebuilt or false)
-     && !(stdenv.targetPlatform.isiOS or false)
-     && gccForLibs != null;
-+  gccForLibs_solib = getLib gccForLibs
-+    + optionalString (targetPlatform != hostPlatform) "/${targetPlatform.config}";
- 
-   # older compilers (for example bootstrap's GCC 5) fail with -march=too-modern-cpu
-   isGccArchSupported = arch:
-@@ -349,7 +351,7 @@ stdenv.mkDerivation {
-     ''
-     + optionalString useGccForLibs ''
-       echo "-L${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-ldflags
--      echo "-L${gccForLibs.lib}/${targetPlatform.config}/lib" >> $out/nix-support/cc-ldflags
-+      echo "-L${gccForLibs_solib}/lib" >> $out/nix-support/cc-ldflags
-     ''
- 
-     # TODO We would like to connect this to `useGccForLibs`, but we cannot yet
+As all of his is haskell related, I have to assume that indeed there is actually a problem in `hledger` now, and that one of this updates changed `hledger`s behaviour somehow, which broke this `hledger-utils` test.

@@ -1,42 +1,67 @@
-From: "dlip" <dlip@users.noreply.github.com>
+From: "Dane Lipscombe" <danelipscombe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] turbo: fix build and update to v1.10.16
-Date: Wed, 15 Nov 2023 00:22:53 +0000
-Message-ID: <267564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] turbo: fix build and update to v1.10.16
+Date: Wed, 15 Nov 2023 00:22:54 +0000
+Message-ID: <267564.patch.998dc4bed3d9@nixpkgs.nixlore.dev>
+In-Reply-To: <267564@nixpkgs.nixlore.dev>
+References: <267564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267564/commits/998dc4bed3d9ee36ea9427da1919a83b7814bf1b
 X-GitHub-Login: dlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes this issue with go 1.21 https://github.com/vercel/turbo/issues/5918
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267564
-base-commit: b5953ae45d2de05b33eba1e7b2c2a198f12e0c29
+ pkgs/tools/misc/turbo/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/turbo/default.nix b/pkgs/tools/misc/turbo/default.nix
+index 50192d616676..f1216c1fa190 100644
+--- a/pkgs/tools/misc/turbo/default.nix
++++ b/pkgs/tools/misc/turbo/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, buildGoModule
++, buildGo120Module
+ , git
+ , nodejs
+ , protobuf
+@@ -25,7 +25,7 @@
+ , CoreFoundation
+ }:
+ let
+-  version = "1.10.13";
++  version = "1.10.16";
+   src = fetchFromGitHub {
+     owner = "vercel";
+     repo = "turbo";
+@@ -38,7 +38,7 @@ let
+     inherit src version;
+     cargoBuildFlags = [ "--package" "turborepo-ffi" ];
+ 
+-    cargoHash = "sha256-CIKuW8qKJiqgDBPfuCIBcWUP41BHwAa1m9vmcQ9ZmAY=";
++    cargoHash = "sha256-Mj46yNOYTqt732d7SJ3sAeXbgDkoh7o7S23lKVgpvKY=";
+ 
+     RUSTC_BOOTSTRAP = 1;
+     nativeBuildInputs = [
+@@ -59,7 +59,7 @@ let
+   };
+ 
+ 
+-  go-turbo = buildGoModule {
++  go-turbo = buildGo120Module {
+     inherit src version;
+     pname = "go-turbo";
+     modRoot = "cli";
+@@ -139,7 +139,7 @@ rustPlatform.buildRustPackage {
+   ];
+   RELEASE_TURBO_CLI = "true";
+ 
+-  cargoHash = "sha256-rKdonANA6WvXPMpK8sC95hsX9Yb5zedeBezY4LWzsZE=";
++  cargoHash = "sha256-F+mEDkP7GismosXj+ICJCE4SHhCpWK7FiSyqjJM6LJ4=";
+ 
+   RUSTC_BOOTSTRAP = 1;
+   nativeBuildInputs = [

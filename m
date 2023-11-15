@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-utils: make `aplay` find pipewire's ALSA library
-Date: Wed, 15 Nov 2023 20:49:43 +0000
-Message-ID: <267069.c1813242017@nixpkgs.nixlore.dev>
-In-Reply-To: <267069@nixpkgs.nixlore.dev>
-References: <267069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 5.016 -> 5.018
+Date: Wed, 15 Nov 2023 20:54:37 +0000
+Message-ID: <267539.merged.1700081677@nixpkgs.nixlore.dev>
+In-Reply-To: <267539@nixpkgs.nixlore.dev>
+References: <267539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267069#issuecomment-1813242017
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267539
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres: I need some more information from you before I can do anything on my PR. Can you please answer my question?
+Merged into master as 0e1c4b842978651bab8cb9cb6a7ed16408b809eb.

@@ -1,38 +1,38 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] coqPackages_8_18.dpdgraph: init at 1.0+8.18
-Date: Wed, 15 Nov 2023 05:55:28 +0000
-Message-ID: <267595.patch.213fc20de589@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_coqPackages.coqprime:_8.17_=E2=86=92_8.18?=
+Date: Wed, 15 Nov 2023 05:55:29 +0000
+Message-ID: <267595.patch.1ce46ab02c2f@nixpkgs.nixlore.dev>
 In-Reply-To: <267595@nixpkgs.nixlore.dev>
 References: <267595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267595/commits/213fc20de5898018e2756a2ed19b8479669fb96b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267595/commits/1ce46ab02c2f6fd618a918e8366b0b361f6c5295
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/dpdgraph/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/coq-modules/coqprime/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/coq-modules/dpdgraph/default.nix b/pkgs/development/coq-modules/dpdgraph/default.nix
-index 49333b416971..5779d235cfe6 100644
---- a/pkgs/development/coq-modules/dpdgraph/default.nix
-+++ b/pkgs/development/coq-modules/dpdgraph/default.nix
-@@ -8,6 +8,7 @@ mkCoqDerivation {
-   repo = "coq-dpdgraph";
+diff --git a/pkgs/development/coq-modules/coqprime/default.nix b/pkgs/development/coq-modules/coqprime/default.nix
+index af2f56475fd7..9420d69cb4b0 100644
+--- a/pkgs/development/coq-modules/coqprime/default.nix
++++ b/pkgs/development/coq-modules/coqprime/default.nix
+@@ -6,13 +6,14 @@ mkCoqDerivation {
+   owner = "thery";
    inherit version;
-   defaultVersion = lib.switch coq.coq-version [
-+    { case = "8.18"; out = "1.0+8.18"; }
-     { case = "8.17"; out = "1.0+8.17"; }
-     { case = "8.16"; out = "1.0+8.16"; }
-     { case = "8.15"; out = "1.0+8.15"; }
-@@ -23,6 +24,7 @@ mkCoqDerivation {
-     { case = "8.5";  out = "0.6"; }
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
+-    { case = range "8.14" "8.18"; out = "8.17"; }
++    { case = range "8.14" "8.18"; out = "8.18"; }
+     { case = range "8.12" "8.16"; out = "8.15"; }
+     { case = range "8.10" "8.11"; out = "8.10"; }
+     { case = range "8.8"  "8.9";  out = "8.8"; }
+     { case = "8.7";               out = "8.7.2"; }
    ] null;
  
-+  release."1.0+8.18".sha256 = "sha256-z14MI1VSYzPqmF1PqDXzymXWRMYoTlQAfR/P3Pdf7fI=";
-   release."1.0+8.17".sha256 = "sha256-gcvL3vseLKEF9xinT0579jXBBaA5E3rJ5KaU8RfKtm4=";
-   release."1.0+8.16".sha256 = "sha256-xy4xcVHaD1OHBdGUzUy3SeZnHtOf1+UIh6YjUYFINm0=";
-   release."1.0+8.15".sha256 = "sha256:1pxr0gakcz297y8hhrnssv5j07ccd58pv7rh7qv5g7855pfqrkg7";
++  release."8.18".sha256  = "sha256-KObBEYerWhIStmq90G3vs9K5LUEOfB2SPxirwLiWQ6E=";
+   release."8.17".sha256  = "sha256-D878t/PijVCopRKHYqfwdNvt3arGlI8yxbK/vI6qZUY=";
+   release."8.15".sha256  = "sha256:1zr2q52r08na8265019pj9spcz982ivixk6cnzk6l1srn2g328gv";
+   release."8.14.1".sha256= "sha256:0dqf87xkzcpg7gglbxjyx68ad84w1w73icxgy3s7d3w563glc2p7";

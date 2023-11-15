@@ -1,31 +1,34 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: add chvp as maintainer
-Date: Wed, 15 Nov 2023 16:11:31 +0000
-Message-ID: <267692.patch.3be9d4f90bcc@nixpkgs.nixlore.dev>
-In-Reply-To: <267692@nixpkgs.nixlore.dev>
-References: <267692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/wpa_supplicant: Ensure the generated config isn't world-readable
+Date: Wed, 15 Nov 2023 16:12:15 +0000
+Message-ID: <267693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267692/commits/3be9d4f90bcc4f1c19e672bc99c844497076f11c
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267693
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/teams-for-linux/default.nix   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-index 5d24459f274f..a30f5be4ce9f 100644
---- a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-@@ -102,7 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Unofficial Microsoft Teams client for Linux";
-     homepage = "https://github.com/IsmaelMartinez/teams-for-linux";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ muscaln lilyinstarlight qjoly ];
-+    maintainers = with lib.maintainers; [ muscaln lilyinstarlight qjoly chvp ];
-     platforms = lib.platforms.unix;
-     broken = stdenv.isDarwin;
-   };
+Set `umask(2)` to `066` when generating `wpa_supplicant.conf`, making it non-readable
+or -writeable to users other than `root` (or whichever group the supplicant runs as).
+
+This ensures secrets can safely be passed through `environmentFile`, for instance.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - `nixosTests.wpa_supplicant`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [x] (Module updates) Added a release notes entry if the change is significant
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267693
+base-commit: 82cdeab2aa574c255c8d8c96d796453e02c8af60

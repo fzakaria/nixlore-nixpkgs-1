@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.versioneer: Fix hash
-Date: Wed, 15 Nov 2023 07:34:41 +0000
-Message-ID: <267492.merged.1700033681@nixpkgs.nixlore.dev>
-In-Reply-To: <267492@nixpkgs.nixlore.dev>
-References: <267492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.20.5 -> 1.21.1
+Date: Wed, 15 Nov 2023 07:44:35 +0000
+Message-ID: <267531.r1731414793@nixpkgs.nixlore.dev>
+In-Reply-To: <267531@nixpkgs.nixlore.dev>
+References: <267531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267492
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267531#pullrequestreview-1731414793
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 100f28fe3270ed8166eb3ce9f30cf70f3a76d513.
+Changes requested.
+
+I think this update is worth mentioning in the 24.05 release notes.

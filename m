@@ -1,41 +1,133 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marcel: init at 0.22.2
-Date: Wed, 15 Nov 2023 22:44:44 +0000
-Message-ID: <267461.rc1394942180@nixpkgs.nixlore.dev>
-In-Reply-To: <267461@nixpkgs.nixlore.dev>
-References: <267461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: updated the 11-15-2023
+Date: Wed, 15 Nov 2023 22:45:03 +0000
+Message-ID: <267226.c1813385473@nixpkgs.nixlore.dev>
+In-Reply-To: <267226@nixpkgs.nixlore.dev>
+References: <267226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1394942180
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267226#issuecomment-1813385473
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/marcel/default.nix b/pkgs/shells/marcel/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    cat > $out/bin/marcel <<EOF
-> +    #!${bash}/bin/bash
-> +    exec python3 -m marcel.main "\$@"
-> +    EOF
-> +    chmod +x $out/bin/marcel
-> +    wrapProgram $out/bin/marcel \
-> +    --prefix PYTHONPATH : $out/${python3.sitePackages}
-> +  '';
+Result of `nixpkgs-review pr 267226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  postFixup = ''
-    substituteInPlace $out/bin/marcel \
-        --replace python3 ${python3}/bin/python3
-    wrapProgram $out/bin/marcel \
-        --prefix PYTHONPATH : "$program_PYTHONPATH"
-  '';
-```
-There's no need to manually recreate the `marcel` script, it is automatically done.
+  115 packages built:
 
-The script was also using the fact that `python3` was already installed, so I used `substituteInPlace`
-
-Just having `marcel`'s own `$PYTHONPATH` is not enough, because it has dependencies.
-`$program_PYTHONPATH` is a hacky way around the fact that this is not actually a python script.
-`$program_PYTHONPATH` is set after `python` wraps all python scripts. This is why I put this into `postFixup` because that runs after that.
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.alpha-nvim
+- vimPlugins.aurora
+- vimPlugins.barbecue-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-snippy
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.elixir-tools-nvim
+- vimPlugins.formatter-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.go-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.headlines-nvim
+- vimPlugins.hover-nvim
+- vimPlugins.image-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lf-vim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.modicator-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.neotest-elixir
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-jest
+- vimPlugins.neotest-rust
+- vimPlugins.nerdtree
+- vimPlugins.none-ls-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-lilypond-suite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-snippy
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-surround
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.hcl
+- vimPlugins.nvim-treesitter-parsers.hlsl
+- vimPlugins.nvim-treesitter-parsers.ini
+- vimPlugins.nvim-treesitter-parsers.leo
+- vimPlugins.nvim-treesitter-parsers.markdown
+- vimPlugins.nvim-treesitter-parsers.markdown_inline
+- vimPlugins.nvim-treesitter-parsers.objdump
+- vimPlugins.nvim-treesitter-parsers.purescript
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.terraform
+- vimPlugins.nvim-treesitter-parsers.tlaplus
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-ufo
+- vimPlugins.nvim-web-devicons
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+- vimPlugins.snap
+- vimPlugins.splitjoin-vim
+- vimPlugins.srcery-vim
+- vimPlugins.ssr
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-file-browser-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.text-case-nvim
+- vimPlugins.treesj
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.unison
+- vimPlugins.vim-dirvish
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-just
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-monokai-tasty
+- vimPlugins.vim-orgmode
+- vimPlugins.vim-scriptease
+- vimPlugins.vim-test
+- vimPlugins.vimtex

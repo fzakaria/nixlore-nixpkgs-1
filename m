@@ -1,27 +1,27 @@
 From: "KUD-00" <KUD-00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] marcel: init at 0.22.2
-Date: Wed, 15 Nov 2023 08:10:45 +0000
-Message-ID: <267461.rc1393806358@nixpkgs.nixlore.dev>
-In-Reply-To: <267461.rc1392798188@nixpkgs.nixlore.dev>
-References: <267461@nixpkgs.nixlore.dev> <267461.rc1392798188@nixpkgs.nixlore.dev>
+Date: Wed, 15 Nov 2023 08:12:02 +0000
+Message-ID: <267461.rc1393807888@nixpkgs.nixlore.dev>
+In-Reply-To: <267461.rc1392800873@nixpkgs.nixlore.dev>
+References: <267461@nixpkgs.nixlore.dev> <267461.rc1392800873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1393806358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1393807888
 X-GitHub-Login: KUD-00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/marcel/default.nix b/pkgs/shells/marcel/default.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/shells/marcel/changes.patch b/pkgs/shells/marcel/changes.patch
+> @@ -0,0 +1,83 @@
 > [...]
-> +    cat > $out/bin/marcel-start <<EOF
-> +    #!/usr/bin/env sh
-> +    exec python3 -m marcel.main "\$@"
-> +    EOF
-> +    chmod +x $out/bin/marcel-start
-> +    wrapProgram $out/bin/marcel-start \
-> +    --prefix PYTHONPATH : $out/${python3.sitePackages}
-> +    mv $out/bin/marcel-start $out/bin/marcel
+> +--- a/experiments/cp_behavior.py
+> ++++ b/experiments/cp_behavior.py
+> +@@ -31,7 +31,7 @@ def run(command, expected_err=None):
+> +     else:
+> +         process = subprocess.run(command,
+> +                                  shell=True,
+> +-                                 executable='/bin/bash',
+> ++                                 executable='/run/current-system/sw/bin/bash',
 
-my mistake. can write over the generated file.
+now using substituteInPlace and ${bash}/bin/bash, will you check for me whether i write this in a right way?

@@ -1,35 +1,47 @@
-From: "Gabor" <gesperon@mac.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add gesperon
-Date: Wed, 15 Nov 2023 20:48:48 +0000
-Message-ID: <267742.patch.75e48a7cf261@nixpkgs.nixlore.dev>
-In-Reply-To: <267742@nixpkgs.nixlore.dev>
-References: <267742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] dotnet-sdk: add more tests
+Date: Wed, 15 Nov 2023 20:50:37 +0000
+Message-ID: <267743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267742/commits/75e48a7cf2613dc35bfd785bac2e6493d070ed4b
-X-GitHub-Login: gesperon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267743
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a45a827946c5..b4d32f95f6d3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6453,6 +6453,12 @@
-     githubId = 10353047;
-     name = "Tobias Happ";
-   };
-+  gesperon = {
-+    email = "gesperon@mac.com";
-+    github = "gesperon";
-+    githubid = 117491118;
-+    name = "Gabor Esperon";
-+  };
-   getchoo = {
-     email = "getchoo@tuta.io";
-     github = "getchoo";
+Add additional tests to `tests.dotnet`. During adding those tests, I fixed a
+problem I encountered with PublishReadyToRun on .NET 7 and above.
+
+Closes https://github.com/NixOS/nixpkgs/issues/280923
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@NixOS/dotnet
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267743
+base-commit: a984acd894c0b855fec2cb1db5bd72401be9284e

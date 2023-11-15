@@ -1,15 +1,15 @@
-From: "dlip" <dlip@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {turbo,kind}: fix -ldflags casing
-Date: Wed, 15 Nov 2023 00:23:36 +0000
-Message-ID: <262390.c1811603864@nixpkgs.nixlore.dev>
-In-Reply-To: <262390@nixpkgs.nixlore.dev>
-References: <262390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage: port catch-conflicts to importlib.metadata
+Date: Wed, 15 Nov 2023 06:27:58 +0000
+Message-ID: <262548.c1811878335@nixpkgs.nixlore.dev>
+In-Reply-To: <262548@nixpkgs.nixlore.dev>
+References: <262548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262390#issuecomment-1811603864
-X-GitHub-Login: dlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262548#issuecomment-1811878335
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada fixed in pr #267564
+fstring?

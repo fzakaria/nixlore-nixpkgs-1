@@ -1,43 +1,54 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: 8.1.3 -> 8.2.0
-Date: Wed, 15 Nov 2023 13:31:19 +0000
-Message-ID: <267666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: 8.1.3 -> 8.2.0
+Date: Wed, 15 Nov 2023 13:31:20 +0000
+Message-ID: <267666.patch.8a40b7cb4b9a@nixpkgs.nixlore.dev>
+In-Reply-To: <267666@nixpkgs.nixlore.dev>
+References: <267666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267666/commits/8a40b7cb4b9a16e734ac4aee5a54c88225643ca4
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- [ChangeLog](https://wiki.qemu.org/ChangeLog/8.2)
-- [Planning](https://wiki.qemu.org/Planning/8.2) (ETA: 2023-12-12)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267666
-base-commit: 02c20e841b6f45385183dacba7c59a33f85d3552
+ pkgs/applications/virtualization/qemu/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 1dc000c3f41e..1cdd9f07337a 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, fetchurl, fetchpatch, python3Packages, zlib, pkg-config, glib, buildPackages
+ , pixman, vde2, alsa-lib, texinfo, flex
+-, bison, lzo, snappy, libaio, libtasn1, gnutls, nettle, curl, ninja, meson, sigtool
++, bison, lzo, snappy, libaio, libtasn1, gnutls, nettle, curl, dtc, ninja, meson
++, sigtool
+ , makeWrapper, removeReferencesTo
+ , attr, libcap, libcap_ng, socat, libslirp
+ , CoreServices, Cocoa, Hypervisor, rez, setfile, vmnet
+@@ -53,11 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
+     + lib.optionalString hostCpuOnly "-host-cpu-only"
+     + lib.optionalString nixosTestRunner "-for-vm-tests"
+     + lib.optionalString toolsOnly "-utils";
+-  version = "8.1.3";
++  version = "8.2.0";
+ 
+   src = fetchurl {
+     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Q8wXaAQQVYb3T5A5jzTp+FeH3/QA07ZA2B93efviZbs=";
++    hash = "sha256-vwDS+hIBDfiwrekzcd71jmMssypr/cX1oP+Oah+xvzI=";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ]
+@@ -65,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     makeWrapper removeReferencesTo
+-    pkg-config flex bison meson ninja
++    pkg-config flex bison dtc meson ninja
+ 
+     # Don't change this to python3 and python3.pkgs.*, breaks cross-compilation
+     python3Packages.python python3Packages.sphinx python3Packages.sphinx-rtd-theme

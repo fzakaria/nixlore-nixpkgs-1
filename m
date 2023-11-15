@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/49] terraform-providers.github: 5.40.0 -> 5.42.0
-Date: Wed, 15 Nov 2023 01:25:14 +0000
-Message-ID: <267571.patch.59b393db44cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/49] terraform-providers.gitlab: 16.4.1 -> 16.5.0
+Date: Wed, 15 Nov 2023 01:25:15 +0000
+Message-ID: <267571.patch.5893a9af42e8@nixpkgs.nixlore.dev>
 In-Reply-To: <267571@nixpkgs.nixlore.dev>
 References: <267571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267571/commits/59b393db44cbc7e0303d088bf73826aa53317c42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267571/commits/5893a9af42e8ee1ffdbc641efd4bf9a1071e336c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e1fdc180819c..326a699c66ee 100644
+index 326a699c66ee..3ff8f8ca081b 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -445,11 +445,11 @@
-     "vendorHash": "sha256-uWTY8cFztXFrQQ7GW6/R+x9M6vHmsb934ldq+oeW5vk="
-   },
-   "github": {
--    "hash": "sha256-Np7aecFKdYqRPgdSfca5t7ExBvjx9zDSZJTk/GcFCLM=",
-+    "hash": "sha256-hlUVYgisdMa60XWb4z3erZS/8QBHEFGrjREsWh4azEE=",
-     "homepage": "https://registry.terraform.io/providers/integrations/github",
-     "owner": "integrations",
-     "repo": "terraform-provider-github",
--    "rev": "v5.40.0",
-+    "rev": "v5.42.0",
-     "spdx": "MIT",
+@@ -454,13 +454,13 @@
      "vendorHash": null
    },
+   "gitlab": {
+-    "hash": "sha256-9fY1TTKQ02OkCRsMVE+NqsUiWga8lF38/5sB1YxKAEg=",
++    "hash": "sha256-eONOqinRXs9lPz4d8WDb9lA0XcJuNqzgsZrmJAZ42t8=",
+     "homepage": "https://registry.terraform.io/providers/gitlabhq/gitlab",
+     "owner": "gitlabhq",
+     "repo": "terraform-provider-gitlab",
+-    "rev": "v16.4.1",
++    "rev": "v16.5.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-tMFNjdXIlyBELrLRKkJySXlQbuHDybVhSTw/J3dXZ7w="
++    "vendorHash": "sha256-2t50Gsyf8gxG/byjgNyw5GEturU0MgBvZuJyc49s4t0="
+   },
+   "google": {
+     "hash": "sha256-9svwUHvA5fuYjfiFWQLQs1yOejYprsiSF+58nPWN/Vs=",

@@ -1,17 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugs: 2.0.21 -> 2.1.0
-Date: Wed, 15 Nov 2023 13:15:29 +0000
-Message-ID: <267590.r1732009589@nixpkgs.nixlore.dev>
-In-Reply-To: <267590@nixpkgs.nixlore.dev>
-References: <267590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhk-agent: 3.1.0 -> 3.2.0
+Date: Wed, 15 Nov 2023 13:21:01 +0000
+Message-ID: <267558.merged.1700054461@nixpkgs.nixlore.dev>
+In-Reply-To: <267558@nixpkgs.nixlore.dev>
+References: <267558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267590#pullrequestreview-1732009589
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267558
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
+Merged into master as eb52b838ce38d5018c5a0d4597616e2c9d83ff39.

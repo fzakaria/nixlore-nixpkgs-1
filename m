@@ -1,73 +1,40 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins: resolve github repository redirects
-Date: Wed, 15 Nov 2023 11:46:36 +0000
-Message-ID: <267655.patch.6230432a7dad@nixpkgs.nixlore.dev>
-In-Reply-To: <267655@nixpkgs.nixlore.dev>
-References: <267655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-policy-agent: 0.55.0 -> 0.58.0
+Date: Wed, 15 Nov 2023 11:53:45 +0000
+Message-ID: <267656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267655/commits/6230432a7dadb646c7119dc4bb86488a983f4349
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267656
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/plugins/generated.nix         | 24 +++++++++----------
- .../editors/vim/plugins/vim-plugin-names      |  1 +
- 2 files changed, 13 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 11ffed8a988e..4b2ea82b298a 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -6455,6 +6455,18 @@ final: prev:
-     meta.homepage = "https://github.com/Xuyuanp/nerdtree-git-plugin/";
-   };
- 
-+  nerdy-nvim = buildVimPlugin {
-+    pname = "nerdy.nvim";
-+    version = "2023-10-09";
-+    src = fetchFromGitHub {
-+      owner = "2KAbhishek";
-+      repo = "nerdy.nvim";
-+      rev = "061b0c8b5d56dcc9d3aba90be94593070f299878";
-+      sha256 = "06ihrqkcp4ayms656rkv8c9wabvdzxy2a3kmdsdcyq3lb0ryx8sm";
-+    };
-+    meta.homepage = "https://github.com/2KAbhishek/nerdy.nvim/";
-+  };
-+
-   netman-nvim = buildVimPlugin {
-     pname = "netman.nvim";
-     version = "2023-04-19";
-@@ -16022,18 +16034,6 @@ final: prev:
-     meta.homepage = "https://github.com/nanotee/zoxide.vim/";
-   };
- 
--  nerdy-nvim = buildVimPlugin {
--    pname = "nerdy.nvim";
--    version = "2023-10-09";
--    src = fetchFromGitHub {
--      owner = "2KAbhishek";
--      repo = "nerdy.nvim";
--      rev = "061b0c8b5d56dcc9d3aba90be94593070f299878";
--      sha256 = "06ihrqkcp4ayms656rkv8c9wabvdzxy2a3kmdsdcyq3lb0ryx8sm";
--    };
--    meta.homepage = "https://github.com/2KAbhishek/nerdy.nvim/";
--  };
--
-   catppuccin-nvim = buildVimPlugin {
-     pname = "catppuccin-nvim";
-     version = "2023-11-14";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index ff93512e5c17..327e86da3cc5 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -541,6 +541,7 @@ https://github.com/Shougo/neoyank.vim/,,
- https://github.com/preservim/nerdcommenter/,,
- https://github.com/preservim/nerdtree/,,
- https://github.com/Xuyuanp/nerdtree-git-plugin/,,
-+https://github.com/2KAbhishek/nerdy.nvim/,,
- https://github.com/miversen33/netman.nvim/,HEAD,
- https://github.com/oberblastmeister/neuron.nvim/,,
- https://github.com/fiatjaf/neuron.vim/,,
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267656
+base-commit: 23b6191a0f8883e1b825082afe8baf7e31ab5c90

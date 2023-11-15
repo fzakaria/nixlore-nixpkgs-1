@@ -1,19 +1,24 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] universal-android-debloater: unstable-2023-04-10
-Date: Wed, 15 Nov 2023 22:19:33 +0000
-Message-ID: <267729.r1733111046@nixpkgs.nixlore.dev>
-In-Reply-To: <267729@nixpkgs.nixlore.dev>
-References: <267729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests.cc-wrapper: add atomics test
+Date: Wed, 15 Nov 2023 22:20:17 +0000
+Message-ID: <267717.rc1394899727@nixpkgs.nixlore.dev>
+In-Reply-To: <267717.patch.dabfaef44438@nixpkgs.nixlore.dev>
+References: <267717@nixpkgs.nixlore.dev> <267717.patch.dabfaef44438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267729#pullrequestreview-1733111046
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267717#discussion_r1394899727
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/test/cc-wrapper/default.nix b/pkgs/test/cc-wrapper/default.nix
+> @@ -37,6 +38,14 @@ in stdenv.mkDerivation {
+>      $CXX -o include-cxxabi ${./include-cxxabi.cc}
+>      ${emulator} ./include-cxxabi
+>  
+> +    # cxx doesn't have libatomics.so
 
-LGTM
-
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+```suggestion
+    # cxx doesn't have libatomic.so
+```

@@ -1,21 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seclists: 2023.2 -> 2023.3
-Date: Wed, 15 Nov 2023 19:22:43 +0000
-Message-ID: <267716.c1813122880@nixpkgs.nixlore.dev>
-In-Reply-To: <267716@nixpkgs.nixlore.dev>
-References: <267716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-web: init at 0.1.0
+Date: Wed, 15 Nov 2023 19:23:55 +0000
+Message-ID: <267674.c1813124288@nixpkgs.nixlore.dev>
+In-Reply-To: <267674@nixpkgs.nixlore.dev>
+References: <267674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267716#issuecomment-1813122880
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267674#issuecomment-1813124288
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> When do we use `Cargo.lock` vs `cargoHash` these days?
 
-  3 packages built:
-
-- rockyou
-- seclists
-- wordlists
+Cargo.lock is only for dependencies with Git as this requires the lockfile, otherwise, by default it's the hash otherwise we will explode this repository and make a lot of people angry. (see the lanzaboote PR where everyone was very angry against me at doing Cargo.lock by default.)

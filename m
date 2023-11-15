@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport staging-23.05] cc-wrapper: fix linking against GCC libs for non-GCC
-Date: Wed, 15 Nov 2023 20:26:38 +0000
-Message-ID: <267737.closed.1700079998@nixpkgs.nixlore.dev>
+Date: Wed, 15 Nov 2023 20:26:41 +0000
+Message-ID: <267737.reopened.1700080001@nixpkgs.nixlore.dev>
 In-Reply-To: <267737@nixpkgs.nixlore.dev>
 References: <267737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

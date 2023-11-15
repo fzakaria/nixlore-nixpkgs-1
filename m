@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/49] terraform-providers.oci: 5.17.0 -> 5.20.0
-Date: Wed, 15 Nov 2023 01:25:32 +0000
-Message-ID: <267571.patch.3623ea8c1f19@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/49] terraform-providers.opentelekomcloud: 1.35.10 -> 1.35.11
+Date: Wed, 15 Nov 2023 01:25:33 +0000
+Message-ID: <267571.patch.b8de6eea1750@nixpkgs.nixlore.dev>
 In-Reply-To: <267571@nixpkgs.nixlore.dev>
 References: <267571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267571/commits/3623ea8c1f1945f43ca7914f3d5c2ba9372a8c5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267571/commits/b8de6eea1750c556d969d56f3afa87cf9c75c6d8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 75916622573e..e777707ab925 100644
+index e777707ab925..2283aef53cd2 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -836,11 +836,11 @@
-     "vendorHash": "sha256-LRIfxQGwG988HE5fftGl6JmBG7tTknvmgpm4Fu1NbWI="
+@@ -881,13 +881,13 @@
+     "vendorHash": "sha256-hVsqlWTZoYAMWMeismKhiqFxSFbkTBSIEMSLZx5stnQ="
    },
-   "oci": {
--    "hash": "sha256-gMVGLURSXzT9TXXHJlL3F5WN+XI4o22bkPFh/jPtUrw=",
-+    "hash": "sha256-gk5KegQozeDg6ZqYsy+DxMczBOKxH0v3mHFRau/alFY=",
-     "homepage": "https://registry.terraform.io/providers/oracle/oci",
-     "owner": "oracle",
-     "repo": "terraform-provider-oci",
--    "rev": "v5.17.0",
-+    "rev": "v5.20.0",
+   "opentelekomcloud": {
+-    "hash": "sha256-ozaIQiYpo0M0yuFSk70kw3tPZbEhZjHkq1FzUKOZP4Q=",
++    "hash": "sha256-3p5R8thq5iWaeAsvqoA03UK6hzVGi4DlEe3PHJBP3xA=",
+     "homepage": "https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud",
+     "owner": "opentelekomcloud",
+     "repo": "terraform-provider-opentelekomcloud",
+-    "rev": "v1.35.10",
++    "rev": "v1.35.11",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+-    "vendorHash": "sha256-cFZO7GSv2+FpSZcYNRbuRkX3DJ7m0JwW/TCPo41F800="
++    "vendorHash": "sha256-MD3tywosRUbkzeXQA2yTHr3p8RJlzNZVbrlTesDHpMI="
    },
+   "opsgenie": {
+     "hash": "sha256-3iPprhDd9nnF9NnaGHp8rQ57rvA1jxZuSjIFsfGtEMU=",

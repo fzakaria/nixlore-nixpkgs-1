@@ -1,27 +1,22 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openai-triton-llvm: fix aarch64 and cross-compilation
-Date: Wed, 15 Nov 2023 02:05:36 +0000
-Message-ID: <267209.rc1393542899@nixpkgs.nixlore.dev>
-In-Reply-To: <267209.rc1392938647@nixpkgs.nixlore.dev>
-References: <267209@nixpkgs.nixlore.dev> <267209.rc1392938647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcodeIntel: 20230808 -> 20231114
+Date: Wed, 15 Nov 2023 02:08:49 +0000
+Message-ID: <267551.rc1393544963@nixpkgs.nixlore.dev>
+In-Reply-To: <267551.rc1393502760@nixpkgs.nixlore.dev>
+References: <267551@nixpkgs.nixlore.dev> <267551.rc1393502760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267209#discussion_r1393542899
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267551#discussion_r1393544963
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openai-triton-llvm/package.nix b/pkgs/by-name/op/openai-triton-llvm/package.nix
-> @@ -69,57 +93,83 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    (lib.cmakeBool "SPHINX_OUTPUT_MAN" buildMan)
-> +    (lib.cmakeBool "SPHINX_WARNINGS_AS_ERRORS" false)
-> +    (lib.cmakeBool "LLVM_INCLUDE_TESTS" buildTests)
-> +    (lib.cmakeBool "MLIR_INCLUDE_TESTS" buildTests)
-> +    (lib.cmakeBool "LLVM_BUILD_TESTS" buildTests)
-> +  ] ++ lib.optionals (!isNative) (let
-> +    nativeToolchainFlags = let
-> +      nativeCC = pkgsBuildBuild.targetPackages.stdenv.cc;
+> diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
+> @@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with lib; {
+>      homepage = "https://www.intel.com/";
+> +    changelog = "https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/releases/tag/${srv.rev}";
 
-Done.
+Thanks, applied.

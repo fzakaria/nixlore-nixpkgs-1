@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python310Packages.pymupdf: override mupdf python bindings version to ensure match
-Date: Wed, 15 Nov 2023 15:02:39 +0000
-Message-ID: <267684.r1732240149@nixpkgs.nixlore.dev>
-In-Reply-To: <267684@nixpkgs.nixlore.dev>
-References: <267684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-web: init at 0.1.0
+Date: Wed, 15 Nov 2023 15:02:53 +0000
+Message-ID: <267674.r1732240664@nixpkgs.nixlore.dev>
+In-Reply-To: <267674@nixpkgs.nixlore.dev>
+References: <267674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267684#pullrequestreview-1732240149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267674#pullrequestreview-1732240664
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

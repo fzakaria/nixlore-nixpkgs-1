@@ -1,44 +1,38 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sourcehut: fix build on Darwin
-Date: Wed, 15 Nov 2023 04:30:48 +0000
-Message-ID: <267589.patch.45be79458308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourcehut: fix build on Darwin
+Date: Wed, 15 Nov 2023 04:36:16 +0000
+Message-ID: <267589.c1811795675@nixpkgs.nixlore.dev>
 In-Reply-To: <267589@nixpkgs.nixlore.dev>
 References: <267589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267589/commits/45be794583088ee1e580fdeabd6348dea476ae1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267589#issuecomment-1811795675
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix test failures by disabline tests that use multiprocessing. On
-Darwin, multiprocessing uses `spawn` instead of `fork` by default,
-resulting in test failures due to pickling errors.
----
- .../applications/version-management/sourcehut/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 267589` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/sourcehut/default.nix b/pkgs/applications/version-management/sourcehut/default.nix
-index 37840f486dc5..8682057b7838 100644
---- a/pkgs/applications/version-management/sourcehut/default.nix
-+++ b/pkgs/applications/version-management/sourcehut/default.nix
-@@ -1,4 +1,6 @@
--{ python3
-+{ lib
-+, stdenv
-+, python3
- , callPackage
- , recurseIntoAttrs
- , nixosTests
-@@ -35,7 +37,9 @@ let
-           hash = "sha256-aRO4JH2KKS74MVFipRkx4rQM6RaB8bbxj2lwRSAMSjA=";
-         };
-         nativeCheckInputs = with super; [ pytestCheckHook mock ];
--        disabledTestPaths = [];
-+        disabledTestPaths = []
-+          # Disable incompatible tests on Darwin.
-+          ++ lib.optionals stdenv.isDarwin [ "test/aaa_profiling" ];
-       });
- 
-       flask-sqlalchemy = super.flask-sqlalchemy.overridePythonAttrs (oldAttrs: rec {
+  20 packages built:
+
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist

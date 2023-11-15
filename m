@@ -1,15 +1,44 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "AlephNought0" <AlephNought0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restic doesn't break stale locks
-Date: Wed, 15 Nov 2023 22:13:30 +0000
-Message-ID: <267690.c1813346538@nixpkgs.nixlore.dev>
-In-Reply-To: <267690@nixpkgs.nixlore.dev>
-References: <267690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xp-pen-deco-01-v2-driver: 3.2.3.230215-1 -> 3.4.9-231023
+Date: Wed, 15 Nov 2023 22:18:18 +0000
+Message-ID: <267753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267690#issuecomment-1813346538
-X-GitHub-Login: robryk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267753
+X-GitHub-Login: AlephNought0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@i077 @bbigras
+## Description of changes
+
+I have noticed that the xp pen driver package for deco 01 v2 drawing tablets had an incorrect link. I also found out that the executable name was changed in the newest package too and so I have made these changes that can be visible in the commit. This is actually my first pull request and I am not 100% sure if I am doing everything correctly. I'd appreciate some feedback!
+
+Fixes #266416
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267753
+base-commit: b43ce4670531b0c07a299a224014c007e00424eb

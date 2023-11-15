@@ -1,40 +1,44 @@
-From: "cu1ch3n" <cu1ch3n@users.noreply.github.com>
+From: "Chen" <i@cuichen.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zim: 0.75.1 -> 0.75.2
-Date: Wed, 15 Nov 2023 18:32:17 +0000
-Message-ID: <267719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zim: 0.75.1 -> 0.75.2
+Date: Wed, 15 Nov 2023 18:32:18 +0000
+Message-ID: <267719.patch.ff7d0f511869@nixpkgs.nixlore.dev>
+In-Reply-To: <267719@nixpkgs.nixlore.dev>
+References: <267719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267719/commits/ff7d0f511869f1f8f100c431c3bd1fafc45f6c5c
 X-GitHub-Login: cu1ch3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267719
-base-commit: 1bafe69ef07e8661c2cb4e769a3769a545ccc078
+ pkgs/applications/office/zim/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/zim/default.nix b/pkgs/applications/office/zim/default.nix
+index c9e787f6d9a7..b21f3edaa532 100644
+--- a/pkgs/applications/office/zim/default.nix
++++ b/pkgs/applications/office/zim/default.nix
+@@ -7,11 +7,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "zim";
+-  version = "0.75.1";
++  version = "0.75.2";
+ 
+   src = fetchurl {
+     url = "https://zim-wiki.org/downloads/zim-${version}.tar.gz";
+-    sha256 = "sha256-iOF11/fhQYlvnpWJidJS1yJVavF7xLxvBl59VCh9A4U=";
++    hash = "sha256-QIkNsFsWeNHEcXhGHHZyJDMMW2lNvdwMJLGxeCZaLdI=";
+   };
+ 
+   buildInputs = [ gtk3 gnome.adwaita-icon-theme ];
+@@ -54,6 +54,7 @@ python3Packages.buildPythonApplication rec {
+     changelog = "https://github.com/zim-desktop-wiki/zim-desktop-wiki/blob/${version}/CHANGELOG.md";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ pSub ];
++    mainProgram = "zim";
+     broken = stdenv.isDarwin; # https://github.com/NixOS/nixpkgs/pull/52658#issuecomment-449565790
+   };
+ }

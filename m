@@ -1,84 +1,48 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tests.cc-wrapper.supported: make it actually build the tests
-Date: Wed, 15 Nov 2023 18:19:48 +0000
-Message-ID: <267717.patch.a1921375228f@nixpkgs.nixlore.dev>
-In-Reply-To: <267717@nixpkgs.nixlore.dev>
-References: <267717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nodePackages.prisma: 5.4.1 -> 5.6.0
+Date: Wed, 15 Nov 2023 18:26:47 +0000
+Message-ID: <267718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267717/commits/a1921375228feefcc9e4e1464f1a973e5e79680f
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267718
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it was building the stdenv only
----
- pkgs/test/default.nix | 36 +++++++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 17 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index 06c275edc70c..d8c5f3208bca 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -39,41 +39,43 @@ with pkgs;
-       name = "cc-wrapper-supported";
-       builtGCC =
-         let
--          names = lib.pipe (attrNames gccTests) ([
--            (filter (n: lib.meta.availableOn stdenv.hostPlatform pkgs.${n}.cc))
-+          inherit (lib) filterAttrs;
-+          sets = lib.pipe gccTests ([
-+            (filterAttrs (_: v: lib.meta.availableOn stdenv.hostPlatform v.stdenv.cc))
-             # Broken
--            (filter (n: n != "gcc49Stdenv"))
--            (filter (n: n != "gccMultiStdenv"))
-+            (filterAttrs (n: _: n != "gcc49Stdenv"))
-+            (filterAttrs (n: _: n != "gccMultiStdenv"))
-           ] ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-             # fails with things like
-             # ld: warning: ld: warning: object file (trunctfsf2_s.o) was built for newer macOS version (11.0) than being linked (10.5)
-             # ld: warning: ld: warning: could not create compact unwind for ___fixunstfdi: register 20 saved somewhere other than in frame
--            (filter (n: n != "gcc11Stdenv"))
-+            (filterAttrs (n: _: n != "gcc11Stdenv"))
-           ]);
-         in
--        toJSON (lib.genAttrs names (name: { name = pkgs.${name};  }));
-+        toJSON sets;
- 
-       builtLLVM =
-         let
--          names = lib.pipe (attrNames llvmTests) ([
--            (filter (n: lib.meta.availableOn stdenv.hostPlatform pkgs.${n}.stdenv.cc))
--            (filter (n: lib.meta.availableOn stdenv.hostPlatform pkgs.${n}.libcxxStdenv.cc))
-+          inherit (lib) filterAttrs;
-+          sets = lib.pipe llvmTests ([
-+            (filterAttrs (_: v: lib.meta.availableOn stdenv.hostPlatform v.clang.stdenv.cc))
-+            (filterAttrs (_: v: lib.meta.availableOn stdenv.hostPlatform v.libcxx.stdenv.cc))
- 
-             # libcxxStdenv broken
-             # fix in https://github.com/NixOS/nixpkgs/pull/216273
-           ] ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-             # libcxx does not build for some reason on aarch64-linux
--            (filter (n: n != "llvmPackages_7"))
-+            (filterAttrs (n: _: n != "llvmPackages_7"))
-           ] ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
--            (filter (n: n != "llvmPackages_5"))
--            (filter (n: n != "llvmPackages_6"))
--            (filter (n: n != "llvmPackages_7"))
--            (filter (n: n != "llvmPackages_8"))
--            (filter (n: n != "llvmPackages_9"))
--            (filter (n: n != "llvmPackages_10"))
-+            (filterAttrs (n: _: n != "llvmPackages_5"))
-+            (filterAttrs (n: _: n != "llvmPackages_6"))
-+            (filterAttrs (n: _: n != "llvmPackages_7"))
-+            (filterAttrs (n: _: n != "llvmPackages_8"))
-+            (filterAttrs (n: _: n != "llvmPackages_9"))
-+            (filterAttrs (n: _: n != "llvmPackages_10"))
-           ]);
-         in
--        toJSON (lib.genAttrs names (name: { stdenv = pkgs.${name}.stdenv; libcxx = pkgs.${name}.libcxxStdenv;  }));
-+        toJSON sets;
-         buildCommand = ''
-           touch $out
-         '';
+Update `prisma-engines` and `nodePackages.prisma` from 5.4.1 to 5.6.0.
+
+* https://github.com/prisma/prisma/releases/tag/5.4.2
+* https://github.com/prisma/prisma/releases/tag/5.5.0
+* https://github.com/prisma/prisma/releases/tag/5.5.1
+* https://github.com/prisma/prisma/releases/tag/5.5.2
+* https://github.com/prisma/prisma/releases/tag/5.6.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267718
+base-commit: 2bd35aaae67490580bdf6c0cb3eef790bfdb8d57

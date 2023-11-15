@@ -1,22 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "YanniPapandreou" <YanniPapandreou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omorfi: add upstream patch for python3.11 to fix build
-Date: Wed, 15 Nov 2023 22:03:38 +0000
-Message-ID: <267367.rc1394879529@nixpkgs.nixlore.dev>
-In-Reply-To: <267367.rc1394846747@nixpkgs.nixlore.dev>
-References: <267367@nixpkgs.nixlore.dev> <267367.rc1394846747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.textual-dev: init at 1.2.1
+Date: Wed, 15 Nov 2023 22:07:47 +0000
+Message-ID: <267542.c1813339090@nixpkgs.nixlore.dev>
+In-Reply-To: <267542@nixpkgs.nixlore.dev>
+References: <267542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267367#discussion_r1394879529
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267542#issuecomment-1813339090
+X-GitHub-Login: YanniPapandreou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/omorfi/default.nix b/pkgs/development/libraries/omorfi/default.nix
-> @@ -24,6 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-UoqdwNWCNOPX6u1YBlnXUcB/fmcvcy/HXbYciVrMBOY=";
->    };
->  
-> +  patches = fetchpatch {
+Thanks for the comments and suggestions :)
 
-Could you please add a comment explaining what the patch does and eventually when it needs to be removed?
+> **EDIT** Also make sure you follow the contribution guidelines for commit messages (:
+
+I am a bit unsure about how to change the existing commit message, I found this link [here](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/changing-a-commit-message#amending-older-or-multiple-commit-messages) but it seems discouraged.

@@ -1,41 +1,42 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 1.26.0 -> 1.26.1
-Date: Wed, 15 Nov 2023 14:58:18 +0000
-Message-ID: <267683.patch.15ee046fe80e@nixpkgs.nixlore.dev>
-In-Reply-To: <267683@nixpkgs.nixlore.dev>
-References: <267683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] python310Packages.pymupdf: override mupdf python bindings version to ensure match
+Date: Wed, 15 Nov 2023 15:00:32 +0000
+Message-ID: <267684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267683/commits/15ee046fe80eddc61029f4f774695122348550e4
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267684
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/syncthing/syncthing/compare/v1.26.0...v1.26.1
-Changelog: https://github.com/syncthing/syncthing/releases/tag/v1.26.1
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 042f623366db..35c6620c34c4 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -13,13 +13,13 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.26.0";
-+      version = "1.26.1";
- 
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         rev = "v${version}";
--        hash = "sha256-JsjZzOYBQ5DD7BsBq/lO2AZvC3Rx4mGr5cUJEU6ufNc=";
-+        hash = "sha256-R7JTHlNP1guKRfiDjPVi1lnvfUAXuPDNDAMTGmbj3Hc=";
-       };
- 
-       vendorHash = "sha256-XYXIj+7xe33hCYM6Z9tqGSgr/P0LVlaPNf3T0PrxU7I=";
+Fixes broken python310Packages.pymupdf build on Hydra: https://hydra.nixos.org/build/240865389
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267684
+base-commit: eba04b34853b367e577138767ba1d0500922855b

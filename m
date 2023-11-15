@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hledger-utils
-Date: Wed, 15 Nov 2023 20:51:22 +0000
-Message-ID: <267682.c1813244002@nixpkgs.nixlore.dev>
-In-Reply-To: <267682@nixpkgs.nixlore.dev>
-References: <267682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stern: 1.26.0 -> 1.27.0
+Date: Wed, 15 Nov 2023 20:58:41 +0000
+Message-ID: <267728.merged.1700081921@nixpkgs.nixlore.dev>
+In-Reply-To: <267728@nixpkgs.nixlore.dev>
+References: <267728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267682#issuecomment-1813244002
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267728
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for the quick response! This is a good start.
+Merged into master as 57402c04bfe29c53cdb65f140949170b93f82c73.

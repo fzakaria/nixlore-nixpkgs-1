@@ -1,54 +1,67 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mkosi: cleanup wrapping
-Date: Wed, 15 Nov 2023 17:39:44 +0000
-Message-ID: <267707.patch.28a41e21cbdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mkosi: add man page
+Date: Wed, 15 Nov 2023 17:39:45 +0000
+Message-ID: <267707.patch.3f5b64f3c751@nixpkgs.nixlore.dev>
 In-Reply-To: <267707@nixpkgs.nixlore.dev>
 References: <267707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267707/commits/28a41e21cbdf2077f5b2058eef72bc6392e3c50c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267707/commits/3f5b64f3c751a02e920c5b296811b0dffbcf2d9a
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/virtualization/mkosi/default.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/tools/virtualization/mkosi/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
-index 704e0ff86c90..6b23aeeb9e02 100644
+index 6b23aeeb9e02..9e56a1b425af 100644
 --- a/pkgs/tools/virtualization/mkosi/default.nix
 +++ b/pkgs/tools/virtualization/mkosi/default.nix
-@@ -89,10 +89,6 @@ buildPythonApplication rec {
-     wheel
-   ];
+@@ -5,6 +5,7 @@
+ , python3
+ , bubblewrap
+ , systemd
++, pandoc
  
--  makeWrapperArgs = [
--    "--set MKOSI_INTERPRETER ${python3pefile}/bin/python3"
--  ];
--
-   propagatedBuildInputs = [
-     systemdForMkosi
-     bubblewrap
-@@ -100,15 +96,15 @@ buildPythonApplication rec {
+   # Python packages
+ , setuptools
+@@ -63,6 +64,8 @@ buildPythonApplication rec {
+   version = "19";
+   format = "pyproject";
+ 
++  outputs = [ "out" "man" ];
++
+   src = fetchFromGitHub {
+     owner = "systemd";
+     repo = "mkosi";
+@@ -84,6 +87,7 @@ buildPythonApplication rec {
+   '';
+ 
+   nativeBuildInputs = [
++    pandoc
+     setuptools
+     setuptools-scm
+     wheel
+@@ -96,10 +100,19 @@ buildPythonApplication rec {
      qemu
    ];
  
--  postInstall = ''
--    wrapProgram $out/bin/mkosi \
--      --prefix PYTHONPATH : "$PYTHONPATH"
--  '';
--
++  postBuild = ''
++    ./tools/make-man-page.sh
++  '';
++
    checkInputs = [
      pytestCheckHook
    ];
  
-+  makeWrapperArgs = [
-+    "--set MKOSI_INTERPRETER ${python3pefile}/bin/python3"
-+    "--prefix PYTHONPATH : \"$PYTHONPATH\""
-+  ];
++  postInstall = ''
++    mkdir -p $out/share/man/man1
++    mv mkosi/resources/mkosi.1 $out/share/man/man1/
++  '';
 +
-   meta = with lib; {
-     description = "Build legacy-free OS images";
-     homepage = "https://github.com/systemd/mkosi";
+   makeWrapperArgs = [
+     "--set MKOSI_INTERPRETER ${python3pefile}/bin/python3"
+     "--prefix PYTHONPATH : \"$PYTHONPATH\""

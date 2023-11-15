@@ -1,22 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gekko: init at 1.0.6
-Date: Wed, 15 Nov 2023 13:21:06 +0000
-Message-ID: <267470.r1732019563@nixpkgs.nixlore.dev>
-In-Reply-To: <267470@nixpkgs.nixlore.dev>
-References: <267470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/forgejo: changelog and migration instructions
+Date: Wed, 15 Nov 2023 13:39:19 +0000
+Message-ID: <267248.rc1394213109@nixpkgs.nixlore.dev>
+In-Reply-To: <267248.rc1392762330@nixpkgs.nixlore.dev>
+References: <267248@nixpkgs.nixlore.dev> <267248.rc1392762330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267470#pullrequestreview-1732019563
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267248#discussion_r1394213109
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
 
-Code lgtm, but could you please format the code with nixpkgs-fmt?
-
-```
-$ nix shell nixpkgs#nixpkgs-fmt
-$ nixpkgs-fmt pkgs/development/python-modules/gekko/default.nix
-```
+:heavy_check_mark:

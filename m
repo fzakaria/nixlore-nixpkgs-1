@@ -1,40 +1,62 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zincsearch: 0.4.7 -> 0.4.9
-Date: Wed, 15 Nov 2023 12:00:04 +0000
-Message-ID: <267660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zincsearch: 0.4.7 -> 0.4.9
+Date: Wed, 15 Nov 2023 12:00:05 +0000
+Message-ID: <267660.patch.a8a6eca1d9cc@nixpkgs.nixlore.dev>
+In-Reply-To: <267660@nixpkgs.nixlore.dev>
+References: <267660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267660/commits/a8a6eca1d9cc09306edebfb439083edbd6b219ef
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267660
-base-commit: e501d77fd718037277994cf340aa3b2c8c3e4307
+ pkgs/servers/search/zincsearch/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix            | 4 +++-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/search/zincsearch/default.nix b/pkgs/servers/search/zincsearch/default.nix
+index b9316756b193..a5b17b9825b6 100644
+--- a/pkgs/servers/search/zincsearch/default.nix
++++ b/pkgs/servers/search/zincsearch/default.nix
+@@ -5,12 +5,12 @@
+ }:
+ 
+ let
+-  version = "0.4.7";
++  version = "0.4.9";
+   src = fetchFromGitHub {
+     owner = "zinclabs";
+     repo = "zincsearch";
+     rev = "v${version}";
+-    hash = "sha256-6ZwEH9Xm+iIZ0SDa8qb82lIN3KU6DMe2wt0q9doKgkE=";
++    hash = "sha256-NIrLhbtpk1mFbWRFPxkH1r4mBiwT488MYBjRgIV7igE=";
+   };
+ 
+   webui = buildNpmPackage {
+@@ -40,7 +40,7 @@ buildGoModule rec {
+     cp -r ${webui}/share/zinc-ui web/dist
+   '';
+ 
+-  vendorHash = "sha256-/uZh50ImKWW7vYMfRqTbTAMUoRTZ9jXMbc3K16wYJkE=";
++  vendorHash = "sha256-kP7QlES7VpZrOS4TGOFB9qciXGBEUVqzVLhz+2KiK98=";
+   subPackages = [ "cmd/zincsearch" ];
+ 
+   ldflags = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fa3db4d3dba3..d211951139b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15261,7 +15261,9 @@ with pkgs;
+ 
+   zip = callPackage ../tools/archivers/zip { };
+ 
+-  zincsearch = callPackage ../servers/search/zincsearch { };
++  zincsearch = callPackage ../servers/search/zincsearch {
++    buildGoModule = buildGo120Module;
++  };
+ 
+   zkfuse = callPackage ../tools/filesystems/zkfuse { };
+ 

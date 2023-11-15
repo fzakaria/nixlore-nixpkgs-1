@@ -1,41 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ginkgo: 2.13.0 -> 2.13.1
-Date: Wed, 15 Nov 2023 20:00:05 +0000
-Message-ID: <267730.patch.cbfcf708229b@nixpkgs.nixlore.dev>
-In-Reply-To: <267730@nixpkgs.nixlore.dev>
-References: <267730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoist-electron: 8.9.3 -> 8.10.1
+Date: Wed, 15 Nov 2023 20:01:01 +0000
+Message-ID: <267602.c1813180613@nixpkgs.nixlore.dev>
+In-Reply-To: <267602@nixpkgs.nixlore.dev>
+References: <267602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267730/commits/cbfcf708229b7458d78dcef420c4cdc1447b0720
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267602#issuecomment-1813180613
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ginkgo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I get a build failure:
 
-diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
-index daf27a1d2af4..73f0bc8093a4 100644
---- a/pkgs/development/tools/ginkgo/default.nix
-+++ b/pkgs/development/tools/ginkgo/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "ginkgo";
--  version = "2.13.0";
-+  version = "2.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "onsi";
-     repo = "ginkgo";
-     rev = "v${version}";
--    sha256 = "sha256-N+O8qjSOBv7UVcFZ4BOUFoj+qfN0d2rBHO7d8FBtayY=";
-+    sha256 = "sha256-r2tAYH8E1j/gC+IRwcOv0Frcgd2RKEZjVzmuzOOhR7A=";
-   };
--  vendorHash = "sha256-wUpWvq6iiS9HkCi4ztXLNs1nCgAomyUo8YaFcElnfeI=";
-+  vendorHash = "sha256-5dEKb+KnUZTxSSoaOH1GpqMmYdLcXKMs2nq0SvR2pUs=";
- 
-   # integration tests expect more file changes
-   # types tests are missing CodeLocation
+```
+error: builder for '/nix/store/vk5lrg3yizbvgpx19bfn0w07rhkakixj-todoist-electron.drv' failed with exit code 1;
+       last 2 log lines:
+       > mv: missing destination file operand after '/nix/store/qlrag7vpjadv6b1lkgb32dm95km3bzdj-todoist-electron/bin/todoist-electron'
+       > Try 'mv --help' for more information.
+       For full logs, run 'nix log /nix/store/vk5lrg3yizbvgpx19bfn0w07rhkakixj-todoist-electron.drv'.
+error: 1 dependencies of derivation '/nix/store/gw15951bhwg9l2cj88sv959bnqzhmdww-review-shell.drv' failed to build
+```
+
+but the pname thing does appear to be fixed, thanks :)
+
+I found #262506 in the meantime which seems like it might fix the underlying problem.

@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinx-llms-txt: 0.7.1 -> 0.8.0
-Date: Sat, 12 Dec 2026 17:53:14 +0000
-Message-ID: <601442.patch.a25120cf91a7@nixpkgs.nixlore.dev>
-In-Reply-To: <601442@nixpkgs.nixlore.dev>
-References: <601442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cinny: 3.1.0 -> 3.2.0
+Date: Wed, 15 Nov 2023 22:35:58 +0000
+Message-ID: <267754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601442/commits/a25120cf91a72acabe69e57017b88fd9307fea0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267754
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sphinx-llms-txt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/sphinx-llms-txt/default.nix b/pkgs/development/python-modules/sphinx-llms-txt/default.nix
-index 11c9ed1270a6..00cd8a1f7048 100644
---- a/pkgs/development/python-modules/sphinx-llms-txt/default.nix
-+++ b/pkgs/development/python-modules/sphinx-llms-txt/default.nix
-@@ -8,14 +8,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "sphinx-llms-txt";
--  version = "0.7.1";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jdillard";
-     repo = "sphinx-llms-txt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9uj5UYl6/TppGd3zuGUpxiY9U6/65ffWDPKaX7ut4zg=";
-+    hash = "sha256-/DJYWj7JsilvA2AG2t/wPGdlZ5zlZ+7ej3SxQ1qtdfM=";
-   };
- 
-   build-system = [
+Update `cinny` and `cinny-desktop` to 3.2.0.
+[Changelog](https://github.com/cinnyapp/cinny/releases/tag/v3.2.0)
+
+Couldn't build it as npm kept timing out. Perhaps OfBorg or others can.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267754
+base-commit: 933a101ab0af4a9754459189c0a754f5bc4d5494

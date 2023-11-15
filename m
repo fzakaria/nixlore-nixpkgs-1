@@ -1,27 +1,35 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docuseal: init at 2.1.7
-Date: Tue, 14 Nov 2023 22:40:40 +0000
-Message-ID: <266880.rc1393398637@nixpkgs.nixlore.dev>
-In-Reply-To: <266880.rc1393370170@nixpkgs.nixlore.dev>
-References: <266880@nixpkgs.nixlore.dev> <266880.rc1393370170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] abella: add chen as maintainer
+Date: Wed, 15 Nov 2023 00:01:25 +0000
+Message-ID: <266947.rc1393460728@nixpkgs.nixlore.dev>
+In-Reply-To: <266947.patch.37c0c799be89@nixpkgs.nixlore.dev>
+References: <266947@nixpkgs.nixlore.dev> <266947.patch.37c0c799be89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266880#discussion_r1393398637
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266947#discussion_r1393460728
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/docuseal.nix b/nixos/modules/services/web-apps/docuseal.nix
-> @@ -0,0 +1,174 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3079,6 +3079,12 @@
 > [...]
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        ExecStartPre = pkgs.writeShellScript "docuseal-pre-script" ''
-> +          cat > /var/lib/docuseal/docuseal.env <<EOF
-> +          SECRET_KEY_BASE="$(cat ${cfg.secretKeyBaseFile})"
-> +          EOF
-> +        '';
-> +        ExecStart = "${cfg.package}/bin/rails server --pid=/var/lib/docuseal/docuseal.pids";
+>      name = "Mikhail Chekan";
+>    };
+> +  chen = {
+> +    email = "i@cuichen.cc";
+> +    github = "cu1ch3n";
+> +    githubId = 80438676;
+> +    name = "Chen Cui";
+> +  };
 
-the `--pid` flag is for ruby. If this is not present, then ruby want to place it next to its application ( into `/nix/store/`)
+```suggestion
+  cu1ch3n = {
+    email = "i@cuichen.cc";
+    github = "cu1ch3n";
+    githubId = 80438676;
+    name = "Chen Cui";
+  };
+```
+You should use your github username `cu1ch3n` as the handle.

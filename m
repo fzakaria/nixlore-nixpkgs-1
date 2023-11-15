@@ -1,46 +1,20 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: Darwin fixes
-Date: Wed, 15 Nov 2023 03:37:22 +0000
-Message-ID: <267580.c1811758409@nixpkgs.nixlore.dev>
-In-Reply-To: <267580@nixpkgs.nixlore.dev>
-References: <267580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/kernel: correct kernelPatches.extraConfig documentation
+Date: Wed, 15 Nov 2023 03:40:36 +0000
+Message-ID: <267583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267580#issuecomment-1811758409
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267583
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267580` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.05`, triggered by a label in #262595.
 
-  4 packages marked as broken and skipped:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- perl536Packages.SysVirt
-- perl536Packages.SysVirt.devdoc
-- perl538Packages.SysVirt
-- perl538Packages.SysVirt.devdoc
-
-  21 packages built:
-
-- appvm
-- docker-machine-kvm
-- libvirt
-- libvirt-glib
-- libvirt-glib.dev
-- libvirt-glib.devdoc
-- mgmt
-- nixops_unstable
-- nixops_unstable.dist
-- ocamlPackages.ocaml_libvirt
-- python310Packages.libvirt
-- python310Packages.libvirt.dist
-- python311Packages.libvirt
-- python311Packages.libvirt.dist
-- rubyPackages.ruby-libvirt
-- rubyPackages_3_0.ruby-libvirt
-- rubyPackages_3_2.ruby-libvirt
-- rubyPackages_3_3.ruby-libvirt
-- virt-manager
-- virt-manager.dist
-- virt-viewer
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267583
+base-commit: d4b5a67bbe9ef750bd2fdffd4cad400dd5553af8

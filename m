@@ -1,42 +1,45 @@
-From: "ajs124" <git@ajs124.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] docs/hooks/qt-4: remove
-Date: Wed, 15 Nov 2023 09:29:34 +0000
-Message-ID: <267639.patch.2b08a064e110@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] act: 0.2.53 -> 0.2.54
+Date: Wed, 15 Nov 2023 09:29:35 +0000
+Message-ID: <267639.patch.f6c77eff28a0@nixpkgs.nixlore.dev>
 In-Reply-To: <267639@nixpkgs.nixlore.dev>
 References: <267639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267639/commits/2b08a064e11062e6ef3d995fe3c30c2ad671abd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267639/commits/f6c77eff28a0feb9fd397577392c38b55158abc5
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was missed when qt4 was removed
----
- doc/hooks/index.md        | 1 -
- doc/hooks/qt-4.section.md | 3 ---
- 2 files changed, 4 deletions(-)
- delete mode 100644 doc/hooks/qt-4.section.md
+Diff: https://github.com/nektos/act/compare/refs/tags/v0.2.53...v0.2.54
 
-diff --git a/doc/hooks/index.md b/doc/hooks/index.md
-index 363d627e5258..1534ef85ccb9 100644
---- a/doc/hooks/index.md
-+++ b/doc/hooks/index.md
-@@ -25,7 +25,6 @@ perl.section.md
- pkg-config.section.md
- postgresql-test-hook.section.md
- python.section.md
--qt-4.section.md
- scons.section.md
- tetex-tex-live.section.md
- unzip.section.md
-diff --git a/doc/hooks/qt-4.section.md b/doc/hooks/qt-4.section.md
-deleted file mode 100644
-index 4b704df49597..000000000000
---- a/doc/hooks/qt-4.section.md
-+++ /dev/null
-@@ -1,3 +0,0 @@
--# Qt 4 {#qt-4}
--
--Sets the `QTDIR` environment variable to Qt’s path.
+Changelog: https://github.com/nektos/act/releases/tag/v0.2.54
+---
+ pkgs/development/tools/misc/act/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
+index a001f9f6d3ac..567e93efd67e 100644
+--- a/pkgs/development/tools/misc/act/default.nix
++++ b/pkgs/development/tools/misc/act/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "act";
+-  version = "0.2.53";
++  version = "0.2.54";
+ 
+   src = fetchFromGitHub {
+     owner = "nektos";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-p2ujmHWIBUcH5UpHHO72ddqSb1C0gWAyKUIT9E6Oyxk=";
++    hash = "sha256-1DYK47pucEh423ySyBy3hwi6QeB/nNQvwapEJZYRX8E=";
+   };
+ 
+-  vendorHash = "sha256-W50NodoaKY7s4x7Goyvydxd5Q2lz9m9pFwgcQ9wRGVM=";
++  vendorHash = "sha256-45UPm7ThTSRTgzaD4tXoTaeT4hRlMKn01mvgJS1I7zI=";
+ 
+   doCheck = false;
+ 

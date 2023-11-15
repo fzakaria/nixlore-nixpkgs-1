@@ -1,48 +1,20 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: consistent phases header
-Date: Wed, 15 Nov 2023 10:42:21 +0000
-Message-ID: <267647.patch.3b4b805561f1@nixpkgs.nixlore.dev>
-In-Reply-To: <267647@nixpkgs.nixlore.dev>
-References: <267647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhk-agent: 3.1.0 -> 3.2.0
+Date: Wed, 15 Nov 2023 10:42:48 +0000
+Message-ID: <267558.c1812229051@nixpkgs.nixlore.dev>
+In-Reply-To: <267558@nixpkgs.nixlore.dev>
+References: <267558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267647/commits/3b4b805561f11699c3597564ef34077e1e2ef719
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267558#issuecomment-1812229051
+X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make phases header consistent for all phases.
+Result of `nixpkgs-review pr 267558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`Running phase:` is from an old nix ux doc from 2020
+  2 packages built:
 
-https://github.com/tweag/nix-ux/blob/master/first_steps_with_nix_v2.md
-
-Co-authored-by: Artturin <Artturin@artturin.com>
----
- pkgs/stdenv/generic/setup.sh | 12 +-----------
- 1 file changed, 1 insertion(+), 11 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 37c10fb2957b..780ef709683b 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1495,17 +1495,7 @@ distPhase() {
- 
- showPhaseHeader() {
-     local phase="$1"
--    case "$phase" in
--        unpackPhase) echo "unpacking sources";;
--        patchPhase) echo "patching sources";;
--        configurePhase) echo "configuring";;
--        buildPhase) echo "building";;
--        checkPhase) echo "running tests";;
--        installPhase) echo "installing";;
--        fixupPhase) echo "post-installation fixup";;
--        installCheckPhase) echo "running install tests";;
--        *) echo "$phase";;
--    esac
-+    echo "Running phase: $phase"
- }
- 
- 
+- uhk-agent
+- uhk-udev-rules

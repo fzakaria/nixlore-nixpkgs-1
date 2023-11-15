@@ -1,42 +1,35 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] saleae-logic-2: 2.4.9 -> 2.4.12
-Date: Wed, 15 Nov 2023 01:30:42 +0000
-Message-ID: <267573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] saleae-logic-2: 2.4.9 -> 2.4.12
+Date: Wed, 15 Nov 2023 01:30:43 +0000
+Message-ID: <267573.patch.ba564b71a0b8@nixpkgs.nixlore.dev>
+In-Reply-To: <267573@nixpkgs.nixlore.dev>
+References: <267573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267573/commits/ba564b71a0b8e578fba197cc76a48d6e5aa317b4
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bumped saleae-logic to the latest version.  This was required for me to use a recently purchased device. It wouldn't work with the older version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267573
-base-commit: 4e904232543c886393d510c48b829143878725f5
+ pkgs/development/tools/misc/saleae-logic-2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/saleae-logic-2/default.nix b/pkgs/development/tools/misc/saleae-logic-2/default.nix
+index bd12125d83bd..c15e7f6451be 100644
+--- a/pkgs/development/tools/misc/saleae-logic-2/default.nix
++++ b/pkgs/development/tools/misc/saleae-logic-2/default.nix
+@@ -1,10 +1,10 @@
+ { lib, fetchurl, makeDesktopItem, appimageTools }:
+ let
+   name = "saleae-logic-2";
+-  version = "2.4.9";
++  version = "2.4.12";
+   src = fetchurl {
+     url = "https://downloads.saleae.com/logic2/Logic-${version}-linux-x64.AppImage";
+-    hash = "sha256-zM5XztFv+A7cNMqNPGAO5i0B45w6AMyRL4OR+tG03JY=";
++    hash = "sha256-QqGtozLZtrS5UgnLmsKWxqbcTykLhlossVxuN4WNYzo=";
+   };
+   desktopItem = makeDesktopItem {
+     inherit name;

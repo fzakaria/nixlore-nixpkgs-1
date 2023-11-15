@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.adafruit-platformdetect: 3.53.0 -> 3.54.0
-Date: Wed, 15 Nov 2023 21:31:25 +0000
-Message-ID: <267748.patch.cf7426f3f6fa@nixpkgs.nixlore.dev>
-In-Reply-To: <267748@nixpkgs.nixlore.dev>
-References: <267748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] quartus-prime-lite: expose all modelsim programs
+Date: Wed, 15 Nov 2023 21:31:56 +0000
+Message-ID: <267749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267748/commits/cf7426f3f6fa78ae089481dc853d25bb3381b30e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267749
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #265921.
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index e7ed02bbe043..97966e6bb33e 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "adafruit-platformdetect";
--  version = "3.53.0";
-+  version = "3.54.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Adafruit-PlatformDetect";
-     inherit version;
--    hash = "sha256-P6oR9Aszj2yj2w+2hAjCMDwngJ+uuUNLpgZooYImzyk=";
-+    hash = "sha256-P+f7eBqD0/KIEry/807dQQCvtokB2cYu4i0H6CTYIWg=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267749
+base-commit: 48f92ae9de20777628d2a92d9d50fb4e2ab3d0f1

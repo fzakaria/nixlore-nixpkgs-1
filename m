@@ -1,48 +1,65 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cvise: fix shebang for `--command=` option
-Date: Wed, 15 Nov 2023 20:18:53 +0000
-Message-ID: <267736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cvise: fix shebang for `--command=` option
+Date: Wed, 15 Nov 2023 20:18:54 +0000
+Message-ID: <267736.patch.4fa9300cb0e3@nixpkgs.nixlore.dev>
+In-Reply-To: <267736@nixpkgs.nixlore.dev>
+References: <267736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267736/commits/4fa9300cb0e3a73f7195bf71fac949b950b089b7
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream `cvise` changed the way it encodes shebang from hardcoded value to `/bin` + value:
+Upstream `cvise` changed the way it encodes shebang from hardcoded value
+to `/bin` + value:
 
 https://github.com/marxin/cvise/commit/d99d82ce8e9d0991e629eb693f6a1187dc752938
 
 This broke `nixpkgs` substitute hack and broke the option.
 
-I proposed upstream to use `/usr/bin/env bash` indirection instead. This change pulls in this proposed change.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I proposed upstream to use `/usr/bin/env bash` indirection instead. This
+change pulls in this proposed change.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267736
-base-commit: 61202fc8677a6e9e0a82eb6610eeef28852fc790
+ pkgs/development/tools/misc/cvise/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/cvise/default.nix b/pkgs/development/tools/misc/cvise/default.nix
+index 56bd85b77218..f65b0386cfd8 100644
+--- a/pkgs/development/tools/misc/cvise/default.nix
++++ b/pkgs/development/tools/misc/cvise/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonApplication
+ , fetchFromGitHub
++, fetchpatch
+ , bash
+ , cmake
+ , colordiff
+@@ -29,6 +30,14 @@ buildPythonApplication rec {
+   patches = [
+     # Refer to unifdef by absolute path.
+     ./unifdef.patch
++
++    # Refer to shell via /usr/bin/env:
++    #   https://github.com/marxin/cvise/pull/121
++    (fetchpatch {
++      name = "env-shell.patch";
++      url = "https://github.com/marxin/cvise/commit/6a416eb590be978a2ad25c610974fdde84e88651.patch";
++      hash = "sha256-Kn6+TXP+wJpMs6jrgsa9OwjXf6vmIgGzny8jg3dfKWA=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -37,10 +46,6 @@ buildPythonApplication rec {
+     substituteInPlace CMakeLists.txt \
+       --replace " -Werror " " "
+ 
+-    # 'cvise --command=...' generates a script with hardcoded shebang.
+-    substituteInPlace cvise.py \
+-      --replace "#!/bin/bash" "#!${bash}/bin/bash"
+-
+     substituteInPlace cvise/utils/testing.py \
+       --replace "'colordiff --version'" "'${colordiff}/bin/colordiff --version'" \
+       --replace "'colordiff'" "'${colordiff}/bin/colordiff'"

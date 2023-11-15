@@ -1,40 +1,52 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] containerlab: 0.46.2 -> 0.48.1
-Date: Wed, 15 Nov 2023 08:25:36 +0000
-Message-ID: <267623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] containerlab: 0.46.2 -> 0.48.1
+Date: Wed, 15 Nov 2023 08:25:37 +0000
+Message-ID: <267623.patch.22070a0332fa@nixpkgs.nixlore.dev>
+In-Reply-To: <267623@nixpkgs.nixlore.dev>
+References: <267623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267623/commits/22070a0332fa6cbc3f2beb14de12102f78d4e5ec
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267623
-base-commit: 2c9f89036cb1dad1419d98945879634fcc8a1ed8
+ pkgs/tools/networking/containerlab/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/containerlab/default.nix b/pkgs/tools/networking/containerlab/default.nix
+index 0a8b02af7cf5..856a21cb9679 100644
+--- a/pkgs/tools/networking/containerlab/default.nix
++++ b/pkgs/tools/networking/containerlab/default.nix
+@@ -6,18 +6,18 @@
+ 
+ buildGoModule rec {
+   pname = "containerlab";
+-  version = "0.46.2";
++  version = "0.48.1";
+ 
+   src = fetchFromGitHub {
+     owner = "srl-labs";
+     repo = "containerlab";
+     rev = "v${version}";
+-    hash = "sha256-TzHTiAcN57FDdKBkZq5YwFwjP3s6OmN3431XGoMgnwI=";
++    hash = "sha256-k166J9algbbwGMG65Sr0sshwhLwo5M7JDtGnG4AKZJM=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  vendorHash = "sha256-3ALEwpFDnbSoTm3bxHZmRGkw1DeQ4Ikl6PpTosa1S6E=";
++  vendorHash = "sha256-w5lwZTSG6OI85P/swjK3NtovMqfgttr9DC+CPSKlpKQ=";
+ 
+   ldflags = [
+     "-s"
+@@ -41,6 +41,6 @@ buildGoModule rec {
+     changelog = "https://github.com/srl-labs/containerlab/releases/tag/${src.rev}";
+     license = licenses.bsd3;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ janik ];
++    maintainers = with maintainers; [ aaronjheng ];
+   };
+ }

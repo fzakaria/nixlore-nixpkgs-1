@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_4-full: disable glslang
-Date: Wed, 15 Nov 2023 22:42:23 +0000
-Message-ID: <267700.merged.1700088143@nixpkgs.nixlore.dev>
-In-Reply-To: <267700@nixpkgs.nixlore.dev>
-References: <267700@nixpkgs.nixlore.dev>
+Subject: Package request: swimlane-python
+Date: Wed, 15 Nov 2023 22:43:23 +0000
+Message-ID: <267756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267700
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267756
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 1181aa74bcba03558eb18db93823a70305ddc56d.
+**Project description**
+
+> Python driver for the [Swimlane](http://swimlane.com/) API
+
+**Metadata**
+
+* homepage URL: https://swimlane.com/
+* source URL: https://github.com/swimlane/swimlane-python
+* license: AGPL-3.0 license 
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/267756

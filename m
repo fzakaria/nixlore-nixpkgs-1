@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-boot: add option to boot from systemd-stub
-Date: Wed, 15 Nov 2023 19:22:38 +0000
-Message-ID: <265273.rc1394675830@nixpkgs.nixlore.dev>
+Date: Wed, 15 Nov 2023 21:16:35 +0000
+Message-ID: <265273.rc1394812610@nixpkgs.nixlore.dev>
 In-Reply-To: <265273.rc1393384309@nixpkgs.nixlore.dev>
 References: <265273@nixpkgs.nixlore.dev> <265273.rc1393384309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265273#discussion_r1394675830
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265273#discussion_r1394812610
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  systemdUkify = pkgs.systemdMinimal.override {
 
-Honestly, Goblin (the Rust PE library) is like two PRs away (by me) to replace ukify if anyone is interested to help towards this and get this to completion. I am focusing on signing stuff because it's much harder to get right but the objcopy-like feature is pretty easy to replicate, just adding sections around until satisfied.
+Yeah I do agree maintaining a set of objcopy commands could get pretty unwieldy. I think one systemd variant that has `withUkify = true` would be better than multiple systemd variants throughout the entire nixos system, maybe it should be enabled by default?

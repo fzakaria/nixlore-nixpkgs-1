@@ -1,46 +1,94 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] esphome: 2023.10.6 -> 2023.11.0
-Date: Wed, 15 Nov 2023 14:06:41 +0000
-Message-ID: <267673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] esphome: 2023.10.6 -> 2023.11.0
+Date: Wed, 15 Nov 2023 14:06:42 +0000
+Message-ID: <267673.patch.197035e8777d@nixpkgs.nixlore.dev>
+In-Reply-To: <267673@nixpkgs.nixlore.dev>
+References: <267673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267673/commits/197035e8777d9540df39fdeb63710baf4050ec99
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/esphome/esphome/releases/tag/2023.11.0
-
-and updates its dependencies
-
-Tested on various ESP8266 devices.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267673
-base-commit: c98e44c92646e00c894a1bde6c3e1669421a21c0
+ pkgs/tools/misc/esphome/dashboard.nix |  4 ++--
+ pkgs/tools/misc/esphome/default.nix   | 11 ++++++-----
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/misc/esphome/dashboard.nix b/pkgs/tools/misc/esphome/dashboard.nix
+index ceb416c65290..f5bd9910569f 100644
+--- a/pkgs/tools/misc/esphome/dashboard.nix
++++ b/pkgs/tools/misc/esphome/dashboard.nix
+@@ -5,12 +5,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "esphome-dashboard";
+-  version = "20230904.0";
++  version = "20231107.0";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-b+NlWekNXbGvhLQlQqFtSSsO99J+ldS6NddlK3lykeA=";
++    hash = "sha256-84iM987nxNidMObnbY3lt78xRbN9USNtqQzfOzkd17k=";
+   };
+ 
+   # no tests
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+index 8413dde76961..33d26ad06e02 100644
+--- a/pkgs/tools/misc/esphome/default.nix
++++ b/pkgs/tools/misc/esphome/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , callPackage
+-, python3
++, python3Packages
+ , fetchFromGitHub
+ , platformio
+ , esptool_3
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let
+-  python = python3.override {
++  python = python3Packages.python.override {
+     packageOverrides = self: super: {
+       esphome-dashboard = self.callPackage ./dashboard.nix {};
+     };
+@@ -16,14 +16,14 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "esphome";
+-  version = "2023.10.6";
++  version = "2023.11.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-GqZSQVQnxLj0JrUrCMB5+RmxcJRU6ErIDGP8WaMolXk=";
++    hash = "sha256-965gjYQmdsx4G4HJdBYx8u1jvAk48fLRP8QXDv1eQLM=";
+   };
+ 
+   postPatch = ''
+@@ -45,6 +45,7 @@ python.pkgs.buildPythonApplication rec {
+   # - validate_pillow_installed
+   propagatedBuildInputs = with python.pkgs; [
+     aioesphomeapi
++    argcomplete
+     click
+     colorama
+     cryptography
+@@ -72,7 +73,7 @@ python.pkgs.buildPythonApplication rec {
+     "--set ESPHOME_USE_SUBPROCESS ''"
+   ];
+ 
+-  nativeCheckInputs = with python.pkgs; [
++  nativeCheckInputs = with python3Packages; [
+     hypothesis
+     mock
+     pytest-asyncio

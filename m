@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mariadb-connector-java: 3.2.0 -> 3.3.0
-Date: Wed, 15 Nov 2023 12:46:06 +0000
-Message-ID: <267459.merged.1700052366@nixpkgs.nixlore.dev>
-In-Reply-To: <267459@nixpkgs.nixlore.dev>
-References: <267459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-applets: unstable-2023-10-04 -> unstable-2023-11-13
+Date: Wed, 15 Nov 2023 12:49:19 +0000
+Message-ID: <267478.merged.1700052559@nixpkgs.nixlore.dev>
+In-Reply-To: <267478@nixpkgs.nixlore.dev>
+References: <267478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267459
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267478
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acfb6b3642d1e47e1206aa8bfbba522629fd9805.
+Merged into master as c5322227c7c8ba8987c544d7a6e51856073c5f1a.

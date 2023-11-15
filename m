@@ -1,15 +1,16 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegraf: 1.28.3 -> 1.28.4
-Date: Wed, 15 Nov 2023 02:17:32 +0000
-Message-ID: <267343.merged.1700014652@nixpkgs.nixlore.dev>
-In-Reply-To: <267343@nixpkgs.nixlore.dev>
-References: <267343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openai-triton-llvm: fix aarch64 and cross-compilation
+Date: Wed, 15 Nov 2023 02:49:15 +0000
+Message-ID: <267209.c1811726186@nixpkgs.nixlore.dev>
+In-Reply-To: <267209@nixpkgs.nixlore.dev>
+References: <267209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267343
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267209#issuecomment-1811726186
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34c6caa920a812b89bded948629a69cc992aee26.
+I just realized I messed up badly with the cross code.
+All of those should be "out", not "dev"/"lib".

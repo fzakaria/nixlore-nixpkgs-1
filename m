@@ -1,17 +1,15 @@
-From: "ctron" <ctron@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trunk-ng: 0.17.10 -> 0.17.11
-Date: Wed, 15 Nov 2023 09:31:26 +0000
-Message-ID: <267586.r1731600410@nixpkgs.nixlore.dev>
-In-Reply-To: <267586@nixpkgs.nixlore.dev>
-References: <267586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv: consistent phases header
+Date: Wed, 15 Nov 2023 09:34:31 +0000
+Message-ID: <267639.c1812102097@nixpkgs.nixlore.dev>
+In-Reply-To: <267639@nixpkgs.nixlore.dev>
+References: <267639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267586#pullrequestreview-1731600410
-X-GitHub-Login: ctron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267639#issuecomment-1812102097
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ctron <ctron@users.noreply.github.com>
+This should be revised to `staging`

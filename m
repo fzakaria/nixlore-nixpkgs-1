@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] feat(bats): bats-libs add pre/postinstall hook and use finalAttrs, update bats-file to 0.4.0 and add bats-detik
-Date: Tue, 14 Nov 2023 22:27:59 +0000
-Message-ID: <265652.r1730933796@nixpkgs.nixlore.dev>
+Date: Wed, 15 Nov 2023 00:42:20 +0000
+Message-ID: <265652.c1811619967@nixpkgs.nixlore.dev>
 In-Reply-To: <265652@nixpkgs.nixlore.dev>
 References: <265652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265652#pullrequestreview-1730933796
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265652#issuecomment-1811619967
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+We do not follow Semantic Commits. Get rid of it.

@@ -1,88 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mjolnir: 1.6.4 -> 1.6.5
-Date: Wed, 15 Nov 2023 13:38:41 +0000
-Message-ID: <267668.patch.0cb5612e686b@nixpkgs.nixlore.dev>
-In-Reply-To: <267668@nixpkgs.nixlore.dev>
-References: <267668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python/hooks: restore catchConflictHook for python<3.10
+Date: Wed, 15 Nov 2023 13:48:21 +0000
+Message-ID: <267669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267668/commits/0cb5612e686bd52a9f4a3f4e9a067ad73596b284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267669
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/mjolnir/releases/tag/v1.6.5
----
- pkgs/servers/mjolnir/default.nix  |  6 +++---
- pkgs/servers/mjolnir/package.json | 10 +++++-----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+By restoring and diverting to the old version.
 
-diff --git a/pkgs/servers/mjolnir/default.nix b/pkgs/servers/mjolnir/default.nix
-index 5a62a8a154b6..562a6c83ae3f 100644
---- a/pkgs/servers/mjolnir/default.nix
-+++ b/pkgs/servers/mjolnir/default.nix
-@@ -10,20 +10,20 @@
- 
- mkYarnPackage rec {
-   pname = "mjolnir";
--  version = "1.6.4";
-+  version = "1.6.5";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "mjolnir";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-/vnojWLpu/fktqPUhAdL1QTESxDwFrBVYAkyF79Fj9w=";
-+    hash = "sha256-xejFKz2MmdjMFU0X0SdI+qXTBRAwIvkcfZPQqXB9LV0=";
-   };
- 
-   packageJSON = ./package.json;
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = src + "/yarn.lock";
--    hash = "sha256-B4s0CYr5Ihoh4gkckwZ3z0Nb4LMET48WvRXuhk3fpQM=";
-+    hash = "sha256-RpvdyxJj92k4wFjBBmWCnEpFVOXVWlHEm0SmEBUlnTM=";
-   };
- 
-   packageResolutions = {
-diff --git a/pkgs/servers/mjolnir/package.json b/pkgs/servers/mjolnir/package.json
-index f7ed5aba81e6..4b24df828031 100644
---- a/pkgs/servers/mjolnir/package.json
-+++ b/pkgs/servers/mjolnir/package.json
-@@ -1,6 +1,6 @@
- {
-   "name": "mjolnir",
--  "version": "1.6.3",
-+  "version": "1.6.5",
-   "description": "A moderation tool for Matrix",
-   "main": "lib/index.js",
-   "repository": "git@github.com:matrix-org/mjolnir.git",
-@@ -30,7 +30,7 @@
-     "@types/jsdom": "^16.2.11",
-     "@types/mocha": "^9.0.0",
-     "@types/nedb": "^1.8.12",
--    "@types/node": "^16.7.10",
-+    "@types/node": "^18.0.0",
-     "@types/pg": "^8.6.5",
-     "@types/request": "^2.48.8",
-     "@types/shell-quote": "1.7.1",
-@@ -55,15 +55,15 @@
-     "humanize-duration-ts": "^2.1.1",
-     "js-yaml": "^4.1.0",
-     "jsdom": "^16.6.0",
--    "matrix-appservice-bridge": "8.0.0",
-+    "matrix-appservice-bridge": "8.1.2",
-     "parse-duration": "^1.0.2",
-     "pg": "^8.8.0",
-     "prom-client": "^14.1.0",
-     "shell-quote": "^1.7.3",
-     "ulidx": "^0.3.0",
--    "yaml": "^2.1.1"
-+    "yaml": "^2.2.2"
-   },
-   "engines": {
--    "node": ">=16.0.0"
-+    "node": ">=18.0.0"
-   }
- }
+Previously the newer language features and use of more modern stdlib imports broke the hook on Python<3.10.
+
+Fixes https://hydra.nixos.org/build/240532695/nixlog/2
+
+cc #263535
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (built `resholve`)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267669
+base-commit: b9aa1e958b732626062f78fd0a0dd60ae42d84a6

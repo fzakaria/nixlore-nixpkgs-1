@@ -1,15 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.textual-dev: init at 1.2.1
-Date: Wed, 15 Nov 2023 23:19:31 +0000
-Message-ID: <267542.c1813435101@nixpkgs.nixlore.dev>
-In-Reply-To: <267542@nixpkgs.nixlore.dev>
-References: <267542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.fileset`: Lazier path existence check
+Date: Wed, 15 Nov 2023 23:29:09 +0000
+Message-ID: <267091.c1813451597@nixpkgs.nixlore.dev>
+In-Reply-To: <267091@nixpkgs.nixlore.dev>
+References: <267091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267542#issuecomment-1813435101
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267091#issuecomment-1813451597
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does matter, as you will get an error from ofBorg with this order.
+Looks like we need a sercet breaker.

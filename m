@@ -1,12 +1,12 @@
 From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] tests.dotnet: add a test that checks basic building
-Date: Wed, 15 Nov 2023 20:50:39 +0000
-Message-ID: <267743.patch.4deed6032bbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] tests.dotnet: add test for PublishReadyToRun
+Date: Wed, 15 Nov 2023 20:50:40 +0000
+Message-ID: <267743.patch.cb13a3fd007b@nixpkgs.nixlore.dev>
 In-Reply-To: <267743@nixpkgs.nixlore.dev>
 References: <267743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267743/commits/4deed6032bbdb6045182dbea9395c2e39b345b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267743/commits/cb13a3fd007b56e3cdbf1693ec7521bf49a97666
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,54 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/test/dotnet/default.nix                  |  1 +
- .../simple-build/application/Program.cs       |  1 +
- .../application/application.csproj            |  6 +++++
- pkgs/test/dotnet/simple-build/default.nix     | 26 +++++++++++++++++++
- pkgs/test/dotnet/simple-build/nuget-deps.nix  |  5 ++++
- 5 files changed, 39 insertions(+)
- create mode 100644 pkgs/test/dotnet/simple-build/application/Program.cs
- create mode 100644 pkgs/test/dotnet/simple-build/application/application.csproj
- create mode 100644 pkgs/test/dotnet/simple-build/default.nix
- create mode 100644 pkgs/test/dotnet/simple-build/nuget-deps.nix
+ .../application/Program.cs                    |  1 +
+ .../application/application.csproj            |  7 +++++
+ .../dotnet/publish-ready-to-run/default.nix   | 30 +++++++++++++++++++
+ .../publish-ready-to-run/nuget-deps.nix       |  5 ++++
+ 5 files changed, 44 insertions(+)
+ create mode 100644 pkgs/test/dotnet/publish-ready-to-run/application/Program.cs
+ create mode 100644 pkgs/test/dotnet/publish-ready-to-run/application/application.csproj
+ create mode 100644 pkgs/test/dotnet/publish-ready-to-run/default.nix
+ create mode 100644 pkgs/test/dotnet/publish-ready-to-run/nuget-deps.nix
 
 diff --git a/pkgs/test/dotnet/default.nix b/pkgs/test/dotnet/default.nix
-index 8688e6b3af79..7cb2befa7784 100644
+index 7cb2befa7784..2a823cb3458c 100644
 --- a/pkgs/test/dotnet/default.nix
 +++ b/pkgs/test/dotnet/default.nix
-@@ -1,6 +1,7 @@
- { callPackage }:
- 
- {
-+  simple-build = callPackage ./simple-build { };
+@@ -4,4 +4,5 @@
+   simple-build = callPackage ./simple-build { };
    project-references = callPackage ./project-references { };
    publish-trimmed = callPackage ./publish-trimmed { };
++  publish-ready-to-run = callPackage ./publish-ready-to-run { };
  }
-diff --git a/pkgs/test/dotnet/simple-build/application/Program.cs b/pkgs/test/dotnet/simple-build/application/Program.cs
+diff --git a/pkgs/test/dotnet/publish-ready-to-run/application/Program.cs b/pkgs/test/dotnet/publish-ready-to-run/application/Program.cs
 new file mode 100644
 index 000000000000..b0d812427e99
 --- /dev/null
-+++ b/pkgs/test/dotnet/simple-build/application/Program.cs
++++ b/pkgs/test/dotnet/publish-ready-to-run/application/Program.cs
 @@ -0,0 +1 @@
 +Console.WriteLine("Hello, World!");
-diff --git a/pkgs/test/dotnet/simple-build/application/application.csproj b/pkgs/test/dotnet/simple-build/application/application.csproj
+diff --git a/pkgs/test/dotnet/publish-ready-to-run/application/application.csproj b/pkgs/test/dotnet/publish-ready-to-run/application/application.csproj
 new file mode 100644
-index 000000000000..18ef23863069
+index 000000000000..bd3fb3cb1ed4
 --- /dev/null
-+++ b/pkgs/test/dotnet/simple-build/application/application.csproj
-@@ -0,0 +1,6 @@
++++ b/pkgs/test/dotnet/publish-ready-to-run/application/application.csproj
+@@ -0,0 +1,7 @@
 +<Project Sdk="Microsoft.NET.Sdk">
 +    <PropertyGroup>
 +        <OutputType>Exe</OutputType>
 +        <ImplicitUsings>true</ImplicitUsings>
++        <PublishReadyToRun>true</PublishReadyToRun>
 +    </PropertyGroup>
 +</Project>
-diff --git a/pkgs/test/dotnet/simple-build/default.nix b/pkgs/test/dotnet/simple-build/default.nix
+diff --git a/pkgs/test/dotnet/publish-ready-to-run/default.nix b/pkgs/test/dotnet/publish-ready-to-run/default.nix
 new file mode 100644
-index 000000000000..77d217d8f61c
+index 000000000000..df325014d1e1
 --- /dev/null
-+++ b/pkgs/test/dotnet/simple-build/default.nix
-@@ -0,0 +1,26 @@
-+# Simple test to validate the most basic building works
++++ b/pkgs/test/dotnet/publish-ready-to-run/default.nix
+@@ -0,0 +1,30 @@
++# Validates that an application with PublishReadyToRun=true builds properly.
++# This checks that the native Crossgen2 binary can run correctly and has all
++# the needed dependencies.
 +
 +{ lib
 +, dotnet-sdk
@@ -75,23 +76,25 @@ index 000000000000..77d217d8f61c
 +  TargetFramework = "net${lib.versions.majorMinor (lib.getVersion dotnet-sdk)}";
 +
 +  application = buildDotnetModule {
-+    name = "simple-build-test-application";
++    name = "publish-ready-to-run-test-application";
 +    src = ./application;
 +    nugetDeps = ./nuget-deps.nix;
++
++    projectFile = "application.csproj";
 +
 +    inherit TargetFramework;
 +  };
 +in
 +
-+runCommand "simple-build-test" { } ''
++runCommand "publish-ready-to-run-test" { } ''
 +  ${application}/bin/application
 +  touch $out
 +''
-diff --git a/pkgs/test/dotnet/simple-build/nuget-deps.nix b/pkgs/test/dotnet/simple-build/nuget-deps.nix
+diff --git a/pkgs/test/dotnet/publish-ready-to-run/nuget-deps.nix b/pkgs/test/dotnet/publish-ready-to-run/nuget-deps.nix
 new file mode 100644
 index 000000000000..f3a17967e25c
 --- /dev/null
-+++ b/pkgs/test/dotnet/simple-build/nuget-deps.nix
++++ b/pkgs/test/dotnet/publish-ready-to-run/nuget-deps.nix
 @@ -0,0 +1,5 @@
 +# This file was automatically generated by passthru.fetch-deps.
 +# Please dont edit it manually, your changes might get overwritten!

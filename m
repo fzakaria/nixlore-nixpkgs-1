@@ -1,15 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ebusd: clean up module
-Date: Wed, 15 Nov 2023 00:59:58 +0000
-Message-ID: <264893.c1811633446@nixpkgs.nixlore.dev>
-In-Reply-To: <264893@nixpkgs.nixlore.dev>
-References: <264893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cargo-llvm-cov: 0.5.33 -> 0.5.36
+Date: Wed, 15 Nov 2023 06:43:22 +0000
+Message-ID: <264606.c1811890965@nixpkgs.nixlore.dev>
+In-Reply-To: <264606@nixpkgs.nixlore.dev>
+References: <264606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264893#issuecomment-1811633446
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264606#issuecomment-1811890965
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nathan-gs Done!
+Result of `nixpkgs-review pr 264606` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-llvm-cov

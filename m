@@ -1,23 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "KUD-00" <KUD-00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-smarttub: 0.0.35 -> 0.0.36
-Date: Wed, 15 Nov 2023 08:29:25 +0000
-Message-ID: <267506.c1812007757@nixpkgs.nixlore.dev>
-In-Reply-To: <267506@nixpkgs.nixlore.dev>
-References: <267506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marcel: init at 0.22.2
+Date: Wed, 15 Nov 2023 08:44:00 +0000
+Message-ID: <267461.rc1393847305@nixpkgs.nixlore.dev>
+In-Reply-To: <267461.rc1392796457@nixpkgs.nixlore.dev>
+References: <267461@nixpkgs.nixlore.dev> <267461.rc1392796457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267506#issuecomment-1812007757
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1393847305
+X-GitHub-Login: KUD-00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267506` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/shells/marcel/default.nix b/pkgs/shells/marcel/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    setuptools
+> +    dill
+> +    psutil
+> +  ];
+> +
+> +  doCheck = false;
 
-  5 packages built:
+I tried `export HOME=$(mktemp -d)`, and it partially solved the problem, but there're some test like this:
+```bash
+ls -0 ~root | map (f: f.path) failed:
+    expected:
+<<<['/root']>>>
+    actual:
+<<<['/build']>>>
+```
+many tests based on hardcoded '/tmp' folder, and many of them use `sudo`, i think these won't work with nix sandbox environment.
 
-- home-assistant-component-tests.smarttub
-- python310Packages.python-smarttub
-- python310Packages.python-smarttub.dist
-- python311Packages.python-smarttub
-- python311Packages.python-smarttub.dist
+@eclairevoyant  @arcuru What do you think? Or is it better to `doCheck = false`, I have already add a comment to this line.

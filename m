@@ -1,13 +1,13 @@
-From: "gesperon" <gesperon@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] universal-android-debloater: unstable-2023-04-10
-Date: Wed, 15 Nov 2023 23:18:27 +0000
-Message-ID: <267729.rc1394970369@nixpkgs.nixlore.dev>
+Date: Wed, 15 Nov 2023 23:19:59 +0000
+Message-ID: <267729.rc1394971268@nixpkgs.nixlore.dev>
 In-Reply-To: <267729.rc1394955555@nixpkgs.nixlore.dev>
 References: <267729@nixpkgs.nixlore.dev> <267729.rc1394955555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267729#discussion_r1394970369
-X-GitHub-Login: gesperon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267729#discussion_r1394971268
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
- tests would fail with:
-```
-...
- /build/cargo-vendor-dir/expat-sys-2.1.6/expat/tests/runtests.c:1419:40: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
-   1419 |     TCase *tc_namespace = tcase_create("XML namespaces");
-        |                                        ^~~~~~~~~~~~~~~~
-  CMake Error at cmake_install.cmake:52 (file):
-    file cannot create directory: /var/empty/local/lib.  Maybe need
-    administrative privileges.
-```
+Yes, indicate that on a comment above the `doCheck` line. This is just to make it clear why it is disabled.

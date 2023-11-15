@@ -1,15 +1,19 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Duplicate KDE themes
-Date: Wed, 15 Nov 2023 16:55:43 +0000
-Message-ID: <267687.c1812909927@nixpkgs.nixlore.dev>
-In-Reply-To: <267687@nixpkgs.nixlore.dev>
-References: <267687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: add chvp as maintainer
+Date: Wed, 15 Nov 2023 16:56:57 +0000
+Message-ID: <267692.r1732493490@nixpkgs.nixlore.dev>
+In-Reply-To: <267692@nixpkgs.nixlore.dev>
+References: <267692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267687#issuecomment-1812909927
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267692#pullrequestreview-1732493490
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Konsole themes are also mentioned in #266938
+Approved.
+
+Thank you! <3
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>

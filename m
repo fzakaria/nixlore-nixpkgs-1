@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] armagetronad: 0.2.9.1.0 -> 0.2.9.1.1 + refactor
-Date: Wed, 15 Nov 2023 08:46:26 +0000
-Message-ID: <263675.c1812029859@nixpkgs.nixlore.dev>
-In-Reply-To: <263675@nixpkgs.nixlore.dev>
-References: <263675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxext-opengraph: 0.8.2 -> 0.9.0
+Date: Wed, 15 Nov 2023 12:02:53 +0000
+Message-ID: <263973.r1731888646@nixpkgs.nixlore.dev>
+In-Reply-To: <263973@nixpkgs.nixlore.dev>
+References: <263973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263675#issuecomment-1812029859
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263973#pullrequestreview-1731888646
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2924
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

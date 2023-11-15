@@ -1,23 +1,22 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinxext-opengraph: 0.8.2 -> 0.9.0
-Date: Tue, 14 Nov 2023 16:54:51 +0000
-Message-ID: <263973.rc1392923079@nixpkgs.nixlore.dev>
-In-Reply-To: <263973.rc1375380637@nixpkgs.nixlore.dev>
-References: <263973@nixpkgs.nixlore.dev> <263973.rc1375380637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sratom: 0.6.14 -> 0.6.16
+Date: Wed, 15 Nov 2023 00:29:12 +0000
+Message-ID: <263860.c1811608517@nixpkgs.nixlore.dev>
+In-Reply-To: <263860@nixpkgs.nixlore.dev>
+References: <263860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263973#discussion_r1392923079
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263860#issuecomment-1811608517
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxext-opengraph/default.nix b/pkgs/development/python-modules/sphinxext-opengraph/default.nix
-> @@ -31,7 +31,7 @@ buildPythonPackage rec {
->  
->    propagatedBuildInputs = [
->      sphinx
-> -    matplotlib
-> +    matplotlib # Optional dependency
-
-I took inspiration from how `matrix-nio` handles optional dependencies to implement this.
+Run-time dependency serd-0 found: YES 0.30.16
+Dependency sord-0 found: NO found 0.16.14 but need: '>= 0.16.16'
+Did not find CMake 'cmake'
+Found CMake: NO
+Run-time dependency sord-0 found: NO (tried pkgconfig and cmake)
+Looking for a fallback subproject for the dependency sord-0
+meson.build:45:11: ERROR: Neither a subproject directory nor a sord.wrap file was found.
+A full log can be found at /build/sratom-0.6.16/build/meson-logs/meson-log.txt

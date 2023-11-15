@@ -1,44 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.transformers: 4.35.1 -> 4.35.2
-Date: Wed, 15 Nov 2023 21:24:58 +0000
-Message-ID: <267747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.transformers: 4.35.1 -> 4.35.2
+Date: Wed, 15 Nov 2023 21:24:59 +0000
+Message-ID: <267747.patch.ea3fd6b1b5b7@nixpkgs.nixlore.dev>
+In-Reply-To: <267747@nixpkgs.nixlore.dev>
+References: <267747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267747/commits/ea3fd6b1b5b7e79db56e556e865ba54da7ad4657
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/huggingface/transformers/compare/refs/tags/v4.35.1...v4.35.2
 
 Changelog: https://github.com/huggingface/transformers/releases/tag/v4.35.2
-
-cc @pashashocky @happysalada
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267747
-base-commit: 5049069a5cde3fcd165834b32fbfdc4a543b2bba
+ pkgs/development/python-modules/transformers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index aca851a22f89..efee6e3d1fa4 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -51,7 +51,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "transformers";
+-  version = "4.35.1";
++  version = "4.35.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -60,7 +60,7 @@ buildPythonPackage rec {
+     owner = "huggingface";
+     repo = "transformers";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ayHx3U/Jpo8K189M6qjRvRbFa9QEpx2uqG85hB8zC/Y=";
++    hash = "sha256-h1RMSEcuali05AWeTm1wyZQJz6XrHamCF1eHrSnFnfM=";
+   };
+ 
+   propagatedBuildInputs = [

@@ -1,17 +1,25 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ginkgo: 2.13.0 -> 2.13.1
-Date: Wed, 15 Nov 2023 22:37:15 +0000
-Message-ID: <267730.r1733154881@nixpkgs.nixlore.dev>
-In-Reply-To: <267730@nixpkgs.nixlore.dev>
-References: <267730@nixpkgs.nixlore.dev>
+Subject: Package request: tsdk
+Date: Wed, 15 Nov 2023 22:40:12 +0000
+Message-ID: <267755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267730#pullrequestreview-1733154881
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267755
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+A tool for developing on the Swimlane Turbine Platform
+
+**Metadata**
+
+* homepage URL: [https://swimlane.github.io/turbine-sdk/#/](https://swimlane.github.io/turbine-sdk/#/)
+* source URL: [https://www.npmjs.com/package/@swimlane/turbine-sdk](https://www.npmjs.com/package/@swimlane/turbine-sdk)
+* license: ISC
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/267755

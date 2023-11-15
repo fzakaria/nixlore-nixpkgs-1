@@ -1,27 +1,15 @@
-From: "YanniPapandreou" <YanniPapandreou@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.textual-dev: init at 1.2.1
-Date: Wed, 15 Nov 2023 22:54:55 +0000
-Message-ID: <267542.rc1394953189@nixpkgs.nixlore.dev>
-In-Reply-To: <267542.rc1393660873@nixpkgs.nixlore.dev>
-References: <267542@nixpkgs.nixlore.dev> <267542.rc1393660873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lngen: init at unstable-2023-10-17
+Date: Wed, 15 Nov 2023 22:57:25 +0000
+Message-ID: <267400.merged.1700089045@nixpkgs.nixlore.dev>
+In-Reply-To: <267400@nixpkgs.nixlore.dev>
+References: <267400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267542#discussion_r1394953189
-X-GitHub-Login: YanniPapandreou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267400
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/textual-dev/default.nix b/pkgs/development/python-modules/textual-dev/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "textual_dev"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = " Development tools for Textual ";
-> +    homepage = "https://github.com/Textualize/textual-dev";
-> +    license = licenses.mit;
-
-thanks, I've done this :)
+Merged into master as 9c1bd826948a7f77cac825c9de43e0ab8ff2b3d3.

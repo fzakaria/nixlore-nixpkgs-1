@@ -1,15 +1,15 @@
-From: "W1M0R" <W1M0R@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlas: 0.14.1 -> 0.15.0
-Date: Wed, 15 Nov 2023 08:47:29 +0000
-Message-ID: <267409.c1812031339@nixpkgs.nixlore.dev>
-In-Reply-To: <267409@nixpkgs.nixlore.dev>
-References: <267409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] python3Packages.pyarrow: add patch for CVE-2023-47248
+Date: Wed, 15 Nov 2023 08:50:36 +0000
+Message-ID: <267333.c1812035472@nixpkgs.nixlore.dev>
+In-Reply-To: <267333@nixpkgs.nixlore.dev>
+References: <267333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267409#issuecomment-1812031339
-X-GitHub-Login: W1M0R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267333#issuecomment-1812035472
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This worked for me, thanks.
+@GrahamcOfBorg build python3Packages.pyarrow

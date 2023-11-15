@@ -1,43 +1,86 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushell: 0.86.0 -> 0.87.0
-Date: Wed, 15 Nov 2023 03:34:15 +0000
-Message-ID: <267582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushell: 0.86.0 -> 0.87.0
+Date: Wed, 15 Nov 2023 03:34:16 +0000
+Message-ID: <267582.patch.0265474f9d31@nixpkgs.nixlore.dev>
+In-Reply-To: <267582@nixpkgs.nixlore.dev>
+References: <267582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267582/commits/0265474f9d31bd10bb74dd89353d43cbac22f9f5
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/nushell/nushell/releases/tag/0.87.0
-https://www.nushell.sh/blog/2023-11-14-nushell_0_87_0.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267582
-base-commit: 486911d06452f5c3c174bac3686ce79840f7eac4
+ pkgs/shells/nushell/default.nix         | 6 +++---
+ pkgs/shells/nushell/plugins/formats.nix | 2 +-
+ pkgs/shells/nushell/plugins/gstat.nix   | 2 +-
+ pkgs/shells/nushell/plugins/query.nix   | 2 +-
+ 4 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index acd7494fd3cc..6d424d94a46f 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -22,7 +22,7 @@
+ }:
+ 
+ let
+-  version = "0.86.0";
++  version = "0.87.0";
+ in
+ 
+ rustPlatform.buildRustPackage {
+@@ -33,10 +33,10 @@ rustPlatform.buildRustPackage {
+     owner = "nushell";
+     repo = "nushell";
+     rev = version;
+-    hash = "sha256-jUZKqsu0/RO4mc+hzjis1mNrohj1JzM17Z8e2Ggxlfs=";
++    hash = "sha256-anIkIVRsJW2f2hj/Bz9lcw1vFoWhGHAE/XgIvnxbJg8=";
+   };
+ 
+-  cargoHash = "sha256-WDGhuc2ZGDwfh7X/oRTZLzmKPj1jSnQFL4sy7KYt5Js=";
++  cargoHash = "sha256-vwOAYigKItd2T/ze5H26cMfIssoAnt0XFQtfA8exLyM=";
+ 
+   nativeBuildInputs = [ pkg-config ]
+     ++ lib.optionals (withDefaultFeatures && stdenv.isLinux) [ python3 ]
+diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
+index 0603ba9bfb6b..15c134018e65 100644
+--- a/pkgs/shells/nushell/plugins/formats.nix
++++ b/pkgs/shells/nushell/plugins/formats.nix
+@@ -11,7 +11,7 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell_plugin_formats";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-Nuo+i1j2l5p3p1hFWipSk0EqZiR+9ZsQyTl3YmyBk+0=";
++  cargoHash = "sha256-fpqXXgvTuRnU4NkJ/B4m3VTkeujE7sMWOma4KEvlxYw=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = lib.optionals stdenv.isDarwin [ IOKit Foundation ];
+diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
+index e35a7c483d86..10ab89368a86 100644
+--- a/pkgs/shells/nushell/plugins/gstat.nix
++++ b/pkgs/shells/nushell/plugins/gstat.nix
+@@ -11,7 +11,7 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell_plugin_gstat";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-GIIY4wK85igsfkwEiQ2+jJQTv5qekqx4y+OG0yt8TgE=";
++  cargoHash = "sha256-o/cOHlwo2TBlO+e6DBBKf5x6bgVGozVNMGRb2nCWPT4=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
+diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
+index b34d0b17df13..72094adc2a70 100644
+--- a/pkgs/shells/nushell/plugins/query.nix
++++ b/pkgs/shells/nushell/plugins/query.nix
+@@ -10,7 +10,7 @@
+ rustPlatform.buildRustPackage {
+   pname = "nushell_plugin_query";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-l32TKBM01JAiUqhkxPsg76dodirZ/NuGn6/KKgHKS8I=";
++  cargoHash = "sha256-seqr4FZHg/f/8iMwSurJRKr41pUbKKti6H2z/JfYkuU=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ IOKit CoreFoundation ];
+   cargoBuildFlags = [ "--package nu_plugin_query" ];

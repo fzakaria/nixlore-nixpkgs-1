@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] feat(bats): bats-libs add pre/postinstall hook and use finalAttrs, update bats-file to 0.4.0 and add bats-detik
-Date: Wed, 15 Nov 2023 00:42:20 +0000
-Message-ID: <265652.c1811619967@nixpkgs.nixlore.dev>
-In-Reply-To: <265652@nixpkgs.nixlore.dev>
-References: <265652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd: 6.8.0p2 -> 7.4.0p0
+Date: Wed, 15 Nov 2023 03:23:49 +0000
+Message-ID: <265641.c1811748835@nixpkgs.nixlore.dev>
+In-Reply-To: <265641@nixpkgs.nixlore.dev>
+References: <265641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265652#issuecomment-1811619967
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265641#issuecomment-1811748835
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do not follow Semantic Commits. Get rid of it.
+Result of `nixpkgs-review pr 265641` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- opensmtpd

@@ -1,39 +1,42 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgeotiff: add geospatial team to maintainers
-Date: Wed, 15 Nov 2023 06:52:00 +0000
-Message-ID: <267605.patch.1783a96f194d@nixpkgs.nixlore.dev>
-In-Reply-To: <267605@nixpkgs.nixlore.dev>
-References: <267605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.93.0 -> 3.94.0
+Date: Wed, 15 Nov 2023 06:57:14 +0000
+Message-ID: <267606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267605/commits/1783a96f194d83508be4491ed20d9bf1a3152685
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267606
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgeotiff/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/libgeotiff/default.nix b/pkgs/development/libraries/libgeotiff/default.nix
-index 6b5e395efba6..9b160e6b29e8 100644
---- a/pkgs/development/libraries/libgeotiff/default.nix
-+++ b/pkgs/development/libraries/libgeotiff/default.nix
-@@ -38,12 +38,12 @@ stdenv.mkDerivation rec {
- 
-   #hardeningDisable = [ "format" ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "Library implementing attempt to create a tiff based interchange format for georeferenced raster imagery";
-     homepage = "https://github.com/OSGeo/libgeotiff";
-     changelog = "https://github.com/OSGeo/libgeotiff/blob/${src.rev}/libgeotiff/NEWS";
--    license = lib.licenses.mit;
--    maintainers = [lib.maintainers.marcweber];
--    platforms = with lib.platforms; linux ++ darwin;
-+    license = licenses.mit;
-+    maintainers = with maintainers; teams.geospatial.members ++ [ marcweber ];
-+    platforms = with platforms; linux ++ darwin;
-   };
- }
+https://github.com/pulumi/pulumi/compare/v3.93.0...v3.94.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267606
+base-commit: 4af30c40e2d64df5d2c1f6aff63133d69280cb98

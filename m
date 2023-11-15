@@ -1,50 +1,39 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgeotiff: add geospatial team to maintainers
-Date: Wed, 15 Nov 2023 06:51:59 +0000
-Message-ID: <267605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgeotiff: add geospatial team to maintainers
+Date: Wed, 15 Nov 2023 06:52:00 +0000
+Message-ID: <267605.patch.1783a96f194d@nixpkgs.nixlore.dev>
+In-Reply-To: <267605@nixpkgs.nixlore.dev>
+References: <267605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267605/commits/1783a96f194d83508be4491ed20d9bf1a3152685
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add Geospatial team to the list of package maintainers.
-
-The goal of Geospatial team is to improve collaboration and visibility across
-all geospatial packages.
-
-If you read this and you are interested in joining the team, you are very
-welcome to do that. Just submit PR with your name in the list of [Geospatial
-team members](https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-
-list.nix#L324). Thank you.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267605
-base-commit: faf93f97506e045a1eb0744036816d2c848014be
+ pkgs/development/libraries/libgeotiff/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgeotiff/default.nix b/pkgs/development/libraries/libgeotiff/default.nix
+index 6b5e395efba6..9b160e6b29e8 100644
+--- a/pkgs/development/libraries/libgeotiff/default.nix
++++ b/pkgs/development/libraries/libgeotiff/default.nix
+@@ -38,12 +38,12 @@ stdenv.mkDerivation rec {
+ 
+   #hardeningDisable = [ "format" ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Library implementing attempt to create a tiff based interchange format for georeferenced raster imagery";
+     homepage = "https://github.com/OSGeo/libgeotiff";
+     changelog = "https://github.com/OSGeo/libgeotiff/blob/${src.rev}/libgeotiff/NEWS";
+-    license = lib.licenses.mit;
+-    maintainers = [lib.maintainers.marcweber];
+-    platforms = with lib.platforms; linux ++ darwin;
++    license = licenses.mit;
++    maintainers = with maintainers; teams.geospatial.members ++ [ marcweber ];
++    platforms = with platforms; linux ++ darwin;
+   };
+ }

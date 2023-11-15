@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.76 -> 9.2.77
-Date: Wed, 15 Nov 2023 16:07:21 +0000
-Message-ID: <267675.merged.1700064441@nixpkgs.nixlore.dev>
-In-Reply-To: <267675@nixpkgs.nixlore.dev>
-References: <267675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard-tools: 3.1.0 -> 3.1.1
+Date: Wed, 15 Nov 2023 16:08:50 +0000
+Message-ID: <267679.r1732392166@nixpkgs.nixlore.dev>
+In-Reply-To: <267679@nixpkgs.nixlore.dev>
+References: <267679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267679#pullrequestreview-1732392166
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d90114deac91ed488cbf1b4c3d495711fd24ea97.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

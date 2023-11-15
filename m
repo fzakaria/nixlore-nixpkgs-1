@@ -1,27 +1,15 @@
-From: "brokenpip3" <brokenpip3@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] feat(bats): bats-libs add pre/postinstall hook and use finalAttrs, update bats-file to 0.4.0 and add bats-detik
-Date: Wed, 15 Nov 2023 21:12:22 +0000
-Message-ID: <265652.rc1394808155@nixpkgs.nixlore.dev>
-In-Reply-To: <265652.rc1393387189@nixpkgs.nixlore.dev>
-References: <265652@nixpkgs.nixlore.dev> <265652.rc1393387189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartus-prime-lite: expose all modelsim programs
+Date: Wed, 15 Nov 2023 21:30:42 +0000
+Message-ID: <265921.merged.1700083842@nixpkgs.nixlore.dev>
+In-Reply-To: <265921@nixpkgs.nixlore.dev>
+References: <265921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265652#discussion_r1394808155
-X-GitHub-Login: brokenpip3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265921
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/bats/libraries.nix b/pkgs/development/interpreters/bats/libraries.nix
-> @@ -1,18 +1,20 @@
-> [...]
->      version = "2.1.0";
->      src = fetchFromGitHub {
->        owner = "bats-core";
->        repo = "bats-assert";
-> -      rev = "v${version}";
-> -      sha256 = "sha256-opgyrkqTwtnn/lUjMebbLfS/3sbI2axSusWd5i/5wm4=";
-> +      rev = "finalAttrs.v${version}";
-> +      sha = "sha256-opgyrkqTwtnn/lUjMebbLfS/3sbI2axSusWd5i/5wm4=";
-
-fixed
+Merged into master as 9008bc4eb62c878d0812105ea1b34255d651df88.

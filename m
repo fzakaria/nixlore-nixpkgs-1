@@ -1,17 +1,42 @@
-From: "dustinlyons" <dustinlyons@users.noreply.github.com>
+From: "hensou" <hensou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: docker on `aarch64-darwin`
-Date: Wed, 15 Nov 2023 18:41:44 +0000
-Message-ID: <267685.c1813069609@nixpkgs.nixlore.dev>
-In-Reply-To: <267685@nixpkgs.nixlore.dev>
-References: <267685@nixpkgs.nixlore.dev>
+Subject: Re: virt-manager: SPICE console no longer works
+Date: Wed, 15 Nov 2023 18:42:20 +0000
+Message-ID: <267579.c1813070603@nixpkgs.nixlore.dev>
+In-Reply-To: <267579@nixpkgs.nixlore.dev>
+References: <267579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267685#issuecomment-1813069609
-X-GitHub-Login: dustinlyons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267579#issuecomment-1813070603
+X-GitHub-Login: hensou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something over the last 4 days seems to have broken `docker` on `aarch64-darwin`. It was reported by another user using my configuration and I confirmed it. 
+Hey @MikaelFangel, could you show me how you do this revert it?
 
-I found this change that looked recent and relevant: https://github.com/NixOS/nixpkgs/commit/2318de70529d5b15293037943e470c1d77c4cb2c
+I did like the following:
+
+```nix
+    (virt-manager.overrideAttrs (old: {
+      propagatedBuildInputs = [
+        gst_all_1.gst-plugins-base
+        gst_all_1.gst-plugins-good
+      ];
+
+      nativeBuildInputs = lib.lists.subtractLists [ wrapGAppsHook ] old.nativeBuildInputs;
+      buildInputs = lib.lists.subtractLists [
+        gst_all_1.gst-plugins-base
+        gst_all_1.gst-plugins-good
+      ]
+        old.buildInputs
+      ++ [
+        python3.pkgs.pygobject3
+        python3.pkgs.libvirt
+        python3.pkgs.libxml2
+        python3.pkgs.requests
+      ];
+
+    }))
+```
+
+But since I'm not yet very familiar with nix, I was wondering if there is a right way to do that.

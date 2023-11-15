@@ -1,42 +1,38 @@
-From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
+From: "Max" <max@privatevoid.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gst-plugins-good: add openssl dependency
-Date: Wed, 15 Nov 2023 20:09:41 +0000
-Message-ID: <267733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gst-plugins-good: add openssl dependency
+Date: Wed, 15 Nov 2023 20:09:42 +0000
+Message-ID: <267733.patch.b103e1e3d7fc@nixpkgs.nixlore.dev>
+In-Reply-To: <267733@nixpkgs.nixlore.dev>
+References: <267733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267733/commits/b103e1e3d7fc1a967b347af017c110fb9ea7a69b
 X-GitHub-Login: max-privatevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds OpenSSL as a dependency to gst-plugins-good, which enables [hls-crypto AKA streaming things over HTTPS](https://gitlab.freedesktop.org/gstreamer/gstreamer/-/blob/a075264215bb649b0f1bc145366fe0454c65826b/subprojects/gst-plugins-good/meson_options.txt#L80).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267733
-base-commit: 47ee4a5a836da1c1a48a765aec07a99c1297450b
+ pkgs/development/libraries/gstreamer/good/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index 8ff8220aa75d..d8a47f722f9f 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -43,6 +43,7 @@
+ , libgudev
+ , wavpack
+ , glib
++, openssl
+ # Checks meson.is_cross_build(), so even canExecute isn't enough.
+ , enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform, hotdoc
+ }:
+@@ -109,6 +110,7 @@ stdenv.mkDerivation rec {
+     libintl
+     ncurses
+     wavpack
++    openssl
+   ] ++ lib.optionals raspiCameraSupport [
+     libraspberrypi
+   ] ++ lib.optionals enableX11 [

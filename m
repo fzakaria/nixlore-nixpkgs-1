@@ -1,19 +1,51 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/manual: init chapter on fhs binaries
-Date: Wed, 15 Nov 2023 08:02:06 +0000
-Message-ID: <264433.r1731398478@nixpkgs.nixlore.dev>
-In-Reply-To: <264433@nixpkgs.nixlore.dev>
-References: <264433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: move default from 20.10 to 24
+Date: Wed, 15 Nov 2023 21:32:13 +0000
+Message-ID: <264461.c1813291023@nixpkgs.nixlore.dev>
+In-Reply-To: <264461@nixpkgs.nixlore.dev>
+References: <264461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264433#pullrequestreview-1731398478
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264461#issuecomment-1813291023
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a very important topic, and on the technical level this is very thoroughly covered, but I fear in the current state the addition won't alleviate confusion by far as much as it could (and should).
+This broke `aarch64-darwin`:
 
-The main problem I see is that the change is trying to do many things at once, and that it doesn't provide enough context for the complex examples. That's generally a problem with the Nixpkgs manual: authors are often so deep into their subject that they find it hard to pick up readers from where they are. And it is work to do that.
+```
+       error: Package ‘glibc-nolibgcc-2.38-23’ in /Users/ivan/projects/nixpkgs/pkgs/development/libraries/glibc/default.nix:183 is not available on the requested hostPlatform:
+         hostPlatform.config = "aarch64-apple-darwin"
+         package.meta.platforms = [
+           "aarch64-linux"
+           "armv5tel-linux"
+           "armv6l-linux"
+           "armv7a-linux"
+           "armv7l-linux"
+           "i686-linux"
+           "loongarch64-linux"
+           "m68k-linux"
+           "microblaze-linux"
+           "microblazeel-linux"
+           "mips-linux"
+           "mips64-linux"
+           "mips64el-linux"
+           "mipsel-linux"
+           "powerpc64-linux"
+           "powerpc64le-linux"
+           "riscv32-linux"
+           "riscv64-linux"
+           "s390-linux"
+           "s390x-linux"
+           "x86_64-linux"
+         ]
+         package.meta.badPlatforms = [ ]
+       , refusing to evaluate.
+```
 
-Since now a lot of comments have piled up, instead of burdening you with change requests I propose to split out just the problem statement into a PR against the Nixpkgs manual to open a new section. Then we'll have something that can be iterated on with less hassle and merged quickly.
+I suppose #225309 is to blame here.
+
+As per usual, CI did not highlight this as a failure:
+
+* https://github.com/NixOS/nixpkgs/runs/18605170355

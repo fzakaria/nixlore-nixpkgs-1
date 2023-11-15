@@ -1,26 +1,25 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildNpmPackages: add missing deependencies
-Date: Wed, 15 Nov 2023 18:12:34 +0000
-Message-ID: <267489.rc1394588957@nixpkgs.nixlore.dev>
-In-Reply-To: <267489.rc1393008627@nixpkgs.nixlore.dev>
-References: <267489@nixpkgs.nixlore.dev> <267489.rc1393008627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.9.9 -> 1.10.0
+Date: Wed, 15 Nov 2023 18:33:41 +0000
+Message-ID: <267180.r1732686024@nixpkgs.nixlore.dev>
+In-Reply-To: <267180@nixpkgs.nixlore.dev>
+References: <267180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267489#discussion_r1394588957
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267180#pullrequestreview-1732686024
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-> @@ -1,4 +1,11 @@
-> -{ lib, stdenv, fetchNpmDeps, buildPackages, nodejs } @ topLevelArgs:
-> +{ lib
-> +, stdenv
-> +, fetchNpmDeps
-> +, buildPackages
-> +, nodejs
-> +, cctools
-> +, python3
+Approved.
 
-Thanks, I changed `python3` to `nodejs.python`.
+Thanks! Hadn't seen the `testers` stuff before, handy. 🙂
+
+Result of `nixpkgs-review pr 267180` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mailpit
+
+Reviewed-by: stephank <stephank@users.noreply.github.com>

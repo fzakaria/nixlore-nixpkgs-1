@@ -1,40 +1,40 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netpbm: 11.4.3 -> 11.4.4
-Date: Wed, 15 Nov 2023 11:13:41 +0000
-Message-ID: <267649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netpbm: 11.4.3 -> 11.4.4
+Date: Wed, 15 Nov 2023 11:13:42 +0000
+Message-ID: <267649.patch.34cbd30588d2@nixpkgs.nixlore.dev>
+In-Reply-To: <267649@nixpkgs.nixlore.dev>
+References: <267649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267649/commits/34cbd30588d2cdafab2b7373090bc3c4bfc58420
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267649
-base-commit: 6508a69e07b233fc25bfa64b4533682a108b8dfa
+ pkgs/tools/graphics/netpbm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
+index 69af8d86b679..dd446fb26c75 100644
+--- a/pkgs/tools/graphics/netpbm/default.nix
++++ b/pkgs/tools/graphics/netpbm/default.nix
+@@ -20,14 +20,14 @@ stdenv.mkDerivation {
+   # Determine version and revision from:
+   # https://sourceforge.net/p/netpbm/code/HEAD/log/?path=/advanced
+   pname = "netpbm";
+-  version = "11.4.3";
++  version = "11.4.4";
+ 
+   outputs = [ "bin" "out" "dev" ];
+ 
+   src = fetchsvn {
+     url = "https://svn.code.sf.net/p/netpbm/code/advanced";
+-    rev = "4776";
+-    sha256 = "h8QjYc4VYJY1fSwCyqn6am/L0tv02ux1lQZfYov1XFA=";
++    rev = "4784";
++    sha256 = "GoO32AWu2s/s1IzehPynCJctc1F98dQhz5cQSXQhu2A=";
+   };
+ 
+   nativeBuildInputs = [

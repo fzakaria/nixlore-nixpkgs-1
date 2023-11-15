@@ -1,17 +1,19 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet-sdk: 6.0.416 -> 6.0.417, dotnet-sdk_7: 7.0.403 -> 7.0.404, dotnet-sdk_8: 8.0.100-rc.2.23502.2 -> 8.0.100
-Date: Wed, 15 Nov 2023 21:13:51 +0000
-Message-ID: <267617.r1733000159@nixpkgs.nixlore.dev>
-In-Reply-To: <267617@nixpkgs.nixlore.dev>
-References: <267617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-good: add openssl dependency
+Date: Wed, 15 Nov 2023 21:18:56 +0000
+Message-ID: <267733.r1733006809@nixpkgs.nixlore.dev>
+In-Reply-To: <267733@nixpkgs.nixlore.dev>
+References: <267733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267617#pullrequestreview-1733000159
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267733#pullrequestreview-1733006809
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+LGTM
+
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>

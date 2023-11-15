@@ -1,15 +1,16 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission_4: add missing app icon
-Date: Tue, 14 Nov 2023 23:49:29 +0000
-Message-ID: <265173.merged.1700005769@nixpkgs.nixlore.dev>
-In-Reply-To: <265173@nixpkgs.nixlore.dev>
-References: <265173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.19 -> 0.4.20
+Date: Wed, 15 Nov 2023 06:55:39 +0000
+Message-ID: <265417.c1811900870@nixpkgs.nixlore.dev>
+In-Reply-To: <265417@nixpkgs.nixlore.dev>
+References: <265417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265173
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265417#issuecomment-1811900870
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3fa450ec0b85df1a8e56057e1ecd50b42e0ff4d.
+Thank you @BillHuang2001 
+I added this test to the disabled ones.

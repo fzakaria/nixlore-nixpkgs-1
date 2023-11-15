@@ -1,42 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] tbls: 1.70.2 -> 1.71.0
-Date: Wed, 15 Nov 2023 09:29:31 +0000
-Message-ID: <267639.patch.e368961f0f7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] frigate: drop opencv pin
+Date: Wed, 15 Nov 2023 09:29:32 +0000
+Message-ID: <267639.patch.f345c59481bc@nixpkgs.nixlore.dev>
 In-Reply-To: <267639@nixpkgs.nixlore.dev>
 References: <267639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267639/commits/e368961f0f7da0b5cf0dcf3318d04a16e137ae71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267639/commits/f345c59481bcb66d61adf7dabbcd46fb34960a64
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Started failing when opencv was replaced by opencv4 and caused a
+conflict in the python environment due to multiple instances of the same
+library being present.
 ---
- pkgs/tools/misc/tbls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/frigate/default.nix | 25 +--------------------
+ 1 file changed, 1 insertion(+), 24 deletions(-)
 
-diff --git a/pkgs/tools/misc/tbls/default.nix b/pkgs/tools/misc/tbls/default.nix
-index 8c3f840a6e22..f9f334fb1036 100644
---- a/pkgs/tools/misc/tbls/default.nix
-+++ b/pkgs/tools/misc/tbls/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/applications/video/frigate/default.nix b/pkgs/applications/video/frigate/default.nix
+index 42d5b281bbea..5414193640f0 100644
+--- a/pkgs/applications/video/frigate/default.nix
++++ b/pkgs/applications/video/frigate/default.nix
+@@ -5,7 +5,6 @@
+ , fetchurl
+ , fetchpatch
+ , frigate
+-, opencv4
+ , nixosTests
+ }:
  
- buildGoModule rec {
-   pname = "tbls";
--  version = "1.70.2";
-+  version = "1.71.0";
+@@ -26,28 +25,6 @@ let
  
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "tbls";
-     rev = "v${version}";
--    hash = "sha256-LSICkg99veFHLmdcQZmnyfTbdqx7k2XI13W7Cjuj3qA=";
-+    hash = "sha256-cV5t4gNhPODGzJoLZdft6/9gBBVio50BJKYEI24a8qg=";
+   python = python3.override {
+     packageOverrides = self: super: {
+-      # https://github.com/blakeblackshear/frigate/blob/v0.12.0/requirements-wheels.txt#L7
+-      opencv = super.toPythonModule ((opencv4.override {
+-        enablePython = true;
+-        pythonPackages = self;
+-      }).overrideAttrs (oldAttrs: rec {
+-        version = "4.5.5";
+-        src = fetchFromGitHub {
+-          owner = "opencv";
+-          repo = "opencv";
+-          rev = "refs/tags/${version}";
+-          hash = "sha256-TJfzEAMh4JSshZ7oEZPgB59+NBACsj6Z5TCzVOBaEP4=";
+-        };
+-        contribSrc = fetchFromGitHub {
+-          owner = "opencv";
+-          repo = "opencv_contrib";
+-          rev = "refs/tags/${version}";
+-          hash = "sha256-skuH9GYg0mivGaJjxbggXk4x/0bbQISrAawA3ZUGfCk=";
+-        };
+-        postUnpack = ''
+-          cp --no-preserve=mode -r "${contribSrc}/modules" "$NIX_BUILD_TOP/source/opencv_contrib"
+-        '';
+-      }));
+     };
    };
  
--  vendorHash = "sha256-84h+LQzk/xy/Gapy7IxB8IPvsVGRsJP7udd9HhLskew=";
-+  vendorHash = "sha256-1w1pQyHTuEJ1w01lJIZhXuEArFigjoFKGvi0cpFd8m0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+@@ -129,7 +106,7 @@ python.pkgs.buildPythonApplication rec {
+     imutils
+     matplotlib
+     numpy
+-    opencv
++    opencv4
+     openvino
+     paho-mqtt
+     peewee

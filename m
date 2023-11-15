@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sratom: 0.6.14 -> 0.6.16
-Date: Wed, 15 Nov 2023 07:37:48 +0000
-Message-ID: <263860.c1811947015@nixpkgs.nixlore.dev>
-In-Reply-To: <263860@nixpkgs.nixlore.dev>
-References: <263860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] armagetronad: 0.2.9.1.0 -> 0.2.9.1.1 + refactor
+Date: Wed, 15 Nov 2023 08:45:41 +0000
+Message-ID: <263675.c1812028843@nixpkgs.nixlore.dev>
+In-Reply-To: <263675@nixpkgs.nixlore.dev>
+References: <263675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263860#issuecomment-1811947015
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263675#issuecomment-1812028843
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New `sord` was added in https://github.com/NixOS/nixpkgs/pull/263585. Rebased against current `staging`.
+This is ready for merge.

@@ -1,17 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "gesperon" <gesperon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: postman
-Date: Wed, 15 Nov 2023 21:55:21 +0000
-Message-ID: <267680.c1813323781@nixpkgs.nixlore.dev>
-In-Reply-To: <267680@nixpkgs.nixlore.dev>
-References: <267680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] universal-android-debloater: unstable-2023-04-10
+Date: Wed, 15 Nov 2023 22:06:36 +0000
+Message-ID: <267729.closed.1700085996@nixpkgs.nixlore.dev>
+In-Reply-To: <267729@nixpkgs.nixlore.dev>
+References: <267729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267680#issuecomment-1813323781
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267729
+X-GitHub-Login: gesperon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reminder: Postman no longer provides artifacts for old versions, merely citing "security" concerns.
-
-Source: https://github.com/postmanlabs/postman-app-support/issues/12383#issuecomment-1750338961
+Closed without merging.

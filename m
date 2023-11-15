@@ -1,27 +1,45 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "gesperon" <gesperon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edid-generator: 2018-03-15 -> 2023-11-15
-Date: Wed, 15 Nov 2023 19:50:06 +0000
-Message-ID: <267652.rc1394719517@nixpkgs.nixlore.dev>
-In-Reply-To: <267652.rc1394154246@nixpkgs.nixlore.dev>
-References: <267652@nixpkgs.nixlore.dev> <267652.rc1394154246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] universal-android-debloater: unstable-2023-04-10
+Date: Wed, 15 Nov 2023 19:52:20 +0000
+Message-ID: <267729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267652#discussion_r1394719517
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267729
+X-GitHub-Login: gesperon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/edid-generator/default.nix b/pkgs/tools/misc/edid-generator/default.nix
-> @@ -5,43 +5,65 @@
-> [...]
-> +  version = "master-2023-11-15";
-> +
-> +  # so `hardware.firmware` doesn't compress it
-> +  compressFirmware = false;
->  
->    src = fetchFromGitHub {
-> -    owner = "akatrevorjay";
-> +    # switch back after https://github.com/akatrevorjay/edid-generator/pull/29 is merged
+## Description of changes
 
-great idea
+New package universal-android-debloater.
+
+## Things done
+
+EDIT:
+removed maintainer-list changes from this PR and created https://github.com/NixOS/nixpkgs/pull/267742
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267729
+base-commit: 05a19f48a9f72d71954784ca6adaa365e95738e9

@@ -1,45 +1,97 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gromacs: add the plumed patches
-Date: Wed, 15 Nov 2023 17:15:46 +0000
-Message-ID: <267703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gromacs: add the plumed patches
+Date: Wed, 15 Nov 2023 17:15:47 +0000
+Message-ID: <267703.patch.21c4107d3e49@nixpkgs.nixlore.dev>
+In-Reply-To: <267703@nixpkgs.nixlore.dev>
+References: <267703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267703/commits/21c4107d3e498b48c56eeaf0868f8e9fcb5c06f7
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR integrates the plumed patches into gromacs.
-
 plumed 2.9.0 only supports gromacs-2023 so I had to downgrade the
 package as well.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267703
-base-commit: 38f8b29c929c4a65ebed79ee419590e540610bfe
+ .../molecular-dynamics/gromacs/default.nix    | 29 ++++++++++++++++---
+ pkgs/top-level/all-packages.nix               |  6 ++++
+ 2 files changed, 31 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+index 2ca47d812bbf..e669562c9cc7 100644
+--- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
++++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+@@ -1,8 +1,10 @@
+ { lib, stdenv, fetchurl, cmake, hwloc, fftw, perl, blas, lapack, mpi, cudatoolkit
++, plumed
+ , singlePrec ? true
+ , config
+-, enableMpi ? false
+ , enableCuda ? config.cudaSupport
++, enableMpi ? false
++, enablePlumed ? false
+ , cpuAcceleration ? null
+ }:
+ 
+@@ -18,20 +20,39 @@ let
+     if stdenv.hostPlatform.system == "aarch64-linux" then "ARM_NEON_ASIMD" else
+     "None";
+ 
++  source =
++    if enablePlumed then
++      {
++        version = "2023";
++        hash = "sha256-rJLG2nL7vMpBT9io2Xnlbs8XxMHNq+0tpc+05yd7e6g=";
++      }
++    else
++      {
++        version = "2023.3";
++        hash = "sha256-Tsj40MevdrE/j9FtuOLBIOdJ3kOa6VVNn2U/gS140cs=";
++      };
++
+ in stdenv.mkDerivation rec {
+   pname = "gromacs";
+-  version = "2023.3";
++  version = source.version;
+ 
+   src = fetchurl {
+     url = "ftp://ftp.gromacs.org/pub/gromacs/gromacs-${version}.tar.gz";
+-    sha256 = "sha256-Tsj40MevdrE/j9FtuOLBIOdJ3kOa6VVNn2U/gS140cs=";
++    inherit (source) hash;
+   };
+ 
+   patches = [ ./pkgconfig.patch ];
+ 
++  postPatch = lib.optionalString enablePlumed ''
++    plumed patch -p -e gromacs-2023
++  '';
++
+   outputs = [ "out" "dev" "man" ];
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs =
++    [ cmake ]
++    ++ lib.optional enablePlumed plumed
++    ;
+ 
+   buildInputs = [
+     fftw
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bda9a5447d0b..2fe1ffbd964a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39358,6 +39358,12 @@ with pkgs;
+     fftw = fftwSinglePrec;
+   };
+ 
++  gromacsPlumed = lowPrio (gromacs.override {
++    singlePrec = true;
++    enablePlumed = true;
++    fftw = fftwSinglePrec;
++  });
++
+   gromacsMpi = lowPrio (gromacs.override {
+     singlePrec = true;
+     enableMpi = true;

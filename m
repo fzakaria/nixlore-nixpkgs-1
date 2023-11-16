@@ -1,49 +1,23 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pagefind: 1.0.3 -> 1.0.4
-Date: Thu, 16 Nov 2023 20:16:41 +0000
-Message-ID: <267950.patch.df50c25a910a@nixpkgs.nixlore.dev>
-In-Reply-To: <267950@nixpkgs.nixlore.dev>
-References: <267950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neotest: add dependencies
+Date: Thu, 16 Nov 2023 20:17:19 +0000
+Message-ID: <267847.rc1396285375@nixpkgs.nixlore.dev>
+In-Reply-To: <267847.patch.34ef81b3ab89@nixpkgs.nixlore.dev>
+References: <267847@nixpkgs.nixlore.dev> <267847.patch.34ef81b3ab89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267950/commits/df50c25a910ae846cc8c33384736b859c165ea0b
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267847#discussion_r1396285375
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloudcannon/pagefind/compare/refs/tags/v1.0.3...v1.0.4
----
- pkgs/applications/misc/pagefind/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -847,6 +847,10 @@ self: super: {
+>      dependencies = with self; [ plenary-nvim ];
+>    };
+>  
+> +  neotest = super.neorg.overrideAttrs {
+> +    dependencies = with self; [ FixCursorHold-nvim plenary-nvim ];
 
-diff --git a/pkgs/applications/misc/pagefind/default.nix b/pkgs/applications/misc/pagefind/default.nix
-index 1b7505dc3651..06f62da1ffb6 100644
---- a/pkgs/applications/misc/pagefind/default.nix
-+++ b/pkgs/applications/misc/pagefind/default.nix
-@@ -24,21 +24,21 @@ in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pagefind";
--  version = "1.0.3";
-+  version = "1.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "cloudcannon";
-     repo = "pagefind";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-vQbLaZug3gySMIbMdNqU7XcL4GZ7XqZ3ZkwdDBC5T9o=";
-+    hash = "sha256-IN+l5Wq89tjppE0xCcvczQSkJc1CLymEFeieJhvQQ54=";
-   };
- 
--  cargoHash = "sha256-ubuzO/67HguWPqd3y/IapO07L2pg2Q4vo1yTpEthdoU=";
-+  cargoHash = "sha256-T7DBuqfpqaEmu9iItnFYsJVnEFxG1r9uXEkfqJp1mD8=";
- 
-   env.npmDeps_web_js = fetchNpmDeps {
-     name = "npm-deps-web-js";
-     src = "${src}/pagefind_web_js";
--    hash = "sha256-pGE4lUFZ4dA++8kBklcMBoaN/1Z92dfOzQKhukbuEyc=";
-+    hash = "sha256-1gdVBCxxLEGFihIxoSSgxw/tMyVgwe7HFG/JjEfYVnQ=";
-   };
-   env.npmDeps_ui_default = fetchNpmDeps {
-     name = "npm-deps-ui-default";
+Given that the README says it shouldn't be needed after https://github.com/neovim/neovim/pull/20198, I'd remove it.

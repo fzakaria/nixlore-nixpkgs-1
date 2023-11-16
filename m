@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twingate: 2023.250.97595 -> 2023.320.103989
-Date: Thu, 16 Nov 2023 17:53:25 +0000
-Message-ID: <267892.c1814957840@nixpkgs.nixlore.dev>
-In-Reply-To: <267892@nixpkgs.nixlore.dev>
-References: <267892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libusb1: Fix mingw build
+Date: Thu, 16 Nov 2023 17:54:18 +0000
+Message-ID: <267920.c1814959980@nixpkgs.nixlore.dev>
+In-Reply-To: <267920@nixpkgs.nixlore.dev>
+References: <267920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267892#issuecomment-1814957840
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267920#issuecomment-1814959980
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what I should do?
+yes, please target staging branch

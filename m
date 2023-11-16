@@ -1,17 +1,17 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.coinmetrics-api-client: 2023.10.30.13 -> 2023.11.13.14
-Date: Thu, 16 Nov 2023 16:16:54 +0000
-Message-ID: <267845.r1734858401@nixpkgs.nixlore.dev>
-In-Reply-To: <267845@nixpkgs.nixlore.dev>
-References: <267845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: Set systemd unit to restart on failure
+Date: Thu, 16 Nov 2023 16:24:19 +0000
+Message-ID: <267761.r1734874383@nixpkgs.nixlore.dev>
+In-Reply-To: <267761@nixpkgs.nixlore.dev>
+References: <267761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267845#pullrequestreview-1734858401
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267761#pullrequestreview-1734874383
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: centromere <centromere@users.noreply.github.com>
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

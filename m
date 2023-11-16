@@ -1,35 +1,33 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openai-triton-llvm: fix aarch64 and cross-compilation
-Date: Thu, 16 Nov 2023 01:55:17 +0000
-Message-ID: <267209.c1813641976@nixpkgs.nixlore.dev>
-In-Reply-To: <267209@nixpkgs.nixlore.dev>
-References: <267209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-utils: make `aplay` find pipewire's ALSA library
+Date: Thu, 16 Nov 2023 02:19:23 +0000
+Message-ID: <267069.rc1395072160@nixpkgs.nixlore.dev>
+In-Reply-To: <267069.rc1394756048@nixpkgs.nixlore.dev>
+References: <267069@nixpkgs.nixlore.dev> <267069.rc1394756048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267209#issuecomment-1813641976
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267069#discussion_r1395072160
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The diff LGTM, just running the builds now
+> diff --git a/pkgs/by-name/al/alsa-utils/package.nix b/pkgs/by-name/al/alsa-utils/package.nix
+> @@ -1,5 +1,17 @@
+> -{lib, stdenv, fetchurl, fetchpatch, alsa-lib, gettext, makeWrapper, ncurses, libsamplerate, pciutils, which, fftw}:
+> -
+> +{ lib, stdenv, fetchurl, fetchpatch, alsa-lib, alsa-plugins, gettext, makeWrapper, ncurses, libsamplerate, pciutils, which, fftw, pipewire, symlinkJoin }:
+> +
+> +let
 
-```bash
-❯ nix build github:Madouura/nixpkgs/pr/triton-llvm#pkgsCross.aarch64-multiplatform.python3Packages.torchWithRocm
-error:
-       … while evaluating the attribute 'drvPath'
-...
+> Would that satisfy your needs?
 
-         at /nix/store/zkjx4b3klwrsc3gk4pn3pi3j1hvqaws0-source/lib/customisation.nix:247:7:
+Testing against null is discouraged - it is a source of heisenbugs, [as happened in Emacs a long time ago](https://github.com/NixOS/nixpkgs/pull/233301#issuecomment-1567661913).
 
-...
+The recommended approach is to use a Boolean guard, something like  `withPipewireLib ? true`.
 
-       (stack trace truncated; use '--show-trace' to show the full trace)
+Besides, OK to me.
 
-       error: Package ‘rocm-llvm-llvm-5.7.1’ in /nix/store/zkjx4b3klwrsc3gk4pn3pi3j1hvqaws0-source/pkgs/development/rocm-modules/5/llvm/base.nix:160 is marked as broken, refusing to evaluate.
-```
+> What should be the default value?
 
-Is this expected? (Ofborg skipping darwin for the same reason?)
-
-
-@azuwis could you please test `nix build github:Madouura/nixpkgs/pr/triton-llvm#python3Packages.torch` on darwin?
+True by default is fine, since Pipewire is stable ans not too huge.

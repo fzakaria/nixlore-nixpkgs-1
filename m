@@ -1,19 +1,15 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openrussian-cli: fix build & misc cleanups
-Date: Thu, 16 Nov 2023 11:49:17 +0000
-Message-ID: <263916.c1814292159@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2023 13:02:26 +0000
+Message-ID: <263916.c1814396745@nixpkgs.nixlore.dev>
 In-Reply-To: <263916@nixpkgs.nixlore.dev>
 References: <263916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263916#issuecomment-1814292159
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263916#issuecomment-1814396745
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 263916` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- openrussian-cli
+Seems like the darwin builds keep timing out. Could you mark it broken on darwin?

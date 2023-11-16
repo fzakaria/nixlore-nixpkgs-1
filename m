@@ -1,27 +1,15 @@
-From: "KUD-00" <KUD-00@users.noreply.github.com>
+From: "fundon" <fundon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marcel: init at 0.22.2
-Date: Thu, 16 Nov 2023 12:42:44 +0000
-Message-ID: <267461.rc1395637117@nixpkgs.nixlore.dev>
-In-Reply-To: <267461.rc1394942180@nixpkgs.nixlore.dev>
-References: <267461@nixpkgs.nixlore.dev> <267461.rc1394942180@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: apple-source-releases/Libsystem on macOS
+Date: Thu, 16 Nov 2023 12:49:39 +0000
+Message-ID: <267510.c1814377261@nixpkgs.nixlore.dev>
+In-Reply-To: <267510@nixpkgs.nixlore.dev>
+References: <267510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1395637117
-X-GitHub-Login: KUD-00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267510#issuecomment-1814377261
+X-GitHub-Login: fundon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/marcel/default.nix b/pkgs/shells/marcel/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    cat > $out/bin/marcel <<EOF
-> +    #!${bash}/bin/bash
-> +    exec python3 -m marcel.main "\$@"
-> +    EOF
-> +    chmod +x $out/bin/marcel
-> +    wrapProgram $out/bin/marcel \
-> +    --prefix PYTHONPATH : $out/${python3.sitePackages}
-> +  '';
-
-It works! Thank you!
+I modified the original code of `nix-install` to support file system case sensitivity.

@@ -1,630 +1,255 @@
 From: "s1341" <github@shmarya.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] fmt
-Date: Thu, 16 Nov 2023 07:01:07 +0000
-Message-ID: <267814.patch.0f23e1a4dcc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] fmt
+Date: Thu, 16 Nov 2023 07:01:08 +0000
+Message-ID: <267814.patch.1a6c475de291@nixpkgs.nixlore.dev>
 In-Reply-To: <267814@nixpkgs.nixlore.dev>
 References: <267814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267814/commits/0f23e1a4dcc46e71bfd213f581ae9f16ba488bfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267814/commits/1a6c475de29164d1f3ebeb59048673babc407594
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/llvm/16/default.nix | 565 +++++++++---------
- 1 file changed, 276 insertions(+), 289 deletions(-)
+ .../development/compilers/llvm/16/default.nix | 146 +++++++++---------
+ 1 file changed, 69 insertions(+), 77 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
-index 1e2dc6159ce6..f17bff871264 100644
+index f17bff871264..ba6f78c3515e 100644
 --- a/pkgs/development/compilers/llvm/16/default.nix
 +++ b/pkgs/development/compilers/llvm/16/default.nix
-@@ -1,32 +1,23 @@
--{ lowPrio
--, newScope
--, pkgs
--, lib
--, stdenv
--, cmake
--, ninja
-+{ lowPrio, newScope pkgs, lib, stdenv, cmake, ninja
- , preLibcCrossHeaders
--, libxml2
--, python3
--, fetchFromGitHub
--, overrideCC
--, wrapCCWith
--, wrapBintoolsWith
-+, libxml2, python3, fetchFromGitHub, overrideCC, wrapCCWith, wrapBintoolsWith
- , libxcrypt
- , buildLlvmTools # tools, but from the previous stage, for cross
- , targetLlvmLibraries # libraries, but from the next stage, for cross
- , targetLlvm
--  # This is the default binutils, but with *this* version of LLD rather
--  # than the default LLVM verion's, if LLD is the choice. We use these for
--  # the `useLLVM` bootstrapping below.
--, bootBintoolsNoLibc ? if stdenv.targetPlatform.linker == "lld"
--  then null
--  else pkgs.bintoolsNoLibc
--, bootBintools ? if stdenv.targetPlatform.linker == "lld"
--  then null
--  else pkgs.bintools
-+# This is the default binutils, but with *this* version of LLD rather
-+# than the default LLVM verion's, if LLD is the choice. We use these for
-+# the `useLLVM` bootstrapping below.
-+, bootBintoolsNoLibc ?
-+    if stdenv.targetPlatform.linker == "lld"
-+    then null
-+    else pkgs.bintoolsNoLibc
-+  , bootBintools ?
-+    if stdenv.targetPlatform.linker == "lld"
-+    then null
-+    else pkgs.bintools
- , darwin
--  # LLVM release information; specify one of these but not both:
-+# LLVM release information; specify one of these but not both:
- , gitRelease ? null
-   # i.e.:
-   # {
-@@ -42,12 +33,12 @@
-   #   candidate = /* optional; if specified, should be: "rcN" */
-   #   sha256 = /* checksum for this release, can omit if specifying your own `monorepoSrc` */;
-   # }
--  # By default, we'll try to fetch a release from `github:llvm/llvm-project`
--  # corresponding to the `gitRelease` or `officialRelease` specified.
--  #
--  # You can provide your own LLVM source by specifying this arg but then it's up
--  # to you to make sure that the LLVM repo given matches the release configuration
--  # specified.
-+# By default, we'll try to fetch a release from `github:llvm/llvm-project`
-+# corresponding to the `gitRelease` or `officialRelease` specified.
-+#
-+# You can provide your own LLVM source by specifying this arg but then it's up
-+# to you to make sure that the LLVM repo given matches the release configuration
-+# specified.
- , monorepoSrc ? null
- }:
- 
-@@ -55,12 +46,12 @@ assert let
-   int = a: if a then 1 else 0;
-   xor = a: b: ((builtins.bitXor (int a) (int b)) == 1);
- in
--lib.assertMsg
--  (xor
--    (gitRelease != null)
--    (officialRelease != null))
--  ("must specify `gitRelease` or `officialRelease`" +
--  (lib.optionalString (gitRelease != null) " — not both"));
-+  lib.assertMsg
-+    (xor
-+      (gitRelease != null)
-+      (officialRelease != null))
-+    ("must specify `gitRelease` or `officialRelease`" +
-+    (lib.optionalString (gitRelease != null) " — not both"));
+@@ -12,7 +12,7 @@
+     if stdenv.targetPlatform.linker == "lld"
+     then null
+     else pkgs.bintoolsNoLibc
+-  , bootBintools ?
++, bootBintools ?
+     if stdenv.targetPlatform.linker == "lld"
+     then null
+     else pkgs.bintools
+@@ -51,11 +51,10 @@ in
+       (gitRelease != null)
+       (officialRelease != null))
+     ("must specify `gitRelease` or `officialRelease`" +
+-    (lib.optionalString (gitRelease != null) " — not both"));
++      (lib.optionalString (gitRelease != null) " — not both"));
  let
    monorepoSrc' = monorepoSrc;
- in
-@@ -70,272 +61,268 @@ let
+-in
+-let
++in let
+   # Import releaseInfo separately to avoid infinite recursion
+   inherit (import ../common/common-let.nix { inherit lib gitRelease officialRelease; }) releaseInfo;
    inherit (releaseInfo) release_version version;
-   inherit (import ../common/common-let.nix { inherit lib fetchFromGitHub release_version gitRelease officialRelease monorepoSrc'; }) llvm_meta monorepoSrc;
+@@ -64,7 +63,7 @@ let
+   lldbPlugins = lib.makeExtensible (lldbPlugins: let
+     callPackage = newScope (lldbPlugins // { inherit stdenv; inherit (tools) lldb; });
+   in {
+-    llef = callPackage ../common/lldb-plugins/llef.nix { };
++    llef = callPackage ../common/lldb-plugins/llef.nix {};
+   });
  
--  lldbPlugins = lib.makeExtensible (lldbPlugins:
--    let
--      callPackage = newScope (lldbPlugins // { inherit stdenv; inherit (tools) lldb; });
--    in
--    {
--      llef = callPackage ../common/lldb-plugins/llef.nix { };
-+  lldbPlugins = lib.makeExtensible (lldbPlugins: let
-+    callPackage = newScope (lldbPlugins // { inherit stdenv; inherit (tools) lldb; });
-+  in {
-+    llef = callPackage ../common/lldb-plugins/llef.nix { };
-+  });
-+
-+  tools = lib.makeExtensible (tools: let
-+    callPackage = newScope (tools // { inherit stdenv cmake ninja libxml2 python3 release_version version monorepoSrc buildLlvmTools; });
-+    major = lib.versions.major release_version;
-+    mkExtraBuildCommands0 = cc: ''
-+      rsrc="$out/resource-root"
-+      mkdir "$rsrc"
-+      ln -s "${cc.lib}/lib/clang/${major}/include" "$rsrc"
-+      echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
-+    '';
-+    mkExtraBuildCommandsNoLibc = cc: mkExtraBuildCommands0 cc + ''
-+      ln -s "${targetLlvmLibraries.compiler-rt-no-libc.out}/lib" "$rsrc/lib"
-+      ln -s "${targetLlvmLibraries.compiler-rt-no-libc.out}/share" "$rsrc/share"
-+    '';
-+    mkExtraBuildCommands = cc: mkExtraBuildCommands0 cc + ''
-+      ln -s "${targetLlvmLibraries.compiler-rt-libc.out}/lib" "$rsrc/lib"
-+      ln -s "${targetLlvmLibraries.compiler-rt-libc.out}/share" "$rsrc/share"
-+    '';
-+
-+    bintoolsNoLibc' =
-+      if bootBintoolsNoLibc == null
-+      then tools.bintoolsNoLibc
-+      else bootBintoolsNoLibc;
-+    bintools' =
-+      if bootBintools == null
-+      then tools.bintools
-+      else bootBintools;
-+
-+  in rec {
-+
-+    libllvm = callPackage ./llvm {
-+      inherit llvm_meta;
-+    };
-+
-+    # `llvm` historically had the binaries.  When choosing an output explicitly,
-+    # we need to reintroduce `outputSpecified` to get the expected behavior e.g. of lib.get*
-+    llvm = tools.libllvm;
-+
-+    libclang = callPackage ./clang {
-+      inherit llvm_meta;
-+    };
-+
-+    clang-unwrapped = tools.libclang;
-+
-+    llvm-manpages = lowPrio (tools.libllvm.override {
-+      enableManpages = true;
-+      python3 = pkgs.python3; # don't use python-boot
+   tools = lib.makeExtensible (tools: let
+@@ -85,14 +84,14 @@ let
+       ln -s "${targetLlvmLibraries.compiler-rt-libc.out}/share" "$rsrc/share"
+     '';
+ 
+-    bintoolsNoLibc' =
+-      if bootBintoolsNoLibc == null
+-      then tools.bintoolsNoLibc
+-      else bootBintoolsNoLibc;
+-    bintools' =
+-      if bootBintools == null
+-      then tools.bintools
+-      else bootBintools;
++  bintoolsNoLibc' =
++    if bootBintoolsNoLibc == null
++    then tools.bintoolsNoLibc
++    else bootBintoolsNoLibc;
++  bintools' =
++    if bootBintools == null
++    then tools.bintools
++    else bootBintools;
+ 
+   in rec {
+ 
+@@ -112,23 +111,22 @@ let
+ 
+     llvm-manpages = lowPrio (tools.libllvm.override {
+       enableManpages = true;
+-      python3 = pkgs.python3; # don't use python-boot
++      python3 = pkgs.python3;  # don't use python-boot
      });
  
--  tools = lib.makeExtensible (tools:
--    let
--      callPackage = newScope (tools // { inherit stdenv cmake ninja libxml2 python3 release_version version monorepoSrc buildLlvmTools; });
--      major = lib.versions.major release_version;
--      mkExtraBuildCommands0 = cc: ''
--        rsrc="$out/resource-root"
--        mkdir "$rsrc"
--        ln -s "${cc.lib}/lib/clang/${major}/include" "$rsrc"
--        echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
--      '';
--      mkExtraBuildCommandsNoLibc = cc: mkExtraBuildCommands0 cc + ''
--        ln -s "${targetLlvmLibraries.compiler-rt-no-libc.out}/lib" "$rsrc/lib"
--        ln -s "${targetLlvmLibraries.compiler-rt-no-libc.out}/share" "$rsrc/share"
--      '';
--      mkExtraBuildCommands = cc: mkExtraBuildCommands0 cc + ''
--        ln -s "${targetLlvmLibraries.compiler-rt-libc.out}/lib" "$rsrc/lib"
--        ln -s "${targetLlvmLibraries.compiler-rt-libc.out}/share" "$rsrc/share"
--      '';
--
--      bintoolsNoLibc' =
--        if bootBintoolsNoLibc == null
--        then tools.bintoolsNoLibc
--        else bootBintoolsNoLibc;
--      bintools' =
--        if bootBintools == null
--        then tools.bintools
--        else bootBintools;
--
--    in
--    rec {
--
--      libllvm = callPackage ./llvm {
--        inherit llvm_meta;
--      };
--
--      # `llvm` historically had the binaries.  When choosing an output explicitly,
--      # we need to reintroduce `outputSpecified` to get the expected behavior e.g. of lib.get*
--      llvm = tools.libllvm;
--
--      libclang = callPackage ./clang {
--        inherit llvm_meta;
--      };
--
--      clang-unwrapped = tools.libclang;
--
--      llvm-manpages = lowPrio (tools.libllvm.override {
--        enableManpages = true;
--        python3 = pkgs.python3; # don't use python-boot
--      });
--
--      clang-manpages = lowPrio (tools.libclang.override {
--        enableManpages = true;
--        python3 = pkgs.python3; # don't use python-boot
--      });
--
--      lldb-manpages = lowPrio (tools.lldb.override {
--        enableManpages = true;
--        python3 = pkgs.python3; # don't use python-boot
--      });
--
--      # pick clang appropriate for package set we are targeting
--      clang =
--        /**/
--        if stdenv.targetPlatform.useLLVM or false then tools.clangUseLLVM
--        else if (pkgs.targetPackages.stdenv or stdenv).cc.isGNU then tools.libstdcxxClang
--        else tools.libcxxClang;
--
--      libstdcxxClang = wrapCCWith rec {
--        cc = tools.clang-unwrapped;
--        # libstdcxx is taken from gcc in an ad-hoc way in cc-wrapper.
--        libcxx = null;
--        extraPackages = [
--          targetLlvmLibraries.compiler-rt
--        ];
--        extraBuildCommands = mkExtraBuildCommands cc;
--      };
--
--      libcxxClang = wrapCCWith rec {
--        cc = tools.clang-unwrapped;
--        libcxx = targetLlvmLibraries.libcxx;
--        extraPackages = [
--          targetLlvmLibraries.compiler-rt
--        ];
--        extraBuildCommands = mkExtraBuildCommands cc;
--      };
--
--      lld = callPackage ./lld {
--        inherit llvm_meta;
--      };
--
--      mlir = callPackage ../common/mlir {
--        inherit llvm_meta;
--      };
--
--      lldb = callPackage ../common/lldb.nix {
--        src = callPackage
--          ({ runCommand }: runCommand "lldb-src-${version}" { } ''
--            mkdir -p "$out"
--            cp -r ${monorepoSrc}/cmake "$out"
--            cp -r ${monorepoSrc}/lldb "$out"
--          '')
--          { };
--        patches =
--          let
--            resourceDirPatch = callPackage
--              ({ substituteAll, libclang }: substituteAll
--                {
--                  src = ./lldb/resource-dir.patch;
--                  clangLibDir = "${libclang.lib}/lib";
--                })
--              { };
--          in
--          [
--            # FIXME: do we need this? ./procfs.patch
--            resourceDirPatch
--            ../common/lldb/gnu-install-dirs.patch
--          ]
--          # This is a stopgap solution if/until the macOS SDK used for x86_64 is
--          # updated.
--          #
--          # The older 10.12 SDK used on x86_64 as of this writing has a `mach/machine.h`
--          # header that does not define `CPU_SUBTYPE_ARM64E` so we replace the one use
--          # of this preprocessor symbol in `lldb` with its expansion.
--          #
--          # See here for some context:
--          # https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1272129132
--          ++ lib.optional
--            (
--              stdenv.targetPlatform.isDarwin
--              && !stdenv.targetPlatform.isAarch64
--              && (lib.versionOlder darwin.apple_sdk.sdk.version "11.0")
--            ) ./lldb/cpu_subtype_arm64e_replacement.patch;
--        inherit llvm_meta;
--      };
--
--      # Below, is the LLVM bootstrapping logic. It handles building a
--      # fully LLVM toolchain from scratch. No GCC toolchain should be
--      # pulled in. As a consequence, it is very quick to build different
--      # targets provided by LLVM and we can also build for what GCC
--      # doesn’t support like LLVM. Probably we should move to some other
--      # file.
--
--      bintools-unwrapped = callPackage ../common/bintools.nix { };
--
--      bintoolsNoLibc = wrapBintoolsWith {
--        bintools = tools.bintools-unwrapped;
--        libc = preLibcCrossHeaders;
--      };
--
--      bintools = wrapBintoolsWith {
--        bintools = tools.bintools-unwrapped;
--      };
-+    clang-manpages = lowPrio (tools.libclang.override {
-+      enableManpages = true;
-+      python3 = pkgs.python3; # don't use python-boot
-+    });
+     clang-manpages = lowPrio (tools.libclang.override {
+       enableManpages = true;
+-      python3 = pkgs.python3; # don't use python-boot
++      python3 = pkgs.python3;  # don't use python-boot
+     });
  
--      clangUseLLVM = wrapCCWith rec {
--        cc = tools.clang-unwrapped;
--        libcxx = targetLlvmLibraries.libcxx;
--        bintools = bintools';
--        extraPackages = [
--          targetLlvmLibraries.compiler-rt-libc
--        ] ++ lib.optionals (!stdenv.targetPlatform.isWasm) [
--          targetLlvmLibraries.libunwind
--        ];
--        extraBuildCommands = mkExtraBuildCommands cc;
--        nixSupport.cc-cflags =
--          [
--            "-rtlib=compiler-rt"
--            "-Wno-unused-command-line-argument"
--            "-B${targetLlvmLibraries.compiler-rt-libc}/lib"
--          ]
--          ++ lib.optional (!stdenv.targetPlatform.isWasm) "--unwindlib=libunwind"
--          ++ lib.optional
--            (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false)
--            "-lunwind"
--          ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
--        nixSupport.cc-ldflags = lib.optionals (!stdenv.targetPlatform.isWasm) [ "-L${targetLlvmLibraries.libunwind}/lib" ];
--      };
-+    lldb-manpages = lowPrio (tools.lldb.override {
-+      enableManpages = true;
-+      python3 = pkgs.python3; # don't use python-boot
-+    });
+     lldb-manpages = lowPrio (tools.lldb.override {
+       enableManpages = true;
+-      python3 = pkgs.python3; # don't use python-boot
++      python3 = pkgs.python3;  # don't use python-boot
+     });
  
--      clangWithLibcAndBasicRtAndLibcxx = wrapCCWith rec {
--        cc = tools.clang-unwrapped;
--        libcxx = targetLlvmLibraries.libcxx;
--        bintools = bintools';
--        extraPackages = [
--          targetLlvmLibraries.compiler-rt-no-libc
--        ] ++ lib.optionals (!stdenv.targetPlatform.isWasm) [
--          targetLlvmLibraries.libunwind
--        ];
--        extraBuildCommands = mkExtraBuildCommandsNoLibc cc;
--        nixSupport.cc-cflags = [
-+    # pick clang appropriate for package set we are targeting
-+    clang =
-+      /**/
-+      if stdenv.targetPlatform.useLLVM or false then tools.clangUseLLVM
-+      else if (pkgs.targetPackages.stdenv or stdenv).cc.isGNU then tools.libstdcxxClang
-+      else tools.libcxxClang;
-+
-+    libstdcxxClang = wrapCCWith rec {
-+      cc = tools.clang-unwrapped;
-+      # libstdcxx is taken from gcc in an ad-hoc way in cc-wrapper.
-+      libcxx = null;
-+      extraPackages = [
-+        targetLlvmLibraries.compiler-rt
-+      ];
-+      extraBuildCommands = mkExtraBuildCommands cc;
-+    };
-+
-+    libcxxClang = wrapCCWith rec {
-+      cc = tools.clang-unwrapped;
-+      libcxx = targetLlvmLibraries.libcxx;
-+      extraPackages = [
-+        targetLlvmLibraries.compiler-rt
-+      ];
-+      extraBuildCommands = mkExtraBuildCommands cc;
-+    };
-+
-+    lld = callPackage ./lld {
-+      inherit llvm_meta;
-+    };
-+
-+    mlir = callPackage ../common/mlir {
-+      inherit llvm_meta;
-+    };
-+
-+    lldb = callPackage ../common/lldb.nix {
-+      src = callPackage
-+        ({ runCommand }: runCommand "lldb-src-${version}" { } ''
-+          mkdir -p "$out"
-+          cp -r ${monorepoSrc}/cmake "$out"
-+          cp -r ${monorepoSrc}/lldb "$out"
-+        '')
-+        { };
-+      patches =
-+        let
-+          resourceDirPatch = callPackage
-+            ({ substituteAll, libclang }: substituteAll
-+              {
-+                src = ./lldb/resource-dir.patch;
-+                clangLibDir = "${libclang.lib}/lib";
-+              })
-+            { };
-+        in
-+        [
-+          # FIXME: do we need this? ./procfs.patch
-+          resourceDirPatch
-+          ../common/lldb/gnu-install-dirs.patch
-+        ]
-+        # This is a stopgap solution if/until the macOS SDK used for x86_64 is
-+        # updated.
-+        #
-+        # The older 10.12 SDK used on x86_64 as of this writing has a `mach/machine.h`
-+        # header that does not define `CPU_SUBTYPE_ARM64E` so we replace the one use
-+        # of this preprocessor symbol in `lldb` with its expansion.
-+        #
-+        # See here for some context:
-+        # https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1272129132
-+        ++ lib.optional
-+          (
-+            stdenv.targetPlatform.isDarwin
-+            && !stdenv.targetPlatform.isAarch64
-+            && (lib.versionOlder darwin.apple_sdk.sdk.version "11.0")
-+          ) ./lldb/cpu_subtype_arm64e_replacement.patch;
-+      inherit llvm_meta;
-+    };
-+
-+    # Below, is the LLVM bootstrapping logic. It handles building a
-+    # fully LLVM toolchain from scratch. No GCC toolchain should be
-+    # pulled in. As a consequence, it is very quick to build different
-+    # targets provided by LLVM and we can also build for what GCC
-+    # doesn’t support like LLVM. Probably we should move to some other
-+    # file.
-+
-+    bintools-unwrapped = callPackage ../common/bintools.nix { };
-+
-+    bintoolsNoLibc = wrapBintoolsWith {
-+      bintools = tools.bintools-unwrapped;
-+      libc = preLibcCrossHeaders;
-+    };
-+
-+    bintools = wrapBintoolsWith {
-+      bintools = tools.bintools-unwrapped;
-+    };
-+
-+    clangUseLLVM = wrapCCWith rec {
-+      cc = tools.clang-unwrapped;
-+      libcxx = targetLlvmLibraries.libcxx;
-+      bintools = bintools';
-+      extraPackages = [
-+        targetLlvmLibraries.compiler-rt-libc
-+      ] ++ lib.optionals (!stdenv.targetPlatform.isWasm) [
-+        targetLlvmLibraries.libunwind
-+      ];
-+      extraBuildCommands = mkExtraBuildCommands cc;
-+      nixSupport.cc-cflags =
-+        [
-           "-rtlib=compiler-rt"
+     # pick clang appropriate for package set we are targeting
+     clang =
+-      /**/
+-      if stdenv.targetPlatform.useLLVM or false then tools.clangUseLLVM
++      /**/ if stdenv.targetPlatform.useLLVM or false then tools.clangUseLLVM
+       else if (pkgs.targetPackages.stdenv or stdenv).cc.isGNU then tools.libstdcxxClang
+       else tools.libcxxClang;
+ 
+@@ -160,13 +158,11 @@ let
+     };
+ 
+     lldb = callPackage ../common/lldb.nix {
+-      src = callPackage
+-        ({ runCommand }: runCommand "lldb-src-${version}" { } ''
+-          mkdir -p "$out"
+-          cp -r ${monorepoSrc}/cmake "$out"
+-          cp -r ${monorepoSrc}/lldb "$out"
+-        '')
+-        { };
++      src = callPackage ({ runCommand }: runCommand "lldb-src-${version}" { } ''
++        mkdir -p "$out"
++        cp -r ${monorepoSrc}/cmake "$out"
++        cp -r ${monorepoSrc}/lldb "$out"
++      '') { };
+       patches =
+         let
+           resourceDirPatch = callPackage
+@@ -191,12 +187,11 @@ let
+         #
+         # See here for some context:
+         # https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1272129132
+-        ++ lib.optional
+-          (
++        ++ lib.optional (
+             stdenv.targetPlatform.isDarwin
+             && !stdenv.targetPlatform.isAarch64
+             && (lib.versionOlder darwin.apple_sdk.sdk.version "11.0")
+-          ) ./lldb/cpu_subtype_arm64e_replacement.patch;
++        ) ./lldb/cpu_subtype_arm64e_replacement.patch;
+       inherit llvm_meta;
+     };
+ 
+@@ -229,8 +224,7 @@ let
+       ];
+       extraBuildCommands = mkExtraBuildCommands cc;
+       nixSupport.cc-cflags =
+-        [
+-          "-rtlib=compiler-rt"
++        [ "-rtlib=compiler-rt"
            "-Wno-unused-command-line-argument"
--          "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib"
-+          "-B${targetLlvmLibraries.compiler-rt-libc}/lib"
+           "-B${targetLlvmLibraries.compiler-rt-libc}/lib"
          ]
-         ++ lib.optional (!stdenv.targetPlatform.isWasm) "--unwindlib=libunwind"
-         ++ lib.optional
-           (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false)
-           "-lunwind"
-         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
--      };
+@@ -324,60 +318,58 @@ let
+     };
+   });
+ 
+-  libraries = lib.makeExtensible (libraries:
+-    let
+-      callPackage = newScope (libraries // buildLlvmTools // { inherit stdenv cmake ninja libxml2 python3 release_version version monorepoSrc; });
+-    in
+-    {
 -
--      clangWithLibcAndBasicRt = wrapCCWith rec {
--        cc = tools.clang-unwrapped;
--        libcxx = null;
--        bintools = bintools';
--        extraPackages = [
--          targetLlvmLibraries.compiler-rt-no-libc
--        ];
--        extraBuildCommands = mkExtraBuildCommandsNoLibc cc;
--        nixSupport.cc-cflags = [
--          "-rtlib=compiler-rt"
--          "-Wno-unused-command-line-argument"
--          "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib"
--          "-nostdlib++"
--        ];
+-      compiler-rt-libc = callPackage ./compiler-rt {
+-        inherit llvm_meta;
+-        libxcrypt = libxcrypt.override {
+-          stdenv = overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx;
+-        };
+-        stdenv =
+-          if stdenv.hostPlatform.useLLVM or false
+-          then overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
+-          else if (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic)
+-          then overrideCC stdenv buildLlvmTools.clangWithLibcAndNoRt
+-          else stdenv;
 -      };
--
--      clangNoLibcWithBasicRt = wrapCCWith rec {
--        cc = tools.clang-unwrapped;
--        libcxx = null;
--        bintools = bintoolsNoLibc';
--        extraPackages = [ targetLlvmLibraries.compiler-rt-no-libc ];
--        extraBuildCommands = mkExtraBuildCommandsNoLibc cc;
--        nixSupport.cc-cflags = [
--          "-rtlib=compiler-rt"
--          "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib"
--          "-nostdlib++"
--        ];
++  libraries = lib.makeExtensible (libraries: let
++    callPackage = newScope (libraries // buildLlvmTools // { inherit stdenv cmake ninja libxml2 python3 release_version version monorepoSrc; });
++  in
++  {
+ 
+-      compiler-rt-no-libc = callPackage ./compiler-rt {
+-        inherit llvm_meta;
+-        stdenv =
+-          if stdenv.hostPlatform.useLLVM or false
+-          then overrideCC stdenv buildLlvmTools.clangNoLibcNoRt
+-          else stdenv;
++    compiler-rt-libc = callPackage ./compiler-rt {
++      inherit llvm_meta;
++      libxcrypt = libxcrypt.override {
++        stdenv = overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx;
+       };
++      stdenv =
++        if stdenv.hostPlatform.useLLVM or false
++        then overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
++        else if (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic)
++        then overrideCC stdenv buildLlvmTools.clangWithLibcAndNoRt
++        else stdenv;
++    };
+ 
+-      compiler-rt = libraries.compiler-rt-libc;
++    compiler-rt-no-libc = callPackage ./compiler-rt {
++      inherit llvm_meta;
++      stdenv =
++        if stdenv.hostPlatform.useLLVM or false
++        then overrideCC stdenv buildLlvmTools.clangNoLibcNoRt
++        else stdenv;
++    };
+ 
+-      stdenv = overrideCC stdenv buildLlvmTools.clang;
++    compiler-rt = libraries.compiler-rt-libc;
+ 
+-      libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
++    stdenv = overrideCC stdenv buildLlvmTools.clang;
+ 
+-      # so: we use the clang from this LLVM package set instead of the regular
+-      # stdenv's compiler.
+-      libcxx = callPackage ./libcxx {
+-        inherit llvm_meta;
+-        stdenv =
+-          if stdenv.hostPlatform.isDarwin
+-          then overrideCC stdenv buildLlvmTools.clangWithLibcAndNoRt else overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRt;
 -      };
--
--      clangWithLibcAndNoRt = wrapCCWith rec {
--        cc = tools.clang-unwrapped;
--        libcxx = null;
--        bintools = bintools';
--        extraBuildCommands = mkExtraBuildCommands0 cc;
--        nixSupport.cc-cflags = [
--          "-nostdlib++"
--        ];
++    libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
+ 
+-      libunwind = callPackage ./libunwind {
+-        inherit llvm_meta;
+-        stdenv =
+-          if stdenv.hostPlatform.isDarwin
+-          then overrideCC stdenv buildLlvmTools.clangWithLibcAndNoRt else overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRt;
 -      };
--
--      clangNoLibcNoRt = wrapCCWith rec {
--        cc = tools.clang-unwrapped;
--        libcxx = null;
--        bintools = bintoolsNoLibc';
--        extraPackages = [ ];
--        extraBuildCommands = mkExtraBuildCommands0 cc;
--        nixSupport.cc-cflags = [
--          "-nostartfiles"
--        ];
--      };
--
--      clangNoLibc = clangNoLibcNoRt;
--      clangNoCompilerRtWithLibc = clangWithLibcAndNoRt;
--      # Has to be in tools despite mostly being a library,
--      # because we use a native helper executable from a
--      # non-cross build in cross builds.
--      libclc = callPackage ../common/libclc.nix {
--        inherit buildLlvmTools;
++    # so: we use the clang from this LLVM package set instead of the regular
++    # stdenv's compiler.
++    libcxx = callPackage ./libcxx {
++      inherit llvm_meta;
++      stdenv =
++        if stdenv.hostPlatform.isDarwin
++        then overrideCC stdenv buildLlvmTools.clangWithLibcAndNoRt else overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRt;
++    };
+ 
+-      openmp = callPackage ./openmp {
+-        inherit llvm_meta targetLlvm;
 -      };
 -    });
-+      nixSupport.cc-ldflags = lib.optionals (!stdenv.targetPlatform.isWasm) [ "-L${targetLlvmLibraries.libunwind}/lib" ];
++    libunwind = callPackage ./libunwind {
++      inherit llvm_meta;
++      stdenv =
++        if stdenv.hostPlatform.isDarwin
++        then overrideCC stdenv buildLlvmTools.clangWithLibcAndNoRt else overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRt;
 +    };
 +
-+    clangWithLibcAndBasicRtAndLibcxx = wrapCCWith rec {
-+      cc = tools.clang-unwrapped;
-+      libcxx = targetLlvmLibraries.libcxx;
-+      bintools = bintools';
-+      extraPackages = [
-+        targetLlvmLibraries.compiler-rt-no-libc
-+      ] ++ lib.optionals (!stdenv.targetPlatform.isWasm) [
-+        targetLlvmLibraries.libunwind
-+      ];
-+      extraBuildCommands = mkExtraBuildCommandsNoLibc cc;
-+      nixSupport.cc-cflags = [
-+        "-rtlib=compiler-rt"
-+        "-Wno-unused-command-line-argument"
-+        "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib"
-+      ]
-+      ++ lib.optional (!stdenv.targetPlatform.isWasm) "--unwindlib=libunwind"
-+      ++ lib.optional
-+        (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false)
-+        "-lunwind"
-+      ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
-+    };
-+
-+    clangWithLibcAndBasicRt = wrapCCWith rec {
-+      cc = tools.clang-unwrapped;
-+      libcxx = null;
-+      bintools = bintools';
-+      extraPackages = [
-+        targetLlvmLibraries.compiler-rt-no-libc
-+      ];
-+      extraBuildCommands = mkExtraBuildCommandsNoLibc cc;
-+      nixSupport.cc-cflags = [
-+        "-rtlib=compiler-rt"
-+        "-Wno-unused-command-line-argument"
-+        "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib"
-+        "-nostdlib++"
-+      ];
-+    };
-+
-+    clangNoLibcWithBasicRt = wrapCCWith rec {
-+      cc = tools.clang-unwrapped;
-+      libcxx = null;
-+      bintools = bintoolsNoLibc';
-+      extraPackages = [ targetLlvmLibraries.compiler-rt-no-libc ];
-+      extraBuildCommands = mkExtraBuildCommandsNoLibc cc;
-+      nixSupport.cc-cflags = [
-+        "-rtlib=compiler-rt"
-+        "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib"
-+        "-nostdlib++"
-+      ];
-+    };
-+
-+    clangWithLibcAndNoRt = wrapCCWith rec {
-+      cc = tools.clang-unwrapped;
-+      libcxx = null;
-+      bintools = bintools';
-+      extraBuildCommands = mkExtraBuildCommands0 cc;
-+      nixSupport.cc-cflags = [
-+        "-nostdlib++"
-+      ];
-+    };
-+
-+    clangNoLibcNoRt = wrapCCWith rec {
-+      cc = tools.clang-unwrapped;
-+      libcxx = null;
-+      bintools = bintoolsNoLibc';
-+      extraPackages = [ ];
-+      extraBuildCommands = mkExtraBuildCommands0 cc;
-+      nixSupport.cc-cflags = [
-+        "-nostartfiles"
-+      ];
-+    };
-+
-+    clangNoLibc = clangNoLibcNoRt;
-+    clangNoCompilerRtWithLibc = clangWithLibcAndNoRt;
-+    # Has to be in tools despite mostly being a library,
-+    # because we use a native helper executable from a
-+    # non-cross build in cross builds.
-+    libclc = callPackage ../common/libclc.nix {
-+      inherit buildLlvmTools;
++    openmp = callPackage ./openmp {
++      inherit llvm_meta targetLlvm;
 +    };
 +  });
+   noExtend = extensible: lib.attrsets.removeAttrs extensible [ "extend" ];
  
-   libraries = lib.makeExtensible (libraries:
-     let
+-in
+-{ inherit tools libraries release_version lldbPlugins; } // (noExtend libraries) // (noExtend tools)
++in { inherit tools libraries release_version lldbPlugins; } // (noExtend libraries) // (noExtend tools)

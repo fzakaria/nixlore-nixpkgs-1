@@ -1,19 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-good: add openssl dependency
-Date: Thu, 16 Nov 2023 14:55:21 +0000
-Message-ID: <267733.r1734630299@nixpkgs.nixlore.dev>
-In-Reply-To: <267733@nixpkgs.nixlore.dev>
-References: <267733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webtorrent_desktop: use electron 27
+Date: Thu, 16 Nov 2023 14:59:49 +0000
+Message-ID: <267702.merged.1700146789@nixpkgs.nixlore.dev>
+In-Reply-To: <267702@nixpkgs.nixlore.dev>
+References: <267702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267733#pullrequestreview-1734630299
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267702
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+Merged into master as 4012605429ca06705e1a012fe466b842746b63ca.

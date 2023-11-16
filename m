@@ -1,30 +1,27 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pixel-ring: init at 0.1.0
-Date: Thu, 16 Nov 2023 05:13:25 +0000
-Message-ID: <267534.rc1395158330@nixpkgs.nixlore.dev>
-In-Reply-To: <267534.patch.7618e17108bc@nixpkgs.nixlore.dev>
-References: <267534@nixpkgs.nixlore.dev> <267534.patch.7618e17108bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xdg: fetch from PyPI instead of GitHub
+Date: Thu, 16 Nov 2023 05:16:24 +0000
+Message-ID: <267436.rc1395159746@nixpkgs.nixlore.dev>
+In-Reply-To: <267436.rc1393325817@nixpkgs.nixlore.dev>
+References: <267436@nixpkgs.nixlore.dev> <267436.rc1393325817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267534#discussion_r1395158330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267436#discussion_r1395159746
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pixel-ring/default.nix b/pkgs/development/python-modules/pixel-ring/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/development/python-modules/xdg/default.nix b/pkgs/development/python-modules/xdg/default.nix
+> @@ -1,20 +1,23 @@
 > [...]
-> +  ];
-> +
-> +  doCheck = false; # no tests
-> +
-> +  meta = with lib; {
-> +    description = "RGB LED library for ReSpeaker 4 Mic Array, ReSpeaker V2 & ReSpeaker USB 6+1 Mic Array";
-> +    homepage = "https://github.com/respeaker/pixel_ring/tree/master";
-> +    license = licenses.gpl2;
+> -  src = fetchFromGitHub {
+> -    owner = "srstevenson";
+> -    repo = pname;
+> -    rev = "refs/tags/${version}";
+> -    hash = "sha256-yVuruSKv99IZGNCpY9cKwAe6gJNAWjL+Lol2D1/0hiI=";
+> +  # the github source uses `xdg_base_dirs`, but pypi's sdist maintains `xdg` for compatibility.
+> +  # there are actually breaking changes in xdg_base_dirs,
+> +  # and libraries that want to support python 3.10 and below need to use xdg.
 
-```suggestion
-    license = licenses.gpl2Only;
-```
-I guess.
+You're right. Thanks.

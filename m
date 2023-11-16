@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.owslib: 0.29.2 -> 0.29.3
-Date: Thu, 16 Nov 2023 22:46:45 +0000
-Message-ID: <266187.c1815435139@nixpkgs.nixlore.dev>
-In-Reply-To: <266187@nixpkgs.nixlore.dev>
-References: <266187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma5: enable dconf by default
+Date: Thu, 16 Nov 2023 23:31:41 +0000
+Message-ID: <266234.rc1396497965@nixpkgs.nixlore.dev>
+In-Reply-To: <266234.patch.84e51c525d6a@nixpkgs.nixlore.dev>
+References: <266234@nixpkgs.nixlore.dev> <266234.patch.84e51c525d6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266187#issuecomment-1815435139
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266234#discussion_r1396497965
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.owslib python310Packages.owslib.passthru.tests python311Packages.owslib python311Packages.owslib.passthru.tests
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+> @@ -338,8 +338,10 @@ in
+>  
+>        # Enable helpful DBus services.
+>        services.accounts-daemon.enable = true;
+> +      programs.dconf.enable = true;
+
+yes, some programs like paprefs require this to work

@@ -1,22 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matusf" <matusf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.acoustics: 0.2.6 -> 0.2.6-unstable-2023-08-20; fix build
-Date: Thu, 16 Nov 2023 10:49:00 +0000
-Message-ID: <267868.c1814204455@nixpkgs.nixlore.dev>
-In-Reply-To: <267868@nixpkgs.nixlore.dev>
-References: <267868@nixpkgs.nixlore.dev>
+Subject: Package request: immich
+Date: Thu, 16 Nov 2023 10:52:01 +0000
+Message-ID: <267869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267868#issuecomment-1814204455
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267869
+X-GitHub-Login: matusf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267868` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+Self-hosted photo and video backup solution directly from your mobile phone. 
 
-  4 packages built:
+Self-hosted alternative for Google Photos.
 
-- python310Packages.acoustics
-- python310Packages.acoustics.dist
-- python311Packages.acoustics
-- python311Packages.acoustics.dist
+**Metadata**
+
+* homepage URL: https://immich.app/
+* source URL: https://github.com/immich-app/immich
+* license: mit
+* platforms: unix, linux, darwin
+* docs: https://immich.app/docs/overview/introduction
+
+---
+Could you please consider creating a NixOS module for immich service as well?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/267869

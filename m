@@ -1,44 +1,35 @@
-From: "365tuwe" <365tuwe@users.noreply.github.com>
+From: "Uwe Schlifkowitz" <uwe.schlifkowitz@secunet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tera-cli: init at 0.2.5
-Date: Thu, 16 Nov 2023 09:14:35 +0000
-Message-ID: <267852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add 365tuwe
+Date: Thu, 16 Nov 2023 09:14:36 +0000
+Message-ID: <267852.patch.1b1384618cbe@nixpkgs.nixlore.dev>
+In-Reply-To: <267852@nixpkgs.nixlore.dev>
+References: <267852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267852/commits/1b1384618cbeaea924cdb421ed17e744bac4416c
 X-GitHub-Login: 365tuwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add tera-cli, a command line utility on top of the tera templating engine. Takes json|yaml|toml as input and can merge ENV in. You may see it as envsubst on steroid.
-
-https://github.com/chevdor/tera-cli/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267852
-base-commit: 2dcc7b5f61650c9be25a5c41ebdcb022e818fc14
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 911f71a2cf05..81d6b0cfeea5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -149,6 +149,12 @@
+     github = "360ied";
+     githubId = 19516527;
+   };
++  _365tuwe = {
++    name = "Uwe Schlifkowitz";
++    email = "supertuwe@gmail.com";
++    github = "365tuwe";
++    githubId = 10263091;
++  };
+   _3699n = {
+     email = "nicholas@nvk.pm";
+     github = "3699n";

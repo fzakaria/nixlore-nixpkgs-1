@@ -1,21 +1,42 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/slurm: use Type="simple" instead of "forking"
+Subject: [PATCH 0/1] python311Packages.pyngrok: 7.0.0 -> 7.0.1
 Date: Thu, 16 Nov 2023 22:13:38 +0000
-Message-ID: <267936.c1815398103@nixpkgs.nixlore.dev>
-In-Reply-To: <267936@nixpkgs.nixlore.dev>
-References: <267936@nixpkgs.nixlore.dev>
+Message-ID: <267973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267936#issuecomment-1815398103
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267973
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @markuskowa The `initialScript` is extra complexity in the test. The need to set up the `StoragePass` is extra complexity at the user site. When we run slurmdbd and mysqld on the same node (reasonable default), we can run slurmdbd under the "slurm"* user and then there's no need for any additional authentication. No need for `StoragePass=`
+## Description of changes
 
-It would be nice if that means we can rid of the `StoragePass` hack. However, that works only if the DB and slurmdbd are on the same host, which is an assumption that we should not make or enforce in the NixOS module.
+https://github.com/alexdlaird/pyngrok/compare/7.0.0...7.0.1
 
->     * Maybe we make a separate user, so that slurmd and slurmctld do not get direct access to the database
+## Things done
 
-A separate user for `slurmdbd` would make sense. `slurmd` needs to run as root to be able to launch user jobs.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267973
+base-commit: d6400c8a2a27e8ba20971d72c76793b7c684f9ec

@@ -1,109 +1,42 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rqbit: 2.2.1 -> 2.2.2
-Date: Thu, 16 Nov 2023 09:40:25 +0000
-Message-ID: <267853.patch.ed1c0495d057@nixpkgs.nixlore.dev>
-In-Reply-To: <267853@nixpkgs.nixlore.dev>
-References: <267853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastlane: 2.216.0 -> 2.217.0
+Date: Thu, 16 Nov 2023 09:44:34 +0000
+Message-ID: <267854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267853/commits/ed1c0495d057f0fc0cd2d109483a5b5f49375227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267854
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ikatson/rqbit/compare/v2.2.1...v2.2.2
----
- .../networking/p2p/rqbit/default.nix          | 29 ------------------
- pkgs/by-name/rq/rqbit/package.nix             | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ---
- 3 files changed, 30 insertions(+), 33 deletions(-)
- delete mode 100644 pkgs/applications/networking/p2p/rqbit/default.nix
- create mode 100644 pkgs/by-name/rq/rqbit/package.nix
+Changelog: https://github.com/fastlane/fastlane/releases/tag/2.217.0
 
-diff --git a/pkgs/applications/networking/p2p/rqbit/default.nix b/pkgs/applications/networking/p2p/rqbit/default.nix
-deleted file mode 100644
-index a60b3e9ddf79..000000000000
---- a/pkgs/applications/networking/p2p/rqbit/default.nix
-+++ /dev/null
-@@ -1,29 +0,0 @@
--{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, openssl, Security }:
--
--rustPlatform.buildRustPackage rec {
--  pname = "rqbit";
--  version = "2.2.1";
--
--  src = fetchFromGitHub {
--    owner = "ikatson";
--    repo = "rqbit";
--    rev = "v${version}";
--    hash = "sha256-7n+T+y60RjmZC7bE96Ljg0xVg4bSzV/LFgezTld4zfI=";
--  };
--
--  cargoHash = "sha256-hcuZ4hqGJT/O7vFefKPGZlkqhdsAl5LGAcSRQAEopnM=";
--
--  nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
--
--  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
--    ++ lib.optionals stdenv.isDarwin [ Security ];
--
--  doCheck = false;
--
--  meta = with lib; {
--    description = "A bittorrent client in Rust";
--    homepage = "https://github.com/ikatson/rqbit";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ marsam ];
--  };
--}
-diff --git a/pkgs/by-name/rq/rqbit/package.nix b/pkgs/by-name/rq/rqbit/package.nix
-new file mode 100644
-index 000000000000..0505cbb1b69e
---- /dev/null
-+++ b/pkgs/by-name/rq/rqbit/package.nix
-@@ -0,0 +1,30 @@
-+{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, openssl, darwin }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "rqbit";
-+  version = "2.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "ikatson";
-+    repo = "rqbit";
-+    rev = "v${version}";
-+    hash = "sha256-9yYHxlvRlO8iJ3SPi0+4lEgBgAaqaDffKChqAe4OsYU=";
-+  };
-+
-+  cargoHash = "sha256-dUQiW6J3Wycp5D3mAwGwruU6CkQ534OyP1GdsY7jzEw=";
-+
-+  nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
-+
-+  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A bittorrent client in Rust";
-+    homepage = "https://github.com/ikatson/rqbit";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ marsam ];
-+    mainProgram = "rqbit";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ed360c16d2e..caef0bfaf5b1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34213,10 +34213,6 @@ with pkgs;
-   roxctl = callPackage ../applications/networking/cluster/roxctl {
-   };
- 
--  rqbit = callPackage ../applications/networking/p2p/rqbit {
--    inherit (darwin.apple_sdk.frameworks) Security;
--  };
--
-   rssguard = libsForQt5.callPackage ../applications/networking/feedreaders/rssguard { };
- 
-   scudcloud = callPackage ../applications/networking/instant-messengers/scudcloud { };
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267854
+base-commit: fd7e1cebf01344b23078979edf6a0bbd44db83bd

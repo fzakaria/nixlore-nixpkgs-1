@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] freetube: make compatible with NIXOS_OZONE_WL
-Date: Thu, 16 Nov 2023 19:23:43 +0000
-Message-ID: <264506.rc1396223559@nixpkgs.nixlore.dev>
-In-Reply-To: <264506.patch.30ea3c7a6da7@nixpkgs.nixlore.dev>
-References: <264506@nixpkgs.nixlore.dev> <264506.patch.30ea3c7a6da7@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2023 19:29:14 +0000
+Message-ID: <264506.rc1396231126@nixpkgs.nixlore.dev>
+In-Reply-To: <264506.rc1396223559@nixpkgs.nixlore.dev>
+References: <264506@nixpkgs.nixlore.dev> <264506.rc1396223559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264506#discussion_r1396223559
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264506#discussion_r1396231126
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 >      makeWrapper ${electron_22}/bin/electron $out/bin/${pname} \
 >        --add-flags $out/share/${pname}/resources/app.asar
 
-I think you need to escape newline
+Will do when I can

@@ -1,50 +1,27 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus: 2.47.2 -> 2.48.0
-Date: Thu, 16 Nov 2023 11:51:28 +0000
-Message-ID: <267877.patch.b8ff55a04517@nixpkgs.nixlore.dev>
-In-Reply-To: <267877@nixpkgs.nixlore.dev>
-References: <267877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awscli2: override version of old python pkgs too
+Date: Thu, 16 Nov 2023 11:51:42 +0000
+Message-ID: <267878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267877/commits/b8ff55a04517df153278d419d910f8ae804332a5
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267878
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/prometheus/prometheus/compare/v2.47.2...2.48.0
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/servers/monitoring/prometheus/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index d50fac3c7112..b24c86cefb30 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -31,10 +31,10 @@
- }:
- 
- let
--  version = "2.47.2";
-+  version = "2.48.0";
-   webUiStatic = fetchurl {
-     url = "https://github.com/prometheus/prometheus/releases/download/v${version}/prometheus-web-ui-${version}.tar.gz";
--    hash = "sha256-QLJXY6WzmKcOoLmBTVvCRhTRCAt3IXiHmd9KeLrfz+I=";
-+    hash = "sha256-B7BXjzTbIEEOYxgy0uvnbHPMV8WD9sRAW9yQd0h6vVc=";
-   };
- in
- buildGoModule rec {
-@@ -47,10 +47,10 @@ buildGoModule rec {
-     owner = "prometheus";
-     repo = "prometheus";
-     rev = "v${version}";
--    hash = "sha256-mV5sfv4+2a9R34wWcqMu/h/VqBSutmnSWnx0Q3K9L6M=";
-+    hash = "sha256-4mQcfYk+DwhVADVQ1JuNn4ZDq2xDyzcDZHMozFrSLyo=";
-   };
- 
--  vendorHash = "sha256-qFp+tMHhXmJGY9MSukVRjBVzaIBgfxB0BorWiuInMwk=";
-+  vendorHash = "sha256-OHTmAfhN+aPOJAIweW+GuvN2lNn2A+JeVU8chT1hqLU=";
- 
-   excludedPackages = [ "documentation/prometheus-mixin" ];
- 
+This fixes the version in the store path of the overriden packages. No functional changes. Safe to merge.
+
+Related #267864
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267878
+base-commit: 54f00576aa6139a9d54062d0edc2fb31423f0ffb

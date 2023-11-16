@@ -1,27 +1,32 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.griffe: 0.36.9 -> 0.38.0
-Date: Thu, 16 Nov 2023 07:45:33 +0000
-Message-ID: <267821.c1813939168@nixpkgs.nixlore.dev>
-In-Reply-To: <267821@nixpkgs.nixlore.dev>
-References: <267821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.dvc: 3.28.0 -> 3.30.0, python311Packages.dvc-data: 2.21.0 -> 2.21.2, python311Packages.dvclive: 3.2.0 -> 3.3.1
+Date: Thu, 16 Nov 2023 07:45:39 +0000
+Message-ID: <267822.c1813939289@nixpkgs.nixlore.dev>
+In-Reply-To: <267822@nixpkgs.nixlore.dev>
+References: <267822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267821#issuecomment-1813939168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267822#issuecomment-1813939289
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 267822` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  9 packages built:
+  14 packages built:
 
-- griffe (python311Packages.griffe)
-- griffe.dist (python311Packages.griffe.dist)
-- netbox (netbox_3_6)
-- python310Packages.griffe
-- python310Packages.griffe.dist
-- python310Packages.mkdocstrings-python
-- python310Packages.mkdocstrings-python.dist
-- python311Packages.mkdocstrings-python
-- python311Packages.mkdocstrings-python.dist
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- python310Packages.dvc
+- python310Packages.dvc-data
+- python310Packages.dvc-data.dist
+- python310Packages.dvc.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python311Packages.dvc-data
+- python311Packages.dvc-data.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist

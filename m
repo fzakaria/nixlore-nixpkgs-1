@@ -1,42 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.cbor2: 5.4.6 -> 5.5.1
-Date: Thu, 16 Nov 2023 08:07:56 +0000
-Message-ID: <267843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.cbor2: 5.4.6 -> 5.5.1
+Date: Thu, 16 Nov 2023 08:07:57 +0000
+Message-ID: <267843.patch.d90175e9a853@nixpkgs.nixlore.dev>
+In-Reply-To: <267843@nixpkgs.nixlore.dev>
+References: <267843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267843/commits/d90175e9a853734a533c0240ee132c51d576f123
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/agronholm/cbor2/releases/tag/5.5.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267843
-base-commit: ab3b6b5518d59504f2f1417553e45e81cc24fee6
+ pkgs/development/python-modules/cbor2/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cbor2/default.nix b/pkgs/development/python-modules/cbor2/default.nix
+index fe320063362c..6794269fc7d8 100644
+--- a/pkgs/development/python-modules/cbor2/default.nix
++++ b/pkgs/development/python-modules/cbor2/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchPypi
++, hypothesis
+ , pytestCheckHook
+ , pythonOlder
+ , setuptools-scm
+@@ -9,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "cbor2";
+-  version = "5.4.6";
+-  format = "setuptools";
++  version = "5.5.1";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-uJNQDbD+Az5XDDrclWr27vxX4oACa9LYb9U9qfHllNc=";
++    hash = "sha256-+eGS9GGp+PYILfKMA1sAbRU5BCE9yGQL7Ypy1yu8lHU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -24,6 +25,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    hypothesis
+     pytestCheckHook
+   ];
+ 
+@@ -45,6 +47,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python CBOR (de)serializer with extensive tag support";
+     homepage = "https://github.com/agronholm/cbor2";
++    changelog = "https://github.com/agronholm/cbor2/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ taneb ];
+   };

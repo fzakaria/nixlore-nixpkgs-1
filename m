@@ -1,19 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clickhouse: 23.3.13.6 -> 23.10.3.5
-Date: Wed, 15 Nov 2023 23:33:53 +0000
-Message-ID: <267033.c1813459515@nixpkgs.nixlore.dev>
-In-Reply-To: <267033@nixpkgs.nixlore.dev>
-References: <267033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: 3.7.0 -> 3.7.3
+Date: Thu, 16 Nov 2023 02:55:55 +0000
+Message-ID: <267052.r1733408166@nixpkgs.nixlore.dev>
+In-Reply-To: <267052@nixpkgs.nixlore.dev>
+References: <267052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267033#issuecomment-1813459515
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267052#pullrequestreview-1733408166
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267033` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- clickhouse
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>

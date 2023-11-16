@@ -1,40 +1,55 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faust: 2.59.6 -> 2.69.3
-Date: Thu, 16 Nov 2023 15:46:45 +0000
-Message-ID: <267911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faust: 2.59.6 -> 2.69.3
+Date: Thu, 16 Nov 2023 15:46:46 +0000
+Message-ID: <267911.patch.62acc4ea903b@nixpkgs.nixlore.dev>
+In-Reply-To: <267911@nixpkgs.nixlore.dev>
+References: <267911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267911/commits/62acc4ea903b7c77f0599cc2c50e361dc2d6fc62
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267911
-base-commit: 7d6db6d98b63e7eeff23cda3191c6aeee731e57e
+ pkgs/applications/audio/faust/faust2.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
+index 4ecf879460cd..b087639ff878 100644
+--- a/pkgs/applications/audio/faust/faust2.nix
++++ b/pkgs/applications/audio/faust/faust2.nix
+@@ -23,13 +23,13 @@ with lib.strings;
+ 
+ let
+ 
+-  version = "2.59.6";
++  version = "2.69.3";
+ 
+   src = fetchFromGitHub {
+     owner = "grame-cncm";
+     repo = "faust";
+     rev = version;
+-    sha256 = "sha256-m6dimBxI9C3KDhUxbJAn2Pf9z+LRahjrzD34W/bf1XA=";
++    sha256 = "sha256-V2oDP17omIU9Waz5zrOyEHnWrVIfdDRM4KxHb01eyd8=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -63,16 +63,6 @@ let
+         ncurses_static
+       ];
+ 
+-      patches = [
+-        # make preset management thread safe
+-        # needed for magnetophonDSP.VoiceOfFaust
+-        # see: https://github.com/grame-cncm/faust/issues/899
+-        (fetchpatch {
+-          url = "https://github.com/grame-cncm/faust/commit/a1c3a515abbcafea0a6e4e2ec7ecb0f092de5349.patch";
+-          hash = "sha256-1Ndm+CgxvGEbS6TKGggeu9hW7N3pC+d1kluT2vhGzL8=";
+-        })
+-      ];
+-
+       passthru = { inherit wrap wrapWithBuildEnv faust2ApplBase; };
+ 
+       preConfigure = ''

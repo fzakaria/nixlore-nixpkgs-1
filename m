@@ -1,140 +1,36 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] nixos/ldap: replace activationScript
-Date: Thu, 16 Nov 2023 23:34:49 +0000
-Message-ID: <267983.patch.994df434ba29@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] nixos/amdgpu-pro: replacce activationScript via tmpfiles
+Date: Thu, 16 Nov 2023 23:34:50 +0000
+Message-ID: <267983.patch.80fa4731f9ce@nixpkgs.nixlore.dev>
 In-Reply-To: <267983@nixpkgs.nixlore.dev>
 References: <267983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267983/commits/994df434ba29b9774efe56d23270a8dc150c68ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267983/commits/80fa4731f9ce5c0e5e70b0ed7c73730f043a9f1d
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace with a dedicated systemd service.
 ---
- nixos/modules/config/ldap.nix | 101 ++++++++++++++++++----------------
- 1 file changed, 55 insertions(+), 46 deletions(-)
+ nixos/modules/hardware/video/amdgpu-pro.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/config/ldap.nix b/nixos/modules/config/ldap.nix
-index d2f01fb87d32..e374e4a7a27e 100644
---- a/nixos/modules/config/ldap.nix
-+++ b/nixos/modules/config/ldap.nix
-@@ -226,18 +226,6 @@ in
-       "ldap.conf" = ldapConfig;
-     };
+diff --git a/nixos/modules/hardware/video/amdgpu-pro.nix b/nixos/modules/hardware/video/amdgpu-pro.nix
+index 605aa6ef8b88..2a86280eec8c 100644
+--- a/nixos/modules/hardware/video/amdgpu-pro.nix
++++ b/nixos/modules/hardware/video/amdgpu-pro.nix
+@@ -39,9 +39,10 @@ in
  
--    system.activationScripts = mkIf (!cfg.daemon.enable) {
--      ldap = stringAfter [ "etc" "groups" "users" ] ''
--        if test -f "${cfg.bind.passwordFile}" ; then
--          umask 0077
--          conf="$(mktemp)"
--          printf 'bindpw %s\n' "$(cat ${cfg.bind.passwordFile})" |
--          cat ${ldapConfig.source} - >"$conf"
--          mv -fT "$conf" /etc/ldap.conf
--        fi
--      '';
--    };
--
-     system.nssModules = mkIf cfg.nsswitch (singleton (
-       if cfg.daemon.enable then nss_pam_ldapd else nss_ldap
-     ));
-@@ -258,42 +246,63 @@ in
-       };
-     };
+     hardware.firmware = [ package.fw ];
  
--    systemd.services = mkIf cfg.daemon.enable {
--      nslcd = {
--        wantedBy = [ "multi-user.target" ];
--
--        preStart = ''
--          umask 0077
--          conf="$(mktemp)"
--          {
--            cat ${nslcdConfig}
--            test -z '${cfg.bind.distinguishedName}' -o ! -f '${cfg.bind.passwordFile}' ||
--            printf 'bindpw %s\n' "$(cat '${cfg.bind.passwordFile}')"
--            test -z '${cfg.daemon.rootpwmoddn}' -o ! -f '${cfg.daemon.rootpwmodpwFile}' ||
--            printf 'rootpwmodpw %s\n' "$(cat '${cfg.daemon.rootpwmodpwFile}')"
--          } >"$conf"
--          mv -fT "$conf" /run/nslcd/nslcd.conf
--        '';
--
--        restartTriggers = [
--          nslcdConfig
--          cfg.bind.passwordFile
--          cfg.daemon.rootpwmodpwFile
--        ];
--
--        serviceConfig = {
--          ExecStart = "${nslcdWrapped}/bin/nslcd";
--          Type = "forking";
--          Restart = "always";
--          User = "nslcd";
--          Group = "nslcd";
--          RuntimeDirectory = [ "nslcd" ];
--          PIDFile = "/run/nslcd/nslcd.pid";
--          AmbientCapabilities = "CAP_SYS_RESOURCE";
-+    systemd.services = mkMerge [
-+      (mkIf (!cfg.daemon.enable) {
-+        ldap-password = {
-+          wantedBy = [ "sysinit.target" ];
-+          before = [ "sysinit.target" "shutdown.target" ];
-+          conflicts = [ "shutdown.target" ];
-+          unitConfig.DefaultDependencies = false;
-+          serviceConfig.Type = "oneshot";
-+          serviceConfig.RemainAfterExit = true;
-+          script = ''
-+            if test -f "${cfg.bind.passwordFile}" ; then
-+              umask 0077
-+              conf="$(mktemp)"
-+              printf 'bindpw %s\n' "$(cat ${cfg.bind.passwordFile})" |
-+              cat ${ldapConfig.source} - >"$conf"
-+              mv -fT "$conf" /etc/ldap.conf
-+            fi
-+          '';
-         };
--      };
-+      })
-+
-+      (mkIf cfg.daemon.enable {
-+        nslcd = {
-+          wantedBy = [ "multi-user.target" ];
-+
-+          preStart = ''
-+            umask 0077
-+            conf="$(mktemp)"
-+            {
-+              cat ${nslcdConfig}
-+              test -z '${cfg.bind.distinguishedName}' -o ! -f '${cfg.bind.passwordFile}' ||
-+              printf 'bindpw %s\n' "$(cat '${cfg.bind.passwordFile}')"
-+              test -z '${cfg.daemon.rootpwmoddn}' -o ! -f '${cfg.daemon.rootpwmodpwFile}' ||
-+              printf 'rootpwmodpw %s\n' "$(cat '${cfg.daemon.rootpwmodpwFile}')"
-+            } >"$conf"
-+            mv -fT "$conf" /run/nslcd/nslcd.conf
-+          '';
+-    system.activationScripts.setup-amdgpu-pro = ''
+-      ln -sfn ${package}/opt/amdgpu{,-pro} /run
+-    '';
++    systemd.tmpfiles.settings.amdgpu-pro = {
++      "/run/amdgpu"."L+".argument = "${package}/opt/amdgpu";
++      "/run/amdgpu-pro"."L+".argument = "${package}/opt/amdgpu-pro";
++    };
  
--    };
-+          restartTriggers = [
-+            nslcdConfig
-+            cfg.bind.passwordFile
-+            cfg.daemon.rootpwmodpwFile
-+          ];
-+
-+          serviceConfig = {
-+            ExecStart = "${nslcdWrapped}/bin/nslcd";
-+            Type = "forking";
-+            Restart = "always";
-+            User = "nslcd";
-+            Group = "nslcd";
-+            RuntimeDirectory = [ "nslcd" ];
-+            PIDFile = "/run/nslcd/nslcd.pid";
-+            AmbientCapabilities = "CAP_SYS_RESOURCE";
-+          };
-+        };
-+      })
-+    ];
- 
-   };
- 
+     system.requiredKernelConfig = with config.lib.kernelConfig; [
+       (isYes "DEVICE_PRIVATE")

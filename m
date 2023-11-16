@@ -1,46 +1,50 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vmware-workstation: 17.0.2 -> 17.5.1
-Date: Thu, 16 Nov 2023 13:23:10 +0000
-Message-ID: <267890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.vmware: workstation-17.0.2-2023-09-29 -> workstation-17.5.1-unstable-2024-01-12
+Date: Thu, 16 Nov 2023 13:23:11 +0000
+Message-ID: <267890.patch.358d5987b14c@nixpkgs.nixlore.dev>
+In-Reply-To: <267890@nixpkgs.nixlore.dev>
+References: <267890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267890/commits/358d5987b14c16e0fc7b81a4dceedd08c66dd3f2
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Workstation: https://docs.vmware.com/en/VMware-Workstation-Pro/17.5.1/rn/vmware-workstation-1751-pro-release-notes/index.html
-
-The virtual printer package does not seem to exist anymore.
-
-This also bumps the required module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267890
-base-commit: 69906365e06c43d5b5fe9e63a0477c8686fe6b34
+ pkgs/os-specific/linux/vmware/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/vmware/default.nix b/pkgs/os-specific/linux/vmware/default.nix
+index 7c1994687ae7..d63e5247dc51 100644
+--- a/pkgs/os-specific/linux/vmware/default.nix
++++ b/pkgs/os-specific/linux/vmware/default.nix
+@@ -2,15 +2,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vmware-modules";
+-  version = "workstation-17.0.2-2023-09-29-${kernel.version}";
++  version = "workstation-17.5.1-unstable-2024-01-12-${kernel.version}";
+ 
+   src = fetchFromGitHub {
+     owner = "mkubecek";
+     repo = "vmware-host-modules";
+     # Developer no longer provides tags for kernel compatibility fixes
+-    # Commit hash for branch workstation-17.0.2 as of 2023-09-29
+-    rev = "29de7e2bd45d32e6983106d6f15810c70ba3e654";
+-    hash = "sha256-l0QJbjySINM/7EyNhZl6UnUonwPoGnCnsQeC8YtI15c=";
++    # Commit hash for branch workstation-17.5.1 as of 2024-03-07
++    rev = "2c6d66f3f1947384038b765c897b102ecdb18298";
++    hash = "sha256-VKN6nxtgQqElVrSD5++UdngjZio4+vmetGCgTAfgtTs=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
+@@ -42,6 +42,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Only;
+     platforms = [ "x86_64-linux" ];
+     broken = (kernel.kernelOlder "5.5" && kernel.isHardened);
+-    maintainers = with maintainers; [ deinferno ];
++    maintainers = with maintainers; [ deinferno vifino ];
+   };
+ }

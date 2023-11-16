@@ -1,55 +1,27 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-update: set `meta.mainProgram`
-Date: Thu, 16 Nov 2023 20:43:18 +0000
-Message-ID: <267957.patch.dc2ce0af94b9@nixpkgs.nixlore.dev>
-In-Reply-To: <267957@nixpkgs.nixlore.dev>
-References: <267957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animatch: init at 1.0.3
+Date: Thu, 16 Nov 2023 20:46:05 +0000
+Message-ID: <267948.rc1396315925@nixpkgs.nixlore.dev>
+In-Reply-To: <267948.patch.1284b391774a@nixpkgs.nixlore.dev>
+References: <267948@nixpkgs.nixlore.dev> <267948.patch.1284b391774a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267957/commits/dc2ce0af94b9d5bc58fcfe4b01c446f5e92c8de8
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267948#discussion_r1396315925
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/common-updater/nix-update.nix                   | 2 +-
- pkgs/games/steam/runtime.nix                         | 2 +-
- pkgs/tools/package-management/nix-update/default.nix | 1 +
- 3 files changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/animatch/default.nix b/pkgs/games/animatch/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    "-DLIBSUPERDERPY_STATIC=ON"  # recommended by upstream for coexistence with other superderpy games
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://gitlab.com/HolyPangolin/animatch/";
+> +    description = "a match-three game with cute animals";
+> +    longDescription = ''
+> +      The game was made for [Purism, SPC](https://puri.sm/)
 
-diff --git a/pkgs/common-updater/nix-update.nix b/pkgs/common-updater/nix-update.nix
-index 269e1b6e6455..342b1677c6de 100644
---- a/pkgs/common-updater/nix-update.nix
-+++ b/pkgs/common-updater/nix-update.nix
-@@ -4,4 +4,4 @@
- , extraArgs ? [ ]
- }:
- 
--[ "${nix-update}/bin/nix-update" ] ++ extraArgs ++ lib.optional (attrPath != null) attrPath
-+[ "${lib.getExe nix-update}" ] ++ extraArgs ++ lib.optional (attrPath != null) attrPath
-diff --git a/pkgs/games/steam/runtime.nix b/pkgs/games/steam/runtime.nix
-index c8c67e94b4a4..593d78afe0cc 100644
---- a/pkgs/games/steam/runtime.nix
-+++ b/pkgs/games/steam/runtime.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-   passthru = {
-     updateScript = writeShellScript "update.sh" ''
-       version=$(${curl}/bin/curl https://repo.steampowered.com/steamrt-images-scout/snapshots/latest-steam-client-general-availability/VERSION.txt)
--      ${nix-update}/bin/nix-update --version "$version" steamPackages.steam-runtime
-+      ${lib.getExe nix-update} --version "$version" steamPackages.steam-runtime
-     '';
-   };
- 
-diff --git a/pkgs/tools/package-management/nix-update/default.nix b/pkgs/tools/package-management/nix-update/default.nix
-index 755286ec8705..20d5c3105e97 100644
---- a/pkgs/tools/package-management/nix-update/default.nix
-+++ b/pkgs/tools/package-management/nix-update/default.nix
-@@ -37,6 +37,7 @@ python3.pkgs.buildPythonApplication rec {
-     changelog = "https://github.com/Mic92/nix-update/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ figsoda mic92 zowoq ];
-+    mainProgram = "nix-update";
-     platforms = platforms.all;
-   };
- }
+I think `longDescripition` is usually understandable without reading `description`, so it's better to mention that the game is match-3 somewhere in it.

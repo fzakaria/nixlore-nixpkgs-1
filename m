@@ -1,43 +1,140 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] nixos/logcheck: replace activationScript via tmpfiles
-Date: Thu, 16 Nov 2023 23:34:48 +0000
-Message-ID: <267983.patch.e96cd172fb62@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] nixos/ldap: replace activationScript
+Date: Thu, 16 Nov 2023 23:34:49 +0000
+Message-ID: <267983.patch.994df434ba29@nixpkgs.nixlore.dev>
 In-Reply-To: <267983@nixpkgs.nixlore.dev>
 References: <267983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267983/commits/e96cd172fb625b910f13c0957be4204188afc884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267983/commits/994df434ba29b9774efe56d23270a8dc150c68ce
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Replace with a dedicated systemd service.
 ---
- nixos/modules/services/logging/logcheck.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ nixos/modules/config/ldap.nix | 101 ++++++++++++++++++----------------
+ 1 file changed, 55 insertions(+), 46 deletions(-)
 
-diff --git a/nixos/modules/services/logging/logcheck.nix b/nixos/modules/services/logging/logcheck.nix
-index 8a277cea6e46..5d87fc87d416 100644
---- a/nixos/modules/services/logging/logcheck.nix
-+++ b/nixos/modules/services/logging/logcheck.nix
-@@ -220,10 +220,16 @@ in
-       logcheck = {};
+diff --git a/nixos/modules/config/ldap.nix b/nixos/modules/config/ldap.nix
+index d2f01fb87d32..e374e4a7a27e 100644
+--- a/nixos/modules/config/ldap.nix
++++ b/nixos/modules/config/ldap.nix
+@@ -226,18 +226,6 @@ in
+       "ldap.conf" = ldapConfig;
      };
  
--    system.activationScripts.logcheck = ''
--      mkdir -m 700 -p /var/{lib,lock}/logcheck
--      chown ${cfg.user} /var/{lib,lock}/logcheck
--    '';
-+    systemd.tmpfiles.settings.logcheck = {
-+      "/var/lib/logcheck".d = {
-+        mode = "700";
-+        inherit (cfg) user;
-+      };
-+      "/var/lock/logcheck".d = {
-+        mode = "700";
-+        inherit (cfg) user;
-+      };
-+    };
+-    system.activationScripts = mkIf (!cfg.daemon.enable) {
+-      ldap = stringAfter [ "etc" "groups" "users" ] ''
+-        if test -f "${cfg.bind.passwordFile}" ; then
+-          umask 0077
+-          conf="$(mktemp)"
+-          printf 'bindpw %s\n' "$(cat ${cfg.bind.passwordFile})" |
+-          cat ${ldapConfig.source} - >"$conf"
+-          mv -fT "$conf" /etc/ldap.conf
+-        fi
+-      '';
+-    };
+-
+     system.nssModules = mkIf cfg.nsswitch (singleton (
+       if cfg.daemon.enable then nss_pam_ldapd else nss_ldap
+     ));
+@@ -258,42 +246,63 @@ in
+       };
+     };
  
-     services.cron.systemCronJobs =
-         let withTime = name: {timeArgs, ...}: timeArgs != null;
+-    systemd.services = mkIf cfg.daemon.enable {
+-      nslcd = {
+-        wantedBy = [ "multi-user.target" ];
+-
+-        preStart = ''
+-          umask 0077
+-          conf="$(mktemp)"
+-          {
+-            cat ${nslcdConfig}
+-            test -z '${cfg.bind.distinguishedName}' -o ! -f '${cfg.bind.passwordFile}' ||
+-            printf 'bindpw %s\n' "$(cat '${cfg.bind.passwordFile}')"
+-            test -z '${cfg.daemon.rootpwmoddn}' -o ! -f '${cfg.daemon.rootpwmodpwFile}' ||
+-            printf 'rootpwmodpw %s\n' "$(cat '${cfg.daemon.rootpwmodpwFile}')"
+-          } >"$conf"
+-          mv -fT "$conf" /run/nslcd/nslcd.conf
+-        '';
+-
+-        restartTriggers = [
+-          nslcdConfig
+-          cfg.bind.passwordFile
+-          cfg.daemon.rootpwmodpwFile
+-        ];
+-
+-        serviceConfig = {
+-          ExecStart = "${nslcdWrapped}/bin/nslcd";
+-          Type = "forking";
+-          Restart = "always";
+-          User = "nslcd";
+-          Group = "nslcd";
+-          RuntimeDirectory = [ "nslcd" ];
+-          PIDFile = "/run/nslcd/nslcd.pid";
+-          AmbientCapabilities = "CAP_SYS_RESOURCE";
++    systemd.services = mkMerge [
++      (mkIf (!cfg.daemon.enable) {
++        ldap-password = {
++          wantedBy = [ "sysinit.target" ];
++          before = [ "sysinit.target" "shutdown.target" ];
++          conflicts = [ "shutdown.target" ];
++          unitConfig.DefaultDependencies = false;
++          serviceConfig.Type = "oneshot";
++          serviceConfig.RemainAfterExit = true;
++          script = ''
++            if test -f "${cfg.bind.passwordFile}" ; then
++              umask 0077
++              conf="$(mktemp)"
++              printf 'bindpw %s\n' "$(cat ${cfg.bind.passwordFile})" |
++              cat ${ldapConfig.source} - >"$conf"
++              mv -fT "$conf" /etc/ldap.conf
++            fi
++          '';
+         };
+-      };
++      })
++
++      (mkIf cfg.daemon.enable {
++        nslcd = {
++          wantedBy = [ "multi-user.target" ];
++
++          preStart = ''
++            umask 0077
++            conf="$(mktemp)"
++            {
++              cat ${nslcdConfig}
++              test -z '${cfg.bind.distinguishedName}' -o ! -f '${cfg.bind.passwordFile}' ||
++              printf 'bindpw %s\n' "$(cat '${cfg.bind.passwordFile}')"
++              test -z '${cfg.daemon.rootpwmoddn}' -o ! -f '${cfg.daemon.rootpwmodpwFile}' ||
++              printf 'rootpwmodpw %s\n' "$(cat '${cfg.daemon.rootpwmodpwFile}')"
++            } >"$conf"
++            mv -fT "$conf" /run/nslcd/nslcd.conf
++          '';
+ 
+-    };
++          restartTriggers = [
++            nslcdConfig
++            cfg.bind.passwordFile
++            cfg.daemon.rootpwmodpwFile
++          ];
++
++          serviceConfig = {
++            ExecStart = "${nslcdWrapped}/bin/nslcd";
++            Type = "forking";
++            Restart = "always";
++            User = "nslcd";
++            Group = "nslcd";
++            RuntimeDirectory = [ "nslcd" ];
++            PIDFile = "/run/nslcd/nslcd.pid";
++            AmbientCapabilities = "CAP_SYS_RESOURCE";
++          };
++        };
++      })
++    ];
+ 
+   };
+ 

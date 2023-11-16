@@ -1,33 +1,19 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vtm: drop stdenv override
-Date: Thu, 16 Nov 2023 21:56:07 +0000
-Message-ID: <267965.patch.38b64bfb262d@nixpkgs.nixlore.dev>
-In-Reply-To: <267965@nixpkgs.nixlore.dev>
-References: <267965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/slurm: use Type="simple" instead of "forking"
+Date: Thu, 16 Nov 2023 21:56:12 +0000
+Message-ID: <267936.c1815377386@nixpkgs.nixlore.dev>
+In-Reply-To: <267936@nixpkgs.nixlore.dev>
+References: <267936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267965/commits/38b64bfb262d6297a9fda5a7578c9f8f5f0aa012
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267936#issuecomment-1815377386
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+>      What's the motivation for replacing the initial script with socket auth?
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f826eca73779..c9e2c2667b7a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14506,9 +14506,7 @@ with pkgs;
-     SDL = SDL_sixel;
-   };
- 
--  vtm = callPackage ../tools/misc/vtm {
--    stdenv = if stdenv.isDarwin then llvmPackages_16.stdenv else stdenv;
--  };
-+  vtm = callPackage ../tools/misc/vtm { };
- 
-   witness = callPackage ../tools/security/witness { };
- 
+@markuskowa The `initialScript` is extra complexity in the test. The need to set up the `StoragePass` is extra complexity at the user site. When we run slurmdbd and mysqld on the same node (reasonable default), we can run slurmdbd under the "slurm"* user and then there's no need for any additional authentication. No need for `StoragePass=`
+
+* Maybe we make a separate user, so that slurmd and slurmctld do not get direct access to the database

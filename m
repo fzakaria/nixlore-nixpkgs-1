@@ -1,29 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustc: add a compiler wrapper
-Date: Thu, 16 Nov 2023 22:40:32 +0000
-Message-ID: <267876.rc1396452064@nixpkgs.nixlore.dev>
-In-Reply-To: <267876.patch.e8251fa5ac98@nixpkgs.nixlore.dev>
-References: <267876@nixpkgs.nixlore.dev> <267876.patch.e8251fa5ac98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.owslib: disable tests failing on darwin
+Date: Thu, 16 Nov 2023 22:46:10 +0000
+Message-ID: <267942.merged.1700174770@nixpkgs.nixlore.dev>
+In-Reply-To: <267942@nixpkgs.nixlore.dev>
+References: <267942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267876#discussion_r1396452064
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267942
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/rustc-wrapper/default.nix b/pkgs/build-support/rust/rustc-wrapper/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  env = {
-> +    prog = "${rustc}/bin/rustc";
-> +    sysroot = lib.optionalString (sysroot != null) "--sysroot ${sysroot}";
-> +  };
-> +
-> +  passthru = {
-> +    inherit (rustc) pname version src llvm llvmPackages;
-> +    unwrapped = rustc;
-
-BTW thank you for calling this `unwrapped` instead of `rustc`.
-
-The `stdenv.cc.cc` naming is probably a mistake, but it's used everywhere :frown:
+Merged into master as 9462948df41d7cb691f8ded344877fb48b933a68.

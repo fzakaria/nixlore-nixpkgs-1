@@ -1,76 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bitstruct: 8.17.0 -> 8.19.0
-Date: Thu, 16 Nov 2023 17:21:06 +0000
-Message-ID: <267834.c1814897854@nixpkgs.nixlore.dev>
-In-Reply-To: <267834@nixpkgs.nixlore.dev>
-References: <267834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/conduit: add global.registration_token option
+Date: Thu, 16 Nov 2023 17:21:09 +0000
+Message-ID: <267930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267834#issuecomment-1814897854
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267930
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267834` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  58 packages built:
+Adds `registration_token` option which is now supported (added in https://gitlab.com/famedly/conduit/-/commit/c028e0553c541d954b50f82f8ea058c43d8b7d22)
 
-- crackmapexec
-- crackmapexec.dist
-- echidna
-- home-assistant-component-tests.homekit_controller
-- home-assistant-component-tests.otbr
-- home-assistant-component-tests.thread
-- python310Packages.aardwolf
-- python310Packages.aardwolf.dist
-- python310Packages.asn1tools
-- python310Packages.asn1tools.dist
-- python310Packages.audio-metadata
-- python310Packages.audio-metadata.dist
-- python310Packages.bitstruct
-- python310Packages.bitstruct.dist
-- python310Packages.canmatrix
-- python310Packages.canmatrix.dist
-- python310Packages.canopen
-- python310Packages.canopen.dist
-- python310Packages.cantools
-- python310Packages.cantools.dist
-- python310Packages.eth-account
-- python310Packages.eth-account.dist
-- python310Packages.eth-keyfile
-- python310Packages.eth-keyfile.dist
-- python310Packages.eth-keys
-- python310Packages.eth-keys.dist
-- python310Packages.python-otbr-api
-- python310Packages.python-otbr-api.dist
-- python310Packages.slither-analyzer
-- python310Packages.slither-analyzer.dist
-- python310Packages.web3
-- python310Packages.web3.dist
-- python311Packages.aardwolf
-- python311Packages.aardwolf.dist
-- python311Packages.asn1tools
-- python311Packages.asn1tools.dist
-- python311Packages.audio-metadata
-- python311Packages.audio-metadata.dist
-- python311Packages.bitstruct
-- python311Packages.bitstruct.dist
-- python311Packages.canmatrix
-- python311Packages.canmatrix.dist
-- python311Packages.canopen
-- python311Packages.canopen.dist
-- python311Packages.cantools
-- python311Packages.cantools.dist
-- python311Packages.eth-account
-- python311Packages.eth-account.dist
-- python311Packages.eth-keyfile
-- python311Packages.eth-keyfile.dist
-- python311Packages.eth-keys
-- python311Packages.eth-keys.dist
-- python311Packages.python-otbr-api
-- python311Packages.python-otbr-api.dist
-- slither-analyzer (python311Packages.slither-analyzer)
-- slither-analyzer.dist (python311Packages.slither-analyzer.dist)
-- python311Packages.web3
-- python311Packages.web3.dist
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267930
+base-commit: 27743babff8af420175eccd66f76e48ec9b60171

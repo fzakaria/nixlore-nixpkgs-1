@@ -1,50 +1,32 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] offpunk: reformat
-Date: Thu, 16 Nov 2023 12:29:03 +0000
-Message-ID: <267881.patch.03f305e65c1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] offpunk: remove broken passthru.tests.version check
+Date: Thu, 16 Nov 2023 12:29:04 +0000
+Message-ID: <267881.patch.e2c704f5121e@nixpkgs.nixlore.dev>
 In-Reply-To: <267881@nixpkgs.nixlore.dev>
 References: <267881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267881/commits/03f305e65c1dc6937aa27860d1e9a89c80af6873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267881/commits/e2c704f5121e596796240dc986628cd63fe053a1
 X-GitHub-Login: Siroj42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream issue: https://todo.sr.ht/~lioploum/offpunk/27
 ---
- .../networking/browsers/offpunk/default.nix   | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/applications/networking/browsers/offpunk/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/offpunk/default.nix b/pkgs/applications/networking/browsers/offpunk/default.nix
-index 1b69b396efe1..4d2cdf69d740 100644
+index 4d2cdf69d740..e0814a43ef8a 100644
 --- a/pkgs/applications/networking/browsers/offpunk/default.nix
 +++ b/pkgs/applications/networking/browsers/offpunk/default.nix
-@@ -1,15 +1,15 @@
--{
--  fetchFromSourcehut,
--  file,
--  installShellFiles,
--  less,
--  lib,
--  offpunk,
--  python3Packages,
--  testers,
--  timg,
--  xdg-utils,
--  xsel,
-+{ fetchFromSourcehut
-+, file
-+, installShellFiles
-+, less
-+, lib
-+, offpunk
-+, python3Packages
-+, testers
-+, timg
-+, xdg-utils
-+, xsel
-+,
- }:
+@@ -52,8 +52,6 @@ python3Packages.buildPythonPackage rec {
+     installManPage man/*.1
+   '';
  
- let
+-  passthru.tests.version = testers.testVersion { package = offpunk; };
+-
+   meta = with lib; {
+     description = "An Offline-First browser for the smolnet ";
+     homepage = src.meta.homepage;

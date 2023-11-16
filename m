@@ -1,27 +1,28 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "vancluever" <vancluever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] universal-android-debloater: unstable-2023-04-10
-Date: Thu, 16 Nov 2023 17:33:15 +0000
-Message-ID: <267729.c1814917558@nixpkgs.nixlore.dev>
-In-Reply-To: <267729@nixpkgs.nixlore.dev>
-References: <267729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xscreensaver: Add service module and suid wrapper patch
+Date: Thu, 16 Nov 2023 17:58:32 +0000
+Message-ID: <267697.c1814966581@nixpkgs.nixlore.dev>
+In-Reply-To: <267697@nixpkgs.nixlore.dev>
+References: <267697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267729#issuecomment-1814917558
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267697#issuecomment-1814966581
+X-GitHub-Login: vancluever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to bring the Cargo.lock file to nixpkgs? My hunch is because of this:
-```
-   … while realising the context of path '/nix/store/lbx1cg1fkg2j8hpp6cggr63s3xpy46a6-source/Cargo.lock'
+**Updated** Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-3/pkgs/build-support/rust/import-cargo-lock.nix:45:10:
+  1 package blacklisted:
 
-           44|     if lockFile != null
-           45|     then builtins.readFile lockFile
-             |          ^
-           46|     else args.lockFileContents;
+- nixos-install-tools
 
-       error: path '/nix/store/kbpb2pz9n5h5vgi2kk1b867xvi93j0lh-source.drv' is not valid
-```
+  6 packages built:
+
+- caffeine-ng
+- deepin.deepin-screensaver
+- lumina.lumina
+- xscreensaver
+- xscreensaver.man
+- xsecurelock

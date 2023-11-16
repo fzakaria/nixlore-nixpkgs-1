@@ -1,19 +1,15 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-casts: use buildNpmPackage
-Date: Thu, 16 Nov 2023 22:00:25 +0000
-Message-ID: <266343.r1735611081@nixpkgs.nixlore.dev>
-In-Reply-To: <266343@nixpkgs.nixlore.dev>
-References: <266343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.owslib: 0.29.2 -> 0.29.3
+Date: Thu, 16 Nov 2023 22:46:45 +0000
+Message-ID: <266187.c1815435139@nixpkgs.nixlore.dev>
+In-Reply-To: <266187@nixpkgs.nixlore.dev>
+References: <266187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266343#pullrequestreview-1735611081
-X-GitHub-Login: ciferkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266187#issuecomment-1815435139
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and ran fine for me! Thank you for the contribution.
-
-Reviewed-by: ciferkey <ciferkey@users.noreply.github.com>
+@ofborg build python310Packages.owslib python310Packages.owslib.passthru.tests python311Packages.owslib python311Packages.owslib.passthru.tests

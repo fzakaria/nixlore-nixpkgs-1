@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kak-lsp: 14.2.0 -> 15.0.0
-Date: Thu, 16 Nov 2023 18:10:37 +0000
-Message-ID: <267935.patch.63e64c415940@nixpkgs.nixlore.dev>
-In-Reply-To: <267935@nixpkgs.nixlore.dev>
-References: <267935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] safecloset: 1.3.1 -> 1.3.2
+Date: Thu, 16 Nov 2023 18:14:14 +0000
+Message-ID: <267804.c1814988992@nixpkgs.nixlore.dev>
+In-Reply-To: <267804@nixpkgs.nixlore.dev>
+References: <267804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267935/commits/63e64c4159401c54c3da27bb6fa78ae63bf517b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267804#issuecomment-1814988992
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/kak-lsp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 267804` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/kak-lsp/default.nix b/pkgs/tools/misc/kak-lsp/default.nix
-index baa2bb81791b..bfefced19499 100644
---- a/pkgs/tools/misc/kak-lsp/default.nix
-+++ b/pkgs/tools/misc/kak-lsp/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "kak-lsp";
--  version = "14.2.0";
-+  version = "15.0.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-U4eqIzvYzUfwprVpPHV/OFPKiBXK4/5z2p8kknX2iME=";
-+    sha256 = "sha256-DpWYZa6Oe+Lkzga7Fol/8bTujb58wTFDpNJTaDEWBx8=";
-   };
- 
--  cargoSha256 = "sha256-g63Kfi4xJZO/+fq6eK2iB1dUGoSGWIIRaJr8BWO/txM=";
-+  cargoHash = "sha256-+3cpAL+8X8L833kmZapUoGSwHOj+hnDN6oDNJZ6y24Q=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices Security SystemConfiguration ];
- 
+  1 package built:
+
+- safecloset

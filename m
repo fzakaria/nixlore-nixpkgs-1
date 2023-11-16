@@ -1,23 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/slurm: use Type="simple" instead of "forking"
-Date: Thu, 16 Nov 2023 22:32:04 +0000
-Message-ID: <267936.rc1396443467@nixpkgs.nixlore.dev>
-In-Reply-To: <267936.rc1396287301@nixpkgs.nixlore.dev>
-References: <267936@nixpkgs.nixlore.dev> <267936.rc1396287301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-buildtools: 6.3.3 -> 6.4.0
+Date: Thu, 16 Nov 2023 22:35:01 +0000
+Message-ID: <267856.merged.1700174101@nixpkgs.nixlore.dev>
+In-Reply-To: <267856@nixpkgs.nixlore.dev>
+References: <267856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267936#discussion_r1396443467
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267856
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/slurm.nix b/nixos/tests/slurm.nix
-> @@ -126,8 +126,17 @@ in {
->  
->    testScript =
->    ''
-> +  # There's currently no way for slurmdbd to signal its readyness to slurmctld.
-> +  # If slurmctld happens to start before slurmdbd, it errors out.
-
-The test runs fine on current nixpkgs/master. Under which circumstances does it fail?
+Merged into master as 2939fc295a1bb8bae89a4437975c467a2ae00ca3.

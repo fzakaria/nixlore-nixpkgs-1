@@ -1,47 +1,66 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.acoustics: 0.2.6 -> 0.2.6-unstable-2023-08-20; fix build
-Date: Thu, 16 Nov 2023 10:42:31 +0000
-Message-ID: <267868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.acoustics: 0.2.6 -> 0.2.6-unstable-2023-08-20; fix build
+Date: Thu, 16 Nov 2023 10:42:32 +0000
+Message-ID: <267868.patch.27f4ecf85311@nixpkgs.nixlore.dev>
+In-Reply-To: <267868@nixpkgs.nixlore.dev>
+References: <267868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267868/commits/27f4ecf85311fc9fae8e486d691c9675c57a7545
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-acoustics/python-acoustics/compare/v0.2.6...99d79206159b822ea2f4e9d27c8b2fbfeb704d38
-
-update to latest rev to fix build and fix previously broken unit test.
-
-ZHF: #265948
-https://hydra.nixos.org/build/240872306
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+changelog: https://github.com/python-acoustics/python-acoustics/compare/v0.2.6...99d79206159b822ea2f4e9d27c8b2fbfeb704d38
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267868
-base-commit: 54f00576aa6139a9d54062d0edc2fb31423f0ffb
+ .../python-modules/acoustics/default.nix      | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/acoustics/default.nix b/pkgs/development/python-modules/acoustics/default.nix
+index d38f67d8c4d7..174fd9c22376 100644
+--- a/pkgs/development/python-modules/acoustics/default.nix
++++ b/pkgs/development/python-modules/acoustics/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , flit-core
+ , matplotlib
+ , numpy
+@@ -13,15 +13,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "acoustics";
+-  version = "0.2.6";
++  version = "0.2.6-unstable-2023-08-20";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.6";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-0CvMhCUc+i7dPiHH+IXdlj+OjFh/l1wvnU4dmxQrzFI=";
++  src = fetchFromGitHub {
++    owner = "python-acoustics";
++    repo  = "python-acoustics";
++    rev = "99d79206159b822ea2f4e9d27c8b2fbfeb704d38";
++    hash = "sha256-/4bVjlhj8ihpAFHEWPaZ/xBILi3rb8f0NmwAexJCg+o=";
+   };
+-  format = "pyproject";
+ 
+   nativeBuildInputs = [ flit-core ];
+ 
+@@ -47,11 +49,6 @@ buildPythonPackage rec {
+     "-Wignore::DeprecationWarning"
+   ];
+ 
+-  disabledTestPaths = [
+-    # ValueError: Unknown window type: "hanning"
+-    "tests/standards/test_iso_1996_2_2007.py"
+-  ];
+-
+   pythonImportsCheck = [ "acoustics" ];
+ 
+   meta = with lib; {

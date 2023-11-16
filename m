@@ -1,46 +1,40 @@
-From: "Arjun31415" <Arjun31415@users.noreply.github.com>
+From: "ifurther" <ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailspring: 1.11.0 -> 1.12.0
-Date: Thu, 16 Nov 2023 07:38:00 +0000
-Message-ID: <267823.c1813931125@nixpkgs.nixlore.dev>
-In-Reply-To: <267823@nixpkgs.nixlore.dev>
-References: <267823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rime-data: 0.38.20211002 -> 0.38.20231116
+Date: Thu, 16 Nov 2023 07:38:29 +0000
+Message-ID: <267825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267823#issuecomment-1813931125
-X-GitHub-Login: Arjun31415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267825
+X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-logs -
-```
-[353677:1116/130602.969669:ERROR:sandbox_linux.cc(377)] InitializeSandbox() called with multiple threads in process gpu-process.
-Error: Could not call remote method 'encryptString'. Check that the method signature is correct. Underlying error: Error: Error while decrypting the ciphertext provided to safeStorage.decryptString. Encryption is not available.Underlying stack: Error: Error while decrypting the ciphertext provided to safeStorage.decryptString. Encryption is not available.
-    at /nix/store/mvawqm1x2z8jibw8yk5p2bxy6vds51xk-mailspring-1.12.0/share/mailspring/resources/app.asar/node_modules/@electron/remote/dist/src/main/server.js:465:71
-    at IpcMainImpl.<anonymous> (/nix/store/mvawqm1x2z8jibw8yk5p2bxy6vds51xk-mailspring-1.12.0/share/mailspring/resources/app.asar/node_modules/@electron/remote/dist/src/main/server.js:323:27)
-    at IpcMainImpl.emit (node:events:390:28)
-    at IpcMainImpl.emit (node:domain:475:12)
-    at EventEmitter.<anonymous> (node:electron/js2c/browser_init:161:10935)
-    at EventEmitter.emit (node:events:390:28)
-    at EventEmitter.emit (node:domain:475:12)
+## Description of changes
 
-    at /nix/store/mvawqm1x2z8jibw8yk5p2bxy6vds51xk-mailspring-1.12.0/share/mailspring/resources/app.asar/node_modules/@electron/remote/dist/src/main/server.js:468:25
-    at IpcMainImpl.<anonymous> (/nix/store/mvawqm1x2z8jibw8yk5p2bxy6vds51xk-mailspring-1.12.0/share/mailspring/resources/app.asar/node_modules/@electron/remote/dist/src/main/server.js:323:27)
-    at IpcMainImpl.emit (node:events:390:28)
-    at IpcMainImpl.emit (node:domain:475:12)
-    at EventEmitter.<anonymous> (node:electron/js2c/browser_init:161:10935)
-    at EventEmitter.emit (node:events:390:28)
-    at EventEmitter.emit (node:domain:475:12) {
-  message: "Recovered Error: Could not call remote method 'encryptString'. Check that the method signature is correct. Underlying error: Error: Error while decrypting the ciphertext provided to safeStorage.decryptString. Encryption is not available.Underlying stack: Error: Error while decrypting the ciphertext provided to safeStorage.decryptString. Encryption is not available.\n" +
-    '    at /nix/store/mvawqm1x2z8jibw8yk5p2bxy6vds51xk-mailspring-1.12.0/share/mailspring/resources/app.asar/node_modules/@electron/remote/dist/src/main/server.js:465:71\n' +
-    '    at IpcMainImpl.<anonymous> (/nix/store/mvawqm1x2z8jibw8yk5p2bxy6vds51xk-mailspring-1.12.0/share/mailspring/resources/app.asar/node_modules/@electron/remote/dist/src/main/server.js:323:27)\n' +
-    '    at IpcMainImpl.emit (node:events:390:28)\n' +
-    '    at IpcMainImpl.emit (node:domain:475:12)\n' +
-    '    at EventEmitter.<anonymous> (node:electron/js2c/browser_init:161:10935)\n' +
-    '    at EventEmitter.emit (node:events:390:28)\n' +
-    '    at EventEmitter.emit (node:domain:475:12)\n'
-} { pluginIds: [] }
-```
-The troubleshooting [guide](https://community.getmailspring.com/t/password-management-error/199/2) claims `libsecret` needs to be installed, which is already present in the `buildInputs`
+## Things done
 
-Seems like the solution is outdated because it claims it is solved with electron safe storage
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267825
+base-commit: a2f2c7d8b3a3054493929ddc395d9283eba351e6

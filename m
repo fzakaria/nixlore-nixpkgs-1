@@ -1,17 +1,43 @@
-From: "benjamb" <benjamb@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openstack-metadata-fetcher does not decompress gzip compressed user-data
-Date: Thu, 16 Nov 2023 11:50:40 +0000
-Message-ID: <267872.c1814294004@nixpkgs.nixlore.dev>
-In-Reply-To: <267872@nixpkgs.nixlore.dev>
-References: <267872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus: 2.47.2 -> 2.48.0
+Date: Thu, 16 Nov 2023 11:51:27 +0000
+Message-ID: <267877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267872#issuecomment-1814294004
-X-GitHub-Login: benjamb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267877
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps I've been coming at this all wrong. If I expect to work directly with cloud-init, should I set `virtualisation.amazon-init.enable = false;`?
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-I still feel the fetcher ought to only copy the configuration if it is indeed a valid nix expression.
+## Description of changes
+Diff: https://github.com/prometheus/prometheus/compare/v2.47.2...2.48.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267877
+base-commit: 54f00576aa6139a9d54062d0edc2fb31423f0ffb

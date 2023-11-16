@@ -1,13 +1,13 @@
-From: "adtya" <adtya@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] smc-manjari: init at 2.200
-Date: Thu, 16 Nov 2023 14:55:10 +0000
-Message-ID: <264540.rc1395847411@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2023 15:00:14 +0000
+Message-ID: <264540.rc1395855266@nixpkgs.nixlore.dev>
 In-Reply-To: <264540.rc1395820889@nixpkgs.nixlore.dev>
 References: <264540@nixpkgs.nixlore.dev> <264540.rc1395820889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264540#discussion_r1395847411
-X-GitHub-Login: adtya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264540#discussion_r1395855266
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,7 +23,11 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl {
 > +    url = "https://gitlab.com/api/v4/projects/490109/jobs/artifacts/Version${version}/raw/build/manjari-Version${version}.tar.gz?job=build-tag";
 
-would it be better to switch to building from source? 
+Oh, thanks for linking that MR. It seems they are planning to upload artifacts to the "Gitlab registry". I'm not familiar with it, but I hope the build artifacts will be available for a long time there.
 
-upstream seems to be working on improving their CI: https://gitlab.com/smc/fonts/manjari/-/merge_requests/15
-not sure if this will change the artifact url in the future
+I see two options for this PR:
+
+1. translate their build instructions into the Nix package
+2. use the job artifact for now + the official tarball later
+
+Option 2 is easier and less likely to break with future updates.

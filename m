@@ -1,17 +1,17 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "gesperon" <gesperon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix_workspace: 23.07.0 -> 23.09.0
-Date: Thu, 16 Nov 2023 16:39:20 +0000
-Message-ID: <267562.c1814819496@nixpkgs.nixlore.dev>
-In-Reply-To: <267562@nixpkgs.nixlore.dev>
-References: <267562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] universal-android-debloater: unstable-2023-04-10
+Date: Thu, 16 Nov 2023 16:45:43 +0000
+Message-ID: <267729.c1814830261@nixpkgs.nixlore.dev>
+In-Reply-To: <267729@nixpkgs.nixlore.dev>
+References: <267729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267562#issuecomment-1814819496
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267729#issuecomment-1814830261
+X-GitHub-Login: gesperon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, you are right, just fixed the link in the force-push.
+> Looks fine, but looks like ofborg fails eval, you should look into fixing that
 
-Thank you for tending to this pull request and thank you for your work in maintaining this package :-)
+No idea what ofborg error are about.

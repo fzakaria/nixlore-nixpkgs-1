@@ -1,29 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `lib.fileset.gitTracked`: init
-Date: Thu, 16 Nov 2023 10:57:33 +0000
-Message-ID: <264891.rc1395520905@nixpkgs.nixlore.dev>
-In-Reply-To: <264891.patch.ada680bcfa7a@nixpkgs.nixlore.dev>
-References: <264891@nixpkgs.nixlore.dev> <264891.patch.ada680bcfa7a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.llm: init at version 0.12
+Date: Thu, 16 Nov 2023 10:59:16 +0000
+Message-ID: <264835.rc1395522951@nixpkgs.nixlore.dev>
+In-Reply-To: <264835.patch.fb32415b769e@nixpkgs.nixlore.dev>
+References: <264835@nixpkgs.nixlore.dev> <264835.patch.fb32415b769e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264891#discussion_r1395520905
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264835#discussion_r1395522951
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-> @@ -596,4 +602,111 @@ in {
-> [...]
-> +    */
-> +    path:
-> +    # See the gitTrackedWith implementation for more explanatory comments
-> +    let
-> +      fetchResult = builtins.fetchGit path;
-> +    in
-> +    if inPureEvalMode then
-> +      throw "lib.fileset.gitTracked: This function is currently not supported in pure evaluation mode, since it currently relies on `builtins.fetchGit`, see https://github.com/NixOS/nix/issues/9292."
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6362,6 +6362,8 @@ self: super: with self; {
+>      inherit (pkgs) fuse;
+>    };
+>  
+> +  llm = callPackage ../development/python-modules/llm { };
 
-```suggestion
-      throw "lib.fileset.gitTracked: This function is currently not supported in pure evaluation mode, since it currently relies on `builtins.fetchGit`. See https://github.com/NixOS/nix/issues/9292."
-```
+Is this just a cli or also a library? If only the first, we shouldn't add this line here

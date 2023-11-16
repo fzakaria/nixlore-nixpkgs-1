@@ -1,43 +1,61 @@
 From: "s1341" <github@shmarya.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] llvm: restore clangNoLibc
-Date: Thu, 16 Nov 2023 07:01:01 +0000
-Message-ID: <267814.patch.5591d3fce03a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] llvm: Attempt to fix darwin
+Date: Thu, 16 Nov 2023 07:01:02 +0000
+Message-ID: <267814.patch.9819a7c67b0b@nixpkgs.nixlore.dev>
 In-Reply-To: <267814@nixpkgs.nixlore.dev>
 References: <267814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267814/commits/5591d3fce03a6a568bafe96fe0cb2d96d08f1b1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267814/commits/9819a7c67b0bc9886fdd3e529223e4ceee635594
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/16/default.nix | 1 +
- pkgs/development/compilers/llvm/17/default.nix | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/development/compilers/llvm/16/default.nix | 6 ++++--
+ pkgs/development/compilers/llvm/17/default.nix | 6 ++++--
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
-index 3b3fff69fe67..2d4ac03ed1fe 100644
+index 2d4ac03ed1fe..2bf2943f0915 100644
 --- a/pkgs/development/compilers/llvm/16/default.nix
 +++ b/pkgs/development/compilers/llvm/16/default.nix
-@@ -298,6 +298,7 @@ nixSupport.cc-cflags = [
-         ];
-       };
- 
-+      clangNoLibc = clangNoLibcNoRt;
-       clangNoCompilerRtWithLibc = clangWithLibcAndNoRt;
-     # Has to be in tools despite mostly being a library,
-     # because we use a native helper executable from a
-diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
-index 520c1b77905b..51f6d2ce1680 100644
---- a/pkgs/development/compilers/llvm/17/default.nix
-+++ b/pkgs/development/compilers/llvm/17/default.nix
-@@ -293,6 +293,7 @@ in let
-       ];
+@@ -347,12 +347,14 @@ stdenv =  overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx;
+     # stdenv's compiler.
+     libcxx = callPackage ./libcxx {
+       inherit llvm_meta;
+-      stdenv = overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRt;
++      stdenv = if stdenv.hostPlatform.isDarwin
++      then overrideCC stdenv buildLlvmTools.clangWithLibcAndNoRt else overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRt;
      };
  
-+    clangNoLibc = clangNoLibcNoRt;
-     clangNoCompilerRtWithLibc = clangWithLibcAndNoRt;
-     # Has to be in tools despite mostly being a library,
-     # because we use a native helper executable from a
+     libunwind = callPackage ./libunwind {
+       inherit llvm_meta;
+-      stdenv = overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRt;
++      stdenv = if stdenv.hostPlatform.isDarwin
++      then overrideCC stdenv buildLlvmTools.clangWithLibcAndNoRt else overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRt;
+     };
+ 
+     openmp = callPackage ./openmp {
+diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
+index 51f6d2ce1680..d57a2883e7ad 100644
+--- a/pkgs/development/compilers/llvm/17/default.nix
++++ b/pkgs/development/compilers/llvm/17/default.nix
+@@ -336,12 +336,14 @@ in let
+     # stdenv's compiler.
+     libcxx = callPackage ./libcxx {
+       inherit llvm_meta;
+-      stdenv = overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRt;
++      stdenv = if stdenv.hostPlatform.isDarwin
++      then overrideCC stdenv buildLlvmTools.clangWithLibcAndNoRt else overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRt;
+     };
+ 
+     libunwind = callPackage ./libunwind {
+       inherit llvm_meta;
+-      stdenv = overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRt;
++      stdenv = if stdenv.hostPlatform.isDarwin
++      then overrideCC stdenv buildLlvmTools.clangWithLibcAndNoRt else overrideCC stdenv buildLlvmTools.clangWithLibcAndBasicRt;
+     };
+ 
+     openmp = callPackage ./openmp {

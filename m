@@ -1,31 +1,42 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/slurm: use Type="simple" instead of "forking"
-Date: Thu, 16 Nov 2023 22:36:53 +0000
-Message-ID: <267936.rc1396448410@nixpkgs.nixlore.dev>
-In-Reply-To: <267936.rc1396332658@nixpkgs.nixlore.dev>
-References: <267936@nixpkgs.nixlore.dev> <267936.rc1396332658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aria2: fix build
+Date: Thu, 16 Nov 2023 22:36:57 +0000
+Message-ID: <267974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267936#discussion_r1396448410
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267974
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
-> @@ -369,41 +381,51 @@ in
-> [...]
-> +        RuntimeDirectoryMode = "0755";
-> +        RuntimeDirectory = "slurm";
-> +        Type = "simple";
->        };
->      };
->  
-> -    systemd.tmpfiles.rules = mkIf cfg.client.enable [
-> -      "d /var/spool/slurmd 755 root root -"
+## Description of changes
 
-The nixos tests pass, but maybe I revert this.
+The patch doesn't apply.
 
-The home directories are created by the activation script at this point, I think. After consulting with the "nixos contributions" chat, I see that the proper solution would be to use `StateDirectory`: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#Implicit%20Dependencies. This option, however, only accepts relative paths, and creates the respective directories in `/var/lib`.
+## Things done
 
-I think we should do the transition, but I do not want to bother with the deprecation at this point. I'll just recover the tmpfiles rule
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267974
+base-commit: 839563108f44c7b7c7301be714386468ec259a1a

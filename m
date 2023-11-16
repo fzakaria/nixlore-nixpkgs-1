@@ -1,40 +1,41 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "Bouke van der Bijl" <i@bou.ke>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] meshoptimizer: unstable-2023-03-22 -> 0.20
-Date: Thu, 16 Nov 2023 12:08:59 +0000
-Message-ID: <267879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] meshoptimizer: unstable-2023-03-22 -> 0.20
+Date: Thu, 16 Nov 2023 12:09:00 +0000
+Message-ID: <267879.patch.0163de0826dd@nixpkgs.nixlore.dev>
+In-Reply-To: <267879@nixpkgs.nixlore.dev>
+References: <267879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267879/commits/0163de0826dd66203e39e6292d2540fd625edff1
 X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267879
-base-commit: a517f66da78473d826e3fcd5c16387ad205df319
+ pkgs/development/libraries/meshoptimizer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/meshoptimizer/default.nix b/pkgs/development/libraries/meshoptimizer/default.nix
+index cfa273aa1518..b6185ae91747 100644
+--- a/pkgs/development/libraries/meshoptimizer/default.nix
++++ b/pkgs/development/libraries/meshoptimizer/default.nix
+@@ -7,14 +7,14 @@ let
+     rev = "8903f6d69849fd782b72a551a4dd04a264434e20";
+     hash = "sha256-o3dCxAAkpMoNkvkM7qD75cPn/obDc/fJ8u7KLPm1G6g=";
+   };
+-in stdenv.mkDerivation {
++in stdenv.mkDerivation rec {
+   pname = "meshoptimizer";
+-  version = "unstable-2023-03-22";
++  version = "0.20";
+   src = fetchFromGitHub {
+     owner = "zeux";
+     repo = "meshoptimizer";
+-    hash = "sha256-OWeptdnKFvTyfkz0sFCpiTI7323GfVE8vb8bNUBnslA=";
+-    rev = "49d9222385daf61a9ce75bb4699472408eb3df3e";
++    rev = "v${version}";
++    hash = "sha256-QCxpM2g8WtYSZHkBzLTJNQ/oHb5j/n9rjaVmZJcCZIA=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];

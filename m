@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Hoverbear" <Hoverbear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.towncrier: 23.6.0 -> 23.11.0
-Date: Thu, 16 Nov 2023 17:59:09 +0000
-Message-ID: <267397.c1814967754@nixpkgs.nixlore.dev>
-In-Reply-To: <267397@nixpkgs.nixlore.dev>
-References: <267397@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: apple-source-releases/Libsystem on macOS
+Date: Thu, 16 Nov 2023 18:01:15 +0000
+Message-ID: <267510.c1814970525@nixpkgs.nixlore.dev>
+In-Reply-To: <267510@nixpkgs.nixlore.dev>
+References: <267510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267397#issuecomment-1814967754
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267510#issuecomment-1814970525
+X-GitHub-Login: Hoverbear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.towncrier
-- python310Packages.towncrier.dist
-- python311Packages.towncrier
-- python311Packages.towncrier.dist
+Noting this is tracked as https://github.com/DeterminateSystems/nix-installer/issues/716

@@ -1,42 +1,97 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foliate: 2.6.4 -> 3.0.1
-Date: Thu, 16 Nov 2023 17:16:10 +0000
-Message-ID: <267929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foliate: 2.6.4 -> 3.0.1
+Date: Thu, 16 Nov 2023 17:16:11 +0000
+Message-ID: <267929.patch.fb87c6f737b6@nixpkgs.nixlore.dev>
+In-Reply-To: <267929@nixpkgs.nixlore.dev>
+References: <267929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267929/commits/fb87c6f737b6712d7613ae77db87dc198dbdb0f5
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/260232
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267929
-base-commit: 359d577687ea3eb033590cf1259f0355e30b9c6f
+ pkgs/applications/office/foliate/default.nix | 55 ++++++++++++--------
+ 1 file changed, 33 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/applications/office/foliate/default.nix b/pkgs/applications/office/foliate/default.nix
+index b8efd18dd4e4..80b6122fa7b6 100644
+--- a/pkgs/applications/office/foliate/default.nix
++++ b/pkgs/applications/office/foliate/default.nix
+@@ -1,41 +1,52 @@
+-{ stdenv, lib, fetchFromGitHub, meson, gettext, glib, gjs, ninja, python3, gtk3
+-, webkitgtk_4_1, gsettings-desktop-schemas, wrapGAppsHook, desktop-file-utils
+-, gobject-introspection, glib-networking }:
++{ stdenv
++, lib
++, fetchFromGitHub
++, meson
++, gettext
++, glib
++, gjs
++, ninja
++, gtk4
++, webkitgtk_6_0
++, gsettings-desktop-schemas
++, wrapGAppsHook4
++, desktop-file-utils
++, gobject-introspection
++, glib-networking
++, pkg-config
++, libadwaita
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "foliate";
+-  version = "2.6.4";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "johnfactotum";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Pr2YA2MHXD4W7lyCxGAVLKyoZarZ8t92RSkWle3LNuc=";
++    hash = "sha256-ksjd/H62c9dhoOXQtrKqexAjLMGd/adP/fL78fYRi/Y=";
++    fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ meson ninja python3 wrapGAppsHook gobject-introspection ];
+-
+-  postPatch = ''
+-    patchShebangs build-aux/meson/postinstall.py
+-
+-    substituteInPlace src/main.js \
+-      --replace "'WebKit2': '4.0'" "'WebKit2': '4.1'"
+-  '';
+-
+-  postFixup = ''
+-    sed -i "1 a imports.package._findEffectiveEntryPointName = () => 'com.github.johnfactotum.Foliate';" $out/bin/.com.github.johnfactotum.Foliate-wrapped
+-    ln -s $out/bin/com.github.johnfactotum.Foliate $out/bin/foliate
+-  '';
++  nativeBuildInputs = [
++    desktop-file-utils
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++  ];
+ 
+   buildInputs = [
+     gettext
++    gjs
+     glib
+     glib-networking
+-    gjs
+-    gtk3
+-    webkitgtk_4_1
+-    desktop-file-utils
+     gsettings-desktop-schemas
++    gtk4
++    libadwaita
++    webkitgtk_6_0
+   ];
+ 
+   meta = with lib; {

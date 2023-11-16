@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] VoiceOfFaust: 1.1.4 -> 1.1.5
-Date: Thu, 16 Nov 2023 13:15:10 +0000
-Message-ID: <267885.closed.1700140510@nixpkgs.nixlore.dev>
-In-Reply-To: <267885@nixpkgs.nixlore.dev>
-References: <267885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Elisp updates
+Date: Thu, 16 Nov 2023 13:16:56 +0000
+Message-ID: <267871.c1814419279@nixpkgs.nixlore.dev>
+In-Reply-To: <267871@nixpkgs.nixlore.dev>
+References: <267871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267885
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267871#issuecomment-1814419279
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Manual packages are not easy to update. But don' t worry about them - updating from overlay should be sufficient.

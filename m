@@ -1,47 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x16-emulator: 44 -> 46
-Date: Thu, 16 Nov 2023 08:54:31 +0000
-Message-ID: <267849.patch.30ad4469f515@nixpkgs.nixlore.dev>
-In-Reply-To: <267849@nixpkgs.nixlore.dev>
-References: <267849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shared-mime-info: 2.3 -> 2.4
+Date: Thu, 16 Nov 2023 08:57:51 +0000
+Message-ID: <267850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267849/commits/30ad4469f51528004feeb1ccfdbeccdb9636c04c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267850
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/commanderx16/emulator.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes: https://gitlab.freedesktop.org/xdg/shared-mime-info/-/releases/2.4
 
-diff --git a/pkgs/applications/emulators/commanderx16/emulator.nix b/pkgs/applications/emulators/commanderx16/emulator.nix
-index 9da865057739..747bbb81131c 100644
---- a/pkgs/applications/emulators/commanderx16/emulator.nix
-+++ b/pkgs/applications/emulators/commanderx16/emulator.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "x16-emulator";
--  version = "44";
-+  version = "46";
- 
-   src = fetchFromGitHub {
-     owner = "X16Community";
-     repo = "x16-emulator";
-     rev = "r${finalAttrs.version}";
--    hash = "sha256-NDtfbhqGldxtvWQf/t6UnMRjI2DR7JYKbm2KFAMZhHY=";
-+    hash = "sha256-cYr6s69eua1hCFqNkcomZDK9akxBqMTIaGqOl/YX2kc=";
-   };
- 
-   postPatch = ''
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     install -Dm 755 -t $out/bin/ x16emu
--    install -Dm 444 -t $out/share/doc/x16-emulator/ README.md
-+    install -Dm 464 -t $out/share/doc/x16-emulator/ README.md
- 
-     runHook postInstall
-   '';
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267850
+base-commit: 5f02fb19c7bca7be26a3d554555d9390f45bc2eb

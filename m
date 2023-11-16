@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: unstable-2023-06-28 -> 1.3.1
-Date: Thu, 16 Nov 2023 08:51:30 +0000
-Message-ID: <265820.c1814023334@nixpkgs.nixlore.dev>
-In-Reply-To: <265820@nixpkgs.nixlore.dev>
-References: <265820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: 254.6 -> 255.2
+Date: Thu, 16 Nov 2023 09:54:59 +0000
+Message-ID: <265951.c1814118914@nixpkgs.nixlore.dev>
+In-Reply-To: <265951@nixpkgs.nixlore.dev>
+References: <265951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265820#issuecomment-1814023334
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265951#issuecomment-1814118914
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This conflicted with PR #256638.  Perhaps you want to check the result in 0fe530069918
+> Shouldn't this target `staging`?
+
+It should.
+
+For early testing, however, targeting master is easier because more things are cached afaik. 
+
+If we go the systemd-next route, we can merge this into master.

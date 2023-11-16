@@ -1,15 +1,27 @@
-From: "W1M0R" <W1M0R@users.noreply.github.com>
+From: "KUD-00" <KUD-00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Atlas_0.14.1=E2=86=92_0.15.0?=
-Date: Thu, 16 Nov 2023 12:33:53 +0000
-Message-ID: <267136.c1814354992@nixpkgs.nixlore.dev>
-In-Reply-To: <267136@nixpkgs.nixlore.dev>
-References: <267136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marcel: init at 0.22.2
+Date: Thu, 16 Nov 2023 12:41:44 +0000
+Message-ID: <267461.rc1395636039@nixpkgs.nixlore.dev>
+In-Reply-To: <267461.rc1394951839@nixpkgs.nixlore.dev>
+References: <267461@nixpkgs.nixlore.dev> <267461.rc1394951839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267136#issuecomment-1814354992
-X-GitHub-Login: W1M0R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1395636039
+X-GitHub-Login: KUD-00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those who need cloud support, look at the derivation in this comment: https://github.com/NixOS/nixpkgs/pull/267409#issuecomment-1814353365
+> diff --git a/pkgs/shells/marcel/default.nix b/pkgs/shells/marcel/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +, dill
+> +, psutil
+> +, makeWrapper
+> +, python3
+> +, bash
+> +}:
+> +
+> +buildPythonPackage rec {
+
+thank you! now change to use buildPythonApplication.

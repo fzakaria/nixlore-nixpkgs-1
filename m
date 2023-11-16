@@ -1,42 +1,36 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groonga: fix build with clang 16
-Date: Thu, 16 Nov 2023 03:25:35 +0000
-Message-ID: <267791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groonga: fix build with clang 16
+Date: Thu, 16 Nov 2023 03:25:36 +0000
+Message-ID: <267791.patch.31b0ba6846c2@nixpkgs.nixlore.dev>
+In-Reply-To: <267791@nixpkgs.nixlore.dev>
+References: <267791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267791/commits/31b0ba6846c2b251a80fbe3c6d1396a8bb99a18c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes build failure on staging-next #263535: https://hydra.nixos.org/build/240781768.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Prevent a warning about using a GNU extension from being treated as an
+error by clang.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267791
-base-commit: 1181aa74bcba03558eb18db93823a70305ddc56d
+ pkgs/servers/search/groonga/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/servers/search/groonga/default.nix b/pkgs/servers/search/groonga/default.nix
+index 7b7717828e17..fbf9f06cff72 100644
+--- a/pkgs/servers/search/groonga/default.nix
++++ b/pkgs/servers/search/groonga/default.nix
+@@ -31,6 +31,11 @@ stdenv.mkDerivation rec {
+        optional zlibSupport "--with-zlib"
+     ++ optional lz4Support  "--with-lz4";
+ 
++  env = lib.optionalAttrs stdenv.cc.isClang {
++    # Prevent warning about using a GNU extension from being promoted to an error.
++    NIX_CFLAGS_COMPILE = "-Wno-error=gnu-folding-constant";
++  };
++
+   doInstallCheck    = true;
+   installCheckPhase = "$out/bin/groonga --version";
+ 

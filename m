@@ -1,46 +1,123 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] animatch: init at 1.0.3
-Date: Thu, 16 Nov 2023 20:11:00 +0000
-Message-ID: <267948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] allegro5: order dependencies one-per-line
+Date: Thu, 16 Nov 2023 20:11:01 +0000
+Message-ID: <267948.patch.f2fb4944f63b@nixpkgs.nixlore.dev>
+In-Reply-To: <267948@nixpkgs.nixlore.dev>
+References: <267948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267948/commits/f2fb4944f63bef0354a88e3e94c8e847bddd03f0
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[animatch](https://gitlab.com/HolyPangolin/animatch) is a touch/mobile-friendly tile matching puzzle game. gameplay video [here](https://social.librem.one/system/media_attachments/files/005/973/879/original/7cb0eb9fcde900fd.mp4).
-
-additionally, this PR adds webp support to our allegro5 build, as needed by animatch. CC: @7c6f434c for the allegro changes (PR may be more readable by reviewing the commits individually).
-
-## Things done
-
-tested on both x86_64 desktop (using the mouse) and cross-compiled aarch64 (using the touchscreen, on a Pinephone).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this is only a formatting change. in response to:
+<https://github.com/NixOS/nixpkgs/pull/220545#discussion_r1133333468>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267948
-base-commit: 5d6dd07779eb1b00dda262564d435585cdbeee8b
+ pkgs/development/libraries/allegro/5.nix | 85 ++++++++++++++++++++----
+ 1 file changed, 72 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/allegro/5.nix b/pkgs/development/libraries/allegro/5.nix
+index b3346be1bb70..125402009cf0 100644
+--- a/pkgs/development/libraries/allegro/5.nix
++++ b/pkgs/development/libraries/allegro/5.nix
+@@ -1,10 +1,40 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, texinfo, libXext, xorgproto, libX11
+-, libXpm, libXt, libXcursor, alsa-lib, cmake, zlib, libpng, libvorbis
+-, libXxf86dga, libXxf86misc
+-, libXxf86vm, openal, libGLU, libGL, libjpeg, flac
+-, libXi, libXfixes, freetype, libopus, libtheora
+-, physfs, enet, pkg-config, gtk3, pcre, libpulseaudio, libpthreadstubs
++{ lib
++, alsa-lib
++, cmake
++, enet
++, fetchFromGitHub
++, fetchpatch
++, flac
++, freetype
++, gtk3
++, libGL
++, libGLU
++, libjpeg
++, libopus
++, libpng
++, libpthreadstubs
++, libpulseaudio
++, libtheora
++, libvorbis
++, libX11
++, libXcursor
+ , libXdmcp
++, libXext
++, libXfixes
++, libXi
++, libXpm
++, libXt
++, libXxf86dga
++, libXxf86misc
++, libXxf86vm
++, openal
++, pcre
++, physfs
++, pkg-config
++, stdenv
++, texinfo
++, xorgproto
++, zlib
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -18,15 +48,44 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-uNcaeTelFNfg+YjPYc7nK4TrFDxJsEuPhsF8x1cvIYQ=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
+   buildInputs = [
+-    texinfo zlib libpng libvorbis openal libGLU libGL
+-    libjpeg flac enet libtheora freetype physfs libopus
+-    gtk3 pcre
++    enet
++    flac
++    freetype
++    gtk3
++    libGL
++    libGLU
++    libjpeg
++    libopus
++    libpng
++    libtheora
++    libvorbis
++    openal
++    pcre
++    physfs
++    texinfo
++    zlib
+   ] ++ lib.optionals stdenv.isLinux [
+-    libXext xorgproto libX11 libXpm libXt libXcursor alsa-lib
+-    libXxf86dga libXxf86misc libXxf86vm libXi libXfixes
+-    libXdmcp libpulseaudio libpthreadstubs
++    alsa-lib
++    libpthreadstubs
++    libpulseaudio
++    libX11
++    libXcursor
++    libXdmcp
++    libXext
++    libXfixes
++    libXi
++    libXpm
++    libXt
++    libXxf86dga
++    libXxf86misc
++    libXxf86vm
++    xorgproto
+   ];
+ 
+   postPatch = ''

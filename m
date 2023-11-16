@@ -1,19 +1,17 @@
 From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tidb: 7.3.0 -> 7.4.0
-Date: Thu, 16 Nov 2023 17:29:32 +0000
-Message-ID: <267781.c1814912323@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2023 17:29:36 +0000
+Message-ID: <267781.r1735054150@nixpkgs.nixlore.dev>
 In-Reply-To: <267781@nixpkgs.nixlore.dev>
 References: <267781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267781#issuecomment-1814912323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267781#pullrequestreview-1735054150
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267781` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- tidb
+Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>

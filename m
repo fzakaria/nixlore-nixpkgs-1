@@ -1,44 +1,61 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.syslog:_1.5_=E2=86=92_2.0.2?=
-Date: Thu, 16 Nov 2023 05:08:28 +0000
-Message-ID: <267806@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.syslog:_1.5_=E2=86=92_2.0.2?=
+Date: Thu, 16 Nov 2023 05:08:29 +0000
+Message-ID: <267806.patch.2b833930ca08@nixpkgs.nixlore.dev>
+In-Reply-To: <267806@nixpkgs.nixlore.dev>
+References: <267806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267806/commits/2b833930ca0863a707c4b0ccf79449694204b68c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Support for recent versions of OCaml.
-
-cc maintainer @rixed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267806
-base-commit: aba830385baac22d06a22085f5b5baeb88c88b46
+ .../ocaml-modules/syslog/default.nix          | 24 +++++++------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/syslog/default.nix b/pkgs/development/ocaml-modules/syslog/default.nix
+index ccec03296384..ad9204847e10 100644
+--- a/pkgs/development/ocaml-modules/syslog/default.nix
++++ b/pkgs/development/ocaml-modules/syslog/default.nix
+@@ -1,30 +1,22 @@
+-{ lib, stdenv, fetchFromGitHub, ocaml, findlib }:
++{ lib, fetchFromGitHub, buildDunePackage }:
+ 
+-assert lib.versionAtLeast (lib.getVersion ocaml) "4.03.0";
++buildDunePackage rec {
++  pname = "syslog";
++  version = "2.0.2";
+ 
+-stdenv.mkDerivation rec {
+-  pname = "ocaml${ocaml.version}-syslog";
+-  version = "1.5";
++  minimalOCamlVersion = "4.03";
+ 
+   src = fetchFromGitHub {
+-    owner = "rixed";
++    owner = "geneanet";
+     repo = "ocaml-syslog";
+     rev = "v${version}";
+-    sha256 = "1kqpc55ppzv9n555qgqpda49n7nvkqimzisyjx2a7338r7q4r5bw";
++    hash = "sha256-WybNZBPhv4fhjzzb95E+6ZHcZUnfROLlNF3PMBGO9ys=";
+   };
+ 
+-  nativeBuildInputs = [ ocaml findlib ];
+-  strictDeps = true;
+-
+-  buildFlags = [ "all" "opt" ];
+-
+-  createFindlibDestdir = true;
+-
+   meta = with lib; {
+-    homepage = "https://github.com/rixed/ocaml-syslog";
++    homepage = "https://github.com/geneanet/ocaml-syslog";
+     description = "Simple wrapper to access the system logger from OCaml";
+     license = licenses.lgpl21Plus;
+-    inherit (ocaml.meta) platforms;
+     maintainers = [ maintainers.rixed ];
+   };
+ }

@@ -1,72 +1,20 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_gcc6:_don=E2=80=99t_link_libstdc++_to_CoreFoundatio?= =?utf-8?q?n?=
-Date: Thu, 16 Nov 2023 01:01:56 +0000
-Message-ID: <267773.patch.647b2dbf6292@nixpkgs.nixlore.dev>
-In-Reply-To: <267773@nixpkgs.nixlore.dev>
-References: <267773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] brave: 1.59.124 -> 1.60.118
+Date: Thu, 16 Nov 2023 01:14:57 +0000
+Message-ID: <267774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267773/commits/647b2dbf6292353b80ba2014084215841d473dfd
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267774
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using flat namespaces causes libstdc++ to link CoreFoundation, but
-that fails after #265102. Since CoreFoundation is not actually needed,
-disable flat namespaces to avoid linking it unnecessarily.
+Bot-based backport to `release-23.05`, triggered by a label in #267738.
 
-Disabling flat namespaces matches the behavior of newer versions of
-libstdc++ (GCC 7+) when building for newer Darwin hosts (10.5+).
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- .../6/libstdc++-disable-flat_namespace.patch  | 26 +++++++++++++++++++
- .../compilers/gcc/patches/default.nix         |  3 +++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/compilers/gcc/patches/6/libstdc++-disable-flat_namespace.patch
-
-diff --git a/pkgs/development/compilers/gcc/patches/6/libstdc++-disable-flat_namespace.patch b/pkgs/development/compilers/gcc/patches/6/libstdc++-disable-flat_namespace.patch
-new file mode 100644
-index 000000000000..571644410def
---- /dev/null
-+++ b/pkgs/development/compilers/gcc/patches/6/libstdc++-disable-flat_namespace.patch
-@@ -0,0 +1,26 @@
-+Backported from GCC 7.
-+
-+diff --git a/libstdc++-v3/configure.host b/libstdc++-v3/configure.host
-+index 304a7f5aff6..d1a189d93d0 100644
-+--- a/libstdc++-v3/configure.host
-++++ b/libstdc++-v3/configure.host
-+@@ -234,7 +234,7 @@ case "${host_os}" in
-+     os_include_dir="os/newlib"
-+     OPT_LDFLAGS="${OPT_LDFLAGS} \$(lt_host_flags)"
-+     ;;
-+-  darwin | darwin[1-7] | darwin[1-7].*)
-++  darwin[1-7] | darwin[1-7].*)
-+     # On Darwin, performance is improved if libstdc++ is single-module.
-+     # Up to at least 10.3.7, -flat_namespace is required for proper
-+     # treatment of coalesced symbols.
-+@@ -252,6 +252,10 @@ case "${host_os}" in
-+     esac
-+     os_include_dir="os/bsd/darwin"
-+     ;;
-++  darwin*)
-++    # Post Darwin8, defaults should be sufficient.
-++    os_include_dir="os/bsd/darwin"
-++    ;;
-+   *djgpp*)      # leading * picks up "msdosdjgpp"
-+     os_include_dir="os/djgpp"
-+     error_constants_dir="os/djgpp"
-diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-index 15880913bde1..16a6c854e619 100644
---- a/pkgs/development/compilers/gcc/patches/default.nix
-+++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -259,6 +259,9 @@ in
- # This patch can be dropped should darwin.cctools-llvm ever implement support.
- ++ optional (!atLeast7 && hostPlatform.isDarwin && lib.versionAtLeast (lib.getVersion stdenv.cc) "12") ./4.9/darwin-clang-as.patch
- 
-+# Building libstdc++ with flat namespaces results in trying to link CoreFoundation, which
-+# defaults to the impure, system location and causes the build to fail.
-+++ optional (is6 && hostPlatform.isDarwin) ./6/libstdc++-disable-flat_namespace.patch
- 
- ## gcc 4.9 and older ##############################################################################
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/267774
+base-commit: 9fb122519e9cd465d532f736a98c1e1eb541ef6f

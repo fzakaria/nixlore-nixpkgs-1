@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] torrentstream: init at 1.0.1.6
-Date: Wed, 15 Nov 2023 21:18:25 +0000
-Message-ID: <261745.c1813274850@nixpkgs.nixlore.dev>
-In-Reply-To: <261745@nixpkgs.nixlore.dev>
-References: <261745@nixpkgs.nixlore.dev>
+Subject: Re: Package request: hoppscotch (self-hosted, not desktop electron app)
+Date: Thu, 16 Nov 2023 11:09:49 +0000
+Message-ID: <261872.c1814235881@nixpkgs.nixlore.dev>
+In-Reply-To: <261872@nixpkgs.nixlore.dev>
+References: <261872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261745#issuecomment-1813274850
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261872#issuecomment-1814235881
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hey, @felixsanz, from what I've discussed with the upstream devs, this will most likely be possible only once their new desktop app (as @humancalico mentioned) is decoupled from the code that connects the app to the `hoppscotch.io` servers.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1231
+So, essentially, they'll allow a configuration option in the future between self hosting, hoppscotch servers, etc. either through multiple versions of their app, or via in-app options (this is TBD since their desktop app is still in alpha)

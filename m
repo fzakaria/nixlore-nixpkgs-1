@@ -1,15 +1,24 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Elisp updates
-Date: Thu, 16 Nov 2023 13:16:56 +0000
-Message-ID: <267871.c1814419279@nixpkgs.nixlore.dev>
-In-Reply-To: <267871@nixpkgs.nixlore.dev>
-References: <267871@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2023 13:18:09 +0000
+Message-ID: <267871.rc1395681141@nixpkgs.nixlore.dev>
+In-Reply-To: <267871.r1734353800@nixpkgs.nixlore.dev>
+References: <267871@nixpkgs.nixlore.dev> <267871.r1734353800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267871#issuecomment-1814419279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267871#discussion_r1395681141
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual packages are not easy to update. But don' t worry about them - updating from overlay should be sufficient.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/update-defaults.py b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/update-defaults.py
+> @@ -55,7 +55,7 @@ def build_attr(nixpkgs, attr: str) -> str:
+>  
+>  if __name__ == "__main__":
+>      cwd = dirname(abspath(__file__))
+> -    nixpkgs = abspath(join(cwd, "../../../../../.."))
+> +    nixpkgs = abspath(join(cwd, "../../../../../../.."))
+
+This path should point to which file?
+To the root default.nix?

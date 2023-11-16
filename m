@@ -1,62 +1,23 @@
-From: "camoles" <camoles@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Playwright from nixpkgs fails to spawn bundled browsers on intel mac (Bad CPU type in executable)
-Date: Thu, 16 Nov 2023 14:12:22 +0000
-Message-ID: <267894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.accuweather: 2.0.0 -> 2.1.0
+Date: Thu, 16 Nov 2023 14:13:38 +0000
+Message-ID: <267840.c1814512533@nixpkgs.nixlore.dev>
+In-Reply-To: <267840@nixpkgs.nixlore.dev>
+References: <267840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267894
-X-GitHub-Login: camoles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267840#issuecomment-1814512533
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 267840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Playwright from nixpkgs fails to spawn its bundled browsers on intel mac mini.
+  5 packages built:
 
-### Steps To Reproduce
-
-You could install playwright-test from nixpkgs and try to run any simple test on an intel mac. A simplified way to reproduce the error would be:
-```
-$ nix-shell -p playwright-test
-$ /nix/store/*-playwright-browsers-*/chromium-*/chrome-mac/Chromium.app/Contents/MacOS/Chromium
-bash: /nix/store/0i01pg9v730idi1zyj5yvqdv7g0f9dd4-playwright-browsers-1.38.0/chromium-1080/chrome-mac/Chromium.app/Contents/MacOS/Chromium:
-Bad CPU type in executable
-
-```
-if you try to run any simple playwright test, you will receive an error like below:
-```
-Error: browserType.launch: spawn Unknown system error -86
-    =========================== logs ===========================
-    <launching> /nix/store/0i01pg9v730idi1zyj5yvqdv7g0f9dd4-playwright-browsers-1.38.0/chromium-1080/chrome-mac/Chromium.app/Contents/MacOS/Chromium --disable-field-trial-config --disable-background-networking --enable-features=NetworkService,NetworkServiceInProcess --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=ImprovedCookieControls,LazyFrameLoading,GlobalMediaControls,DestroyProfileOnBrowserClose,MediaRouter,DialMediaRouteProvider,AcceptCHFrame,AutoExpandDetailsElement,CertificateTransparencyComponentUpdater,AvoidUnnecessaryBeforeUnloadCheckSync,Translate --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --enable-automation --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --enable-use-zoom-for-dsf=false --use-angle --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-PL7PiM --remote-debugging-pipe --no-startup-window
-    ============================================================
-```
-trying to run the bundled browser referenced in the error above directly:
-```
-/nix/store/0i01pg9v730idi1zyj5yvqdv7g0f9dd4-playwright-browsers-1.38.0/chromium-1080/chrome-mac/Chromium.app/Contents/MacOS/Chromium
-```
-you get the error: ```Bad CPU type in executable```
-### Expected behavior
-
-Playwright should be able to spawn the browsers and proceed with the tests you asked it to run
-
-### Notify maintainers
-
-@teto
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 22.6.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - channels(iosbuilder): `""`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/Users/iosbuilder/.nix-defexpr/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/267894
+- home-assistant-component-tests.accuweather
+- python310Packages.accuweather
+- python310Packages.accuweather.dist
+- python311Packages.accuweather
+- python311Packages.accuweather.dist

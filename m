@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.19 -> 0.4.20
-Date: Thu, 16 Nov 2023 02:20:10 +0000
-Message-ID: <265417.merged.1700101210@nixpkgs.nixlore.dev>
-In-Reply-To: <265417@nixpkgs.nixlore.dev>
-References: <265417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-{desktop,server}: 0.60.4 -> 0.61.14
+Date: Thu, 16 Nov 2023 06:44:26 +0000
+Message-ID: <265276.c1813875196@nixpkgs.nixlore.dev>
+In-Reply-To: <265276@nixpkgs.nixlore.dev>
+References: <265276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265417
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265276#issuecomment-1813875196
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb491233cd74eb8a3642ca459ab672390ed02222.
+Another merge conflict in the rl notes?
+
+0.61.14 was released a few hours ago with some important bugfixes.

@@ -1,42 +1,42 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deltachat-desktop: 1.41.1 -> 1.41.2
-Date: Thu, 16 Nov 2023 10:58:25 +0000
-Message-ID: <267870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deltachat-desktop: 1.41.1 -> 1.41.2
+Date: Thu, 16 Nov 2023 10:58:26 +0000
+Message-ID: <267870.patch.33698921d7f4@nixpkgs.nixlore.dev>
+In-Reply-To: <267870@nixpkgs.nixlore.dev>
+References: <267870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267870/commits/33698921d7f4a11bd1ff41cf94d0658e3e428d79
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Update package `deltachat-desktop` from version 1.41.1 to 1.41.2.
-
-Ping @dotlambda
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267870
-base-commit: 54f00576aa6139a9d54062d0edc2fb31423f0ffb
+ .../instant-messengers/deltachat-desktop/default.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+index fea9da80d19e..79996b6515b1 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+@@ -35,16 +35,16 @@ let
+ in
+ buildNpmPackage rec {
+   pname = "deltachat-desktop";
+-  version = "1.41.1";
++  version = "1.41.2";
+ 
+   src = fetchFromGitHub {
+     owner = "deltachat";
+     repo = "deltachat-desktop";
+     rev = "v${version}";
+-    hash = "sha256-ITcBIm47OiGy/i6jnG6r1OoStjRPystOts6ViLioLNY=";
++    hash = "sha256-8Rkj4EtFM3Ix4FOpzmuEvF8X+4wmk2BtOxnS9GejQ/I=";
+   };
+ 
+-  npmDepsHash = "sha256-+t6m2kDUOh6kIkbZgol/CQciDTxUZSkTr1amPywrMb4=";
++  npmDepsHash = "sha256-meIGkodA3TQ7RObEGoIY7yAL+QO7NDnvA2t2hiQM/rs=";
+ 
+   nativeBuildInputs = [
+     makeWrapper

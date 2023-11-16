@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hpp-fcl: 2.3.6 -> 2.3.7
-Date: Thu, 16 Nov 2023 23:24:48 +0000
-Message-ID: <267896.merged.1700177088@nixpkgs.nixlore.dev>
-In-Reply-To: <267896@nixpkgs.nixlore.dev>
-References: <267896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Add withCompressInstall flag
+Date: Thu, 16 Nov 2023 23:25:36 +0000
+Message-ID: <267946.c1815484995@nixpkgs.nixlore.dev>
+In-Reply-To: <267946@nixpkgs.nixlore.dev>
+References: <267946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267896
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267946#issuecomment-1815484995
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6e4992c9a44536aa9b143f2b4d2f49accd1d1c7.
+> but is slightly faster for some operations
+
+Benchmarks?

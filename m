@@ -1,20 +1,17 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "benjamb" <benjamb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: 0.7.0 -> 0.8.0
-Date: Thu, 16 Nov 2023 11:46:51 +0000
-Message-ID: <267874.c1814288973@nixpkgs.nixlore.dev>
-In-Reply-To: <267874@nixpkgs.nixlore.dev>
-References: <267874@nixpkgs.nixlore.dev>
+Subject: Re: openstack-metadata-fetcher does not decompress gzip compressed user-data
+Date: Thu, 16 Nov 2023 11:50:40 +0000
+Message-ID: <267872.c1814294004@nixpkgs.nixlore.dev>
+In-Reply-To: <267872@nixpkgs.nixlore.dev>
+References: <267872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267874#issuecomment-1814288973
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267872#issuecomment-1814294004
+X-GitHub-Login: benjamb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Perhaps I've been coming at this all wrong. If I expect to work directly with cloud-init, should I set `virtualisation.amazon-init.enable = false;`?
 
-  2 packages built:
-
-- supersonic
-- supersonic-wayland
+I still feel the fetcher ought to only copy the configuration if it is indeed a valid nix expression.

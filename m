@@ -1,50 +1,43 @@
-From: "figsoda" <figsoda@pm.me>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pluginupdate.py: format date differently
-Date: Thu, 16 Nov 2023 03:35:48 +0000
-Message-ID: <267794.patch.7805a7a88fd0@nixpkgs.nixlore.dev>
-In-Reply-To: <267794@nixpkgs.nixlore.dev>
-References: <267794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: 3.27.7 -> 3.27.8
+Date: Thu, 16 Nov 2023 03:40:13 +0000
+Message-ID: <267795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267794/commits/7805a7a88fd0fb13b4bedc22e08a11f705cb24ce
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267795
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- use %Y-%m%d
-- use UTC instead of local time
----
- maintainers/scripts/pluginupdate.py | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
-index 44a445875d91..cc0f4ef742d1 100644
---- a/maintainers/scripts/pluginupdate.py
-+++ b/maintainers/scripts/pluginupdate.py
-@@ -26,7 +26,7 @@ import urllib.parse
- import urllib.request
- import xml.etree.ElementTree as ET
- from dataclasses import asdict, dataclass
--from datetime import datetime
-+from datetime import UTC, datetime
- from functools import wraps
- from multiprocessing.dummy import Pool
- from pathlib import Path
-@@ -788,14 +788,12 @@ def update_plugins(editor: Editor, args):
-     autocommit = not args.no_commit
- 
-     if autocommit:
--        from datetime import date
--
-         try:
-             repo = git.Repo(os.getcwd())
--            updated = date.today().strftime('%m-%d-%Y')
-+            updated = datetime.now(tz=UTC).strftime('%Y-%m-%d')
-             print(args.outfile)
-             commit(repo,
--                   f"{editor.attr_path}: updated the {updated}", [args.outfile]
-+                   f"{editor.attr_path}: update on {updated}", [args.outfile]
-                    )
-         except git.InvalidGitRepositoryError as e:
-             print(f"Not in a git repository: {e}", file=sys.stderr)
+## Description of changes
+Changelog: https://cmake.org/cmake/help/v3.27/release/3.27.html
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267795
+base-commit: 47ee4a5a836da1c1a48a765aec07a99c1297450b

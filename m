@@ -1,27 +1,17 @@
-From: "bradymadden97" <bradymadden97@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freephite: init at 0.1.6
-Date: Thu, 16 Nov 2023 17:23:26 +0000
-Message-ID: <267928.rc1396085656@nixpkgs.nixlore.dev>
-In-Reply-To: <267928.patch.df3247bf1728@nixpkgs.nixlore.dev>
-References: <267928@nixpkgs.nixlore.dev> <267928.patch.df3247bf1728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] toot: 0.38.1 -> 0.38.2
+Date: Thu, 16 Nov 2023 17:23:54 +0000
+Message-ID: <267931.c1814903523@nixpkgs.nixlore.dev>
+In-Reply-To: <267931@nixpkgs.nixlore.dev>
+References: <267931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267928#discussion_r1396085656
-X-GitHub-Login: bradymadden97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267931#issuecomment-1814903523
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/freephite/default.nix b/pkgs/development/tools/freephite/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  extraBuildInputs = [
-> +    bun
-> +  ];
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    echo HERE I AM ONCE AGAIN IM FALLING TO PIECES
+Note: seems like the binary cache does not contains the Pleroma erlang dependencies. They've been bumped recently.
 
-Nice
+Building everything locally and checking the pleroma VM test still succeed before undrafting the PR.

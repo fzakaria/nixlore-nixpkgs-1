@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "slotThe" <slotThe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.nettigo-air-monitor: refactor
-Date: Thu, 16 Nov 2023 19:33:28 +0000
-Message-ID: <266425.c1815186266@nixpkgs.nixlore.dev>
-In-Reply-To: <266425@nixpkgs.nixlore.dev>
-References: <266425@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_kmonad_0.4.1_=E2=86=92_0.4.2?=
+Date: Thu, 16 Nov 2023 19:51:16 +0000
+Message-ID: <266186.c1815213509@nixpkgs.nixlore.dev>
+In-Reply-To: <266186@nixpkgs.nixlore.dev>
+References: <266186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266425#issuecomment-1815186266
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266186#issuecomment-1815213509
+X-GitHub-Login: slotThe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The master branch is already on 2.2.1, so you're only refactoring the package. Please update the commit message accordingly.
+@jfvillablanca Done in https://github.com/NixOS/nixpkgs/pull/267450 :)

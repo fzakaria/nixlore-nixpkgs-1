@@ -1,15 +1,28 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leftwm: 0.4.2 -> 0.5.1
-Date: Thu, 16 Nov 2023 12:55:39 +0000
-Message-ID: <267667.c1814386267@nixpkgs.nixlore.dev>
-In-Reply-To: <267667@nixpkgs.nixlore.dev>
-References: <267667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xscreensaver: Add service module and suid wrapper patch
+Date: Thu, 16 Nov 2023 13:09:29 +0000
+Message-ID: <267697.rc1395668594@nixpkgs.nixlore.dev>
+In-Reply-To: <267697.patch.9b4e2fe5e088@nixpkgs.nixlore.dev>
+References: <267697@nixpkgs.nixlore.dev> <267697.patch.9b4e2fe5e088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267667#issuecomment-1814386267
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267697#discussion_r1395668594
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good now @VuiMuich !
+> diff --git a/pkgs/by-name/xs/xscreensaver/package.nix b/pkgs/by-name/xs/xscreensaver/package.nix
+> @@ -26,6 +26,11 @@
+>  , systemd
+>  , forceInstallAllHacks ? false
+>  , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
+> +, nixosTests
+> +
+> +  # This is editable in the rare case it needs to be tuned, or if you want to
+> +  # exclude it altogether (just set to empty string)
+
+```suggestion
+```
+
+Every parameter is "editable" for the rare case it needs to be tuned.

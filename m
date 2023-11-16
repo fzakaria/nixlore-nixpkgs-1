@@ -1,32 +1,33 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freetube: make compatible with NIXOS_OZONE_WL
-Date: Thu, 16 Nov 2023 08:40:11 +0000
-Message-ID: <264506.rc1395339552@nixpkgs.nixlore.dev>
-In-Reply-To: <264506.patch.30ea3c7a6da7@nixpkgs.nixlore.dev>
-References: <264506@nixpkgs.nixlore.dev> <264506.patch.30ea3c7a6da7@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: trackma-qt
+Date: Thu, 16 Nov 2023 10:50:23 +0000
+Message-ID: <264239.c1814206493@nixpkgs.nixlore.dev>
+In-Reply-To: <264239@nixpkgs.nixlore.dev>
+References: <264239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264506#discussion_r1395339552
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264239#issuecomment-1814206493
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
-> @@ -39,6 +39,11 @@ stdenv.mkDerivation rec {
->    postFixup = ''
->      makeWrapper ${electron_22}/bin/electron $out/bin/${pname} \
->        --add-flags $out/share/${pname}/resources/app.asar
-> +
-> +    source "${makeWrapper}/nix-support/setup-hook"
-> +    wrapProgram $out/bin/${pname} \
-> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
-> +
-
-```suggestion
-    makeWrapper ${electron_22}/bin/electron $out/bin/${pname} \
-      --add-flags $out/share/${pname}/resources/app.asar
-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
+Can you confirm that this issue persists? I've got no issue while building it out of master (updated yesterday). (:
 
 ```
-Otherwise the program would be wrapped twice (?)
+❯ nix-build -A trackma-qt                                     
+these 6 paths will be fetched (4.16 MiB download, 22.37 MiB unpacked):
+  /nix/store/4jldrz3gp7nzh1y231p1rcnhrfci4ipc-libimagequant-4.2.1
+  /nix/store/xjsnz84v5kmmy7kjzz34613bganik919-python3.11-olefile-0.46
+  /nix/store/1wzr2ar1nq983pdyjqwsqggxbvk06vv1-python3.11-pillow-10.0.1
+  /nix/store/60ahi8mzg2lg1fjjpglp40zcjdj5hpkg-python3.11-pydbus-0.6.0
+  /nix/store/dn4yl8yls36xd8gk5pjrm2jzyvfl0xgc-python3.11-pyinotify-0.9.6
+  /nix/store/f7qn2hfdv12zqpip7y0l4bzi97sysym8-trackma-0.8.6
+copying path '/nix/store/xjsnz84v5kmmy7kjzz34613bganik919-python3.11-olefile-0.46' from 'https://cache.nixos.org'...
+copying path '/nix/store/60ahi8mzg2lg1fjjpglp40zcjdj5hpkg-python3.11-pydbus-0.6.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/dn4yl8yls36xd8gk5pjrm2jzyvfl0xgc-python3.11-pyinotify-0.9.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/4jldrz3gp7nzh1y231p1rcnhrfci4ipc-libimagequant-4.2.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/1wzr2ar1nq983pdyjqwsqggxbvk06vv1-python3.11-pillow-10.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/f7qn2hfdv12zqpip7y0l4bzi97sysym8-trackma-0.8.6' from 'https://cache.nixos.org'...
+/nix/store/f7qn2hfdv12zqpip7y0l4bzi97sysym8-trackma-0.8.6
+```

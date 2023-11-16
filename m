@@ -1,17 +1,27 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxGTK32: 3.2.3 -> 3.2.4
-Date: Thu, 16 Nov 2023 01:07:29 +0000
-Message-ID: <266945.c1813553789@nixpkgs.nixlore.dev>
-In-Reply-To: <266945@nixpkgs.nixlore.dev>
-References: <266945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: darwin platform
+Date: Thu, 16 Nov 2023 01:52:05 +0000
+Message-ID: <266834.rc1395058090@nixpkgs.nixlore.dev>
+In-Reply-To: <266834.rc1390457175@nixpkgs.nixlore.dev>
+References: <266834@nixpkgs.nixlore.dev> <266834.rc1390457175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266945#issuecomment-1813553789
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266834#discussion_r1395058090
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, i just confirmed this resolves an issue i've been having with `kicad-unstable` on sway (wayland) where my GPU would double its power usage rendering an EGL canvas even if the window is hidden
+> diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
+> @@ -14,14 +15,16 @@
+> [...]
+> -, pulseaudioSupport ? config.pulseaudio or true
+> +, pulseaudioSupport ? config.pulseaudio or stdenv.isLinux
+>  , libpulseaudio
+>  }:
+>  
+>  let
+> -  url_for_platform = version: arch: "https://www.reaper.fm/files/${lib.versions.major version}.x/reaper${builtins.replaceStrings ["."] [""] version}_linux_${arch}.tar.xz";
+> +  url_for_platform = version: arch: if stdenv.isDarwin
 
-so if anyone wants to review or merge this PR, please do!
+ok, the last update works

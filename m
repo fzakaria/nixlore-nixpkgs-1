@@ -1,46 +1,48 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] taler: 0.9.2 -> 0.9.3
-Date: Thu, 16 Nov 2023 02:47:03 +0000
-Message-ID: <267783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libmicrohttpd_0_9_74: init at 0.9.74
+Date: Thu, 16 Nov 2023 02:47:04 +0000
+Message-ID: <267783.patch.a0529d12379c@nixpkgs.nixlore.dev>
+In-Reply-To: <267783@nixpkgs.nixlore.dev>
+References: <267783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267783/commits/a0529d12379c9af7b14de7cf69b8657d8b13d844
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Required for packaging the latest versions of sync and anastasis
-
-I haven't tested that the packages are still working after these bumps
-
-cc @astro
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267783
-base-commit: 1a672306222a1f9ef6d5ff578b32add8f8a8036b
+ pkgs/development/libraries/libmicrohttpd/0.9.74.nix | 10 ++++++++++
+ pkgs/top-level/all-packages.nix                     |  1 +
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/development/libraries/libmicrohttpd/0.9.74.nix
+
+diff --git a/pkgs/development/libraries/libmicrohttpd/0.9.74.nix b/pkgs/development/libraries/libmicrohttpd/0.9.74.nix
+new file mode 100644
+index 000000000000..c4b3343ecd4c
+--- /dev/null
++++ b/pkgs/development/libraries/libmicrohttpd/0.9.74.nix
+@@ -0,0 +1,10 @@
++{ callPackage, fetchurl }:
++
++callPackage ./generic.nix ( rec {
++  version = "0.9.74";
++
++  src = fetchurl {
++    url = "mirror://gnu/libmicrohttpd/libmicrohttpd-${version}.tar.gz";
++    sha256 = "sha256-QgNdAmE3MyS/tDQBj0q4klFLECU9GvIy5BtMwsEeZQs=";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42fba003f9e9..5d9bc8758a9d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23241,6 +23241,7 @@ with pkgs;
+   libmicrohttpd_0_9_69 = callPackage ../development/libraries/libmicrohttpd/0.9.69.nix { };
+   libmicrohttpd_0_9_71 = callPackage ../development/libraries/libmicrohttpd/0.9.71.nix { };
+   libmicrohttpd_0_9_72 = callPackage ../development/libraries/libmicrohttpd/0.9.72.nix { };
++  libmicrohttpd_0_9_74 = callPackage ../development/libraries/libmicrohttpd/0.9.74.nix { };
+   libmicrohttpd = libmicrohttpd_0_9_71;
+ 
+   libmikmod = callPackage ../development/libraries/libmikmod {

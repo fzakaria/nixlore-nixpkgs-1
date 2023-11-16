@@ -1,46 +1,43 @@
-From: "widlarizer" <widlarizer@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: riscv64-embedded fails to link anything, discovered as spike build failure
-Date: Thu, 16 Nov 2023 10:10:16 +0000
-Message-ID: <267859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-compose: 2.23.0 -> 2.23.1
+Date: Thu, 16 Nov 2023 10:13:55 +0000
+Message-ID: <267860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267859
-X-GitHub-Login: widlarizer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267860
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-riscv64-none-elf-gcc fails to link basic file. This breaks the build of spike. . You will see `riscv64-none-elf-ld: cannot find crt0.o: No such file or directory` `cannot find -lgloss: No such file or directory`
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-`nix-shell -p pkgs.spike`, or `nix-shell -p pkgsCross.riscv64-embedded.stdenv.cc` followed by `touch nothing.c && riscv64-none-elf-gcc nothing.c`
+## Description of changes
+Diff: https://github.com/docker/compose/compare/v2.23.0...v2.23.1
 
-### Expected behavior
-Spike builds, or linker errors are only related to the empty C file, not to default linking options failing.
+## Things done
 
-### Notify maintainers
-
-team gcc:
-
-@Synthetica9 
-@vcunat 
-@Ericson2314 
-
-### Metadata
-
-```console
-emil@fridge ~> nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.62, NixOS, 23.11 (Tapir), 23.11pre546599.e44462d6021b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos, nixos-23.05-23.05"`
- - channels(emil): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/267859
+GitHub: https://github.com/NixOS/nixpkgs/pull/267860
+base-commit: 48d44f17edc4ffa248bd32f20c0cc25fb69e26c6

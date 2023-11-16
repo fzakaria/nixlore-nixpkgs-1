@@ -1,42 +1,67 @@
-From: "Siroj42" <Siroj42@users.noreply.github.com>
+From: "Siroj42" <siroj42@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] offpunk: 1.10 -> 2.0
-Date: Thu, 16 Nov 2023 12:29:01 +0000
-Message-ID: <267881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] offpunk: 1.10 -> 2.0
+Date: Thu, 16 Nov 2023 12:29:02 +0000
+Message-ID: <267881.patch.4e6794edb563@nixpkgs.nixlore.dev>
+In-Reply-To: <267881@nixpkgs.nixlore.dev>
+References: <267881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267881/commits/4e6794edb5633ae0aa9ce5ee8787a5ac59de7e62
 X-GitHub-Login: Siroj42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Offpunk has just been updated to 2.0. Among other things, this update splits the application into multiple standalone tools as well as changing the license to AGPLv3 or higher. Changelog: <https://git.sr.ht/~lioploum/offpunk/refs/v2.0>.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267881
-base-commit: 005617587ee2b7c003388b4539b9120ebcc90e44
+ .../networking/browsers/offpunk/default.nix            | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/offpunk/default.nix b/pkgs/applications/networking/browsers/offpunk/default.nix
+index e1b4fdcfa205..1b69b396efe1 100644
+--- a/pkgs/applications/networking/browsers/offpunk/default.nix
++++ b/pkgs/applications/networking/browsers/offpunk/default.nix
+@@ -1,5 +1,6 @@
+ {
+   fetchFromSourcehut,
++  file,
+   installShellFiles,
+   less,
+   lib,
+@@ -23,6 +24,7 @@ let
+     setproctitle
+   ];
+   otherDependencies = [
++    file
+     less
+     timg
+     xdg-utils
+@@ -31,7 +33,7 @@ let
+ in
+ python3Packages.buildPythonPackage rec {
+   pname = "offpunk";
+-  version = "1.10";
++  version = "2.0";
+   format = "pyproject";
+ 
+   disabled = python3Packages.pythonOlder "3.7";
+@@ -40,10 +42,10 @@ python3Packages.buildPythonPackage rec {
+     owner = "~lioploum";
+     repo = "offpunk";
+     rev = "v${version}";
+-    hash = "sha256-+jGKPPnKZHn+l6VAwuae6kICwR7ymkYJjsM2OHQAEmU=";
++    hash = "sha256-6ftc2goCNgvXf5kszvjeSHn24Hn73jq26Irl5jiN6pk=";
+   };
+ 
+-  nativeBuildInputs = [ python3Packages.flit-core installShellFiles ];
++  nativeBuildInputs = [ python3Packages.hatchling installShellFiles ];
+   propagatedBuildInputs = otherDependencies ++ pythonDependencies;
+ 
+   postInstall = ''
+@@ -57,6 +59,6 @@ python3Packages.buildPythonPackage rec {
+     homepage = src.meta.homepage;
+     maintainers = with maintainers; [ DamienCassou ];
+     platforms = platforms.linux;
+-    license = licenses.bsd2;
++    license = licenses.agpl3Plus;
+   };
+ }

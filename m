@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] layan-kde: 2022-02-13 -> unstable-2023-09-30
-Date: Thu, 16 Nov 2023 18:47:49 +0000
-Message-ID: <264664.c1815035387@nixpkgs.nixlore.dev>
-In-Reply-To: <264664@nixpkgs.nixlore.dev>
-References: <264664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qogir-kde: unstable-2022-07-08 -> unstable-2023-10-20
+Date: Thu, 16 Nov 2023 18:47:50 +0000
+Message-ID: <264909.c1815035411@nixpkgs.nixlore.dev>
+In-Reply-To: <264909@nixpkgs.nixlore.dev>
+References: <264909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264664#issuecomment-1815035387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264909#issuecomment-1815035411
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

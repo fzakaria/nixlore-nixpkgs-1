@@ -1,43 +1,52 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python311Packages.distributed: 2023.10.0 -> 2023.12.0
-Date: Thu, 16 Nov 2023 21:49:57 +0000
-Message-ID: <267964.patch.a32bb7efcc49@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python311Packages.dask-yarn: fix build
+Date: Thu, 16 Nov 2023 21:49:58 +0000
+Message-ID: <267964.patch.7c5af496aa36@nixpkgs.nixlore.dev>
 In-Reply-To: <267964@nixpkgs.nixlore.dev>
 References: <267964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267964/commits/a32bb7efcc49a4019f9711b0dedadd36715312e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267964/commits/7c5af496aa3649950e3f528e2552adbda21b856f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask/distributed/compare/refs/tags/2023.10.0...2023.12.0
-
-Changelog: https://github.com/dask/distributed/blob/2023.12.0/docs/source/changelog.rst
 ---
- pkgs/development/python-modules/distributed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/dask-yarn/default.nix            | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index 55d5dabdd009..074a450a39e4 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/development/python-modules/dask-yarn/default.nix b/pkgs/development/python-modules/dask-yarn/default.nix
+index b9204f0eb839..044c70f64f89 100644
+--- a/pkgs/development/python-modules/dask-yarn/default.nix
++++ b/pkgs/development/python-modules/dask-yarn/default.nix
+@@ -4,6 +4,7 @@
+ , dask
+ , distributed
+ , fetchFromGitHub
++, fetchpatch
+ , grpcio
+ , pytestCheckHook
+ , pythonOlder
+@@ -19,11 +20,19 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "distributed";
--  version = "2023.10.0";
-+  version = "2023.12.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "dask";
-     repo = "distributed";
-     rev = "refs/tags/${version}";
--    hash = "sha256-V0L1qY9xtJgKxNEZ69z8CQuXsUs30cqu6xFrsjKWkbY=";
-+    hash = "sha256-Zv31BTzY31eXkU7wqa+h33qGrH+OTzKEj6L7Ei/aizk=";
+-    repo = pname;
+-    rev = version;
++    repo = "dask-yarn";
++    rev = "refs/tags/${version}";
+     hash = "sha256-/BTsxQSiVQrihrCa9DE7pueyg3aPAdjd/Dt4dpUwdtM=";
    };
  
-   postPatch = ''
++  patches = [
++    (fetchpatch {  # https://github.com/dask/dask-yarn/pull/150
++      name = "address-deprecations-introduced-in-distributed-2021-07-0";
++      url = "https://github.com/dask/dask-yarn/pull/150/commits/459848afcdc22568905ee98622c74e4071496423.patch";
++      hash = "sha256-LS46QBdiAmsp4jQq4DdYdmmk1qzx5JZNTQUlRcRwY5k=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     distributed
+     dask

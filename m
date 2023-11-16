@@ -1,38 +1,20 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libusb1: Fix mingw build
-Date: Thu, 16 Nov 2023 16:25:25 +0000
-Message-ID: <267920.patch.427782c4c423@nixpkgs.nixlore.dev>
-In-Reply-To: <267920@nixpkgs.nixlore.dev>
-References: <267920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny: 3.1.0 -> 3.2.0
+Date: Thu, 16 Nov 2023 16:26:27 +0000
+Message-ID: <267754.c1814794649@nixpkgs.nixlore.dev>
+In-Reply-To: <267754@nixpkgs.nixlore.dev>
+References: <267754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267920/commits/427782c4c42324fa0bd4e8b1f0a6101e6b766555
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267754#issuecomment-1814794649
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgsCross.mingwW64.libusb1`
+```
 
-`isWindows` because I assume all windows builds will have this issue,
-there's no harm in it other than a slightly longer build (+<1s)
-
-Closes IS 183400
----
- pkgs/development/libraries/libusb1/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index 326ee3028158..4d6340c3cbf1 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
-@@ -33,6 +33,9 @@ stdenv.mkDerivation rec {
- 
-   dontDisableStatic = withStatic;
- 
-+  # libusb-1.0.rc:11: fatal error: opening dependency file .deps/libusb-1.0.Tpo: No such file or directory
-+  dontAddDisableDepTrack = stdenv.hostPlatform.isWindows;
-+
-   configureFlags =
-     lib.optional (!enableUdev) "--disable-udev"
-     ++ lib.optional (withExamples) "--enable-examples-build";
+error: hash mismatch in fixed-output derivation '/nix/store/0100v7s1zi09pnk839cfan2ziqx6xmj5-cinny-3.2.0-npm-deps.drv':
+         specified: sha256-4R+To2LhcnEM9x1noo6MhCckyBKgPWiAi7zgDqAmaN0=
+            got:    sha256-dVdylvclUIHvF5syVumdxkXR4bG1FA4LOYg3GmnNzXE=
+```

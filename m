@@ -1,44 +1,54 @@
-From: "ivan770" <ivan770@users.noreply.github.com>
+From: "ivan770" <ivan@ivan770.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sway-overfocus: init at 0.2.3-fix
-Date: Thu, 16 Nov 2023 00:09:17 +0000
-Message-ID: <267765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sway-overfocus: init at 0.2.3-fix
+Date: Thu, 16 Nov 2023 00:09:18 +0000
+Message-ID: <267765.patch.11a8f8ff5900@nixpkgs.nixlore.dev>
+In-Reply-To: <267765@nixpkgs.nixlore.dev>
+References: <267765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267765/commits/11a8f8ff590056eee2b4c7c275f05f518c477099
 X-GitHub-Login: ivan770
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`sway-overfocus` is a tool for i3 and Sway-based desktops that provides capabilities for a more precise window/container focus control.
-
-Homepage: https://github.com/korreman/sway-overfocus
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267765
-base-commit: c7b67b6a88ffa99725facf68ad7d173cade770e9
+ pkgs/by-name/sw/sway-overfocus/package.nix | 29 ++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/sw/sway-overfocus/package.nix
+
+diff --git a/pkgs/by-name/sw/sway-overfocus/package.nix b/pkgs/by-name/sw/sway-overfocus/package.nix
+new file mode 100644
+index 000000000000..685ffd5b2fc0
+--- /dev/null
++++ b/pkgs/by-name/sw/sway-overfocus/package.nix
+@@ -0,0 +1,29 @@
++{ fetchFromGitHub, lib, nix-update-script, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "sway-overfocus";
++  version = "0.2.3-fix";
++
++  src = fetchFromGitHub {
++    owner = "korreman";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-KHbYlxgrrZdNKJ7R9iVflbbP1c6qohM/NHBSYuzxEt4=";
++  };
++
++  cargoHash = "sha256-zp6PSu8P+ZUhrqi5Vxpe+z9zBaSkdVQBMGNP0FVOviQ=";
++
++  # Crate without tests.
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = ''"Better" focus navigation for sway and i3.'';
++    homepage = "https://github.com/korreman/sway-overfocus";
++    changelog = "https://github.com/korreman/sway-overfocus/releases/tag/${src.rev}";
++    license = licenses.mit;
++    mainProgram = "sway-overfocus";
++  };
++}
++

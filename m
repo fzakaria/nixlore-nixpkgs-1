@@ -1,42 +1,42 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release.nix: add HLS jobs for more compilers to nixpkgs:trunk
-Date: Thu, 16 Nov 2023 18:05:58 +0000
-Message-ID: <267934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release.nix: add HLS jobs for more compilers to nixpkgs:trunk
+Date: Thu, 16 Nov 2023 18:05:59 +0000
+Message-ID: <267934.patch.18c39645a0ef@nixpkgs.nixlore.dev>
+In-Reply-To: <267934@nixpkgs.nixlore.dev>
+References: <267934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267934/commits/18c39645a0ef5f07c013c55908119b5e806c55a2
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Works without introducing extra bogus attributes. Ref #266682.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267934
-base-commit: 3e9ce9bb6e63d193b0132958f2803581e5f00fa9
+ pkgs/top-level/release.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 034dccdcd475..63679dd28f04 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -243,6 +243,18 @@ let
+     (mapTestOn ((packagePlatforms pkgs) // {
+       haskell.compiler = packagePlatforms pkgs.haskell.compiler;
+       haskellPackages = packagePlatforms pkgs.haskellPackages;
++      # Build selected packages (HLS) for multiple Haskell compilers to rebuild
++      # the cache after a staging merge
++      haskell.packages = lib.genAttrs [
++        # TODO: share this list between release.nix and release-haskell.nix
++        "ghc90"
++        "ghc92"
++        "ghc94"
++        "ghc96"
++      ] (compilerName: {
++        inherit (packagePlatforms pkgs.haskell.packages.${compilerName})
++          haskell-language-server;
++      });
+       idrisPackages = packagePlatforms pkgs.idrisPackages;
+       agdaPackages = packagePlatforms pkgs.agdaPackages;
+ 

@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.llm: init at version 0.12
-Date: Thu, 16 Nov 2023 11:01:01 +0000
-Message-ID: <264835.rc1395524994@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2023 11:01:12 +0000
+Message-ID: <264835.rc1395525201@nixpkgs.nixlore.dev>
 In-Reply-To: <264835.patch.fb32415b769e@nixpkgs.nixlore.dev>
 References: <264835@nixpkgs.nixlore.dev> <264835.patch.fb32415b769e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264835#discussion_r1395524994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264835#discussion_r1395525201
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
 > @@ -0,0 +1,115 @@
 > [...]
+> +      setuptools
+> +    ];
+> +
+> +    propagatedBuildInputs = with python3.pkgs; [
+> +      click-default-group
 > +      numpy
-> +      pytestCheckHook
-> +      requests-mock
-> +      ruff
-> +      types-click
-> +      types-pyyaml
-> +      types-requests
-> +      types-setuptools
+> +      openai
+> +      pip
 
-```suggestion
-```
+pip at runtime? You are sure?

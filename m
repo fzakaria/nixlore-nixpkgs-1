@@ -1,64 +1,42 @@
-From: "365tuwe" <365tuwe@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tera-cli: init at 0.2.5
-Date: Thu, 16 Nov 2023 10:15:47 +0000
-Message-ID: <267852.c1814152420@nixpkgs.nixlore.dev>
-In-Reply-To: <267852@nixpkgs.nixlore.dev>
-References: <267852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildGraalvmNativeImage: fix Unicode issue by setting encoding explicitly
+Date: Thu, 16 Nov 2023 10:15:48 +0000
+Message-ID: <267861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267852#issuecomment-1814152420
-X-GitHub-Login: 365tuwe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267861
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I get the following error when running the example from the repo.
->
-> ```
-> ❯ ./result/bin/tera --template template.tera data.json
-> Error: 
->    0: failed to create context
->    1: failed to append file to context
->    2: failed to parse JSON
->    3: expected value at line 1 column 1
-> 
-> Location:
->    src/wrapped_context.rs:41
-> 
->   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ BACKTRACE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
->   <empty backtrace>
-> 
-> Run with COLORBT_SHOW_HIDDEN=1 environment variable to disable frame filtering.
-> Run with RUST_BACKTRACE=full to include source snippets.
-> 
-> ❯ cat data.json                                       
-> .data.json:
-> {
->     "title": "Demo",
->     "users": [
->         {
->             "username": "Alice",
->             "url": "http://example.org/alice",
->             "fav_colors": ["red", "green", "yellow"]
->         },
->         {
->             "username": "Bob",
->             "url": "http://example.org/bob",
->             "fav_colors": ["orange"]
->         }
->     ]
-> }
-> 
-> ❯ cat template.tera     
-> .template.tmpl
-> <title>{% block title %} {{title}} {% endblock title %}</title>
-> 
-> <ul>
-> {% for user in users -%}
->     <li><a href="{{ user.url }}">{{ user.username }}
->     {{ user.username }} likes {% for color in user.fav_colors -%}{{ color }} {% endfor %}
->     </a></li>
-> {% endfor %}
-> </ul>
-> ```
-This is an issue with the example, the first line of the json file makes it invalid. Remove `.data.json:` and you're good.
+## Description of changes
+
+Fixes https://github.com/NixOS/nixpkgs/issues/260161.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267861
+base-commit: 48d44f17edc4ffa248bd32f20c0cc25fb69e26c6

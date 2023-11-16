@@ -1,61 +1,182 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ocamlPackages.metadata: init at 0.2.0
-Date: Thu, 16 Nov 2023 07:13:54 +0000
-Message-ID: <267817.patch.6f23ac0c18b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] liquidsoap: 2.1.4 -> 2.2.2
+Date: Thu, 16 Nov 2023 07:13:55 +0000
+Message-ID: <267817.patch.dd625809cfaa@nixpkgs.nixlore.dev>
 In-Reply-To: <267817@nixpkgs.nixlore.dev>
 References: <267817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267817/commits/6f23ac0c18b5597c095651cac07ad6da63343c30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267817/commits/dd625809cfaab67d32cfdc07711631dc53098f21
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/metadata/default.nix        | 22 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/metadata/default.nix
+Diff: https://github.com/savonet/liquidsoap/compare/v2.1.4...v2.2.2
 
-diff --git a/pkgs/development/ocaml-modules/metadata/default.nix b/pkgs/development/ocaml-modules/metadata/default.nix
-new file mode 100644
-index 000000000000..789825175e40
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/metadata/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, pkg-config, ogg, flac }:
-+
-+buildDunePackage rec {
-+  pname = "metadata";
-+  version = "0.2.0";
-+
+Cleans up the depencies, and swaps out youtube-dl for yt-dlp
+---
+ pkgs/tools/audio/liquidsoap/full.nix | 93 +++++++++++++++++++---------
+ 1 file changed, 65 insertions(+), 28 deletions(-)
+
+diff --git a/pkgs/tools/audio/liquidsoap/full.nix b/pkgs/tools/audio/liquidsoap/full.nix
+index 5e196a5b557b..22925dce99fa 100644
+--- a/pkgs/tools/audio/liquidsoap/full.nix
++++ b/pkgs/tools/audio/liquidsoap/full.nix
+@@ -1,35 +1,68 @@
+-{ lib, stdenv, makeWrapper, fetchurl, which, pkg-config
++{ lib, stdenv, makeWrapper, fetchFromGitHub, which, pkg-config
+ , libjpeg
+ , ocamlPackages
+-, awscli2, curl, ffmpeg, youtube-dl
+-, runtimePackages ? [ awscli2 curl ffmpeg youtube-dl ]
++, awscli2, bubblewrap, curl, ffmpeg, yt-dlp
++, runtimePackages ? [ awscli2 bubblewrap curl ffmpeg yt-dlp ]
+ }:
+ 
+ let
+   pname = "liquidsoap";
+-  version = "2.1.4";
++  version = "2.2.2";
+ in
+ stdenv.mkDerivation {
+   inherit pname version;
+ 
+-  src = fetchurl {
+-    url = "https://github.com/savonet/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-GQuG7f9U+/HqPcuj6hnBoH5mWEhxSwWgBnkCuLqHTAc=";
 +  src = fetchFromGitHub {
 +    owner = "savonet";
-+    repo = "ocaml-metadata";
-+    rev = "v${version}";
-+    sha256 = "sha256-sSekkyJ8D6mCCmxIyd+pBk/khaehA3BcpUQl2Gln+Ic=";
-+  };
-+
-+  minimalOCamlVersion = "4.14";
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/savonet/ocaml-metadata";
-+    description = "Library to read metadata from files in various formats. ";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ dandellion ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 635a8d71c2e2..54e0d011e749 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1046,6 +1046,8 @@ let
++    repo = "liquidsoap";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-t7rkWHSAd3DaTCXaGfL9NcIQYT+f4Od9D6huuZlwhWk=";
+   };
  
-     merlin-lib = callPackage ../development/tools/ocaml/merlin/lib.nix { };
- 
-+    metadata = callPackage ../development/ocaml-modules/metadata { };
+-  postFixup = ''
++  postPatch = ''
++    substituteInPlace src/lang/dune \
++      --replace "(run git rev-parse --short HEAD)" "(run echo -n nixpkgs)"
++  '';
 +
-     metrics = callPackage ../development/ocaml-modules/metrics { };
++  dontConfigure = true;
++
++  buildPhase = ''
++    runHook preBuild
++
++    dune build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    dune install --prefix "$out"
++
++    runHook postInstall
++  '';
++
++  fixupPhase = ''
++    runHook preFixup
++
+     wrapProgram $out/bin/liquidsoap \
+       --set LIQ_LADSPA_PATH /run/current-system/sw/lib/ladspa \
+       --prefix PATH : ${lib.makeBinPath runtimePackages}
+-  '';
  
-     metrics-influx = callPackage ../development/ocaml-modules/metrics/influx.nix { };
++    runHook postFixup
++  '';
+ 
+   strictDeps = true;
+ 
+-  nativeBuildInputs =
+-    [ makeWrapper pkg-config which
+-      ocamlPackages.ocaml ocamlPackages.findlib ocamlPackages.menhir
+-    ];
++  nativeBuildInputs = [
++    makeWrapper
++    pkg-config
++    which
++    ocamlPackages.ocaml
++    ocamlPackages.dune_3
++    ocamlPackages.findlib
++    ocamlPackages.menhir
++  ];
+ 
+   buildInputs = [
+     libjpeg
+@@ -38,29 +71,36 @@ stdenv.mkDerivation {
+     ocamlPackages.dtools
+     ocamlPackages.duppy
+     ocamlPackages.mm
+-    ocamlPackages.ocaml_pcre
+-    ocamlPackages.menhir ocamlPackages.menhirLib
+-    (ocamlPackages.camomile.override { version = "1.0.2"; })
+     ocamlPackages.ocurl
++    ocamlPackages.cry
++    ocamlPackages.camomile
+     ocamlPackages.uri
+-    ocamlPackages.sedlex
++    ocamlPackages.fileutils
++    ocamlPackages.menhir # liquidsoap-lang
++    ocamlPackages.menhirLib
++    ocamlPackages.metadata
++    ocamlPackages.dune-build-info
++    ocamlPackages.re
++    ocamlPackages.sedlex # liquidsoap-lang
++    ocamlPackages.ppx_string
+ 
+     # Recommended dependencies
+     ocamlPackages.ffmpeg
+ 
+     # Optional dependencies
+-    ocamlPackages.camlimages
+-    ocamlPackages.gd4o
+     ocamlPackages.alsa
+     ocamlPackages.ao
+     ocamlPackages.bjack
+-    ocamlPackages.cry
++    ocamlPackages.camlimages
+     ocamlPackages.dssi
+     ocamlPackages.faad
+     ocamlPackages.fdkaac
+     ocamlPackages.flac
+     ocamlPackages.frei0r
++    ocamlPackages.gd4o
++    ocamlPackages.graphics
+     ocamlPackages.gstreamer
++    ocamlPackages.imagelib
+     ocamlPackages.inotify
+     ocamlPackages.ladspa
+     ocamlPackages.lame
+@@ -72,25 +112,22 @@ stdenv.mkDerivation {
+     ocamlPackages.ogg
+     ocamlPackages.opus
+     ocamlPackages.portaudio
++    ocamlPackages.posix-time2
+     ocamlPackages.pulseaudio
+-    ocamlPackages.shine
+     ocamlPackages.samplerate
++    ocamlPackages.shine
+     ocamlPackages.soundtouch
+     ocamlPackages.speex
+     ocamlPackages.srt
+     ocamlPackages.ssl
+     ocamlPackages.taglib
+     ocamlPackages.theora
+-    ocamlPackages.vorbis
+-    ocamlPackages.xmlplaylist
+-    ocamlPackages.posix-time2
+     ocamlPackages.tsdl
+     ocamlPackages.tsdl-image
+     ocamlPackages.tsdl-ttf
+-
+-    # Undocumented dependencies
+-    ocamlPackages.graphics
+-    ocamlPackages.cohttp-lwt-unix
++    ocamlPackages.vorbis
++    ocamlPackages.xmlplaylist
++    ocamlPackages.yaml
+   ];
+ 
+   meta = with lib; {

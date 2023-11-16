@@ -1,53 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenRGB crashes
-Date: Thu, 16 Nov 2023 16:02:33 +0000
-Message-ID: <267915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wireshark: 4.0.10 -> 4.2.0
+Date: Thu, 16 Nov 2023 16:04:50 +0000
+Message-ID: <267899.r1734823049@nixpkgs.nixlore.dev>
+In-Reply-To: <267899@nixpkgs.nixlore.dev>
+References: <267899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267915
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267899#pullrequestreview-1734823049
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-```
-Attempting to connect to local OpenRGB server.
-Connection attempt failed
-Local OpenRGB server unavailable.
-Running standalone.
-QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
-*** buffer overflow detected ***: terminated
-```
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix shell 'self#openrgb'`
-2. `sudo openrgb`
-
-### Expected behavior
-
-OpenRGB should not crash.
-
-### Notify maintainers
-
-@jonringer
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.0, NixOS, 23.11 (Tapir), 23.11.20231112.e44462d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - channels(suhr): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/267915
+Why is there so many changed lines for a version bump commit? Either some of those are not needed (if so, please factor them out into a "reformat" or "improve expression" commit), or some explanation/justification in the commit message body is in order, IMHO.

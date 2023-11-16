@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 549 -> 551
-Date: Thu, 16 Nov 2023 04:25:22 +0000
-Message-ID: <267740.merged.1700108722@nixpkgs.nixlore.dev>
-In-Reply-To: <267740@nixpkgs.nixlore.dev>
-References: <267740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland-per-window-layout: 2.3 -> 2.3.1
+Date: Thu, 16 Nov 2023 04:27:24 +0000
+Message-ID: <267665.merged.1700108844@nixpkgs.nixlore.dev>
+In-Reply-To: <267665@nixpkgs.nixlore.dev>
+References: <267665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267740
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267665
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26ba17453285393b4f642135c39bcf49818fcaf1.
+Merged into master as c4da5ba4355e7fb760eebb996feba012fa2e966e.

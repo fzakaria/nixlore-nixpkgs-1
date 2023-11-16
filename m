@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifont: 15.1.03 -> 15.1.04
-Date: Thu, 16 Nov 2023 19:03:57 +0000
-Message-ID: <267256.c1815125411@nixpkgs.nixlore.dev>
-In-Reply-To: <267256@nixpkgs.nixlore.dev>
-References: <267256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/invoiceplane: add nginx as a webserver option
+Date: Thu, 16 Nov 2023 19:13:30 +0000
+Message-ID: <267519.r1735260802@nixpkgs.nixlore.dev>
+In-Reply-To: <267519@nixpkgs.nixlore.dev>
+References: <267519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267256#issuecomment-1815125411
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267519#pullrequestreview-1735260802
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #265298
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

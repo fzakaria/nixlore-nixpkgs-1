@@ -1,19 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python/hooks: restore catchConflictHook for python<3.10
-Date: Thu, 16 Nov 2023 12:45:23 +0000
-Message-ID: <267669.r1734286916@nixpkgs.nixlore.dev>
-In-Reply-To: <267669@nixpkgs.nixlore.dev>
-References: <267669@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2023 12:46:55 +0000
+Message-ID: <267669.rc1395641436@nixpkgs.nixlore.dev>
+In-Reply-To: <267669.patch.f292ef4958bf@nixpkgs.nixlore.dev>
+References: <267669@nixpkgs.nixlore.dev> <267669.patch.f292ef4958bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267669#pullrequestreview-1734286916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267669#discussion_r1395641436
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+> @@ -107,8 +107,11 @@ in {
+>      makePythonHook {
+>        name = "python-catch-conflicts-hook";
+>        substitutions = {
+> -        inherit pythonInterpreter pythonSitePackages;
+> -        catchConflicts=../catch_conflicts/catch_conflicts.py;
+> +        inherit pythonInterpreter pythonSitePackages setuptools;
 
-fine for me to go the easy way for python2
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I think we can prevent many of the rebuilds by not inheriting setuptools here which also fixes  @vcunat concerns

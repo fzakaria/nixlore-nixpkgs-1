@@ -1,65 +1,45 @@
-From: "Pavel Sobolev" <paveloom@riseup.net>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] compactor: add a space after `Type` in `check-response-opt.sh`
-Date: Thu, 16 Nov 2023 14:39:13 +0000
-Message-ID: <267899.patch.c5e3e8742827@nixpkgs.nixlore.dev>
-In-Reply-To: <267899@nixpkgs.nixlore.dev>
-References: <267899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/sourcehut: refactor according to coding standards
+Date: Thu, 16 Nov 2023 14:44:34 +0000
+Message-ID: <267900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267899/commits/c5e3e874282778b57450fe9152f30bd22fab1f6e
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267900
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/compactor/default.nix          |  4 ++++
- ...-after-type-in-check-response-opt-sh.patch | 24 +++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/networking/compactor/patches/add-a-space-after-type-in-check-response-opt-sh.patch
+## Description of changes
+Just a light refactor aimed at:
+- removing the lingering `with lib;` expressions, which are the target of a tree-wide refactoring campaign (see #208242);
+- enforcing the coding standards mandated by `nixpkgs-fmt`.
 
-diff --git a/pkgs/applications/networking/compactor/default.nix b/pkgs/applications/networking/compactor/default.nix
-index 6ddc5b0c0098..84c0f6ae8ba5 100644
---- a/pkgs/applications/networking/compactor/default.nix
-+++ b/pkgs/applications/networking/compactor/default.nix
-@@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
-     hash = "sha256-5Z14suhO5ghhmZsSj4DsSoKm+ct2gQFO6qxhjmx4Xm4=";
-   };
- 
-+  patches = [
-+    ./patches/add-a-space-after-type-in-check-response-opt-sh.patch
-+  ];
-+
-   nativeBuildInputs = [
-     asciidoctor
-     autoreconfHook
-diff --git a/pkgs/applications/networking/compactor/patches/add-a-space-after-type-in-check-response-opt-sh.patch b/pkgs/applications/networking/compactor/patches/add-a-space-after-type-in-check-response-opt-sh.patch
-new file mode 100644
-index 000000000000..3c82b3ae3ae8
---- /dev/null
-+++ b/pkgs/applications/networking/compactor/patches/add-a-space-after-type-in-check-response-opt-sh.patch
-@@ -0,0 +1,24 @@
-+From 4535666b23d2ad3fa4066c720fc9b9e51fe4c549 Mon Sep 17 00:00:00 2001
-+From: Pavel Sobolev <paveloom@riseup.net>
-+Date: Sat, 18 Nov 2023 16:11:05 +0300
-+Subject: [PATCH] Add a space after `Type` in `check-response-opt.sh`
-+
-+---
-+ test-scripts/check-response-opt.sh | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/test-scripts/check-response-opt.sh b/test-scripts/check-response-opt.sh
-+index 2322bc8..f0e7e66 100755
-+--- a/test-scripts/check-response-opt.sh
-++++ b/test-scripts/check-response-opt.sh
-+@@ -50,7 +50,7 @@ fi
-+ # Make text file with expected responses.
-+ cat > $tmpdir/opt.gold <<EOF
-+ Name: <Root>
-+-Type: OPT (41)
-++Type: OPT (41) 
-+ UDP payload size: 4096
-+ Higher bits in extended RCODE: 0x00
-+ EDNS0 version: 0
-+--
-+2.42.0
+Consider this a prerequisite for more profound and thoughtful refactoring to come in the near future, as this module is bound to be modified following the discussion in #245394.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267900
+base-commit: d9de123937bc971bb232fc79d35a91f97beb2641

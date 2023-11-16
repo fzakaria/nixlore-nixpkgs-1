@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: add HLS jobs for more compilers to nixpkgs:trunk
-Date: Thu, 16 Nov 2023 22:25:18 +0000
-Message-ID: <267934.c1815411930@nixpkgs.nixlore.dev>
-In-Reply-To: <267934@nixpkgs.nixlore.dev>
-References: <267934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.52.1 -> 1.54.0
+Date: Thu, 16 Nov 2023 22:26:31 +0000
+Message-ID: <267787.merged.1700173591@nixpkgs.nixlore.dev>
+In-Reply-To: <267787@nixpkgs.nixlore.dev>
+References: <267787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267934#issuecomment-1815411930
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267787
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to merge!
+Merged into master as 280f35c529c63df1ee034162124b746a72bcb088.

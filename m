@@ -1,27 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AlephNought0" <AlephNought0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xscreensaver: Add service module and suid wrapper patch
-Date: Thu, 16 Nov 2023 13:15:33 +0000
-Message-ID: <267697.rc1395676302@nixpkgs.nixlore.dev>
-In-Reply-To: <267697.patch.9b4e2fe5e088@nixpkgs.nixlore.dev>
-References: <267697@nixpkgs.nixlore.dev> <267697.patch.9b4e2fe5e088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xp-pen-deco-01-v2-driver: 3.2.3.230215-1 -> 3.4.9-231023
+Date: Thu, 16 Nov 2023 13:28:15 +0000
+Message-ID: <267753.c1814437844@nixpkgs.nixlore.dev>
+In-Reply-To: <267753@nixpkgs.nixlore.dev>
+References: <267753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267697#discussion_r1395676302
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267753#issuecomment-1814437844
+X-GitHub-Login: AlephNought0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xs/xscreensaver/xscreensaver-wrapper-prefix.patch b/pkgs/by-name/xs/xscreensaver/xscreensaver-wrapper-prefix.patch
-> @@ -0,0 +1,32 @@
-> [...]
-> +   const char *opath = getenv("PATH");
-> +   char *npath;
-> +   if (! opath) opath = "/bin:/usr/bin";  /* WTF */
-> +-  npath = (char *) malloc(strlen(def_path) + strlen(opath) + 20);
-> ++  npath = (char *) malloc(strlen(wrapper_path) + strlen(def_path) + strlen(opath) + 24);
-> +   strcpy (npath, "PATH=");
-> ++  if (wrapper_path && *wrapper_path)
-> ++    {
+> Thank you for your contribution. A quick note (:
+> 
+> Your commit should have the message:
+> 
+> ```
+> xp-pen-deco-01-v2-driver: 3.2.3.230215-1 -> 3.4.9-231023
+> ```
+> 
+> and you should target the master branch not nixos-unstable (:
 
-Does it follow the code style of the rest of the file?
+Oh I see. Is there a way for me to change this or do I need to make a new pull request in the master branch?

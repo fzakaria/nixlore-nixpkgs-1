@@ -1,27 +1,15 @@
-From: "YanniPapandreou" <YanniPapandreou@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.textual-dev: init at 1.2.1
-Date: Thu, 16 Nov 2023 19:45:31 +0000
-Message-ID: <267542.rc1396249823@nixpkgs.nixlore.dev>
-In-Reply-To: <267542.rc1395154503@nixpkgs.nixlore.dev>
-References: <267542@nixpkgs.nixlore.dev> <267542.rc1395154503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mariadb: updates
+Date: Thu, 16 Nov 2023 20:15:43 +0000
+Message-ID: <267521.c1815247980@nixpkgs.nixlore.dev>
+In-Reply-To: <267521@nixpkgs.nixlore.dev>
+References: <267521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267542#discussion_r1396249823
-X-GitHub-Login: YanniPapandreou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267521#issuecomment-1815247980
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/textual-dev/default.nix b/pkgs/development/python-modules/textual-dev/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    aiohttp
-> +    click
-> +    msgpack
-> +    textual
-> +    typing-extensions
-> +  ];
-> +
-
-Done I believe, and all the tests passed :)
+I think some explanation is needed why 10.10 is going but e.g. 10.6 is staying.

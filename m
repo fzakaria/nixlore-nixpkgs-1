@@ -1,46 +1,23 @@
-From: "DarkOnion0" <darkonion0@clapot.org>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawio: 22.0.3 -> 22.1.2
-Date: Thu, 16 Nov 2023 20:19:09 +0000
-Message-ID: <267952.patch.1613c13b7bc9@nixpkgs.nixlore.dev>
-In-Reply-To: <267952@nixpkgs.nixlore.dev>
-References: <267952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/slurm: use Type="simple" instead of "forking"
+Date: Thu, 16 Nov 2023 20:19:23 +0000
+Message-ID: <267936.rc1396287301@nixpkgs.nixlore.dev>
+In-Reply-To: <267936.patch.c26869338690@nixpkgs.nixlore.dev>
+References: <267936@nixpkgs.nixlore.dev> <267936.patch.c26869338690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267952/commits/1613c13b7bc9bf3859945f6dd7203d6f67e20cb7
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267936#discussion_r1396287301
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jgraph/drawio-desktop/releases/tag/v22.1.2
----
- pkgs/applications/graphics/drawio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/tests/slurm.nix b/nixos/tests/slurm.nix
+> @@ -126,8 +126,17 @@ in {
+>  
+>    testScript =
+>    ''
+> +  # There's currently no way for slurmdbd to signal its readyness to slurmctld.
+> +  # If slurmctld happens to start before slurmdbd, it errors out.
 
-diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-index fdf571b026a3..7f1d6e8e900f 100644
---- a/pkgs/applications/graphics/drawio/default.nix
-+++ b/pkgs/applications/graphics/drawio/default.nix
-@@ -13,19 +13,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drawio";
--  version = "22.0.3";
-+  version = "22.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "jgraph";
-     repo = "drawio-desktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-Im0T+1jm1IZT3UILsOJ4Rp5P5IiBUKcJJ+cqv3WsqXw=";
-+    hash = "sha256-4S4N7vfDwzlNutPfHozy/z0LOAr8q8EepXV4tsy+yAU=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = src + "/yarn.lock";
--    hash = "sha256-Abyu/WoNOPAIfRIThG7vKFECW9NQMgcBAkLgEPwdJDQ=";
-+    hash = "sha256-QM7qazr8Iv4gjO7vF5Wj564D/yB+ZWmMGQDtTFytK00=";
-   };
- 
-   nativeBuildInputs = [
+Omg, this is so frustrating, if I put slurmdbd and slurmctld on the same node, it fails again: slurmctld begins to start as part of `multi-user.target`, and even if it has `after = [ "slurmdbd.service" ]`, by the time `slurmdbd` is actually ready, the slurmctld has already tried connecting to it and failed

@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] xscreensaver: Add service module and suid wrapper patch
-Date: Thu, 16 Nov 2023 13:09:51 +0000
-Message-ID: <267697.rc1395669050@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2023 13:10:30 +0000
+Message-ID: <267697.rc1395669961@nixpkgs.nixlore.dev>
 In-Reply-To: <267697.patch.9b4e2fe5e088@nixpkgs.nixlore.dev>
 References: <267697@nixpkgs.nixlore.dev> <267697.patch.9b4e2fe5e088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267697#discussion_r1395669050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267697#discussion_r1395669961
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/xs/xscreensaver/package.nix b/pkgs/by-name/xs/xscreensaver/package.nix
 > @@ -67,10 +72,17 @@ stdenv.mkDerivation (finalAttrs: {
->    ]
->    ++ lib.optional withSystemd systemd;
->  
-> +  patches = [
-> +    ./xscreensaver-wrapper-prefix.patch
-> +  ];
+> [...]
+> +
+>    preConfigure = ''
+>      # Fix installation paths for GTK resources.
+>      sed -e 's%@GTK_DATADIR@%@datadir@% ; s%@PO_DATADIR@%@datadir@%' \
+>        -i driver/Makefile.in po/Makefile.in.in
+> +    # Write suid wrapper directory for xscreensaver-auth
+> +    substituteWithWrapperPrefix="${withWrapperPrefix}" \
+> +      substituteAllInPlace driver/xscreensaver.c
 
 ```suggestion
-  patches = [
-     (substituteAll {
-       src = ./xscreensaver-wrapper-prefix.patch;
-       inherit wrapperPrefix;
-     })
-  ];
 ```

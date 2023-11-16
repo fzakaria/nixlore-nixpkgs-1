@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] `lib.fileset.gitTracked`: init
-Date: Thu, 16 Nov 2023 12:52:21 +0000
-Message-ID: <264891.rc1395648408@nixpkgs.nixlore.dev>
+Date: Thu, 16 Nov 2023 13:40:17 +0000
+Message-ID: <264891.rc1395709876@nixpkgs.nixlore.dev>
 In-Reply-To: <264891.rc1395520905@nixpkgs.nixlore.dev>
 References: <264891@nixpkgs.nixlore.dev> <264891.rc1395520905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264891#discussion_r1395648408
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264891#discussion_r1395709876
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if inPureEvalMode then
 > +      throw "lib.fileset.gitTracked: This function is currently not supported in pure evaluation mode, since it currently relies on `builtins.fetchGit`, see https://github.com/NixOS/nix/issues/9292."
 
-Done!
+The test needs it too :/

@@ -1,52 +1,47 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python311Packages.dask-yarn: fix build
-Date: Thu, 16 Nov 2023 21:49:58 +0000
-Message-ID: <267964.patch.7c5af496aa36@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python311Packages.coffea: 2023.10.0.rc1 -> 2023.12.0
+Date: Thu, 16 Nov 2023 21:49:59 +0000
+Message-ID: <267964.patch.094fc98a4c5a@nixpkgs.nixlore.dev>
 In-Reply-To: <267964@nixpkgs.nixlore.dev>
 References: <267964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267964/commits/7c5af496aa3649950e3f528e2552adbda21b856f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267964/commits/094fc98a4c5a64914032b3508039df167ce8b2a4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/CoffeaTeam/coffea/releases/tag/v2023.12.0
 ---
- .../python-modules/dask-yarn/default.nix            | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/coffea/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask-yarn/default.nix b/pkgs/development/python-modules/dask-yarn/default.nix
-index b9204f0eb839..044c70f64f89 100644
---- a/pkgs/development/python-modules/dask-yarn/default.nix
-+++ b/pkgs/development/python-modules/dask-yarn/default.nix
-@@ -4,6 +4,7 @@
- , dask
- , distributed
- , fetchFromGitHub
-+, fetchpatch
- , grpcio
- , pytestCheckHook
- , pythonOlder
-@@ -19,11 +20,19 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/coffea/default.nix b/pkgs/development/python-modules/coffea/default.nix
+index 47f98327cb37..ab10055187d0 100644
+--- a/pkgs/development/python-modules/coffea/default.nix
++++ b/pkgs/development/python-modules/coffea/default.nix
+@@ -31,20 +31,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "coffea";
+-  version = "2023.10.0.rc1";
++  version = "2023.12.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "dask";
--    repo = pname;
--    rev = version;
-+    repo = "dask-yarn";
-+    rev = "refs/tags/${version}";
-     hash = "sha256-/BTsxQSiVQrihrCa9DE7pueyg3aPAdjd/Dt4dpUwdtM=";
+     owner = "CoffeaTeam";
+     repo = "coffea";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-1mfTuZDfkD0NjcmSoXN3BLC5o+dWvw+r65ukZTZf8j4=";
++    hash = "sha256-Xlud3ibdI4UnoHe72NPc7WQojuWPpXtncENDinYgk4o=";
    };
  
-+  patches = [
-+    (fetchpatch {  # https://github.com/dask/dask-yarn/pull/150
-+      name = "address-deprecations-introduced-in-distributed-2021-07-0";
-+      url = "https://github.com/dask/dask-yarn/pull/150/commits/459848afcdc22568905ee98622c74e4071496423.patch";
-+      hash = "sha256-LS46QBdiAmsp4jQq4DdYdmmk1qzx5JZNTQUlRcRwY5k=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     distributed
-     dask
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "numba>=0.58.0" "numba" \
+-      --replace "numpy>=1.22.0,<1.26" "numpy"
++      --replace "numba>=0.58.1" "numba"
+   '';
+ 
+   nativeBuildInputs = [

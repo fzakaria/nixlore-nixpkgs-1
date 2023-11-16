@@ -1,15 +1,29 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dduper: update patch for btrfs-progs-v6.3.3+; fix build
-Date: Thu, 16 Nov 2023 21:35:03 +0000
-Message-ID: <267619.merged.1700170503@nixpkgs.nixlore.dev>
-In-Reply-To: <267619@nixpkgs.nixlore.dev>
-References: <267619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deliantra-server: use perl536; fix build
+Date: Thu, 16 Nov 2023 21:36:43 +0000
+Message-ID: <267659.rc1396375722@nixpkgs.nixlore.dev>
+In-Reply-To: <267659.patch.195bf2cb4d9d@nixpkgs.nixlore.dev>
+References: <267659@nixpkgs.nixlore.dev> <267659.patch.195bf2cb4d9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267659#discussion_r1396375722
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01449869edf361edf8d2e406a4990b46ba603622.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -37637,7 +37637,8 @@ with pkgs;
+>    darkplaces = callPackage ../games/darkplaces { };
+>  
+>    deliantra-server = callPackage ../games/deliantra/server.nix {
+> -    stdenv = gcc10StdenvCompat;
+> +    # perl538 defines 'struct object' in the sv.h. many conflicts result
+> +    stdenv = gcc10StdenvCompat; perl = perl536; perlPackages = perl536Packages;
+
+```suggestion
+    stdenv = gcc10StdenvCompat; 
+    # perl538 defines 'struct object' in the sv.h. many conflicts result
+    perl = perl536;
+    perlPackages = perl536Packages;
+```

@@ -1,44 +1,59 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] nixos/trackpoint: replace activationScript
-Date: Thu, 16 Nov 2023 23:34:52 +0000
-Message-ID: <267983.patch.9b29bc0010a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] nixos/yggdrasil: replace activationScript
+Date: Thu, 16 Nov 2023 23:34:53 +0000
+Message-ID: <267983.patch.af87c19427b9@nixpkgs.nixlore.dev>
 In-Reply-To: <267983@nixpkgs.nixlore.dev>
 References: <267983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267983/commits/9b29bc0010a9cee3236511f70f36b8ae95887f5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267983/commits/af87c19427b9704eb77b5db080c3c117b00de589
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace with a separate systemd service ordered before sysinit.target
+Replace with separate service because it cannot be moved into the
+preStart of the yggdrasil service.
 ---
- nixos/modules/tasks/trackpoint.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ .../modules/services/networking/yggdrasil.nix | 28 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/tasks/trackpoint.nix b/nixos/modules/tasks/trackpoint.nix
-index d197a0feb337..317613b84792 100644
---- a/nixos/modules/tasks/trackpoint.nix
-+++ b/nixos/modules/tasks/trackpoint.nix
-@@ -80,10 +80,17 @@ with lib;
-         ACTION=="add|change", SUBSYSTEM=="input", ATTR{name}=="${cfg.device}", ATTR{device/speed}="${toString cfg.speed}", ATTR{device/sensitivity}="${toString cfg.sensitivity}"
-       '';
+diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
+index 514753687d69..9173e7eb3457 100644
+--- a/nixos/modules/services/networking/yggdrasil.nix
++++ b/nixos/modules/services/networking/yggdrasil.nix
+@@ -137,16 +137,24 @@ in
+         message = "networking.enableIPv6 must be true for yggdrasil to work";
+       }];
  
--      system.activationScripts.trackpoint =
--        ''
--          ${config.systemd.package}/bin/udevadm trigger --attr-match=name="${cfg.device}"
-+      systemd.services.trackpoint = {
-+        wantedBy = [ "sysinit.target" ] ;
-+        before = [ "sysinit.target" "shutdown.target" ];
-+        conflicts = [ "shutdown.target" ];
-+        unitConfig.DefaultDependencies = false;
+-      system.activationScripts.yggdrasil = mkIf cfg.persistentKeys ''
+-        if [ ! -e ${keysPath} ]
+-        then
+-          mkdir --mode=700 -p ${builtins.dirOf keysPath}
+-          ${binYggdrasil} -genconf -json \
+-            | ${pkgs.jq}/bin/jq \
+-                'to_entries|map(select(.key|endswith("Key")))|from_entries' \
+-            > ${keysPath}
+-        fi
+-      '';
++      # This needs to be a separate service. The yggdrasil service fails if
++      # this is put into its preStart.
++      systemd.services.yggdrasil-persistent-keys = lib.mkIf cfg.persistentKeys {
++        wantedBy = [ "multi-user.target" ];
++        before = [ "yggdrasil.service" ];
 +        serviceConfig.Type = "oneshot";
 +        serviceConfig.RemainAfterExit = true;
-+        serviceConfig.ExecStart = ''
-+          ${config.systemd.package}/bin/udevadm trigger --attr-match=name="${cfg.device}
-         '';
++        script = ''
++          if [ ! -e ${keysPath} ]
++          then
++            mkdir --mode=700 -p ${builtins.dirOf keysPath}
++            ${binYggdrasil} -genconf -json \
++              | ${pkgs.jq}/bin/jq \
++                  'to_entries|map(select(.key|endswith("Key")))|from_entries' \
++              > ${keysPath}
++          fi
++        '';
 +      };
-     })
  
-     (mkIf (cfg.emulateWheel) {
+       systemd.services.yggdrasil = {
+         description = "Yggdrasil Network Service";

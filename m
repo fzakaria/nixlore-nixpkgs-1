@@ -1,44 +1,62 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supersonic: 0.7.0 -> 0.8.0
-Date: Thu, 16 Nov 2023 11:33:49 +0000
-Message-ID: <267874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supersonic: 0.7.0 -> 0.8.0
+Date: Thu, 16 Nov 2023 11:33:50 +0000
+Message-ID: <267874.patch.fe9acd9161cc@nixpkgs.nixlore.dev>
+In-Reply-To: <267874@nixpkgs.nixlore.dev>
+References: <267874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267874/commits/fe9acd9161cc9354af2967c71115b90a6e8458af
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update supersonic to 0.8.0.
-
-Also switch mpv to mpv-unwrapped, as mpv pulls in yt-dlp and other unnecessary dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also switch mpv to mpv-unwrapped, as mpv pulls in yt-dlp and other
+unnecessary dependencies.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267874
-base-commit: 54f00576aa6139a9d54062d0edc2fb31423f0ffb
+ pkgs/by-name/su/supersonic/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/su/supersonic/package.nix b/pkgs/by-name/su/supersonic/package.nix
+index f329dcfa794c..6989e86a3729 100644
+--- a/pkgs/by-name/su/supersonic/package.nix
++++ b/pkgs/by-name/su/supersonic/package.nix
+@@ -11,7 +11,7 @@
+ , wayland-protocols
+ , libxkbcommon
+ , libglvnd
+-, mpv
++, mpv-unwrapped
+ , darwin
+ , waylandSupport ? false
+ }:
+@@ -20,16 +20,16 @@ assert waylandSupport -> stdenv.isLinux;
+ 
+ buildGoModule rec {
+   pname = "supersonic" + lib.optionalString waylandSupport "-wayland";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dweymouth";
+     repo = "supersonic";
+     rev = "v${version}";
+-    hash = "sha256-DVduZ1qPbcDlH+B5hibC2HUjwEUV+CpDDpMI8GdPwro";
++    hash = "sha256-rNM3kQrEkqLAW6Dia+VsEi9etUG218AL8tO0amWXb34=";
+   };
+ 
+-  vendorHash = "sha256-Dj6I+gt0gB5HWTWdFXCV5UpLuvg+HhuygRJAdvV/Yp8";
++  vendorHash = "sha256-I4ZZmQfYTMtNT+3WCs6/g42uF4EKGSjGHCqG8Du5rCo=";
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
+@@ -43,7 +43,7 @@ buildGoModule rec {
+ 
+   buildInputs = [
+     libglvnd
+-    mpv
++    mpv-unwrapped
+   ] ++ lib.optionals stdenv.isLinux [
+     xorg.libXxf86vm
+     xorg.libX11

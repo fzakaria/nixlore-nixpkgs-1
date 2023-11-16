@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.52.1 -> 1.54.0
-Date: Thu, 16 Nov 2023 22:26:31 +0000
-Message-ID: <267787.merged.1700173591@nixpkgs.nixlore.dev>
-In-Reply-To: <267787@nixpkgs.nixlore.dev>
-References: <267787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/slurm: use Type="simple" instead of "forking"
+Date: Thu, 16 Nov 2023 22:32:04 +0000
+Message-ID: <267936.rc1396443467@nixpkgs.nixlore.dev>
+In-Reply-To: <267936.rc1396287301@nixpkgs.nixlore.dev>
+References: <267936@nixpkgs.nixlore.dev> <267936.rc1396287301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267787
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267936#discussion_r1396443467
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 280f35c529c63df1ee034162124b746a72bcb088.
+> diff --git a/nixos/tests/slurm.nix b/nixos/tests/slurm.nix
+> @@ -126,8 +126,17 @@ in {
+>  
+>    testScript =
+>    ''
+> +  # There's currently no way for slurmdbd to signal its readyness to slurmctld.
+> +  # If slurmctld happens to start before slurmdbd, it errors out.
+
+The test runs fine on current nixpkgs/master. Under which circumstances does it fail?

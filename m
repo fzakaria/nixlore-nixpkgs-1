@@ -1,44 +1,75 @@
-From: "michaelhthomas" <michaelhthomas@users.noreply.github.com>
+From: "Michael Thomas" <michaelhthomas@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firebird-emu: support darwin
-Date: Thu, 16 Nov 2023 15:40:01 +0000
-Message-ID: <267909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firebird-emu: support darwin
+Date: Thu, 16 Nov 2023 15:40:02 +0000
+Message-ID: <267909.patch.0de1f14ac047@nixpkgs.nixlore.dev>
+In-Reply-To: <267909@nixpkgs.nixlore.dev>
+References: <267909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267909/commits/0de1f14ac047352c7c051c8261458318c9da805d
 X-GitHub-Login: michaelhthomas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-firebird-emu supports darwin, but the derivation has not been tested on macOS. _until now_
+firebird-emu supports darwin, but the derivation has not been tested on macOS.
 
-This commit adds darwin support to the derivation, with the necessary tweaks to support building for a darwin target. Namely, adds a workaround for https://github.com/NixOS/nixpkgs/issues/19098, and adds a missing dependency, `qtquickcontrols`.
+This commit adds darwin support to the derivation, with the necessary tweaks to support building for a darwin target.
+Namely, adds a workaround for https://github.com/NixOS/nixpkgs/issues/19098, and adds a missing dependency, qtquickcontrols.
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, adds a postInstall hook which moves the MacOS .app file to the Applications/ folder in the
+store, enabling proper linking to /Applications or ~/Applications and appearance in Spotlight
+and Launchpad.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267909
-base-commit: a71323f68d4377d12c04a5410e214495ec598d4c
+ .../emulators/firebird-emu/default.nix        | 28 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/emulators/firebird-emu/default.nix b/pkgs/applications/emulators/firebird-emu/default.nix
+index d117a93fba4a..9fd990146161 100644
+--- a/pkgs/applications/emulators/firebird-emu/default.nix
++++ b/pkgs/applications/emulators/firebird-emu/default.nix
+@@ -1,6 +1,13 @@
+-{ mkDerivation, lib, fetchFromGitHub, qmake, qtbase, qtdeclarative }:
+-
+-mkDerivation rec {
++{ stdenv
++, lib
++, fetchFromGitHub
++, qmake
++, qtbase
++, qtdeclarative
++, qtquickcontrols
++, wrapQtAppsHook
++}:
++stdenv.mkDerivation rec {
+   pname = "firebird-emu";
+   version = "1.6";
+ 
+@@ -12,16 +19,23 @@ mkDerivation rec {
+     hash = "sha256-ZptjlnOiF+hKuKYvBFJL95H5YQuR99d4biOco/MVEmE=";
+   };
+ 
+-  nativeBuildInputs = [ qmake ];
++  # work around https://github.com/NixOS/nixpkgs/issues/19098
++  env.NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.cc.isClang && stdenv.isDarwin) "-fno-lto";
++
++  nativeBuildInputs = [ wrapQtAppsHook qmake ];
++
++  buildInputs = [ qtbase qtdeclarative qtquickcontrols ];
+ 
+-  buildInputs = [ qtbase qtdeclarative ];
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir $out/Applications
++    mv $out/bin/${pname}.app $out/Applications/
++  '';
+ 
+   meta = {
+     homepage = "https://github.com/nspire-emus/firebird";
+     description = "Third-party multi-platform emulator of the ARM-based TI-Nspire™ calculators";
+     license = lib.licenses.gpl3;
+     maintainers = with lib.maintainers; [ pneumaticat ];
+-    # Only tested on Linux, but likely possible to build on, e.g. macOS
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+   };
+ }

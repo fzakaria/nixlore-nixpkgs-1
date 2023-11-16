@@ -1,97 +1,143 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foliate: 2.6.4 -> 3.0.1
-Date: Thu, 16 Nov 2023 17:16:11 +0000
-Message-ID: <267929.patch.fb87c6f737b6@nixpkgs.nixlore.dev>
-In-Reply-To: <267929@nixpkgs.nixlore.dev>
-References: <267929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.construct: 2.10.68 -> 2.10.69
+Date: Thu, 16 Nov 2023 17:17:28 +0000
+Message-ID: <267848.c1814891046@nixpkgs.nixlore.dev>
+In-Reply-To: <267848@nixpkgs.nixlore.dev>
+References: <267848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267929/commits/fb87c6f737b6712d7613ae77db87dc198dbdb0f5
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267848#issuecomment-1814891046
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/foliate/default.nix | 55 ++++++++++++--------
- 1 file changed, 33 insertions(+), 22 deletions(-)
+Result of `nixpkgs-review pr 267848` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/office/foliate/default.nix b/pkgs/applications/office/foliate/default.nix
-index b8efd18dd4e4..80b6122fa7b6 100644
---- a/pkgs/applications/office/foliate/default.nix
-+++ b/pkgs/applications/office/foliate/default.nix
-@@ -1,41 +1,52 @@
--{ stdenv, lib, fetchFromGitHub, meson, gettext, glib, gjs, ninja, python3, gtk3
--, webkitgtk_4_1, gsettings-desktop-schemas, wrapGAppsHook, desktop-file-utils
--, gobject-introspection, glib-networking }:
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, meson
-+, gettext
-+, glib
-+, gjs
-+, ninja
-+, gtk4
-+, webkitgtk_6_0
-+, gsettings-desktop-schemas
-+, wrapGAppsHook4
-+, desktop-file-utils
-+, gobject-introspection
-+, glib-networking
-+, pkg-config
-+, libadwaita
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "foliate";
--  version = "2.6.4";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "johnfactotum";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Pr2YA2MHXD4W7lyCxGAVLKyoZarZ8t92RSkWle3LNuc=";
-+    hash = "sha256-ksjd/H62c9dhoOXQtrKqexAjLMGd/adP/fL78fYRi/Y=";
-+    fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ meson ninja python3 wrapGAppsHook gobject-introspection ];
--
--  postPatch = ''
--    patchShebangs build-aux/meson/postinstall.py
--
--    substituteInPlace src/main.js \
--      --replace "'WebKit2': '4.0'" "'WebKit2': '4.1'"
--  '';
--
--  postFixup = ''
--    sed -i "1 a imports.package._findEffectiveEntryPointName = () => 'com.github.johnfactotum.Foliate';" $out/bin/.com.github.johnfactotum.Foliate-wrapped
--    ln -s $out/bin/com.github.johnfactotum.Foliate $out/bin/foliate
--  '';
-+  nativeBuildInputs = [
-+    desktop-file-utils
-+    gobject-introspection
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
- 
-   buildInputs = [
-     gettext
-+    gjs
-     glib
-     glib-networking
--    gjs
--    gtk3
--    webkitgtk_4_1
--    desktop-file-utils
-     gsettings-desktop-schemas
-+    gtk4
-+    libadwaita
-+    webkitgtk_6_0
-   ];
- 
-   meta = with lib; {
+  11 packages marked as broken and skipped:
+
+- home-assistant-component-tests.matter
+- python-matter-server
+- python-matter-server.dist
+- python310Packages.home-assistant-chip-core
+- python310Packages.home-assistant-chip-core.dist
+- python310Packages.python-matter-server
+- python310Packages.python-matter-server.dist
+- python311Packages.home-assistant-chip-core
+- python311Packages.home-assistant-chip-core.dist
+- python311Packages.python-matter-server
+- python311Packages.python-matter-server.dist
+
+  111 packages built:
+
+- cve-bin-tool
+- cve-bin-tool.dist
+- deltachat-desktop
+- electron-cash
+- electron-cash.dist
+- electrum
+- electrum-grs
+- electrum-grs.dist
+- electrum-ltc
+- electrum-ltc.dist
+- electrum.dist
+- gallia
+- gallia.dist
+- gnome-secrets
+- home-assistant-component-tests.nibe_heatpump
+- home-assistant-component-tests.roborock
+- home-assistant-component-tests.snapcast
+- home-assistant-component-tests.surepetcare
+- home-assistant-component-tests.vallox
+- home-assistant-component-tests.xiaomi_miio
+- keepmenu
+- keepmenu.dist
+- qt5.qutebrowser (libsForQt5.qutebrowser)
+- qt5.qutebrowser.dist (libsForQt5.qutebrowser.dist)
+- noto-fonts-color-emoji
+- passExtensions.pass-import
+- passExtensions.pass-import.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python310Packages.afdko
+- python310Packages.afdko.dist
+- python310Packages.brotli-asgi
+- python310Packages.brotli-asgi.dist
+- python310Packages.brotlipy
+- python310Packages.brotlipy.dist
+- python310Packages.construct
+- python310Packages.construct-classes
+- python310Packages.construct-classes.dist
+- python310Packages.construct.dist
+- python310Packages.garminconnect-aio
+- python310Packages.garminconnect-aio.dist
+- python310Packages.ledgerwallet
+- python310Packages.ledgerwallet.dist
+- python310Packages.nibe
+- python310Packages.nibe.dist
+- python310Packages.nototools
+- python310Packages.nototools.dist
+- python310Packages.procmon-parser
+- python310Packages.procmon-parser.dist
+- python310Packages.pykeepass
+- python310Packages.pykeepass.dist
+- python310Packages.pysim
+- python310Packages.pysim.dist
+- python310Packages.python-miio
+- python310Packages.python-miio.dist
+- python310Packages.python-roborock
+- python310Packages.python-roborock.dist
+- python310Packages.snapcast
+- python310Packages.snapcast.dist
+- python310Packages.surepy
+- python310Packages.surepy.dist
+- python310Packages.trezor
+- python310Packages.trezor.dist
+- python310Packages.trezor_agent
+- python310Packages.trezor_agent.dist
+- python310Packages.vallox-websocket-api
+- python310Packages.vallox-websocket-api.dist
+- python311Packages.afdko
+- python311Packages.afdko.dist
+- python311Packages.brotli-asgi
+- python311Packages.brotli-asgi.dist
+- python311Packages.brotlipy
+- python311Packages.brotlipy.dist
+- python311Packages.construct
+- python311Packages.construct-classes
+- python311Packages.construct-classes.dist
+- python311Packages.construct.dist
+- python311Packages.garminconnect-aio
+- python311Packages.garminconnect-aio.dist
+- python311Packages.ledgerwallet
+- python311Packages.ledgerwallet.dist
+- python311Packages.nibe
+- python311Packages.nibe.dist
+- python311Packages.nototools
+- python311Packages.nototools.dist
+- python311Packages.procmon-parser
+- python311Packages.procmon-parser.dist
+- python311Packages.pykeepass
+- python311Packages.pykeepass.dist
+- python311Packages.pysim
+- python311Packages.pysim.dist
+- python311Packages.python-miio
+- python311Packages.python-miio.dist
+- python311Packages.python-roborock
+- python311Packages.python-roborock.dist
+- python311Packages.snapcast
+- python311Packages.snapcast.dist
+- python311Packages.surepy
+- python311Packages.surepy.dist
+- trezorctl (python311Packages.trezor)
+- trezorctl.dist (python311Packages.trezor.dist)
+- trezor_agent (python311Packages.trezor_agent)
+- trezor_agent.dist (python311Packages.trezor_agent.dist)
+- python311Packages.vallox-websocket-api
+- python311Packages.vallox-websocket-api.dist
+- qutebrowser
+- qutebrowser.dist
+- twitter-color-emoji
+- whatsapp-emoji-font

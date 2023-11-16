@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-pipewire-audio-capture: fix license
-Date: Thu, 16 Nov 2023 04:28:01 +0000
-Message-ID: <267689.merged.1700108881@nixpkgs.nixlore.dev>
-In-Reply-To: <267689@nixpkgs.nixlore.dev>
-References: <267689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.35.1 -> 4.35.2
+Date: Thu, 16 Nov 2023 04:46:59 +0000
+Message-ID: <267747.c1813783872@nixpkgs.nixlore.dev>
+In-Reply-To: <267747@nixpkgs.nixlore.dev>
+References: <267747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267689
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267747#issuecomment-1813783872
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7414e9ee0b3e9903c24d3379f577a417f0aae5f1.
+The diff looks good to me but please change the commit message to `4.35.1 -> 4.35.2`.

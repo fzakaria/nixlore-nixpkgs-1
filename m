@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] colloid-kde: unstable-2022-07-13 -> unstable-2023-07-04
+Subject: Re: [PATCH 0/3] graphite-kde-theme: 2022-02-08 -> unstable-2023-10-25
 Date: Thu, 16 Nov 2023 18:47:48 +0000
-Message-ID: <264413.c1815035340@nixpkgs.nixlore.dev>
-In-Reply-To: <264413@nixpkgs.nixlore.dev>
-References: <264413@nixpkgs.nixlore.dev>
+Message-ID: <264422.c1815035363@nixpkgs.nixlore.dev>
+In-Reply-To: <264422@nixpkgs.nixlore.dev>
+References: <264422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264413#issuecomment-1815035340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264422#issuecomment-1815035363
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

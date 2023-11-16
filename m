@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt-openssh-askpass: explicit `meta.mainProgram`
-Date: Thu, 16 Nov 2023 21:07:32 +0000
-Message-ID: <264054.merged.1700168852@nixpkgs.nixlore.dev>
-In-Reply-To: <264054@nixpkgs.nixlore.dev>
-References: <264054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDartApplication: Generate Dart wrapper with symlinkJoin
+Date: Thu, 16 Nov 2023 22:55:42 +0000
+Message-ID: <263939.c1815443833@nixpkgs.nixlore.dev>
+In-Reply-To: <263939@nixpkgs.nixlore.dev>
+References: <263939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264054
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263939#issuecomment-1815443833
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af8afbe31bd3baa77a128e37e7f45280f0e0fc28.
+Works well for me as well.

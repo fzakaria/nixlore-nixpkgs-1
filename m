@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.opensearch-py: 2.3.2 -> 2.4.1
-Date: Thu, 16 Nov 2023 00:39:53 +0000
-Message-ID: <267772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.opensearch-py: 2.3.2 -> 2.4.1
+Date: Thu, 16 Nov 2023 00:39:54 +0000
+Message-ID: <267772.patch.2fd2463036cb@nixpkgs.nixlore.dev>
+In-Reply-To: <267772@nixpkgs.nixlore.dev>
+References: <267772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267772/commits/2fd2463036cbb6151557dc7b4560dcd1e8b57430
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,32 +14,105 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/opensearch-project/opensearch-py/releases/tag/v2.4.0
 https://github.com/opensearch-project/opensearch-py/releases/tag/v2.4.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267772
-base-commit: f4cdf97e04a51cd9287c2342e4bf337ccd64e2f0
+ .../python-modules/opensearch-py/default.nix  | 52 ++++++++++++++-----
+ 1 file changed, 40 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opensearch-py/default.nix b/pkgs/development/python-modules/opensearch-py/default.nix
+index ce61a587cd6b..3f2c965cbbc2 100644
+--- a/pkgs/development/python-modules/opensearch-py/default.nix
++++ b/pkgs/development/python-modules/opensearch-py/default.nix
+@@ -1,53 +1,81 @@
+-{ aiohttp
+-, botocore
++{ lib
+ , buildPythonPackage
+-, certifi
+ , fetchFromGitHub
+-, lib
++
++# build-system
++, setuptools
++
++# dependencies
++, certifi
++, python-dateutil
++, requests
++, six
++, urllib3
++
++# optional-dependencies
++, aiohttp
++
++# tests
++, botocore
+ , mock
+ , pytest-asyncio
++, pytest-mock
+ , pytestCheckHook
+ , pyyaml
+-, requests
+-, urllib3
++, pytz
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "opensearch-py";
+-  version = "2.3.2";
+-  format = "setuptools";
++  version = "2.4.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "opensearch-project";
+     repo = "opensearch-py";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-MkrYCi/iz1OqqrwCZknfcZSEyZNPj+CZFiMycJQk+aQ=";
++    hash = "sha256-nfKUJjB3yAUGiCSLK3xXHQmtDenVZpLjgICR2hMv1aA=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+-    botocore
+     certifi
++    python-dateutil
+     requests
++    six
+     urllib3
+   ];
+ 
++  passthru.optional-dependencies.async = [
++    aiohttp
++  ];
++
+   nativeCheckInputs = [
++    botocore
+     mock
+     pytest-asyncio
++    pytest-mock
+     pytestCheckHook
+     pyyaml
++    pytz
+   ] ++ passthru.optional-dependencies.async;
+ 
+   disabledTestPaths = [
+     # require network
+     "test_opensearchpy/test_async/test_connection.py"
+     "test_opensearchpy/test_async/test_server"
+-    "test_opensearchpy/test_connection.py"
+     "test_opensearchpy/test_server"
+     "test_opensearchpy/test_server_secured"
+   ];
+ 
+-  passthru.optional-dependencies.async = [ aiohttp ];
++  disabledTests = [
++    # finds our ca-bundle, but expects something else (/path/to/clientcert/dir or None)
++    "test_ca_certs_ssl_cert_dir"
++    "test_no_ca_certs"
++  ];
+ 
+   meta = {
+     description = "Python low-level client for OpenSearch";

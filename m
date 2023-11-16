@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foliate: 2.6.4 -> 3.0.1
-Date: Thu, 16 Nov 2023 19:52:20 +0000
-Message-ID: <267929.c1815215056@nixpkgs.nixlore.dev>
-In-Reply-To: <267929@nixpkgs.nixlore.dev>
-References: <267929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nofi: init at 0.2.4
+Date: Thu, 16 Nov 2023 19:53:52 +0000
+Message-ID: <267884.rc1396258993@nixpkgs.nixlore.dev>
+In-Reply-To: <267884.rc1396187670@nixpkgs.nixlore.dev>
+References: <267884@nixpkgs.nixlore.dev> <267884.rc1396187670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267929#issuecomment-1815215056
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267884#discussion_r1396258993
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GTK+libadw bump part of #247766
+> diff --git a/pkgs/by-name/no/nofi/package.nix b/pkgs/by-name/no/nofi/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "An interruption-free notification system for Linux";
+> +    homepage = "https://github.com/ellsclytn/nofi/";
+> +    changelog = "https://github.com/ellsclytn/nofi/raw/v${version}/CHANGELOG.md";
+> +    license = [ licenses.asl20 /* or */ licenses.mit ];
+> +    maintainers = [ maintainers.magnetophon ];
+> +  };
+
+Thanks for the feedback, all done.

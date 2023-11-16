@@ -1,40 +1,52 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geonkick: 2.9.1 -> 3.3.1
-Date: Thu, 16 Nov 2023 12:59:15 +0000
-Message-ID: <267887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geonkick: 2.9.1 -> 3.3.1
+Date: Thu, 16 Nov 2023 12:59:16 +0000
+Message-ID: <267887.patch.82bffa43b558@nixpkgs.nixlore.dev>
+In-Reply-To: <267887@nixpkgs.nixlore.dev>
+References: <267887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267887/commits/82bffa43b558831b41e1ed763eb17762d3e0340b
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267887
-base-commit: 0f6a104a33e8f72f412fa7075a1dec9f77ea9853
+ pkgs/applications/audio/geonkick/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/audio/geonkick/default.nix b/pkgs/applications/audio/geonkick/default.nix
+index 0a99edd7b069..a15f2dc40e79 100644
+--- a/pkgs/applications/audio/geonkick/default.nix
++++ b/pkgs/applications/audio/geonkick/default.nix
+@@ -1,22 +1,23 @@
+ { lib, stdenv, fetchFromGitLab, cmake, pkg-config, libsndfile, rapidjson
+-, libjack2, lv2, libX11, cairo }:
++, libjack2, lv2, libX11, cairo, openssl }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "geonkick";
+-  version = "2.9.1";
++  version = "3.3.1";
+ 
+   src = fetchFromGitLab {
+-    owner = "iurie-sw";
++    owner = "Geonkick-Synthesizer";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-XSqcj8+X6QMBnIusPB9VNrgcbdiWhNMOYeFyKklGmO8=";
++    sha256 = "sha256-fsDoqQqZsoeQa66dxb8JC2ywUFmBf6b2J+/ixWZTzfU=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+-  buildInputs = [ libsndfile rapidjson libjack2 lv2 libX11 cairo ];
++  buildInputs = [ libsndfile rapidjson libjack2 lv2 libX11 cairo openssl ];
+ 
+-  # https://github.com/iurie-sw/geonkick/issues/120
++  # Without this, the lv2 ends up in
++  # /nix/store/$HASH/nix/store/$HASH/lib/lv2
+   cmakeFlags = [
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+   ];

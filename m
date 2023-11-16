@@ -1,17 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-mit: 5.12.171 -> 5.12.174
-Date: Thu, 16 Nov 2023 05:55:36 +0000
-Message-ID: <267800.r1733557075@nixpkgs.nixlore.dev>
-In-Reply-To: <267800@nixpkgs.nixlore.dev>
-References: <267800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.argilla: 1.18.0 -> 1.19.0
+Date: Thu, 16 Nov 2023 06:41:46 +0000
+Message-ID: <267777.merged.1700116906@nixpkgs.nixlore.dev>
+In-Reply-To: <267777@nixpkgs.nixlore.dev>
+References: <267777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267800#pullrequestreview-1733557075
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267777
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+Merged into master as c84df48c28b188811b854b1fea38392e0fdceadc.

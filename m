@@ -1,26 +1,15 @@
-From: "frogamic" <frogamic@users.noreply.github.com>
+From: "benwis" <benwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libusbsio: Add darwin support
-Date: Fri, 17 Nov 2023 03:34:30 +0000
-Message-ID: <267466.rc1396666444@nixpkgs.nixlore.dev>
-In-Reply-To: <267466.rc1395866933@nixpkgs.nixlore.dev>
-References: <267466@nixpkgs.nixlore.dev> <267466.rc1395866933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.1 -> 0.2.2
+Date: Fri, 17 Nov 2023 04:17:34 +0000
+Message-ID: <267198.c1815724094@nixpkgs.nixlore.dev>
+In-Reply-To: <267198@nixpkgs.nixlore.dev>
+References: <267198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267466#discussion_r1396666444
-X-GitHub-Login: frogamic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267198#issuecomment-1815724094
+X-GitHub-Login: benwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libusbsio/makefile.patch b/pkgs/development/libraries/libusbsio/makefile.patch
-> @@ -0,0 +1,23 @@
-> +diff -u a/makefile b/makefile
-> +--- a/makefile	2023-11-15 00:58:47.844331932 +1100
-> ++++ b/makefile	2023-11-15 01:02:29.176079911 +1100
-> +@@ -6,8 +6,8 @@
-> + #  NXP USBSIO Library Makefile
-> + # 
-> + 
-> +-CC = gcc
-
-Thanks again @wegank, using your suggestion I removed the patch.
+Pretty sure it's got an old Cargo.lock, I've merged a PR to fix it, but I'm not quite sure what to do for Nix

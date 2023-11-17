@@ -1,15 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 4.0.1 -> 4.0.2
-Date: Fri, 17 Nov 2023 23:22:35 +0000
-Message-ID: <267971.merged.1700263355@nixpkgs.nixlore.dev>
-In-Reply-To: <267971@nixpkgs.nixlore.dev>
-References: <267971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: override version of old python pkgs too
+Date: Fri, 17 Nov 2023 23:40:57 +0000
+Message-ID: <267878.rc1397994661@nixpkgs.nixlore.dev>
+In-Reply-To: <267878.rc1397310928@nixpkgs.nixlore.dev>
+References: <267878@nixpkgs.nixlore.dev> <267878.rc1397310928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267971
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267878#discussion_r1397994661
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7fbcb2a43f68741877d926b11c63662a8345991.
+> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+> @@ -14,12 +14,14 @@ let
+> [...]
+> +        version = "0.17.21";
+>          src = prev.src.override {
+>            version = "0.17.21";
+>            hash = "sha256-i3zml6LyEnUqNcGsQURx3BbEJMlXO+SSa1b/P10jt68=";
+>          };
+>        });
+>        urllib3 = prev.urllib3.overridePythonAttrs (prev: {
+> +        version = "1.26.18";
+
+@andrevmatos @FliegendeWurst regarding that failed assertion
+> <`@hexa:lossy.network`> set `pyproject = true;` and add `setuptools` into `nativeBuildInputs`

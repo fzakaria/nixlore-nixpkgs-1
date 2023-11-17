@@ -1,44 +1,39 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugins.github-copilot-cli-fish: 0.1.33 -> 0.1.33.1
-Date: Fri, 17 Nov 2023 18:43:23 +0000
-Message-ID: <268150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugins.github-copilot-cli-fish: 0.1.33 -> 0.1.33.1
+Date: Fri, 17 Nov 2023 18:43:24 +0000
+Message-ID: <268150.patch.8276cc4a6626@nixpkgs.nixlore.dev>
+In-Reply-To: <268150@nixpkgs.nixlore.dev>
+References: <268150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268150/commits/8276cc4a6626439cb9812b9045145c1e1a2af78f
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to latest version.
-
 Diff: https://github.com/z11i/github-copilot-cli.fish/compare/0.1.33...0.1.33.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268150
-base-commit: 867939d701e6e274e1642a174b0cbcc522a1c193
+ pkgs/shells/fish/plugins/github-copilot-cli-fish.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix b/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
+index 83192ad092f5..14b57b9a62c6 100644
+--- a/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
++++ b/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
+@@ -2,13 +2,13 @@
+ 
+ buildFishPlugin rec {
+   pname = "github-copilot-cli.fish";
+-  version = "0.1.33";
++  version = "0.1.33.1";
+ 
+   src = fetchFromGitHub {
+     owner = "z11i";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-dhACPlFrw1Z0dW0eA0IMnOelYJc7Fyz2D9u+rL1pyiM=";
++    hash = "sha256-CFXbeO0euC/UtvQV0KCz4WQfdJgsuXKPM6M9oaw7hvg=";
+   };
+ 
+   meta = with lib; {

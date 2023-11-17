@@ -1,12 +1,12 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/65] zeroc-ice: add disable-warnings-if-gcc13
-Date: Fri, 17 Nov 2023 11:43:36 +0000
-Message-ID: <268097.patch.d220d1130701@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/65] google-cloud-cpp: add disable-warnings-if-gcc13
+Date: Fri, 17 Nov 2023 11:43:37 +0000
+Message-ID: <268097.patch.6b8faecc477d@nixpkgs.nixlore.dev>
 In-Reply-To: <268097@nixpkgs.nixlore.dev>
 References: <268097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/d220d113070187a4cbe3faab909f8371b19ab4d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/6b8faecc477d2ecaaa5d49c8afcef00764ed9bbd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d591193d5ffb..2709976988c5 100644
+index 2709976988c5..65ccce482ec7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -36915,7 +36915,7 @@ with pkgs;
+@@ -8795,7 +8795,7 @@ with pkgs;
  
-   zerobin = callPackage ../applications/networking/zerobin { };
+   google-guest-oslogin = callPackage ../tools/virtualization/google-guest-oslogin { };
  
--  zeroc-ice = callPackage ../development/libraries/zeroc-ice { };
-+  zeroc-ice = disable-warnings-if-gcc13 (callPackage ../development/libraries/zeroc-ice { });
+-  google-cloud-cpp = callPackage ../development/libraries/google-cloud-cpp { };
++  google-cloud-cpp = disable-warnings-if-gcc13 (callPackage ../development/libraries/google-cloud-cpp { });
  
-   zeroc-ice-cpp11 = zeroc-ice.override { cpp11 = true; };
+   google-java-format = callPackage ../development/tools/google-java-format { };
  

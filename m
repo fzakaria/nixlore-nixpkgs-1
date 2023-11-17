@@ -1,26 +1,23 @@
-From: "frogamic" <frogamic@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libusbsio: Add darwin support
-Date: Fri, 17 Nov 2023 01:17:49 +0000
-Message-ID: <267466.rc1396560695@nixpkgs.nixlore.dev>
-In-Reply-To: <267466.rc1395866933@nixpkgs.nixlore.dev>
-References: <267466@nixpkgs.nixlore.dev> <267466.rc1395866933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openai-triton-llvm: fix aarch64 and cross-compilation
+Date: Fri, 17 Nov 2023 01:31:10 +0000
+Message-ID: <267209.c1815595235@nixpkgs.nixlore.dev>
+In-Reply-To: <267209@nixpkgs.nixlore.dev>
+References: <267209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267466#discussion_r1396560695
-X-GitHub-Login: frogamic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267209#issuecomment-1815595235
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libusbsio/makefile.patch b/pkgs/development/libraries/libusbsio/makefile.patch
-> @@ -0,0 +1,23 @@
-> +diff -u a/makefile b/makefile
-> +--- a/makefile	2023-11-15 00:58:47.844331932 +1100
-> ++++ b/makefile	2023-11-15 01:02:29.176079911 +1100
-> +@@ -6,8 +6,8 @@
-> + #  NXP USBSIO Library Makefile
-> + # 
-> + 
-> +-CC = gcc
+https://github.com/NixOS/nixpkgs/blob/332d8dc702c82b25f03523c7f62505befb3ea6d5/pkgs/development/python-modules/torch/default.nix#L292-L293
+We can likely fix the ``aarch64-darwin`` error by adding the following under this:
+```nix
+"-Wno-error=maybe-uninitialized"
+"-Wno-error=stringop-overflow"
+```
 
-Thanks for the suggestion, I didn't know about `makeFlags`. I will try it out
+I don't really want to over-complicate this PR with these kinds of fixes though and I have no way of actually testing darwin without annoying people with ofborg access until it works.
+On the bright side, the ``x86_64-darwin`` build just seems to be a timeout and not an error.

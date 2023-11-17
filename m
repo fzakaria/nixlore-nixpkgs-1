@@ -1,56 +1,67 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] geos: 3.11.2 -> 3.12.1
-Date: Fri, 17 Nov 2023 16:00:06 +0000
-Message-ID: <268130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] geos: 3.11.2 -> 3.12.1
+Date: Fri, 17 Nov 2023 16:00:07 +0000
+Message-ID: <268130.patch.f8fda4730fe9@nixpkgs.nixlore.dev>
+In-Reply-To: <268130@nixpkgs.nixlore.dev>
+References: <268130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268130/commits/f8fda4730fe9d7567784540b26a054d64d70567d
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update GEOS to the latest version.
-
-List of changes:
-
-* https://github.com/libgeos/geos/releases/tag/3.12.0
-* https://github.com/libgeos/geos/releases/tag/3.12.1
-
-This PR was successfully tested with current Shapely version (2.0.2).
-
-This PR also contains following changes:
-
-* keep GEOS 3.11.2 as geos_3_11 (required for pygeos and kikit)
-* keep shapely 1.8.5 as shapely_1_8 (required for kikit)
-* update pygeos and kikit to use geos_3_11 and shapely_1_8
-* rename geos39 to geos_3_9
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268130
-base-commit: b1f7f1ce6d8169fa95041262a808c3e56e4310e1
+ pkgs/development/libraries/geos/default.nix | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
+index 90bdfdb0d605..fc3cff98d7e8 100644
+--- a/pkgs/development/libraries/geos/default.nix
++++ b/pkgs/development/libraries/geos/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , callPackage
+-, fetchpatch
+ , fetchurl
+ , testers
+ 
+@@ -10,23 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "geos";
+-  version = "3.11.2";
++  version = "3.12.1";
+ 
+   src = fetchurl {
+     url = "https://download.osgeo.org/geos/${finalAttrs.pname}-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-sfB3ZpSBxaPmKv/EnpbrBvKBmHpdNv2rIlIX5bgl5Mw=";
++    hash = "sha256-1up+SSIktRGT6CRP4+wXxNRNB3fzwyyk+xcRQFSaDQM=";
+   };
+ 
+-  patches = [
+-    # Pull upstream fix of `gcc-13` build failure:
+-    #   https://github.com/libgeos/geos/pull/805
+-    (fetchpatch {
+-      name = "gcc-13.patch";
+-      url = "https://github.com/libgeos/geos/commit/bea3188be44075034fd349f5bb117c943bdb7fb1.patch";
+-      hash = "sha256-dQT3Hf9YJchgjon/r46TLIXXbE6C0ZnewyvfYJea4jM=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake ];
+ 
+   doCheck = true;
+@@ -40,8 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "C/C++ library for computational geometry with a focus on algorithms used in geographic information systems (GIS) software";
+     homepage = "https://libgeos.org";
+     license = licenses.lgpl21Only;
++    mainProgram = "geosop";
+     maintainers = teams.geospatial.members;
+     pkgConfigModules = [ "geos" ];
+-    mainProgram = "geosop";
++    changelog = "https://github.com/libgeos/geos/releases/tag/${finalAttrs.finalPackage.version}";
+   };
+ })

@@ -1,17 +1,15 @@
-From: "yannham" <yannham@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use cuda_compat drivers when available
-Date: Fri, 17 Nov 2023 10:49:06 +0000
-Message-ID: <267247.c1816145507@nixpkgs.nixlore.dev>
-In-Reply-To: <267247@nixpkgs.nixlore.dev>
-References: <267247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.towncrier: 23.6.0 -> 23.11.0
+Date: Fri, 17 Nov 2023 10:59:10 +0000
+Message-ID: <267397.merged.1700218750@nixpkgs.nixlore.dev>
+In-Reply-To: <267397@nixpkgs.nixlore.dev>
+References: <267397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267247#issuecomment-1816145507
-X-GitHub-Login: yannham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267397
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So tried the proposed approach, but it doesn't work (ignore cuda_compat and show the actual version of the driver, 11.4). I can't see any `libcuda.so` in the `DT_NEEDED` field of `saxpy` or any of its dependencies (that is, any library that is present in the RUNPATH somewhere), which makes me think `libcuda.so` is always `dlopen-ed`, and thus adding it to the propagated build inputs just doesn't have any effect.
-
-I personally don't see an obvious way of enabling cuda_compat without doing something impure such as we do for openGL drivers...
+Merged into master as 2542afeb0d81db4d1e5bc8df8354cbdcc29c2f53.

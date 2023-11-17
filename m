@@ -1,35 +1,31 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/65] litecoin: disable-warnings-if-gcc13
-Date: Fri, 17 Nov 2023 11:43:47 +0000
-Message-ID: <268097.patch.f47afaf34811@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/65] pcsx2: disable-warnings-if-gcc13
+Date: Fri, 17 Nov 2023 11:43:48 +0000
+Message-ID: <268097.patch.59756679915a@nixpkgs.nixlore.dev>
 In-Reply-To: <268097@nixpkgs.nixlore.dev>
 References: <268097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/f47afaf34811f81667466cd08d7bf8cffe70c91d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/59756679915a00707cb2640615c5c671743719b0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 975000c1e602..a4cda6c6cf5c 100644
+index a4cda6c6cf5c..ec2dad4e03bf 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -37133,10 +37133,10 @@ with pkgs;
+@@ -2787,7 +2787,7 @@ with pkgs;
  
-   lightning-pool = callPackage ../applications/blockchains/lightning-pool { };
+   pcem = callPackage ../applications/emulators/pcem { };
  
--  litecoin  = libsForQt5.callPackage ../applications/blockchains/litecoin {
-+  litecoin  = disable-warnings-if-gcc13 (libsForQt5.callPackage ../applications/blockchains/litecoin {
-     inherit (darwin.apple_sdk.frameworks) AppKit;
-     boost = pkgs.boost177;
--  };
-+  });
-   litecoind = litecoin.override { withGui = false; };
+-  pcsx2 = qt6Packages.callPackage ../applications/emulators/pcsx2 { };
++  pcsx2 = disable-warnings-if-gcc13 (qt6Packages.callPackage ../applications/emulators/pcsx2 { });
  
-   livedl = callPackage ../tools/misc/livedl { };
+   pcsxr = callPackage ../applications/emulators/pcsxr { };
+ 

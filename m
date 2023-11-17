@@ -1,17 +1,17 @@
-From: "allusive-dev" <allusive-dev@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] compfy: init at 1.7.0
-Date: Fri, 17 Nov 2023 05:22:12 +0000
-Message-ID: <268014.c1815765555@nixpkgs.nixlore.dev>
-In-Reply-To: <268014@nixpkgs.nixlore.dev>
-References: <268014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipboard-jh: drop stdenv override
+Date: Fri, 17 Nov 2023 05:23:41 +0000
+Message-ID: <267995.r1736063481@nixpkgs.nixlore.dev>
+In-Reply-To: <267995@nixpkgs.nixlore.dev>
+References: <267995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268014#issuecomment-1815765555
-X-GitHub-Login: allusive-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267995#pullrequestreview-1736063481
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to also modify `pkgs/top-level/all-packages.nix` and remove `picom-allusive`
-And then add Compfy aswell.
-@IogaMaster
+Approved.
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>

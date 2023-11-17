@@ -1,38 +1,22 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos: regression bcachefs cannot be used with /dev/disk/by-* anymore
-Date: Fri, 17 Nov 2023 15:08:47 +0000
-Message-ID: <268123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.opensensemap-api: 0.3.0 -> 0.3.1
+Date: Fri, 17 Nov 2023 15:11:08 +0000
+Message-ID: <268096.c1816602731@nixpkgs.nixlore.dev>
+In-Reply-To: <268096@nixpkgs.nixlore.dev>
+References: <268096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268123
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268096#issuecomment-1816602731
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Using `fileSystems."/".device = "/dev/disk/by-*/*"` failes with `ENOKEY` while mounting the root filesystem if the fs is encrypted.
+Result of `nixpkgs-review pr 268096` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Introduced by https://github.com/NixOS/nixpkgs/pull/256638
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. format the root system with an encrypted bcachefs
-2. set `fileSystems."/".device = "/dev/disk/by-partuuid/<partuuid>"
-3. rebuild system and reboot
+  4 packages built:
 
-### Expected behavior
-Initramfs should prompt for encryption key
-
-### Additional context
-initramfs does not ask for encryption key, but failed with `ENOKEY`
-
-### Notify maintainers
-@YellowOnion
-
-### Metadata
-flakes system does not apply.
-Nixpkgs revision that includes #256638
-x86_64-linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/268123
+- python310Packages.opensensemap-api
+- python310Packages.opensensemap-api.dist
+- python311Packages.opensensemap-api
+- python311Packages.opensensemap-api.dist

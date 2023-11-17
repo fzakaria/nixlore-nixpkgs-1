@@ -1,39 +1,31 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/65] libgcc: pass --disable-plugins
-Date: Fri, 17 Nov 2023 11:43:28 +0000
-Message-ID: <268097.patch.25bf55c549d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/65] pybind: disable-warnings-if-gcc13
+Date: Fri, 17 Nov 2023 11:43:29 +0000
+Message-ID: <268097.patch.ab325321aa27@nixpkgs.nixlore.dev>
 In-Reply-To: <268097@nixpkgs.nixlore.dev>
 References: <268097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/25bf55c549d22f7e2de484c5e6ec71ffcc9543a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/ab325321aa2730a590b640743d86f09efff7075f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed for gcc13 on many platforms due to errors like:
-
-```
-checking for library containing dlopen... (cached) none required
-checking for -fPIC -shared... yes
-configure: error:
-   Building GCC with plugin support requires a host that supports
-   -fPIC, -shared, -ldl and -rdynamic.
-```
 ---
- pkgs/development/libraries/gcc/libgcc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gcc/libgcc/default.nix b/pkgs/development/libraries/gcc/libgcc/default.nix
-index c168113fa3c4..600ca69f46d0 100644
---- a/pkgs/development/libraries/gcc/libgcc/default.nix
-+++ b/pkgs/development/libraries/gcc/libgcc/default.nix
-@@ -10,6 +10,7 @@ let
-     "--disable-intl"
-     "--enable-threads=posix"
-     "--with-glibc-version=${glibc.version}"
-+    "--disable-plugin"
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 574ae2fd4d56..737fbcb51996 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9917,7 +9917,7 @@ self: super: with self; {
  
-     # these are required in order to prevent inhibit_libc=true,
-     # which will cripple libgcc's unwinder; see:
+   pybigwig = callPackage ../development/python-modules/pybigwig { };
+ 
+-  pybind11 = callPackage ../development/python-modules/pybind11 { };
++  pybind11 = pkgs.disable-warnings-if-gcc13 (callPackage ../development/python-modules/pybind11 { });
+ 
+   pybindgen = callPackage ../development/python-modules/pybindgen { };
+ 

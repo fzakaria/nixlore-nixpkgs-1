@@ -1,31 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.analytics-python: init at 1.4.0
-Date: Fri, 17 Nov 2023 01:59:08 +0000
-Message-ID: <267949.rc1396587250@nixpkgs.nixlore.dev>
-In-Reply-To: <267949.patch.326162798804@nixpkgs.nixlore.dev>
-References: <267949@nixpkgs.nixlore.dev> <267949.patch.326162798804@nixpkgs.nixlore.dev>
+Date: Fri, 17 Nov 2023 01:59:21 +0000
+Message-ID: <267949.r1735860366@nixpkgs.nixlore.dev>
+In-Reply-To: <267949@nixpkgs.nixlore.dev>
+References: <267949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267949#discussion_r1396587250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267949#pullrequestreview-1735860366
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/analytics-python/default.nix b/pkgs/development/python-modules/analytics-python/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +, monotonic
-> +, backoff
-> +, python-dateutil
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "analytics-python";
-> +  version = "1.4.0";
-
-```suggestion
-  version = "2.2.3";
-```
-I found that `1.4.0` is too old.
-https://github.com/segmentio/analytics-python/tree/2.2.3
+Changes requested.

@@ -1,43 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perf list broken after update
-Date: Fri, 17 Nov 2023 00:50:37 +0000
-Message-ID: <267993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: allow for bootspec-less generations
+Date: Fri, 17 Nov 2023 00:56:01 +0000
+Message-ID: <267985.c1815566371@nixpkgs.nixlore.dev>
+In-Reply-To: <267985@nixpkgs.nixlore.dev>
+References: <267985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267993
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267985#issuecomment-1815566371
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-> perf list >/dev/null && echo ok
-ok
-> perf list -j
-Segmentation fault
-```
-
-### Additional context
-I am using `linuxPackages_latest.perf` inside WSL. This was working before a `nix flake update`, and if I revert that update, it works again. The working version corresponds to this version of nixkpgs
-
-```
-    "nixpkgs": {
-      "locked": {
-        "lastModified": 1690239167,
-        "narHash": "sha256-ql45o9jOLA9L32NmnYm8eXwhEFe36m91x1q6Kad3FLk=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "d0a7ba022ef00e015aaf87ae14432d8f6662f0c4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/267993
+So the ofborg run made me realize the `synthesize` tool is not working for `aarch64-linux`, I've opened a PR upstream and added a patch for now.

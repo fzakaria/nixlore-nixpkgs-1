@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installer/nixos-generate-config: don't set powersave cpuFreqGovernor
-Date: Thu, 16 Nov 2023 16:33:55 +0000
-Message-ID: <262574.c1814810578@nixpkgs.nixlore.dev>
-In-Reply-To: <262574@nixpkgs.nixlore.dev>
-References: <262574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wine64Packages.unstable: 8.17 -> 8.20
+Date: Fri, 17 Nov 2023 03:09:04 +0000
+Message-ID: <263014.c1815679263@nixpkgs.nixlore.dev>
+In-Reply-To: <263014@nixpkgs.nixlore.dev>
+References: <263014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262574#issuecomment-1814810578
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263014#issuecomment-1815679263
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-drains-my-laptop-battery-in-10-min/35474/19
+The wineWow64Packages fix for Darwin was pretty easy. I have nixpkgs-review running on both Darwin and Linux. Once they’re done, I’ll push an update to this PR with the staging hash and Darwin fixes. (And since staging-next hit master, Darwin should also build again.)

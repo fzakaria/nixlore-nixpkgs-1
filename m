@@ -1,27 +1,15 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] when: init at 1.1.45
-Date: Fri, 17 Nov 2023 17:00:50 +0000
-Message-ID: <268055.rc1397617816@nixpkgs.nixlore.dev>
-In-Reply-To: <268055.r1737476531@nixpkgs.nixlore.dev>
-References: <268055@nixpkgs.nixlore.dev> <268055.r1737476531@nixpkgs.nixlore.dev>
+Date: Fri, 17 Nov 2023 17:00:53 +0000
+Message-ID: <268055.r1737476531@nixpkgs.nixlore.dev>
+In-Reply-To: <268055@nixpkgs.nixlore.dev>
+References: <268055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268055#discussion_r1397617816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268055#pullrequestreview-1737476531
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/when/default.nix b/pkgs/applications/misc/when/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    pod2man $out/bin/when $out/share/man/man1/when.1
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "An extremely simple personal calendar program";
-> +    homepage = "https://www.lightandmatter.com/when/when.html";
-> +    license = licenses.gpl2Only;
-> +    maintainers = with maintainers; [ vonixxx ];
-
-Add `mainProgram`.
+Changes requested.

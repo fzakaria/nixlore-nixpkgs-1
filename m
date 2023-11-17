@@ -1,25 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scummvm: fix build on darwin
-Date: Fri, 17 Nov 2023 00:23:07 +0000
-Message-ID: <267966.c1815538473@nixpkgs.nixlore.dev>
-In-Reply-To: <267966@nixpkgs.nixlore.dev>
-References: <267966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] far2l: drop stdenv override
+Date: Fri, 17 Nov 2023 00:28:29 +0000
+Message-ID: <267962.c1815543581@nixpkgs.nixlore.dev>
+In-Reply-To: <267962@nixpkgs.nixlore.dev>
+References: <267962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267966#issuecomment-1815538473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267962#issuecomment-1815543581
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267966` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 267962` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  7 packages built:
+  1 package built:
 
-- beneath-a-steel-sky
-- broken-sword-25
-- drascula-the-vampire-strikes-back
-- dreamweb
-- flight-of-the-amazon-queen
-- lure-of-the-temptress
-- scummvm
+- far2l

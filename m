@@ -1,19 +1,19 @@
-From: "alxsimon" <alxsimon@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.msprime: apply upstream patch; fix build
-Date: Fri, 17 Nov 2023 17:29:00 +0000
-Message-ID: <268053.r1737541351@nixpkgs.nixlore.dev>
-In-Reply-To: <268053@nixpkgs.nixlore.dev>
-References: <268053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] compfy: init at 1.7.0; picom-allusive: remove
+Date: Fri, 17 Nov 2023 17:45:12 +0000
+Message-ID: <268039.r1737573717@nixpkgs.nixlore.dev>
+In-Reply-To: <268039@nixpkgs.nixlore.dev>
+References: <268039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268053#pullrequestreview-1737541351
-X-GitHub-Login: alxsimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268039#pullrequestreview-1737573717
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, thanks
+LGTM
 
-Reviewed-by: alxsimon <alxsimon@users.noreply.github.com>
+Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>

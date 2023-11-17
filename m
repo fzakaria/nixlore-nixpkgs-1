@@ -1,15 +1,27 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bcachefs: soft-deprecate 'linuxPackages_testing_bcachefs'
-Date: Fri, 17 Nov 2023 13:44:56 +0000
-Message-ID: <267640.c1816458669@nixpkgs.nixlore.dev>
-In-Reply-To: <267640@nixpkgs.nixlore.dev>
-References: <267640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyproj: add geospatial team to maintainers
+Date: Fri, 17 Nov 2023 13:47:06 +0000
+Message-ID: <267614.rc1397339139@nixpkgs.nixlore.dev>
+In-Reply-To: <267614.rc1397328248@nixpkgs.nixlore.dev>
+References: <267614@nixpkgs.nixlore.dev> <267614.rc1397328248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267640#issuecomment-1816458669
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267614#discussion_r1397339139
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is effectively a kernel version bump, is that still a breaking change? or is the assertion a breaking change? if so, I'd prefer for the PR to go through without the assertion
+> diff --git a/pkgs/development/python-modules/pyproj/default.nix b/pkgs/development/python-modules/pyproj/default.nix
+> @@ -100,11 +100,11 @@ buildPythonPackage rec {
+> [...]
+>    ];
+>  
+> -  meta = {
+> +  meta = with lib; {
+>      description = "Python interface to PROJ library";
+>      homepage = "https://github.com/pyproj4/pyproj";
+>      changelog = "https://github.com/pyproj4/pyproj/blob/${src.rev}/docs/history.rst";
+>      license = lib.licenses.mit;
+
+Fixed. Thanks !

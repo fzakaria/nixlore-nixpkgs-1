@@ -1,15 +1,19 @@
-From: "malkmusl" <malkmusl@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'GstBase', version '1.0' not found
-Date: Fri, 17 Nov 2023 17:53:49 +0000
-Message-ID: <268021.c1816850772@nixpkgs.nixlore.dev>
-In-Reply-To: <268021@nixpkgs.nixlore.dev>
-References: <268021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-llvm-cov: 0.5.36 -> 0.5.37
+Date: Fri, 17 Nov 2023 18:05:51 +0000
+Message-ID: <268044.r1737615035@nixpkgs.nixlore.dev>
+In-Reply-To: <268044@nixpkgs.nixlore.dev>
+References: <268044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268021#issuecomment-1816850772
-X-GitHub-Login: malkmusl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268044#pullrequestreview-1737615035
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried the temporary fix, added the things as in the other issue, but unfortunately, it was not successful. So i opend this one
+Approved.
+
+Tested this on one of my projects and it works. Also this release includes some small features I added :D. Thanks for PRing this so quickly
+
+Reviewed-by: CobaltCause <CobaltCause@users.noreply.github.com>

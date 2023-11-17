@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "reedriley" <reedriley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-hijack: 3.4.1 -> 3.4.2, fix npmDeps hash
-Date: Fri, 17 Nov 2023 18:49:48 +0000
-Message-ID: <266158.c1816924753@nixpkgs.nixlore.dev>
-In-Reply-To: <266158@nixpkgs.nixlore.dev>
-References: <266158@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llama-cpp (with cudaSupport enabled)
+Date: Fri, 17 Nov 2023 19:36:58 +0000
+Message-ID: <266184.c1816980218@nixpkgs.nixlore.dev>
+In-Reply-To: <266184@nixpkgs.nixlore.dev>
+References: <266184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266158#issuecomment-1816924753
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266184#issuecomment-1816980218
+X-GitHub-Login: reedriley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF #265948
+Yeah; I think you can only have a single "backend" enabled at a time.  I got `rocm` to build - but gave up when I realized my hardware uses gfx1103 and that won't have support until rocm 6.0 releases...

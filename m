@@ -1,114 +1,88 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python311Packages.basicsr: init at 1.4.2
-Date: Fri, 17 Nov 2023 03:54:13 +0000
-Message-ID: <268015.patch.48068f0d1878@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python311Packages.imgcompare: init at 2.0.1
+Date: Fri, 17 Nov 2023 03:54:14 +0000
+Message-ID: <268015.patch.a830b078440b@nixpkgs.nixlore.dev>
 In-Reply-To: <268015@nixpkgs.nixlore.dev>
 References: <268015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268015/commits/48068f0d187836d07097b324a985f5667173f172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268015/commits/a830b078440ba0203f319c3586c0eb501a93b219
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/basicsr/default.nix        | 75 +++++++++++++++++++
+ .../python-modules/imgcompare/default.nix     | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/basicsr/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/imgcompare/default.nix
 
-diff --git a/pkgs/development/python-modules/basicsr/default.nix b/pkgs/development/python-modules/basicsr/default.nix
+diff --git a/pkgs/development/python-modules/imgcompare/default.nix b/pkgs/development/python-modules/imgcompare/default.nix
 new file mode 100644
-index 000000000000..a6fecd6d075b
+index 000000000000..bcb98d5c3cd9
 --- /dev/null
-+++ b/pkgs/development/python-modules/basicsr/default.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/development/python-modules/imgcompare/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +
 +# build-system
-+, cython
 +, setuptools
 +
 +# dependencies
-+, addict
-+, future
-+, lmdb
-+, numpy
-+, opencv4
 +, pillow
-+, pyyaml
-+, requests
-+, scikit-image
-+, scipy
-+, tensorboard
-+, torch
-+, torchvision
-+, tqdm
-+, yapf
++
++# tests
++, unittestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "basicsr";
-+  version = "1.4.2";
++  pname = "imgcompare";
++  version = "2.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "XPixelGroup";
-+    repo = "BasicSR";
-+    rev = "v${version}";
-+    hash = "sha256-UfwwwF0h0c5oPeGhj0w5Zw2edjPNoQWNG4pKHBwMU2I=";
++    owner = "datenhahn";
++    repo = "imgcompare";
++    rev = version;
++    hash = "sha256-xlDtlB89CukuXeZ2Ybhy+pDwDpR4u03izlU1ltKh5+Y=";
 +  };
 +
 +  nativeBuildInputs = [
-+    cython
 +    setuptools
 +  ];
 +
 +  propagatedBuildInputs = [
-+    addict
-+    future
-+    lmdb
-+    numpy
-+    opencv4
 +    pillow
-+    pyyaml
-+    requests
-+    scikit-image
-+    scipy
-+    tensorboard
-+    torch
-+    torchvision
-+    tqdm
-+    yapf
 +  ];
 +
 +  pythonImportsCheck = [
-+    "basicsr"
++    "imgcompare"
 +  ];
 +
-+  doCheck = false; # tests require a CUDA environment
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
 +
 +  meta = with lib; {
-+    changelog = "https://github.com/XPixelGroup/BasicSR/releases/tag/v${version}";
-+    description = "Open Source Image and Video Restoration Toolbox for Super-resolution, Denoise, Deblurring, etc. Currently, it includes EDSR, RCAN, SRResNet, SRGAN, ESRGAN, EDVR, BasicVSR, SwinIR, ECBSR, etc. Also support StyleGAN2, DFDNet";
-+    homepage = "https://github.com/XPixelGroup/BasicSR";
-+    license = licenses.asl20;
++    description = "Compares two images for equality or a difference percentage";
++    homepage = "https://github.com/datenhahn/imgcompare";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4b29edee0ec6..902c583f36d5 100644
+index 902c583f36d5..a5f2030d2cc6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1327,6 +1327,8 @@ self: super: with self; {
+@@ -5328,6 +5328,8 @@ self: super: with self; {
  
-   basiciw = callPackage ../development/python-modules/basiciw { };
+   img2pdf = callPackage ../development/python-modules/img2pdf { };
  
-+  basicsr = callPackage ../development/python-modules/basicsr { };
++  imgcompare = callPackage ../development/python-modules/imgcompare { };
 +
-   batchgenerators = callPackage ../development/python-modules/batchgenerators { };
+   imgdiff = callPackage ../development/python-modules/imgdiff { };
  
-   batchspawner = callPackage ../development/python-modules/batchspawner { };
+   imgsize = callPackage ../development/python-modules/imgsize { };

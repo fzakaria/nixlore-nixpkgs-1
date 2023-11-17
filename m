@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] audacity: 3.4.1 -> 3.4.2
-Date: Fri, 17 Nov 2023 18:11:15 +0000
-Message-ID: <267963.c1816876698@nixpkgs.nixlore.dev>
-In-Reply-To: <267963@nixpkgs.nixlore.dev>
-References: <267963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyinfra: fix paramiko dependency with patch
+Date: Fri, 17 Nov 2023 18:18:59 +0000
+Message-ID: <267972.rc1397711805@nixpkgs.nixlore.dev>
+In-Reply-To: <267972.rc1396518647@nixpkgs.nixlore.dev>
+References: <267972@nixpkgs.nixlore.dev> <267972.rc1396518647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267963#issuecomment-1816876698
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267972#discussion_r1397711805
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I think delaying `postInstall` to `postFixup` would also do the trick, would you please test again?
+> diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
+> @@ -30,6 +31,15 @@ buildPythonPackage rec {
+> [...]
+> +  patches = [
+> +    # https://github.com/Fizzadar/pyinfra/pull/1018
+> +    (fetchpatch {
+> +      name = "bump-paramiko-major-version.patch";
+> +      url = "https://github.com/Fizzadar/pyinfra/commit/62a8f081279779c4f1eed246139f615cf5fed642.patch";
+> +      hash = "sha256-aT9SeSqXOD76LFzf6R/MWTtavcW6fZT7chkVg9aXiBg=";
+> +    })
+> +  ];
+
+Ah, I meant if the upstream issue discovers a problem, then I can open a pr here

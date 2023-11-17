@@ -1,58 +1,42 @@
-From: "Madoura" <madouura@gmail.com>
+From: "netthier" <netthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bcachefs-tools: add update script
-Date: Fri, 17 Nov 2023 12:13:31 +0000
-Message-ID: <268102.patch.87d5a964c954@nixpkgs.nixlore.dev>
-In-Reply-To: <268102@nixpkgs.nixlore.dev>
-References: <268102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kluctl: add netthier as maintainer
+Date: Fri, 17 Nov 2023 12:24:56 +0000
+Message-ID: <268103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268102/commits/87d5a964c954940a737dfc339c9f14af4181534f
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268103
+X-GitHub-Login: netthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../filesystems/bcachefs-tools/default.nix    | 22 ++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index baa0049a439f..918f0bd841d7 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -18,6 +18,7 @@
- , rustc
- , rustPlatform
- , makeWrapper
-+, writeScript
- , fuseSupport ? false
- }:
- 
-@@ -77,9 +78,24 @@ stdenv.mkDerivation (finalAttrs: {
-     rm tests/test_fuse.py
-   '';
- 
--  passthru.tests = {
--    smoke-test = nixosTests.bcachefs;
--    inherit (nixosTests.installer) bcachefsSimple bcachefsEncrypted bcachefsMulti;
-+  passthru = {
-+    tests = {
-+      smoke-test = nixosTests.bcachefs;
-+      inherit (nixosTests.installer) bcachefsSimple bcachefsEncrypted bcachefsMulti;
-+    };
-+
-+    updateScript = writeScript "update-bcachefs-tools-and-cargo-lock.sh" ''
-+      #!/usr/bin/env nix-shell
-+      #!nix-shell -i bash -p curl jq common-updater-scripts
-+      res="$(curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
-+        -sL "https://api.github.com/repos/${finalAttrs.src.owner}/${finalAttrs.src.repo}/tags?per_page=1")"
-+
-+      version="$(echo $res | jq '.[0].name | split("v") | .[1]' --raw-output)"
-+      update-source-version ${finalAttrs.pname} "$version" --ignore-same-hash
-+
-+      curl "https://raw.githubusercontent.com/${finalAttrs.src.owner}/${finalAttrs.src.repo}/v$version/rust-src/Cargo.lock" > \
-+        "$(git rev-parse --show-toplevel)/pkgs/tools/filesystems/bcachefs-tools/Cargo.lock"
-+    '';
-   };
- 
-   enableParallelBuilding = true;
+## Things done
+I have added myself to the maintainer list and the maintainers of kluctl.
+I'm involved in the kluctl community and subscribed to new releases, and would like to help with updating the package in a timely manner.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268103
+base-commit: cf194054c0d19509b84b4ee1a669a181eb64ef9f

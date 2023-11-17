@@ -1,18 +1,45 @@
-From: "6t8k" <6t8k@users.noreply.github.com>
+From: "brahyerr" <brahyerr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] audacity: 3.4.1 -> 3.4.2
-Date: Fri, 17 Nov 2023 03:29:10 +0000
-Message-ID: <267963.c1815693627@nixpkgs.nixlore.dev>
-In-Reply-To: <267963@nixpkgs.nixlore.dev>
-References: <267963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emacsPackages.el-easydraw: init at 1.1.0
+Date: Fri, 17 Nov 2023 03:30:38 +0000
+Message-ID: <268010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267963#issuecomment-1815693627
-X-GitHub-Login: 6t8k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268010
+X-GitHub-Login: brahyerr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank It turns out I had actually not set `programs.sway.wrapperFeatures.gtk = true;` on my system.
-Now I do, and there is no crash anymore with [fa90296](https://github.com/NixOS/nixpkgs/pull/267963/commits/fa902960470b40a5efb1862f8e5f0d39709cd863), ~~so I think it was actually fine after all.~~
+## Description of changes
 
-~~Rookie mistake, sorry for the noise ^^;~~
+Emacs Easy Draw is a drawing tool that runs inside Emacs.
+https://github.com/misohena/el-easydraw
+
+## Things done
+
+Tested functionality of package (Creating sketches in edraw-mode, and creating/previewing sketches inline in org-mode).
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268010
+base-commit: 278bfe24a7459212bbc74abc80d593472ba7fa56

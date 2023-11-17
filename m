@@ -1,15 +1,17 @@
-From: "Arjun31415" <Arjun31415@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailspring: 1.11.0 -> 1.12.0
-Date: Fri, 17 Nov 2023 07:39:37 +0000
-Message-ID: <267823.c1815878590@nixpkgs.nixlore.dev>
-In-Reply-To: <267823@nixpkgs.nixlore.dev>
-References: <267823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.brian2: remove failing patch
+Date: Fri, 17 Nov 2023 07:40:28 +0000
+Message-ID: <268045.r1736222584@nixpkgs.nixlore.dev>
+In-Reply-To: <268045@nixpkgs.nixlore.dev>
+References: <268045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267823#issuecomment-1815878590
-X-GitHub-Login: Arjun31415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268045#pullrequestreview-1736222584
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Referring this https://github.com/electron/electron/blob/main/docs/api/safe-storage.md#safestoragegetselectedstoragebackend-linux. The `--password-store` flag needs to be set if the errors pop up again. Could this be included in the desktop file ?. It depends on desktop environment
+Approved.
+
+Reviewed-by: jiegec <jiegec@users.noreply.github.com>

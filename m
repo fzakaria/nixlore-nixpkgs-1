@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang-16.0.1 doesn't properly find include paths
-Date: Fri, 17 Nov 2023 21:30:55 +0000
-Message-ID: <265666.closed.1700256655@nixpkgs.nixlore.dev>
-In-Reply-To: <265666@nixpkgs.nixlore.dev>
-References: <265666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scryer-prolog: 0.9.2 -> 0.9.3
+Date: Fri, 17 Nov 2023 21:48:12 +0000
+Message-ID: <265825.c1817150987@nixpkgs.nixlore.dev>
+In-Reply-To: <265825@nixpkgs.nixlore.dev>
+References: <265825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265666
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265825#issuecomment-1817150987
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1238

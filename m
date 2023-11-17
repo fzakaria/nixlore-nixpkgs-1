@@ -1,42 +1,32 @@
-From: "lizelive" <lizelive@users.noreply.github.com>
+From: "lizelive" <github@lize.live>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blender: fix blender wrapper mainProgram
-Date: Fri, 17 Nov 2023 02:09:06 +0000
-Message-ID: <268003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blender: fix blender wrapper mainProgram
+Date: Fri, 17 Nov 2023 02:09:07 +0000
+Message-ID: <268003.patch.d559c06f39e1@nixpkgs.nixlore.dev>
+In-Reply-To: <268003@nixpkgs.nixlore.dev>
+References: <268003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268003/commits/d559c06f39e1b897e8134a8748d516362389b595
 X-GitHub-Login: lizelive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-blender withPackages mainProgram is wrong.
-could also be fixed by making wrapper not change the blender name.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268003
-base-commit: 0b6c600141ae4c516593d05b35294c44d55344da
+ pkgs/applications/misc/blender/wrapper.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/blender/wrapper.nix b/pkgs/applications/misc/blender/wrapper.nix
+index 7450827a8fa9..69eb37515f70 100644
+--- a/pkgs/applications/misc/blender/wrapper.nix
++++ b/pkgs/applications/misc/blender/wrapper.nix
+@@ -8,7 +8,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = blender.pname + "-wrapped";
+   src = blender;
+ 
+-  inherit (blender) version meta;
++  inherit (blender) version;
++  meta = blender.meta // { mainProgram = pname; };
+ 
+   nativeBuildInputs = [ blender.pythonPackages.wrapPython makeWrapper ];
+   installPhase = ''

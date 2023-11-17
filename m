@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tts: 0.19.1 -> 0.20.2
-Date: Fri, 17 Nov 2023 01:48:10 +0000
-Message-ID: <268000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tts: 0.19.1 -> 0.20.2
+Date: Fri, 17 Nov 2023 01:48:11 +0000
+Message-ID: <268000.patch.79336e661ea3@nixpkgs.nixlore.dev>
+In-Reply-To: <268000@nixpkgs.nixlore.dev>
+References: <268000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268000/commits/79336e661ea3288a901c4a115312f5805c8f17da
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,32 +17,39 @@ https://github.com/coqui-ai/TTS/releases/tag/v0.20.1
 https://github.com/coqui-ai/TTS/releases/tag/v0.20.2
 
 Newer versions require torch>=2.1.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268000
-base-commit: 31d4f154eff50534e0da370f1ef3b65b6c180f61
+ pkgs/tools/audio/tts/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
+index f6b1f6d9f669..48c936ca632f 100644
+--- a/pkgs/tools/audio/tts/default.nix
++++ b/pkgs/tools/audio/tts/default.nix
+@@ -16,14 +16,14 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "tts";
+-  version = "0.19.1";
+-  format = "pyproject";
++  version = "0.20.2";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "coqui-ai";
+     repo = "TTS";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-GYVr/Wam1IGCSR2vHMAu5Fg/jRB333L6iNjltnRKh4E=";
++    hash = "sha256-1nlSf15IEX1qKfDtR6+jQqskjxIuzaIWatkj9Z1fh8Y=";
+   };
+ 
+   postPatch = let
+@@ -57,7 +57,9 @@ python.pkgs.buildPythonApplication rec {
+ 
+   nativeBuildInputs = with python.pkgs; [
+     cython
++    numpy
+     packaging
++    setuptools
+   ];
+ 
+   propagatedBuildInputs = with python.pkgs; [

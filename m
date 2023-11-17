@@ -1,47 +1,44 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_simplotask:_1.11.5_=E2=86=92_1.12.0?=
-Date: Fri, 17 Nov 2023 21:46:50 +0000
-Message-ID: <268181.patch.78e015a78296@nixpkgs.nixlore.dev>
-In-Reply-To: <268181@nixpkgs.nixlore.dev>
-References: <268181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/archi: fail if error on welcome page
+Date: Fri, 17 Nov 2023 21:53:43 +0000
+Message-ID: <268182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268181/commits/78e015a782960ddb246f8760c1361c20e221f203
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268182
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/simplotask/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+During PR #264480 it was noticed that Archi shipped broken code. To prevent the merging of such changes, and to notice such errors in the future the tests should fail if the welcome page shows an error.
 
-diff --git a/pkgs/tools/admin/simplotask/default.nix b/pkgs/tools/admin/simplotask/default.nix
-index ba7241a753d8..f8a4e4462c16 100644
---- a/pkgs/tools/admin/simplotask/default.nix
-+++ b/pkgs/tools/admin/simplotask/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "simplotask";
--  version = "1.11.5";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "umputun";
-     repo = "spot";
-     rev = "v${version}";
--    hash = "sha256-ZPmYAUfkWo+inD2CwzT4Hncsshk3Y2W6aldy/5v1sks=";
-+    hash = "sha256-bbn6RLkAAlQeHsaMmb34FFrhaYvouf8rSOJpGdYE7Y4=";
-   };
- 
-   vendorHash = null;
-@@ -29,7 +29,7 @@ buildGoModule rec {
- 
-   meta = with lib; {
-     description = "A tool for effortless deployment and configuration management";
--    homepage = "https://simplotask.com/";
-+    homepage = "https://spot.umputun.dev/";
-     maintainers = with maintainers; [ sikmir ];
-     license = licenses.mit;
-     mainProgram = "spot";
+NOTE: This PR will remain a Draft till the upstream version of Archi was fixed.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268182
+base-commit: 071cac41aa43a7c02ca338aaf9c436c5b8654b19

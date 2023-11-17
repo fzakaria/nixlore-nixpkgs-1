@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages: gtk2 -> gtk3
-Date: Fri, 17 Nov 2023 05:08:21 +0000
-Message-ID: <268028.c1815756064@nixpkgs.nixlore.dev>
-In-Reply-To: <268028@nixpkgs.nixlore.dev>
-References: <268028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stratisd: 3.6.1 -> 3.6.2
+Date: Fri, 17 Nov 2023 05:11:35 +0000
+Message-ID: <267923.merged.1700197895@nixpkgs.nixlore.dev>
+In-Reply-To: <267923@nixpkgs.nixlore.dev>
+References: <267923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268028#issuecomment-1815756064
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267923
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build rubyPackages.gtk3
+Merged into master as b84fc2365fa5cc719137c937fe48f6190d44bf1e.

@@ -1,42 +1,83 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.python-ldap: 3.4.3 -> 3.4.4
-Date: Fri, 17 Nov 2023 21:26:15 +0000
-Message-ID: <268179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.python-ldap: 3.4.3 -> 3.4.4
+Date: Fri, 17 Nov 2023 21:26:16 +0000
+Message-ID: <268179.patch.31a8e9236733@nixpkgs.nixlore.dev>
+In-Reply-To: <268179@nixpkgs.nixlore.dev>
+References: <268179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268179/commits/31a8e9236733e939eb9482fb57d1e4e2cb6a784d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/python-ldap/python-ldap/releases/tag/python-ldap-3.4.4
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268179
-base-commit: 8b7e94d34464fcf448d7e57ca5f5a4874fcde80d
+ .../python-modules/python-ldap/default.nix    | 32 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
+index db9565607a66..5bc9f3fecfcc 100644
+--- a/pkgs/development/python-modules/python-ldap/default.nix
++++ b/pkgs/development/python-modules/python-ldap/default.nix
+@@ -2,27 +2,41 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pyasn1
+-, pyasn1-modules
+-, pythonAtLeast
+ , pythonOlder
+-, pytestCheckHook
++
++# build-system
++, setuptools
++
++# native dependencies
+ , openldap
+ , cyrus_sasl
++
++# dependencies
++, pyasn1
++, pyasn1-modules
++
++# tests
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-ldap";
+-  version = "3.4.3";
++  version = "3.4.4";
++  pyproject = true;
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "python-ldap";
++    repo = "python-ldap";
+     rev = "refs/tags/python-ldap-${version}";
+-    hash = "sha256-/ehvSs2qjuTPhaaOP0agPbWyyRugBpUlPq/Ny9t2C58=";
++    hash = "sha256-v1cWoRGxbvvFnHqnwoIfmiQQcxfaA8Bf3+M5bE5PtuU=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   buildInputs = [
+     openldap
+     cyrus_sasl
+@@ -53,7 +67,9 @@ buildPythonPackage rec {
+   doCheck = !stdenv.isDarwin;
+ 
+   meta = with lib; {
++    changelog = "https://github.com/python-ldap/python-ldap/releases/tag/python-ldap-${version}";
+     description = "Python modules for implementing LDAP clients";
++    downloadPage = "https://github.com/python-ldap/python-ldap";
+     homepage = "https://www.python-ldap.org/";
+     license = licenses.psfl;
+   };

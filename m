@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sratom: 0.6.14 -> 0.6.16
-Date: Fri, 17 Nov 2023 02:13:00 +0000
-Message-ID: <263860.merged.1700187180@nixpkgs.nixlore.dev>
-In-Reply-To: <263860@nixpkgs.nixlore.dev>
-References: <263860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDartApplication: Generate Dart wrapper with symlinkJoin
+Date: Fri, 17 Nov 2023 04:00:37 +0000
+Message-ID: <263939.merged.1700193637@nixpkgs.nixlore.dev>
+In-Reply-To: <263939@nixpkgs.nixlore.dev>
+References: <263939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263860
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263939
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f337339be99bc1a56f3afc3645d7215520252abb.
+Merged into master as f67b20cad6691a5844016876fb4e77082ad7ff34.

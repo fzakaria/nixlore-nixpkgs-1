@@ -1,40 +1,90 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] afew: fix build, use sphinxHook, use pep517 build
-Date: Fri, 17 Nov 2023 17:10:55 +0000
-Message-ID: <268138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] afew: fix build, use sphinxHook, use pep517 build
+Date: Fri, 17 Nov 2023 17:10:56 +0000
+Message-ID: <268138.patch.ba6f962267bb@nixpkgs.nixlore.dev>
+In-Reply-To: <268138@nixpkgs.nixlore.dev>
+References: <268138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268138/commits/ba6f962267bb626382e1e42a206e699486f08fe6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268138
-base-commit: 65481ecfef4dda8f8248e0428ac8c41f66cb32fc
+ .../networking/mailreaders/afew/default.nix   | 46 +++++++++++--------
+ 1 file changed, 27 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/afew/default.nix b/pkgs/applications/networking/mailreaders/afew/default.nix
+index c5a07a89c35e..a9becb9d8c90 100644
+--- a/pkgs/applications/networking/mailreaders/afew/default.nix
++++ b/pkgs/applications/networking/mailreaders/afew/default.nix
+@@ -1,40 +1,48 @@
+-{ lib, python3Packages, fetchPypi, notmuch }:
++{ lib, python3Packages, fetchPypi, pkgs }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "afew";
+   version = "3.0.1";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "0wpfqbqjlfb9z0hafvdhkm7qw56cr9kfy6n8vb0q42dwlghpz1ff";
+   };
+ 
+-  nativeBuildInputs = with python3Packages; [ sphinx setuptools-scm ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    python3Packages.setuptools python3Packages.notmuch chardet dkimpy
++  nativeBuildInputs = with python3Packages; [
++    sphinxHook
++    setuptools
++    setuptools-scm
+   ];
+ 
+-  nativeCheckInputs = with python3Packages; [
+-    freezegun notmuch
++  sphinxBuilders = [
++    "html"
++    "man"
+   ];
+ 
+-  makeWrapperArgs = [
+-    ''--prefix PATH ':' "${notmuch}/bin"''
++  propagatedBuildInputs = with python3Packages; [
++    chardet
++    dkimpy
++    notmuch
+   ];
+ 
+-  outputs = [ "out" "doc" ];
++  nativeCheckInputs = [
++    pkgs.notmuch
++  ] ++ (with python3Packages; [
++    freezegun
++    pytestCheckHook
++  ]);
+ 
+-  postBuild =  ''
+-    ${python3Packages.python.pythonOnBuildForHost.interpreter} setup.py build_sphinx -b html,man
+-  '';
+-
+-  postInstall = ''
+-    install -D -v -t $out/share/man/man1 build/sphinx/man/*
+-    mkdir -p $out/share/doc/afew
+-    cp -R build/sphinx/html/* $out/share/doc/afew
+-  '';
++  makeWrapperArgs = [
++    ''--prefix PATH ':' "${pkgs.notmuch}/bin"''
++  ];
+ 
++  outputs = [
++    "out"
++    "doc"
++    "man"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/afewmail/afew";

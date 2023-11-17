@@ -1,52 +1,40 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xtensor: remove a test failing on darwin
-Date: Fri, 17 Nov 2023 11:25:51 +0000
-Message-ID: <268094.patch.3af5377fa6dc@nixpkgs.nixlore.dev>
-In-Reply-To: <268094@nixpkgs.nixlore.dev>
-References: <268094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxd-ui: 0.2 -> 0.3
+Date: Fri, 17 Nov 2023 11:30:18 +0000
+Message-ID: <268095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268094/commits/3af5377fa6dcd57c2bb2862a22dd98c93485d550
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268095
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/xtensor/default.nix       |  3 +++
- .../xtensor/remove-failing-test_xinfo.patch          | 12 ++++++++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/libraries/xtensor/remove-failing-test_xinfo.patch
+## Description of changes
 
-diff --git a/pkgs/development/libraries/xtensor/default.nix b/pkgs/development/libraries/xtensor/default.nix
-index b8c016b752d1..bb01b7f875ea 100644
---- a/pkgs/development/libraries/xtensor/default.nix
-+++ b/pkgs/development/libraries/xtensor/default.nix
-@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/xtensor-stack/xtensor/commit/77a650a8018e0be6fcc76bf66685ff352ae23ef1.patch";
-       hash = "sha256-vOdUzzsSK+lYcA7fZXWOTVV202GZC0DhkMMjzggnmWE=";
-     })
-+    # A single test fails on Darwin, see:
-+    # https://github.com/xtensor-stack/xtensor/issues/2718
-+    ./remove-failing-test_xinfo.patch
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/xtensor/remove-failing-test_xinfo.patch b/pkgs/development/libraries/xtensor/remove-failing-test_xinfo.patch
-new file mode 100644
-index 000000000000..c3352c453c59
---- /dev/null
-+++ b/pkgs/development/libraries/xtensor/remove-failing-test_xinfo.patch
-@@ -0,0 +1,12 @@
-+diff --git i/test/CMakeLists.txt w/test/CMakeLists.txt
-+index 46127597..727b66bd 100644
-+--- i/test/CMakeLists.txt
-++++ w/test/CMakeLists.txt
-+@@ -189,7 +189,6 @@ set(XTENSOR_TESTS
-+     test_xhistogram.cpp
-+     test_xpad.cpp
-+     test_xindex_view.cpp
-+-    test_xinfo.cpp
-+     test_xio.cpp
-+     test_xlayout.cpp
-+     test_xmanipulation.cpp
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268095
+base-commit: e65a3a2200fe9a2c8952f2e6d724ba0ed5a30dd9

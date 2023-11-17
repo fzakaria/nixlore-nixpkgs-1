@@ -1,35 +1,31 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/65] python-qt: add disable-warnings-if-gcc13
-Date: Fri, 17 Nov 2023 11:43:35 +0000
-Message-ID: <268097.patch.30e9253cad18@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/65] zeroc-ice: add disable-warnings-if-gcc13
+Date: Fri, 17 Nov 2023 11:43:36 +0000
+Message-ID: <268097.patch.d220d1130701@nixpkgs.nixlore.dev>
 In-Reply-To: <268097@nixpkgs.nixlore.dev>
 References: <268097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/30e9253cad180dd48f0ba4fb653df7d75ef046b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/d220d113070187a4cbe3faab909f8371b19ab4d8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d8ac178b4968..d591193d5ffb 100644
+index d591193d5ffb..2709976988c5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24623,10 +24623,10 @@ with pkgs;
+@@ -36915,7 +36915,7 @@ with pkgs;
  
-   pylode = callPackage ../misc/pylode { };
+   zerobin = callPackage ../applications/networking/zerobin { };
  
--  python-qt = callPackage ../development/libraries/python-qt {
-+  python-qt = disable-warnings-if-gcc13 (callPackage ../development/libraries/python-qt {
-     python = python3;
-     inherit (qt5) qmake qttools qtwebengine qtxmlpatterns;
--  };
-+  });
+-  zeroc-ice = callPackage ../development/libraries/zeroc-ice { };
++  zeroc-ice = disable-warnings-if-gcc13 (callPackage ../development/libraries/zeroc-ice { });
  
-   pyotherside = libsForQt5.callPackage ../development/libraries/pyotherside { };
+   zeroc-ice-cpp11 = zeroc-ice.override { cpp11 = true; };
  

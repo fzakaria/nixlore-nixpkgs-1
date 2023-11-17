@@ -1,47 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-ldap: 3.4.3 -> 3.4.4
-Date: Fri, 17 Nov 2023 21:56:07 +0000
-Message-ID: <268179.c1817163873@nixpkgs.nixlore.dev>
-In-Reply-To: <268179@nixpkgs.nixlore.dev>
-References: <268179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl538Packages.AppClusterSSH: skip failing test
+Date: Fri, 17 Nov 2023 21:57:13 +0000
+Message-ID: <268183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268179#issuecomment-1817163873
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268183
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268179` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package failed to build:
+failing test tries to trigger an error by creating the config file as a folder. error doesn't trigger. Couldn't determine why.
 
-- powerdns-admin
+## Things done
 
-  25 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- adenum
-- autofs5
-- etebase-server (python311Packages.etebase-server)
-- freeipa
-- ldapmonitor
-- python310Packages.django-auth-ldap
-- python310Packages.django-auth-ldap.dist
-- python310Packages.dogtag-pki
-- python310Packages.dogtag-pki.dist
-- python310Packages.etebase-server
-- python310Packages.ldappool
-- python310Packages.ldappool.dist
-- python310Packages.python-ldap
-- python310Packages.python-ldap.dist
-- python311Packages.django-auth-ldap
-- python311Packages.django-auth-ldap.dist
-- python311Packages.dogtag-pki
-- python311Packages.dogtag-pki.dist
-- python311Packages.ldappool
-- python311Packages.ldappool.dist
-- python311Packages.python-ldap
-- python311Packages.python-ldap.dist
-- silenthound
-- sssd
-- tandoor-recipes
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268183
+base-commit: 64782b0571238f00df529af417da354ab157c9be

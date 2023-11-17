@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blisp: silence implicit-function-declaration on Darwin
-Date: Fri, 17 Nov 2023 13:58:59 +0000
-Message-ID: <268069.c1816480172@nixpkgs.nixlore.dev>
-In-Reply-To: <268069@nixpkgs.nixlore.dev>
-References: <268069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smlfut: init at 1.1.0
+Date: Fri, 17 Nov 2023 14:11:12 +0000
+Message-ID: <268106.c1816500174@nixpkgs.nixlore.dev>
+In-Reply-To: <268106@nixpkgs.nixlore.dev>
+References: <268106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268069#issuecomment-1816480172
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268106#issuecomment-1816500174
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you please add `meta.platforms` to the package? Currently, ofborg detects no rebuilds on darwin.
+I think the hash is off? When I tried building, it wanted `sha256-Ta0nCVD8N1k88sCdN4RhcugBgkQE7NdclCUtubgS6HM=` instead of `sha256-e0N8vQgR5Lte3eNiTu9d7O6m0i3zAPu67yMpy3HqAlo=`. 
+
+After fixing that though, everything seems to work. Nice work!

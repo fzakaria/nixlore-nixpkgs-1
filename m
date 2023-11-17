@@ -1,27 +1,19 @@
-From: "liclac" <liclac@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-web: init at 0.1.0
-Date: Fri, 17 Nov 2023 20:05:59 +0000
-Message-ID: <267674.rc1397831717@nixpkgs.nixlore.dev>
-In-Reply-To: <267674.rc1394463330@nixpkgs.nixlore.dev>
-References: <267674@nixpkgs.nixlore.dev> <267674.rc1394463330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deliantra-server: use perl536; fix build
+Date: Fri, 17 Nov 2023 21:18:16 +0000
+Message-ID: <267659.r1737947380@nixpkgs.nixlore.dev>
+In-Reply-To: <267659@nixpkgs.nixlore.dev>
+References: <267659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267674#discussion_r1397831717
-X-GitHub-Login: liclac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267659#pullrequestreview-1737947380
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-web/package.nix b/pkgs/by-name/ni/nix-web/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +      --replace 'ExecStart=nix-web' "ExecStart=$out/bin/nix-web"
-> +  '';
-> +  postInstall = ''
-> +    install -m 644 -D nix-web/nix-web.service $out/lib/systemd/system/nix-web.service
-> +  '';
-> +
-> +  cargoBuildFlags = cargoFlags;
-> +  cargoTestFlags = cargoFlags;
+Approved.
 
-I'm gonna resolve this for now, but feel free to reopen ^^
+`nixpkgs-review` happy, nixos x86_64. Builds, aarch64-linux.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

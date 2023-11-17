@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] plasma-workspace: 5.27.9 -> 5.27.9.1
-Date: Fri, 17 Nov 2023 17:09:49 +0000
-Message-ID: <263840.c1816791542@nixpkgs.nixlore.dev>
-In-Reply-To: <263840@nixpkgs.nixlore.dev>
-References: <263840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages: Add cookbook, music (and update)
+Date: Fri, 17 Nov 2023 19:17:26 +0000
+Message-ID: <263587.c1816956851@nixpkgs.nixlore.dev>
+In-Reply-To: <263587@nixpkgs.nixlore.dev>
+References: <263587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263840#issuecomment-1816791542
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263587#issuecomment-1816956851
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1236
+looks like you have to rebase your PR since there's a merge conflict. maybe reset the branch with master, add the two apps and rerun generate.sh

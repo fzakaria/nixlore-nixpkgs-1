@@ -1,27 +1,21 @@
-From: "KUD-00" <KUD-00@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marcel: init at 0.22.2
-Date: Fri, 17 Nov 2023 12:02:35 +0000
-Message-ID: <267461.rc1397169797@nixpkgs.nixlore.dev>
-In-Reply-To: <267461.rc1396529889@nixpkgs.nixlore.dev>
-References: <267461@nixpkgs.nixlore.dev> <267461.rc1396529889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mariadb: updates
+Date: Fri, 17 Nov 2023 12:05:26 +0000
+Message-ID: <267521.c1816274455@nixpkgs.nixlore.dev>
+In-Reply-To: <267521@nixpkgs.nixlore.dev>
+References: <267521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1397169797
-X-GitHub-Login: KUD-00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267521#issuecomment-1816274455
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/marcel/default.nix b/pkgs/shells/marcel/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  doCheck = false; # cause the tests provided by marcel will read/write $HOME/.local/share/marcel and /tmp and use sudo
-> +
-> +  postFixup = ''
-> +    substituteInPlace $out/bin/marcel \
-> +    --replace python3 ${python3}/bin/python3
-> +    wrapProgram $out/bin/marcel \
-> +    --prefix PYTHONPATH : "$program_PYTHONPATH"
-> +    '';
+> I think some explanation is needed why 10.10 is going but e.g. 10.6 is staying.
 
-it makes sense, thank you!
+Where would you like me to put such an explanation?
+
+I had hoped the diff was self-explanatory, since I'm deleting code that says "Supported until 2023-11-17. TODO: remove ahead of 23.11 branchoff".
+
+Should I rephrase the alias to say something like "because it is end of life upstream"? I just copied the one from `mariadb_104`.

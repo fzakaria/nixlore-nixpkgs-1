@@ -1,51 +1,42 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: geoserver: errors during startup
-Date: Fri, 17 Nov 2023 19:37:17 +0000
-Message-ID: <268157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.google-cloud-org-policy: 1.8.2 -> 1.8.3
+Date: Fri, 17 Nov 2023 19:40:38 +0000
+Message-ID: <268158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268157
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268158
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Multiple error messages are printed when geoserver is started using `geoserver-startup`.
+Changelog: https://github.com/googleapis/python-org-policy/blob/v1.8.3/CHANGELOG.md
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create shell containing geoserver package
-```
-nix shell nixpkgs#geoserver
-```
-2. Start geoserver using provided script
-```
-geoserver-startup
+## Description of changes
 
-20:32:00 ERROR  [geoserver.logging] - Could not reconfigure LOG4J loggers
-java.lang.IllegalArgumentException: Unable to create directory /nix/store/k48mvamdl41r60g4pr93nkm7r1najrr6-geoserver-2.23.0/share/geoserver/webapps/geoserver/data
+## Things done
 
-20:32:01 ERROR  [context.ContextLoader] - Context initialization failed
-org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'gwcXmlConfigResourceProvider' defined in URL [jar:file:/nix/store/k48mvamdl41r60g4pr93nkm7r1najrr6-geoserver-2.23.0/share/geoserver/webapps/geoserver/WEB-INF/lib/gs-gwc-2.23.0.jar!/geowebcache-core-context.xml]: Bean instantiation via constructor failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.geoserver.gwc.config.GeoserverXMLResourceProvider]: Constructor threw exception; nested exception is java.lang.IllegalStateException: Unable to create /nix/store/k48mvamdl41r60g4pr93nkm7r1najrr6-geoserver-2.23.0/share/geoserver/webapps/geoserver/data
-```
-### Expected behavior
-Script should run without errors.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/268157
+GitHub: https://github.com/NixOS/nixpkgs/pull/268158
+base-commit: 7870f05ada73ad75aa769b16c73f4b4ccb26cbad

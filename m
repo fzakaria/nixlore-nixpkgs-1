@@ -1,15 +1,19 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: allow for bootspec-less generations
-Date: Fri, 17 Nov 2023 00:56:01 +0000
-Message-ID: <267985.c1815566371@nixpkgs.nixlore.dev>
-In-Reply-To: <267985@nixpkgs.nixlore.dev>
-References: <267985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hachimarupop: init at 2022.07.12
+Date: Fri, 17 Nov 2023 00:57:27 +0000
+Message-ID: <267767.c1815567536@nixpkgs.nixlore.dev>
+In-Reply-To: <267767@nixpkgs.nixlore.dev>
+References: <267767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267985#issuecomment-1815566371
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267767#issuecomment-1815567536
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the ofborg run made me realize the `synthesize` tool is not working for `aarch64-linux`, I've opened a PR upstream and added a patch for now.
+Result of `nixpkgs-review pr 267767` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- hachimarupop

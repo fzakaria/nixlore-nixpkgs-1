@@ -1,77 +1,58 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cudatext: fix patch
-Date: Fri, 17 Nov 2023 08:30:01 +0000
-Message-ID: <268057.patch.fdd16da0bb94@nixpkgs.nixlore.dev>
-In-Reply-To: <268057@nixpkgs.nixlore.dev>
-References: <268057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.xnd: fix python311 build with upstream patch
+Date: Fri, 17 Nov 2023 08:31:29 +0000
+Message-ID: <268058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268057/commits/fdd16da0bb94f570f950f9bd0b19671171658f1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268058
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #262783
----
- .../applications/editors/cudatext/default.nix |  7 +++--
- .../editors/cudatext/proc_globdata.patch      | 30 +++++++++++++++++++
- 2 files changed, 34 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/editors/cudatext/proc_globdata.patch
+Fix renamed functions and moved header file. package builds and unit tests pass. Patch submitted and merged upstream as
+https://github.com/xnd-project/xnd/pull/48
 
-diff --git a/pkgs/applications/editors/cudatext/default.nix b/pkgs/applications/editors/cudatext/default.nix
-index 7ea83aa23461..ad67837b3892 100644
---- a/pkgs/applications/editors/cudatext/default.nix
-+++ b/pkgs/applications/editors/cudatext/default.nix
-@@ -47,11 +47,12 @@ stdenv.mkDerivation rec {
-     hash = "sha256-ke7i0eeZHEsVhtzaS0AeLQOrYE1F+ppCwjR2TWeJQPA=";
-   };
- 
-+  patches = [ ./proc_globdata.patch ];
-+
-   postPatch = ''
-     substituteInPlace app/proc_globdata.pas \
--      --replace "/usr/share/cudatext" "$out/share/cudatext" \
--      --replace "libpython3.so" "${python3}/lib/libpython${python3.pythonVersion}.so" \
--      --replace "AllowProgramUpdates:= true;" "AllowProgramUpdates:= false;"
-+      --subst-var out \
-+      --subst-var-by python3 ${python3}
-   '';
- 
-   nativeBuildInputs = [ lazarus fpc ]
-diff --git a/pkgs/applications/editors/cudatext/proc_globdata.patch b/pkgs/applications/editors/cudatext/proc_globdata.patch
-new file mode 100644
-index 000000000000..b89476bb5fcb
---- /dev/null
-+++ b/pkgs/applications/editors/cudatext/proc_globdata.patch
-@@ -0,0 +1,30 @@
-+diff --git i/app/proc_globdata.pas w/app/proc_globdata.pas
-+index d161b09c7..0fcfbdc09 100644
-+--- i/app/proc_globdata.pas
-++++ w/app/proc_globdata.pas
-+@@ -1342,6 +1342,7 @@ begin
-+ 
-+   {$ifdef unix}
-+   for Dir in [
-++              '@python3@/lib',
-+               '/usr/lib64',
-+               '/usr/lib',
-+               '/usr/lib/x86_64-linux-gnu'
-+@@ -1364,7 +1365,7 @@ var
-+ function GetDirPrecopy: string;
-+ begin
-+   {$ifdef linux}
-+-  exit('/usr/share/cudatext');
-++  exit('@out@/share/cudatext');
-+   {$endif}
-+ 
-+   {$ifdef darwin}
-+@@ -2056,7 +2057,7 @@ begin
-+     FindWrapAtEdge_Delay:= 350;
-+     FindWrapAtEdge_ThemeItem:= ''; //'EdMarkedRangeBg';
-+ 
-+-    AllowProgramUpdates:= true;
-++    AllowProgramUpdates:= false;
-+     EscapeClose:= false;
-+     EscapeCloseConsole:= true;
-+     EscapeCloseFinder:= true;
+ZHF #265948
+https://hydra.nixos.org/build/239056417
+Result of `nixpkgs-review pr 268058` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python310Packages.gumath
+- python310Packages.gumath.dist
+- python310Packages.xnd
+- python310Packages.xnd.dist
+- python311Packages.gumath
+- python311Packages.gumath.dist
+- python311Packages.xnd
+- python311Packages.xnd.dist
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268058
+base-commit: 2542afeb0d81db4d1e5bc8df8354cbdcc29c2f53

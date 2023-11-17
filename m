@@ -1,31 +1,31 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/65] memorymapping: disable-warnings-if-gcc13
-Date: Fri, 17 Nov 2023 11:43:52 +0000
-Message-ID: <268097.patch.b40ab4620f22@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/65] python3Packages.fasttext: disable-warnings-if-gcc13
+Date: Fri, 17 Nov 2023 11:43:53 +0000
+Message-ID: <268097.patch.2ba85dbf241e@nixpkgs.nixlore.dev>
 In-Reply-To: <268097@nixpkgs.nixlore.dev>
 References: <268097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/b40ab4620f2279c7f0d64bf4d0b6057bb86dc598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/2ba85dbf241e3e9193d8f7798edbb0273d0393cf
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
+ pkgs/top-level/python-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23a1ae6a267d..445da4b04523 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23916,7 +23916,7 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ab79b6fa932d..6da9769311be 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3889,7 +3889,7 @@ self: super: with self; {
  
-   mediastreamer-openh264 = callPackage ../development/libraries/mediastreamer/msopenh264.nix { };
+   fastrlock = callPackage ../development/python-modules/fastrlock { };
  
--  memorymapping = callPackage ../development/libraries/memorymapping { };
-+  memorymapping = disable-warnings-if-gcc13 (callPackage ../development/libraries/memorymapping { });
-   memorymappingHook = makeSetupHook {
-     name = "memorymapping-hook";
-     propagatedBuildInputs = [ memorymapping ];
+-  fasttext = callPackage ../development/python-modules/fasttext { };
++  fasttext = pkgs.disable-warnings-if-gcc13 (callPackage ../development/python-modules/fasttext { });
+ 
+   fasttext-predict = callPackage ../development/python-modules/fasttext-predict { };
+ 

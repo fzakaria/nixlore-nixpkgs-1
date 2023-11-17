@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scarab: 2.1.0.0 -> 2.5.0.0
-Date: Fri, 17 Nov 2023 06:52:06 +0000
-Message-ID: <264512.c1815831401@nixpkgs.nixlore.dev>
-In-Reply-To: <264512@nixpkgs.nixlore.dev>
-References: <264512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog-5_1: 5.1.4 -> 5.1.7
+Date: Fri, 17 Nov 2023 08:18:08 +0000
+Message-ID: <264261.c1815919487@nixpkgs.nixlore.dev>
+In-Reply-To: <264261@nixpkgs.nixlore.dev>
+References: <264261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264512#issuecomment-1815831401
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264261#issuecomment-1815919487
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 264261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1235
+  1 package built:
+
+- graylog-5_1

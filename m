@@ -1,47 +1,48 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/65] openmw.tes3mp: disable-warnings-if-gcc13
-Date: Fri, 17 Nov 2023 11:43:58 +0000
-Message-ID: <268097.patch.9a147505de0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/65] python-qt: hit it in the head with a hammer
+Date: Fri, 17 Nov 2023 11:43:59 +0000
+Message-ID: <268097.patch.259841c31f25@nixpkgs.nixlore.dev>
 In-Reply-To: <268097@nixpkgs.nixlore.dev>
 References: <268097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/9a147505de0b25caa95991a430b5e2b0883823ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/259841c31f257daf7aa5388bd7e3766bf2067a6a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/openmw/tes3mp.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/openmw/tes3mp.nix b/pkgs/games/openmw/tes3mp.nix
-index 48454b42df29..5662f2356833 100644
---- a/pkgs/games/openmw/tes3mp.nix
-+++ b/pkgs/games/openmw/tes3mp.nix
-@@ -7,13 +7,14 @@
- , luajit
- , makeWrapper
- , symlinkJoin
-+, disable-warnings-if-gcc13
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7592ed4ce93e..755c33bb01ef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24626,9 +24626,15 @@ with pkgs;
  
- # revisions are taken from https://github.com/GrimKriegor/TES3MP-deploy
+   pylode = callPackage ../misc/pylode { };
  
- let
-   # raknet could also be split into dev and lib outputs
--  raknet = stdenv.mkDerivation {
-+  raknet = disable-warnings-if-gcc13 (stdenv.mkDerivation {
-     pname = "raknet";
-     version = "unstable-2020-01-19";
+-  python-qt = disable-warnings-if-gcc13 (callPackage ../development/libraries/python-qt {
++  python-qt = (callPackage ../development/libraries/python-qt {
+     python = python3;
+-    inherit (qt5) qmake qttools qtwebengine qtxmlpatterns;
++    inherit (builtins.mapAttrs (_: pkg: pkg.override (previousArgs: lib.optionalAttrs (previousArgs ? stdenv) { stdenv = gcc12Stdenv; })) qt5)
++      qmake qttools qtwebengine qtxmlpatterns;
++    stdenv = gcc12Stdenv;
++  })
++  .overrideAttrs(previousAttrs: {
++    NIX_CFLAGS_COMPILE = "-w";
++    meta = previousAttrs.meta // { broken = true; };
+   });
  
-@@ -35,7 +36,7 @@ let
-     installPhase = ''
-       install -Dm555 lib/libRakNetLibStatic.a $out/lib/libRakNetLibStatic.a
-     '';
--  };
-+  });
+   pyotherside = libsForQt5.callPackage ../development/libraries/pyotherside { };
+@@ -25643,6 +25649,7 @@ with pkgs;
  
-   coreScripts = stdenv.mkDerivation {
-     pname = "corescripts";
+   wxSVG = callPackage ../development/libraries/wxSVG {
+     wxGTK = wxGTK32;
++    stdenv = gcc12Stdenv;
+   };
+ 
+   wtk = callPackage ../development/libraries/wtk { };

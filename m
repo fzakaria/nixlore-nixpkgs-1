@@ -1,15 +1,17 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: 3.5.2 -> 3.6.0
-Date: Fri, 17 Nov 2023 06:49:19 +0000
-Message-ID: <264504.closed.1700203759@nixpkgs.nixlore.dev>
-In-Reply-To: <264504@nixpkgs.nixlore.dev>
-References: <264504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scarab: 2.1.0.0 -> 2.5.0.0
+Date: Fri, 17 Nov 2023 06:52:06 +0000
+Message-ID: <264512.c1815831401@nixpkgs.nixlore.dev>
+In-Reply-To: <264512@nixpkgs.nixlore.dev>
+References: <264512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264504
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264512#issuecomment-1815831401
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1235

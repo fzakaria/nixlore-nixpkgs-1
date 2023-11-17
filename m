@@ -1,18 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libwacom: disable tests if isPower
-Date: Fri, 17 Nov 2023 05:12:09 +0000
-Message-ID: <268031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwacom: disable tests if isPower
+Date: Fri, 17 Nov 2023 05:12:10 +0000
+Message-ID: <268031.patch.2e79a3228e26@nixpkgs.nixlore.dev>
+In-Reply-To: <268031@nixpkgs.nixlore.dev>
+References: <268031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268031/commits/2e79a3228e264e89f4546dba59052fa5749ad528
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 One of the tests times out on PowerPC.
+
 ```
 libwacom-powerpc64le-linux>
 libwacom-powerpc64le-linux> Ok:                 5
@@ -21,30 +22,24 @@ libwacom-powerpc64le-linux> Fail:               0
 libwacom-powerpc64le-linux> Unexpected Pass:    0
 libwacom-powerpc64le-linux> Skipped:            1
 libwacom-powerpc64le-linux> Timeout:            1
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+``
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268031
-base-commit: b84fc2365fa5cc719137c937fe48f6190d44bf1e
+ pkgs/development/libraries/libwacom/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
+index 254769349b15..2fbb29347d42 100644
+--- a/pkgs/development/libraries/libwacom/default.nix
++++ b/pkgs/development/libraries/libwacom/default.nix
+@@ -41,7 +41,10 @@ stdenv.mkDerivation rec {
+     libgudev
+   ];
+ 
+-  doCheck = stdenv.hostPlatform == stdenv.buildPlatform && lib.meta.availableOn stdenv.hostPlatform valgrind;
++  doCheck = stdenv.hostPlatform == stdenv.buildPlatform
++            && lib.meta.availableOn stdenv.hostPlatform valgrind
++            && !stdenv.hostPlatform.isPower  # one test times out
++  ;
+ 
+   mesonFlags = [
+     "-Dtests=${if doCheck then "enabled" else "disabled"}"

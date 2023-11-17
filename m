@@ -1,30 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smlfut: init at 1.1.0
-Date: Fri, 17 Nov 2023 23:41:39 +0000
-Message-ID: <268106.rc1397995277@nixpkgs.nixlore.dev>
-In-Reply-To: <268106@nixpkgs.nixlore.dev>
-References: <268106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-ldap: 3.4.3 -> 3.4.4
+Date: Fri, 17 Nov 2023 23:41:47 +0000
+Message-ID: <268179.rc1397995328@nixpkgs.nixlore.dev>
+In-Reply-To: <268179.rc1397989865@nixpkgs.nixlore.dev>
+References: <268179@nixpkgs.nixlore.dev> <268179.rc1397989865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268106#discussion_r1397995277
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268179#discussion_r1397995328
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/smlfut/default.nix b/pkgs/development/tools/smlfut/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
+> @@ -2,27 +2,41 @@
 > [...]
-> +  '';
+> -, pythonAtLeast
+>  , pythonOlder
+> -, pytestCheckHook
 > +
-> +  meta = with lib; {
-> +    description = "Generic package manager for Standard ML libraries and programs";
-> +    homepage = "https://github.com/diku-dk/smlfut";
-> +    license = licenses.gpl3Plus;
-> +    platforms = mlton.meta.platforms;
-> +    maintainers = with maintainers; [ athas ];
+> +# build-system
+> +, setuptools
+> +
+> +# native dependencies
 
-```suggestion
-    maintainers = with maintainers; [ athas ];
-    mainProgram = "smlfut";
-```
+Same comment style as in the python documentation for nixpkgs, coincidentally contributed by me. https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-function-buildpythonpackage-function
+
+To me organizing them like this is preferable to making it an opaque list without context.

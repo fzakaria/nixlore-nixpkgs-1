@@ -1,19 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] protonvpn-gui: 1.12.0 -> 4.1.0-unstable-2023-10-25, protonvpn-gui_legacy: init at 1.12.0
-Date: Fri, 17 Nov 2023 16:04:42 +0000
-Message-ID: <267259.r1737360199@nixpkgs.nixlore.dev>
-In-Reply-To: <267259@nixpkgs.nixlore.dev>
-References: <267259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer-bin: 2023.1026.0 -> 2023.1114.1
+Date: Fri, 17 Nov 2023 17:17:35 +0000
+Message-ID: <267475.c1816802486@nixpkgs.nixlore.dev>
+In-Reply-To: <267475@nixpkgs.nixlore.dev>
+References: <267475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259#pullrequestreview-1737360199
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267475#issuecomment-1816802486
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Builds and runs for me :)
-
-Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1237

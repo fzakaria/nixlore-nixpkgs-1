@@ -1,44 +1,42 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CHOWTapeModel: 2.10.0 -> 2.11.4
-Date: Fri, 17 Nov 2023 13:46:55 +0000
-Message-ID: <268076.rc1397338759@nixpkgs.nixlore.dev>
-In-Reply-To: <268076.rc1397074745@nixpkgs.nixlore.dev>
-References: <268076@nixpkgs.nixlore.dev> <268076.rc1397074745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-gtk-theme: 7.2.0 -> 7.3.0
+Date: Fri, 17 Nov 2023 13:51:18 +0000
+Message-ID: <268115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268076#discussion_r1397338759
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268115
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/CHOWTapeModel/default.nix b/pkgs/applications/audio/CHOWTapeModel/default.nix
-> @@ -41,36 +76,51 @@ stdenv.mkDerivation rec {
->      libsepol
->      libsysprof-capture
->      libthai
-> +    libuuid
->      libxkbcommon
->      lv2
->      pcre
-> +    pcre2
+https://github.com/elementary/stylesheet/compare/7.2.0...7.3.0
 
-Good question, I went after what the configuration tool reported as missing. When I remove `pcre2` it says:
+## Description of changes
 
-```
-Package libpcre2-8 was not found in the pkg-config search path.
-Perhaps you should add the directory containing `libpcre2-8.pc'
-to the PKG_CONFIG_PATH environment variable
-Package 'libpcre2-8', required by 'glib-2.0', not found
-```
+## Things done
 
-When I remove `pcre`, I get:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-Package libpcre was not found in the pkg-config search path.
-Perhaps you should add the directory containing `libpcre.pc'
-to the PKG_CONFIG_PATH environment variable
-Package 'libpcre', required by 'libselinux', not found
-```
-
-I haven't checked if they are truly required or if the build succeeds without, though,
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268115
+base-commit: 1807869324717cb414f6655ed923d8392880d764

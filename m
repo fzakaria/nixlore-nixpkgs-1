@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 4.0.1 -> 4.0.2
-Date: Fri, 17 Nov 2023 06:39:29 +0000
-Message-ID: <267971.c1815821579@nixpkgs.nixlore.dev>
-In-Reply-To: <267971@nixpkgs.nixlore.dev>
-References: <267971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mldoc: 1.5.6 -> 1.5.8
+Date: Fri, 17 Nov 2023 06:40:28 +0000
+Message-ID: <268001.merged.1700203228@nixpkgs.nixlore.dev>
+In-Reply-To: <268001@nixpkgs.nixlore.dev>
+References: <268001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267971#issuecomment-1815821579
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268001
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267971` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- singularity
-- singularity-overriden-nixos
-- udocker
-- udocker.dist
+Merged into master as 5354f24b3cf5196fe5bfe767d520ffb5d3aa2027.

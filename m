@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rke: 1.4.10 -> 1.4.11
-Date: Fri, 17 Nov 2023 14:45:47 +0000
-Message-ID: <267908.merged.1700232347@nixpkgs.nixlore.dev>
-In-Reply-To: <267908@nixpkgs.nixlore.dev>
-References: <267908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 303 -> 305
+Date: Fri, 17 Nov 2023 14:55:53 +0000
+Message-ID: <268054.merged.1700232953@nixpkgs.nixlore.dev>
+In-Reply-To: <268054@nixpkgs.nixlore.dev>
+References: <268054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267908
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268054
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 139ccb05544a8460ec48bee1f9d84e17604d8a46.
+Merged into master as 3ec6faae491d96a133cf42d94f9a4ad6abbe7ca2.

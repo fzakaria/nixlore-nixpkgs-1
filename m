@@ -1,91 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskell.compiler.integer-simple: construct using include list
-Date: Fri, 17 Nov 2023 10:40:25 +0000
-Message-ID: <268082.patch.d80a2803a878@nixpkgs.nixlore.dev>
-In-Reply-To: <268082@nixpkgs.nixlore.dev>
-References: <268082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hledger-utils: 1.13.2 -> 1.14.0
+Date: Fri, 17 Nov 2023 10:40:40 +0000
+Message-ID: <268065.merged.1700217640@nixpkgs.nixlore.dev>
+In-Reply-To: <268065@nixpkgs.nixlore.dev>
+References: <268065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268082/commits/d80a2803a8783dd050e73fa7ce642c0e8527be53
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268065
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There won't be any new integer-simple compilers and they are already in
-the minority, so converting the mechanism to an include list is much
-better. Maybe native-bignum should now become an exclude list
-additionally?
-
-Verified that nix-env -qaP -A haskell.compiler output stays identical.
----
- pkgs/top-level/haskell-packages.nix | 42 ++++++-----------------------
- 1 file changed, 8 insertions(+), 34 deletions(-)
-
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index eed0502749c9..b8f11100d39c 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -1,38 +1,12 @@
- { buildPackages, pkgsBuildTarget, pkgs, newScope, stdenv }:
- 
- let
--  # These are attributes in compiler and packages that don't support integer-simple.
--  integerSimpleExcludes = [
--    "ghc865Binary"
--    "ghc8102Binary"
--    "ghc8107Binary"
--    "ghc924Binary"
--    "ghcjs"
--    "ghcjs810"
--    "integer-simple"
--    "native-bignum"
--    "ghc902"
--    "ghc90"
--    "ghc924"
--    "ghc925"
--    "ghc926"
--    "ghc927"
--    "ghc928"
--    "ghc92"
--    "ghc942"
--    "ghc943"
--    "ghc944"
--    "ghc945"
--    "ghc946"
--    "ghc947"
--    "ghc948"
--    "ghc94"
--    "ghc96"
--    "ghc962"
--    "ghc963"
--    "ghc981"
--    "ghc98"
--    "ghcHEAD"
-+  # These are attributes in compiler that support integer-simple.
-+  integerSimpleIncludes = [
-+    "ghc88"
-+    "ghc884"
-+    "ghc810"
-+    "ghc8107"
-   ];
- 
-   nativeBignumIncludes = [
-@@ -463,7 +437,7 @@ in {
-     # build with integer-simple instead of integer-gmp.
-     integer-simple = let
-       integerSimpleGhcNames = pkgs.lib.filter
--        (name: ! builtins.elem name integerSimpleExcludes)
-+        (name: builtins.elem name integerSimpleIncludes)
-         (pkgs.lib.attrNames compiler);
-     in pkgs.recurseIntoAttrs (pkgs.lib.genAttrs
-       integerSimpleGhcNames
-@@ -626,7 +600,7 @@ in {
-     integer-simple =
-       let
-         integerSimpleGhcNames = pkgs.lib.filter
--          (name: ! builtins.elem name integerSimpleExcludes)
-+          (name: builtins.elem name integerSimpleIncludes)
-           (pkgs.lib.attrNames packages);
-       in
-       pkgs.lib.genAttrs integerSimpleGhcNames
+Merged into master as 02049fd711f7d77c7518acdd4a589f196e42b330.

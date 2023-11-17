@@ -1,27 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-ldap: 3.4.3 -> 3.4.4
-Date: Fri, 17 Nov 2023 23:44:54 +0000
-Message-ID: <268179.rc1397996313@nixpkgs.nixlore.dev>
-In-Reply-To: <268179.rc1397992757@nixpkgs.nixlore.dev>
-References: <268179@nixpkgs.nixlore.dev> <268179.rc1397992757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smlfut: init at 1.1.0
+Date: Fri, 17 Nov 2023 23:45:16 +0000
+Message-ID: <268106.rc1397996415@nixpkgs.nixlore.dev>
+In-Reply-To: <268106@nixpkgs.nixlore.dev>
+References: <268106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268179#discussion_r1397996313
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268106#discussion_r1397996415
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
-> @@ -53,7 +67,9 @@ buildPythonPackage rec {
-> [...]
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17284,6 +17284,8 @@ with pkgs;
 >  
->    meta = with lib; {
-> +    changelog = "https://github.com/python-ldap/python-ldap/releases/tag/python-ldap-${version}";
->      description = "Python modules for implementing LDAP clients";
-> +    downloadPage = "https://github.com/python-ldap/python-ldap";
->      homepage = "https://www.python-ldap.org/";
->      license = licenses.psfl;
->    };
+>    smlpkg = callPackage ../tools/package-management/smlpkg { };
+>  
+> +  smlfut = callPackage ../development/tools/smlfut { };
 
-No worries!
+Consider moving to `pkgs/by-name/sm/smlfut/package.nix` instead.

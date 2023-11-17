@@ -1,15 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyprland: 1.4.1 -> 1.5.3
-Date: Thu, 16 Nov 2023 22:49:33 +0000
-Message-ID: <267044.merged.1700174973@nixpkgs.nixlore.dev>
-In-Reply-To: <267044@nixpkgs.nixlore.dev>
-References: <267044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desktop-file-utils: 0.26 -> 0.27
+Date: Fri, 17 Nov 2023 00:51:03 +0000
+Message-ID: <266996.r1735806521@nixpkgs.nixlore.dev>
+In-Reply-To: <266996@nixpkgs.nixlore.dev>
+References: <266996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267044
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266996#pullrequestreview-1735806521
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32a8f4c4d9f0334503dcecd0cc08b76b585739d6.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>

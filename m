@@ -1,40 +1,59 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snyk: 1.1207.0 -> 1.1248.0
-Date: Fri, 17 Nov 2023 09:35:29 +0000
-Message-ID: <268066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snyk: 1.1207.0 -> 1.1248.0
+Date: Fri, 17 Nov 2023 09:35:30 +0000
+Message-ID: <268066.patch.9eff21b373b3@nixpkgs.nixlore.dev>
+In-Reply-To: <268066@nixpkgs.nixlore.dev>
+References: <268066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268066/commits/9eff21b373b386bd4ac6038532dd23ee56ad59c8
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268066
-base-commit: d24767aa8b609be59306861f16a4e8bc24723099
+ .../tools/analysis/snyk/default.nix           | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/snyk/default.nix b/pkgs/development/tools/analysis/snyk/default.nix
+index 9cc58cf405d9..4c901c58f031 100644
+--- a/pkgs/development/tools/analysis/snyk/default.nix
++++ b/pkgs/development/tools/analysis/snyk/default.nix
+@@ -1,19 +1,32 @@
+-{ buildNpmPackage, fetchFromGitHub, nodePackages, python3, lib }:
++{ buildNpmPackage, fetchFromGitHub, lib, stdenv, testers, snyk }:
+ 
+ buildNpmPackage rec {
+   pname = "snyk";
+-  version = "1.1207.0";
++  version = "1.1248.0";
+ 
+   src = fetchFromGitHub {
+     owner = "snyk";
+     repo = "cli";
+     rev = "v${version}";
+-    hash = "sha256-wEXE+dcAfBK7fuoB23RdPSbJCaovB5sXrFO0QGyf+aw=";
++    hash = "sha256-pdjua3dMHM/21E6NxxsZu3OAMMrW+OCzci+lvWznNdM=";
+   };
+ 
+-  npmDepsHash = "sha256-j3lMQh8++pb/00d9H2v7QBkpxIJdsuRQoFkNiQbvnF4=";
++  npmDepsHash = "sha256-6cQjSJRXtj97pS8vBzohjSwC44GYv1BvFii15bm/reE=";
++
++  postPatch = ''
++    substituteInPlace package.json --replace '"version": "1.0.0-monorepo"' '"version": "${version}"'
++  '';
++
++  env.NIX_CFLAGS_COMPILE =
++    # Fix error: no member named 'aligned_alloc' in the global namespace
++    lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) "-D_LIBCPP_HAS_NO_LIBRARY_ALIGNED_ALLOCATION=1";
++
+   npmBuildScript = "build:prod";
+ 
++  passthru.tests.version = testers.testVersion {
++    package = snyk;
++  };
++
+   meta = with lib; {
+     description = "Scans and monitors projects for security vulnerabilities";
+     homepage = "https://snyk.io";

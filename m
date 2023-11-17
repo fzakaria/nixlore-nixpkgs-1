@@ -1,17 +1,27 @@
-From: "atalii" <atalii@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.python-ldap: 3.4.3 -> 3.4.4
-Date: Fri, 17 Nov 2023 23:43:58 +0000
-Message-ID: <268179.r1738102558@nixpkgs.nixlore.dev>
-In-Reply-To: <268179@nixpkgs.nixlore.dev>
-References: <268179@nixpkgs.nixlore.dev>
+Date: Fri, 17 Nov 2023 23:44:54 +0000
+Message-ID: <268179.rc1397996313@nixpkgs.nixlore.dev>
+In-Reply-To: <268179.rc1397992757@nixpkgs.nixlore.dev>
+References: <268179@nixpkgs.nixlore.dev> <268179.rc1397992757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268179#pullrequestreview-1738102558
-X-GitHub-Login: atalii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268179#discussion_r1397996313
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
+> @@ -53,7 +67,9 @@ buildPythonPackage rec {
+> [...]
+>  
+>    meta = with lib; {
+> +    changelog = "https://github.com/python-ldap/python-ldap/releases/tag/python-ldap-${version}";
+>      description = "Python modules for implementing LDAP clients";
+> +    downloadPage = "https://github.com/python-ldap/python-ldap";
+>      homepage = "https://www.python-ldap.org/";
+>      license = licenses.psfl;
+>    };
 
-Reviewed-by: atalii <atalii@users.noreply.github.com>
+No worries!

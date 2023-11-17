@@ -1,44 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmctl: 1.13.1 -> 1.13.2
-Date: Fri, 17 Nov 2023 07:31:16 +0000
-Message-ID: <268052.patch.9f6c745973d0@nixpkgs.nixlore.dev>
-In-Reply-To: <268052@nixpkgs.nixlore.dev>
-References: <268052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.msprime: apply upstream patch; fix build
+Date: Fri, 17 Nov 2023 07:32:08 +0000
+Message-ID: <268053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268052/commits/9f6c745973d055e0f24dbf3d3befec2fef69147e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268053
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/cmctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+fix 2 unittests with an upstream patch.
+https://hydra.nixos.org/build/239201097
+ZHF: #265948
+Result of `nixpkgs-review pr 268053` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/cmctl/default.nix b/pkgs/applications/networking/cluster/cmctl/default.nix
-index 8396889f532b..5d2804251146 100644
---- a/pkgs/applications/networking/cluster/cmctl/default.nix
-+++ b/pkgs/applications/networking/cluster/cmctl/default.nix
-@@ -8,18 +8,18 @@
- 
- buildGoModule rec {
-   pname = "cmctl";
--  version = "1.13.1";
-+  version = "1.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "cert-manager";
-     repo = "cert-manager";
-     rev = "v${version}";
--    hash = "sha256-l0D7uVoYTwiVI+b8yYpsJk/eAG5XYidR9CaQ595aTjw=";
-+    hash = "sha256-TfFdHKXbbi0yqvyQjZArY9GbkwjUq1Z00UuNAldyDuc=";
-   };
- 
-   sourceRoot = "${src.name}/cmd/ctl";
- 
--  vendorHash = "sha256-3Ws2ObyBVYog7oVqHeEgIeWeRQpV1Z+Clilp8wI/PUA=";
-+  vendorHash = "sha256-63XxGvVsIRDpQ0ri6VkjciyD+k7eEMBcg0w8NU8ypYs=";
- 
-   ldflags = [
-     "-s"
+  8 packages built:
+
+- python310Packages.msprime
+- python310Packages.msprime.dist
+- python310Packages.pyslim
+- python310Packages.pyslim.dist
+- python311Packages.msprime
+- python311Packages.msprime.dist
+- python311Packages.pyslim
+- python311Packages.pyslim.dist
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268053
+base-commit: c757e9bd77b16ca2e03c89bf8bc9ecb28e0c06ad

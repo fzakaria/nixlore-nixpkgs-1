@@ -1,94 +1,54 @@
 From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] geos: rename geos311 to geos_3_11
-Date: Fri, 17 Nov 2023 16:00:13 +0000
-Message-ID: <268130.patch.0d883c3cea84@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.shapely: rename shapely18 to shapely_1_8
+Date: Fri, 17 Nov 2023 16:00:14 +0000
+Message-ID: <268130.patch.8b5d46f1ce15@nixpkgs.nixlore.dev>
 In-Reply-To: <268130@nixpkgs.nixlore.dev>
 References: <268130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268130/commits/0d883c3cea84a796499780d91930e7ca9633d387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268130/commits/8b5d46f1ce15b75312c17b999a47fdd351a3b0a9
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygeos/default.nix | 4 ++--
- pkgs/development/python-modules/shapely/1.8.nix    | 8 ++++----
- pkgs/top-level/all-packages.nix                    | 2 +-
- 3 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/ki/kikit/default.nix  | 4 ++--
+ pkgs/top-level/python-packages.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygeos/default.nix b/pkgs/development/python-modules/pygeos/default.nix
-index 3a5759dfb67a..1e4d15c88089 100644
---- a/pkgs/development/python-modules/pygeos/default.nix
-+++ b/pkgs/development/python-modules/pygeos/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , python
--, geos311
-+, geos_3_11
- , pytestCheckHook
- , cython
- , numpy
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [
--    geos311 # for geos-config
-+    geos_3_11 # for geos-config
-     cython
+diff --git a/pkgs/by-name/ki/kikit/default.nix b/pkgs/by-name/ki/kikit/default.nix
+index 9d6d8375e634..886cca973837 100644
+--- a/pkgs/by-name/ki/kikit/default.nix
++++ b/pkgs/by-name/ki/kikit/default.nix
+@@ -16,7 +16,7 @@
+ , pcbnew-transition
+ , pybars3
+ , versioneer
+-, shapely18
++, shapely_1_8
+ }:
+ let
+   solidpython = callPackage ./solidpython { };
+@@ -46,7 +46,7 @@ buildPythonApplication rec {
+     pcbnew-transition
+     pybars3
+     # https://github.com/yaqwsx/KiKit/issues/574
+-    shapely18
++    shapely_1_8
+     # https://github.com/yaqwsx/KiKit/issues/576
+     solidpython
    ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cebbd1d18198..85771452287d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12933,7 +12933,7 @@ self: super: with self; {
  
-diff --git a/pkgs/development/python-modules/shapely/1.8.nix b/pkgs/development/python-modules/shapely/1.8.nix
-index 2afbdba3d79b..28a248af0bed 100644
---- a/pkgs/development/python-modules/shapely/1.8.nix
-+++ b/pkgs/development/python-modules/shapely/1.8.nix
-@@ -7,7 +7,7 @@
- , substituteAll
+   shapely = callPackage ../development/python-modules/shapely { };
  
- , cython
--, geos311
-+, geos_3_11
- , numpy
- , oldest-supported-numpy
- , setuptools
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   };
+-  shapely18 = callPackage ../development/python-modules/shapely/1.8.nix { };
++  shapely_1_8 = callPackage ../development/python-modules/shapely/1.8.nix { };
  
-   # Environment variable used in shapely/_buildcfg.py
--  GEOS_LIBRARY_PATH = "${geos311}/lib/libgeos_c${stdenv.hostPlatform.extensions.sharedLibrary}";
-+  GEOS_LIBRARY_PATH = "${geos_3_11}/lib/libgeos_c${stdenv.hostPlatform.extensions.sharedLibrary}";
- 
-   patches = [
-     # Patch to search form GOES .so/.dylib files in a Nix-aware way
-@@ -44,14 +44,14 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     cython
--    geos311 # for geos-config
-+    geos_3_11 # for geos-config
-     oldest-supported-numpy
-     setuptools
-     wheel
-   ];
- 
-   buildInputs = [
--    geos311
-+    geos_3_11
-   ];
- 
-   propagatedBuildInputs = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 22dbd23c4d2c..8d4ec8fb573e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21455,7 +21455,7 @@ with pkgs;
- 
-   geos_3_9 = callPackage ../development/libraries/geos/3.9.nix { };
- 
--  geos311 = callPackage ../development/libraries/geos/3.11.nix { };
-+  geos_3_11 = callPackage ../development/libraries/geos/3.11.nix { };
- 
-   getdata = callPackage ../development/libraries/getdata { };
+   shaperglot = callPackage ../development/python-modules/shaperglot { };
  

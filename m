@@ -1,25 +1,44 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "dcarosone" <dcarosone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: Add withCompressInstall flag
-Date: Fri, 17 Nov 2023 07:22:03 +0000
-Message-ID: <267946.c1815858129@nixpkgs.nixlore.dev>
-In-Reply-To: <267946@nixpkgs.nixlore.dev>
-References: <267946@nixpkgs.nixlore.dev>
+Subject: signal-desktop 6.38 fails to start (bus error)
+Date: Fri, 17 Nov 2023 07:24:13 +0000
+Message-ID: <268050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267946#issuecomment-1815858129
-X-GitHub-Login: slotThe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268050
+X-GitHub-Login: dcarosone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> >  I've explicitly included gzip in the dependencies for the default case now.
+### Describe the bug
+signal-desktop, updated in the latest unstable bf744fe, crashes on startup
 
-> You placed that in the buildInputs rather than in nativeBuildInputs. Since gzip only includes cli programs, I would assume, that emacs does not need those during runtime to decompress files but would use a linked library for that.
+### Steps To Reproduce
 
-Good catch, thank you!
+❯ signal-desktop
+Bus error (core dumped)
 
-> > but is slightly faster for some operations
+### Expected behavior
 
->    Benchmarks?
+large decrease in free memory, lots more electron, and some secure messages
 
-I don't have any explicit benchmarks (and can't think of a reliable way to properly benchmark this off the top of my head). It's a matter of doing a thing and doing a thing without having to decompress things first; tbh, no matter how small the gain, this still seems worth-it to me.
+### Additional context
+
+previous revision works fine (and still runs with explicit store path)
+
+### Notify maintainers
+
+@teutat3s @yayayayaka (from commit f5619ed4 that bumped the version)
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.62, NixOS, 23.11 (Tapir), 23.11.20231114.bf744fe`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/0y446mjvwzrhv723jh0lpkaz9gw8jzbq-source`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/268050

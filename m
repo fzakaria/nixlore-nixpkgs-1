@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Gilk260" <Gilk260@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.brian2: remove failing patch
-Date: Fri, 17 Nov 2023 21:17:07 +0000
-Message-ID: <268045.merged.1700255827@nixpkgs.nixlore.dev>
-In-Reply-To: <268045@nixpkgs.nixlore.dev>
-References: <268045@nixpkgs.nixlore.dev>
+Subject: Re: [23.05] Build failure: python3.10-jupyter-server
+Date: Fri, 17 Nov 2023 21:38:33 +0000
+Message-ID: <267916.c1817140429@nixpkgs.nixlore.dev>
+In-Reply-To: <267916@nixpkgs.nixlore.dev>
+References: <267916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268045
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267916#issuecomment-1817140429
+X-GitHub-Login: Gilk260
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 130201085a8200589d540b45545653554742d8e4.
+`nbclassic`, `selenium`,.... all packages which require `jupyter_server` are broken

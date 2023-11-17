@@ -1,17 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildNpmPackages: add missing deependencies
-Date: Fri, 17 Nov 2023 12:22:13 +0000
-Message-ID: <267489.c1816316053@nixpkgs.nixlore.dev>
-In-Reply-To: <267489@nixpkgs.nixlore.dev>
-References: <267489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libusbsio: Add darwin support
+Date: Fri, 17 Nov 2023 14:18:37 +0000
+Message-ID: <267466.rc1397382106@nixpkgs.nixlore.dev>
+In-Reply-To: <267466.patch.c7aba8ab6069@nixpkgs.nixlore.dev>
+References: <267466@nixpkgs.nixlore.dev> <267466.patch.c7aba8ab6069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267489#issuecomment-1816316053
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267466#discussion_r1397382106
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lilyinstarlight I hope you don't mind me merging, ofborg was done, thank you for the review!
+> diff --git a/pkgs/development/libraries/libusbsio/default.nix b/pkgs/development/libraries/libusbsio/default.nix
+> @@ -1,4 +1,11 @@
+> [...]
+> +, pkg-config
+> +, libusb1
+> +, systemdMinimal
+> +, darwin
+> +}:
+>  let
+>    binDirPrefix = if stdenv.isDarwin then "osx_" else "linux_";
+>  in
 
-Yep, thanks for getting to this! I hadn't had a chance to circle back to this, but yeah it was merge-ready
+Is this obsolete now?

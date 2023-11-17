@@ -1,17 +1,22 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autoPatchelfHook: fix --extra-args parsing
-Date: Fri, 17 Nov 2023 12:56:50 +0000
-Message-ID: <268034.r1736912046@nixpkgs.nixlore.dev>
-In-Reply-To: <268034@nixpkgs.nixlore.dev>
-References: <268034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e3-core: init at 22.3.1
+Date: Fri, 17 Nov 2023 12:56:56 +0000
+Message-ID: <267758.c1816376509@nixpkgs.nixlore.dev>
+In-Reply-To: <267758@nixpkgs.nixlore.dev>
+References: <267758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268034#pullrequestreview-1736912046
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267758#issuecomment-1816376509
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 267758` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hi, I see you went through a lot of trouble to get this firefox release right. Would you mind answering the below question. That's all I need to approve I think.
+  4 packages built:
+
+- python310Packages.e3-core
+- python310Packages.e3-core.dist
+- python311Packages.e3-core
+- python311Packages.e3-core.dist

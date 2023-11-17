@@ -1,78 +1,28 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bngblaster: init at 0.8.29
-Date: Fri, 17 Nov 2023 20:33:30 +0000
-Message-ID: <268174.patch.7e4d7bb5d7a7@nixpkgs.nixlore.dev>
-In-Reply-To: <268174@nixpkgs.nixlore.dev>
-References: <268174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.fiber: unstable-2023-02-28 -> 3.7.0
+Date: Fri, 17 Nov 2023 20:38:22 +0000
+Message-ID: <268060.c1817074619@nixpkgs.nixlore.dev>
+In-Reply-To: <268060@nixpkgs.nixlore.dev>
+References: <268060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268174/commits/7e4d7bb5d7a7fa194e9ade809c5df7d131c02a39
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268060#issuecomment-1817074619
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bn/bngblaster/package.nix | 53 ++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/bn/bngblaster/package.nix
+Tests tend to fail. It seems to be an issue with the test-suite, though.
 
-diff --git a/pkgs/by-name/bn/bngblaster/package.nix b/pkgs/by-name/bn/bngblaster/package.nix
-new file mode 100644
-index 000000000000..6149a049131f
---- /dev/null
-+++ b/pkgs/by-name/bn/bngblaster/package.nix
-@@ -0,0 +1,53 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, cmake
-+, cmocka
-+, libdict
-+, ncurses
-+, jansson
-+, openssl
-+, libpcap
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "bngblaster";
-+  version = "0.8.29";
-+
-+  src = fetchFromGitHub {
-+    owner = "rtbrick";
-+    repo = "bngblaster";
-+    rev = finalAttrs.version;
-+    hash = "sha256-yuWSGN7wLRksNjgr7c5GiC9JTN4T1PJV4Js1ZOGBKqA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    libdict
-+    ncurses
-+    jansson
-+    openssl
-+    cmocka
-+  ] ++ lib.optionals finalAttrs.doCheck [
-+    libpcap
-+  ];
-+
-+  cmakeFlags = [
-+    "-DBNGBLASTER_TESTS=${if finalAttrs.doCheck then "ON" else "OFF"}"
-+    "-DBNGBLASTER_VERSION=${finalAttrs.version}"
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/rtbrick/bngblaster/";
-+    changelog = "https://github.com/rtbrick/bngblaster/releases/tag/${finalAttrs.version}";
-+    description = "network tester for access and routing protocols";
-+    license = licenses.bsd3;
-+    maintainers = teams.wdz.members;
-+    badPlatforms = platforms.darwin;
-+  };
-+})
+~~~
+--- fiber/test/fiber_tests.ml   2023-11-17 20:21:34.267584276 +0000
++++ fiber/test/fiber_tests.ml.corrected 2023-11-17 20:21:35.627614126 +0000
+@@ -675,7 +675,7 @@
+   (* Check that the number of live words keeps on increasing because we are
+      leaking memory: *)
+   test ~pred:( < ) ~iter_function:naive_stream_parallel_iter;
+-  [%expect {| [ 52; 115; 745; 7045 ] |}];
++  [%expect {| [ 48; 111; 741; 7041 ] |}];
+   test ~pred:( = ) ~iter_function:Fiber.Stream.In.parallel_iter;
+   [%expect {| [ 43; 43; 43; 43 ] |}]
+ ~~~

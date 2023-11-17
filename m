@@ -1,17 +1,30 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg Crash: Intermittent Crashes during GUI Session
-Date: Fri, 17 Nov 2023 13:07:04 +0000
-Message-ID: <268099.c1816391851@nixpkgs.nixlore.dev>
-In-Reply-To: <268099@nixpkgs.nixlore.dev>
-References: <268099@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_rpcs3_0.0.28-15409-fd6829f75_=E2=86=92_0.0.29-1?= =?utf-8?q?5724-ab8a12e21?=
+Date: Fri, 17 Nov 2023 13:07:58 +0000
+Message-ID: <268112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268099#issuecomment-1816391851
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268112
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why you pinged me... anyway, it looks like there's an allocation failing inside this `dri2_dup_image` function. This is part of crocus, which seems to be the DRI driver for new intel integrated GPUs.
+- Package name: rpcs3
+- Latest released version: 0.0.29-15724-ab8a12e21
 
-I doubt anyone here will be able to fix whatever this is. You will probably have a better chance if you report this in the mesa [issue tracker](https://gitlab.freedesktop.org/mesa/mesa/-/issues).
+- Current version on the unstable channel: 0.0.28-15409-fd6829f75
+- Current version on the stable/release channel: 0.0.27-14840-842edbcbe
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@abbradar @neonfuz @ilian @zane
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/268112

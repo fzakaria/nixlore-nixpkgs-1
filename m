@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv Rust fixes
-Date: Fri, 17 Nov 2023 23:04:16 +0000
-Message-ID: <268168.r1738071587@nixpkgs.nixlore.dev>
-In-Reply-To: <268168@nixpkgs.nixlore.dev>
-References: <268168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geoserver: fix startup script and add nixos test
+Date: Fri, 17 Nov 2023 23:05:36 +0000
+Message-ID: <268187.c1817230844@nixpkgs.nixlore.dev>
+In-Reply-To: <268187@nixpkgs.nixlore.dev>
+References: <268187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268168#pullrequestreview-1738071587
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268187#issuecomment-1817230844
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+@ofborg build geoserver

@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "astrojhgu" <astrojhgu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyme: 1.5.0 -> 1.5.2
-Date: Fri, 17 Nov 2023 15:15:51 +0000
-Message-ID: <268124.patch.46337b54a682@nixpkgs.nixlore.dev>
-In-Reply-To: <268124@nixpkgs.nixlore.dev>
-References: <268124@nixpkgs.nixlore.dev>
+Subject: Feature requiement: `pkg-config` support of `hdf5` series packages needed
+Date: Fri, 17 Nov 2023 15:18:41 +0000
+Message-ID: <268125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268124/commits/46337b54a682b98f009a57cd249644442420357d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268125
+X-GitHub-Login: astrojhgu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Actually not a bug, but a missing feature:
+The `hdf5` series packages, including `hdf5` and `hdf5-cpp` miss `pkg-config` support.
 
-diff --git a/pkgs/by-name/cy/cyme/package.nix b/pkgs/by-name/cy/cyme/package.nix
-index 3e32c22d2e41..bcb06b8ed208 100644
---- a/pkgs/by-name/cy/cyme/package.nix
-+++ b/pkgs/by-name/cy/cyme/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cyme";
--  version = "1.5.0";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "tuna-f1sh";
-     repo = "cyme";
-     rev = "v${version}";
--    hash = "sha256-UXh97pHJ9wa/xSslHLB7WVDwLKJYvLPgmPX8RvKrsTI=";
-+    hash = "sha256-Y5TcRcbqarcKRDWCI36YhbLJFU+yrpAE3vRGArbfr0U=";
-   };
- 
--  cargoHash = "sha256-hSd53K50Y4K/fYGfsT2fHUaipVSpeYN6/EOFlv4ocuE=";
-+  cargoHash = "sha256-ycFNNTZ7AU4WRnf1+RJB7KxQKVdJbubB28tS/GyU0bI=";
- 
-   nativeBuildInputs = [
-     pkg-config
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p hdf5 -p pkg-config
+2. `pkg-config --cflgas hdf5`
+3. Error message is given "Package hdf5 was not found in the pkg-config search path..."
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+Include and lib pathes should be returned by `pkg-config` command
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@markuskowa
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.62, NixOS, 23.05 (Stoat), 23.05.4808.da4024d0ead5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.6`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/268125

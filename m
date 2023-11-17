@@ -1,17 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: riscv64-embedded fails to link anything, discovered as spike build failure
-Date: Fri, 17 Nov 2023 04:04:21 +0000
-Message-ID: <267859.c1815715475@nixpkgs.nixlore.dev>
-In-Reply-To: <267859@nixpkgs.nixlore.dev>
-References: <267859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e3-core: init at 22.3.1
+Date: Fri, 17 Nov 2023 04:06:07 +0000
+Message-ID: <267758.rc1396682312@nixpkgs.nixlore.dev>
+In-Reply-To: <267758.patch.80887851ff20@nixpkgs.nixlore.dev>
+References: <267758@nixpkgs.nixlore.dev> <267758.patch.80887851ff20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267859#issuecomment-1815715475
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267758#discussion_r1396682312
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> riscv64-none-elf-gcc fails to link basic file. This breaks the build of spike. . You will see `riscv64-none-elf-ld: cannot find crt0.o: No such file or directory` `cannot find -lgloss: No such file or directory`
+> diff --git a/pkgs/development/python-modules/e3-core/default.nix b/pkgs/development/python-modules/e3-core/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  meta = with lib; {
+> +    changelog = "https://github.com/AdaCore/e3-core/releases/tag/v${version}";
+> +    homepage = "https://github.com/AdaCore/e3-core/";
+> +    description = "Core framework for developing portable automated build systems";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ atalii ];
+> +    mainProgram = "e3";
+> +
 
-I think I know what this is.  Getting my builds caught up.
+```suggestion
+```

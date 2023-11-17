@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azure-storage-azcopy: 10.20.1 -> 10.21.1
-Date: Fri, 17 Nov 2023 10:10:55 +0000
-Message-ID: <268030.c1816087055@nixpkgs.nixlore.dev>
-In-Reply-To: <268030@nixpkgs.nixlore.dev>
-References: <268030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Add withCompressInstall flag
+Date: Fri, 17 Nov 2023 10:21:25 +0000
+Message-ID: <267946.rc1397042374@nixpkgs.nixlore.dev>
+In-Reply-To: <267946.patch.e84c8db9a574@nixpkgs.nixlore.dev>
+References: <267946@nixpkgs.nixlore.dev> <267946.patch.e84c8db9a574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268030#issuecomment-1816087055
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267946#discussion_r1397042374
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -339,6 +343,7 @@ mkDerivation (finalAttrs: {
+>    ++ lib.optional withXinput2 "--with-xinput2"
+>    ++ lib.optional withXwidgets "--with-xwidgets"
+>    ++ lib.optional withSmallJaDic "--with-small-ja-dic"
+> +  ++ lib.optional (!withCompressInstall) "--without-compress-install"
 
-  1 package built:
-
-- azure-storage-azcopy
+This reads incredibly ugly, we should port emacs to using `enableFeature`.

@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owntracks-recorder: 0.9.5 -> 0.9.6
-Date: Fri, 17 Nov 2023 14:36:17 +0000
-Message-ID: <267997.merged.1700231777@nixpkgs.nixlore.dev>
-In-Reply-To: <267997@nixpkgs.nixlore.dev>
-References: <267997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyinfra: fix paramiko dependency with patch
+Date: Fri, 17 Nov 2023 14:36:29 +0000
+Message-ID: <267972.rc1397411711@nixpkgs.nixlore.dev>
+In-Reply-To: <267972.rc1396518647@nixpkgs.nixlore.dev>
+References: <267972@nixpkgs.nixlore.dev> <267972.rc1396518647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267997
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267972#discussion_r1397411711
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d4077df3e7e5c87621c9b608b589930ba31aced.
+> diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
+> @@ -30,6 +31,15 @@ buildPythonPackage rec {
+> [...]
+> +  patches = [
+> +    # https://github.com/Fizzadar/pyinfra/pull/1018
+> +    (fetchpatch {
+> +      name = "bump-paramiko-major-version.patch";
+> +      url = "https://github.com/Fizzadar/pyinfra/commit/62a8f081279779c4f1eed246139f615cf5fed642.patch";
+> +      hash = "sha256-aT9SeSqXOD76LFzf6R/MWTtavcW6fZT7chkVg9aXiBg=";
+> +    })
+> +  ];
+
+> can quickly make a PR to nixpkgs addressing this
+
+don't have to, just wondered ^^

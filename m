@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: 13.0.0 -> 14.0.1
-Date: Fri, 17 Nov 2023 06:35:54 +0000
-Message-ID: <266814.c1815818786@nixpkgs.nixlore.dev>
-In-Reply-To: <266814@nixpkgs.nixlore.dev>
-References: <266814@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: webcord on nixos-23.05
+Date: Fri, 17 Nov 2023 06:55:38 +0000
+Message-ID: <266879.c1815834334@nixpkgs.nixlore.dev>
+In-Reply-To: <266879@nixpkgs.nixlore.dev>
+References: <266879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266814#issuecomment-1815818786
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266879#issuecomment-1815834334
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hadn't noticed that staging-next got merged yet. I'll quickly remove the unused patch as @veprbl pointed out.
+Should we wait for that PR to be merged, or should we backport webcord changes up to ed6a8b5b259d4832397da084594023f19cbf50f1?

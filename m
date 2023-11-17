@@ -1,15 +1,15 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDartApplication: Generate Dart wrapper with symlinkJoin
-Date: Thu, 16 Nov 2023 22:55:42 +0000
-Message-ID: <263939.c1815443833@nixpkgs.nixlore.dev>
-In-Reply-To: <263939@nixpkgs.nixlore.dev>
-References: <263939@nixpkgs.nixlore.dev>
+Subject: Re: Package dbt w/ dbt-snowflake adapter fails to build.
+Date: Fri, 17 Nov 2023 01:56:18 +0000
+Message-ID: <263987.c1815624866@nixpkgs.nixlore.dev>
+In-Reply-To: <263987@nixpkgs.nixlore.dev>
+References: <263987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263939#issuecomment-1815443833
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263987#issuecomment-1815624866
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works well for me as well.
+In the meantime you can use nixpkgs revision dfcffbd74fd6f0419370d8240e445252a39f4d10 to get an older by seemingly working dbt.

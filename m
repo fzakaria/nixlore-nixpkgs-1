@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.owslib: 0.29.2 -> 0.29.3
-Date: Fri, 17 Nov 2023 19:58:02 +0000
-Message-ID: <266187.merged.1700251082@nixpkgs.nixlore.dev>
-In-Reply-To: <266187@nixpkgs.nixlore.dev>
-References: <266187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma5: enable dconf by default
+Date: Fri, 17 Nov 2023 21:24:36 +0000
+Message-ID: <266234.r1737955606@nixpkgs.nixlore.dev>
+In-Reply-To: <266234@nixpkgs.nixlore.dev>
+References: <266234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266187
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266234#pullrequestreview-1737955606
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45846876f3dfca8171a27eaa71e3950e5a23bdd9.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

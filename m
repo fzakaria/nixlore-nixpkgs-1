@@ -1,19 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Arjun31415" <Arjun31415@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: John - ssh2john: AttributeError: module 'base64' has no attribute 'decodestring'
-Date: Fri, 17 Nov 2023 15:11:16 +0000
-Message-ID: <267978.c1816602951@nixpkgs.nixlore.dev>
-In-Reply-To: <267978@nixpkgs.nixlore.dev>
-References: <267978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mailspring: 1.11.0 -> 1.12.0
+Date: Fri, 17 Nov 2023 15:12:21 +0000
+Message-ID: <267823.c1816604605@nixpkgs.nixlore.dev>
+In-Reply-To: <267823@nixpkgs.nixlore.dev>
+References: <267823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267978#issuecomment-1816602951
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267823#issuecomment-1816604605
+X-GitHub-Login: Arjun31415
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime, I believe you should be able to work around this by overriding the python version locally:
+Oh well I could always use home manager [xdg.desktopEntries](https://nix-community.github.io/home-manager/options.html#opt-xdg.desktopEntries) or just create a wrapper with the flag. 
 
-```shell
-nix-shell -p 'john.override { python3Packages = python38Packages; }'
-```
+I think the PR is ready otherwise

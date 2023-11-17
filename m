@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "6t8k" <6t8k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hachimarupop: init at unstable-2022-07-11
-Date: Fri, 17 Nov 2023 02:46:11 +0000
-Message-ID: <267922.merged.1700189171@nixpkgs.nixlore.dev>
-In-Reply-To: <267922@nixpkgs.nixlore.dev>
-References: <267922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] audacity: 3.4.1 -> 3.4.2
+Date: Fri, 17 Nov 2023 03:03:05 +0000
+Message-ID: <267963.c1815675530@nixpkgs.nixlore.dev>
+In-Reply-To: <267963@nixpkgs.nixlore.dev>
+References: <267963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267922
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267963#issuecomment-1815675530
+X-GitHub-Login: 6t8k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec726b697d6cb081338810c36c076ff7459ef663.
+Audio import and export via FFmpeg 6 works.

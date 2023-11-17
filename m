@@ -1,149 +1,15 @@
-From: "6t8k" <6t8k@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pngquant: 2.17.0 -> 3.0.3
-Date: Fri, 17 Nov 2023 00:00:29 +0000
-Message-ID: <267986.c1815517651@nixpkgs.nixlore.dev>
-In-Reply-To: <267986@nixpkgs.nixlore.dev>
-References: <267986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyinfra: fix paramiko dependency with patch
+Date: Fri, 17 Nov 2023 00:03:52 +0000
+Message-ID: <267972.c1815520578@nixpkgs.nixlore.dev>
+In-Reply-To: <267972@nixpkgs.nixlore.dev>
+References: <267972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267986#issuecomment-1815517651
-X-GitHub-Login: 6t8k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267972#issuecomment-1815520578
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- textpieces
-
-  127 packages built:
-
-- akira-unstable
-- amberol
-- apostrophe
-- appstream-glib
-- appstream-glib.dev
-- appstream-glib.installedTests
-- appstream-glib.man
-- authenticator
-- bada-bib
-- banking
-- boatswain
-- bottles
-- bottles-unwrapped
-- budgie.budgie-control-center
-- budgie.budgie-control-center.debug
-- calls
-- calls.devdoc
-- cavalier
-- celluloid
-- chatty
-- clapper
-- conjure
-- cozy
-- cpupower-gui
-- curtail
-- deltachat-desktop
-- dia
-- dialect
-- dippi
-- discourse
-- discourseAllPlugins
-- drawing
-- dynamic-wallpaper
-- eartag
-- elastic
-- emblem
-- eyedropper
-- flare-signal
-- fractal-next
-- fragments
-- furtherance
-- geopard
-- germinal
-- gnome-connections
-- gnome-decoder
-- gnome-extension-manager
-- gnome-firmware
-- gnome-frog
-- gnome-multi-writer
-- gnome-network-displays
-- gnome-obfuscate
-- gnome-podcasts
-- gnome-secrets
-- gnome-solanum
-- gnome-text-editor
-- gnome-tour
-- gnome.aisleriot
-- gnome.cheese
-- gnome.cheese.devdoc
-- gnome.cheese.man
-- gnome.geary
-- gnome.gnome-boxes
-- gnome.gnome-dictionary
-- gnome.gnome-klotski
-- gnome.gnome-music
-- gnome.gnome-screenshot
-- gnome.lightsoff
-- gnome.polari
-- goodvibes
-- gradience
-- halftone
-- hikounomizu
-- ibus-engines.hangul
-- identity
-- image_optim
-- imaginer
-- iotas
-- junction
-- kooha
-- lollypop
-- lxi-tools-gui
-- manga-cli
-- mediawriter
-- mission-center
-- mousai
-- nanoemoji
-- nanoemoji.dist
-- netease-cloud-music-gtk
-- noto-fonts-color-emoji
-- ocrmypdf (python311Packages.ocrmypdf)
-- ocrmypdf.dist (python311Packages.ocrmypdf.dist)
-- oversteer
-- paleta
-- paperless-ngx
-- parlatype
-- passes
-- peek
-- piper
-- pithos
-- pngquant
-- pngquant.man
-- portfolio-filemanager
-- python310Packages.ocrmypdf
-- python310Packages.ocrmypdf.dist
-- raider
-- recapp
-- rnote
-- schemes
-- setzer
-- srain
-- swaysettings
-- tailor-gui
-- tangram
-- transmission-remote-gtk
-- tuhi
-- twitter-color-emoji
-- vimPlugins.openscad-nvim
-- warp
-- webfontkitgenerator
-- whatip
-- whatsapp-emoji-font
-- wike
-- wordbook
-- xiphos
-- yubioath-flutter
-- zathura
-- zrythm
+@ofborg build pyinfra pyinfra.passthru.tests

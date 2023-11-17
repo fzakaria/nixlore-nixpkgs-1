@@ -1,17 +1,19 @@
-From: "6t8k" <6t8k@users.noreply.github.com>
+From: "cu1ch3n" <cu1ch3n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] audacity: 3.4.1 -> 3.4.2
-Date: Fri, 17 Nov 2023 03:03:30 +0000
-Message-ID: <267963.r1735944591@nixpkgs.nixlore.dev>
-In-Reply-To: <267963@nixpkgs.nixlore.dev>
-References: <267963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] static-web-server: 2.24.0 -> 2.24.1
+Date: Fri, 17 Nov 2023 03:05:51 +0000
+Message-ID: <267945.c1815677350@nixpkgs.nixlore.dev>
+In-Reply-To: <267945@nixpkgs.nixlore.dev>
+References: <267945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267963#pullrequestreview-1735944591
-X-GitHub-Login: 6t8k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267945#issuecomment-1815677350
+X-GitHub-Login: cu1ch3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 267945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: 6t8k <6t8k@users.noreply.github.com>
+  1 package built:
+
+- static-web-server

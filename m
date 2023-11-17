@@ -1,53 +1,61 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.brian2: remove failing patch
-Date: Fri, 17 Nov 2023 06:27:40 +0000
-Message-ID: <268045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.brian2: remove failing patch
+Date: Fri, 17 Nov 2023 06:27:41 +0000
+Message-ID: <268045.patch.91b87850c21c@nixpkgs.nixlore.dev>
+In-Reply-To: <268045@nixpkgs.nixlore.dev>
+References: <268045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268045/commits/91b87850c21c8138ab0dbf80cd576fb30ccb1d82
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/239105015
-last successful build was at version 2.5.1 -- current version is 2.5.4  which fails when trying to apply patch. removing patch fixes the build. the patch was from debian 2.5.1 and they also removed patch as there is no corresponding patch for 2.5.4
-
-ZHF #265948
-Result of `nixpkgs-review pr 268045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.brian2
-- python310Packages.brian2.dist
-- python311Packages.brian2
-- python311Packages.brian2.dist
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268045
-base-commit: 73ff960eb3c97ad469962ada5cb63528c98117b6
+ .../python-modules/brian2/default.nix          |  6 ------
+ .../python-modules/brian2/numpy1.24.patch      | 18 ------------------
+ 2 files changed, 24 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/brian2/numpy1.24.patch
+
+diff --git a/pkgs/development/python-modules/brian2/default.nix b/pkgs/development/python-modules/brian2/default.nix
+index 2b3bcbff5076..a85e26b485f4 100644
+--- a/pkgs/development/python-modules/brian2/default.nix
++++ b/pkgs/development/python-modules/brian2/default.nix
+@@ -22,12 +22,6 @@ buildPythonPackage rec {
+     hash = "sha256-XMXSOwcH8fLgzXCcT+grjYxhBdtF4H/Vr+S7J4GYZSw=";
+   };
+ 
+-  patches = [
+-    # Fix deprecated numpy types
+-    # https://sources.debian.org/data/main/b/brian/2.5.1-3/debian/patches/numpy1.24.patch
+-    ./numpy1.24.patch
+-  ];
+-
+   propagatedBuildInputs = [
+     cython
+     jinja2
+diff --git a/pkgs/development/python-modules/brian2/numpy1.24.patch b/pkgs/development/python-modules/brian2/numpy1.24.patch
+deleted file mode 100644
+index 01af8f77c0ed..000000000000
+--- a/pkgs/development/python-modules/brian2/numpy1.24.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-Description: Remove deprecated use of np.float
+-Author: Marcel Stimberg <marcel.stimberg@inserm.fr>
+-Bug-Debian: https://bugs.debian.org/1027193
+-Applied-Upstream: 61ef84b316a3d0a892298adf51abd8ac50900758
+-Last-Update: 2023-01-06
+----
+-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+---- brian.orig/brian2/units/fundamentalunits.py
+-+++ brian/brian2/units/fundamentalunits.py
+-@@ -1597,7 +1597,7 @@
+-         unitless = np.array(self / best_unit, copy=False)
+-         threshold = np.get_printoptions()['threshold'] // 100
+-         if unitless.ndim == 0:
+--            sympy_quantity = np.float(unitless)
+-+            sympy_quantity = float(unitless)
+-         elif unitless.ndim == 1:
+-             array_str = np.array2string(unitless, separator=" & ", threshold=threshold,
+-                                         max_line_width=sys.maxsize)

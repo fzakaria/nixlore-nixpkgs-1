@@ -1,44 +1,49 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdal: 3.7.3 -> 3.8.0
-Date: Fri, 17 Nov 2023 00:13:57 +0000
-Message-ID: <267990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdal: 3.7.3 -> 3.8.0
+Date: Fri, 17 Nov 2023 00:13:58 +0000
+Message-ID: <267990.patch.8bdf61fc62a6@nixpkgs.nixlore.dev>
+In-Reply-To: <267990@nixpkgs.nixlore.dev>
+References: <267990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267990/commits/8bdf61fc62a62825cee6e4f58c695d3aa456b1d4
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Release notes: <https://github.com/OSGeo/gdal/blob/v3.8.0/NEWS.md>.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Ping @NixOS/geospatial since some of the tests are failing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267990
-base-commit: 6007641aff774f573a421d726a1cb2d38dd4903d
+ pkgs/development/libraries/gdal/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+index 28f083c31b10..5133f9438ab9 100644
+--- a/pkgs/development/libraries/gdal/default.nix
++++ b/pkgs/development/libraries/gdal/default.nix
+@@ -76,13 +76,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gdal";
+-  version = "3.7.3";
++  version = "3.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "OSGeo";
+     repo = "gdal";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-+69mh1hKL1r7SNwDilaQz5UochMMWFG2lrBLYBF31JY=";
++    hash = "sha256-Yu4cXSWSdh9HH/a5LA90/K3RRH1oQA9QMMa8heGLcAw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -221,6 +221,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "gcore/vsis3.py"
+     "gdrivers/gdalhttp.py"
+     "gdrivers/wms.py"
++
++    # disable benchmarks
++    "benchmark/*"
+   ];
+   disabledTests = [
+     # tests that attempt to make network requests

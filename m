@@ -1,29 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geoserver: fix startup script and add nixos test
-Date: Fri, 17 Nov 2023 23:16:20 +0000
-Message-ID: <268187.rc1397981617@nixpkgs.nixlore.dev>
-In-Reply-To: <268187.patch.a08880000dee@nixpkgs.nixlore.dev>
-References: <268187@nixpkgs.nixlore.dev> <268187.patch.a08880000dee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xnd: fix python311 build with upstream patch
+Date: Fri, 17 Nov 2023 23:16:52 +0000
+Message-ID: <268058.c1817239076@nixpkgs.nixlore.dev>
+In-Reply-To: <268058@nixpkgs.nixlore.dev>
+References: <268058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268187#discussion_r1397981617
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268058#issuecomment-1817239076
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/geospatial/geoserver/default.nix b/pkgs/servers/geospatial/geoserver/default.nix
-> @@ -27,12 +40,16 @@ stdenv.mkDerivation rec {
-> [...]
-> +
->    meta = with lib; {
->      description = "Open source server for sharing geospatial data";
->      homepage = "https://geoserver.org/";
->      sourceProvenance = with sourceTypes; [ binaryBytecode ];
->      license = licenses.gpl2Plus;
-> -    maintainers = with maintainers; [ sikmir ];
-> +    maintainers = with maintainers; teams.geospatial.members;
+The package itself seems to build and run fine, but i cannot create a python environment with it. This is my tests in nixpkgs-review:
 
-```suggestion
-    maintainers = teams.geospatial.members;
+```shell
+$ nix-shell -I nixpkgs=nixpkgs/ -p 'python311.withPackages (ps: [ ps.xnd ps.pdoc ])' --run 'pdoc xnd'
+error: collision between `/nix/store/zqwgj0cwr7ssi3jqh3jhbbsjv1kadmvf-python3.11-ndtypes-unstable-2019-08-01/include/docstrings.h' and `/nix/store/cvcwci3iplx07ln9k288ddaw7px29r23-python3.11-xnd-unstable-2019-08-01/include/docstrings.h'
 ```
+
+I'd like to move the header into the `dev` output, but creating it will pull with it the propagated inputs, so i am at a loss. 
+
+It seems this just got merged as i am writing this, so i'll look into it myself

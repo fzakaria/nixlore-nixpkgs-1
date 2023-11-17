@@ -1,56 +1,33 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/65] rocmPackages_5.llvm: use gcc12Stdenv if stdenv.cc.cc.isGNU>=13
-Date: Fri, 17 Nov 2023 11:44:24 +0000
-Message-ID: <268097.patch.d58aa2e7e794@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/65] default-gcc-version: 12 -> 13
+Date: Fri, 17 Nov 2023 11:44:25 +0000
+Message-ID: <268097.patch.195e99083c12@nixpkgs.nixlore.dev>
 In-Reply-To: <268097@nixpkgs.nixlore.dev>
 References: <268097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/d58aa2e7e7944814c2cae5109e1e19e1185f3ff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/195e99083c124b1ca2cc731d8f6650eb25150b1e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/5/llvm/base.nix            | 8 ++++++++
- pkgs/development/rocm-modules/5/llvm/stage-2/rstdenv.nix | 1 +
- 2 files changed, 9 insertions(+)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/rocm-modules/5/llvm/base.nix b/pkgs/development/rocm-modules/5/llvm/base.nix
-index 82de9e6f3665..4fae8fbf506d 100644
---- a/pkgs/development/rocm-modules/5/llvm/base.nix
-+++ b/pkgs/development/rocm-modules/5/llvm/base.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, gcc12Stdenv
- , fetchFromGitHub
- , rocmUpdateScript
- , pkg-config
-@@ -44,6 +45,13 @@
- , isBroken ? false
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca139a1bc40a..0c46a0ed3af0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15850,7 +15850,9 @@ with pkgs;
  
-+let stdenv' = stdenv; in
-+let stdenv =
-+      if stdenv'.cc.cc.isGNU or false && lib.versionAtLeast stdenv'.cc.cc.version "13.0"
-+      then gcc12Stdenv
-+      else stdenv';
-+in
-+
- let
-   llvmNativeTarget =
-     if stdenv.isx86_64 then "X86"
-diff --git a/pkgs/development/rocm-modules/5/llvm/stage-2/rstdenv.nix b/pkgs/development/rocm-modules/5/llvm/stage-2/rstdenv.nix
-index 45d369a6541c..3820d45a2b81 100644
---- a/pkgs/development/rocm-modules/5/llvm/stage-2/rstdenv.nix
-+++ b/pkgs/development/rocm-modules/5/llvm/stage-2/rstdenv.nix
-@@ -12,6 +12,7 @@ overrideCC stdenv (wrapCCWith rec {
-   inherit bintools;
-   libcxx = runtimes;
-   cc = clang-unwrapped;
-+  gccForLibs = stdenv.cc.cc;
- 
-   extraPackages = [
-     llvm
+   default-gcc-version =
+     if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then 6
+-    else 12;
++    else if stdenv.buildPlatform.isDarwin  then 12  # unable to test
++    else if stdenv.buildPlatform.isAarch64 then 12  # unable to test
++    else 13;
+   gcc = pkgs.${"gcc${toString default-gcc-version}"};
+   gccFun = callPackage ../development/compilers/gcc;
+   gcc-unwrapped = gcc.cc;

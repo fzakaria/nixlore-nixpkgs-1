@@ -1,46 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nobodyinperson" <nobodyinperson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datadog-agent: 7.48.1 -> 7.49.0
-Date: Fri, 17 Nov 2023 09:10:02 +0000
-Message-ID: <268064.patch.8202d1f53a10@nixpkgs.nixlore.dev>
-In-Reply-To: <268064@nixpkgs.nixlore.dev>
-References: <268064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hledger-utils: 1.13.2 -> 1.14.0
+Date: Fri, 17 Nov 2023 09:29:10 +0000
+Message-ID: <268065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268064/commits/8202d1f53a10e1ef4c3c3b2eb5a29f0abaaef7af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268065
+X-GitHub-Login: nobodyinperson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dd-agent/datadog-agent.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This fixes test failures during build due to newer hledger.
 
-diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-index b503cc5785c0..8a40b290ae48 100644
---- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
-+++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-@@ -21,12 +21,12 @@ let
-   owner   = "DataDog";
-   repo    = "datadog-agent";
-   goPackagePath = "github.com/${owner}/${repo}";
--  version = "7.48.1";
-+  version = "7.49.0";
- 
-   src = fetchFromGitHub {
-     inherit owner repo;
-     rev = version;
--    hash = "sha256-3PFplTR/L2xJjQ5GEz2ow28SEHWafOmiLjIQHQqAaso=";
-+    hash = "sha256-0/9Yngfnbq73ZWsHHF3yDNGBB+u4X9SKbv+lJdv0J/w=";
-   };
-   rtloader = stdenv.mkDerivation {
-     pname = "datadog-agent-rtloader";
-@@ -43,7 +43,7 @@ in buildGoModule rec {
- 
-   doCheck = false;
- 
--  vendorHash = "sha256-o7CTw7IIS5xueW20O1wKDV1Yji7PhGhp+6+i2ymKhxE=";
-+  vendorHash = "sha256-oBqH5sbT1+dLnAfouh4Vyds3M5pw5Z7u8XGGBTXflS0=";
- 
-   subPackages = [
-     "cmd/agent"
+## Description of changes
+
+`hledger-utils` is bumped to v1.14.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Fixes #267682
+
+Tagging @NobbZ
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268065
+base-commit: 0fd5ff65bc78a8c0bc963e8190349aff593a1d5f

@@ -1,64 +1,88 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] xtensor: switch to xsimd11
-Date: Fri, 17 Nov 2023 11:25:49 +0000
-Message-ID: <268094.patch.e621c4fe6021@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] xsimd10: remove
+Date: Fri, 17 Nov 2023 11:25:50 +0000
+Message-ID: <268094.patch.2ab4e5cb2542@nixpkgs.nixlore.dev>
 In-Reply-To: <268094@nixpkgs.nixlore.dev>
 References: <268094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268094/commits/e621c4fe602130f5ae4ffb093c00b49ae846b829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268094/commits/2ab4e5cb2542bde5806ed6faaaa809c765f706c9
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Was needed only for xtensor, which now supports (current) latest xsimd
+11.
 ---
- pkgs/development/libraries/xtensor/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/xsimd/10.nix | 47 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 2 files changed, 49 deletions(-)
+ delete mode 100644 pkgs/development/libraries/xsimd/10.nix
 
-diff --git a/pkgs/development/libraries/xtensor/default.nix b/pkgs/development/libraries/xtensor/default.nix
-index 7873da993fde..b8c016b752d1 100644
---- a/pkgs/development/libraries/xtensor/default.nix
-+++ b/pkgs/development/libraries/xtensor/default.nix
-@@ -1,16 +1,14 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , doctest
- , enableAssertions ? false
- , enableBoundChecks ? false # Broadcasts don't pass bound checks
- , nlohmann_json
- , xtl
--# Although this dependency is of the same GitHub organization, xtensor don't
--# support xsimd 11 yet, see:
--# https://github.com/xtensor-stack/xtensor/issues/2721
--, xsimd10
-+, xsimd
- }:
+diff --git a/pkgs/development/libraries/xsimd/10.nix b/pkgs/development/libraries/xsimd/10.nix
+deleted file mode 100644
+index afea6b94ef37..000000000000
+--- a/pkgs/development/libraries/xsimd/10.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, doctest
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "xsimd";
+-  version = "10.0.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "xtensor-stack";
+-    repo = "xsimd";
+-    rev = finalAttrs.version;
+-    sha256 = "sha256-+ewKbce+rjNWQ0nQzm6O4xSwgzizSPpDPidkQYuoSTU=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-  ];
+-  patches = lib.optionals stdenv.isDarwin [
+-    # https://github.com/xtensor-stack/xsimd/issues/807
+-    ./disable-test_error_gamma-test.patch
+-  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+-    # https://github.com/xtensor-stack/xsimd/issues/798
+-    ./disable-polar-test.patch
+-  ];
+-
+-  cmakeFlags = [
+-    "-DBUILD_TESTS=${if (finalAttrs.doCheck && stdenv.hostPlatform == stdenv.buildPlatform) then "ON" else "OFF"}"
+-  ];
+-
+-  doCheck = true;
+-  nativeCheckInputs = [
+-    doctest
+-  ];
+-  checkTarget = "xtest";
+-
+-  meta = with lib; {
+-    description = "C++ wrappers for SIMD intrinsics";
+-    homepage = "https://github.com/xtensor-stack/xsimd";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ tobim ];
+-    platforms = platforms.all;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42fba003f9e9..77024d9245e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25669,8 +25669,6 @@ with pkgs;
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -23,6 +21,13 @@ stdenv.mkDerivation (finalAttrs: {
-     rev = finalAttrs.version;
-     hash = "sha256-dVbpcBW+jK9nIl5efk5LdKdBm8CkaJWEZ0ZY7ZuApwk=";
-   };
-+  patches = [
-+    # Support for xsimd 11
-+    (fetchpatch {
-+      url = "https://github.com/xtensor-stack/xtensor/commit/77a650a8018e0be6fcc76bf66685ff352ae23ef1.patch";
-+      hash = "sha256-vOdUzzsSK+lYcA7fZXWOTVV202GZC0DhkMMjzggnmWE=";
-+    })
-+  ];
+   xsimd = callPackage ../development/libraries/xsimd { };
  
-   nativeBuildInputs = [
-     cmake
-@@ -33,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ] ++ lib.optionals (!(stdenv.isAarch64 && stdenv.isLinux)) [
-     # xsimd support is broken on aarch64-linux, see:
-     # https://github.com/xtensor-stack/xsimd/issues/945
--    xsimd10
-+    xsimd
-   ];
+-  xsimd10 = callPackage ../development/libraries/xsimd/10.nix { };
+-
+   xtensor = callPackage ../development/libraries/xtensor { };
  
-   cmakeFlags = let
+   xtl = callPackage ../development/libraries/xtl { };

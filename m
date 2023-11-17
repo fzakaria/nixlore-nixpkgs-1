@@ -1,42 +1,62 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.fiber: unstable-2023-02-28 -> 3.7.0
-Date: Fri, 17 Nov 2023 08:37:25 +0000
-Message-ID: <268060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.fiber: unstable-2023-02-28 -> 3.7.0
+Date: Fri, 17 Nov 2023 08:37:26 +0000
+Message-ID: <268060.patch.64fbf797dd4d@nixpkgs.nixlore.dev>
+In-Reply-To: <268060@nixpkgs.nixlore.dev>
+References: <268060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268060/commits/64fbf797dd4dca9865c10f2e02bd40ad8b175371
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/ocaml-dune/fiber/releases/tag/3.7.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268060
-base-commit: 979c4dbd00c39d1bb44c5e211431f9f59ea3ca9b
+ .../ocaml-modules/fiber/default.nix           | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/fiber/default.nix b/pkgs/development/ocaml-modules/fiber/default.nix
+index da5e4580e168..69bd4a067e27 100644
+--- a/pkgs/development/ocaml-modules/fiber/default.nix
++++ b/pkgs/development/ocaml-modules/fiber/default.nix
+@@ -1,20 +1,29 @@
+-{ lib, buildDunePackage, fetchFromGitHub, stdune, dyn }:
++{ lib
++, buildDunePackage
++, dyn
++, fetchurl
++, ocaml
++, ppx_expect
++, stdune
++}:
+ 
+ buildDunePackage rec {
+   pname = "fiber";
+-  version = "unstable-2023-02-28";
++  version = "3.7.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "ocaml-dune";
+-    repo = "fiber";
+-    rev = "5563b588c1313f128eafa74d66f0626c9128d34d";
+-    hash = "sha256-18GfGXpu+uiIiCuLhIx5z5jRkem1nNWaQB6Ms0AE9sE=";
++  src = fetchurl {
++    url = "https://github.com/ocaml-dune/fiber/releases/download/${version}/fiber-lwt-${version}.tbz";
++    hash = "sha256-hkihWuk/5pQpmc42iHQpo5E7YoKcRxTlIMwOehw7loI=";
+   };
+ 
+-  duneVersion = "3";
+-
+   buildInputs = [ stdune dyn ];
+ 
++  checkInputs = [ ppx_expect ];
++
++  # Tests are Ocaml version dependent
++  # https://github.com/ocaml-dune/fiber/issues/27
++  doCheck = false;
++
+   meta = with lib; {
+     description = "Structured concurrency library";
+     homepage = "https://github.com/ocaml-dune/fiber";

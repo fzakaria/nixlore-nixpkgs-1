@@ -1,31 +1,34 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/65] python3Packages.fasttext: disable-warnings-if-gcc13
-Date: Fri, 17 Nov 2023 11:43:53 +0000
-Message-ID: <268097.patch.2ba85dbf241e@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/65] gmsh: disable-warnings-if-gcc13
+Date: Fri, 17 Nov 2023 11:43:54 +0000
+Message-ID: <268097.patch.e1445fd30701@nixpkgs.nixlore.dev>
 In-Reply-To: <268097@nixpkgs.nixlore.dev>
 References: <268097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/2ba85dbf241e3e9193d8f7798edbb0273d0393cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/e1445fd3070174b9ff43e1c8c46ffffc30d77236
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ab79b6fa932d..6da9769311be 100644
+index 6da9769311be..0857ec24efd6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3889,7 +3889,7 @@ self: super: with self; {
+@@ -4570,9 +4570,9 @@ self: super: with self; {
  
-   fastrlock = callPackage ../development/python-modules/fastrlock { };
+   gmpy = callPackage ../development/python-modules/gmpy { };
  
--  fasttext = callPackage ../development/python-modules/fasttext { };
-+  fasttext = pkgs.disable-warnings-if-gcc13 (callPackage ../development/python-modules/fasttext { });
+-  gmsh = toPythonModule (callPackage ../applications/science/math/gmsh {
++  gmsh = disable-warnings-if-gcc13 (toPythonModule (callPackage ../applications/science/math/gmsh {
+     enablePython = true;
+-  });
++  }));
  
-   fasttext-predict = callPackage ../development/python-modules/fasttext-predict { };
+   gntp = callPackage ../development/python-modules/gntp { };
  

@@ -1,31 +1,35 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/65] libe57format: disable warnings if gcc13
-Date: Fri, 17 Nov 2023 11:43:34 +0000
-Message-ID: <268097.patch.95335aa2f351@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/65] python-qt: add disable-warnings-if-gcc13
+Date: Fri, 17 Nov 2023 11:43:35 +0000
+Message-ID: <268097.patch.30e9253cad18@nixpkgs.nixlore.dev>
 In-Reply-To: <268097@nixpkgs.nixlore.dev>
 References: <268097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/95335aa2f3512c83dcf71b26f6f68e345fe26e99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/30e9253cad180dd48f0ba4fb653df7d75ef046b6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 78c1428057e1..d8ac178b4968 100644
+index d8ac178b4968..d591193d5ffb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22710,7 +22710,7 @@ with pkgs;
-   dwarfdump = libdwarf.bin;
-   libdwarf_20210528 = callPackage ../development/libraries/libdwarf/20210528.nix { };
+@@ -24623,10 +24623,10 @@ with pkgs;
  
--  libe57format = callPackage ../development/libraries/libe57format { };
-+  libe57format = disable-warnings-if-gcc13 (callPackage ../development/libraries/libe57format { });
+   pylode = callPackage ../misc/pylode { };
  
-   libeatmydata = callPackage ../development/libraries/libeatmydata { };
+-  python-qt = callPackage ../development/libraries/python-qt {
++  python-qt = disable-warnings-if-gcc13 (callPackage ../development/libraries/python-qt {
+     python = python3;
+     inherit (qt5) qmake qttools qtwebengine qtxmlpatterns;
+-  };
++  });
+ 
+   pyotherside = libsForQt5.callPackage ../development/libraries/pyotherside { };
  

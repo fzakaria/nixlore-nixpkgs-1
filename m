@@ -1,15 +1,20 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prefetch-yarn-deps: re-add git hash for fixup
-Date: Fri, 17 Nov 2023 01:05:44 +0000
-Message-ID: <267778.c1815574133@nixpkgs.nixlore.dev>
-In-Reply-To: <267778@nixpkgs.nixlore.dev>
-References: <267778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] prefetch-yarn-deps: re-add git hash for fixup
+Date: Fri, 17 Nov 2023 01:06:01 +0000
+Message-ID: <267996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267778#issuecomment-1815574133
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267996
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be backwards compatible so I added backport label
+Bot-based backport to `release-23.05`, triggered by a label in #267778.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267996
+base-commit: d7afe436f89670fb74eb0dcff2496f0ec530be48

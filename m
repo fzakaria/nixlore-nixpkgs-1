@@ -1,19 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: allow for bootspec-less generations
-Date: Fri, 17 Nov 2023 13:40:45 +0000
-Message-ID: <267985.r1737019002@nixpkgs.nixlore.dev>
-In-Reply-To: <267985@nixpkgs.nixlore.dev>
-References: <267985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipboard-jh: drop stdenv override
+Date: Fri, 17 Nov 2023 13:49:36 +0000
+Message-ID: <267995.merged.1700228976@nixpkgs.nixlore.dev>
+In-Reply-To: <267995@nixpkgs.nixlore.dev>
+References: <267995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267985#pullrequestreview-1737019002
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267995
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Can confirm this fixes my activation on bootspec-less generations.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Merged into master as 1807869324717cb414f6655ed923d8392880d764.

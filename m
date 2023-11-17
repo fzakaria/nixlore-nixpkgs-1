@@ -1,44 +1,62 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] geoserver: fix startup script and add nixos test
-Date: Fri, 17 Nov 2023 22:33:34 +0000
-Message-ID: <268187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] geoserver: fix startup script
+Date: Fri, 17 Nov 2023 22:33:35 +0000
+Message-ID: <268187.patch.9f98f2904bb0@nixpkgs.nixlore.dev>
+In-Reply-To: <268187@nixpkgs.nixlore.dev>
+References: <268187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268187/commits/9f98f2904bb0b3fd80224c491440b6eb5ddcbed7
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Make sure startup script is not failing even if GEOSERVER_DATA_DIR variable is not set by user
-* Add nixos test
-* Update maintainer to geospatial team
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Set GEOSERVER_DATA_DIR to current working
+directory if not provided.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268187
-base-commit: f9391924e24a69c1ef8d34b2a18934e197dbdb0e
+ .../geospatial/geoserver/data-dir.patch        | 18 ++++++++++++++++++
+ pkgs/servers/geospatial/geoserver/default.nix  |  5 +++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/servers/geospatial/geoserver/data-dir.patch
+
+diff --git a/pkgs/servers/geospatial/geoserver/data-dir.patch b/pkgs/servers/geospatial/geoserver/data-dir.patch
+new file mode 100644
+index 000000000000..869321627998
+--- /dev/null
++++ b/pkgs/servers/geospatial/geoserver/data-dir.patch
+@@ -0,0 +1,18 @@
++--- a/bin/startup.sh
+++++ b/bin/startup.sh
++@@ -66,12 +66,9 @@ fi
++ 
++ #Find the configuration directory: GEOSERVER_DATA_DIR
++ if [ -z "${GEOSERVER_DATA_DIR:-}" ]; then
++-    if [ -r "${GEOSERVER_HOME}/data_dir" ]; then
++-        export GEOSERVER_DATA_DIR="${GEOSERVER_HOME}/data_dir"
++-    else
++-        echo "No GEOSERVER_DATA_DIR found, using application defaults"
++-	      GEOSERVER_DATA_DIR=""
++-    fi
+++  echo "GEOSERVER_DATA_DIR is not provided. Using $(pwd)/geoserver/data_dir directory"
+++  mkdir -p "$(pwd)"/geoserver/data_dir
+++  GEOSERVER_DATA_DIR="$(pwd)/geoserver/data_dir"
++ fi
++ 
++ cd "${GEOSERVER_HOME}" || exit 1
+diff --git a/pkgs/servers/geospatial/geoserver/default.nix b/pkgs/servers/geospatial/geoserver/default.nix
+index 4f0b657fda66..97e9c42b9b81 100644
+--- a/pkgs/servers/geospatial/geoserver/default.nix
++++ b/pkgs/servers/geospatial/geoserver/default.nix
+@@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-xX1rAONMh5XSWGPXkVMemAvG34DDNmu2018HsTvY7G0=";
+   };
+ 
++  patches = [
++    # set GEOSERVER_DATA_DIR to current working directory if not provided
++    ./data-dir.patch
++  ];
++
+   sourceRoot = ".";
+   nativeBuildInputs = [ unzip makeWrapper ];
+ 

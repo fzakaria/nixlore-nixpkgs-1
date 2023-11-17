@@ -1,19 +1,18 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "allusive-dev" <allusive-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: 0.15.11 -> 0.15.12
-Date: Fri, 17 Nov 2023 07:58:09 +0000
-Message-ID: <268048.r1736251948@nixpkgs.nixlore.dev>
-In-Reply-To: <268048@nixpkgs.nixlore.dev>
-References: <268048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] compfy: init at 1.7.0; picom-allusive: remove
+Date: Fri, 17 Nov 2023 08:06:10 +0000
+Message-ID: <268039.c1815906537@nixpkgs.nixlore.dev>
+In-Reply-To: <268039@nixpkgs.nixlore.dev>
+References: <268039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268048#pullrequestreview-1736251948
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268039#issuecomment-1815906537
+X-GitHub-Login: allusive-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+@davisrichard437 
+Hopefully my changes have fixed it.
+I tested and the package does build now,
+About your question with using `picom.overrideAttrs` still. I am splitting the program off from being related with Picom and so that being why I made a custom derivation.

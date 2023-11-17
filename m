@@ -1,42 +1,53 @@
-From: "reedriley" <reedriley@users.noreply.github.com>
+From: "Reed Riley" <reed@riley.engineer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/starship: change module logic that sets STARSHIP_CONFIG to not override user config
-Date: Fri, 17 Nov 2023 19:22:01 +0000
-Message-ID: <268156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] starship: change logic that sets STARSHIP_CONFIG so that it won't override a user-provided config
+Date: Fri, 17 Nov 2023 19:22:02 +0000
+Message-ID: <268156.patch.71d9dab8f087@nixpkgs.nixlore.dev>
+In-Reply-To: <268156@nixpkgs.nixlore.dev>
+References: <268156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268156/commits/71d9dab8f0870f2609182299d260676320398883
 X-GitHub-Login: reedriley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The config for the Starship module if you set a system-wide config sets a `STARSHIP_CONFIG` environment variable; that will then override any user-level configs.  (e.g., any created using `home-manager`.)
-
-I can't imagine a scenario where we'd want to ignore a user-provided config, so this patch changes the module to skip setting this variable if there's a user-specific config in the standard location.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268156
-base-commit: 867939d701e6e274e1642a174b0cbcc522a1c193
+ nixos/modules/programs/starship.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
+index 9dca39da5edc..0d927165fa1a 100644
+--- a/nixos/modules/programs/starship.nix
++++ b/nixos/modules/programs/starship.nix
+@@ -44,21 +44,27 @@ in
+   config = mkIf cfg.enable {
+     programs.bash.${initOption} = ''
+       if [[ $TERM != "dumb" ]]; then
+-        export STARSHIP_CONFIG=${settingsFile}
++        if [[ ! -f "$HOME/.config/starship.toml" ]]; then
++          export STARSHIP_CONFIG=${settingsFile}
++        fi
+         eval "$(${pkgs.starship}/bin/starship init bash)"
+       fi
+     '';
+ 
+     programs.fish.${initOption} = ''
+       if test "$TERM" != "dumb"
+-        set -x STARSHIP_CONFIG ${settingsFile}
++        if not test -f "$HOME/.config/starship.toml";
++          set -x STARSHIP_CONFIG ${settingsFile}
++        end
+         eval (${pkgs.starship}/bin/starship init fish)
+       end
+     '';
+ 
+     programs.zsh.${initOption} = ''
+       if [[ $TERM != "dumb" ]]; then
+-        export STARSHIP_CONFIG=${settingsFile}
++        if [[ ! -f "$HOME/.config/starship.toml" ]]; then
++          export STARSHIP_CONFIG=${settingsFile}
++        fi
+         eval "$(${pkgs.starship}/bin/starship init zsh)"
+       fi
+     '';

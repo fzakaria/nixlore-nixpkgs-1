@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature requiement: `pkg-config` support of `hdf5` series packages needed
-Date: Fri, 17 Nov 2023 15:52:37 +0000
-Message-ID: <268125.c1816673314@nixpkgs.nixlore.dev>
-In-Reply-To: <268125@nixpkgs.nixlore.dev>
-References: <268125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdk: init at 3.0.0
+Date: Fri, 17 Nov 2023 15:57:20 +0000
+Message-ID: <268128.c1816680536@nixpkgs.nixlore.dev>
+In-Reply-To: <268128@nixpkgs.nixlore.dev>
+References: <268128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268125#issuecomment-1816673314
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268128#issuecomment-1816680536
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you put `hdf5` in your `buildInputs` you will automatically have the `dev`  output of `hdf5` in your environment.
+@ofborg build pdk

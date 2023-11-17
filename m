@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.glances-api: 0.4.3 -> 0.5.0
-Date: Fri, 17 Nov 2023 13:27:42 +0000
-Message-ID: <268101.c1816431743@nixpkgs.nixlore.dev>
-In-Reply-To: <268101@nixpkgs.nixlore.dev>
-References: <268101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 10.6.2 -> 10.6.4
+Date: Fri, 17 Nov 2023 13:38:21 +0000
+Message-ID: <268086.r1737014144@nixpkgs.nixlore.dev>
+In-Reply-To: <268086@nixpkgs.nixlore.dev>
+References: <268086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268101#issuecomment-1816431743
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268086#pullrequestreview-1737014144
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
-
-- home-assistant-component-tests.glances
-- python310Packages.glances-api
-- python310Packages.glances-api.dist
-- python311Packages.glances-api
-- python311Packages.glances-api.dist
+Reviewed-by: shyim <shyim@users.noreply.github.com>

@@ -1,17 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geoserver: errors during startup
-Date: Fri, 17 Nov 2023 20:19:23 +0000
-Message-ID: <268157.c1817048365@nixpkgs.nixlore.dev>
-In-Reply-To: <268157@nixpkgs.nixlore.dev>
-References: <268157@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_fsautocomplete_0.67.0_=E2=86=92_0.68.0?=
+Date: Fri, 17 Nov 2023 20:23:47 +0000
+Message-ID: <268171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268157#issuecomment-1817048365
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268171
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The problem is that startup script must be executed with `GEOSERVER_DATA_DIR` variable pointing to existing directory. For example `GEOSERVER_DATA_DIR=/tmp/geodata geoserver-startup`.
+- Package name: fsautocomplete
+- Latest released version: [0.68.0](https://github.com/fsharp/FsAutoComplete/releases/tag/v0.68.0)
+- Current version on the unstable channel: 0.67.0
+- Current version on the stable/release channel: nil
 
-Yes, `GEOSERVER_DATA_DIR` should be set before starting. Maybe some default like `/tmp/geodata` is a good one, but only if not provided by user.
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@mdarocha
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/268171

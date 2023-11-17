@@ -1,36 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zix: workaround -Wno-error=implicit-function-declaration build fails on Darwin
-Date: Fri, 17 Nov 2023 10:50:18 +0000
-Message-ID: <268084.patch.ee1d5dbfa573@nixpkgs.nixlore.dev>
-In-Reply-To: <268084@nixpkgs.nixlore.dev>
-References: <268084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasm-tools: 1.0.51 -> 1.0.52
+Date: Fri, 17 Nov 2023 10:50:26 +0000
+Message-ID: <268085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268084/commits/ee1d5dbfa57304b149885223a95b4f08828479d5
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268085
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audio/zix/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/audio/zix/default.nix b/pkgs/development/libraries/audio/zix/default.nix
-index 7d1bac57472c..9f5d8867a150 100644
---- a/pkgs/development/libraries/audio/zix/default.nix
-+++ b/pkgs/development/libraries/audio/zix/default.nix
-@@ -28,6 +28,13 @@ stdenv.mkDerivation rec {
-     "-Ddocs=disabled"
-   ];
- 
-+  env = lib.optionalAttrs stdenv.isDarwin {
-+    # Do not fail the build on clang-16/darwin.
-+    # TODO: drop the workaround when upstream fixes it in:
-+    #   https://gitlab.com/drobilla/zix/-/issues/3
-+    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
-+  };
-+
-   meta = with lib; {
-     description = "A lightweight C99 portability and data structure library";
-     homepage = "https://gitlab.com/drobilla/zix";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268085
+base-commit: 263a79fbde87f6e00046e6633c407dd2086b555b

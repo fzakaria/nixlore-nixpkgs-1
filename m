@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "polygon" <polygon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-ptb: 0.0.53 -> 0.0.56
-Date: Fri, 17 Nov 2023 13:39:54 +0000
-Message-ID: <268114.patch.b5d11397501b@nixpkgs.nixlore.dev>
-In-Reply-To: <268114@nixpkgs.nixlore.dev>
-References: <268114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CHOWTapeModel: 2.10.0 -> 2.11.4
+Date: Fri, 17 Nov 2023 13:46:55 +0000
+Message-ID: <268076.rc1397338759@nixpkgs.nixlore.dev>
+In-Reply-To: <268076.rc1397074745@nixpkgs.nixlore.dev>
+References: <268076@nixpkgs.nixlore.dev> <268076.rc1397074745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268114/commits/b5d11397501ba4bb4128dbc2e4bd36994892f700
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268076#discussion_r1397338759
+X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/CHOWTapeModel/default.nix b/pkgs/applications/audio/CHOWTapeModel/default.nix
+> @@ -41,36 +76,51 @@ stdenv.mkDerivation rec {
+>      libsepol
+>      libsysprof-capture
+>      libthai
+> +    libuuid
+>      libxkbcommon
+>      lv2
+>      pcre
+> +    pcre2
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 1862cf6e04a7..981c311a3e15 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -2,7 +2,7 @@
- let
-   versions = if stdenv.isLinux then {
-     stable = "0.0.33";
--    ptb = "0.0.53";
-+    ptb = "0.0.56";
-     canary = "0.0.173";
-     development = "0.0.1";
-   } else {
-@@ -20,7 +20,7 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        hash = "sha256-g2NhwkfNi5Yf+n9vHq/MJ0kylPF3MPocgF/zYfCvoZM=";
-+        hash = "sha256-RDXApmhlu2aQTjWVXMyRp0CL29btsQufIPuxjjtJGIU=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+Good question, I went after what the configuration tool reported as missing. When I remove `pcre2` it says:
+
+```
+Package libpcre2-8 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `libpcre2-8.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'libpcre2-8', required by 'glib-2.0', not found
+```
+
+When I remove `pcre`, I get:
+
+```
+Package libpcre was not found in the pkg-config search path.
+Perhaps you should add the directory containing `libpcre.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'libpcre', required by 'libselinux', not found
+```
+
+I haven't checked if they are truly required or if the build succeeds without, though,

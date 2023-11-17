@@ -1,45 +1,44 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.mkDerivation: avoid forcing stdenv.cc if missing
-Date: Fri, 17 Nov 2023 09:39:12 +0000
-Message-ID: <268070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.mkDerivation: avoid forcing stdenv.cc if missing
+Date: Fri, 17 Nov 2023 09:39:13 +0000
+Message-ID: <268070.patch.204667595f21@nixpkgs.nixlore.dev>
+In-Reply-To: <268070@nixpkgs.nixlore.dev>
+References: <268070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268070/commits/204667595f21a39a5e9831acff1b39af4f345736
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we don't check `hasCC`, we run into trouble on pkgsCross.ghcjs, one of the few platforms where `cc` will throw
+If we don't check `hasCC`, we run into trouble on pkgsCross.ghcjs, one
+of the few platforms where `cc` will throw
 (so `stdenv.cc.isClang or false would` not be enough).
 
-Problem introduced in 8164b1909683807e43bc4d22ecdb8b396ca5fef9 /
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Problem introduced in 8164b190 / #266172.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268070
-base-commit: f0e5556c62a9b2bfd506e174c0f664b2afb6918e
+ pkgs/development/haskell-modules/generic-builder.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 0b8af6ba6de4..1819b29da460 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -814,14 +814,14 @@ stdenv.mkDerivation ({
+ 
+ # Implicit pointer to integer conversions are errors by default since clang 15.
+ # Works around https://gitlab.haskell.org/ghc/ghc/-/issues/23456.
+-// lib.optionalAttrs stdenv.cc.isClang {
++// lib.optionalAttrs (stdenv.hasCC && stdenv.cc.isClang) {
+   NIX_CFLAGS_COMPILE = "-Wno-error=int-conversion";
+ }
+ 
+ # Ensure libc++abi is linked even when clang is invoked as just `clang` or `cc`.
+ # Works around https://github.com/NixOS/nixpkgs/issues/166205.
+ # This can be dropped once a fix has been committed to cc-wrapper.
+-// lib.optionalAttrs (stdenv.cc.isClang && stdenv.cc.libcxx != null) {
++// lib.optionalAttrs (stdenv.hasCC && stdenv.cc.isClang && stdenv.cc.libcxx != null) {
+   NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
+ }
+ )

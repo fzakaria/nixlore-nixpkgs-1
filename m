@@ -1,27 +1,15 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wordlists: refactor
-Date: Fri, 17 Nov 2023 00:01:29 +0000
-Message-ID: <267555.rc1396514868@nixpkgs.nixlore.dev>
-In-Reply-To: <267555.rc1396394222@nixpkgs.nixlore.dev>
-References: <267555@nixpkgs.nixlore.dev> <267555.rc1396394222@nixpkgs.nixlore.dev>
+Date: Fri, 17 Nov 2023 00:02:35 +0000
+Message-ID: <267555.r1735760677@nixpkgs.nixlore.dev>
+In-Reply-To: <267555@nixpkgs.nixlore.dev>
+References: <267555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267555#discussion_r1396514868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267555#pullrequestreview-1735760677
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wo/wordlists/package.nix b/pkgs/by-name/wo/wordlists/package.nix
-> @@ -1,45 +1,63 @@
-> [...]
-> +        "$out"
-> +      ] [
-> +        (map (p: ''-path "${p}"''))
-> +        (builtins.concatStringsSep " -o ")
-> +      ];
-> +    in ''
-> +      find $out -type d ! \( ${pathsToKeep} \) -printf "rm -r \"%p\" 2>/dev/null || true\n" | sh
-> +    '';
-
-That looks a lot better, thanks to both of you.
+Build works fine, offborg should be happy if you rebase onto master.

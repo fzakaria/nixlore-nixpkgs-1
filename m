@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Arjun31415" <Arjun31415@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockpit: 303 -> 305
-Date: Fri, 17 Nov 2023 07:37:22 +0000
-Message-ID: <268054.patch.38fe26a45b43@nixpkgs.nixlore.dev>
-In-Reply-To: <268054@nixpkgs.nixlore.dev>
-References: <268054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mailspring: 1.11.0 -> 1.12.0
+Date: Fri, 17 Nov 2023 07:39:37 +0000
+Message-ID: <267823.c1815878590@nixpkgs.nixlore.dev>
+In-Reply-To: <267823@nixpkgs.nixlore.dev>
+References: <267823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268054/commits/38fe26a45b43b6728c7eba5fdb4e280cd41f022f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267823#issuecomment-1815878590
+X-GitHub-Login: Arjun31415
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cockpit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
-index 48bcff3f32a9..87858931d806 100644
---- a/pkgs/by-name/co/cockpit/package.nix
-+++ b/pkgs/by-name/co/cockpit/package.nix
-@@ -45,13 +45,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "cockpit";
--  version = "303";
-+  version = "305";
- 
-   src = fetchFromGitHub {
-     owner = "cockpit-project";
-     repo = "cockpit";
-     rev = "refs/tags/${version}";
--    hash = "sha256-1VPnmb4VDSwzdXtk2YZVHH4qFJSe2OPzsmzVD/NkbYg=";
-+    hash = "sha256-fCVnggso/wAvci9sLRVvwEsvZ+CeEfLBDnPPcAy/wGo=";
-     fetchSubmodules = true;
-   };
- 
+Referring this https://github.com/electron/electron/blob/main/docs/api/safe-storage.md#safestoragegetselectedstoragebackend-linux. The `--password-store` flag needs to be set if the errors pop up again. Could this be included in the desktop file ?. It depends on desktop environment

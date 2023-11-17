@@ -1,31 +1,34 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/65] spike: pin-to-gcc12-if-gcc13
-Date: Fri, 17 Nov 2023 11:44:10 +0000
-Message-ID: <268097.patch.984a031e7948@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/65] sdrpp: pin-to-gcc12-if-gcc13
+Date: Fri, 17 Nov 2023 11:44:11 +0000
+Message-ID: <268097.patch.b9f3571c37c0@nixpkgs.nixlore.dev>
 In-Reply-To: <268097@nixpkgs.nixlore.dev>
 References: <268097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/984a031e7948a33bd818197a1f3ebb25e2d6477d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097/commits/b9f3571c37c078443447d74b7c9025617c04964f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e35eee7160e..d1d0e2946d15 100644
+index d1d0e2946d15..ea101e2df1f2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35343,7 +35343,7 @@ with pkgs;
+@@ -24966,9 +24966,9 @@ with pkgs;
  
-   spice-vdagent = callPackage ../applications/virtualization/spice-vdagent { };
+   sdrplay = callPackage ../applications/radio/sdrplay { };
  
--  spike = callPackage ../applications/virtualization/spike { };
-+  spike = pin-to-gcc12-if-gcc13 (callPackage ../applications/virtualization/spike { });
+-  sdrpp = callPackage ../applications/radio/sdrpp {
++  sdrpp = pin-to-gcc12-if-gcc13 (callPackage ../applications/radio/sdrpp {
+     inherit (darwin.apple_sdk.frameworks) AppKit;
+-  };
++  });
  
-   tensorman = callPackage ../tools/misc/tensorman { };
+   sigdigger = libsForQt5.callPackage ../applications/radio/sigdigger { };
  

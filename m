@@ -1,42 +1,149 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "6t8k" <6t8k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namespace-cli: 0.0.302 -> 0.0.303
-Date: Thu, 16 Nov 2023 23:59:22 +0000
-Message-ID: <267988.patch.94d7dbca51ac@nixpkgs.nixlore.dev>
-In-Reply-To: <267988@nixpkgs.nixlore.dev>
-References: <267988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pngquant: 2.17.0 -> 3.0.3
+Date: Fri, 17 Nov 2023 00:00:29 +0000
+Message-ID: <267986.c1815517651@nixpkgs.nixlore.dev>
+In-Reply-To: <267986@nixpkgs.nixlore.dev>
+References: <267986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267988/commits/94d7dbca51ac0455bab5a287949c0ad3664679cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267986#issuecomment-1815517651
+X-GitHub-Login: 6t8k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/namespace-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/na/namespace-cli/package.nix b/pkgs/by-name/na/namespace-cli/package.nix
-index e0dd291ef76b..36d8a3a94b81 100644
---- a/pkgs/by-name/na/namespace-cli/package.nix
-+++ b/pkgs/by-name/na/namespace-cli/package.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "namespace-cli";
--  version = "0.0.302";
-+  version = "0.0.303";
- 
-   src = fetchFromGitHub {
-     owner = "namespacelabs";
-     repo = "foundation";
-     rev = "v${version}";
--    hash = "sha256-I4ZkPdxidT2670NU5o1QTaee4fuDJNEirg7peuHqaJQ=";
-+    hash = "sha256-i/0Z67yQvO8EmGv6YVgcIBMcLcrbnIorEzGm1AQ1lHU=";
-   };
- 
--  vendorHash = "sha256-jYkEXoCxqlxLF7oRc7H+/pMwkphOEwt2qUFkg+JOKVA=";
-+  vendorHash = "sha256-bPGAXcZ0j9vajQIeNBhNk7dKK6hfSKXqF5YkxX3dlkc=";
- 
-   subPackages = ["cmd/nsc" "cmd/ns" "cmd/docker-credential-nsc"];
- 
+  1 package marked as broken and skipped:
+
+- textpieces
+
+  127 packages built:
+
+- akira-unstable
+- amberol
+- apostrophe
+- appstream-glib
+- appstream-glib.dev
+- appstream-glib.installedTests
+- appstream-glib.man
+- authenticator
+- bada-bib
+- banking
+- boatswain
+- bottles
+- bottles-unwrapped
+- budgie.budgie-control-center
+- budgie.budgie-control-center.debug
+- calls
+- calls.devdoc
+- cavalier
+- celluloid
+- chatty
+- clapper
+- conjure
+- cozy
+- cpupower-gui
+- curtail
+- deltachat-desktop
+- dia
+- dialect
+- dippi
+- discourse
+- discourseAllPlugins
+- drawing
+- dynamic-wallpaper
+- eartag
+- elastic
+- emblem
+- eyedropper
+- flare-signal
+- fractal-next
+- fragments
+- furtherance
+- geopard
+- germinal
+- gnome-connections
+- gnome-decoder
+- gnome-extension-manager
+- gnome-firmware
+- gnome-frog
+- gnome-multi-writer
+- gnome-network-displays
+- gnome-obfuscate
+- gnome-podcasts
+- gnome-secrets
+- gnome-solanum
+- gnome-text-editor
+- gnome-tour
+- gnome.aisleriot
+- gnome.cheese
+- gnome.cheese.devdoc
+- gnome.cheese.man
+- gnome.geary
+- gnome.gnome-boxes
+- gnome.gnome-dictionary
+- gnome.gnome-klotski
+- gnome.gnome-music
+- gnome.gnome-screenshot
+- gnome.lightsoff
+- gnome.polari
+- goodvibes
+- gradience
+- halftone
+- hikounomizu
+- ibus-engines.hangul
+- identity
+- image_optim
+- imaginer
+- iotas
+- junction
+- kooha
+- lollypop
+- lxi-tools-gui
+- manga-cli
+- mediawriter
+- mission-center
+- mousai
+- nanoemoji
+- nanoemoji.dist
+- netease-cloud-music-gtk
+- noto-fonts-color-emoji
+- ocrmypdf (python311Packages.ocrmypdf)
+- ocrmypdf.dist (python311Packages.ocrmypdf.dist)
+- oversteer
+- paleta
+- paperless-ngx
+- parlatype
+- passes
+- peek
+- piper
+- pithos
+- pngquant
+- pngquant.man
+- portfolio-filemanager
+- python310Packages.ocrmypdf
+- python310Packages.ocrmypdf.dist
+- raider
+- recapp
+- rnote
+- schemes
+- setzer
+- srain
+- swaysettings
+- tailor-gui
+- tangram
+- transmission-remote-gtk
+- tuhi
+- twitter-color-emoji
+- vimPlugins.openscad-nvim
+- warp
+- webfontkitgenerator
+- whatip
+- whatsapp-emoji-font
+- wike
+- wordbook
+- xiphos
+- yubioath-flutter
+- zathura
+- zrythm

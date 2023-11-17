@@ -1,22 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.opensensemap-api: 0.3.0 -> 0.3.1
-Date: Fri, 17 Nov 2023 15:11:08 +0000
-Message-ID: <268096.c1816602731@nixpkgs.nixlore.dev>
-In-Reply-To: <268096@nixpkgs.nixlore.dev>
-References: <268096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: fix missing atomic ops errors on risc-v
+Date: Fri, 17 Nov 2023 15:13:01 +0000
+Message-ID: <268067.rc1397466550@nixpkgs.nixlore.dev>
+In-Reply-To: <268067.rc1397013329@nixpkgs.nixlore.dev>
+References: <268067@nixpkgs.nixlore.dev> <268067.rc1397013329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268096#issuecomment-1816602731
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268067#discussion_r1397466550
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268096` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+> @@ -151,6 +151,15 @@ in
+>  }.${majorVersion} or [])
+>  
+>  
+> +### RISC-V
+> +
+> +
+> +# https://gcc.gnu.org/git?p=gcc.git;a=commit;h=f797260adaf52bee0ec0e16190bbefbe1bfc3692
 
-  4 packages built:
-
-- python310Packages.opensensemap-api
-- python310Packages.opensensemap-api.dist
-- python311Packages.opensensemap-api
-- python311Packages.opensensemap-api.dist
+Turns out gcc 13 includes the patch

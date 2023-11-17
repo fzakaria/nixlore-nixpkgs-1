@@ -1,26 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python311Packages.awkward: 2.4.10 -> 2.5.0
-Date: Fri, 17 Nov 2023 07:15:20 +0000
-Message-ID: <267964.c1815851980@nixpkgs.nixlore.dev>
-In-Reply-To: <267964@nixpkgs.nixlore.dev>
-References: <267964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: disable logrotate service by default in tests
+Date: Fri, 17 Nov 2023 07:21:15 +0000
+Message-ID: <267880.c1815857417@nixpkgs.nixlore.dev>
+In-Reply-To: <267880@nixpkgs.nixlore.dev>
+References: <267880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267964#issuecomment-1815851980
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267880#issuecomment-1815857417
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR breaks some `coffea` tests:
-```
-=========================== short test summary info ============================
-FAILED tests/test_analysis_tools.py::test_packed_selection_nminusone_dak[True] - NotImplementedError: Cannot determine length of collection with unknown par...
-FAILED tests/test_analysis_tools.py::test_packed_selection_nminusone_dak[False] - NotImplementedError: Cannot determine length of collection with unknown par...
-FAILED tests/test_analysis_tools.py::test_packed_selection_cutflow_dak[True] - NotImplementedError: Cannot determine length of collection with unknown par...
-FAILED tests/test_analysis_tools.py::test_packed_selection_cutflow_dak[False] - NotImplementedError: Cannot determine length of collection with unknown par...
-FAILED tests/test_analysis_tools.py::test_packed_selection_nminusone_dak_uproot_only[True] - NotImplementedError: Cannot determine length of collection with unknown par...
-FAILED tests/test_analysis_tools.py::test_packed_selection_nminusone_dak_uproot_only[False] - NotImplementedError: Cannot determine length of collection with unknown par...
-FAILED tests/test_analysis_tools.py::test_packed_selection_cutflow_dak_uproot_only[True] - NotImplementedError: Cannot determine length of collection with unknown par...
-FAILED tests/test_analysis_tools.py::test_packed_selection_cutflow_dak_uproot_only[False] - NotImplementedError: Cannot determine length of collection with unknown par...
-```
+Renamed commit.

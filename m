@@ -1,60 +1,58 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bcachefs-tools: use finalAttrs
-Date: Fri, 17 Nov 2023 12:13:30 +0000
-Message-ID: <268102.patch.e18466bac73f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bcachefs-tools: add update script
+Date: Fri, 17 Nov 2023 12:13:31 +0000
+Message-ID: <268102.patch.87d5a964c954@nixpkgs.nixlore.dev>
 In-Reply-To: <268102@nixpkgs.nixlore.dev>
 References: <268102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268102/commits/e18466bac73fae3a6f4888125afd79eb3c9da4af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268102/commits/87d5a964c954940a737dfc339c9f14af4181534f
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/bcachefs-tools/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ .../filesystems/bcachefs-tools/default.nix    | 22 ++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index e6263ca62c67..baa0049a439f 100644
+index baa0049a439f..918f0bd841d7 100644
 --- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
 +++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -20,18 +20,16 @@
+@@ -18,6 +18,7 @@
+ , rustc
+ , rustPlatform
  , makeWrapper
++, writeScript
  , fuseSupport ? false
  }:
--let
--  version = "1.3.3";
--in
--stdenv.mkDerivation {
+ 
+@@ -77,9 +78,24 @@ stdenv.mkDerivation (finalAttrs: {
+     rm tests/test_fuse.py
+   '';
+ 
+-  passthru.tests = {
+-    smoke-test = nixosTests.bcachefs;
+-    inherit (nixosTests.installer) bcachefsSimple bcachefsEncrypted bcachefsMulti;
++  passthru = {
++    tests = {
++      smoke-test = nixosTests.bcachefs;
++      inherit (nixosTests.installer) bcachefsSimple bcachefsEncrypted bcachefsMulti;
++    };
 +
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  inherit version;
-+  version = "1.3.3";
- 
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-73vgwgBqyRLQ/Tts7bl6DhZMOs8ndIOiCke5tN89Wps=";
++    updateScript = writeScript "update-bcachefs-tools-and-cargo-lock.sh" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p curl jq common-updater-scripts
++      res="$(curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
++        -sL "https://api.github.com/repos/${finalAttrs.src.owner}/${finalAttrs.src.repo}/tags?per_page=1")"
++
++      version="$(echo $res | jq '.[0].name | split("v") | .[1]' --raw-output)"
++      update-source-version ${finalAttrs.pname} "$version" --ignore-same-hash
++
++      curl "https://raw.githubusercontent.com/${finalAttrs.src.owner}/${finalAttrs.src.repo}/v$version/rust-src/Cargo.lock" > \
++        "$(git rev-parse --show-toplevel)/pkgs/tools/filesystems/bcachefs-tools/Cargo.lock"
++    '';
    };
  
-@@ -71,7 +69,7 @@ stdenv.mkDerivation {
- 
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
--    "VERSION=${version}"
-+    "VERSION=${finalAttrs.version}"
-     "INITRAMFS_DIR=${placeholder "out"}/etc/initramfs-tools"
-   ];
- 
-@@ -93,4 +91,4 @@ stdenv.mkDerivation {
-     maintainers = with maintainers; [ davidak Madouura ];
-     platforms = platforms.linux;
-   };
--}
-+})
+   enableParallelBuilding = true;

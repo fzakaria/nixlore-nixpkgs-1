@@ -1,15 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] piper-tts, piper-phonemize: 2023.11.6-1 -> 2023.11.14-2
-Date: Fri, 17 Nov 2023 01:45:45 +0000
-Message-ID: <267529.merged.1700185545@nixpkgs.nixlore.dev>
-In-Reply-To: <267529@nixpkgs.nixlore.dev>
-References: <267529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openai-triton-llvm: fix aarch64 and cross-compilation
+Date: Fri, 17 Nov 2023 01:51:02 +0000
+Message-ID: <267209.c1815621108@nixpkgs.nixlore.dev>
+In-Reply-To: <267209@nixpkgs.nixlore.dev>
+References: <267209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267529
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267209#issuecomment-1815621108
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31d4f154eff50534e0da370f1ef3b65b6c180f61.
+Did ofborg tried to merge master before build?
+
+```
+$ nix-info -m
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.0.0, macOS 14.0`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(azuwis): `""`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+$ nix build github:Madouura/nixpkgs/pr/triton-llvm#python311Packages.torch --print-out-paths
+/nix/store/rjil2kzg3jz0vqywbf8mlm7v4v2bmfw8-python3.11-torch-2.0.1
+$ nix derivation show /nix/store/rjil2kzg3jz0vqywbf8mlm7v4v2bmfw8-python3.11-torch-2.0.1 | head -n 3
+{
+  "/nix/store/nqb2hfsn9vd06x3nhjgyqky0gsch99ck-python3.11-torch-2.0.1.drv": {
+    "args": [
+```
+
+But https://github.com/NixOS/nixpkgs/pull/267209/checks?check_run_id=18767769137 shows it tried to build /nix/store/wy6alr3i3883c43ir6n20w0x7112j0n9-python3.11-torch-2.0.1.drv

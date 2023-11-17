@@ -1,24 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustc: add a compiler wrapper
-Date: Fri, 17 Nov 2023 08:34:57 +0000
-Message-ID: <267876.r1736308411@nixpkgs.nixlore.dev>
-In-Reply-To: <267876@nixpkgs.nixlore.dev>
-References: <267876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wireshark: 4.0.10 -> 4.2.0
+Date: Fri, 17 Nov 2023 08:43:47 +0000
+Message-ID: <267899.rc1396873932@nixpkgs.nixlore.dev>
+In-Reply-To: <267899.rc1396336919@nixpkgs.nixlore.dev>
+References: <267899@nixpkgs.nixlore.dev> <267899.rc1396336919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267876#pullrequestreview-1736308411
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267899#discussion_r1396873932
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+> @@ -160,10 +162,9 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    postInstall = ''
+> -    # to remove "cycle detected in the references"
+> -    mkdir -p $dev/lib/wireshark
+> -    mv $out/lib/wireshark/cmake $dev/lib/wireshark
+> -  '' + (if stdenv.isDarwin && withQt then ''
+> +    moveToOutput $out/lib/cmake $dev
 
-Built (8257 derivations):
-- [x] `x86_64-linux` workstation+server package sets
-- [x] `powerpc64le-linux` workstation+server package sets
-- [x] `aarch64-linux` (cross from `x86_64-linux`) workstation package set
-- [x] `mips64el-linux32` (cross from `x86_64-linux`) router package set
-- [x] `tests.cross.sanity`
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+It was because the `dev` output wasn't created, although it was stated in `outputs`. Also, no development files have been installed at all. Fixed by installing the `Development` component.

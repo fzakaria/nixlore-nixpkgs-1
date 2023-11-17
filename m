@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doomretro: 5.0.4 -> 5.0.7
-Date: Fri, 17 Nov 2023 14:59:24 +0000
-Message-ID: <268120.patch.63d18064db85@nixpkgs.nixlore.dev>
-In-Reply-To: <268120@nixpkgs.nixlore.dev>
-References: <268120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatext-gtk: 1.201.0 -> 1.201.0.2
+Date: Fri, 17 Nov 2023 15:02:15 +0000
+Message-ID: <268056.c1816584479@nixpkgs.nixlore.dev>
+In-Reply-To: <268056@nixpkgs.nixlore.dev>
+References: <268056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268120/commits/63d18064db85ed5ca804970eadbda49ddab4f6d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268056#issuecomment-1816584479
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/doom-ports/doomretro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/doom-ports/doomretro/default.nix b/pkgs/games/doom-ports/doomretro/default.nix
-index f01a788b8f8d..d73ebf88de70 100644
---- a/pkgs/games/doom-ports/doomretro/default.nix
-+++ b/pkgs/games/doom-ports/doomretro/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "doomretro";
--  version = "5.0.4";
-+  version = "5.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "bradharding";
-     repo = "doomretro";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-O8FuLFziwVNk2dcj52Xq/FG2vtei06iL8BG2jVugcxs=";
-+    hash = "sha256-Jh0NcZRiNrztGTHKKaSXbU2l8zgXsfAVlhBIJ9/sQ3c=";
-   };
- 
-   nativeBuildInputs = [
+Duplicates https://github.com/NixOS/nixpkgs/pull/268057

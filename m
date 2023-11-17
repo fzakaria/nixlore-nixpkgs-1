@@ -1,47 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pipewiredoes not correctly include dev output, thus rendering it unusable
-Date: Fri, 17 Nov 2023 11:56:48 +0000
-Message-ID: <268100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.glances-api: 0.4.3 -> 0.5.0
+Date: Fri, 17 Nov 2023 12:00:13 +0000
+Message-ID: <268101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268100
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268101
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-when including pipewire in buildInputs (I need its API), it provides the headers in <pipewire-0.3/pipewire/pipewire.h> instead of <pipewire/pipewire.h>
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install pipewire package
-2. try to embed it in a C++ application like this --> header not found
-`
-#include <pipewire/pipewire.h>
-`
+## Things done
 
-### Expected behavior
-pipewire headers should be accessible using <pipewire/pipewire.h> instead of the versioned import <pipewire-0.3/pipewire/pipewire.h>.
-
-Temporary measures taken:
-correct using CPATH in a shellHook
-`export CPATH=${pipewire.dev}/include/pipewire-0.3/:${pipewire.dev}/include/spa-0.2/`
-
-### Notify maintainers
-@Kranzes
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.133.1-microsoft-standard-WSL2, Debian GNU/Linux, 12 (bookworm), nobuild`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.8.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/root/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/268100
+GitHub: https://github.com/NixOS/nixpkgs/pull/268101
+base-commit: 2927cc89240a9c3edec722aea988bc9ccc9d341b

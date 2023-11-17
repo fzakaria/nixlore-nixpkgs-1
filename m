@@ -1,21 +1,18 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "6t8k" <6t8k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.aioresponses: 0.7.4 -> 0.7.5
-Date: Fri, 17 Nov 2023 03:23:31 +0000
-Message-ID: <267838.r1735955990@nixpkgs.nixlore.dev>
-In-Reply-To: <267838@nixpkgs.nixlore.dev>
-References: <267838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] audacity: 3.4.1 -> 3.4.2
+Date: Fri, 17 Nov 2023 03:29:10 +0000
+Message-ID: <267963.c1815693627@nixpkgs.nixlore.dev>
+In-Reply-To: <267963@nixpkgs.nixlore.dev>
+References: <267963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267838#pullrequestreview-1735955990
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267963#issuecomment-1815693627
+X-GitHub-Login: 6t8k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@wegank It turns out I had actually not set `programs.sway.wrapperFeatures.gtk = true;` on my system.
+Now I do, and there is no crash anymore with [fa90296](https://github.com/NixOS/nixpkgs/pull/267963/commits/fa902960470b40a5efb1862f8e5f0d39709cd863), ~~so I think it was actually fine after all.~~
 
-LGTM, thanks.
-
-Diff is here: [0.7.4...0.7.5](https://github.com/pnuckowski/aioresponses/compare/0.7.4...0.7.5)
-
-Reviewed-by: rvl <rvl@users.noreply.github.com>
+~~Rookie mistake, sorry for the noise ^^;~~

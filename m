@@ -1,66 +1,26 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/xdg/portal: Use systemPackage instead of buildEnv
-Date: Fri, 17 Nov 2023 23:50:12 +0000
-Message-ID: <268197.patch.fe40e99020f3@nixpkgs.nixlore.dev>
-In-Reply-To: <268197@nixpkgs.nixlore.dev>
-References: <268197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xnd: fix python311 build with upstream patch
+Date: Fri, 17 Nov 2023 23:54:17 +0000
+Message-ID: <268058.c1817265457@nixpkgs.nixlore.dev>
+In-Reply-To: <268058@nixpkgs.nixlore.dev>
+References: <268058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268197/commits/fe40e99020f340c982e156e22ac531157174af5b
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268058#issuecomment-1817265457
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Portals are global so we can just link them globally.
+> The package itself seems to build and run fine, but i cannot create a python environment with it. This is my tests in nixpkgs-review:
+> 
+> ```shell
+> $ nix-shell -I nixpkgs=nixpkgs/ -p 'python311.withPackages (ps: [ ps.xnd ps.pdoc ])' --run 'pdoc xnd'
+> error: collision between `/nix/store/zqwgj0cwr7ssi3jqh3jhbbsjv1kadmvf-python3.11-ndtypes-unstable-2019-08-01/include/docstrings.h' and `/nix/store/cvcwci3iplx07ln9k288ddaw7px29r23-python3.11-xnd-unstable-2019-08-01/include/docstrings.h'
+> ```
+> 
+> I'd like to move the header into the `dev` output, but creating it will pull with it the propagated inputs, so i am at a loss.
+> 
+> It seems this just got merged as i am writing this, so i'll look into it myself
 
-There might, in theory, be some unexpected system-path contamination
-(e.g. when a portal package installs its executables to `/bin`)
-but I think the risk is relatively minor compared to the added complexity.
-
-While at it, let’s point the environment variable to system-path.
-That will allow changes to installed portals to apply without having to re-log in.
----
- nixos/modules/config/xdg/portal.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
-
-diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
-index a1540d86fa75..5aa23377f9ff 100644
---- a/nixos/modules/config/xdg/portal.nix
-+++ b/nixos/modules/config/xdg/portal.nix
-@@ -119,12 +119,6 @@ in
-     let
-       cfg = config.xdg.portal;
-       packages = [ pkgs.xdg-desktop-portal ] ++ cfg.extraPortals;
--
--      joinedPortals = pkgs.buildEnv {
--        name = "xdg-portals";
--        paths = packages;
--        pathsToLink = [ "/share/xdg-desktop-portal/portals" "/share/applications" ];
--      };
-     in
-     mkIf cfg.enable {
-       warnings = lib.optional (cfg.configPackages == [ ] && cfg.config == { }) ''
-@@ -151,11 +145,9 @@ in
-       systemd.packages = packages;
- 
-       environment = {
--        systemPackages = [
--          joinedPortals
--        ] ++ cfg.configPackages;
-+        systemPackages = packages ++ cfg.configPackages;
-         pathsToLink = [
--          # Upstream desktop environment portal configurations.
-+          # Portal definitions and upstream desktop environment portal configurations.
-           "/share/xdg-desktop-portal"
-           # .desktop files to register fallback icon and app name.
-           "/share/applications"
-@@ -164,7 +156,7 @@ in
-         sessionVariables = {
-           GTK_USE_PORTAL = mkIf cfg.gtkUsePortal "1";
-           NIXOS_XDG_OPEN_USE_PORTAL = mkIf cfg.xdgOpenUsePortal "1";
--          NIX_XDG_DESKTOP_PORTAL_DIR = "${joinedPortals}/share/xdg-desktop-portal/portals";
-+          NIX_XDG_DESKTOP_PORTAL_DIR = "/run/current-system/sw/share/xdg-desktop-portal/portals";
-         };
- 
-         etc = lib.concatMapAttrs
+hmm. ndtypes and xnd are part of the same `xnd-project` ecosystem. this collision seems like it's been an issue since they were added in 2018. i am a little cloudy on the differences of out, lib, dev -- would have to grep around a little to see how to prevent the propogatedBuildInputs from going in dev -- i assume that dev should just contain headers?

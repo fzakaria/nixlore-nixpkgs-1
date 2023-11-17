@@ -1,123 +1,88 @@
 From: "Jonathan Zielinski" <jozi@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/opensearch-dashboards: init module
-Date: Fri, 17 Nov 2023 08:45:00 +0000
-Message-ID: <268062.patch.cc1d31d31c5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/opensearch-dashboards: init
+Date: Fri, 17 Nov 2023 08:45:01 +0000
+Message-ID: <268062.patch.6ae93aa70d2c@nixpkgs.nixlore.dev>
 In-Reply-To: <268062@nixpkgs.nixlore.dev>
 References: <268062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268062/commits/cc1d31d31c5ade3ceebc56392693cd6f839cff45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268062/commits/6ae93aa70d2c09ebea7461b2b73e1b73a9f05af1
 X-GitHub-Login: 0z13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../services/search/opensearch-dashboards.nix | 85 +++++++++++++++++++
- 2 files changed, 86 insertions(+)
- create mode 100644 nixos/modules/services/search/opensearch-dashboards.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/opensearch-dashboards.nix         | 28 +++++++++++++++++++
+ .../op/opensearch-dashboards/package.nix      |  4 +++
+ 3 files changed, 33 insertions(+)
+ create mode 100644 nixos/tests/opensearch-dashboards.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 00da63992951..f4f541659276 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1150,6 +1150,7 @@
-   ./services/search/kibana.nix
-   ./services/search/meilisearch.nix
-   ./services/search/opensearch.nix
-+  ./services/search/opensearch-dashboards.nix
-   ./services/search/qdrant.nix
-   ./services/search/typesense.nix
-   ./services/security/aesmd.nix
-diff --git a/nixos/modules/services/search/opensearch-dashboards.nix b/nixos/modules/services/search/opensearch-dashboards.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 6c127efa4cea..05e914996491 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -607,6 +607,7 @@ in {
+   openarena = handleTest ./openarena.nix {};
+   openldap = handleTest ./openldap.nix {};
+   opensearch = discoverTests (import ./opensearch.nix);
++  opensearch-dashboards = discoverTests (import ./opensearch-dashboards.nix);
+   openresty-lua = handleTest ./openresty-lua.nix {};
+   opensmtpd = handleTest ./opensmtpd.nix {};
+   opensmtpd-rspamd = handleTest ./opensmtpd-rspamd.nix {};
+diff --git a/nixos/tests/opensearch-dashboards.nix b/nixos/tests/opensearch-dashboards.nix
 new file mode 100644
-index 000000000000..9112b7cf0d18
+index 000000000000..775f6d431c85
 --- /dev/null
-+++ b/nixos/modules/services/search/opensearch-dashboards.nix
-@@ -0,0 +1,85 @@
-+ { config, lib, options, pkgs, utils, ... }:
-+let
-+  inherit (lib)
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    types;
++++ b/nixos/tests/opensearch-dashboards.nix
+@@ -0,0 +1,28 @@
++import ./make-test-python.nix ({ pkgs, ... }:
++{
 +
-+  cfg = config.services.opensearch-dashboards;
-+  yaml = pkgs.formats.yaml {};
-+  stateDir = "/var/lib/opensearch-dashboards";
-+in {
-+  options.services.opensearch-dashboards = {
-+    enable = mkEnableOption (lib.mdDoc "OpenSearch Dashboards service");
++  name = "opensearch-dashboards";
 +
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.opensearch-dashboards;
-+      description = lib.mdDoc ''
-+        The OpenSearch Dashboards package to use.
-+      '';
-+    };
-+
-+    settings = mkOption {
-+      type = types.submodule {
-+        freeformType = yaml.type;
-+      };
-+      default = {};
-+      example = lib.literalExpression ''
-+        {
-+          opensearch = {
-+            username = "foo";
-+            password._secret = "/run/keys/opensearch_password";
-+          };
-+
-+          server = {
-+            name = "your-hostname";
-+            port = 5601;
-+            maxPayloadbytes = 104857;
-+          };
++  nodes = {
++    dashboards = {
++      # Enough memory For JVM.
++      virtualisation.memorySize = 2048;
++      services.opensearch.enable = true;
++      services.opensearch-dashboards.enable = true;
++      services.opensearch-dashboards.settings = {
++        opensearch = {
++          username = "admin";
++          password = "admin";
 +        };
-+      '';
-+      description = lib.mdDoc ''
-+        OpenSearch Dashboards settings.
-+
-+        Available settings can be found by looking at the
-+        [opensearch_dashboards.yml](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/main/config/opensearch_dashboards.yml)
-+        from the Opensearch Dashboards repo.
-+
-+        {file}`config/nixos_site_settings.json` file,
-+        attribute set containing the attribute
-+        `_secret` - a string pointing to a file
-+        containing the value the option should be set to. See the
-+        example to get a better picture of this: in the resulting
-+        {file}`opensearch_dashboards.yml` file,
-+        the `opensearch.password` key will
-+        be set to the contents of the
-+        {file}`/run/keys/opensearch_password`
-+        file.
-+      '';
-+    };
-+  };
-+
-+  config = mkIf (cfg.enable) {
-+    systemd.services.opensearch-dashboards = {
-+      description = "OpenSearch Dashboards Service";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      environment = { BABEL_CACHE_PATH = "${stateDir}/.babelcache.json"; };
-+      serviceConfig = let configPath = stateDir + "/opensearch_dashboards.yml"; in {
-+        ExecStartPre = pkgs.writeShellScript "dashboards-exec-pre" ''
-+          set -euo pipefail
-+          umask u=r,g=,o=
-+          ${utils.genJqSecretsReplacementSnippet cfg.settings configPath}
-+        '';
-+        ExecStart =
-+          "${cfg.package}/bin/opensearch-dashboards" +
-+          " --config ${configPath}" +
-+          " --path.data ${stateDir}";
-+        StateDirectory = "opensearch-dashboards";
-+        DynamicUser = true;
 +      };
 +    };
 +  };
-+}
++
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("opensearch-dashboards.service")
++    machine.wait_for_open_port(9200)
++    machine.succeed("curl -f http://admin:admin@localhost:9200")
++  '';
++})
++
+diff --git a/pkgs/by-name/op/opensearch-dashboards/package.nix b/pkgs/by-name/op/opensearch-dashboards/package.nix
+index a87f378b3b60..df822a535a17 100644
+--- a/pkgs/by-name/op/opensearch-dashboards/package.nix
++++ b/pkgs/by-name/op/opensearch-dashboards/package.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , makeWrapper
++, nixosTests
+ , fetchurl
+ , nodejs
+ , coreutils
+@@ -32,5 +33,8 @@ stdenv.mkDerivation rec {
+     homepage = "https://opensearch.org/docs/latest/dashboards/index/";
+     maintainers = with lib.maintainers; [ _0z13 ];
+   };
++
++  passthru.tests = nixosTests.opensearch-dashboards;
++
+ }
+ 

@@ -1,97 +1,100 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python311Packages.blendmodes: init at 2023
-Date: Fri, 17 Nov 2023 03:54:15 +0000
-Message-ID: <268015.patch.8b0f043ee585@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python311Packages.facexlib: init at 0.2.5
+Date: Fri, 17 Nov 2023 03:54:16 +0000
+Message-ID: <268015.patch.d8df4767177c@nixpkgs.nixlore.dev>
 In-Reply-To: <268015@nixpkgs.nixlore.dev>
 References: <268015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268015/commits/8b0f043ee585dd355ab173645fdd56077a4a970c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268015/commits/d8df4767177cb40a67d81d8ee3b61fec324090ae
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/blendmodes/default.nix     | 58 +++++++++++++++++++
+ .../python-modules/facexlib/default.nix       | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/blendmodes/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/facexlib/default.nix
 
-diff --git a/pkgs/development/python-modules/blendmodes/default.nix b/pkgs/development/python-modules/blendmodes/default.nix
+diff --git a/pkgs/development/python-modules/facexlib/default.nix b/pkgs/development/python-modules/facexlib/default.nix
 new file mode 100644
-index 000000000000..81caad13479b
+index 000000000000..587f31df97e5
 --- /dev/null
-+++ b/pkgs/development/python-modules/blendmodes/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/facexlib/default.nix
+@@ -0,0 +1,61 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +
 +# build-system
-+, poetry-core
++, cython_3
++, setuptools
 +
 +# dependencies
-+, aenum
-+, deprecation
++, filterpy
++, numba
 +, numpy
++, opencv4
 +, pillow
-+
-+# tests
-+, imgcompare
-+, pytestCheckHook
++, scipy
++, torch
++, torchvision
++, tqdm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "blendmodes";
-+  version = "2023";
++  pname = "facexlib";
++  version = "0.2.5";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "FHPythonUtils";
-+    repo = "BlendModes";
-+    rev = version;
-+    hash = "sha256-eLYd4QQbJ7t82vbbDM1hundfHZX37wkPd5Pm2hjrqQI=";
++    owner = "xinntao";
++    repo = "facexlib";
++    rev = "v${version}";
++    hash = "sha256-2mqjGtrOigOxyGFEFZBK2/SqEhIv5cbrQU/bYDVje7Q=";
 +  };
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    cython_3
++    setuptools
 +  ];
 +
 +  propagatedBuildInputs = [
-+    aenum
-+    deprecation
++    filterpy
++    numba
 +    numpy
++    opencv4
 +    pillow
++    scipy
++    torch
++    torchvision
++    tqdm
 +  ];
 +
 +  pythonImportsCheck = [
-+    "blendmodes"
-+  ];
-+
-+  nativeCheckInputs = [
-+    imgcompare
-+    pytestCheckHook
++    "facexlib"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Use this module to apply a number of blending modes to a background and foreground image";
-+    homepage = "https://github.com/FHPythonUtils/BlendModes";
-+    changelog = "https://github.com/FHPythonUtils/BlendModes/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/xinntao/facexlib/releases/tag/v${version}";
++    description = "FaceXlib aims at providing ready-to-use face-related functions based on current STOA open-source methods";
++    homepage = "https://github.com/xinntao/facexlib";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a5f2030d2cc6..b38969d08ea7 100644
+index b38969d08ea7..340e60effd13 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1492,6 +1492,8 @@ self: super: with self; {
+@@ -3772,6 +3772,8 @@ self: super: with self; {
  
-   blebox-uniapi = callPackage ../development/python-modules/blebox-uniapi { };
+   facedancer = callPackage ../development/python-modules/facedancer { };
  
-+  blendmodes = callPackage ../development/python-modules/blendmodes { };
++  facexlib = callPackage ../development/python-modules/facexlib { };
 +
-   bless = callPackage ../development/python-modules/bless { };
+   face-recognition = callPackage ../development/python-modules/face-recognition { };
  
-   blessed = callPackage ../development/python-modules/blessed { };
+   face-recognition-models = callPackage ../development/python-modules/face-recognition/models.nix { };

@@ -1,48 +1,42 @@
-From: "networkException" <git@nwex.de>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ungoogled-chromium: 119.0.6045.123-1 -> 119.0.6045.159-1
-Date: Fri, 17 Nov 2023 22:55:49 +0000
-Message-ID: <268189.patch.86b6a026c606@nixpkgs.nixlore.dev>
-In-Reply-To: <268189@nixpkgs.nixlore.dev>
-References: <268189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] difftastic: fix build with clang 12+
+Date: Fri, 17 Nov 2023 23:00:54 +0000
+Message-ID: <268190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268189/commits/86b6a026c6062a647f5dfd9266520d9ac04e15e2
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268190
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2023/11/stable-channel-update-for-desktop_14.html
+## Description of changes
 
-This update includes 4 security fixes.
+Work around https://github.com/NixOS/nixpkgs/issues/166205.
 
-CVEs:
-CVE-2023-5997 CVE-2023-6112
+## Things done
 
-(cherry picked from commit b105acfc31c89a3d54bef8b749dd7bf9fcef5bee)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index ef91323f61c9..87f15e49daf0 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -54,12 +54,12 @@
-         version = "2023-09-12";
-       };
-       ungoogled-patches = {
--        rev = "119.0.6045.123-1";
--        sha256 = "0ca2kdr8cni2lyiq051vlzslcpnxgjfw45mn3qknzf4amlrxyip0";
-+        rev = "119.0.6045.159-1";
-+        sha256 = "1ixhch6zasw5hfn675xgxgb1dwv07a14j90pgpqgfsmngihjn1cj";
-       };
-     };
--    sha256 = "042apqqiaflfhnan4l5j1d50gv9kpz80pyhgm6yawrqq0fih87si";
--    sha256bin64 = "08a1rsbd6npwqh4zp4y6n0lcjc14m5lzs4bcwdvb7zql5j85d01w";
--    version = "119.0.6045.123";
-+    sha256 = "08x1bsshn4jn5d66isk249z8rcfgw8z4zc5p5zgpil25yggfc4zk";
-+    sha256bin64 = "1zllank3wl6d6csdqczbilgag5xziirb8lv3a7xr1717zdnbn2f4";
-+    version = "119.0.6045.159";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/268190
+base-commit: 605b6f5e24ea3cbcec3be57853d27b721a6f3ec1

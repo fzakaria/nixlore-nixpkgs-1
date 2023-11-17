@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] thunderbird*: 115.4.1 -> 115.4.2
-Date: Fri, 17 Nov 2023 05:56:11 +0000
-Message-ID: <267329.merged.1700200571@nixpkgs.nixlore.dev>
-In-Reply-To: <267329@nixpkgs.nixlore.dev>
-References: <267329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trinity: 1.9 -> 1.9-unstable-2023-07-10; fix build
+Date: Fri, 17 Nov 2023 06:34:00 +0000
+Message-ID: <267338.c1815817350@nixpkgs.nixlore.dev>
+In-Reply-To: <267338@nixpkgs.nixlore.dev>
+References: <267338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267329
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267338#issuecomment-1815817350
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 2af91613c61e71b278ee156099f9390447490e43.
+thanks!

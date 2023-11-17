@@ -1,29 +1,29 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python311Packages.webdataset: init at 0.2.77
-Date: Fri, 17 Nov 2023 03:54:18 +0000
-Message-ID: <268015.patch.fa836be0b702@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python311Packages.open-clip-torch: init at 2.23.0
+Date: Fri, 17 Nov 2023 03:54:19 +0000
+Message-ID: <268015.patch.e388b91008ea@nixpkgs.nixlore.dev>
 In-Reply-To: <268015@nixpkgs.nixlore.dev>
 References: <268015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268015/commits/fa836be0b7022b4287836ff5f7aae46682154995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268015/commits/e388b91008eaf39d7fba2e924d6b0c0c0a264a79
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/webdataset/default.nix     | 89 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/development/python-modules/webdataset/default.nix
+ .../open-clip-torch/default.nix               | 106 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 108 insertions(+)
+ create mode 100644 pkgs/development/python-modules/open-clip-torch/default.nix
 
-diff --git a/pkgs/development/python-modules/webdataset/default.nix b/pkgs/development/python-modules/webdataset/default.nix
+diff --git a/pkgs/development/python-modules/open-clip-torch/default.nix b/pkgs/development/python-modules/open-clip-torch/default.nix
 new file mode 100644
-index 000000000000..e38158199756
+index 000000000000..0234ee4ec3e7
 --- /dev/null
-+++ b/pkgs/development/python-modules/webdataset/default.nix
-@@ -0,0 +1,89 @@
++++ b/pkgs/development/python-modules/open-clip-torch/default.nix
+@@ -0,0 +1,106 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
@@ -33,30 +33,37 @@ index 000000000000..e38158199756
 +, setuptools
 +
 +# dependencies
-+, braceexpand
-+, numpy
-+, pyyaml
-+
-+# tests
-+, imageio
-+, lmdb
-+, msgpack
-+, pillow
-+, pytestCheckHook
++, ftfy
++, huggingface-hub
++, protobuf
++, regex
++, sentencepiece
++, timm
 +, torch
 +, torchvision
++, tqdm
++
++# optional-dependencies
++, braceexpand
++, fsspec
++, pandas
++, transformers
++, webdataset
++
++# tests
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "webdataset";
-+  version = "0.2.77";
++  pname = "open-clip-torch";
++  version = "2.23.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "webdataset";
-+    repo = "webdataset";
-+    rev = version;
-+    hash = "sha256-RhID5K80xSrd96PJsMRwKTQSQxdKhss9HobRrLC1Q5o=";
++    owner = "mlfoundations";
++    repo = "open_clip";
++    rev = "v${version}";
++    hash = "sha256-Txm47Tc4KMbz1i2mROT+IYbgS1Y0yHK80xY0YldgBFQ=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -64,65 +71,75 @@ index 000000000000..e38158199756
 +  ];
 +
 +  propagatedBuildInputs = [
++    ftfy
++    huggingface-hub
++    protobuf
++    regex
++    sentencepiece
++    timm
++    torch
++    torchvision
++    tqdm
++  ];
++
++  passthru.optional-dependencies.training = [
 +    braceexpand
-+    numpy
-+    pyyaml
++    fsspec
++    pandas
++    transformers
++    webdataset
 +  ];
 +
 +  pythonImportsCheck = [
-+    "webdataset"
++    "open_clip"
 +  ];
 +
 +  nativeCheckInputs = [
-+    imageio
-+    lmdb
-+    msgpack
-+    pillow
 +    pytestCheckHook
-+    torch
-+    torchvision
-+  ];
++    transformers
++  ] ++ passthru.optional-dependencies.training;
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
 +
 +  disabledTests = [
-+    # require network access
-+    "test_batched"
-+    "test_dataloader"
-+    "test_decode_handlers"
-+    "test_decoder"
-+    "test_decoder"
-+    "test_download"
-+    "test_handlers"
-+    "test_pipe"
-+    "test_shard_syntax"
-+    "test_torchvision"
-+    "test_unbatched"
-+    "test_yaml3"
++    # requires downloads from hugging face
++    "test_download_pretrained_from_hfh"
++    "test_pretrained_text_encoder"
++    "test_inference_with_data"
++    "test_inference_simple"
++    "test_training_mt5"
 +  ] ++ lib.optionals (stdenv.isAarch64) [
 +    # dataloader crashes
-+    "test_webloader"
-+    "test_webloader2"
-+    "test_webloader_repeat"
-+    "test_webloader_unbatched"
++    "test_training"
++    "test_training_coca"
++    "test_training_unfreezing_vit"
++    "test_training_clip_with_jit"
++    "test_single_source"
++    "test_two_sources"
++    "test_two_sources_same_weights"
++    "test_two_sources_with_upsampling"
 +  ];
 +
 +  meta = with lib; {
-+    changelog = "https://github.com/webdataset/webdataset/releases/tag/${version}";
-+    description = "A high-performance Python-based I/O system for large (and small) deep learning problems, with strong support for PyTorch";
-+    homepage = "https://github.com/webdataset/webdataset";
-+    license = licenses.bsd3;
++    changelog = "https://github.com/mlfoundations/open_clip/releases/tag/v${version}";
++    description = "An open source implementation of CLIP";
++    homepage = "https://github.com/mlfoundations/open_clip";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f5e1fe736e2..0d776fe90191 100644
+index 0d776fe90191..6c817b0d1aec 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15657,6 +15657,8 @@ self: super: with self; {
+@@ -8461,6 +8461,8 @@ self: super: with self; {
  
-   webcolors = callPackage ../development/python-modules/webcolors { };
+   opcua-widgets = callPackage ../development/python-modules/opcua-widgets { };
  
-+  webdataset = callPackage ../development/python-modules/webdataset { };
++  open-clip-torch = callPackage ../development/python-modules/open-clip-torch { };
 +
-   webdav4 = callPackage ../development/python-modules/webdav4 { };
+   open-garage = callPackage ../development/python-modules/open-garage { };
  
-   webdavclient3 = callPackage ../development/python-modules/webdavclient3 { };
+   open-meteo = callPackage ../development/python-modules/open-meteo { };

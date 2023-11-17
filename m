@@ -1,84 +1,44 @@
-From: "brahyerr" <bp1829847@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacsPackages.el-easydraw: init at 1.1.0
-Date: Fri, 17 Nov 2023 03:30:40 +0000
-Message-ID: <268010.patch.b6c86f9a939b@nixpkgs.nixlore.dev>
-In-Reply-To: <268010@nixpkgs.nixlore.dev>
-References: <268010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cel-go: 0.18.1 -> 0.18.2
+Date: Fri, 17 Nov 2023 03:31:47 +0000
+Message-ID: <268011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268010/commits/b6c86f9a939b7d588a3a9c14439a3397c4425cc9
-X-GitHub-Login: brahyerr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268011
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs/elisp-packages/manual-packages.nix  |  2 +
- .../manual-packages/el-easydraw/default.nix   | 45 +++++++++++++++++++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/el-easydraw/default.nix
+Diff: https://github.com/google/cel-go/compare/v0.18.1...v0.18.2
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index ccde3ca0303b..117adcd47a9c 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -23,6 +23,8 @@ in
- 
-   ebuild-mode = callPackage ./manual-packages/ebuild-mode { };
- 
-+  el-easydraw = callPackage ./manual-packages/el-easydraw { };
-+
-   elisp-ffi = callPackage ./manual-packages/elisp-ffi { };
- 
-   emacspeak = callPackage ./manual-packages/emacspeak { };
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/el-easydraw/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/el-easydraw/default.nix
-new file mode 100644
-index 000000000000..608777208bb6
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/el-easydraw/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, melpaBuild
-+, fetchFromGitHub
-+, writeText
-+, unstableGitUpdater
-+, gzip
-+}:
-+
-+let
-+  rev = "de68851724072c6695e675f090b33a8abec040c9";
-+in
-+melpaBuild {
-+  pname = "edraw";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "misohena";
-+    repo = "el-easydraw";
-+    inherit rev;
-+    hash = "sha256-l9i+HCRKnKiDqID+bfAOPE7LpVBZp1AOPkceX8KbDXM=";
-+  };
-+
-+  commit = rev;
-+
-+  packageRequires = [ gzip ];
-+
-+  recipe = writeText "recipe" ''
-+    (edraw
-+      :repo "misohena/el-easydraw"
-+      :fetcher github
-+      :files
-+      ("*.el"
-+       "msg"))
-+  '';
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    homepage = "https://github.com/misohena/el-easydraw";
-+    description = "Embedded drawing tool for Emacs";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ brahyerr ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+Changelog: https://github.com/google/cel-go/releases/tag/v0.18.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268011
+base-commit: 278bfe24a7459212bbc74abc80d593472ba7fa56

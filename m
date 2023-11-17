@@ -1,53 +1,22 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wireshark: 4.0.10 -> 4.2.0
-Date: Fri, 17 Nov 2023 19:34:56 +0000
-Message-ID: <267899.c1816978063@nixpkgs.nixlore.dev>
-In-Reply-To: <267899@nixpkgs.nixlore.dev>
-References: <267899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: 551 -> 552
+Date: Fri, 17 Nov 2023 19:40:45 +0000
+Message-ID: <267897.c1816985077@nixpkgs.nixlore.dev>
+In-Reply-To: <267897@nixpkgs.nixlore.dev>
+References: <267897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267899#issuecomment-1816978063
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267897#issuecomment-1816985077
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 267897` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages failed to build:
+  2 packages built:
 
-- compactor
-- python310Packages.manuf
-- python310Packages.manuf.dist
-- python311Packages.manuf
-- python311Packages.manuf.dist
+- hydrus
+- hydrus.doc
 
-  27 packages built:
-
-- credslayer
-- credslayer.dist
-- dbmonster
-- haka
-- hfinger
-- hfinger.dist
-- ostinato
-- python310Packages.dissect
-- python310Packages.dissect-cobaltstrike
-- python310Packages.dissect-cobaltstrike.dist
-- python310Packages.dissect.dist
-- python310Packages.pyshark
-- python310Packages.pyshark.dist
-- python311Packages.dissect
-- python311Packages.dissect-cobaltstrike
-- python311Packages.dissect-cobaltstrike.dist
-- python311Packages.dissect.dist
-- python311Packages.pyshark
-- python311Packages.pyshark.dist
-- qtwirediff
-- termshark
-- tshark (wireshark-cli)
-- tshark.dev (wireshark-cli.dev)
-- wifite2
-- wifite2.dist
-- wireshark (wireshark-qt)
-- wireshark.dev (wireshark-qt.dev)
+Runs fine, LGTM

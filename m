@@ -1,45 +1,35 @@
-From: "brahyerr" <brahyerr@users.noreply.github.com>
+From: "brahyerr" <bp1829847@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacsPackages.el-easydraw: init at 1.1.0
-Date: Fri, 17 Nov 2023 03:30:38 +0000
-Message-ID: <268010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add brahyerr
+Date: Fri, 17 Nov 2023 03:30:39 +0000
+Message-ID: <268010.patch.a61344566106@nixpkgs.nixlore.dev>
+In-Reply-To: <268010@nixpkgs.nixlore.dev>
+References: <268010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268010/commits/a613445661065072cfe11280eb4c4473dda35296
 X-GitHub-Login: brahyerr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Emacs Easy Draw is a drawing tool that runs inside Emacs.
-https://github.com/misohena/el-easydraw
-
-## Things done
-
-Tested functionality of package (Creating sketches in edraw-mode, and creating/previewing sketches inline in org-mode).
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268010
-base-commit: 278bfe24a7459212bbc74abc80d593472ba7fa56
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4a75aed9a611..8ac9894cc224 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2545,6 +2545,12 @@
+     githubId = 4621;
+     name = "Brad Ediger";
+   };
++  brahyerr = {
++    name = "Bryant Pham";
++    email = "bp@1829847@gmail.com";
++    github = "brahyerr";
++    githubId = 120991075;
++  };
+   brainrape = {
+     email = "martonboros@gmail.com";
+     github = "brainrake";

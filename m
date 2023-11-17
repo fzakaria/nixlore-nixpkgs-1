@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatext-gtk: 1.201.0 -> 1.201.0.2
+Subject: [PATCH 1/2] cudatext: 1.201.0 -> 1.201.0.2
 Date: Fri, 17 Nov 2023 08:30:00 +0000
-Message-ID: <268056.patch.20c5140b2dd1@nixpkgs.nixlore.dev>
-In-Reply-To: <268056@nixpkgs.nixlore.dev>
-References: <268056@nixpkgs.nixlore.dev>
+Message-ID: <268057.patch.de8a49ee22c4@nixpkgs.nixlore.dev>
+In-Reply-To: <268057@nixpkgs.nixlore.dev>
+References: <268057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268056/commits/20c5140b2dd16a25b0fd9d9c9eed0ac0322e6ad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268057/commits/de8a49ee22c4e1946f56c8bc3aa5088b3753bb28
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,42 +1,43 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.mldoc: 1.5.6 -> 1.5.8
-Date: Fri, 17 Nov 2023 01:48:56 +0000
-Message-ID: <268001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.mldoc: 1.5.6 -> 1.5.8
+Date: Fri, 17 Nov 2023 01:48:57 +0000
+Message-ID: <268001.patch.c3b49ba30377@nixpkgs.nixlore.dev>
+In-Reply-To: <268001@nixpkgs.nixlore.dev>
+References: <268001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268001/commits/c3b49ba3037703762323411452035f9bec016a23
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/logseq/mldoc/compare/2a700b2e4797e47505f423fd47dc07372bd7b04e...v1.5.8
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268001
-base-commit: 31d4f154eff50534e0da370f1ef3b65b6c180f61
+ pkgs/development/ocaml-modules/mldoc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/mldoc/default.nix b/pkgs/development/ocaml-modules/mldoc/default.nix
+index 7a7e83d3c656..b55faf222cff 100644
+--- a/pkgs/development/ocaml-modules/mldoc/default.nix
++++ b/pkgs/development/ocaml-modules/mldoc/default.nix
+@@ -29,7 +29,7 @@ let
+ in
+ buildDunePackage rec {
+   pname = "mldoc";
+-  version = "1.5.6";
++  version = "1.5.8";
+ 
+   minimalOCamlVersion = "4.10";
+ 
+@@ -38,8 +38,8 @@ buildDunePackage rec {
+   src = fetchFromGitHub {
+     owner = "logseq";
+     repo = "mldoc";
+-    rev = "2a700b2e4797e47505f423fd47dc07372bd7b04e"; # version not tagged
+-    hash = "sha256-OS06fb/Nz8grztFEVwWiqsQQt2PQjqcgQFxQuAEYC54=";
++    rev = "v${version}";
++    hash = "sha256-7uuNUFMSQEgakTKfpYixp43gnfpQSW++snBzgr0Ni0Y=";
+   };
+ 
+   buildInputs = [

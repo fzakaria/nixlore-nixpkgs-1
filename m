@@ -1,56 +1,47 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.msprime: apply upstream patch; fix build
-Date: Fri, 17 Nov 2023 07:32:08 +0000
-Message-ID: <268053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.msprime: apply upstream patch; fix build
+Date: Fri, 17 Nov 2023 07:32:09 +0000
+Message-ID: <268053.patch.e7e7df50fbbd@nixpkgs.nixlore.dev>
+In-Reply-To: <268053@nixpkgs.nixlore.dev>
+References: <268053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268053/commits/e7e7df50fbbd28adcd5f2a04bc0d90b4380ffa71
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix 2 unittests with an upstream patch.
-https://hydra.nixos.org/build/239201097
-ZHF: #265948
-Result of `nixpkgs-review pr 268053` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python310Packages.msprime
-- python310Packages.msprime.dist
-- python310Packages.pyslim
-- python310Packages.pyslim.dist
-- python311Packages.msprime
-- python311Packages.msprime.dist
-- python311Packages.pyslim
-- python311Packages.pyslim.dist
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268053
-base-commit: c757e9bd77b16ca2e03c89bf8bc9ecb28e0c06ad
+ pkgs/development/python-modules/msprime/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/python-modules/msprime/default.nix b/pkgs/development/python-modules/msprime/default.nix
+index 008ce7f2711e..2ec32c255dfa 100644
+--- a/pkgs/development/python-modules/msprime/default.nix
++++ b/pkgs/development/python-modules/msprime/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , oldest-supported-numpy
+ , setuptools-scm
+ , wheel
+@@ -26,6 +27,16 @@ buildPythonPackage rec {
+     hash = "sha256-YAJa2f0w2CenKubnYLbP8HodDhabLB2hAkyw/CPkp6o=";
+   };
+ 
++  patches = [
++    # upstream patch fixes 2 failing unittests. remove on update
++    (fetchpatch {
++      name = "python311.patch";
++      url = "https://github.com/tskit-dev/msprime/commit/639125ec942cb898cf4a80638f229e11ce393fbc.patch";
++      hash = "sha256-peli4tdu8Bv21xIa5H8SRdfjQnTMO72IPFqybmSBSO8=";
++      includes = [ "tests/test_ancestry.py" ];
++    })
++  ];
++
+   nativeBuildInputs = [
+     gsl
+     oldest-supported-numpy

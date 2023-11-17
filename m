@@ -1,74 +1,31 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] door-knocker: init at 0.4.1
-Date: Fri, 17 Nov 2023 19:16:23 +0000
-Message-ID: <268155.patch.47258b38e383@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] door-knocker: adopt
+Date: Fri, 17 Nov 2023 19:16:24 +0000
+Message-ID: <268155.patch.1ab8b565b5ed@nixpkgs.nixlore.dev>
 In-Reply-To: <268155@nixpkgs.nixlore.dev>
 References: <268155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268155/commits/47258b38e3837b304987bc77a509b9ed3ee104b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268155/commits/1ab8b565b5ed7337b8735656f7d92a57423b96f9
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/door-knocker/package.nix | 49 ++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/do/door-knocker/package.nix
+ pkgs/by-name/do/door-knocker/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/do/door-knocker/package.nix b/pkgs/by-name/do/door-knocker/package.nix
-new file mode 100644
-index 000000000000..4eca54240ea8
---- /dev/null
+index 4eca54240ea8..74fc5e6470cf 100644
+--- a/pkgs/by-name/do/door-knocker/package.nix
 +++ b/pkgs/by-name/do/door-knocker/package.nix
-@@ -0,0 +1,49 @@
-+{ stdenv
-+, lib
-+, fetchFromGitea
-+, blueprint-compiler
-+, desktop-file-utils
-+, glib
-+, gtk4
-+, libadwaita
-+, meson
-+, ninja
-+, pkg-config
-+, wrapGAppsHook4
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "door-knocker";
-+  version = "0.4.1";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "tytan652";
-+    repo = "door-knocker";
-+    rev = finalAttrs.version;
-+    hash = "sha256-cJmb/T156K+nISPQImBFkF3OMg/gPpgz0jGVM7gCbP8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    desktop-file-utils
-+    blueprint-compiler
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk4
-+    libadwaita
-+  ];
-+
-+  meta = with lib; {
-+    description = "Tool to check the availability of portals";
-+    homepage = "https://codeberg.org/tytan652/door-knocker";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ jtojnar ];
-+    platforms = platforms.linux;
-+  };
-+})
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Tool to check the availability of portals";
+     homepage = "https://codeberg.org/tytan652/door-knocker";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ jtojnar ];
++    maintainers = with maintainers; [ symphorien ];
+     platforms = platforms.linux;
+   };
+ })

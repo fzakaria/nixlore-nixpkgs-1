@@ -1,24 +1,20 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] freshBootstrapTools: Overlay the package set with the desired LLVM
-Date: Fri, 17 Nov 2023 08:48:11 +0000
-Message-ID: <267058.rc1396878542@nixpkgs.nixlore.dev>
-In-Reply-To: <267058.rc1390620173@nixpkgs.nixlore.dev>
-References: <267058@nixpkgs.nixlore.dev> <267058.rc1390620173@nixpkgs.nixlore.dev>
+Date: Fri, 17 Nov 2023 09:25:27 +0000
+Message-ID: <267058.c1816021111@nixpkgs.nixlore.dev>
+In-Reply-To: <267058@nixpkgs.nixlore.dev>
+References: <267058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267058#discussion_r1396878542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267058#issuecomment-1816021111
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-> @@ -1,5 +1,8 @@
->  { pkgspath ? ../../.., test-pkgspath ? pkgspath
->  , localSystem ? { system = builtins.currentSystem; }
-> +# Specify the desired LLVM version in an overlay to avoid the use of
-> +# mismatching versions.
+@vcunat is there some way for me to slap the red "channel blocker" lozenge-of doom on ofborg itself?
 
-Thanks for the great explanation, @toonn!
+> freshBootstrapTools.test on aarch64-darwin Queued — Waiting to run this check...
+> freshBootstrapTools.test on x86_64-darwin Queued — Waiting to run this check... 
 
-I mostly wanted to have something in the code to explain this, so I copied your explanation into a comment in 985ff1cb889d5a438c6812ed827f375c1ee92b99 and appended it to this PR.  Hope that is okay.
+I haven't had any Darwin machines for almost a decade so there isn't much I can do.

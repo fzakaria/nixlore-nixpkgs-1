@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.plugwise: 0.34.5 -> 0.35.1
-Date: Fri, 17 Nov 2023 19:51:55 +0000
-Message-ID: <268166.patch.3996f4414e9b@nixpkgs.nixlore.dev>
-In-Reply-To: <268166@nixpkgs.nixlore.dev>
-References: <268166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pwntools: 4.11.0 -> 4.11.1
+Date: Fri, 17 Nov 2023 19:52:34 +0000
+Message-ID: <268167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268166/commits/3996f4414e9b18b9bebd7fd2605b8f8a7bf2d68b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268167
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/plugwise/python-plugwise/compare/refs/tags/v0.34.5...v0.35.1
+Changelog: https://github.com/Gallopsled/pwntools/releases/tag/4.11.1
 
-Changelog: https://github.com/plugwise/python-plugwise/releases/tag/v0.35.1
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index 0802156dcd3a..14e77c816b88 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "plugwise";
--  version = "0.34.5";
-+  version = "0.35.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "python-plugwise";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Lg8oNFb0nc6T8E0fksv2w/bkHB/7PPXipMDGC0i8Kc0=";
-+    hash = "sha256-eHJQXLiuWmJo/Eo4B8gEo44rwpPA7ASjxKSmdu6Tv9M=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/268167
+base-commit: 32e2a7eec318402f13cdfd908e2f8aa4167a7ea4

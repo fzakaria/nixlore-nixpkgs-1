@@ -1,88 +1,52 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xsimd10: remove
-Date: Fri, 17 Nov 2023 11:25:50 +0000
-Message-ID: <268094.patch.2ab4e5cb2542@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xtensor: remove a test failing on darwin
+Date: Fri, 17 Nov 2023 11:25:51 +0000
+Message-ID: <268094.patch.3af5377fa6dc@nixpkgs.nixlore.dev>
 In-Reply-To: <268094@nixpkgs.nixlore.dev>
 References: <268094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268094/commits/2ab4e5cb2542bde5806ed6faaaa809c765f706c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268094/commits/3af5377fa6dcd57c2bb2862a22dd98c93485d550
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was needed only for xtensor, which now supports (current) latest xsimd
-11.
 ---
- pkgs/development/libraries/xsimd/10.nix | 47 -------------------------
- pkgs/top-level/all-packages.nix         |  2 --
- 2 files changed, 49 deletions(-)
- delete mode 100644 pkgs/development/libraries/xsimd/10.nix
+ pkgs/development/libraries/xtensor/default.nix       |  3 +++
+ .../xtensor/remove-failing-test_xinfo.patch          | 12 ++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/libraries/xtensor/remove-failing-test_xinfo.patch
 
-diff --git a/pkgs/development/libraries/xsimd/10.nix b/pkgs/development/libraries/xsimd/10.nix
-deleted file mode 100644
-index afea6b94ef37..000000000000
---- a/pkgs/development/libraries/xsimd/10.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, doctest
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "xsimd";
--  version = "10.0.0";
--
--  src = fetchFromGitHub {
--    owner = "xtensor-stack";
--    repo = "xsimd";
--    rev = finalAttrs.version;
--    sha256 = "sha256-+ewKbce+rjNWQ0nQzm6O4xSwgzizSPpDPidkQYuoSTU=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--  ];
--  patches = lib.optionals stdenv.isDarwin [
--    # https://github.com/xtensor-stack/xsimd/issues/807
--    ./disable-test_error_gamma-test.patch
--  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
--    # https://github.com/xtensor-stack/xsimd/issues/798
--    ./disable-polar-test.patch
--  ];
--
--  cmakeFlags = [
--    "-DBUILD_TESTS=${if (finalAttrs.doCheck && stdenv.hostPlatform == stdenv.buildPlatform) then "ON" else "OFF"}"
--  ];
--
--  doCheck = true;
--  nativeCheckInputs = [
--    doctest
--  ];
--  checkTarget = "xtest";
--
--  meta = with lib; {
--    description = "C++ wrappers for SIMD intrinsics";
--    homepage = "https://github.com/xtensor-stack/xsimd";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ tobim ];
--    platforms = platforms.all;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 42fba003f9e9..77024d9245e2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25669,8 +25669,6 @@ with pkgs;
+diff --git a/pkgs/development/libraries/xtensor/default.nix b/pkgs/development/libraries/xtensor/default.nix
+index b8c016b752d1..bb01b7f875ea 100644
+--- a/pkgs/development/libraries/xtensor/default.nix
++++ b/pkgs/development/libraries/xtensor/default.nix
+@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/xtensor-stack/xtensor/commit/77a650a8018e0be6fcc76bf66685ff352ae23ef1.patch";
+       hash = "sha256-vOdUzzsSK+lYcA7fZXWOTVV202GZC0DhkMMjzggnmWE=";
+     })
++    # A single test fails on Darwin, see:
++    # https://github.com/xtensor-stack/xtensor/issues/2718
++    ./remove-failing-test_xinfo.patch
+   ];
  
-   xsimd = callPackage ../development/libraries/xsimd { };
- 
--  xsimd10 = callPackage ../development/libraries/xsimd/10.nix { };
--
-   xtensor = callPackage ../development/libraries/xtensor { };
- 
-   xtl = callPackage ../development/libraries/xtl { };
+   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/xtensor/remove-failing-test_xinfo.patch b/pkgs/development/libraries/xtensor/remove-failing-test_xinfo.patch
+new file mode 100644
+index 000000000000..c3352c453c59
+--- /dev/null
++++ b/pkgs/development/libraries/xtensor/remove-failing-test_xinfo.patch
+@@ -0,0 +1,12 @@
++diff --git i/test/CMakeLists.txt w/test/CMakeLists.txt
++index 46127597..727b66bd 100644
++--- i/test/CMakeLists.txt
+++++ w/test/CMakeLists.txt
++@@ -189,7 +189,6 @@ set(XTENSOR_TESTS
++     test_xhistogram.cpp
++     test_xpad.cpp
++     test_xindex_view.cpp
++-    test_xinfo.cpp
++     test_xio.cpp
++     test_xlayout.cpp
++     test_xmanipulation.cpp

@@ -1,24 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snmpwn: init at 0.97b
-Date: Sat, 18 Nov 2023 23:53:11 +0000
-Message-ID: <265630.rc1398290532@nixpkgs.nixlore.dev>
-In-Reply-To: <265630.patch.0ef601653342@nixpkgs.nixlore.dev>
-References: <265630@nixpkgs.nixlore.dev> <265630.patch.0ef601653342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
+Date: Sat, 18 Nov 2023 23:53:13 +0000
+Message-ID: <265783.rc1398290534@nixpkgs.nixlore.dev>
+In-Reply-To: <265783.rc1398062556@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev> <265783.rc1398062556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265630#discussion_r1398290532
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1398290534
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snmpwn/package.nix b/pkgs/by-name/sn/snmpwn/package.nix
+> diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
+> @@ -0,0 +1,327 @@
+> [...]
+> +            default = 389;
+> +            description = lib.mdDoc "Port LDAP is accessable on";
+> +          };
+> +          currentUser = mkOption {
+> +            type = types.bool;
+> +            default = false;
+> +            description = lib.mdDoc "Unknown what this does.";
+> +          };
 
-https://github.com/hatlord/snmpwn/blob/0dee1d02e1d24159664ad56533a081f0039a68bf/snmpwn.rb#L46C26-L46C34
-
-```
-$ nix-locate -w --top-level  -- "bin/snmpwalk"
-net-snmp.bin                                     17,224 x /nix/store/i8nr6213s1w7qq1p0y191dxvq0g70wdd-net-snmp-5.9.4-bin/bin/snmpwalk
-```
-
-use `substituteInPlace` to replace `cmd.run!("snmpwalk` to `cmd.run!("${lib.getExe' net-snmp "snmpwalk"}, assuming cmd.run can use absolute paths`
+Done

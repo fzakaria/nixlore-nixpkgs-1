@@ -1,15 +1,27 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sway: refactoring of `package` option
-Date: Sat, 18 Nov 2023 15:17:07 +0000
-Message-ID: <267261.c1817535322@nixpkgs.nixlore.dev>
-In-Reply-To: <267261@nixpkgs.nixlore.dev>
-References: <267261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mitmproxy: fix macos build
+Date: Sat, 18 Nov 2023 16:06:01 +0000
+Message-ID: <267280.rc1398231784@nixpkgs.nixlore.dev>
+In-Reply-To: <267280.rc1392317207@nixpkgs.nixlore.dev>
+References: <267280@nixpkgs.nixlore.dev> <267280.rc1392317207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267261#issuecomment-1817535322
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267280#discussion_r1398231784
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-guys @SebTM @primeos @thiagokokada?
+> diff --git a/pkgs/development/python-modules/mitmproxy-macos/default.nix b/pkgs/development/python-modules/mitmproxy-macos/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "The MacOS Rust bits in mitmproxy";
+> +    homepage = "https://github.com/mitmproxy/mitmproxy_rs/tree/main/mitmproxy-macos";
+> +    changelog = "https://github.com/mitmproxy/mitmproxy_rs/blob/${src.rev}/CHANGELOG.md";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ fab ];
+
+Removed fabaff from the new package.

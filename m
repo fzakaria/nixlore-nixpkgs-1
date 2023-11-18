@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nrbray" <nrbray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.xnd: fix python311 build with upstream patch
-Date: Sat, 18 Nov 2023 17:18:46 +0000
-Message-ID: <268058.c1817574988@nixpkgs.nixlore.dev>
-In-Reply-To: <268058@nixpkgs.nixlore.dev>
-References: <268058@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot remove_old_entries ... No such file or directory boot.json
+Date: Sat, 18 Nov 2023 17:21:08 +0000
+Message-ID: <268313.c1817575486@nixpkgs.nixlore.dev>
+In-Reply-To: <268313@nixpkgs.nixlore.dev>
+References: <268313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268058#issuecomment-1817574988
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268313#issuecomment-1817575486
+X-GitHub-Login: nrbray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally libraries goes in `lib`, and built-time headers go in `dev`. I'm working on a PR which should fix it. It is intentional that propagated inputs go to `dev`, but this has an effect on the end user trying to make a shell with python packages, since then the `dev` output is not neccesarily fetched. 
+> Should be fixed by #267985 I believe?
 
-UPDATE: #268337
+Ah, ok, it broke for me after the last merged commit [65481ec](https://github.com/NixOS/nixpkgs/commit/65481ecfef4dda8f8248e0428ac8c41f66cb32fc) yesterday

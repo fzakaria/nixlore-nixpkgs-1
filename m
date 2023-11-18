@@ -1,17 +1,17 @@
-From: "jankaifer" <jankaifer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Keymapp
-Date: Sat, 18 Nov 2023 12:40:44 +0000
-Message-ID: <266113.c1817498602@nixpkgs.nixlore.dev>
-In-Reply-To: <266113@nixpkgs.nixlore.dev>
-References: <266113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-hijack: 3.4.1 -> 3.4.2, fix npmDeps hash
+Date: Sat, 18 Nov 2023 14:38:36 +0000
+Message-ID: <266158.r1738416175@nixpkgs.nixlore.dev>
+In-Reply-To: <266158@nixpkgs.nixlore.dev>
+References: <266158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266113#issuecomment-1817498602
-X-GitHub-Login: jankaifer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266158#pullrequestreview-1738416175
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created PR here: https://github.com/NixOS/nixpkgs/pull/268299
+Approved.
 
-I have added that env variable to fix that nvidia problem, so it works out of the box.
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

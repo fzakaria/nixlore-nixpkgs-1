@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/95] perlPackages.LocaleCodes: 3.76 -> 3.77
-Date: Sat, 18 Nov 2023 21:37:56 +0000
-Message-ID: <268374.patch.73cddc37dddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/95] perlPackages.MacPasteboard: 0.103 -> 0.104
+Date: Sat, 18 Nov 2023 21:37:57 +0000
+Message-ID: <268374.patch.3721239005a7@nixpkgs.nixlore.dev>
 In-Reply-To: <268374@nixpkgs.nixlore.dev>
 References: <268374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/73cddc37dddda61599e2bdadd4b777cf77293845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/3721239005a741ef8e7126ac9ac1064a7675637a
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d4dc7cf60bf4..b1287b836b8c 100644
+index b1287b836b8c..eaa80815319d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14169,10 +14169,10 @@ with self; {
+@@ -14853,10 +14853,10 @@ with self; {
  
-   LocaleCodes = buildPerlPackage {
-     pname = "Locale-Codes";
--    version = "3.76";
-+    version = "3.77";
+   MacPasteboard = buildPerlPackage {
+     pname = "Mac-Pasteboard";
+-    version = "0.103";
++    version = "0.104";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SB/SBECK/Locale-Codes-3.76.tar.gz";
--      hash = "sha256-Qo00GFUJ7fbaYoYoAJcohrsCwySTRU/L4Y+Zmk9DXzk=";
-+      url = "mirror://cpan/authors/id/S/SB/SBECK/Locale-Codes-3.77.tar.gz";
-+      hash = "sha256-zyCxtQAKrBNSBp8MmRLrIjQ97fg7OrhuLKN67J5NIMA=";
+-      url = "mirror://cpan/authors/id/W/WY/WYANT/Mac-Pasteboard-0.103.tar.gz";
+-      hash = "sha256-L16N0tsNZEVVhITKbULYOcWpfuiqGyUOaU1n1bf2Y0w=";
++      url = "mirror://cpan/authors/id/W/WY/WYANT/Mac-Pasteboard-0.104.tar.gz";
++      hash = "sha256-xVpEMRiL7EhzISp8MI+DX9Hw47oZWBcwN7Xi0BAPykA=";
      };
-     buildInputs = [ TestInter ];
+     buildInputs = [ pkgs.darwin.apple_sdk.frameworks.ApplicationServices ];
      meta = {

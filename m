@@ -1,12 +1,12 @@
 From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Sat, 18 Nov 2023 21:58:20 +0000
-Message-ID: <265783.rc1398277166@nixpkgs.nixlore.dev>
-In-Reply-To: <265783.rc1398094457@nixpkgs.nixlore.dev>
-References: <265783@nixpkgs.nixlore.dev> <265783.rc1398094457@nixpkgs.nixlore.dev>
+Date: Sat, 18 Nov 2023 22:00:19 +0000
+Message-ID: <265783.rc1398277309@nixpkgs.nixlore.dev>
+In-Reply-To: <265783.rc1398057975@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev> <265783.rc1398057975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1398277166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1398277309
 X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
 > @@ -0,0 +1,66 @@
 > [...]
-> +    src = fetchFromGitHub {
-> +      owner = "bitwarden";
-> +      repo = "directory-connector";
-> +      rev = "v${version}";
-> +      hash = "sha256-CgaCnMWNVWCJBypNcdoseVCwD8Mlq4YaWpK+VZT/7Qk=";
-> +      leaveDotGit = true;
-> +    };
 > +
+> +    makeCacheWritable = true;
+> +    npmBuildScript = "build:cli:prod";
+> +
+> +    installPhase = ''
+> +      runHook preInstall
+> +      mkdir -p $out/bin
+> +      cp -R {build-cli,node_modules} $out
 
-Those preinstall scripts caused me no end of issues, didnt realise ye could just delete them.
+FHS? That dosent bring up any meaningful results when I search for it.  
+is it to put it into its won namspacef folder like ``$out/bwdc/`` ?

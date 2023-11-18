@@ -1,15 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] protonvpn-gui: 1.12.0 -> 4.1.0-unstable-2023-10-25, protonvpn-gui_legacy: init at 1.12.0
-Date: Sat, 18 Nov 2023 11:47:02 +0000
-Message-ID: <267259.c1817486811@nixpkgs.nixlore.dev>
-In-Reply-To: <267259@nixpkgs.nixlore.dev>
-References: <267259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] checksec: add missing deps, don't clean env, add tests
+Date: Sat, 18 Nov 2023 12:14:01 +0000
+Message-ID: <267304.merged.1700309641@nixpkgs.nixlore.dev>
+In-Reply-To: <267304@nixpkgs.nixlore.dev>
+References: <267304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259#issuecomment-1817486811
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267304
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@foolnotion Which desktop-manager do you use, nixpkgs is your system built-from?
+Merged into master as 67f1e6206a040386a88dd3dc41dc4024926fee41.

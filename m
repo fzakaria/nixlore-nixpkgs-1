@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perf list broken after update
-Date: Sat, 18 Nov 2023 18:15:46 +0000
-Message-ID: <267993.c1817587713@nixpkgs.nixlore.dev>
-In-Reply-To: <267993@nixpkgs.nixlore.dev>
-References: <267993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zram-generator: 1.1.2 -> 1.1.2
+Date: Sat, 18 Nov 2023 18:25:17 +0000
+Message-ID: <267958.c1817589824@nixpkgs.nixlore.dev>
+In-Reply-To: <267958@nixpkgs.nixlore.dev>
+References: <267958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267993#issuecomment-1817587713
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267958#issuecomment-1817589824
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you get a gacktrace from `perf` crash? Should be a matter of running `gdb --args perf list` and typing `bt` in `gdb` session.
-
-I wonder if it's related to `libpfm` dependency added a while ago in https://github.com/NixOS/nixpkgs/pull/250180
+Although this is just a deps bump, it won't hurt merging it.

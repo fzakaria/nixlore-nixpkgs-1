@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factorio: add dynamic game-password and login credentials loading
-Date: Sat, 18 Nov 2023 18:55:33 +0000
-Message-ID: <267445.c1817596149@nixpkgs.nixlore.dev>
-In-Reply-To: <267445@nixpkgs.nixlore.dev>
-References: <267445@nixpkgs.nixlore.dev>
+Subject: Re: emacs: `withPackages` doesn't work with Doom Emacs
+Date: Sat, 18 Nov 2023 21:08:11 +0000
+Message-ID: <267548.c1817642623@nixpkgs.nixlore.dev>
+In-Reply-To: <267548@nixpkgs.nixlore.dev>
+References: <267548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267445#issuecomment-1817596149
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267548#issuecomment-1817642623
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe something like https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/yggdrasil.nix#L60 would be nicer, since it would allow arbitrary config values inside the config, you could then always merge the config with the configFile and put it into a well known location (like /etc/factorio?)
+My question is: why?
+
+Not being hostile, but it is more than expected that Emacs distributions will not work with Nixpkgs Emacs framework.

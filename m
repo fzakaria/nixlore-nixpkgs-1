@@ -1,42 +1,72 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordpressPackages.tc-custom-javascript: init at 1.2.3
-Date: Sat, 18 Nov 2023 15:43:59 +0000
-Message-ID: <268325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordpressPackages.tc-custom-javascript: init at 1.2.3
+Date: Sat, 18 Nov 2023 15:44:00 +0000
+Message-ID: <268325.patch.7d4eeb75fe4b@nixpkgs.nixlore.dev>
+In-Reply-To: <268325@nixpkgs.nixlore.dev>
+References: <268325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268325/commits/7d4eeb75fe4b9b5346cade097e7c286e7795fe0b
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-add wordpress plugin [tc-custom-javascript](https://wordpress.org/plugins/tc-custom-javascript/)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268325
-base-commit: 9e94a01e4c29f2df23c5259df71e355e49e628d4
+ .../web-apps/wordpress/packages/plugins.json  | 20 ++++++++++++-------
+ .../wordpress/packages/wordpress-plugins.json |  1 +
+ 2 files changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+index 5514822edb9b..346c459530a5 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+@@ -102,16 +102,16 @@
+     "version": "2.06"
+   },
+   "mailpoet": {
+-    "path": "mailpoet/tags/4.35.1",
+-    "rev": "2990976",
+-    "sha256": "0pf7r8q939420bzwd0mlv5zbnlkg824hg40vf3w082ryclzyiap5",
+-    "version": "4.35.1"
++    "path": "mailpoet/tags/4.36.0",
++    "rev": "2995974",
++    "sha256": "1782z2b1bwg7mx9qzvyzpiymmkqiafd5ymb31q11i7ks19gxlmbw",
++    "version": "4.36.0"
+   },
+   "merge-minify-refresh": {
+     "path": "merge-minify-refresh/trunk",
+-    "rev": "2980433",
+-    "sha256": "0vx71g1dihlmxrrgmc8fa3glxxndgxcrysidbc23hz33xd18wcbh",
+-    "version": "1.15.1"
++    "rev": "2997367",
++    "sha256": "158i9pqn4qqa5mzn57pg4m9gsln35c0gfb8v7sg1y02hp9876shg",
++    "version": "2.2"
+   },
+   "opengraph": {
+     "path": "opengraph/tags/1.11.2",
+@@ -131,6 +131,12 @@
+     "sha256": "1mrwgqp1ril54xqr8k2gwgjcsbf4xv3671v15xawapwz730h2c4r",
+     "version": "0.10.0"
+   },
++  "tc-custom-javascript": {
++    "path": "tc-custom-javascript/tags/1.2.3",
++    "rev": "2870386",
++    "sha256": "0lcprrnf25p6a12mf5hkfnl6r470n35pgfdl9nizjh4q43qzdcam",
++    "version": "1.2.3"
++  },
+   "webp-converter-for-media": {
+     "path": "webp-converter-for-media/tags/5.11.4",
+     "rev": "2995294",
+diff --git a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+index da458b8ede9f..ebcf43c24b06 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+@@ -21,6 +21,7 @@
+ , "opengraph"
+ , "simple-login-captcha"
+ , "static-mail-sender-configurator"
++, "tc-custom-javascript"
+ , "webp-converter-for-media"
+ , "webp-express"
+ , "wordpress-seo"

@@ -1,43 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ytmusicapi: 1.3.1 -> 1.3.2
-Date: Sat, 18 Nov 2023 12:01:03 +0000
-Message-ID: <268287.patch.c057e9972d7f@nixpkgs.nixlore.dev>
-In-Reply-To: <268287@nixpkgs.nixlore.dev>
-References: <268287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python311Packages.yamllint: 1.32.0 -> 1.33.0
+Date: Sat, 18 Nov 2023 12:01:14 +0000
+Message-ID: <268288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268287/commits/c057e9972d7fa554fdf79ea8b9fafaa579785dca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268288
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sigma67/ytmusicapi/compare/refs/tags/1.3.1...1.3.2
+Diff: https://github.com/adrienverge/yamllint/compare/refs/tags/v1.32.0...v1.33.0
 
-Changelog: https://github.com/sigma67/ytmusicapi/releases/tag/1.3.2
+Changelog: https://github.com/adrienverge/yamllint/blob/v1.33.0/CHANGELOG.rst
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/ytmusicapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
-index 2531a6648e36..40af2c4fb629 100644
---- a/pkgs/development/python-modules/ytmusicapi/default.nix
-+++ b/pkgs/development/python-modules/ytmusicapi/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "ytmusicapi";
--  version = "1.3.1";
-+  version = "1.3.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "sigma67";
-     repo = "ytmusicapi";
-     rev = "refs/tags/${version}";
--    hash = "sha256-6dsMOFyZ8cX2zKXX682b5znJvXYTeKt99Wafz7RkfQw=";
-+    hash = "sha256-vDkrKVqyisPkswvfb+UPH95mehwNgyFxRmeT+1UHvXs=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/268288
+base-commit: 23fb8f614b4ee69d490026895ae9874eef5b1d0f

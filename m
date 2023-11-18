@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway-overfocus: init at 0.2.3-fix
-Date: Sat, 18 Nov 2023 19:43:05 +0000
-Message-ID: <267765.merged.1700336585@nixpkgs.nixlore.dev>
-In-Reply-To: <267765@nixpkgs.nixlore.dev>
-References: <267765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wireshark: 4.0.10 -> 4.2.0
+Date: Sat, 18 Nov 2023 19:59:09 +0000
+Message-ID: <267899.r1738477906@nixpkgs.nixlore.dev>
+In-Reply-To: <267899@nixpkgs.nixlore.dev>
+References: <267899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267765
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267899#pullrequestreview-1738477906
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6740528287a80c7de175aaa73d466367f18eb8ea.
+Approved.
+
+Reviewed-by: dani0854 <dani0854@users.noreply.github.com>

@@ -1,42 +1,58 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fetchgitlab: add sparseCheckout and forceFetchGit args
-Date: Sat, 18 Nov 2023 13:01:20 +0000
-Message-ID: <268304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fetchgitlab: make args more similar to fetchgithub
+Date: Sat, 18 Nov 2023 13:01:21 +0000
+Message-ID: <268304.patch.9375cf20083c@nixpkgs.nixlore.dev>
+In-Reply-To: <268304@nixpkgs.nixlore.dev>
+References: <268304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268304/commits/9375cf20083c296b6db94f8534b3372c21f0cb69
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add support for sparse checkout and add an option to force use of fetchgit. This makes fetchFromGitLab more similar to fetchFromGitHub.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268304
-base-commit: 6d69feb35edd13edaf7496d460e46ad36e63ed36
+ pkgs/build-support/fetchgitlab/default.nix | 7 ++++---
+ pkgs/build-support/fetchzip/default.nix    | 2 +-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
+index 146845e06a71..69361fcbdf81 100644
+--- a/pkgs/build-support/fetchgitlab/default.nix
++++ b/pkgs/build-support/fetchgitlab/default.nix
+@@ -1,9 +1,10 @@
+-{ fetchgit, fetchzip, lib }:
++{ lib, fetchgit, fetchzip }:
+ 
+ lib.makeOverridable (
+ # gitlab example
+ { owner, repo, rev, protocol ? "https", domain ? "gitlab.com", name ? "source", group ? null
+-, fetchSubmodules ? false, leaveDotGit ? false, deepClone ? false
++, fetchSubmodules ? false, leaveDotGit ? false
++, deepClone ? false
+ , ... # For hash agility
+ } @ args:
+ 
+@@ -13,7 +14,7 @@ let
+   escapedRev = lib.replaceStrings [ "+" "%" "/" ] [ "%2B" "%25" "%2F" ] rev;
+   passthruAttrs = removeAttrs args [ "protocol" "domain" "owner" "group" "repo" "rev" "fetchSubmodules" "leaveDotGit" "deepClone" ];
+ 
+-  useFetchGit = deepClone || fetchSubmodules || leaveDotGit;
++  useFetchGit = fetchSubmodules || leaveDotGit || deepClone;
+   fetcher = if useFetchGit then fetchgit else fetchzip;
+ 
+   gitRepoUrl = "${protocol}://${domain}/${slug}.git";
+diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+index 0446851d6409..6e6c5270a750 100644
+--- a/pkgs/build-support/fetchzip/default.nix
++++ b/pkgs/build-support/fetchzip/default.nix
+@@ -24,7 +24,7 @@
+ # the rest are given to fetchurl as is
+ , ... } @ args:
+ 
+-assert (extraPostFetch != "") -> lib.warn "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub'." true;
++assert (extraPostFetch != "") -> lib.warn "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub' or 'fetchFromGitLab'." true;
+ 
+ let
+   tmpFilename =

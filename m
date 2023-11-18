@@ -1,8 +1,8 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: docker on `aarch64-darwin`
-Date: Sat, 18 Nov 2023 12:32:47 +0000
-Message-ID: <267685.closed.1700310767@nixpkgs.nixlore.dev>
+Date: Sat, 18 Nov 2023 12:32:56 +0000
+Message-ID: <267685.reopened.1700310776@nixpkgs.nixlore.dev>
 In-Reply-To: <267685@nixpkgs.nixlore.dev>
 References: <267685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

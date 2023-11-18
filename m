@@ -1,47 +1,156 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kikit: use latest shapely
-Date: Sat, 18 Nov 2023 11:05:47 +0000
-Message-ID: <268277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kikit: use latest shapely
+Date: Sat, 18 Nov 2023 11:05:48 +0000
+Message-ID: <268277.patch.bf99bd7d88e9@nixpkgs.nixlore.dev>
+In-Reply-To: <268277@nixpkgs.nixlore.dev>
+References: <268277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268277/commits/bf99bd7d88e9022e170309163959b949748c1a1a
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Please consider to use latest shapely version (currently 2.0.2) instead of
-obsolete, custom built version 1.8.4.
-
-I am aware of upstream plans to move away from shapely (https://github.com/
-yaqwsx/KiKit/issues/574) and doesn't want to support newer shapely versions,
-all kikit tests are passing with the new one.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268277
-base-commit: a350ac03bcde4e029f4d3c6bf7af226ff5045681
+ pkgs/by-name/ki/kikit/default.nix             |  4 +-
+ pkgs/by-name/ki/kikit/shapely/default.nix     | 71 -------------------
+ .../ki/kikit/shapely/library-paths.patch      | 31 --------
+ 3 files changed, 1 insertion(+), 105 deletions(-)
+ delete mode 100644 pkgs/by-name/ki/kikit/shapely/default.nix
+ delete mode 100644 pkgs/by-name/ki/kikit/shapely/library-paths.patch
+
+diff --git a/pkgs/by-name/ki/kikit/default.nix b/pkgs/by-name/ki/kikit/default.nix
+index 45209545aa3d..237c113d096b 100644
+--- a/pkgs/by-name/ki/kikit/default.nix
++++ b/pkgs/by-name/ki/kikit/default.nix
+@@ -15,14 +15,12 @@
+ , wxPython_4_2
+ , pcbnew-transition
+ , pybars3
++, shapely
+ , versioneer
+ }:
+ let
+   solidpython = callPackage ./solidpython { };
+ 
+-  # https://github.com/yaqwsx/KiKit/issues/574
+-  # copy-pasted from nixpkgs#8d8e62e74f511160a599471549a98bc9e4f4818d
+-  shapely = callPackage ./shapely { };
+ in
+ buildPythonApplication rec {
+   pname = "kikit";
+diff --git a/pkgs/by-name/ki/kikit/shapely/default.nix b/pkgs/by-name/ki/kikit/shapely/default.nix
+deleted file mode 100644
+index 7f136a1338ad..000000000000
+--- a/pkgs/by-name/ki/kikit/shapely/default.nix
++++ /dev/null
+@@ -1,71 +0,0 @@
+-{ lib
+-, stdenv
+-, buildPythonPackage
+-, fetchPypi
+-, substituteAll
+-, pythonOlder
+-, geos
+-, pytestCheckHook
+-, cython
+-, numpy
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "Shapely";
+-  version = "1.8.4";
+-  disabled = pythonOlder "3.6";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-oZXlHKr6IYKR8suqP+9p/TNTyT7EtlsqRyLEz0DDGYw=";
+-  };
+-
+-  nativeBuildInputs = [
+-    geos # for geos-config
+-    cython
+-  ];
+-
+-  propagatedBuildInputs = [
+-    numpy
+-  ];
+-
+-  checkInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  # Environment variable used in shapely/_buildcfg.py
+-  GEOS_LIBRARY_PATH = "${geos}/lib/libgeos_c${stdenv.hostPlatform.extensions.sharedLibrary}";
+-
+-  patches = [
+-    # Patch to search form GOES .so/.dylib files in a Nix-aware way
+-    (substituteAll {
+-      src = ./library-paths.patch;
+-      libgeos_c = GEOS_LIBRARY_PATH;
+-      libc = lib.optionalString (!stdenv.isDarwin) "${stdenv.cc.libc}/lib/libc${stdenv.hostPlatform.extensions.sharedLibrary}.6";
+-    })
+-  ];
+-
+-  preCheck = ''
+-    rm -r shapely # prevent import of local shapely
+-  '';
+-
+-  disabledTests = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+-    # FIXME(lf-): these logging tests are broken, which is definitely our
+-    # fault. I've tried figuring out the cause and failed.
+-    #
+-    # It is apparently some sandbox or no-sandbox related thing on macOS only
+-    # though.
+-    "test_error_handler_exception"
+-    "test_error_handler"
+-    "test_info_handler"
+-  ];
+-
+-  pythonImportsCheck = [ "shapely" ];
+-
+-  meta = with lib; {
+-    description = "Geometric objects, predicates, and operations";
+-    homepage = "https://pypi.python.org/pypi/Shapely/";
+-    license = with licenses; [ bsd3 ];
+-    maintainers = with maintainers; [ knedlsepp ];
+-  };
+-}
+diff --git a/pkgs/by-name/ki/kikit/shapely/library-paths.patch b/pkgs/by-name/ki/kikit/shapely/library-paths.patch
+deleted file mode 100644
+index 12f93e757f9a..000000000000
+--- a/pkgs/by-name/ki/kikit/shapely/library-paths.patch
++++ /dev/null
+@@ -1,31 +0,0 @@
+-diff --git a/shapely/geos.py b/shapely/geos.py
+-index 88c5f53..1ccd6e4 100644
+---- a/shapely/geos.py
+-+++ b/shapely/geos.py
+-@@ -96,6 +96,7 @@ if sys.platform.startswith('linux'):
+-         alt_paths = [
+-             'libgeos_c.so.1',
+-             'libgeos_c.so',
+-+            '@libgeos_c@',
+-         ]
+-         _lgeos = load_dll('geos_c', fallbacks=alt_paths)
+-
+-@@ -160,6 +161,7 @@ elif sys.platform == 'darwin':
+-             "/usr/local/lib/libgeos_c.dylib",
+-             # homebrew Apple Silicon
+-             "/opt/homebrew/lib/libgeos_c.dylib",
+-+            "@libgeos_c@",
+-         ]
+-         _lgeos = load_dll('geos_c', fallbacks=alt_paths)
+-
+-diff --git a/tests/test_dlls.py b/tests/test_dlls.py
+-index c71da8e..c36262c 100644
+---- a/tests/test_dlls.py
+-+++ b/tests/test_dlls.py
+-@@ -18,4 +18,5 @@ class LoadingTestCase(unittest.TestCase):
+-             '/opt/homebrew/lib/libgeos_c.dylib',  # homebrew (macOS)
+-             os.path.join(sys.prefix, "lib", "libgeos_c.so"), # anaconda (Linux)
+-             'libgeos_c.so.1',
+--            'libgeos_c.so'])
+-+            'libgeos_c.so',
+-+            '@libgeos_c@'])

@@ -1,48 +1,42 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] norouter: unbreak, pin go
-Date: Sat, 18 Nov 2023 23:01:36 +0000
-Message-ID: <268396.patch.9a5c5f6b9dd6@nixpkgs.nixlore.dev>
-In-Reply-To: <268396@nixpkgs.nixlore.dev>
-References: <268396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hifile: 0.9.9.5 -> 0.9.9.6
+Date: Sat, 18 Nov 2023 23:04:40 +0000
+Message-ID: <268397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268396/commits/9a5c5f6b9dd6eebad76f1652197a24a7c2eba1c6
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268397
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/norouter/default.nix | 2 --
- pkgs/top-level/all-packages.nix            | 6 +++++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/networking/norouter/default.nix b/pkgs/tools/networking/norouter/default.nix
-index c3fdd57a592e..e76cc4544e32 100644
---- a/pkgs/tools/networking/norouter/default.nix
-+++ b/pkgs/tools/networking/norouter/default.nix
-@@ -31,7 +31,5 @@ buildGoModule rec {
-     homepage = "https://github.com/norouter/norouter";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ blaggacao ];
--    # out is empty
--    broken = true;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd84e39bbe2c..3063ee661e0e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33926,7 +33926,11 @@ with pkgs;
- 
-   normalize = callPackage ../applications/audio/normalize { };
- 
--  norouter = callPackage ../tools/networking/norouter { };
-+  norouter = callPackage ../tools/networking/norouter {
-+    # doesn't build with go 1.21
-+    # https://github.com/norouter/norouter/issues/165
-+    buildGoModule = buildGo120Module;
-+  };
- 
-   nqptp = callPackage ../tools/networking/nqptp { };
- 
+- Updated hifile to [0.9.9.6](https://www.hifile.app/changelog)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268397
+base-commit: 2203d3bf204602a7cbcd98afa91091358e2b5f75

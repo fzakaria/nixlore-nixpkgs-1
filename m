@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geomet: 1.0.0 -> 1.1.0
-Date: Sat, 18 Nov 2023 22:54:17 +0000
-Message-ID: <268290.c1817669869@nixpkgs.nixlore.dev>
-In-Reply-To: <268290@nixpkgs.nixlore.dev>
-References: <268290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper: 20230918 -> 20231117
+Date: Sat, 18 Nov 2023 22:54:42 +0000
+Message-ID: <268177.merged.1700348082@nixpkgs.nixlore.dev>
+In-Reply-To: <268177@nixpkgs.nixlore.dev>
+References: <268177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268290#issuecomment-1817669869
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268177
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2937
+Merged into master as e7e5233f7f6e7264951414f32c0f5f1a7241b29b.

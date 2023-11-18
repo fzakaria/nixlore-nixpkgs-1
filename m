@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signaturepdf: init at 1.5.0
-Date: Sat, 18 Nov 2023 07:20:38 +0000
-Message-ID: <266336.merged.1700292038@nixpkgs.nixlore.dev>
-In-Reply-To: <266336@nixpkgs.nixlore.dev>
-References: <266336@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llama-cpp (with cudaSupport enabled)
+Date: Sat, 18 Nov 2023 07:44:53 +0000
+Message-ID: <266184.c1817427276@nixpkgs.nixlore.dev>
+In-Reply-To: <266184@nixpkgs.nixlore.dev>
+References: <266184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266336
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266184#issuecomment-1817427276
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef355dde3c80e7ee30aa65aa5bf76e0b1b00bcc2.
+It works! Although it seems like if these options are mutually exclusive, it should be expressed in the module's logic itself with some asserts or something.

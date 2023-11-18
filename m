@@ -1,17 +1,15 @@
-From: "reedriley" <reedriley@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensnitch: fix typo and enable new system rules
-Date: Thu, 16 Nov 2023 18:36:06 +0000
-Message-ID: <261684.c1815019179@nixpkgs.nixlore.dev>
-In-Reply-To: <261684@nixpkgs.nixlore.dev>
-References: <261684@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_session-desktop_1.11.3_=E2=86=92_1.11.4?=
+Date: Sat, 18 Nov 2023 16:54:01 +0000
+Message-ID: <261907.c1817568800@nixpkgs.nixlore.dev>
+In-Reply-To: <261907@nixpkgs.nixlore.dev>
+References: <261907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261684#issuecomment-1815019179
-X-GitHub-Login: reedriley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261907#issuecomment-1817568800
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/f9947192cb86c2cdef137998f4b743f5f0f1e8bb only fixes this if `cfg.rules` is non-empty.
-
-Is that intentional?
+Fixed by https://github.com/NixOS/nixpkgs/pull/265236

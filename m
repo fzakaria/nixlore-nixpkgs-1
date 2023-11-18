@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [23.05] Build failure: python3.10-jupyter-server
-Date: Sat, 18 Nov 2023 11:23:20 +0000
-Message-ID: <267916.c1817481744@nixpkgs.nixlore.dev>
-In-Reply-To: <267916@nixpkgs.nixlore.dev>
-References: <267916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.15.11 -> 0.15.12
+Date: Sat, 18 Nov 2023 11:49:16 +0000
+Message-ID: <268048.r1738388116@nixpkgs.nixlore.dev>
+In-Reply-To: <268048@nixpkgs.nixlore.dev>
+References: <268048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267916#issuecomment-1817481744
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268048#pullrequestreview-1738388116
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix is in staging-next-23.05 #267121
+Approved.
+
+Diff and ofborg LGTM.
+
+Thanks bot!
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>

@@ -1,30 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pynitrokey: 0.4.40 -> 0.4.42
-Date: Sat, 18 Nov 2023 10:49:08 +0000
-Message-ID: <265789.rc1398187016@nixpkgs.nixlore.dev>
-In-Reply-To: <265789.patch.a3c12b75e543@nixpkgs.nixlore.dev>
-References: <265789@nixpkgs.nixlore.dev> <265789.patch.a3c12b75e543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp: 2.10.34 -> 2.10.36
+Date: Sat, 18 Nov 2023 10:50:19 +0000
+Message-ID: <266010.merged.1700304619@nixpkgs.nixlore.dev>
+In-Reply-To: <266010@nixpkgs.nixlore.dev>
+References: <266010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265789#discussion_r1398187016
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266010
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pynitrokey/default.nix b/pkgs/tools/security/pynitrokey/default.nix
-> @@ -1,64 +1,77 @@
-> [...]
-> +, typing-extensions
-> +, pyserial
-> +, protobuf
-> +, click-aliases
-> +, semver
-> +, nethsm
-> +, importlib-metadata
->  }:
-
-```suggestion
-, pythonRelaxDepsHook
-}:
-```
+Merged into master as 544c090c8881438db46aad3987f54d1a6f2de20f.

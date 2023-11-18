@@ -1,31 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.appthreat-vulnerability-db: modernize
-Date: Sat, 18 Nov 2023 05:55:06 +0000
-Message-ID: <268240.patch.b0e5a7ee17ed@nixpkgs.nixlore.dev>
-In-Reply-To: <268240@nixpkgs.nixlore.dev>
-References: <268240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: fix build on darwin
+Date: Sat, 18 Nov 2023 06:20:19 +0000
+Message-ID: <268207.r1738264835@nixpkgs.nixlore.dev>
+In-Reply-To: <268207@nixpkgs.nixlore.dev>
+References: <268207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268240/commits/b0e5a7ee17ed4ae357fea0ffc05dc6cfb309d6b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268207#pullrequestreview-1738264835
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/appthreat-vulnerability-db/default.nix       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
-index 70c9ec3e08c7..463518ef2f98 100644
---- a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
-+++ b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
-@@ -18,7 +18,7 @@
- buildPythonPackage rec {
-   pname = "appthreat-vulnerability-db";
-   version = "5.5.3";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
+Thanks!
+
+Reviewed-by: stephank <stephank@users.noreply.github.com>

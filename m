@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] invoice2data: add missing setuptools input and update to latest
-Date: Sat, 18 Nov 2023 13:56:39 +0000
-Message-ID: <267635.merged.1700315799@nixpkgs.nixlore.dev>
-In-Reply-To: <267635@nixpkgs.nixlore.dev>
-References: <267635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schildichat-desktop: electron_25 -> electron_26
+Date: Sat, 18 Nov 2023 14:01:53 +0000
+Message-ID: <267618.c1817517534@nixpkgs.nixlore.dev>
+In-Reply-To: <267618@nixpkgs.nixlore.dev>
+References: <267618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267635
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267618#issuecomment-1817517534
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edd5137105ddbf76ed4a59a0a268090c5f2903d2.
+Would be good to get review from maintainers @Kloenk @yu-re-ka. Perhaps there's a reason schildichat is on electron_25?

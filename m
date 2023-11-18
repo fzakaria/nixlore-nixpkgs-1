@@ -1,44 +1,55 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inhibridge: init at 0.3.0
-Date: Sat, 18 Nov 2023 11:02:58 +0000
-Message-ID: <268276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inhibridge: init at 0.3.0
+Date: Sat, 18 Nov 2023 11:02:59 +0000
+Message-ID: <268276.patch.0407dd70a52d@nixpkgs.nixlore.dev>
+In-Reply-To: <268276@nixpkgs.nixlore.dev>
+References: <268276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268276/commits/0407dd70a52da26d8ba5bb9600c7be1da1f9c8bd
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Simple daemon that maps FDO ScreenSaver inhibitors to logind.
-
-https://codeberg.org/Scrumplex/inhibridge
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268276
-base-commit: 5722918317a5c139415ef872fe07d55653f928e6
+ pkgs/by-name/in/inhibridge/package.nix | 29 ++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/in/inhibridge/package.nix
+
+diff --git a/pkgs/by-name/in/inhibridge/package.nix b/pkgs/by-name/in/inhibridge/package.nix
+new file mode 100644
+index 000000000000..4340d4a3e869
+--- /dev/null
++++ b/pkgs/by-name/in/inhibridge/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitea,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "inhibridge";
++  version = "0.3.0";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "Scrumplex";
++    repo = "inhibridge";
++    rev = version;
++    hash = "sha256-cKVw3Gd4Ml8BeXjZqTN6ToeRzO9PI+Sn45gpltlRuWM=";
++  };
++
++  cargoHash = "sha256-uKSbxAsGUR2nYfdtiTR/bgPBQunqYLzx3+CmszNilPQ=";
++
++  meta = with lib; {
++    homepage = "https://codeberg.org/Scrumplex/inhibridge";
++    description = "Simple daemon that bridges freedesktop.org ScreenSaver inhibitions to systemd-inhibit";
++    platforms = platforms.linux;
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [Scrumplex];
++    mainProgram = "inhibridge";
++  };
++}
++

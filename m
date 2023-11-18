@@ -1,27 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bcachefs: soft-deprecate 'linuxPackages_testing_bcachefs'
-Date: Sat, 18 Nov 2023 10:49:06 +0000
-Message-ID: <267640.rc1398187013@nixpkgs.nixlore.dev>
-In-Reply-To: <267640.rc1398186231@nixpkgs.nixlore.dev>
-References: <267640@nixpkgs.nixlore.dev> <267640.rc1398186231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala: 0.56.13 -> 0.56.14
+Date: Sat, 18 Nov 2023 10:54:46 +0000
+Message-ID: <267598.c1817475637@nixpkgs.nixlore.dev>
+In-Reply-To: <267598@nixpkgs.nixlore.dev>
+References: <267598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267640#discussion_r1398187013
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267598#issuecomment-1817475637
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -90,22 +88,39 @@ let
-> [...]
-> +      assertion = let
-> +        kernel = config.boot.kernelPackages.kernel;
-> +      in (
-> +        kernel.kernelAtLeast "6.7" || (
-> +          lib.hasAttr "BCACHEFS_FS" kernel.structuredExtraConfig && (
-> +            kernel.structuredExtraConfig.BCACHEFS_FS == lib.kernel.module ||
-> +            kernel.structuredExtraConfig.BCACHEFS_FS == lib.kernel.yes
-> +          ))
-
-Done.
+Part of #247766

@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/95] perlPackages.MathGMPz: 0.59 -> 0.61
-Date: Sat, 18 Nov 2023 21:37:06 +0000
-Message-ID: <268374.patch.a07a5fd657a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/95] perlPackages.MathRound: 0.07 -> 0.08
+Date: Sat, 18 Nov 2023 21:37:07 +0000
+Message-ID: <268374.patch.ce03c2c38ecd@nixpkgs.nixlore.dev>
 In-Reply-To: <268374@nixpkgs.nixlore.dev>
 References: <268374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/a07a5fd657a145e663af71feee7782f7d44ea20a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/ce03c2c38ecdcf65f7237d4dcbf771ecf56d0ee6
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index caff3e4e2513..c3176bb7287e 100644
+index c3176bb7287e..9c7862bd2588 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15314,10 +15314,10 @@ with self; {
+@@ -15524,10 +15524,10 @@ with self; {
  
-   MathGMPz = buildPerlPackage {
-     pname = "Math-GMPz";
--    version = "0.59";
-+    version = "0.61";
+   MathRound = buildPerlPackage {
+     pname = "Math-Round";
+-    version = "0.07";
++    version = "0.08";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SI/SISYPHUS/Math-GMPz-0.59.tar.gz";
--      hash = "sha256-mmrN45G0Ff5f7HwUyCTVUf/j+W81rycYRWuJ3jpkEaQ=";
-+      url = "mirror://cpan/authors/id/S/SI/SISYPHUS/Math-GMPz-0.61.tar.gz";
-+      hash = "sha256-IbPlrgS+9CYEIaWEWn0ELHzUW+L8SpzWLZ/wl2ARASE=";
+-      url = "mirror://cpan/authors/id/G/GR/GROMMEL/Math-Round-0.07.tar.gz";
+-      hash = "sha256-c6cymoblSlwppEA4LlgDCVtY8zEp5hod8Ak7SCTekyc=";
++      url = "mirror://cpan/authors/id/N/NE/NEILB/Math-Round-0.08.tar.gz";
++      hash = "sha256-e00nda07hZpf1h9/P8XPukKxoQ3whtLtFaCucSyP1AI=";
      };
-     buildInputs = [ TestWarn pkgs.gmp ];
-     NIX_CFLAGS_LINK = "-L${pkgs.gmp.out}/lib -lgmp";
+     meta = {
+       description = "Perl extension for rounding numbers";

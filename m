@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpkg: 1.22.0 -> 1.22.1
-Date: Sat, 18 Nov 2023 18:39:57 +0000
-Message-ID: <265168.merged.1700332797@nixpkgs.nixlore.dev>
-In-Reply-To: <265168@nixpkgs.nixlore.dev>
-References: <265168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sharedown: mark broken
+Date: Sat, 18 Nov 2023 21:01:55 +0000
+Message-ID: <265472.c1817640984@nixpkgs.nixlore.dev>
+In-Reply-To: <265472@nixpkgs.nixlore.dev>
+References: <265472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265168
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265472#issuecomment-1817640984
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48a057860a5f504c47458ce9e5966f97197cf9e4.
+#266866, which fixed the build, has been merged two days prior to this :eyes:

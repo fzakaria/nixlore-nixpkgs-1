@@ -1,42 +1,79 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/chrony: Add missing rtcsync assertion.
-Date: Sat, 18 Nov 2023 17:09:47 +0000
-Message-ID: <268335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/chrony: Add missing rtcsync assertion.
+Date: Sat, 18 Nov 2023 17:09:48 +0000
+Message-ID: <268335.patch.bcfdae6137e1@nixpkgs.nixlore.dev>
+In-Reply-To: <268335@nixpkgs.nixlore.dev>
+References: <268335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268335/commits/bcfdae6137e13e4e8cfe213791a713d78082cf86
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Due to a lot of rebasing, I dropped my added assertion in #259405. This is important.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268335
-base-commit: 713b8c1531c98bf9c4bbbb491ada71b84a61759b
+ .../services/networking/ntp/chrony.nix        | 27 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+index d370e6946d7b..3f10145033c5 100644
+--- a/nixos/modules/services/networking/ntp/chrony.nix
++++ b/nixos/modules/services/networking/ntp/chrony.nix
+@@ -162,7 +162,7 @@ in
+       };
+ 
+       extraFlags = mkOption {
+-        default = [];
++        default = [ ];
+         example = [ "-s" ];
+         type = types.listOf types.str;
+         description = lib.mdDoc "Extra flags passed to the chronyd command.";
+@@ -178,7 +178,8 @@ in
+     users.groups.chrony.gid = config.ids.gids.chrony;
+ 
+     users.users.chrony =
+-      { uid = config.ids.uids.chrony;
++      {
++        uid = config.ids.uids.chrony;
+         group = "chrony";
+         description = "chrony daemon user";
+         home = stateDir;
+@@ -202,12 +203,13 @@ in
+     ];
+ 
+     systemd.services.chronyd =
+-      { description = "chrony NTP daemon";
++      {
++        description = "chrony NTP daemon";
+ 
+         wantedBy = [ "multi-user.target" ];
+-        wants    = [ "time-sync.target" ];
+-        before   = [ "time-sync.target" ];
+-        after    = [ "network.target" "nss-lookup.target" ];
++        wants = [ "time-sync.target" ];
++        before = [ "time-sync.target" ];
++        after = [ "network.target" "nss-lookup.target" ];
+         conflicts = [ "ntpd.service" "systemd-timesyncd.service" ];
+ 
+         path = [ chronyPkg ];
+@@ -255,5 +257,18 @@ in
+           SystemCallFilter = [ "~@cpu-emulation @debug @keyring @mount @obsolete @privileged @resources" "@clock" "@setuid" "capset" "@chown" ];
+         };
+       };
++
++    assertions = [
++      {
++        assertion = !(cfg.enableRTCTrimming && builtins.any (line: (builtins.match "^ *rtcsync" line) != null) (lib.strings.splitString "\n" cfg.extraConfig));
++        message = ''
++          The chrony module now configures `rtcfile` and `rtcautotrim` for you.
++          These options conflict with `rtcsync` and cause chrony to crash.
++          Unless you are very sure the former isn't what you want, please remove
++          `rtcsync` from `services.chrony.extraConfig`.
++          Alternatively, disable this behaviour by `services.chrony.enableRTCTrimming = false;`
++        '';
++      }
++    ];
+   };
+ }

@@ -1,40 +1,78 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubepug: 1.5.1 -> 1.7.1
-Date: Sat, 18 Nov 2023 11:00:09 +0000
-Message-ID: <268275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubepug: 1.5.1 -> 1.7.1
+Date: Sat, 18 Nov 2023 11:00:10 +0000
+Message-ID: <268275.patch.6333cf5e8f25@nixpkgs.nixlore.dev>
+In-Reply-To: <268275@nixpkgs.nixlore.dev>
+References: <268275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268275/commits/6333cf5e8f2512973c5284d3230dd8ba493dcc7a
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268275
-base-commit: a350ac03bcde4e029f4d3c6bf7af226ff5045681
+ pkgs/development/tools/kubepug/default.nix         | 14 +++++---------
+ .../kubepug/skip-external-network-tests.patch      | 12 ------------
+ 2 files changed, 5 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/development/tools/kubepug/skip-external-network-tests.patch
+
+diff --git a/pkgs/development/tools/kubepug/default.nix b/pkgs/development/tools/kubepug/default.nix
+index 7cab20594516..fc6f9c30daa0 100644
+--- a/pkgs/development/tools/kubepug/default.nix
++++ b/pkgs/development/tools/kubepug/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "kubepug";
+-  version = "1.5.1";
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "rikatz";
++    owner = "kubepug";
+     repo = "kubepug";
+     rev = "v${version}";
+-    hash = "sha256-HjnkGEzTobtILqML5xcjpYVtg6a5PqMKYyaGTYrqEDo=";
++    hash = "sha256-VNxaYQy81U0JWd6KS0jCvMexpyWL4v1cKpjxLRkxBLE=";
+   };
+ 
+-  vendorHash = "sha256-w2WwJa8qaXmgFwZJo2r2TowcTehgQY0nGY4u1UROaxM=";
++  vendorHash = "sha256-HVsaQBd7fSZp2fOpOOmlDhYrHcHqWKiYWPFLQX0azEw=";
+ 
+   ldflags = [
+     "-s"
+@@ -19,13 +19,9 @@ buildGoModule rec {
+     "-X sigs.k8s.io/release-utils/version.gitVersion=${version}"
+   ];
+ 
+-  patches = [
+-    ./skip-external-network-tests.patch
+-  ];
+-
+   meta = with lib; {
+     description = "Checks a Kubernetes cluster for objects using deprecated API versions";
+-    homepage = "https://github.com/rikatz/kubepug";
++    homepage = "https://github.com/kubepug/kubepug";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ mausch ];
+   };
+diff --git a/pkgs/development/tools/kubepug/skip-external-network-tests.patch b/pkgs/development/tools/kubepug/skip-external-network-tests.patch
+deleted file mode 100644
+index e24aa01ad175..000000000000
+--- a/pkgs/development/tools/kubepug/skip-external-network-tests.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/pkg/utils/downloader_test.go b/pkg/utils/downloader_test.go
+-index b227760..b72dee9 100644
+---- a/pkg/utils/downloader_test.go
+-+++ b/pkg/utils/downloader_test.go
+-@@ -7,6 +7,7 @@ import (
+- )
+- 
+- func TestDownloadSwaggerFile(t *testing.T) {
+-+    t.Skipf("Nix sandbox does not have networking")
+- 	var tmpdir string
+- 	// Github actions does not have a temporary dir :/
+- 	tmpdir = os.Getenv("RUNNER_TEMP")

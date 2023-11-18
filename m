@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/95] perlPackages.ExtUtilsCppGuess: 0.26 -> 0.27
-Date: Sat, 18 Nov 2023 21:37:46 +0000
-Message-ID: <268374.patch.85797fb6dca6@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/95] perlPackages.FFICStat: 0.02 -> 0.03
+Date: Sat, 18 Nov 2023 21:37:47 +0000
+Message-ID: <268374.patch.414c2e9fd878@nixpkgs.nixlore.dev>
 In-Reply-To: <268374@nixpkgs.nixlore.dev>
 References: <268374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/85797fb6dca637f1671cfe55b9e3ce70193e38fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/414c2e9fd87807ad57657730ccb6d04538e4c589
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index eec56cc777ae..cb0ce7bbd52b 100644
+index cb0ce7bbd52b..3e804da9eb31 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9139,10 +9139,10 @@ with self; {
+@@ -9464,10 +9464,10 @@ with self; {
  
-   ExtUtilsCppGuess = buildPerlPackage {
-     pname = "ExtUtils-CppGuess";
--    version = "0.26";
-+    version = "0.27";
+   FFICStat = buildPerlPackage {
+     pname = "FFI-C-Stat";
+-    version = "0.02";
++    version = "0.03";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/E/ET/ETJ/ExtUtils-CppGuess-0.26.tar.gz";
--      hash = "sha256-yLNiuGAXKkB2rO4AQ49SuGRk8sUAcCz891J4Ef+aaD4=";
-+      url = "mirror://cpan/authors/id/E/ET/ETJ/ExtUtils-CppGuess-0.27.tar.gz";
-+      hash = "sha256-sse1gZAQVKMt/OoSU2/ahiZFftC/vAJgC9NUvefiqbQ=";
+-      url = "mirror://cpan/authors/id/P/PL/PLICEASE/FFI-C-Stat-0.02.tar.gz";
+-      hash = "sha256-ThXY9vn5hAfGUtnTE7URUHcTkgGOBx18GShDrILBvlk=";
++      url = "mirror://cpan/authors/id/P/PL/PLICEASE/FFI-C-Stat-0.03.tar.gz";
++      hash = "sha256-YOjveCyLs0cFXJ49ov1BTzX2EP5P77eNBzncyiQoQx4=";
      };
-     doCheck = !stdenv.isDarwin;
-     nativeBuildInputs = [ pkgs.ld-is-cc-hook ];
+     buildInputs = [ Filechdir PathTiny Test2Suite TestScript ];
+     propagatedBuildInputs = [ FFIPlatypus RefUtil ];

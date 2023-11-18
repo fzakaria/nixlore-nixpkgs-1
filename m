@@ -1,20 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "slotThe" <slotThe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] offpunk: 1.10 -> 2.0
-Date: Sat, 18 Nov 2023 06:58:03 +0000
-Message-ID: <267881.c1817417260@nixpkgs.nixlore.dev>
-In-Reply-To: <267881@nixpkgs.nixlore.dev>
-References: <267881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Add withCompressInstall flag
+Date: Sat, 18 Nov 2023 07:17:14 +0000
+Message-ID: <267946.c1817421846@nixpkgs.nixlore.dev>
+In-Reply-To: <267946@nixpkgs.nixlore.dev>
+References: <267946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267881#issuecomment-1817417260
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267946#issuecomment-1817421846
+X-GitHub-Login: slotThe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Emacs is known for being heavy and slow.
 
-  2 packages built:
+I would contest that, but maybe that's not the point of the PR :)
 
-- offpunk
-- offpunk.dist
+Anyways, this is not about how fast Emacs an execute a given built-in function—those will either be byte- or natively-compiled. This is really about jump-to-definition and other operations, that want to operate on the source code of these functions.

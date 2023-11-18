@@ -1,64 +1,40 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 341 -> 342
-Date: Sat, 12 Dec 2026 10:34:53 +0000
-Message-ID: <601234.c7650032394@nixpkgs.nixlore.dev>
-In-Reply-To: <601234@nixpkgs.nixlore.dev>
-References: <601234@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/95] [staging] Updates to perlPackages 2023-11
+Date: Sat, 18 Nov 2023 21:36:46 +0000
+Message-ID: <268374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601234#issuecomment-7650032394
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description of changes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 601234`
-Commit: `f5afdcd0082a7be35d5b7721e91ba88658eb3f81`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-
-  ⏩ 3 packages blacklisted:
-
-- tests.writers.data.json
-- tests.writers.data.yaml
-- tests.writers.data.toml
-
-  ✅ 32 packages built:
-
-- diffoscopeMinimal
-- tests.replaceVars.replaceVars.succeeds
-- tests.substitute.legacyString
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.substitute.legacySingleReplace
-- tests.testers.testEqualContents.emptyFileAndDir
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.testers.testEqualContents.equalExe
-- tests.testers.testEqualContents.equalDir
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.substitute.legacyVar
-- tests.testers.testEqualContents.fileDiff
-- tests.testers.testEqualContents.fileMissing
-- tests.testers.testEqualContents.nonExistentPath
-- tests.substitute.legacySingleArg
-- tests.testers.testEqualContents.unequalExe
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.testers.testEqualContents.unequalExeInDir
-- tests.substitute.substitutions
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- diffoscope
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+GitHub: https://github.com/NixOS/nixpkgs/pull/268374
+base-commit: 8455920fdae325c3772016a19c2f48e872883e7a

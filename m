@@ -1,15 +1,15 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.circus: fix tests on darwin
-Date: Sat, 18 Nov 2023 21:41:36 +0000
-Message-ID: <268271.c1817656524@nixpkgs.nixlore.dev>
-In-Reply-To: <268271@nixpkgs.nixlore.dev>
-References: <268271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 16.5.0 -> 16.6.0
+Date: Sat, 18 Nov 2023 21:48:09 +0000
+Message-ID: <268300.merged.1700344089@nixpkgs.nixlore.dev>
+In-Reply-To: <268300@nixpkgs.nixlore.dev>
+References: <268300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268271#issuecomment-1817656524
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268300
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah. Thanks @wegank. I should've at least tried it on linux...
+Merged into master as 36bec69867617342c2f23883303a29cb49dfedfe.

@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/95] perlPackages.DateManip: 6.92 -> 6.93
-Date: Sat, 18 Nov 2023 21:37:43 +0000
-Message-ID: <268374.patch.3bfa01659658@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/95] perlPackages.DistZilla: 6.030 -> 6.031
+Date: Sat, 18 Nov 2023 21:37:44 +0000
+Message-ID: <268374.patch.3a198a87181d@nixpkgs.nixlore.dev>
 In-Reply-To: <268374@nixpkgs.nixlore.dev>
 References: <268374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/3bfa01659658b77a2f0b75827c7e459dd6bf5c76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/3a198a87181d9548ebcda965d142f863309f11c0
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 34232a632bf9..fe5a95489315 100644
+index fe5a95489315..0c71ebc4d8f0 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6459,10 +6459,10 @@ with self; {
+@@ -8007,10 +8007,10 @@ with self; {
  
-   DateManip = buildPerlPackage {
-     pname = "Date-Manip";
--    version = "6.92";
-+    version = "6.93";
+   DistZilla = buildPerlPackage {
+     pname = "Dist-Zilla";
+-    version = "6.030";
++    version = "6.031";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SB/SBECK/Date-Manip-6.92.tar.gz";
--      hash = "sha256-q5Yr05ygnsb8/n5aaRKvcbDB9vA+TtK+9uRHHJ02ehM=";
-+      url = "mirror://cpan/authors/id/S/SB/SBECK/Date-Manip-6.93.tar.gz";
-+      hash = "sha256-Y73jzE3hBpyNvrBqAo4NHM3oGqKkmVnIJbnCNc4IAgQ=";
+-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Dist-Zilla-6.030.tar.gz";
+-      hash = "sha256-xAa75oCelO23DKlDJMMBQz1sij375wsC3xLh3/LzsTA=";
++      url = "mirror://cpan/authors/id/R/RJ/RJBS/Dist-Zilla-6.031.tar.gz";
++      hash = "sha256-8p+NBsGCtreQDFXZKT8/mWjbJ8UkDoKh9CtWSrrUrZk=";
      };
-     # for some reason, parsing /etc/localtime does not work anymore - make sure that the fallback "/bin/date +%Z" will work
-     patchPhase = ''
+     buildInputs = [ CPANMetaCheck TestDeep TestFailWarnings TestFatal TestFileShareDir ];
+     propagatedBuildInputs = [ AppCmd CPANUploader ConfigMVPReaderINI DateTime FileCopyRecursive FileFindRule FileShareDirInstall Filepushd LogDispatchouli MooseXLazyRequire MooseXSetOnce MooseXTypesPerl PathTiny PerlPrereqScanner SoftwareLicense TermEncoding TermUI YAMLTiny ];

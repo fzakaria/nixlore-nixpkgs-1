@@ -1,27 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.restrictedpython: 6.2 -> 7.0
-Date: Sat, 18 Nov 2023 12:43:12 +0000
-Message-ID: <268256.rc1398203091@nixpkgs.nixlore.dev>
-In-Reply-To: <268256.patch.64abcc3ba8ae@nixpkgs.nixlore.dev>
-References: <268256@nixpkgs.nixlore.dev> <268256.patch.64abcc3ba8ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.stringparser: 0.6 -> 0.7
+Date: Sat, 18 Nov 2023 12:43:38 +0000
+Message-ID: <268295.c1817499234@nixpkgs.nixlore.dev>
+In-Reply-To: <268295@nixpkgs.nixlore.dev>
+References: <268295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268256#discussion_r1398203091
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268295#issuecomment-1817499234
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/restrictedpython/default.nix b/pkgs/development/python-modules/restrictedpython/default.nix
-> @@ -5,21 +5,26 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "restrictedpython";
-> -  version = "6.2";
-> -  format = "setuptools";
-> +  version = "7.0";
-> +  pyproject = true;
->  
->    disabled = pythonOlder "3.7";
+Result of `nixpkgs-review pr 268295` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/zopefoundation/RestrictedPython/blob/7.0/CHANGES.rst#70-2023-11-17
+  20 packages built:
+
+- python310Packages.pyvisa-sim
+- python310Packages.pyvisa-sim.dist
+- python310Packages.qcodes
+- python310Packages.qcodes-contrib-drivers
+- python310Packages.qcodes-contrib-drivers.dist
+- python310Packages.qcodes-loop
+- python310Packages.qcodes-loop.dist
+- python310Packages.qcodes.dist
+- python310Packages.stringparser
+- python310Packages.stringparser.dist
+- python311Packages.pyvisa-sim
+- python311Packages.pyvisa-sim.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes-loop
+- python311Packages.qcodes-loop.dist
+- python311Packages.qcodes.dist
+- python311Packages.stringparser
+- python311Packages.stringparser.dist

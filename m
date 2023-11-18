@@ -1,17 +1,17 @@
-From: "lontivero" <lontivero@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet-sdk: 6.0.416 -> 6.0.417, dotnet-sdk_7: 7.0.403 -> 7.0.404, dotnet-sdk_8: 8.0.100-rc.2.23502.2 -> 8.0.100
-Date: Sat, 18 Nov 2023 02:24:56 +0000
-Message-ID: <267617.r1738165612@nixpkgs.nixlore.dev>
-In-Reply-To: <267617@nixpkgs.nixlore.dev>
-References: <267617@nixpkgs.nixlore.dev>
+Subject: Re: virt-manager: SPICE console no longer works
+Date: Sat, 18 Nov 2023 04:38:53 +0000
+Message-ID: <267579.c1817374322@nixpkgs.nixlore.dev>
+In-Reply-To: <267579@nixpkgs.nixlore.dev>
+References: <267579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267617#pullrequestreview-1738165612
-X-GitHub-Login: lontivero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267579#issuecomment-1817374322
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: lontivero <lontivero@users.noreply.github.com>
+https://discourse.nixos.org/t/unable-to-connect-to-virt-manager-spice-console/35658/1

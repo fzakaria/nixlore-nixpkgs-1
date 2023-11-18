@@ -1,42 +1,114 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [24.05] linux_testing_bcachefs: fully deprecate in favor of 'linux_testing'
-Date: Sat, 18 Nov 2023 22:56:33 +0000
-Message-ID: <268394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Revert "treewide: add bcachefsLinuxTesting and bcachefsLinuxTesting tests"
+Date: Sat, 18 Nov 2023 22:56:34 +0000
+Message-ID: <268394.patch.8772aa52b6fa@nixpkgs.nixlore.dev>
+In-Reply-To: <268394@nixpkgs.nixlore.dev>
+References: <268394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268394/commits/8772aa52b6fa40c73463bdd269f73325f37cb567
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Follow-up to #267640
-Draft until ``23.11`` branch-off.
+This reverts commit c2450c45150d3a3f56f27f1d46e75e8a041f1842.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+No longer needed as the default is 'linuxPackages_testing'
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268394
-base-commit: 12c489d36b19907c6def5f73e420cd019857e2eb
+ nixos/tests/installer.nix                     | 62 -------------------
+ .../filesystems/bcachefs-tools/default.nix    |  8 +--
+ 2 files changed, 1 insertion(+), 69 deletions(-)
+
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index f7fc168eba8c..17b6aeca1b43 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -1202,68 +1202,6 @@ in {
+     '';
+   };
+ 
+-  bcachefsLinuxTesting = makeInstallerTest "bcachefs-linux-testing" {
+-    extraInstallerConfig = {
+-      imports = [ no-zfs-module ];
+-
+-      boot = {
+-        supportedFilesystems = [ "bcachefs" ];
+-        kernelPackages = pkgs.linuxPackages_testing;
+-      };
+-    };
+-
+-    extraConfig = ''
+-      boot.kernelPackages = pkgs.linuxPackages_testing;
+-    '';
+-
+-    createPartitions = ''
+-      machine.succeed(
+-        "flock /dev/vda parted --script /dev/vda -- mklabel msdos"
+-        + " mkpart primary ext2 1M 100MB"          # /boot
+-        + " mkpart primary linux-swap 100M 1024M"  # swap
+-        + " mkpart primary 1024M -1s",             # /
+-        "udevadm settle",
+-        "mkswap /dev/vda2 -L swap",
+-        "swapon -L swap",
+-        "mkfs.bcachefs -L root /dev/vda3",
+-        "mount -t bcachefs /dev/vda3 /mnt",
+-        "mkfs.ext3 -L boot /dev/vda1",
+-        "mkdir -p /mnt/boot",
+-        "mount /dev/vda1 /mnt/boot",
+-      )
+-    '';
+-  };
+-
+-  bcachefsUpgradeToLinuxTesting = makeInstallerTest "bcachefs-upgrade-to-linux-testing" {
+-    extraInstallerConfig = {
+-      imports = [ no-zfs-module ];
+-      boot.supportedFilesystems = [ "bcachefs" ];
+-      # We don't have network access in the VM, we need this for `nixos-install`
+-      system.extraDependencies = [ pkgs.linux_testing ];
+-    };
+-
+-    extraConfig = ''
+-      boot.kernelPackages = pkgs.linuxPackages_testing;
+-    '';
+-
+-    createPartitions = ''
+-      machine.succeed(
+-        "flock /dev/vda parted --script /dev/vda -- mklabel msdos"
+-        + " mkpart primary ext2 1M 100MB"          # /boot
+-        + " mkpart primary linux-swap 100M 1024M"  # swap
+-        + " mkpart primary 1024M -1s",             # /
+-        "udevadm settle",
+-        "mkswap /dev/vda2 -L swap",
+-        "swapon -L swap",
+-        "mkfs.bcachefs -L root /dev/vda3",
+-        "mount -t bcachefs /dev/vda3 /mnt",
+-        "mkfs.ext3 -L boot /dev/vda1",
+-        "mkdir -p /mnt/boot",
+-        "mount /dev/vda1 /mnt/boot",
+-      )
+-    '';
+-  };
+-
+   # Test using labels to identify volumes in grub
+   simpleLabels = makeInstallerTest "simpleLabels" {
+     createPartitions = ''
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index f6e1cb2e0b11..918f0bd841d7 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -81,13 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     tests = {
+       smoke-test = nixosTests.bcachefs;
+-
+-      inherit (nixosTests.installer)
+-        bcachefsSimple
+-        bcachefsEncrypted
+-        bcachefsMulti
+-        bcachefsLinuxTesting
+-        bcachefsUpgradeToLinuxTesting;
++      inherit (nixosTests.installer) bcachefsSimple bcachefsEncrypted bcachefsMulti;
+     };
+ 
+     updateScript = writeScript "update-bcachefs-tools-and-cargo-lock.sh" ''

@@ -1,31 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.1.7 -> 0.1.9
-Date: Sat, 18 Nov 2023 23:08:42 +0000
-Message-ID: <267486.c1817672498@nixpkgs.nixlore.dev>
-In-Reply-To: <267486@nixpkgs.nixlore.dev>
-References: <267486@nixpkgs.nixlore.dev>
+Subject: Re: emacs: `withPackages` doesn't work with Doom Emacs
+Date: Sat, 18 Nov 2023 23:10:41 +0000
+Message-ID: <267548.c1817672805@nixpkgs.nixlore.dev>
+In-Reply-To: <267548@nixpkgs.nixlore.dev>
+References: <267548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267486#issuecomment-1817672498
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267548#issuecomment-1817672805
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get a build error when running nixpkgs-review
+> Yes. Are they Nixpkgs-friendly to begin with? They have a stable API to work with?
 
-```
-error: builder for '/nix/store/0sy8qxjyjh70lzip16gb27dmb7j0nilw-llama-cpp-1483.drv' failed with exit code 1;
-       last 10 log lines:
-       > -- Checking for module 'openblas'
-       > --   No package 'openblas' found
-       > CMake Error at /nix/store/vnhl4zdy7igx9gd3q1d548vwzz15a9ma-cmake-3.27.7/share/cmake-3.27/Modules/FindPkgConfig.cmake:607 (message):
-       >   A required package was not found
-       > Call Stack (most recent call first):
-       >   /nix/store/vnhl4zdy7igx9gd3q1d548vwzz15a9ma-cmake-3.27.7/share/cmake-3.27/Modules/FindPkgConfig.cmake:829 (_pkg_check_modules_internal)
-       >   CMakeLists.txt:193 (pkg_check_modules)
-       >
-       > 
-       > -- Configuring incomplete, errors occurred!
-       For full logs, run 'nix log /nix/store/0sy8qxjyjh70lzip16gb27dmb7j0nilw-llama-cpp-1483.drv'.
-```
+What exactly makes software "Nixpkgs-friendly"? I think this line of thinking could be applied to other packages, not just Emacs configuration distributions. Isn't Nixpkgs itself already a bag of hacks for forever evolving software that it tries to package? 
+
+Forgive me if this is getting off-topic. You don't have to answer the above questions.
+
+> In practical terms, how much Nixpkgs should do in order to provide nice support for the plethora of starter kits? And who is interested in doing this?
+
+I'm not implying that someone must dedicate their time to support all of them, I understand that's literally impossible to do, instead it would be simply nice to have support for issues that may arise (such as mine). At this point I only want to get some pointers on how to fix a specific problem. 😕
+
+Feel free to close this issue if you think that this is not a correct place to ask for something like this. I can try my luck upstream or on our Discourse.

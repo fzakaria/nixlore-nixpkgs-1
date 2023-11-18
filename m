@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.stringparser: 0.6 -> 0.7
-Date: Sat, 18 Nov 2023 12:22:50 +0000
-Message-ID: <268295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.stringparser: 0.6 -> 0.7
+Date: Sat, 18 Nov 2023 12:22:51 +0000
+Message-ID: <268295.patch.c65b1f47ab93@nixpkgs.nixlore.dev>
+In-Reply-To: <268295@nixpkgs.nixlore.dev>
+References: <268295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268295/commits/c65b1f47ab9362d9d38612ce837b6bb9d36bc2be
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,73 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/hgrecco/stringparser/compare/refs/tags/0.6...0.7
 
 Changelog: https://github.com/hgrecco/stringparser/blob/0.7/CHANGES
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268295
-base-commit: 67f1e6206a040386a88dd3dc41dc4024926fee41
+ .../python-modules/stringparser/default.nix   | 37 +++++++++++++------
+ 1 file changed, 26 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/stringparser/default.nix b/pkgs/development/python-modules/stringparser/default.nix
+index bac315950781..44e6d6baa52f 100644
+--- a/pkgs/development/python-modules/stringparser/default.nix
++++ b/pkgs/development/python-modules/stringparser/default.nix
+@@ -1,35 +1,50 @@
+ { lib
+ , buildPythonPackage
+-, pythonOlder
+ , fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
+ , setuptools
+ , setuptools-scm
+-, pytestCheckHook
++, typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "stringparser";
+-  version = "0.6";
+-  format = "setuptools";
++  version = "0.7";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "hgrecco";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-uyeHuH0UfpZqh7sMRI6+fR/Rr2jSzdR+5O/MtzslO5w=";
++    repo = "stringparser";
++    rev = "refs/tags/${version}";
++    hash = "sha256-gj0ooeb869JhlB9Mf5nBydiV2thTes8ys+BLJ516iSA=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools setuptools-scm ];
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    typing-extensions
++  ];
+ 
+-  pythonImportsCheck = [ "stringparser" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [
++    "stringparser"
++  ];
+ 
+   meta = with lib; {
+     description = "Easy to use pattern matching and information extraction";
+     homepage = "https://github.com/hgrecco/stringparser";
++    changelog = "https://github.com/hgrecco/stringparser/blob/${version}/CHANGES";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ evilmav ];
+   };

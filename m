@@ -1,42 +1,94 @@
-From: "heyimnova" <heyimnova@users.noreply.github.com>
+From: "heyimnova" <git@heyimnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quickgui: add quickemu to PATH
-Date: Sat, 18 Nov 2023 12:32:25 +0000
-Message-ID: <268298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quickgui: add quickemu to PATH
+Date: Sat, 18 Nov 2023 12:32:26 +0000
+Message-ID: <268298.patch.585cbc4a09b5@nixpkgs.nixlore.dev>
+In-Reply-To: <268298@nixpkgs.nixlore.dev>
+References: <268298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268298/commits/585cbc4a09b5d0a15a103c408429de8f67b7fc57
 X-GitHub-Login: heyimnova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add quickemu to PATH for quickgui so the user does not need to install it separately to use quickgui. Also add license for quickgui, correct meta.platforms, add zenity so the file picker works, and make some other general improvements to the package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268298
-base-commit: 51a01a7e5515b469886c120e38db325c96694c2f
+ .../virtualization/quickgui/default.nix       | 35 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/quickgui/default.nix b/pkgs/applications/virtualization/quickgui/default.nix
+index 9c4de021f256..572ee4a0c082 100644
+--- a/pkgs/applications/virtualization/quickgui/default.nix
++++ b/pkgs/applications/virtualization/quickgui/default.nix
+@@ -1,12 +1,14 @@
+-{ stdenv
++{ stdenvNoCC
+ , lib
+ , fetchurl
+ , autoPatchelfHook
+ , dpkg
+ , wrapGAppsHook
++, quickemu
++, gnome
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenvNoCC.mkDerivation rec {
+   pname = "quickgui";
+   version = "1.2.8";
+ 
+@@ -18,31 +20,48 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     autoPatchelfHook
+     dpkg
++    wrapGAppsHook
+   ];
+ 
+   buildInputs = [
+-    wrapGAppsHook
++    quickemu
++    gnome.zenity
+   ];
+ 
++  strictDeps = true;
++
+   unpackCmd = "dpkg-deb -x $curSrc source";
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+     mv usr $out
++
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix PATH : ${lib.makeBinPath [ quickemu gnome.zenity ]}
++    )
++  '';
++
++  postFixup = ''
+     substituteInPlace $out/share/applications/quickgui.desktop \
+       --replace "/usr" $out
+ 
+-    runHook postInstall
++    # quickgui PR 88
++    echo "Categories=System;" >> $out/share/applications/quickgui.desktop
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A Flutter frontend for quickemu";
+     homepage = "https://github.com/quickemu-project/quickgui";
+     changelog = "https://github.com/quickemu-project/quickgui/releases/tag/v${version}";
+-    maintainers = [ lib.maintainers.heyimnova ];
+-    platforms = lib.platforms.linux;
+-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ heyimnova ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = [ sourceTypes.binaryNativeCode ];
+     mainProgram = "quickgui";
+   };
+ }

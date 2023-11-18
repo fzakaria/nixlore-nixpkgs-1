@@ -1,82 +1,20 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] apptainer.passthru.tests.exec-image-in-linux-vm: init
+Subject: [PATCH 0/1] [Backport release-23.05] python311Packages.python-ldap: 3.4.3 -> 3.4.4
 Date: Sat, 18 Nov 2023 00:09:14 +0000
-Message-ID: <268199.patch.96bda3075d5d@nixpkgs.nixlore.dev>
-In-Reply-To: <268199@nixpkgs.nixlore.dev>
-References: <268199@nixpkgs.nixlore.dev>
+Message-ID: <268200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268199/commits/96bda3075d5d3db07980a20bfd5fc54e2f5dd06d
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268200
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/singularity/generic.nix    | 52 +++++++++++++++----
- 1 file changed, 43 insertions(+), 9 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #268179.
 
-diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-index 1cac1d4f16c6..7ebe14eeccb7 100644
---- a/pkgs/applications/virtualization/singularity/generic.nix
-+++ b/pkgs/applications/virtualization/singularity/generic.nix
-@@ -353,16 +353,50 @@ in
-       inputsDefaultPath = lib.makeBinPath finalAttrs.defaultPathInputs;
-       passthru = prevAttrs.passthru or { } // {
-         inherit sourceFilesWithDefaultPaths;
--        tests = {
--          image-hello-cowsay = singularity-tools.buildImage {
--            name = "hello-cowsay";
--            contents = [
--              hello
--              cowsay
--            ];
--            singularity = finalAttrs.finalPackage;
-+        tests =
-+          {
-+            image-hello-cowsay = singularity-tools.buildImage {
-+              name = "hello-cowsay";
-+              contents = [
-+                hello
-+                cowsay
-+              ];
-+              singularity = finalAttrs.finalPackage;
-+            };
-+          }
-+          # Sylabs SingularityCE requires loop device to run images,
-+          # which is not available in the Nix build sandbox.
-+          // lib.optionalAttrs (projectName == "apptainer") {
-+            exec-image-in-linux-vm = singularity-tools.runImageInLinuxVM { } (
-+              runCommandLocal "test-exec-image-in-linux-vm"
-+                {
-+                  nativeBuildInputs = [ finalAttrs.finalPackage ];
-+                  passthru = {
-+                    singularity = finalAttrs.finalPackage;
-+                  };
-+                  inherit projectName;
-+                  imageHelloCowsay = finalAttrs.passthru.tests.image-hello-cowsay;
-+                  expected =
-+                    runCommandLocal "expected-hello-cowsay"
-+                      {
-+                        nativeBuildInputs = [
-+                          cowsay
-+                          hello
-+                        ];
-+                      }
-+                      ''
-+                        hello | cowsay | tee "$out"
-+                      '';
-+                }
-+                ''
-+                  set -eu -o pipefail
-+                  runHook preImageRun
-+                  "$projectName" exec "$imageHelloCowsay" hello | "$projectName" exec "$imageHelloCowsay" cowsay | tee "$out"
-+                  diff "$out" "$expected"
-+                  runHook postImageRun
-+                ''
-+            );
-           };
--        };
-         gpuChecks = lib.optionalAttrs (projectName == "apptainer") {
-           # Should be in tests, but Ofborg would skip image-hello-cowsay because
-           # saxpy is unfree.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268200
+base-commit: 29a55460a06e07bacc446b6ddd64eeccf0ae2ee4

@@ -1,19 +1,17 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai-whisper: 20230918 -> 20231117
-Date: Sat, 18 Nov 2023 22:54:06 +0000
-Message-ID: <268177.r1738494438@nixpkgs.nixlore.dev>
-In-Reply-To: <268177@nixpkgs.nixlore.dev>
-References: <268177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geomet: 1.0.0 -> 1.1.0
+Date: Sat, 18 Nov 2023 22:54:17 +0000
+Message-ID: <268290.c1817669869@nixpkgs.nixlore.dev>
+In-Reply-To: <268290@nixpkgs.nixlore.dev>
+References: <268290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268177#pullrequestreview-1738494438
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268290#issuecomment-1817669869
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Successfully tested with `nixpkgs.config.cudaSupport` set to true. Utilized my GPU as expected. Thanks for the update! 👍
-
-Reviewed-by: MayNiklas <MayNiklas@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2937

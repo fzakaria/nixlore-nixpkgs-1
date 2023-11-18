@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/95] perlPackages.ENVUtil: 0.03 -> 0.04
-Date: Sat, 18 Nov 2023 21:37:45 +0000
-Message-ID: <268374.patch.7a06cc785c56@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/95] perlPackages.ExtUtilsCppGuess: 0.26 -> 0.27
+Date: Sat, 18 Nov 2023 21:37:46 +0000
+Message-ID: <268374.patch.85797fb6dca6@nixpkgs.nixlore.dev>
 In-Reply-To: <268374@nixpkgs.nixlore.dev>
 References: <268374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/7a06cc785c568b20ab1da572dc677fd73dcf16da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/85797fb6dca637f1671cfe55b9e3ce70193e38fe
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0c71ebc4d8f0..eec56cc777ae 100644
+index eec56cc777ae..cb0ce7bbd52b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8876,10 +8876,10 @@ with self; {
+@@ -9139,10 +9139,10 @@ with self; {
  
-   ENVUtil = buildPerlPackage {
-     pname = "ENV-Util";
--    version = "0.03";
-+    version = "0.04";
+   ExtUtilsCppGuess = buildPerlPackage {
+     pname = "ExtUtils-CppGuess";
+-    version = "0.26";
++    version = "0.27";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/G/GA/GARU/ENV-Util-0.03.tar.gz";
--      hash = "sha256-B1574ehSxD6wiGYvr978FS9O9WyEPB4F2QDaGQb3P60=";
-+      url = "mirror://cpan/authors/id/G/GA/GARU/ENV-Util-0.04.tar.gz";
-+      hash = "sha256-juQ5ezdjQdgZHBCl1FayBK4o1yIoq4D/fVeLB4oSrmg=";
+-      url = "mirror://cpan/authors/id/E/ET/ETJ/ExtUtils-CppGuess-0.26.tar.gz";
+-      hash = "sha256-yLNiuGAXKkB2rO4AQ49SuGRk8sUAcCz891J4Ef+aaD4=";
++      url = "mirror://cpan/authors/id/E/ET/ETJ/ExtUtils-CppGuess-0.27.tar.gz";
++      hash = "sha256-sse1gZAQVKMt/OoSU2/ahiZFftC/vAJgC9NUvefiqbQ=";
      };
-     meta = {
-       description = "Parse prefixed environment variables and dotnev (.env) files into Perl";
+     doCheck = !stdenv.isDarwin;
+     nativeBuildInputs = [ pkgs.ld-is-cc-hook ];

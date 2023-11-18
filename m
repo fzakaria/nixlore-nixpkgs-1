@@ -1,27 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mitmproxy: fix macos build
-Date: Sat, 18 Nov 2023 16:06:01 +0000
-Message-ID: <267280.rc1398231784@nixpkgs.nixlore.dev>
-In-Reply-To: <267280.rc1392317207@nixpkgs.nixlore.dev>
-References: <267280@nixpkgs.nixlore.dev> <267280.rc1392317207@nixpkgs.nixlore.dev>
+Date: Sat, 18 Nov 2023 16:06:33 +0000
+Message-ID: <267280.merged.1700323593@nixpkgs.nixlore.dev>
+In-Reply-To: <267280@nixpkgs.nixlore.dev>
+References: <267280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267280#discussion_r1398231784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267280
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mitmproxy-macos/default.nix b/pkgs/development/python-modules/mitmproxy-macos/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "The MacOS Rust bits in mitmproxy";
-> +    homepage = "https://github.com/mitmproxy/mitmproxy_rs/tree/main/mitmproxy-macos";
-> +    changelog = "https://github.com/mitmproxy/mitmproxy_rs/blob/${src.rev}/CHANGELOG.md";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ fab ];
-
-Removed fabaff from the new package.
+Merged into master as a45221f86a4fa2f12e9c4a8b5fd3dd9205af54fd.

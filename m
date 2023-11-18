@@ -1,42 +1,44 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blobfuse: 2.1.0 -> 2.1.2
-Date: Sat, 18 Nov 2023 07:14:50 +0000
-Message-ID: <268244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blobfuse: 2.1.0 -> 2.1.2
+Date: Sat, 18 Nov 2023 07:14:51 +0000
+Message-ID: <268244.patch.f30ebbd394f5@nixpkgs.nixlore.dev>
+In-Reply-To: <268244@nixpkgs.nixlore.dev>
+References: <268244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268244/commits/f30ebbd394f5b9bf6f50d8f979ba3bafa2c581d4
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- https://github.com/Azure/azure-storage-fuse/releases/tag/blobfuse2-2.1.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268244
-base-commit: 457610539b37d4e529fe675f6c8261184cf7eb4d
+ pkgs/tools/filesystems/blobfuse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/blobfuse/default.nix b/pkgs/tools/filesystems/blobfuse/default.nix
+index 6fbd6b805570..2acd137be736 100644
+--- a/pkgs/tools/filesystems/blobfuse/default.nix
++++ b/pkgs/tools/filesystems/blobfuse/default.nix
+@@ -1,18 +1,18 @@
+ { lib, buildGoModule, fetchFromGitHub, fuse3, testers, blobfuse }:
+ 
+ let
+-  version = "2.1.0";
++  version = "2.1.2";
+   src = fetchFromGitHub {
+     owner = "Azure";
+     repo = "azure-storage-fuse";
+     rev = "blobfuse2-${version}";
+-    sha256 = "sha256-+MnqIwLuR+YBTowgIQokV0kFzfYtMBdhd/+m9MOrF1Y=";
++    sha256 = "sha256-KzpD+6g1WwviydYE0v5pSH35zC41MrPlk5MitwAIgnE=";
+   };
+ in buildGoModule {
+   pname = "blobfuse";
+   inherit version src;
+ 
+-  vendorHash = "sha256-WfVFV/6Owx51rHXyfMp7CRW7aQ3R5BFyfHronQ58Gik=";
++  vendorHash = "sha256-+Z+mkTs/8qCtYcWZIMzsW9MQsC08KDJUHNbxyc6Ro5Y=";
+ 
+   buildInputs = [ fuse3 ];
+ 

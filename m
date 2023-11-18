@@ -1,38 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.stringparser: 0.6 -> 0.7
-Date: Sat, 18 Nov 2023 12:43:38 +0000
-Message-ID: <268295.c1817499234@nixpkgs.nixlore.dev>
-In-Reply-To: <268295@nixpkgs.nixlore.dev>
-References: <268295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.restrictedpython: 6.2 -> 7.0
+Date: Sat, 18 Nov 2023 12:44:21 +0000
+Message-ID: <268256.c1817499401@nixpkgs.nixlore.dev>
+In-Reply-To: <268256@nixpkgs.nixlore.dev>
+References: <268256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268295#issuecomment-1817499234
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268256#issuecomment-1817499401
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268295` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Mention the two CVEs in the commit message via
 
-  20 packages built:
+```
+Fixes: CVE-2023-37271, CVE-2023-41039
+```
 
-- python310Packages.pyvisa-sim
-- python310Packages.pyvisa-sim.dist
-- python310Packages.qcodes
-- python310Packages.qcodes-contrib-drivers
-- python310Packages.qcodes-contrib-drivers.dist
-- python310Packages.qcodes-loop
-- python310Packages.qcodes-loop.dist
-- python310Packages.qcodes.dist
-- python310Packages.stringparser
-- python310Packages.stringparser.dist
-- python311Packages.pyvisa-sim
-- python311Packages.pyvisa-sim.dist
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-contrib-drivers.dist
-- python311Packages.qcodes-loop
-- python311Packages.qcodes-loop.dist
-- python311Packages.qcodes.dist
-- python311Packages.stringparser
-- python311Packages.stringparser.dist
+and then we need to look into if and how we patch this for release-23.05.
+
+This is the relevant change: https://github.com/zopefoundation/RestrictedPython/commit/4134aedcff17c977da7717693ed89ce56d54c120

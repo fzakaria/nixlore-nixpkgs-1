@@ -1,21 +1,27 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sway: refactoring of `package` option
-Date: Sat, 18 Nov 2023 21:56:57 +0000
-Message-ID: <267261.c1817659304@nixpkgs.nixlore.dev>
-In-Reply-To: <267261@nixpkgs.nixlore.dev>
-References: <267261@nixpkgs.nixlore.dev>
+Subject: Re: emacs: `withPackages` doesn't work with Doom Emacs
+Date: Sat, 18 Nov 2023 22:14:00 +0000
+Message-ID: <267548.c1817662512@nixpkgs.nixlore.dev>
+In-Reply-To: <267548@nixpkgs.nixlore.dev>
+References: <267548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267261#issuecomment-1817659304
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267548#issuecomment-1817662512
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but currently not using sway so not tested other than nixpkgs-review 👍🏻 
+> Do you mean "why we should bother with configuration distributions"?
 
-Let me ask two questions here:
- - Is there a way we can extend the tests to cover the changed behavior/catch different behaviors on future changes early?
- - Would it be an option to change the package-option and check if the package supports these overrides and then provide them on the go if the user changes the package?
+Yes. Are they Nixpkgs-friendly to begin with? They have a stable API to work with?
 
-For the second question it's rather an idea for better/easier UX than a we have to change that to get it merged ✌🏻
+> I didn't expect that.
+
+Why not? Nixpkgs does a lot of heavy patching and dark magic in order to provide an useful experience for simple things as commandline compilers.
+Powerful text editors are way harder than this, with a lot of intermediate state (env vars, dotfiles, internal package managers...).
+
+> A lot of people use these frameworks (including me) and having support for them in Nixpkgs would be nice to have.
+
+In practical terms, how much Nixpkgs should do in order to provide nice support for the [plethora of starter kits](https://github.com/emacs-tw/awesome-emacs#starter-kit)?
+And who is interested in doing this?

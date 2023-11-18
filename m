@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild` on 23.05 fails apparently due to `jupyter-server`
-Date: Sat, 18 Nov 2023 11:22:30 +0000
-Message-ID: <268264.c1817481585@nixpkgs.nixlore.dev>
-In-Reply-To: <268264@nixpkgs.nixlore.dev>
-References: <268264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.10.18 -> 8.10.20
+Date: Sat, 18 Nov 2023 11:23:01 +0000
+Message-ID: <268216.c1817481689@nixpkgs.nixlore.dev>
+In-Reply-To: <268216@nixpkgs.nixlore.dev>
+References: <268216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268264#issuecomment-1817481585
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268216#issuecomment-1817481689
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix is in staging-next-23.05 #267121
+Result of `nixpkgs-review pr 268216` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- _1password-gui

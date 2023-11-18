@@ -1,15 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exoscale-cli: 1.74.3 -> 1.74.4
-Date: Sat, 18 Nov 2023 01:58:18 +0000
-Message-ID: <268173.merged.1700272698@nixpkgs.nixlore.dev>
-In-Reply-To: <268173@nixpkgs.nixlore.dev>
-References: <268173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.plugwise: 0.34.5 -> 0.35.1
+Date: Sat, 18 Nov 2023 02:01:30 +0000
+Message-ID: <268166.r1738161085@nixpkgs.nixlore.dev>
+In-Reply-To: <268166@nixpkgs.nixlore.dev>
+References: <268166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268166#pullrequestreview-1738161085
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f94bf13a572c7086ef821f7e652f94a2b0acc95a.
+Approved.
+
+Result of `nixpkgs-review pr 268166` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.plugwise
+- python310Packages.plugwise
+- python310Packages.plugwise.dist
+- python311Packages.plugwise
+- python311Packages.plugwise.dist
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

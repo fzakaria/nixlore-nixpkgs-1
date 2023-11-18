@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.wakeonlan: 3.0.0 -> 3.1.0
-Date: Sat, 18 Nov 2023 11:55:50 +0000
-Message-ID: <268255.merged.1700308550@nixpkgs.nixlore.dev>
-In-Reply-To: <268255@nixpkgs.nixlore.dev>
-References: <268255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper: 20230918 -> 20231117
+Date: Sat, 18 Nov 2023 11:56:32 +0000
+Message-ID: <268177.c1817488637@nixpkgs.nixlore.dev>
+In-Reply-To: <268177@nixpkgs.nixlore.dev>
+References: <268177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268255
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268177#issuecomment-1817488637
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9aa1e958b732626062f78fd0a0dd60ae42d84a6.
+@MayNiklas I removed the local cudaSupport flag in favor of the nixpkgs-wide one, that its dependencies rely on. I hope that's fine.

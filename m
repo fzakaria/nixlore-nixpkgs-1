@@ -1,42 +1,106 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.gremlinpython: 3.6.4 -> 3.7.1
-Date: Sat, 18 Nov 2023 13:36:36 +0000
-Message-ID: <268309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.gremlinpython: 3.6.4 -> 3.7.0
+Date: Sat, 18 Nov 2023 13:36:37 +0000
+Message-ID: <268309.patch.dc107839a9bc@nixpkgs.nixlore.dev>
+In-Reply-To: <268309@nixpkgs.nixlore.dev>
+References: <268309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268309/commits/dc107839a9bc2ce37c91bcb444d2bed4525571eb
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump. Upstream removed one of the mechanisms I was using to disable some tests so some hackery was needed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268309
-base-commit: dfe0f725c1eb95a74ecb5940b7188307f483f63b
+ .../python-modules/gremlinpython/default.nix  | 28 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gremlinpython/default.nix b/pkgs/development/python-modules/gremlinpython/default.nix
+index 49401b44532a..eb6ce4242b75 100644
+--- a/pkgs/development/python-modules/gremlinpython/default.nix
++++ b/pkgs/development/python-modules/gremlinpython/default.nix
+@@ -4,19 +4,21 @@
+ , aenum
+ , aiohttp
+ , importlib-metadata
++, setuptools
+ , isodate
+ , nest-asyncio
+ , pytestCheckHook
+ , pythonOlder
+ , mock
+ , pyhamcrest
++, pyyaml
+ , radish-bdd
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gremlinpython";
+-  version = "3.6.4";
+-  format = "setuptools";
++  version = "3.7.0";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -24,7 +26,7 @@ buildPythonPackage rec {
+     owner = "apache";
+     repo = "tinkerpop";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-SQ+LcHeHDB1Hd5wXGDJBZmBG4KEZ3NsV4+4X9WgPb9E=";
++    hash = "sha256-Uc9vpiHgUq1DOVpW//i4F6DO5lmlAXhZxwmtOaUvx3E=";
+   };
+ 
+   sourceRoot = "${src.name}/gremlin-python/src/main/python";
+@@ -40,6 +42,7 @@ buildPythonPackage rec {
+   # setup-requires requirements
+   nativeBuildInputs = [
+     importlib-metadata
++    setuptools
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -53,13 +56,13 @@ buildPythonPackage rec {
+     pytestCheckHook
+     mock
+     pyhamcrest
++    pyyaml
+     radish-bdd
+   ];
+ 
+   # disable custom pytest report generation
+   preCheck = ''
+     substituteInPlace setup.cfg --replace 'addopts' '#addopts'
+-    export TEST_TRANSACTIONS='false'
+   '';
+ 
+   # many tests expect a running tinkerpop server
+@@ -67,12 +70,25 @@ buildPythonPackage rec {
+     "tests/driver/test_client.py"
+     "tests/driver/test_driver_remote_connection.py"
+     "tests/driver/test_driver_remote_connection_threaded.py"
++    "tests/driver/test_web_socket_client_behavior.py"
+     "tests/process/test_dsl.py"
+     "tests/structure/io/test_functionalityio.py"
+   ];
+-  pytestFlagsArray = [
++  pytestFlagsArray = let
++    # more tests that expect a running tinkerpop server
++    transactionTests = [
++      "test_transaction_commit"
++      "test_transaction_rollback"
++      "test_transaction_no_begin"
++      "test_multi_commit_transaction"
++      "test_multi_rollback_transaction"
++      "test_multi_commit_and_rollback"
++      "test_transaction_close_tx"
++      "test_transaction_close_tx_from_parent"
++    ];
++  in [
+     # disabledTests doesn't quite allow us to be precise enough for this
+-    "-k 'not (TestFunctionalGraphSONIO and (test_timestamp or test_datetime or test_uuid))'"
++    "-k 'not ((TestFunctionalGraphSONIO and (test_timestamp or test_datetime or test_uuid)) or ${lib.concatStringsSep " or " transactionTests})'"
+   ];
+ 
+   meta = with lib; {

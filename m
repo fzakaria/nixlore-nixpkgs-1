@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove jfrankenau
-Date: Sat, 18 Nov 2023 09:36:41 +0000
-Message-ID: <267114.c1817457486@nixpkgs.nixlore.dev>
-In-Reply-To: <267114@nixpkgs.nixlore.dev>
-References: <267114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authenticator-rs: init at 0.7.6
+Date: Sat, 18 Nov 2023 10:41:22 +0000
+Message-ID: <267371.c1817472763@nixpkgs.nixlore.dev>
+In-Reply-To: <267371@nixpkgs.nixlore.dev>
+References: <267371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267114#issuecomment-1817457486
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267371#issuecomment-1817472763
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @jfrankenau for the work you did back then! Come back anytime. ❤️
+Can you please share a link to the PRs against upstream? Would be nice to track these.

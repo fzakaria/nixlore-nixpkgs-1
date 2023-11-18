@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/95] perlPackages.HTTPCookies: 6.10 -> 6.11
-Date: Sat, 18 Nov 2023 21:37:52 +0000
-Message-ID: <268374.patch.3a5aba3f906c@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/95] perlPackages.IOTty: 1.17 -> 1.18
+Date: Sat, 18 Nov 2023 21:37:53 +0000
+Message-ID: <268374.patch.09f62be7d52a@nixpkgs.nixlore.dev>
 In-Reply-To: <268374@nixpkgs.nixlore.dev>
 References: <268374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/3a5aba3f906cae1abeb527aa0ad6f117a1ee4b2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/09f62be7d52ace2a0e5ce61e45f285d6829b3719
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 1f6fc02e0785..da925677240f 100644
+index da925677240f..9637a25451b1 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12119,10 +12119,10 @@ with self; {
+@@ -13051,10 +13051,10 @@ with self; {
  
-   HTTPCookies = buildPerlPackage {
-     pname = "HTTP-Cookies";
--    version = "6.10";
-+    version = "6.11";
+   IOTty = buildPerlPackage {
+     pname = "IO-Tty";
+-    version = "1.17";
++    version = "1.18";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/O/OA/OALDERS/HTTP-Cookies-6.10.tar.gz";
--      hash = "sha256-4282Yzxc5rXkuHb/z3R4fMXv4HNt1/SHvdc8FPC9cAc=";
-+      url = "mirror://cpan/authors/id/O/OA/OALDERS/HTTP-Cookies-6.11.tar.gz";
-+      hash = "sha256-jJpUGko59sDH49C3ALBd/bgwvUkKGxlCp97dG1DZqMg=";
+-      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.17.tar.gz";
+-      hash = "sha256-pfGoMCC8W13WwbVw9Ix1RuCo9/rBCgaHQLA5Ja2eFOg=";
++      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.18.tar.gz";
++      hash = "sha256-sORbGG5MpUY2sfFREewP7oa5k+I9tSmqy0dZ35Rnkv8=";
      };
-     propagatedBuildInputs = [ HTTPMessage ];
-     meta = {
+     patches = [ ../development/perl-modules/IO-Tty-fix-makefile.patch ];
+     doCheck = !stdenv.isDarwin;  # openpty fails in the sandbox

@@ -1,19 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hostapd: remove managementFrameProtection in favour of clearer default
-Date: Fri, 17 Nov 2023 12:05:44 +0000
-Message-ID: <263138.c1816275022@nixpkgs.nixlore.dev>
-In-Reply-To: <263138@nixpkgs.nixlore.dev>
-References: <263138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhsenv-bubblewrap: remove /usr/lib and /usr/lib32 from LD_LIBRARY_PATH
+Date: Sat, 18 Nov 2023 02:14:53 +0000
+Message-ID: <263201.c1817329250@nixpkgs.nixlore.dev>
+In-Reply-To: <263201@nixpkgs.nixlore.dev>
+References: <263201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263138#issuecomment-1816275022
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263201#issuecomment-1817329250
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gauravjuvekar , separately to checking whether using `<nixos-hardware/raspberry-pi/4>` fixes this, could you also try:
-```
-boot.extraModprobeConfig = "options brcmfmac feature_disable=0x82000";
-```
-This proposed workaround comes from https://github.com/RPi-Distro/firmware-nonfree/issues/34#issue-1523890517 .
+If you build a FHS environment to run Xilinx Vivado, this patches breaks it as Vivado fails to find libtinfo (seems to be https://github.com/NixOS/nixpkgs/issues/218534).

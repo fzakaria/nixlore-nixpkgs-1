@@ -1,41 +1,42 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flow: 0.221.0 -> 0.222.0
-Date: Sat, 18 Nov 2023 23:44:43 +0000
-Message-ID: <268400.patch.a3c6a75374ad@nixpkgs.nixlore.dev>
-In-Reply-To: <268400@nixpkgs.nixlore.dev>
-References: <268400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra_unstable: 2023-10-20 -> 2023-11-17
+Date: Sat, 18 Nov 2023 23:46:06 +0000
+Message-ID: <268401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268400/commits/a3c6a75374ad46478262a2780c4e18ffdb8b657e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268401
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebook/flow/compare/v0.221.0...v0.222.0
+Diff: https://github.com/NixOS/hydra/compare/33f8a36736ea52d0cc31b947dc7e500134866a92...8f48e4ddecbf403be35f8243b97d73cb39dd61bb
 
-Changelog: https://github.com/facebook/flow/blob/v0.222.0/Changelog.md
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 5cd7febe2edd..6ed8c18d0b1a 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flow";
--  version = "0.221.0";
-+  version = "0.222.0";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "sha256-sioRnpQHbNv9Tyu/xlTLgKESkJBvk7mw/i9gNdK9jCI=";
-+    sha256 = "sha256-IOy6zsDGUfiSeOalQnku/4uNyjqpz2bMcpmf7Vq9fyI=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/268401
+base-commit: 70d0292ee70f7e545f5912bd2e80b74430da6d5e

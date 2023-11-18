@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale: 2.29.6 -> 2.29.7
-Date: Sat, 18 Nov 2023 19:01:09 +0000
-Message-ID: <268347.patch.d04acae51053@nixpkgs.nixlore.dev>
-In-Reply-To: <268347@nixpkgs.nixlore.dev>
-References: <268347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pwntools: 4.11.0 -> 4.11.1
+Date: Sat, 18 Nov 2023 19:08:04 +0000
+Message-ID: <268167.c1817600642@nixpkgs.nixlore.dev>
+In-Reply-To: <268167@nixpkgs.nixlore.dev>
+References: <268167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268347/commits/d04acae51053774fd33f6aa4c43c048d822eae36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268167#issuecomment-1817600642
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/vale/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 268167` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
-index d4ed3ba55a95..7ae0de13ed9f 100644
---- a/pkgs/tools/text/vale/default.nix
-+++ b/pkgs/tools/text/vale/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "vale";
--  version = "2.29.6";
-+  version = "2.29.7";
- 
-   subPackages = [ "cmd/vale" ];
-   outputs = [ "out" "data" ];
-@@ -11,10 +11,10 @@ buildGoModule rec {
-     owner = "errata-ai";
-     repo = "vale";
-     rev = "v${version}";
--    hash = "sha256-0btFCTpVB50097yQEggpm1rmm4aciTgfdLAkczQ1mj4=";
-+    hash = "sha256-5fOEZG+ucp9EpizNHvKzqksnDzV8x0miGSKnTelxmzs=";
-   };
- 
--  vendorHash = "sha256-EbhLz4agDWAlALfBcGUbVNz+teUvgroxzaSN8T19AJY=";
-+  vendorHash = "sha256-FnzuumOIvjpoDr+yBaRc8UjMDNW8mgrJiz1ZyzNW0Ts=";
- 
-   postInstall = ''
-     mkdir -p $data/share/vale
+  6 packages built:
+
+- adenum
+- pwndbg
+- pwntools (python311Packages.pwntools)
+- pwntools.dist (python311Packages.pwntools.dist)
+- python310Packages.pwntools
+- python310Packages.pwntools.dist

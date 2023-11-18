@@ -1,43 +1,71 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubedock: init at 0.14.1
-Date: Sat, 18 Nov 2023 19:29:45 +0000
-Message-ID: <268352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubedock: init at 0.14.1
+Date: Sat, 18 Nov 2023 19:29:46 +0000
+Message-ID: <268352.patch.cbc2d7cbfe96@nixpkgs.nixlore.dev>
+In-Reply-To: <268352@nixpkgs.nixlore.dev>
+References: <268352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268352/commits/cbc2d7cbfe96eecd6ab56247059749fec49a2f92
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/joyrex2001/kubedock
- Kubedock is a minimal implementation of the docker api that will orchestrate containers on a Kubernetes cluster, rather than running containers locally.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268352
-base-commit: ae03901e1aa89caad3e04a883ebf39cc7caeb472
+ pkgs/development/tools/kubedock/default.nix | 32 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/tools/kubedock/default.nix
+
+diff --git a/pkgs/development/tools/kubedock/default.nix b/pkgs/development/tools/kubedock/default.nix
+new file mode 100644
+index 000000000000..04c9521b13d5
+--- /dev/null
++++ b/pkgs/development/tools/kubedock/default.nix
+@@ -0,0 +1,32 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "kubedock";
++  version = "0.14.1";
++
++  src = fetchFromGitHub {
++    owner = "joyrex2001";
++    repo = "kubedock";
++    rev = version;
++    hash = "sha256-xjt/RqvkOHTSTZwNgxmlUeYndPW9jwUE1knLyNXDxaE=";
++  };
++
++  vendorHash = "sha256-4X4v40c4J5SPwj53Zk+j+A9k0RkHGwqz128E+FnLr1c=";
++
++  # config.Build not defined as it would break r-ryantm
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/joyrex2001/kubedock/internal/config.Version=${version}"
++  ];
++
++  CGO_ENABLED = 0;
++
++  meta = with lib; {
++    description = "Minimal implementation of the Docker API that will orchestrate containers on a Kubernetes cluster";
++    homepage = "https://github.com/joyrex2001/kubedock";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mausch ];
++    mainProgram = "kubedock";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 501fab51e9e6..1c4cae9bee7a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9885,6 +9885,8 @@ with pkgs;
+     buildGoModule = buildGo120Module;
+   };
+ 
++  kubedock = callPackage ../development/tools/kubedock { };
++
+   kubepug = callPackage ../development/tools/kubepug { };
+ 
+   kubeshark = callPackage ../applications/networking/cluster/kubeshark { };

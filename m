@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldb_7: fix x86_64-darwin build
-Date: Sat, 18 Nov 2023 04:42:14 +0000
-Message-ID: <267298.merged.1700282534@nixpkgs.nixlore.dev>
-In-Reply-To: <267298@nixpkgs.nixlore.dev>
-References: <267298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-utils: make `aplay` find pipewire's ALSA library
+Date: Sat, 18 Nov 2023 06:19:14 +0000
+Message-ID: <267069.c1817409924@nixpkgs.nixlore.dev>
+In-Reply-To: <267069@nixpkgs.nixlore.dev>
+References: <267069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267298
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267069#issuecomment-1817409924
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25b33e9c7040986ba1b3ae4c8873543f88b57258.
+@wegank: I'm sorry about that. Can you please tell me:
+- what is broken exactly on master and how to find out myself?
+- how is it that nixpkgs-review and ofborg didn't detect anything?

@@ -1,36 +1,48 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "atalii" <atalii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: Fix feature check
-Date: Sat, 18 Nov 2023 00:16:57 +0000
-Message-ID: <268201.patch.69b2aa71ab3c@nixpkgs.nixlore.dev>
-In-Reply-To: <268201@nixpkgs.nixlore.dev>
-References: <268201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] python311Packages.python-ldap: 3.4.3 -> 3.4.4
+Date: Sat, 18 Nov 2023 00:22:38 +0000
+Message-ID: <268200.c1817281663@nixpkgs.nixlore.dev>
+In-Reply-To: <268200@nixpkgs.nixlore.dev>
+References: <268200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268201/commits/69b2aa71ab3c9bf18d56997a5dd5bee5db4b9102
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268200#issuecomment-1817281663
+X-GitHub-Login: atalii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unconditional because once pie is enabled on glibc it will start to fail
----
- pkgs/by-name/cm/cmake/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 268200` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-index a57314791501..6da2a9caefbf 100644
---- a/pkgs/by-name/cm/cmake/package.nix
-+++ b/pkgs/by-name/cm/cmake/package.nix
-@@ -159,6 +159,12 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "BUILD_CursesDialog" cursesUI)
-   ];
- 
-+  # `pkgsCross.musl64.cmake.override { stdenv = pkgsCross.musl64.llvmPackages_16.libcxxStdenv; }`
-+  # fails with `The C++ compiler does not support C++11 (e.g.  std::unique_ptr).`
-+  # The cause is a compiler warning `warning: argument unused during compilation: '-pie' [-Wunused-command-line-argument]`
-+  # interfering with the feature check.
-+  env.NIX_CFLAGS_COMPILE = "-Wno-unused-command-line-argument";
-+
-   # make install attempts to use the just-built cmake
-   preInstall = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-     sed -i 's|bin/cmake|${buildPackages.cmakeMinimal}/bin/cmake|g' Makefile
+  30 packages built:
+
+- adenum
+- autofs5
+- etebase-server (python310Packages.etebase-server)
+- freeipa
+- ldapmonitor
+- powerdns-admin
+- python310Packages.django-auth-ldap
+- python310Packages.django-auth-ldap.dist
+- python310Packages.django-scim2
+- python310Packages.django-scim2.dist
+- python310Packages.dogtag-pki
+- python310Packages.dogtag-pki.dist
+- python310Packages.ldappool
+- python310Packages.ldappool.dist
+- python310Packages.python-ldap
+- python310Packages.python-ldap.dist
+- python311Packages.django-auth-ldap
+- python311Packages.django-auth-ldap.dist
+- python311Packages.django-scim2
+- python311Packages.django-scim2.dist
+- python311Packages.dogtag-pki
+- python311Packages.dogtag-pki.dist
+- python311Packages.etebase-server
+- python311Packages.ldappool
+- python311Packages.ldappool.dist
+- python311Packages.python-ldap
+- python311Packages.python-ldap.dist
+- silenthound
+- sssd
+- tandoor-recipes

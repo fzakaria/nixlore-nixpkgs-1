@@ -1,75 +1,40 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneDNN: 3.3 -> 3.3.1
-Date: Sat, 18 Nov 2023 18:35:42 +0000
-Message-ID: <268320.c1817592046@nixpkgs.nixlore.dev>
-In-Reply-To: <268320@nixpkgs.nixlore.dev>
-References: <268320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zix: enable tests
+Date: Sat, 18 Nov 2023 18:36:50 +0000
+Message-ID: <268343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268320#issuecomment-1817592046
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268343
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  4 packages marked as broken and skipped:
+## Things done
 
-- piper-train
-- piper-train.dist
-- python310Packages.unstructured-inference
-- python310Packages.unstructured-inference.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  4 packages failed to build:
-
-- python310Packages.tf2onnx
-- python310Packages.tf2onnx.dist
-- python311Packages.tf2onnx
-- python311Packages.tf2onnx.dist
-
-  43 packages built:
-
-- deface
-- deface.dist
-- libretranslate (python311Packages.libretranslate)
-- libretranslate.dist (python311Packages.libretranslate.dist)
-- oneDNN
-- oneDNN.dev
-- oneDNN.doc
-- python310Packages.argos-translate-files
-- python310Packages.argos-translate-files.dist
-- python310Packages.argostranslate
-- python310Packages.argostranslate.dist
-- python310Packages.fastembed
-- python310Packages.fastembed.dist
-- python310Packages.faster-whisper
-- python310Packages.faster-whisper.dist
-- python310Packages.insightface
-- python310Packages.insightface.dist
-- python310Packages.libretranslate
-- python310Packages.libretranslate.dist
-- python310Packages.mmcv
-- python310Packages.mmcv.dist
-- python310Packages.onnxruntime
-- python310Packages.onnxruntime.dist
-- python310Packages.translatehtml
-- python310Packages.translatehtml.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.fastembed
-- python311Packages.fastembed.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.onnxruntime
-- python311Packages.onnxruntime.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268343
+base-commit: 39c5241474519c02d54219f12f04aab91b259fbe

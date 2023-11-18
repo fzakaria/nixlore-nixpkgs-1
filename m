@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/95] perlPackages.FileMimeInfo: 0.33 -> 0.34
-Date: Sat, 18 Nov 2023 21:37:49 +0000
-Message-ID: <268374.patch.21054dcc645a@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/95] perlPackages.GetoptLongDescriptive: 0.111 -> 0.113
+Date: Sat, 18 Nov 2023 21:37:50 +0000
+Message-ID: <268374.patch.6c6492830944@nixpkgs.nixlore.dev>
 In-Reply-To: <268374@nixpkgs.nixlore.dev>
 References: <268374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/21054dcc645a7066b60db4b8d6f1c9b9dda9032a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/6c6492830944d00a26db2e138d8d6f76e7400a35
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index aaca40391410..a6525bb64065 100644
+index a6525bb64065..c5364924bb52 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9953,10 +9953,10 @@ with self; {
+@@ -10717,10 +10717,10 @@ with self; {
  
-   FileMimeInfo = buildPerlPackage {
-     pname = "File-MimeInfo";
--    version = "0.33";
-+    version = "0.34";
+   GetoptLongDescriptive = buildPerlPackage {
+     pname = "Getopt-Long-Descriptive";
+-    version = "0.111";
++    version = "0.113";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MI/MICHIELB/File-MimeInfo-0.33.tar.gz";
--      hash = "sha256-9r6ms4kGITJeycJ5KvruiOlIoK4dEIcvpyxxELPhscQ=";
-+      url = "mirror://cpan/authors/id/M/MI/MICHIELB/File-MimeInfo-0.34.tar.gz";
-+      hash = "sha256-i/GcY1zD9dKkncCUZUvB0KrYB5mMvsUtZdCv9q0LISU=";
+-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Getopt-Long-Descriptive-0.111.tar.gz";
+-      hash = "sha256-m40V/K8Y/ddAJGtDjw5+uRS4McUdnXCMCZ7Kd2YiB20=";
++      url = "mirror://cpan/authors/id/R/RJ/RJBS/Getopt-Long-Descriptive-0.113.tar.gz";
++      hash = "sha256-TdcGHLgH3DC2jnl/AzysSWKBBTE31JuFRFPgdumZrv4=";
      };
-     doCheck = false; # Failed test 'desktop file is the right one'
-     buildInputs = [ FileBaseDir FileDesktopEntry EncodeLocale ];
+     buildInputs = [ CPANMetaCheck TestFatal TestWarnings ];
+     propagatedBuildInputs = [ ParamsValidate SubExporter ];

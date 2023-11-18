@@ -1,15 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] astyle: 3.1 -> 3.4.10
-Date: Sat, 18 Nov 2023 08:34:49 +0000
-Message-ID: <266927.c1817445465@nixpkgs.nixlore.dev>
-In-Reply-To: <266927@nixpkgs.nixlore.dev>
-References: <266927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl538Packages.CSSDOM: fix build
+Date: Sat, 18 Nov 2023 10:17:46 +0000
+Message-ID: <266921.c1817468086@nixpkgs.nixlore.dev>
+In-Reply-To: <266921@nixpkgs.nixlore.dev>
+References: <266921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266927#issuecomment-1817445465
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266921#issuecomment-1817468086
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lilyinstarlight thank you for reviewing this! I made the suggested changes and added myself as a maintainer.
+Your commit fixes this already at the expense of removing a test. Mine uses an upstream patch and keeps the test. The question is do we care for having the test.

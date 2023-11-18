@@ -1,46 +1,35 @@
-From: "jankaifer" <jankaifer@users.noreply.github.com>
+From: "Jan Kaifer" <jan@kaifer.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add package keymapp
-Date: Sat, 18 Nov 2023 12:36:06 +0000
-Message-ID: <268299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jankaifer
+Date: Sat, 18 Nov 2023 12:36:07 +0000
+Message-ID: <268299.patch.45e93e8db0da@nixpkgs.nixlore.dev>
+In-Reply-To: <268299@nixpkgs.nixlore.dev>
+References: <268299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268299/commits/45e93e8db0da8d84685b57da831aef409977c877
 X-GitHub-Login: jankaifer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packaging request: https://github.com/NixOS/nixpkgs/issues/266113
-
-This is my first package, so I might have missed something, but I verified locally and it works fine.
-
-The only trouble is that I had to add `__NV_PRIME_RENDER_OFFLOAD=1` because otherwise it would crash on nvidia system.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268299
-base-commit: 55e16f5456f0b80126915ad551299e92bc4f4fa8
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b22356e713c7..694160be6612 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8169,6 +8169,12 @@
+     github = "Janik-Haag";
+     githubId = 80165193;
+   };
++  jankaifer = {
++    name = "Jan Kaifer";
++    email = "jan@kaifer.cz";
++    github = "jankaifer";
++    githubId = 12820484;
++  };
+   jansol = {
+     email = "jan.solanti@paivola.fi";
+     github = "jansol";

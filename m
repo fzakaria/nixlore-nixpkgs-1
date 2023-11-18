@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quick-lint-js: 2.17.0 -> 2.18.0
-Date: Sat, 18 Nov 2023 20:59:52 +0000
-Message-ID: <268367.patch.90ccade05b0e@nixpkgs.nixlore.dev>
-In-Reply-To: <268367@nixpkgs.nixlore.dev>
-References: <268367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] libtommath: 1.2.0 -> 1.2.1
+Date: Sat, 18 Nov 2023 21:00:29 +0000
+Message-ID: <268368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268367/commits/90ccade05b0e5d798aafac3fd35ce5efcc8e292b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268368
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/quick-lint-js/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #255397.
 
-diff --git a/pkgs/development/tools/quick-lint-js/default.nix b/pkgs/development/tools/quick-lint-js/default.nix
-index 54badbaddc60..23fc7f4d72c9 100644
---- a/pkgs/development/tools/quick-lint-js/default.nix
-+++ b/pkgs/development/tools/quick-lint-js/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "quick-lint-js";
--  version = "2.17.0";
-+  version = "2.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "quick-lint";
-     repo = "quick-lint-js";
-     rev = version;
--    sha256 = "sha256-5+Cyw1cLgBkTePNNFoNAF2oHnLQDHr4vHiaZHJrewug=";
-+    sha256 = "sha256-/RE9VsN2rUI2HyJuEEK+BaqCQDTjK4ctoHXteF6OqOQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268368
+base-commit: 8597d40b156b9eee77f7a6da5d9da32e6982e575

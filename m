@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/invidious: cleanup, allow for easy scaling and load balancing, add http3-ytproxy
-Date: Sat, 18 Nov 2023 20:41:16 +0000
-Message-ID: <265857.rc1398269195@nixpkgs.nixlore.dev>
-In-Reply-To: <265857.patch.24e561fabca1@nixpkgs.nixlore.dev>
-References: <265857@nixpkgs.nixlore.dev> <265857.patch.24e561fabca1@nixpkgs.nixlore.dev>
+Date: Sat, 18 Nov 2023 20:51:47 +0000
+Message-ID: <265857.rc1398270262@nixpkgs.nixlore.dev>
+In-Reply-To: <265857.rc1398269195@nixpkgs.nixlore.dev>
+References: <265857@nixpkgs.nixlore.dev> <265857.rc1398269195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265857#discussion_r1398269195
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265857#discussion_r1398270262
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        user = lib.mkDefault "kemal";
 > +        user = lib.mkDefault "invidious";
 
-If you do it this way, BTW, you have to notice that you will break every existing setups that defaulted on kemal.
+I thought about using `lib.versionAtLeast config.system.stateVersion "23.11"` for this to only default to `"invidious"` for newer setups but 1) the postgres module will just create the new user and change the owner of the existing db to the new user without breakage and 2) externally provisioned databases most likely configure this explicitly anyway. I've added a corresponding entry to the release notes for that. If you want, we can still switch this to check the state version?

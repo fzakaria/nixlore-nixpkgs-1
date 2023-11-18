@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] squeak: fix build with LLVM 16
-Date: Sat, 18 Nov 2023 17:44:20 +0000
-Message-ID: <268227.rc1398245080@nixpkgs.nixlore.dev>
+Date: Sat, 18 Nov 2023 17:45:11 +0000
+Message-ID: <268227.rc1398245187@nixpkgs.nixlore.dev>
 In-Reply-To: <268227.rc1398128718@nixpkgs.nixlore.dev>
 References: <268227@nixpkgs.nixlore.dev> <268227.rc1398128718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268227#discussion_r1398245080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268227#discussion_r1398245187
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,15 @@ Content-Transfer-Encoding: 8bit
 > +    ])
 > +  );
 
-No, please don't. Moving environmental variables to `env` is a step towards `__structuredAttrs` support, see #263773.
+```
+> $ rg NIX_CFLAGS_COMPILE | rg -v env | wc -l
+> 236
+```
+
+We've just done #217206 this year, it's unbelievable there are still that many instances of `NIX_CFLAGS_COMPILE`. Does the command count patterns like the following?
+
+```
+  env = {
+    NIX_CFLAGS_COMPILE = "...";
+  };
+```

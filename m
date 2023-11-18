@@ -1,15 +1,18 @@
-From: "nrbray" <nrbray@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: allow for bootspec-less generations
-Date: Sat, 18 Nov 2023 17:23:58 +0000
-Message-ID: <267985.c1817576098@nixpkgs.nixlore.dev>
-In-Reply-To: <267985@nixpkgs.nixlore.dev>
-References: <267985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] compfy: init at 1.7.0; picom-allusive: remove
+Date: Sat, 18 Nov 2023 18:05:03 +0000
+Message-ID: <268039.r1738455360@nixpkgs.nixlore.dev>
+In-Reply-To: <268039@nixpkgs.nixlore.dev>
+References: <268039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267985#issuecomment-1817576098
-X-GitHub-Login: nrbray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268039#pullrequestreview-1738455360
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've reverted after my error in https://github.com/NixOS/nixpkgs/issues/268313 to inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-23.05"; and the systemd-boot issue is gone
+Changes requested.
+
+I think we should use pkgs/by-name as this will the standard in the future.
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md

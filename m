@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] `loginctl` user lingering configuration revisited
-Date: Fri, 17 Nov 2023 17:06:32 +0000
-Message-ID: <261319.c1816786837@nixpkgs.nixlore.dev>
-In-Reply-To: <261319@nixpkgs.nixlore.dev>
-References: <261319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmysofa: 1.3.1 -> 1.3.2
+Date: Sat, 18 Nov 2023 09:07:58 +0000
+Message-ID: <261213.r1738339967@nixpkgs.nixlore.dev>
+In-Reply-To: <261213@nixpkgs.nixlore.dev>
+References: <261213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261319#issuecomment-1816786837
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261213#pullrequestreview-1738339967
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-in-distress/3604/80
+Reviewed-by: jfrankenau <jfrankenau@users.noreply.github.com>

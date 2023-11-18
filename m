@@ -1,40 +1,149 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nwg-drawer: 0.3.9 -> 0.4.1
-Date: Sat, 18 Nov 2023 07:53:33 +0000
-Message-ID: <268252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nwg-drawer: migrate to by-name
+Date: Sat, 18 Nov 2023 07:53:34 +0000
+Message-ID: <268252.patch.cfb63d96bcf0@nixpkgs.nixlore.dev>
+In-Reply-To: <268252@nixpkgs.nixlore.dev>
+References: <268252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268252/commits/cfb63d96bcf00f1ef3cd1d4445fc71d72c885760
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268252
-base-commit: bc7a939ced9c33e424478a41aba57f2f5864229b
+ pkgs/applications/misc/nwg-drawer/default.nix | 51 -------------------
+ pkgs/by-name/nw/nwg-drawer/package.nix        | 51 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 51 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/applications/misc/nwg-drawer/default.nix
+ create mode 100644 pkgs/by-name/nw/nwg-drawer/package.nix
+
+diff --git a/pkgs/applications/misc/nwg-drawer/default.nix b/pkgs/applications/misc/nwg-drawer/default.nix
+deleted file mode 100644
+index 6e7af27f3b13..000000000000
+--- a/pkgs/applications/misc/nwg-drawer/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, cairo
+-, gobject-introspection
+-, gtk3
+-, gtk-layer-shell
+-, pkg-config
+-, wrapGAppsHook
+-, xdg-utils }:
+-
+-buildGoModule rec {
+-  pname = "nwg-drawer";
+-  version = "0.3.9";
+-
+-  src = fetchFromGitHub {
+-    owner = "nwg-piotr";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-RCryDei8Tw1f+7y8iIDC3mASv5nwq4qrWRc4CudS/Cg=";
+-  };
+-
+-  vendorHash = "sha256-YwXX3srQdCicJlstodqOsL+dwBNVyJx/SwC2dMOUBh4=";
+-
+-  buildInputs = [ cairo gtk3 gtk-layer-shell ];
+-  nativeBuildInputs = [ pkg-config wrapGAppsHook gobject-introspection ];
+-
+-  doCheck = false;
+-
+-  preInstall = ''
+-    mkdir -p $out/share/nwg-drawer
+-    cp -r desktop-directories drawer.css $out/share/nwg-drawer
+-  '';
+-
+-  preFixup = ''
+-    # make xdg-open overrideable at runtime
+-    gappsWrapperArgs+=(
+-      --suffix PATH : ${xdg-utils}/bin
+-      --prefix XDG_DATA_DIRS : $out/share
+-    )
+-  '';
+-
+-  meta = with lib; {
+-    description = "Application drawer for sway Wayland compositor";
+-    homepage = "https://github.com/nwg-piotr/nwg-drawer";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    mainProgram = "nwg-drawer";
+-    maintainers = with maintainers; [ plabadens ];
+-  };
+-}
+diff --git a/pkgs/by-name/nw/nwg-drawer/package.nix b/pkgs/by-name/nw/nwg-drawer/package.nix
+new file mode 100644
+index 000000000000..6e7af27f3b13
+--- /dev/null
++++ b/pkgs/by-name/nw/nwg-drawer/package.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, cairo
++, gobject-introspection
++, gtk3
++, gtk-layer-shell
++, pkg-config
++, wrapGAppsHook
++, xdg-utils }:
++
++buildGoModule rec {
++  pname = "nwg-drawer";
++  version = "0.3.9";
++
++  src = fetchFromGitHub {
++    owner = "nwg-piotr";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-RCryDei8Tw1f+7y8iIDC3mASv5nwq4qrWRc4CudS/Cg=";
++  };
++
++  vendorHash = "sha256-YwXX3srQdCicJlstodqOsL+dwBNVyJx/SwC2dMOUBh4=";
++
++  buildInputs = [ cairo gtk3 gtk-layer-shell ];
++  nativeBuildInputs = [ pkg-config wrapGAppsHook gobject-introspection ];
++
++  doCheck = false;
++
++  preInstall = ''
++    mkdir -p $out/share/nwg-drawer
++    cp -r desktop-directories drawer.css $out/share/nwg-drawer
++  '';
++
++  preFixup = ''
++    # make xdg-open overrideable at runtime
++    gappsWrapperArgs+=(
++      --suffix PATH : ${xdg-utils}/bin
++      --prefix XDG_DATA_DIRS : $out/share
++    )
++  '';
++
++  meta = with lib; {
++    description = "Application drawer for sway Wayland compositor";
++    homepage = "https://github.com/nwg-piotr/nwg-drawer";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    mainProgram = "nwg-drawer";
++    maintainers = with maintainers; [ plabadens ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b6e33201aeb2..f8ec7c2ed8be 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34070,8 +34070,6 @@ with pkgs;
+ 
+   nwg-dock-hyprland = callPackage ../applications/misc/nwg-dock-hyprland { };
+ 
+-  nwg-drawer = callPackage ../applications/misc/nwg-drawer { };
+-
+   nwg-launchers = callPackage ../applications/misc/nwg-launchers { };
+ 
+   nwg-look = callPackage ../applications/misc/nwg-look { };

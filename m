@@ -1,44 +1,38 @@
-From: "Biepa" <Biepa@users.noreply.github.com>
+From: "Biepa" <25102748+Biepa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anytype: 0.35.4 -> 0.35.25
-Date: Sat, 18 Nov 2023 19:42:12 +0000
-Message-ID: <268353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anytype: 0.35.4 -> 0.35.25
+Date: Sat, 18 Nov 2023 19:42:13 +0000
+Message-ID: <268353.patch.6cf03bd317f0@nixpkgs.nixlore.dev>
+In-Reply-To: <268353@nixpkgs.nixlore.dev>
+References: <268353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268353/commits/6cf03bd317f0254197085431be1fec221f31797e
 X-GitHub-Login: Biepa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updating to the most current version.
-
-First PR request for nixpks. Let me know of issues.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268353
-base-commit: a6ca8a05cfed3ed02a9eb47391a9c46628c34443
+ pkgs/applications/misc/anytype/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/anytype/default.nix b/pkgs/applications/misc/anytype/default.nix
+index f17a939b53cf..71af8bc4c432 100644
+--- a/pkgs/applications/misc/anytype/default.nix
++++ b/pkgs/applications/misc/anytype/default.nix
+@@ -2,13 +2,13 @@
+ 
+ let
+   pname = "anytype";
+-  version = "0.35.4";
++  version = "0.35.25-beta";
+   name = "Anytype-${version}";
+   nameExecutable = pname;
+   src = fetchurl {
+     url = "https://github.com/anyproto/anytype-ts/releases/download/v${version}/${name}.AppImage";
+     name = "Anytype-${version}.AppImage";
+-    sha256 = "sha256-heS+3ucxv4WTiqegdmjpv8aWuC+3knxC00SDDg4R8iU=";
++    sha256 = "sha256-55VT4t/SNl13Gdh7LG4SqLN9uo0cYDu0LnPFIuZ7Sm0=";
+   };
+   appimageContents = appimageTools.extractType2 { inherit name src; };
+ in

@@ -1,15 +1,15 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clamtk: crashes due to missing icon files
-Date: Sat, 18 Nov 2023 08:29:51 +0000
-Message-ID: <268203.c1817444467@nixpkgs.nixlore.dev>
-In-Reply-To: <268203@nixpkgs.nixlore.dev>
-References: <268203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.mopeka-iot-ble: 0.4.1 -> 0.5.0
+Date: Sat, 18 Nov 2023 08:30:03 +0000
+Message-ID: <268242.r1738335981@nixpkgs.nixlore.dev>
+In-Reply-To: <268242@nixpkgs.nixlore.dev>
+References: <268242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268203#issuecomment-1817444467
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268242#pullrequestreview-1738335981
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't seem to reproduce this. Have run both on nixos and nix on another linux. Can you give me some more info? Does the program work and run correctly? Is it missing any icons (screenshot?). What desktop are you running? Many thanks.
+Change looks good to me.

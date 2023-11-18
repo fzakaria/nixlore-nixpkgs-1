@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/95] perlPackages.NetMQTTSimple: 1.28 -> 1.29
-Date: Sat, 18 Nov 2023 21:37:13 +0000
-Message-ID: <268374.patch.1748741bf9ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/95] perlPackages.POSIXstrftimeCompiler: 0.44 -> 0.45
+Date: Sat, 18 Nov 2023 21:37:14 +0000
+Message-ID: <268374.patch.83c9b3b4ff17@nixpkgs.nixlore.dev>
 In-Reply-To: <268374@nixpkgs.nixlore.dev>
 References: <268374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/1748741bf9ee1f0b15ba4900232e2fcb77a94b78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/83c9b3b4ff1766c98f69e347b189e13f35443c6b
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b530028cf6fc..a84c508122a0 100644
+index a84c508122a0..41dedeea6559 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -18942,10 +18942,10 @@ with self; {
+@@ -21766,10 +21766,10 @@ with self; {
  
-   NetMQTTSimple = buildPerlPackage {
-     pname = "Net-MQTT-Simple";
--    version = "1.28";
-+    version = "1.29";
+   POSIXstrftimeCompiler = buildPerlModule {
+     pname = "POSIX-strftime-Compiler";
+-    version = "0.44";
++    version = "0.45";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JU/JUERD/Net-MQTT-Simple-1.28.tar.gz";
--      hash = "sha256-Sp6hB+a8IuJrUzZ4oKPMbEI7N4TsP8ROjjM5t8Vr7gM=";
-+      url = "mirror://cpan/authors/id/J/JU/JUERD/Net-MQTT-Simple-1.29.tar.gz";
-+      hash = "sha256-3ndTpyK3zatZC6mgppLcr5oEXmXmVLecagaQV724mtI=";
+-      url = "mirror://cpan/authors/id/K/KA/KAZEBURO/POSIX-strftime-Compiler-0.44.tar.gz";
+-      hash = "sha256-39PJc5jc/lHII2uF49woA1Znt2Ux96oKZTXzqlQFs1o=";
++      url = "mirror://cpan/authors/id/K/KA/KAZEBURO/POSIX-strftime-Compiler-0.45.tar.gz";
++      hash = "sha256-Li8KVBDxf/zMwf5zuPav3ApqoS9ncTspY0dp+DZ3aio=";
      };
-     meta = {
-       description = "Minimal MQTT version 3 interface";
+     # We cannot change timezones on the fly.
+     prePatch = "rm t/04_tzset.t";

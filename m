@@ -1,27 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/bcachefs: soft-deprecate 'linuxPackages_testing_bcachefs'
-Date: Sat, 18 Nov 2023 15:26:31 +0000
-Message-ID: <267640.rc1398226790@nixpkgs.nixlore.dev>
-In-Reply-To: <267640.patch.c2450c45150d@nixpkgs.nixlore.dev>
-References: <267640@nixpkgs.nixlore.dev> <267640.patch.c2450c45150d@nixpkgs.nixlore.dev>
+Date: Sat, 18 Nov 2023 15:27:23 +0000
+Message-ID: <267640.rc1398226946@nixpkgs.nixlore.dev>
+In-Reply-To: <267640.patch.05b651843ef1@nixpkgs.nixlore.dev>
+References: <267640@nixpkgs.nixlore.dev> <267640.patch.05b651843ef1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267640#discussion_r1398226790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267640#discussion_r1398226946
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -991,6 +991,68 @@ in {
-> [...]
-> +      imports = [ no-zfs-module ];
-> +      boot.supportedFilesystems = [ "bcachefs" ];
-> +      # We don't have network access in the VM, we need this for `nixos-install`
-> +      system.extraDependencies = [ pkgs.linux_testing ];
-> +    };
-> +
-> +    extraConfig = ''
-> +      boot.kernelPackages = lib.mkForce pkgs.linuxPackages_testing;
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -30,6 +30,9 @@
+>  
+>  [`sudo-rs`]: https://github.com/memorysafety/sudo-rs/
+>  
+> +- `linuxPackages_testing_bcachefs` is now soft-deprecated by `linuxPackages_testing`.
+> +  - Please consider changing your NixOS configuration's `boot.kernelPackages` to `linuxPackages_testing`.
 
-Same question here.
+```suggestion
+  - Please consider changing your NixOS configuration's `boot.kernelPackages` to `linuxPackages_testing` until a stable kernel with bcachefs support is released.
+```

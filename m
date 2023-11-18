@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/95] perlPackages.FileLoadLines: 1.021 -> 1.043
-Date: Sat, 18 Nov 2023 21:37:48 +0000
-Message-ID: <268374.patch.a2e1aa997282@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/95] perlPackages.FileMimeInfo: 0.33 -> 0.34
+Date: Sat, 18 Nov 2023 21:37:49 +0000
+Message-ID: <268374.patch.21054dcc645a@nixpkgs.nixlore.dev>
 In-Reply-To: <268374@nixpkgs.nixlore.dev>
 References: <268374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/a2e1aa9972826d44020a50ac6991823e93f1ba2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/21054dcc645a7066b60db4b8d6f1c9b9dda9032a
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3e804da9eb31..aaca40391410 100644
+index aaca40391410..a6525bb64065 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9939,10 +9939,10 @@ with self; {
+@@ -9953,10 +9953,10 @@ with self; {
  
-   FileLoadLines = buildPerlPackage {
-     pname = "File-LoadLines";
--    version = "1.021";
-+    version = "1.043";
+   FileMimeInfo = buildPerlPackage {
+     pname = "File-MimeInfo";
+-    version = "0.33";
++    version = "0.34";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JV/JV/File-LoadLines-1.021.tar.gz";
--      hash = "sha256-mOQS98aSYRNPNLh4W926sxVrj0UlU9u1tWytaDuG//A=";
-+      url = "mirror://cpan/authors/id/J/JV/JV/File-LoadLines-1.043.tar.gz";
-+      hash = "sha256-yDof39CLo3AsYTHma2Qe8TpcqNe9pw8XX8ayMo+SSgo=";
+-      url = "mirror://cpan/authors/id/M/MI/MICHIELB/File-MimeInfo-0.33.tar.gz";
+-      hash = "sha256-9r6ms4kGITJeycJ5KvruiOlIoK4dEIcvpyxxELPhscQ=";
++      url = "mirror://cpan/authors/id/M/MI/MICHIELB/File-MimeInfo-0.34.tar.gz";
++      hash = "sha256-i/GcY1zD9dKkncCUZUvB0KrYB5mMvsUtZdCv9q0LISU=";
      };
-     buildInputs = [ TestException ];
-     meta = {
+     doCheck = false; # Failed test 'desktop file is the right one'
+     buildInputs = [ FileBaseDir FileDesktopEntry EncodeLocale ];

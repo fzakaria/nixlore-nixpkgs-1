@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sk4rd" <sk4rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: respect the dataDir option
-Date: Fri, 17 Nov 2023 21:58:51 +0000
-Message-ID: <264753.c1817166570@nixpkgs.nixlore.dev>
-In-Reply-To: <264753@nixpkgs.nixlore.dev>
-References: <264753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] buuf-nestort-icon-theme: init at 2023-11-17
+Date: Sat, 18 Nov 2023 09:14:48 +0000
+Message-ID: <264977.closed.1700298888@nixpkgs.nixlore.dev>
+In-Reply-To: <264977@nixpkgs.nixlore.dev>
+References: <264977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264753#issuecomment-1817166570
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264977
+X-GitHub-Login: sk4rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closed without merging.

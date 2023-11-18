@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai-whisper: 20230918 -> 20231106
-Date: Sat, 18 Nov 2023 23:18:31 +0000
-Message-ID: <265840.c1817674183@nixpkgs.nixlore.dev>
-In-Reply-To: <265840@nixpkgs.nixlore.dev>
-References: <265840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
+Date: Sat, 18 Nov 2023 23:26:29 +0000
+Message-ID: <265783.rc1398286187@nixpkgs.nixlore.dev>
+In-Reply-To: <265783.rc1398101498@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev> <265783.rc1398101498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265840#issuecomment-1817674183
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1398286187
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I forgot this PR.
+> diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
+> @@ -0,0 +1,327 @@
+> [...]
+> +  cfg = config.services.bitwarden_directory_connector;
+> +
+> +  ldap_data = builtins.toJSON cfg.ldap;
+> +  sync_data = builtins.toJSON cfg.sync;
+> +in {
+> +  imports = [];
+> +
+> +  options.services.bitwarden_directory_connector = {
+
+done

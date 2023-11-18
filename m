@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.symengine: 0.10.0 -> 0.11.0
-Date: Sat, 18 Nov 2023 18:44:14 +0000
-Message-ID: <268345.patch.023d15c2a8e5@nixpkgs.nixlore.dev>
-In-Reply-To: <268345@nixpkgs.nixlore.dev>
-References: <268345@nixpkgs.nixlore.dev>
+Subject: Build failure: pipe-rename
+Date: Sat, 18 Nov 2023 18:44:58 +0000
+Message-ID: <268346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268345/commits/023d15c2a8e5666a8150f8451f5bedb297a2b3bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268346
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/symengine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
-index 599b2e74566b..7d02d2e0c6fd 100644
---- a/pkgs/development/python-modules/symengine/default.nix
-+++ b/pkgs/development/python-modules/symengine/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "symengine";
--  version = "0.10.0";
-+  version = "0.11.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "symengine";
-     repo = "symengine.py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-03lHip0iExfptrUe5ObA6xXrsfS4QJPrh1Z0v7q2lDI=";
-+    hash = "sha256-uUMcNnynE2itIwc7IGFwxveqLRL8f4dAAcaD6FUWJaY=";
-   };
- 
-   postPatch = ''
+Steps to reproduce the behavior:
+1. Build pipe-rename
+
+### Build log
+
+```
+error: builder for '/nix/store/g7cda71s4zbmr4hank30xfccq5i100ci-pipe-rename-1.6.5.drv' failed with exit code 101;
+       last 10 log lines:
+       >       panic message: `"assertion `left == right` failed\n  left: \".\"\n right: \"./output\""`,
+       >  expected substring: `"assertion failed: `(left == right)`"`
+       >
+       > failures:
+       >     test_dot
+       >     test_dotdot
+       >
+       > test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+       >
+       > error: test failed, to rerun pass `--test errors`
+       For full logs, run 'nix log /nix/store/g7cda71s4zbmr4hank30xfccq5i100ci-pipe-rename-1.6.5.drv'.
+```
+
+### Additional context
+
+Tests are failing [upstream](https://github.com/marcusbuffett/pipe-rename).
+
+### Notify maintainers
+
+@figsoda 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.60, NixOS, 23.11 (Tapir), 23.11.20231102.fa804ed`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/268346

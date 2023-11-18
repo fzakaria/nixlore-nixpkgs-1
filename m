@@ -1,33 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.qcodes: 0.41.1 -> 0.42.0, python311Packages.qcodes-loop: remove
-Date: Sat, 18 Nov 2023 12:08:02 +0000
-Message-ID: <268260.c1817491192@nixpkgs.nixlore.dev>
-In-Reply-To: <268260@nixpkgs.nixlore.dev>
-References: <268260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper: 20230918 -> 20231117
+Date: Sat, 18 Nov 2023 12:09:32 +0000
+Message-ID: <268177.c1817491524@nixpkgs.nixlore.dev>
+In-Reply-To: <268177@nixpkgs.nixlore.dev>
+References: <268177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268260#issuecomment-1817491192
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268177#issuecomment-1817491524
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268260` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> @MayNiklas I removed the local cudaSupport flag in favor of the nixpkgs-wide one, that its dependencies rely on. I hope that's fine.
 
-  4 packages failed to build:
+I personally benefit from individual CUDA options:
+When working on my whisper project, by only enabling CUDA for the whisper library instead of all of nixpkgs, I was able to reduce the packages closure size from 18GB to around half the size without hurting it's performance.
 
-- python310Packages.qcodes-loop
-- python310Packages.qcodes-loop.dist
-- python311Packages.qcodes-loop
-- python311Packages.qcodes-loop.dist
-
-  8 packages built:
-
-- python310Packages.qcodes
-- python310Packages.qcodes-contrib-drivers
-- python310Packages.qcodes-contrib-drivers.dist
-- python310Packages.qcodes.dist
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-contrib-drivers.dist
-- python311Packages.qcodes.dist
+That being said: If you think it better fits the nix ecosystem - great!
+You are way deeper into the details than I am so I totally trust on that!
+Especially with the simplified state of the whisper package, simply overriding torch will also work so I have to agree: we don't NEED the CUDA option 👍

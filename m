@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/95] perlPackages.NumberPhone: 4.0000 -> 4.0001
-Date: Sat, 18 Nov 2023 21:38:06 +0000
-Message-ID: <268374.patch.a1b51e02065d@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/95] perlPackages.ObjectPad: 0.804 -> 0.806
+Date: Sat, 18 Nov 2023 21:38:07 +0000
+Message-ID: <268374.patch.14be18636ce9@nixpkgs.nixlore.dev>
 In-Reply-To: <268374@nixpkgs.nixlore.dev>
 References: <268374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/a1b51e02065df81cf00eaa3e9599127799f02a74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268374/commits/14be18636ce956b78685bbe995aff07fad863a9c
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 63c811011736..138c3d09fe74 100644
+index 138c3d09fe74..671d1c1affa9 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -19396,10 +19396,10 @@ with self; {
+@@ -19488,10 +19488,10 @@ with self; {
  
-   NumberPhone = buildPerlPackage {
-     pname = "Number-Phone";
--    version = "4.0000";
-+    version = "4.0001";
+   ObjectPad = buildPerlModule {
+     pname = "Object-Pad";
+-    version = "0.804";
++    version = "0.806";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DC/DCANTRELL/Number-Phone-4.0000.tar.gz";
--      hash = "sha256-H0mX/oMJSrDNgUDwvn/cHz+JGQKareajOYH4fLBIZjQ=";
-+      url = "mirror://cpan/authors/id/D/DC/DCANTRELL/Number-Phone-4.0001.tar.gz";
-+      hash = "sha256-Tse1taOUleDFPhMoxX2OP2r+Ac1zqqwDJ+oFKTreBps=";
+-      url = "mirror://cpan/authors/id/P/PE/PEVANS/Object-Pad-0.804.tar.gz";
+-      hash = "sha256-z4jSquGKKHHX1/MPi6bU7lv5U+IP3KileME8dB0W0a0=";
++      url = "mirror://cpan/authors/id/P/PE/PEVANS/Object-Pad-0.806.tar.gz";
++      hash = "sha256-XKQIVwjZlhtVafPUljBKwI5TAUGiwxK8ooGseJcgR7k=";
      };
-     buildInputs = [ DevelHide FileShareDirInstall ParallelForkManager TestDifferences TestWarnings ];
-     propagatedBuildInputs = [ DataDumperConcise DataCompactReadonly DevelCheckOS DevelDeprecationsEnvironmental FileFindRule FileShareDir ];
+     buildInputs = [ Test2Suite TestFatal TestRefcount ];
+     perlPreHook = lib.optionalString stdenv.isDarwin "export LD=$CC";

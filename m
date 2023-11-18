@@ -1,42 +1,42 @@
 From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] raspberrypi-firmware: 1.20230405 -> stable_20231123
-Date: Sat, 18 Nov 2023 11:18:19 +0000
-Message-ID: <268280.patch.8f144732d4e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linux-rpi: 6.1.21-1.20230405 -> 6.1.63-stable_20231123
+Date: Sat, 18 Nov 2023 11:18:20 +0000
+Message-ID: <268280.patch.80d54302f5bb@nixpkgs.nixlore.dev>
 In-Reply-To: <268280@nixpkgs.nixlore.dev>
 References: <268280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268280/commits/8f144732d4e0741a41f63bc48881a285228d0230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268280/commits/80d54302f5bbabea0468ccdce15d4970db02e18d
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-index 46f05c4029b7..0aea94bca067 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-@@ -3,13 +3,16 @@
- stdenvNoCC.mkDerivation rec {
-   # NOTE: this should be updated with linux_rpi
-   pname = "raspberrypi-firmware";
--  version = "1.20230405";
-+  # raspberrypi/firmware no longers tag the releases. However, since each commit
-+  # on the stable branch corresponds to a tag in raspberrypi/linux repo, we
-+  # assume they are cut together.
-+  version = "stable_20231123";
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index 1bea61975297..ee6516045470 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -2,8 +2,8 @@
  
-   src = fetchFromGitHub {
+ let
+   # NOTE: raspberrypifw & raspberryPiWirelessFirmware should be updated with this
+-  modDirVersion = "6.1.21";
+-  tag = "1.20230405";
++  modDirVersion = "6.1.63";
++  tag = "stable_20231123";
+ in
+ lib.overrideDerivation (buildLinux (args // {
+   version = "${modDirVersion}-${tag}";
+@@ -13,7 +13,7 @@ lib.overrideDerivation (buildLinux (args // {
      owner = "raspberrypi";
-     repo = "firmware";
--    rev = version;
--    hash = "sha256-UtUd1MbsrDFxd/1C3eOAMDKPZMx+kSMFYOJP+Kc6IU8=";
-+    rev = "524247ac6d8b1f4ddd53730e978a70c76a320bd6";
-+    hash = "sha256-rESwkR7pc5MTwIZ8PaMUPXuzxfv+jVpdRp8ijvxHGcg=";
+     repo = "linux";
+     rev = tag;
+-    hash = "sha256-ILwecHZ1BN6GhZAUB6/UwiN/rZ8gHndKON6DUhidtxI=";
++    hash = "sha256-4Rc57y70LmRFwDnOD4rHoHGmfxD9zYEAwYm9Wvyb3no=";
    };
  
-   installPhase = ''
+   defconfig = {

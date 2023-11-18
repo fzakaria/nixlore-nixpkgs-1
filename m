@@ -1,30 +1,42 @@
-From: "Artturi" <Artturin@artturin.com>
+From: "scm2342" <scm2342@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "sharedown: mark broken"
-Date: Sat, 18 Nov 2023 21:29:21 +0000
-Message-ID: <268372.patch.91567f6314a5@nixpkgs.nixlore.dev>
-In-Reply-To: <268372@nixpkgs.nixlore.dev>
-References: <268372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kubectl-klock: 0.5.0 -> 0.5.1
+Date: Sat, 18 Nov 2023 21:30:36 +0000
+Message-ID: <268373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268372/commits/91567f6314a5d919c75ade4956dad08463c437d4
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268373
+X-GitHub-Login: scm2342
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/sharedown/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+## Description of changes
+* update to version 0.5.1
+* enable completion via wrapper script
 
-diff --git a/pkgs/tools/misc/sharedown/default.nix b/pkgs/tools/misc/sharedown/default.nix
-index f6b372d92649..0f93551965e2 100644
---- a/pkgs/tools/misc/sharedown/default.nix
-+++ b/pkgs/tools/misc/sharedown/default.nix
-@@ -114,7 +114,5 @@ stdenvNoCC.mkDerivation rec {
-     maintainers = with maintainers; [
-     ];
-     platforms = platforms.unix;
--    # "Couldn't find any versions for \"node-gyp\" that matches \"latest\" in our cache (possible versions are \"\")
--    broken = true;
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268373
+base-commit: 4225d178a06c877d5daef8b5f084206182aef342

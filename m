@@ -1,37 +1,51 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "MaxSilvesterQWE" <MaxSilvesterQWE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squeak: fix build with LLVM 16
-Date: Sat, 18 Nov 2023 17:49:19 +0000
-Message-ID: <268227.rc1398245981@nixpkgs.nixlore.dev>
-In-Reply-To: <268227.patch.911e746520af@nixpkgs.nixlore.dev>
-References: <268227@nixpkgs.nixlore.dev> <268227.patch.911e746520af@nixpkgs.nixlore.dev>
+Subject: metasploit: msfelfscan is missing
+Date: Sat, 18 Nov 2023 17:49:29 +0000
+Message-ID: <268338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268227#discussion_r1398245981
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268338
+X-GitHub-Login: MaxSilvesterQWE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/squeak/default.nix b/pkgs/development/compilers/squeak/default.nix
-> @@ -140,7 +164,13 @@ in stdenv.mkDerivation {
-> [...]
-> -  env.NIX_CFLAGS_COMPILE = "-fcommon";
-> +  NIX_CFLAGS_COMPILE = [ "-fcommon" ] ++ (lib.optionals stdenv.cc.isClang [
-> +    # LLVM 16 turned these into errors (rightly, perhaps.)
-> +    # Allow this package to continue to build despite this change.
-> +    "-Wno-error=int-conversion"
-> +    "-Wno-error=implicit-function-declaration"
-> +    "-Wno-error=incompatible-function-pointer-types"
-> +  ]);
+### Describe the bug
+`msfelfscan` is not included in the `metasploit` package.
 
-```suggestion
-  env.NIX_CFLAGS_COMPILE = toString ([
-    "-fcommon"
-  ] ++ lib.optionals stdenv.cc.isClang [
-    # LLVM 16 turned these into errors (rightly, perhaps.)
-    # Allow this package to continue to build despite this change.
-    "-Wno-error=int-conversion"
-    "-Wno-error=implicit-function-declaration"
-    "-Wno-error=incompatible-function-pointer-types"
-  ]);
+### Steps To Reproduce
+1. install `metasploit`
+2. try to execute `msfelfscan`
+
+```console
+$ nix-shell -p 'metasploit' --run msfelfscan
+/tmp/nix-shell-830356-0/rc: line 3: msfelfscan: command not found
 ```
+
+### Expected behavior
+`msfelfscan` should be included.
+
+### Additional context
+The [archlinux package](https://archlinux.org/packages/extra/x86_64/metasploit/) of `metasploit` includes `msfelfscan`. ([file list](https://archlinux.org/packages/extra/x86_64/metasploit/files/))
+
+### Notify maintainers
+
+@makefu @fabaff
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.61, NixOS, 23.11 (Tapir), 23.11pre544052.85f1ba3e5167`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `"nixos"`
+ - channels(maxsilvester): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/268338

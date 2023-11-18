@@ -1,17 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.scs: fix build; 3.2.3 -> 3.2.4
-Date: Sat, 18 Nov 2023 12:24:42 +0000
-Message-ID: <268178.c1817495152@nixpkgs.nixlore.dev>
-In-Reply-To: <268178@nixpkgs.nixlore.dev>
-References: <268178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.stripe: 7.4.0 -> 7.5.0
+Date: Sat, 18 Nov 2023 12:27:20 +0000
+Message-ID: <268292.c1817495770@nixpkgs.nixlore.dev>
+In-Reply-To: <268292@nixpkgs.nixlore.dev>
+References: <268292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268178#issuecomment-1817495152
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268292#issuecomment-1817495770
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Annoying that they don't use pkg-config for that.
+Result of `nixpkgs-review pr 268292` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-yeah -- i don't know meson well, but changing cc.find_library -> dependency and adding pkg-config works well on linux -- no env vars needed.
+  8 packages built:
+
+- gigalixir
+- gigalixir.dist
+- python310Packages.stripe
+- python310Packages.stripe.dist
+- python311Packages.stripe
+- python311Packages.stripe.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist

@@ -1,55 +1,44 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.geomet: 1.0.0 -> 1.1.0
-Date: Sat, 18 Nov 2023 12:11:38 +0000
-Message-ID: <268290.patch.3b032f6dd4fa@nixpkgs.nixlore.dev>
-In-Reply-To: <268290@nixpkgs.nixlore.dev>
-References: <268290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.siobrultech-protocols: 0.12.0 -> 0.13.0
+Date: Sat, 18 Nov 2023 12:15:16 +0000
+Message-ID: <268291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268290/commits/3b032f6dd4fa7657f08e57d8fb31a7134ce8a22c
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268291
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geomet/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Diff: https://github.com/sdwilsh/siobrultech-protocols/compare/refs/tags/v0.12.0...v0.13.0
 
-diff --git a/pkgs/development/python-modules/geomet/default.nix b/pkgs/development/python-modules/geomet/default.nix
-index fb5f098f0d9f..0f9742c34381 100644
---- a/pkgs/development/python-modules/geomet/default.nix
-+++ b/pkgs/development/python-modules/geomet/default.nix
-@@ -2,14 +2,15 @@
- , buildPythonPackage
- , fetchFromGitHub
- , click
-+, setuptools
- , six
- , pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "geomet";
--  version = "1.0.0";
--  format = "setuptools";
-+  version = "1.1.0";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -17,9 +18,13 @@ buildPythonPackage rec {
-     owner = "geomet";
-     repo = "geomet";
-     rev = "refs/tags/${version}";
--    hash = "sha256-dN0d6wu5FqL/5FQrpQn+wlyEvp52pa5dkxLu3j3bxnw=";
-+    hash = "sha256-YfI29925nffzRBMJb6Gm3muvlpwP3zSw2YJ2vWcf+Bo=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     click
-     six
+Changelog: https://github.com/sdwilsh/siobrultech-protocols/releases/tag/v0.13.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268291
+base-commit: 67f1e6206a040386a88dd3dc41dc4024926fee41

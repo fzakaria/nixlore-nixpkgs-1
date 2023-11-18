@@ -1,23 +1,27 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/invidious: cleanup, allow for easy scaling and load balancing, add http3-ytproxy
-Date: Sat, 18 Nov 2023 20:51:47 +0000
-Message-ID: <265857.rc1398270262@nixpkgs.nixlore.dev>
-In-Reply-To: <265857.rc1398269195@nixpkgs.nixlore.dev>
-References: <265857@nixpkgs.nixlore.dev> <265857.rc1398269195@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
+Date: Sat, 18 Nov 2023 21:05:07 +0000
+Message-ID: <265771.rc1398271976@nixpkgs.nixlore.dev>
+In-Reply-To: <265771.rc1398253016@nixpkgs.nixlore.dev>
+References: <265771@nixpkgs.nixlore.dev> <265771.rc1398253016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265857#discussion_r1398270262
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1398271976
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
-> @@ -114,7 +114,7 @@ let
->        check_tables = true;
->  
->        db = {
-> -        user = lib.mkDefault "kemal";
-> +        user = lib.mkDefault "invidious";
+> diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
+> @@ -1,65 +1,190 @@
+> [...]
+> -    runHook postInstall
+> +  # This sed script changes tauri.conf.json file in three ways:
+> +  # 1. It changes the "beforeBuildCommand" field from "pnpm build" to an empty string.
+> +  #    This is useful to disable the pre-build command that runs.
+> +  # 2. It updates the "distDir" field from "https://discord.com/app" to "src".
+> +  #    This is to change the distribution directory from a URL to src.
+> +  # 3. It removes any lines containing the string "updater*".
+> +  #    This is used for patching out the updater.
 
-I thought about using `lib.versionAtLeast config.system.stateVersion "23.11"` for this to only default to `"invidious"` for newer setups but 1) the postgres module will just create the new user and change the owner of the existing db to the new user without breakage and 2) externally provisioned databases most likely configure this explicitly anyway. I've added a corresponding entry to the release notes for that. If you want, we can still switch this to check the state version?
+Done

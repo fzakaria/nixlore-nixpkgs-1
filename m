@@ -1,43 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discordo: unstable-2023-10-22 -> unstable-2023-11-14
+Subject: [PATCH 1/1] discord-development: 0.0.1 -> 0.0.0
 Date: Sat, 18 Nov 2023 02:14:54 +0000
-Message-ID: <268208.patch.bbac86b22345@nixpkgs.nixlore.dev>
-In-Reply-To: <268208@nixpkgs.nixlore.dev>
-References: <268208@nixpkgs.nixlore.dev>
+Message-ID: <268209.patch.8559ebe3ff0a@nixpkgs.nixlore.dev>
+In-Reply-To: <268209@nixpkgs.nixlore.dev>
+References: <268209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268208/commits/bbac86b22345b587f704815868197b67932469df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268209/commits/8559ebe3ff0a70bcc3da44f9d0f2079deca5ecd9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/discordo/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/discordo/default.nix b/pkgs/applications/networking/discordo/default.nix
-index 87f9c4bbc19e..50112238215d 100644
---- a/pkgs/applications/networking/discordo/default.nix
-+++ b/pkgs/applications/networking/discordo/default.nix
-@@ -3,16 +3,16 @@
- 
- buildGoModule rec {
-   pname = "discordo";
--  version = "unstable-2023-10-22";
-+  version = "unstable-2023-11-14";
- 
-   src = fetchFromGitHub {
-     owner = "ayn2op";
-     repo = pname;
--    rev = "afaa155b510881efae8a9c27d3453cedc3fbb3b5";
--    hash = "sha256-9Ls8IF6DoLUbUqdwqD5ncp9p/HUnAl8eaYYjnIAJcw0=";
-+    rev = "002e382c0de1d87e2ce7fd579346da4f339880ca";
-+    hash = "sha256-eOlPc2WDjc73UlFH9d6Kw4/nEbjhBv4xLopxdTnFTYk=";
-   };
- 
--  vendorHash = "sha256-11dbOoajCXMonNy9bXy4RiT9FLH/Sga4+eH5mUFDlNA=";
-+  vendorHash = "sha256-1evMzQECqZvKJzNUk9GjrQej9vmnHs9Fm4kXJ0i5gMw=";
- 
-   CGO_ENABLED = 0;
- 
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 1862cf6e04a7..f3e400624bd8 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -4,7 +4,7 @@ let
+     stable = "0.0.33";
+     ptb = "0.0.53";
+     canary = "0.0.173";
+-    development = "0.0.1";
++    development = "0.0.0";
+   } else {
+     stable = "0.0.282";
+     ptb = "0.0.84";
+@@ -28,7 +28,7 @@ let
+       };
+       development = fetchurl {
+         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+-        hash = "sha256-ogLOZZ9pTXB01TqdnmdORIzZ8GbGzskUzbG4E68gZwY=";
++        hash = "sha256-/+9NyreRkXu2++uhwCh3/C1Cos39hfzB0Yjf0Otg9pk=";
+       };
+     };
+     x86_64-darwin = {

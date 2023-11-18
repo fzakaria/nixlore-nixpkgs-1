@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneDNN: 3.3 -> 3.3.1
-Date: Sat, 18 Nov 2023 18:37:31 +0000
-Message-ID: <268320.merged.1700332651@nixpkgs.nixlore.dev>
-In-Reply-To: <268320@nixpkgs.nixlore.dev>
-References: <268320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: Fix feature check
+Date: Sat, 18 Nov 2023 18:37:36 +0000
+Message-ID: <268201.rc1398253863@nixpkgs.nixlore.dev>
+In-Reply-To: <268201.patch.69b2aa71ab3c@nixpkgs.nixlore.dev>
+References: <268201@nixpkgs.nixlore.dev> <268201.patch.69b2aa71ab3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268320
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268201#discussion_r1398253863
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d6c202e177b6201cada143a787910db93da190b.
+> diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
+> @@ -159,6 +159,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.cmakeBool "BUILD_CursesDialog" cursesUI)
+>    ];
+>  
+> +  # `pkgsCross.musl64.cmake.override { stdenv = pkgsCross.musl64.llvmPackages_16.libcxxStdenv; }`
+> +  # fails with `The C++ compiler does not support C++11 (e.g.  std::unique_ptr).`
+> +  # The cause is a compiler warning `warning: argument unused during compilation: '-pie' [-Wunused-command-line-argument]`
+> +  # interfering with the feature check.
+> +  env.NIX_CFLAGS_COMPILE = "-Wno-unused-command-line-argument";
+
+Made it unconditional because once pie is enabled on glibc it will start to fail on native libcxxStdenv

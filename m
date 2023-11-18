@@ -1,23 +1,21 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: `withPackages` doesn't work with Doom Emacs
-Date: Sat, 18 Nov 2023 21:27:31 +0000
-Message-ID: <267548.c1817649546@nixpkgs.nixlore.dev>
-In-Reply-To: <267548@nixpkgs.nixlore.dev>
-References: <267548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sway: refactoring of `package` option
+Date: Sat, 18 Nov 2023 21:56:57 +0000
+Message-ID: <267261.c1817659304@nixpkgs.nixlore.dev>
+In-Reply-To: <267261@nixpkgs.nixlore.dev>
+References: <267261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267548#issuecomment-1817649546
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267261#issuecomment-1817659304
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My question is: why?
+LGTM, but currently not using sway so not tested other than nixpkgs-review 👍🏻 
 
-Do you mean "why we should bother with configuration distributions"?
+Let me ask two questions here:
+ - Is there a way we can extend the tests to cover the changed behavior/catch different behaviors on future changes early?
+ - Would it be an option to change the package-option and check if the package supports these overrides and then provide them on the go if the user changes the package?
 
-> it is more than expected that Emacs distributions will not work with Nixpkgs Emacs framework
-
-I didn't expect that. A lot of people use these frameworks (including me) and having support for them in Nixpkgs would be nice to have. To me this seems like a bug, why would `emacs.pkgs.withPackages` behavior differ for this kind of thing?
-
-Also, this looks like a simple fix: I'm guessing `load-path` for `emacs.pkgs.withPackages` needs to be tweaked somehow, I'm not sure how to do it at this point, didn't have time to look through it. I just hoped that I can get some insight from the maintainers so I can potentially fix it myself.
+For the second question it's rather an idea for better/easier UX than a we have to change that to get it merged ✌🏻

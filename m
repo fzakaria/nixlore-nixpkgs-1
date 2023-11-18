@@ -1,40 +1,43 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/harmonia: test if extra-allowed-users works
-Date: Sat, 18 Nov 2023 12:49:10 +0000
-Message-ID: <268303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/harmonia: allocate user
+Date: Sat, 18 Nov 2023 12:49:11 +0000
+Message-ID: <268303.patch.a8a9c443534e@nixpkgs.nixlore.dev>
+In-Reply-To: <268303@nixpkgs.nixlore.dev>
+References: <268303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268303/commits/a8a9c443534ee0424d572f98b76b3b3520ae7716
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+DynamicUser seem to broken in combination with the nix-daemon.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268303
-base-commit: 9ed8ade77aef706a03d8cc3a5ad4f60848ac59a7
+ nixos/modules/services/networking/harmonia.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/harmonia.nix b/nixos/modules/services/networking/harmonia.nix
+index beaa7d00b6ce..d0f4a8a6e633 100644
+--- a/nixos/modules/services/networking/harmonia.nix
++++ b/nixos/modules/services/networking/harmonia.nix
+@@ -29,6 +29,11 @@ in
+ 
+   config = lib.mkIf cfg.enable {
+     nix.settings.extra-allowed-users = [ "harmonia" ];
++    users.users.harmonia = {
++      isSystemUser = true;
++      group = "harmonia";
++    };
++    users.groups.harmonia = { };
+ 
+     systemd.services.harmonia = {
+       description = "harmonia binary cache service";
+@@ -50,7 +55,6 @@ in
+         ExecStart = lib.getExe cfg.package;
+         User = "harmonia";
+         Group = "harmonia";
+-        DynamicUser = true;
+         PrivateUsers = true;
+         DeviceAllow = [ "" ];
+         UMask = "0066";

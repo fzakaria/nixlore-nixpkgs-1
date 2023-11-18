@@ -1,49 +1,66 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {lib,python3Packages.}ndtypes: add `dev` output
-Date: Sat, 18 Nov 2023 17:29:12 +0000
-Message-ID: <268337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libndtypes: add `dev` output
+Date: Sat, 18 Nov 2023 17:29:13 +0000
+Message-ID: <268337.patch.994e371be73b@nixpkgs.nixlore.dev>
+In-Reply-To: <268337@nixpkgs.nixlore.dev>
+References: <268337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268337/commits/994e371be73b43c64bc69e37f11ded5a30dd953c
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Prior to this change, making a python environment with the `xnd` module yields the following error:
-```shell
-nix-shell -I nixpkgs=./. -p 'python311.withPackages (ps: [ ps.xnd ])'
-error: collision between `/nix/store/zqwgj0cwr7ssi3jqh3jhbbsjv1kadmvf-python3.11-ndtypes-unstable-2019-08-01/include/docstrings.h' and `/nix/store/cvcwci3iplx07ln9k288ddaw7px29r23-python3.11-xnd-unstable-2019-08-01/include/docstrings.h'
-```
-The fix is to move the headers to a `dev` output. This has the effect of pulling the propagated build inputs with it which can be problematic for downstream users. Instead of splitting `xnd` into `out` and `dev`, we split `ndtypes`, which only relies on `numpy`, and nearly only `xnd` depends on anyway.
-
-This PR also splits `libndtypes` while at it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268337
-base-commit: d581fb17d72e918ebe1a30f926ef24e74f776aca
+ pkgs/development/libraries/libndtypes/default.nix   | 5 ++++-
+ pkgs/development/python-modules/gumath/default.nix  | 2 +-
+ pkgs/development/python-modules/ndtypes/default.nix | 2 +-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libndtypes/default.nix b/pkgs/development/libraries/libndtypes/default.nix
+index 1f0709af6cfc..175b48f10934 100644
+--- a/pkgs/development/libraries/libndtypes/default.nix
++++ b/pkgs/development/libraries/libndtypes/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ }:
+ 
+@@ -6,6 +7,8 @@ stdenv.mkDerivation {
+   pname = "libndtypes";
+   version = "unstable-2019-08-01";
+ 
++  outputs = [ "out" "dev" ];
++
+   src = fetchFromGitHub {
+     owner = "xnd-project";
+     repo = "ndtypes";
+diff --git a/pkgs/development/python-modules/gumath/default.nix b/pkgs/development/python-modules/gumath/default.nix
+index 013662314b72..7b052fa429c2 100644
+--- a/pkgs/development/python-modules/gumath/default.nix
++++ b/pkgs/development/python-modules/gumath/default.nix
+@@ -39,7 +39,7 @@ buildPythonPackage {
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace 'add_include_dirs = [".", "libgumath", "ndtypes/python/ndtypes", "xnd/python/xnd"] + INCLUDES' \
+-                'add_include_dirs = [".", "${libndtypes}/include", "${libxnd}/include", "${libgumath}/include"]' \
++                'add_include_dirs = [".", "${libndtypes.dev}/include", "${libxnd}/include", "${libgumath}/include"]' \
+       --replace 'add_library_dirs = ["libgumath", "ndtypes/libndtypes", "xnd/libxnd"] + LIBS' \
+                 'add_library_dirs = ["${libndtypes}/lib", "${libxnd}/lib", "${libgumath}/lib"]' \
+       --replace 'add_runtime_library_dirs = ["$ORIGIN"]' \
+diff --git a/pkgs/development/python-modules/ndtypes/default.nix b/pkgs/development/python-modules/ndtypes/default.nix
+index 75fc5373b4c5..f3827206deb1 100644
+--- a/pkgs/development/python-modules/ndtypes/default.nix
++++ b/pkgs/development/python-modules/ndtypes/default.nix
+@@ -17,7 +17,7 @@ buildPythonPackage {
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace 'include_dirs = ["libndtypes"]' \
+-                'include_dirs = ["${libndtypes}/include"]' \
++                'include_dirs = ["${libndtypes.dev}/include"]' \
+       --replace 'library_dirs = ["libndtypes"]' \
+                 'library_dirs = ["${libndtypes}/lib"]' \
+       --replace 'runtime_library_dirs = ["$ORIGIN"]' \

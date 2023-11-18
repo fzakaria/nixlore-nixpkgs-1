@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhsenv-bubblewrap: remove /usr/lib and /usr/lib32 from LD_LIBRARY_PATH
-Date: Sat, 18 Nov 2023 09:24:08 +0000
-Message-ID: <263201.c1817455121@nixpkgs.nixlore.dev>
-In-Reply-To: <263201@nixpkgs.nixlore.dev>
-References: <263201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Crossfire updates and new packages
+Date: Sat, 18 Nov 2023 14:05:10 +0000
+Message-ID: <263261.c1817518292@nixpkgs.nixlore.dev>
+In-Reply-To: <263261@nixpkgs.nixlore.dev>
+References: <263261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263201#issuecomment-1817455121
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263261#issuecomment-1817518292
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sbourdeauducq I'd recommend you to add the paths back for that particular package then.
+Ping?

@@ -1,42 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailpit: fix build on darwin
-Date: Sat, 18 Nov 2023 01:39:07 +0000
-Message-ID: <268207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailpit: fix build on darwin
+Date: Sat, 18 Nov 2023 01:39:08 +0000
+Message-ID: <268207.patch.0b119a2d3c95@nixpkgs.nixlore.dev>
+In-Reply-To: <268207@nixpkgs.nixlore.dev>
+References: <268207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268207/commits/0b119a2d3c95dc87e9f66f2010deebbf0387ecca
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://hydra.nixos.org/build/241170629
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/265948
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268207
-base-commit: 255ff0f5e98e6dc8e7bd8f0d21315f865833de79
+ pkgs/servers/mail/mailpit/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/servers/mail/mailpit/default.nix b/pkgs/servers/mail/mailpit/default.nix
+index baf15dce13e9..cfc71d0c24a4 100644
+--- a/pkgs/servers/mail/mailpit/default.nix
++++ b/pkgs/servers/mail/mailpit/default.nix
+@@ -34,6 +34,12 @@ let
+       hash = "sha256-r4yv2qImIlNMPJagz5i1sxqBDnFAucc2kDUmjGktM6A=";
+     };
+ 
++    env = lib.optionalAttrs (stdenv.isDarwin && stdenv.isx86_64) {
++      # Make sure libc++ uses `posix_memalign` instead of `aligned_alloc` on x86_64-darwin.
++      # Otherwise, nodejs would require the 11.0 SDK and macOS 10.15+.
++      NIX_CFLAGS_COMPILE = "-D__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__=101300";
++    };
++
+     nativeBuildInputs = [ nodejs python3 libtool npmHooks.npmConfigHook ];
+ 
+     buildPhase = ''

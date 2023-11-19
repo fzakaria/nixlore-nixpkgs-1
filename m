@@ -1,58 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnutls: 3.8.1 -> 3.8.2
-Date: Sun, 19 Nov 2023 12:24:29 +0000
-Message-ID: <268491.patch.2707f6791a51@nixpkgs.nixlore.dev>
-In-Reply-To: <268491@nixpkgs.nixlore.dev>
-References: <268491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] figma-linux: 0.10.0 -> 0.11.2; meta clean-up
+Date: Sun, 19 Nov 2023 12:26:18 +0000
+Message-ID: <268358.r1738612265@nixpkgs.nixlore.dev>
+In-Reply-To: <268358@nixpkgs.nixlore.dev>
+References: <268358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268491/commits/2707f6791a51fa4e20fa1ae7a8202d884b8d2369
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268358#pullrequestreview-1738612265
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.gnupg.org/pipermail/gnutls-help/2023-November/004837.html
----
- pkgs/development/libraries/gnutls/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-index 5f4a295e3b09..bbbdf19a1909 100644
---- a/pkgs/development/libraries/gnutls/default.nix
-+++ b/pkgs/development/libraries/gnutls/default.nix
-@@ -1,6 +1,6 @@
- { config, lib, stdenv, fetchurl, zlib, lzo, libtasn1, nettle, pkg-config, lzip
- , perl, gmp, autoconf, automake, libidn2, libiconv
--, fetchpatch, texinfo
-+, texinfo
- , unbound, dns-root-data, gettext, util-linux
- , cxxBindings ? !stdenv.hostPlatform.isStatic # tries to link libstdc++.so
- , tpmSupport ? false, trousers, which, nettools, libunistring
-@@ -35,11 +35,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "gnutls";
--  version = "3.8.1";
-+  version = "3.8.2";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor version}/gnutls-${version}.tar.xz";
--    hash = "sha256-uoueFa4gq6iPRGYZePW1hjSUMW/n5yLt6dBp/mKUgpw=";
-+    hash = "sha256-52XlAW/6m53SQ+NjoEYNV3B0RE7iSRJn2y6WycKt73c=";
-   };
- 
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
-@@ -48,12 +48,6 @@ stdenv.mkDerivation rec {
-   outputDoc  = "devdoc";
- 
-   patches = [
--    (fetchpatch { #TODO: when updating drop this patch and texinfo
--      name = "GNUTLS_NO_EXTENSIONS.patch";
--      url = "https://gitlab.com/gnutls/gnutls/-/commit/abfa8634db940115a11a07596ce53c8f9c4f87d2.diff";
--      hash = "sha256-3M5WdNoVx9gUwTUPgu/sXmsaNg+j5d6liXs0UZz8fGU=";
--    })
--
-     ./nix-ssl-cert-file.patch
-   ];
- 
+Lgtm, thank you for this
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

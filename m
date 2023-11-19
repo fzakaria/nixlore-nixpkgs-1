@@ -1,44 +1,37 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tokei: add zlib to checkInputs on Darwin
-Date: Sun, 19 Nov 2023 19:32:20 +0000
-Message-ID: <268563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tokei: add zlib to checkInputs on Darwin
+Date: Sun, 19 Nov 2023 19:32:21 +0000
+Message-ID: <268563.patch.c87d99703c71@nixpkgs.nixlore.dev>
+In-Reply-To: <268563@nixpkgs.nixlore.dev>
+References: <268563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268563/commits/c87d99703c71b9ead8d2b125b8aac83787eedef4
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes Darwin build failure.
-
-https://hydra.nixos.org/build/241282331/nixlog/1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268563
-base-commit: b4cd4df055e6af72abbea00ecee704e6b3149f1a
+ pkgs/development/tools/misc/tokei/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/tokei/default.nix b/pkgs/development/tools/misc/tokei/default.nix
+index b91460160ce8..3472a21f51dd 100644
+--- a/pkgs/development/tools/misc/tokei/default.nix
++++ b/pkgs/development/tools/misc/tokei/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, libiconv, Security }:
++{ lib, stdenv, fetchFromGitHub, rustPlatform, libiconv, Security, zlib }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tokei";
+@@ -17,6 +17,8 @@ rustPlatform.buildRustPackage rec {
+     libiconv Security
+   ];
+ 
++  checkInputs = lib.optionals stdenv.isDarwin [ zlib ];
++
+   # enable all output formats
+   buildFeatures = [ "all" ];
+ 

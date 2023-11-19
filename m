@@ -1,31 +1,42 @@
-From: "happysalada" <raphael@megzari.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aide: add happysalada as maintainer
-Date: Sun, 19 Nov 2023 08:53:45 +0000
-Message-ID: <268473.patch.f108f01244d0@nixpkgs.nixlore.dev>
-In-Reply-To: <268473@nixpkgs.nixlore.dev>
-References: <268473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] subtitleedit: 4.0.1 -> 4.0.2
+Date: Sun, 19 Nov 2023 08:58:03 +0000
+Message-ID: <268474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268473/commits/f108f01244d0314500baba48b9c9b93bb1684b4f
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268474
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/aide/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/tools/security/aide/default.nix b/pkgs/tools/security/aide/default.nix
-index af0a5f7ce308..0168ddc4cc90 100644
---- a/pkgs/tools/security/aide/default.nix
-+++ b/pkgs/tools/security/aide/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://aide.github.io/";
-     description = "A file and directory integrity checker";
-     license = licenses.gpl2Plus;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ happysalada ];
-     platforms = platforms.linux;
-   };
- }
+https://github.com/SubtitleEdit/subtitleedit/releases/tag/4.0.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268474
+base-commit: 274793192aa6a0859ac99101b4f7408c351a3b80

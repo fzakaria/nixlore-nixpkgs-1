@@ -1,27 +1,29 @@
-From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Sun, 19 Nov 2023 14:11:09 +0000
-Message-ID: <265783.rc1398408362@nixpkgs.nixlore.dev>
-In-Reply-To: <265783.rc1398326483@nixpkgs.nixlore.dev>
-References: <265783@nixpkgs.nixlore.dev> <265783.rc1398326483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctr: init at 0.7.0. Also dependencies mplcursors and pypdfium2
+Date: Sun, 19 Nov 2023 17:03:13 +0000
+Message-ID: <265735.rc1398457921@nixpkgs.nixlore.dev>
+In-Reply-To: <265735.patch.a21d9b3da0b6@nixpkgs.nixlore.dev>
+References: <265735@nixpkgs.nixlore.dev> <265735.patch.a21d9b3da0b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1398408362
-X-GitHub-Login: Silver-Golden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265735#discussion_r1398457921
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
-> @@ -0,0 +1,304 @@
+> diff --git a/pkgs/development/python-modules/doctr/default.nix b/pkgs/development/python-modules/doctr/default.nix
+> @@ -0,0 +1,140 @@
 > [...]
-> +    interval = mkOption {
-> +      type = types.str;
-> +      default = "*:0,15,30,45";
-> +      description = lib.mdDoc "The interval when to run the connector. This uses systemd's OnCalendar syntax.";
-> +    };
+> +    owner = "mindee";
+> +    repo = "doctr";
+> +    rev = "v${version}";
+> +    hash = "sha256-mBkSr2t9w4VATpeinLvIq7lpGnkqhR99HG3EjNTPSrk=";
+> +  };
 > +
-> +    ldap = mkOption {
-> +      description = lib.mdDoc "Options to configurate LDAP.";
+> +  patches = [
+> +    # TODO: Remove when https://github.com/mindee/doctr/pull/1373 is merged and available, or when nixpkgs has newer versions
 
-My typos strike again!
+```suggestion
+    # https://github.com/mindee/doctr/pull/1373
+```

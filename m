@@ -1,31 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] comfyui: init
-Date: Sun, 19 Nov 2023 09:15:47 +0000
-Message-ID: <268378.rc1398361267@nixpkgs.nixlore.dev>
-In-Reply-To: <268378@nixpkgs.nixlore.dev>
-References: <268378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffuf: 2.0.0 -> 2.1.0
+Date: Sun, 19 Nov 2023 09:16:18 +0000
+Message-ID: <268470.c1817796429@nixpkgs.nixlore.dev>
+In-Reply-To: <268470@nixpkgs.nixlore.dev>
+References: <268470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1398361267
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268470#issuecomment-1817796429
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/comfyui/default.nix b/pkgs/applications/misc/comfyui/default.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +    cp ${executable}/bin/comfyui $out/bin/comfyui
-> +    substituteInPlace $out/bin/comfyui --replace "\$out" "$out"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/comfyanonymous/ComfyUI";
-> +    description = "The most powerful and modular stable diffusion GUI with a graph/nodes interface.";
-> +    license = licenses.gpl3;
+Result of `nixpkgs-review pr 268470` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    license = licenses.gpl3;
-    platforms = platforms.all;
-```
-You should probably add yourself as a maintainer, or find someone to maintain this package.
+  1 package built:
+
+- ffuf

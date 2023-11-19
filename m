@@ -1,15 +1,17 @@
-From: "bct" <bct@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipenv: 2023.2.4 -> 2023.10.24
-Date: Sun, 19 Nov 2023 14:46:09 +0000
-Message-ID: <266877.c1817875990@nixpkgs.nixlore.dev>
-In-Reply-To: <266877@nixpkgs.nixlore.dev>
-References: <266877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-rust-crate: set CARGO_MANIFEST_LINKS if links is set
+Date: Sun, 19 Nov 2023 15:13:59 +0000
+Message-ID: <266787.r1738639575@nixpkgs.nixlore.dev>
+In-Reply-To: <266787@nixpkgs.nixlore.dev>
+References: <266787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266877#issuecomment-1817875990
-X-GitHub-Login: bct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266787#pullrequestreview-1738639575
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@berdario you're marked as the maintainer, can you take a look? (Not sure what the etiquette around pings is, I expected ofborg to automatically assign some reviewers.)
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

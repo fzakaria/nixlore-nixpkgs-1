@@ -1,61 +1,45 @@
-From: "Scandiravian" <Scandiravian@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: lldap
-Date: Sun, 19 Nov 2023 20:21:44 +0000
-Message-ID: <268571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rpm: declare darwin as badPlatform
+Date: Sun, 19 Nov 2023 20:24:38 +0000
+Message-ID: <268572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268571
-X-GitHub-Login: Scandiravian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268572
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build lldap from unstable with Rust 1.73.0
+Support by rpm for darwin got removed in https://github.com/NixOS/nixpkgs/pull/196350.
 
-### Build log
+This will be fixed once apple_sdk > 13.0 is available and we can check for that version.
 
-```
-Error: wasm32-unknown-unknown target not found in sysroot: "/nix/store/gz7llp706g0apmsiswwisbpxqdmy0sfk-rustc-1.73.0"
+Not sure if I got every package that (transitively) depends on rpm. Is there any good way to check this?
+## Things done
 
-Used rustc from the following path: "/nix/store/gz7llp706g0apmsiswwisbpxqdmy0sfk-rustc-1.73.0/bin/rustc"
-It looks like Rustup is not being used. For non-Rustup setups, the wasm32-unknown-unknown target needs to be installed manually. See https://rustwasm.github.io/wasm-pack/book/prerequisites/non-rustup-setups.html on how to do this.
-
-Caused by: wasm32-unknown-unknown target not found in sysroot: "/nix/store/gz7llp706g0apmsiswwisbpxqdmy0sfk-rustc-1.73.0"
-
-Used rustc from the following path: "/nix/store/gz7llp706g0apmsiswwisbpxqdmy0sfk-rustc-1.73.0/bin/rustc"
-It looks like Rustup is not being used. For non-Rustup setups, the wasm32-unknown-unknown target needs to be installed manually. See https://rustwasm.github.io/wasm-pack/book/prerequisites/non-rustup-setups.html on how to do this.
-
-gzip: pkg/lldap_app_bg.wasm: No such file or directory
-```
-
-### Additional context
-
-This seems to be a general error for wasm builds using Rust 1.73.0. I tried building [pagefind](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/misc/pagefind/default.nix#L104) from unstable as well, which produced the same error.
-
-### Notify maintainers
-
-@emilylange
-@bendlas
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/8ckiaa7f3lzzb6mqvr32kavbmwf8s8fg-nix-info
-copying path '/nix/store/8ckiaa7f3lzzb6mqvr32kavbmwf8s8fg-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.10, NixOS, 23.11 (Tapir), 23.11.20231117.c757e9b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/store/3s69yxbbl116zwga3i6cy7prplywq0bn-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/268571
+GitHub: https://github.com/NixOS/nixpkgs/pull/268572
+base-commit: e7acade1bbf5cc960cc64275658c4b10de2493dc

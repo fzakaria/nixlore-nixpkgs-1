@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gupnp_1_6: 1.6.5 -> 1.6.6
-Date: Sun, 19 Nov 2023 17:14:59 +0000
-Message-ID: <268539.patch.22fd8de60aff@nixpkgs.nixlore.dev>
-In-Reply-To: <268539@nixpkgs.nixlore.dev>
-References: <268539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add zapzap application
+Date: Sun, 19 Nov 2023 17:19:08 +0000
+Message-ID: <268513.rc1398460962@nixpkgs.nixlore.dev>
+In-Reply-To: <268513.r1738688466@nixpkgs.nixlore.dev>
+References: <268513@nixpkgs.nixlore.dev> <268513.r1738688466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268539/commits/22fd8de60aff42efd2f06bc374b00c48ce95906d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268513#discussion_r1398460962
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gupnp/1.6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/zapzap/default.nix b/pkgs/applications/networking/instant-messengers/zapzap/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +, pyqt6
+> +, pyqt6-webengine
+> +, dbus-python
+> +}:
+> +
+> +buildPythonApplication rec {
+> +  pname = "zapzap";
+> +  version = "4.5.5.2";
 
-diff --git a/pkgs/development/libraries/gupnp/1.6.nix b/pkgs/development/libraries/gupnp/1.6.nix
-index 8f5e002653fd..eb33748c4589 100644
---- a/pkgs/development/libraries/gupnp/1.6.nix
-+++ b/pkgs/development/libraries/gupnp/1.6.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gupnp";
--  version = "1.6.5";
-+  version = "1.6.6";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-Q33/lwFC6EBwh6iYVfcX4g0nydduBbTNUX32IcfYiM0=";
-+    hash = "sha256-ydxQ6MeLN5LRsObFxfUsk+k0XT2uKJHjEamTpXT1oE8=";
-   };
- 
-   depsBuildBuild = [
+```suggestion
+  version = "4.5.5.2";
+  format = "setuptools";
+```

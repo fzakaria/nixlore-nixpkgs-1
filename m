@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aaaaxy: 1.4.72 -> 1.4.101
-Date: Sun, 19 Nov 2023 11:46:34 +0000
-Message-ID: <267556.c1817829941@nixpkgs.nixlore.dev>
-In-Reply-To: <267556@nixpkgs.nixlore.dev>
-References: <267556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ugrep: 4.3.2 -> 4.3.3
+Date: Sun, 19 Nov 2023 12:44:59 +0000
+Message-ID: <267713.merged.1700397899@nixpkgs.nixlore.dev>
+In-Reply-To: <267713@nixpkgs.nixlore.dev>
+References: <267713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267556#issuecomment-1817829941
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267713
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2939
+Merged into master as 9dcde59abd9e65dc5a2bacc6c96f4b63262ce928.

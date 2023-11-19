@@ -1,17 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "GiulioCocconi" <GiulioCocconi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-workspace: 1.3.0 -> 1.4.0
-Date: Sun, 19 Nov 2023 09:35:38 +0000
-Message-ID: <268444.r1738585640@nixpkgs.nixlore.dev>
-In-Reply-To: <268444@nixpkgs.nixlore.dev>
-References: <268444@nixpkgs.nixlore.dev>
+Subject: Re: openmodelica: qtWebKit is currently marked as insecure
+Date: Sun, 19 Nov 2023 09:35:49 +0000
+Message-ID: <268371.c1817800914@nixpkgs.nixlore.dev>
+In-Reply-To: <268371@nixpkgs.nixlore.dev>
+References: <268371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268444#pullrequestreview-1738585640
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268371#issuecomment-1817800914
+X-GitHub-Login: GiulioCocconi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Do you mean the OpenModelica github page or `omedit` package here on NixOS?

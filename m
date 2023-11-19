@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.floret: 0.10.4 -> 0.10.5
-Date: Sun, 19 Nov 2023 08:13:19 +0000
-Message-ID: <268468.patch.b7f15935d9bb@nixpkgs.nixlore.dev>
-In-Reply-To: <268468@nixpkgs.nixlore.dev>
-References: <268468@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pw-viz
+Date: Sun, 19 Nov 2023 08:15:18 +0000
+Message-ID: <268450.c1817782982@nixpkgs.nixlore.dev>
+In-Reply-To: <268450@nixpkgs.nixlore.dev>
+References: <268450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268468/commits/b7f15935d9bbc61814db83e42e562022c7148ee0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268450#issuecomment-1817782982
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/floret/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+error: failed to run custom build command for `libspa-sys v0.5.0`
 
-diff --git a/pkgs/development/python-modules/floret/default.nix b/pkgs/development/python-modules/floret/default.nix
-index 08f59292a206..72248cf8dbaa 100644
---- a/pkgs/development/python-modules/floret/default.nix
-+++ b/pkgs/development/python-modules/floret/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "floret";
--  version = "0.10.4";
-+  version = "0.10.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "explosion";
-     repo = "floret";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cOVyvRwprR7SvZjH4rtDK8uifv6+JGyRR7XYzOP5NLk=";
-+    hash = "sha256-7vkw6H0ZQoHEwNusY6QWh/vPbSCdP1ZaaqABHsZH6hQ=";
-   };
- 
-   nativeBuildInputs = [
+Caused by:
+  process didn't exit successfully: `/build/source/target/release/build/libspa-sys-eb834811139a49bb/build-script-build` (exit status: 101)
+
+  --- stderr
+  thread 'main' panicked at /build/cargo-vendor-dir/proc-macro2-1.0.49/src/fallback.rs:756:9:
+  "spa_audio_info_union_(unnamed_at_/nix/store/cc1lqllsa8yfl1jvnyl4wbc0ciik2yfr-pipewire-0_3_84-dev/include/spa-0_2/spa/param/audio/format_h_36_2)" is not a valid Ident
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...
+error: builder for '/nix/store/75h0q77r8hc3wi4kqpg2lvnjx9wvb4nq-pw-viz-0.2.0.drv' failed with exit code 101;
+       last 10 log lines:
+       >   cargo:rerun-if-changed=/nix/store/cc1lqllsa8yfl1jvnyl4wbc0ciik2yfr-pipewire-0.3.84-dev/include/spa-0.2/spa/pod/iter.h
+       >   cargo:rerun-if-changed=/nix/store/cc1lqllsa8yfl1jvnyl4wbc0ciik2yfr-pipewire-0.3.84-dev/include/spa-0.2/spa/pod/parser.h
+       >   cargo:rerun-if-changed=/nix/store/cc1lqllsa8yfl1jvnyl4wbc0ciik2yfr-pipewire-0.3.84-dev/include/spa-0.2/spa/pod/pod.h
+       >   cargo:rerun-if-changed=/nix/store/cc1lqllsa8yfl1jvnyl4wbc0ciik2yfr-pipewire-0.3.84-dev/include/spa-0.2/spa/pod/vararg.h
+       >
+       >   --- stderr
+       >   thread 'main' panicked at /build/cargo-vendor-dir/proc-macro2-1.0.49/src/fallback.rs:756:9:
+       >   "spa_audio_info_union_(unnamed_at_/nix/store/cc1lqllsa8yfl1jvnyl4wbc0ciik2yfr-pipewire-0_3_84-dev/include/spa-0_2/spa/param/audio/format_h_36_2)" is not a valid Ident
+       >   note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+       > warning: build failed, waiting for other jobs to finish...
+       For full logs, run 'nix log /nix/store/75h0q77r8hc3wi4kqpg2lvnjx9wvb4nq-pw-viz-0.2.0.drv'.
+```

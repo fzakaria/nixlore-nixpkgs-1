@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium/electron/element-desktop on wayland fails to find libEGL.so
-Date: Sun, 19 Nov 2023 22:02:21 +0000
-Message-ID: <268490.c1817991394@nixpkgs.nixlore.dev>
-In-Reply-To: <268490@nixpkgs.nixlore.dev>
-References: <268490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: fix build with clang 16
+Date: Sun, 19 Nov 2023 22:07:38 +0000
+Message-ID: <268191.c1817992707@nixpkgs.nixlore.dev>
+In-Reply-To: <268191@nixpkgs.nixlore.dev>
+References: <268191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268490#issuecomment-1817991394
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268191#issuecomment-1817992707
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my workaround is `export LD_LIBRARY_PATH=$(nix build --print-out-paths --no-link nixpkgs#libGL)/lib`
+Oh wait is it because home-manager doesn't include this patch? Or this just hasn't hit nixpkgs-unstable yet? So weird that I could build fine a few days ago...
+
+EDIT: in all fairness I did update macOS today, not sure if related

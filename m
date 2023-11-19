@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: easier build patching
-Date: Sun, 19 Nov 2023 21:20:02 +0000
-Message-ID: <268551.c1817980845@nixpkgs.nixlore.dev>
-In-Reply-To: <268551@nixpkgs.nixlore.dev>
-References: <268551@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: beets
+Date: Sun, 19 Nov 2023 21:30:13 +0000
+Message-ID: <268516.c1817983284@nixpkgs.nixlore.dev>
+In-Reply-To: <268516@nixpkgs.nixlore.dev>
+References: <268516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268551#issuecomment-1817980845
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268516#issuecomment-1817983284
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't you just use `applyPatches` to build a source from patches?
+This was fixed on beets master in beetbox/beets@2106f47 (not available in any tagged releases yet). I've applied this as a patch and it fixes the issue, although I'm now seeing build issues with `test_aura.py` which I'm looking into.

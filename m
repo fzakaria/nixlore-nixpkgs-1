@@ -1,59 +1,62 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boofuzz: 0.4.1 -> 0.4.2
-Date: Sun, 19 Nov 2023 08:18:55 +0000
-Message-ID: <268469.patch.c03a3985aca8@nixpkgs.nixlore.dev>
-In-Reply-To: <268469@nixpkgs.nixlore.dev>
-References: <268469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioesphomeapi: 18.5.2 -> 19.2.1
+Date: Sun, 19 Nov 2023 08:20:51 +0000
+Message-ID: <268462.c1817784207@nixpkgs.nixlore.dev>
+In-Reply-To: <268462@nixpkgs.nixlore.dev>
+References: <268462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268469/commits/c03a3985aca8b28a13aa6c2236b6b37fd2f596fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268462#issuecomment-1817784207
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: jtpereyda/boofuzz@refs/tags/v0.4.1...v0.4.2
+Result of `nixpkgs-review pr 268462` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/jtpereyda/boofuzz/blob/v0.4.2/CHANGELOG.rst
----
- pkgs/tools/security/boofuzz/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+  1 package failed to build:
 
-diff --git a/pkgs/tools/security/boofuzz/default.nix b/pkgs/tools/security/boofuzz/default.nix
-index 37724d87394d..39b35d6944de 100644
---- a/pkgs/tools/security/boofuzz/default.nix
-+++ b/pkgs/tools/security/boofuzz/default.nix
-@@ -6,16 +6,20 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "boofuzz";
--  version = "0.4.1";
--  format = "setuptools";
-+  version = "0.4.2";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jtpereyda";
--    repo = pname;
-+    repo = "boofuzz";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mbxImm5RfYWq1JCCSvvG58Sxv2ad4BOh+RLvtNjQCKE=";
-+    hash = "sha256-ffZVFmfDAJ+Qn3hbeHY/CvYgpDLxB+jaYOiYyZqZ7mo=";
-   };
- 
-+  nativeBuildInputs = with python3.pkgs; [
-+    poetry-core
-+  ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     attrs
-     click
-@@ -42,8 +46,6 @@ python3.pkgs.buildPythonApplication rec {
-     "TestNoResponseFailure"
-     "TestProcessMonitor"
-     "TestSocketConnection"
--    # SyntaxError: invalid syntax, https://github.com/jtpereyda/boofuzz/issues/663
--    "test_msg_60_bytes"
-   ] ++ lib.optionals stdenv.isDarwin [
-     "test_time_repeater"
-   ];
+- home-assistant-component-tests.esphome
+
+  40 packages built:
+
+- esphome
+- esphome.dist
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.private_ble_device
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioesphomeapi
+- python310Packages.aioesphomeapi.dist
+- python311Packages.aioesphomeapi
+- python311Packages.aioesphomeapi.dist

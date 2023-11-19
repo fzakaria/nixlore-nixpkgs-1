@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk: Add libayatana-appindicator to rpath
-Date: Sun, 19 Nov 2023 01:03:52 +0000
-Message-ID: <267312.merged.1700355832@nixpkgs.nixlore.dev>
-In-Reply-To: <267312@nixpkgs.nixlore.dev>
-References: <267312@nixpkgs.nixlore.dev>
+Subject: Re: emacs: `withPackages` doesn't work with Doom Emacs
+Date: Sun, 19 Nov 2023 02:39:35 +0000
+Message-ID: <267548.c1817725116@nixpkgs.nixlore.dev>
+In-Reply-To: <267548@nixpkgs.nixlore.dev>
+References: <267548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267312
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267548#issuecomment-1817725116
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d66dd91443d4a10e0bfe3920bff0770fb953258.
+Let's be more practical.
+
+We have a bug, namely, "doom and nixpkgs are not working together".
+
+Supposing this is because Nixpkgs is the buggy part, the typical course of action is to reproduce this bug with a minimal configuration - extra points for one without doom.
+
+If the buggy part is doom, we can't do much except maybe send a log file to the doom maintainers. 
+
+(Iirc hlissner is a nixpkgs enthusiast, maybe they is interested.)

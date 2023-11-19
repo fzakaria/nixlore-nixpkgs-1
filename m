@@ -1,15 +1,29 @@
-From: "opl-" <opl-@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 530.41.03 -> 545.29.02
-Date: Sun, 19 Nov 2023 03:55:41 +0000
-Message-ID: <264614.c1817736844@nixpkgs.nixlore.dev>
-In-Reply-To: <264614@nixpkgs.nixlore.dev>
-References: <264614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unimatrix: init at unstable-2023-04-25
+Date: Sun, 19 Nov 2023 16:55:32 +0000
+Message-ID: <264716.rc1398456659@nixpkgs.nixlore.dev>
+In-Reply-To: <264716.patch.861c59269ad7@nixpkgs.nixlore.dev>
+References: <264716@nixpkgs.nixlore.dev> <264716.patch.861c59269ad7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264614#issuecomment-1817736844
-X-GitHub-Login: opl-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264716#discussion_r1398456659
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone posted a patch that supposedly fixes the brightness control regression in the open kernel module: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/573#issuecomment-1804213566
+> diff --git a/pkgs/by-name/un/unimatrix/package.nix b/pkgs/by-name/un/unimatrix/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +, python3Packages
+> +, fetchFromGitHub
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "unimatrix";
+> +  version = "unstable-2023-04-25";
+> +  format = "other";
+
+```suggestion
+  pyproject = false;
+```

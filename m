@@ -1,19 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greetd: create cache dir for tuigreet
-Date: Sun, 19 Nov 2023 13:41:01 +0000
-Message-ID: <268497.c1817859299@nixpkgs.nixlore.dev>
-In-Reply-To: <268497@nixpkgs.nixlore.dev>
-References: <268497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlada: 23.0.0 -> 24.0.0
+Date: Sun, 19 Nov 2023 13:43:13 +0000
+Message-ID: <268270.c1817859882@nixpkgs.nixlore.dev>
+In-Reply-To: <268270@nixpkgs.nixlore.dev>
+References: <268270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268497#issuecomment-1817859299
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268270#issuecomment-1817859882
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
+I think we should revert this and carefully do all the updates. The ada ecosystem is kind of closely linked, i.e. XMLADA, GNAT* and GPRBUILD are released simutaneously in matching versions. ada-mode only works with very specific versions of other dependencies each time…

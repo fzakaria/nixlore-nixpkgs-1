@@ -1,43 +1,41 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [23.05] vips: 8.14.2 -> 8.14.4
-Date: Sun, 19 Nov 2023 20:09:26 +0000
-Message-ID: <268569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vips: 8.14.2 -> 8.14.3
+Date: Sun, 19 Nov 2023 20:09:27 +0000
+Message-ID: <268569.patch.471fedc8e643@nixpkgs.nixlore.dev>
+In-Reply-To: <268569@nixpkgs.nixlore.dev>
+References: <268569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268569/commits/471fedc8e643655014c5d483704c917453b90a85
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://nvd.nist.gov/vuln/detail/CVE-2023-40032
-
-Also successfully built `pkgsi686Linux` and aarch64-linux variants.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 94aaa919d91bb986937a78a110fd164e25af0828)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268569
-base-commit: 5a651eca6fa25cb0048a7025aa7db862b5593d08
+ pkgs/tools/graphics/vips/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
+index 9c4099783e0c..0d9290acd14d 100644
+--- a/pkgs/tools/graphics/vips/default.nix
++++ b/pkgs/tools/graphics/vips/default.nix
+@@ -39,7 +39,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vips";
+-  version = "8.14.2";
++  version = "8.14.3";
+ 
+   outputs = [ "bin" "out" "man" "dev" ] ++ lib.optionals (!stdenv.isDarwin) [ "devdoc" ];
+ 
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+     owner = "libvips";
+     repo = "libvips";
+     rev = "v${version}";
+-    hash = "sha256-QUWZ11t2JEJBdpNuIY2uRiSL/hffRbV0SV5HowxWaME=";
++    hash = "sha256-2BE/cDQU/FP0Lo9/gZiG1IAskTbnhBtzbcL2dRziHmU=";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+     postFetch = ''

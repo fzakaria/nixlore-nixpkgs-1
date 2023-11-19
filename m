@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.azure-storage-queue: 12.7.3 -> 12.8.0
-Date: Sun, 19 Nov 2023 08:10:29 +0000
-Message-ID: <267837.merged.1700381429@nixpkgs.nixlore.dev>
-In-Reply-To: <267837@nixpkgs.nixlore.dev>
-References: <267837@nixpkgs.nixlore.dev>
+Subject: Re: Docker image scanning issue on Mac OS
+Date: Sun, 19 Nov 2023 08:53:31 +0000
+Message-ID: <267888.c1817791094@nixpkgs.nixlore.dev>
+In-Reply-To: <267888@nixpkgs.nixlore.dev>
+References: <267888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267837
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267888#issuecomment-1817791094
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8e29778437cc426514b7f664a2535201c64a316.
+https://github.com/NixOS/nixpkgs/issues/240509#issuecomment-1817791022

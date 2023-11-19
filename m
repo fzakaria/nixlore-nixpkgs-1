@@ -1,23 +1,26 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: update manual phases execution instructions
-Date: Sun, 19 Nov 2023 23:04:20 +0000
-Message-ID: <268591.rc1398513553@nixpkgs.nixlore.dev>
-In-Reply-To: <268591.rc1398511938@nixpkgs.nixlore.dev>
-References: <268591@nixpkgs.nixlore.dev> <268591.rc1398511938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beets: fix building
+Date: Sun, 19 Nov 2023 23:06:03 +0000
+Message-ID: <268598.rc1398513847@nixpkgs.nixlore.dev>
+In-Reply-To: <268598.patch.8bdeef4f813c@nixpkgs.nixlore.dev>
+References: <268598@nixpkgs.nixlore.dev> <268598.patch.8bdeef4f813c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268591#discussion_r1398513553
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268598#discussion_r1398513847
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -119,13 +119,23 @@ phases="${prePhases[*]:-} unpackPhase patchPhase" genericBuild
->  ```
->  
->  Then, run more phases up until the failure is reached.
-> -For example, if the failure is in the build phase, the following phases would be required:
-> +If the failure is in the build phase, the following phases would be required:
+> diff --git a/pkgs/tools/audio/beets/builtin-plugins.nix b/pkgs/tools/audio/beets/builtin-plugins.nix
+> @@ -17,20 +17,32 @@
+>    };
+>    acousticbrainz.propagatedBuildInputs = [ python3Packages.requests ];
+>    albumtypes = { };
+> -  aura.propagatedBuildInputs = with python3Packages; [ flask pillow ];
+> -  badfiles.wrapperBins = [ mp3val flac ];
+> +  aura = {
+> +    propagatedBuildInputs = with python3Packages; [ flask pillow ];
+> +    testPaths = [ ];
 
-Done, thank you.
+I'm not overly fond of having to list every single plugin which doesn't have tests but the only other option I could see was to modify `disabledTestPaths` in `preDist` via a shell script (removing all files which don't exist), which seemed a bit nasty.

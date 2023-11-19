@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goss: 0.4.2 -> 0.4.4
-Date: Sun, 19 Nov 2023 16:34:27 +0000
-Message-ID: <268531.patch.b6094308ebbe@nixpkgs.nixlore.dev>
-In-Reply-To: <268531@nixpkgs.nixlore.dev>
-References: <268531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim: 9.0.2048 -> 9.0.2116
+Date: Sun, 19 Nov 2023 16:34:50 +0000
+Message-ID: <268532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268531/commits/b6094308ebbeb36495eb93c083c8a93e44d6985f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268532
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goss/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+See also: https://www.openwall.com/lists/oss-security/2023/11/16/1
 
-diff --git a/pkgs/tools/misc/goss/default.nix b/pkgs/tools/misc/goss/default.nix
-index e0a4369eb477..83b6b2466fbf 100644
---- a/pkgs/tools/misc/goss/default.nix
-+++ b/pkgs/tools/misc/goss/default.nix
-@@ -16,16 +16,16 @@ buildGoModule rec {
-   pname = "goss";
- 
-   # Don't forget to update dgoss to the same version.
--  version = "0.4.2";
-+  version = "0.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "goss-org";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-FDn1OETkYIpMenk8QAAHvfNZcSzqGl5xrD0fAZPVmRM=";
-+    hash = "sha256-dH052t30unWmrFTZK5niXNvbg1nngzWY7mwuZr4ULbM=";
-   };
- 
--  vendorHash = "sha256-n+k7f9e2iqf4KrcDkzX0CWk+Bq2WE3dyUEid4PTP1FA=";
-+  vendorHash = "sha256-4fEEz/c/xIeWxIzyyjwgSn2/2FWLA2tIedK65jGgYhY=";
- 
-   CGO_ENABLED = 0;
-   ldflags = [
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268532
+base-commit: 029b2256e2be45e9f694d3b9b53db3b5077e059e

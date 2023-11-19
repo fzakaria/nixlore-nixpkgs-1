@@ -1,28 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] comfyui: init
-Date: Sun, 19 Nov 2023 15:14:39 +0000
-Message-ID: <268378.rc1398418887@nixpkgs.nixlore.dev>
-In-Reply-To: <268378.patch.df48d10e6694@nixpkgs.nixlore.dev>
-References: <268378@nixpkgs.nixlore.dev> <268378.patch.df48d10e6694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.8.5 -> 2.9.1
+Date: Sun, 19 Nov 2023 15:23:56 +0000
+Message-ID: <268507.r1738641162@nixpkgs.nixlore.dev>
+In-Reply-To: <268507@nixpkgs.nixlore.dev>
+References: <268507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1398418887
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268507#pullrequestreview-1738641162
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/comfyui.nix b/nixos/modules/services/web-apps/comfyui.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +
-> +      port = mkOption {
-> +        type = types.int;
-> +        default = 8188;
-> +        description = mdDoc "Set the listen port for the Web UI and API.";
-> +      };
-> +
-> +      extraArgs = mkOption {
+Approved.
 
-This could be `types.attrsOf types.str` and merged with the attrset on line 124.
-In this way the option would allow for better composability.
+Diff  and Build LGTM
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

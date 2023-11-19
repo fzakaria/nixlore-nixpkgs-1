@@ -1,27 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubedock: init at 0.14.1
-Date: Sun, 19 Nov 2023 17:48:06 +0000
-Message-ID: <268352.rc1398465671@nixpkgs.nixlore.dev>
-In-Reply-To: <268352.rc1398443919@nixpkgs.nixlore.dev>
-References: <268352@nixpkgs.nixlore.dev> <268352.rc1398443919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipqr: 1.0.1 -> 1.1.0
+Date: Sun, 19 Nov 2023 17:54:33 +0000
+Message-ID: <268536.r1738694535@nixpkgs.nixlore.dev>
+In-Reply-To: <268536@nixpkgs.nixlore.dev>
+References: <268536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268352#discussion_r1398465671
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268536#pullrequestreview-1738694535
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kubedock/default.nix b/pkgs/development/tools/kubedock/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-4X4v40c4J5SPwj53Zk+j+A9k0RkHGwqz128E+FnLr1c=";
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/joyrex2001/kubedock/internal/config.Build=${gitref}"
+Approved.
 
-Would `config.Build=refs/tags/${version}` work? The git ref makes it so r-ryantm can't do its job on this package
+:+1: change LGTM
+:+1: commit LGTM
+:heavy_check_mark: `/nix/store/ykjwdf5p6ikvd51jq0xg91nn6lza19b2-clipqr-1.1.0/bin/clipqr` seems to work
+  - Tested: It now supports [scanning from drag'n'dropped image files](https://gitlab.com/imatt-foss/clipqr/-/issues/4), too. :tada:
+
+:shipit: Ship it!
+
+Reviewed-by: das-g <das-g@users.noreply.github.com>

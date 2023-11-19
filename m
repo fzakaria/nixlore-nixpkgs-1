@@ -1,55 +1,50 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix: rebase boehmgc-coroutine-sp-fallback.patch
-Date: Sun, 19 Nov 2023 11:38:51 +0000
-Message-ID: <268486.patch.b2d0641e3403@nixpkgs.nixlore.dev>
-In-Reply-To: <268486@nixpkgs.nixlore.dev>
-References: <268486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] changelog-d: init / `justStaticExecutables`
+Date: Sun, 19 Nov 2023 11:41:23 +0000
+Message-ID: <268487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268486/commits/b2d0641e340334994ffc1cc455ab8d82a5ffb13d
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268487
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../patches/boehmgc-coroutine-sp-fallback.patch    | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Motivation
 
-diff --git a/pkgs/tools/package-management/nix/patches/boehmgc-coroutine-sp-fallback.patch b/pkgs/tools/package-management/nix/patches/boehmgc-coroutine-sp-fallback.patch
-index e4e2b3858ad5..578bd325d56b 100644
---- a/pkgs/tools/package-management/nix/patches/boehmgc-coroutine-sp-fallback.patch
-+++ b/pkgs/tools/package-management/nix/patches/boehmgc-coroutine-sp-fallback.patch
-@@ -1,8 +1,8 @@
- diff --git a/pthread_stop_world.c b/pthread_stop_world.c
--index b5d71e62..aed7b0bf 100644
-+index 2b45489..0e6d8ef 100644
- --- a/pthread_stop_world.c
- +++ b/pthread_stop_world.c
--@@ -768,6 +768,8 @@ STATIC void GC_restart_handler(int sig)
-+@@ -776,6 +776,8 @@ STATIC void GC_restart_handler(int sig)
-  /* world is stopped.  Should not fail if it isn't.                      */
-  GC_INNER void GC_push_all_stacks(void)
-  {
-@@ -11,10 +11,10 @@ index b5d71e62..aed7b0bf 100644
-      GC_bool found_me = FALSE;
-      size_t nthreads = 0;
-      int i;
--@@ -851,6 +853,31 @@ GC_INNER void GC_push_all_stacks(void)
--           hi = p->altstack + p->altstack_size;
-+@@ -868,6 +870,31 @@ GC_INNER void GC_push_all_stacks(void)
-+             hi = p->altstack + p->altstack_size;
-+ #         endif
-            /* FIXME: Need to scan the normal stack too, but how ? */
--           /* FIXME: Assume stack grows down */
- +        } else {
- +          if (pthread_getattr_np(p->id, &pattr)) {
- +            ABORT("GC_push_all_stacks: pthread_getattr_np failed!");
-@@ -41,5 +41,5 @@ index b5d71e62..aed7b0bf 100644
- +          #error "STACK_GROWS_UP not supported in boost_coroutine2 (as of june 2021), so we don't support it in Nix."
- +          #endif
-          }
--         GC_push_all_stack_sections(lo, hi, traced_stack_sect);
-- #       ifdef STACK_GROWS_UP
-+ #       ifdef STACKPTR_CORRECTOR_AVAILABLE
-+           if (GC_sp_corrector != 0)
+`changelog-d` had an unnecessarily large runtime closure.
+
+## Description of changes
+
+- Use `justStaticExecutables`
+  - Make `changelog-d` a top level package
+- Refactor
+
+The combined PR diff doesn't understand the file move, so it's easier to review individual commits.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268487
+base-commit: e98183be079f66bc6e880465087741e2284561c0

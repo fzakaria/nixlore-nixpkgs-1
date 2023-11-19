@@ -1,30 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dec05eba" <dec05eba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubedock: init at 0.14.1
-Date: Sun, 19 Nov 2023 16:40:32 +0000
-Message-ID: <268352.rc1398444288@nixpkgs.nixlore.dev>
-In-Reply-To: <268352.patch.cbc2d7cbfe96@nixpkgs.nixlore.dev>
-References: <268352@nixpkgs.nixlore.dev> <268352.patch.cbc2d7cbfe96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder: 1.0.0 -> unstable-2023.11.18
+Date: Sun, 19 Nov 2023 16:41:01 +0000
+Message-ID: <268443.rc1398444726@nixpkgs.nixlore.dev>
+In-Reply-To: <268443.rc1398361214@nixpkgs.nixlore.dev>
+References: <268443@nixpkgs.nixlore.dev> <268443.rc1398361214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268352#discussion_r1398444288
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268443#discussion_r1398444726
+X-GitHub-Login: dec05eba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kubedock/default.nix b/pkgs/development/tools/kubedock/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  CGO_ENABLED = 0;
-> +
-> +  meta = with lib; {
-> +    description = "Minimal implementation of the Docker API that will orchestrate containers on a Kubernetes cluster";
-> +    homepage = "https://github.com/joyrex2001/kubedock";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ mausch ];
+> diff --git a/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix b/pkgs/applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix
+> @@ -33,7 +41,8 @@ stdenv.mkDerivation rec {
+>      install -Dt $out/bin/ gpu-screen-recorder-gtk
+>      install -Dt $out/share/applications/ gpu-screen-recorder-gtk.desktop
+>  
+> -    wrapProgram $out/bin/gpu-screen-recorder-gtk --prefix PATH : ${lib.makeBinPath [ gpu-screen-recorder ]}
+> +    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ gpu-screen-recorder ]})
+> +    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libglvnd ]})
 
-```suggestion
-    maintainers = with maintainers; [ mausch ];
-    mainProgram = "kubedock";
-```
+Oh I see what the issue is. gpu-screen-recorder in the default.nix file refers to a very old commit (d6cf3b73549f48bb1a640e6359fc45ee776b7188) while the gtk gui refers to the latest commit. The gpu screen recorder cli should also refer to the latest commit. But that should be fixed if you use the tar files mentioned in the other comment. In general the gtk gui and the gpu screen recorder command line tool should be code from the same date.

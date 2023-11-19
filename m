@@ -1,33 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "carstoid" <carstoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wob: 0.14.2 -> 0.15.1
-Date: Sun, 19 Nov 2023 14:05:50 +0000
-Message-ID: <268424.c1817865714@nixpkgs.nixlore.dev>
-In-Reply-To: <268424@nixpkgs.nixlore.dev>
-References: <268424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add writable option to services.ttyd
+Date: Sun, 19 Nov 2023 14:09:15 +0000
+Message-ID: <268504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268424#issuecomment-1817865714
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268504
+X-GitHub-Login: carstoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds fine for me, but I think we'd want to wait until the 23.11 branch-off before merging. [0.15.0 has this breaking change](https://github.com/francma/wob/releases/tag/0.15):
+addresses breaking change in ttyd 1.7.4, where the web terminal is now readonly by default, by providing a new option "writable"
 
-> Replace inputting colors via stdin with styles in wob.ini
+see issue https://github.com/NixOS/nixpkgs/issues/268501
 
------
-
-Result of `nixpkgs-review pr 268424` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- wob
-
------
-
-Result of `nixpkgs-review pr 268424` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- wob
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268504
+base-commit: d24767aa8b609be59306861f16a4e8bc24723099

@@ -1,27 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] powerdns-admin: fix build
-Date: Sun, 19 Nov 2023 19:58:07 +0000
-Message-ID: <264232.rc1398485010@nixpkgs.nixlore.dev>
-In-Reply-To: <264232.rc1384713052@nixpkgs.nixlore.dev>
-References: <264232@nixpkgs.nixlore.dev> <264232.rc1384713052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreutils: 9.3 -> 9.4
+Date: Sun, 19 Nov 2023 21:14:12 +0000
+Message-ID: <264215.rc1398495358@nixpkgs.nixlore.dev>
+In-Reply-To: <264215.patch.f2c11e562741@nixpkgs.nixlore.dev>
+References: <264215@nixpkgs.nixlore.dev> <264215.patch.f2c11e562741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264232#discussion_r1398485010
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264215#discussion_r1398495358
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-seasurf/default.nix b/pkgs/development/python-modules/flask-seasurf/default.nix
-> @@ -12,6 +12,29 @@ buildPythonPackage rec {
-> [...]
-> +      --replace "client.set_cookie('www.example.com', self.csrf._csrf_name, token)" "client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')" \
-> +      --replace "c.delete('/foo/baz'," "c.delete('/foo/baz', content_type='application/json'," \
-> +
-> +    # Headers need to specify a content type
-> +    sed -i "s#\(post\|delete\)(\(u\?'[^']*'\(, headers=headers\)\?\))#\1(\2, content_type='application/json')#g" test_seasurf.py
-> +
-> +    # Disable some tests
-> +    sed -i "s#\(\(test_header_set_on_post\|test_https_good_referer\|test_https_referer_check_disabled\)(self):\)#\1\n        return#g" test_seasurf.py
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -77,8 +77,6 @@ stdenv.mkDerivation rec {
+>        echo "int main() { return 77; }" > gnulib-tests/test-getlogin.c
+>      ''
+>    ])) + (optionalString stdenv.isAarch64 ''
+> -    sed '2i print "Skipping tail assert test"; exit 77' -i ./tests/tail-2/assert.sh
+> -
+>      # Sometimes fails: https://github.com/NixOS/nixpkgs/pull/143097#issuecomment-954462584
+>      sed '2i echo Skipping cut huge range test && exit 77' -i ./tests/misc/cut-huge-range.sh
 
-The fix is commonly to add the disabled tests to `disabledTests`
+file was moved https://github.com/coreutils/coreutils/blob/15925d0e5b80467c354fe27cb1205d6b6e3da11d/tests%2Fcut%2Fcut-huge-range.sh so build fails
+
+```suggestion
+    sed '2i echo Skipping cut huge range test && exit 77' -i ./tests/cut/cut-huge-range.sh
+```

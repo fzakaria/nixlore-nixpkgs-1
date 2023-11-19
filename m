@@ -1,12 +1,12 @@
 From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Sun, 19 Nov 2023 05:27:03 +0000
-Message-ID: <265783.rc1398326283@nixpkgs.nixlore.dev>
+Date: Sun, 19 Nov 2023 05:29:21 +0000
+Message-ID: <265783.rc1398326483@nixpkgs.nixlore.dev>
 In-Reply-To: <265783.r1738544963@nixpkgs.nixlore.dev>
 References: <265783@nixpkgs.nixlore.dev> <265783.r1738544963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1398326283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1398326483
 X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
 > @@ -0,0 +1,304 @@
 > [...]
-> +      description = lib.mdDoc "User to run the program.";
-> +      default = "bwdc";
+> +    interval = mkOption {
+> +      type = types.str;
+> +      default = "*:0,15,30,45";
+> +      description = lib.mdDoc "The interval when to run the connector. This uses systemd's OnCalendar syntax.";
 > +    };
 > +
-> +    directory = mkOption {
-> +      type = types.path;
-> +      description = lib.mdDoc "Folder to store the config file.";
-> +      default = "/etc/bitwarden/bwdc";
+> +    ldap = mkOption {
+> +      description = lib.mdDoc "Options to configurate LDAP.";
 
-Is this really a good default?
+```suggestion
+      description = lib.mdDoc "Options to configure the LDAP connection.";
+```
+I'm not sure if `configurate` is technically a word, but it's certainly an uncommon one in comparison to `configure` :-)
 
-As I understand it, this directory is essentially a temporary work directory, with no permanent state storage or static config, so it's hardly suitable for `/etc`. I feel like the default location should be be in `/tmp`, or even `/run` (so it stays in RAM instead of on disk, increasing the security of the secrets).
-
-Can you comment a little more about what all actually goes in this directory, its lifetime, and sensitivity? It's hard to set up a test environment for this so I can actually watch what it does.
-
-(Also, the description seems a little inaccurate to what this directory is actually used for.)
+Also, be a little more clear about what the options pertain to.

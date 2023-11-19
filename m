@@ -1,37 +1,15 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "pio2398" <pio2398@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] changelog-d: Add shell completions
-Date: Sun, 19 Nov 2023 11:41:30 +0000
-Message-ID: <268487.patch.9f4a3df2e739@nixpkgs.nixlore.dev>
-In-Reply-To: <268487@nixpkgs.nixlore.dev>
-References: <268487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: fix bcachefs filesystem with symlinks
+Date: Sun, 19 Nov 2023 11:48:52 +0000
+Message-ID: <268127.c1817830387@nixpkgs.nixlore.dev>
+In-Reply-To: <268127@nixpkgs.nixlore.dev>
+References: <268127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268487/commits/9f4a3df2e739c43e116a5f37eab86d7b211111da
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268127#issuecomment-1817830387
+X-GitHub-Login: pio2398
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/changelog-d/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ch/changelog-d/package.nix b/pkgs/by-name/ch/changelog-d/package.nix
-index 2bccb02a2eb2..10d4ad1ae355 100644
---- a/pkgs/by-name/ch/changelog-d/package.nix
-+++ b/pkgs/by-name/ch/changelog-d/package.nix
-@@ -8,7 +8,13 @@
- let
-   hsPkg = haskellPackages.changelog-d;
- 
--  haskellModifications = haskell.lib.justStaticExecutables;
-+  addCompletions = haskellPackages.generateOptparseApplicativeCompletions ["changelog-d"];
-+
-+  haskellModifications =
-+    lib.flip lib.pipe [
-+      addCompletions
-+      haskell.lib.justStaticExecutables
-+    ];
- 
-   mkDerivationOverrides = finalAttrs: oldAttrs: {
- 
+I can confirm that this fix is working. Thank you, as I don't have to disable encryption.

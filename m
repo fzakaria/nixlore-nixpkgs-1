@@ -1,27 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
-Date: Sun, 19 Nov 2023 02:28:05 +0000
-Message-ID: <265771.rc1398310242@nixpkgs.nixlore.dev>
-In-Reply-To: <265771.rc1398309919@nixpkgs.nixlore.dev>
-References: <265771@nixpkgs.nixlore.dev> <265771.rc1398309919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
+Date: Sun, 19 Nov 2023 05:22:15 +0000
+Message-ID: <265783.rc1398325812@nixpkgs.nixlore.dev>
+In-Reply-To: <265783.r1738544963@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev> <265783.r1738544963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1398310242
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1398325812
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
-> @@ -1,65 +1,185 @@
+> diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
+> @@ -0,0 +1,304 @@
 > [...]
-> -    runHook postInstall
-> +  postPatch = ''
-> +    # disable pre-build script and change distribution dir from an URL to src
-> +    substituteInPlace tauri.conf.json \
-> +      --replace '"beforeBuildCommand": "pnpm build",' '"beforeBuildCommand": "",' \
-> +      --replace '"distDir": "https://discord.com/app",' '"distDir": "src",'
-> +    # Strip autoupdater
-> +    sed -i -e '/"updater\*"/d' tauri.conf.json
+> +}:
+> +with lib; let
+> +  cfg = config.services.bitwarden-directory-connector;
+> +
+> +  ldap_data = builtins.toJSON cfg.ldap;
+> +  sync_data = builtins.toJSON cfg.sync;
+> +in {
+> +  imports = [];
 
-You could use some sed magic or `hjson` to fix the json file, or replace the sed with a `jq` or `dasel` operation
+```suggestion
+```
+Unnecessary.

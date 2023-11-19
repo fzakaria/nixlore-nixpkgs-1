@@ -1,46 +1,44 @@
-From: "tribals" <tribals@users.noreply.github.com>
+From: "Anthony" <anthony@example.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix failing build of `xkcdpass` due to non-deterministic test
-Date: Sun, 19 Nov 2023 17:29:14 +0000
-Message-ID: <268540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Fix failing build of xkcdpass due to non-dt test
+Date: Sun, 19 Nov 2023 17:29:15 +0000
+Message-ID: <268540.patch.2c2bc861647c@nixpkgs.nixlore.dev>
+In-Reply-To: <268540@nixpkgs.nixlore.dev>
+References: <268540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268540/commits/2c2bc861647c9b9524899b0695523553b06a27ff
 X-GitHub-Login: tribals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Trying to fix this build: https://hydra.nixos.org/build/240490554
-
-ZHF: #265948
-
-@balsoft
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268540
-base-commit: 07342257421ba44af6c15f953c952778455cbf6c
+ pkgs/development/python-modules/xkcdpass/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/python-modules/xkcdpass/default.nix b/pkgs/development/python-modules/xkcdpass/default.nix
+index 0d11e9df8c1b..10eea5025117 100644
+--- a/pkgs/development/python-modules/xkcdpass/default.nix
++++ b/pkgs/development/python-modules/xkcdpass/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , installShellFiles
+ , pytestCheckHook
+ , pythonAtLeast
+@@ -19,6 +20,13 @@ buildPythonPackage rec {
+     hash = "sha256-zEgC3tTQ6kwDovHPHRTvYndWVF79DpnAX454VDZiedE=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/redacted/XKCD-password-generator/commit/72d174a82822af1934c94de1b66fd956230142f5.patch";
++      hash = "sha256-GES40GHM0+Zx8bRceCy9/fOHJVlWZ7TCLfzhZczjfTE=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     installShellFiles
+   ];

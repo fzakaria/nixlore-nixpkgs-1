@@ -1,16 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.responses: 0.23.3 -> 0.24.0
-Date: Sun, 19 Nov 2023 19:22:41 +0000
-Message-ID: <265338.c1817952359@nixpkgs.nixlore.dev>
-In-Reply-To: <265338@nixpkgs.nixlore.dev>
-References: <265338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add stenv.cc.cc.lib to fix loading shared libraries: libstdc++.so.6
+Date: Sun, 19 Nov 2023 21:55:06 +0000
+Message-ID: <265275.c1817989610@nixpkgs.nixlore.dev>
+In-Reply-To: <265275@nixpkgs.nixlore.dev>
+References: <265275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265338#issuecomment-1817952359
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265275#issuecomment-1817989610
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.responses python311Packages.google-auth python311Packages.detect-secrets
- python311Packages.pygitguardian
+Should be fixed on master.

@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustc: add a compiler wrapper
-Date: Sun, 19 Nov 2023 10:16:23 +0000
-Message-ID: <267876.rc1398371380@nixpkgs.nixlore.dev>
-In-Reply-To: <267876.rc1396308200@nixpkgs.nixlore.dev>
-References: <267876@nixpkgs.nixlore.dev> <267876.rc1396308200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Elisp updates
+Date: Sun, 19 Nov 2023 10:21:30 +0000
+Message-ID: <267871.c1817811447@nixpkgs.nixlore.dev>
+In-Reply-To: <267871@nixpkgs.nixlore.dev>
+References: <267871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267876#discussion_r1398371380
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267871#issuecomment-1817811447
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/rustc-wrapper/default.nix b/pkgs/build-support/rust/rustc-wrapper/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    description = "${rustc.meta.description} (wrapper script)";
-> +    priority = 10;
-> +  };
-> +} ''
-> +  mkdir -p $out/bin
-> +  ln -s ${rustc}/bin/* $out/bin
-> +  rm $out/bin/rustc
-> +  substituteAll ${./rustc-wrapper.sh} $out/bin/rustc
-
-Another small reason to keep it in a standalone script file is that we can run shellcheck on it, to minimize bash footguns.
+Shouldn't those two PRs be submitted against staging?

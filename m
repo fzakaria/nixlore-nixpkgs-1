@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deltachat-desktop: 1.41.1 -> 1.41.2
-Date: Sun, 19 Nov 2023 22:14:03 +0000
-Message-ID: <267870.r1738738198@nixpkgs.nixlore.dev>
-In-Reply-To: <267870@nixpkgs.nixlore.dev>
-References: <267870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.27.7 -> 3.27.8
+Date: Sun, 19 Nov 2023 23:10:09 +0000
+Message-ID: <267795.r1738748549@nixpkgs.nixlore.dev>
+In-Reply-To: <267795@nixpkgs.nixlore.dev>
+References: <267795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267870#pullrequestreview-1738738198
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267795#pullrequestreview-1738748549
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-`python3.pkgs.deltachat` fails to build and a new version of deltachat-desktop is available.
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

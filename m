@@ -1,17 +1,15 @@
-From: "GoldsteinE" <GoldsteinE@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-mommy: 0.2.0 -> 0.3.1
-Date: Sun, 19 Nov 2023 18:59:39 +0000
-Message-ID: <267163.r1738705336@nixpkgs.nixlore.dev>
-In-Reply-To: <267163@nixpkgs.nixlore.dev>
-References: <267163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.werkzeug: 2.3.7 -> 2.3.8
+Date: Sun, 19 Nov 2023 19:53:18 +0000
+Message-ID: <267109.c1817960215@nixpkgs.nixlore.dev>
+In-Reply-To: <267109@nixpkgs.nixlore.dev>
+References: <267109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267163#pullrequestreview-1738705336
-X-GitHub-Login: GoldsteinE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267109#issuecomment-1817960215
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GoldsteinE <GoldsteinE@users.noreply.github.com>
+Well, cherry-picked to staging-next, `passthru.tests` successful for me on nixos x86_64.

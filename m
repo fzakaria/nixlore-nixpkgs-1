@@ -1,17 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.CoreSymbolication: fix C99 compilation
-Date: Sun, 19 Nov 2023 15:07:32 +0000
-Message-ID: <268519.r1738638586@nixpkgs.nixlore.dev>
-In-Reply-To: <268519@nixpkgs.nixlore.dev>
-References: <268519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] `lib.fileset`: Minor changes
+Date: Sun, 19 Nov 2023 15:08:14 +0000
+Message-ID: <268520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268519#pullrequestreview-1738638586
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268520
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Originally part of https://github.com/NixOS/nixpkgs/pull/267091, but should be done on its own:
+
+- Make fromSource's missing file error message more consistent with others, and add a test for it
+- Indent some function arguments
+- Fix an internal type
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+## Things done
+- [x] Ran the tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268520
+base-commit: d3deaacfb475a62ceba63f34672280029ad6c738

@@ -1,42 +1,40 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.linux-builder: set NIX_PATH nixpkgs to pkgs.path
-Date: Sun, 19 Nov 2023 15:37:43 +0000
-Message-ID: <268523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.linux-builder: set NIX_PATH nixpkgs to pkgs.path
+Date: Sun, 19 Nov 2023 15:37:44 +0000
+Message-ID: <268523.patch.0f0946889c16@nixpkgs.nixlore.dev>
+In-Reply-To: <268523@nixpkgs.nixlore.dev>
+References: <268523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268523/commits/0f0946889c16a2f226c6b914f018d94ab020dd26
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When using the darwin linux builder on macOS, the `$NIX_PATH` is not set inside of the virtual machine, meaning `nix-shell` and others fail. Setting the `nix.nixPath` like this, would fix that.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268523
-base-commit: ff3b4803547ab5377d4c0b482b7c5333edee6d00
+ nixos/modules/profiles/macos-builder.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
+index d48afed18f7e..782b0b1889d8 100644
+--- a/nixos/modules/profiles/macos-builder.nix
++++ b/nixos/modules/profiles/macos-builder.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, options, ... }:
++{ config, lib, options, pkgs, ... }:
+ 
+ let
+   keysDirectory = "/var/keys";
+@@ -14,7 +14,10 @@ in
+ {
+   imports = [
+     ../virtualisation/qemu-vm.nix
+-
++    # Setting NIX_PATH allows nix-shell and others to work by default
++    {
++      nix.nixPath = [ "nixpkgs=${pkgs.path}" ];
++    }
+     # Avoid a dependency on stateVersion
+     {
+       disabledModules = [

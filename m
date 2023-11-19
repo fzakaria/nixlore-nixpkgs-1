@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.strawberry-graphql: 0.208.0 -> 0.213.0
-Date: Sun, 19 Nov 2023 12:55:15 +0000
-Message-ID: <266916.closed.1700398515@nixpkgs.nixlore.dev>
-In-Reply-To: <266916@nixpkgs.nixlore.dev>
-References: <266916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] astyle: 3.1 -> 3.4.10
+Date: Sun, 19 Nov 2023 12:58:36 +0000
+Message-ID: <266927.rc1398395992@nixpkgs.nixlore.dev>
+In-Reply-To: <266927.rc1398188934@nixpkgs.nixlore.dev>
+References: <266927@nixpkgs.nixlore.dev> <266927.rc1398188934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266916
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266927#discussion_r1398395992
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/tools/misc/astyle/default.nix b/pkgs/development/tools/misc/astyle/default.nix
+> @@ -2,25 +2,20 @@
+> [...]
+> -
+>    nativeBuildInputs = [ cmake ];
+>  
+>    meta = with lib; {
+>      description = "Source code indenter, formatter, and beautifier for C, C++, C# and Java";
+>      homepage = "https://astyle.sourceforge.net/";
+>      license = licenses.lgpl3;
+> +    maintainers = with stdenv.lib.maintainers; [ carlossless ];
+
+Thanks! Adjusted this.

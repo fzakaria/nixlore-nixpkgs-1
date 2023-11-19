@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.strawberry-graphql: 0.208.0 -> 0.214.0
-Date: Sun, 19 Nov 2023 08:10:03 +0000
-Message-ID: <268296.merged.1700381403@nixpkgs.nixlore.dev>
-In-Reply-To: <268296@nixpkgs.nixlore.dev>
-References: <268296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder: 1.0.0 -> unstable-2023.11.18
+Date: Sun, 19 Nov 2023 08:11:08 +0000
+Message-ID: <268443.c1817782085@nixpkgs.nixlore.dev>
+In-Reply-To: <268443@nixpkgs.nixlore.dev>
+References: <268443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268296
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268443#issuecomment-1817782085
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30f3e44c698b32d9404c791185fa8a81885c6f2b.
+For mergers, please use squash for merging to fixup the commit message from the current one to `gpu-screen-recorder: 1.0.0 -> 2023.11.18` (as changed in the pull request title already)

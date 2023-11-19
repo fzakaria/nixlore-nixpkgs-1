@@ -1,51 +1,44 @@
-From: "Marc Jakobi" <marc.jakobi@tiko.energy>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrapNeovimUnstable: add appName option
-Date: Sun, 19 Nov 2023 00:37:13 +0000
-Message-ID: <268412.patch.1995ef6b50c3@nixpkgs.nixlore.dev>
-In-Reply-To: <268412@nixpkgs.nixlore.dev>
-References: <268412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typioca: 2.6.0 -> 2.7.0
+Date: Sun, 19 Nov 2023 00:37:37 +0000
+Message-ID: <268413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268412/commits/1995ef6b50c343c0b1d1ccb8a371d6351ce1f7f3
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268413
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/neovim/wrapper.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Diff: https://github.com/bloznelis/typioca/compare/2.6.0...2.7.0
 
-diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-index d61a2fe5e5a8..3393525a0c13 100644
---- a/pkgs/applications/editors/neovim/wrapper.nix
-+++ b/pkgs/applications/editors/neovim/wrapper.nix
-@@ -14,7 +14,9 @@ neovim-unwrapped:
- 
- let
-   wrapper = {
--      extraName ? ""
-+    # NVIM_APPNAME. If set, an alias is created.
-+      appName ? null
-+    , extraName ? if appName == null then "" else appName
-     # should contain all args but the binary. Can be either a string or list
-     , wrapperArgs ? []
-     # a limited RC script used only to generate the manifest for remote plugins
-@@ -66,6 +68,7 @@ let
-     finalMakeWrapperArgs =
-       [ "${neovim-unwrapped}/bin/nvim" "${placeholder "out"}/bin/nvim" ]
-       ++ [ "--set" "NVIM_SYSTEM_RPLUGIN_MANIFEST" "${placeholder "out"}/rplugin.vim" ]
-+      ++ lib.optionals (appName != null) [ "--set" "NVIM_APPNAME" appName ]
-       ++ lib.optionals wrapRc [ "--add-flags" "-u ${writeText "init.vim" neovimRcContent}" ]
-       ++ commonWrapperArgs
-       ;
-@@ -110,6 +113,9 @@ let
-       + lib.optionalString finalAttrs.viAlias ''
-         ln -s $out/bin/nvim $out/bin/vi
-       ''
-+      + lib.optionalString (appName != null) ''
-+        ln -s $out/bin/nvim $out/bin/${appName}
-+      ''
-       + lib.optionalString (manifestRc != null) (let
-         manifestWrapperArgs =
-           [ "${neovim-unwrapped}/bin/nvim" "${placeholder "out"}/bin/nvim-wrapper" ] ++ commonWrapperArgs;
+Changelog: https://github.com/bloznelis/typioca/releases/tag/2.7.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268413
+base-commit: 0192fcc944171f19374c7e75ac1b2d12717c6367

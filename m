@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.adafruit-nrfutil: 1 -> 0.5.3.post17
-Date: Sun, 19 Nov 2023 21:46:11 +0000
-Message-ID: <268564.merged.1700430371@nixpkgs.nixlore.dev>
-In-Reply-To: <268564@nixpkgs.nixlore.dev>
-References: <268564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keedump: init at 0.1.0
+Date: Sun, 19 Nov 2023 21:52:06 +0000
+Message-ID: <268586.c1817988873@nixpkgs.nixlore.dev>
+In-Reply-To: <268586@nixpkgs.nixlore.dev>
+References: <268586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268564
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268586#issuecomment-1817988873
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c03834573b0b6b86c0df08696f19aaa68ef54257.
+Result of `nixpkgs-review pr 268586` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- keedump

@@ -1,15 +1,15 @@
-From: "arbv" <arbv@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel update to 6.6.0 breaks CIFS/SMB mounting for DNS-based share addresses
-Date: Sun, 19 Nov 2023 18:24:47 +0000
-Message-ID: <265521.c1817938158@nixpkgs.nixlore.dev>
-In-Reply-To: <265521@nixpkgs.nixlore.dev>
-References: <265521@nixpkgs.nixlore.dev>
+Subject: Re: DaVinci Resolve unstable (v18.5.1) - `GLIBC_2.2.5' not found
+Date: Sun, 19 Nov 2023 18:48:28 +0000
+Message-ID: <265476.c1817943875@nixpkgs.nixlore.dev>
+In-Reply-To: <265476@nixpkgs.nixlore.dev>
+References: <265476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265521#issuecomment-1817938158
-X-GitHub-Login: arbv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265476#issuecomment-1817943875
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have encountered the same bug, are there any other ways to resolve it apart from switching to mounting via IP addresses?
+I’ve included a quick fix in https://github.com/NixOS/nixpkgs/pull/255577

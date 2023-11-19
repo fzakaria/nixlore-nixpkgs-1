@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] astyle: 3.1 -> 3.4.10
-Date: Sun, 19 Nov 2023 13:07:56 +0000
-Message-ID: <266927.merged.1700399276@nixpkgs.nixlore.dev>
-In-Reply-To: <266927@nixpkgs.nixlore.dev>
-References: <266927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: 2023.2.4 -> 2023.10.24
+Date: Sun, 19 Nov 2023 14:46:09 +0000
+Message-ID: <266877.c1817875990@nixpkgs.nixlore.dev>
+In-Reply-To: <266877@nixpkgs.nixlore.dev>
+References: <266877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266927
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266877#issuecomment-1817875990
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 661c25715ee739bf8f2b82dc48cceb61111180ae.
+@berdario you're marked as the maintainer, can you take a look? (Not sure what the etiquette around pings is, I expected ofborg to automatically assign some reviewers.)

@@ -1,50 +1,161 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] changelog-d: init / `justStaticExecutables`
-Date: Sun, 19 Nov 2023 11:41:23 +0000
-Message-ID: <268487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] changelog-d: init
+Date: Sun, 19 Nov 2023 11:41:24 +0000
+Message-ID: <268487.patch.2e1a09931837@nixpkgs.nixlore.dev>
+In-Reply-To: <268487@nixpkgs.nixlore.dev>
+References: <268487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268487/commits/2e1a0993183796f2beb47d413da25742c865a4b7
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation
-
-`changelog-d` had an unnecessarily large runtime closure.
-
-## Description of changes
-
-- Use `justStaticExecutables`
-  - Make `changelog-d` a top level package
-- Refactor
-
-The combined PR diff doesn't understand the file move, so it's easier to review individual commits.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Move the overrides to top-level (pkgs/by-name).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268487
-base-commit: e98183be079f66bc6e880465087741e2284561c0
+ pkgs/by-name/ch/changelog-d/package.nix       | 62 +++++++++++++++++++
+ .../haskell-modules/non-hackage-packages.nix  |  2 +-
+ .../misc/haskell/changelog-d/default.nix      | 51 ---------------
+ 3 files changed, 63 insertions(+), 52 deletions(-)
+ create mode 100644 pkgs/by-name/ch/changelog-d/package.nix
+ delete mode 100644 pkgs/development/misc/haskell/changelog-d/default.nix
+
+diff --git a/pkgs/by-name/ch/changelog-d/package.nix b/pkgs/by-name/ch/changelog-d/package.nix
+new file mode 100644
+index 000000000000..770673714475
+--- /dev/null
++++ b/pkgs/by-name/ch/changelog-d/package.nix
+@@ -0,0 +1,62 @@
++{
++  cabal2nix,
++  lib,
++  haskell,
++  haskellPackages,
++  runCommand,
++  writeShellApplication,
++}:
++
++let
++  hsPkg = haskellPackages.changelog-d;
++
++  haskellModifications = x: x;
++
++  mkDerivationOverrides = finalAttrs: oldAttrs: {
++
++    version = oldAttrs.version + "-git-${lib.strings.substring 0 7 oldAttrs.src.rev}";
++
++    passthru.updateScript = lib.getExe (writeShellApplication {
++      name = "update-changelog-d";
++      runtimeInputs = [
++        cabal2nix
++      ];
++      text = ''
++        cd pkgs/development/misc/haskell/changelog-d
++        cabal2nix https://codeberg.org/fgaz/changelog-d >changelog-d.nix
++      '';
++    });
++    passthru.tests = {
++      basic = runCommand "changelog-d-basic-test" {
++          nativeBuildInputs = [ finalAttrs.finalPackage ];
++        } ''
++          mkdir changelogs
++          cat > changelogs/config <<EOF
++          organization: NixOS
++          repository: boondoggle
++          EOF
++          cat > changelogs/a <<EOF
++          synopsis: Support numbers with incrementing base-10 digits
++          issues: #1234
++          description: {
++          This didn't work before.
++          }
++          EOF
++          changelog-d changelogs >$out
++          cat -n $out
++          echo Checking the generated output
++          set -x
++          grep -F 'Support numbers with incrementing base-10 digits' $out >/dev/null
++          grep -F 'https://github.com/NixOS/boondoggle/issues/1234' $out >/dev/null
++          set +x
++        '';
++    };
++
++    meta = oldAttrs.meta // {
++      homepage = "https://codeberg.org/fgaz/changelog-d";
++      maintainers = [ lib.maintainers.roberth ];
++    };
++
++  };
++in
++  (haskellModifications hsPkg).overrideAttrs mkDerivationOverrides
+diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
+index f78e333ae1d7..81dae23301d6 100644
+--- a/pkgs/development/haskell-modules/non-hackage-packages.nix
++++ b/pkgs/development/haskell-modules/non-hackage-packages.nix
+@@ -7,7 +7,7 @@
+ # files.
+ self: super: {
+ 
+-  changelog-d = self.callPackage ../misc/haskell/changelog-d {};
++  changelog-d = self.callPackage ../misc/haskell/changelog-d/changelog-d.nix {};
+ 
+   dconf2nix = self.callPackage ../tools/haskell/dconf2nix/dconf2nix.nix { };
+ 
+diff --git a/pkgs/development/misc/haskell/changelog-d/default.nix b/pkgs/development/misc/haskell/changelog-d/default.nix
+deleted file mode 100644
+index e4ba565808cf..000000000000
+--- a/pkgs/development/misc/haskell/changelog-d/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{ callPackage
+-, lib
+-, pkgs
+-}:
+-
+-(callPackage ./changelog-d.nix { }).overrideAttrs (finalAttrs: oldAttrs: {
+-
+-  version = oldAttrs.version + "-git-${lib.strings.substring 0 7 oldAttrs.src.rev}";
+-
+-  passthru.updateScript = lib.getExe (pkgs.writeShellApplication {
+-    name = "update-changelog-d";
+-    runtimeInputs = [
+-      pkgs.cabal2nix
+-    ];
+-    text = ''
+-      cd pkgs/development/misc/haskell/changelog-d
+-      cabal2nix https://codeberg.org/fgaz/changelog-d >changelog-d.nix
+-    '';
+-  });
+-  passthru.tests = {
+-    basic = pkgs.runCommand "changelog-d-basic-test" {
+-        nativeBuildInputs = [ finalAttrs.finalPackage ];
+-      } ''
+-        mkdir changelogs
+-        cat > changelogs/config <<EOF
+-        organization: NixOS
+-        repository: boondoggle
+-        EOF
+-        cat > changelogs/a <<EOF
+-        synopsis: Support numbers with incrementing base-10 digits
+-        issues: #1234
+-        description: {
+-        This didn't work before.
+-        }
+-        EOF
+-        changelog-d changelogs >$out
+-        cat -n $out
+-        echo Checking the generated output
+-        set -x
+-        grep -F 'Support numbers with incrementing base-10 digits' $out >/dev/null
+-        grep -F 'https://github.com/NixOS/boondoggle/issues/1234' $out >/dev/null
+-        set +x
+-      '';
+-  };
+-
+-  meta = oldAttrs.meta // {
+-    homepage = "https://codeberg.org/fgaz/changelog-d";
+-    maintainers = [ lib.maintainers.roberth ];
+-  };
+-
+-})

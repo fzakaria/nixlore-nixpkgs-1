@@ -1,22 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: add option to boot from systemd-stub
-Date: Sun, 19 Nov 2023 15:26:11 +0000
-Message-ID: <265273.rc1398420866@nixpkgs.nixlore.dev>
-In-Reply-To: <265273.rc1393384309@nixpkgs.nixlore.dev>
-References: <265273@nixpkgs.nixlore.dev> <265273.rc1393384309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.editableInstallHook: init
+Date: Sun, 19 Nov 2023 16:13:18 +0000
+Message-ID: <265375.c1817901032@nixpkgs.nixlore.dev>
+In-Reply-To: <265375@nixpkgs.nixlore.dev>
+References: <265375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265273#discussion_r1398420866
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265375#issuecomment-1817901032
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -7,13 +7,21 @@ let
->  
->    efi = config.boot.loader.efi;
->  
-> +  systemdUkify = pkgs.systemdMinimal.override {
+I use its functionality daily and am quite happy with it, I think killing it off completely is unconscionable.
 
-But ukify is small enough, this is not a big deal IMHO.
+But it’s completely broken in its current form, leaving it as it is makes it harder than necessary to experiment with or recommend alternatives, and excising it needs to go through staging.
+
+This PR keeps functionality the same while accomplishing that. Once it’s in we can work on improving its operation without staging headaches and with a more consistent and “knowing what you signed up for” interface.

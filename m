@@ -1,21 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-language-server: fix build with clang 12+
-Date: Sun, 19 Nov 2023 21:45:25 +0000
-Message-ID: <268579.c1817987296@nixpkgs.nixlore.dev>
-In-Reply-To: <268579@nixpkgs.nixlore.dev>
-References: <268579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.adafruit-nrfutil: 1 -> 0.5.3.post17
+Date: Sun, 19 Nov 2023 21:46:01 +0000
+Message-ID: <268564.r1738731533@nixpkgs.nixlore.dev>
+In-Reply-To: <268564@nixpkgs.nixlore.dev>
+References: <268564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268579#issuecomment-1817987296
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268564#pullrequestreview-1738731533
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268579` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+`nixpkgs-review` happy, executable runs, macos 10.15 & nixos x86_64
 
-- lua-language-server
-- lunarvim
-- vscode-extensions.sumneko.lua
+Reviewed-by: risicle <risicle@users.noreply.github.com>

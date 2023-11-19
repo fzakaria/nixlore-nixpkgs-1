@@ -1,38 +1,20 @@
-From: "Bob van der Linden" <bobvanderlinden@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] git-cola: fix package version
-Date: Sun, 19 Nov 2023 20:49:18 +0000
-Message-ID: <268577.patch.8305b2cd82fe@nixpkgs.nixlore.dev>
-In-Reply-To: <268577@nixpkgs.nixlore.dev>
-References: <268577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-23.05] changelog-d: init / `justStaticExecutables`
+Date: Sun, 19 Nov 2023 20:49:47 +0000
+Message-ID: <268578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268577/commits/8305b2cd82fed26c3af8ff6989a04bd699f21692
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268578
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use setuptools-scm and SETUPTOOLS_SCM_PRETEND_VERSION to force the
-python package to be versioned the same as the Nix package without
-relying on .git being available.
----
- pkgs/applications/version-management/git-cola/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-23.05`, triggered by a label in #268487.
 
-diff --git a/pkgs/applications/version-management/git-cola/default.nix b/pkgs/applications/version-management/git-cola/default.nix
-index c5a78eb3ef28..9965d7366a3b 100644
---- a/pkgs/applications/version-management/git-cola/default.nix
-+++ b/pkgs/applications/version-management/git-cola/default.nix
-@@ -11,9 +11,11 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-LNzsG6I4InygpfbzTikJ1gxTFkVrkDV1eS0CJwKT26A=";
-   };
- 
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-   buildInputs = lib.optionals stdenv.isLinux [ qt5.qtwayland ];
-   propagatedBuildInputs = with python3Packages; [ git pyqt5 qtpy send2trash ];
--  nativeBuildInputs = [ gettext qt5.wrapQtAppsHook ];
-+  nativeBuildInputs = with python3Packages; [ setuptools-scm gettext qt5.wrapQtAppsHook ];
-   nativeCheckInputs = with python3Packages; [ git pytestCheckHook ];
- 
-   disabledTestPaths = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268578
+base-commit: 5a651eca6fa25cb0048a7025aa7db862b5593d08

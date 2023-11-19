@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.fileset.fileFilter`: Predicate attribute for file extension
-Date: Sun, 19 Nov 2023 00:35:42 +0000
-Message-ID: <266362.c1817701209@nixpkgs.nixlore.dev>
-In-Reply-To: <266362@nixpkgs.nixlore.dev>
-References: <266362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.tests.release: build nix without flaky aws-sdk-cpp
+Date: Sun, 19 Nov 2023 04:17:15 +0000
+Message-ID: <266443.rc1398319805@nixpkgs.nixlore.dev>
+In-Reply-To: <266443.rc1391962269@nixpkgs.nixlore.dev>
+References: <266443@nixpkgs.nixlore.dev> <266443.rc1391962269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266362#issuecomment-1817701209
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266443#discussion_r1398319805
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, added tests and made sure the docs are accurate. I'd say let's have this!
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -40537,6 +40537,19 @@ with pkgs;
+> [...]
+> +  # CI.  Bonus: the tests build way faster.
+> +  nixVersions-without-aws-sdk =
+> +    builtins.mapAttrs (_: pkg:
+> +      if lib.isDerivation pkg
+> +      then pkg.override { withAWS = false; }
+> +      else pkg)
+> +      nixVersions;
+> +
+
+Thanks for catching that!

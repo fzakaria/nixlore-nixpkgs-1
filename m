@@ -1,15 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.linux-builder: set NIX_PATH nixpkgs to pkgs.path
-Date: Sun, 19 Nov 2023 19:44:28 +0000
-Message-ID: <268523.closed.1700423068@nixpkgs.nixlore.dev>
-In-Reply-To: <268523@nixpkgs.nixlore.dev>
-References: <268523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.53.2 -> 0.53.4
+Date: Sun, 19 Nov 2023 19:45:02 +0000
+Message-ID: <268543.r1738713204@nixpkgs.nixlore.dev>
+In-Reply-To: <268543@nixpkgs.nixlore.dev>
+References: <268543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268523
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268543#pullrequestreview-1738713204
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM,
+
+Thank you :)
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

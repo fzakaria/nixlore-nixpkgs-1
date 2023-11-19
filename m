@@ -1,33 +1,31 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] nixos/cinnamon: switch to xdg.portal.configPackages
-Date: Sun, 19 Nov 2023 14:52:10 +0000
-Message-ID: <268515.patch.9247bdfce74a@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] nixos/rl-2405: Mention Cinnamon 6.0 update
+Date: Sun, 19 Nov 2023 14:52:11 +0000
+Message-ID: <268515.patch.74065b185849@nixpkgs.nixlore.dev>
 In-Reply-To: <268515@nixpkgs.nixlore.dev>
 References: <268515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268515/commits/9247bdfce74a8e6b22892c1ad3b3ecf263a727a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268515/commits/74065b1858490a3fc0d2b80033d0a74996844c3e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will make sure the config is in sync with upstream.
 ---
- nixos/modules/services/x11/desktop-managers/cinnamon.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index a882bb140d21..e9cadf219468 100644
---- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -200,8 +200,7 @@ in
-         })
-       ];
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index b6b343145d78..c6ff5e8eff31 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -27,6 +27,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
--      # https://salsa.debian.org/cinnamon-team/cinnamon/-/commit/f87c64f8d35ba406eb11ad442989a0716f6620cf#
--      xdg.portal.config.x-cinnamon.default = mkDefault [ "xapp" "gtk" ];
-+      xdg.portal.configPackages = mkDefault [ pkgs.cinnamon.cinnamon-common ];
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-       # Override GSettings schemas
-       environment.sessionVariables.NIX_GSETTINGS_OVERRIDES_DIR = "${nixos-gsettings-overrides}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
++- Cinnamon has been updated to 6.0. Please beware that the [Wayland session](https://blog.linuxmint.com/?p=4591) is still experimental in this release.
++
+ - Programs written in [Nim](https://nim-lang.org/) are built with libraries selected by lockfiles.
+   The `nimPackages` and `nim2Packages` sets have been removed.
+   See https://nixos.org/manual/nixpkgs/unstable#nim for more information.

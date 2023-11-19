@@ -1,31 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deltachat-desktop: 1.41.1 -> 1.41.2
-Date: Sun, 19 Nov 2023 21:57:38 +0000
-Message-ID: <267870.c1817990279@nixpkgs.nixlore.dev>
-In-Reply-To: <267870@nixpkgs.nixlore.dev>
-References: <267870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] VoiceOfFaust: 1.1.4 -> 1.1.5
+Date: Sun, 19 Nov 2023 22:13:29 +0000
+Message-ID: <267970.rc1398504647@nixpkgs.nixlore.dev>
+In-Reply-To: <267970.rc1398493775@nixpkgs.nixlore.dev>
+References: <267970@nixpkgs.nixlore.dev> <267970.rc1398493775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267870#issuecomment-1817990279
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267970#discussion_r1398504647
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267870` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix b/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
+> @@ -16,35 +16,20 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ faust2jack faust2lv2 ];
+>  
+> -  runtimeInputs = [ pitchTracker ];
+> +  runtimeInputs = [ pitchTracker jack-example-tools ];
 
-  7 packages failed to build:
-
-- deltachat-cursed
-- deltachat-cursed.dist
-- kdeltachat
-- python310Packages.deltachat
-- python310Packages.deltachat.dist
-- python311Packages.deltachat
-- python311Packages.deltachat.dist
-
-  3 packages built:
-
-- deltachat-desktop
-- deltachat-repl
-- libdeltachat
+Thanks for the feedback.
+I removed that line.

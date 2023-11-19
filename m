@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.35.4 -> 0.35.25
-Date: Sun, 19 Nov 2023 12:30:14 +0000
-Message-ID: <268353.rc1398391334@nixpkgs.nixlore.dev>
-In-Reply-To: <268353.patch.6cf03bd317f0@nixpkgs.nixlore.dev>
-References: <268353@nixpkgs.nixlore.dev> <268353.patch.6cf03bd317f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.dvc: 3.30.0 -> 3.30.1, python311Packages.dvc-data: 2.21.2 -> 2.22.0
+Date: Sun, 19 Nov 2023 12:30:36 +0000
+Message-ID: <268460.merged.1700397036@nixpkgs.nixlore.dev>
+In-Reply-To: <268460@nixpkgs.nixlore.dev>
+References: <268460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268353#discussion_r1398391334
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268460
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/anytype/default.nix b/pkgs/applications/misc/anytype/default.nix
-> @@ -2,13 +2,13 @@
->  
->  let
->    pname = "anytype";
-> -  version = "0.35.4";
-> +  version = "0.35.25-beta";
-
-I can merge. Just want to know why you are updating this to an unreleased version instead to an release. Are there important fixes not present in any release?
+Merged into master as 704fbf49e2fad15ffdee4d2ca09c2b2bee2c0b33.

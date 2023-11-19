@@ -1,27 +1,15 @@
-From: "martind2000" <martind2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: xfce4-docklike-plugin
-Date: Sun, 19 Nov 2023 23:58:13 +0000
-Message-ID: <268605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: fix build with clang 12+
+Date: Sun, 19 Nov 2023 23:58:56 +0000
+Message-ID: <268579.merged.1700438336@nixpkgs.nixlore.dev>
+In-Reply-To: <268579@nixpkgs.nixlore.dev>
+References: <268579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268605
-X-GitHub-Login: martind2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268579
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A modern, minimalist taskbar for Xfce.
-
-Docklike Taskbar behaves similarly to many other desktop environments and operating systems. Wherein all application windows are grouped together as an icon and can be pinned to act as a launcher when the application is not running. Commonly referred to as a dock.
-
-**Metadata**
-
-* homepage URL: https://docs.xfce.org/panel-plugins/xfce4-docklike-plugin/start
-* source URL: https://gitlab.xfce.org/panel-plugins/xfce4-docklike-plugin/
-* license: gpl3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/268605
+Merged into master as 8df569f0d1ef72c9365ba6992d0b6abdede9ad73.

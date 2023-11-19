@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] haskell.compiler: stop reliance on LLVM 6 & 7; haskell.compiler.ghc884: remove at 8.8.4; llvmPackages_7: remove at 7.1.0
-Date: Sun, 19 Nov 2023 22:01:22 +0000
-Message-ID: <268509.c1817991157@nixpkgs.nixlore.dev>
-In-Reply-To: <268509@nixpkgs.nixlore.dev>
-References: <268509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: fix build with clang 16
+Date: Sun, 19 Nov 2023 22:01:36 +0000
+Message-ID: <268191.c1817991218@nixpkgs.nixlore.dev>
+In-Reply-To: <268191@nixpkgs.nixlore.dev>
+References: <268191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268509#issuecomment-1817991157
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268191#issuecomment-1817991218
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build maude, root5
+It might be a coincidence but I figured since the error originates from the patched file and they didn't update that derivation in home-manager since I had it working, it must be related.

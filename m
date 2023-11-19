@@ -1,15 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapNeovimUnstable: add appName option
-Date: Sun, 19 Nov 2023 00:43:29 +0000
-Message-ID: <268412.c1817702704@nixpkgs.nixlore.dev>
-In-Reply-To: <268412@nixpkgs.nixlore.dev>
-References: <268412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geomet: 1.0.0 -> 1.1.0
+Date: Sun, 19 Nov 2023 00:55:17 +0000
+Message-ID: <268290.c1817704773@nixpkgs.nixlore.dev>
+In-Reply-To: <268290@nixpkgs.nixlore.dev>
+References: <268290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268412#issuecomment-1817702704
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268290#issuecomment-1817704773
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268412` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Also looking good on linux.

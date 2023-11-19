@@ -1,43 +1,47 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] grpc: 1.59.1 -> 1.59.3
-Date: Sun, 19 Nov 2023 01:51:28 +0000
-Message-ID: <268425.patch.bfb4b03edafe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.grpcio: use PyPi tarball
+Date: Sun, 19 Nov 2023 01:51:29 +0000
+Message-ID: <268425.patch.478d6e7ac396@nixpkgs.nixlore.dev>
 In-Reply-To: <268425@nixpkgs.nixlore.dev>
 References: <268425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268425/commits/bfb4b03edafe661d02a5f3ba3eb04abeac6728b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268425/commits/478d6e7ac39654ec2ca5a0e8ef2d73948f0fe846
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/grpc/grpc/compare/v1.59.1...v1.59.3
-
-Changelog: https://github.com/grpc/grpc/releases/tag/v1.59.3
 ---
- pkgs/development/libraries/grpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/grpcio/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index daf3bad132d3..586dffd4262d 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
+index e8ea37c90448..a003d4659d60 100644
+--- a/pkgs/development/python-modules/grpcio/default.nix
++++ b/pkgs/development/python-modules/grpcio/default.nix
+@@ -1,5 +1,7 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , buildPythonPackage
++, fetchPypi
+ , grpc
+ , six
+ , protobuf
+@@ -14,9 +16,14 @@
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "grpc";
--  version = "1.59.1"; # N.B: if you change this, please update:
-+  version = "1.59.3"; # N.B: if you change this, please update:
-     # pythonPackages.grpcio-tools
-     # pythonPackages.grpcio-status
+ buildPythonPackage rec {
+-  inherit (grpc) src version;
+   pname = "grpcio";
+   format = "setuptools";
++  version = "1.59.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-eAD5lWinSgbr3M1BndG25jm0d9yvbad+pwL4+xTOX4A=";
++  };
  
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     owner = "grpc";
-     repo = "grpc";
-     rev = "v${version}";
--    hash = "sha256-4bou7oFQOgyxjFqJdmiFT8xEMCsOap9v34W6SPrT4WQ=";
-+    hash = "sha256-nsNaFshPlIt+B4Bw8djUqarI4mO/4YO8RcokCYibaaI=";
-     fetchSubmodules = true;
-   };
+   outputs = [ "out" "dev" ];
  

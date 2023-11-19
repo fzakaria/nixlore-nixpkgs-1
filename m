@@ -1,19 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.53.2 -> 0.53.4
-Date: Sun, 19 Nov 2023 18:36:28 +0000
-Message-ID: <268543.c1817941027@nixpkgs.nixlore.dev>
-In-Reply-To: <268543@nixpkgs.nixlore.dev>
-References: <268543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: 3.8.1 -> 3.8.2
+Date: Sun, 19 Nov 2023 18:37:27 +0000
+Message-ID: <268491.c1817941247@nixpkgs.nixlore.dev>
+In-Reply-To: <268491@nixpkgs.nixlore.dev>
+References: <268491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268543#issuecomment-1817941027
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268491#issuecomment-1817941247
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268543` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- terragrunt
+Cherry-picked to staging-next for testing, builds `passthru.tests` with no new failures, macos 10.15 & nixos x86_64. `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` variants build happily, x86_64.

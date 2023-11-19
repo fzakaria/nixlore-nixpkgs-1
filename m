@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.dbt-semantic-interfaces: init at 0.2.2 , add dep to dbt-core; fix builds
-Date: Sun, 19 Nov 2023 02:43:39 +0000
-Message-ID: <268081.rc1398311497@nixpkgs.nixlore.dev>
-In-Reply-To: <268081.patch.24268979b93f@nixpkgs.nixlore.dev>
-References: <268081@nixpkgs.nixlore.dev> <268081.patch.24268979b93f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwg-drawer: 0.3.9 -> 0.4.1
+Date: Sun, 19 Nov 2023 02:46:18 +0000
+Message-ID: <268252.merged.1700361978@nixpkgs.nixlore.dev>
+In-Reply-To: <268252@nixpkgs.nixlore.dev>
+References: <268252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268081#discussion_r1398311497
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268252
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    hypothesis
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "dbt_semantic_interfaces"
-> +  ];
-> +
-> +  meta = with lib; {
-
-Please set `meta.maintainers`, adding yourself is very much encouraged. If you prefer not to, then perhaps the maintainers of `dbt-core` @tjni and @mausch wouldn't mind?
+Merged into master as 17845e581d0dbe2f422466d062df9955408fa332.

@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abaddon: don't restrict build to just x86_64
-Date: Sun, 19 Nov 2023 08:09:30 +0000
-Message-ID: <268433.merged.1700381370@nixpkgs.nixlore.dev>
-In-Reply-To: <268433@nixpkgs.nixlore.dev>
-References: <268433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pwntools: 4.11.0 -> 4.11.1
+Date: Sun, 19 Nov 2023 08:09:36 +0000
+Message-ID: <268167.merged.1700381376@nixpkgs.nixlore.dev>
+In-Reply-To: <268167@nixpkgs.nixlore.dev>
+References: <268167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268433
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268167
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1bf6f6cf1861a3a9e7c8954e7db18225125d457.
+Merged into master as ac514670cc05d8c5a16206393fa0f1d9fc9982ba.

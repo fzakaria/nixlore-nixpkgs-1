@@ -1,41 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xdettlaff" <xdettlaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vips: 8.14.3 -> 8.14.4
-Date: Sun, 19 Nov 2023 20:09:28 +0000
-Message-ID: <268569.patch.2147f47fee14@nixpkgs.nixlore.dev>
-In-Reply-To: <268569@nixpkgs.nixlore.dev>
-References: <268569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] secure-delete: init at 3.1
+Date: Sun, 19 Nov 2023 20:18:02 +0000
+Message-ID: <268570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268569/commits/2147f47fee147a8ef9d2472548b6ff06ba42c49d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268570
+X-GitHub-Login: xdettlaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c033c47cb3b51c700993bfa9e7e1e368eb0e7cac)
----
- pkgs/tools/graphics/vips/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
-index 0d9290acd14d..85f9e4c3d9e7 100644
---- a/pkgs/tools/graphics/vips/default.nix
-+++ b/pkgs/tools/graphics/vips/default.nix
-@@ -39,7 +39,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vips";
--  version = "8.14.3";
-+  version = "8.14.4";
- 
-   outputs = [ "bin" "out" "man" "dev" ] ++ lib.optionals (!stdenv.isDarwin) [ "devdoc" ];
- 
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-     owner = "libvips";
-     repo = "libvips";
-     rev = "v${version}";
--    hash = "sha256-2BE/cDQU/FP0Lo9/gZiG1IAskTbnhBtzbcL2dRziHmU=";
-+    hash = "sha256-y2Tyi8rxal3s3jLURRGPuCAUuHITRPl1+zJZDp557+I=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
+Gutmann method based tools for securely wiping data from files, free disk space, swap and memory: srm, sfill, sswap and sdmem.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268570
+base-commit: c423e3dda75c4256081ffa04ab293f32ce2a7df9

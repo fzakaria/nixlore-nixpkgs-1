@@ -1,17 +1,15 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispc: 1.21.1 -> 1.22.0
-Date: Sun, 19 Nov 2023 09:24:59 +0000
-Message-ID: <268441.r1738583892@nixpkgs.nixlore.dev>
-In-Reply-To: <268441@nixpkgs.nixlore.dev>
-References: <268441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: fix build due to openblas update; 1483 -> 1538
+Date: Sun, 19 Nov 2023 09:25:46 +0000
+Message-ID: <268449.merged.1700385946@nixpkgs.nixlore.dev>
+In-Reply-To: <268449@nixpkgs.nixlore.dev>
+References: <268449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268441#pullrequestreview-1738583892
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268449
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: athas <athas@users.noreply.github.com>
+Merged into master as 53aeb5c67b78a1bb565467043b79c3948afacbc9.

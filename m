@@ -1,96 +1,44 @@
-From: "P. R. d. O." <d.ol.rod@tutanota.com>
+From: "connorfeeley" <connorfeeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opendrop: cleanup, add openssl to PATH
-Date: Sun, 19 Nov 2023 19:52:51 +0000
-Message-ID: <268565.patch.deb32e08a2b5@nixpkgs.nixlore.dev>
-In-Reply-To: <268565@nixpkgs.nixlore.dev>
-References: <268565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgbadger: fix build on darwin
+Date: Sun, 19 Nov 2023 19:57:50 +0000
+Message-ID: <268566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268565/commits/deb32e08a2b57c536d4f5d4ff3abab3f49fe233e
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268566
+X-GitHub-Login: connorfeeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/opendrop/default.nix | 41 +++++++++++++++++-----
- 1 file changed, 32 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/networking/opendrop/default.nix b/pkgs/tools/networking/opendrop/default.nix
-index 6a8937215105..a617eadfc410 100644
---- a/pkgs/tools/networking/opendrop/default.nix
-+++ b/pkgs/tools/networking/opendrop/default.nix
-@@ -1,24 +1,37 @@
- { lib
- , buildPythonApplication
--, fetchPypi
-+, fetchFromGitHub
- , fleep
-+, ifaddr
- , libarchive-c
- , pillow
- , requests-toolbelt
- , setuptools
--, zeroconf }:
-+, zeroconf
-+, pytestCheckHook
-+, openssl
-+}:
- 
- buildPythonApplication rec {
-   pname = "opendrop";
-   version = "0.13.0";
-+  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit version pname;
--    sha256 = "sha256-FE1oGpL6C9iBhI8Zj71Pm9qkObJvSeU2gaBZwK1bTQc=";
-+  src = fetchFromGitHub {
-+    owner = "seemoo-lab";
-+    repo = "opendrop";
-+    rev = "v${version}";
-+    hash = "sha256-4FeVQO7Z6t9mjIgesdjKx4Mi+Ro5EVGJpEFjCvB2SlA=";
-   };
- 
-+  nativeBuildInputs = [
-+    # Tests fail if I put it on buildInputs
-+    openssl
-+  ];
-+
-   propagatedBuildInputs = [
-     fleep
-+    ifaddr
-     libarchive-c
-     pillow
-     requests-toolbelt
-@@ -26,16 +39,26 @@ buildPythonApplication rec {
-     zeroconf
-   ];
- 
--  # There are tests, but getting the following error:
--  # nix_run_setup: error: argument action: invalid choice: 'test' (choose from 'receive', 'find', 'send')
--  # Opendrop works as intended though
--  doCheck = false;
-+  makeWrapperArgs = [
-+    "--prefix PATH : ${lib.makeBinPath nativeBuildInputs}"
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    # Solves PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
-+    export HOME=$(mktemp -d)
-+  '';
- 
-   meta = with lib; {
-     description = "An open Apple AirDrop implementation written in Python";
-     homepage = "https://owlink.org/";
-+    changelog = "https://github.com/seemoo-lab/opendrop/releases/tag/${src.rev}";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ wolfangaukang ];
-+    mainProgram = "opendrop";
-     platforms = [ "x86_64-linux" ];
-   };
- }
+The pgbadger build was failing on darwin due to an error while trying to generate the package's documentation.
+
+The pgbadger script is executed during the build to dump the help text. The script's shebang line is too long on darwin and needs to be shortened using `shortenPerlShebang` for it to execute.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268566
+base-commit: 3f21a22b5aafefa1845dec6f4a378a8f53d8681c

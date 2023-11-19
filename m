@@ -1,23 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlog: init at 0.29.2
-Date: Sun, 19 Nov 2023 17:41:45 +0000
-Message-ID: <268418.rc1398464862@nixpkgs.nixlore.dev>
-In-Reply-To: <268418.rc1398415810@nixpkgs.nixlore.dev>
-References: <268418@nixpkgs.nixlore.dev> <268418.rc1398415810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulloak: init at 0.5.4
+Date: Sun, 19 Nov 2023 17:42:55 +0000
+Message-ID: <268113.rc1398465010@nixpkgs.nixlore.dev>
+In-Reply-To: <268113.patch.47d0bc0060d7@nixpkgs.nixlore.dev>
+References: <268113@nixpkgs.nixlore.dev> <268113.patch.47d0bc0060d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268418#discussion_r1398464862
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268113#discussion_r1398465010
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12493,6 +12493,8 @@ with pkgs;
->  
->    qlcplus = libsForQt5.callPackage ../applications/misc/qlcplus { };
->  
-> +  qlog = qt6Packages.callPackage ../applications/radio/qlog { };
+> diff --git a/pkgs/by-name/bu/bulloak/package.nix b/pkgs/by-name/bu/bulloak/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "bulloak";
+> +    rev = "v${version}";
+> +    hash = "sha256-lUTMQMBqCezuUsfvuYSCBFsokoY3bPoJDGWL90EjVqY=";
+> +  };
 > +
+> +  cargoHash = "sha256-LH96e/dBbv4J7g7wzh3/vL+PzZn779zUMBgio6w3rJw=";
+> +
+> +  doCheck = false;
 
-seems not possible right now https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#limitations
+Leaving a comment why tests disabled is always a good idea.

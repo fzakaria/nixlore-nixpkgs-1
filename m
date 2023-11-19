@@ -1,21 +1,127 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python2.7-wheel
-Date: Sun, 19 Nov 2023 12:08:55 +0000
-Message-ID: <268297.c1817835498@nixpkgs.nixlore.dev>
-In-Reply-To: <268297@nixpkgs.nixlore.dev>
-References: <268297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Vim plugins update
+Date: Sun, 19 Nov 2023 12:10:28 +0000
+Message-ID: <268485.c1817835871@nixpkgs.nixlore.dev>
+In-Reply-To: <268485@nixpkgs.nixlore.dev>
+References: <268485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268297#issuecomment-1817835498
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268485#issuecomment-1817835871
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you need to use resholve from master for the time being, I have this in my flake:
-```
-  modifications = final: prev: {
-    # FIXME: remove after https://nixpk.gs/pr-tracker.html?pr=268138 and https://nixpk.gs/pr-tracker.html?pr=268027 are in unstable
-    inherit (inputs.nixos-master.legacyPackages.${final.system}) resholve afew;
-  };
-```
+result of `nixpkgs-review pr 268485` run on aarch64-darwin [1](https://github.com/mic92/nixpkgs-review)
+
+  109 packages built:
+
+- vimplugins.chatgpt-nvim
+- vimplugins.schemastore-nvim
+- vimplugins.aerial-nvim
+- vimplugins.ale
+- vimplugins.alpha-nvim
+- vimplugins.barbecue-nvim
+- vimplugins.catppuccin-nvim
+- vimplugins.cmp-dap
+- vimplugins.cmp-fuzzy-buffer
+- vimplugins.cmp-fuzzy-path
+- vimplugins.command-t
+- vimplugins.completion-treesitter
+- vimplugins.conform-nvim
+- vimplugins.crates-nvim
+- vimplugins.dropbar-nvim
+- vimplugins.efmls-configs-nvim
+- vimplugins.feline-nvim
+- vimplugins.fuzzy-nvim
+- vimplugins.fzf-lua
+- vimplugins.gitsigns-nvim
+- vimplugins.hardtime-nvim
+- vimplugins.haskell-tools-nvim
+- vimplugins.hover-nvim
+- vimplugins.image-nvim
+- vimplugins.lazy-lsp-nvim
+- vimplugins.lean-nvim
+- vimplugins.leap-ast-nvim
+- vimplugins.lsp_signature-nvim
+- vimplugins.lspsaga-nvim
+- vimplugins.mason-lspconfig-nvim
+- vimplugins.material-nvim
+- vimplugins.mini-nvim
+- vimplugins.molten-nvim
+- vimplugins.multicursors-nvim
+- vimplugins.nabla-nvim
+- vimplugins.neo-tree-nvim
+- vimplugins.neodev-nvim
+- vimplugins.neogit
+- vimplugins.neorg (vimplugins.neotest)
+- vimplugins.neotest-haskell
+- vimplugins.none-ls-nvim
+- vimplugins.nvim-dap
+- vimplugins.nvim-dap-python
+- vimplugins.nvim-lint
+- vimplugins.nvim-lspconfig
+- vimplugins.nvim-metals
+- vimplugins.nvim-navbuddy
+- vimplugins.nvim-navic
+- vimplugins.nvim-pqf
+- vimplugins.nvim-scrollview
+- vimplugins.nvim-tree-lua
+- vimplugins.nvim-treesitter
+- vimplugins.nvim-treesitter-context
+- vimplugins.nvim-treesitter-parsers.apex
+- vimplugins.nvim-treesitter-parsers.c
+- vimplugins.nvim-treesitter-parsers.cpp
+- vimplugins.nvim-treesitter-parsers.cuda
+- vimplugins.nvim-treesitter-parsers.glsl
+- vimplugins.nvim-treesitter-parsers.hcl
+- vimplugins.nvim-treesitter-parsers.linkerscript
+- vimplugins.nvim-treesitter-parsers.liquidsoap
+- vimplugins.nvim-treesitter-parsers.php
+- vimplugins.nvim-treesitter-parsers.purescript
+- vimplugins.nvim-treesitter-parsers.python
+- vimplugins.nvim-treesitter-parsers.rust
+- vimplugins.nvim-treesitter-parsers.soql
+- vimplugins.nvim-treesitter-parsers.sosl
+- vimplugins.nvim-treesitter-parsers.sql
+- vimplugins.nvim-treesitter-parsers.ssh_config
+- vimplugins.nvim-treesitter-parsers.t32
+- vimplugins.nvim-treesitter-parsers.templ
+- vimplugins.nvim-treesitter-parsers.terraform
+- vimplugins.nvim-treesitter-parsers.v
+- vimplugins.nvim-treesitter-parsers.wing
+- vimplugins.nvim-ts-context-commentstring
+- vimplugins.nvim-web-devicons
+- vimplugins.octo-nvim
+- vimplugins.onedarkpro-nvim
+- vimplugins.orgmode
+- vimplugins.playground
+- vimplugins.quarto-nvim
+- vimplugins.rainbow-delimiters-nvim
+- vimplugins.refactoring-nvim
+- vimplugins.rest-nvim
+- vimplugins.rustaceanvim
+- vimplugins.sideways-vim
+- vimplugins.snap
+- vimplugins.splitjoin-vim
+- vimplugins.ssr
+- vimplugins.substitute-nvim
+- vimplugins.telescope-cheat-nvim
+- vimplugins.telescope-file-browser-nvim
+- vimplugins.telescope-frecency-nvim
+- vimplugins.telescope-fzf-native-nvim
+- vimplugins.telescope-fzf-writer-nvim
+- vimplugins.telescope-fzy-native-nvim
+- vimplugins.telescope-media-files-nvim
+- vimplugins.telescope-nvim
+- vimplugins.telescope-symbols-nvim
+- vimplugins.telescope-undo-nvim
+- vimplugins.telescope-z-nvim
+- vimplugins.telescope-zoxide
+- vimplugins.text-case-nvim
+- vimplugins.typescript-tools-nvim
+- vimplugins.unison
+- vimplugins.vim-alias
+- vimplugins.vim-dadbod-completion
+- vimplugins.vim-just
+- vimplugins.vim-wakatime

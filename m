@@ -1,109 +1,40 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] upower: Simplify DESTDIR hack
-Date: Sun, 19 Nov 2023 16:47:03 +0000
-Message-ID: <268535.patch.8ef5fcf4f5aa@nixpkgs.nixlore.dev>
-In-Reply-To: <268535@nixpkgs.nixlore.dev>
-References: <268535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clipqr: 1.0.1 -> 1.1.0
+Date: Sun, 19 Nov 2023 16:47:20 +0000
+Message-ID: <268536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268535/commits/8ef5fcf4f5aa1a862a6787ea765e5bec8c5eb648
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268536
+X-GitHub-Login: MatthieuBarthel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let’s point `DESTDIR` to a path under the build directory rather than under "$out".
-This will prevent `installPhase` from creating `$out` or any other output directory,
-allowing us to install the outputs just by moving them out of `$DESTDIR` directly into the store with `mv`.
-Of course, that will also require moving the installing of `etc` and `var` after the outputs are installed
-and ensuring there is no library litter from `checkPhase`.
+## Description of changes
 
-Since `$out` does not currently contain `var` subdirectory, we can also just move `$DESTDIR/var` directly to `$out` rather than copying it.
-`$out/etc` does exist but we can just merge it with `cp --recursive` instead of `rsync` so `rsync` is not actually necessary.
+## Things done
 
-The code remains written defensively against files accidentally being misplaced while shuffling them around – parent directories of targets are used as `mv` destinations so that the move fails loudly if the directory already exists, rather than being moved inside as e.g. `$out/etc/etc`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-
-While at it let’s also improve practices a bit:
-- Add vertical space and clearer comments.
-- Handle non-standard Nix store paths.
 ---
- pkgs/os-specific/linux/upower/default.nix | 32 +++++++++++++----------
- 1 file changed, 18 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/upower/default.nix b/pkgs/os-specific/linux/upower/default.nix
-index 36d8a3b9c45f..b0b7b4f6776c 100644
---- a/pkgs/os-specific/linux/upower/default.nix
-+++ b/pkgs/os-specific/linux/upower/default.nix
-@@ -3,7 +3,6 @@
- , fetchFromGitLab
- , makeWrapper
- , pkg-config
--, rsync
- , libxslt
- , meson
- , ninja
-@@ -69,7 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libxslt
-     makeWrapper
-     pkg-config
--    rsync
-     glib
-   ] ++ lib.optionals withIntrospection [
-     gobject-introspection
-@@ -138,7 +136,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # Our gobject-introspection patches make the shared library paths absolute
-     # in the GIR files. When running tests, the library is not yet installed,
-     # though, so we need to replace the absolute path with a local one during build.
--    # We are using a symlink that will be overwitten during installation.
-     mkdir -p "$out/lib"
-     ln -s "$PWD/libupower-glib/libupower-glib.so" "$out/lib/libupower-glib.so.3"
-   '';
-@@ -159,21 +156,28 @@ stdenv.mkDerivation (finalAttrs: {
-     # meson rebuild during install and it is not used at runtime anyway.
-     sed -Ei 's~#!.+/bin/python3~#!/usr/bin/python3~' \
-       ../src/linux/integration-test.py
-+
-+    # Undo preCheck installation since DESTDIR hack expects outputs to not exist.
-+    rm "$out/lib/libupower-glib.so.3"
-+    rmdir "$out/lib" "$out"
-   '';
- 
-   postInstall = ''
-     # Move stuff from DESTDIR to proper location.
--    # We use rsync to merge the directories.
--    for dir in etc var; do
--        rsync --archive "$DESTDIR/$dir" "$out"
--        rm --recursive "$DESTDIR/$dir"
--    done
--    for o in out dev installedTests; do
--        rsync --archive "$DESTDIR/''${!o}" "$(dirname "''${!o}")"
--        rm --recursive "$DESTDIR/''${!o}"
-+    for o in $(getAllOutputNames); do
-+        # devdoc is created later by _multioutDocs hook.
-+        if [[ "$o" = "devdoc" ]]; then continue; fi
-+        mv "$DESTDIR''${!o}" "$(dirname "''${!o}")"
-     done
--    # Ensure the DESTDIR is removed.
--    rmdir "$DESTDIR/nix/store" "$DESTDIR/nix" "$DESTDIR"
-+
-+    mv "$DESTDIR/var" "$out"
-+    # The /etc already exist so we need to merge it.
-+    cp --recursive "$DESTDIR/etc" "$out"
-+    rm --recursive "$DESTDIR/etc"
-+
-+    # Ensure we did not forget to install anything.
-+    rmdir --parents --ignore-fail-on-non-empty "$DESTDIR${builtins.storeDir}"
-+    ! test -e "$DESTDIR"
-   '';
- 
-   postFixup = ''
-@@ -194,7 +198,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # at install time but Meson does not support this
-     # so we need to convince it to install all files to a temporary
-     # location using DESTDIR and then move it to proper one in postInstall.
--    DESTDIR = "${placeholder "out"}/dest";
-+    DESTDIR = "dest";
-   };
- 
-   passthru = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/268536
+base-commit: 5d7b00e664eb192cc447743da43ccf3082f66e70

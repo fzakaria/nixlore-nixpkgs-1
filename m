@@ -1,42 +1,64 @@
-From: "Red-Teapot" <Red-Teapot@users.noreply.github.com>
+From: "Nikita Medvedev" <some.redteapot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luabind_luajit: Fix build on all platforms
-Date: Sun, 19 Nov 2023 17:45:03 +0000
-Message-ID: <268544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luabind_luajit: Fix build on all platforms
+Date: Sun, 19 Nov 2023 17:45:04 +0000
+Message-ID: <268544.patch.68e012e49a20@nixpkgs.nixlore.dev>
+In-Reply-To: <268544@nixpkgs.nixlore.dev>
+References: <268544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268544/commits/68e012e49a201e6890250cf0657ab71b29244c87
 X-GitHub-Login: Red-Teapot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@balsoft
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268544
-base-commit: b0ae31b1815d8c3bb81ad98c82e3a7697f8104d6
+ .../luabind/0.9.1-discover-luajit.patch       | 22 +++++++++++++++++++
+ .../development/libraries/luabind/default.nix |  4 +++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/luabind/0.9.1-discover-luajit.patch
+
+diff --git a/pkgs/development/libraries/luabind/0.9.1-discover-luajit.patch b/pkgs/development/libraries/luabind/0.9.1-discover-luajit.patch
+new file mode 100644
+index 000000000000..eab2bda7b9ca
+--- /dev/null
++++ b/pkgs/development/libraries/luabind/0.9.1-discover-luajit.patch
+@@ -0,0 +1,22 @@
++diff --git a/cmake/Modules/FindLua52.cmake b/cmake/Modules/FindLua52.cmake
++index f4398e4..17377c0 100644
++--- a/cmake/Modules/FindLua52.cmake
+++++ b/cmake/Modules/FindLua52.cmake
++@@ -61,7 +61,7 @@ FIND_PATH(LUA_INCLUDE_DIR lua.h
++ )
++ 
++ FIND_LIBRARY(_LUA_LIBRARY_RELEASE
++-  NAMES lua52 lua5.2 lua-5.2 lua
+++  NAMES lua52 lua5.2 lua-5.2 lua luajit-5.1
++   HINTS
++   $ENV{LUA_DIR}
++   PATH_SUFFIXES lib64 lib
++@@ -75,7 +75,7 @@ FIND_LIBRARY(_LUA_LIBRARY_RELEASE
++ )
++ 
++ FIND_LIBRARY(_LUA_LIBRARY_DEBUG
++-  NAMES lua52-d lua5.2-d lua-5.2-d lua-d
+++  NAMES lua52-d lua5.2-d lua-5.2-d lua-d luajit-5.1-d
++   HINTS
++   $ENV{LUA_DIR}
++   PATH_SUFFIXES lib64 lib
+diff --git a/pkgs/development/libraries/luabind/default.nix b/pkgs/development/libraries/luabind/default.nix
+index 069e13ddde11..f7f0878bdffa 100644
+--- a/pkgs/development/libraries/luabind/default.nix
++++ b/pkgs/development/libraries/luabind/default.nix
+@@ -21,8 +21,10 @@ stdenv.mkDerivation rec {
+     inherit lua;
+   };
+ 
++  patches = [./0.9.1-discover-luajit.patch];
++
+   meta = {
+-    homepage = "https://github.com/luabind/luabind";
++    homepage = "https://github.com/Oberon00/luabind";
+     description = "A library that helps you create bindings between C++ and Lua";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix;

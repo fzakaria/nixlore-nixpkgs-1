@@ -1,27 +1,41 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: docker has deprectated the `devicemapper` storage driver, service fails to start now on zfs systems
-Date: Sun, 19 Nov 2023 19:00:42 +0000
-Message-ID: <268552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zapzap: init at 4.5.5.2
+Date: Sun, 19 Nov 2023 19:00:51 +0000
+Message-ID: <268553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268552
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268553
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-ZFS does not (yet) support overlayfs. Overlayfs is the default storage driver for the docker daemon. Docker has recently [deprecated the old devicemapper](https://github.com/moby/moby/pull/43378) storage driver and made it mandatory to specify that explicitly until it is removed completely in one of the next docker releases. Currently, docker will give this message and the daemon fails to start:
+## Description of changes
 
-```shell
-$ journalctl --no-pager -eu docker.service
-...
-dockerd[335293]: failed to start daemon: error initializing graphdriver: prior storage driver devicemapper is deprecated and will be removed in a future release; update the the daemon configuration and explicitly choose this storage driver to continue using it; visit https://docs.docker.com/go/storage-driver/ for more information
-```
+- add the package zapzap
+- add myself as a maintainer
 
-### Steps To Reproduce
-
-Happens with latest unstable (c757e9bd77b16ca2e03c89bf8bc9ecb28e0c06ad) if `/var/lib/docker` is located on a zfs mount and `virtualisation.docker.storageDriver` is the default `null`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/268552
+GitHub: https://github.com/NixOS/nixpkgs/pull/268553
+base-commit: bb2a9ce1c7c72ff1d74a66426903feb411080fa7

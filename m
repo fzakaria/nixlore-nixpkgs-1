@@ -1,42 +1,54 @@
-From: "tianyaochou" <tianyaochou@users.noreply.github.com>
+From: "tianyaochou" <tianyaochou@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moarvm: fix build failure on x86_64-darwin
-Date: Sun, 19 Nov 2023 23:17:31 +0000
-Message-ID: <268600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moarvm: fix build failure on x86_64-darwin
+Date: Sun, 19 Nov 2023 23:17:32 +0000
+Message-ID: <268600.patch.3a4be8aa4b62@nixpkgs.nixlore.dev>
+In-Reply-To: <268600@nixpkgs.nixlore.dev>
+References: <268600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268600/commits/3a4be8aa4b6232c8393c2eb1f7d217b3d39317c5
 X-GitHub-Login: tianyaochou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a patch to apply on darwin, where it removes checks the consistency of `ar` `ld` and `cc`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268600
-base-commit: 6361b223707b8010f5699da7012710395390db76
+ pkgs/development/interpreters/rakudo/moarvm.nix | 5 +++++
+ pkgs/top-level/all-packages.nix                 | 1 +
+ 2 files changed, 6 insertions(+)
+
+diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
+index 041ac00b2c3a..3f1a9211bc91 100644
+--- a/pkgs/development/interpreters/rakudo/moarvm.nix
++++ b/pkgs/development/interpreters/rakudo/moarvm.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, cctools-port
+ , perl
+ , CoreServices
+ , ApplicationServices
+@@ -29,6 +30,10 @@ stdenv.mkDerivation rec {
+       --replace '`sw_vers -productVersion`' '"$MACOSX_DEPLOYMENT_TARGET"'
+   '';
+ 
++  nativeBuildInputs = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
++    cctools-port
++  ];
++
+   buildInputs = [ perl ] ++ lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ];
+   doCheck = false; # MoarVM does not come with its own test suite
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6934627702a0..6b1bda03402a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17970,6 +17970,7 @@ with pkgs;
+ 
+   rakudo = callPackage ../development/interpreters/rakudo { };
+   moarvm = callPackage ../development/interpreters/rakudo/moarvm.nix {
++    inherit (darwin) cctools-port;
+     inherit (darwin.apple_sdk.frameworks) CoreServices ApplicationServices;
+   };
+   nqp = callPackage  ../development/interpreters/rakudo/nqp.nix { };

@@ -1,39 +1,24 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "carstoid" <carstoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "xmlada: 23.0.0 -> 24.0.0"
-Date: Sun, 19 Nov 2023 13:49:08 +0000
-Message-ID: <268500.patch.bf0764f2c415@nixpkgs.nixlore.dev>
-In-Reply-To: <268500@nixpkgs.nixlore.dev>
-References: <268500@nixpkgs.nixlore.dev>
+Subject: services.ttyd breaking change (readonly)
+Date: Sun, 19 Nov 2023 13:51:11 +0000
+Message-ID: <268501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268500/commits/bf0764f2c41524657661e10309083467c78ab684
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268501
+X-GitHub-Login: carstoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ada/xmlada/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+After a recent upgrade (`nix-channel --update` followed by `nixos-rebuild switch`) the browser-based terminal in my setup, served with ttyd, no longer accepts user input (i.e. where the user can type and enter commands through the browser).
 
-diff --git a/pkgs/development/libraries/ada/xmlada/default.nix b/pkgs/development/libraries/ada/xmlada/default.nix
-index 77e8094277a7..e80371e092e8 100644
---- a/pkgs/development/libraries/ada/xmlada/default.nix
-+++ b/pkgs/development/libraries/ada/xmlada/default.nix
-@@ -9,14 +9,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xmlada";
--  version = "24.0.0";
-+  version = "23.0.0";
- 
-   src = fetchFromGitHub {
-     name = "xmlada-${version}-src";
-     owner = "AdaCore";
-     repo = "xmlada";
-     rev = "v${version}";
--    sha256 = "sha256-vvM7bdf3dAa3zKgxbGeAGlBT6fvafzmleimJHyRdlvc=";
-+    sha256 = "sha256-covcSwlQQjRKTv0DdMEgahXXlch0TeKnvSyOsGO9+e0=";
-   };
- 
-   nativeBuildInputs = [
+Normally you are greeted with a terminal login screen and can enter username/password and log in, but it is now no longer possible to type or submit either.
+
+After researching, there is a breaking change in ttyd version >=1.7.4, where the terminal is now readonly by default, users must pass `-W` or `--writable` to get an interactive terminal. Note that the release notes appear to incorrectly indicate a lower-case `-w` flag, upper-case is needed.
+
+Consulting both the listed [options](https://search.nixos.org/options?channel=23.05&show=services.ttyd.enable&from=0&size=50&sort=relevance&type=packages&query=ttyd) and the nixpkgs [source](https://github.com/NixOS/nixpkgs/blob/nixos-23.05/nixos/modules/services/web-servers/ttyd.nix), there is no currently no way to pass this option.
+
+I am unsure who if anyone is the maintainer of this service, although I see that @thoughtpolice maintains the ttyd package. I will attempt to fix and submit a PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/268501

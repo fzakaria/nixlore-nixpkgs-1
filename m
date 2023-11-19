@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyeffects: 7.1.0 -> 7.1.3
-Date: Sun, 19 Nov 2023 12:48:56 +0000
-Message-ID: <267645.merged.1700398136@nixpkgs.nixlore.dev>
-In-Reply-To: <267645@nixpkgs.nixlore.dev>
-References: <267645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deliantra-server: use perl536; fix build
+Date: Sun, 19 Nov 2023 13:57:31 +0000
+Message-ID: <267659.c1817863486@nixpkgs.nixlore.dev>
+In-Reply-To: <267659@nixpkgs.nixlore.dev>
+References: <267659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267645
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267659#issuecomment-1817863486
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f91e35e3dcde4ae9b72380de1f7b84081473163.
+Thank you for this! I added this when I was experimenting with both Deliantra and mainline Crossfire, but I've since settled on Crossfire only so I haven't been keeping an eye on Deliantra.

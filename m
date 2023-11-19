@@ -1,36 +1,17 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxpwa: init at 2.11.1
-Date: Sun, 19 Nov 2023 18:33:33 +0000
-Message-ID: <263404.rc1398472674@nixpkgs.nixlore.dev>
-In-Reply-To: <263404@nixpkgs.nixlore.dev>
-References: <263404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-10-26
+Date: Sun, 19 Nov 2023 19:32:01 +0000
+Message-ID: <263535.c1817955038@nixpkgs.nixlore.dev>
+In-Reply-To: <263535@nixpkgs.nixlore.dev>
+References: <263535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263404#discussion_r1398472674
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535#issuecomment-1817955038
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/firefoxpwa/default.nix b/pkgs/tools/networking/firefoxpwa/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +      --prefix LD_LIBRARY_PATH ':' "$libs" \
-> +      --suffix-each GTK_PATH ':' "$gtk_modules"
-> +  '';
-> +
-> +  passthru.tests.firefoxpwa = nixosTests.firefoxpwa;
-> +
-> +  meta = with lib; {
-> +    description = "A tool to install, manage and use Progressive Web Apps (PWAs) in Mozilla Firefox";
+> Maybe it's notable that `zpool-auto-expand-partitions` broke due to rustc update? [hydra.nixos.org/build/241313798](https://hydra.nixos.org/build/241313798)
 
-```suggestion
-    description = "A tool to install, manage and use Progressive Web Apps (PWAs) in Mozilla Firefox";
-    longDescription = ''
-        To install it on NixOS  you need to add 
-        the following options:
-         programs.firefox.nativeMessagingHosts.packages = [ pkgs.firefoxpwa ];
-          environment.systemPackages = [ pkgs.firefoxpwa ];
-          As it needs to be both in the PATH and in the nativeMessagingHosts
-    '';
-```
+It was only tangentially related to the rustc update; the true culprit was actually the LLVM update (according to some searching). Fix is here: https://github.com/NixOS/nixpkgs/pull/268562.

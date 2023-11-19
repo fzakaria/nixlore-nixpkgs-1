@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustc: add a compiler wrapper
-Date: Sat, 18 Nov 2023 22:43:24 +0000
-Message-ID: <267876.rc1398281787@nixpkgs.nixlore.dev>
-In-Reply-To: <267876.rc1396308200@nixpkgs.nixlore.dev>
-References: <267876@nixpkgs.nixlore.dev> <267876.rc1396308200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.cross.sanity: add test case for #267859
+Date: Sun, 19 Nov 2023 00:28:42 +0000
+Message-ID: <268018.merged.1700353722@nixpkgs.nixlore.dev>
+In-Reply-To: <268018@nixpkgs.nixlore.dev>
+References: <268018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267876#discussion_r1398281787
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268018
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/rustc-wrapper/default.nix b/pkgs/build-support/rust/rustc-wrapper/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    description = "${rustc.meta.description} (wrapper script)";
-> +    priority = 10;
-> +  };
-> +} ''
-> +  mkdir -p $out/bin
-> +  ln -s ${rustc}/bin/* $out/bin
-> +  rm $out/bin/rustc
-> +  substituteAll ${./rustc-wrapper.sh} $out/bin/rustc
-
-Personally I find bash conditionals to be a hard-to-read footgun.  But maybe it's just me.
+Merged into master as 0192fcc944171f19374c7e75ac1b2d12717c6367.

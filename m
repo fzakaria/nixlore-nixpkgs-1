@@ -1,48 +1,44 @@
-From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <cnx@loang.net>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blackshades: 2.5.1 -> 2.5.2
-Date: Sun, 19 Nov 2023 09:00:37 +0000
-Message-ID: <268475.patch.474419ca7831@nixpkgs.nixlore.dev>
-In-Reply-To: <268475@nixpkgs.nixlore.dev>
-References: <268475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esbuild: 0.19.5 -> 0.19.6
+Date: Sun, 19 Nov 2023 09:01:06 +0000
+Message-ID: <268476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268475/commits/474419ca7831097d9af5c7776cf1bd8a486fc249
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268476
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blackshades/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/evanw/esbuild/compare/v0.19.5...v0.19.6
 
-diff --git a/pkgs/by-name/bl/blackshades/package.nix b/pkgs/by-name/bl/blackshades/package.nix
-index acdc2e385849..44f1aebfea49 100644
---- a/pkgs/by-name/bl/blackshades/package.nix
-+++ b/pkgs/by-name/bl/blackshades/package.nix
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "blackshades";
--  version = "2.5.1";
-+  version = "2.5.2";
- 
-   src = fetchFromSourcehut {
-     owner = "~cnx";
-     repo = "blackshades";
-     rev = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-qdpXpuXHr9w2XMfgOVveWv3JoqdJHVB8TCqZdyaw/DM=";
-+    hash = "sha256-K/OFL49hXAzeEU1pfpxrIF7NgFfRk11Ah1OHKN8Ulb0=";
-   };
- 
-   nativeBuildInputs = [ zig_0_11.hook ];
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Psychic bodyguard FPS";
-     changelog = "https://git.sr.ht/~cnx/blackshades/refs/${finalAttrs.version}";
-     mainProgram = "blackshades";
--    license = lib.licenses.gpl3Plus;
-+    license = with lib.licenses; [ gpl3Plus cc-by-30 cc-by-sa-30 cc-by-40 ];
-     maintainers = with lib.maintainers; [ McSinyx ];
-     platforms = lib.platforms.linux;
-   };
+Changelog: https://github.com/evanw/esbuild/blob/v0.19.6/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268476
+base-commit: 274793192aa6a0859ac99101b4f7408c351a3b80

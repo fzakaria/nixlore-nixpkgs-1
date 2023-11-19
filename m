@@ -1,13 +1,13 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.editableInstallHook: init
-Date: Sun, 19 Nov 2023 01:37:58 +0000
-Message-ID: <265375.rc1398305040@nixpkgs.nixlore.dev>
-In-Reply-To: <265375.patch.9d98aa3a9b4a@nixpkgs.nixlore.dev>
-References: <265375@nixpkgs.nixlore.dev> <265375.patch.9d98aa3a9b4a@nixpkgs.nixlore.dev>
+Date: Sun, 19 Nov 2023 01:49:26 +0000
+Message-ID: <265375.rc1398306498@nixpkgs.nixlore.dev>
+In-Reply-To: <265375.rc1398305040@nixpkgs.nixlore.dev>
+References: <265375@nixpkgs.nixlore.dev> <265375.rc1398305040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265375#discussion_r1398305040
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265375#discussion_r1398306498
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    export PATH="$tmp_path/bin:$PATH"
 > +    export PYTHONPATH="$tmp_path/@pythonSitePackages@:$PYTHONPATH"
 
-Setting `$PYTHONPATH` has serious implications for dependencies leaking into other Python applications.
+This hook is only designed for use in a shell environment where you're running the Python application that's been set in `$PYTHONPATH`, so I'm not sure this is a huge concern.
+
+Do you have suggestions on how to fix it? The old hook worked exactly like this too.

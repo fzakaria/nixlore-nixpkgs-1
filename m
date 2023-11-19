@@ -1,32 +1,42 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] darwin.linux-builder: Disable installer tools
-Date: Sun, 19 Nov 2023 20:35:00 +0000
-Message-ID: <268574.patch.f3e9d7f84bfc@nixpkgs.nixlore.dev>
-In-Reply-To: <268574@nixpkgs.nixlore.dev>
-References: <268574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kotatogram-desktop{,-with-webkit}: 1.4.9 -> 0-unstable-2024-07-01
+Date: Sun, 19 Nov 2023 20:36:02 +0000
+Message-ID: <268575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268574/commits/f3e9d7f84bfc569b5bf85c43d1b25d8770b0d7b4
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268575
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/profiles/macos-builder.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Description of changes
 
-diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
-index 5454b29f2eb9..6c2602881d6b 100644
---- a/nixos/modules/profiles/macos-builder.nix
-+++ b/nixos/modules/profiles/macos-builder.nix
-@@ -112,6 +112,9 @@ in
-     environment.extraSetup = ''
-       rm --force $out/bin/{nix-instantiate,nix-build,nix-shell,nix-prefetch*,nix}
-     '';
-+    # Deployment is by image.
-+    # TODO system.switch.enable = false;?
-+    system.disableInstallerTools = true;
- 
-     nix.settings = {
-       auto-optimise-store = true;
+Upstream doesn't have enough manpower to do even beta quality releases. Builds from random commits might be more usable for people relying on new Telegram features, at the price of not having various Kotatogram-specific features and having various bugs.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin (with the help of GitHub Actions)
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268575
+base-commit: cfdae65b07b95ddd0bddd3af65e171fffd2f85e2

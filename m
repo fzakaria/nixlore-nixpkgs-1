@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] roundcube: 1.6.4 -> 1.6.5
-Date: Sun, 19 Nov 2023 18:37:54 +0000
-Message-ID: <268534.merged.1700419074@nixpkgs.nixlore.dev>
-In-Reply-To: <268534@nixpkgs.nixlore.dev>
-References: <268534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulloak: init at 0.5.4
+Date: Sun, 19 Nov 2023 18:42:19 +0000
+Message-ID: <268113.rc1398474091@nixpkgs.nixlore.dev>
+In-Reply-To: <268113.rc1398465010@nixpkgs.nixlore.dev>
+References: <268113@nixpkgs.nixlore.dev> <268113.rc1398465010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268534
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268113#discussion_r1398474091
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 5a651eca6fa25cb0048a7025aa7db862b5593d08.
+> diff --git a/pkgs/by-name/bu/bulloak/package.nix b/pkgs/by-name/bu/bulloak/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "bulloak";
+> +    rev = "v${version}";
+> +    hash = "sha256-lUTMQMBqCezuUsfvuYSCBFsokoY3bPoJDGWL90EjVqY=";
+> +  };
+> +
+> +  cargoHash = "sha256-LH96e/dBbv4J7g7wzh3/vL+PzZn779zUMBgio6w3rJw=";
+> +
+> +  doCheck = false;
+
+Done

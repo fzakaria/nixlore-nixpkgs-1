@@ -1,39 +1,29 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pw-viz
-Date: Sun, 19 Nov 2023 08:15:18 +0000
-Message-ID: <268450.c1817782982@nixpkgs.nixlore.dev>
-In-Reply-To: <268450@nixpkgs.nixlore.dev>
-References: <268450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: fix build due to openblas update; 1483 -> 1538
+Date: Sun, 19 Nov 2023 08:16:20 +0000
+Message-ID: <268449.rc1398350597@nixpkgs.nixlore.dev>
+In-Reply-To: <268449.patch.60be0cd604b1@nixpkgs.nixlore.dev>
+References: <268449@nixpkgs.nixlore.dev> <268449.patch.60be0cd604b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268450#issuecomment-1817782982
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268449#discussion_r1398350597
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: failed to run custom build command for `libspa-sys v0.5.0`
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -37,15 +38,25 @@ let
+> [...]
+>      rev = "refs/tags/b${finalAttrs.version}";
+> -    hash = "sha256-TYklPkqwXLt+80FSHBDA2r3xTXlmgqB7sOt2mNnVNso=";
+> +    hash = "sha256-3JPGKJbO7Z3Jxz9KNSLYBAM7zQ+RJwBqsfRtpK6JS48=";
+>    };
+>  
+> +  patches = [
+> +    # openblas > v0.3.21 64-bit pkg-config file is now named openblas64.pc
+> +    # can remove when patch is accepted upstream
 
-Caused by:
-  process didn't exit successfully: `/build/source/target/release/build/libspa-sys-eb834811139a49bb/build-script-build` (exit status: 101)
-
-  --- stderr
-  thread 'main' panicked at /build/cargo-vendor-dir/proc-macro2-1.0.49/src/fallback.rs:756:9:
-  "spa_audio_info_union_(unnamed_at_/nix/store/cc1lqllsa8yfl1jvnyl4wbc0ciik2yfr-pipewire-0_3_84-dev/include/spa-0_2/spa/param/audio/format_h_36_2)" is not a valid Ident
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: build failed, waiting for other jobs to finish...
-error: builder for '/nix/store/75h0q77r8hc3wi4kqpg2lvnjx9wvb4nq-pw-viz-0.2.0.drv' failed with exit code 101;
-       last 10 log lines:
-       >   cargo:rerun-if-changed=/nix/store/cc1lqllsa8yfl1jvnyl4wbc0ciik2yfr-pipewire-0.3.84-dev/include/spa-0.2/spa/pod/iter.h
-       >   cargo:rerun-if-changed=/nix/store/cc1lqllsa8yfl1jvnyl4wbc0ciik2yfr-pipewire-0.3.84-dev/include/spa-0.2/spa/pod/parser.h
-       >   cargo:rerun-if-changed=/nix/store/cc1lqllsa8yfl1jvnyl4wbc0ciik2yfr-pipewire-0.3.84-dev/include/spa-0.2/spa/pod/pod.h
-       >   cargo:rerun-if-changed=/nix/store/cc1lqllsa8yfl1jvnyl4wbc0ciik2yfr-pipewire-0.3.84-dev/include/spa-0.2/spa/pod/vararg.h
-       >
-       >   --- stderr
-       >   thread 'main' panicked at /build/cargo-vendor-dir/proc-macro2-1.0.49/src/fallback.rs:756:9:
-       >   "spa_audio_info_union_(unnamed_at_/nix/store/cc1lqllsa8yfl1jvnyl4wbc0ciik2yfr-pipewire-0_3_84-dev/include/spa-0_2/spa/param/audio/format_h_36_2)" is not a valid Ident
-       >   note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-       > warning: build failed, waiting for other jobs to finish...
-       For full logs, run 'nix log /nix/store/75h0q77r8hc3wi4kqpg2lvnjx9wvb4nq-pw-viz-0.2.0.drv'.
+```suggestion
+    # can remove when patch is accepted upstream (https://github.com/ggerganov/llama.cpp/pull/4134)
 ```

@@ -1,31 +1,42 @@
-From: "Anthony" <burning2007@ya.ru>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add pretty name for applied patch
-Date: Sun, 19 Nov 2023 17:29:16 +0000
-Message-ID: <268540.patch.2ec633e8ae25@nixpkgs.nixlore.dev>
-In-Reply-To: <268540@nixpkgs.nixlore.dev>
-References: <268540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepass-diff: 1.1.3 -> 1.2.0
+Date: Sun, 19 Nov 2023 17:33:25 +0000
+Message-ID: <268541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268540/commits/2ec633e8ae25da628a9bfb06dc1344c452408875
-X-GitHub-Login: tribals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268541
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Scott <github@humanleg.org.uk>
----
- pkgs/development/python-modules/xkcdpass/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/xkcdpass/default.nix b/pkgs/development/python-modules/xkcdpass/default.nix
-index 10eea5025117..5b253d3260a8 100644
---- a/pkgs/development/python-modules/xkcdpass/default.nix
-+++ b/pkgs/development/python-modules/xkcdpass/default.nix
-@@ -22,6 +22,7 @@ buildPythonPackage rec {
- 
-   patches = [
-     (fetchpatch {
-+      name = "fix-non-deterministic-test.patch";
-       url = "https://github.com/redacted/XKCD-password-generator/commit/72d174a82822af1934c94de1b66fd956230142f5.patch";
-       hash = "sha256-GES40GHM0+Zx8bRceCy9/fOHJVlWZ7TCLfzhZczjfTE=";
-     })
+https://github.com/Narigo/keepass-diff/compare/1.1.3...08344c5c1d91dd6095af9b3e854bd453278a018c
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268541
+base-commit: 07342257421ba44af6c15f953c952778455cbf6c

@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_osu-lazer-bin_2023.1026.0_=E2=86=92_2023.11?= =?utf-8?q?14.0?=
-Date: Sun, 19 Nov 2023 12:50:05 +0000
-Message-ID: <267388.closed.1700398205@nixpkgs.nixlore.dev>
-In-Reply-To: <267388@nixpkgs.nixlore.dev>
-References: <267388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.1.7 -> 0.1.9
+Date: Sun, 19 Nov 2023 14:47:39 +0000
+Message-ID: <267486.c1817876392@nixpkgs.nixlore.dev>
+In-Reply-To: <267486@nixpkgs.nixlore.dev>
+References: <267486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267388
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267486#issuecomment-1817876392
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Seems to be fixed in #268449. LGTM, but could you @kirillrdy test on hardware?

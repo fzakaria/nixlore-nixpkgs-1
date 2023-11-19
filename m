@@ -1,23 +1,17 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pr-tracker: 1.3.0 -> 1.4.0
-Date: Sun, 19 Nov 2023 02:07:47 +0000
-Message-ID: <268305.r1738531805@nixpkgs.nixlore.dev>
-In-Reply-To: <268305@nixpkgs.nixlore.dev>
-References: <268305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-cli: 1.31.0 -> 1.32.0
+Date: Sun, 19 Nov 2023 02:09:33 +0000
+Message-ID: <268355.r1738531906@nixpkgs.nixlore.dev>
+In-Reply-To: <268355@nixpkgs.nixlore.dev>
+References: <268355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268305#pullrequestreview-1738531805
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268355#pullrequestreview-1738531906
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 268305` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- pr-tracker
-
-Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
+Reviewed-by: jiegec <jiegec@users.noreply.github.com>

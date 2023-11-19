@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fh: 0.1.7 -> 0.1.8
-Date: Sun, 19 Nov 2023 00:42:08 +0000
-Message-ID: <268414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fh: 0.1.7 -> 0.1.8
+Date: Sun, 19 Nov 2023 00:42:09 +0000
+Message-ID: <268414.patch.693025dbcfea@nixpkgs.nixlore.dev>
+In-Reply-To: <268414@nixpkgs.nixlore.dev>
+References: <268414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268414/commits/693025dbcfeae372380e98455cac355436d926b1
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,40 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/DeterminateSystems/fh/compare/v0.1.7...v0.1.8
 
 Changelog: https://github.com/DeterminateSystems/fh/releases/tag/v0.1.8
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268414
-base-commit: 3fe4f799067d0458b386bdb4fbdaea55315e8ee0
+ pkgs/tools/nix/fh/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/nix/fh/default.nix b/pkgs/tools/nix/fh/default.nix
+index c6e406aadab3..3ffeeaf23033 100644
+--- a/pkgs/tools/nix/fh/default.nix
++++ b/pkgs/tools/nix/fh/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "fh";
+-  version = "0.1.7";
++  version = "0.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "DeterminateSystems";
+     repo = "fh";
+     rev = "v${version}";
+-    hash = "sha256-gyxlVSraZIVAyOaJk90fub4b8g1w4KXwqa1ecNAC7xA=";
++    hash = "sha256-O0WcLEtbb5m3RA3LyWbD++fFt0Bk/pP16yhxRb+cGkM=";
+   };
+ 
+-  cargoHash = "sha256-Tm/O9H0l37h+2zb4dgO6Z6CaYye8O+zVMrsUpWJ9okI=";
++  cargoHash = "sha256-cGBYDwrw4NsbtE5bhETQ+YuBXMy1i7vNQaoTiuHYBXQ=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -42,6 +42,8 @@ rustPlatform.buildRustPackage rec {
+       --zsh <($out/bin/fh completion zsh)
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = with lib; {
+     description = "The official FlakeHub CLI";
+     homepage = "https://github.com/DeterminateSystems/fh";

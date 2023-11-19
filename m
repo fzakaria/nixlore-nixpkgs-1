@@ -1,42 +1,25 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: vesktop-pnpm-deps
-Date: Sun, 19 Nov 2023 14:52:50 +0000
-Message-ID: <268517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlog: init at 0.29.2
+Date: Sun, 19 Nov 2023 14:54:36 +0000
+Message-ID: <268418.rc1398415810@nixpkgs.nixlore.dev>
+In-Reply-To: <268418.patch.25c7520b7378@nixpkgs.nixlore.dev>
+References: <268418@nixpkgs.nixlore.dev> <268418.patch.25c7520b7378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268517
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268418#discussion_r1398415810
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12493,6 +12493,8 @@ with pkgs;
+>  
+>    qlcplus = libsForQt5.callPackage ../applications/misc/qlcplus { };
+>  
+> +  qlog = qt6Packages.callPackage ../applications/radio/qlog { };
+> +
 
-Steps to reproduce the behavior:
-1. build vesktop
-
-### Build log
-Log had some escape codes for color so I removed them to make it more readable
-[https://gist.github.com/toast003/6324de0171370329d77afc65f3141aee](https://gist.github.com/toast003/6324de0171370329d77afc65f3141aee)
-
-### Additional context
-
-Got this error while I was trying to update my flake to `c757e9bd77b16ca2e03c89bf8bc9ecb28e0c06ad`
-
-### Notify maintainers
-
-@getchoo @Scrumplex @vgskye @pluiedev 
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.11-xanmod1, NixOS, 23.11 (Tapir), 23.11.20231112.e44462d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/0y446mjvwzrhv723jh0lpkaz9gw8jzbq-source`
+```suggestion
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/268517
+New top-level packages should go to `pkgs/by-name` https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md

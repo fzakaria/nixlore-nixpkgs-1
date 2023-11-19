@@ -1,27 +1,33 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubedock: init at 0.14.1
-Date: Sun, 19 Nov 2023 21:05:35 +0000
-Message-ID: <268352.rc1398494268@nixpkgs.nixlore.dev>
-In-Reply-To: <268352.rc1398443919@nixpkgs.nixlore.dev>
-References: <268352@nixpkgs.nixlore.dev> <268352.rc1398443919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.fileset`: Add overview docs
+Date: Sun, 19 Nov 2023 21:12:45 +0000
+Message-ID: <268408.rc1398495216@nixpkgs.nixlore.dev>
+In-Reply-To: <268408.patch.4164b1c47e55@nixpkgs.nixlore.dev>
+References: <268408@nixpkgs.nixlore.dev> <268408.patch.4164b1c47e55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268352#discussion_r1398494268
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268408#discussion_r1398495216
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kubedock/default.nix b/pkgs/development/tools/kubedock/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+> @@ -3,10 +3,39 @@
 > [...]
-> +  };
+>  
+> -  See the [function reference](#sec-functions-library-fileset) for function-specific documentation.
+> +  ## Overview {#sec-fileset-overview}
 > +
-> +  vendorHash = "sha256-4X4v40c4J5SPwj53Zk+j+A9k0RkHGwqz128E+FnLr1c=";
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/joyrex2001/kubedock/internal/config.Build=${gitref}"
+> +  Basics:
+> +  - [Implicit coercion from paths to file sets](#sec-fileset-path-coercion)
+> +  - [`lib.fileset.trace`](#function-library-lib.fileset.trace)/[`lib.fileset.traceVal`](#function-library-lib.fileset.trace):
+> +    Pretty-print file sets for debugging.
 
-I went with option 3 in https://github.com/NixOS/nixpkgs/pull/268352/commits/6e51d84a14afc9597646a92be79bbe8ba7607c45
+```suggestion
+  - [`lib.fileset.trace`](#function-library-lib.fileset.trace)/[`lib.fileset.traceVal`](#function-library-lib.fileset.trace)
+
+    Pretty-print file sets for debugging.
+```
+
+You may want to add an actual paragraph under each list item. Currently the text will flow in the same line, which may make for a clunky reading experience, especially if you ever want to add a second sentence.

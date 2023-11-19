@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "opl-" <opl-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] discord-canary: 0.0.171 -> 0.0.173
-Date: Sat, 18 Nov 2023 20:25:10 +0000
-Message-ID: <264897.c1817626937@nixpkgs.nixlore.dev>
-In-Reply-To: <264897@nixpkgs.nixlore.dev>
-References: <264897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 530.41.03 -> 545.29.02
+Date: Sun, 19 Nov 2023 03:55:41 +0000
+Message-ID: <264614.c1817736844@nixpkgs.nixlore.dev>
+In-Reply-To: <264614@nixpkgs.nixlore.dev>
+References: <264614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264897#issuecomment-1817626937
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264614#issuecomment-1817736844
+X-GitHub-Login: opl-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #268360
+Someone posted a patch that supposedly fixes the brightness control regression in the open kernel module: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/573#issuecomment-1804213566

@@ -1,15 +1,15 @@
-From: "GiulioCocconi" <GiulioCocconi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openmodelica: qtWebKit is currently marked as insecure
-Date: Sun, 19 Nov 2023 09:35:49 +0000
-Message-ID: <268371.c1817800914@nixpkgs.nixlore.dev>
-In-Reply-To: <268371@nixpkgs.nixlore.dev>
-References: <268371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: fix build due to openblas update; 1483 -> 1538
+Date: Sun, 19 Nov 2023 09:36:17 +0000
+Message-ID: <268449.c1817801022@nixpkgs.nixlore.dev>
+In-Reply-To: <268449@nixpkgs.nixlore.dev>
+References: <268449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268371#issuecomment-1817800914
-X-GitHub-Login: GiulioCocconi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268449#issuecomment-1817801022
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you mean the OpenModelica github page or `omedit` package here on NixOS?
+thanks!

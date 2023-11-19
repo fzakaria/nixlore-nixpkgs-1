@@ -1,52 +1,19 @@
-From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
+From: "nixinator" <nixinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `pcre2-config` does not have patched shebangs
-Date: Sun, 19 Nov 2023 17:33:47 +0000
-Message-ID: <268542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fioctl: 0.35 -> 0.38
+Date: Sun, 19 Nov 2023 17:34:30 +0000
+Message-ID: <268379.r1738691609@nixpkgs.nixlore.dev>
+In-Reply-To: <268379@nixpkgs.nixlore.dev>
+References: <268379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268542
-X-GitHub-Login: charmoniumQ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268379#pullrequestreview-1738691609
+X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Approved.
 
-`bin/pcre2-config` has a shebang of `#!/bin/sh`; I think this should be `#!/nix/store/something/bin/sh`.
+LGTM
 
-`pcre2-config` segfaults on my system unless I change the shebang line to point to Nix's sh.
-
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-```
-$ nix build nixpkgs#pcre2.dev
-$ head --lines 1 result/bin/pcre2-config
-#!/bin/sh
-```
-
-### Expected behavior
-
-The shebang should refer to Nix's copy of sh.
-
-### Notify maintainers
-
-@ttuegel 
-
-### Metadata
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-90-generic, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.9.1`
- - channels(root): `"nixpkgs"`
- - channels(sam): `"home-manager, nixpkgs"`
- - nixpkgs: `/home/sam/.nix-defexpr/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/268542
+Reviewed-by: nixinator <nixinator@users.noreply.github.com>

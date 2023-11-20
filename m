@@ -1,68 +1,40 @@
-From: "Breland Miley" <breland@bdawg.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.adaptive_lighting: init at 1.19.1
-Date: Mon, 20 Nov 2023 16:46:47 +0000
-Message-ID: <268756.patch.2f72303d3cce@nixpkgs.nixlore.dev>
-In-Reply-To: <268756@nixpkgs.nixlore.dev>
-References: <268756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.mitmproxy-macos: 0.3.11 -> 0.4.1, python311Packages.mitmproxy-rs: 0.3.11 -> 0.4.1
+Date: Mon, 20 Nov 2023 16:46:50 +0000
+Message-ID: <268757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268756/commits/2f72303d3cced5f731ac9c9657978c59deef0045
-X-GitHub-Login: mindstorms6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268757
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../adaptive_lighting/default.nix             | 30 +++++++++++++++++++
- .../custom-components/default.nix             |  1 +
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/adaptive_lighting/default.nix
+## Description of changes
 
-diff --git a/pkgs/servers/home-assistant/custom-components/adaptive_lighting/default.nix b/pkgs/servers/home-assistant/custom-components/adaptive_lighting/default.nix
-new file mode 100644
-index 000000000000..1d2ae2228a5b
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/adaptive_lighting/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, fetchFromGitHub
-+, buildHomeAssistantComponent
-+, ulid-transform
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "basnijholt";
-+  domain = "adaptive_lighting";
-+  version = "1.19.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "basnijholt";
-+    repo = "adaptive-lighting";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-AZsloE1vNQ9o2pg878J6I5qYXyI4fqYEvr18SrTocWo=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    ulid-transform
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/basnijholt/adaptive-lighting/releases/tag/${version}";
-+    description = "Home Assistant Adaptive Lighting Plugin - Sun Synchronized Lighting";
-+    homepage = "https://github.com/basnijholt/adaptive-lighting";
-+    maintainers = with maintainers; [ mindstorms6 ];
-+    license = licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
-index 9e1800b39cb9..c3ca4467d7cd 100644
---- a/pkgs/servers/home-assistant/custom-components/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/default.nix
-@@ -2,6 +2,7 @@
- }:
- 
- {
-+  adaptive_lighting = callPackage ./adaptive_lighting {};
-   miele = callPackage ./miele {};
-   prometheus_sensor = callPackage ./prometheus_sensor {};
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268757
+base-commit: 0b50d6183e9db9742ce5e4defb5eecef26c7c37e

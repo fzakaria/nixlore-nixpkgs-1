@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localsend: add meta.mainProgram
-Date: Mon, 20 Nov 2023 19:47:45 +0000
-Message-ID: <268768.merged.1700509665@nixpkgs.nixlore.dev>
-In-Reply-To: <268768@nixpkgs.nixlore.dev>
-References: <268768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/hardware/ipu6: update all related packages
+Date: Mon, 20 Nov 2023 19:48:31 +0000
+Message-ID: <268618.c1819697056@nixpkgs.nixlore.dev>
+In-Reply-To: <268618@nixpkgs.nixlore.dev>
+References: <268618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268768
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268618#issuecomment-1819697056
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2118455cd6f4c472b361c47bac79d7f0a9fb8328.
+If you want to update this PR with the other updates, I can help test as well

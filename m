@@ -1,22 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: Add adaptive_lighting custom component
-Date: Mon, 20 Nov 2023 22:10:52 +0000
-Message-ID: <268756.rc1399813336@nixpkgs.nixlore.dev>
-In-Reply-To: <268756.patch.2f72303d3cce@nixpkgs.nixlore.dev>
-References: <268756@nixpkgs.nixlore.dev> <268756.patch.2f72303d3cce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.mitmproxy-macos: 0.3.11 -> 0.4.1, python311Packages.mitmproxy-rs: 0.3.11 -> 0.4.1
+Date: Mon, 20 Nov 2023 22:11:04 +0000
+Message-ID: <268757.merged.1700518264@nixpkgs.nixlore.dev>
+In-Reply-To: <268757@nixpkgs.nixlore.dev>
+References: <268757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268756#discussion_r1399813336
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268757
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
-> @@ -3,4 +3,5 @@
->  
->  {
->    prometheus-sensor = callPackage ./prometheus-sensor {};
-> +  adaptive-lighting = callPackage ./adaptive-lighting {};
-
-Please add new items sorted alphabetically.
+Merged into master as 0058b2ab39691bb8aa476ca1ee25144f1b5f86d8.

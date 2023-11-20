@@ -1,30 +1,16 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "Dmitry Ivankov" <boltzmannrain@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bazel_6, bazel_5, bazel_4: fix CLang 16 Werror-s on darwin
-Date: Mon, 20 Nov 2023 02:08:04 +0000
-Message-ID: <268620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] bazel_6, bazel_5, bazel_4: fix CLang 16 Werror-s on darwin
+Date: Mon, 20 Nov 2023 02:08:05 +0000
+Message-ID: <268620.patch.8df1bb586b1e@nixpkgs.nixlore.dev>
+In-Reply-To: <268620@nixpkgs.nixlore.dev>
+References: <268620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268620/commits/8df1bb586b1e6dbb7fe8f5bf3bed24f9c49cba94
 X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
-
-WIP Trying to fix bazel_* after #234710
-
-TODO: upb adds copts last and `-Werror` wins https://github.com/protocolbuffers/upb/blob/a5477045acaa34586420942098f5fecd3570f577/bazel/build_defs.bzl#L43
-```
-ERROR: /private/tmp/nix-build-bazel-6.4.0.drv-6/bazel_GviWM2J0/out/external/upb/BUILD:102:11: Compiling upb/upb.c [for tool] failed: (Exit 1): cc_wrapper.sh failed: error executing command (from target @upb//:upb) 
-  (cd /private/tmp/nix-build-bazel-6.4.0.drv-6/bazel_GviWM2J0/out/execroot/io_bazel && \
-  exec env - \
-... -Wno-deprecated-builtins -Wno-gnu-offsetof-extensions '-std=c99' -pedantic '-Werror=pedantic' -Wall -Wstrict-prototypes -no-canonical-prefixes -Wno-builtin-macro-redefined '-D__DATE__="redacted"' '-D__TIMESTAMP__="redacted"' '-D__TIME__="redacted"' -c external/upb/upb/upb.c -o bazel-out/darwin-opt-exec-EDC14992/bin/external/upb/_objs/upb/upb.o)
-# Configuration: 5b91c041255b8a865f889a23e1897de0f7a874d5fc7840158993ff22fe12f070
-# Execution platform: //:default_host_platform
-external/upb/upb/upb.c:228:25: error: defining a type within '__builtin_offsetof' is a Clang extension [-Werror,-Wgnu-offsetof-extensions]
-```
-Trying to fix following
 
 bazel_6 https://hydra.nixos.org/build/241090720/nixlog/1
 ```
@@ -49,31 +35,50 @@ bazel_4
 third_party/zlib/gzlib.c:496:14: error: call to undeclared function 'lseek'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
     offset = LSEEK(state->fd, 0, SEEK_CUR);
 ```
+
 ZHF: #265948
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268620
-base-commit: 7af2e245a661940fd61b8031439f0a0ad8939d17
+ pkgs/development/tools/build-managers/bazel/bazel_4/default.nix | 2 ++
+ pkgs/development/tools/build-managers/bazel/bazel_5/default.nix | 2 ++
+ pkgs/development/tools/build-managers/bazel/bazel_6/default.nix | 2 ++
+ 3 files changed, 6 insertions(+)
+
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
+index 652e7e32bc50..58f8ec570117 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
+@@ -399,6 +399,8 @@ stdenv.mkDerivation rec {
+       # libcxx includes aren't added by libcxx hook
+       # https://github.com/NixOS/nixpkgs/pull/41589
+       export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getDev libcxx}/include/c++/v1"
++      # for CLang 16 compatibility in third_party/{zlib}, external/{upb} dependencies
++      export NIX_CFLAGS_COMPILE+=" -Wno-implicit-function-declaration -Wno-gnu-offsetof-extensions"
+ 
+       # don't use system installed Xcode to run clang, use Nix clang instead
+       sed -i -E "s;/usr/bin/xcrun (--sdk macosx )?clang;${stdenv.cc}/bin/clang $NIX_CFLAGS_COMPILE $(bazelLinkFlags) -framework CoreFoundation;g" \
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
+index 8382f9d4be35..1b9848e709d4 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
+@@ -364,6 +364,8 @@ stdenv.mkDerivation rec {
+       # libcxx includes aren't added by libcxx hook
+       # https://github.com/NixOS/nixpkgs/pull/41589
+       export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getDev libcxx}/include/c++/v1"
++      # for CLang 16 compatibility in external/{absl,upb} dependencies
++      export NIX_CFLAGS_COMPILE+=" -Wno-deprecated-builtins -Wno-gnu-offsetof-extensions"
+ 
+       # don't use system installed Xcode to run clang, use Nix clang instead
+       sed -i -E "s;/usr/bin/xcrun (--sdk macosx )?clang;${stdenv.cc}/bin/clang $NIX_CFLAGS_COMPILE $(bazelLinkFlags) -framework CoreFoundation;g" \
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
+index fb1f4a8f319c..9ebea0ef7c76 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
+@@ -403,6 +403,8 @@ stdenv.mkDerivation rec {
+       # libcxx includes aren't added by libcxx hook
+       # https://github.com/NixOS/nixpkgs/pull/41589
+       export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getDev libcxx}/include/c++/v1"
++      # for CLang 16 compatibility in external/{absl,upb} dependencies
++      export NIX_CFLAGS_COMPILE+=" -Wno-deprecated-builtins -Wno-gnu-offsetof-extensions"
+ 
+       # don't use system installed Xcode to run clang, use Nix clang instead
+       sed -i -E "s;/usr/bin/xcrun (--sdk macosx )?clang;${stdenv.cc}/bin/clang $NIX_CFLAGS_COMPILE $(bazelLinkFlags) -framework CoreFoundation;g" \

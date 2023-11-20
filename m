@@ -1,64 +1,27 @@
-From: "qitta" <qitta@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No /dev/spidev0.0 after enabling device tree overlay on raspberry pi 4
-Date: Mon, 20 Nov 2023 13:21:51 +0000
-Message-ID: <268713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csmash: init at 0.6.6
+Date: Mon, 20 Nov 2023 13:22:06 +0000
+Message-ID: <268627.rc1399199708@nixpkgs.nixlore.dev>
+In-Reply-To: <268627.patch.248de7d44d2c@nixpkgs.nixlore.dev>
+References: <268627@nixpkgs.nixlore.dev> <268627.patch.248de7d44d2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268713
-X-GitHub-Login: qitta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268627#discussion_r1399199708
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi *,
+> diff --git a/pkgs/by-name/cs/csmash/package.nix b/pkgs/by-name/cs/csmash/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    (fetchpatch {
+> +      url = "https://ftp5.gwdg.de/pub/linux/gentoo/gentoo-portage/games-simulation/cannonsmash/files/cannonsmash-0.6.6-gcc41.patch";
+> +      hash = "sha256-3bG6LxcFf3LWIEN/38ckgZkAlGT64nail64Oy+Q7gfM=";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://ftp5.gwdg.de/pub/linux/gentoo/gentoo-portage/games-simulation/cannonsmash/files/cannonsmash-0.6.6-sizeof-cast.patch";
+> +      hash = "sha256-QZW05SLw+3Ly0wgAtfJKV6CnlHqK0k2roDjjA6ayxI4=";
+> +    })
 
-I have issues enabling SPI on a raspberry pi 4 by applying the corresponding device tree overlay. The current approach seems to have no effect as there is no `/dev/spidev0.0` device after applying the configuration.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build raspberry pi 4 image using `sd-image-aarch64-new-kernel-no-zfs-installer.nix` module
-2. enable device tree overlay:
-
-```nix
- boot = {
-    kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
-    loader = {
-      raspberryPi.version = 4;
-      generic-extlinux-compatible.enable = lib.mkDefault true;
-      grub.enable = lib.mkDefault false;
-    };
-  };
-
-hardware.raspberry-pi."4".apply-overlays-dtmerge.enable = true;
-  hardware.deviceTree = {
-    enable = true;
-    filter = "*rpi*.dtb";
-    overlays = [
-      { name = "spi0-0cs.dtbo"; dtboFile = "${pkgs.device-tree_rpi.overlays}/spi0-0cs.dtbo"; }
-      { name = "ssd1306-spi.dtbo"; dtboFile = "${pkgs.device-tree_rpi.overlays}/ssd1306-spi.dtbo"; }
-
-    ];
-  };
-  users.groups.spi = {};
-
-  services.udev = {
-    extraRules = ''
-    KERNEL=="gpiochip0*", GROUP="wheel", MODE="0660"
-    SUBSYSTEM=="spidev", KERNEL=="spidev0.0", GROUP="spi", MODE="0660"
-    '';
-  };
- 
-
-```
-3. reboot
-
-Expected behavior is to have a `/dev/spidev0.0` after reboot. The image is build with sd-image-aarch64-new-kernel-no-zfs-installer.nix from current nixos-unstable. Following the approach from the wiki or using rpi4 kernel didn't help either.
-
-Am I doing something wrong or is this a bug?
-
-Issue also mentioned on [nixos discourse](https://discourse.nixos.org/t/enabling-spi-on-raspberry-pi-4/35701)
-
-Many thanks, qitta
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/268713
+It's not really obvious why these are needed. Do these fix warnings, compile errors, performance issues?

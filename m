@@ -1,24 +1,27 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firewall: install nixos-firewall-tool for iptables by default
-Date: Mon, 20 Nov 2023 18:36:46 +0000
-Message-ID: <268324.rc1399600727@nixpkgs.nixlore.dev>
-In-Reply-To: <268324.rc1399429468@nixpkgs.nixlore.dev>
-References: <268324@nixpkgs.nixlore.dev> <268324.rc1399429468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsof: 4.98.0 -> 4.99.0
+Date: Mon, 20 Nov 2023 18:40:32 +0000
+Message-ID: <268489.rc1399604004@nixpkgs.nixlore.dev>
+In-Reply-To: <268489.patch.6b180463f7c9@nixpkgs.nixlore.dev>
+References: <268489@nixpkgs.nixlore.dev> <268489.patch.6b180463f7c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268324#discussion_r1399600727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268489#discussion_r1399604004
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -425,6 +425,8 @@
->  
->  - `zfs` was updated from 2.1.x to 2.2.0, [enabling newer kernel support and adding new features](https://github.com/openzfs/zfs/releases/tag/zfs-2.2.0).
->  
-> +- The iptables firewall module now installs the `nixos-firewall-tool` which allows the user to easily temporarily open ports through the firewall.
+> diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
+> @@ -1,32 +1,34 @@
+> [...]
+> -  patches = [
+> -    ./no-build-info.patch
+> -  ];
+> -
+> -  postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
+> +  postPatch = ''
+> +    patchShebangs --build lib/dialects/*/Mksrc
+> +    # Do not re-build version.h in every 'make' to alow nuke-refs below.
 
-Yes, I can see where it comes from. And I agree if it had said "now installs the `nixos-firewall` tool", but not when "tool" is part of the name :-)
-
-(Btw, I'm not a native english speaker, so my suggestion might be off.)
+Typo: alow -> allow

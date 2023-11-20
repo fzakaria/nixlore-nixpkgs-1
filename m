@@ -1,17 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.deap: fix build
-Date: Mon, 20 Nov 2023 17:24:48 +0000
-Message-ID: <268633.c1819503442@nixpkgs.nixlore.dev>
-In-Reply-To: <268633@nixpkgs.nixlore.dev>
-References: <268633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-center: fix libGL.so not found
+Date: Mon, 20 Nov 2023 17:25:00 +0000
+Message-ID: <268732.merged.1700501100@nixpkgs.nixlore.dev>
+In-Reply-To: <268732@nixpkgs.nixlore.dev>
+References: <268732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268633#issuecomment-1819503442
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268732
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, @natsukium!
-
-Also, is the label not required?
+Merged into master as e89c150f61958b693d3da1a1ff6845f59acc1b83.

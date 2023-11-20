@@ -1,15 +1,17 @@
-From: "andrewbaxter" <andrewbaxter@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dbus-cplusplus aarch64
-Date: Mon, 20 Nov 2023 02:34:44 +0000
-Message-ID: <268533.c1818117890@nixpkgs.nixlore.dev>
-In-Reply-To: <268533@nixpkgs.nixlore.dev>
-References: <268533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmenu-rs: 5.5.2 -> 5.5.3
+Date: Mon, 20 Nov 2023 04:55:39 +0000
+Message-ID: <268547.c1818228224@nixpkgs.nixlore.dev>
+In-Reply-To: <268547@nixpkgs.nixlore.dev>
+References: <268547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268533#issuecomment-1818117890
-X-GitHub-Login: andrewbaxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268547#issuecomment-1818228224
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently it also sets `CXX_FOR_BUILD` to `CXX` maybe?  I found a patch that deletes both of those (`remove_CXX_FOR_BUILD_stuff`) https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl-demo/+/10455
+It does not fit contributing guidelines.
+
+Drafting...

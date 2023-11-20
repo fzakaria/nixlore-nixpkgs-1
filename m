@@ -1,40 +1,197 @@
-From: "vaci" <vaci@users.noreply.github.com>
+From: "Vaci" <vaci@vaci.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aeron-cpp: init at 1.42.1
-Date: Mon, 20 Nov 2023 12:20:53 +0000
-Message-ID: <268707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aeron-cpp: init at 1.42.1
+Date: Mon, 20 Nov 2023 12:20:54 +0000
+Message-ID: <268707.patch.0889431a75ef@nixpkgs.nixlore.dev>
+In-Reply-To: <268707@nixpkgs.nixlore.dev>
+References: <268707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268707/commits/0889431a75efd5de8f8bcc014708f44225e0038c
 X-GitHub-Login: vaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268707
-base-commit: e36938c9b311e0e98d8713b00b961938162579db
+ pkgs/by-name/ae/aeron-cpp/aeron-all.patch     |  11 ++
+ .../ae/aeron-cpp/aeron-archive-sbe.patch      |  11 ++
+ pkgs/by-name/ae/aeron-cpp/package.nix         | 134 ++++++++++++++++++
+ 3 files changed, 156 insertions(+)
+ create mode 100644 pkgs/by-name/ae/aeron-cpp/aeron-all.patch
+ create mode 100644 pkgs/by-name/ae/aeron-cpp/aeron-archive-sbe.patch
+ create mode 100644 pkgs/by-name/ae/aeron-cpp/package.nix
+
+diff --git a/pkgs/by-name/ae/aeron-cpp/aeron-all.patch b/pkgs/by-name/ae/aeron-cpp/aeron-all.patch
+new file mode 100644
+index 000000000000..40dd24c14b0c
+--- /dev/null
++++ b/pkgs/by-name/ae/aeron-cpp/aeron-all.patch
+@@ -0,0 +1,11 @@
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -323,7 +323,7 @@ if (BUILD_AERON_ARCHIVE_API)
++         "${CMAKE_CURRENT_SOURCE_DIR}}/aeron-archive/src/main/java/*.java")
++ 
++     add_custom_command(OUTPUT ${AERON_ALL_JAR}
++-        COMMAND ${CMAKE_COMMAND} -E env JAVA_HOME=$ENV{JAVA_HOME} BUILD_JAVA_HOME=$ENV{BUILD_JAVA_HOME} BUILD_JAVA_VERSION=$ENV{BUILD_JAVA_VERSION} ${GRADLE_WRAPPER} :aeron-all:clean :aeron-all:assemble --no-daemon -x javadoc --console=plain -q
+++        COMMAND ln --symbolic  ${CMAKE_CURRENT_SOURCE_DIR}/aeron-all.jar ${AERON_ALL_JAR}
++         DEPENDS ${AERON_ALL_SOURCES}
++         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
++         COMMENT "Generating aeron-all jar")
+diff --git a/pkgs/by-name/ae/aeron-cpp/aeron-archive-sbe.patch b/pkgs/by-name/ae/aeron-cpp/aeron-archive-sbe.patch
+new file mode 100644
+index 000000000000..d4a845f2bf7b
+--- /dev/null
++++ b/pkgs/by-name/ae/aeron-cpp/aeron-archive-sbe.patch
+@@ -0,0 +1,11 @@
++--- a/aeron-archive/src/main/cpp/CMakeLists.txt
+++++ b/aeron-archive/src/main/cpp/CMakeLists.txt
++@@ -59,7 +59,7 @@ set(GENERATED_CODECS
++     ${ARCHIVE_CODEC_TARGET_DIR}/aeron_archive_client/RecordingSignalEvent.h)
++ 
++ add_custom_command(OUTPUT ${GENERATED_CODECS}
++-    COMMAND ${CMAKE_COMMAND} -E env JAVA_HOME=$ENV{JAVA_HOME} BUILD_JAVA_HOME=$ENV{BUILD_JAVA_HOME} BUILD_JAVA_VERSION=$ENV{BUILD_JAVA_VERSION} ${GRADLE_WRAPPER} -Dcodec.target.dir=${ARCHIVE_CODEC_TARGET_DIR} :aeron-archive:generateCppCodecs --no-daemon --console=plain -q
+++    COMMAND ${CMAKE_COMMAND} -E env JAVA_HOME=$ENV{JAVA_HOME} BUILD_JAVA_HOME=$ENV{BUILD_JAVA_HOME} BUILD_JAVA_VERSION=$ENV{BUILD_JAVA_VERSION} java -cp sbe.jar -Dsbe.output.dir=${ARCHIVE_CODEC_TARGET_DIR} -Dsbe.target.language=Cpp -Dsbe.target.namespace=aeron.archive.client uk.co.real_logic.sbe.SbeTool ${ARCHIVE_CODEC_SCHEMA_DIR}/aeron-archive-codecs.xml
++     DEPENDS ${CODEC_SCHEMA} aeron-all-jar
++     WORKING_DIRECTORY ${ARCHIVE_CODEC_WORKING_DIR}
++     COMMENT "Generating C++ Archive codecs")
+diff --git a/pkgs/by-name/ae/aeron-cpp/package.nix b/pkgs/by-name/ae/aeron-cpp/package.nix
+new file mode 100644
+index 000000000000..28feed78cc49
+--- /dev/null
++++ b/pkgs/by-name/ae/aeron-cpp/package.nix
+@@ -0,0 +1,134 @@
++{
++  autoPatchelfHook,
++  cmake,
++  fetchFromGitHub,
++  fetchMavenArtifact,
++  jdk11,
++  lib,
++  libbsd,
++  libuuid,
++  makeWrapper,
++  patchelf,
++  stdenv,
++  zlib
++}:
++
++let
++  version = "1.42.1";
++
++  aeronAll = fetchMavenArtifact {
++    artifactId = "aeron-all";
++    groupId = "io.aeron";
++    inherit version;
++    hash = "sha512-pjX+JopK6onDwElMIroj+ZXrKwdPj5H2uPg08XgNlrK1rAkHo9MUT8weBGbuFVFDLeqOZrHj0bt1wJ9XgYY5aA==";
++  };
++
++  sbeAll_1_29_0 = fetchMavenArtifact {
++    groupId = "uk.co.real-logic";
++    version = "1.29.0";
++    artifactId = "sbe-all";
++    hash = "sha512-exklKS9MgOH369lyuv+5vAWRHt+Iwg/FmsWy8PsSMjenvjs8I2KA1VTa00pIXkw/YNqbUDBIWvS07b4mS8YdPQ==";
++  };
++
++  sbeAll = sbeAll_1_29_0;
++
++in
++
++stdenv.mkDerivation {
++  pname = "aeron-cpp";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "real-logic";
++    repo = "aeron";
++    rev = version;
++    hash = "sha256-ODJeJ4XLazPeNLdzaoclPnE59NpxFUqZu3Aw3iTVQT8=";
++  };
++
++  patches = [
++    ./aeron-all.patch
++    # Use pre-built aeron-all.jar from Maven repo, avoiding Gradle
++
++    ./aeron-archive-sbe.patch
++    # Use SBE tool to generate C++ codecs, avoiding Gradle
++  ];
++
++  buildInputs = [
++    jdk11
++    libbsd
++    libuuid
++    zlib
++  ];
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    cmake
++    makeWrapper
++    patchelf
++  ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    mkdir --parents cppbuild/Release
++    (
++      cd cppbuild/Release
++      cmake \
++        -G "CodeBlocks - Unix Makefiles" \
++        -DCMAKE_BUILD_TYPE=Release \
++        -DAERON_TESTS=OFF \
++        -DAERON_SYSTEM_TESTS=OFF \
++        -DAERON_BUILD_SAMPLES=OFF \
++        -DCMAKE_INSTALL_PREFIX:PATH=../../install \
++        ../..
++    )
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    ln --symbolic  "${aeronAll.jar}" ./aeron-all.jar
++    ln --symbolic  "${sbeAll.jar}" ./sbe.jar
++    mkdir --parents aeron-all/build/libs
++    (
++      cd cppbuild/Release
++
++      make -j $NIX_BUILD_CORES \
++        aeron \
++        aeron_archive_client \
++        aeron_client_shared \
++        aeron_driver \
++        aeron_client \
++        aeron_driver_static \
++        aeronmd
++
++      make -j $NIX_BUILD_CORES install
++    )
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir --parents "$out"
++    cp --archive --verbose --target-directory="$out" install/*
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Aeron Messaging C++ Library";
++    homepage = "https://aeron.io/";
++    license = licenses.asl20;
++    mainProgram = "aeronmd";
++    maintainers = [ maintainers.vaci ];
++    sourceProvenance = [
++      sourceTypes.fromSource
++      sourceTypes.binaryBytecode
++    ];
++  };
++}
++

@@ -1,32 +1,45 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/26] nim: 1.6.14 -> 2.0.0
-Date: Mon, 20 Nov 2023 10:30:32 +0000
-Message-ID: <268685.patch.7eaa7ce7d26a@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/26] nim_lk: wrap with nix-prefetch, nix-prefetch-git
+Date: Mon, 20 Nov 2023 10:30:33 +0000
+Message-ID: <268685.patch.19269448e156@nixpkgs.nixlore.dev>
 In-Reply-To: <268685@nixpkgs.nixlore.dev>
 References: <268685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/7eaa7ce7d26acd81940bb8eab76069e805b27c5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/19269448e156910546d1a56e2548c62eedb28570
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default compiler used by buildNimPackage is already version 2.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ni/nim_lk/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d12f5efebd5..2423109e6f5d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16791,7 +16791,7 @@ with pkgs;
-   inherit (callPackages ../development/compilers/nim
-                         { inherit (darwin) Security;  }
-           ) nim-unwrapped-1 nim-unwrapped-2 nim1 nim2;
--  nim = nim1;
-+  nim = nim2;
-   buildNimPackage = callPackage ../development/compilers/nim/build-nim-package.nix { };
-   nimOverrides = callPackage ./nim-overrides.nix { };
+diff --git a/pkgs/by-name/ni/nim_lk/package.nix b/pkgs/by-name/ni/nim_lk/package.nix
+index aeac25ac1a9f..597a4d3c89df 100644
+--- a/pkgs/by-name/ni/nim_lk/package.nix
++++ b/pkgs/by-name/ni/nim_lk/package.nix
+@@ -1,4 +1,12 @@
+-{ lib, buildNimPackage, fetchFromSourcehut, nim, openssl, makeWrapper }:
++{ lib
++, buildNimPackage
++, fetchFromSourcehut
++, nim
++, nix-prefetch
++, nix-prefetch-git
++, openssl
++, makeWrapper
++}:
  
+ buildNimPackage (finalAttrs: {
+   pname = "nim_lk";
+@@ -18,7 +26,7 @@ buildNimPackage (finalAttrs: {
+ 
+   postFixup = ''
+     wrapProgram $out/bin/nim_lk \
+-      --suffix PATH : ${lib.makeBinPath [ nim ]}
++      --suffix PATH : ${lib.makeBinPath [ nim nix-prefetch nix-prefetch-git ]}
+   '';
+ 
+   meta = finalAttrs.src.meta // {

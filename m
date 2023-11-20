@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubedock: init at 0.14.1
-Date: Mon, 20 Nov 2023 21:40:11 +0000
-Message-ID: <268352.merged.1700516411@nixpkgs.nixlore.dev>
-In-Reply-To: <268352@nixpkgs.nixlore.dev>
-References: <268352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixfmt: 0.5.0 -> 0.6.0
+Date: Mon, 20 Nov 2023 22:17:11 +0000
+Message-ID: <268392.c1819893582@nixpkgs.nixlore.dev>
+In-Reply-To: <268392@nixpkgs.nixlore.dev>
+References: <268392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268352
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268392#issuecomment-1819893582
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cebd3d5effeba41f15e082cb8fc86a8bbd324a67.
+Wanted to answer now but already merged so not needed anymore to take care in branch-off? :)

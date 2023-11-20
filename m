@@ -1,24 +1,23 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustic-rs: 0.5.4 -> 0.6.1
-Date: Mon, 20 Nov 2023 12:59:28 +0000
-Message-ID: <268602.rc1399167194@nixpkgs.nixlore.dev>
-In-Reply-To: <268602.rc1399161652@nixpkgs.nixlore.dev>
-References: <268602@nixpkgs.nixlore.dev> <268602.rc1399161652@nixpkgs.nixlore.dev>
+Subject: Qt6.6 popup issue in wayland (affects telegram-desktop) patch available
+Date: Mon, 20 Nov 2023 12:59:41 +0000
+Message-ID: <268710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268602#discussion_r1399167194
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268710
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/rustic-rs/default.nix b/pkgs/tools/backup/rustic-rs/default.nix
-> @@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
->  
->    meta = {
->      homepage = "https://github.com/rustic-rs/rustic";
-> -    changelog = "https://github.com/rustic-rs/rustic/blob/${src.rev}/changelog/${version}.txt";
-> +    changelog = "https://github.com/rustic-rs/rustic/blob/${src.rev}/changelog/CHANGELOG.md";
+### Describe the bug
+Submenus (rendered as popups) in some qt apps (happens a lot in telegram-desktop) can make the app crash if one clicks outside while they are shown. It's a bug in qt6.6 that is foxed by this patch:
 
-Fix in
-- #268709
+https://code.qt.io/cgit/qt/qtwayland.git/patch/?id=aae65c88
+
+Other distros (Arch at least) include the patch already.
+### Notify maintainers
+@NickCao
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/268710

@@ -1,17 +1,30 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] home-assistant-custom-components.tapo: init at 2.11.0 python3Packages.plugp100: init at 3.13.1
-Date: Mon, 20 Nov 2023 15:33:22 +0000
-Message-ID: <268729.rc1399378769@nixpkgs.nixlore.dev>
-In-Reply-To: <268729.patch.5908fd833735@nixpkgs.nixlore.dev>
-References: <268729@nixpkgs.nixlore.dev> <268729.patch.5908fd833735@nixpkgs.nixlore.dev>
+Date: Mon, 20 Nov 2023 15:33:50 +0000
+Message-ID: <268729.rc1399379401@nixpkgs.nixlore.dev>
+In-Reply-To: <268729.patch.d0cf4be18bcb@nixpkgs.nixlore.dev>
+References: <268729@nixpkgs.nixlore.dev> <268729.patch.d0cf4be18bcb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268729#discussion_r1399378769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268729#discussion_r1399379401
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
+> diff --git a/pkgs/development/python-modules/plugp100/default.nix b/pkgs/development/python-modules/plugp100/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [certifi jsons requests aiohttp semantic-version cryptography scapy];
+> +
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = ["plugp100"];
+> +
+> +  meta = with lib; {
 
-Please don't reformat this file.
+```suggestion
+  meta = with lib; {
+    changelog = "https://github.com/petretiandrea/plugp100/releases/tag/v${version}";
+```

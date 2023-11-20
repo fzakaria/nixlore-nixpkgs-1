@@ -1,46 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcp-scanner: init at 1.3.0
-Date: Mon, 20 Nov 2023 13:53:36 +0000
-Message-ID: <268719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcp-scanner: init at 1.3.0
+Date: Mon, 20 Nov 2023 13:53:37 +0000
+Message-ID: <268719.patch.5bb41dcaef6e@nixpkgs.nixlore.dev>
+In-Reply-To: <268719@nixpkgs.nixlore.dev>
+References: <268719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268719/commits/5bb41dcaef6e48a93d79402b95c5bdd17d36957a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 A comprehensive scanner for Google Cloud
 
 https://github.com/google/gcp_scanner
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268719
-base-commit: e1ec6ef3d48f3cbf737e28b3f5e95ef09c9fa79b
+ pkgs/by-name/gc/gcp-scanner/package.nix | 54 +++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/gc/gcp-scanner/package.nix
+
+diff --git a/pkgs/by-name/gc/gcp-scanner/package.nix b/pkgs/by-name/gc/gcp-scanner/package.nix
+new file mode 100644
+index 000000000000..1782e0adb017
+--- /dev/null
++++ b/pkgs/by-name/gc/gcp-scanner/package.nix
+@@ -0,0 +1,54 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "gcp-scanner";
++  version = "1.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "gcp_scanner";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-mMvAoqwptCA73JiUl8HIhFBO198NnUmvCbf8Rk9dWxA=";
++  };
++
++  nativeBuildInputs = with python3.pkgs; [
++    setuptools
++    setuptools-git-versioning
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    google-api-python-client
++    google-cloud-container
++    google-cloud-iam
++    httplib2
++    pyu2f
++    requests
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "gcp_scanner"
++  ];
++
++  disabledTests = [
++    # Tests require credentials
++    "TestCrawler"
++    "test_acceptance"
++  ];
++
++  meta = with lib; {
++    description = "A comprehensive scanner for Google Cloud";
++    homepage = "https://github.com/google/gcp_scanner";
++    changelog = "https://github.com/google/gcp_scanner/blob/${version}/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "gcp-scanner";
++  };
++}

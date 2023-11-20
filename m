@@ -1,43 +1,42 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: `fahcontrol`
-Date: Mon, 20 Nov 2023 09:25:18 +0000
-Message-ID: <268675@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] docs: warn about changing docker storageDriver option
+Date: Mon, 20 Nov 2023 09:25:44 +0000
+Message-ID: <268676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268675
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build `fahcontrol` on latest `nixos-unstable` (e4ad989506ec7d71f7302cc3067abd82730a4beb)
+Add warning to the documentation of `virtualisation.docker.storageDriver` that changing will cause any existing containers and images to become inaccessible. see: https://docs.docker.com/storage/storagedriver/select-storage-driver/#check-your-current-storage-driver
 
-### Build log
-```
-error: builder for '/nix/store/8pv2wlc1iwrk87z0khg3ii4pdq44s9ir-python2.7-pycairo-1.18.2.drv' failed with exit code 1;
-       last 10 log lines:
-       >         with cairo.SVGSurface(None, 10, 10) as surface:
-       > >           assert surface.get_document_unit() == cairo.SVGUnit.PT
-       > E           AssertionError: assert cairo.SVGUnit.USER == cairo.SVGUnit.PT
-       > E            +  where cairo.SVGUnit.USER = <built-in method get_document_unit of cairo.SVGSurface object at 0x7ffff7154c90>()
-       > E            +    where <built-in method get_document_unit of cairo.SVGSurface object at 0x7ffff7154c90> = <cairo.SVGSurface object at 0x7ffff7154c90>.get_document_unit
-       > E            +  and   cairo.SVGUnit.PT = <type 'cairo.SVGUnit'>.PT
-       > E            +    where <type 'cairo.SVGUnit'> = cairo.SVGUnit
-       >
-       > tests/test_surface.py:262: AssertionError
-       > =============== 1 failed, 258 passed, 4 skipped in 1.35 seconds ================
-       For full logs, run 'nix log /nix/store/8pv2wlc1iwrk87z0khg3ii4pdq44s9ir-python2.7-pycairo-1.18.2.drv'.
-error: 1 dependencies of derivation '/nix/store/yyh1nk3jggq6spsi96ml5ch1cqzb5qkj-python-2.7.18.7-env.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/966ck799lgf3n56dp05d5j23cr1drhf8-fahcontrol-7.6.21.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/1rwrhg6cw7n25yj53wazgp96cy849y7g-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/rxddci5p3r81b732sr2pmjkjamm3fj9n-nixos-system-leungbk-nixos-23.11.20231119.e4ad989.drv' failed to build
-```
-### Notify maintainers
+## Things done
 
-@zimbatm
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/268675
+GitHub: https://github.com/NixOS/nixpkgs/pull/268676
+base-commit: 36c8df67a234b8a4b1ac7c6fd39fa53441957ef4

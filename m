@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubedb-cli: 0.36.0 -> 0.37.0
+Subject: Re: Build failure: poetry with python 3.8 `sphinx-7.2.6 not supported for interpreter python3.8`
 Date: Mon, 20 Nov 2023 14:53:45 +0000
-Message-ID: <268645.merged.1700492025@nixpkgs.nixlore.dev>
-In-Reply-To: <268645@nixpkgs.nixlore.dev>
-References: <268645@nixpkgs.nixlore.dev>
+Message-ID: <268731.c1819217274@nixpkgs.nixlore.dev>
+In-Reply-To: <268731@nixpkgs.nixlore.dev>
+References: <268731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268645
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268731#issuecomment-1819217274
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as caebdbecdce7069a9400ca10a319d16fd5f3f73e.
+> Is python 3.8 not supported anymore with poetry?
+
+No.

@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] padre: init at 2.1.0
-Date: Mon, 20 Nov 2023 09:51:20 +0000
-Message-ID: <268679.c1818707680@nixpkgs.nixlore.dev>
-In-Reply-To: <268679@nixpkgs.nixlore.dev>
-References: <268679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teeworlds, ddnet: add buildClient feature flag
+Date: Mon, 20 Nov 2023 09:53:13 +0000
+Message-ID: <268658.rc1398932092@nixpkgs.nixlore.dev>
+In-Reply-To: <268658.patch.9c0e68d9a822@nixpkgs.nixlore.dev>
+References: <268658@nixpkgs.nixlore.dev> <268658.patch.9c0e68d9a822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268679#issuecomment-1818707680
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268658#discussion_r1398932092
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268679` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -37681,6 +37681,10 @@ with pkgs;
+>    ddnet = callPackage ../games/ddnet {
+>      inherit (darwin.apple_sdk.frameworks) Carbon Cocoa OpenGL Security;
+>    };
+> +  ddnet-server = callPackage ../games/ddnet {
+> +    buildClient = false;
+> +    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa OpenGL Security;
+> +  };
 
-  1 package built:
+```suggestion
+  ddnet-server = ddnet.override { buildClient = false; };
+```
 
-- padre
+ditto below

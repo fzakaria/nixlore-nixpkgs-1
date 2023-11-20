@@ -1,41 +1,34 @@
-From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] kernel: fix framebuffer console after 6.6
-Date: Mon, 20 Nov 2023 09:26:47 +0000
-Message-ID: <268676.patch.1bb299d61fd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] linux_6_5: 6.5.9 -> 6.5.10
+Date: Mon, 20 Nov 2023 09:26:48 +0000
+Message-ID: <268676.patch.539844f19409@nixpkgs.nixlore.dev>
 In-Reply-To: <268676@nixpkgs.nixlore.dev>
 References: <268676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/1bb299d61fd3887ee0397c317c2751ebd533967f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/539844f194096531432cf8f809b618307b1cf9c3
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These options were already enabled in previous versions, but Kconfig
-changes in 6.6 made NixOS kernel disable them. Therefore, we enable
-unconditionally, to be explicit that they're needed.
-Without them, the fbcon/console on systems with DRM devices freeze/blank
-on early boot, even though the system boots normally.
-
-(cherry picked from commit da86f5121a4024ea2a45eeaeb550f6f554928c8b)
+(cherry picked from commit 37c9675b6a2cd44daf9f06acd67eeb9c47acae09)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 74e50859080a..3f2d30c1a486 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -285,9 +285,11 @@ let
-       FRAMEBUFFER_CONSOLE = yes;
-       FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER = whenAtLeast "4.19" yes;
-       FRAMEBUFFER_CONSOLE_ROTATION = yes;
-+      FRAMEBUFFER_CONSOLE_DETECT_PRIMARY = yes;
-       FB_GEODE            = mkIf (stdenv.hostPlatform.system == "i686-linux") yes;
-       # On 5.14 this conflicts with FB_SIMPLE.
-       DRM_SIMPLEDRM = whenAtLeast "5.14" no;
-+      DRM_FBDEV_EMULATION = yes;
-     };
- 
-     fonts = {
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index ab2775ab922d..4a8a6e427bde 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -4,8 +4,8 @@
+         "hash": "sha256:1zzd32ya4hldfywicgpnc2cyd412s7q9c31qvxx2nl9nkx11xsxv"
+     },
+     "6.5": {
+-        "version": "6.5.9",
+-        "hash": "sha256:1mcg0lpxr832mwyqlbn0s5gssvsk2nn2xhq9w0qbymizf5j2yrn6"
++        "version": "6.5.10",
++        "hash": "sha256:12sswml8jvabv6bqx35lg3jj6gq8jjk365rghjngdy5d0j34jpx1"
+     },
+     "6.4": {
+         "version": "6.4.16",

@@ -1,23 +1,27 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grocy: can't set all settings declaratively
-Date: Mon, 20 Nov 2023 07:29:49 +0000
-Message-ID: <266852.c1818374669@nixpkgs.nixlore.dev>
-In-Reply-To: <266852@nixpkgs.nixlore.dev>
-References: <266852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.wagtail: 5.1.3 -> 5.2.2
+Date: Mon, 20 Nov 2023 16:08:25 +0000
+Message-ID: <266972.c1819358042@nixpkgs.nixlore.dev>
+In-Reply-To: <266972@nixpkgs.nixlore.dev>
+References: <266972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266852#issuecomment-1818374669
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266972#issuecomment-1819358042
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would we just implement some special handling for the old attributes and map them to their new equivalents (and maybe also mark them as deprecated?).
+Result of `nixpkgs-review pr 266972` at 1282a0a4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`mkRenamedOptionModule`? https://github.com/NixOS/nixpkgs/blob/e6ad351c24c09af9b45b336be0331795193f136b/lib/modules.nix#L1118-L1123
+  2 packages failed to build:
 
-Example: https://github.com/NixOS/nixpkgs/blob/e6ad351c24c09af9b45b336be0331795193f136b/nixos/modules/services/desktops/gnome/tracker-miners.nix#L13-L19
+- python310Packages.wagtail-localize <https://gist.github.com/natsukium/78bdbc09ba490c5de04c36fefa4ebe1f>
+- python311Packages.wagtail-localize <https://gist.github.com/natsukium/354942997a46ba66ddb9a77ee08baa16>
 
-> Also, is there a preference between using environment variables and the `settingoverrides` method? It looks like the environment variables would have to be defined in PHP-FPM's configuration which doesn't seem ideal.
+  4 packages built successfully:
 
-Personally, I'd prefer the `settingoverrides` method - it seems the easiest to implement.
+- python310Packages.wagtail
+- python310Packages.wagtail-factories
+- python311Packages.wagtail
+- python311Packages.wagtail-factories

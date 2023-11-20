@@ -1,39 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "naturallaw777" <naturallaw777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaldi: unstable-2023-10-13 -> unstable-2023-11-13
-Date: Mon, 20 Nov 2023 04:25:56 +0000
-Message-ID: <268635.patch.1bd4ea4ab0e8@nixpkgs.nixlore.dev>
-In-Reply-To: <268635@nixpkgs.nixlore.dev>
-References: <268635@nixpkgs.nixlore.dev>
+Subject: Build failure: Jitsi
+Date: Mon, 20 Nov 2023 04:34:07 +0000
+Message-ID: <268636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268635/commits/1bd4ea4ab0e818a920bbb193bf76e6739a170d7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268636
+X-GitHub-Login: naturallaw777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/kaldi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/tools/audio/kaldi/default.nix b/pkgs/tools/audio/kaldi/default.nix
-index c9dc204ad405..a13238c0143e 100644
---- a/pkgs/tools/audio/kaldi/default.nix
-+++ b/pkgs/tools/audio/kaldi/default.nix
-@@ -19,13 +19,13 @@
- assert blas.implementation == "openblas" && lapack.implementation == "openblas";
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kaldi";
--  version = "unstable-2023-10-13";
-+  version = "unstable-2023-11-13";
- 
-   src = fetchFromGitHub {
-     owner = "kaldi-asr";
-     repo = "kaldi";
--    rev = "1b07b595b0bfd261c87f4efecd022481ed4a196f";
--    sha256 = "sha256-S4UD/J28McnJjFu5FH3ElwzXapceUUezfBCgI91eIi0=";
-+    rev = "21ae411fd46282726d893e53c05fef5baea64fef";
-+    sha256 = "sha256-oPP5znyWI9mYHpwLqHu5aiz5DOIZLcTbgaLiBjFiwrg=";
-   };
- 
-   cmakeFlags = [
+Steps to reproduce the behavior:
+1. Set Flake input to NixOS Unstable
+2. Add Jitsi Modules (Jitsi-Meet; Jitsi-Videobridge; Jitsi-Meet-Caddy; Jisti-Meet-Nginx - Disabled)
+3. Run `cd /etc/nixos/ && nix flake update && nixos-rebuild switch`
+
+### Build log
+
+```
+error: builder for '/nix/store/rnlhvsmxjsnsdzbhpva6ah4wyg3bmqcb-templated-jitsi-meet.drv' failed with exit code 1;
+       last 4 log lines:
+       > error: failed processing files:
+       >   FailedJobs(
+       >    "static/404.html": Permission denied (os error 13) at path "/build/static/.tmpLS7ja7"
+       > )
+       For full logs, run 'nix log /nix/store/rnlhvsmxjsnsdzbhpva6ah4wyg3bmqcb-templated-jitsi-meet.drv'.
+error: 1 dependencies of derivation '/nix/store/22xsndawfcbd78v52sldmmc1lna924y1-Caddyfile.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/n9p7iwg8d7yridq14zqv55s2nzy5dn90-Caddyfile-formatted.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/74nqsqzn0r6g4n69v05dn250jb6wcaf1-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/1smrxka2kl4v5d4rlgfn45llryrp9als-nixos-system-nixos-23.11.20231117.c757e9b.drv' failed to build
+
+```
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@Cleeyv
+@ryantm 
+@camillemndn 
+@SomeoneSerge 
+@SuperSandro2000
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.1, NixOS, 23.11 (Tapir), 23.11.20231117.c757e9b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/268636

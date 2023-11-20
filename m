@@ -1,25 +1,36 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add libglvnd to rpath
-Date: Mon, 20 Nov 2023 19:41:09 +0000
-Message-ID: <268715.rc1399666804@nixpkgs.nixlore.dev>
-In-Reply-To: <268715.rc1399641966@nixpkgs.nixlore.dev>
-References: <268715@nixpkgs.nixlore.dev> <268715.rc1399641966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20231109 -> 0.10.0.20231120
+Date: Mon, 20 Nov 2023 19:45:04 +0000
+Message-ID: <268771.r1740574979@nixpkgs.nixlore.dev>
+In-Reply-To: <268771@nixpkgs.nixlore.dev>
+References: <268771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268715#discussion_r1399666804
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268771#pullrequestreview-1740574979
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -479,7 +480,7 @@ let
->        # libpci (from pciutils) is needed by dlopen in angle/src/gpu_info_util/SystemInfo_libpci.cpp
->        chromiumBinary="$libExecPath/$packageName"
->        origRpath="$(patchelf --print-rpath "$chromiumBinary")"
-> -      patchelf --set-rpath "${lib.makeLibraryPath [ libGL vulkan-loader pciutils ]}:$origRpath" "$chromiumBinary"
-> +      patchelf --set-rpath "${lib.makeLibraryPath [ libGL libglvnd vulkan-loader pciutils ]}:$origRpath" "$chromiumBinary"
+Approved.
 
-Yes, `libGL/lib` actually is just a symlink to `libglvnd/lib`. I really don't know why but this single change fixes electron-apps in Wayland for me.
-Without this change, `electron` contains just `libGL` in its runpath and then the Wayland backend fails to find and load `libEGL.so.1`. Adding `libglvnd` (which is the exact same path `libGL` links to) to the runpath somehow fixes the issue and I have no idea why.
-I guess some dynamic loader somewhere inside `electron` itself doesn't respect symlinks when searching the runpath for `libEGL.so.1`?
+Result of `nixpkgs-review pr 268771` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- parsedmarc (python311Packages.parsedmarc)
+- parsedmarc.dist (python311Packages.parsedmarc.dist)
+- python310Packages.checkdmarc
+- python310Packages.checkdmarc.dist
+- python310Packages.parsedmarc
+- python310Packages.parsedmarc.dist
+- python310Packages.publicsuffixlist
+- python310Packages.publicsuffixlist.dist
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

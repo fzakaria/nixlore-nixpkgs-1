@@ -1,26 +1,26 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] nextcloud26Packages: regen
-Date: Mon, 20 Nov 2023 09:26:17 +0000
-Message-ID: <268676.patch.2b438922e981@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] nextcloud27Packages: regen
+Date: Mon, 20 Nov 2023 09:26:18 +0000
+Message-ID: <268676.patch.786574dc6ec8@nixpkgs.nixlore.dev>
 In-Reply-To: <268676@nixpkgs.nixlore.dev>
 References: <268676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/2b438922e981441e0b9eed5494f6ba81b83837f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/786574dc6ec85e858bf565514dd408b957d2ca36
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ecc02253d3850f44c0b6b160396edda87eda1dc7)
+(cherry picked from commit 91239bc459a8a182305a43885f602183adafdba9)
 ---
- pkgs/servers/nextcloud/packages/26.json | 32 ++++++++++++-------------
+ pkgs/servers/nextcloud/packages/27.json | 32 ++++++++++++-------------
  1 file changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/packages/26.json b/pkgs/servers/nextcloud/packages/26.json
-index 1a913713dd20..c12400162c3c 100644
---- a/pkgs/servers/nextcloud/packages/26.json
-+++ b/pkgs/servers/nextcloud/packages/26.json
+diff --git a/pkgs/servers/nextcloud/packages/27.json b/pkgs/servers/nextcloud/packages/27.json
+index 27b3b202802c..4ba47aa04769 100644
+--- a/pkgs/servers/nextcloud/packages/27.json
++++ b/pkgs/servers/nextcloud/packages/27.json
 @@ -110,19 +110,19 @@
      ]
    },
@@ -65,12 +65,12 @@ index 1a913713dd20..c12400162c3c 100644
      ]
    },
    "onlyoffice": {
--    "sha256": "10axh9a4w8y3iw95xdjn4q8wjg5459dki42xb6cax5ikimyfv07j",
--    "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v7.8.0/onlyoffice.tar.gz",
--    "version": "7.8.0",
-+    "sha256": "0hf015rvramksh7v06n7pn5kmyhgqzg17vmrgfqjbndg1r6rghpc",
-+    "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v7.9.4/onlyoffice.tar.gz",
-+    "version": "7.9.4",
+-    "sha256": "1872y2fpz3hrmafhcc6n84d63j5wgzx2plpirr91z3a8650frf3m",
+-    "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v8.2.0/onlyoffice.tar.gz",
+-    "version": "8.2.0",
++    "sha256": "0wnlm12wy7vsjmgh49ag7mm51mr2h8m05vdiwzkrfm7zazgdwadh",
++    "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v8.2.4/onlyoffice.tar.gz",
++    "version": "8.2.4",
      "description": "ONLYOFFICE connector allows you to view, edit and collaborate on text documents, spreadsheets and presentations within Nextcloud using ONLYOFFICE Docs. This will create a new Edit in ONLYOFFICE action within the document library for Office documents. This allows multiple users to co-author documents in real time from the familiar web interface and save the changes back to your file storage.",
      "homepage": "https://www.onlyoffice.com",
      "licenses": [
@@ -78,12 +78,12 @@ index 1a913713dd20..c12400162c3c 100644
      ]
    },
    "spreed": {
--    "sha256": "09jkq0fiw5h60qvjhld0nrralf2yrdcnpr9q4chw5hq0q710526n",
--    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v16.0.5/spreed-v16.0.5.tar.gz",
--    "version": "16.0.5",
-+    "sha256": "06cixw0bbmz20fybdqq192bk11xraaaplqybbxa0xjs3x6pcw1na",
-+    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v16.0.7/spreed-v16.0.7.tar.gz",
-+    "version": "16.0.7",
+-    "sha256": "02npdw77xbpmxr8nff4wpiz08155zcxbkd3awhzhl6gq00pigwrw",
+-    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v17.0.3/spreed-v17.0.3.tar.gz",
+-    "version": "17.0.3",
++    "sha256": "1hbgnz0zbhka82csh4rkr1p7zrgbc8wiznqmzh4w1q3d9pz47xis",
++    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v17.1.2/spreed-v17.1.2.tar.gz",
++    "version": "17.1.2",
      "description": "Chat, video & audio-conferencing using WebRTC\n\n* 💬 **Chat integration!** Nextcloud Talk comes with a simple text chat. Allowing you to share files from your Nextcloud and mentioning other participants.\n* 👥 **Private, group, public and password protected calls!** Just invite somebody, a whole group or send a public link to invite to a call.\n* 💻 **Screen sharing!** Share your screen with participants of your call. You just need to use Firefox version 66 (or newer), latest Edge or Chrome 72 (or newer, also possible using Chrome 49 with this [Chrome extension](https://chrome.google.com/webstore/detail/screensharing-for-nextclo/kepnpjhambipllfmgmbapncekcmabkol)).\n* 🚀 **Integration with other Nextcloud apps** like Files, Contacts and Deck. More to come.\n\nAnd in the works for the [coming versions](https://github.com/nextcloud/spreed/milestones/):\n* ✋ [Federated calls](https://github.com/nextcloud/spreed/issues/21), to call people on other Nextclouds",
      "homepage": "https://github.com/nextcloud/spreed",
      "licenses": [

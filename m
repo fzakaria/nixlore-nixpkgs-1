@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-23.05] Kernel updates for 2023-11-20
-Date: Mon, 20 Nov 2023 17:27:43 +0000
-Message-ID: <268728.merged.1700501263@nixpkgs.nixlore.dev>
-In-Reply-To: <268728@nixpkgs.nixlore.dev>
-References: <268728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: downgrade Ruby from 3.2 to 3.1
+Date: Mon, 20 Nov 2023 17:28:03 +0000
+Message-ID: <268764.r1740345324@nixpkgs.nixlore.dev>
+In-Reply-To: <268764@nixpkgs.nixlore.dev>
+References: <268764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268728
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268764#pullrequestreview-1740345324
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as f741f8a839912e272d7e87ccf4b9dbc6012cdaf9.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

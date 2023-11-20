@@ -1,40 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.mitmproxy-macos: 0.3.11 -> 0.4.1, python311Packages.mitmproxy-rs: 0.3.11 -> 0.4.1
-Date: Mon, 20 Nov 2023 16:46:50 +0000
-Message-ID: <268757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.mitmproxy-macos: 0.3.11 -> 0.4.1
+Date: Mon, 20 Nov 2023 16:46:51 +0000
+Message-ID: <268757.patch.6e4900bae722@nixpkgs.nixlore.dev>
+In-Reply-To: <268757@nixpkgs.nixlore.dev>
+References: <268757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268757/commits/6e4900bae72232ad41d671ff4726ee966526c923
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/mitmproxy/mitmproxy_rs/blob/0.4.1/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268757
-base-commit: 0b50d6183e9db9742ce5e4defb5eecef26c7c37e
+ pkgs/development/python-modules/mitmproxy-macos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mitmproxy-macos/default.nix b/pkgs/development/python-modules/mitmproxy-macos/default.nix
+index 39798d90b15d..0ce125e691e1 100644
+--- a/pkgs/development/python-modules/mitmproxy-macos/default.nix
++++ b/pkgs/development/python-modules/mitmproxy-macos/default.nix
+@@ -6,14 +6,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mitmproxy-macos";
+-  version = "0.3.11";
++  version = "0.4.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mitmproxy";
+     repo = "mitmproxy_rs";
+     rev = version;
+-    hash = "sha256-V6LUr1jJiTo0+53jipkTyzG5JSw6uHaS6ziyBaFbETw=";
++    hash = "sha256-Vc7ez/W40CefO2ZLAHot14p478pDPtQor865675vCtI=";
+   };
+ 
+   sourceRoot = "${src.name}/mitmproxy-macos";

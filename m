@@ -1,15 +1,15 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker has deprectated the `devicemapper` storage driver, service fails to start now on zfs systems
-Date: Mon, 20 Nov 2023 18:52:43 +0000
-Message-ID: <268552.c1819626052@nixpkgs.nixlore.dev>
-In-Reply-To: <268552@nixpkgs.nixlore.dev>
-References: <268552@nixpkgs.nixlore.dev>
+Subject: Re: chromium/electron/element-desktop on wayland fails to find libEGL.so
+Date: Mon, 20 Nov 2023 18:59:00 +0000
+Message-ID: <268490.closed.1700506740@nixpkgs.nixlore.dev>
+In-Reply-To: <268490@nixpkgs.nixlore.dev>
+References: <268490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268552#issuecomment-1819626052
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268490
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ncfavier Re my pull requests going nuclear, seems to happen not only to me: https://github.com/NixOS/nixpkgs/pull/267272
+Closed.

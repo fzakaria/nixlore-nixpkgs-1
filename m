@@ -1,20 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Cisco Secure Client
-Date: Mon, 20 Nov 2023 03:53:28 +0000
-Message-ID: <265443.c1818186404@nixpkgs.nixlore.dev>
-In-Reply-To: <265443@nixpkgs.nixlore.dev>
-References: <265443@nixpkgs.nixlore.dev>
+Subject: Re: Kernel update to 6.6.0 breaks CIFS/SMB mounting for DNS-based share addresses
+Date: Mon, 20 Nov 2023 06:40:39 +0000
+Message-ID: <265521.c1818313750@nixpkgs.nixlore.dev>
+In-Reply-To: <265521@nixpkgs.nixlore.dev>
+References: <265521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265443#issuecomment-1818186404
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265521#issuecomment-1818313750
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MordragT Is this issue related to https://gitlab.com/openconnect/openconnect/-/issues/665? Do your connect attempts fail with a 404 error?
-Try to run openconnect directly (e.g. via nix-shell) and add `--useragent=AnyConnect`. New Cisco AnyConnect servers seem to require a user agent string that starts with `AnyConnect`.
-
-If that indeed solved your problem, then you may also try the 1.2.10 release or later of networkmanager-openconnect, which allows you to pass the user agent from the dialog GUI. This particular release is currently only in nixpkgs-unstable; the one in nixpkgs-23.05 is too old (1.2.8).
-
-Some may also want to track https://gitlab.com/openconnect/openconnect/-/merge_requests/497, which changes the default user agent in openconnect, so that it won't be necessary to pass `--useragent`.
+6.6.1 is in `unstable` now so I just rolled forward and picked up the fix that way.

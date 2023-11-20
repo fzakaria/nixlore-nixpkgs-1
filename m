@@ -1,15 +1,24 @@
-From: "peigongdsd" <peigongdsd@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_jitsi-meet_1.0.7531_=E2=86=92_2.0.9078?=
-Date: Mon, 20 Nov 2023 17:00:47 +0000
-Message-ID: <268753.c1819463308@nixpkgs.nixlore.dev>
-In-Reply-To: <268753@nixpkgs.nixlore.dev>
-References: <268753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tokei: add libz
+Date: Mon, 20 Nov 2023 17:04:19 +0000
+Message-ID: <268762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268753#issuecomment-1819463308
-X-GitHub-Login: peigongdsd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268762
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package was updated 3 weeks ago by your robot @ryantm, but to a rather old version. Is there anything wrong with your bot?
+This fixes the `tokei` build.
+
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268762
+base-commit: 91ac5b759cba787a1291ccd13139425164eca438

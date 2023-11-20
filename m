@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aide: 0.17.4 -> 0.18.6
-Date: Mon, 20 Nov 2023 07:47:22 +0000
-Message-ID: <268473.merged.1700466442@nixpkgs.nixlore.dev>
-In-Reply-To: <268473@nixpkgs.nixlore.dev>
-References: <268473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepass-diff: 1.1.3 -> 1.2.0
+Date: Mon, 20 Nov 2023 07:53:24 +0000
+Message-ID: <268541.c1818401137@nixpkgs.nixlore.dev>
+In-Reply-To: <268541@nixpkgs.nixlore.dev>
+References: <268541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268473
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268541#issuecomment-1818401137
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01c615fb2db939c1b89e4a00b6cfbbd45b7255e6.
+Result of `nixpkgs-review pr 268541` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- keepass-diff

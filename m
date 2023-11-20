@@ -1,31 +1,32 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] gitlab-pages: exclude from r-ryantm
-Date: Mon, 20 Nov 2023 09:27:19 +0000
-Message-ID: <268676.patch.8d2bb231a187@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] gitlab-shell: exclude from r-ryantm
+Date: Mon, 20 Nov 2023 09:27:20 +0000
+Message-ID: <268676.patch.60d0c8902267@nixpkgs.nixlore.dev>
 In-Reply-To: <268676@nixpkgs.nixlore.dev>
 References: <268676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/8d2bb231a187ae55fff79050e546509baf4d1a5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/60d0c89022670242d11014ff8852e1e746867477
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 651d67fc39700f6c134462d1890c56273d2505eb)
+(cherry picked from commit 39e0420cdec91c9dec48dd69c321f3d9b7755bf4)
 ---
- .../version-management/gitlab/gitlab-pages/default.nix           | 1 +
- 1 file changed, 1 insertion(+)
+ .../version-management/gitlab/gitlab-shell/default.nix          | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-index 346396a041c5..56275d4947dc 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-@@ -4,6 +4,7 @@ buildGoModule rec {
-   pname = "gitlab-pages";
-   version = "16.5.0";
- 
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+index 0bf7b2b2b90d..f74e0c217161 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+@@ -3,6 +3,8 @@
+ buildGoModule rec {
+   pname = "gitlab-shell";
+   version = "14.29.0";
++
 +  # nixpkgs-update: no auto update
    src = fetchFromGitLab {
      owner = "gitlab-org";
-     repo = "gitlab-pages";
+     repo = "gitlab-shell";

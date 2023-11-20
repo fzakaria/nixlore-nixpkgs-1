@@ -1,45 +1,40 @@
-From: "Frank Lanitz" <frank@frank.uvena.de>
+From: "vaci" <vaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebank: 5.7.1 -> 5.7.2
-Date: Mon, 20 Nov 2023 12:18:16 +0000
-Message-ID: <268706.patch.f4ec121e10bf@nixpkgs.nixlore.dev>
-In-Reply-To: <268706@nixpkgs.nixlore.dev>
-References: <268706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aeron-cpp: init at 1.42.1
+Date: Mon, 20 Nov 2023 12:20:53 +0000
+Message-ID: <268707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268706/commits/f4ec121e10bfa9804c3104a8b052a21480f3a2f1
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268707
+X-GitHub-Login: vaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/homebank/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/office/homebank/default.nix b/pkgs/applications/office/homebank/default.nix
-index 105ec8456895..653eaf63f84c 100644
---- a/pkgs/applications/office/homebank/default.nix
-+++ b/pkgs/applications/office/homebank/default.nix
-@@ -3,10 +3,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "homebank";
--  version = "5.7.1";
-+  version = "5.7.2";
-   src = fetchurl {
--    url = "http://homebank.free.fr/public/sources/homebank-${version}.tar.gz";
--    hash = "sha256-fwqSnXde7yalqfKfo8AT8+762/aYLMCGp8dd3bm09Ck=";
-+    url = "https://www.gethomebank.org/public/sources/homebank-${version}.tar.gz";
-+    hash = "sha256-Mx1++I2Q8/NMpmEPfxjonpNUQ7GLCRqH2blL11Vjme8=";
-   };
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook intltool ];
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Free, easy, personal accounting for everyone";
--    homepage = "http://homebank.free.fr/";
-+    homepage = "https://www.gethomebank.org";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ pSub ];
-     platforms = platforms.linux ++ platforms.darwin;
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268707
+base-commit: e36938c9b311e0e98d8713b00b961938162579db

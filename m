@@ -1,43 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.mdformat-mkdocs: 1.0.4 -> 1.0.6
-Date: Mon, 20 Nov 2023 16:21:21 +0000
-Message-ID: <268751.patch.a1e8af430e78@nixpkgs.nixlore.dev>
-In-Reply-To: <268751@nixpkgs.nixlore.dev>
-References: <268751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aws2cli: fix urllib3 build
+Date: Mon, 20 Nov 2023 16:24:37 +0000
+Message-ID: <268590.rc1399453762@nixpkgs.nixlore.dev>
+In-Reply-To: <268590.rc1399305303@nixpkgs.nixlore.dev>
+References: <268590@nixpkgs.nixlore.dev> <268590.rc1399305303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268751/commits/a1e8af430e78e1fa05703708df31d03707f29840
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268590#discussion_r1399453762
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KyleKing/mdformat-mkdocs/compare/refs/tags/v1.0.4...v1.0.6
+> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+> @@ -21,6 +21,7 @@ let
+>        });
+>        urllib3 = prev.urllib3.overridePythonAttrs (prev: {
+>          format = "setuptools";
+> +        pyproject = null;
 
-Changelog: https://github.com/KyleKing/mdformat-mkdocs/releases/tag/v1.0.6
----
- pkgs/development/python-modules/mdformat-mkdocs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Are you certain we wanna change from setuptools to pyproject?
 
-diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-index e8efd7bac91c..8b5db005eddf 100644
---- a/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-+++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "mdformat-mkdocs";
--  version = "1.0.4";
-+  version = "1.0.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "KyleKing";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mGWeG8clWJ7obsvO+gYaVzfAyDOh9HNdyWW5KgOgfmM=";
-+    hash = "sha256-l4B/DR0pKZG62+sBG+fiux/XeF3ewxb2TYa+Zs1O3kU=";
-   };
- 
-   nativeBuildInputs = [
+As stated on the [docs](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters):
+
+> pyproject: Whether the pyproject format should be used. When set to true, pypaBuildHook will be used, and you can add the required build dependencies from build-system.requires to nativeBuildInputs. Note that the pyproject format falls back to using setuptools, so you can use pyproject = true even if the package only has a setup.py.
+
+And also there is [this comment](https://github.com/NixOS/nixpkgs/pull/254136#discussion_r1320594064):
+
+> by that I mean pypaBuildHook will try to use setuptools even if pyproject.toml doesn't exist, but it still needs to be added to nativeBuildInputs
+
+I know it is confusing, but it seems that is the new approach now.

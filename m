@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium/electron/element-desktop on wayland fails to find libEGL.so
-Date: Mon, 20 Nov 2023 18:59:00 +0000
-Message-ID: <268490.closed.1700506740@nixpkgs.nixlore.dev>
-In-Reply-To: <268490@nixpkgs.nixlore.dev>
-References: <268490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Enable `wxWebView` in `wxGTK32`.
+Date: Mon, 20 Nov 2023 19:45:44 +0000
+Message-ID: <268348.c1819693582@nixpkgs.nixlore.dev>
+In-Reply-To: <268348@nixpkgs.nixlore.dev>
+References: <268348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268490
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268348#issuecomment-1819693582
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This looks good to me, leaving this open longer to give enough time to the maintainer to see this.

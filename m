@@ -1,22 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aws2cli: fix urllib3 build
-Date: Mon, 20 Nov 2023 15:32:57 +0000
-Message-ID: <268590.rc1399378194@nixpkgs.nixlore.dev>
-In-Reply-To: <268590.rc1399305303@nixpkgs.nixlore.dev>
-References: <268590@nixpkgs.nixlore.dev> <268590.rc1399305303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.tapo: init at 2.11.0 python3Packages.plugp100: init at 3.13.1
+Date: Mon, 20 Nov 2023 15:33:22 +0000
+Message-ID: <268729.rc1399378769@nixpkgs.nixlore.dev>
+In-Reply-To: <268729.patch.5908fd833735@nixpkgs.nixlore.dev>
+References: <268729@nixpkgs.nixlore.dev> <268729.patch.5908fd833735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268590#discussion_r1399378194
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268729#discussion_r1399378769
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-> @@ -21,6 +21,7 @@ let
->        });
->        urllib3 = prev.urllib3.overridePythonAttrs (prev: {
->          format = "setuptools";
-> +        pyproject = null;
+> diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
 
-In fact I think yours is the correct approach as it is inside an override @vtumuluri
+Please don't reformat this file.

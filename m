@@ -1,15 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: Add -H:PageSize=64K build option on aarch64
-Date: Mon, 20 Nov 2023 20:19:55 +0000
-Message-ID: <268774.c1819744834@nixpkgs.nixlore.dev>
-In-Reply-To: <268774@nixpkgs.nixlore.dev>
-References: <268774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] newsraft: init at 0.21
+Date: Mon, 20 Nov 2023 20:20:02 +0000
+Message-ID: <268804.rc1399706284@nixpkgs.nixlore.dev>
+In-Reply-To: <268804.r1740620634@nixpkgs.nixlore.dev>
+References: <268804@nixpkgs.nixlore.dev> <268804.r1740620634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268774#issuecomment-1819744834
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268804#discussion_r1399706284
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What are the implications of this change for usage in non-Asahi systems?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11195,6 +11195,8 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Security Foundation;
+>    };
+>  
+> +  newsraft = callPackage ../by-name/ne/newsraft { };
+
+```suggestion
+```

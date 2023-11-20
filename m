@@ -1,23 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zarf: 0.30.0 -> 0.31.0
-Date: Mon, 20 Nov 2023 05:13:38 +0000
-Message-ID: <267882.r1738972826@nixpkgs.nixlore.dev>
-In-Reply-To: <267882@nixpkgs.nixlore.dev>
-References: <267882@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vector:_0.34.0_=E2=86=92_0.34.1?=
+Date: Mon, 20 Nov 2023 07:50:44 +0000
+Message-ID: <267981.c1818398124@nixpkgs.nixlore.dev>
+In-Reply-To: <267981@nixpkgs.nixlore.dev>
+References: <267981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267882#pullrequestreview-1738972826
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267981#issuecomment-1818398124
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 267882 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- zarf
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I missed this, but this doesn't compile on linux, I opened an issue upstream.
+If there is no answer within the day I'll revert this.

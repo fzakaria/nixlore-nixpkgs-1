@@ -1,18 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wrangler
-Date: Mon, 20 Nov 2023 21:39:16 +0000
-Message-ID: <265653.c1819843975@nixpkgs.nixlore.dev>
-In-Reply-To: <265653@nixpkgs.nixlore.dev>
-References: <265653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut: init at 2.0.0
+Date: Mon, 20 Nov 2023 21:55:16 +0000
+Message-ID: <265978.rc1399796697@nixpkgs.nixlore.dev>
+In-Reply-To: <265978.rc1399655264@nixpkgs.nixlore.dev>
+References: <265978@nixpkgs.nixlore.dev> <265978.rc1399655264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265653#issuecomment-1819843975
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265978#discussion_r1399796697
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really...
-I just pointed it to an old version like so
+> diff --git a/pkgs/by-name/ut/ut/package.nix b/pkgs/by-name/ut/ut/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "UT: C++20 μ(micro)/Unit Testing Framework";
+> +    homepage = "https://github.com/boost-ext/ut";
+> +    license = licenses.boost;
+> +    maintainers = with maintainers; [ matthewcroughan ];
+> +    platforms = platforms.all;
+> +    mainProgram = "ut";
 
-`(builtins.getFlake "github:NixOS/nixpkgs/8dfad603247387df1df4826b8bea58efc5d012d8").legacyPackages.${pkgs.system}.nodePackages.wrangler`
+Fixed.

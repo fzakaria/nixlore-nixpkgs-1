@@ -1,95 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.mitmproxy: 10.1.1 -> 10.1.5
-Date: Mon, 20 Nov 2023 16:46:53 +0000
-Message-ID: <268757.patch.0c9c221a06a1@nixpkgs.nixlore.dev>
-In-Reply-To: <268757@nixpkgs.nixlore.dev>
-References: <268757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vesktop: add cacert to pnpmDeps derivation
+Date: Mon, 20 Nov 2023 16:48:28 +0000
+Message-ID: <268758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268757/commits/0c9c221a06a1b989c9175fbb9c628a0136e82fec
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268758
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mitmproxy/mitmproxy/compare/refs/tags/10.1.1...10.1.5
+## Description of changes
 
-Changelog: https://github.com/mitmproxy/mitmproxy/blob/10.1.5/CHANGELOG.md
+Closes https://github.com/NixOS/nixpkgs/issues/268517
+
+Caused by https://github.com/NixOS/nixpkgs/pull/257513
+
+ZHF https://github.com/NixOS/nixpkgs/issues/265948
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/mitmproxy/default.nix       | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index 566c1e0b3298..e8c941fb950a 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -1,8 +1,8 @@
- { lib
-+, stdenv
- , fetchFromGitHub
- , buildPythonPackage
- , pythonOlder
--, stdenv
-   # Mitmproxy requirements
- , aioquic
- , asgiref
-@@ -44,19 +44,19 @@
- 
- buildPythonPackage rec {
-   pname = "mitmproxy";
--  version = "10.1.1";
--  disabled = pythonOlder "3.9";
-+  version = "10.1.5";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.9";
-+
-   src = fetchFromGitHub {
-     owner = "mitmproxy";
-     repo = "mitmproxy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-/ouMj7UVowvzwjOuusgVfXjvjNPKpuJUuoJf6Sl9P44=";
-+    hash = "sha256-WtZ5KPkTjYMCjrghVcihxuQ2cS88OOCbMYHfqzeo4qQ=";
-   };
- 
-   propagatedBuildInputs = [
--    setuptools
-     aioquic
-     asgiref
-     blinker
-@@ -73,11 +73,12 @@ buildPythonPackage rec {
-     msgpack
-     passlib
-     protobuf
--    pyopenssl
-     publicsuffix2
-+    pyopenssl
-     pyparsing
-     pyperclip
-     ruamel-yaml
-+    setuptools
-     sortedcontainers
-     tornado
-     urwid
-@@ -113,10 +114,12 @@ buildPythonPackage rec {
-     "test_flowview"
-     # ValueError: Exceeds the limit (4300) for integer string conversion
-     "test_roundtrip_big_integer"
--
-     "test_wireguard"
-     "test_commands_exist"
-     "test_statusbar"
-+    # AssertionError: Playbook mismatch!
-+    "test_untrusted_cert"
-+    "test_mitmproxy_ca_is_untrusted"
-   ];
- 
-   disabledTestPaths = [
-@@ -131,6 +134,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Man-in-the-middle proxy";
-     homepage = "https://mitmproxy.org/";
-+    changelog = "https://github.com/mitmproxy/mitmproxy/blob/${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ kamilchm SuperSandro2000 ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/268758
+base-commit: 0b50d6183e9db9742ce5e4defb5eecef26c7c37e

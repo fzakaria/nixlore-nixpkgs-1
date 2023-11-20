@@ -1,15 +1,20 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multipass: fix submodule fetching
-Date: Mon, 20 Nov 2023 07:14:27 +0000
-Message-ID: <268557.c1818357875@nixpkgs.nixlore.dev>
-In-Reply-To: <268557@nixpkgs.nixlore.dev>
-References: <268557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] signal-desktop: fix screen sharing on wayland
+Date: Mon, 20 Nov 2023 07:18:16 +0000
+Message-ID: <268654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268557#issuecomment-1818357875
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268654
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeh I don't think using `leaveDotGit` is going to work, but you might be able to fetch the sub module upfront and sub it in (similar to how the grpc sub module is bought in)?
+Bot-based backport to `release-23.05`, triggered by a label in #267050.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268654
+base-commit: 68fd0bb89ce25e1083ce11ed7e3c99c40feef689

@@ -1,17 +1,37 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/release: drop nodejs 16 exception
-Date: Mon, 20 Nov 2023 18:46:26 +0000
-Message-ID: <268780.r1740470678@nixpkgs.nixlore.dev>
-In-Reply-To: <268780@nixpkgs.nixlore.dev>
-References: <268780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scikit-misc: replace ILP64 libs with LP64
+Date: Mon, 20 Nov 2023 18:48:43 +0000
+Message-ID: <268698.rc1399610852@nixpkgs.nixlore.dev>
+In-Reply-To: <268698.rc1399471314@nixpkgs.nixlore.dev>
+References: <268698@nixpkgs.nixlore.dev> <268698.rc1399471314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268780#pullrequestreview-1740470678
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268698#discussion_r1399610852
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/scikit-misc/default.nix b/pkgs/development/python-modules/scikit-misc/default.nix
+> @@ -54,9 +48,32 @@ buildPythonPackage rec {
+> [...]
+> +    pytestCheckHook
+> +  ];
+> +
+> +  # have to move things around to avoid import errors when loading the test
+> +  preCheck = ''
+> +    mv skmisc/loess/tests .
+> +    mv skmisc skm
+> +  '';
 
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+this works tho -- [edit] committed.
+```nix
+  # can not run tests from source directory
+  preCheck = ''
+    cd "$(mktemp -d)"
+  '';
+
+  pytestFlagsArray = [
+    "--pyargs skmisc"
+  ];
+```

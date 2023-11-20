@@ -1,111 +1,116 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/26] nitch: use new buildNimPackage
-Date: Mon, 20 Nov 2023 10:30:18 +0000
-Message-ID: <268685.patch.10656c23e2b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/26] swaycwd: use new buildNimPackage
+Date: Mon, 20 Nov 2023 10:30:19 +0000
+Message-ID: <268685.patch.73a387a45e0f@nixpkgs.nixlore.dev>
 In-Reply-To: <268685@nixpkgs.nixlore.dev>
 References: <268685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/10656c23e2b4eefe5001e513b4b7aa445800699e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/73a387a45e0fcfd91267ae63e80fb8eb6fb08a55
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nitch/package.nix | 32 +++++++++++++++++++++++++++++++
- pkgs/tools/misc/nitch/default.nix | 32 -------------------------------
- pkgs/top-level/all-packages.nix   |  2 --
- 3 files changed, 32 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/by-name/ni/nitch/package.nix
- delete mode 100644 pkgs/tools/misc/nitch/default.nix
+ pkgs/by-name/sw/swaycwd/package.nix    | 35 ++++++++++++++++++++++++++
+ pkgs/tools/wayland/swaycwd/default.nix | 34 -------------------------
+ pkgs/top-level/all-packages.nix        |  2 --
+ 3 files changed, 35 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/by-name/sw/swaycwd/package.nix
+ delete mode 100644 pkgs/tools/wayland/swaycwd/default.nix
 
-diff --git a/pkgs/by-name/ni/nitch/package.nix b/pkgs/by-name/ni/nitch/package.nix
+diff --git a/pkgs/by-name/sw/swaycwd/package.nix b/pkgs/by-name/sw/swaycwd/package.nix
 new file mode 100644
-index 000000000000..772f259ba6fc
+index 000000000000..1a3678c81c85
 --- /dev/null
-+++ b/pkgs/by-name/ni/nitch/package.nix
-@@ -0,0 +1,32 @@
-+{ lib, buildNimPackage, fetchFromGitHub, fetchpatch }:
++++ b/pkgs/by-name/sw/swaycwd/package.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildNimPackage
++, fetchFromGitLab
++, enableShells ? [ "bash" "zsh" "fish" "sh" "posh" "codium" ]
++}:
 +
-+buildNimPackage {
-+  pname = "nitch";
-+  version = "0.1.6";
-+  src = fetchFromGitHub {
-+    owner = "ssleert";
-+    repo = "nitch";
-+    rev = "42ad6899931dd5e0cec7b021c2b7e383fcc891f3";
-+    hash = "sha256-QI7CbP0lvvjD+g29FR/YJjuZboZ+PoHynsNbpYC9SvE=";
++buildNimPackage (finalAttrs: {
++  pname = "swaycwd";
++  version = "0.2.1";
++
++  src = fetchFromGitLab {
++    owner = "cab404";
++    repo = finalAttrs.pname;
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-R/LnojbA0vBQVivGLaoM0+M4qVJ7vjf4kggB59i896w=";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/unxsh/nitch/commit/6831cf96144f58c4da298a0bc9b50d33056f6c08.patch";
-+      sha256 = "sha256-uZUzUBLHBsssNqDxZ0NuTRMN9/gBxIlIiGgQkqCqEFc=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/ssleert/nitch/commit/ff10dea47dbc4d9736bd839b87869f53166cf395.patch";
-+      hash = "sha256-n7JtI1Td0xMqhuScnMvxTkbY2I+l+FcUTz7aytxFasE=";
-+    })
-+  ];
++  preConfigure = ''
++    {
++      echo 'let enabledShells: seq[string] = @${builtins.toJSON enableShells}'
++      echo 'export enabledShells'
++    } > src/shells.nim
++  '';
++
++  nimFlags = [ "--opt:speed" ];
 +
 +  meta = with lib; {
-+    description = "Incredibly fast system fetch written in nim";
-+    homepage = "https://github.com/unxsh/nitch";
-+    license = licenses.mit;
++    homepage = "https://gitlab.com/cab404/swaycwd";
++    description = "Returns cwd for shell in currently focused sway window, or home directory if cannot find shell";
++    maintainers = with maintainers; [ cab404 ];
 +    platforms = platforms.linux;
-+    maintainers = with maintainers; [ michaelBelsanti ];
-+    mainProgram = "nitch";
++    license = licenses.gpl3Only;
++    mainProgram = "swaycwd";
 +  };
-+}
-diff --git a/pkgs/tools/misc/nitch/default.nix b/pkgs/tools/misc/nitch/default.nix
++})
+diff --git a/pkgs/tools/wayland/swaycwd/default.nix b/pkgs/tools/wayland/swaycwd/default.nix
 deleted file mode 100644
-index a15542b5ade1..000000000000
---- a/pkgs/tools/misc/nitch/default.nix
+index 9ca91675a35f..000000000000
+--- a/pkgs/tools/wayland/swaycwd/default.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
--{ lib, nimPackages, fetchFromGitHub, fetchpatch }:
--nimPackages.buildNimPackage rec {
--  pname = "nitch";
--  version = "0.1.6";
--  nimBinOnly = true;
--  src = fetchFromGitHub {
--    owner = "ssleert";
--    repo = "nitch";
--    rev = "42ad6899931dd5e0cec7b021c2b7e383fcc891f3";
--    hash = "sha256-QI7CbP0lvvjD+g29FR/YJjuZboZ+PoHynsNbpYC9SvE=";
+@@ -1,34 +0,0 @@
+-{ lib
+-, nimPackages
+-, fetchFromGitLab
+-, enableShells ? [ "bash" "zsh" "fish" "sh" "posh" "codium" ]
+-}:
+-nimPackages.buildNimPackage rec{
+-  pname = "swaycwd";
+-  version = "0.2.1";
+-
+-  src = fetchFromGitLab {
+-    owner = "cab404";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-R/LnojbA0vBQVivGLaoM0+M4qVJ7vjf4kggB59i896w=";
 -  };
 -
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/unxsh/nitch/commit/6831cf96144f58c4da298a0bc9b50d33056f6c08.patch";
--      sha256 = "sha256-uZUzUBLHBsssNqDxZ0NuTRMN9/gBxIlIiGgQkqCqEFc=";
--    })
--    (fetchpatch {
--      url = "https://github.com/ssleert/nitch/commit/ff10dea47dbc4d9736bd839b87869f53166cf395.patch";
--      hash = "sha256-n7JtI1Td0xMqhuScnMvxTkbY2I+l+FcUTz7aytxFasE=";
--    })
--  ];
+-  preConfigure = ''
+-    {
+-      echo 'let enabledShells: seq[string] = @${builtins.toJSON enableShells}'
+-      echo 'export enabledShells'
+-    } > src/shells.nim
+-  '';
+-
+-  nimFlags = [ "--opt:speed" ];
 -
 -  meta = with lib; {
--    description = "Incredibly fast system fetch written in nim";
--    homepage = "https://github.com/unxsh/nitch";
--    license = licenses.mit;
+-    homepage = "https://gitlab.com/cab404/swaycwd";
+-    description = "Returns cwd for shell in currently focused sway window, or home directory if cannot find shell";
+-    maintainers = with maintainers; [ cab404 ];
 -    platforms = platforms.linux;
--    maintainers = with maintainers; [ michaelBelsanti ];
--    mainProgram = "nitch";
+-    license = licenses.gpl3Only;
+-    mainProgram = "swaycwd";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 873822218f43..526615388b82 100644
+index 526615388b82..70f805e425d6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6096,8 +6096,6 @@ with pkgs;
+@@ -4795,8 +4795,6 @@ with pkgs;
  
-   nfstrace = callPackage ../tools/networking/nfstrace { };
+   swaykbdd = callPackage ../tools/wayland/swaykbdd { };
  
--  nitch = callPackage ../tools/misc/nitch { };
+-  swaycwd = callPackage ../tools/wayland/swaycwd { };
 -
-   nix-direnv = callPackage ../tools/misc/nix-direnv { };
+   swayr = callPackage ../tools/wayland/swayr { };
  
-   nixel = callPackage ../tools/nix/nixel { };
+   swayrbar = callPackage ../tools/wayland/swayrbar { };

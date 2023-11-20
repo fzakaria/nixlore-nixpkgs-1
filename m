@@ -1,27 +1,15 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "tim-goto" <tim-goto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inter: 3.19 -> 4.0
-Date: Mon, 20 Nov 2023 10:40:42 +0000
-Message-ID: <268638.rc1398997602@nixpkgs.nixlore.dev>
-In-Reply-To: <268638.rc1398949470@nixpkgs.nixlore.dev>
-References: <268638@nixpkgs.nixlore.dev> <268638.rc1398949470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aws2cli: fix urllib3 build
+Date: Mon, 20 Nov 2023 10:40:53 +0000
+Message-ID: <268590.c1818796885@nixpkgs.nixlore.dev>
+In-Reply-To: <268590@nixpkgs.nixlore.dev>
+References: <268590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268638#discussion_r1398997602
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268590#issuecomment-1818796885
+X-GitHub-Login: tim-goto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/inter/default.nix b/pkgs/data/fonts/inter/default.nix
-> @@ -2,19 +2,19 @@
-> [...]
->  
->    installPhase = ''
->      runHook preInstall
->  
-> -    mkdir -p $out/share/fonts/opentype
-> -    cp */*.otf $out/share/fonts/opentype
-> +    mkdir -p $out/share/fonts/truetype
-> +    cp Inter.ttc InterVariable*.ttf $out/share/fonts/truetype
-
-Oh cool! I didn't know about the ttc format until now. Thanks!
+Ran into the same issue and built locally with same changes, can confirm that this works.

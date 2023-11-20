@@ -1,83 +1,108 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/26] base45: migrate from nimPackages
-Date: Mon, 20 Nov 2023 10:30:24 +0000
-Message-ID: <268685.patch.b971f10b1bc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/26] nimble: migrate from nimPackages
+Date: Mon, 20 Nov 2023 10:30:25 +0000
+Message-ID: <268685.patch.c71cb1e35679@nixpkgs.nixlore.dev>
 In-Reply-To: <268685@nixpkgs.nixlore.dev>
 References: <268685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/b971f10b1bc48516505bc1d69702e5c5ec8aa5ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/c71cb1e35679cc4538e2be0e7775d684d619e27e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/base45/package.nix             | 18 ++++++++++++++++++
- .../nim-packages/base45/default.nix            | 18 ------------------
- pkgs/top-level/nim-packages.nix                |  2 --
- 3 files changed, 18 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/by-name/ba/base45/package.nix
- delete mode 100644 pkgs/development/nim-packages/base45/default.nix
+ pkgs/by-name/ni/nimble/package.nix            | 31 +++++++++++++++++++
+ .../nim-packages/nimble/default.nix           | 30 ------------------
+ pkgs/top-level/nim-packages.nix               |  2 --
+ 3 files changed, 31 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/by-name/ni/nimble/package.nix
+ delete mode 100644 pkgs/development/nim-packages/nimble/default.nix
 
-diff --git a/pkgs/by-name/ba/base45/package.nix b/pkgs/by-name/ba/base45/package.nix
+diff --git a/pkgs/by-name/ni/nimble/package.nix b/pkgs/by-name/ni/nimble/package.nix
 new file mode 100644
-index 000000000000..3a9b53cc31af
+index 000000000000..4e7457a88182
 --- /dev/null
-+++ b/pkgs/by-name/ba/base45/package.nix
-@@ -0,0 +1,18 @@
-+{ lib, buildNimPackage, fetchFromSourcehut }:
++++ b/pkgs/by-name/ni/nimble/package.nix
+@@ -0,0 +1,31 @@
++{ lib, buildNimPackage, fetchFromGitHub, nim, makeWrapper }:
 +
-+buildNimPackage (finalAttrs: {
-+  pname = "base45";
-+  version = "20230124";
-+  src = fetchFromSourcehut {
-+    owner = "~ehmry";
-+    repo = finalAttrs.pname;
-+    rev = finalAttrs.version;
-+    hash = "sha256-9he+14yYVGt2s1IuRLPRsv23xnJzERkWRvIHr3PxFYk=";
++buildNimPackage (final: prev: {
++  pname = "nimble";
++  version = "0.14.2";
++
++  requiredNimVersion = 1;
++
++  src = fetchFromGitHub {
++    owner = "nim-lang";
++    repo = "nimble";
++    rev = "v${final.version}";
++    hash = "sha256-8b5yKvEl7c7wA/8cpdaN2CSvawQJzuRce6mULj3z/mI=";
 +  };
-+  meta = finalAttrs.src.meta // {
-+    description = "Base45 library for Nim";
-+    license = lib.licenses.unlicense;
-+    mainProgram = finalAttrs.pname;
-+    maintainers = with lib.maintainers; [ ehmry ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  doCheck = false; # it works on their machine
++
++  postInstall = ''
++    wrapProgram $out/bin/nimble \
++      --suffix PATH : ${lib.makeBinPath [ nim ]}
++  '';
++
++  meta = {
++    description = "Package manager for the Nim programming language";
++    homepage = "https://github.com/nim-lang/nimble";
++    license = lib.licenses.bsd3;
++    mainProgram = "nimble";
 +  };
 +})
-diff --git a/pkgs/development/nim-packages/base45/default.nix b/pkgs/development/nim-packages/base45/default.nix
+diff --git a/pkgs/development/nim-packages/nimble/default.nix b/pkgs/development/nim-packages/nimble/default.nix
 deleted file mode 100644
-index 349508445953..000000000000
---- a/pkgs/development/nim-packages/base45/default.nix
+index d89810bb94d4..000000000000
+--- a/pkgs/development/nim-packages/nimble/default.nix
 +++ /dev/null
-@@ -1,18 +0,0 @@
--{ lib, buildNimPackage, fetchFromSourcehut }:
+@@ -1,30 +0,0 @@
+-{ lib, buildNimPackage, fetchFromGitHub, nim, makeWrapper }:
 -
--buildNimPackage rec {
--  pname = "base45";
--  version = "20230124";
--  src = fetchFromSourcehut {
--    owner = "~ehmry";
--    repo = pname;
--    rev = version;
--    hash = "sha256-9he+14yYVGt2s1IuRLPRsv23xnJzERkWRvIHr3PxFYk=";
+-buildNimPackage (final: prev: {
+-  pname = "nimble";
+-  version = "0.14.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "nim-lang";
+-    repo = "nimble";
+-    rev = "v${final.version}";
+-    hash = "sha256-8b5yKvEl7c7wA/8cpdaN2CSvawQJzuRce6mULj3z/mI=";
 -  };
--  meta = src.meta // {
--    description = "Base45 library for Nim";
--    license = lib.licenses.unlicense;
--    mainProgram = pname;
--    maintainers = with lib.maintainers; [ ehmry ];
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  doCheck = false; # it works on their machine
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/nimble \
+-      --suffix PATH : ${lib.makeBinPath [ nim ]}
+-  '';
+-
+-  meta = with lib; {
+-    description = "Package manager for the Nim programming language";
+-    homepage = "https://github.com/nim-lang/nimble";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ ehmry ];
+-    mainProgram = "nimble";
 -  };
--}
+-})
 diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
-index d52fae1d72ee..e815f876fdbd 100644
+index e815f876fdbd..7efc57db3410 100644
 --- a/pkgs/top-level/nim-packages.nix
 +++ b/pkgs/top-level/nim-packages.nix
-@@ -18,8 +18,6 @@ lib.makeScope newScope (self:
+@@ -52,8 +52,6 @@ lib.makeScope newScope (self:
  
-     atlas = callPackage ../development/nim-packages/atlas { };
+     markdown = callPackage ../development/nim-packages/markdown { };
  
--    base45 = callPackage ../development/nim-packages/base45 { };
+-    nimble = callPackage ../development/nim-packages/nimble { };
 -
-     bumpy = callPackage ../development/nim-packages/bumpy { };
+     nimcrypto = callPackage ../development/nim-packages/nimcrypto { };
  
-     chroma = callPackage ../development/nim-packages/chroma { };
+     nimbox = callPackage ../development/nim-packages/nimbox { };

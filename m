@@ -1,34 +1,34 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] linux_xanmod: 6.1.58 -> 6.1.60
-Date: Mon, 20 Nov 2023 09:26:03 +0000
-Message-ID: <268676.patch.cfb687fe819b@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] linux_xanmod_latest: 6.5.8 -> 6.5.9
+Date: Mon, 20 Nov 2023 09:26:04 +0000
+Message-ID: <268676.patch.7915df4b981e@nixpkgs.nixlore.dev>
 In-Reply-To: <268676@nixpkgs.nixlore.dev>
 References: <268676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/cfb687fe819b0b68eeccdb9cc2253ef31302fc83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/7915df4b981e737feab3dd3e765e4aa2d85859cf
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c3a57194282506295398036a4abd504bd4d19527)
+(cherry picked from commit c3bf00cd574e5856a29fae15b1b4eacf1d3e397a)
 ---
  pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index da13a620e340..c84155321cc4 100644
+index c84155321cc4..68c735115379 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -3,8 +3,8 @@
- let
-   # These names are how they are designated in https://xanmod.org.
-   ltsVariant = {
--    version = "6.1.58";
--    hash = "sha256-Lnp1CSh1jLbIkEx9hLfxhdIA12iQZmywhOec9uZ7UjI=";
-+    version = "6.1.60";
-+    hash = "sha256-KYCeONJxyFPee4pvBLRw/MBTzPU7D2oZCrAVr3t/yPM=";
-     variant = "lts";
+@@ -9,8 +9,8 @@ let
+   };
+ 
+   mainVariant = {
+-    version = "6.5.8";
+-    hash = "sha256-lHi+O7RE6YdiqPmuxHajGkc7jS9F5cB89+JbTVKkB/c=";
++    version = "6.5.9";
++    hash = "sha256-5SFPBsDTmq7tA6pyM7rbIjBPAtPbqhUl6VfA2z5baPA=";
+     variant = "main";
    };
  

@@ -1,22 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ia-writer-quattro: init at unstable-2023-06-16
-Date: Mon, 20 Nov 2023 09:51:12 +0000
-Message-ID: <268647.rc1398929432@nixpkgs.nixlore.dev>
-In-Reply-To: <268647.r1739370008@nixpkgs.nixlore.dev>
-References: <268647@nixpkgs.nixlore.dev> <268647.r1739370008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] padre: init at 2.1.0
+Date: Mon, 20 Nov 2023 09:51:20 +0000
+Message-ID: <268679.c1818707680@nixpkgs.nixlore.dev>
+In-Reply-To: <268679@nixpkgs.nixlore.dev>
+References: <268679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268647#discussion_r1398929432
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268679#issuecomment-1818707680
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/ia-writer-quattro/default.nix b/pkgs/data/fonts/ia-writer-quattro/default.nix
+Result of `nixpkgs-review pr 268679` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This file needs to be formatted:
+  1 package built:
 
-```sh
-nix shell nixpkgs#nixpkgs-fmt
-nixpkgs-fmt pkgs/data/fonts/ia-writer-quattro/default.nix
-```
+- padre

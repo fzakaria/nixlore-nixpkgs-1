@@ -1,15 +1,27 @@
-From: "carlthome" <carlthome@users.noreply.github.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copier: 8.1.0 -> 8.3.0
-Date: Mon, 20 Nov 2023 16:00:40 +0000
-Message-ID: <268738.c1819344476@nixpkgs.nixlore.dev>
-In-Reply-To: <268738@nixpkgs.nixlore.dev>
-References: <268738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: build on Darwin
+Date: Mon, 20 Nov 2023 16:01:52 +0000
+Message-ID: <268592.rc1399419670@nixpkgs.nixlore.dev>
+In-Reply-To: <268592.patch.533df7ae7523@nixpkgs.nixlore.dev>
+References: <268592@nixpkgs.nixlore.dev> <268592.patch.533df7ae7523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268738#issuecomment-1819344476
-X-GitHub-Login: carlthome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268592#discussion_r1399419670
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Think it's related to that `copier` now assumes Pydantic 2, so think this is technically blocked by https://github.com/NixOS/nixpkgs/pull/244564
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/macos.patch b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/macos.patch
+> @@ -0,0 +1,69 @@
+> [...]
+> +index ef544803e9..69c61b3139 100644
+> +--- a/Telegram/SourceFiles/platform/mac/overlay_widget_mac.mm
+> ++++ b/Telegram/SourceFiles/platform/mac/overlay_widget_mac.mm
+> +@@ -97,9 +97,11 @@ void MacOverlayWidgetHelper::updateStyles(bool fullscreen) {
+> + 	[window setTitleVisibility:NSWindowTitleHidden];
+> + 	[window setTitlebarAppearsTransparent:YES];
+> + 	[window setStyleMask:[window styleMask] | NSWindowStyleMaskFullSizeContentView];
+> ++#if 0
+
+Maybe it is clearer to remove these lines instead of commenting them in a patch?

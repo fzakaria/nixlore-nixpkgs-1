@@ -1,59 +1,76 @@
 From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] streamdeck-ui: 3.1.0 -> 4.0.0
-Date: Mon, 20 Nov 2023 01:42:54 +0000
-Message-ID: <268616.patch.2649fef0450d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] (WIP) streamdeck-ui: patch fc-list path
+Date: Mon, 20 Nov 2023 01:42:55 +0000
+Message-ID: <268616.patch.8e9a2c601c8d@nixpkgs.nixlore.dev>
 In-Reply-To: <268616@nixpkgs.nixlore.dev>
 References: <268616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268616/commits/2649fef0450d30f96969ab14b24d4b4570be4416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268616/commits/8e9a2c601c8ddb7551320addfdc56d99ef047faa
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This currently doesn't work in testing.
 ---
- pkgs/applications/misc/streamdeck-ui/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../applications/misc/streamdeck-ui/default.nix |  8 ++++++++
+ .../misc/streamdeck-ui/fix-fc-list.patch        | 17 +++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/misc/streamdeck-ui/fix-fc-list.patch
 
 diff --git a/pkgs/applications/misc/streamdeck-ui/default.nix b/pkgs/applications/misc/streamdeck-ui/default.nix
-index f46be1a24324..6c6075bd32c3 100644
+index 6c6075bd32c3..873a87ca4ae6 100644
 --- a/pkgs/applications/misc/streamdeck-ui/default.nix
 +++ b/pkgs/applications/misc/streamdeck-ui/default.nix
-@@ -11,13 +11,13 @@
+@@ -1,12 +1,14 @@
+ { lib
+ , python3Packages
+ , fetchFromGitHub
++, substituteAll
+ , copyDesktopItems
+ , writeText
+ , makeDesktopItem
+ , wrapGAppsHook
+ , xvfb-run
+ , qt6
++, fontconfig
+ }:
  
  python3Packages.buildPythonApplication rec {
-   pname = "streamdeck-ui";
--  version = "3.1.0";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     repo = "streamdeck-linux-gui";
-     owner = "streamdeck-linux-gui";
-     rev = "v${version}";
--    sha256 = "sha256-AIE9j022L4WSlHBAu3TT5uE4Ilgk/jYSmU03K8Hs8xY=";
-+    sha256 = "sha256-az00iCLWMLd9YsdSZoVDB6UQIHVEln+gkf84hmUlqFY=";
-   };
- 
+@@ -23,6 +25,12 @@ python3Packages.buildPythonApplication rec {
    patches = [
-@@ -78,6 +78,7 @@ python3Packages.buildPythonApplication rec {
-     setuptools
-     filetype
-     cairosvg
-+    importlib-metadata
-     pillow
-     pynput
-     pyside6
-@@ -90,9 +91,12 @@ python3Packages.buildPythonApplication rec {
-   nativeCheckInputs = [
-     xvfb-run
-     python3Packages.pytest
-+    python3Packages.pytest-mock
-+    python3Packages.pytest-qt
+     # nixpkgs has a newer pillow version
+     ./update-pillow.patch
++
++    # fix path to fc-list
++    (substituteAll {
++      src = ./fix-fc-list.patch;
++      fclist = "${fontconfig}/bin/fc-list";
++    })
    ];
  
-   checkPhase = ''
-+    export HOME=$(pwd)
-     xvfb-run pytest tests
-   '';
- 
+   desktopItems = let
+diff --git a/pkgs/applications/misc/streamdeck-ui/fix-fc-list.patch b/pkgs/applications/misc/streamdeck-ui/fix-fc-list.patch
+new file mode 100644
+index 000000000000..da92b7e18095
+--- /dev/null
++++ b/pkgs/applications/misc/streamdeck-ui/fix-fc-list.patch
+@@ -0,0 +1,17 @@
++diff --git a/streamdeck_ui/fonts.py b/streamdeck_ui/fonts.py
++index 89c7ae8..af720ea 100644
++--- a/streamdeck_ui/fonts.py
+++++ b/streamdeck_ui/fonts.py
++@@ -34,11 +34,7 @@ def get_system_fonts():
++     fonts_dict = {}
++     try:
++         fclist_locations = [
++-            "/usr/bin/fc-list",
++-            "/usr/sbin/fc-list",
++-            "/bin/fc-list",
++-            "/usr/local/sbin/fc-list",
++-            "/usr/local/bin/fc-list",
+++            "@fclist@",
++         ]
++         fclist_path = None
++         for file_path in fclist_locations:

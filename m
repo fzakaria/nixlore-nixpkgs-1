@@ -1,15 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lagrange: 1.17.3 -> 1.17.4
-Date: Mon, 20 Nov 2023 15:48:23 +0000
-Message-ID: <268650.merged.1700495303@nixpkgs.nixlore.dev>
-In-Reply-To: <268650@nixpkgs.nixlore.dev>
-References: <268650@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pdm
+Date: Mon, 20 Nov 2023 15:49:43 +0000
+Message-ID: <268683.c1819324851@nixpkgs.nixlore.dev>
+In-Reply-To: <268683@nixpkgs.nixlore.dev>
+References: <268683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268650
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268683#issuecomment-1819324851
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e5bd07355d4f1d2f966a3ebbdefd2911d414715.
+Please run `nix-channel --update`.
+https://nixos.org/manual/nix/stable/command-ref/nix-channel

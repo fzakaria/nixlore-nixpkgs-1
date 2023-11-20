@@ -1,45 +1,27 @@
-From: "ParetoOptimalDev" <ParetoOptimalDev@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhs-userenv-bubblewrap: create a link to `/bin/ldconfig` in `/sbin`
-Date: Mon, 20 Nov 2023 19:58:52 +0000
-Message-ID: <268499.c1819710153@nixpkgs.nixlore.dev>
-In-Reply-To: <268499@nixpkgs.nixlore.dev>
-References: <268499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.dbt-semantic-interfaces: init at 0.2.2 , add dep to dbt-core; fix builds
+Date: Mon, 20 Nov 2023 20:03:27 +0000
+Message-ID: <268081.rc1399691529@nixpkgs.nixlore.dev>
+In-Reply-To: <268081.rc1398311497@nixpkgs.nixlore.dev>
+References: <268081@nixpkgs.nixlore.dev> <268081.rc1398311497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268499#issuecomment-1819710153
-X-GitHub-Login: ParetoOptimalDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268081#discussion_r1399691529
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will test this on my machine using:
+> diff --git a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    hypothesis
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "dbt_semantic_interfaces"
+> +  ];
+> +
+> +  meta = with lib; {
 
-```
-NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:nixos/nixpkgs/pull/268499/head#steam
-```
-
-I made sure I have:
-
-```nix
-  hardware.opengl = {
-    enable = true;
-    driSupport = true;
-    driSupport32Bit = true;
-}
-```
-
-Edit: Either I have some other issue as well, this can't be tested like this, or the change isn't enough to fix:
-
-```
-steam.sh[88715]: Error: You are missing the following 32-bit libraries, and Steam may not run:
-libc.so.6
-```
-
-Since your change adds `/sbin/ldconfig` I think maybe this output might be more useful:
-
-```
-$ NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:nixos/nixpkgs/pull/268499/head#steam-run which ldconfig
-/usr/bin/ldconfig
-```
-
-I expected that to be /sbin/ldconfig given your change, but I'm not confident it should be.
+eh, you can add me as maintainer

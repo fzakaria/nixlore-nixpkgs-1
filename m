@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] teleport_12: 12.4.20 -> 12.4.23
-Date: Mon, 20 Nov 2023 20:55:16 +0000
-Message-ID: <267271.c1819789801@nixpkgs.nixlore.dev>
-In-Reply-To: <267271@nixpkgs.nixlore.dev>
-References: <267271@nixpkgs.nixlore.dev>
+Subject: Re: nixos gocd-agent module uses wrong bootstrap jar path in startup script
+Date: Mon, 20 Nov 2023 23:37:58 +0000
+Message-ID: <267544.c1819977698@nixpkgs.nixlore.dev>
+In-Reply-To: <267544@nixpkgs.nixlore.dev>
+References: <267544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267271#issuecomment-1819789801
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267544#issuecomment-1819977698
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no release but the v11 branch has the fix: https://github.com/gravitational/teleport/commit/1ffde1695bf9614df87a40a4845e315e227bb35d
+not our module, sorry. only touched the docs.

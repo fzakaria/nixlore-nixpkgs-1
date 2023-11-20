@@ -1,15 +1,27 @@
-From: "carlthome" <carlthome@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copier: 8.1.0 -> 8.3.0
-Date: Mon, 20 Nov 2023 16:03:53 +0000
-Message-ID: <268738.c1819350035@nixpkgs.nixlore.dev>
-In-Reply-To: <268738@nixpkgs.nixlore.dev>
-References: <268738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: build on Darwin
+Date: Mon, 20 Nov 2023 16:07:26 +0000
+Message-ID: <268592.rc1399426654@nixpkgs.nixlore.dev>
+In-Reply-To: <268592.rc1399419670@nixpkgs.nixlore.dev>
+References: <268592@nixpkgs.nixlore.dev> <268592.rc1399419670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268738#issuecomment-1819350035
-X-GitHub-Login: carlthome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268592#discussion_r1399426654
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup: https://github.com/copier-org/copier/compare/v8.1.0...v8.3.0
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/macos.patch b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/macos.patch
+> @@ -0,0 +1,69 @@
+> [...]
+> +index ef544803e9..69c61b3139 100644
+> +--- a/Telegram/SourceFiles/platform/mac/overlay_widget_mac.mm
+> ++++ b/Telegram/SourceFiles/platform/mac/overlay_widget_mac.mm
+> +@@ -97,9 +97,11 @@ void MacOverlayWidgetHelper::updateStyles(bool fullscreen) {
+> + 	[window setTitleVisibility:NSWindowTitleHidden];
+> + 	[window setTitlebarAppearsTransparent:YES];
+> + 	[window setStyleMask:[window styleMask] | NSWindowStyleMaskFullSizeContentView];
+> ++#if 0
+
+The patch will be just bigger then :thinking:

@@ -1,19 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/clamav: use StateDirectory to ensure creation
-Date: Mon, 20 Nov 2023 08:34:09 +0000
-Message-ID: <268506.c1818454371@nixpkgs.nixlore.dev>
-In-Reply-To: <268506@nixpkgs.nixlore.dev>
-References: <268506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pastebinit: fix deprecation warning and add darwin compatibility
+Date: Mon, 20 Nov 2023 08:35:48 +0000
+Message-ID: <268420.rc1398811604@nixpkgs.nixlore.dev>
+In-Reply-To: <268420.patch.3f18b3cf10ae@nixpkgs.nixlore.dev>
+References: <268420@nixpkgs.nixlore.dev> <268420.patch.3f18b3cf10ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268506#issuecomment-1818454371
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268420#discussion_r1398811604
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upon testing I realised that clamav-daemon also needs RuntimeDirectory.
-I've added it to clamav-freshclam as well to keep the config exactly like it was before.
-(we can remove it in another PR of course).
-I've just tested this and it worked perfectly.
-I had to `systemctl restart clamav-daemon` for the changes to actually take effect though.
+> diff --git a/pkgs/tools/misc/pastebinit/default.nix b/pkgs/tools/misc/pastebinit/default.nix
+> @@ -21,11 +21,9 @@ stdenv.mkDerivation rec {
+> [...]
+> -    (fetchpatch {
+> -      name = "use-distro-module.patch";
+> -      url = "https://bazaar.launchpad.net/~arnouten/pastebinit/python38/diff/264?context=3";
+> -      sha256 = "1gp5inp4xald65xbb7fc5aqq5s2fhw464niwjjja9anqyp3zhawj";
+> -    })
+> +    ./use-distro-module.patch
+> +    # Required to remove the deprecation warning of FancyURLopener
+> +    ./use-urllib-request.patch
+
+have you also submitted this patch upstream?

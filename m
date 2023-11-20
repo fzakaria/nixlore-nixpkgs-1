@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pex: 2.1.151 -> 2.1.153
-Date: Mon, 20 Nov 2023 22:08:06 +0000
-Message-ID: <268769.merged.1700518086@nixpkgs.nixlore.dev>
-In-Reply-To: <268769@nixpkgs.nixlore.dev>
-References: <268769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: Add adaptive_lighting custom component
+Date: Mon, 20 Nov 2023 22:10:00 +0000
+Message-ID: <268756.rc1399812706@nixpkgs.nixlore.dev>
+In-Reply-To: <268756.r1740790519@nixpkgs.nixlore.dev>
+References: <268756@nixpkgs.nixlore.dev> <268756.r1740790519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268769
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268756#discussion_r1399812706
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a7f151447c312dcd36015614ff59fc3d2659d0b.
+> diff --git a/pkgs/servers/home-assistant/custom-components/adaptive-lighting/default.nix b/pkgs/servers/home-assistant/custom-components/adaptive-lighting/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, buildHomeAssistantComponent
+> +, home-assistant
+
+```suggestion
+, ulid-transform
+```
+
+Consume the python dependency directly.

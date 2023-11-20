@@ -1,19 +1,20 @@
-From: "rodarima" <rodarima@users.noreply.github.com>
+From: "Rodrigo Arias Mallo" <rodrigo.arias@bsc.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcap: Fix static build setting LIBCSTATIC=yes
-Date: Mon, 20 Nov 2023 18:30:42 +0000
-Message-ID: <268791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcap: Fix static build setting LIBCSTATIC=yes
+Date: Mon, 20 Nov 2023 18:30:43 +0000
+Message-ID: <268791.patch.8f82d6966953@nixpkgs.nixlore.dev>
+In-Reply-To: <268791@nixpkgs.nixlore.dev>
+References: <268791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268791/commits/8f82d69669538b587b541cd0114f0f298d5c7309
 X-GitHub-Login: rodarima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Fixes the build of pkgsStatic.libcap, as it was trying to link to the
+dinamic libc. From libcap-2.69/progs/Makefile:
 
-Fixes the build of pkgsStatic.libcap, as it was trying to link to the dinamic libc. From libcap-2.69/progs/Makefile:
-```
   ...
   ifeq ($(LIBCSTATIC),yes)
   LDFLAGS = --static
@@ -28,32 +29,20 @@ Fixes the build of pkgsStatic.libcap, as it was trying to link to the dinamic li
   DEPS = ../libcap/libcap.a
   endif
   ...
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC @Ericson2314 @matthewbauer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268791
-base-commit: 5d08323dda0c24cd49594d3ff8bac9810c3620be
+ pkgs/os-specific/linux/libcap/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/libcap/default.nix b/pkgs/os-specific/linux/libcap/default.nix
+index 9b23625102ae..3fb3003d77aa 100644
+--- a/pkgs/os-specific/linux/libcap/default.nix
++++ b/pkgs/os-specific/linux/libcap/default.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+     "BUILD_CC=$(CC_FOR_BUILD)"
+     "CC:=$(CC)"
+     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+-  ] ++ lib.optional isStatic "SHARED=no";
++  ] ++ lib.optionals isStatic [ "SHARED=no" "LIBCSTATIC=yes" ];
+ 
+   postPatch = ''
+     patchShebangs ./progs/mkcapshdoc.sh

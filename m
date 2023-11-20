@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ia-writer-quattro: init at unstable-2023-06-16
-Date: Mon, 20 Nov 2023 07:03:47 +0000
-Message-ID: <268647.r1739073231@nixpkgs.nixlore.dev>
-In-Reply-To: <268647@nixpkgs.nixlore.dev>
-References: <268647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keedump: init at 0.1.0
+Date: Mon, 20 Nov 2023 07:03:56 +0000
+Message-ID: <268586.merged.1700463836@nixpkgs.nixlore.dev>
+In-Reply-To: <268586@nixpkgs.nixlore.dev>
+References: <268586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268647#pullrequestreview-1739073231
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268586
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 4a41c902d262e34a5677ca73ce3ad1991167055a.

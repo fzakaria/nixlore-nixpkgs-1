@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] checkov: 3.0.38 -> 3.0.40
-Date: Mon, 20 Nov 2023 12:04:57 +0000
-Message-ID: <268701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] checkov: 3.0.38 -> 3.0.40
+Date: Mon, 20 Nov 2023 12:04:58 +0000
+Message-ID: <268701.patch.213e94a16e3a@nixpkgs.nixlore.dev>
+In-Reply-To: <268701@nixpkgs.nixlore.dev>
+References: <268701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268701/commits/213e94a16e3aa52e7b98877a9a584db09d854ad9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.0.38...3.0.40
 
 Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.0.40
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268701
-base-commit: f50d8ff8b7f3fa8ae8d796ffe9b3f3f44a074c9e
+ pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index 25e04817643d..d98e8a89896c 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "checkov";
+-  version = "3.0.38";
++  version = "3.0.40";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+     repo = "checkov";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-2ObPi+wrxvoVWjASmp0KSPMLFuIGdWNWK4jRrZC9ODE=";
++    hash = "sha256-L7D29npEUSy9lO3RF5rJ9apQoZjWhC45D0c+7/5/8r0=";
+   };
+ 
+   patches = [

@@ -1,44 +1,35 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake: fix risc-v build failure
-Date: Mon, 20 Nov 2023 16:44:10 +0000
-Message-ID: <268755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake: fix risc-v build failure
+Date: Mon, 20 Nov 2023 16:44:11 +0000
+Message-ID: <268755.patch.04923bb50cde@nixpkgs.nixlore.dev>
+In-Reply-To: <268755@nixpkgs.nixlore.dev>
+References: <268755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268755/commits/04923bb50cde287cc6134743d61cd9d313cfbe9e
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+riscv64 is failing due to missing atomic ops in gcc 12.
+This commit works around the problem by linking against libatomic.
 
-## Description of changes
-
-Alternative to #268067 while we wait for #268097
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] riscv64-linux
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It can be reverted when we switch to gcc 13 (#268097)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268755
-base-commit: 0b50d6183e9db9742ce5e4defb5eecef26c7c37e
+ pkgs/by-name/cm/cmake/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
+index a57314791501..1b8aefd1b911 100644
+--- a/pkgs/by-name/cm/cmake/package.nix
++++ b/pkgs/by-name/cm/cmake/package.nix
+@@ -138,6 +138,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "CFLAGS=-D_FILE_OFFSET_BITS=64"
+     "CXXFLAGS=-D_FILE_OFFSET_BITS=64"
+   ]
++  # Workaround missing atomic ops with gcc <13
++  ++ lib.optional stdenv.hostPlatform.isRiscV "LDFLAGS=-latomic"
+   ++ [
+     "--"
+     # We should set the proper `CMAKE_SYSTEM_NAME`.

@@ -1,145 +1,175 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] nimmm: build with lockfile
-Date: Mon, 20 Nov 2023 10:30:27 +0000
-Message-ID: <268685.patch.cd37210027f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] nimlsp: build with lockfile
+Date: Mon, 20 Nov 2023 10:30:28 +0000
+Message-ID: <268685.patch.696c8af16a51@nixpkgs.nixlore.dev>
 In-Reply-To: <268685@nixpkgs.nixlore.dev>
 References: <268685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/cd37210027f836bc48123a0bfb2b29e16e3ef7f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/696c8af16a5168535df415a2513b783c2ff758a2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../file-managers/nimmm/default.nix           | 25 ------------
- pkgs/by-name/ni/nimmm/lock.json               | 40 +++++++++++++++++++
- pkgs/by-name/ni/nimmm/package.nix             | 25 ++++++++++++
+ pkgs/by-name/ni/nimlsp/lock.json              | 40 ++++++++++++++++
+ pkgs/by-name/ni/nimlsp/package.nix            | 46 +++++++++++++++++++
+ .../development/tools/misc/nimlsp/default.nix | 34 --------------
  pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 65 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/applications/file-managers/nimmm/default.nix
- create mode 100644 pkgs/by-name/ni/nimmm/lock.json
- create mode 100644 pkgs/by-name/ni/nimmm/package.nix
+ 4 files changed, 86 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/by-name/ni/nimlsp/lock.json
+ create mode 100644 pkgs/by-name/ni/nimlsp/package.nix
+ delete mode 100644 pkgs/development/tools/misc/nimlsp/default.nix
 
-diff --git a/pkgs/applications/file-managers/nimmm/default.nix b/pkgs/applications/file-managers/nimmm/default.nix
-deleted file mode 100644
-index 0e0d75ab8012..000000000000
---- a/pkgs/applications/file-managers/nimmm/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ lib, nimPackages, fetchFromGitHub, nim, termbox, pcre }:
--
--nimPackages.buildNimPackage rec {
--  pname = "nimmm";
--  version = "0.2.0";
--  nimBinOnly = true;
--
--  src = fetchFromGitHub {
--    owner = "joachimschmidt557";
--    repo = "nimmm";
--    rev = "v${version}";
--    sha256 = "168n61avphbxsxfq8qzcnlqx6wgvz5yrjvs14g25cg3k46hj4xqg";
--  };
--
--  buildInputs = [ termbox pcre ]
--    ++ (with nimPackages; [ noise nimbox lscolors ]);
--
--  meta = with lib; {
--    description = "Terminal file manager written in nim";
--    homepage = "https://github.com/joachimschmidt557/nimmm";
--    license = licenses.gpl3;
--    platforms = platforms.unix;
--    maintainers = [ maintainers.joachimschmidt557 ];
--  };
--}
-diff --git a/pkgs/by-name/ni/nimmm/lock.json b/pkgs/by-name/ni/nimmm/lock.json
+diff --git a/pkgs/by-name/ni/nimlsp/lock.json b/pkgs/by-name/ni/nimlsp/lock.json
 new file mode 100644
-index 000000000000..d55a02fefc61
+index 000000000000..ae1aea4af6dc
 --- /dev/null
-+++ b/pkgs/by-name/ni/nimmm/lock.json
++++ b/pkgs/by-name/ni/nimlsp/lock.json
 @@ -0,0 +1,40 @@
 +{
 +  "depends": [
 +    {
 +      "method": "fetchzip",
 +      "packages": [
-+        "lscolors"
++        "ast_pattern_matching"
 +      ],
-+      "path": "/nix/store/h2rqjnvjg3xihh88f2hm72506vpklilz-source",
-+      "ref": "v0.3.3",
-+      "rev": "668b46c835944254a445b9cc6dfb887e38fa13f1",
-+      "sha256": "0526hqh46lcfsvymb67ldsc8xbfn24vicn3b8wrqnh6mag8wynf4",
-+      "srcDir": "src",
-+      "url": "https://github.com/joachimschmidt557/nim-lscolors/archive/668b46c835944254a445b9cc6dfb887e38fa13f1.tar.gz"
-+    },
-+    {
-+      "method": "fetchzip",
-+      "packages": [
-+        "nimbox"
-+      ],
-+      "path": "/nix/store/dyv48md5gaz0x61fxi2zc69h05a3jvfq-source",
++      "path": "/nix/store/b4rlaqmh5cm1yk62w8ij05swgdc9n5xq-source",
 +      "ref": "master",
-+      "rev": "6a56e76c01481176f16ae29b7d7c526bd83f229b",
-+      "sha256": "15x1sdfxa1xcqnr68705jfnlv83lm0xnp2z9iz3pgc4bz5vwn4x1",
-+      "srcDir": "",
-+      "url": "https://github.com/dom96/nimbox/archive/6a56e76c01481176f16ae29b7d7c526bd83f229b.tar.gz"
++      "rev": "eb8b99d595517fd5d41ccc954edb896267f2db78",
++      "sha256": "13l1qracvcyykjkmgl6zla960yayj1ka6y983wxp6z8fpwb25wn0",
++      "srcDir": "src",
++      "url": "https://github.com/nim-lang/ast-pattern-matching/archive/eb8b99d595517fd5d41ccc954edb896267f2db78.tar.gz"
 +    },
 +    {
 +      "method": "fetchzip",
 +      "packages": [
-+        "noise"
++        "asynctools"
 +      ],
-+      "path": "/nix/store/cqn9s90ivzsx7mq5k8m19565247sdsg6-source",
-+      "ref": "v0.1.8",
-+      "rev": "3cb3250ddcdaa74809aad931c066e7ef6e4af36d",
-+      "sha256": "0qmak5n5nrf8nb8szhlz8sf05gmbs0x648p4vcd7ca600kaxfgj0",
++      "path": "/nix/store/7hkns6lb477pnpyzkj2cq8q10shbshwn-source",
++      "ref": "master",
++      "rev": "a1a17d06713727d97810cad291e29dd7c672738f",
++      "sha256": "160h0k26f7xd5fbblc2l29d19ndgixb3aand3j5adrdbkkqhlgz0",
 +      "srcDir": "",
-+      "url": "https://github.com/jangko/nim-noise/archive/3cb3250ddcdaa74809aad931c066e7ef6e4af36d.tar.gz"
++      "url": "https://github.com/cheatfate/asynctools/archive/a1a17d06713727d97810cad291e29dd7c672738f.tar.gz"
++    },
++    {
++      "method": "fetchzip",
++      "packages": [
++        "jsonschema"
++      ],
++      "path": "/nix/store/f9yjcyrvkz9rk1871377hkzlv9rq1x3b-source",
++      "ref": "packedjson",
++      "rev": "40208614ea3758e05ea39ab090de258046f99cb3",
++      "sha256": "12rli1qsx3hsldbs08qphcajh3nbv7hbclsygjacmxxc8im1y5m0",
++      "srcDir": "src",
++      "url": "https://github.com/PMunch/jsonschema/archive/40208614ea3758e05ea39ab090de258046f99cb3.tar.gz"
 +    }
 +  ]
 +}
-diff --git a/pkgs/by-name/ni/nimmm/package.nix b/pkgs/by-name/ni/nimmm/package.nix
+diff --git a/pkgs/by-name/ni/nimlsp/package.nix b/pkgs/by-name/ni/nimlsp/package.nix
 new file mode 100644
-index 000000000000..e085ed218609
+index 000000000000..589e08290d58
 --- /dev/null
-+++ b/pkgs/by-name/ni/nimmm/package.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildNimPackage, fetchFromGitHub, termbox, pcre }:
++++ b/pkgs/by-name/ni/nimlsp/package.nix
+@@ -0,0 +1,46 @@
++{ lib, buildNimPackage, fetchFromGitHub, srcOnly, nim-unwrapped-1 }:
 +
 +buildNimPackage (finalAttrs: {
-+  pname = "nimmm";
-+  version = "0.2.0";
++  pname = "nimlsp";
++  version = "0.4.4";
++
++  requiredNimVersion = 1;
 +
 +  src = fetchFromGitHub {
-+    owner = "joachimschmidt557";
-+    repo = "nimmm";
++    owner = "PMunch";
++    repo = "nimlsp";
 +    rev = "v${finalAttrs.version}";
-+    sha256 = "168n61avphbxsxfq8qzcnlqx6wgvz5yrjvs14g25cg3k46hj4xqg";
++    sha256 = "sha256-Z67iKlL+dnRbxdFt/n/fsUcb2wpZwzPpL/G29jfCaMY=";
 +  };
 +
 +  lockFile = ./lock.json;
 +
-+  buildInputs = [ termbox pcre ];
++  buildInputs =
++    let
++      # Needs this specific version to build.
++      jsonSchemaSrc = fetchFromGitHub {
++        owner = "PMunch";
++        repo = "jsonschema";
++        rev = "7b41c03e3e1a487d5a8f6b940ca8e764dc2cbabf";
++        sha256 = "1js64jqd854yjladxvnylij4rsz7212k31ks541pqrdzm6hpblbz";
++      };
++    in
++    [ jsonSchemaSrc ];
++
++  nimFlags = [
++    "--threads:on"
++    "-d:explicitSourcePath=${srcOnly nim-unwrapped-1}"
++    "-d:tempDir=/tmp"
++  ];
++
++  nimDefines = [ "nimcore" "nimsuggest" "debugCommunication" "debugLogging" ];
++
++  doCheck = false;
 +
 +  meta = {
-+    description = "Terminal file manager written in Nim";
-+    homepage = "https://github.com/joachimschmidt557/nimmm";
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.unix;
-+    maintainers = [ lib.maintainers.joachimschmidt557 ];
++    description = "Language Server Protocol implementation for Nim";
++    homepage = "https://github.com/PMunch/nimlsp";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.marsam ];
 +  };
 +})
+diff --git a/pkgs/development/tools/misc/nimlsp/default.nix b/pkgs/development/tools/misc/nimlsp/default.nix
+deleted file mode 100644
+index 5a00d1029ec1..000000000000
+--- a/pkgs/development/tools/misc/nimlsp/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ lib, nimPackages, fetchFromGitHub, srcOnly, nim }:
+-
+-nimPackages.buildNimPackage rec {
+-  pname = "nimlsp";
+-  version = "0.4.4";
+-  nimBinOnly = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "PMunch";
+-    repo = "nimlsp";
+-    rev = "v${version}";
+-    sha256 = "sha256-Z67iKlL+dnRbxdFt/n/fsUcb2wpZwzPpL/G29jfCaMY=";
+-  };
+-
+-  buildInputs = with nimPackages; [ jsonschema asynctools ];
+-
+-  nimFlags = [
+-    "--threads:on"
+-    "-d:explicitSourcePath=${srcOnly nimPackages.nim.passthru.nim}"
+-    "-d:tempDir=/tmp"
+-  ];
+-
+-  nimDefines = [ "nimcore" "nimsuggest" "debugCommunication" "debugLogging" ];
+-
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Language Server Protocol implementation for Nim";
+-    homepage = "https://github.com/PMunch/nimlsp";
+-    license = licenses.mit;
+-    platforms = nim.meta.platforms;
+-    maintainers = [ maintainers.marsam ];
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 59e26a217916..439b214fe94a 100644
+index 439b214fe94a..2957d91b73b2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2974,8 +2974,6 @@ with pkgs;
+@@ -16799,8 +16799,6 @@ with pkgs;
+   buildNimPackage = callPackage ../development/compilers/nim/build-nim-package.nix { };
+   nimOverrides = callPackage ./nim-overrides.nix { };
  
-   mucommander = callPackage ../applications/file-managers/mucommander { };
- 
--  nimmm = callPackage ../applications/file-managers/nimmm { };
+-  nimlsp = callPackage ../development/tools/misc/nimlsp { };
 -
-   nnn = callPackage ../applications/file-managers/nnn { };
+   neko = callPackage ../development/compilers/neko { };
  
-   noice = callPackage ../applications/file-managers/noice { };
+   nextpnr = callPackage ../development/compilers/nextpnr { };

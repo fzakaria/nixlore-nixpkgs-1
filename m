@@ -1,50 +1,68 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "JaKooLit" <JaKooLit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dua: 2.20.1 -> 2.20.2
-Date: Mon, 20 Nov 2023 14:00:46 +0000
-Message-ID: <268721.patch.258e7ac023d0@nixpkgs.nixlore.dev>
-In-Reply-To: <268721@nixpkgs.nixlore.dev>
-References: <268721@nixpkgs.nixlore.dev>
+Subject: Kernel 6.6 and Kernel 6.6.1 or latest release
+Date: Mon, 20 Nov 2023 14:01:57 +0000
+Message-ID: <268722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268721/commits/258e7ac023d014882bda0850efdc2031035ee1e7
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268722
+X-GitHub-Login: JaKooLit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Byron/dua-cli/compare/v2.20.1...v2.20.2
-Changelog: https://github.com/Byron/dua-cli/blob/v2.20.2/CHANGELOG.md
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/tools/misc/dua/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+I am not exactly sure but everytime I upgrade my kernel through configuration
+boot.kernelPackages = pkgs.linuxPackages_latest;
 
-diff --git a/pkgs/tools/misc/dua/default.nix b/pkgs/tools/misc/dua/default.nix
-index 767a1f5eaecf..2a2a3d3611cf 100644
---- a/pkgs/tools/misc/dua/default.nix
-+++ b/pkgs/tools/misc/dua/default.nix
-@@ -7,13 +7,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dua";
--  version = "2.20.1";
-+  version = "2.20.2";
- 
-   src = fetchFromGitHub {
-     owner = "Byron";
-     repo = "dua-cli";
-     rev = "v${version}";
--    hash = "sha256-yBPzf0ZpL49CupdtxjEo9QiOC5vwTcqdfAC2Q6WcNhE=";
-+    hash = "sha256-xF7+yOtVT464C+LWjho+eMgvTqL58YZ8COnDzw5gL3c=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
-@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
-     '';
-   };
- 
--  cargoHash = "sha256-jgPOC8xtxYyKhYzsJezefwgopVL+1MED+Wf5h6bCYBg=";
-+  cargoHash = "sha256-ttj770aw5NOb2+R2dTxN6Trkz0k5iVWhvHPoG9fzUbw=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Foundation
+Once succesfully rebooted into new kernel, (verified through uname -r)
+
+My system will hang nor wont respond anymore if I open thunar or any gui file manager (pcmanfm, dolphin) and try to access root file system just by clicking the file system partition. I cant launch anything and to get out of it, need to physically push the power button on my pc just to shutdown.
+
+However, if I have an opened tty, for say I am using a web browser, nor I have a gui file manager opened, I can still use those apps until I close again and it will not relaunch anymore.
+
+So my system will not completely hang.
+
+However, I wont experience this "phenomenon" if I access the root file partition using tty (cd, ls etc) or if I use a tty based file manager like ranger.
+
+I started experiencing this with Kernel 6.6 and now, I am back to latest LTS kernel.
+
+I have experienced this issue on 3 different systems
+1. Laptop with AMD-Nvidia
+2. Desktop with full AMD
+3. mini PC with Intel
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Upgrade to latest kernel 6.6 or 6.6.1
+2. Open thunar
+3. Click on the file system or root file system
+4. Launch new apps (any apps) - system will not launch anything
+
+### Expected behavior
+To be able to just access the root file system without making my system unable to launch anything.
+
+### Screenshots
+Ill be happy to send a video if not clear above
+
+### Additional context
+NIL
+
+### Notify maintainers
+I dont know who to notify
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.62, NixOS, 23.11 (Tapir), 23.11pre550515.e4ad989506ec`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/268722

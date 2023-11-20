@@ -1,116 +1,126 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] promexplorer: build with lockfile
-Date: Mon, 20 Nov 2023 10:30:20 +0000
-Message-ID: <268685.patch.9069ba50a1ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] nrpl: use new buildNimPackage
+Date: Mon, 20 Nov 2023 10:30:21 +0000
+Message-ID: <268685.patch.a3d5347e1201@nixpkgs.nixlore.dev>
 In-Reply-To: <268685@nixpkgs.nixlore.dev>
 References: <268685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/9069ba50a1abf8924ea4d02a269b44c5545c43b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/a3d5347e12012107947b4f4d4338609250b05bf9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/promexplorer/lock.json   | 16 ++++++++++++++++
- pkgs/by-name/pr/promexplorer/package.nix | 22 ++++++++++++++++++++++
- pkgs/tools/misc/promexplorer/default.nix | 23 -----------------------
- pkgs/top-level/all-packages.nix          |  2 --
- 4 files changed, 38 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/by-name/pr/promexplorer/lock.json
- create mode 100644 pkgs/by-name/pr/promexplorer/package.nix
- delete mode 100644 pkgs/tools/misc/promexplorer/default.nix
+ pkgs/by-name/nr/nrpl/package.nix        | 39 ++++++++++++++++++++++++
+ pkgs/development/tools/nrpl/default.nix | 40 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 39 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/nr/nrpl/package.nix
+ delete mode 100644 pkgs/development/tools/nrpl/default.nix
 
-diff --git a/pkgs/by-name/pr/promexplorer/lock.json b/pkgs/by-name/pr/promexplorer/lock.json
+diff --git a/pkgs/by-name/nr/nrpl/package.nix b/pkgs/by-name/nr/nrpl/package.nix
 new file mode 100644
-index 000000000000..b4df2eff89fd
+index 000000000000..31ed20246e67
 --- /dev/null
-+++ b/pkgs/by-name/pr/promexplorer/lock.json
-@@ -0,0 +1,16 @@
-+{
-+  "depends": [
-+    {
-+      "method": "fetchzip",
-+      "packages": [
-+        "illwill"
-+      ],
-+      "path": "/nix/store/3lmm3z36qn4gz7bfa209zv0pqrpm3di9-source",
-+      "ref": "v0.3.2",
-+      "rev": "1d12cb36ab7b76c31d2d25fa421013ecb382e625",
-+      "sha256": "0f9yncl5gbdja18mrqf5ixrdgrh95k0khda923dm1jd1x1b7ar8z",
-+      "srcDir": "",
-+      "url": "https://github.com/johnnovak/illwill/archive/1d12cb36ab7b76c31d2d25fa421013ecb382e625.tar.gz"
-+    }
-+  ]
-+}
-diff --git a/pkgs/by-name/pr/promexplorer/package.nix b/pkgs/by-name/pr/promexplorer/package.nix
-new file mode 100644
-index 000000000000..d0443ecf1aa6
---- /dev/null
-+++ b/pkgs/by-name/pr/promexplorer/package.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildNimPackage, fetchFromGitHub }:
-+buildNimPackage (finalAttrs: {
-+  pname = "promexplorer";
-+  version = "0.0.5";
++++ b/pkgs/by-name/nr/nrpl/package.nix
+@@ -0,0 +1,39 @@
++{ lib, buildNimPackage, fetchFromGitHub, fetchpatch, makeWrapper, nim, pcre, tinycc }:
++
++buildNimPackage {
++  pname = "nrpl";
++  version = "20150522";
++
 +  src = fetchFromGitHub {
-+    owner = "marcusramberg";
-+    repo = "promexplorer";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-a+9afqdgLgGf2hOWf/QsElq+CurDfE1qDmYCzodZIDU=";
++    owner  = "wheineman";
++    repo   = "nrpl";
++    rev    = "6d6c189ab7d1c905cc29dc678d66e9e132026f69";
++    sha256 = "1cly9lhrawnc42r31b7r0p0i6hcx8r00aa17gv7w9pcpj8ngb4v2";
 +  };
 +
-+  lockFile = ./lock.json;
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ pcre ];
++
++  patches = [
++    (fetchpatch {
++      url    = "https://patch-diff.githubusercontent.com/raw/wheineman/nrpl/pull/12.patch";
++      name   = "update_for_new_nim.patch";
++      sha256 = "1zff7inhn3l1jnxcnidy705lzi3wqib1chf4rayh1g9i23an7wg1";
++    })
++  ];
++
++  NIX_LDFLAGS = "-lpcre";
++
++  postFixup = ''
++    wrapProgram $out/bin/nrpl \
++      --prefix PATH : ${lib.makeBinPath [ nim tinycc ]}
++  '';
 +
 +  meta = with lib; {
-+    description = "A simple tool to explore prometheus exporter metrics";
-+    homepage = "https://github.com/marcusramberg/promexplorer";
++    description = "REPL for the Nim programming language";
++    homepage = "https://github.com/wheineman/nrpl";
 +    license = licenses.mit;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ marcusramberg ];
-+    mainProgram = "promexplorer";
++    maintainers = with maintainers; [ peterhoeg ];
++    platforms = with platforms; linux ++ darwin;
 +  };
-+})
-diff --git a/pkgs/tools/misc/promexplorer/default.nix b/pkgs/tools/misc/promexplorer/default.nix
++}
+diff --git a/pkgs/development/tools/nrpl/default.nix b/pkgs/development/tools/nrpl/default.nix
 deleted file mode 100644
-index 3f02597bbcff..000000000000
---- a/pkgs/tools/misc/promexplorer/default.nix
+index 84147faf74e5..000000000000
+--- a/pkgs/development/tools/nrpl/default.nix
 +++ /dev/null
-@@ -1,23 +0,0 @@
--{ lib, nimPackages, fetchFromGitHub }:
--nimPackages.buildNimPackage rec {
--  pname = "promexplorer";
--  version = "0.0.5";
+@@ -1,40 +0,0 @@
+-{ lib, nimPackages, fetchFromGitHub, fetchpatch, makeWrapper, pcre, tinycc }:
+-
+-nimPackages.buildNimPackage {
+-  pname = "nrpl";
+-  version = "20150522";
 -  nimBinOnly = true;
+-
 -  src = fetchFromGitHub {
--    owner = "marcusramberg";
--    repo = "promexplorer";
--    rev = "v${version}";
--    hash = "sha256-a+9afqdgLgGf2hOWf/QsElq+CurDfE1qDmYCzodZIDU=";
+-    owner  = "wheineman";
+-    repo   = "nrpl";
+-    rev    = "6d6c189ab7d1c905cc29dc678d66e9e132026f69";
+-    sha256 = "1cly9lhrawnc42r31b7r0p0i6hcx8r00aa17gv7w9pcpj8ngb4v2";
 -  };
 -
--  buildInputs = with nimPackages; [ illwill illwillwidgets ];
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ pcre ];
+-
+-  patches = [
+-    (fetchpatch {
+-      url    = "https://patch-diff.githubusercontent.com/raw/wheineman/nrpl/pull/12.patch";
+-      name   = "update_for_new_nim.patch";
+-      sha256 = "1zff7inhn3l1jnxcnidy705lzi3wqib1chf4rayh1g9i23an7wg1";
+-    })
+-  ];
+-
+-  NIX_LDFLAGS = "-lpcre";
+-
+-  postFixup = ''
+-    wrapProgram $out/bin/nrpl \
+-      --prefix PATH : ${lib.makeBinPath [ nimPackages.nim tinycc ]}
+-  '';
 -
 -  meta = with lib; {
--    description = "A simple tool to explore prometheus exporter metrics";
--    homepage = "https://github.com/marcusramberg/promexplorer";
+-    description = "REPL for the Nim programming language";
+-    homepage = "https://github.com/wheineman/nrpl";
 -    license = licenses.mit;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ marcusramberg ];
--    mainProgram = "promexplorer";
+-    maintainers = with maintainers; [ peterhoeg ];
+-    platforms = with platforms; linux ++ darwin;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 70f805e425d6..90c18edfb19e 100644
+index 90c18edfb19e..59e26a217916 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11332,8 +11332,6 @@ with pkgs;
+@@ -16801,8 +16801,6 @@ with pkgs;
+   buildNimPackage = callPackage ../development/compilers/nim/build-nim-package.nix { };
+   nimOverrides = callPackage ./nim-overrides.nix { };
  
-   present-cli = callPackage ../tools/misc/present-cli { };
- 
--  promexplorer = callPackage ../tools/misc/promexplorer { };
+-  nrpl = callPackage ../development/tools/nrpl { };
 -
-   pulsemixer = callPackage ../tools/audio/pulsemixer { };
+   nimlsp = callPackage ../development/tools/misc/nimlsp { };
  
-   pwsafe = callPackage ../applications/misc/pwsafe { };
+   neko = callPackage ../development/compilers/neko { };

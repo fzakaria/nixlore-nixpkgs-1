@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] audacity: 3.4.1 -> 3.4.2
-Date: Mon, 20 Nov 2023 07:54:41 +0000
-Message-ID: <267963.merged.1700466881@nixpkgs.nixlore.dev>
-In-Reply-To: <267963@nixpkgs.nixlore.dev>
-References: <267963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustc: add a compiler wrapper
+Date: Mon, 20 Nov 2023 07:57:14 +0000
+Message-ID: <267876.r1739141514@nixpkgs.nixlore.dev>
+In-Reply-To: <267876@nixpkgs.nixlore.dev>
+References: <267876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267963
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267876#pullrequestreview-1739141514
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc69675156fd9e0123368b45dba0e695e61dd52c.
+Approved.
+
+I have some more ideas, but for now this improves the situation. Thanks!
+
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>

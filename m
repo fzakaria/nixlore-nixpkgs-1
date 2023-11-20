@@ -1,23 +1,17 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: easier build patching
-Date: Mon, 20 Nov 2023 10:32:52 +0000
-Message-ID: <268551.rc1398987432@nixpkgs.nixlore.dev>
-In-Reply-To: <268551.rc1398979243@nixpkgs.nixlore.dev>
-References: <268551@nixpkgs.nixlore.dev> <268551.rc1398979243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cider: 1.6.1 -> 1.6.2
+Date: Mon, 20 Nov 2023 10:36:00 +0000
+Message-ID: <268315.r1739469390@nixpkgs.nixlore.dev>
+In-Reply-To: <268315@nixpkgs.nixlore.dev>
+References: <268315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268551#discussion_r1398987432
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268315#pullrequestreview-1739469390
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
-> @@ -94,7 +94,7 @@ in
->        rev = "v\${version}";
->        hash = "$HASH";
->      };
-> -    patches = [$PATCHES];
-> +    inherit patches;
+Approved.
 
-Thanks for catching that! I just did a blind copy-paste in the script without ever wondering why there was an empty list in there.
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>

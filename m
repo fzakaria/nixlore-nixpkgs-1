@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circus: pin to Python 3.10
-Date: Mon, 20 Nov 2023 01:47:34 +0000
-Message-ID: <268072.c1818085813@nixpkgs.nixlore.dev>
-In-Reply-To: <268072@nixpkgs.nixlore.dev>
-References: <268072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snyk: 1.1207.0 -> 1.1248.0
+Date: Mon, 20 Nov 2023 01:47:35 +0000
+Message-ID: <268066.c1818085829@nixpkgs.nixlore.dev>
+In-Reply-To: <268066@nixpkgs.nixlore.dev>
+References: <268066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268072#issuecomment-1818085813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268066#issuecomment-1818085829
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

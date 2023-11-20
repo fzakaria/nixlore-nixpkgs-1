@@ -1,48 +1,44 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mediafile: 0.10.1 -> 0.12.0
-Date: Mon, 20 Nov 2023 16:11:21 +0000
-Message-ID: <268747.c1819363276@nixpkgs.nixlore.dev>
-In-Reply-To: <268747@nixpkgs.nixlore.dev>
-References: <268747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.latexify-py: 0.3.1 -> 0.4.1
+Date: Mon, 20 Nov 2023 16:11:47 +0000
+Message-ID: <268749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268747#issuecomment-1819363276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268749
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268747` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/google/latexify_py/compare/refs/tags/v0.3.1...v0.4.1
 
-  14 packages failed to build:
+Changelog: https://github.com/google/latexify_py/releases/tag/v0.4.1
 
-- beets
-- beets.dist
-- beets.doc
-- beets.man
-- beetsPackages.alternatives
-- beetsPackages.alternatives.dist
-- beetsPackages.beets-minimal
-- beetsPackages.beets-minimal.dist
-- beetsPackages.beets-minimal.doc
-- beetsPackages.beets-minimal.man
-- beetsPackages.copyartifacts
-- beetsPackages.copyartifacts.dist
-- beetsPackages.extrafiles
-- beetsPackages.extrafiles.dist
+## Description of changes
 
-  13 packages built:
+## Things done
 
-- beets-unstable
-- beets-unstable.dist
-- beets-unstable.doc
-- beets-unstable.man
-- home-assistant-component-tests.apple_tv
-- python310Packages.mediafile
-- python310Packages.mediafile.dist
-- python310Packages.pyatv
-- python310Packages.pyatv.dist
-- python311Packages.mediafile
-- python311Packages.mediafile.dist
-- python311Packages.pyatv
-- python311Packages.pyatv.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268749
+base-commit: 90e8ab386e545f2131b2d20f38c26b848f9c1d22

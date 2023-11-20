@@ -1,32 +1,36 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: easier build patching
-Date: Mon, 20 Nov 2023 10:02:36 +0000
-Message-ID: <268551.r1739396820@nixpkgs.nixlore.dev>
-In-Reply-To: <268551@nixpkgs.nixlore.dev>
-References: <268551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizip-ng: 4.0.2 -> 4.0.3
+Date: Mon, 20 Nov 2023 10:02:57 +0000
+Message-ID: <268454.c1818732259@nixpkgs.nixlore.dev>
+In-Reply-To: <268454@nixpkgs.nixlore.dev>
+References: <268454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268551#pullrequestreview-1739396820
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268454#issuecomment-1818732259
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 268454` at 22048dd6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I've been patching mastodon using an overlay like this:
+  1 package failed to build:
 
-```nix
-self: super: {
-  mastodon-custom = super.mastodon.override {
-    srcOverride = super.applyPatches {
-      inherit (super.mastodon) src;
-      inherit (super.mastodon.src) version yarnHash;
-      patches = [ ... ];
-    };
-  };
-```
+- osl <https://gist.github.com/natsukium/5d0366b99a24bd0f00701f93518a96f4>
 
-This PR would make that a bit easier to do. LGTM.
+  14 packages built successfully:
 
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+- blender
+- blender-hip
+- dolphin-emu
+- embree
+- embree2
+- krita
+- linphone
+- minizip-ng
+- olive-editor
+- opencolorio
+- openimageio
+- openimageio.bin
+- openimageio.dev
+- openimageio.doc

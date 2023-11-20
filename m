@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add libglvnd to rpath
-Date: Mon, 20 Nov 2023 17:27:36 +0000
-Message-ID: <268715.c1819507640@nixpkgs.nixlore.dev>
-In-Reply-To: <268715@nixpkgs.nixlore.dev>
-References: <268715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-23.05] Kernel updates for 2023-11-20
+Date: Mon, 20 Nov 2023 17:27:43 +0000
+Message-ID: <268728.merged.1700501263@nixpkgs.nixlore.dev>
+In-Reply-To: <268728@nixpkgs.nixlore.dev>
+References: <268728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268715#issuecomment-1819507640
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268728
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like https://github.com/NixOS/nixpkgs/blob/e89c150f61958b693d3da1a1ff6845f59acc1b83/nixos/tests/chromium.nix#L251-L254 has some logic that could somewhat easily be extended.
-
-I still fear that hardware acceleration in our qemu VMs behave differently, but we will see I guess /shrug
+Merged into release-23.05 as f741f8a839912e272d7e87ccf4b9dbc6012cdaf9.

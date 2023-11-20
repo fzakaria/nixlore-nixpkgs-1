@@ -1,42 +1,68 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.python-opendata-transport: 0.3.0 -> 0.4.0
-Date: Mon, 20 Nov 2023 21:22:56 +0000
-Message-ID: <268811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.python-opendata-transport: 0.3.0 -> 0.4.0
+Date: Mon, 20 Nov 2023 21:22:57 +0000
+Message-ID: <268811.patch.0cfb3dd63568@nixpkgs.nixlore.dev>
+In-Reply-To: <268811@nixpkgs.nixlore.dev>
+References: <268811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268811/commits/0cfb3dd635682a01dd4ad1dee0852fa80c4d40d2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/home-assistant-ecosystem/python-opendata-transport/releases/tag/0.4.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268811
-base-commit: ddb2b536327f776b16b968b064efce8fde1d64b4
+ .../python-opendata-transport/default.nix           | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-opendata-transport/default.nix b/pkgs/development/python-modules/python-opendata-transport/default.nix
+index b633848e649e..b5de339162eb 100644
+--- a/pkgs/development/python-modules/python-opendata-transport/default.nix
++++ b/pkgs/development/python-modules/python-opendata-transport/default.nix
+@@ -1,22 +1,22 @@
+ { lib
++, aiohttp
+ , buildPythonPackage
+ , fetchPypi
+-, aiohttp
+-, urllib3
+ , pythonOlder
++, urllib3
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-opendata-transport";
+-  version = "0.3.0";
++  version = "0.4.0";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     pname = "python_opendata_transport";
+     inherit version;
+-    hash = "sha256-CpzMMp2C3UOiUna9EcUucD/PKv7AZlkaU8QJfWntoi8=";
++    hash = "sha256-2lEKPu5vjyqNUqz1NGmZ5b6YP3oWnCgoubDdiQCbdps=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     urllib3
+   ];
+ 
+-  # no tests are present
++  # No tests are present
+   doCheck = false;
+ 
+   pythonImportsCheck = [
+@@ -34,6 +34,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python client for interacting with transport.opendata.ch";
+     homepage = "https://github.com/home-assistant-ecosystem/python-opendata-transport";
++    changelog = "https://github.com/home-assistant-ecosystem/python-opendata-transport/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };

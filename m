@@ -1,27 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsof: 4.98.0 -> 4.99.0
-Date: Mon, 20 Nov 2023 18:47:24 +0000
-Message-ID: <268489.rc1399609773@nixpkgs.nixlore.dev>
-In-Reply-To: <268489.rc1399604004@nixpkgs.nixlore.dev>
-References: <268489@nixpkgs.nixlore.dev> <268489.rc1399604004@nixpkgs.nixlore.dev>
+Subject: Re: docker has deprectated the `devicemapper` storage driver, service fails to start now on zfs systems
+Date: Mon, 20 Nov 2023 18:52:43 +0000
+Message-ID: <268552.c1819626052@nixpkgs.nixlore.dev>
+In-Reply-To: <268552@nixpkgs.nixlore.dev>
+References: <268552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268489#discussion_r1399609773
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268552#issuecomment-1819626052
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
-> @@ -1,32 +1,34 @@
-> [...]
-> -  patches = [
-> -    ./no-build-info.patch
-> -  ];
-> -
-> -  postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
-> +  postPatch = ''
-> +    patchShebangs --build lib/dialects/*/Mksrc
-> +    # Do not re-build version.h in every 'make' to alow nuke-refs below.
-
-Fixed typo. Thank you!
+@ncfavier Re my pull requests going nuclear, seems to happen not only to me: https://github.com/NixOS/nixpkgs/pull/267272

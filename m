@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] build-fhsenv-bubblewrap: remove /usr/lib and /usr/lib32 from LD_LIBRARY_PATH
-Date: Mon, 20 Nov 2023 22:27:16 +0000
-Message-ID: <263201.c1819905313@nixpkgs.nixlore.dev>
+Date: Mon, 20 Nov 2023 22:27:41 +0000
+Message-ID: <263201.c1819905789@nixpkgs.nixlore.dev>
 In-Reply-To: <263201@nixpkgs.nixlore.dev>
 References: <263201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263201#issuecomment-1819905313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263201#issuecomment-1819905789
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,40 +1,63 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.mpris: 1.0 -> 1.1
-Date: Mon, 20 Nov 2023 11:33:54 +0000
-Message-ID: <268696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.mpris: 1.0 -> 1.1
+Date: Mon, 20 Nov 2023 11:33:55 +0000
+Message-ID: <268696.patch.8e2f58befda8@nixpkgs.nixlore.dev>
+In-Reply-To: <268696@nixpkgs.nixlore.dev>
+References: <268696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268696/commits/8e2f58befda8c52c979ab325279cb3f1ce4bfc27
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 https://github.com/hoyon/mpv-mpris/releases/tag/1.1
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268696
-base-commit: d97d2fb271e4d9d0f86cf704c6d9fb3aa851d80d
+ pkgs/applications/video/mpv/scripts/mpris.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/scripts/mpris.nix b/pkgs/applications/video/mpv/scripts/mpris.nix
+index 2deb0e9b976e..cc230c2f1f43 100644
+--- a/pkgs/applications/video/mpv/scripts/mpris.nix
++++ b/pkgs/applications/video/mpv/scripts/mpris.nix
+@@ -1,25 +1,25 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, glib, mpv-unwrapped }:
++{ lib, stdenv, fetchFromGitHub, pkg-config, glib, mpv-unwrapped, ffmpeg }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mpv-mpris";
+-  version = "1.0";
++  version = "1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hoyon";
+     repo = "mpv-mpris";
+     rev = version;
+-    sha256 = "sha256-7kPpCfiWe58V4fBOsEVvGoGeNIlMUAyD1fqS5/8k/e4=";
++    hash = "sha256-vZIO6ILatIWa9nJYOp4AMKwvaZLahqYWRLMDOizyBI0=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ glib mpv-unwrapped ];
++  buildInputs = [ glib mpv-unwrapped ffmpeg ];
+ 
+   postPatch = ''
+     substituteInPlace Makefile --replace 'PKG_CONFIG =' 'PKG_CONFIG ?='
+   '';
+ 
+-  installFlags = [ "SCRIPTS_DIR=$(out)/share/mpv/scripts" ];
++  installFlags = [ "SCRIPTS_DIR=${placeholder "out"}/share/mpv/scripts" ];
+ 
+   # Otherwise, the shared object isn't `strip`ped. See:
+   # https://discourse.nixos.org/t/debug-why-a-derivation-has-a-reference-to-gcc/7009
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/hoyon/mpv-mpris";
+     license = licenses.mit;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ ajs124 ];
+     changelog = "https://github.com/hoyon/mpv-mpris/releases/tag/${version}";
+   };
+ }

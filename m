@@ -1,48 +1,47 @@
-From: "ryanorendorff" <ryanorendorff@users.noreply.github.com>
+From: "Ryan Orendorff" <12442942+ryanorendorff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] functional-linear-algebra: 0.4->0.4.1
-Date: Mon, 20 Nov 2023 03:47:16 +0000
-Message-ID: <268631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] functional-linear-algebra: 0.4->0.4.1
+Date: Mon, 20 Nov 2023 03:47:17 +0000
+Message-ID: <268631.patch.6794de08f74a@nixpkgs.nixlore.dev>
+In-Reply-To: <268631@nixpkgs.nixlore.dev>
+References: <268631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268631/commits/6794de08f74a173086f6e918805156c23e057bfa
 X-GitHub-Login: ryanorendorff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates the agda package `functional-linear-algebra` from 0.4 to 0.4.1, which works with the newer 2.6.4 version of Agda.
-
-@turion, I am unsure if you want this merged into the haskell-updates or the master branch. I chose master since it builds against both.
-
-## Things done
-
-Build with the following command:
-```
-nix-build -E "with import <nixpkgs> {}; agdaPackages.callPackage ./pkgs/development/libraries/agda/functional-linear-algebra/default.nix {}"
-```
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268631
-base-commit: 3f21a22b5aafefa1845dec6f4a378a8f53d8681c
+ .../libraries/agda/functional-linear-algebra/default.nix     | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+index 8d039701d97b..c32c301dd3b3 100644
+--- a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
++++ b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+@@ -1,7 +1,7 @@
+ { fetchFromGitHub, lib, mkDerivation, standard-library }:
+ 
+ mkDerivation rec {
+-  version = "0.4";
++  version = "0.4.1";
+   pname = "functional-linear-algebra";
+ 
+   buildInputs = [ standard-library ];
+@@ -10,7 +10,7 @@ mkDerivation rec {
+     repo = "functional-linear-algebra";
+     owner = "ryanorendorff";
+     rev = "v${version}";
+-    sha256 = "05jk3792k9xf8iiwzm2hwlvd25f2pqqr3gppmqjf8xb9199i8fk0";
++    sha256 = "GrTeMEHEXb0t2RgHWiGfvvofNYl8YYaaoCE18JrG6Q4=";
+   };
+ 
+   preConfigure = ''
+@@ -26,6 +26,5 @@ mkDerivation rec {
+     license = licenses.bsd3;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ ryanorendorff ];
+-    broken = true;
+   };
+ }

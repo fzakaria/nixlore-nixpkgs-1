@@ -1,69 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.cantools: 39.3.0 -> 39.4.0
-Date: Mon, 20 Nov 2023 09:17:06 +0000
-Message-ID: <268674.patch.49ecc1968621@nixpkgs.nixlore.dev>
-In-Reply-To: <268674@nixpkgs.nixlore.dev>
-References: <268674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipass: fix submodule fetching
+Date: Mon, 20 Nov 2023 09:20:28 +0000
+Message-ID: <268557.c1818528763@nixpkgs.nixlore.dev>
+In-Reply-To: <268557@nixpkgs.nixlore.dev>
+References: <268557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268674/commits/49ecc196862133ce9cba80546093fdb9ccda4e5a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268557#issuecomment-1818528763
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/cantools/cantools/releases/tag/39.4.0
----
- .../python-modules/cantools/default.nix         | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+> Hmm, okay I see that won't work either. I was taking a look around at some similar issues earlier and came up with the following that seems to work:
+> 
+> [master...jnsgruk:nixpkgs:fix-multipass-build-submodule-fail](https://github.com/NixOS/nixpkgs/compare/master...jnsgruk:nixpkgs:fix-multipass-build-submodule-fail)
 
-diff --git a/pkgs/development/python-modules/cantools/default.nix b/pkgs/development/python-modules/cantools/default.nix
-index f5ad88fb5b18..cfe955ca9d96 100644
---- a/pkgs/development/python-modules/cantools/default.nix
-+++ b/pkgs/development/python-modules/cantools/default.nix
-@@ -1,33 +1,40 @@
- { lib
--, buildPythonPackage
--, fetchPypi
--, setuptools
- , argparse-addons
- , bitstruct
-+, buildPythonPackage
- , can
- , crccheck
- , diskcache
-+, fetchPypi
- , matplotlib
- , parameterized
- , pytestCheckHook
- , pythonOlder
-+, setuptools
-+, setuptools-scm
- , textparser
- }:
- 
- buildPythonPackage rec {
-   pname = "cantools";
--  version = "39.3.0";
-+  version = "39.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LD0IGSJZG8FhHJ8f9S1sivHQMxT4xyTMEU2FbMVVzCg=";
-+    hash = "sha256-44zzlyOIQ2qo4Zq5hb+xnCy0ANm6iCpcBww0l2KWdMs=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "setuptools_scm>=8" "setuptools_scm"
-+  '';
-+
-   nativeBuildInputs = [
-     setuptools
-+    setuptools-scm
-   ];
- 
-   propagatedBuildInputs = [
+Aaand I've got a different hash trying to build that locally **twice** :smile: 
+
+```
+error: hash mismatch in fixed-output derivation '/nix/store/n2lr32ky8f25f67jzrxzzx5wp2ip03nm-source.drv':
+         specified: sha256-L2B1obutp18HALRDupwTfFig67C/TOOBS8usFmIktsQ=
+            got:    sha256-c+RuK0jso+g3EYd/pMk4BEiU7dQ8fI4tSqWjK4biFNs=
+error: 1 dependencies of derivation '/nix/store/gb606ni5jclylbla1lsp6bcj7nli93hy-multipass-1.12.2.drv' failed to build
+```
+```
+error: hash mismatch in fixed-output derivation '/nix/store/n2lr32ky8f25f67jzrxzzx5wp2ip03nm-source.drv':
+         specified: sha256-L2B1obutp18HALRDupwTfFig67C/TOOBS8usFmIktsQ=
+            got:    sha256-LujAKkmYqh6e1sTkfTnqagd0iqv3paLVUeN5Uc1in64=
+error: 1 dependencies of derivation '/nix/store/gb606ni5jclylbla1lsp6bcj7nli93hy-multipass-1.12.2.drv' failed to build
+```

@@ -1,30 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.scikit-misc: replace ILP64 libs with LP64
-Date: Mon, 20 Nov 2023 16:37:06 +0000
-Message-ID: <268698.rc1399469424@nixpkgs.nixlore.dev>
-In-Reply-To: <268698.patch.21c70852a03f@nixpkgs.nixlore.dev>
-References: <268698@nixpkgs.nixlore.dev> <268698.patch.21c70852a03f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aws2cli: fix urllib3 build
+Date: Mon, 20 Nov 2023 16:37:57 +0000
+Message-ID: <268590.rc1399470477@nixpkgs.nixlore.dev>
+In-Reply-To: <268590.patch.50de31f869fc@nixpkgs.nixlore.dev>
+References: <268590@nixpkgs.nixlore.dev> <268590.patch.50de31f869fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268698#discussion_r1399469424
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268590#discussion_r1399470477
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-misc/default.nix b/pkgs/development/python-modules/scikit-misc/default.nix
-> @@ -25,22 +27,14 @@ buildPythonPackage rec {
+> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+> @@ -20,8 +20,10 @@ let
 > [...]
->    postPatch = ''
->      patchShebangs .
->  
->      substituteInPlace pyproject.toml \
->        --replace 'numpy==' 'numpy>='
-> +
-> +    # remove options that break pytest
-> +    sed -i '/^addopts/d' pyproject.toml
+> -        format = "setuptools";
+> -        pyproject = null;
+> +        pyproject = true;
+> +        nativeBuildInputs = with python3.pkgs; [
+> +          setuptools
+> +        ];
+>          src = prev.src.override {
+>            version = "1.26.18";
 
 ```suggestion
-    # disable coverage testing in pytest
-    substituteInPlace pyproject.toml --replace 'addopts = "' '#addopts = "'
+          inherit version;
 ```

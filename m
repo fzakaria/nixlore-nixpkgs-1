@@ -1,27 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.imageio: 2.32.0 -> 2.33.0
-Date: Mon, 20 Nov 2023 14:42:31 +0000
-Message-ID: <268651.rc1399303492@nixpkgs.nixlore.dev>
-In-Reply-To: <268651.patch.c4d5c9a79406@nixpkgs.nixlore.dev>
-References: <268651@nixpkgs.nixlore.dev> <268651.patch.c4d5c9a79406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dua: 2.20.1 -> 2.20.2
+Date: Mon, 20 Nov 2023 14:42:51 +0000
+Message-ID: <268721.r1739984165@nixpkgs.nixlore.dev>
+In-Reply-To: <268721@nixpkgs.nixlore.dev>
+References: <268721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268651#discussion_r1399303492
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268721#pullrequestreview-1739984165
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
-> @@ -32,24 +31,19 @@
-> [...]
-> -    inherit pname version;
-> -    hash = "sha256-5CWtNsYFMI2eptk+2nsJh5JgWbi4YiDhQqWZp5dRKN0=";
-> +  src = fetchFromGitHub {
-> +    owner = "imageio";
-> +    repo = "imageio";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-WoCycrJxo0vyV9LiWnEag1wbld3EJWu8mks8TnYt2+A=";
->    };
+Approved.
 
-Was there any particular reason you switched to GitHub? To be clear, I think this is a perfectly reasonable change, I'm just wondering.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

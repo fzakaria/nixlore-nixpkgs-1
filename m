@@ -1,43 +1,51 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.llama-cpp-python: init at 0.2.18
-Date: Mon, 20 Nov 2023 13:12:54 +0000
-Message-ID: <268712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llama-cpp: build shared libs & provide models
+Date: Mon, 20 Nov 2023 13:12:55 +0000
+Message-ID: <268712.patch.c9117af41e84@nixpkgs.nixlore.dev>
+In-Reply-To: <268712@nixpkgs.nixlore.dev>
+References: <268712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268712/commits/c9117af41e84009b50ebf4c85c4c467c7dd379ee
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added the llama-cpp-python package containing the Python bindings for llama.cpp. Required shared libraries and models have been exposed in llama-cpp.
-Fixes #242792.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268712
-base-commit: 0a6a7c83417c74c58e54b0e828ff6d6b21a39a5b
+ pkgs/by-name/ll/llama-cpp/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+index 7328416b93dc..f2c74a89f8e7 100644
+--- a/pkgs/by-name/ll/llama-cpp/package.nix
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -88,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     "-DLLAMA_NATIVE=OFF"
+     "-DLLAMA_BUILD_SERVER=ON"
++    "-DBUILD_SHARED_LIBS=ON"
+   ]
+   ++ lib.optionals metalSupport [
+     "-DCMAKE_C_FLAGS=-D__ARM_FEATURE_DOTPROD=1"
+@@ -113,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/bin
++    mkdir -p $out/{bin,lib,share/models}
+ 
+     for f in bin/*; do
+       test -x "$f" || continue
+@@ -122,6 +123,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     ${lib.optionalString metalSupport "cp ./bin/ggml-metal.metal $out/bin/ggml-metal.metal"}
+ 
++    cp libggml_shared${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libggml_shared${stdenv.hostPlatform.extensions.sharedLibrary}
++    cp libllama${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libllama${stdenv.hostPlatform.extensions.sharedLibrary}
++
++    cp $src/models/* $out/share/models
++
+     runHook postInstall
+   '';
+ 

@@ -1,126 +1,83 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/26] nrpl: use new buildNimPackage
-Date: Mon, 20 Nov 2023 10:30:21 +0000
-Message-ID: <268685.patch.a3d5347e1201@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/26] c2nim: move out of nimPackages
+Date: Mon, 20 Nov 2023 10:30:22 +0000
+Message-ID: <268685.patch.1268ce9966b7@nixpkgs.nixlore.dev>
 In-Reply-To: <268685@nixpkgs.nixlore.dev>
 References: <268685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/a3d5347e12012107947b4f4d4338609250b05bf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/1268ce9966b703d0d6ba7488554efa9c66fb1070
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nr/nrpl/package.nix        | 39 ++++++++++++++++++++++++
- pkgs/development/tools/nrpl/default.nix | 40 -------------------------
- pkgs/top-level/all-packages.nix         |  2 --
- 3 files changed, 39 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/by-name/nr/nrpl/package.nix
- delete mode 100644 pkgs/development/tools/nrpl/default.nix
+ pkgs/by-name/c2/c2nim/package.nix             | 17 +++++++++++++++++
+ .../nim-packages/c2nim/default.nix            | 19 -------------------
+ pkgs/top-level/nim-packages.nix               |  2 --
+ 3 files changed, 17 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/by-name/c2/c2nim/package.nix
+ delete mode 100644 pkgs/development/nim-packages/c2nim/default.nix
 
-diff --git a/pkgs/by-name/nr/nrpl/package.nix b/pkgs/by-name/nr/nrpl/package.nix
+diff --git a/pkgs/by-name/c2/c2nim/package.nix b/pkgs/by-name/c2/c2nim/package.nix
 new file mode 100644
-index 000000000000..31ed20246e67
+index 000000000000..2212cb5879ed
 --- /dev/null
-+++ b/pkgs/by-name/nr/nrpl/package.nix
-@@ -0,0 +1,39 @@
-+{ lib, buildNimPackage, fetchFromGitHub, fetchpatch, makeWrapper, nim, pcre, tinycc }:
++++ b/pkgs/by-name/c2/c2nim/package.nix
+@@ -0,0 +1,17 @@
++{ lib, buildNimPackage, fetchFromGitHub }:
 +
-+buildNimPackage {
-+  pname = "nrpl";
-+  version = "20150522";
-+
++buildNimPackage (finalAttrs: {
++  pname = "c2nim";
++  version = "0.9.19";
 +  src = fetchFromGitHub {
-+    owner  = "wheineman";
-+    repo   = "nrpl";
-+    rev    = "6d6c189ab7d1c905cc29dc678d66e9e132026f69";
-+    sha256 = "1cly9lhrawnc42r31b7r0p0i6hcx8r00aa17gv7w9pcpj8ngb4v2";
++    owner = "nim-lang";
++    repo = finalAttrs.pname;
++    rev = finalAttrs.version;
++    hash = "sha256-E8sAhTFIWAnlfWyuvqK8h8g7Puf5ejLEqgLNb5N17os=";
 +  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ pcre ];
-+
-+  patches = [
-+    (fetchpatch {
-+      url    = "https://patch-diff.githubusercontent.com/raw/wheineman/nrpl/pull/12.patch";
-+      name   = "update_for_new_nim.patch";
-+      sha256 = "1zff7inhn3l1jnxcnidy705lzi3wqib1chf4rayh1g9i23an7wg1";
-+    })
-+  ];
-+
-+  NIX_LDFLAGS = "-lpcre";
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/nrpl \
-+      --prefix PATH : ${lib.makeBinPath [ nim tinycc ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "REPL for the Nim programming language";
-+    homepage = "https://github.com/wheineman/nrpl";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ peterhoeg ];
-+    platforms = with platforms; linux ++ darwin;
++  meta = finalAttrs.src.meta // {
++    description = "Tool to translate Ansi C code to Nim";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.ehmry ];
 +  };
-+}
-diff --git a/pkgs/development/tools/nrpl/default.nix b/pkgs/development/tools/nrpl/default.nix
++})
+diff --git a/pkgs/development/nim-packages/c2nim/default.nix b/pkgs/development/nim-packages/c2nim/default.nix
 deleted file mode 100644
-index 84147faf74e5..000000000000
---- a/pkgs/development/tools/nrpl/default.nix
+index c748883dbbc8..000000000000
+--- a/pkgs/development/nim-packages/c2nim/default.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
--{ lib, nimPackages, fetchFromGitHub, fetchpatch, makeWrapper, pcre, tinycc }:
+@@ -1,19 +0,0 @@
+-{ lib, buildNimPackage, fetchFromGitHub, SDL2 }:
 -
--nimPackages.buildNimPackage {
--  pname = "nrpl";
--  version = "20150522";
+-buildNimPackage rec {
+-  pname = "c2nim";
+-  version = "0.9.19";
 -  nimBinOnly = true;
--
 -  src = fetchFromGitHub {
--    owner  = "wheineman";
--    repo   = "nrpl";
--    rev    = "6d6c189ab7d1c905cc29dc678d66e9e132026f69";
--    sha256 = "1cly9lhrawnc42r31b7r0p0i6hcx8r00aa17gv7w9pcpj8ngb4v2";
+-    owner = "nim-lang";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-E8sAhTFIWAnlfWyuvqK8h8g7Puf5ejLEqgLNb5N17os=";
 -  };
--
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ pcre ];
--
--  patches = [
--    (fetchpatch {
--      url    = "https://patch-diff.githubusercontent.com/raw/wheineman/nrpl/pull/12.patch";
--      name   = "update_for_new_nim.patch";
--      sha256 = "1zff7inhn3l1jnxcnidy705lzi3wqib1chf4rayh1g9i23an7wg1";
--    })
--  ];
--
--  NIX_LDFLAGS = "-lpcre";
--
--  postFixup = ''
--    wrapProgram $out/bin/nrpl \
--      --prefix PATH : ${lib.makeBinPath [ nimPackages.nim tinycc ]}
--  '';
--
--  meta = with lib; {
--    description = "REPL for the Nim programming language";
--    homepage = "https://github.com/wheineman/nrpl";
--    license = licenses.mit;
--    maintainers = with maintainers; [ peterhoeg ];
--    platforms = with platforms; linux ++ darwin;
--  };
+-  meta = with lib;
+-    src.meta // {
+-      description = "Tool to translate Ansi C code to Nim";
+-      license = licenses.mit;
+-      maintainers = [ maintainers.ehmry ];
+-    };
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 90c18edfb19e..59e26a217916 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16801,8 +16801,6 @@ with pkgs;
-   buildNimPackage = callPackage ../development/compilers/nim/build-nim-package.nix { };
-   nimOverrides = callPackage ./nim-overrides.nix { };
+diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
+index e60c8b416ead..540882622bc5 100644
+--- a/pkgs/top-level/nim-packages.nix
++++ b/pkgs/top-level/nim-packages.nix
+@@ -24,8 +24,6 @@ lib.makeScope newScope (self:
  
--  nrpl = callPackage ../development/tools/nrpl { };
+     bumpy = callPackage ../development/nim-packages/bumpy { };
+ 
+-    c2nim = callPackage ../development/nim-packages/c2nim { };
 -
-   nimlsp = callPackage ../development/tools/misc/nimlsp { };
+     cbor = callPackage ../development/nim-packages/cbor { };
  
-   neko = callPackage ../development/compilers/neko { };
+     chroma = callPackage ../development/nim-packages/chroma { };

@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sccache: 0.7.2 -> 0.7.4
-Date: Mon, 20 Nov 2023 17:15:52 +0000
-Message-ID: <268766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sccache: 0.7.2 -> 0.7.4
+Date: Mon, 20 Nov 2023 17:15:53 +0000
+Message-ID: <268766.patch.10e0ccbfa53d@nixpkgs.nixlore.dev>
+In-Reply-To: <268766@nixpkgs.nixlore.dev>
+References: <268766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268766/commits/10e0ccbfa53d84af6e49b70580d16318cdde2fde
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,32 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mozilla/sccache/compare/v0.7.2...v0.7.4
 
 Changelog: https://github.com/mozilla/sccache/releases/tag/v0.7.4
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268766
-base-commit: 927a9655a267b2b92ece7363efc4f74bf7b2612d
+ pkgs/development/tools/misc/sccache/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
+index 47ae36c77ea9..927281d62c1a 100644
+--- a/pkgs/development/tools/misc/sccache/default.nix
++++ b/pkgs/development/tools/misc/sccache/default.nix
+@@ -1,17 +1,17 @@
+ { lib, fetchFromGitHub, rustPlatform, pkg-config, openssl, stdenv, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  version = "0.7.2";
++  version = "0.7.4";
+   pname = "sccache";
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "sccache";
+     rev = "v${version}";
+-    sha256 = "sha256-hup9FM2KEBXRx6NleDGR01C0whJgR1KYyIrcIv2UE80=";
++    sha256 = "sha256-r5Gev6tnaq8KY26Zl5aDxTomAFw3SPK3szrS4Kc14cI=";
+   };
+ 
+-  cargoSha256 = "sha256-Od1uaKZVAZaIDrsNheR1kYIjnmpnThlU7k3EIKdOjzM=";
++  cargoSha256 = "sha256-4YeD4UxqhLRg2d2INbMAHrJBTlvuafrKEcjohBDx6CQ=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;

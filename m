@@ -1,46 +1,41 @@
-From: "tianyaochou" <tianyaochou@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moarvm: fix build failure on x86_64-darwin
-Date: Mon, 20 Nov 2023 20:36:53 +0000
-Message-ID: <268600.c1819767455@nixpkgs.nixlore.dev>
-In-Reply-To: <268600@nixpkgs.nixlore.dev>
-References: <268600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] angie: init at 1.4.0
+Date: Mon, 20 Nov 2023 20:42:35 +0000
+Message-ID: <268806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268600#issuecomment-1819767455
-X-GitHub-Login: tianyaochou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268806
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a mistake by not adding `--ignore-environment` with `nix develop`. Build failure persist with current pr. But things are getting even weirder. Errors are different between doing manual build with `genericBuild` and `nix build`. And no error with manual `make`.
+## Description of changes
+Add angie package version 1.4.0.
 
-If I run `nix build .#moarvm`, I get:
+## Things done
 
-```
-......
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-ld: warning: ignoring file 3rdparty/dyncall/dyncallback/libdyncallback_s.a, building for macOS-x86_64 but attempting to li>
-ld: warning: ignoring file 3rdparty/dyncall/dynload/libdynload_s.a, building for macOS-x86_64 but attempting to link with >
-ld: warning: ignoring file 3rdparty/dyncall/dyncall/libdyncall_s.a, building for macOS-x86_64 but attempting to link with >
-Undefined symbols for architecture x86_64:
-
-......
-```
-
-Inside the shell spawned by `nix develop .#moarvm --ignore-environment`, if I build moarvm with `buildPhase` or `genericBuild`, the following errors will occur:
-
-```
-......
-
-linking libmoar.dylib
-ld: warning: ignoring file 3rdparty/sha1/libsha1.a, building for macOS-x86_64 but attempting to link with file built for unknown-unsupported file format ( 0x21 0x3C 0x61 0x72 0x63 0x68 0x3E 0x0A 0x2F 0x20 0x20 0x20 0x20 0x20 0x20 0x20 )
-ld: warning: ignoring file 3rdparty/cmp/libcmp.a, building for macOS-x86_64 but attempting to link with file built for unknown-unsupported file format ( 0x21 0x3C 0x61 0x72 0x63 0x68 0x3E 0x0A 0x2F 0x20 0x20 0x20 0x20 0x20 0x20 0x20 )
-ld: warning: ignoring file 3rdparty/libuv/libuv.a, building for macOS-x86_64 but attempting to link with file built for unknown-unsupported file format ( 0x21 0x3C 0x61 0x72 0x63 0x68 0x3E 0x0A 0x2F 0x20 0x20 0x20 0x20 0x20 0x20 0x20 )
-ld: warning: ignoring file 3rdparty/libtommath/libtommath.a, building for macOS-x86_64 but attempting to link with file built for macOS-x86_64
-
-......
-```
-
-But if I manually build it with `make` after unpack, patch, configure phase, it will not give any error.
-
-I have no clue how this would happen. Did I do something wrong or is nix on x86_64-darwin kind of broken?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268806
+base-commit: ad30ccba5f06292beb453b275e19ba818d4f8bd8

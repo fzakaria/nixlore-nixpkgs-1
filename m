@@ -1,17 +1,17 @@
-From: "ifurther" <ifurther@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.glueviz: 1.14.1 -> 1.16.0
-Date: Mon, 20 Nov 2023 11:42:22 +0000
-Message-ID: <268438.r1739610000@nixpkgs.nixlore.dev>
-In-Reply-To: <268438@nixpkgs.nixlore.dev>
-References: <268438@nixpkgs.nixlore.dev>
+Subject: Re: clamtk: crashes due to missing icon files
+Date: Mon, 20 Nov 2023 11:44:23 +0000
+Message-ID: <268203.c1818896516@nixpkgs.nixlore.dev>
+In-Reply-To: <268203@nixpkgs.nixlore.dev>
+References: <268203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268438#pullrequestreview-1739610000
-X-GitHub-Login: ifurther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268203#issuecomment-1818896516
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+p.s. I wonder if this could just be fixed by installing some icons?
 
-Reviewed-by: ifurther <ifurther@users.noreply.github.com>
+You could try installing `breeze-icons` and / or `gnome-icon-theme` on your system and see if that helps.

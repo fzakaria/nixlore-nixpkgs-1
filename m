@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.strawberry-graphql: 0.214.0 -> 0.215.1
-Date: Mon, 20 Nov 2023 18:54:28 +0000
-Message-ID: <268795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.strawberry-graphql: 0.214.0 -> 0.215.1
+Date: Mon, 20 Nov 2023 18:54:29 +0000
+Message-ID: <268795.patch.f66b0ae2d8d8@nixpkgs.nixlore.dev>
+In-Reply-To: <268795@nixpkgs.nixlore.dev>
+References: <268795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268795/commits/f66b0ae2d8d8998e0fe659829ff10006c22035d1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/strawberry-graphql/strawberry/compare/refs/tags/0.214.0...0.215.1
 
 Changelog: https://github.com/strawberry-graphql/strawberry/blob/0.215.1/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268795
-base-commit: 5d08323dda0c24cd49594d3ff8bac9810c3620be
+ .../development/python-modules/strawberry-graphql/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
+index 94011ad5244d..895471333802 100644
+--- a/pkgs/development/python-modules/strawberry-graphql/default.nix
++++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
+@@ -42,7 +42,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "strawberry-graphql";
+-  version = "0.214.0";
++  version = "0.215.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+     owner = "strawberry-graphql";
+     repo = "strawberry";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-5mPVZz/KmrRytGoW5h1vG8pt8+N+jFk2Q22ih+sjcjM=";
++    hash = "sha256-7jWG9bk7NN3BhpzS2fi7OkAsxL0446hnqiNqhwiBGHc=";
+   };
+ 
+   patches = [

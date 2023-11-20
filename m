@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.latexify-py: 0.3.1 -> 0.4.1
-Date: Mon, 20 Nov 2023 16:19:17 +0000
-Message-ID: <268749.c1819379639@nixpkgs.nixlore.dev>
-In-Reply-To: <268749@nixpkgs.nixlore.dev>
-References: <268749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: declare darwin as badPlatform
+Date: Mon, 20 Nov 2023 16:19:21 +0000
+Message-ID: <268572.r1740211816@nixpkgs.nixlore.dev>
+In-Reply-To: <268572@nixpkgs.nixlore.dev>
+References: <268572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268749#issuecomment-1819379639
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268572#pullrequestreview-1740211816
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268749` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.latexify-py
-- python310Packages.latexify-py.dist
-- python311Packages.latexify-py
-- python311Packages.latexify-py.dist
+Reviewed-by: msanft <msanft@users.noreply.github.com>

@@ -1,40 +1,63 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] claws-mail: 4.1.1 -> 4.2.0
-Date: Mon, 20 Nov 2023 14:18:35 +0000
-Message-ID: <268726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] claws-mail: 4.1.1 -> 4.2.0
+Date: Mon, 20 Nov 2023 14:18:36 +0000
+Message-ID: <268726.patch.e3888fd73016@nixpkgs.nixlore.dev>
+In-Reply-To: <268726@nixpkgs.nixlore.dev>
+References: <268726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268726/commits/e3888fd730167e9d58ec52bca185f1fe2a567681
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://www.claws-mail.org/news.php
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268726
-base-commit: ddb2b536327f776b16b968b064efce8fde1d64b4
+ .../networking/mailreaders/claws-mail/default.nix      | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+index 2ae02236fe07..51f6eeacd1be 100644
+--- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
++++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+@@ -31,7 +31,7 @@
+ , enablePluginBsfilter ? true
+ , enablePluginClamd ? true
+ , enablePluginDillo ? true
+-, enablePluginFancy ? true, libsoup, webkitgtk
++, enablePluginFancy ? true, webkitgtk
+ , enablePluginFetchInfo ? true
+ , enablePluginKeywordWarner ? true
+ , enablePluginLibravatar ? enablePluginRavatar
+@@ -67,7 +67,7 @@ let
+     { flags = [ "dbus" ]; enabled = enableDbus; deps = [ dbus dbus-glib ]; }
+     { flags = [ "dillo-plugin" ]; enabled = enablePluginDillo; }
+     { flags = [ "enchant" ]; enabled = enableEnchant; deps = [ enchant ]; }
+-    { flags = [ "fancy-plugin" ]; enabled = enablePluginFancy; deps = [ libsoup webkitgtk ]; }
++    { flags = [ "fancy-plugin" ]; enabled = enablePluginFancy; deps = [ webkitgtk ]; }
+     { flags = [ "fetchinfo-plugin" ]; enabled = enablePluginFetchInfo; }
+     { flags = [ "keyword_warner-plugin" ]; enabled = enablePluginKeywordWarner; }
+     { flags = [ "gnutls" ]; enabled = enableGnuTLS; deps = [ gnutls ]; }
+@@ -96,11 +96,11 @@ let
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "claws-mail";
+-  version = "4.1.1";
++  version = "4.2.0";
+ 
+   src = fetchurl {
+     url = "https://claws-mail.org/download.php?file=releases/claws-mail-${version}.tar.xz";
+-    hash = "sha256-sYnnAMGJb14N6wt21L+oIOt6wZNe4Qqpr7raPPU6A0Q=";
++    hash = "sha256-fIqxcy10GX3wbWGmt+vHxYDs9ukuse9q5bAQdTPxrwc=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -136,8 +136,6 @@ in stdenv.mkDerivation rec {
+       "--disable-manual"   # Missing docbook-tools, e.g., docbook2html
+       "--disable-compface" # Missing compface library
+       "--disable-jpilot"   # Missing jpilot library
+-
+-      "--disable-gdata-plugin" # Complains about missing libgdata, even when provided
+     ] ++
+     (map (feature: map (flag: lib.strings.enableFeature feature.enabled flag) feature.flags) features);
+ 

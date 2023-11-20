@@ -1,37 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "polarmutex" <polarmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.scikit-misc: replace ILP64 libs with LP64
-Date: Mon, 20 Nov 2023 18:48:43 +0000
-Message-ID: <268698.rc1399610852@nixpkgs.nixlore.dev>
-In-Reply-To: <268698.rc1399471314@nixpkgs.nixlore.dev>
-References: <268698@nixpkgs.nixlore.dev> <268698.rc1399471314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.mdformat-frontmatter: 2.0.1 -> 2.0.8, python311Packages.mdformat-mkdocs: 1.0.4 -> 1.0.6
+Date: Mon, 20 Nov 2023 18:53:04 +0000
+Message-ID: <268751.r1740480752@nixpkgs.nixlore.dev>
+In-Reply-To: <268751@nixpkgs.nixlore.dev>
+References: <268751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268698#discussion_r1399610852
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268751#pullrequestreview-1740480752
+X-GitHub-Login: polarmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-misc/default.nix b/pkgs/development/python-modules/scikit-misc/default.nix
-> @@ -54,9 +48,32 @@ buildPythonPackage rec {
-> [...]
-> +    pytestCheckHook
-> +  ];
-> +
-> +  # have to move things around to avoid import errors when loading the test
-> +  preCheck = ''
-> +    mv skmisc/loess/tests .
-> +    mv skmisc skm
-> +  '';
+Approved.
 
-this works tho -- [edit] committed.
-```nix
-  # can not run tests from source directory
-  preCheck = ''
-    cd "$(mktemp -d)"
-  '';
-
-  pytestFlagsArray = [
-    "--pyargs skmisc"
-  ];
-```
+Reviewed-by: polarmutex <polarmutex@users.noreply.github.com>

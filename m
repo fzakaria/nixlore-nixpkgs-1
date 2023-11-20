@@ -1,41 +1,38 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] libyang: 2.1.55 -> 2.1.80 (#265213)
+Subject: [PATCH 1/1] aws-c-common: 0.8.23 -> 0.9.9
 Date: Mon, 20 Nov 2023 09:27:05 +0000
-Message-ID: <268676.patch.c39267a049be@nixpkgs.nixlore.dev>
-In-Reply-To: <268676@nixpkgs.nixlore.dev>
-References: <268676@nixpkgs.nixlore.dev>
+Message-ID: <268677.patch.018947a33ecb@nixpkgs.nixlore.dev>
+In-Reply-To: <268677@nixpkgs.nixlore.dev>
+References: <268677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/c39267a049bee1c0339d7f930bdcf897347e173f
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268677/commits/018947a33ecba981a312f0312566b6614730191f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 58f00a69ec78abab06dded017d3ca3862858916c)
-
-Co-authored-by: R. Ryantm <ryantm-bot@ryantm.com>
 ---
- pkgs/development/libraries/libyang/default.nix | 4 ++--
+ pkgs/development/libraries/aws-c-common/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libyang/default.nix b/pkgs/development/libraries/libyang/default.nix
-index baf27f49d76d..9a78bc4422c7 100644
---- a/pkgs/development/libraries/libyang/default.nix
-+++ b/pkgs/development/libraries/libyang/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
+index 1df8bef5be12..6661f378f20b 100644
+--- a/pkgs/development/libraries/aws-c-common/default.nix
++++ b/pkgs/development/libraries/aws-c-common/default.nix
+@@ -7,13 +7,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libyang";
--  version = "2.1.55";
-+  version = "2.1.80";
+   pname = "aws-c-common";
+-  version = "0.8.23";
++  version = "0.9.9";
  
    src = fetchFromGitHub {
-     owner = "CESNET";
-     repo = "libyang";
+     owner = "awslabs";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-fNVhsZPjqdMOmESy/MinjdaNE5jWMWSeVidAs9JGV38=";
-+    sha256 = "sha256-3Lf8JUnzD20Xq6UswCbcWpgEBs0z4OEo7CGt0vWiPhI=";
+-    sha256 = "sha256-HkRaQnlasayg5Nu2KaEA18360rxAH/tdJ1iqzoi6i2E=";
++    sha256 = "sha256-N3uMelsam3bdKytdK62iBacQcSwbCaH4dsZaOZYVRIk=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ cmake ];

@@ -1,41 +1,40 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkFranzDerivation: also include libglvnd for opengl/vulkan drivers
-Date: Mon, 20 Nov 2023 12:15:27 +0000
-Message-ID: <268704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkFranzDerivation: also include libglvnd for opengl/vulkan drivers
+Date: Mon, 20 Nov 2023 12:15:28 +0000
+Message-ID: <268704.patch.d31592e92473@nixpkgs.nixlore.dev>
+In-Reply-To: <268704@nixpkgs.nixlore.dev>
+References: <268704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268704/commits/d31592e92473aed67e4adc3ee25430b66bcb65fc
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This helps to improve also performance on my machine
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268704
-base-commit: f50d8ff8b7f3fa8ae8d796ffe9b3f3f44a074c9e
+ .../networking/instant-messengers/franz/generic.nix            | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/franz/generic.nix b/pkgs/applications/networking/instant-messengers/franz/generic.nix
+index b48acec1d32b..39c892b33512 100644
+--- a/pkgs/applications/networking/instant-messengers/franz/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/franz/generic.nix
+@@ -23,6 +23,7 @@
+ , libnotify
+ , xdg-utils
+ , mesa
++, libglvnd
+ , libappindicator-gtk3
+ }:
+ 
+@@ -68,7 +69,7 @@ in stdenv.mkDerivation (rec {
+     expat
+     stdenv.cc.cc
+   ];
+-  runtimeDependencies = [ stdenv.cc.cc.lib (lib.getLib udev) libnotify libappindicator-gtk3 ];
++  runtimeDependencies = [ libglvnd stdenv.cc.cc.lib (lib.getLib udev) libnotify libappindicator-gtk3 ];
+ 
+   unpackPhase = "dpkg-deb -x $src .";
+ 

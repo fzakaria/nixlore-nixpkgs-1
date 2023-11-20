@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imchairmanm" <imchairmanm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: add pam support on linux
-Date: Mon, 20 Nov 2023 13:52:25 +0000
-Message-ID: <267393.rc1399236017@nixpkgs.nixlore.dev>
-In-Reply-To: <267393.patch.5841f51f88b7@nixpkgs.nixlore.dev>
-References: <267393@nixpkgs.nixlore.dev> <267393.patch.5841f51f88b7@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ipu6-drivers
+Date: Mon, 20 Nov 2023 14:27:59 +0000
+Message-ID: <267416.c1819169530@nixpkgs.nixlore.dev>
+In-Reply-To: <267416@nixpkgs.nixlore.dev>
+References: <267416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267393#discussion_r1399236017
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267416#issuecomment-1819169530
+X-GitHub-Login: imchairmanm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-> @@ -63,6 +67,7 @@ let
->        ++ lib.optionals zstdEnabled [ zstd ]
->        ++ lib.optionals enableSystemd [ systemd ]
->        ++ lib.optionals gssSupport [ libkrb5 ]
-> +      ++ lib.optionals pamSupport [ linux-pam ]
-
-```suggestion
-      ++ lib.optionals stdenv.isLinux [ linux-pam ]
-```
+@maartenbeeckmans No, unfortunately, no change so far.  I'm still experiencing the issue.

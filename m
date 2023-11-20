@@ -1,201 +1,209 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/26] mosdepth: build with a lockfile
-Date: Mon, 20 Nov 2023 10:30:15 +0000
-Message-ID: <268685.patch.ef60cb78a903@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/26] nimdow: build with lockfile
+Date: Mon, 20 Nov 2023 10:30:16 +0000
+Message-ID: <268685.patch.0d65ca0f2f3f@nixpkgs.nixlore.dev>
 In-Reply-To: <268685@nixpkgs.nixlore.dev>
 References: <268685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/ef60cb78a903cc7d85c33006e3552d8c5ce24fd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/0d65ca0f2f3f8da1abe7c075653af78722bfa5c2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/mosdepth/default.nix      | 25 --------
- pkgs/by-name/mo/mosdepth/lock.json            | 64 +++++++++++++++++++
- pkgs/by-name/mo/mosdepth/package.nix          | 33 ++++++++++
+ .../window-managers/nimdow/default.nix        | 37 -------------
+ pkgs/by-name/ni/nimdow/lock.json              | 52 +++++++++++++++++++
+ pkgs/by-name/ni/nimdow/package.nix            | 40 ++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- pkgs/top-level/nim-overrides.nix              |  6 ++
- 5 files changed, 103 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/applications/science/biology/mosdepth/default.nix
- create mode 100644 pkgs/by-name/mo/mosdepth/lock.json
- create mode 100644 pkgs/by-name/mo/mosdepth/package.nix
+ pkgs/top-level/nim-overrides.nix              |  6 +++
+ 5 files changed, 98 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/nimdow/default.nix
+ create mode 100644 pkgs/by-name/ni/nimdow/lock.json
+ create mode 100644 pkgs/by-name/ni/nimdow/package.nix
 
-diff --git a/pkgs/applications/science/biology/mosdepth/default.nix b/pkgs/applications/science/biology/mosdepth/default.nix
+diff --git a/pkgs/applications/window-managers/nimdow/default.nix b/pkgs/applications/window-managers/nimdow/default.nix
 deleted file mode 100644
-index f2825eeb97be..000000000000
---- a/pkgs/applications/science/biology/mosdepth/default.nix
+index 47370d884cdc..000000000000
+--- a/pkgs/applications/window-managers/nimdow/default.nix
 +++ /dev/null
-@@ -1,25 +0,0 @@
--{ lib, nimPackages, fetchFromGitHub, docopt, hts, pcre }:
--
+@@ -1,37 +0,0 @@
+-{ lib, fetchFromGitHub, nimPackages, libX11, libXft, libXinerama }:
 -nimPackages.buildNimPackage rec {
--  pname = "mosdepth";
--  version = "0.3.5";
--  nimBinOnly = true;
+-  pname = "nimdow";
+-
+-  version = "0.7.37";
 -
 -  src = fetchFromGitHub {
--    owner = "brentp";
--    repo = "mosdepth";
+-    owner = "avahe-kellenberger";
+-    repo = pname;
 -    rev = "v${version}";
--    sha256 = "sha256-tG3J51PS6A0WBCZ+j/Nf7aaukFV+DZJsxpbTbvwu0zc=";
+-    hash = "sha256-930wDS0UW65QzpUHHOuM25oi/OhFmG0Q7N05ftu7XlI=";
 -  };
 -
--  buildInputs = [ docopt hts pcre ];
--  nimFlags = hts.nimFlags ++ [ "--threads:off" ];
 -
--  meta = with lib; {
--    description = "fast BAM/CRAM depth calculation for WGS, exome, or targeted sequencing";
--    license = licenses.mit;
--    homepage = "https://github.com/brentp/mosdepth";
--    maintainers = with maintainers; [ jbedo ];
--    platforms = platforms.linux;
--  };
+-  buildInputs = with nimPackages; [ parsetoml x11 safeseq safeset libX11 libXft libXinerama ];
+-
+-  postInstall = ''
+-    install -D config.default.toml $out/share/nimdow/config.default.toml
+-    install -D nimdow.desktop $out/share/applications/nimdow.desktop
+-  '';
+-
+-  postPatch = ''
+-    substituteInPlace src/nimdowpkg/config/configloader.nim --replace "/usr/share/nimdow" "$out/share/nimdow"
+-  '';
+-
+-
+-
+-  doCheck = true;
+-
+-  meta = with lib;
+-    src.meta // {
+-      description = "Nim based tiling window manager";
+-      license = [ licenses.gpl2 ];
+-      maintainers = [ maintainers.marcusramberg ];
+-      mainProgram = "nimdow";
+-    };
 -}
-diff --git a/pkgs/by-name/mo/mosdepth/lock.json b/pkgs/by-name/mo/mosdepth/lock.json
+diff --git a/pkgs/by-name/ni/nimdow/lock.json b/pkgs/by-name/ni/nimdow/lock.json
 new file mode 100644
-index 000000000000..32681f3d43c8
+index 000000000000..942e739e0863
 --- /dev/null
-+++ b/pkgs/by-name/mo/mosdepth/lock.json
-@@ -0,0 +1,64 @@
++++ b/pkgs/by-name/ni/nimdow/lock.json
+@@ -0,0 +1,52 @@
 +{
 +  "depends": [
 +    {
 +      "method": "fetchzip",
 +      "packages": [
-+        "d4"
++        "nimtest"
 +      ],
-+      "path": "/nix/store/gc6hspl4p050mrlm3v3gj6pw87rp3awj-source",
-+      "ref": "v0.0.3",
-+      "rev": "3536104b4070ff617537ef37db7cfbae36909546",
-+      "sha256": "12n5snrxha27hz95qq7krgrmip39xvhb400y5b0awnh44gczwn90",
++      "path": "/nix/store/5nnqszvrqdmk7pkh5v8kq1i4q056jcss-source",
++      "ref": "v0.1.2",
++      "rev": "17bd3a0f794106428b8592c69832bf48c97b23e2",
++      "sha256": "15bv4vdg55zlbl9drwcp5lqfhfwdgzqlrz5pnfjg321r26rh2q3b",
 +      "srcDir": "src",
-+      "url": "https://github.com/brentp/d4-nim/archive/3536104b4070ff617537ef37db7cfbae36909546.tar.gz"
++      "url": "https://github.com/avahe-kellenberger/nimtest/archive/17bd3a0f794106428b8592c69832bf48c97b23e2.tar.gz"
 +    },
 +    {
 +      "method": "fetchzip",
 +      "packages": [
-+        "docopt"
++        "parsetoml"
 +      ],
-+      "path": "/nix/store/qdmip0p56pd5ivalp3waaqjkc1xvzaxn-source",
++      "path": "/nix/store/nrgl7ks2x3svv6pkdxzr97d6jbd3zhlr-source",
 +      "ref": "v0.7.1",
-+      "rev": "efaa112b6df172a9168c4eb581ab8dda1fbcfe2a",
-+      "sha256": "0v85frvfm5difggs016g8llspsq8kd27lq00sv79v65ih9vlr9r4",
++      "rev": "6e5e16179fa2db60f2f37d8b1af4128aaa9c8aaf",
++      "sha256": "0lsgzbjlgd0h9859yn864y9h9h1v4f5jjk81yvfnlkc9zbwb5kfa",
 +      "srcDir": "src",
-+      "url": "https://github.com/docopt/docopt.nim/archive/efaa112b6df172a9168c4eb581ab8dda1fbcfe2a.tar.gz"
++      "url": "https://github.com/NimParsers/parsetoml/archive/6e5e16179fa2db60f2f37d8b1af4128aaa9c8aaf.tar.gz"
 +    },
 +    {
 +      "method": "fetchzip",
 +      "packages": [
-+        "hts"
++        "safeseq"
 +      ],
-+      "path": "/nix/store/k19hyryn922gy9f9xmdrj6i80p1npgk0-source",
-+      "ref": "v0.3.25",
-+      "rev": "e70f16a008d1c6526fa8c108c73968175505d9d0",
-+      "sha256": "1pcvqp9lnsl575f13hf6rxg2pb0lsq6z1wi4pzva5yjv5cmwq3pk",
++      "path": "/nix/store/k04c398bln6yffvajfk8hci47d703cr1-source",
++      "ref": "v1.0.0",
++      "rev": "ee71e961a66db64387e1437ca550d0c8218b099c",
++      "sha256": "01vlih133p3fgfnbiy1i3cq8kipgkpkal0z6jxy975yvz96gcb15",
 +      "srcDir": "src",
-+      "url": "https://github.com/brentp/hts-nim/archive/e70f16a008d1c6526fa8c108c73968175505d9d0.tar.gz"
++      "url": "https://github.com/avahe-kellenberger/safeseq/archive/ee71e961a66db64387e1437ca550d0c8218b099c.tar.gz"
 +    },
 +    {
 +      "method": "fetchzip",
 +      "packages": [
-+        "regex"
++        "x11"
 +      ],
-+      "path": "/nix/store/vfs4ysdw2kvyp18jwpbvb9wfh1ajz0a9-source",
-+      "ref": "v0.23.0",
-+      "rev": "577c4ec3b235c5fd2653a9c86cbc4a576cfc0869",
-+      "sha256": "0401f9m2m2h6bikl3hffyhaw5fc2nbjdf5mj4z9wckmm9lx9hpkl",
-+      "srcDir": "src",
-+      "url": "https://github.com/nitely/nim-regex/archive/577c4ec3b235c5fd2653a9c86cbc4a576cfc0869.tar.gz"
-+    },
-+    {
-+      "method": "fetchzip",
-+      "packages": [
-+        "unicodedb"
-+      ],
-+      "path": "/nix/store/wpilzdf8vdwp7w129yrl821p9qvl3ky3-source",
-+      "ref": "0.12.0",
-+      "rev": "b055310c08db8f879057b4fec15c8301ee93bb2a",
-+      "sha256": "0w77h75vrgp6jiq4dd9i2m4za2cf8qhjkz2wlxiz27yn2isjrndy",
-+      "srcDir": "src",
-+      "url": "https://github.com/nitely/nim-unicodedb/archive/b055310c08db8f879057b4fec15c8301ee93bb2a.tar.gz"
++      "path": "/nix/store/8qaywzr8nzsiddjba77nhf75hzmxx0d9-source",
++      "ref": "1.2",
++      "rev": "29aca5e519ebf5d833f63a6a2769e62ec7bfb83a",
++      "sha256": "16npqgmi2qawjxaddj9ax15rfpdc7sqc37i2r5vg23lyr6znq4wc",
++      "srcDir": "",
++      "url": "https://github.com/nim-lang/x11/archive/29aca5e519ebf5d833f63a6a2769e62ec7bfb83a.tar.gz"
 +    }
 +  ]
 +}
-diff --git a/pkgs/by-name/mo/mosdepth/package.nix b/pkgs/by-name/mo/mosdepth/package.nix
+diff --git a/pkgs/by-name/ni/nimdow/package.nix b/pkgs/by-name/ni/nimdow/package.nix
 new file mode 100644
-index 000000000000..313da810c001
+index 000000000000..a77fb05298b7
 --- /dev/null
-+++ b/pkgs/by-name/mo/mosdepth/package.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildNimPackage, fetchFromGitHub, pcre, testers }:
++++ b/pkgs/by-name/ni/nimdow/package.nix
+@@ -0,0 +1,40 @@
++{ lib, buildNimPackage, fetchFromGitHub, testers }:
 +
 +buildNimPackage (finalAttrs: {
-+  pname = "mosdepth";
-+  version = "0.3.5";
++  pname = "nimdow";
++
++  version = "0.7.37";
 +
 +  requiredNimVersion = 1;
 +
 +  src = fetchFromGitHub {
-+    owner = "brentp";
-+    repo = "mosdepth";
++    owner = "avahe-kellenberger";
++    repo = finalAttrs.pname;
 +    rev = "v${finalAttrs.version}";
-+    sha256 = "sha256-tG3J51PS6A0WBCZ+j/Nf7aaukFV+DZJsxpbTbvwu0zc=";
++    hash = "sha256-930wDS0UW65QzpUHHOuM25oi/OhFmG0Q7N05ftu7XlI=";
 +  };
 +
 +  lockFile = ./lock.json;
 +
-+  buildInputs = [ pcre ];
++  postInstall = ''
++    install -D config.default.toml $out/share/nimdow/config.default.toml
++    install -D nimdow.desktop $out/share/applications/nimdow.desktop
++  '';
 +
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
++  postPatch = ''
++    substituteInPlace src/nimdowpkg/config/configloader.nim --replace "/usr/share/nimdow" "$out/share/nimdow"
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = finalAttrs.finalPackage;
++    version = "v${finalAttrs.version}";
++  };
++
++  meta = with lib;
++    finalAttrs.src.meta // {
++      description = "Nim based tiling window manager";
++      license = [ licenses.gpl2 ];
++      maintainers = [ maintainers.marcusramberg ];
++      mainProgram = "nimdow";
 +    };
-+  };
-+
-+  meta = with lib; {
-+    description = "fast BAM/CRAM depth calculation for WGS, exome, or targeted sequencing";
-+    license = licenses.mit;
-+    homepage = "https://github.com/brentp/mosdepth";
-+    maintainers = with maintainers; [ jbedo ];
-+    platforms = platforms.linux;
-+  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8d29f69bd45e..bb02a9cc8d3a 100644
+index bb02a9cc8d3a..3d3811f3b513 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -39080,8 +39080,6 @@ with pkgs;
-     inherit (llvmPackages) openmp;
-   };
+@@ -34392,8 +34392,6 @@ with pkgs;
  
--  mosdepth = nim2Packages.callPackage ../applications/science/biology/mosdepth { };
+   nheko = libsForQt5.callPackage ../applications/networking/instant-messengers/nheko { };
+ 
+-  nimdow = callPackage ../applications/window-managers/nimdow { };
 -
-   niftyreg = callPackage ../applications/science/biology/niftyreg { };
+   nomacs = libsForQt5.callPackage ../applications/graphics/nomacs { };
  
-   niftyseg = callPackage ../applications/science/biology/niftyseg { };
+   normcap = callPackage ../applications/graphics/normcap { };
 diff --git a/pkgs/top-level/nim-overrides.nix b/pkgs/top-level/nim-overrides.nix
-index b6a419487c3d..792f9e9676f0 100644
+index 792f9e9676f0..7b3b18333c3a 100644
 --- a/pkgs/top-level/nim-overrides.nix
 +++ b/pkgs/top-level/nim-overrides.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, htslib
+@@ -4,6 +4,7 @@
  , libsass
  , openssl
  , SDL2
-@@ -15,6 +16,11 @@
-       buildInputs = buildInputs ++ [ openssl ];
++, xorg
+ }:
+ 
+ # The following is list of overrides that take three arguments each:
+@@ -31,6 +32,11 @@
+       buildInputs = buildInputs ++ [ SDL2 ];
      };
  
-+  hts = lockAttrs: finalAttrs:
++  x11 = lockAttrs: finalAttrs:
 +    { buildInputs ? [ ], ... }: {
-+      buildInputs = buildInputs ++ [ htslib ];
++      buildInputs = buildInputs ++ (with xorg; [ libX11 libXft libXinerama ]);
 +    };
 +
-   sass = lockAttrs: finalAttrs:
-     { buildInputs ? [ ], ... }: {
-       buildInputs = buildInputs ++ [ libsass ];
+   zippy = lockAttrs: finalAttrs:
+     { nimFlags ? [ ], ... }: {
+       nimFlags = nimFlags ++ lib.optionals stdenv.hostPlatform.isx86_64 [

@@ -1,106 +1,54 @@
-From: "Yaya" <github@uwu.is>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] gitlab: 16.5.0 -> 16.5.1
-Date: Mon, 20 Nov 2023 09:27:22 +0000
-Message-ID: <268676.patch.78f3a4ae19f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] chromium: 118.0.5993.117 -> 119.0.6045.105
+Date: Mon, 20 Nov 2023 09:27:23 +0000
+Message-ID: <268676.patch.ea043b8eacfc@nixpkgs.nixlore.dev>
 In-Reply-To: <268676@nixpkgs.nixlore.dev>
 References: <268676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/78f3a4ae19f0e99d5323dd2e3853916b8ee4afee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/ea043b8eacfc16279b47682a180fd38c6484d7e8
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/gitlab/-/blob/v16.5.1-ee/CHANGELOG.md
-(cherry picked from commit 8c0d7311de68ecc72a6e5fc58dfc9405996f9ee7)
----
- .../version-management/gitlab/data.json            | 14 +++++++-------
- .../version-management/gitlab/gitaly/default.nix   |  4 ++--
- .../gitlab/gitlab-pages/default.nix                |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix            |  2 +-
- 4 files changed, 12 insertions(+), 12 deletions(-)
+https://chromereleases.googleblog.com/2023/10/stable-channel-update-for-desktop_31.html
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 5192a8742cdd..01773299cf1b 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,15 +1,15 @@
- {
--  "version": "16.5.0",
--  "repo_hash": "sha256-w4xlNTwRGjevBdOw+qjZR/eG8gZDTSv9dTsV15r6dkw=",
--  "yarn_hash": "18l908cw4j7isnal9mjz62v6p4ikh48bhgpgkgc7zz68zjvkawkj",
-+  "version": "16.5.1",
-+  "repo_hash": "sha256-7vKdCFDgtXSTlYV9nfLuQ+LZCaGDLU9zp97rob4dj2A=",
-+  "yarn_hash": "1df7lf2grxpfjy1vgwsxw9n310jgjb64vqcxn2a7wzgh0svr1yyf",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v16.5.0-ee",
-+  "rev": "v16.5.1-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "16.5.0",
--    "GITLAB_PAGES_VERSION": "16.5.0",
-+    "GITALY_SERVER_VERSION": "16.5.1",
-+    "GITLAB_PAGES_VERSION": "16.5.1",
-     "GITLAB_SHELL_VERSION": "14.29.0",
-     "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "4.4.0",
--    "GITLAB_WORKHORSE_VERSION": "16.5.0"
-+    "GITLAB_WORKHORSE_VERSION": "16.5.1"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index 04792fbfdea6..8a646913b80a 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "16.5.0";
-+  version = "16.5.1";
-   package_version = "v${lib.versions.major version}";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
- 
-@@ -18,7 +18,7 @@ let
-       owner = "gitlab-org";
-       repo = "gitaly";
-       rev = "v${version}";
--      hash = "sha256-3TMf9XKaTaIYg93wWXnsj+ckmMWzX/fbwUIFu3y2AwM=";
-+      hash = "sha256-LrkFSsWIPqiEXUV5OyYkB2XUbCMXjbpcCmTacR33vOQ=";
+This update includes 15 security fixes.
+
+CVEs:
+CVE-2023-5480 CVE-2023-5482 CVE-2023-5849 CVE-2023-5850 CVE-2023-5851
+CVE-2023-5852 CVE-2023-5853 CVE-2023-5854 CVE-2023-5855 CVE-2023-5856
+CVE-2023-5857 CVE-2023-5858 CVE-2023-5859
+
+(cherry picked from commit f43e8afa4406c9684e9ad4e303e0a50b30e400f7)
+---
+ .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 37146a86dd97..7b67b5614113 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -35,15 +35,15 @@
      };
- 
-     vendorHash = "sha256-QLt/12P6OLpLqCINROLmzhoRpLGrB9WzME7FzhIcb0Q=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-index 56275d4947dc..7358cc7fc7de 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "gitlab-pages";
--  version = "16.5.0";
-+  version = "16.5.1";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-pages";
-     rev = "v${version}";
--    hash = "sha256-4oeJHhArBlwz+DERznUAGrHQtq9Na/c2Sn5Jyx+xcLM=";
-+    hash = "sha256-1fcsliorkl118MyUnZ3yrQjwLBQGsNBBA4dIEFHBJAI=";
+     deps = {
+       gn = {
+-        rev = "cc56a0f98bb34accd5323316e0292575ff17a5d4";
+-        sha256 = "1ly7z48v147bfdb1kqkbc98myxpgqq3g6vgr8bjx1ikrk17l82ab";
++        rev = "991530ce394efb58fcd848195469022fa17ae126";
++        sha256 = "1zpbaspb2mncbsabps8n1iwzc67nhr79ndc9dnqxx1w1qfvaldg2";
+         url = "https://gn.googlesource.com/gn";
+-        version = "2023-08-10";
++        version = "2023-09-12";
+       };
+     };
+-    sha256 = "13m749d753lcsrjwza96lj5jgkvl7lbs5fwvh52yy5y8n3bwv6pb";
+-    sha256bin64 = "1ixsxs6nmra6kp48xsawmr50xzja0xbikdp2jf8pax8k1lh355s4";
+-    version = "118.0.5993.117";
++    sha256 = "0w41yj5zpnwshvdhgklgyj21xksa9kfz15xdym7hs9nsb785jl5i";
++    sha256bin64 = "0frxc3w880bim6d5gjjc5gsnsj7cgsb1c0z8pppi3d1gqlad7d2q";
++    version = "119.0.6045.105";
    };
- 
-   vendorHash = "sha256-YG+ERETxp0BPh/V4820pMXTXu9YcodRhzme6qZJBC9Q=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index 2d364df975a2..a318eb3fad46 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "16.5.0";
-+  version = "16.5.1";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitLab {
+   ungoogled-chromium = {
+     deps = {

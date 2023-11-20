@@ -1,44 +1,66 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.imageio: 2.32.0 -> 2.33.0
-Date: Mon, 20 Nov 2023 06:45:32 +0000
-Message-ID: <268651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.imageio: 2.32.0 -> 2.33.0
+Date: Mon, 20 Nov 2023 06:45:33 +0000
+Message-ID: <268651.patch.08c47e8d9172@nixpkgs.nixlore.dev>
+In-Reply-To: <268651@nixpkgs.nixlore.dev>
+References: <268651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268651/commits/08c47e8d91723f13e092cea2dd6e58499c0428c2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/imageio/imageio/releases/tag/v2.33.0
-
-cc @Luflosi
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268651
-base-commit: e14565a4964648f5f4997230775cd80a42d16673
+ .../python-modules/imageio/default.nix        | 24 +++++++------------
+ 1 file changed, 9 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
+index 7a5aaaf81e68..864f3d5ba017 100644
+--- a/pkgs/development/python-modules/imageio/default.nix
++++ b/pkgs/development/python-modules/imageio/default.nix
+@@ -2,8 +2,7 @@
+ , stdenv
+ , buildPythonPackage
+ , pythonOlder
+-, fetchPypi
+-, fetchpatch
++, fetchFromGitHub
+ , isPyPy
+ , substituteAll
+ 
+@@ -32,24 +31,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "imageio";
+-  version = "2.32.0";
++  version = "2.33.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-5CWtNsYFMI2eptk+2nsJh5JgWbi4YiDhQqWZp5dRKN0=";
++  src = fetchFromGitHub {
++    owner = "imageio";
++    repo = "imageio";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-WoCycrJxo0vyV9LiWnEag1wbld3EJWu8mks8TnYt2+A=";
+   };
+ 
+-  patches = [
+-    # pillow 10.1.0 compat
+-    (fetchpatch {
+-      name = "imageio-pillow-10.1.0-compat.patch";
+-      url = "https://github.com/imageio/imageio/commit/f58379c1ae7fbd1da8689937b39e499e2d225740.patch";
+-      hash = "sha256-jPSl/EUe69Dizkv8CqWpnm+TDPtF3VX2DkHOCEuYTLA=";
+-    })
+-  ] ++ lib.optionals (!stdenv.isDarwin) [
++  patches = lib.optionals (!stdenv.isDarwin) [
+     (substituteAll {
+       src = ./libgl-path.patch;
+       libgl = "${libGL.out}/lib/libGL${stdenv.hostPlatform.extensions.sharedLibrary}";

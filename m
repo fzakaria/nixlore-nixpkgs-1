@@ -1,44 +1,46 @@
 From: "Ellie Hermaszewska" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/27] haskellPackages: hnix-store-core-0.6.1.0 -> hnix-store-core-0.7.0.0
-Date: Mon, 20 Nov 2023 06:57:16 +0000
-Message-ID: <268652.patch.d3291b33c3c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/27] haskellPackages: regenerate transitive broken packages
+Date: Mon, 20 Nov 2023 06:57:17 +0000
+Message-ID: <268652.patch.3ed29a3e852a@nixpkgs.nixlore.dev>
 In-Reply-To: <268652@nixpkgs.nixlore.dev>
 References: <268652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268652/commits/d3291b33c3c3506f72a82637594a699ec4352105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268652/commits/3ed29a3e852af1cf9c37a66eff574548e828627f
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 1 -
- pkgs/development/haskell-modules/configuration-nix.nix    | 2 +-
- 2 files changed, 1 insertion(+), 2 deletions(-)
+ .../configuration-hackage2nix/transitive-broken.yaml           | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7fe56b3f13d0..fd25cb5a969d 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -484,7 +484,6 @@ self: super: {
-   # Too strict bounds on algebraic-graphs and bytestring
-   # https://github.com/haskell-nix/hnix-store/issues/180
-   hnix-store-core = doJailbreak super.hnix-store-core;
--  hnix-store-core_0_6_1_0 = doDistribute (doJailbreak super.hnix-store-core_0_6_1_0);
- 
-   # Fails for non-obvious reasons while attempting to use doctest.
-   focuslist = dontCheck super.focuslist;
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 037019be4de3..9be592b6efb9 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1097,7 +1097,7 @@ self: super: builtins.intersectAttrs super {
-     '';
-   }) (lib.pipe
-         (super.cachix.override {
--          hnix-store-core = self.hnix-store-core_0_6_1_0;
-+          hnix-store-core = self.hnix-store-core_0_7_0_0;
-           nix = self.hercules-ci-cnix-store.nixPackage;
-         })
-         [
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index e3525ba90760..05b49805f7ca 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -116,6 +116,7 @@ dont-distribute-packages:
+  - FiniteCategoriesGraphViz
+  - FiniteMap
+  - FirstOrderTheory
++ - Flint2-Examples
+  - Flippi
+  - ForSyDe
+  - Forestry
+@@ -3421,7 +3422,6 @@ dont-distribute-packages:
+  - roshask
+  - rosmsg-bin
+  - rounded
+- - rounded-hw
+  - roundtrip-xml
+  - route-generator
+  - route-planning
+@@ -3457,6 +3457,7 @@ dont-distribute-packages:
+  - samtools-conduit
+  - samtools-enumerator
+  - samtools-iteratee
++ - sandwich_0_2_0_0
+  - sarsi
+  - sasha
+  - sasl

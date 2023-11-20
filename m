@@ -1,24 +1,15 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flashrom-stable: fix build due to incompatibility with libgpiod v2 API
-Date: Mon, 20 Nov 2023 02:11:35 +0000
-Message-ID: <268584.rc1398590171@nixpkgs.nixlore.dev>
-In-Reply-To: <268584.patch.0d2085b1626f@nixpkgs.nixlore.dev>
-References: <268584@nixpkgs.nixlore.dev> <268584.patch.0d2085b1626f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel_6: fix: make patched bash a native binary
+Date: Mon, 20 Nov 2023 02:11:42 +0000
+Message-ID: <268614.c1818102605@nixpkgs.nixlore.dev>
+In-Reply-To: <268614@nixpkgs.nixlore.dev>
+References: <268614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268584#discussion_r1398590171
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268614#issuecomment-1818102605
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/flashrom-stable/default.nix b/pkgs/tools/misc/flashrom-stable/default.nix
-> @@ -30,7 +31,14 @@ stdenv.mkDerivation rec {
->      libjaylink
->      libusb1
->    ] ++ lib.optionals (!stdenv.isDarwin) [
-> -    libgpiod
-> +    # Incompatible with libgpiod v2 API
-> +    (libgpiod.overrideAttrs (old: rec {
-
-How about adding a libgpiod16 or something in the top level, and using that as a depedency?
+For other issues on recent main branch seems like recent switch to CLang 16 is to blame, have a draft https://github.com/NixOS/nixpkgs/pull/268620 but it needs more work, turns out we can't override `-Werror` in `upb` dependency in 1-liner with common cflags

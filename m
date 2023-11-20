@@ -1,41 +1,41 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] libyang: 2.1.111 -> 2.1.128 (#265215)
-Date: Mon, 20 Nov 2023 09:27:07 +0000
-Message-ID: <268676.patch.d5f4a855e890@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] nixos/sudo: fix `security.sudo.package`
+Date: Mon, 20 Nov 2023 09:27:08 +0000
+Message-ID: <268676.patch.b1d2aa8f5e1d@nixpkgs.nixlore.dev>
 In-Reply-To: <268676@nixpkgs.nixlore.dev>
 References: <268676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/d5f4a855e890f6852d942777174ba08ae27671bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/b1d2aa8f5e1d3587f41875c68b6e95db6104abe5
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aa2c1e32a029e3c4572e6f665dc63c1fc02df091)
-
-Co-authored-by: Yureka <yuka@yuka.dev>
+(cherry picked from commit 6e15779fda5c92bc77425abcf3532a86b5f813b1)
 ---
- pkgs/development/libraries/libyang/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/security/sudo.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libyang/default.nix b/pkgs/development/libraries/libyang/default.nix
-index 9102286746b6..d4906f3ecdfa 100644
---- a/pkgs/development/libraries/libyang/default.nix
-+++ b/pkgs/development/libraries/libyang/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+index 296b61fd703b..77171483e80e 100644
+--- a/nixos/modules/security/sudo.nix
++++ b/nixos/modules/security/sudo.nix
+@@ -6,8 +6,6 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "libyang";
--  version = "2.1.111";
-+  version = "2.1.128";
+   cfg = config.security.sudo;
  
-   src = fetchFromGitHub {
-     owner = "CESNET";
-     repo = "libyang";
-     rev = "v${version}";
--    sha256 = "sha256-CJAIlEPbrjc2juYiPOQuQ0y7ggOxb/fHb7Yoo6/dYQc=";
-+    sha256 = "sha256-qwEHGUizjsWQZSwQkh7Clevd1OQfj1mse7Q8YiRCMyQ=";
-   };
+-  inherit (pkgs) sudo;
+-
+   toUserString = user: if (isInt user) then "#${toString user}" else "${user}";
+   toGroupString = group: if (isInt group) then "%#${toString group}" else "%${group}";
  
-   nativeBuildInputs = [
+@@ -243,7 +241,7 @@ in
+       };
+     };
+ 
+-    environment.systemPackages = [ sudo ];
++    environment.systemPackages = [ cfg.package ];
+ 
+     security.pam.services.sudo = { sshAgentAuth = true; usshAuth = true; };
+ 

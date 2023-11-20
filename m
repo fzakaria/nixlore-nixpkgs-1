@@ -1,19 +1,25 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mstpd: 0.0.8 -> 0.1.0
-Date: Mon, 20 Nov 2023 22:36:11 +0000
-Message-ID: <268655.r1740819090@nixpkgs.nixlore.dev>
-In-Reply-To: <268655@nixpkgs.nixlore.dev>
-References: <268655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.torch: choose magma at the expression level
+Date: Mon, 20 Nov 2023 22:40:05 +0000
+Message-ID: <268746.rc1399834193@nixpkgs.nixlore.dev>
+In-Reply-To: <268746.rc1399720262@nixpkgs.nixlore.dev>
+References: <268746@nixpkgs.nixlore.dev> <268746.rc1399720262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268655#pullrequestreview-1740819090
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268746#discussion_r1399834193
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+> @@ -25,7 +20,9 @@
+>  , magmaRelease
+>  , ninja
+>  , config
+> -, rocmSupport ? config.rocmSupport
+> +  # At least one back-end has to be enabled,
+> +  # and we can't default to CUDA since it's unfree
+> +, rocmSupport ? !cudaSupport
 
-Based on some limited testing everything works as expected. Also, the code looks good to me.
-
-Reviewed-by: Steinhagen <Steinhagen@users.noreply.github.com>
+Perhaps something like what's seen here: 9709e96e1e62b925e9f68809040913169fe07d74?

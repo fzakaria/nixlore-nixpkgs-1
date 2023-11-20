@@ -1,15 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: Set systemd unit to restart on-failure
-Date: Sun, 19 Nov 2023 22:59:21 +0000
-Message-ID: <265465.merged.1700434761@nixpkgs.nixlore.dev>
-In-Reply-To: <265465@nixpkgs.nixlore.dev>
-References: <265465@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Cisco Secure Client
+Date: Mon, 20 Nov 2023 03:53:28 +0000
+Message-ID: <265443.c1818186404@nixpkgs.nixlore.dev>
+In-Reply-To: <265443@nixpkgs.nixlore.dev>
+References: <265443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265465
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265443#issuecomment-1818186404
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f9a04da3ff917a1ece57ae702637690adab18a8.
+@MordragT Is this issue related to https://gitlab.com/openconnect/openconnect/-/issues/665? Do your connect attempts fail with a 404 error?
+Try to run openconnect directly (e.g. via nix-shell) and add `--useragent=AnyConnect`. New Cisco AnyConnect servers seem to require a user agent string that starts with `AnyConnect`.
+
+If that indeed solved your problem, then you may also try the 1.2.10 release or later of networkmanager-openconnect, which allows you to pass the user agent from the dialog GUI. This particular release is currently only in nixpkgs-unstable; the one in nixpkgs-23.05 is too old (1.2.8).
+
+Some may also want to track https://gitlab.com/openconnect/openconnect/-/merge_requests/497, which changes the default user agent in openconnect, so that it won't be necessary to pass `--useragent`.

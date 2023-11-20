@@ -1,24 +1,26 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/docker: warn about changing storageDriver
-Date: Mon, 20 Nov 2023 09:55:53 +0000
-Message-ID: <268681.patch.a48aec72e075@nixpkgs.nixlore.dev>
-In-Reply-To: <268681@nixpkgs.nixlore.dev>
-References: <268681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osl: fix build, 1.12.13.0 -> 1.12.14.0
+Date: Mon, 20 Nov 2023 09:56:10 +0000
+Message-ID: <268670.rc1398936020@nixpkgs.nixlore.dev>
+In-Reply-To: <268670.patch.96e3dd4aa1de@nixpkgs.nixlore.dev>
+References: <268670@nixpkgs.nixlore.dev> <268670.patch.96e3dd4aa1de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268681/commits/a48aec72e0755ff2481bec783bf58cffdd7190a4
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268670#discussion_r1398936020
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add warning to the documentation of
-`virtualisation.docker.storageDriver` that changing will cause any
-existing containers and images to become inaccessible.
+> diff --git a/pkgs/development/compilers/osl/default.nix b/pkgs/development/compilers/osl/default.nix
+> @@ -2,13 +2,13 @@
+>  , lib
+>  , fetchFromGitHub
+>  , cmake
+> -, clang
+> -, libclang
+> +, clang_15
 
-see:
-https://docs.docker.com/storage/storagedriver/select-storage-driver/#check-your-current-storage-driver
----
-[nixlore: this commit changes 38091 files, too many to show as a patch.]
+https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/a48aec72e0755ff2481bec783bf58cffdd7190a4.patch
+its preferred to override in all-packages

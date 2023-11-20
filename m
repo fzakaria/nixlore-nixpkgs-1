@@ -1,19 +1,35 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sxiv: add h7x4 as maintainer
-Date: Mon, 20 Nov 2023 18:31:30 +0000
-Message-ID: <268789.r1740449947@nixpkgs.nixlore.dev>
-In-Reply-To: <268789@nixpkgs.nixlore.dev>
-References: <268789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scikit-misc: replace ILP64 libs with LP64
+Date: Mon, 20 Nov 2023 18:31:57 +0000
+Message-ID: <268698.rc1399596178@nixpkgs.nixlore.dev>
+In-Reply-To: <268698.rc1399471314@nixpkgs.nixlore.dev>
+References: <268698@nixpkgs.nixlore.dev> <268698.rc1399471314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268789#pullrequestreview-1740449947
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268698#discussion_r1399596178
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/scikit-misc/default.nix b/pkgs/development/python-modules/scikit-misc/default.nix
+> @@ -54,9 +48,32 @@ buildPythonPackage rec {
+> [...]
+> +    pytestCheckHook
+> +  ];
+> +
+> +  # have to move things around to avoid import errors when loading the test
+> +  preCheck = ''
+> +    mv skmisc/loess/tests .
+> +    mv skmisc skm
+> +  '';
 
-Thanks! :)
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+could do something like this.
+```
+  preCheck = ''
+    export HOME="$(mktemp -d)"
+    cp -a skmisc/loess/tests "$HOME"
+    cd "$HOME"
+  '';
+```
+it is different but not clear it is any better. setuptools has a flag `--inplace` that solved similar problems but that does not work when added to pypaBuildFlags (invalid arg)

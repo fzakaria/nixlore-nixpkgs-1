@@ -1,42 +1,80 @@
-From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
+From: "Alexander Tomokhov" <alexoundos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] csmash: init at 0.6.6
-Date: Mon, 20 Nov 2023 03:15:06 +0000
-Message-ID: <268627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] csmash: init at 0.6.6
+Date: Mon, 20 Nov 2023 03:15:07 +0000
+Message-ID: <268627.patch.248de7d44d2c@nixpkgs.nixlore.dev>
+In-Reply-To: <268627@nixpkgs.nixlore.dev>
+References: <268627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268627/commits/248de7d44d2c5251a697fc0c16f71ba813847024
 X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add Cannon Smash - a 3D table tennis game.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - there are no tests
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-ZHF: #265948
-@balsoft
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268627
-base-commit: e2987b884f5f18d72724e44705a9db82c2f22c68
+ pkgs/by-name/cs/csmash/package.nix | 55 ++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/cs/csmash/package.nix
+
+diff --git a/pkgs/by-name/cs/csmash/package.nix b/pkgs/by-name/cs/csmash/package.nix
+new file mode 100644
+index 000000000000..c327c664724c
+--- /dev/null
++++ b/pkgs/by-name/cs/csmash/package.nix
+@@ -0,0 +1,55 @@
++{ lib
++, stdenv
++, SDL
++, SDL_image
++, SDL_mixer
++, fetchpatch
++, fetchurl
++, gtk2
++, libintl
++, pkg-config
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "csmash";
++  version = "0.6.6";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/cannonsmash/csmash-${finalAttrs.version}.tar.gz";
++    hash = "sha256-G+CyfaxGuokblVv48SIVG66m7gWzwpYWoJQjJQz9nT0=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    SDL
++    SDL_image
++    SDL_mixer
++    gtk2
++    libintl
++  ];
++
++  patches = [
++    (fetchpatch {
++      url = "https://ftp5.gwdg.de/pub/linux/gentoo/gentoo-portage/games-simulation/cannonsmash/files/cannonsmash-${finalAttrs.version}-gcc41.patch";
++      hash = "sha256-3bG6LxcFf3LWIEN/38ckgZkAlGT64nail64Oy+Q7gfM=";
++    })
++    (fetchpatch {
++      url = "https://ftp5.gwdg.de/pub/linux/gentoo/gentoo-portage/games-simulation/cannonsmash/files/cannonsmash-${finalAttrs.version}-sizeof-cast.patch";
++      hash = "sha256-QZW05SLw+3Ly0wgAtfJKV6CnlHqK0k2roDjjA6ayxI4=";
++    })
++  ];
++
++  # otherwise it doesn't compile
++  hardeningDisable = [ "format" ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "Cannon Smash - a 3D table tennis game (works on X11)";
++    homepage = "https://cannonsmash.sourceforge.net";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ alexoundos ];
++    platforms = platforms.linux;
++  };
++})

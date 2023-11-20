@@ -1,41 +1,39 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clerk: unstable-2023-01-14 -> unstable-2023-10-07
-Date: Mon, 20 Nov 2023 02:47:34 +0000
-Message-ID: <268623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clerk: unstable-2023-01-14 -> unstable-2023-10-07
+Date: Mon, 20 Nov 2023 02:47:35 +0000
+Message-ID: <268623.patch.6edf1185e8ce@nixpkgs.nixlore.dev>
+In-Reply-To: <268623@nixpkgs.nixlore.dev>
+References: <268623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268623/commits/6edf1185e8ce8987e03ec115a3a29db3d92c2ae7
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/carnager/clerk/compare/90c0e70...907138d
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268623
-base-commit: 3f21a22b5aafefa1845dec6f4a378a8f53d8681c
+ pkgs/applications/audio/clerk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/clerk/default.nix b/pkgs/applications/audio/clerk/default.nix
+index 11f93e00b233..d69b478f2792 100644
+--- a/pkgs/applications/audio/clerk/default.nix
++++ b/pkgs/applications/audio/clerk/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "clerk";
+-  version = "unstable-2023-01-14";
++  version = "unstable-2023-10-07";
+ 
+   src = fetchFromGitHub {
+     owner = "carnager";
+     repo = "clerk";
+-    rev = "90c0e702fc4f8b65f0ced7b8944c063629e3686d";
+-    hash = "sha256-nkm1vJaWgN8gOkmAbsjPfstax8TwUSkEzYKJ1iEz1hM";
++    rev = "907138d8fc2b1709fb49d062d0b663a48eb210bd";
++    hash = "sha256-V2nDLq2ViC5Twve0EILBEYOdEavqgYB/TQq/T+ftfmk=";
+   };
+ 
+   postPatch = ''

@@ -1,45 +1,30 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/26] nim_lk: wrap with nix-prefetch, nix-prefetch-git
-Date: Mon, 20 Nov 2023 10:30:33 +0000
-Message-ID: <268685.patch.19269448e156@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] release-notes: mention Nim changes
+Date: Mon, 20 Nov 2023 10:30:34 +0000
+Message-ID: <268685.patch.24b542cfe225@nixpkgs.nixlore.dev>
 In-Reply-To: <268685@nixpkgs.nixlore.dev>
 References: <268685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/19269448e156910546d1a56e2548c62eedb28570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/24b542cfe2253e030b9c812c2f2947c07cf4330b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nim_lk/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ni/nim_lk/package.nix b/pkgs/by-name/ni/nim_lk/package.nix
-index aeac25ac1a9f..597a4d3c89df 100644
---- a/pkgs/by-name/ni/nim_lk/package.nix
-+++ b/pkgs/by-name/ni/nim_lk/package.nix
-@@ -1,4 +1,12 @@
--{ lib, buildNimPackage, fetchFromSourcehut, nim, openssl, makeWrapper }:
-+{ lib
-+, buildNimPackage
-+, fetchFromSourcehut
-+, nim
-+, nix-prefetch
-+, nix-prefetch-git
-+, openssl
-+, makeWrapper
-+}:
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index e2f99c20cfc8..279050d5265c 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -26,4 +26,6 @@ In addition to numerous new and upgraded packages, this release has the followin
  
- buildNimPackage (finalAttrs: {
-   pname = "nim_lk";
-@@ -18,7 +26,7 @@ buildNimPackage (finalAttrs: {
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-   postFixup = ''
-     wrapProgram $out/bin/nim_lk \
--      --suffix PATH : ${lib.makeBinPath [ nim ]}
-+      --suffix PATH : ${lib.makeBinPath [ nim nix-prefetch nix-prefetch-git ]}
-   '';
- 
-   meta = finalAttrs.src.meta // {
+-- Create the first release note entry in this section!
++- Programs written in [Nim](https://nim-lang.org/) are built with libraries selected by lockfiles.
++  The `nimPackages` and `nim2Packages` sets have been removed.
++  See https://nixos.org/manual/nixpkgs/unstable#nim for more information.

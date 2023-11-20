@@ -1,17 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boundary: 0.14.1 -> 0.14.2
-Date: Mon, 20 Nov 2023 02:48:22 +0000
-Message-ID: <268037.r1738887902@nixpkgs.nixlore.dev>
-In-Reply-To: <268037@nixpkgs.nixlore.dev>
-References: <268037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustc: add a compiler wrapper
+Date: Mon, 20 Nov 2023 02:57:33 +0000
+Message-ID: <267876.c1818150299@nixpkgs.nixlore.dev>
+In-Reply-To: <267876@nixpkgs.nixlore.dev>
+References: <267876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268037#pullrequestreview-1738887902
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267876#issuecomment-1818150299
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> pkgsCross.musl64.rustfmt is similarly broken on current master for me
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+Sorry, I did not realize that.  I built `tests.cross.sanity` and everything else passes.

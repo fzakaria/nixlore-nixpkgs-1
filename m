@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speedtest-go: 1.6.7 -> 1.6.9
-Date: Mon, 20 Nov 2023 03:13:57 +0000
-Message-ID: <268626.patch.4d64b4d2b8a2@nixpkgs.nixlore.dev>
-In-Reply-To: <268626@nixpkgs.nixlore.dev>
-References: <268626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] texlive: fix dependency bug, add docs and release notes
+Date: Mon, 20 Nov 2023 03:14:07 +0000
+Message-ID: <268613.rc1398623497@nixpkgs.nixlore.dev>
+In-Reply-To: <268613.patch.5d6f4ec5f073@nixpkgs.nixlore.dev>
+References: <268613@nixpkgs.nixlore.dev> <268613.patch.5d6f4ec5f073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268626/commits/4d64b4d2b8a2844490fe993315315ffe0516643b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268613#discussion_r1398623497
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/speedtest-go/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -551,6 +551,8 @@ The module update takes care of the new config syntax and the data itself (user
+>  
+>  - The argument `vendorSha256` of `buildGoModule` is deprecated. Use `vendorHash` instead. ([\#259999](https://github.com/NixOS/nixpkgs/pull/259999))
+>  
+> +- TeX Live environments can now be built with the new `texlive.withPackages` and creating custom TeX packages has been simplified.
 
-diff --git a/pkgs/tools/networking/speedtest-go/default.nix b/pkgs/tools/networking/speedtest-go/default.nix
-index 2a74445ec270..f258a207db16 100644
---- a/pkgs/tools/networking/speedtest-go/default.nix
-+++ b/pkgs/tools/networking/speedtest-go/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "speedtest-go";
--  version = "1.6.7";
-+  version = "1.6.9";
- 
-   src = fetchFromGitHub {
-     owner = "showwin";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7wUgmIScrj47QigIKHLMcvaJ/LTRHcMnJGKPBUTzVYo=";
-+    hash = "sha256-VaaUFUkPXAMzT+wyLOrOw85sgJzWCYx5k6oTfRcIHuU=";
-   };
- 
-   vendorHash = "sha256-wQqAX7YuxxTiMWmV9LRoXunGMMzs12UyHbf4VvbQF1E=";
+```suggestion
+- TeX Live environments can now be built with the new `texlive.withPackages`. Procedure for creating custom TeX packages has been changed, see the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#sec-language-texlive-custom-packages) for more details.
+```

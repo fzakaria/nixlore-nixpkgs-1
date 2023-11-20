@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No /dev/spidev0.0 after enabling device tree overlay on raspberry pi 4
-Date: Mon, 20 Nov 2023 13:27:46 +0000
-Message-ID: <268713.c1819064490@nixpkgs.nixlore.dev>
-In-Reply-To: <268713@nixpkgs.nixlore.dev>
-References: <268713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pybind11: remove unused input
+Date: Mon, 20 Nov 2023 13:31:18 +0000
+Message-ID: <268691.r1739832812@nixpkgs.nixlore.dev>
+In-Reply-To: <268691@nixpkgs.nixlore.dev>
+References: <268691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268713#issuecomment-1819064490
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268691#pullrequestreview-1739832812
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/enabling-spi-on-raspberry-pi-4/35701/2
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

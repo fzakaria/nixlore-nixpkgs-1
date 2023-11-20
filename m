@@ -1,17 +1,24 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.414.3 -> 2.426.1
-Date: Mon, 20 Nov 2023 02:10:52 +0000
-Message-ID: <268604.r1738867444@nixpkgs.nixlore.dev>
-In-Reply-To: <268604@nixpkgs.nixlore.dev>
-References: <268604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flashrom-stable: fix build due to incompatibility with libgpiod v2 API
+Date: Mon, 20 Nov 2023 02:11:35 +0000
+Message-ID: <268584.rc1398590171@nixpkgs.nixlore.dev>
+In-Reply-To: <268584.patch.0d2085b1626f@nixpkgs.nixlore.dev>
+References: <268584@nixpkgs.nixlore.dev> <268584.patch.0d2085b1626f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268604#pullrequestreview-1738867444
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268584#discussion_r1398590171
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/flashrom-stable/default.nix b/pkgs/tools/misc/flashrom-stable/default.nix
+> @@ -30,7 +31,14 @@ stdenv.mkDerivation rec {
+>      libjaylink
+>      libusb1
+>    ] ++ lib.optionals (!stdenv.isDarwin) [
+> -    libgpiod
+> +    # Incompatible with libgpiod v2 API
+> +    (libgpiod.overrideAttrs (old: rec {
 
-Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>
+How about adding a libgpiod16 or something in the top level, and using that as a depedency?

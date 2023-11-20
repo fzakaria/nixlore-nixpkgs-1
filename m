@@ -1,27 +1,30 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.fileset.maybeMissing`: init
-Date: Mon, 20 Nov 2023 16:58:24 +0000
-Message-ID: <265964.rc1399495866@nixpkgs.nixlore.dev>
-In-Reply-To: <265964.rc1398524806@nixpkgs.nixlore.dev>
-References: <265964@nixpkgs.nixlore.dev> <265964.rc1398524806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut: init at 2.0.0
+Date: Mon, 20 Nov 2023 19:31:33 +0000
+Message-ID: <265978.rc1399655264@nixpkgs.nixlore.dev>
+In-Reply-To: <265978.patch.2249f4de3466@nixpkgs.nixlore.dev>
+References: <265978@nixpkgs.nixlore.dev> <265978.patch.2249f4de3466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265964#discussion_r1399495866
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265978#discussion_r1399655264
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-> @@ -709,4 +710,31 @@ in {
+> diff --git a/pkgs/by-name/ut/ut/package.nix b/pkgs/by-name/ut/ut/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +      difference ./. (maybeMissing ./main.o)
-> +  */
-> +  maybeMissing =
-> +    path:
-> +    if ! isPath path then
-> +      if isStringLike path then
-> +        throw ''
-> +          lib.fileset.maybeMissing: Argument ("${toString path}") is a string-like value, but it should be a path instead.''
+> +
+> +  meta = with lib; {
+> +    description = "UT: C++20 μ(micro)/Unit Testing Framework";
+> +    homepage = "https://github.com/boost-ext/ut";
+> +    license = licenses.boost;
+> +    maintainers = with maintainers; [ matthewcroughan ];
+> +    platforms = platforms.all;
+> +    mainProgram = "ut";
 
-Done in https://github.com/NixOS/nixpkgs/pull/265964/commits/701cff3d368cc0bd2f5ddc54fd658c5cb37e68d0!
+```suggestion
+```
+
+This binary does not exist?

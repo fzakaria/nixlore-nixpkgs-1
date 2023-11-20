@@ -1,87 +1,42 @@
-From: "jys1670" <jys1670@users.noreply.github.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cross compilation from x86_64 to x86_64 with custom gcc arch/tune fails
-Date: Mon, 20 Nov 2023 17:16:36 +0000
-Message-ID: <268767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] localsend: add meta.mainProgram
+Date: Mon, 20 Nov 2023 17:19:42 +0000
+Message-ID: <268768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268767
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268768
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps to reproduce
-I have small VPS which could benefit greatly from AES-NI and other fancy instructions. It can't be used for building due to load limitations, so I've attempted to do compilation on local machine and push that on remote target:
-```bash
-nixos-rebuild --flake .#myServer \
-  --target-host servername \
-  --build-host localhost \
-  boot
-```
+## Description of changes
 
-[Wiki suggest](https://nixos.wiki/wiki/Build_flags) tweaking configuration for such scenario in this way:
-```Nix
-nixpkgs = {
-    # building ON
-    localSystem = {
-        system = "x86_64-linux";
-    };
-    # building FOR
-    crossSystem = {
-        gcc.arch = "znver2";
-        gcc.tune = "znver2";
-        system = "x86_64-linux";
-    };
-};
-```
-However it fails while trying to compile bash:
-```
-checking build system type... x86_64-unknown-linux-gnu
-checking host system type... x86_64-unknown-linux-gnu
+add `meta.mainProgram`
 
-Beginning configuration for bash-5.2-release for x86_64-unknown-linux-gnu
+## Things done
 
-checking for x86_64-unknown-linux-gnu-gcc... x86_64-unknown-linux-gnu-gcc
-checking whether the C compiler works... no
-configure: error: in `/build/bash-5.2':
-configure: error: C compiler cannot create executables
-
-```
-After that I've tried alternative approach that doesn't touch `localSystem` / `crossSystem` and modifies compiler wrapper instead:
-```Nix
-crossOverlays = [
-    (final: prev: {
-        wrapCC = cc: prev.wrapCCWith {
-            inherit cc;
-            extraBuildCommands = ''
-                echo "-O3 -march=znver2 -mtune=znver2" >> "$out/nix-support/cc-cflags"
-            '';
-        };
-    })
-];
-```
-Sadly that failed on python (bash worked though):
-```
-Found duplicated packages in closure for dependency 'setuptools':
-        setuptools 68.2.2.post0 (/nix/store/rk7kwr8c0v8dwk64442q8c0lp7car7qn-python3.11...
-        setuptools 68.2.2.post0 (/nix/store/y8yq448xka665bqyd5gvdhajqdbsnyys-python3.11...
-```
-
-### Notify maintainers
-
-I've seen @amjoseph-nixpkgs working on cross compilation a lot, I assume it's his area of expertise
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.62, NixOS, 23.11 (Tapir), 23.11.20231117.c757e9b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `""`
- - nixpkgs: `/nix/store/rj6pqzx66pliiwdfk2wjnnlk40rm3mpd-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/268767
+GitHub: https://github.com/NixOS/nixpkgs/pull/268768
+base-commit: d4abe32acd7840e7a02b90758323797799746cc5

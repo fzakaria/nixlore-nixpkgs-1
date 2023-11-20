@@ -1,17 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass-diff: 1.1.3 -> 1.2.0
-Date: Mon, 20 Nov 2023 07:57:20 +0000
-Message-ID: <268541.r1739141653@nixpkgs.nixlore.dev>
-In-Reply-To: <268541@nixpkgs.nixlore.dev>
-References: <268541@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vesktop-pnpm-deps
+Date: Mon, 20 Nov 2023 07:57:55 +0000
+Message-ID: <268517.c1818406704@nixpkgs.nixlore.dev>
+In-Reply-To: <268517@nixpkgs.nixlore.dev>
+References: <268517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268541#pullrequestreview-1739141653
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268517#issuecomment-1818406704
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @Scrumplex Can these changes be reverted until at least hydra builds properly?
 
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+I just reverted https://github.com/NixOS/nixpkgs/pull/265659 in my local checkout of master and ran `nix build -vL .#vesktop.pnpm-deps --rebuild --keep-failed` which resulted in the same `UNABLE_TO_GET_ISSUER_CERT_LOCALLY` errors. So this has nothing to do with the PR above

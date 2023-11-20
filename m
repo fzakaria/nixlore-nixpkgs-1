@@ -1,43 +1,36 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghostscript: 10.02.0 -> 10.02.1
-Date: Mon, 20 Nov 2023 22:34:58 +0000
-Message-ID: <268830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostscript: 10.02.0 -> 10.02.1
+Date: Mon, 20 Nov 2023 22:34:59 +0000
+Message-ID: <268830.patch.4df141fe3ffc@nixpkgs.nixlore.dev>
+In-Reply-To: <268830@nixpkgs.nixlore.dev>
+References: <268830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268830/commits/4df141fe3ffc5169146366ed99df93f22ad9a31c
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-46751.
-CVE-2023-46751 is a shell command injection/remote code execution risk. (see https://www.ghostscript.com/index.html)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268830
-base-commit: a1e27bbf998a9ce7b4d75f6cf5ee377c834bd162
+ pkgs/misc/ghostscript/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index b85e162efb72..daf7758b1184 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -61,11 +61,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
+-  version = "10.02.0";
++  version = "10.02.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${lib.replaceStrings ["."] [""] version}/ghostscript-${version}.tar.xz";
+-    hash = "sha512-xJNEFRBj6RWt1VoKhCwqZF2DYqXLymY70HY49L02maCMreN6nv6QWtWkHgFDU+XhsSaLeSXkMSitMNWwMTlrcQ==";
++    hash = "sha512-7g91TBvYoYQorRTqo+rYD/i5YnWvUBLnqDhPHxBJDaBW7smuPMeRp6E6JOFuVN9bzN0QnH1ToUU0u9c2CjALEQ=";
+   };
+ 
+   patches = [

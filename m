@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bfc: fix build on darwin
-Date: Mon, 20 Nov 2023 22:01:29 +0000
-Message-ID: <268776.merged.1700517689@nixpkgs.nixlore.dev>
-In-Reply-To: <268776@nixpkgs.nixlore.dev>
-References: <268776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] newsraft: init at 0.21
+Date: Mon, 20 Nov 2023 22:03:49 +0000
+Message-ID: <268804.c1819877406@nixpkgs.nixlore.dev>
+In-Reply-To: <268804@nixpkgs.nixlore.dev>
+References: <268804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268776
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268804#issuecomment-1819877406
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71d28bf1ae55faeb9f0332767b53ae7d2765d808.
+Looks good. Gave it a try and worked as expected. Nice one!

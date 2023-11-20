@@ -1,39 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.stdlib-list: 0.9.0 -> 0.10.0
-Date: Mon, 20 Nov 2023 00:22:48 +0000
-Message-ID: <268609.patch.3a2fb868d909@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: drop std-lib test dependency
+Date: Mon, 20 Nov 2023 00:22:49 +0000
+Message-ID: <268609.patch.ecab0bcab4ad@nixpkgs.nixlore.dev>
 In-Reply-To: <268609@nixpkgs.nixlore.dev>
 References: <268609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268609/commits/3a2fb868d9097760d1cebab35eaa0db4093e280a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268609/commits/ecab0bcab4ade739f0f051148af0d15c8c5a822b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypi/stdlib-list/releases/tag/v0.10.0
+This was only required for Python 3.9 support and dropped upstream back
+in 2023/01.
 ---
- pkgs/development/python-modules/stdlib-list/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/stdlib-list/default.nix b/pkgs/development/python-modules/stdlib-list/default.nix
-index 9cf75ab98ca1..86f7c6a7d629 100644
---- a/pkgs/development/python-modules/stdlib-list/default.nix
-+++ b/pkgs/development/python-modules/stdlib-list/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "stdlib-list";
--  version = "0.9.0";
-+  version = "0.10.0";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     pname = "stdlib_list";
-     inherit version;
--    hash = "sha256-mOtmE1l2yWtO4/TA7wVS67Wpl3zjAoQz23n0c4sCryY=";
-+    hash = "sha256-ZRnFDWRVE+0odle/6FbVJ/J3MxVAaR3er3eyVFmWShQ=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 1c0de1007962..04485f013993 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -460,7 +460,6 @@ in python.pkgs.buildPythonApplication rec {
+     pytestCheckHook
+     requests-mock
+     respx
+-    stdlib-list
+     syrupy
+     tomli
+     # required through tests/auth/mfa_modules/test_otp.py

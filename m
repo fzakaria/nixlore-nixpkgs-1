@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chkrootkit: 0.55 -> 0.58b
-Date: Mon, 20 Nov 2023 19:40:51 +0000
-Message-ID: <268801.patch.6ce713f67ecb@nixpkgs.nixlore.dev>
-In-Reply-To: <268801@nixpkgs.nixlore.dev>
-References: <268801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: add libglvnd to rpath
+Date: Mon, 20 Nov 2023 19:41:09 +0000
+Message-ID: <268715.rc1399666804@nixpkgs.nixlore.dev>
+In-Reply-To: <268715.rc1399641966@nixpkgs.nixlore.dev>
+References: <268715@nixpkgs.nixlore.dev> <268715.rc1399641966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268801/commits/6ce713f67ecb5a5b8fa82921cb892ba4dbaa67c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268715#discussion_r1399666804
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/chkrootkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -479,7 +480,7 @@ let
+>        # libpci (from pciutils) is needed by dlopen in angle/src/gpu_info_util/SystemInfo_libpci.cpp
+>        chromiumBinary="$libExecPath/$packageName"
+>        origRpath="$(patchelf --print-rpath "$chromiumBinary")"
+> -      patchelf --set-rpath "${lib.makeLibraryPath [ libGL vulkan-loader pciutils ]}:$origRpath" "$chromiumBinary"
+> +      patchelf --set-rpath "${lib.makeLibraryPath [ libGL libglvnd vulkan-loader pciutils ]}:$origRpath" "$chromiumBinary"
 
-diff --git a/pkgs/tools/security/chkrootkit/default.nix b/pkgs/tools/security/chkrootkit/default.nix
-index 7c3af075a552..ad14c1cd3997 100644
---- a/pkgs/tools/security/chkrootkit/default.nix
-+++ b/pkgs/tools/security/chkrootkit/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "chkrootkit";
--  version = "0.55";
-+  version = "0.58b";
- 
-   src = fetchurl {
-     url = "ftp://ftp.chkrootkit.org/pub/seg/pac/${pname}-${version}.tar.gz";
--    sha256 = "sha256-qBwChuxEkxP5U3ASAqAOgbIE/Cz0PieFhaEcEqXgJYs=";
-+    sha256 = "sha256-de0qzoHw+j6cP7ZNqw6IV+1ZJH6nVfWJhBb+ssZoB7k=";
-   };
- 
-   # TODO: a lazy work-around for linux build failure ...
+Yes, `libGL/lib` actually is just a symlink to `libglvnd/lib`. I really don't know why but this single change fixes electron-apps in Wayland for me.
+Without this change, `electron` contains just `libGL` in its runpath and then the Wayland backend fails to find and load `libEGL.so.1`. Adding `libglvnd` (which is the exact same path `libGL` links to) to the runpath somehow fixes the issue and I have no idea why.
+I guess some dynamic loader somewhere inside `electron` itself doesn't respect symlinks when searching the runpath for `libEGL.so.1`?

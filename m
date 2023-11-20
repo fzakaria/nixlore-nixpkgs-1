@@ -1,98 +1,38 @@
-From: "Legion Orsetti" <fwam@queereen.dev>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] vencord: 1.6.1 -> 1.6.2
-Date: Mon, 20 Nov 2023 09:26:30 +0000
-Message-ID: <268676.patch.34bdaaf1f0b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] strace: 6.5 -> 6.6
+Date: Mon, 20 Nov 2023 09:26:31 +0000
+Message-ID: <268676.patch.01c8900eba0d@nixpkgs.nixlore.dev>
 In-Reply-To: <268676@nixpkgs.nixlore.dev>
 References: <268676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/34bdaaf1f0b7fb6d9091472edc968ff10a8c2857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/01c8900eba0d189c3463b2825b534baa616bec39
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit afe0759ba413757fba32a5f638225cb511caa2fa)
+ChangeLog: https://github.com/strace/strace/releases/tag/v6.6
+(cherry picked from commit cc42f0e7d8b6612ae05fb3523fa1eb095c100570)
 ---
- pkgs/misc/vencord/default.nix       |  8 ++++----
- pkgs/misc/vencord/package-lock.json | 16 ++++++++--------
- 2 files changed, 12 insertions(+), 12 deletions(-)
+ pkgs/development/tools/misc/strace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vencord/default.nix b/pkgs/misc/vencord/default.nix
-index 34cd82b55292..a44b87795936 100644
---- a/pkgs/misc/vencord/default.nix
-+++ b/pkgs/misc/vencord/default.nix
-@@ -5,8 +5,8 @@
- , buildWebExtension ? false
- }:
- let
--  version = "1.6.1";
--  gitHash = "a9e67e2";
-+  version = "1.6.2";
-+  gitHash = "dd61b0c";
- in
- buildNpmPackage rec {
-   pname = "vencord";
-@@ -16,7 +16,7 @@ buildNpmPackage rec {
-     owner = "Vendicated";
-     repo = "Vencord";
-     rev = "v${version}";
--    hash = "sha256-t4+8ybPzqcCtTSukBBgvbD7HiKG4K51WPVnJg0RQbs8=";
-+    hash = "sha256-AqyUnDMIASJ/kUTeICdN94W5U0E52RFs6hM2/E8AjXI=";
+diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
+index 258e1e3304b6..3ba104230dd9 100644
+--- a/pkgs/development/tools/misc/strace/default.nix
++++ b/pkgs/development/tools/misc/strace/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "strace";
+-  version = "6.5";
++  version = "6.6";
+ 
+   src = fetchurl {
+     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-37BRcCOJ4ZeaFRiStZAa/J6Tu8HHDYTJBq3jIkypGYA=";
++    sha256 = "sha256-QhtBhsBrcFFj5k3IXycevc9nZgr4ZnKDFH1ehZ/IqWw=";
    };
  
-   ESBUILD_BINARY_PATH = lib.getExe (esbuild.overrideAttrs (final: _: {
-@@ -34,7 +34,7 @@ buildNpmPackage rec {
-   npmRebuildFlags = [ "|| true" ];
- 
-   makeCacheWritable = true;
--  npmDepsHash = "sha256-PWasfMX75emOwOtHd4FrVA6TDfFcOowXsAxgZqMsgP8=";
-+  npmDepsHash = "sha256-RzOv8LekJqX0C/AjC5ONkfkMK36bAGWFxyM9Akn1CIg=";
-   npmFlags = [ "--legacy-peer-deps" ];
-   npmBuildScript = if buildWebExtension then "buildWeb" else "build";
-   npmBuildFlags = [ "--" "--standalone" "--disable-updater" ];
-diff --git a/pkgs/misc/vencord/package-lock.json b/pkgs/misc/vencord/package-lock.json
-index 933bf6d63885..6934811f65e2 100644
---- a/pkgs/misc/vencord/package-lock.json
-+++ b/pkgs/misc/vencord/package-lock.json
-@@ -1,12 +1,12 @@
- {
-     "name": "vencord",
--    "version": "1.6.1",
-+    "version": "1.6.2",
-     "lockfileVersion": 3,
-     "requires": true,
-     "packages": {
-         "": {
-             "name": "vencord",
--            "version": "1.6.1",
-+            "version": "1.6.2",
-             "license": "GPL-3.0-or-later",
-             "dependencies": {
-                 "@sapphi-red/web-noise-suppressor": "0.3.3",
-@@ -893,9 +893,9 @@
-             "dev": true
-         },
-         "node_modules/@types/node": {
--            "version": "18.18.7",
--            "resolved": "https://registry.npmjs.org/@types/node/-/node-18.18.7.tgz",
--            "integrity": "sha512-bw+lEsxis6eqJYW8Ql6+yTqkE6RuFtsQPSe5JxXbqYRFQEER5aJA9a5UH9igqDWm3X4iLHIKOHlnAXLM4mi7uQ==",
-+            "version": "18.18.8",
-+            "resolved": "https://registry.npmjs.org/@types/node/-/node-18.18.8.tgz",
-+            "integrity": "sha512-OLGBaaK5V3VRBS1bAkMVP2/W9B+H8meUfl866OrMNQqt7wDgdpWPp5o6gmIc9pB+lIQHSq4ZL8ypeH1vPxcPaQ==",
-             "dev": true,
-             "dependencies": {
-                 "undici-types": "~5.26.4"
-@@ -4169,9 +4169,9 @@
-             }
-         },
-         "node_modules/punycode": {
--            "version": "2.3.0",
--            "resolved": "https://registry.npmjs.org/punycode/-/punycode-2.3.0.tgz",
--            "integrity": "sha512-rRV+zQD8tVFys26lAGR9WUuS4iUAngJScM+ZRSKtvl5tKeZ2t5bvdNFdNHBW9FWR4guGHlgmsZ1G7BSm2wTbuA==",
-+            "version": "2.3.1",
-+            "resolved": "https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz",
-+            "integrity": "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==",
-             "dev": true,
-             "engines": {
-                 "node": ">=6"
+   depsBuildBuild = [ buildPackages.stdenv.cc ];

@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {lib,python3Packages.}ndtypes: add `dev` output
-Date: Mon, 20 Nov 2023 12:53:47 +0000
-Message-ID: <268337.merged.1700484827@nixpkgs.nixlore.dev>
-In-Reply-To: <268337@nixpkgs.nixlore.dev>
-References: <268337@nixpkgs.nixlore.dev>
+Subject: Re: chromium/electron/element-desktop on wayland fails to find libEGL.so
+Date: Mon, 20 Nov 2023 13:39:26 +0000
+Message-ID: <268490.c1819083399@nixpkgs.nixlore.dev>
+In-Reply-To: <268490@nixpkgs.nixlore.dev>
+References: <268490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268337
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268490#issuecomment-1819083399
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f40672e68c8325e6efe7e80ee9c212fcc36d105.
+I've opened #268715 to fix this issue in `chromium` directly. This way, it should be fixed for chromium itself and all electron apps running into this issue.

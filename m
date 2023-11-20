@@ -1,15 +1,17 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ia-writer-quattro: init at unstable-2023-06-16
-Date: Mon, 20 Nov 2023 13:27:06 +0000
-Message-ID: <268647.r1739823590@nixpkgs.nixlore.dev>
-In-Reply-To: <268647@nixpkgs.nixlore.dev>
-References: <268647@nixpkgs.nixlore.dev>
+Subject: Re: No /dev/spidev0.0 after enabling device tree overlay on raspberry pi 4
+Date: Mon, 20 Nov 2023 13:27:46 +0000
+Message-ID: <268713.c1819064490@nixpkgs.nixlore.dev>
+In-Reply-To: <268713@nixpkgs.nixlore.dev>
+References: <268713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268647#pullrequestreview-1739823590
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268713#issuecomment-1819064490
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/enabling-spi-on-raspberry-pi-4/35701/2

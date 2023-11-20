@@ -1,43 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.rapidfuzz: 3.4.0 -> 3.5.2
-Date: Mon, 20 Nov 2023 16:03:10 +0000
-Message-ID: <268745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rapidfuzz-cpp: 2.1.1 -> 2.2.3
+Date: Mon, 20 Nov 2023 16:03:11 +0000
+Message-ID: <268745.patch.a8f3862611fd@nixpkgs.nixlore.dev>
+In-Reply-To: <268745@nixpkgs.nixlore.dev>
+References: <268745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268745/commits/a8f3862611fd72b8096ef08f72190a274758c448
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Diff: https://github.com/maxbachmann/RapidFuzz/compare/refs/tags/v3.4.0...v3.5.2
+Diff: https://github.com/maxbachmann/rapidfuzz-cpp/compare/v2.1.1...v2.2.3
 
-Changelog: https://github.com/maxbachmann/RapidFuzz/blob/refs/tags/v3.5.2/CHANGELOG.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/maxbachmann/rapidfuzz-cpp/blob/v2.2.3/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268745
-base-commit: bc99f0f4d6ac6efff20367e0c4b348f9e34b2b54
+ pkgs/development/libraries/rapidfuzz-cpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+index 2f4a2ee6b1d9..8375d55e4056 100644
+--- a/pkgs/development/libraries/rapidfuzz-cpp/default.nix
++++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rapidfuzz-cpp";
+-  version = "2.1.1";
++  version = "2.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "maxbachmann";
+     repo = "rapidfuzz-cpp";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-OeGn3ks+vSHt4Kdzy6kqhpFOtjoHrbPZB1BrV6Ggzz4=";
++    hash = "sha256-yEDihPvTGGL5gsd4QMYNRyfLucKLItIQM4pm6W0i2W8=";
+   };
+ 
+   nativeBuildInputs = [

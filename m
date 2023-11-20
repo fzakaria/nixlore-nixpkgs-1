@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.azure-synapse-artifacts: 0.17.0 -> 0.18.0
-Date: Mon, 20 Nov 2023 10:39:30 +0000
-Message-ID: <268672.c1818794649@nixpkgs.nixlore.dev>
-In-Reply-To: <268672@nixpkgs.nixlore.dev>
-References: <268672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inter: 3.19 -> 4.0
+Date: Mon, 20 Nov 2023 10:40:42 +0000
+Message-ID: <268638.rc1398997602@nixpkgs.nixlore.dev>
+In-Reply-To: <268638.rc1398949470@nixpkgs.nixlore.dev>
+References: <268638@nixpkgs.nixlore.dev> <268638.rc1398949470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268672#issuecomment-1818794649
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268638#discussion_r1398997602
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268672` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/data/fonts/inter/default.nix b/pkgs/data/fonts/inter/default.nix
+> @@ -2,19 +2,19 @@
+> [...]
+>  
+>    installPhase = ''
+>      runHook preInstall
+>  
+> -    mkdir -p $out/share/fonts/opentype
+> -    cp */*.otf $out/share/fonts/opentype
+> +    mkdir -p $out/share/fonts/truetype
+> +    cp Inter.ttc InterVariable*.ttf $out/share/fonts/truetype
 
-  6 packages built:
-
-- azure-cli
-- azure-cli.dist
-- python310Packages.azure-synapse-artifacts
-- python310Packages.azure-synapse-artifacts.dist
-- python311Packages.azure-synapse-artifacts
-- python311Packages.azure-synapse-artifacts.dist
+Oh cool! I didn't know about the ttc format until now. Thanks!

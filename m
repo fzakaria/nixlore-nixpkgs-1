@@ -1,15 +1,23 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: build on Darwin
-Date: Mon, 20 Nov 2023 15:22:48 +0000
-Message-ID: <268592.c1819274692@nixpkgs.nixlore.dev>
-In-Reply-To: <268592@nixpkgs.nixlore.dev>
-References: <268592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-utility-libraries: 1.3.270 -> 1.3.268
+Date: Mon, 20 Nov 2023 15:24:07 +0000
+Message-ID: <268730.c1819277379@nixpkgs.nixlore.dev>
+In-Reply-To: <268730@nixpkgs.nixlore.dev>
+References: <268730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268592#issuecomment-1819274692
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268730#issuecomment-1819277379
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked at #macos:nixos.org in Matrix, too.
+Result of `nixpkgs-review pr 268730` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- vulkan-extension-layer
+- vulkan-tools-lunarg
+- vulkan-utility-libraries
+- vulkan-validation-layers
+- vulkan-validation-layers.debug

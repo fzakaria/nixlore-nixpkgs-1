@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pykrakenapi: 0.3.1 -> 0.3.2
-Date: Mon, 20 Nov 2023 19:30:44 +0000
-Message-ID: <268775.merged.1700508644@nixpkgs.nixlore.dev>
-In-Reply-To: <268775@nixpkgs.nixlore.dev>
-References: <268775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokei: add zlib to checkInputs on Darwin
+Date: Mon, 20 Nov 2023 19:31:36 +0000
+Message-ID: <268563.c1819675480@nixpkgs.nixlore.dev>
+In-Reply-To: <268563@nixpkgs.nixlore.dev>
+References: <268563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268775
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268563#issuecomment-1819675480
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffb6c17e5cf2edf2a5f1a853f0e690206b4fd3bd.
+Result of `nixpkgs-review pr 268563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

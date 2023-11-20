@@ -1,55 +1,24 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] nixos/ipu6: add support for ipu6epmtl
-Date: Mon, 20 Nov 2023 01:57:11 +0000
-Message-ID: <268618.patch.85169ed61cb1@nixpkgs.nixlore.dev>
-In-Reply-To: <268618@nixpkgs.nixlore.dev>
-References: <268618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: Take advantage of section descriptions
+Date: Mon, 20 Nov 2023 02:03:49 +0000
+Message-ID: <268619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268618/commits/85169ed61cb1a7bca075084e3ebe3cb96e359205
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268619
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/video/webcam/ipu6.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/hardware/video/webcam/ipu6.nix b/nixos/modules/hardware/video/webcam/ipu6.nix
-index acfacfbf114d..c2dbdc217bd6 100644
---- a/nixos/modules/hardware/video/webcam/ipu6.nix
-+++ b/nixos/modules/hardware/video/webcam/ipu6.nix
-@@ -13,11 +13,12 @@ in
-     enable = mkEnableOption (lib.mdDoc "support for Intel IPU6/MIPI cameras");
- 
-     platform = mkOption {
--      type = types.enum [ "ipu6" "ipu6ep" ];
-+      type = types.enum [ "ipu6" "ipu6ep" "ipu6epmtl" ];
-       description = lib.mdDoc ''
-         Choose the version for your hardware platform.
- 
--        Use `ipu6` for Tiger Lake and `ipu6ep` for Alder Lake respectively.
-+        Use `ipu6` for Tiger Lake, `ipu6ep` for Alder Lake or Raptor Lake,
-+        and `ipu6epmtl` for Meteor Lake.
-       '';
-     };
- 
-@@ -42,14 +43,13 @@ in
- 
-       extraPackages = with pkgs.gst_all_1; [ ]
-         ++ optional (cfg.platform == "ipu6") icamerasrc-ipu6
--        ++ optional (cfg.platform == "ipu6ep") icamerasrc-ipu6ep;
-+        ++ optional (cfg.platform == "ipu6ep") icamerasrc-ipu6ep
-+        ++ optional (cfg.platform == "ipu6epmtl") icamerasrc-ipu6epmtl;
- 
-       input = {
-         pipeline = "icamerasrc";
--        format = mkIf (cfg.platform == "ipu6ep") (mkDefault "NV12");
-+        format = mkIf (cfg.platform != "ipu6") (mkDefault "NV12");
-       };
-     };
--
-   };
--
- }
+See https://github.com/nix-community/nixdoc/releases/tag/v2.6.0
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+## Things done
+- [x] Ensured that the descriptions render correctly in the manual.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268619
+base-commit: 3f21a22b5aafefa1845dec6f4a378a8f53d8681c

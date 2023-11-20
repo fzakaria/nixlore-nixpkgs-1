@@ -1,27 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Take advantage of section descriptions
-Date: Mon, 20 Nov 2023 16:17:39 +0000
-Message-ID: <268619.rc1399445076@nixpkgs.nixlore.dev>
-In-Reply-To: <268619.patch.055ba65fed8e@nixpkgs.nixlore.dev>
-References: <268619@nixpkgs.nixlore.dev> <268619.patch.055ba65fed8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: build on Darwin
+Date: Mon, 20 Nov 2023 16:17:57 +0000
+Message-ID: <268592.rc1399445463@nixpkgs.nixlore.dev>
+In-Reply-To: <268592.rc1399419670@nixpkgs.nixlore.dev>
+References: <268592@nixpkgs.nixlore.dev> <268592.rc1399419670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268619#discussion_r1399445076
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268592#discussion_r1399445463
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/gvariant.nix b/lib/gvariant.nix
-> @@ -1,16 +1,17 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/macos.patch b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/macos.patch
+> @@ -0,0 +1,69 @@
 > [...]
-> +  See [GVariant Format Strings](https://docs.gtk.org/glib/gvariant-format-strings.html) for details.
-> +
-> +  :::{.warning}
-> +  This API is not considered fully stable and it might therefore
-> +  change in backwards incompatible ways without prior notice.
-> +  :::
-> +*/
-> +
+> +index ef544803e9..69c61b3139 100644
+> +--- a/Telegram/SourceFiles/platform/mac/overlay_widget_mac.mm
+> ++++ b/Telegram/SourceFiles/platform/mac/overlay_widget_mac.mm
+> +@@ -97,9 +97,11 @@ void MacOverlayWidgetHelper::updateStyles(bool fullscreen) {
+> + 	[window setTitleVisibility:NSWindowTitleHidden];
+> + 	[window setTitlebarAppearsTransparent:YES];
+> + 	[window setStyleMask:[window styleMask] | NSWindowStyleMaskFullSizeContentView];
+> ++#if 0
 
-@linsui This now gets rendered in the Nixpkgs manual. Note that I changed the "Note" to a "Warning" here, does that sound good?
+Oh I see, that's true.

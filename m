@@ -1,44 +1,43 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] triton: 7.15.4 -> 7.16.0
-Date: Mon, 20 Nov 2023 09:26:33 +0000
-Message-ID: <268676.patch.1027ba050327@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] lib.filesystem: Don't test Nix-specific error messages
+Date: Mon, 20 Nov 2023 09:26:34 +0000
+Message-ID: <268676.patch.851b691b07bc@nixpkgs.nixlore.dev>
 In-Reply-To: <268676@nixpkgs.nixlore.dev>
 References: <268676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/1027ba0503271acf2fa618220cf4fb340571b1f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268676/commits/851b691b07bc751d3ef6debcbf8cda1f1aebc4c5
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/TritonDataCenter/node-triton/compare/7.15.4...7.16.0
-(cherry picked from commit afc06f2fe9e629b9a773f0711f8b334cd64aac7c)
----
- pkgs/tools/admin/triton/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+In https://github.com/NixOS/nix/pull/9269 the error messages change
+which would've broken this test.
 
-diff --git a/pkgs/tools/admin/triton/default.nix b/pkgs/tools/admin/triton/default.nix
-index d5841e924571..fa08d4e4bfd6 100644
---- a/pkgs/tools/admin/triton/default.nix
-+++ b/pkgs/tools/admin/triton/default.nix
-@@ -8,16 +8,16 @@
+(cherry picked from commit add254658af2e2904af0ee644a1b44b89f6c973a)
+---
+ lib/tests/filesystem.sh | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/lib/tests/filesystem.sh b/lib/tests/filesystem.sh
+index cfd333d0001b..7e7e03bc667d 100755
+--- a/lib/tests/filesystem.sh
++++ b/lib/tests/filesystem.sh
+@@ -64,8 +64,14 @@ expectSuccess "pathType $PWD/directory" '"directory"'
+ expectSuccess "pathType $PWD/regular" '"regular"'
+ expectSuccess "pathType $PWD/symlink" '"symlink"'
+ expectSuccess "pathType $PWD/fifo" '"unknown"'
+-# Different errors depending on whether the builtins.readFilePath primop is available or not
+-expectFailure "pathType $PWD/non-existent" "error: (evaluation aborted with the following error message: 'lib.filesystem.pathType: Path $PWD/non-existent does not exist.'|getting status of '$PWD/non-existent': No such file or directory)"
++
++# Only check error message when a Nixpkgs-specified error is thrown,
++# which is only the case when `readFileType` is not available
++# and the fallback implementation needs to be used.
++if [[ "$(nix-instantiate --eval --expr 'builtins ? readFileType')" == false ]]; then
++    expectFailure "pathType $PWD/non-existent" \
++        "error: evaluation aborted with the following error message: 'lib.filesystem.pathType: Path $PWD/non-existent does not exist.'"
++fi
  
- buildNpmPackage rec {
-   pname = "triton";
--  version = "7.15.4";
-+  version = "7.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "TritonDataCenter";
-     repo = "node-triton";
-     rev = version;
--    hash = "sha256-RjYJT8Iw9JZzvd2d9zh2CS27qUx12nDi12k+YuTh7tk=";
-+    hash = "sha256-JjQAf1pbNraatWvrfys3ydqk3FPOoJ5XWJH/4qgfINk=";
-   };
- 
--  npmDepsHash = "sha256-2ZTTgJ4LzmlfFoNNNPrrmna5pbREshdw5x9w5N7nasc=";
-+  npmDepsHash = "sha256-E5yJwLSNLkK3OfwJrm59C4qfrd2y3nw/45B68MVBqV8=";
- 
-   dontBuild = true;
- 
+ expectSuccess "pathIsDirectory /." "true"
+ expectSuccess "pathIsDirectory $PWD/directory" "true"

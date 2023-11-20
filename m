@@ -1,29 +1,25 @@
-From: "mara004" <mara004@users.noreply.github.com>
+From: "matusf" <matusf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-doctr[torch]: init at 0.7.0
-Date: Mon, 20 Nov 2023 23:43:39 +0000
-Message-ID: <268285.rc1399871482@nixpkgs.nixlore.dev>
-In-Reply-To: <268285.rc1399846307@nixpkgs.nixlore.dev>
-References: <268285@nixpkgs.nixlore.dev> <268285.rc1399846307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kikit: use latest shapely
+Date: Mon, 20 Nov 2023 23:52:43 +0000
+Message-ID: <268277.c1819990922@nixpkgs.nixlore.dev>
+In-Reply-To: <268277@nixpkgs.nixlore.dev>
+References: <268277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268285#discussion_r1399871482
-X-GitHub-Login: mara004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268277#issuecomment-1819990922
+X-GitHub-Login: matusf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-doctr/default.nix b/pkgs/development/python-modules/python-doctr/default.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +
-> +    # Place headers and binary downloads in the expected locations
-> +    postPatch = ''
-> +      mkdir -p data/bindings/headers
-> +      tar -xzf ${headers} -C data/bindings/headers
-> +      mkdir -p data/linux_x64
-> +      cp ${binaries} data/linux_x64/pdfium-linux-x64.tgz
-> +      cp ${binaries} pdfium-linux-x64.tgz
+Hi, sorry for the late response. I don't feel confident about upgrading a major version of a dependency, especially when the upstream project has constraints on the version. I also don't think we can rely solely on the unit tests, particularly in a dynamic language like Python. This suggestion should instead be offered to the developers of Kikit (as @jfly mentioned, we've already done that, and they plan to stop using Shapely). Therefore, I suggest we stick with the 1.x.x version.
 
-Wait, though. Caches need version info to be correct, so it would probably add more complexity than it's worth and you might as well use external data files directly.
+Regarding the tests, since I'm not a Kikit user, I don't feel confident in creating thorough tests for Kikit. I also believe they should be maintained by the upstream project rather than here. For instance, a new version of Kikit might break the tests, but that could be the desired behavior. It would be challenging to differentiate intentional changes in behavior from potential bugs.
 
-Also, this made me realize an issue (regression) in the cache logic - existing headers can't be used without a version check, otherwise this would fail to update. I'll fix this shortly, but the fix will break the assumption made by this code.
+> Maybe @matusf remembers?
+
+Yes, as you mentioned, version 1.8.5 was never packaged by nixpkgs. We selected the latest version in history that satisfied the constraints.
+
+> Perhaps a better solution is to include Shapely 1.8.5 as part of the Shapely package?
+
+Yes, if we decide to upgrade the version of Shapely, I'd prefer to move from 1.8.4 to the 1.8.5 (latest before v2).

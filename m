@@ -1,22 +1,27 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] texlive: fix dependency bug, add docs and release notes
-Date: Mon, 20 Nov 2023 10:02:24 +0000
-Message-ID: <268613.rc1398943920@nixpkgs.nixlore.dev>
-In-Reply-To: <268613.rc1398623497@nixpkgs.nixlore.dev>
-References: <268613@nixpkgs.nixlore.dev> <268613.rc1398623497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inter: 3.19 -> 4.0
+Date: Mon, 20 Nov 2023 10:07:08 +0000
+Message-ID: <268638.rc1398949470@nixpkgs.nixlore.dev>
+In-Reply-To: <268638.patch.c6a430429776@nixpkgs.nixlore.dev>
+References: <268638@nixpkgs.nixlore.dev> <268638.patch.c6a430429776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268613#discussion_r1398943920
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268638#discussion_r1398949470
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -551,6 +551,8 @@ The module update takes care of the new config syntax and the data itself (user
+> diff --git a/pkgs/data/fonts/inter/default.nix b/pkgs/data/fonts/inter/default.nix
+> @@ -2,19 +2,19 @@
+> [...]
 >  
->  - The argument `vendorSha256` of `buildGoModule` is deprecated. Use `vendorHash` instead. ([\#259999](https://github.com/NixOS/nixpkgs/pull/259999))
+>    installPhase = ''
+>      runHook preInstall
 >  
-> +- TeX Live environments can now be built with the new `texlive.withPackages` and creating custom TeX packages has been simplified.
+> -    mkdir -p $out/share/fonts/opentype
+> -    cp */*.otf $out/share/fonts/opentype
+> +    mkdir -p $out/share/fonts/truetype
+> +    cp Inter.ttc InterVariable*.ttf $out/share/fonts/truetype
 
-Should we also say `Existing custom packages are still supported.`?
+I see that you've switched to the variable font now. Should we include the non-variable otfs as a fallback too? I don't know much about the font stack but perhaps not all applications support the variable fonts?

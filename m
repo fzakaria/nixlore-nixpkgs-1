@@ -1,17 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pex: 2.1.151 -> 2.1.153
-Date: Mon, 20 Nov 2023 21:33:26 +0000
-Message-ID: <268769.r1740719253@nixpkgs.nixlore.dev>
-In-Reply-To: <268769@nixpkgs.nixlore.dev>
-References: <268769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] padre: init at 2.1.0
+Date: Mon, 20 Nov 2023 21:36:56 +0000
+Message-ID: <268679.merged.1700516216@nixpkgs.nixlore.dev>
+In-Reply-To: <268679@nixpkgs.nixlore.dev>
+References: <268679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268769#pullrequestreview-1740719253
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268679
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+Merged into master as ee20cc5e657227c02d75cc2abc1a43e7334e0b84.

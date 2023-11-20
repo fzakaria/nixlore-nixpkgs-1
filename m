@@ -1,27 +1,17 @@
-From: "carleeto" <carleeto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kinto
-Date: Mon, 20 Nov 2023 20:59:47 +0000
-Message-ID: <268808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.mitmproxy-macos: 0.3.11 -> 0.4.1, python311Packages.mitmproxy-rs: 0.3.11 -> 0.4.1
+Date: Mon, 20 Nov 2023 21:01:56 +0000
+Message-ID: <268757.r1740677976@nixpkgs.nixlore.dev>
+In-Reply-To: <268757@nixpkgs.nixlore.dev>
+References: <268757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268808
-X-GitHub-Login: carleeto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268757#pullrequestreview-1740677976
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Mac-style shortcut keys for Linux
-
-[Setup video](https://www.youtube.com/watch?v=kd4al45XD1g)
-
-**Metadata**
-
-* homepage URL: https://github.com/rbreaves/kinto
-* source URL: https://github.com/rbreaves/kinto
-* license: gpl2
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/268808
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

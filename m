@@ -1,17 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: 3.7.3 -> 3.8.0
-Date: Mon, 20 Nov 2023 20:33:11 +0000
-Message-ID: <267990.c1819763036@nixpkgs.nixlore.dev>
-In-Reply-To: <267990@nixpkgs.nixlore.dev>
-References: <267990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taler: 0.9.2 -> 0.9.3
+Date: Mon, 20 Nov 2023 20:49:14 +0000
+Message-ID: <267783.r1740662136@nixpkgs.nixlore.dev>
+In-Reply-To: <267783@nixpkgs.nixlore.dev>
+References: <267783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267990#issuecomment-1819763036
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267783#pullrequestreview-1740662136
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TileDB is not updated most probably because the newer versions are depending on cloning of external projects during configuration.
+Approved.
 
-This approach can be handy workaround for packaging TileDB - https://github.com/mujx/nheko/issues/271#issuecomment-376198319
+Note that Taler in nixpkgs is still missing libEuFin to be usable at all.
+
+Reviewed-by: astro <astro@users.noreply.github.com>

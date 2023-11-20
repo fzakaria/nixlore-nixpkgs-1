@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sxiv: add h7x4 as maintainer
-Date: Mon, 20 Nov 2023 19:26:33 +0000
-Message-ID: <268789.merged.1700508393@nixpkgs.nixlore.dev>
-In-Reply-To: <268789@nixpkgs.nixlore.dev>
-References: <268789@nixpkgs.nixlore.dev>
+Subject: Re: Packages that where maintained by jfrankenau need new maintainers
+Date: Mon, 20 Nov 2023 19:28:06 +0000
+Message-ID: <268708.c1819671185@nixpkgs.nixlore.dev>
+In-Reply-To: <268708@nixpkgs.nixlore.dev>
+References: <268708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268789
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268708#issuecomment-1819671185
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf2bc2f1546cef7a0ba2dfd4cd0c46033f620b3c.
+> I think there's a small error on `jarun`, maybe jarun is the author and `bcal` is the package?
+
+Right, fixed it.

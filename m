@@ -1,17 +1,16 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.mpris: 1.0 -> 1.1
-Date: Mon, 20 Nov 2023 20:46:41 +0000
-Message-ID: <268696.c1819779155@nixpkgs.nixlore.dev>
-In-Reply-To: <268696@nixpkgs.nixlore.dev>
-References: <268696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] newsraft: init at 0.21
+Date: Mon, 20 Nov 2023 20:48:55 +0000
+Message-ID: <268804.c1819782202@nixpkgs.nixlore.dev>
+In-Reply-To: <268804@nixpkgs.nixlore.dev>
+References: <268804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268696#issuecomment-1819779155
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268804#issuecomment-1819782202
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know, I merged https://github.com/NixOS/nixpkgs/pull/267114
-
-While I do use mpv-mpris, I'm not sure I really want to maintain it. If nobody else is interested, maybe I'll add myself.
+Also something related to the nixpkgs PRs that I've seen is that each should contain a single commit with the good convention name.
+I don't think people are squashing the commits before merging.

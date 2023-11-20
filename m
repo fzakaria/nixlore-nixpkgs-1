@@ -1,36 +1,38 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "Kamilla Ova" <me@kamillaova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mstpd: 0.0.8 -> 0.1.0
-Date: Mon, 20 Nov 2023 07:20:18 +0000
-Message-ID: <268655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add kamillaova
+Date: Mon, 20 Nov 2023 07:20:19 +0000
+Message-ID: <268655.patch.bf004a47b88d@nixpkgs.nixlore.dev>
+In-Reply-To: <268655@nixpkgs.nixlore.dev>
+References: <268655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268655/commits/bf004a47b88d852f69b3e950a39210359851ea51
 X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-- [x] Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268655
-base-commit: cfe01551540042983152c147bb158a69cbd48462
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f9c1791ab718..2606c1ce1383 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9214,6 +9214,15 @@
+     githubId = 1621930;
+     name = "Kamil Chmielewski";
+   };
++  kamillaova = {
++    name = "Kamilla Ova";
++    email = "me@kamillaova.dev";
++    github = "Kamillaova";
++    githubId = 54859825;
++    keys = [{
++      fingerprint = "B2D0 AA53 8DBE 60B0 0811  3FC0 2D52 5F67 791E 5834";
++    }];
++  };
+   kampfschlaefer = {
+     email = "arnold@arnoldarts.de";
+     github = "kampfschlaefer";

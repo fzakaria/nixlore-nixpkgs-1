@@ -1,17 +1,20 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jankaifer" <jankaifer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jankyborders: init at 1.6.0
-Date: Mon, 20 Nov 2023 20:10:24 +0000
-Message-ID: <268334.c1819729149@nixpkgs.nixlore.dev>
-In-Reply-To: <268334@nixpkgs.nixlore.dev>
-References: <268334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add package keymapp
+Date: Mon, 20 Nov 2023 20:59:49 +0000
+Message-ID: <268299.c1819795405@nixpkgs.nixlore.dev>
+In-Reply-To: <268299@nixpkgs.nixlore.dev>
+References: <268299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268334#issuecomment-1819729149
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268299#issuecomment-1819795405
+X-GitHub-Login: jankaifer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have not used nix before, but this error might be due to linking with an outdated version of SkyLight. The missing symbol was added in Ventura I think.
+Weird I verified and it works fine for me.
+Oh, I'm using `nix-dl`, it would be good to disable these things when creating a new package I guess.
 
-This would make sense... unfortunately the sdk version we're utilizing in nixpkgs looks like just [11.0](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/darwin/apple-sdk-11.0/private-frameworks.nix#L17). So this might be dependent on https://github.com/NixOS/nixpkgs/pull/229210 ?
+Will disable it and try to verify the package without it tomorrow.
+
+EDIT: tried without `nix-dl` but everything still works.

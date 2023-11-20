@@ -1,40 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.tree-sitter: 0.20.2 -> 0.20.4
-Date: Mon, 20 Nov 2023 21:49:22 +0000
-Message-ID: <268818.patch.bfa945c77942@nixpkgs.nixlore.dev>
-In-Reply-To: <268818@nixpkgs.nixlore.dev>
-References: <268818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipass: fix submodule fetching
+Date: Mon, 20 Nov 2023 21:50:19 +0000
+Message-ID: <268557.c1819859943@nixpkgs.nixlore.dev>
+In-Reply-To: <268557@nixpkgs.nixlore.dev>
+References: <268557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268818/commits/bfa945c77942ef05f07f8315e39f28024546129b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268557#issuecomment-1819859943
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tree-sitter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> while we are at it we should fix some of the vendoring. We should at least the anno dominion old libssh they are using https://github.com/canonical/multipass/blob/main/.gitmodules#L7C8-L8C1
+> 
+> 
+> 
+> Same with yaml-cpp. If the one patch they have applied is not upstream yet, we should fetch that instead.
 
-diff --git a/pkgs/development/python-modules/tree-sitter/default.nix b/pkgs/development/python-modules/tree-sitter/default.nix
-index d098859f5108..6eb833b92d50 100644
---- a/pkgs/development/python-modules/tree-sitter/default.nix
-+++ b/pkgs/development/python-modules/tree-sitter/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "tree-sitter";
--  version = "0.20.2";
-+  version = "0.20.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "tree_sitter";
-     inherit version;
--    hash = "sha256-CmwGq6pV3hdCQaR2tTYXO7ooJB0uqF0ZjTOqi/AJ8Cg=";
-+    hash = "sha256-atsSPi8+VjmbvyNZkkYzyILMQO6DRIhSALygki9xO+U=";
-   };
- 
-   nativeBuildInputs = [
+What's the best way to go about that, by adding more into the postFetch block?
+
+Perhaps we could follow up with a separate PR? I'm happy to take that on separately if need be, but if you've got a similar example that would be great 😄

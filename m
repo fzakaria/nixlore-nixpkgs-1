@@ -1,18 +1,34 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] when: init at 1.1.45
-Date: Mon, 20 Nov 2023 19:12:34 +0000
-Message-ID: <268055.r1740533077@nixpkgs.nixlore.dev>
-In-Reply-To: <268055@nixpkgs.nixlore.dev>
-References: <268055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: 3.7.3 -> 3.8.0
+Date: Mon, 20 Nov 2023 19:27:14 +0000
+Message-ID: <267990.r1740552636@nixpkgs.nixlore.dev>
+In-Reply-To: <267990@nixpkgs.nixlore.dev>
+References: <267990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268055#pullrequestreview-1740533077
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267990#pullrequestreview-1740552636
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-Would you consider moving the derivation from `pkgs/applications/misc/when/default.nix` to `pkgs/by-name/wh/when/package.nix`?
-This way you can remove the change to `pkgs/top-level/all-packages.nix`, because the derivation is detected automatically in that folder.
+Hi @l0b0 , `pytest-benchmark` needs to be added to `nativeInstallCheckInputs`:
+
+```
+diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+index 43a80425c4fd..9a7a041d0397 100644
+--- a/pkgs/development/libraries/gdal/default.nix
++++ b/pkgs/development/libraries/gdal/default.nix
+@@ -212,6 +212,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+   nativeInstallCheckInputs = with python3.pkgs; [
+     pytestCheckHook
++    pytest-benchmark
+     pytest-env
+     filelock
+     lxml
+```
+
+but some tiledb tests still fail.

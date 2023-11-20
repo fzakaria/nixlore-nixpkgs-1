@@ -1,30 +1,23 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pynitrokey: 0.4.40 -> 0.4.42
-Date: Mon, 20 Nov 2023 09:19:58 +0000
-Message-ID: <265789.r1739282690@nixpkgs.nixlore.dev>
-In-Reply-To: <265789@nixpkgs.nixlore.dev>
-References: <265789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ocrmypdf: 15.3.1 -> 15.4.0
+Date: Mon, 20 Nov 2023 16:18:43 +0000
+Message-ID: <265714.c1819378706@nixpkgs.nixlore.dev>
+In-Reply-To: <265714@nixpkgs.nixlore.dev>
+References: <265714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265789#pullrequestreview-1739282690
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265714#issuecomment-1819378706
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 265714` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 265789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  5 packages built:
 
-  8 packages built:
-
-- nitrokey-app2
-- nitrokey-app2.dist
-- pynitrokey
-- pynitrokey.dist
-- python310Packages.nethsm
-- python310Packages.nethsm.dist
-- python311Packages.nethsm
-- python311Packages.nethsm.dist
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+- ocrmypdf (python311Packages.ocrmypdf)
+- ocrmypdf.dist (python311Packages.ocrmypdf.dist)
+- paperless-ngx
+- python310Packages.ocrmypdf
+- python310Packages.ocrmypdf.dist

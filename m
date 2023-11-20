@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.easyenergy: 0.3.1 -> 1.0.0
-Date: Mon, 20 Nov 2023 22:04:20 +0000
-Message-ID: <268825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.easyenergy: 0.3.1 -> 1.0.0
+Date: Mon, 20 Nov 2023 22:04:21 +0000
+Message-ID: <268825.patch.a2d9f04b8274@nixpkgs.nixlore.dev>
+In-Reply-To: <268825@nixpkgs.nixlore.dev>
+References: <268825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268825/commits/a2d9f04b82747adf7d0cb48bb42d58c8e4aba6a8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,32 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/klaasnicolaas/python-easyenergy/compare/refs/tags/v0.3.1...v1.0.0
 
 Changelog: https://github.com/klaasnicolaas/python-easyenergy/releases/tag/v1.0.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268825
-base-commit: 71d28bf1ae55faeb9f0332767b53ae7d2765d808
+ pkgs/development/python-modules/easyenergy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/easyenergy/default.nix b/pkgs/development/python-modules/easyenergy/default.nix
+index d79bdf125c63..8b6092e13c40 100644
+--- a/pkgs/development/python-modules/easyenergy/default.nix
++++ b/pkgs/development/python-modules/easyenergy/default.nix
+@@ -13,16 +13,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "easyenergy";
+-  version = "0.3.1";
+-  format = "pyproject";
++  version = "1.0.0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.11";
+ 
+   src = fetchFromGitHub {
+     owner = "klaasnicolaas";
+     repo = "python-easyenergy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-n+dF2bR4BUpQAI+M8gPvFVZ+c5cDdAVoENSGpZtbv+M=";
++    hash = "sha256-HdCrbEk1b+FZzDoMoLcNaPFEHQfDoQsePKmESM9Qhds=";
+   };
+ 
+   postPatch = ''

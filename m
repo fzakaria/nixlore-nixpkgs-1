@@ -1,40 +1,128 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/26] Build Nim packages with lockfiles, remove nimPackages
-Date: Mon, 20 Nov 2023 10:30:08 +0000
-Message-ID: <268685@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/26] nim: invert nim1 to be a definition of nim2
+Date: Mon, 20 Nov 2023 10:30:09 +0000
+Message-ID: <268685.patch.0eab7230768e@nixpkgs.nixlore.dev>
+In-Reply-To: <268685@nixpkgs.nixlore.dev>
+References: <268685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685/commits/0eab7230768e311283c0296141b3fb5382997205
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was https://github.com/NixOS/rfcs/pull/164.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268685
-base-commit: 627dda7f87a1a6ec2a39be3ac11c009c3f759524
+ pkgs/development/compilers/nim/default.nix | 38 +++++++++++-----------
+ pkgs/top-level/all-packages.nix            |  5 +--
+ 2 files changed, 22 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
+index f0ffa4309f9f..19773ebe4999 100644
+--- a/pkgs/development/compilers/nim/default.nix
++++ b/pkgs/development/compilers/nim/default.nix
+@@ -2,8 +2,8 @@
+ # https://nim-lang.org/docs/nimc.html
+ 
+ { lib, callPackage, buildPackages, stdenv, fetchurl, fetchgit, fetchFromGitHub
+-, makeWrapper, openssl, pcre, readline, boehmgc, sqlite, Security, nim-unwrapped
+-, nim-unwrapped-2, nim }:
++, makeWrapper, openssl, pcre, readline, boehmgc, sqlite, Security
++, nim-unwrapped-2, nim-unwrapped-1, nim }:
+ 
+ let
+   parseCpu = platform:
+@@ -74,14 +74,14 @@ let
+ 
+ in {
+ 
+-  nim-unwrapped = stdenv.mkDerivation (finalAttrs: {
++  nim-unwrapped-2 = stdenv.mkDerivation (finalAttrs: {
+     pname = "nim-unwrapped";
+-    version = "1.6.14";
++    version = "2.0.0";
+     strictDeps = true;
+ 
+     src = fetchurl {
+       url = "https://nim-lang.org/download/nim-${finalAttrs.version}.tar.xz";
+-      hash = "sha256-0HDS8oriQA33/kpJ7OufRc1TmQaxB0gYVqCveo+oLck=";
++      hash = "sha256-vWEB2EADb7eOk6ad9s8/n9DCHNdUtpX/hKO0rdjtCvc=";
+     };
+ 
+     buildInputs = [ boehmgc openssl pcre readline sqlite ]
+@@ -96,7 +96,10 @@ in {
+ 
+       ./extra-mangling.patch
+       # Mangle store paths of modules to prevent runtime dependence.
+-    ] ++ lib.optional (!stdenv.hostPlatform.isWindows) ./toLocation.patch;
++
++      ./openssl.patch
++      # dlopen is widely used by Python, Ruby, Perl, ... what you're really telling me here is that your OS is fundamentally broken. That might be news for you, but it isn't for me.
++    ];
+ 
+     configurePhase = let
+       bootstrapCompiler = stdenv.mkDerivation {
+@@ -157,11 +160,11 @@ in {
+     };
+   });
+ 
+-  nim-unwrapped-2 = nim-unwrapped.overrideAttrs (finalAttrs: rec {
+-    version = "2.0.0";
++  nim-unwrapped-1 = nim-unwrapped-2.overrideAttrs (finalAttrs: prevAttrs: {
++    version = "1.6.14";
+     src = fetchurl {
+-      url = "https://nim-lang.org/download/nim-${version}.tar.xz";
+-      hash = "sha256-vWEB2EADb7eOk6ad9s8/n9DCHNdUtpX/hKO0rdjtCvc=";
++      url = "https://nim-lang.org/download/nim-${finalAttrs.version}.tar.xz";
++      hash = "sha256-0HDS8oriQA33/kpJ7OufRc1TmQaxB0gYVqCveo+oLck=";
+     };
+ 
+     patches = [
+@@ -173,10 +176,7 @@ in {
+ 
+       ./extra-mangling.patch
+       # Mangle store paths of modules to prevent runtime dependence.
+-
+-      ./openssl.patch
+-      # dlopen is widely used by Python, Ruby, Perl, ... what you're really telling me here is that your OS is fundamentally broken. That might be news for you, but it isn't for me.
+-    ];
++    ] ++ lib.optional (!stdenv.hostPlatform.isWindows) ./toLocation.patch;
+   });
+ 
+ } // (let
+@@ -312,14 +312,14 @@ in {
+     };
+ in {
+ 
+-  nim = wrapNim {
+-    nim' = buildPackages.nim-unwrapped;
+-    patches = [ ./nim.cfg.patch ];
+-  };
+-
+   nim2 = wrapNim {
+     nim' = buildPackages.nim-unwrapped-2;
+     patches = [ ./nim2.cfg.patch ];
+   };
+ 
++  nim1 = wrapNim {
++    nim' = buildPackages.nim-unwrapped-1;
++    patches = [ ./nim.cfg.patch ];
++  };
++
+ })
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3e63715b7d0..ac4931057755 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16806,8 +16806,9 @@ with pkgs;
+ 
+   inherit (callPackages ../development/compilers/nim
+                         { inherit (darwin) Security;  }
+-          ) nim-unwrapped nim-unwrapped-2 nim nim2;
+-  nimPackages = recurseIntoAttrs nim.pkgs;
++          ) nim-unwrapped-1 nim-unwrapped-2 nim1 nim2;
++  nim = nim1;
++  nimPackages = recurseIntoAttrs nim1.pkgs;
+   nim2Packages = recurseIntoAttrs nim2.pkgs;
+ 
+   nrpl = callPackage ../development/tools/nrpl { };

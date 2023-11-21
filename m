@@ -1,23 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "eth3lbert" <eth3lbert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aws2cli: fix urllib3 build
-Date: Tue, 21 Nov 2023 08:30:35 +0000
-Message-ID: <268590.rc1400192955@nixpkgs.nixlore.dev>
-In-Reply-To: <268590.patch.50de31f869fc@nixpkgs.nixlore.dev>
-References: <268590@nixpkgs.nixlore.dev> <268590.patch.50de31f869fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: fix build with clang 12+
+Date: Tue, 21 Nov 2023 08:31:26 +0000
+Message-ID: <268894.c1820452020@nixpkgs.nixlore.dev>
+In-Reply-To: <268894@nixpkgs.nixlore.dev>
+References: <268894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268590#discussion_r1400192955
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268894#issuecomment-1820452020
+X-GitHub-Login: eth3lbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-> @@ -20,7 +20,10 @@ let
->          };
->        });
->        urllib3 = prev.urllib3.overridePythonAttrs (prev: {
-> -        format = "setuptools";
-> +        pyproject = true;
+Result of `nixpkgs-review pr 268894` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-awscli2 builds without this line
+  1 package built:
+
+- ast-grep

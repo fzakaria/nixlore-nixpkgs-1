@@ -1,15 +1,17 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] mosquitto: 2.0.17 -> 2.0.18
-Date: Tue, 21 Nov 2023 11:17:05 +0000
-Message-ID: <264702.c1820721452@nixpkgs.nixlore.dev>
-In-Reply-To: <264702@nixpkgs.nixlore.dev>
-References: <264702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyqt6: 6.5.2 -> 6.6.0
+Date: Tue, 21 Nov 2023 12:58:12 +0000
+Message-ID: <264877.c1820878570@nixpkgs.nixlore.dev>
+In-Reply-To: <264877@nixpkgs.nixlore.dev>
+References: <264877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264702#issuecomment-1820721452
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264877#issuecomment-1820878570
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> Is that the right default though? Any package that uses ffado as a build dep probably doesn't want the mixer, and doesn't want to bring in a huge graphical stack as a dependency for no good reason. Whereas as user who does can simple toggle it in their config fairly easily.
+
+It's not that simple if you want to run it with nix run or the other CLI tools. Plus, toggling the mixer off by default means it doesn't get built/tested by Hydra, so breakages might be found only after a package update.

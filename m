@@ -1,19 +1,16 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdk: init at 3.0.0
-Date: Tue, 21 Nov 2023 16:45:50 +0000
-Message-ID: <268128.r1742511789@nixpkgs.nixlore.dev>
-In-Reply-To: <268128@nixpkgs.nixlore.dev>
-References: <268128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv Rust fixes
+Date: Tue, 21 Nov 2023 16:51:32 +0000
+Message-ID: <268168.c1821296401@nixpkgs.nixlore.dev>
+In-Reply-To: <268168@nixpkgs.nixlore.dev>
+References: <268168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268128#pullrequestreview-1742511789
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268168#issuecomment-1821296401
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-should be good once ci ran ^^
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+Pardon the question, but what is left to get this merged?
+Given this neatly resolves the currently present breakage of pagefind, polkadot and lldap :)

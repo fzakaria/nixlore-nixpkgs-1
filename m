@@ -1,29 +1,34 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.jupyterlab-git: 0.50.0rc0 -> 0.50.0
-Date: Tue, 21 Nov 2023 17:08:44 +0000
-Message-ID: <268990.c1821324370@nixpkgs.nixlore.dev>
-In-Reply-To: <268990@nixpkgs.nixlore.dev>
-References: <268990@nixpkgs.nixlore.dev>
+Subject: Package request: FNA3D
+Date: Tue, 21 Nov 2023 17:10:24 +0000
+Message-ID: <269002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268990#issuecomment-1821324370
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269002
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268990` at 3368ddbb run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages built successfully:
+FNA3D - 3D Graphics Library for FNA
 
-- python310Packages.jupyterlab-git
-- python311Packages.jupyterlab-git
+Kind of a niche library, but I discovered it when trying to run GameMaker on Linux. There's this AUR package for reference: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=fna3d-git
 
---------
+**Metadata**
 
-Result of `nixpkgs-review pr 268990` at 3368ddbb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* homepage URL: http://fna-xna.github.io
+* source URL: https://github.com/FNA-XNA/FNA3D
+* license: zlib
+* platforms: unix, linux, darwin
 
-  2 packages built successfully:
+**Priorities**
 
-- python310Packages.jupyterlab-git
-- python311Packages.jupyterlab-git
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269002

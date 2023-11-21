@@ -1,42 +1,123 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cutter: fix build; switch from qt5 to qt6
-Date: Tue, 21 Nov 2023 05:31:21 +0000
-Message-ID: <268874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cutter: fix build; switch from qt5 to qt6
+Date: Tue, 21 Nov 2023 05:31:22 +0000
+Message-ID: <268874.patch.e0a6355d722e@nixpkgs.nixlore.dev>
+In-Reply-To: <268874@nixpkgs.nixlore.dev>
+References: <268874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268874/commits/e0a6355d722e9aebe7b0ba0685b17321564b7d9a
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This depends on https://github.com/NixOS/nixpkgs/pull/265987
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268874
-base-commit: 10ee18ca9265cada45acfc7a6d7644cd22b82465
+ .../tools/analysis/rizin/cutter.nix           | 55 ++++++++++++++++---
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 47 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rizin/cutter.nix b/pkgs/development/tools/analysis/rizin/cutter.nix
+index f274bff6cca7..f20f77eca7a2 100644
+--- a/pkgs/development/tools/analysis/rizin/cutter.nix
++++ b/pkgs/development/tools/analysis/rizin/cutter.nix
+@@ -1,18 +1,26 @@
+-{ fetchFromGitHub, lib, mkDerivation
++{ lib
++, fetchFromGitHub
++, fetchpatch
++, stdenv
+ # for passthru.plugins
+ , pkgs
+ # nativeBuildInputs
+-, qmake, pkg-config, cmake
++, cmake
++, pkg-config
++, wrapQtAppsHook
+ # Qt
+-, qtbase, qtsvg, qtwebengine, qttools
++, qt5compat
++, qtbase
++, qtsvg
++, qttools
++, qtwebengine
+ # buildInputs
+ , graphviz
+-, rizin
+ , python3
+-, wrapQtAppsHook
++, rizin
+ }:
+ 
+-let cutter = mkDerivation rec {
++let cutter = stdenv.mkDerivation rec {
+   pname = "cutter";
+   version = "2.3.2";
+ 
+@@ -24,15 +32,43 @@ let cutter = mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ cmake qmake pkg-config python3 wrapQtAppsHook ];
+-  propagatedBuildInputs = [ python3.pkgs.pyside2 ];
+-  buildInputs = [ graphviz qtbase qttools qtsvg qtwebengine rizin python3 ];
++  patches = [
++    # tracking: https://github.com/rizinorg/cutter/pull/3268
++    (fetchpatch {
++      name = "cutter-simplify-python-binding-include-handling.patch";
++      url = "https://github.com/rizinorg/cutter/compare/7256fbb00e92ab12a24d14a92364db482ed295cb..ca5949d9d7c907185cf3d062d9fa71c34c5960d4.diff";
++      hash = "sha256-bqV2FTA8lMNpHBDXdenNx+1cLYa7MH47XKo1YatmLV4=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    python3
++    wrapQtAppsHook
++  ];
++
++  propagatedBuildInputs = [
++    python3.pkgs.pyside6
++  ];
++
++  buildInputs = [
++    graphviz
++    python3
++    qt5compat
++    qtbase
++    qtsvg
++    qttools
++    qtwebengine
++    rizin
++  ];
+ 
+   cmakeFlags = [
+     "-DCUTTER_USE_BUNDLED_RIZIN=OFF"
+     "-DCUTTER_ENABLE_PYTHON=ON"
+     "-DCUTTER_ENABLE_PYTHON_BINDINGS=ON"
+     "-DCUTTER_ENABLE_GRAPHVIZ=ON"
++    "-DCUTTER_QT6=ON"
+   ];
+ 
+   preBuild = ''
+@@ -59,5 +95,6 @@ let cutter = mkDerivation rec {
+     license = licenses.gpl3;
+     mainProgram = "cutter";
+     maintainers = with maintainers; [ mic92 dtzWill ];
++    inherit (rizin.meta) platforms;
+   };
+ }; in cutter
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d00c6eec6ddc..44c331b5b0fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19875,7 +19875,7 @@ with pkgs;
+ 
+   rizinPlugins = recurseIntoAttrs rizin.plugins;
+ 
+-  cutter = libsForQt5.callPackage ../development/tools/analysis/rizin/cutter.nix { };
++  cutter = qt6.callPackage ../development/tools/analysis/rizin/cutter.nix { };
+ 
+   cutterPlugins = recurseIntoAttrs cutter.plugins;
+ 

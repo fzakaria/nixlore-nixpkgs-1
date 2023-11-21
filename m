@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 6.29.0 -> 7.0.0
-Date: Tue, 21 Nov 2023 13:33:20 +0000
-Message-ID: <268545.merged.1700573600@nixpkgs.nixlore.dev>
-In-Reply-To: <268545@nixpkgs.nixlore.dev>
-References: <268545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hysteria: 2.2.0 -> 2.2.1
+Date: Tue, 21 Nov 2023 13:34:45 +0000
+Message-ID: <268548.r1742039914@nixpkgs.nixlore.dev>
+In-Reply-To: <268548@nixpkgs.nixlore.dev>
+References: <268548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268545
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268548#pullrequestreview-1742039914
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b56dc6becd4b0d50714eec0bd69a8050f98f5362.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

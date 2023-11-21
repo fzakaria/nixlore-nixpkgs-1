@@ -1,50 +1,50 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "inmaldrerah" <inmaldrerah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `lib.fileset.trace` should show whether directories include files by default
-Date: Tue, 21 Nov 2023 06:12:24 +0000
-Message-ID: <268878@nixpkgs.nixlore.dev>
+Subject: Build failure: darling
+Date: Tue, 21 Nov 2023 06:13:13 +0000
+Message-ID: <268879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268878
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268879
+X-GitHub-Login: inmaldrerah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+### Steps To Reproduce
 
-`lib.fileset.trace` should show whether directories include files by default.
+Steps to reproduce the behavior:
+1. build *darling* with `nix shell nixpkgs#darling`
 
-Here's an example:
-
+### Build log
 ```
-$ mkdir d d/d
-$ touch f d/f d/d/f
-
-$ nix repl -f channel:nixos-unstable
-[...]
-
-nix-repl> :a lib.fileset                                
-Added 11 variables.
-
-nix-repl> trace (difference ./. (difference ./d ./d/d))
-trace: /home/tweagysil/test/x
-trace: - d
-trace:   - d (all files in directory)
-trace: - f (regular)
+/bin/sh: /bin/mkdir: not found
 ```
+Full log: [here](https://gist.github.com/inmaldrerah/662b595450b3bea05b89863ae24d918e)
 
-The trace should instead be something like this:
+### Notify maintainers
 
+@zhaofengli
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[inme@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.1, NixOS, 23.11 (Tapir), 23.11.20231112.e44462d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - channels(inme): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
-trace: /home/tweagysil/test/x (includes files by default)
-trace: - d (excludes files by default)
-trace:   - d (all files in directory, includes files by default)
-trace: - f (regular)
-```
+### Priorities
 
-This is totally doable, just requires a bunch of time and might make everything slower (not just the tracing). So I'm not sure if this is worth having. For now just writing this down to track it.
+Add a :+1: [reaction] to [issues you find important].
 
-This issue is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/268878
+GitHub: https://github.com/NixOS/nixpkgs/issues/268879

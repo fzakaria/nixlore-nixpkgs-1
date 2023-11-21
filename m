@@ -1,26 +1,15 @@
-From: "adtya" <adtya@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smc-manjari: init at 2.200
-Date: Tue, 21 Nov 2023 13:26:37 +0000
-Message-ID: <264540.rc1400598575@nixpkgs.nixlore.dev>
-In-Reply-To: <264540.rc1395820889@nixpkgs.nixlore.dev>
-References: <264540@nixpkgs.nixlore.dev> <264540.rc1395820889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.3.9 -> 2.3.10
+Date: Tue, 21 Nov 2023 15:50:37 +0000
+Message-ID: <264435.c1821187664@nixpkgs.nixlore.dev>
+In-Reply-To: <264435@nixpkgs.nixlore.dev>
+References: <264435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264540#discussion_r1400598575
-X-GitHub-Login: adtya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264435#issuecomment-1821187664
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/smc-manjari/default.nix b/pkgs/data/fonts/smc-manjari/default.nix
-> @@ -0,0 +1,36 @@
-> +{ lib, stdenvNoCC, fetchurl, truetype ? false }:
-> +
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "smc-manjari";
-> +  version = "2.200";
-> +
-> +  src = fetchurl {
-> +    url = "https://gitlab.com/api/v4/projects/490109/jobs/artifacts/Version${version}/raw/build/manjari-Version${version}.tar.gz?job=build-tag";
-
-Updated. now it's being built from source
+@ofborg build sbcl.pkgs.iolib stumpwm sbcl

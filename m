@@ -1,31 +1,30 @@
-From: "Christian Harke" <christian@harke.ch>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pycaption: Re-enable tests
-Date: Tue, 21 Nov 2023 23:23:41 +0000
-Message-ID: <269079.patch.aeabec0219b6@nixpkgs.nixlore.dev>
-In-Reply-To: <269079@nixpkgs.nixlore.dev>
-References: <269079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/labeler.yml: autolabel jupyter stuff
+Date: Tue, 21 Nov 2023 23:28:05 +0000
+Message-ID: <269076.rc1401330144@nixpkgs.nixlore.dev>
+In-Reply-To: <269076.patch.3316d3052b2c@nixpkgs.nixlore.dev>
+References: <269076@nixpkgs.nixlore.dev> <269076.patch.3316d3052b2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269079/commits/aeabec0219b6c4b3d8a79f3b6345bd1069d2e2a9
-X-GitHub-Login: rake5k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269076#discussion_r1401330144
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycaption/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/.github/labeler.yml b/.github/labeler.yml
+> @@ -65,6 +65,12 @@
+>    - pkgs/top-level/haskell-packages.nix
+>    - pkgs/top-level/release-haskell.nix
+>  
+> +"6.topic: jupyter":
+> +  - pkgs/development/python-modules/jupyter*/**/*
+> +  - pkgs/development/python-modules/mkdocs-jupyter/*
+> +  - pkgs/applications/editors/jupyter*/**/*
 
-diff --git a/pkgs/development/python-modules/pycaption/default.nix b/pkgs/development/python-modules/pycaption/default.nix
-index db90dcce9492..ad163b9e7651 100644
---- a/pkgs/development/python-modules/pycaption/default.nix
-+++ b/pkgs/development/python-modules/pycaption/default.nix
-@@ -38,8 +38,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  doCheck = false;
--
-   meta = with lib; {
-     changelog = "https://github.com/pbs/pycaption/blob/${version}/docs/changelog.rst";
-     description = "Closed caption converter";
+I'd just separate this line 71 into two lines for clarity:
+
+```yaml
+- pkgs/applications/editors/jupyter-kernels/**/*
+- pkgs/applications/editors/jupyter/**/*
+```

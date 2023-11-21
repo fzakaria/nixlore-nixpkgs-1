@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.imageio: 2.32.0 -> 2.33.0
-Date: Tue, 21 Nov 2023 10:42:58 +0000
-Message-ID: <268651.c1820665931@nixpkgs.nixlore.dev>
-In-Reply-To: <268651@nixpkgs.nixlore.dev>
-References: <268651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.torch: choose magma at the expression level
+Date: Tue, 21 Nov 2023 10:44:54 +0000
+Message-ID: <268746.c1820669057@nixpkgs.nixlore.dev>
+In-Reply-To: <268746@nixpkgs.nixlore.dev>
+References: <268746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268651#issuecomment-1820665931
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268746#issuecomment-1820669057
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you check on the failing builds? I've already confirmed tts is still working. I just don't want to leak breakages onto master right now.
+> That's pretty much what I did: `magma-hip = magma.override. ..` is now a no-op
+
+Yes, just being clear about it because magma = magma-hip as this PR currently stands.

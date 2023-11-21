@@ -1,19 +1,17 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Hailo: fix tests
-Date: Tue, 21 Nov 2023 14:13:51 +0000
-Message-ID: <268950.r1742127981@nixpkgs.nixlore.dev>
-In-Reply-To: <268950@nixpkgs.nixlore.dev>
-References: <268950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "bazecor: init at 1.3.2"
+Date: Tue, 21 Nov 2023 14:14:13 +0000
+Message-ID: <268964.c1821004308@nixpkgs.nixlore.dev>
+In-Reply-To: <268964@nixpkgs.nixlore.dev>
+References: <268964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268950#pullrequestreview-1742127981
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268964#issuecomment-1821004308
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> When merging, use squash and insert the reason into the commit message
 
-Thanks! LGTM! 🚀
-
-Reviewed-by: zakame <zakame@users.noreply.github.com>
+Oh sorry I didn't do that!

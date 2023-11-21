@@ -1,46 +1,44 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_093/100]_libadwaita:_1.4.rc_=E2=86=92_1.4.0?=
-Date: Tue, 21 Nov 2023 19:51:21 +0000
-Message-ID: <269032.patch.b1bb52acf523@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_094/100]_orca:_45.beta2_=E2=86=92_45.0?=
+Date: Tue, 21 Nov 2023 19:51:22 +0000
+Message-ID: <269032.patch.1b0584270049@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/b1bb52acf523045722433fdea189525fb622c934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/1b0584270049d1e6ec49b6654f250453cbaa8a20
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.4.rc...1.4.0
+https://gitlab.gnome.org/GNOME/orca/-/compare/ORCA_45_BETA2...ORCA_45_0
 
-NEWS look okay. Build changes are mostly related to subprojects.
+Lots of search and replace.
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/libadwaita/default.nix | 4 ++--
+ pkgs/applications/misc/orca/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
-index 1eedd35db92f..3b4aed7a8215 100644
---- a/pkgs/development/libraries/libadwaita/default.nix
-+++ b/pkgs/development/libraries/libadwaita/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
+index 8b5505a2dc7c..a792ae7df47f 100644
+--- a/pkgs/applications/misc/orca/default.nix
++++ b/pkgs/applications/misc/orca/default.nix
+@@ -34,13 +34,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "libadwaita";
--  version = "1.4.rc";
-+  version = "1.4.0";
+ buildPythonApplication rec {
+   pname = "orca";
+-  version = "45.beta2";
++  version = "45.0";
  
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "devdoc"; # demo app
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "libadwaita";
-     rev = version;
--    hash = "sha256-VJV5kLoDXTPXb3gXz0iANmrfo+wiR4a59Z2tcjL5+/8=";
-+    hash = "sha256-LXrlTca50ALo+Nm55fwXNb4k3haLqHNnzLPc08VhA5s=";
+   format = "other";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "vH1QbS4SOeNDA7D2FY1XK0OTQfQZHB5qTjIR2kocsc4=";
++    sha256 = "xoogX42sBOlJTWy/y/YJe//s0rj3xLkQCb1EgTTphTY=";
    };
  
-   depsBuildBuild = [
+   patches = [

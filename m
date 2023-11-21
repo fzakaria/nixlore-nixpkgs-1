@@ -1,27 +1,20 @@
-From: "nyawox" <nyawox@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.tapo: init at 2.11.0 python3Packages.plugp100: init at 3.13.1
-Date: Tue, 21 Nov 2023 09:35:24 +0000
-Message-ID: <268729.rc1400280949@nixpkgs.nixlore.dev>
-In-Reply-To: <268729.rc1399439498@nixpkgs.nixlore.dev>
-References: <268729@nixpkgs.nixlore.dev> <268729.rc1399439498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] systemd: 254.3 -> 254.6
+Date: Tue, 21 Nov 2023 09:39:09 +0000
+Message-ID: <268917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268729#discussion_r1400280949
-X-GitHub-Login: nyawox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268917
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/tapo-p100/default.nix b/pkgs/servers/home-assistant/custom-components/tapo-p100/default.nix
-> @@ -0,0 +1,28 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  buildHomeAssistantComponent,
-> +  plugp100,
-> +}:
-> +buildHomeAssistantComponent rec {
-> +  pname = "tapo-p100";
+Bot-based backport to `staging-23.11`, triggered by a label in #267802.
 
-I didn't know other components can't use same domain
-At least in this case I think `tapo` is better.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268917
+base-commit: 2b6bc00026d2d5fe137455f6e843b9451c771622

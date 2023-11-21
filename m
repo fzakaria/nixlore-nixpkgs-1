@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "cch000" <cch000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dayon: 12.0.1 -> 13.0.0
-Date: Tue, 21 Nov 2023 08:00:48 +0000
-Message-ID: <266208.merged.1700553648@nixpkgs.nixlore.dev>
-In-Reply-To: <266208@nixpkgs.nixlore.dev>
-References: <266208@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch
+Date: Tue, 21 Nov 2023 10:25:33 +0000
+Message-ID: <266260.c1820637326@nixpkgs.nixlore.dev>
+In-Reply-To: <266260@nixpkgs.nixlore.dev>
+References: <266260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266208
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266260#issuecomment-1820637326
+X-GitHub-Login: cch000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37e6adc926fc74e270e86a544a41aecabb0effb1.
+Reverting to the 535.129.03 nvidia drivers fixed the issue for me.

@@ -1,42 +1,72 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.psycopg: 3.1.12 -> 3.1.13
-Date: Tue, 21 Nov 2023 02:09:54 +0000
-Message-ID: <268847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.psycopg: 3.1.12 -> 3.1.13
+Date: Tue, 21 Nov 2023 02:09:55 +0000
+Message-ID: <268847.patch.668965f913b3@nixpkgs.nixlore.dev>
+In-Reply-To: <268847@nixpkgs.nixlore.dev>
+References: <268847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268847/commits/668965f913b32f9dec8a3df19ecb150508cec5e5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/psycopg/psycopg/releases/tag/3.1.13
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268847
-base-commit: adacd04d1390c112e5eb88e08c5b75d11be6b95d
+ .../python-modules/psycopg/default.nix          | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
+index 24063596918c..b73c74ca0ae3 100644
+--- a/pkgs/development/python-modules/psycopg/default.nix
++++ b/pkgs/development/python-modules/psycopg/default.nix
+@@ -35,13 +35,13 @@
+ 
+ let
+   pname = "psycopg";
+-  version = "3.1.12";
++  version = "3.1.13";
+ 
+   src = fetchFromGitHub {
+     owner = "psycopg";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-2fd21aSCjwSwk8G0uS3cPGzLZfPVoJl2V5dG+akfCrE=";
++    hash = "sha256-N+x8RErlId1uBgXZjBBjtPxqJXGuXZEl78DKVKjhy9w=";
+   };
+ 
+   patches = [
+@@ -51,12 +51,12 @@ let
+       libc = "${stdenv.cc.libc}/lib/libc.so.6";
+     })
+ 
+-    # https://github.com/psycopg/psycopg/pull/669
+-    # mark some tests as timing remove on next version update
+     (fetchpatch {
+-      name = "mark_tests_as_timing.patch";
+-      url = "https://github.com/psycopg/psycopg/commit/00a3c640dd836328ba15931b400b012171f648c2.patch";
+-      hash = "sha256-DoVZv1yy9gHOKl0AdVLir+C+UztJZVjboLhS5af2944=";
++      # fix environment variables leaking into test environment
++      # https://github.com/psycopg/psycopg/pull/683
++      # https://github.com/psycopg/psycopg/issues/681
++      url = "https://github.com/psycopg/psycopg/commit/f060855aa6126e811de243c7213d2caff9c88123.patch";
++      hash = "sha256-QsFxK8Qasw9kbNCUUCqbOHaf53kT5NONlr28vGoPda0=";
+     })
+   ];
+ 
+@@ -188,12 +188,13 @@ buildPythonPackage rec {
+   env = {
+     postgresqlEnableTCP = 1;
+     PGUSER = "psycopg";
++    PGDATABASE = "psycopg";
+   };
+ 
+   preCheck = ''
+     cd ..
+   '' + lib.optionalString (stdenv.isLinux) ''
+-    export PSYCOPG_TEST_DSN="host=127.0.0.1 user=$PGUSER"
++    export PSYCOPG_TEST_DSN="host=/build/run/postgresql user=$PGUSER"
+   '';
+ 
+   disabledTests = [

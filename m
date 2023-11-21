@@ -1,42 +1,44 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2311: Add release notes on lib
-Date: Tue, 21 Nov 2023 05:26:55 +0000
-Message-ID: <268871.c1820264469@nixpkgs.nixlore.dev>
-In-Reply-To: <268871@nixpkgs.nixlore.dev>
-References: <268871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.{shiboken,pyside}6: 6.5.2 -> 6.6.0
+Date: Tue, 21 Nov 2023 05:29:06 +0000
+Message-ID: <268872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268871#issuecomment-1820264469
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268872
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I notably didn't include these notes on `lib.systems`, because I'm not maintaining that and barely understand it:
+## Description of changes
 
-Expand for drafty lib.systems release notes
-### Platforms
-- Added `lib.systems.equals`
-- GCC feature support for architectures `x86-64`, `x86-64-v2`, `x86-64-v3`, `x86-64-v4`, `nehalem`, `alderlake` and `znver4`
-- Better support for Rust cross compilation (https://github.com/NixOS/nixpkgs/pull/233628)
-- New elaborated platform properties:
-  - `hasSharedLibraries`
-  - `ubootArch`
-- New doubles:
-  - "mips-linux" "mips64-linux" "mips-none" "mips64-none"
-- New platforms:
-  - bluefield2
-- New examples:
-  - bluefield2
-  - gnu64_simplekernel
-  - mips64-embedded
-  - mips-embedded
-- Removed examples:
-  - mipsisa32r6-linux-gnu
-  - mipsisa32r6el-linux-gnu
-  - mipsisa64r6-linux-gnuabin32
-  - mipsisa64r6el-linux-gnuabin32
-  - mipsisa64r6-linux-gnuabi64
-  - mipsisa64r6el-linux-gnuabi64
+https://code.qt.io/cgit/pyside/pyside-setup.git/tree/doc/changelogs/changes-6.6.0
 
-Ping @alyssais @Ericson2314 @amjoseph-nixpkgs
+This allows using Pyside6 with Qt 6.6
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268872
+base-commit: 07fb3036dbc440fa60fbd4620d73df548beacf88

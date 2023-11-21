@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] maintainers: fix IDs and update github handles
-Date: Tue, 21 Nov 2023 16:54:15 +0000
-Message-ID: <264035.rc1400895526@nixpkgs.nixlore.dev>
-In-Reply-To: <264035.patch.39622e701d86@nixpkgs.nixlore.dev>
-References: <264035@nixpkgs.nixlore.dev> <264035.patch.39622e701d86@nixpkgs.nixlore.dev>
+Date: Tue, 21 Nov 2023 16:58:56 +0000
+Message-ID: <264035.rc1400901951@nixpkgs.nixlore.dev>
+In-Reply-To: <264035.rc1400895526@nixpkgs.nixlore.dev>
+References: <264035@nixpkgs.nixlore.dev> <264035.rc1400895526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264035#discussion_r1400895526
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264035#discussion_r1400901951
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >      name = "fortuneteller2k";
 >    };
 
-Already renamed https://github.com/NixOS/nixpkgs/pull/268077
+name should be `"moni"` as well

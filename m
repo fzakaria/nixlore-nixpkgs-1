@@ -1,50 +1,70 @@
-From: "deadendpl" <deadendpl@users.noreply.github.com>
+From: "deadendpl" <123810408+deadendpl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] cp-p: init
-Date: Tue, 21 Nov 2023 17:30:27 +0000
-Message-ID: <269005@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] added cp-p
+Date: Tue, 21 Nov 2023 17:30:28 +0000
+Message-ID: <269005.patch.a3613a65e3a0@nixpkgs.nixlore.dev>
+In-Reply-To: <269005@nixpkgs.nixlore.dev>
+References: <269005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269005/commits/a3613a65e3a0a81d842b507ac2e5dbe8ddb76664
 X-GitHub-Login: deadendpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-cp-p is a `cp` and `mv` command that shows progress.
-It can also be used with lf file manager
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269005
-base-commit: bc99f0f4d6ac6efff20367e0c4b348f9e34b2b54
+ pkgs/tools/misc/cp-p/default.nix | 31 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/misc/cp-p/default.nix
+
+diff --git a/pkgs/tools/misc/cp-p/default.nix b/pkgs/tools/misc/cp-p/default.nix
+new file mode 100644
+index 000000000000..67c2141819bb
+--- /dev/null
++++ b/pkgs/tools/misc/cp-p/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, stdenv
++, fetchFromGitHub }:
++
++stdenv.mkDerivation {
++  name = "cp-p";
++  pname = "cp-p";
++
++  src = fetchFromGitHub {
++    owner = "Naheel-Azawy";
++    repo = "cp-p";
++    rev = "2e97ba534a5892c47a0317a038b19bcda221e5e6";
++    sha256 = "1ki8bp33d9xf4jinr0isvkxq3i86xi1kkv2f5x54as6i0yz9w7iq";
++  };
++  
++  # this cancels automatic make
++  dontBuild = true;
++  
++  installPhase = ''
++    mkdir -p $out/bin
++    cp cp-p mv-p $out/bin/
++  '';
++
++  meta = {
++    homepage = "https://github.com/Naheel-Azawy/cp-p";
++    description = "cp (and mv), with progress";
++    license = with lib.licenses; [ gpl3Only ];
++    maintainers = with lib.maintainers; [ ];
++    platforms = lib.platforms.all;
++   }; 
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 56c6c19f31c5..6ab93854ba2c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -566,6 +566,8 @@ with pkgs;
+ 
+   copilot-cli = callPackage ../tools/admin/copilot-cli { };
+ 
++  cp-p = callPackage ../tools/misc/cp-p {};
++
+   cp210x-program = callPackage ../tools/misc/cp210x-program { };
+ 
+   cp437 = callPackage ../tools/misc/cp437 { };

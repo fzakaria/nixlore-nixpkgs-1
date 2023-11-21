@@ -1,42 +1,35 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-dict: 0.8.5 -> 0.8.6
-Date: Tue, 21 Nov 2023 14:08:03 +0000
-Message-ID: <268969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-dict: 0.8.5 -> 0.8.6
+Date: Tue, 21 Nov 2023 14:08:04 +0000
+Message-ID: <268969.patch.fb4395235846@nixpkgs.nixlore.dev>
+In-Reply-To: <268969@nixpkgs.nixlore.dev>
+References: <268969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268969/commits/fb4395235846dcf205e56f774e3c4cfe30761f19
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.xfce.org/apps/xfce4-dict/-/compare/xfce4-dict-0.8.5...xfce4-dict-0.8.6
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268969
-base-commit: b91fcd40275ff78dcf3d4a8420adfabdf02c7086
+ pkgs/desktops/xfce/applications/xfce4-dict/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/xfce4-dict/default.nix b/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
+index 65431b3917d9..5b79911e0b6e 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
+@@ -11,9 +11,9 @@
+ mkXfceDerivation {
+   category = "apps";
+   pname = "xfce4-dict";
+-  version = "0.8.5";
++  version = "0.8.6";
+ 
+-  sha256 = "sha256-sU9V2cQUFG5571c7xrVSDCxanAbbnCUg2YLZ2uzoPJ0=";
++  sha256 = "sha256-a7St9iH+jzwq/llrMJkuqwgQrDFEjqebs/N6Lxa3dkI=";
+ 
+   patches = [ ./configure-gio.patch ];
+ 

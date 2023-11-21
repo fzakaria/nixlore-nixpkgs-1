@@ -1,60 +1,44 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_040/100]_gnome.gnome-maps:_44.4_=E2=86=92_45.beta?=
-Date: Tue, 21 Nov 2023 19:50:28 +0000
-Message-ID: <269032.patch.be664aa7c4fc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_041/100]_libsecret:_0.20.5_=E2=86=92_0.21.0?=
+Date: Tue, 21 Nov 2023 19:50:29 +0000
+Message-ID: <269032.patch.0b361f99fbaf@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/be664aa7c4fc0d2e53c5458d04cf855a0a9fe02c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/0b361f99fbaf1757a7016916c8f32bf6541498ba
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/v44.4...v45.beta
+https://gitlab.gnome.org/GNOME/libsecret/-/compare/0.20.5...0.21.0
 
-Requires libportal:
-
-https://github.com/GNOME/gnome-maps/commit/7199a857bb5c7a55d3ea104a0ba6c37d4f44c77f
+No build changes (this is already ported to gi-docgen before).
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/apps/gnome-maps/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libsecret/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-maps/default.nix b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
-index 7c70759d0d5a..b89c58c58c90 100644
---- a/pkgs/desktops/gnome/apps/gnome-maps/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
-@@ -16,6 +16,7 @@
- , geoclue2
- , wrapGAppsHook4
- , desktop-file-utils
-+, libportal
- , libshumate
- , libsecret
- , libsoup_3
-@@ -27,11 +28,11 @@
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index 3dfb0c295b1f..8760c3f91633 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -24,13 +24,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-maps";
--  version = "44.4";
-+  version = "45.beta";
+   pname = "libsecret";
+-  version = "0.20.5";
++  version = "0.21.0";
+ 
+   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-3admgmWnCVKWDElRnPv7+jV2gyb8W4CyYX8U/7LJuHM=";
-+    hash = "sha256-EwvUOm2KB7ScipDvOAqmtZh2GyjaPeRYDvclNUg1dfE=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "P7PONA/NfbVNh8iT5pv8Kx9uTUsnkGX/5m2snw/RK00=";
++    sha256 = "JzWynRzA5bErqQvuiL0hd0rI20rhpLcW9GxAnBmhRhM=";
    };
  
-   doCheck = true;
-@@ -57,6 +58,7 @@ stdenv.mkDerivation rec {
-     gjs
-     gsettings-desktop-schemas
-     gtk4
-+    libportal
-     libshumate
-     libgweather
-     libadwaita
+   depsBuildBuild = [

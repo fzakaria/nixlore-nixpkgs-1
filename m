@@ -1,44 +1,84 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.guidance: 0.0.64 -> 0.1.6; python311Packages.pyformlang: init at 1.0.4
-Date: Tue, 21 Nov 2023 05:05:38 +0000
-Message-ID: <268868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.pyformlang: init at 1.0.4
+Date: Tue, 21 Nov 2023 05:05:39 +0000
+Message-ID: <268868.patch.65269514de46@nixpkgs.nixlore.dev>
+In-Reply-To: <268868@nixpkgs.nixlore.dev>
+References: <268868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268868/commits/65269514de46e8a5ce5ba93e90a742f7b848ccd2
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://github.com/guidance-ai/guidance/compare/refs/tags/0.0.64...0.1.6
-
-Changelog: https://github.com/microsoft/guidance/releases/tag/refs/tags/0.1.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268868
-base-commit: 29c52e1af8d996a102b8882dafb324051cb531ad
+ .../python-modules/pyformlang/default.nix     | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyformlang/default.nix
+
+diff --git a/pkgs/development/python-modules/pyformlang/default.nix b/pkgs/development/python-modules/pyformlang/default.nix
+new file mode 100644
+index 000000000000..d4a055d459cd
+--- /dev/null
++++ b/pkgs/development/python-modules/pyformlang/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++, wheel
++, networkx
++, numpy
++, pydot
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pyformlang";
++  version = "1.0.4";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-ysX6c8q26bcQyq6GgKBKxTdp00j+4ypb3mgM2cqCmBs=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    networkx
++    numpy
++    pydot
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pyformlang" ];
++
++  meta = with lib; {
++    description = "A python framework for formal grammars";
++    homepage = "https://pypi.org/project/pyformlang/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ natsukium ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 075586b9db5c..12ddb9534e33 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9319,6 +9319,8 @@ self: super: with self; {
+ 
+   pyfluidsynth = callPackage ../development/python-modules/pyfluidsynth { };
+ 
++  pyformlang = callPackage ../development/python-modules/pyformlang { };
++
+   pyfreedompro = callPackage ../development/python-modules/pyfreedompro { };
+ 
+   pygments-style-github = callPackage ../development/python-modules/pygments-style-github { };

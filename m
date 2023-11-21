@@ -1,18 +1,54 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.torch: choose magma at the expression level
-Date: Tue, 21 Nov 2023 14:48:30 +0000
-Message-ID: <268746.c1821069383@nixpkgs.nixlore.dev>
-In-Reply-To: <268746@nixpkgs.nixlore.dev>
-References: <268746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maestral-gui: fix crash on wayland by using `qtwayland` and `qt6.callPackage`
+Date: Tue, 21 Nov 2023 14:51:44 +0000
+Message-ID: <268978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268746#issuecomment-1821069383
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268978
+X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The users consume python3Packages.torch which uses magma-cuda-static btw
+## Description of changes
 
-Yes, if the user is using ``torchWithCuda`` (or ``torch`` with ``config.cudaSupport``) then it uses ``magma-cuda-static``.
-This does not account for the user using *just* ``magma-cuda`` or ``magma`` with ``config.cudaSupport = true``.
+fixes #268977
+
+The derivation is using `qt6` but it is (wrongly) called by `libsForQt5.callPackage` instead of `qt6.callPackage`.
+Also `qtwayland` was missing from the input, resulting on the build not linking to the `wayland` QPA platform, leading to crash on startup (on wayland).
+
+This PR fixes the above.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268978
+base-commit: 20a73f36fa616bfda0c515e6081d6e0769aa4a14

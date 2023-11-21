@@ -1,47 +1,47 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/34] libmusicbrainz5: Fix build with libxml2 2.12
-Date: Tue, 21 Nov 2023 21:30:27 +0000
-Message-ID: <269060.patch.308b8cda34b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/34] libvisio: fix build with libxml2 2.12
+Date: Tue, 21 Nov 2023 21:30:28 +0000
+Message-ID: <269060.patch.9c10c9d03c55@nixpkgs.nixlore.dev>
 In-Reply-To: <269060@nixpkgs.nixlore.dev>
 References: <269060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060/commits/308b8cda34b081498a0cc4c4ba384071c3c99a26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060/commits/9c10c9d03c55c0e64e1a783a70cd93f1a6f1b4e4
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libmusicbrainz/5.x.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libvisio/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/libraries/libmusicbrainz/5.x.nix b/pkgs/development/libraries/libmusicbrainz/5.x.nix
-index 3e7a2f1a0ba0..14a6cc16c837 100644
---- a/pkgs/development/libraries/libmusicbrainz/5.x.nix
-+++ b/pkgs/development/libraries/libmusicbrainz/5.x.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, neon, libdiscid, libxml2, pkg-config }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, neon, libdiscid, libxml2, pkg-config }:
- 
- stdenv.mkDerivation rec {
-   version = "5.1.0";
-@@ -14,6 +14,18 @@ stdenv.mkDerivation rec {
-     rev    = "release-${version}";
+diff --git a/pkgs/development/libraries/libvisio/default.nix b/pkgs/development/libraries/libvisio/default.nix
+index b9856e90edc9..c28f573d8ef9 100644
+--- a/pkgs/development/libraries/libvisio/default.nix
++++ b/pkgs/development/libraries/libvisio/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , boost
+ , libwpd
+ , libwpg
+@@ -26,6 +27,16 @@ stdenv.mkDerivation rec {
+     sha256 = "0k7adcbbf27l7n453cca1m6s9yj6qvb5j6bsg2db09ybf3w8vbwg";
    };
  
 +  patches = [
 +    # Fix build with libxml2 2.12
++    # https://gerrit.libreoffice.org/c/libvisio/+/160542
 +    (fetchpatch {
-+      url = "https://github.com/metabrainz/libmusicbrainz/commit/9ba00067a15479a52262a5126bcb6889da5884b7.patch";
-+      hash = "sha256-4VxTohLpjUNnNZGIoRpBjUz71mLP3blg4oFL7itnJnY=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/metabrainz/libmusicbrainz/commit/558c9ba0e6d702d5c877f75be98176f57abf1b02.patch";
-+      hash = "sha256-hKYY4BJLh/Real3NugLwzc4gPBQ3NB/F63iI/aV8Wh8=";
++      url = "https://gerrit.libreoffice.org/changes/libvisio~160542/revisions/2/patch?download";
++      decode = "base64 -d";
++      hash = "sha256-b7Ird68pHpMJg5K1rZfYcFSlMkGydjgiyzSLw+pzIis=";
 +    })
 +  ];
 +
-   dontUseCmakeBuildDir=true;
- 
-   meta = with lib; {
+   strictDeps = true;
+   nativeBuildInputs = [ pkg-config doxygen perl gperf ];
+   buildInputs = [ boost libwpd libwpg zlib librevenge libxml2 icu cppunit ];

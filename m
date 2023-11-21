@@ -1,15 +1,15 @@
-From: "AnthonyRonning" <AnthonyRonning@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wrangler
-Date: Mon, 20 Nov 2023 22:02:37 +0000
-Message-ID: <265653.c1819875809@nixpkgs.nixlore.dev>
-In-Reply-To: <265653@nixpkgs.nixlore.dev>
-References: <265653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut: init at 2.0.0
+Date: Tue, 21 Nov 2023 01:04:25 +0000
+Message-ID: <265978.merged.1700528665@nixpkgs.nixlore.dev>
+In-Reply-To: <265978@nixpkgs.nixlore.dev>
+References: <265978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265653#issuecomment-1819875809
-X-GitHub-Login: AnthonyRonning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265978
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pointed to the old version as well and that works for me, thank you!
+Merged into master as 59e9326a82e6d1443de4a7d714640d87783d4873.

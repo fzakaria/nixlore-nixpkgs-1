@@ -1,42 +1,44 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_087/100]_evolution:_3.49.3_=E2=86=92_3.50.0?=
-Date: Tue, 21 Nov 2023 19:51:15 +0000
-Message-ID: <269032.patch.864ebe5734c8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_088/100]_gnome.gdm:_45.beta_=E2=86=92_45.0.1?=
+Date: Tue, 21 Nov 2023 19:51:16 +0000
+Message-ID: <269032.patch.a62dfdf779fa@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/864ebe5734c878e92f0da430b48fa5827684e1b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/a62dfdf779fa653ab93f302bd8563357738ac690
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution/-/compare/3.49.3...3.50.0
+https://gitlab.gnome.org/GNOME/gdm/-/compare/45.beta...45.0.1
 
-No build changes.
+Crasher fix.
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- .../networking/mailreaders/evolution/evolution/default.nix    | 4 ++--
+ pkgs/desktops/gnome/core/gdm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-index a6e4a32ce67e..315843eae107 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-@@ -44,11 +44,11 @@
+diff --git a/pkgs/desktops/gnome/core/gdm/default.nix b/pkgs/desktops/gnome/core/gdm/default.nix
+index a9b168c71797..f44278f896c3 100644
+--- a/pkgs/desktops/gnome/core/gdm/default.nix
++++ b/pkgs/desktops/gnome/core/gdm/default.nix
+@@ -43,13 +43,13 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "evolution";
--  version = "3.49.3";
-+  version = "3.50.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gdm";
+-  version = "45.beta";
++  version = "45.0.1";
+ 
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "CMcUFsH7+LAiTZxzYCpEUhjvGl/5nex8fTpB4MTlpxs=";
-+    sha256 = "HrG3gFLK6+CtGmJABE82unjAiBNX6z5GIL8/J9lK3oo=";
+     url = "mirror://gnome/sources/gdm/${lib.versions.major finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
+-    sha256 = "WVHCSlZMqKCYIFPX6iX72MpB9Re5wSTAra6mqDk1qVs=";
++    sha256 = "ZXJXjAXjxladbtJp994qrzoDVldlRYbYJDkHu3pv+oU=";
    };
  
-   nativeBuildInputs = [
+   mesonFlags = [

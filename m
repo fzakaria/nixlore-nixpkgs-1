@@ -1,45 +1,44 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.openllm: 0.3.9 -> 0.4.22; python311Packages.httpx-auth: init at 0.18.0
-Date: Tue, 21 Nov 2023 04:45:31 +0000
-Message-ID: <268863.c1820233526@nixpkgs.nixlore.dev>
-In-Reply-To: <268863@nixpkgs.nixlore.dev>
-References: <268863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mdbook-footnote: init 0.1.1
+Date: Tue, 21 Nov 2023 04:48:52 +0000
+Message-ID: <268866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268863#issuecomment-1820233526
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268866
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268863` at 4b7646bb run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  2 packages failed to build:
+Added new package mdbook-footnote version 0.1.1. mdbook-footnote is a preprocessor for mdbook to support the inclusion of automatically numbered footnotes.
 
-- python310Packages.httpx-auth <https://gist.github.com/natsukium/4f8c50e6a5fc46344ebc42265f54b64d>
-- python311Packages.httpx-auth <https://gist.github.com/natsukium/9d50bd7c58941c058fd7076e6ea68ebd>
+https://github.com/daviddrysdale/mdbook-footnote
 
-  4 packages built successfully:
+## Things done
 
-- python310Packages.openllm-client
-- python310Packages.openllm-core
-- python311Packages.openllm-client
-- python311Packages.openllm-core
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 268863` at 4b7646bb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- python310Packages.openllm <https://gist.github.com/natsukium/6c2ddf6322d55355af8a26365a21ab97>
-
-  7 packages built successfully:
-
-- python310Packages.httpx-auth
-- python310Packages.openllm-client
-- python310Packages.openllm-core
-- python311Packages.httpx-auth
-- python311Packages.openllm
-- python311Packages.openllm-client
-- python311Packages.openllm-core
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268866
+base-commit: 0d42e5bc5f30352bcf5fc1142dfe9974e0ed055c

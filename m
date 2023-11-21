@@ -1,15 +1,15 @@
-From: "montchr" <montchr@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow configuring NPM without installing any NPM package
-Date: Tue, 21 Nov 2023 19:41:20 +0000
-Message-ID: <264708.c1821570488@nixpkgs.nixlore.dev>
-In-Reply-To: <264708@nixpkgs.nixlore.dev>
-References: <264708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] papirus-icon-theme: 20230901 -> 20231101
+Date: Tue, 21 Nov 2023 19:48:25 +0000
+Message-ID: <264845.merged.1700596105@nixpkgs.nixlore.dev>
+In-Reply-To: <264845@nixpkgs.nixlore.dev>
+References: <264845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264708#issuecomment-1821570488
-X-GitHub-Login: montchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264845
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related: #129632
+Merged into master as 489d27a23593088f2e2c1ce99ac5b98816996375.

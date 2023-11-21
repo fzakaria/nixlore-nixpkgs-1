@@ -1,26 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.tapo: init at 2.11.0 python3Packages.plugp100: init at 3.13.1
-Date: Tue, 21 Nov 2023 10:46:30 +0000
-Message-ID: <268729.rc1400385591@nixpkgs.nixlore.dev>
-In-Reply-To: <268729.rc1399439498@nixpkgs.nixlore.dev>
-References: <268729@nixpkgs.nixlore.dev> <268729.rc1399439498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zsteg: 0.2.2 -> 0.2.13, fixing missing runtime dependency, update meta
+Date: Tue, 21 Nov 2023 10:46:50 +0000
+Message-ID: <268784.rc1400386110@nixpkgs.nixlore.dev>
+In-Reply-To: <268784.patch.f929a8a71305@nixpkgs.nixlore.dev>
+References: <268784@nixpkgs.nixlore.dev> <268784.patch.f929a8a71305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268729#discussion_r1400385591
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268784#discussion_r1400386110
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/tapo-p100/default.nix b/pkgs/servers/home-assistant/custom-components/tapo-p100/default.nix
-> @@ -0,0 +1,28 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  buildHomeAssistantComponent,
-> +  plugp100,
-> +}:
-> +buildHomeAssistantComponent rec {
-> +  pname = "tapo-p100";
+> diff --git a/pkgs/tools/security/zsteg/Gemfile.lock b/pkgs/tools/security/zsteg/Gemfile.lock
+> @@ -1,19 +1,25 @@
+> [...]
+> +    zsteg (0.2.13)
+> +      iostruct (>= 0.0.5)
+> +      prime
+> +      zpng (>= 0.4.5)
+>  
+>  PLATFORMS
+> -  ruby
+> +  x86_64-linux
 
-This is because multiple components can't really share the same `custom_components/<domain>/` directory. At least I think that it wouldn't work.
+Is this because you have tested on x86_64-linux only? (and sadly, I will have done it on x86_64-linux only as well)
+I do not think `zsteg` requires platform being x86_64-linux. If not, please update `meta.platforms` to require `x86_64-linux`

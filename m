@@ -1,15 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "RTUnreal" <RTUnreal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gex: 0.6.3. -> 0.6.4
-Date: Tue, 21 Nov 2023 17:27:24 +0000
-Message-ID: <267275.merged.1700587644@nixpkgs.nixlore.dev>
-In-Reply-To: <267275@nixpkgs.nixlore.dev>
-References: <267275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] factorio: add dynamic game-password and login credentials loading
+Date: Tue, 21 Nov 2023 19:36:32 +0000
+Message-ID: <267445.c1821564339@nixpkgs.nixlore.dev>
+In-Reply-To: <267445@nixpkgs.nixlore.dev>
+References: <267445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267275
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267445#issuecomment-1821564339
+X-GitHub-Login: RTUnreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6713d6ae51095fb973436b961234fcf5cf7ae49.
+retested with:
+https://github.com/RTUnreal/nixconfig/commit/297494d62de3ceca9922776cdfcd656f7fa11a58

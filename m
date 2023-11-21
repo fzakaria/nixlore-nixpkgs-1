@@ -1,17 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: 1.8.0 -> 1.8.5
-Date: Tue, 21 Nov 2023 10:09:23 +0000
-Message-ID: <268908.r1741592964@nixpkgs.nixlore.dev>
-In-Reply-To: <268908@nixpkgs.nixlore.dev>
-References: <268908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: do not use __FILE__ as a path to headers location
+Date: Tue, 21 Nov 2023 10:09:56 +0000
+Message-ID: <268920.rc1400332998@nixpkgs.nixlore.dev>
+In-Reply-To: <268920.patch.30bdf7a79ee5@nixpkgs.nixlore.dev>
+References: <268920@nixpkgs.nixlore.dev> <268920.patch.30bdf7a79ee5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268908#pullrequestreview-1741592964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268920#discussion_r1400332998
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
+> @@ -70,6 +70,14 @@ in stdenv.mkDerivation rec {
+>      cargoCheckHook
+>    ];
+>  
+> +  # Sometimes -fmacro-prefix-map= can redirect __FILE__ to non-existent
+> +  # paths. This breaks packages like `python3.pkgs.deltachat`. We embed
+> +  # absolute path to headers by expanding `__FILE`.
+> +  postInstall = ''
+> +   substituteInPlace $out/include/deltachat.h \
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+    substituteInPlace $out/include/deltachat.h \
+```

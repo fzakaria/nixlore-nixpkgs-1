@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "bazecor: init at 1.3.2"
-Date: Tue, 21 Nov 2023 14:10:59 +0000
-Message-ID: <268964.c1820998856@nixpkgs.nixlore.dev>
-In-Reply-To: <268964@nixpkgs.nixlore.dev>
-References: <268964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi-protect-backup: 0.10.1 -> 0.10.2
+Date: Tue, 21 Nov 2023 14:12:12 +0000
+Message-ID: <268926.r1742124388@nixpkgs.nixlore.dev>
+In-Reply-To: <268926@nixpkgs.nixlore.dev>
+References: <268926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268964#issuecomment-1820998856
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268926#pullrequestreview-1742124388
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I restarted all CI jobs from other PR's that failed. For future reference, here's a failing CI run result: https://github.com/NixOS/nixpkgs/actions/runs/6944912028/attempts/1#summary-18893104856
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

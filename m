@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-annex-remote-rclone: 0.7 -> 0.8
-Date: Tue, 21 Nov 2023 03:14:42 +0000
-Message-ID: <268855.patch.3428de976f46@nixpkgs.nixlore.dev>
-In-Reply-To: <268855@nixpkgs.nixlore.dev>
-References: <268855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gvisor: 20221102.1 -> 20231113.0
+Date: Tue, 21 Nov 2023 03:14:56 +0000
+Message-ID: <268853.rc1399979476@nixpkgs.nixlore.dev>
+In-Reply-To: <268853.rc1399977294@nixpkgs.nixlore.dev>
+References: <268853@nixpkgs.nixlore.dev> <268853.rc1399977294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268855/commits/3428de976f463894d7bb3232317a71a9c9e3074c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268853#discussion_r1399979476
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-annex-remote-rclone/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
+> @@ -18,11 +18,11 @@ buildGoModule rec {
+>    src = fetchFromGitHub {
+>      owner = "google";
+>      repo = "gvisor";
+> -    rev = "bf8eeee3a9eb966bc72c773da060a3c8bb73b8ff";
+> -    sha256 = "sha256-rADQsJ+AnBVlfQURGJl1xR6Ad5NyRWSrBSpOFMRld+o=";
+> +    rev = "cdaf5c462c4040ed4cc88989e43f7d373acb9d24";
 
-diff --git a/pkgs/applications/version-management/git-annex-remote-rclone/default.nix b/pkgs/applications/version-management/git-annex-remote-rclone/default.nix
-index e05bed928889..f1c9536de9fa 100644
---- a/pkgs/applications/version-management/git-annex-remote-rclone/default.nix
-+++ b/pkgs/applications/version-management/git-annex-remote-rclone/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "git-annex-remote-rclone";
--  version = "0.7";
-+  version = "0.8";
- 
-   src = fetchFromGitHub {
-     owner = "DanielDent";
-     repo = "git-annex-remote-rclone";
-     rev = "v${version}";
--    sha256 = "sha256-H2C4zjM+kbC9qPl1F+bSnepuqANjZd1sz6XxOTkVVkU=";
-+    sha256 = "sha256-B6x67XXE4BHd3x7a8pQlqPPmpy0c62ziDAldB4QpqQ4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+gvisor tracks synthetic branch [`go`](https://github.com/google/gvisor/commits/go) because the release branches don't work with the normal go toolchain.
+
+That commit is latest "Merge release-20231113.0-* (automated)" on the `go` branch: google/gvisor@cdaf5c462c4040ed4cc88989e43f7d373acb9d24.

@@ -1,38 +1,27 @@
-From: "Yannick Markus" <ym@ymarkus.dev>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpi-imager: 1.8.1 -> 1.8.3
-Date: Tue, 21 Nov 2023 09:02:34 +0000
-Message-ID: <268914.patch.808a52fb9b51@nixpkgs.nixlore.dev>
-In-Reply-To: <268914@nixpkgs.nixlore.dev>
-References: <268914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.torch: choose magma at the expression level
+Date: Tue, 21 Nov 2023 09:03:33 +0000
+Message-ID: <268746.rc1400237714@nixpkgs.nixlore.dev>
+In-Reply-To: <268746.rc1399838088@nixpkgs.nixlore.dev>
+References: <268746@nixpkgs.nixlore.dev> <268746.rc1399838088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268914/commits/808a52fb9b5115ff49e268f55a9e2002571c22d3
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268746#discussion_r1400237714
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rpi-imager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+> @@ -164,7 +161,11 @@ stdenv.mkDerivation {
+> [...]
+>      maintainers = with maintainers; [ connorbaker ];
+> -    # CUDA and ROCm are mutually exclusive
+> -    broken = cudaSupport && rocmSupport || cudaSupport && strings.versionOlder cudaVersion "9";
+> +
+> +    # Cf. https://bitbucket.org/icl/magma/src/fcfe5aa61c1a4c664b36a73ebabbdbab82765e9f/CMakeLists.txt#lines-20
+> +    broken =
+> +      !(cudaSupport || rocmSupport) # At least one back-end enabled
+> +      || (cudaSupport && rocmSupport) # Mutually exclusive
 
-diff --git a/pkgs/tools/misc/rpi-imager/default.nix b/pkgs/tools/misc/rpi-imager/default.nix
-index 579aa7fcc5e9..455113c45e68 100644
---- a/pkgs/tools/misc/rpi-imager/default.nix
-+++ b/pkgs/tools/misc/rpi-imager/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rpi-imager";
--  version = "1.8.1";
-+  version = "1.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = finalAttrs.pname;
-     rev = "refs/tags/v${finalAttrs.version}";
--    sha256 = "sha256-drHiZ0eYYvJg6/v3oEozGAbBKm1KLpec+kYZWwpT9yM=";
-+    sha256 = "sha256-+8jSKYy3w+S7BP7q+K5UYXa8Fp6uNEya47ssYkVCHH4=";
-   };
- 
-   nativeBuildInputs = [
+I'd actually much rather keep `broken` because I don't feel sufficiently familiar with magma to attempt constraining the user in what they can try and achieve with overrides. With `broken` we just signal we expect certain configurations of inputs to fail everything else being constant

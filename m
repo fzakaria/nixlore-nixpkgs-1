@@ -1,55 +1,78 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_081/100]_gnome.mutter:_45.beta.1_=E2=86=92_45.rc?=
-Date: Tue, 21 Nov 2023 19:51:09 +0000
-Message-ID: <269032.patch.cccb4e6dfdb7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_082/100]_libcloudproviders:_0.3.1_=E2=86=92_0.3.4?=
+Date: Tue, 21 Nov 2023 19:51:10 +0000
+Message-ID: <269032.patch.6e91958614f4@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/cccb4e6dfdb75e6db03a12b2a811657867f24240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/6e91958614f4ba8d67791448f2a4f7ef5bea853d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/compare/45.beta.1...45.rc
+https://gitlab.gnome.org/World/libcloudproviders/-/compare/0.3.1...0.3.4
 
-Added Meta Toolkit (MTK) library
+- A new way to register providers using .desktop files:
+  https://gitlab.gnome.org/World/libcloudproviders/-/commit/6e839d09b10225a05c8db52a9d0acea80299dc2a
+
+  As before, this is done by monitoring `XDG_DATA_DIRS`.
+  We just need to link `share/applications` in addition to `share/cloud-providers`,
+  which is already the case for most DEs.
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/core/mutter/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ .../libraries/libcloudproviders/default.nix   | 27 ++++++++++++++++---
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
-index 91179396048c..7ccebb839fbc 100644
---- a/pkgs/desktops/gnome/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/default.nix
-@@ -67,13 +67,13 @@
+diff --git a/pkgs/development/libraries/libcloudproviders/default.nix b/pkgs/development/libraries/libcloudproviders/default.nix
+index 41a51f001451..c85ae6d150e4 100644
+--- a/pkgs/development/libraries/libcloudproviders/default.nix
++++ b/pkgs/development/libraries/libcloudproviders/default.nix
+@@ -1,14 +1,27 @@
+-{ lib, stdenv, fetchurl, meson, ninja, pkg-config, gobject-introspection, vala, gtk-doc, docbook_xsl, glib, mesonEmulatorHook }:
++{ stdenv
++, lib
++, fetchurl
++, meson
++, ninja
++, pkg-config
++, gobject-introspection
++, vala
++, gtk-doc
++, docbook_xsl
++, glib
++, mesonEmulatorHook
++, gnome
++}:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mutter";
--  version = "45.beta.1";
-+  version = "45.rc";
+ # TODO: Add installed tests once https://gitlab.gnome.org/World/libcloudproviders/issues/4 is fixed
  
-   outputs = [ "out" "dev" "man" "devdoc" ];
+ stdenv.mkDerivation rec {
+   pname = "libcloudproviders";
+-  version = "0.3.1";
++  version = "0.3.4";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
--    sha256 = "n5OWijQm4DiCeIo3J7DKZ9zGaKkXddzUeRj5zylcFM4=";
-+    sha256 = "fKGtpMnI7APbQuTG1fOimqlrv7Y5F7pDlIAXIIzXFg8=";
+-    url = "https://gitlab.gnome.org/World/${pname}/repository/archive.tar.gz?ref=${version}";
+-    sha256 = "0zazjhj3xbwxyzi2b2aws7qdnwn092zg9yrk9v3wd19m3mxq5na3";
++    url = "mirror://gnome/sources/libcloudproviders/${lib.versions.majorMinor version}/libcloudproviders-${version}.tar.xz";
++    sha256 = "49cWDD5F/jIWwHx5iLtPyBOXwy0fxhE68O3+hjIDn2U=";
    };
  
-   mesonFlags = [
-@@ -163,10 +163,6 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [ "out" "dev" "devdoc" ];
+@@ -32,6 +45,12 @@ stdenv.mkDerivation rec {
  
-   postPatch = ''
-     patchShebangs src/backends/native/gen-default-modes.py
--
--    # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3142
--    substituteInPlace meson.build \
--      --replace "dependency('sysprof-4')" "dependency('sysprof-6')"
-   '';
+   buildInputs = [ glib ];
  
-   postInstall = ''
++  passthru = {
++    updateScript = gnome.updateScript {
++      packageName = "libcloudproviders";
++    };
++  };
++
+   meta = with lib; {
+     description = "DBus API that allows cloud storage sync clients to expose their services";
+     homepage = "https://gitlab.gnome.org/World/libcloudproviders";

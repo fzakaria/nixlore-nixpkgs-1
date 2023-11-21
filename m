@@ -1,29 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.jupyterlab-git: 0.42.0 -> 0.50.0rc0
-Date: Tue, 21 Nov 2023 09:30:14 +0000
-Message-ID: <262742.c1820544436@nixpkgs.nixlore.dev>
+Date: Tue, 21 Nov 2023 09:40:50 +0000
+Message-ID: <262742.r1741525142@nixpkgs.nixlore.dev>
 In-Reply-To: <262742@nixpkgs.nixlore.dev>
 References: <262742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262742#issuecomment-1820544436
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262742#pullrequestreview-1741525142
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262742` at 8dcd50a2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
+Result of `nixpkgs-review pr 262742` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- python310Packages.jupyterlab-git
-- python311Packages.jupyterlab-git
-
---------
-
-Result of `nixpkgs-review pr 262742` at 8dcd50a2 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
+  4 packages built:
 
 - python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-git.dist
 - python311Packages.jupyterlab-git
+- python311Packages.jupyterlab-git.dist
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

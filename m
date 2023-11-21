@@ -1,27 +1,39 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2311: Add release notes on lib
-Date: Tue, 21 Nov 2023 05:50:40 +0000
-Message-ID: <268871.rc1400057772@nixpkgs.nixlore.dev>
-In-Reply-To: <268871.patch.38664f70d146@nixpkgs.nixlore.dev>
-References: <268871@nixpkgs.nixlore.dev> <268871.patch.38664f70d146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.openllm: 0.3.9 -> 0.4.22; python311Packages.httpx-auth: init at 0.18.0
+Date: Tue, 21 Nov 2023 06:03:56 +0000
+Message-ID: <268863.c1820293279@nixpkgs.nixlore.dev>
+In-Reply-To: <268863@nixpkgs.nixlore.dev>
+References: <268863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268871#discussion_r1400057772
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268863#issuecomment-1820293279
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -1,5 +1,97 @@
-> [...]
-> +- `lib.types.string` is now fully deprecated and gives a warning when used.
-> +- Improved error message for option declarations missing `mkOption`
-> +- The internal NixOS transition to Markdown documentation is now complete,
-> +  as such, these functions are not necessary anymore:
-> +  - `mkAliasOptionModuleMD` is now just an alias to `mkAliasOptionModule`
-> +  - `mkPackageOptionMD` is now just an alias to `mkPackageOption`
-> +  - `mdDoc` is now the same as its argument
-> +  - `literalDocBook` is now removed after deprecation in 22.11
+Result of `nixpkgs-review pr 268863` at 4be6dcfb run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Ping @pennae. Is this accurate or should this be moved to some more internal section?
+  6 packages built successfully:
+
+- python310Packages.httpx-auth
+- python310Packages.openllm-client
+- python310Packages.openllm-core
+- python311Packages.httpx-auth
+- python311Packages.openllm-client
+- python311Packages.openllm-core
+
+--------
+
+Result of `nixpkgs-review pr 268863` at 4be6dcfb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built successfully:
+
+- python310Packages.httpx-auth
+- python310Packages.openllm
+- python310Packages.openllm-client
+- python310Packages.openllm-core
+- python311Packages.httpx-auth
+- python311Packages.openllm
+- python311Packages.openllm-client
+- python311Packages.openllm-core

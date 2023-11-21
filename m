@@ -1,27 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trivy: add shell completions
-Date: Tue, 21 Nov 2023 10:44:39 +0000
-Message-ID: <268059.rc1400383302@nixpkgs.nixlore.dev>
-In-Reply-To: <268059.rc1397610376@nixpkgs.nixlore.dev>
-References: <268059@nixpkgs.nixlore.dev> <268059.rc1397610376@nixpkgs.nixlore.dev>
+Subject: Re: docker has deprectated the `devicemapper` storage driver, service fails to start now on zfs systems
+Date: Tue, 21 Nov 2023 13:08:22 +0000
+Message-ID: <268552.c1820894614@nixpkgs.nixlore.dev>
+In-Reply-To: <268552@nixpkgs.nixlore.dev>
+References: <268552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268059#discussion_r1400383302
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268552#issuecomment-1820894614
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
-> @@ -29,9 +32,22 @@ buildGoModule rec {
-> [...]
-> +    in
-> +    ''
-> +      installShellCompletion --cmd ${pname} \
-> +        --bash <(${trivy}/bin/${pname} completion bash) \
-> +        --fish <(${trivy}/bin/${pname} completion fish) \
-> +        --zsh <(${trivy}/bin/${pname} completion zsh)
-> +    '';
-> +
+> I wonder why docker used `devicemapper` in the first place, it should try a bunch of storage drivers and the first one working. Which should be "zfs" anyway, without the need for specifying it. Something is not having sensible defaults here, no idea if it's the nixos-module or docker itself.
 
-It doesn't, `nix run` has the fallback. `lib.getExe` used to match it, but is deprecating that behavior.
+That's a very long story 👼🏼. Initially it defaulted to `aufs`, then to different ones. It does do a little bit of this, depending on what it sees, it used one or the other (if not explicitely configured). But it's always better to be explicit in setting the `storageDriver` in `docker`.

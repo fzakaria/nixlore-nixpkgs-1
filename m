@@ -1,17 +1,17 @@
-From: "selfuryon" <selfuryon@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eigenlayer: init at 0.5.0
-Date: Mon, 20 Nov 2023 22:51:19 +0000
-Message-ID: <267696.c1819932999@nixpkgs.nixlore.dev>
+Date: Tue, 21 Nov 2023 00:58:54 +0000
+Message-ID: <267696.c1820046557@nixpkgs.nixlore.dev>
 In-Reply-To: <267696@nixpkgs.nixlore.dev>
 References: <267696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267696#issuecomment-1819932999
-X-GitHub-Login: selfuryon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267696#issuecomment-1820046557
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, it is missing its entry on `pkgs/top-level/all-packages.nix`. This is why the checks are not listing the package outputs.
+It's the preferred way of adding new packages so no it's not strictly necessary, but it should be done if possible (:
 
-Here in [README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md?plain=1#L6) has been said that it isn't necessary to add packages from `pkgs/by-name` folder to `all-packages.nix`. It is necessary?
+But I also think you should move it to the new hierarchy 😇

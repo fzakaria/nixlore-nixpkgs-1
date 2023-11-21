@@ -1,154 +1,58 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python310Packages.aiohttp: unvendor llhttp
-Date: Tue, 21 Nov 2023 11:06:09 +0000
-Message-ID: <268935.patch.2ff6c9044a27@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] home-assistant: fetch aiohttp from GitHub
+Date: Tue, 21 Nov 2023 11:06:10 +0000
+Message-ID: <268935.patch.2a503a207213@nixpkgs.nixlore.dev>
 In-Reply-To: <268935@nixpkgs.nixlore.dev>
 References: <268935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268935/commits/2ff6c9044a273a655cdcd6da7170178ecd88b024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268935/commits/2a503a2072136891556a4ac528933d5f33d3344a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiohttp/default.nix        | 31 ++++++++--
- .../aiohttp/unvendor-llhttp.patch             | 60 +++++++++++++++++++
- 2 files changed, 87 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/python-modules/aiohttp/unvendor-llhttp.patch
+ pkgs/servers/home-assistant/default.nix | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index 98d487e96d48..8571e2c2bb1e 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -1,9 +1,12 @@
- { lib
- , stdenv
- , buildPythonPackage
--, fetchPypi
- , pythonOlder
-+, fetchFromGitHub
-+, substituteAll
-+, llhttp
- # build_requires
-+, cython
- , setuptools
- # install_requires
- , attrs
-@@ -31,19 +34,38 @@ buildPythonPackage rec {
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 04485f013993..4bad21bffb65 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , callPackage
+ , fetchFromGitHub
++, fetchpatch
+ , fetchPypi
+ , python311
+ , substituteAll
+@@ -43,11 +44,23 @@ let
+       # https://github.com/home-assistant/core/pull/101913
+       aiohttp = super.aiohttp.overridePythonAttrs (old: rec {
+         version = "3.8.5";
+-        src = fetchPypi {
+-          inherit (old) pname;
+-          inherit version;
+-          hash = "sha256-uVUuxSzBR9vxlErHrJivdgLlHqLc0HbtGUyjwNHH0Lw=";
++        src = fetchFromGitHub {
++          owner = "aio-libs";
++          repo = "aiohttp";
++          rev = "refs/tags/v${version}";
++          hash = "sha256-rsI26JtlGFjSc2jZqfUiIwtT8AwSd+5tICK+VTxuSGg=";
+         };
++        patches = old.patches ++ [
++          (fetchpatch {
++            # https://github.com/aio-libs/aiohttp/pull/7260
++            # Merged upstream, should be dropped once updated to 3.9.0
++            url = "https://github.com/aio-libs/aiohttp/commit/7dcc235cafe0c4521bbbf92f76aecc82fee33e8b.patch";
++            hash = "sha256-ZzhlE50bmA+e2XX2RH1FuWQHZIAa6Dk/hZjxPoX5t4g=";
++          })
++        ];
++        nativeCheckInputs = old.nativeCheckInputs ++ (with self; [
++          freezegun
++        ]);
+       });
  
-   disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-CfIyktKRNQJeGej/Twpo3weP5O4BO8oBBbLoA5id6S0=";
-+  src = fetchFromGitHub {
-+    owner = "aio-libs";
-+    repo = "aiohttp";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-lCeB7uSXkcCCBv1UiwL4AmXpYNJCt4F7a3OKP88ALZU=";
-   };
- 
-+  patches = [
-+    (substituteAll {
-+      src = ./unvendor-llhttp.patch;
-+      llhttpDev = lib.getDev llhttp;
-+      llhttpLib = lib.getLib llhttp;
-+    })
-+  ];
-+
-   postPatch = ''
-     sed -i '/--cov/d' setup.cfg
-+
-+    rm -r vendor
-+    patchShebangs tools
-+    touch .git  # tools/gen.py uses .git to find the project root
-   '';
- 
-   nativeBuildInputs = [
-+    cython
-     setuptools
-   ];
- 
-+  preBuild = ''
-+    make cythonize
-+  '';
-+
-   propagatedBuildInputs = [
-     attrs
-     multidict
-@@ -100,6 +122,7 @@ buildPythonPackage rec {
-   # aiohttp in current folder shadows installed version
-   preCheck = ''
-     rm -r aiohttp
-+    touch tests/data.unknown_mime_type # has to be modified after 1 Jan 1990
-   '' + lib.optionalString stdenv.isDarwin ''
-     # Work around "OSError: AF_UNIX path too long"
-     export TMPDIR="/tmp"
-diff --git a/pkgs/development/python-modules/aiohttp/unvendor-llhttp.patch b/pkgs/development/python-modules/aiohttp/unvendor-llhttp.patch
-new file mode 100644
-index 000000000000..49b3e9154ded
---- /dev/null
-+++ b/pkgs/development/python-modules/aiohttp/unvendor-llhttp.patch
-@@ -0,0 +1,60 @@
-+diff --git a/Makefile b/Makefile
-+index 5769d2a1..f505dd81 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -71,7 +71,7 @@ vendor/llhttp/node_modules: vendor/llhttp/package.json
-+ generate-llhttp: .llhttp-gen
-+ 
-+ .PHONY: cythonize
-+-cythonize: .install-cython $(PYXS:.pyx=.c)
-++cythonize: $(PYXS:.pyx=.c)
-+ 
-+ .install-deps: .install-cython $(PYXS:.pyx=.c) $(call to-hash,$(CYS) $(REQS))
-+ 	@python -m pip install -r requirements/dev.txt -c requirements/constraints.txt
-+diff --git a/aiohttp/_cparser.pxd b/aiohttp/_cparser.pxd
-+index 165dd61d..bc6bf86d 100644
-+--- a/aiohttp/_cparser.pxd
-++++ b/aiohttp/_cparser.pxd
-+@@ -10,7 +10,7 @@ from libc.stdint cimport (
-+ )
-+ 
-+ 
-+-cdef extern from "../vendor/llhttp/build/llhttp.h":
-++cdef extern from "@llhttpDev@/include/llhttp.h":
-+ 
-+     struct llhttp__internal_s:
-+         int32_t _index
-+diff --git a/setup.py b/setup.py
-+index 4d59a022..d87d5b69 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -17,13 +17,6 @@ if sys.implementation.name != "cpython":
-+     NO_EXTENSIONS = True
-+ 
-+ 
-+-if IS_GIT_REPO and not (HERE / "vendor/llhttp/README.md").exists():
-+-    print("Install submodules when building from git clone", file=sys.stderr)
-+-    print("Hint:", file=sys.stderr)
-+-    print("  git submodule update --init", file=sys.stderr)
-+-    sys.exit(2)
-+-
-+-
-+ # NOTE: makefile cythonizes all Cython modules
-+ 
-+ extensions = [
-+@@ -33,12 +26,11 @@ extensions = [
-+         [
-+             "aiohttp/_http_parser.c",
-+             "aiohttp/_find_header.c",
-+-            "vendor/llhttp/build/c/llhttp.c",
-+-            "vendor/llhttp/src/native/api.c",
-+-            "vendor/llhttp/src/native/http.c",
-+         ],
-+         define_macros=[("LLHTTP_STRICT_MODE", 0)],
-+-        include_dirs=["vendor/llhttp/build"],
-++        include_dirs=["@llhttpDev@/include"],
-++        library_dirs=["@llhttpLib@/lib"],
-++        libraries=["llhttp"],
-+     ),
-+     Extension("aiohttp._helpers", ["aiohttp/_helpers.c"]),
-+     Extension("aiohttp._http_writer", ["aiohttp/_http_writer.c"]),
+       aiowatttime = super.aiowatttime.overridePythonAttrs (oldAttrs: rec {

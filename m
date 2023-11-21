@@ -1,47 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/34] libiio: Fix build with libxml2 2.12
-Date: Tue, 21 Nov 2023 21:30:40 +0000
-Message-ID: <269060.patch.bb7d33c1a7bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/34] gnome-builder: Fix build with libxml2 2.12
+Date: Tue, 21 Nov 2023 21:30:41 +0000
+Message-ID: <269060.patch.5beb4c6e92e6@nixpkgs.nixlore.dev>
 In-Reply-To: <269060@nixpkgs.nixlore.dev>
 References: <269060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060/commits/bb7d33c1a7bbe9a7db62cbc858ab566fea60d894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060/commits/5beb4c6e92e651fdf8f4af31643d4ebdbb7752a4
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libiio/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/applications/editors/gnome-builder/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/libiio/default.nix b/pkgs/development/libraries/libiio/default.nix
-index 8adc01512040..e00f68d88894 100644
---- a/pkgs/development/libraries/libiio/default.nix
-+++ b/pkgs/development/libraries/libiio/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchFromGitHub
+diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
+index fc3f3fd27474..95563fa34ec5 100644
+--- a/pkgs/applications/editors/gnome-builder/default.nix
++++ b/pkgs/applications/editors/gnome-builder/default.nix
+@@ -5,6 +5,7 @@
+ , desktop-file-utils
+ , editorconfig-core-c
+ , fetchurl
 +, fetchpatch
- , cmake
- , flex
- , bison
-@@ -31,7 +32,16 @@ stdenv.mkDerivation rec {
- 
-   # Revert after https://github.com/NixOS/nixpkgs/issues/125008 is
-   # fixed properly
--  patches = [ ./cmake-fix-libxml2-find-package.patch ];
-+  patches = [
-+    ./cmake-fix-libxml2-find-package.patch
+ , flatpak
+ , gnome
+ , libgit2-glib
+@@ -63,6 +64,12 @@ stdenv.mkDerivation rec {
+     #
+     #     Typelib file for namespace 'Pango', version '1.0' not found (g-irepository-error-quark, 0)
+     ./fix-finding-test-typelibs.patch
 +
 +    # Fix build with libxml 2.12
-+    #https://github.com/analogdevicesinc/libiio/pull/1103
 +    (fetchpatch {
-+      url = "https://github.com/analogdevicesinc/libiio/commit/b1170cacff24cdfd3858edc2285c51cadef11488.patch";
-+      hash = "sha256-YPNhGT/dV1Bd+ry/w6E9GfoD0Ly94MFZi1bHI47wAQc=";
++      url = "https://gitlab.gnome.org/GNOME/gnome-builder/-/commit/7ecabc0b55cf364577ccbf778a0ab872958e85d9.patch";
++      hash = "sha256-2mevUXKJdOVpsuAP5CGG6dedLfphXlFAHUXJ4jH6Sts=";
 +    })
-+  ];
+   ];
  
    nativeBuildInputs = [
-     cmake

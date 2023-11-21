@@ -1,22 +1,19 @@
 From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perlPackages.Hailo: fix tests
-Date: Tue, 21 Nov 2023 14:13:21 +0000
-Message-ID: <268950.c1821002813@nixpkgs.nixlore.dev>
+Date: Tue, 21 Nov 2023 14:13:51 +0000
+Message-ID: <268950.r1742127981@nixpkgs.nixlore.dev>
 In-Reply-To: <268950@nixpkgs.nixlore.dev>
 References: <268950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268950#issuecomment-1821002813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268950#pullrequestreview-1742127981
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268950` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Thanks! LGTM! 🚀
 
-- perl536Packages.Hailo
-- perl536Packages.Hailo.devdoc
-- perl538Packages.Hailo
-- perl538Packages.Hailo.devdoc
+Reviewed-by: zakame <zakame@users.noreply.github.com>

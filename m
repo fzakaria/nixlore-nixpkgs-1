@@ -1,51 +1,46 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "con-f-use" <con-f-use@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/docker: warn about changing storageDriver and remove `devicemapper` value
-Date: Tue, 21 Nov 2023 15:02:28 +0000
-Message-ID: <268979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/docker: warn about changing storageDriver
+Date: Tue, 21 Nov 2023 15:02:29 +0000
+Message-ID: <268979.patch.5254684a0f4a@nixpkgs.nixlore.dev>
+In-Reply-To: <268979@nixpkgs.nixlore.dev>
+References: <268979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268979/commits/5254684a0f4af15ba14caf6485dfb1f665f3faf8
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Add warning to the documentation of
-`virtualisation.docker.storageDriver` that changing will cause any existing containers and images to become inaccessible.
-
-Edit:
-Also removes the `devicemapper` value for `storageDriver`, as it has been "Disabled by default in Release: v23.0".
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+`virtualisation.docker.storageDriver` that changing will cause any
+existing containers and images to become inaccessible.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268979
-base-commit: e4f711a40e2124d11f84c3e67443d02fa413a634
+ nixos/modules/virtualisation/docker.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index 6fe460316091..19547a19bcfa 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -93,8 +93,18 @@ in
+         default = null;
+         description =
+           lib.mdDoc ''
+-            This option determines which Docker storage driver to use. By default
+-            it let's docker automatically choose preferred storage driver.
++            This option determines which Docker
++            [storage driver](https://docs.docker.com/storage/storagedriver/select-storage-driver/)
++            to use.
++            By default it lets docker automatically choose the preferred storage
++            driver.
++            However, it is recommended to specify a storage driver explicitly, as
++            docker's default varies over versions.
++
++            ::: {.warning}
++            Changing the storage driver will cause any existing containers
++            and images to become inaccessible.
++            :::
+           '';
+       };
+ 

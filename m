@@ -1,15 +1,27 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zapzap: init at 4.5.5.2
-Date: Tue, 21 Nov 2023 10:30:28 +0000
-Message-ID: <268553.c1820646191@nixpkgs.nixlore.dev>
-In-Reply-To: <268553@nixpkgs.nixlore.dev>
-References: <268553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trivy: add shell completions
+Date: Tue, 21 Nov 2023 10:38:01 +0000
+Message-ID: <268059.rc1400372780@nixpkgs.nixlore.dev>
+In-Reply-To: <268059.rc1397610376@nixpkgs.nixlore.dev>
+References: <268059@nixpkgs.nixlore.dev> <268059.rc1397610376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268553#issuecomment-1820646191
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268059#discussion_r1400372780
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for your reviews @SuperSandro2000 it's really pleasant to learn nixpkgs with such reviews.
+> diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
+> @@ -29,9 +32,22 @@ buildGoModule rec {
+> [...]
+> +    in
+> +    ''
+> +      installShellCompletion --cmd ${pname} \
+> +        --bash <(${trivy}/bin/${pname} completion bash) \
+> +        --fish <(${trivy}/bin/${pname} completion fish) \
+> +        --zsh <(${trivy}/bin/${pname} completion zsh)
+> +    '';
+> +
+
+I was more talking about `meta.mainProgram` itself falling back to `pname` but now I can't find the nix for that, maybe I imagined it

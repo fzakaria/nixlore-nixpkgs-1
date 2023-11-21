@@ -1,78 +1,82 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiledb: 2.8.3 -> 2.18.0
-Date: Tue, 21 Nov 2023 12:28:42 +0000
-Message-ID: <268876.c1820833211@nixpkgs.nixlore.dev>
-In-Reply-To: <268876@nixpkgs.nixlore.dev>
-References: <268876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sway-assign-cgroups: init at 0.4.0
+Date: Tue, 21 Nov 2023 12:29:49 +0000
+Message-ID: <268949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268876#issuecomment-1820833211
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268949
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests fail on following:
+## Description of changes
 
-```
-Test project /home/imincik/Projects/nix/nixpkgs/code/source/build/tiledb/test
-Constructing a list of tests
-Done constructing a list of tests
-Updating test list for fixtures
-Added 0 tests to meet fixture requirements
-Checking test dependency graph...
-Checking test dependency graph end
-test 1
-    Start 1: tiledb_unit
+This adds the [assign-cgroups.py](https://github.com/alebastr/sway-systemd/blob/main/src/assign-cgroups.py) script from https://github.com/alebastr/sway-systemd.
 
-1: Test command: /home/imincik/Projects/nix/nixpkgs/code/source/build/tiledb/test/tiledb_unit "--durations=yes"
-1: Working Directory: /home/imincik/Projects/nix/nixpkgs/code/source/test
-1: Test timeout computed to be: 10000000
-test 2
-    Start 2: test_ci_asserts
+`systemd-oomd`, the userspace out-of-memory daemon, will try to reclaim memory from userspace before it's exhausted and the system hangs. It does this by sending kill signals to a cgroup. Common desktop environments like GNOME and KDE launch applications into a new cgroup, but sway does not, so when `systemd-oomd` chooses a cgroup to kill it will terminate the whole sway session.
 
-2: Test command: /home/imincik/Projects/nix/nixpkgs/code/source/build/tiledb/test/ci/test_assert
-2: Working Directory: /home/imincik/Projects/nix/nixpkgs/code/source/build/tiledb/test/ci
-2: Test timeout computed to be: 10000000
-1: Errors occurred during startup!
-1:   Found an unclosed tag while registering test case 'Dimension: Test
-1:   map_to_uint64, float32' at /home/imincik/Projects/nix/nixpkgs/code/source/
-1:   test/src/unit-dimension.cc:274
-1/2 Test #1: tiledb_unit ......................***Failed    0.01 sec
-Errors occurred during startup!
-  Found an unclosed tag while registering test case 'Dimension: Test
-  map_to_uint64, float32' at /home/imincik/Projects/nix/nixpkgs/code/source/
-  test/src/unit-dimension.cc:274
+This script watches for window creation and puts GUI apps in their own cgroup, effectively adding compatibility for sway and `systemd-oomd`.
 
-2: Assert did not exit!
-2: Randomness seeded to: 1241610924
-2: retval is 0 (0x0) from /home/imincik/Projects/nix/nixpkgs/code/source/build/tiledb/test/ci/try_assert
-2: ===============================================================================
-2: All tests passed (1 assertion in 1 test case)
-2:
-2/2 Test #2: test_ci_asserts ..................   Passed    0.01 sec
+### Usage
 
-50% tests passed, 1 tests failed out of 2
+I can't preempt how people are launching sway, and in an ideal world this could be wrapped up in a NixOS/home-manager module (future work), but here are the steps to get this working.
 
-Total Test time (real) =   0.01 sec
+0. Disable `earlyoom`, `nohang`, any other userspace oom killer that might conflict with `systemd-oomd`. Also enable swap, as `systemd-oomd` basically requires it to function.
+1. Enable `systemd-oomd` for user services (typically, sway is launched as a user systemd unit, at least this is how it's done in home-manager currently - so all child processes also get spawned into this slice):
+	```nix
+	systemd.oomd = {
+		enable = true; # default
+        enableRootSlice = true;
+		enableUserServices = true;
+	};
+	```
+3. Add `${pkgs.sway-assign-cgroups}/bin/assign-cgroups.py` to your sway autostart configuration; here is an example systemd user unit in home-manager format:
+	```nix
+    systemd = {
+      user = {
+        services = {
+          assign-cgroups = {
+            Unit = { Description = pkgs.sway-assign-cgroups.meta.description; };
+            Service = {
+              ExecStart = "${pkgs.sway-assign-cgroups}/bin/assign-cgroups.py";
+            };
+            Install = { WantedBy = [ "sway-session.target" ]; };
+          };
+        };
+      };
+    };
+	```
+## Things done
 
-The following tests FAILED:
-	  1 - tiledb_unit (Failed)
-Errors while running CTest
-make[7]: *** [test/CMakeFiles/check.dir/build.make:70: test/CMakeFiles/check] Error 8
-make[7]: Leaving directory '/home/imincik/Projects/nix/nixpkgs/code/source/build/tiledb'
-make[6]: *** [CMakeFiles/Makefile2:13681: test/CMakeFiles/check.dir/all] Error 2
-make[6]: Leaving directory '/home/imincik/Projects/nix/nixpkgs/code/source/build/tiledb'
-make[5]: *** [CMakeFiles/Makefile2:13688: test/CMakeFiles/check.dir/rule] Error 2
-make[5]: Leaving directory '/home/imincik/Projects/nix/nixpkgs/code/source/build/tiledb'
-make[4]: *** [Makefile:4261: check] Error 2
-make[4]: Leaving directory '/home/imincik/Projects/nix/nixpkgs/code/source/build/tiledb'
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-make[3]: *** [CMakeFiles/check.dir/build.make:70: CMakeFiles/check] Error 2
-make[3]: Leaving directory '/home/imincik/Projects/nix/nixpkgs/code/source/build'
-make[2]: *** [CMakeFiles/Makefile2:220: CMakeFiles/check.dir/all] Error 2
-make[2]: Leaving directory '/home/imincik/Projects/nix/nixpkgs/code/source/build'
-make[1]: *** [CMakeFiles/Makefile2:227: CMakeFiles/check.dir/rule] Error 2
-make[1]: Leaving directory '/home/imincik/Projects/nix/nixpkgs/code/source/build'
-make: *** [Makefile:189: check] Error 2
-```
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268949
+base-commit: 0d42e5bc5f30352bcf5fc1142dfe9974e0ed055c

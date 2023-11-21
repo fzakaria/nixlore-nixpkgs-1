@@ -1,55 +1,49 @@
-From: "BlankParticle" <blankparticle@gmail.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catppuccin: add grub theme
-Date: Tue, 21 Nov 2023 12:10:18 +0000
-Message-ID: <268945.patch.4685940219ea@nixpkgs.nixlore.dev>
-In-Reply-To: <268945@nixpkgs.nixlore.dev>
-References: <268945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flaca: 2.3.0 -> 2.4.6
+Date: Tue, 21 Nov 2023 12:11:05 +0000
+Message-ID: <268946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268945/commits/4685940219ead5e9905394eb2746a2e707c0ae9d
-X-GitHub-Login: BlankParticle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268946
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/catppuccin/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/data/themes/catppuccin/default.nix b/pkgs/data/themes/catppuccin/default.nix
-index 59e030eb9e0e..e8cdb0456d17 100644
---- a/pkgs/data/themes/catppuccin/default.nix
-+++ b/pkgs/data/themes/catppuccin/default.nix
-@@ -1,5 +1,5 @@
- let
--  validThemes = [ "bat" "bottom" "btop" "hyprland" "k9s" "kvantum" "lazygit" "plymouth" "refind" "rofi" "waybar" ];
-+  validThemes = [ "bat" "bottom" "btop" "grub" "hyprland" "k9s" "kvantum" "lazygit" "plymouth" "refind" "rofi" "waybar" ];
- in
- { fetchFromGitHub
- , lib
-@@ -40,6 +40,14 @@ let
-       hash = "sha256-J3UezOQMDdxpflGax0rGBF/XMiKqdqZXuX4KMVGTxFk=";
-     };
- 
-+    grub = fetchFromGitHub {
-+      name = "grub";
-+      owner = "catppuccin";
-+      repo = "grub";
-+      rev = "v1.0.0";
-+      hash = "sha256-/bSolCta8GCZ4lP0u5NVqYQ9Y3ZooYCNdTwORNvR7M0=";
-+    };
-+
-     hyprland = fetchFromGitHub {
-       name = "hyprland";
-       owner = "catppuccin";
-@@ -140,6 +148,10 @@ stdenvNoCC.mkDerivation {
-     mkdir -p $out/bottom
-     cp "${sources.bottom}/themes/${variant}.toml" "$out/bottom/"
- 
-+  '' + lib.optionalString (lib.elem "grub" themeList) ''
-+    mkdir -p $out/grub
-+    cp -r ${sources.grub}/src/catppuccin-${variant}-grub-theme/* "$out/grub/"
-+
-   '' + lib.optionalString (lib.elem "hyprland" themeList) ''
-     mkdir -p $out/hyprland
-     cp "${sources.hyprland}/themes/${variant}.conf" "$out/hyprland/"
+Diff: https://github.com/Blobfolio/flaca/compare/v2.3.0...v2.4.6
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268946
+base-commit: 40d15ed86dd08eff6a29e0a9abc416001d19cd67

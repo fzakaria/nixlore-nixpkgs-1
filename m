@@ -1,44 +1,44 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_055/100]_at-spi2-core:_2.49.90_=E2=86=92_2.49.91?=
-Date: Tue, 21 Nov 2023 19:50:43 +0000
-Message-ID: <269032.patch.88e69b381a70@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_056/100]_evince:_45.alpha_=E2=86=92_45.rc?=
+Date: Tue, 21 Nov 2023 19:50:44 +0000
+Message-ID: <269032.patch.969b438165f9@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/88e69b381a70ade12fee1236305f550ce52850cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/969b438165f9e59efaaa809ced2e9107aa1f1208
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/AT_SPI2_CORE_2_49_90...AT_SPI2_CORE_2_49_91
+https://gitlab.gnome.org/GNOME/evince/-/compare/45.alpha...45.rc
 
-Adds default-on gtk2_atk_adaptor meson option. Should have no effect on us.
+The only change is "Fix transformation of view coordinates".
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/evince/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index f144ec1dad6b..640b79f328be 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -23,13 +23,13 @@
+diff --git a/pkgs/desktops/gnome/core/evince/default.nix b/pkgs/desktops/gnome/core/evince/default.nix
+index 528c9648a0d5..f02af4cd174e 100644
+--- a/pkgs/desktops/gnome/core/evince/default.nix
++++ b/pkgs/desktops/gnome/core/evince/default.nix
+@@ -42,13 +42,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "at-spi2-core";
--  version = "2.49.90";
-+  version = "2.49.91";
+   pname = "evince";
+-  version = "45.alpha";
++  version = "45.rc";
  
-   outputs = [ "out" "dev" ];
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "HmYSdV1xu+lSFW3AUbKB0aQyalaWrDu8jP1ayP2XHxg=";
-+    sha256 = "qnK7sSGI7j0BUsxuqTVBXm3GI/+nUbanzCPpAl8EEP0=";
+     url = "mirror://gnome/sources/evince/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "VRpJVZw7SZXt9Z9jB4j1baYOpQoTnZo/IvA+Gqpm1tk=";
++    sha256 = "2hxE40J9hVlweUktn1wWvRH4U1mAmLaauLaEgMQLX3Y=";
    };
  
-   nativeBuildInputs = [
+   depsBuildBuild = [

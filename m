@@ -1,40 +1,41 @@
-From: "Zhong Jianxin" <azuwis@gmail.com>
+From: "suntropez" <suntropez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.torchlibrosa: add missing resampy dependency
-Date: Tue, 21 Nov 2023 01:32:51 +0000
-Message-ID: <268844.patch.de976598869b@nixpkgs.nixlore.dev>
-In-Reply-To: <268844@nixpkgs.nixlore.dev>
-References: <268844@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: poetry with python 3.8 `sphinx-7.2.6 not supported for interpreter python3.8`
+Date: Tue, 21 Nov 2023 01:41:23 +0000
+Message-ID: <268731.c1820078055@nixpkgs.nixlore.dev>
+In-Reply-To: <268731@nixpkgs.nixlore.dev>
+References: <268731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268844/commits/de976598869b45c28915db0862fc34b710683522
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268731#issuecomment-1820078055
+X-GitHub-Login: suntropez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-librosa 0.10 makes resampy optional, but torchlibrosa needs it to
-resample audio.
----
- pkgs/development/python-modules/torchlibrosa/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Pip itself depends on it though. Should something be done about that, like a constraint somewhere?
 
-diff --git a/pkgs/development/python-modules/torchlibrosa/default.nix b/pkgs/development/python-modules/torchlibrosa/default.nix
-index ca8f890c0e62..93c47c69bb15 100644
---- a/pkgs/development/python-modules/torchlibrosa/default.nix
-+++ b/pkgs/development/python-modules/torchlibrosa/default.nix
-@@ -4,6 +4,7 @@
- , fetchPypi
- , librosa
- , numpy
-+, resampy
- , torch
- }:
- 
-@@ -20,6 +21,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     librosa
-     numpy
-+    resampy
-     torch
-   ];
- 
+```
+nix-repl> python38Packages.pip
+error:
+       … while evaluating the attribute 'drvPath'
+
+         at /nix/store/457aqsrnk6hylbx9wf0m2xi0j9bpxx49-nixpkgs/nixpkgs/lib/customisation.nix:249:7:
+
+          248|     in commonAttrs // {
+          249|       drvPath = assert condition; drv.drvPath;
+             |       ^
+          250|       outPath = assert condition; drv.outPath;
+
+       … while evaluating the attribute 'drvPath'
+
+         at /nix/store/457aqsrnk6hylbx9wf0m2xi0j9bpxx49-nixpkgs/nixpkgs/lib/customisation.nix:249:7:
+
+          248|     in commonAttrs // {
+          249|       drvPath = assert condition; drv.drvPath;
+             |       ^
+          250|       outPath = assert condition; drv.outPath;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: sphinx-7.2.6 not supported for interpreter python3.8
+```

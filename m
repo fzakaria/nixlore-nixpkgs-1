@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.redshift-connector: ignore pytest args from setup.cfg; fix build
-Date: Tue, 21 Nov 2023 17:59:42 +0000
-Message-ID: <268850.merged.1700589582@nixpkgs.nixlore.dev>
-In-Reply-To: <268850@nixpkgs.nixlore.dev>
-References: <268850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] {tor,mullvad}-browser: add support for GPU acceleration
+Date: Tue, 21 Nov 2023 18:01:36 +0000
+Message-ID: <269003.c1821403833@nixpkgs.nixlore.dev>
+In-Reply-To: <269003@nixpkgs.nixlore.dev>
+References: <269003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268850
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269003#issuecomment-1821403833
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ea4a72aea69e4d44ee7635a7d3a5103476bf938.
+@ofborg build tor-browser mullvad-browser

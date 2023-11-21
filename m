@@ -1,41 +1,45 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] nixos/gnome: Replace cheese with snapshot
-Date: Tue, 21 Nov 2023 19:50:07 +0000
-Message-ID: <269032.patch.14fb201c7ca9@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] gnome.mutter43: Remove support for window shading
+Date: Tue, 21 Nov 2023 19:50:08 +0000
+Message-ID: <269032.patch.5e16f03cec2a@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/14fb201c7ca9866ea9fd5bf953cb077191ce48ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/5e16f03cec2a32299066539adc229ec162c0a3a4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-build-meta/-/commit/f2b0abe3880187a93cce60025be4089f43c84c68
+This fixes a crash when gsettings-desktop-schemas >= 45.alpha is used: Settings schema
+'org.gnome.desktop.wm.keybindings' does not contain a key named 'toggle-shaded'.
 
-Acked-by: Jan Tojnar <jtojnar@gmail.com>
+https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2884
 ---
- nixos/modules/services/x11/desktop-managers/gnome.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/gnome/core/mutter/43/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index 12bdd9333377..eeec6a50c4e0 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -469,7 +469,6 @@ in
-         utils.removePackagesByName
-           ([
-             baobab
--            cheese
-             eog
-             epiphany
-             pkgs.gnome-text-editor
-@@ -489,6 +488,7 @@ in
-             nautilus
-             pkgs.gnome-connections
-             simple-scan
-+            pkgs.snapshot
-             totem
-             yelp
-           ] ++ lib.optionals config.services.flatpak.enable [
+diff --git a/pkgs/desktops/gnome/core/mutter/43/default.nix b/pkgs/desktops/gnome/core/mutter/43/default.nix
+index dae0647c2a57..e565603ae576 100644
+--- a/pkgs/desktops/gnome/core/mutter/43/default.nix
++++ b/pkgs/desktops/gnome/core/mutter/43/default.nix
+@@ -67,6 +67,18 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://gitlab.gnome.org/GNOME/mutter/-/commit/285a5a4d54ca83b136b787ce5ebf1d774f9499d5.patch";
+       sha256 = "/npUE3idMSTVlFptsDpZmGWjZ/d2gqruVlJKq4eF4xU=";
+     })
++
++    # Remove support for window shading.
++    # The corresponding key was removed in gsettings-desktop-schemas 45.alpha.
++    # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2884
++    #
++    # Fetch the patch from magpie as they share same code base and this feature
++    # is never supported on wayland (note that magpie 0.9.x won't support wayland).
++    # https://github.com/BuddiesOfBudgie/magpie/issues/9
++    (fetchpatch {
++      url = "https://github.com/BuddiesOfBudgie/magpie/commit/4177c466375462ca8ed8fdb60913df4422f19144.patch";
++      sha256 = "NVx40WDnlUL050D529KVohvNBdVrheXxmJ73U3+KSeQ=";
++    })
+   ];
+ 
+   mesonFlags = [

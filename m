@@ -1,15 +1,41 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] papirus-icon-theme: 20230901 -> 20231101
-Date: Tue, 21 Nov 2023 19:48:25 +0000
-Message-ID: <264845.merged.1700596105@nixpkgs.nixlore.dev>
-In-Reply-To: <264845@nixpkgs.nixlore.dev>
-References: <264845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unimatrix: init at unstable-2023-04-25
+Date: Tue, 21 Nov 2023 21:47:03 +0000
+Message-ID: <264716.r1743188435@nixpkgs.nixlore.dev>
+In-Reply-To: <264716@nixpkgs.nixlore.dev>
+References: <264716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264845
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264716#pullrequestreview-1743188435
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 489d27a23593088f2e2c1ce99ac5b98816996375.
+Approved.
+
+Result of `nixpkgs-review pr 264716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- unimatrix
+
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
+
+LGTM, thanks!
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

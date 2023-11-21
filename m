@@ -1,21 +1,15 @@
-From: "reinismu" <reinismu@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackmagic-desktop-video,decklink: 12.5a15 -> 12.7.1a1
-Date: Tue, 21 Nov 2023 13:18:27 +0000
-Message-ID: <266285.c1820911339@nixpkgs.nixlore.dev>
-In-Reply-To: <266285@nixpkgs.nixlore.dev>
-References: <266285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.96.0 -> 0.97.1
+Date: Tue, 21 Nov 2023 13:36:45 +0000
+Message-ID: <266133.merged.1700573805@nixpkgs.nixlore.dev>
+In-Reply-To: <266133@nixpkgs.nixlore.dev>
+References: <266133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266285#issuecomment-1820911339
-X-GitHub-Login: reinismu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266133
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-;( 
-* I tried both `pipewire` and `pulseaudio` and it still crashes
-*  Tried https://forum.blackmagicdesign.com/viewtopic.php?f=12&t=170026 as it helped me once before with other crash. Still no good.
-* Changed decklink card to another one still crashes
-* Updated driver and still same issue
-
-Would you be willing to share your nixos config?
+Merged into master as 277c65b6293e971a7c488d7e49263f27f9a8d5f9.

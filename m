@@ -1,37 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libaom: 3.7.0 -> 3.7.1
-Date: Tue, 21 Nov 2023 10:51:44 +0000
-Message-ID: <268931.patch.5afd78645bb0@nixpkgs.nixlore.dev>
-In-Reply-To: <268931@nixpkgs.nixlore.dev>
-References: <268931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpi-imager: 1.8.1 -> 1.8.3
+Date: Tue, 21 Nov 2023 10:52:42 +0000
+Message-ID: <268914.c1820682115@nixpkgs.nixlore.dev>
+In-Reply-To: <268914@nixpkgs.nixlore.dev>
+References: <268914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268931/commits/5afd78645bb04b31796204718d35b6c30b664414
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268914#issuecomment-1820682115
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://aomedia.googlesource.com/aom/+/refs/tags/v3.7.1
----
- pkgs/development/libraries/libaom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
-index 30d3c0d81b55..826dc544a88f 100644
---- a/pkgs/development/libraries/libaom/default.nix
-+++ b/pkgs/development/libraries/libaom/default.nix
-@@ -9,11 +9,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "libaom";
--  version = "3.7.0";
-+  version = "3.7.1";
- 
-   src = fetchzip {
-     url = "https://aomedia.googlesource.com/aom/+archive/v${version}.tar.gz";
--    hash = "sha256-Zf0g/CMI73O9Dkn9o7aIvwZ/8wh3lCmVY8nZaPwBp68=";
-+    hash = "sha256-v2SBiDE4zZe3LMrlo/tP9GzmG/PJZ42rKi1svKJR6ZA=";
-     stripRoot = false;
-   };
- 
+https://github.com/raspberrypi/rpi-imager/compare/v1.8.1...v1.8.3

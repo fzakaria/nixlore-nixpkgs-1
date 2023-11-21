@@ -1,42 +1,31 @@
-From: "pongo1231" <pongo1231@users.noreply.github.com>
+From: "pongo1231" <pongo1999712@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] duperemove: fix hash & build
-Date: Tue, 21 Nov 2023 00:23:08 +0000
-Message-ID: <268837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] duperemove: fix hash
+Date: Tue, 21 Nov 2023 00:23:09 +0000
+Message-ID: <268837.patch.9a7ff8709b7d@nixpkgs.nixlore.dev>
+In-Reply-To: <268837@nixpkgs.nixlore.dev>
+References: <268837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268837/commits/9a7ff8709b7db790f080af82526594e12de4f302
 X-GitHub-Login: pongo1231
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Newest tag (v0.14) got modified, thus also changing the src hash. It also introduced a regression requiring `-Wno-error=format-security` to be passed to CFLAGS for it to build.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268837
-base-commit: 573729627d74f5592ad7ae38926eb0ecbdee642d
+ pkgs/tools/filesystems/duperemove/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/filesystems/duperemove/default.nix b/pkgs/tools/filesystems/duperemove/default.nix
+index f637996536dd..00a60cc60b36 100644
+--- a/pkgs/tools/filesystems/duperemove/default.nix
++++ b/pkgs/tools/filesystems/duperemove/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     owner = "markfasheh";
+     repo = "duperemove";
+     rev = "v${version}";
+-    hash = "sha256-dz7ZswOUDmWxzVM3j5GTlC/Tu8Wfgyn1QT5nIqBanrs=";
++    hash = "sha256-hYBD5XFjM2AEsQm7yKEHkfjwLZmXTxkY/6S3hs1uBPw=";
+   };
+ 
+   postPatch = ''

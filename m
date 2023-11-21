@@ -1,27 +1,22 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "maolonglong" <maolonglong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdbook-footnote: init 0.1.1
-Date: Tue, 21 Nov 2023 07:17:50 +0000
-Message-ID: <268866.rc1400118488@nixpkgs.nixlore.dev>
-In-Reply-To: <268866.patch.b16e02b405d6@nixpkgs.nixlore.dev>
-References: <268866@nixpkgs.nixlore.dev> <268866.patch.b16e02b405d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gosimports: init at 0.3.8
+Date: Tue, 21 Nov 2023 07:18:02 +0000
+Message-ID: <268867.rc1400118634@nixpkgs.nixlore.dev>
+In-Reply-To: <268867.rc1400112516@nixpkgs.nixlore.dev>
+References: <268867@nixpkgs.nixlore.dev> <268867.rc1400112516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268866#discussion_r1400118488
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268867#discussion_r1400118634
+X-GitHub-Login: maolonglong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/mdbook-footnote/default.nix b/pkgs/tools/text/mdbook-footnote/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
-> +
-> +  meta = with lib; {
-> +    description =
-> +      "A preprocessor for mdbook to support the inclusion of automatically numbered footnotes.";
-> +    homepage = "https://github.com/daviddrysdale/mdbook-footnote";
-> +    license = [ licenses.asl20 ];
-> +    maintainers = with maintainers; [ brianmcgillion ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -28434,6 +28434,8 @@ with pkgs;
+>  
+>    gotools = callPackage ../development/tools/gotools { };
+>  
+> +  gosimports = callPackage ../development/tools/gosimports { };
 
-If the program results in a binary that is expected to be run you should include the meta tag `mainProgram`.
+Oh, I just noticed this folder. This hierarchy is really a good idea.

@@ -1,47 +1,101 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/34]_libxml2:_2.11.5_=E2=86=92_2.12.3_+_compat_patches?=
-Date: Tue, 21 Nov 2023 21:30:11 +0000
-Message-ID: <269060@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_01/34]_libxmlxx:_2.40.1_=E2=86=92_2.42.2?=
+Date: Tue, 21 Nov 2023 21:30:12 +0000
+Message-ID: <269060.patch.7c75709e3462@nixpkgs.nixlore.dev>
+In-Reply-To: <269060@nixpkgs.nixlore.dev>
+References: <269060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060/commits/7c75709e34629e236a39d964a9fb90cfa180d626
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+https://github.com/libxmlplusplus/libxmlplusplus/blob/2.42.2/NEWS
 
-## Things done
+- Uses Meson by default now, Perl not needed.
+- Docs not installed since those are not part of the Meson-built tarball and building them would be pain.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Also clean up the expression:
 
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+- Add dev output.
+- Format with nixpkgs-fmt.
+- Use finalAttrs pattern.
+- Update meta.website.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269060
-base-commit: bae9ba4ab092f287ac65d3060b110c35531bd2ec
+ .../libraries/libxmlxx/default.nix            | 45 ++++++++++++-------
+ 1 file changed, 28 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxmlxx/default.nix b/pkgs/development/libraries/libxmlxx/default.nix
+index 9ec4090f60f0..3750479904c8 100644
+--- a/pkgs/development/libraries/libxmlxx/default.nix
++++ b/pkgs/development/libraries/libxmlxx/default.nix
+@@ -1,39 +1,50 @@
+-{ lib, stdenv, fetchurl, pkg-config, libxml2, glibmm, perl, gnome }:
+-
+-stdenv.mkDerivation rec {
++{ lib
++, stdenv
++, fetchurl
++, pkg-config
++, libxml2
++, glibmm
++, meson
++, ninja
++, gnome
++}:
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libxml++";
+-  version = "2.40.1";
++  version = "2.42.2";
++
++  outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1sb3akryklvh2v6m6dihdnbpf1lkx441v972q9hlz1sq6bfspm2a";
++    url = "mirror://gnome/sources/libxml++/${lib.versions.majorMinor finalAttrs.version}/libxml++-${finalAttrs.version}.tar.xz";
++    hash = "sha256-pDOYf1TMHsqoSvJq8EemLfnohFdODWhuXdxvcEQcFSs=";
+   };
+ 
+-  configureFlags = [
+-    # remove if library is updated
+-    "CXXFLAGS=-std=c++11"
++  nativeBuildInputs = [
++    pkg-config
++    meson
++    ninja
+   ];
+ 
+-  outputs = [ "out" "devdoc" ];
+-
+-  nativeBuildInputs = [ pkg-config perl ];
+-
+-  propagatedBuildInputs = [ libxml2 glibmm ];
++  propagatedBuildInputs = [
++    libxml2
++    glibmm
++  ];
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+       attrPath = "libxmlxx";
+-      packageName = pname;
++      packageName = "libxml++";
+       versionPolicy = "odd-unstable";
+       freeze = true;
+     };
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://libxmlplusplus.sourceforge.net/";
++    homepage = "https://libxmlplusplus.github.io/libxmlplusplus/";
+     description = "C++ wrapper for the libxml2 XML parser library";
+     license = licenses.lgpl2Plus;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ ];
+   };
+-}
++})

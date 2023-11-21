@@ -1,123 +1,127 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] glycin-loaders: init at 0.1.beta.2
-Date: Tue, 21 Nov 2023 19:50:17 +0000
-Message-ID: <269032.patch.449c35bd5ccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] loupe: init at 45.beta.1
+Date: Tue, 21 Nov 2023 19:50:18 +0000
+Message-ID: <269032.patch.ce2351582390@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/449c35bd5ccd6c9bded59d30797e96a40968f9ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/ce2351582390357818dea55b40ec423b52e106a4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/sophie-h/glycin/-/commits/0.1.beta.2
+https://gitlab.gnome.org/GNOME/loupe/-/commits/45.beta.1
 
-This builds the "loaders" part of the project. This will be needed
-for "glycin" the library, and will be needed for new loupe to actually
-open any images.
-
+Co-authored-by: 06kellyjac <dev@j-k.io>
 Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- .../gl/glycin-loaders/fix-glycin-paths.patch  | 13 ++++
- pkgs/by-name/gl/glycin-loaders/package.nix    | 70 +++++++++++++++++++
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
- create mode 100644 pkgs/by-name/gl/glycin-loaders/package.nix
+ pkgs/by-name/lo/loupe/package.nix | 98 +++++++++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+ create mode 100644 pkgs/by-name/lo/loupe/package.nix
 
-diff --git a/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch b/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
+diff --git a/pkgs/by-name/lo/loupe/package.nix b/pkgs/by-name/lo/loupe/package.nix
 new file mode 100644
-index 000000000000..87a6e4cab176
+index 000000000000..2a94f23c8180
 --- /dev/null
-+++ b/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
-@@ -0,0 +1,13 @@
-+diff --git a/vendor/glycin/src/dbus.rs b/vendor/glycin/src/dbus.rs
-+index aa5a876..4f37420 100644
-+--- a/vendor/glycin/src/dbus.rs
-++++ b/vendor/glycin/src/dbus.rs
-+@@ -43,7 +43,7 @@ impl<'a> DecoderProcess<'a> {
-+ 
-+         let (bin, args, final_arg) = match sandbox_mechanism {
-+             SandboxMechanism::Bwrap => (
-+-                "bwrap".into(),
-++                "@bwrap@".into(),
-+                 vec![
-+                     "--unshare-all",
-+                     "--die-with-parent",
-diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
-new file mode 100644
-index 000000000000..d52c518a37ee
---- /dev/null
-+++ b/pkgs/by-name/gl/glycin-loaders/package.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/by-name/lo/loupe/package.nix
+@@ -0,0 +1,98 @@
 +{ stdenv
 +, lib
 +, fetchurl
-+, substituteAll
-+, bubblewrap
++, fetchpatch2
 +, cargo
-+, git
++, desktop-file-utils
++, itstool
 +, meson
 +, ninja
 +, pkg-config
++, jq
++, moreutils
 +, rustc
++, wrapGAppsHook4
 +, gtk4
-+, cairo
-+, libheif
-+, libxml2
++, lcms2
++, libadwaita
++, libgweather
++, glycin-loaders
 +, gnome
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "glycin-loaders";
-+  version = "0.1.beta.2";
++stdenv.mkDerivation rec {
++  pname = "loupe";
++  version = "45.beta.1";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/glycin-loaders/${lib.versions.majorMinor finalAttrs.version}/glycin-loaders-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-GwxwHzMDVFWJTfmK/CEoICSLExJyuDv72/g1EOGciBM=";
++    url = "mirror://gnome/sources/loupe/${lib.versions.major version}/loupe-${version}.tar.xz";
++    hash = "sha256-uCvnrFgGksbPVjtX/+2X5KzlRYWzH9M0BKQGplB3Rr8=";
 +  };
 +
 +  patches = [
-+    # Fix paths in glycin library.
-+    # Not actually needed for this package since we are only building loaders
-+    # and this patch is relevant just to apps that use the loaders
-+    # but apply it here to ensure the patch continues to apply.
-+    finalAttrs.passthru.glycinPathsPatch
++    # Enable glycin sandbox
++    # https://gitlab.gnome.org/GNOME/loupe/-/issues/252
++    (fetchpatch2 {
++      url = "https://gitlab.gnome.org/GNOME/loupe/-/commit/aa2b4d59409c92ee402c6a86cb7c02f06854bb8d.patch";
++      hash = "sha256-zKvXrPeIDGbK0RXcZoMkf2FAk+Do099kY7pt6KhFMEs=";
++    })
++
++    # Fix paths in glycin library
++    glycin-loaders.passthru.glycinPathsPatch
 +  ];
 +
 +  nativeBuildInputs = [
 +    cargo
-+    git
++    desktop-file-utils
++    itstool
 +    meson
 +    ninja
 +    pkg-config
++    jq
++    moreutils
 +    rustc
++    wrapGAppsHook4
 +  ];
 +
 +  buildInputs = [
-+    gtk4 # for GdkTexture
-+    cairo
-+    libheif
-+    libxml2 # for librsvg crate
++    gtk4
++    lcms2
++    libadwaita
++    libgweather
 +  ];
 +
-+  passthru = {
-+    updateScript = gnome.updateScript {
-+      packageName = "glycin-loaders";
-+    };
++  postPatch = ''
++    # Nothing is installed to $datadir/glib-2.0/schemas.
++    # https://gitlab.gnome.org/GNOME/loupe/-/merge_requests/280
++    substituteInPlace meson.build --replace \
++      "glib_compile_schemas: true," "glib_compile_schemas: false,"
 +
-+    glycinPathsPatch = substituteAll {
-+      src = ./fix-glycin-paths.patch;
-+      bwrap = "${bubblewrap}/bin/bwrap";
-+    };
++    # Replace hash of file we patch in vendored glycin.
++    jq \
++      --arg hash "$(sha256sum vendor/glycin/src/dbus.rs | cut -d' ' -f 1)" \
++      '.files."src/dbus.rs" = $hash' \
++      vendor/glycin/.cargo-checksum.json \
++      | sponge vendor/glycin/.cargo-checksum.json
++  '';
++
++  preFixup = ''
++    # Needed for the glycin crate to find loaders.
++    # https://gitlab.gnome.org/sophie-h/glycin/-/blob/0.1.beta.2/glycin/src/config.rs#L44
++    gappsWrapperArgs+=(
++      --prefix XDG_DATA_DIRS : "${glycin-loaders}/share"
++    )
++  '';
++
++  passthru.updateScript = gnome.updateScript {
++    packageName = "loupe";
 +  };
 +
 +  meta = with lib; {
-+    description = "Glycin loaders for several formats";
-+    homepage = "https://gitlab.gnome.org/sophie-h/glycin";
-+    maintainers = teams.gnome.members;
-+    license = licenses.lgpl21Only;
-+    platforms = platforms.linux;
++    homepage = "https://gitlab.gnome.org/GNOME/loupe";
++    description = "A simple image viewer application written with GTK4 and Rust";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ jk ] ++ teams.gnome.members;
++    platforms = platforms.unix;
++    mainProgram = "loupe";
 +  };
-+})
++}

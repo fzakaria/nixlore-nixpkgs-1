@@ -1,45 +1,65 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gvisor: 20221102.1 -> 20231113.0
-Date: Tue, 21 Nov 2023 03:02:16 +0000
-Message-ID: <268853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gvisor: 20221102.1 -> 20231113.0
+Date: Tue, 21 Nov 2023 03:02:17 +0000
+Message-ID: <268853.patch.d9b470bd0bfa@nixpkgs.nixlore.dev>
+In-Reply-To: <268853@nixpkgs.nixlore.dev>
+References: <268853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268853/commits/d9b470bd0bfaf2ef927cf03a0edfebd231e8b1b3
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Unbreak on go >= 1.21
-- ZHF: #265948
-- [Hydra](https://hydra.nixos.org/build/241244916)
-- Added nixosTests.gvisor to passthru.tests.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, unbreak on go >= 1.21
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268853
-base-commit: 33576fdfce2d11204067d6cfa99a2f990ef2169a
+ pkgs/applications/virtualization/gvisor/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
+index 3e0349b5109e..67917b6b02fd 100644
+--- a/pkgs/applications/virtualization/gvisor/default.nix
++++ b/pkgs/applications/virtualization/gvisor/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, nixosTests
+ , buildGoModule
+ , fetchFromGitHub
+ , iproute2
+@@ -7,9 +8,9 @@
+ , procps
+ }:
+ 
+-buildGoModule rec {
++buildGoModule {
+   pname = "gvisor";
+-  version = "20221102.1";
++  version = "20231113.0";
+ 
+   # gvisor provides a synthetic go branch (https://github.com/google/gvisor/tree/go)
+   # that can be used to build gvisor without bazel.
+@@ -18,11 +19,11 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "gvisor";
+-    rev = "bf8eeee3a9eb966bc72c773da060a3c8bb73b8ff";
+-    sha256 = "sha256-rADQsJ+AnBVlfQURGJl1xR6Ad5NyRWSrBSpOFMRld+o=";
++    rev = "cdaf5c462c4040ed4cc88989e43f7d373acb9d24";
++    hash = "sha256-9d2AJXoGFRCSM6900gOBxNBgL6nxXqz/pPan5EeEdsI=";
+   };
+ 
+-  vendorHash = "sha256-iGLWxx/Kn1QaJTNOZcc+mwoF3ecEDOkaqmA0DH4pdgU=";
++  vendorHash = "sha256-QdsVELNcIVsZv2gA05YgQfMZ6hmnfN2GGqW6r+mHqbs=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+@@ -39,6 +40,8 @@ buildGoModule rec {
+     mv $out/bin/shim $out/bin/containerd-shim-runsc-v1
+   '';
+ 
++  passthru.tests = { inherit (nixosTests) gvisor; };
++
+   meta = with lib; {
+     description = "Application Kernel for Containers";
+     homepage = "https://github.com/google/gvisor";

@@ -1,34 +1,27 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "nyawox" <nyawox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.torch: choose magma at the expression level
-Date: Tue, 21 Nov 2023 16:49:04 +0000
-Message-ID: <268746.r1742523114@nixpkgs.nixlore.dev>
-In-Reply-To: <268746@nixpkgs.nixlore.dev>
-References: <268746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.tapo: init at 2.11.0 python3Packages.plugp100: init at 3.13.1
+Date: Tue, 21 Nov 2023 16:49:28 +0000
+Message-ID: <268729.rc1400889502@nixpkgs.nixlore.dev>
+In-Reply-To: <268729.rc1400326762@nixpkgs.nixlore.dev>
+References: <268729@nixpkgs.nixlore.dev> <268729.rc1400326762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268746#pullrequestreview-1742523114
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268729#discussion_r1400889502
+X-GitHub-Login: nyawox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/plugp100/default.nix b/pkgs/development/python-modules/plugp100/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  semantic-version,
+> +  cryptography,
+> +  scapy,
+> +  fetchFromGitHub,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "plugp100";
+> +  version = "v3.13.1";
 
-LGTM
-```console
-nixpkgs on  fix/torch-choose-args [$] took 1h28m29s 
-❯ nix build -f './.' --arg config '{ allowUnfree = true; }' -L --print-out-paths python3Packages.torch python3Packages.torchWithCuda python3Packages.torchWithRocm
-/nix/store/xgfm0iy0d174qlx5i3qki9klycpacb91-python3.11-torch-2.0.1
-/nix/store/3q14mnr45i4nd4mswxgg3hrma8i44045-python3.11-torch-2.0.1
-/nix/store/cfh6yc237lwhafjdaigqykxvqcnknxkx-python3.11-torch-2.0.1
-
-nixpkgs on  fix/torch-choose-args [$] took 4s 
-❯ nix build -f './.' --arg config '{ allowUnfree = true; cudaSupport = true; }' -L --print-out-paths python3Packages.torch
-/nix/store/3q14mnr45i4nd4mswxgg3hrma8i44045-python3.11-torch-2.0.1
-
-nixpkgs on  fix/torch-choose-args [$] 
-❯ nix build -f './.' --arg config '{ rocmSupport = true; }' -L --print-out-paths python3Packages.torch
-/nix/store/cfh6yc237lwhafjdaigqykxvqcnknxkx-python3.11-torch-2.0.1
-```
-
-Reviewed-by: Madouura <Madouura@users.noreply.github.com>
+Then should I also change `rev` to `"v${version}"`?

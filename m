@@ -1,42 +1,46 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_008/100]_gnome-text-editor:_45.alpha_=E2=86=92_45.beta?=
-Date: Tue, 21 Nov 2023 19:49:56 +0000
-Message-ID: <269032.patch.616a3584d7a9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_009/100]_libdex:_0.3.0_=E2=86=92_0.3.1?=
+Date: Tue, 21 Nov 2023 19:49:57 +0000
+Message-ID: <269032.patch.a8943c22850c@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/616a3584d7a9f3a1fdc5beda67166842a86ec2ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/a8943c22850c8ba658b9e94e86ec7197d0b7ffd4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-text-editor/-/compare/45.alpha...45.beta
+https://gitlab.gnome.org/GNOME/libdex/-/compare/0.3.0...0.3.1
 
-No build changes other than bump version in meson.build.
+No build changes.
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/apps/gnome-text-editor/default.nix | 4 ++--
+ pkgs/development/libraries/libdex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-text-editor/default.nix b/pkgs/desktops/gnome/apps/gnome-text-editor/default.nix
-index b08eb56f93f2..ae0441b3849c 100644
---- a/pkgs/desktops/gnome/apps/gnome-text-editor/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-text-editor/default.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/development/libraries/libdex/default.nix b/pkgs/development/libraries/libdex/default.nix
+index 569bf6bb751e..a33182b62fe7 100644
+--- a/pkgs/development/libraries/libdex/default.nix
++++ b/pkgs/development/libraries/libdex/default.nix
+@@ -14,7 +14,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-text-editor";
--  version = "45.alpha";
-+  version = "45.beta";
+   pname = "libdex";
+-  version = "0.3.0";
++  version = "0.3.1";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-text-editor/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-IjED+lHvxuv3lyfB9W9FLqWqXhpl+kZPWH5PS/bBIjk=";
-+    sha256 = "sha256-Y15DvC0ctQar0A3tzqoUVupjY2Mmgm+VQUTGiq1Qeb0=";
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "libdex";
+     rev = version;
+-    sha256 = "65TcN7C7uxONICKxVeBVE6oI1f0BKFkWt+TVxGf+s3k=";
++    sha256 = "Z5v7KTGZq3fIWSaj1lQoTv+468axL9aZ4qnWNFImU0M=";
    };
  
    nativeBuildInputs = [

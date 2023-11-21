@@ -1,17 +1,15 @@
-From: "tdolega" <tdolega@users.noreply.github.com>
+From: "malkmusl" <malkmusl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [23.05] Build failure: python3.10-jupyter-server
-Date: Tue, 21 Nov 2023 18:24:00 +0000
-Message-ID: <267916.c1821436126@nixpkgs.nixlore.dev>
-In-Reply-To: <267916@nixpkgs.nixlore.dev>
-References: <267916@nixpkgs.nixlore.dev>
+Subject: Re: 'GstBase', version '1.0' not found
+Date: Tue, 21 Nov 2023 21:04:40 +0000
+Message-ID: <268021.c1821677870@nixpkgs.nixlore.dev>
+In-Reply-To: <268021@nixpkgs.nixlore.dev>
+References: <268021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267916#issuecomment-1821436126
-X-GitHub-Login: tdolega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268021#issuecomment-1821677870
+X-GitHub-Login: malkmusl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fix is in staging-next-23.05 #267121
-
-How to check if and when this will be merged into 23.05?
+I updated the channel and removed the temp fix still not working...

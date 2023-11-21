@@ -1,15 +1,50 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] organicmaps: 2023.08.18-8 -> 2023.11.17-17
-Date: Tue, 21 Nov 2023 07:46:26 +0000
-Message-ID: <268129.merged.1700552786@nixpkgs.nixlore.dev>
-In-Reply-To: <268129@nixpkgs.nixlore.dev>
-References: <268129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhs-userenv-bubblewrap: create a link to `/bin/ldconfig` in `/sbin`
+Date: Tue, 21 Nov 2023 08:05:35 +0000
+Message-ID: <268499.c1820416759@nixpkgs.nixlore.dev>
+In-Reply-To: <268499@nixpkgs.nixlore.dev>
+References: <268499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268129
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268499#issuecomment-1820416759
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30f3d0d98fe5012316f80643ee8a09f9295bb053.
+> Edit: Either I have some other issue as well, this can't be tested like this, or the change isn't enough to fix:
+> 
+> ```
+> steam.sh[88715]: Error: You are missing the following 32-bit libraries, and Steam may not run:
+> libc.so.6
+> ```
+
+The proposed change is supposed to provide `/sbin/ldconfig` to the programs that are hard coded to use this path. E.g.,
+
+```
+steam-runtime-identify-library-abi: Failed to execute child process "/sbin/ldconfig" (No such file or directory)
+run.sh[179951]: steam-runtime-identify-library-abi --ldconfig-paths failed, falling back to ldconfig
+run.sh[179951]: Warning: An unexpected error occurred while executing "/sbin/ldconfig -XNv", the exit status was 127
+```
+
+The issue you observe is most likely unrelated to this change. Moreover, I don't see the mentioned line in the output on my machine (Steam works fine for me even without this PR).
+
+> Since your change adds `/sbin/ldconfig` I think maybe this output might be more useful:
+> 
+> ```
+> $ NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:nixos/nixpkgs/pull/268499/head#steam-run which ldconfig
+> /usr/bin/ldconfig
+> ```
+> 
+> I expected that to be /sbin/ldconfig given your change, but I'm not confident it should be.
+
+`/usr/bin` is looked up before `/usr/sbin`:
+
+```
+~> ./result/bin/steam-run bash -c "echo \$PATH | sed 's/:/\n/g' | head -n 3"
+/run/wrappers/bin
+/usr/bin
+/usr/sbin
+```
+
+Changing this is not the goal.

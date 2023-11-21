@@ -1,17 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Demine0" <Demine0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] haskellPackages: update stackage and hackage
-Date: Tue, 21 Nov 2023 17:27:04 +0000
-Message-ID: <268652.c1821354310@nixpkgs.nixlore.dev>
-In-Reply-To: <268652@nixpkgs.nixlore.dev>
-References: <268652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kew: 1.5.2 -> 1.8.1
+Date: Tue, 21 Nov 2023 17:29:16 +0000
+Message-ID: <269001.c1821357403@nixpkgs.nixlore.dev>
+In-Reply-To: <269001@nixpkgs.nixlore.dev>
+References: <269001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268652#issuecomment-1821354310
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269001#issuecomment-1821357403
+X-GitHub-Login: Demine0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport todos:
+Result of `nixpkgs-review pr 269001` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] 2af613b58c9401fd7b4d270a46f22a755990fd43 (#269154)
+  1 package built:
+
+- kew

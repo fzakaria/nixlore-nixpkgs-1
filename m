@@ -1,27 +1,44 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaylock-fancy: unstable-2021-10-11 -> unstable-2023-11-21
-Date: Tue, 21 Nov 2023 04:05:54 +0000
-Message-ID: <268845.c1820206232@nixpkgs.nixlore.dev>
-In-Reply-To: <268845@nixpkgs.nixlore.dev>
-References: <268845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clipcat: 0.5.0 -> 0.5.1
+Date: Tue, 21 Nov 2023 04:17:31 +0000
+Message-ID: <268860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268845#issuecomment-1820206232
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268860
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I removed it because it matches `pname` which is the default if mainProgram is not supplied
 
-I believe setting mainProgram even if it matches pname is useful, eg. it removes warnings in eg. `lib.getExe`.
+## Description of changes
+Update `clipcat` to the latest release.
 
-see
-```
-$ nix eval --impure --expr 'with import ./. {}; lib.getExe swaylock'
-"/nix/store/0fw7sir0fhbjbidw3rsx8in4m879q7ca-swaylock-1.7.2/bin/swaylock"
+Diff: https://github.com/xrelkd/clipcat/compare/v0.5.0...v0.5.1
 
-$ nix eval --impure --expr 'with import ./. {}; lib.getExe swaylock-fancy'
-trace: warning: getExe: Package swaylock-fancy-unstable-2021-10-11 does not have the meta.mainProgram attribute. We'll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' to specify the name to the program, such as lib.getExe' foo "bar".
-"/nix/store/8fnxjqrvqjx0j0q0agsgz7k13ci5ax9z-swaylock-fancy-unstable-2021-10-11/bin/swaylock-fancy-unstable"
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268860
+base-commit: 51a01a7e5515b469886c120e38db325c96694c2f

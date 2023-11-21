@@ -1,44 +1,42 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_060/100]_gnome.eog:_45.alpha_=E2=86=92_45.rc?=
-Date: Tue, 21 Nov 2023 19:50:48 +0000
-Message-ID: <269032.patch.448ce1fce445@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_061/100]_gnome.gnome-boxes:_44.3_=E2=86=92_45.rc?=
+Date: Tue, 21 Nov 2023 19:50:49 +0000
+Message-ID: <269032.patch.9ad93c99d13d@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/448ce1fce4450bcf5eb42766bb40099a1abdb058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/9ad93c99d13d9281db97be9d3ec74e6271a6e450
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/eog/-/compare/45.alpha...45.rc
+https://gitlab.gnome.org/GNOME/gnome-boxes/-/compare/44.3...45.rc
 
-Did not test. Just translations.
+NEWS look okay.
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/core/eog/default.nix | 4 ++--
+ pkgs/desktops/gnome/apps/gnome-boxes/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/eog/default.nix b/pkgs/desktops/gnome/core/eog/default.nix
-index 90bcd222638e..be2baa9dc567 100644
---- a/pkgs/desktops/gnome/core/eog/default.nix
-+++ b/pkgs/desktops/gnome/core/eog/default.nix
-@@ -31,13 +31,13 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+index 5e60aaf238e9..5fec5d8a8583 100644
+--- a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+@@ -48,11 +48,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "eog";
--  version = "45.alpha";
+   pname = "gnome-boxes";
+-  version = "44.3";
 +  version = "45.rc";
- 
-   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-4lx4j10iq+O2Mc0Ysb6ZEcnHJGGFbd9zLKTFK24ikgE=";
-+    sha256 = "sha256-tZuecjh5Av5l0njvRPHUIJXOP522j7GY9AIpjgTVpYA=";
+-    sha256 = "ZIpBuODIdfBOOnh+pnA2vJIehYo25jQ6Q9tyQu5z4XE=";
++    sha256 = "4tK9TCAU8VuphAyzpqCa3bcfhTnr+fYKx/E2HBInroE=";
    };
  
    patches = [

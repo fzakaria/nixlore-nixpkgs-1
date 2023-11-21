@@ -1,50 +1,75 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python311Packages.aiohttp: 3.8.6 -> 3.9.1
-Date: Tue, 21 Nov 2023 11:06:05 +0000
-Message-ID: <268935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python311Packages.yarl: 1.9.2 -> 1.9.3
+Date: Tue, 21 Nov 2023 11:06:06 +0000
+Message-ID: <268935.patch.dd9fbe8a6ad5@nixpkgs.nixlore.dev>
+In-Reply-To: <268935@nixpkgs.nixlore.dev>
+References: <268935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268935/commits/dd9fbe8a6ad5c67d8a4d7793b76bd1a29a3de545
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Changelog: https://github.com/aio-libs/aiohttp/blob/v3.9.1/CHANGES.rst
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-closes https://github.com/NixOS/nixpkgs/pull/244541
-
+Changelog: https://github.com/aio-libs/yarl/blob/v1.9.3/CHANGES.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268935
-base-commit: 15ebffb68d2b6b5199f49c7b8bfe1bee709dd8b3
+ .../python-modules/yarl/default.nix           | 25 +++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yarl/default.nix b/pkgs/development/python-modules/yarl/default.nix
+index c4d8dac9995c..ab851d19adac 100644
+--- a/pkgs/development/python-modules/yarl/default.nix
++++ b/pkgs/development/python-modules/yarl/default.nix
+@@ -1,9 +1,10 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+-, pythonAtLeast
+ , pythonOlder
++, cython
++, expandvars
++, setuptools
+ , idna
+ , multidict
+ , typing-extensions
+@@ -12,29 +13,27 @@
+ 
+ buildPythonPackage rec {
+   pname = "yarl";
+-  version = "1.9.2";
++  version = "1.9.3";
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-BKudS59YfAbYAcKr/pMXt3zfmWxlqQ1ehOzEUBCCNXE=";
++    hash = "sha256-ShSQe1l+xVdA9j5S1/7g6e4J1bnVek85mnQjJo5Fe1c=";
+   };
+ 
+-  patches = [
+-    # https://github.com/aio-libs/yarl/issues/876
+-    (fetchpatch {
+-      url = "https://github.com/aio-libs/yarl/commit/0a94c6e4948e00fff072c0cf367afbf4ac36f906.patch";
+-      hash = "sha256-bqT46OLZLkBef8FQ1L95ITD70mC3+WIkr3+h2ekKrvE=";
+-    })
+-  ];
+-
+   postPatch = ''
+     sed -i '/^addopts/d' setup.cfg
+   '';
+ 
++  nativeBuildInputs = [
++    cython
++    expandvars
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     idna
+     multidict

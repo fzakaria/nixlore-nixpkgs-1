@@ -1,77 +1,58 @@
-From: "starzation" <nixpkgs@starzation.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hareThirdParty.hare-json: init at unstable-2023-09-21
-Date: Tue, 21 Nov 2023 15:20:35 +0000
-Message-ID: <268982.patch.f03629728793@nixpkgs.nixlore.dev>
-In-Reply-To: <268982@nixpkgs.nixlore.dev>
-References: <268982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hound: adopt, rework, cleanup
+Date: Tue, 21 Nov 2023 15:20:36 +0000
+Message-ID: <268983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268982/commits/f03629728793cce0025338357105a65e3d9b3bbf
-X-GitHub-Login: starzation
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268983
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hare-packages/hare-json/default.nix       | 39 +++++++++++++++++++
- pkgs/top-level/hare-third-party.nix           |  4 +-
- 2 files changed, 42 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/hare-packages/hare-json/default.nix
 
-diff --git a/pkgs/development/hare-packages/hare-json/default.nix b/pkgs/development/hare-packages/hare-json/default.nix
-new file mode 100644
-index 000000000000..d9afdeadf7f0
---- /dev/null
-+++ b/pkgs/development/hare-packages/hare-json/default.nix
-@@ -0,0 +1,39 @@
-+{ lib, stdenv, hare, harec, fetchFromSourcehut }:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hare-json";
-+  version = "unstable-2023-09-21";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~sircmpwn";
-+    repo = "hare-json";
-+    rev = "e24e5dceb8628ff569338e6c4fdba35a5017c5e2";
-+    hash = "sha256-7QRieokqXarKwLfZynS8Rum9JV9hcxod00BWAUwwliM=";
-+  };
-+
-+  nativeBuildInputs = [ hare ];
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    export HARECACHE="$NIX_BUILD_TOP/.harecache"
-+    export BINOUT="$NIX_BUILD_TOP/.bin"
-+
-+    makeFlagsArray+=(
-+      PREFIX="${builtins.placeholder "out"}"
-+    )
-+
-+    runHook postConfigure
-+  '';
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    homepage = "https://git.sr.ht/~sircmpwn/hare-json/";
-+    description = "This package provides JSON support for Hare";
-+    license = with licenses; [ mpl20 ];
-+    maintainers = with maintainers; [ starzation ];
-+
-+    inherit (harec.meta) platforms badPlatforms;
-+  };
-+})
-diff --git a/pkgs/top-level/hare-third-party.nix b/pkgs/top-level/hare-third-party.nix
-index 524df05659f4..084e749c676c 100644
---- a/pkgs/top-level/hare-third-party.nix
-+++ b/pkgs/top-level/hare-third-party.nix
-@@ -4,4 +4,6 @@ lib.makeScope newScope (self:
- let
-   inherit (self) callPackage;
- in
--{ })
-+{
-+  hare-json = callPackage ../development/hare-packages/hare-json { };
-+})
+## Description of changes
+
+- add me as maintainer
+- remove hardcoded user id
+- validate syntax of config file
+- remove superfluous option extraGroups
+- use mkPackageOptionMD
+
+Tested on my deployment without config changes and everything continue to work.
+
+I do not think this warrants a release not entry as existing systems should continue to work and if the config file was not valid json before, hound would just be crash looping.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268983
+base-commit: eb796d4f97d6628487973a71ba6b5d78a99c9731

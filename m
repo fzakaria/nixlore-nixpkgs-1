@@ -1,53 +1,61 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_075/100]_librsvg:_2.56.3_=E2=86=92_2.56.93?=
-Date: Tue, 21 Nov 2023 19:51:03 +0000
-Message-ID: <269032.patch.3f49b1fbf06f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_076/100]_tracker-miners:_3.5.3_=E2=86=92_3.6.rc?=
+Date: Tue, 21 Nov 2023 19:51:04 +0000
+Message-ID: <269032.patch.762201581bfe@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/3f49b1fbf06f50eae6b3243b95081231d4a9d50d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/762201581bfeb29c1e2467f550960c110fc8df28
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/librsvg/-/compare/2.56.3...2.56.93
+https://gitlab.gnome.org/GNOME/tracker-miners/-/compare/3.5.3...3.6.rc
 
-NEWS look okay.
+NEWS and meson changes look okay.
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/librsvg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../libraries/tracker-miners/default.nix           | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index 7ba6f1963e71..372e80fd94d4 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -42,7 +42,7 @@
+diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
+index 63a86ed55b52..925de1d4cc5d 100644
+--- a/pkgs/development/libraries/tracker-miners/default.nix
++++ b/pkgs/development/libraries/tracker-miners/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , asciidoc
+ , docbook-xsl-nons
+ , docbook_xml_dtd_45
+@@ -48,22 +47,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librsvg";
--  version = "2.56.3";
-+  version = "2.56.93";
- 
-   outputs = [ "out" "dev" ] ++ lib.optionals withIntrospection [
-     "devdoc"
-@@ -50,13 +50,13 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation rec {
+   pname = "tracker-miners";
+-  version = "3.5.3";
++  version = "3.6.rc";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/librsvg/${lib.versions.majorMinor finalAttrs.version}/librsvg-${finalAttrs.version}.tar.xz";
--    hash = "sha256-WjKASKAtAUZFzSf2EUD04LESgPssfyohhk/gxZrBzog=";
-+    hash = "sha256-sOOIBmJa3X4/ctO1ncTR6VTlgLAmCfNKubomKbXtJrk=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-drjVB3EOiX6FPsN/Ju906XqVU3CLYLjEE0lF+bgWU8s=";
++    sha256 = "DNsMSO6/U4kP++zcf+RHTzRBuBkiar4joDQm9IGwsd0=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit (finalAttrs) src;
-     name = "librsvg-deps-${finalAttrs.version}";
--    hash = "sha256-s7eNMSdajr2VhB/BPVUFftHhHKCqpR9sTfxfWwag1mI=";
-+    hash = "sha256-hO2ukoOuTddSY8an+PrW+PQ902mkDLSVchnlL4RrG6I=";
-     # TODO: move this to fetchCargoTarball
-     dontConfigure = true;
-   };
+-  patches = [
+-    # Use cc.has_header_symbol to check for BTRFS_IOC_INO_LOOKUP
+-    # https://github.com/NixOS/nixpkgs/issues/228639
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/tracker-miners/-/commit/c08fbe0650d4a2ae915a21764f54c02eda9406d5.patch";
+-      sha256 = "U81+yfg2sUkKl4tKMeB7pXJRNSeIE+2loT3/bvnhoKM=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     asciidoc
+     docbook-xsl-nons

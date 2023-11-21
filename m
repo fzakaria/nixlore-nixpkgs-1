@@ -1,39 +1,50 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.openllm: 0.3.9 -> 0.4.22; python311Packages.httpx-auth: init at 0.18.0
-Date: Tue, 21 Nov 2023 06:03:56 +0000
-Message-ID: <268863.c1820293279@nixpkgs.nixlore.dev>
-In-Reply-To: <268863@nixpkgs.nixlore.dev>
-References: <268863@nixpkgs.nixlore.dev>
+Subject: `lib.fileset.trace` should show whether directories include files by default
+Date: Tue, 21 Nov 2023 06:12:24 +0000
+Message-ID: <268878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268863#issuecomment-1820293279
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268878
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268863` at 4be6dcfb run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Issue description
 
-  6 packages built successfully:
+`lib.fileset.trace` should show whether directories include files by default.
 
-- python310Packages.httpx-auth
-- python310Packages.openllm-client
-- python310Packages.openllm-core
-- python311Packages.httpx-auth
-- python311Packages.openllm-client
-- python311Packages.openllm-core
+Here's an example:
 
---------
+```
+$ mkdir d d/d
+$ touch f d/f d/d/f
 
-Result of `nixpkgs-review pr 268863` at 4be6dcfb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+$ nix repl -f channel:nixos-unstable
+[...]
 
-  8 packages built successfully:
+nix-repl> :a lib.fileset                                
+Added 11 variables.
 
-- python310Packages.httpx-auth
-- python310Packages.openllm
-- python310Packages.openllm-client
-- python310Packages.openllm-core
-- python311Packages.httpx-auth
-- python311Packages.openllm
-- python311Packages.openllm-client
-- python311Packages.openllm-core
+nix-repl> trace (difference ./. (difference ./d ./d/d))
+trace: /home/tweagysil/test/x
+trace: - d
+trace:   - d (all files in directory)
+trace: - f (regular)
+```
+
+The trace should instead be something like this:
+
+```
+trace: /home/tweagysil/test/x (includes files by default)
+trace: - d (excludes files by default)
+trace:   - d (all files in directory, includes files by default)
+trace: - f (regular)
+```
+
+This is totally doable, just requires a bunch of time and might make everything slower (not just the tracing). So I'm not sure if this is worth having. For now just writing this down to track it.
+
+This issue is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/268878

@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgbadger: fix build on darwin
-Date: Tue, 21 Nov 2023 01:19:06 +0000
-Message-ID: <268566.merged.1700529546@nixpkgs.nixlore.dev>
-In-Reply-To: <268566@nixpkgs.nixlore.dev>
-References: <268566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwayland: fix a crash issue with popup/submenus
+Date: Tue, 21 Nov 2023 01:24:32 +0000
+Message-ID: <268720.merged.1700529872@nixpkgs.nixlore.dev>
+In-Reply-To: <268720@nixpkgs.nixlore.dev>
+References: <268720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268566
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268720
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d50b4ba87d53263521395a01f893ab148545597.
+Merged into master as 97b703bcc8b0bf1d27d724cc0b29b09c96f06791.

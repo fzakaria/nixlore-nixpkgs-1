@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal-hyprland: 1.2.4 -> 1.2.5
-Date: Tue, 21 Nov 2023 21:19:58 +0000
-Message-ID: <269054.patch.0d8c0d3fd962@nixpkgs.nixlore.dev>
-In-Reply-To: <269054@nixpkgs.nixlore.dev>
-References: <269054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mstpd: 0.0.8 -> 0.1.0
+Date: Tue, 21 Nov 2023 21:20:27 +0000
+Message-ID: <268655.c1821707415@nixpkgs.nixlore.dev>
+In-Reply-To: <268655@nixpkgs.nixlore.dev>
+References: <268655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269054/commits/0d8c0d3fd962105838583c3a0be7bd919352980f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268655#issuecomment-1821707415
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hyprwm/xdg-desktop-portal-hyprland/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Should I make a patch that removes all things like this?
 
-diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-index 4657ab2464c7..6a067878f22f 100644
---- a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (self: {
-   pname = "xdg-desktop-portal-hyprland";
--  version = "1.2.4";
-+  version = "1.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "xdg-desktop-portal-hyprland";
-     rev = "v${self.version}";
--    hash = "sha256-IKcRTKzlcDsbD5xydRNc9s4c4KjcQHaZgOc5kWPOAtU=";
-+    hash = "sha256-X4o/mifI7Nhu0UKYlxx53wIC+gYDo3pVM9L2u3PE2bE=";
-   };
- 
-   nativeBuildInputs = [
+That is a great catch! Yes, I think that those should be either removed or replaced with the correct paths using 'substituteAll'. That being said, considering the fact that they are just exporting the bin/sbin directories, personally, I would just remove those.

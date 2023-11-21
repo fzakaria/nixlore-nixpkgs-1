@@ -1,21 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-data: 0.38.20211002 -> 0.38.20231116
-Date: Tue, 21 Nov 2023 13:52:07 +0000
-Message-ID: <267825.c1820966414@nixpkgs.nixlore.dev>
-In-Reply-To: <267825@nixpkgs.nixlore.dev>
-References: <267825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oha: 0.6.5 -> 1.0.0
+Date: Tue, 21 Nov 2023 16:20:46 +0000
+Message-ID: <267902.merged.1700583646@nixpkgs.nixlore.dev>
+In-Reply-To: <267902@nixpkgs.nixlore.dev>
+References: <267902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267825#issuecomment-1820966414
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267902
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- fcitx5-rime
-- ibus-engines.rime
-- rime-data
+Merged into master as d755849d6e6907e3f8dd6218a30c1c51c196e22e.

@@ -1,49 +1,82 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cacert: 3.92 -> 3.95
-Date: Tue, 21 Nov 2023 11:44:35 +0000
-Message-ID: <268940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cacert: 3.92 -> 3.95
+Date: Tue, 21 Nov 2023 11:44:36 +0000
+Message-ID: <268940.patch.ca7e857c1337@nixpkgs.nixlore.dev>
+In-Reply-To: <268940@nixpkgs.nixlore.dev>
+References: <268940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268940/commits/ca7e857c133704275bce17780a49218bdeb01ea7
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 - remove blacklisted certificates, because they aren't part of the bundle anymore
-- switch to fetching from github, because they forgot/failed to upload a release tarball (again)
+- switch to fetching from github, because they forgot/failed to upload a
+  release tarball (again)
 - https://github.com/nss-dev/nss/blob/NSS_3_95_RTM/doc/rst/releases/nss_3_95.rst
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268940
-base-commit: 3d733b683aa213547ea4752c6ebacfc21fd37209
+ pkgs/data/misc/cacert/default.nix | 26 +++++++++-----------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
+index d489c23c6b8d..30f2ee38c72f 100644
+--- a/pkgs/data/misc/cacert/default.nix
++++ b/pkgs/data/misc/cacert/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , writeText
+-, fetchurl
++, fetchFromGitHub
+ , buildcatrust
+ , blacklist ? []
+ , extraCertificateFiles ? []
+@@ -17,20 +17,10 @@
+ }:
+ 
+ let
+-  blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" (blacklist ++ [
+-    # Mozilla does not trust new certificates issued by these CAs after 2022/11/30¹
+-    # in their products, but unfortunately we don't have such a fine-grained
+-    # solution for most system packages², so we decided to eject these.
+-    #
+-    # [1] https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/oxX69KFvsm4/m/yLohoVqtCgAJ
+-    # [2] https://utcc.utoronto.ca/~cks/space/blog/linux/CARootStoreTrustProblem
+-    "TrustCor ECA-1"
+-    "TrustCor RootCert CA-1"
+-    "TrustCor RootCert CA-2"
+-  ]));
++  blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
+   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
+ 
+-  srcVersion = "3.92";
++  srcVersion = "3.95";
+   version = if nssOverride != null then nssOverride.version else srcVersion;
+   meta = with lib; {
+     homepage = "https://curl.haxx.se/docs/caextract.html";
+@@ -43,9 +33,11 @@ let
+     pname = "nss-cacert-certdata";
+     inherit version;
+ 
+-    src = if nssOverride != null then nssOverride.src else fetchurl {
+-      url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings ["."] ["_"] version}_RTM/src/nss-${version}.tar.gz";
+-      hash = "sha256-PbGS1uiCA5rwKufq8yF+0RS7etg0FMZGdyq4Ah4kolQ=";
++    src = if nssOverride != null then nssOverride.src else fetchFromGitHub {
++      owner = "nss-dev";
++      repo = "nss";
++      rev = "NSS_${lib.replaceStrings ["."] ["_"] version}_RTM";
++      hash = "sha256-qgSbzlRbU+gElC2ae3FEGRUFSM1JHd/lNGNXC0x4xt4=";
+     };
+ 
+     dontBuild = true;
+@@ -54,7 +46,7 @@ let
+       runHook preInstall
+ 
+       mkdir $out
+-      cp nss/lib/ckfw/builtins/certdata.txt $out
++      cp lib/ckfw/builtins/certdata.txt $out
+ 
+       runHook postInstall
+     '';

@@ -1,45 +1,42 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] gnome.mutter43: Remove support for window shading
-Date: Tue, 21 Nov 2023 19:50:08 +0000
-Message-ID: <269032.patch.5e16f03cec2a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_021/100]_gnome.gnome-calculator:_45.beta_=E2=86=92_45.0?=
+Date: Tue, 21 Nov 2023 19:50:09 +0000
+Message-ID: <269032.patch.68d81fa1ce71@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/5e16f03cec2a32299066539adc229ec162c0a3a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/68d81fa1ce715c41ef28fca599aad5e0538559fc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a crash when gsettings-desktop-schemas >= 45.alpha is used: Settings schema
-'org.gnome.desktop.wm.keybindings' does not contain a key named 'toggle-shaded'.
+https://gitlab.gnome.org/GNOME/gnome-calculator/-/compare/45.beta...45.0
 
-https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2884
+Requires new libadwaita, no other build changes.
+
+Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
+Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/core/mutter/43/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/desktops/gnome/core/gnome-calculator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/mutter/43/default.nix b/pkgs/desktops/gnome/core/mutter/43/default.nix
-index dae0647c2a57..e565603ae576 100644
---- a/pkgs/desktops/gnome/core/mutter/43/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/43/default.nix
-@@ -67,6 +67,18 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://gitlab.gnome.org/GNOME/mutter/-/commit/285a5a4d54ca83b136b787ce5ebf1d774f9499d5.patch";
-       sha256 = "/npUE3idMSTVlFptsDpZmGWjZ/d2gqruVlJKq4eF4xU=";
-     })
-+
-+    # Remove support for window shading.
-+    # The corresponding key was removed in gsettings-desktop-schemas 45.alpha.
-+    # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2884
-+    #
-+    # Fetch the patch from magpie as they share same code base and this feature
-+    # is never supported on wayland (note that magpie 0.9.x won't support wayland).
-+    # https://github.com/BuddiesOfBudgie/magpie/issues/9
-+    (fetchpatch {
-+      url = "https://github.com/BuddiesOfBudgie/magpie/commit/4177c466375462ca8ed8fdb60913df4422f19144.patch";
-+      sha256 = "NVx40WDnlUL050D529KVohvNBdVrheXxmJ73U3+KSeQ=";
-+    })
-   ];
+diff --git a/pkgs/desktops/gnome/core/gnome-calculator/default.nix b/pkgs/desktops/gnome/core/gnome-calculator/default.nix
+index 37d69d9cd17c..4c3ee8ed466f 100644
+--- a/pkgs/desktops/gnome/core/gnome-calculator/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-calculator/default.nix
+@@ -25,11 +25,11 @@
  
-   mesonFlags = [
+ stdenv.mkDerivation rec {
+   pname = "gnome-calculator";
+-  version = "45.beta";
++  version = "45.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-calculator/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "pV7NQQiR+eDT1M25NnyeM2iULIbbVi7eZjN4q+t34sE=";
++    sha256 = "5Y3wtWRhEbr5PsUwmyJdJ7fH9F3u7khK95FDMbjNKCI=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,123 +1,154 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_097/100]_xdg-desktop-portal:_1.17.0_=E2=86=92_1.17.2?=
-Date: Tue, 21 Nov 2023 19:51:25 +0000
-Message-ID: <269032.patch.e2ad581c952e@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] nixos/xdg/portal: Add config and configPackages option
+Date: Tue, 21 Nov 2023 19:51:26 +0000
+Message-ID: <269032.patch.d7a8877d9d68@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/e2ad581c952e25fd2c4d4da29060871797c3c314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/d7a8877d9d684f36e7eea5f5246f6587d2740657
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/flatpak/xdg-desktop-portal/compare/1.17.0...1.17.2
-
-meson changes look okay.
-
-- Improvements to the new config-based portal matching mechanism. Config files
-  are now searched in standard paths, in a way that is compatible to other
-  system components (e.g. MIME types).
-
-https://github.com/flatpak/xdg-desktop-portal/commit/e7027b7bcc5e29117001351463d479cf03472730
-
-Our NixOS module will depend on the changes here.
-
-Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
-Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
+In x-d-p 1.17, when no configs are given, you apps will likely not
+able to find a backend. Let users aware of the changes.
 ---
- .../libraries/xdg-desktop-portal/default.nix  | 12 +++++--
- .../separate-env-for-portal-config.patch      | 33 +++++++++++++++++++
- 2 files changed, 43 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/libraries/xdg-desktop-portal/separate-env-for-portal-config.patch
+ doc/manpage-urls.json                      |  2 +
+ nixos/modules/config/xdg/portal.nix        | 67 ++++++++++++++++++++++
+ nixos/modules/services/desktops/flatpak.md |  1 +
+ 3 files changed, 70 insertions(+)
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-index c914dddfa208..4fe1af0717e7 100644
---- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-@@ -6,6 +6,7 @@
- , docbook_xml_dtd_412
- , docbook_xml_dtd_43
- , docbook_xsl
-+, docutils
- , systemdMinimal
- , geoclue2
- , glib
-@@ -30,7 +31,7 @@
+diff --git a/doc/manpage-urls.json b/doc/manpage-urls.json
+index e83708dd64d6..a5064c8fcb5e 100644
+--- a/doc/manpage-urls.json
++++ b/doc/manpage-urls.json
+@@ -4,6 +4,8 @@
+   "mpd.conf(5)": "https://mpd.readthedocs.io/en/latest/mpd.conf.5.html",
+   "nix.conf(5)": "https://nixos.org/manual/nix/stable/command-ref/conf-file.html",
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal";
--  version = "1.17.0";
-+  version = "1.17.2";
++  "portals.conf(5)": "https://github.com/flatpak/xdg-desktop-portal/blob/1.18.1/doc/portals.conf.rst.in",
++
+   "journald.conf(5)": "https://www.freedesktop.org/software/systemd/man/journald.conf.html",
+   "logind.conf(5)": "https://www.freedesktop.org/software/systemd/man/logind.conf.html",
+   "networkd.conf(5)": "https://www.freedesktop.org/software/systemd/man/networkd.conf.html",
+diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
+index e19e5cf28b3b..3dda22eb5789 100644
+--- a/nixos/modules/config/xdg/portal.nix
++++ b/nixos/modules/config/xdg/portal.nix
+@@ -8,6 +8,10 @@ let
+     mkRenamedOptionModule
+     teams
+     types;
++
++  associationOptions = with types; attrsOf (
++    coercedTo (either (listOf str) str) (x: lib.concatStringsSep ";" (lib.toList x)) str
++  );
+ in
  
-   outputs = [ "out" "installedTests" ];
- 
-@@ -38,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "flatpak";
-     repo = "xdg-desktop-portal";
-     rev = finalAttrs.version;
--    sha256 = "sha256-OGf2ohP/Qd+ff3KfJYoHu9wbCAUXCP3wm/utjqkgccE=";
-+    sha256 = "sha256-ZNIGnoDw6bBf4k+PeBckGMFxnDfR3oVbj3cqdLY3M+Q=";
+ {
+@@ -72,20 +76,76 @@ in
+         See [#160923](https://github.com/NixOS/nixpkgs/issues/160923) for more info.
+       '';
+     };
++
++    config = mkOption {
++      type = types.attrsOf associationOptions;
++      default = { };
++      example = {
++        x-cinnamon = {
++          default = [ "xapp" "gtk" ];
++        };
++        pantheon = {
++          default = [ "pantheon" "gtk" ];
++          "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
++        };
++        common = {
++          default = [ "gtk" ];
++        };
++      };
++      description = lib.mdDoc ''
++        Sets which portal backend should be used to provide the implementation
++        for the requested interface. For details check {manpage}`portals.conf(5)`.
++
++        Configs will be linked to `/etx/xdg/xdg-desktop-portal/` with the name `$desktop-portals.conf`
++        for `xdg.portal.config.$desktop` and `portals.conf` for `xdg.portal.config.common`
++        as an exception.
++      '';
++    };
++
++    configPackages = mkOption {
++      type = types.listOf types.package;
++      default = [ ];
++      example = lib.literalExpression "[ pkgs.gnome.gnome-session ]";
++      description = lib.mdDoc ''
++        List of packages that provide XDG desktop portal configuration, usually in
++        the form of `share/xdg-desktop-portal/$desktop-portals.conf`.
++
++        Note that configs in `xdg.portal.config` will be preferred if set.
++      '';
++    };
    };
  
-   patches = [
-@@ -52,12 +53,19 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Allow installing installed tests to a separate output.
-     ./installed-tests-path.patch
+   config =
+     let
+       cfg = config.xdg.portal;
+       packages = [ pkgs.xdg-desktop-portal ] ++ cfg.extraPortals;
++      configPackages = cfg.configPackages;
 +
-+    # `XDG_DESKTOP_PORTAL_DIR` originally was used for upstream tests. But we are making use
-+    # of this in the NixOS module, this actually blocks any configs from being loaded since
-+    # configs are not expected to be placed in a portal implementation or even under the
-+    # `share/xdg-desktop-portal/portals/` path.
-+    ./separate-env-for-portal-config.patch
-   ];
+       joinedPortals = pkgs.buildEnv {
+         name = "xdg-portals";
+         paths = packages;
+         pathsToLink = [ "/share/xdg-desktop-portal/portals" "/share/applications" ];
+       };
  
-   nativeBuildInputs = [
-     docbook_xml_dtd_412
-     docbook_xml_dtd_43
-     docbook_xsl
-+    docutils # for rst2man
-     libxml2
-     meson
-     ninja
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/separate-env-for-portal-config.patch b/pkgs/development/libraries/xdg-desktop-portal/separate-env-for-portal-config.patch
-new file mode 100644
-index 000000000000..020d98c20700
---- /dev/null
-+++ b/pkgs/development/libraries/xdg-desktop-portal/separate-env-for-portal-config.patch
-@@ -0,0 +1,33 @@
-+diff --git a/src/portal-impl.c b/src/portal-impl.c
-+index 0fa9682e..99f379dc 100644
-+--- a/src/portal-impl.c
-++++ b/src/portal-impl.c
-+@@ -433,8 +433,7 @@ load_portal_configuration (gboolean opt_verbose)
-+ 
-+   desktops = get_current_lowercase_desktops ();
-+ 
-+-  /* We need to override this in the tests */
-+-  portal_dir = g_getenv ("XDG_DESKTOP_PORTAL_DIR");
-++  portal_dir = g_getenv ("NIXOS_XDG_DESKTOP_PORTAL_CONFIG_DIR_OVERRIDE");
-+ 
-+   if (portal_dir != NULL)
-+     {
-+@@ -464,6 +463,18 @@ load_portal_configuration (gboolean opt_verbose)
-+   if (load_config_directory (SYSCONFDIR "/" XDP_SUBDIR, desktops, opt_verbose))
-+     return;
-+ 
-++  portal_dir = g_getenv ("NIXOS_XDG_DESKTOP_PORTAL_CONFIG_DIR");
-++
-++  if (portal_dir == NULL)
-++    /* We need to override this in the tests */
-++    portal_dir = g_getenv ("XDG_DESKTOP_PORTAL_DIR");
-++
-++  if (portal_dir != NULL)
-++    {
-++      if (load_config_directory (portal_dir, desktops, opt_verbose))
-++        return;
-++    }
-++
-+   /* $XDG_DATA_HOME/xdg-desktop-portal/(DESKTOP-)portals.conf
-+    * (just for consistency with other XDG specifications) */
-+   g_clear_pointer (&user_portal_dir, g_free);
++      joinedPortalConfigs = pkgs.buildEnv {
++        name = "xdg-portal-configs";
++        paths = configPackages;
++        pathsToLink = [ "/share/xdg-desktop-portal" ];
++      };
+     in
+     mkIf cfg.enable {
++      warnings = lib.optional (cfg.configPackages == [ ] && cfg.config == { }) ''
++        xdg-desktop-portal 1.17 reworked how portal implementations are loaded, you
++        should either set `xdg.portal.config` or `xdg.portal.configPackages`
++        to specify which portal backend to use for the requested interface.
++
++        https://github.com/flatpak/xdg-desktop-portal/blob/main/doc/portals-conf.rst
++
++        If you simply want to keep the behaviour in < 1.17, which uses the first
++        portal implementation found in lexicographical order, use the following:
++
++        xdg.portal.config.common.default = "*";
++      '';
+ 
+       assertions = [
+         {
+@@ -108,7 +168,14 @@ in
+           GTK_USE_PORTAL = mkIf cfg.gtkUsePortal "1";
+           NIXOS_XDG_OPEN_USE_PORTAL = mkIf cfg.xdgOpenUsePortal "1";
+           XDG_DESKTOP_PORTAL_DIR = "${joinedPortals}/share/xdg-desktop-portal/portals";
++          NIXOS_XDG_DESKTOP_PORTAL_CONFIG_DIR = mkIf (cfg.configPackages != [ ]) "${joinedPortalConfigs}/share/xdg-desktop-portal";
+         };
++
++        etc = lib.concatMapAttrs
++          (desktop: conf: lib.optionalAttrs (conf != { }) {
++            "xdg/xdg-desktop-portal/${lib.optionalString (desktop != "common") "${desktop}-"}portals.conf".text =
++              lib.generators.toINI { } { preferred = conf; };
++          }) cfg.config;
+       };
+     };
+ }
+diff --git a/nixos/modules/services/desktops/flatpak.md b/nixos/modules/services/desktops/flatpak.md
+index 65b1554d79b4..af71d85b5a15 100644
+--- a/nixos/modules/services/desktops/flatpak.md
++++ b/nixos/modules/services/desktops/flatpak.md
+@@ -18,6 +18,7 @@ in other cases, you will need to add something like the following to your
+ {file}`configuration.nix`:
+ ```
+   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
++  xdg.portal.config.common.default = "gtk";
+ ```
+ 
+ Then, you will need to add a repository, for example,

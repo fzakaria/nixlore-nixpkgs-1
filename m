@@ -1,25 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "nyawox" <nyawox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gscan2pdf: fix build failure, add patches
-Date: Tue, 21 Nov 2023 09:33:09 +0000
-Message-ID: <268836.r1741508106@nixpkgs.nixlore.dev>
-In-Reply-To: <268836@nixpkgs.nixlore.dev>
-References: <268836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.tapo: init at 2.11.0 python3Packages.plugp100: init at 3.13.1
+Date: Tue, 21 Nov 2023 09:35:24 +0000
+Message-ID: <268729.rc1400280949@nixpkgs.nixlore.dev>
+In-Reply-To: <268729.rc1399439498@nixpkgs.nixlore.dev>
+References: <268729@nixpkgs.nixlore.dev> <268729.rc1399439498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268836#pullrequestreview-1741508106
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268729#discussion_r1400280949
+X-GitHub-Login: nyawox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/home-assistant/custom-components/tapo-p100/default.nix b/pkgs/servers/home-assistant/custom-components/tapo-p100/default.nix
+> @@ -0,0 +1,28 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  buildHomeAssistantComponent,
+> +  plugp100,
+> +}:
+> +buildHomeAssistantComponent rec {
+> +  pname = "tapo-p100";
 
-Thank you for handling this!
-
-- [x] diff looks good
-- [x] tests passing
-- [x] program starting
-
-(I would just split the mutually independent changes into four commits).
-
-Reviewed-by: pacien <pacien@users.noreply.github.com>
+I didn't know other components can't use same domain
+At least in this case I think `tapo` is better.

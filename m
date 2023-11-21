@@ -1,22 +1,47 @@
-From: "brotherdust" <brotherdust@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Netdata: eBPF Support Hard-Coded to be Disabled?
-Date: Tue, 21 Nov 2023 21:29:11 +0000
-Message-ID: <269059@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_00/34]_libxml2:_2.11.5_=E2=86=92_2.12.3_+_compat_patches?=
+Date: Tue, 21 Nov 2023 21:30:11 +0000
+Message-ID: <269060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269059
-X-GitHub-Login: brotherdust
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius 
+## Description of changes
 
-Thanks for all the work you do keeping this package up to date. Noticed that eBPF support is hard-coded to be disabled and that there's no option to enable it in the package. I'd like to make a PR to make this an option, but wanted to check with you first to see if there was a particular reason why it's this way.
+## Things done
 
-Thank you kindly!
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-https://github.com/NixOS/nixpkgs/blob/e4ad989506ec7d71f7302cc3067abd82730a4beb/pkgs/tools/system/netdata/default.nix#L116
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/269059
+GitHub: https://github.com/NixOS/nixpkgs/pull/269060
+base-commit: bae9ba4ab092f287ac65d3060b110c35531bd2ec

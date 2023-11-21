@@ -1,13 +1,13 @@
-From: "ohlus" <ohlus@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.neotest: add dependencies
-Date: Tue, 21 Nov 2023 21:36:46 +0000
-Message-ID: <267847.rc1401230028@nixpkgs.nixlore.dev>
+Date: Tue, 21 Nov 2023 21:49:32 +0000
+Message-ID: <267847.rc1401248147@nixpkgs.nixlore.dev>
 In-Reply-To: <267847.rc1401199669@nixpkgs.nixlore.dev>
 References: <267847@nixpkgs.nixlore.dev> <267847.rc1401199669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267847#discussion_r1401230028
-X-GitHub-Login: ohlus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267847#discussion_r1401248147
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  neotest = super.neorg.overrideAttrs {
 
-I have just created #269063, if you could look at it, thanks :+1:
+ooops ! Sorry for that :/
+Thanks for the quick fix @ambroisie !

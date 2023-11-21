@@ -1,44 +1,51 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_056/100]_evince:_45.alpha_=E2=86=92_45.rc?=
-Date: Tue, 21 Nov 2023 19:50:44 +0000
-Message-ID: <269032.patch.969b438165f9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_057/100]_gjs:_1.77.2_=E2=86=92_1.77.90?=
+Date: Tue, 21 Nov 2023 19:50:45 +0000
+Message-ID: <269032.patch.02f1488917ed@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/969b438165f9e59efaaa809ced2e9107aa1f1208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/02f1488917ed3957bba201034aeebf7e606948d8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evince/-/compare/45.alpha...45.rc
+https://gitlab.gnome.org/GNOME/gjs/-/compare/1.77.2...1.77.90
 
-The only change is "Fix transformation of view coordinates".
+Disables C++ exceptions by default
+
+"This theoretically can improve performance. It makes exceptions from the
+C++ standard library uncatchable, aborting on allocation failures.
+However, this is what GLib already does, so it seems like we aren't losing
+anything by changing the default."
+
+https://github.com/GNOME/gjs/commit/42eb928552ff27666948f36b7ad88b070311d7f6
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/core/evince/default.nix | 4 ++--
+ pkgs/development/libraries/gjs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/evince/default.nix b/pkgs/desktops/gnome/core/evince/default.nix
-index 528c9648a0d5..f02af4cd174e 100644
---- a/pkgs/desktops/gnome/core/evince/default.nix
-+++ b/pkgs/desktops/gnome/core/evince/default.nix
-@@ -42,13 +42,13 @@
+diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
+index 8f98b5098b27..c191d5186a67 100644
+--- a/pkgs/development/libraries/gjs/default.nix
++++ b/pkgs/development/libraries/gjs/default.nix
+@@ -31,13 +31,13 @@ let
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "gjs";
+-  version = "1.77.2";
++  version = "1.77.90";
  
- stdenv.mkDerivation rec {
-   pname = "evince";
--  version = "45.alpha";
-+  version = "45.rc";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   outputs = [ "out" "dev" "installedTests" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/evince/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "VRpJVZw7SZXt9Z9jB4j1baYOpQoTnZo/IvA+Gqpm1tk=";
-+    sha256 = "2hxE40J9hVlweUktn1wWvRH4U1mAmLaauLaEgMQLX3Y=";
+     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-wJUivP4ov/heBmDBdHEOtL8u6/e5fiMX4sEpogoVr9s=";
++    sha256 = "sha256-cNuWeumL3mmzhHXvYLuaMwKZD6YVuvRoIBlLMCop2/g=";
    };
  
-   depsBuildBuild = [
+   patches = [

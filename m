@@ -1,31 +1,32 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.torch: choose magma at the expression level
-Date: Tue, 21 Nov 2023 10:05:06 +0000
-Message-ID: <268746.c1820596216@nixpkgs.nixlore.dev>
-In-Reply-To: <268746@nixpkgs.nixlore.dev>
-References: <268746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.tapo: init at 2.11.0 python3Packages.plugp100: init at 3.13.1
+Date: Tue, 21 Nov 2023 10:05:35 +0000
+Message-ID: <268729.rc1400326762@nixpkgs.nixlore.dev>
+In-Reply-To: <268729.patch.d0cf4be18bcb@nixpkgs.nixlore.dev>
+References: <268729@nixpkgs.nixlore.dev> <268729.patch.d0cf4be18bcb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268746#issuecomment-1820596216
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268729#discussion_r1400326762
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->assuming we want to keep torchWithCuda and torchWithRocm (I do, because they've been part of the public interface)
+> diff --git a/pkgs/development/python-modules/plugp100/default.nix b/pkgs/development/python-modules/plugp100/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  semantic-version,
+> +  cryptography,
+> +  scapy,
+> +  fetchFromGitHub,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "plugp100";
+> +  version = "v3.13.1";
 
-We have to, otherwise hydra won't cache the two variants.
+```suggestion
+  version = "3.13.1";
+```
+please also adjust the commit title
 
->We could simplify the expression by making static = true the default for magma, but I haven't looked at what would be the consequences of that
-
-I don't think that should be done in this PR. Like you said, that may lead to unforeseen consequences and it's a (to me) mass rebuild. For that matter, shouldn't ``static`` be locked behind ``(!stdenv.hostPlatform.isStatic)`` -- we should be defaulting to shared builds.
-
->Making (import nixpkgs { }).magma evaluate into magmaRocm instead of the exception was arbitrary, and in fact maybe the error was reasonable: you could interpret it as a prompt to look at the other attributes, magma-hip and magma-cuda{,-static}. So which one do you prefer?
-
-We should always default to free (cached) derivations IMO.
-On the other hand, ROCm support isn't a default for magma... which may break user's configs.
-We have two options.
-1. Keep the default as ``magma-cuda(-static?)``
-2. Change the default to ``magma-hip`` and add a release note indicating that the magma default has changed.
-
-We should also backport this to ``23.11`` if it's not in time for the branch-off.
+Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.

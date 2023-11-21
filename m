@@ -1,15 +1,22 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'GstBase', version '1.0' not found
-Date: Tue, 21 Nov 2023 21:59:23 +0000
-Message-ID: <268021.c1821768237@nixpkgs.nixlore.dev>
-In-Reply-To: <268021@nixpkgs.nixlore.dev>
-References: <268021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neotest: add dependencies
+Date: Tue, 21 Nov 2023 22:02:13 +0000
+Message-ID: <267847.rc1401260074@nixpkgs.nixlore.dev>
+In-Reply-To: <267847.rc1401199669@nixpkgs.nixlore.dev>
+References: <267847@nixpkgs.nixlore.dev> <267847.rc1401199669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268021#issuecomment-1821768237
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267847#discussion_r1401260074
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But the [temp fix](https://github.com/NixOS/nixpkgs/issues/267579#issuecomment-1815519722) works?
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -847,6 +847,10 @@ self: super: {
+>      dependencies = with self; [ plenary-nvim ];
+>    };
+>  
+> +  neotest = super.neorg.overrideAttrs {
+
+@ohlus is the one to thank here, I'm just approving the MR (no commit bit unfortunately).

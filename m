@@ -1,41 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python311Packages.angr: 9.2.77 -> 9.2.78
-Date: Tue, 21 Nov 2023 21:32:35 +0000
-Message-ID: <269062.patch.44b376948f6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python311Packages.cle: 9.2.78 -> 9.2.78
+Date: Tue, 21 Nov 2023 21:32:36 +0000
+Message-ID: <269062.patch.f031308588b4@nixpkgs.nixlore.dev>
 In-Reply-To: <269062@nixpkgs.nixlore.dev>
 References: <269062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269062/commits/44b376948f6a56cd4403855ae58ab5774497b419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269062/commits/f031308588b41bedb5d0d83f4b65a4146216f0d2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/angr/compare/refs/tags/v9.2.77...v9.2.78
+Diff: https://github.com/angr/cle/compare/refs/tags/v9.2.78...v9.2.78
 ---
- pkgs/development/python-modules/angr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cle/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index 1c26f847f622..3e877469c1ca 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+index 6b56defb4cb4..0df82db6394f 100644
+--- a/pkgs/development/python-modules/cle/default.nix
++++ b/pkgs/development/python-modules/cle/default.nix
+@@ -16,14 +16,14 @@
  
- buildPythonPackage rec {
-   pname = "angr";
+ let
+   # The binaries are following the argr projects release cycle
 -  version = "9.2.77";
 +  version = "9.2.78";
-   pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
+   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
+   binaries = fetchFromGitHub {
      owner = "angr";
-     repo = "angr";
+     repo = "binaries";
      rev = "refs/tags/v${version}";
--    hash = "sha256-EslJnwgZUUN+EtyjGi/7a4Upr2/vbfNXpkc7I+/ZrU8=";
-+    hash = "sha256-ohmaj5Gp8VXgXJFtg0yx8uHRcCAVm/MaDD9HGfTrtvo=";
+-    hash = "sha256-YPxdKwR+pq0S1B9GltE8r3bFWDPpCU8OQ05w+kp4lAs=";
++    hash = "sha256-M5kSJ70fZscPC/pjKQFvTxAkUV0nhG+Vay/Yxtfs0k0=";
    };
  
-   propagatedBuildInputs = [
+ in
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = "cle";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-tdfV+DoDcRO+8TjiBc0u1huA+etF4MY5uYj670lqudY=";
++    hash = "sha256-XrGRiUgv3+cwRQMzcr4p/86XX4Z+6n0mQjMQQKYkj5Y=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,38 +1,47 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prefetch-yarn-deps: add cacert to provide certificates during fetches
-Date: Tue, 21 Nov 2023 21:31:18 +0000
-Message-ID: <269061.patch.ab99231a3648@nixpkgs.nixlore.dev>
-In-Reply-To: <269061@nixpkgs.nixlore.dev>
-References: <269061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python311Packages.angr: 9.2.77 -> 9.2.78
+Date: Tue, 21 Nov 2023 21:32:30 +0000
+Message-ID: <269062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269061/commits/ab99231a3648b0ba903b956d071aeea5d8d3e12f
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269062
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally fetch-yarn-deps could do like some other fetchers and support
-using SSL_CERT_FILE if it exists and also only verify integrity on FOD
-hash unless using an empty/test hash.
+## Description of changes
 
-But this should keep at least the same semantics as before the recent
-Node.js change to stop using the built-in certificate store in favor of
-the system one (which does not exist by default in the build sandbox).
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/build-support/node/fetch-yarn-deps/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
-index 49c2f6cbfc98..06c82c8d8e2b 100644
---- a/pkgs/build-support/node/fetch-yarn-deps/default.nix
-+++ b/pkgs/build-support/node/fetch-yarn-deps/default.nix
-@@ -62,7 +62,7 @@ in {
-       dontUnpack = src == null;
-       dontInstall = true;
- 
--      nativeBuildInputs = [ prefetch-yarn-deps ];
-+      nativeBuildInputs = [ prefetch-yarn-deps cacert ];
-       GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
- 
-       buildPhase = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/269062
+base-commit: a9f295e3835d571aa64a478193f5a8a5cacca220

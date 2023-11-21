@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.boschshcpy: 0.2.75 -> 0.2.77
-Date: Tue, 21 Nov 2023 08:44:27 +0000
-Message-ID: <268904.c1820471500@nixpkgs.nixlore.dev>
-In-Reply-To: <268904@nixpkgs.nixlore.dev>
-References: <268904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.7.0 -> 2.8.0
+Date: Tue, 21 Nov 2023 08:46:15 +0000
+Message-ID: <268669.merged.1700556375@nixpkgs.nixlore.dev>
+In-Reply-To: <268669@nixpkgs.nixlore.dev>
+References: <268669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268904#issuecomment-1820471500
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268669
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.bosch_shc
-- python310Packages.boschshcpy
-- python310Packages.boschshcpy.dist
-- python311Packages.boschshcpy
-- python311Packages.boschshcpy.dist
+Merged into master as 419085f8b1df8a13790325af99d0b7bce3654545.

@@ -1,40 +1,15 @@
-From: "CnTeng" <me@snakepi.xyz>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] davmail: add coreutils gnugrep
-Date: Tue, 21 Nov 2023 01:17:18 +0000
-Message-ID: <268842.patch.6abee03d2cdc@nixpkgs.nixlore.dev>
-In-Reply-To: <268842@nixpkgs.nixlore.dev>
-References: <268842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbadger: fix build on darwin
+Date: Tue, 21 Nov 2023 01:19:00 +0000
+Message-ID: <268566.c1820061279@nixpkgs.nixlore.dev>
+In-Reply-To: <268566@nixpkgs.nixlore.dev>
+References: <268566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268842/commits/6abee03d2cdcbae392fc32829917a538606232c5
-X-GitHub-Login: CnTeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268566#issuecomment-1820061279
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/davmail/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/davmail/default.nix b/pkgs/applications/networking/davmail/default.nix
-index 5e672dab1441..188eaecd2dc2 100644
---- a/pkgs/applications/networking/davmail/default.nix
-+++ b/pkgs/applications/networking/davmail/default.nix
-@@ -8,6 +8,8 @@
- , gtk3
- , jre
- , libXtst
-+, coreutils
-+, gnugrep
- , zulu
- , preferGtk3 ? true
- , preferZulu ? true
-@@ -42,7 +44,7 @@ stdenv.mkDerivation rec {
-     cp -vR ./* $out/share/davmail
-     makeWrapper $out/share/davmail/davmail $out/bin/davmail \
-       --set-default JAVA_OPTS "-Xmx512M -Dsun.net.inetaddr.ttl=60 -Djdk.gtk.version=${lib.versions.major gtk'.version}" \
--      --prefix PATH : ${jre'}/bin \
-+      --prefix PATH : ${lib.makeBinPath [ jre' coreutils gnugrep ]} \
-       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ glib gtk' libXtst ]}
- 
-     runHook postInstall
+Built fine on aarch64-darwin for me, so I'm going to chalk it up to flakiness on the ofborg builder.

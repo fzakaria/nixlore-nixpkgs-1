@@ -1,59 +1,44 @@
-From: "Shaolong Chen" <shaolong.chen@outlook.it>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gosimports: init at 0.3.8
-Date: Tue, 21 Nov 2023 05:00:59 +0000
-Message-ID: <268867.patch.ea8fa29ac107@nixpkgs.nixlore.dev>
-In-Reply-To: <268867@nixpkgs.nixlore.dev>
-References: <268867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.guidance: 0.0.64 -> 0.1.6; python311Packages.pyformlang: init at 1.0.4
+Date: Tue, 21 Nov 2023 05:05:38 +0000
+Message-ID: <268868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268867/commits/ea8fa29ac107ae9ddf5bca428c43a2e4fb361bda
-X-GitHub-Login: maolonglong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268868
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gosimports/package.nix | 34 ++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/go/gosimports/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/go/gosimports/package.nix b/pkgs/by-name/go/gosimports/package.nix
-new file mode 100644
-index 000000000000..c47446d1a7a6
---- /dev/null
-+++ b/pkgs/by-name/go/gosimports/package.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "gosimports";
-+  version = "0.3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "rinchsan";
-+    repo = "gosimports";
-+    rev = "v${version}";
-+    hash = "sha256-xM1CGW8UB+VHN+2Rm6cF/1bOBVDeUG+6kxUxUcvP7FM=";
-+  };
-+
-+  vendorHash = "sha256-xR1YTwUcJcpe4NXH8sp9bNAWggvcvVJLztD49gQIdMU=";
-+
-+  subPackages = [ "cmd/gosimports" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${version}"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/rinchsan/gosimports";
-+    description = "Simpler goimports";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ maolonglong ];
-+    mainProgram = "gosimports";
-+  };
-+}
+Diff: https://github.com/guidance-ai/guidance/compare/refs/tags/0.0.64...0.1.6
+
+Changelog: https://github.com/microsoft/guidance/releases/tag/refs/tags/0.1.6
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268868
+base-commit: 29c52e1af8d996a102b8882dafb324051cb531ad

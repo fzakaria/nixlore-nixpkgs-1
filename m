@@ -1,19 +1,27 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "mig4ng" <mig4ng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Interaction between the accelerator back-end (CUDA and ROCm) support flags
-Date: Tue, 21 Nov 2023 22:54:05 +0000
-Message-ID: <268919.c1821826211@nixpkgs.nixlore.dev>
-In-Reply-To: <268919@nixpkgs.nixlore.dev>
-References: <268919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubevpn: 2.0.1 -> 2.1.0
+Date: Tue, 21 Nov 2023 23:19:55 +0000
+Message-ID: <268649.rc1401325000@nixpkgs.nixlore.dev>
+In-Reply-To: <268649.patch.e722cec9f858@nixpkgs.nixlore.dev>
+References: <268649@nixpkgs.nixlore.dev> <268649.patch.e722cec9f858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268919#issuecomment-1821826211
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268649#discussion_r1401325000
+X-GitHub-Login: mig4ng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->could mean "enable rocm in every package that supports it, and build cuda too if that's possible"
+> diff --git a/pkgs/applications/networking/cluster/kubevpn/default.nix b/pkgs/applications/networking/cluster/kubevpn/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+>      repo   = "kubevpn";
+>      rev    = "v${version}";
+> -    sha256 = "sha256-vlUR/fr/PFUBzvxebssrcUgfgnDpFuLuJOl5SBEMKR8=";
+> +    sha256 = "sha256-TWvXXwEOAxku2+pesk8tSebRnrCwhwfiHpke/c9InWM=";
+>    };
+>  
+> -  vendorHash = "sha256-EcHHSOAr93M2kPhEaZSpvpZCq4pi1NCedo9hw1Mn0a4=";
+> +  vendorHash = null;
 
-To be really honest, that seems a bit useless because 99.999999999% of users aren't going to have both AMD and NVIDIA GPUs on their system.
-Despite it's arguable uselessness though, we should definitely prioritize-by-order.
-I like this idea a lot.
+Why is this null?

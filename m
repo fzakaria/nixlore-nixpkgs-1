@@ -1,127 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] loupe: init at 45.beta.1
-Date: Tue, 21 Nov 2023 19:50:18 +0000
-Message-ID: <269032.patch.ce2351582390@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] nixos/gnome: Replace eog with loupe
+Date: Tue, 21 Nov 2023 19:50:19 +0000
+Message-ID: <269032.patch.511d45714287@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/ce2351582390357818dea55b40ec423b52e106a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/511d4571428704b92c6f24ec6c1704e0aa7ee2de
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/loupe/-/commits/45.beta.1
+https://gitlab.gnome.org/GNOME/gnome-build-meta/-/commit/ad3b4ca520114fc221bed379739a356aecd555d5
 
-Co-authored-by: 06kellyjac <dev@j-k.io>
-Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
+Acked-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/lo/loupe/package.nix | 98 +++++++++++++++++++++++++++++++
- 1 file changed, 98 insertions(+)
- create mode 100644 pkgs/by-name/lo/loupe/package.nix
+ nixos/modules/services/x11/desktop-managers/gnome.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/lo/loupe/package.nix b/pkgs/by-name/lo/loupe/package.nix
-new file mode 100644
-index 000000000000..2a94f23c8180
---- /dev/null
-+++ b/pkgs/by-name/lo/loupe/package.nix
-@@ -0,0 +1,98 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, fetchpatch2
-+, cargo
-+, desktop-file-utils
-+, itstool
-+, meson
-+, ninja
-+, pkg-config
-+, jq
-+, moreutils
-+, rustc
-+, wrapGAppsHook4
-+, gtk4
-+, lcms2
-+, libadwaita
-+, libgweather
-+, glycin-loaders
-+, gnome
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "loupe";
-+  version = "45.beta.1";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/loupe/${lib.versions.major version}/loupe-${version}.tar.xz";
-+    hash = "sha256-uCvnrFgGksbPVjtX/+2X5KzlRYWzH9M0BKQGplB3Rr8=";
-+  };
-+
-+  patches = [
-+    # Enable glycin sandbox
-+    # https://gitlab.gnome.org/GNOME/loupe/-/issues/252
-+    (fetchpatch2 {
-+      url = "https://gitlab.gnome.org/GNOME/loupe/-/commit/aa2b4d59409c92ee402c6a86cb7c02f06854bb8d.patch";
-+      hash = "sha256-zKvXrPeIDGbK0RXcZoMkf2FAk+Do099kY7pt6KhFMEs=";
-+    })
-+
-+    # Fix paths in glycin library
-+    glycin-loaders.passthru.glycinPathsPatch
-+  ];
-+
-+  nativeBuildInputs = [
-+    cargo
-+    desktop-file-utils
-+    itstool
-+    meson
-+    ninja
-+    pkg-config
-+    jq
-+    moreutils
-+    rustc
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    lcms2
-+    libadwaita
-+    libgweather
-+  ];
-+
-+  postPatch = ''
-+    # Nothing is installed to $datadir/glib-2.0/schemas.
-+    # https://gitlab.gnome.org/GNOME/loupe/-/merge_requests/280
-+    substituteInPlace meson.build --replace \
-+      "glib_compile_schemas: true," "glib_compile_schemas: false,"
-+
-+    # Replace hash of file we patch in vendored glycin.
-+    jq \
-+      --arg hash "$(sha256sum vendor/glycin/src/dbus.rs | cut -d' ' -f 1)" \
-+      '.files."src/dbus.rs" = $hash' \
-+      vendor/glycin/.cargo-checksum.json \
-+      | sponge vendor/glycin/.cargo-checksum.json
-+  '';
-+
-+  preFixup = ''
-+    # Needed for the glycin crate to find loaders.
-+    # https://gitlab.gnome.org/sophie-h/glycin/-/blob/0.1.beta.2/glycin/src/config.rs#L44
-+    gappsWrapperArgs+=(
-+      --prefix XDG_DATA_DIRS : "${glycin-loaders}/share"
-+    )
-+  '';
-+
-+  passthru.updateScript = gnome.updateScript {
-+    packageName = "loupe";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.gnome.org/GNOME/loupe";
-+    description = "A simple image viewer application written with GTK4 and Rust";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ jk ] ++ teams.gnome.members;
-+    platforms = platforms.unix;
-+    mainProgram = "loupe";
-+  };
-+}
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+index eeec6a50c4e0..04dcfac6a6b9 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
+@@ -469,7 +469,6 @@ in
+         utils.removePackagesByName
+           ([
+             baobab
+-            eog
+             epiphany
+             pkgs.gnome-text-editor
+             gnome-calculator
+@@ -485,6 +484,7 @@ in
+             pkgs.gnome-photos
+             gnome-system-monitor
+             gnome-weather
++            pkgs.loupe
+             nautilus
+             pkgs.gnome-connections
+             simple-scan

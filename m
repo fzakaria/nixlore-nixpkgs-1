@@ -1,53 +1,42 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grantletheme: fix loading in kmail/kontact
-Date: Tue, 21 Nov 2023 07:41:45 +0000
-Message-ID: <268893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grantletheme: fix loading in kmail/kontact
+Date: Tue, 21 Nov 2023 07:41:46 +0000
+Message-ID: <268893.patch.3e4b765439e9@nixpkgs.nixlore.dev>
+In-Reply-To: <268893@nixpkgs.nixlore.dev>
+References: <268893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268893/commits/3e4b765439e958cb6927ac08eb5321d5e45f772d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a 5 year old bug (old enough to go to school) where kmail was not able show emails (also appeared in kontact).
+This fixes a 5 year old bug (old enough to go to school) where kmail was
+not able show emails (also appeared in kontact).
 
 fixes https://github.com/NixOS/nixpkgs/issues/160599
 
-The solution is not pretty but effective and involves working around the broken search path of kde related libraries.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+The solution is not pretty but effective and involves
+working around the broken search path of kde related libraries.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268893
-base-commit: 9493008d4b5583b5be8ce291e7a668a996053f20
+ pkgs/applications/kde/grantleetheme/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/kde/grantleetheme/default.nix b/pkgs/applications/kde/grantleetheme/default.nix
+index 2cc532d25104..14f4b26290c8 100644
+--- a/pkgs/applications/kde/grantleetheme/default.nix
++++ b/pkgs/applications/kde/grantleetheme/default.nix
+@@ -19,5 +19,12 @@ mkDerivation {
+   postInstall = ''
+     # added as an include directory by cmake files and fails to compile if it's missing
+     mkdir -p "$dev/include/KF5"
++
++    # This is a really disgusting hack, no idea how search paths work for kde,
++    # but apparently kde is looking in $out/$out rather than $out for this library.
++    # Having this symlink fixes kmail finding it and makes my html work (Yay!).
++    mkdir -p $out/$out/lib/grantlee/
++    libpath=$(echo $out/lib/grantlee/*)
++    ln -s $libpath $out/$out/lib/grantlee/$(basename $libpath)
+   '';
+ }

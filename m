@@ -1,34 +1,20 @@
-From: "MayNiklas" <info@niklas-steffen.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctranslate2: withCUDA sets stdenv = gcc11Stdenv
-Date: Tue, 21 Nov 2023 21:25:00 +0000
-Message-ID: <269057.patch.b81011b1e2db@nixpkgs.nixlore.dev>
-In-Reply-To: <269057@nixpkgs.nixlore.dev>
-References: <269057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] python311Packages.imageio: 2.32.0 -> 2.33.0
+Date: Tue, 21 Nov 2023 21:26:25 +0000
+Message-ID: <269058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269057/commits/b81011b1e2db09494d88ef8359f49d9a9349dedc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269058
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8c99b64556336b89c7bde7fabcd9cb4142c28f18)
----
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #268651.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee9d7f53423e..e13eb7086edf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20923,8 +20923,8 @@ with pkgs;
- 
-   cpp-jwt = callPackage ../development/libraries/cpp-jwt { };
- 
--  ctranslate2 = callPackage ../development/libraries/ctranslate2 {
--    stdenv = if pkgs.config.cudaSupport then gcc11Stdenv else stdenv;
-+  ctranslate2 = callPackage ../development/libraries/ctranslate2 rec {
-+    stdenv = if withCUDA then gcc11Stdenv else pkgs.stdenv;
-     withCUDA = pkgs.config.cudaSupport;
-     withCuDNN = pkgs.config.cudaSupport;
-   };
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269058
+base-commit: 1e70b57e81361c95790efeea8b832777aca6ed77

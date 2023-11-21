@@ -1,76 +1,123 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_096/100]_evolution-ews:_3.49.2_=E2=86=92_3.50.0?=
-Date: Tue, 21 Nov 2023 19:51:24 +0000
-Message-ID: <269032.patch.bdb5a10b14a3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_097/100]_xdg-desktop-portal:_1.17.0_=E2=86=92_1.17.2?=
+Date: Tue, 21 Nov 2023 19:51:25 +0000
+Message-ID: <269032.patch.e2ad581c952e@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/bdb5a10b14a386c32e1f9af7c49d1ce868b90bde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/e2ad581c952e25fd2c4d4da29060871797c3c314
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-ews/-/compare/3.49.2...3.50.0
+https://github.com/flatpak/xdg-desktop-portal/compare/1.17.0...1.17.2
 
-It should be possible to split package as mentioned in
-https://github.com/GNOME/evolution-ews/commit/d28287dfc94cb0fa089ea27b657c013fb78cd37f
+meson changes look okay.
+
+- Improvements to the new config-based portal matching mechanism. Config files
+  are now searched in standard paths, in a way that is compatible to other
+  system components (e.g. MIME types).
+
+https://github.com/flatpak/xdg-desktop-portal/commit/e7027b7bcc5e29117001351463d479cf03472730
+
+Our NixOS module will depend on the changes here.
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
+Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- .../evolution/evolution-ews/default.nix       |  4 +--
- .../evolution-ews/hardcode-gsettings.patch    | 25 +++++++++++++++++++
- 2 files changed, 27 insertions(+), 2 deletions(-)
+ .../libraries/xdg-desktop-portal/default.nix  | 12 +++++--
+ .../separate-env-for-portal-config.patch      | 33 +++++++++++++++++++
+ 2 files changed, 43 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/xdg-desktop-portal/separate-env-for-portal-config.patch
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-index c219d758544b..a5b8e988c1bf 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+index c914dddfa208..4fe1af0717e7 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+@@ -6,6 +6,7 @@
+ , docbook_xml_dtd_412
+ , docbook_xml_dtd_43
+ , docbook_xsl
++, docutils
+ , systemdMinimal
+ , geoclue2
+ , glib
+@@ -30,7 +31,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "evolution-ews";
--  version = "3.49.2";
-+  version = "3.50.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xdg-desktop-portal";
+-  version = "1.17.0";
++  version = "1.17.2";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1CFv5/+N1QkyOAG/2h2hd3AvyO6YYlSYaoHkdLTqhPE=";
-+    sha256 = "16oN6KeP7I5I7S1h6jcDqDwcy1rACv/7qyXsBRnCvqQ=";
+   outputs = [ "out" "installedTests" ];
+ 
+@@ -38,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "flatpak";
+     repo = "xdg-desktop-portal";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-OGf2ohP/Qd+ff3KfJYoHu9wbCAUXCP3wm/utjqkgccE=";
++    sha256 = "sha256-ZNIGnoDw6bBf4k+PeBckGMFxnDfR3oVbj3cqdLY3M+Q=";
    };
  
    patches = [
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
-index f1182394b550..aa1b1bcb89db 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
-@@ -1,3 +1,28 @@
-+diff --git a/src/EWS/calendar/e-cal-backend-ews-utils.c b/src/EWS/calendar/e-cal-backend-ews-utils.c
-+index 653a8fb..ad80283 100644
-+--- a/src/EWS/calendar/e-cal-backend-ews-utils.c
-++++ b/src/EWS/calendar/e-cal-backend-ews-utils.c
-+@@ -2406,7 +2406,19 @@ e_cal_backend_ews_get_configured_evolution_icaltimezone (void)
-+ 		if (schema) {
-+ 			GSettings *settings;
+@@ -52,12 +53,19 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # Allow installing installed tests to a separate output.
+     ./installed-tests-path.patch
++
++    # `XDG_DESKTOP_PORTAL_DIR` originally was used for upstream tests. But we are making use
++    # of this in the NixOS module, this actually blocks any configs from being loaded since
++    # configs are not expected to be placed in a portal implementation or even under the
++    # `share/xdg-desktop-portal/portals/` path.
++    ./separate-env-for-portal-config.patch
+   ];
+ 
+   nativeBuildInputs = [
+     docbook_xml_dtd_412
+     docbook_xml_dtd_43
+     docbook_xsl
++    docutils # for rst2man
+     libxml2
+     meson
+     ninja
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/separate-env-for-portal-config.patch b/pkgs/development/libraries/xdg-desktop-portal/separate-env-for-portal-config.patch
+new file mode 100644
+index 000000000000..020d98c20700
+--- /dev/null
++++ b/pkgs/development/libraries/xdg-desktop-portal/separate-env-for-portal-config.patch
+@@ -0,0 +1,33 @@
++diff --git a/src/portal-impl.c b/src/portal-impl.c
++index 0fa9682e..99f379dc 100644
++--- a/src/portal-impl.c
+++++ b/src/portal-impl.c
++@@ -433,8 +433,7 @@ load_portal_configuration (gboolean opt_verbose)
 + 
-+-			settings = g_settings_new ("org.gnome.evolution.calendar");
-++			{
-++				g_autoptr(GSettingsSchemaSource) schema_source;
-++				g_autoptr(GSettingsSchema) schema;
-++				schema_source = g_settings_schema_source_new_from_directory("@evo@",
-++											    g_settings_schema_source_get_default(),
-++											    TRUE,
-++											    NULL);
-++				schema = g_settings_schema_source_lookup(schema_source,
-++									 "org.gnome.evolution.calendar",
-++									 FALSE);
-++				settings = g_settings_new_full(schema, NULL,
-++							       NULL);
-++			}
++   desktops = get_current_lowercase_desktops ();
 + 
-+ 			if (g_settings_get_boolean (settings, "use-system-timezone"))
-+ 				location = e_cal_util_get_system_timezone_location ();
- diff --git a/src/EWS/camel/camel-ews-utils.c b/src/EWS/camel/camel-ews-utils.c
- index dbd9adb..a2372a4 100644
- --- a/src/EWS/camel/camel-ews-utils.c
++-  /* We need to override this in the tests */
++-  portal_dir = g_getenv ("XDG_DESKTOP_PORTAL_DIR");
+++  portal_dir = g_getenv ("NIXOS_XDG_DESKTOP_PORTAL_CONFIG_DIR_OVERRIDE");
++ 
++   if (portal_dir != NULL)
++     {
++@@ -464,6 +463,18 @@ load_portal_configuration (gboolean opt_verbose)
++   if (load_config_directory (SYSCONFDIR "/" XDP_SUBDIR, desktops, opt_verbose))
++     return;
++ 
+++  portal_dir = g_getenv ("NIXOS_XDG_DESKTOP_PORTAL_CONFIG_DIR");
+++
+++  if (portal_dir == NULL)
+++    /* We need to override this in the tests */
+++    portal_dir = g_getenv ("XDG_DESKTOP_PORTAL_DIR");
+++
+++  if (portal_dir != NULL)
+++    {
+++      if (load_config_directory (portal_dir, desktops, opt_verbose))
+++        return;
+++    }
+++
++   /* $XDG_DATA_HOME/xdg-desktop-portal/(DESKTOP-)portals.conf
++    * (just for consistency with other XDG specifications) */
++   g_clear_pointer (&user_portal_dir, g_free);

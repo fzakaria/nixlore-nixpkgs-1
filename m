@@ -1,56 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.minidump: refactor
-Date: Tue, 21 Nov 2023 20:49:02 +0000
-Message-ID: <269041.patch.2ce07ddb7731@nixpkgs.nixlore.dev>
-In-Reply-To: <269041@nixpkgs.nixlore.dev>
-References: <269041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesonlsp: init at 4.2.2
+Date: Tue, 21 Nov 2023 20:51:24 +0000
+Message-ID: <269042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269041/commits/2ce07ddb77313e89972860bead961292d9bf87f8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269042
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/minidump/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/minidump/default.nix b/pkgs/development/python-modules/minidump/default.nix
-index b659d4f5228c..9168d3297b11 100644
---- a/pkgs/development/python-modules/minidump/default.nix
-+++ b/pkgs/development/python-modules/minidump/default.nix
-@@ -2,12 +2,13 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "minidump";
-   version = "0.0.22";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -16,6 +17,10 @@ buildPythonPackage rec {
-     hash = "sha256-PPvvvHz3WA67Vn2P7MIY+ChkjXrCOuTgj0KXr4B2mZ0=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   # Upstream doesn't have tests
-   doCheck = false;
- 
-@@ -26,6 +31,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library to parse and read Microsoft minidump file format";
-     homepage = "https://github.com/skelsec/minidump";
-+    changelog = "https://github.com/skelsec/minidump/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+https://github.com/JCWasmx86/Swift-MesonLSP
+
+Depends on https://github.com/NixOS/nixpkgs/pull/269015.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269042
+base-commit: e3b85fd928344945e7bd6f2a6f32d93c07489728

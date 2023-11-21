@@ -1,49 +1,57 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "Arthur" <arth.sh@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hplip: 3.23.3 -> 3.23.8
-Date: Tue, 21 Nov 2023 17:49:08 +0000
-Message-ID: <269006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hplip: 3.23.3 -> 3.23.8
+Date: Tue, 21 Nov 2023 17:49:09 +0000
+Message-ID: <269006.patch.eff5176f704d@nixpkgs.nixlore.dev>
+In-Reply-To: <269006@nixpkgs.nixlore.dev>
+References: <269006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269006/commits/eff5176f704d270c58944e7f375bbdca6bbe99b5
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Update pkgs/misc/drivers/hplip/default.nix
 
-https://developers.hp.com/hp-linux-imaging-and-printing/release_notes
+Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
 
-## Things done
+Update pkgs/misc/drivers/hplip/default.nix
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269006
-base-commit: 19cbff58383a4ae384dea4d1d0c823d72b49d614
+ pkgs/misc/drivers/hplip/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
+index 66b26753095e..0b4abe265060 100644
+--- a/pkgs/misc/drivers/hplip/default.nix
++++ b/pkgs/misc/drivers/hplip/default.nix
+@@ -14,16 +14,16 @@
+ let
+ 
+   pname = "hplip";
+-  version = "3.23.3";
++  version = "3.23.8";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/hplip/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-5CYKmKKx2I0h6CVi3kGaohyVvJ4qzjWDNGqA/SF+B7Y=";
++    hash = "sha256-98wF9ijAz9dQ5UrkFDHB390p6XaC8YtcW6XLLFtLG0Y=";
+   };
+ 
+   plugin = fetchurl {
+     url = "https://developers.hp.com/sites/default/files/${pname}-${version}-plugin.run";
+-    sha256 = "sha256-AyZBiF1B42dGnJeoJLFSCGNK83c86ZAM2uFciuv2H4A=";
++    hash = "sha256-frsgye3f0M3HE2trKRlfFvMnDEwe+z74IumCdVPrcSY=";
+   };
+ 
+   hplipState = substituteAll {
+@@ -283,6 +283,6 @@ python3Packages.buildPythonApplication {
+       then licenses.unfree
+       else with licenses; [ mit bsd2 gpl2Plus ];
+     platforms = [ "i686-linux" "x86_64-linux" "armv6l-linux" "armv7l-linux" "aarch64-linux" ];
+-    maintainers = with maintainers; [ ttuegel ];
++    maintainers = with maintainers; [ ttuegel arthsmn ];
+   };
+ }

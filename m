@@ -1,33 +1,19 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ogre: 14.1.0 -> 14.1.2
-Date: Tue, 21 Nov 2023 00:54:33 +0000
-Message-ID: <268841.patch.3bcd5e8b3bd2@nixpkgs.nixlore.dev>
-In-Reply-To: <268841@nixpkgs.nixlore.dev>
-References: <268841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbadger: fix build on darwin
+Date: Tue, 21 Nov 2023 00:58:13 +0000
+Message-ID: <268566.c1820046051@nixpkgs.nixlore.dev>
+In-Reply-To: <268566@nixpkgs.nixlore.dev>
+References: <268566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268841/commits/3bcd5e8b3bd280f2cae88506ab6dbf5f66822193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268566#issuecomment-1820046051
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ogre/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 268566` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/ogre/default.nix b/pkgs/development/libraries/ogre/default.nix
-index d9b907ebeaae..83355c235f31 100644
---- a/pkgs/development/libraries/ogre/default.nix
-+++ b/pkgs/development/libraries/ogre/default.nix
-@@ -100,8 +100,8 @@ let
- in
- {
-   ogre_14 = common {
--    version = "14.1.0";
--    hash = "sha256-CPyXqlUb69uLCsoomjFUbBj7bzPyI01m2yinFuoX5nE=";
-+    version = "14.1.2";
-+    hash = "sha256-qPoC5VXA9IC1xiFLrvE7cqCZFkuiEM0OMowUXDlmhF4=";
-   };
- 
-   ogre_13 = common {
+  1 package built:
+
+- pgbadger

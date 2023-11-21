@@ -1,19 +1,24 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wireshark: 4.0.10 -> 4.2.0
-Date: Tue, 21 Nov 2023 07:03:10 +0000
-Message-ID: <267899.r1741238523@nixpkgs.nixlore.dev>
-In-Reply-To: <267899@nixpkgs.nixlore.dev>
-References: <267899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: fix blender wrapper mainProgram
+Date: Tue, 21 Nov 2023 07:03:24 +0000
+Message-ID: <268003.rc1400107058@nixpkgs.nixlore.dev>
+In-Reply-To: <268003.patch.d559c06f39e1@nixpkgs.nixlore.dev>
+References: <268003@nixpkgs.nixlore.dev> <268003.patch.d559c06f39e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267899#pullrequestreview-1741238523
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268003#discussion_r1400107058
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/blender/wrapper.nix b/pkgs/applications/misc/blender/wrapper.nix
+> @@ -8,7 +8,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    pname = blender.pname + "-wrapped";
+>    src = blender;
+>  
+> -  inherit (blender) version meta;
+> +  inherit (blender) version;
+> +  meta = blender.meta // { mainProgram = pname; };
 
-Not sure why aarch64-linux build is broken, but looks good to me otherwise
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+I'm confused. How does this evaluate? There is no `pname` in scope, you'd needed to reference it as `finalAttrs.finalPackage.pname` or add `rec`/`with finalAttrs;` to make it work.

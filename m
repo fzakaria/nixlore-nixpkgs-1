@@ -1,42 +1,35 @@
-From: "maolonglong" <maolonglong@users.noreply.github.com>
+From: "Shaolong Chen" <shaolong.chen@outlook.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gosimports: init at 0.3.8
-Date: Tue, 21 Nov 2023 05:00:57 +0000
-Message-ID: <268867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add maolonglong
+Date: Tue, 21 Nov 2023 05:00:58 +0000
+Message-ID: <268867.patch.5b4b6f409ad5@nixpkgs.nixlore.dev>
+In-Reply-To: <268867@nixpkgs.nixlore.dev>
+References: <268867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268867/commits/5b4b6f409ad522c88e880a8dd3ffbe7ca466a23f
 X-GitHub-Login: maolonglong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-<https://github.com/rinchsan/gosimports>
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268867
-base-commit: 9493008d4b5583b5be8ce291e7a668a996053f20
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e497b7f02edd..92fb98e4cfe8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11008,6 +11008,12 @@
+     githubId = 3507;
+     name = "Michael Fellinger";
+   };
++  maolonglong = {
++    email = "shaolong.chen@outlook.it";
++    github = "maolonglong";
++    githubId = 50797868;
++    name = "Shaolong Chen";
++  };
+   maralorn = {
+     email = "mail@maralorn.de";
+     matrix = "@maralorn:maralorn.de";

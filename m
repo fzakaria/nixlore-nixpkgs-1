@@ -1,31 +1,22 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Netdata: eBPF Support Hard-Coded to be Disabled?
-Date: Tue, 21 Nov 2023 21:56:20 +0000
-Message-ID: <269059.c1821761768@nixpkgs.nixlore.dev>
-In-Reply-To: <269059@nixpkgs.nixlore.dev>
-References: <269059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xformers: 0.03 -> 0.0.22.post7
+Date: Tue, 21 Nov 2023 21:58:08 +0000
+Message-ID: <269065.c1821764004@nixpkgs.nixlore.dev>
+In-Reply-To: <269065@nixpkgs.nixlore.dev>
+References: <269065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269059#issuecomment-1821761768
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269065#issuecomment-1821764004
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the [git blame](https://github.com/NixOS/nixpkgs/commit/e6df811980c529f2ee5239a848f01709851c0a08):
-> - libbpf support was disabled as a result of a configure-time file existence
-check. This check errored during cross compilation. Prevent the check from
-running during cross compilation by explicitly disabling libbpf support.
+Result of `nixpkgs-review pr 269065` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-libbpf support detection appears to be broken in the nix sandbox and it was explicitly disabled because the way it detects support causes a failure in cross-compilation - https://github.com/NixOS/nixpkgs/pull/171670#issuecomment-1121991227
+  4 packages built:
 
-Sounds like if you can make it work and ensure `pkgsCross.aarch64-multiplatform.netdata` or equivalent also builds you're free to try and fix it.
-
-EDIT: looks like as of #186554 netdata cross-compilation is broken regardless of ebpf. You could perhaps keep in the flag for cross-compilation for future reference.
-```
-++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-    "--disable-ebpf"
-]
-```
-
-EDIT2: seems like the issue with cross-compilation should be resolved by upstream: https://github.com/netdata/netdata/issues/14185
+- python310Packages.xformers
+- python310Packages.xformers.dist
+- python311Packages.xformers
+- python311Packages.xformers.dist

@@ -1,74 +1,42 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "pongo1231" <pongo1231@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gscan2pdf: patch from upstream with utf8 filenames
-Date: Tue, 21 Nov 2023 00:20:35 +0000
-Message-ID: <268836.patch.d54a7a6019d3@nixpkgs.nixlore.dev>
-In-Reply-To: <268836@nixpkgs.nixlore.dev>
-References: <268836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] duperemove: fix hash & build
+Date: Tue, 21 Nov 2023 00:23:08 +0000
+Message-ID: <268837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268836/commits/d54a7a6019d30ecee3cbd363a99297b7f2bd00d7
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268837
+X-GitHub-Login: pongo1231
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see: https://sourceforge.net/p/gscan2pdf/bugs/400
+## Description of changes
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+Newest tag (v0.14) got modified, thus also changing the src hash. It also introduced a regression requiring `-Wno-error=format-security` to be passed to CFLAGS for it to build.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../graphics/gscan2pdf/default.nix            |  2 ++
- .../graphics/gscan2pdf/image-utf8-fix.patch   | 32 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/graphics/gscan2pdf/image-utf8-fix.patch
-
-diff --git a/pkgs/applications/graphics/gscan2pdf/default.nix b/pkgs/applications/graphics/gscan2pdf/default.nix
-index 296d63cd6785..0acc934a7fd9 100644
---- a/pkgs/applications/graphics/gscan2pdf/default.nix
-+++ b/pkgs/applications/graphics/gscan2pdf/default.nix
-@@ -24,6 +24,8 @@ perlPackages.buildPerlPackage rec {
-       url = "https://sourceforge.net/p/gscan2pdf/bugs/_discuss/thread/602a7cedfd/1ea4/attachment/0001-Remove-given-and-when-keywords-and-operator.patch";
-       hash = "sha256-JtrHUkfEKnDhWfEVdIdYVlr5b/xChTzsrrPmruLaJ5M=";
-     })
-+    # fixes an error with utf8 file names. See https://sourceforge.net/p/gscan2pdf/bugs/400
-+    ./image-utf8-fix.patch
-   ];
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
-diff --git a/pkgs/applications/graphics/gscan2pdf/image-utf8-fix.patch b/pkgs/applications/graphics/gscan2pdf/image-utf8-fix.patch
-new file mode 100644
-index 000000000000..fa1d03e0309a
---- /dev/null
-+++ b/pkgs/applications/graphics/gscan2pdf/image-utf8-fix.patch
-@@ -0,0 +1,32 @@
-+diff --git a/bin/gscan2pdf b/bin/gscan2pdf
-+index e075b0f2..ff124522 100755
-+--- a/bin/gscan2pdf
-++++ b/bin/gscan2pdf
-+@@ -3434,9 +3434,11 @@ sub save_image {
-+         if ( @{$list_of_pages} > 1 ) {
-+             my $w = length scalar @{$list_of_pages};
-+             for ( 1 .. @{$list_of_pages} ) {
-++                _utf8_on($filename);
-+                 my $current_filename =
-+                   sprintf "${filename}_%0${w}d.$SETTING{'image type'}",
-+                   $_;
-++                _utf8_off($filename);
-+                 if ( -f $current_filename ) {
-+                     my $text = sprintf __('This operation would overwrite %s'),
-+                       $current_filename;
-+@@ -3450,11 +3452,15 @@ sub save_image {
-+                     return;
-+                 }
-+             }
-++            _utf8_on($filename);
-+             $filename = "${filename}_%0${w}d.$SETTING{'image type'}";
-++            _utf8_off($filename);
-+         }
-+         else {
-+             if ( $filename !~ /[.]$SETTING{'image type'}$/ixsm ) {
-++                _utf8_on($filename);
-+                 $filename = "$filename.$SETTING{'image type'}";
-++                _utf8_off($filename);
-+                 return if ( file_exists( $file_chooser, $filename ) );
-+             }
-+             return if ( file_writable( $file_chooser, $filename ) );
+GitHub: https://github.com/NixOS/nixpkgs/pull/268837
+base-commit: 573729627d74f5592ad7ae38926eb0ecbdee642d

@@ -1,21 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Support setting machineId
-Date: Tue, 21 Nov 2023 17:01:31 +0000
-Message-ID: <268995.c1821314187@nixpkgs.nixlore.dev>
-In-Reply-To: <268995@nixpkgs.nixlore.dev>
-References: <268995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: Fix `otool` and `install_name_tool` paths not set in settings
+Date: Tue, 21 Nov 2023 17:02:02 +0000
+Message-ID: <268960.rc1400905835@nixpkgs.nixlore.dev>
+In-Reply-To: <268960.rc1400797887@nixpkgs.nixlore.dev>
+References: <268960@nixpkgs.nixlore.dev> <268960.rc1400797887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268995#issuecomment-1821314187
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268960#discussion_r1400905835
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting more from the manpage:
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -477,6 +477,11 @@ stdenv.mkDerivation ({
+>    preInstall = ''
+>      pushd _build/bindist/*
+>  
+> +    # the bindist configure script uses different env variables than the GHC configure script
+> +    # see https://github.com/NixOS/nixpkgs/issues/267250
 
-> The machine ID is usually generated from a random source during system installation or first boot and stays constant for all subsequent boots. Optionally, for stateless systems, it is generated during runtime during early boot if necessary.
-
-We should make sure systemd is able to write to this during installation / first boot, but putting it into NixOS configuration sounds wrong.
-
-For the special usecases where it's desired to set this via kernel cmdline, we already have the cmdline config option, but I wouldn't encourage further to set this.
+Done, opened a new issue upstream: https://gitlab.haskell.org/ghc/ghc/-/issues/24211

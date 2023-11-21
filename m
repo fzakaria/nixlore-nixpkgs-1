@@ -1,51 +1,31 @@
 From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] comfyui: init
-Date: Tue, 21 Nov 2023 22:28:56 +0000
-Message-ID: <268378.rc1401286085@nixpkgs.nixlore.dev>
+Date: Tue, 21 Nov 2023 22:33:28 +0000
+Message-ID: <268378.rc1401289369@nixpkgs.nixlore.dev>
 In-Reply-To: <268378.patch.82d76ad78c5f@nixpkgs.nixlore.dev>
 References: <268378@nixpkgs.nixlore.dev> <268378.patch.82d76ad78c5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1401286085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1401289369
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +    ps.accelerate
-> +    ps.aiohttp
-> +    ps.einops
-> +    ps.pyyaml
-> +    ps.pillow
-> +    ps.scipy
-> +    ps.psutil
-> +    ps.tqdm
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6955,6 +6955,8 @@ with pkgs;
+>  
+>    colormake = callPackage ../development/tools/build-managers/colormake { };
+>  
+> +  comfyui-custom-nodes = recurseIntoAttrs (callPackage ../by-name/co/comfyui/custom-nodes.nix { });
 
 ```suggestion
-  pythonEnv = (python3Packages.python.withPackages (ps: with ps; [
-    (
-      if gpuBackend == "cuda"
-      then torchWithCuda
-      else if gpuBackend == "rocm"
-      then torchWithRocm
-      else torch
-    )
-    torchsde
-    torchvision
-    torchaudio
-    transformers
-    safetensors
-    accelerate
-    aiohttp
-    einops
-    pyyaml
-    pillow
-    scipy
-    psutil
-    tqdm
+  comfyui-cuda = callPackage ../by-name/co/comfyui/package.nix { gpuBackend = "cuda"; }
+
+  comfyui-rocm = callPackage ../by-name/co/comfyui/package.nix { gpuBackend = "rocm"; }
+
+  comfyui-custom-nodes = recurseIntoAttrs (callPackage ../by-name/co/comfyui/custom-nodes.nix { });
 ```
 
-Many of the torch-related packages here likely need rocm variants.
+I suggest adding the variants to make sure hydra caches them. (In ``comfyui-cuda``'s case, so we don't have to override comfyui for packages that want a cuda variant.)
+We don't have to do this with the unadulterated ``comfyui``, since the ``by-name`` implementation takes care of it.

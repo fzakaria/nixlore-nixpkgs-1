@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiledb: 2.8.3 -> 2.18.0
-Date: Tue, 21 Nov 2023 14:54:30 +0000
-Message-ID: <268876.c1821080489@nixpkgs.nixlore.dev>
-In-Reply-To: <268876@nixpkgs.nixlore.dev>
-References: <268876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin: add grub theme
+Date: Tue, 21 Nov 2023 14:56:29 +0000
+Message-ID: <268945.r1742229074@nixpkgs.nixlore.dev>
+In-Reply-To: <268945@nixpkgs.nixlore.dev>
+References: <268945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268876#issuecomment-1821080489
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268945#pullrequestreview-1742229074
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should not just disable the tests. Is the issue reported/known upstream? Is it possible to disable only the failing test(s)?
+Approved.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

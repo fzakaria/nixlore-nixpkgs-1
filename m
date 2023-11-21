@@ -1,36 +1,67 @@
-From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/labeler.yml: autolabel jupyter stuff
-Date: Tue, 21 Nov 2023 23:18:05 +0000
-Message-ID: <269076.patch.3316d3052b2c@nixpkgs.nixlore.dev>
-In-Reply-To: <269076@nixpkgs.nixlore.dev>
-References: <269076@nixpkgs.nixlore.dev>
+Subject: Build failure: compiler-rt (x86_64-linux -> aarch64-android)
+Date: Tue, 21 Nov 2023 23:18:16 +0000
+Message-ID: <269077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269076/commits/3316d3052b2cffa9d43d53f822d0e4412492f7bc
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269077
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/labeler.yml | 7 +++++++
- 1 file changed, 7 insertions(+)
+### Steps To Reproduce
 
-diff --git a/.github/labeler.yml b/.github/labeler.yml
-index 582260312274..c3e834b0e7da 100644
---- a/.github/labeler.yml
-+++ b/.github/labeler.yml
-@@ -65,6 +65,13 @@
-   - pkgs/top-level/haskell-packages.nix
-   - pkgs/top-level/release-haskell.nix
- 
-+"6.topic: jupyter":
-+  - pkgs/development/python-modules/jupyter*/**/*
-+  - pkgs/development/python-modules/mkdocs-jupyter/*
-+  - nixos/modules/services/development/jupyter/**/*
-+  - pkgs/applications/editors/jupyter-kernels/**/*
-+  - pkgs/applications/editors/jupyter/**/*
-+
- "6.topic: kernel":
-   - pkgs/build-support/kernel/**/*
-   - pkgs/os-specific/linux/kernel/**/*
+Steps to reproduce the behavior:
+1. Import nixpkgs with `crossSystem = lib.systems.examples.aarch64-android;`
+2. Use `llvmPackages_latest.compiler-rt` or any package which depends on it, like `stdenv.cc`.
+
+In short: `nix build github:axelkar/min-compiler-rt-bug-producer`
+
+### Build log
+
+https://gist.github.com/axelkar/c4c45ffbb3231bd7683b145504424862
+
+Ends in
+```
+-- Installing: /nix/store/ac019r3g5494nc3gpnyxm59gr4zjrkzy-compiler-rt-libc-aarch64-unknown-linux-android-16.0.6/lib/linux/libclang_rt.builtins-aarch64-android.a
+ln: failed to create symbolic link './crtbeginS.o': File exists
+```
+### Additional context
+
+Maybe related:
+I haven't gotten `lib.systems.examples.aarch64-android-prebuilt` to not fail when using Cargo via oxcalica's rust-overlay at an infinite recursion of bionic -> kernel headers -> rsync -> openssl with a bunch of splices in between.
+
+### Notify maintainers
+
+@dtzWill
+@ericson2314
+@lovek323
+@primeos
+@alyssais
+@RaitoBezarius
+@rrbutani
+@sternenseemann
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.4, NixOS, 23.11 (Tapir), 23.11.20230919.5ba549e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/store/cz973qsjldbw4x7fx0rwcvhr9k645vz2-source`
+```
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269077

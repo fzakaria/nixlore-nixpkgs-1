@@ -1,47 +1,67 @@
-From: "Demine0" <Demine0@users.noreply.github.com>
+From: "Demine0" <demine0@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kew: 1.5.2 -> 1.8.1
-Date: Tue, 21 Nov 2023 17:05:23 +0000
-Message-ID: <269001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kew: 1.5.2 -> 1.8.1
+Date: Tue, 21 Nov 2023 17:05:24 +0000
+Message-ID: <269001.patch.7251522752e2@nixpkgs.nixlore.dev>
+In-Reply-To: <269001@nixpkgs.nixlore.dev>
+References: <269001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269001/commits/7251522752e2007a18deb3ad98e6c2856f964db2
 X-GitHub-Login: Demine0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/ravachol/kew/releases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269001
-base-commit: 8abf7c04993d786f5561d1c3ce35d0ebbc61ad1d
+ pkgs/by-name/ke/kew/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
+index 54f3f6717bd3..0cfc4058676b 100644
+--- a/pkgs/by-name/ke/kew/package.nix
++++ b/pkgs/by-name/ke/kew/package.nix
+@@ -1,27 +1,31 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, pkg-config
+ , ffmpeg
+ , fftwFloat
+ , chafa
+ , freeimage
+ , glib
+-, pkg-config
++, opusfile
++, libopus
++, libvorbis
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "kew";
+-  version = "1.5.2";
++  version = "1.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ravachol";
+     repo = "kew";
+     rev = "v${version}";
+-    hash = "sha256-Om7v8eTlYxXQYf1MG+L0I5ICQ2LS7onouhPGosuK8NM=";
++    hash = "sha256-WdWeC9Bx7gI55pDtpORVAeld8QWo6BMzxQ/bliSAFII=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ ffmpeg freeimage fftwFloat chafa glib ];
++  buildInputs = [ ffmpeg freeimage libvorbis opusfile libopus fftwFloat chafa glib ];
++  buildFlags = "-I${opusfile.dev}/include/opus";
+ 
+   installFlags = [
+     "MAN_DIR=${placeholder "out"}/share/man"
+@@ -33,7 +37,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/ravachol/kew";
+     platforms = platforms.linux;
+     license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ demine ];
+     mainProgram = "kew";
++    maintainers = with maintainers; [ demine ];
+   };
+ }

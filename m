@@ -1,29 +1,31 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trivy: add shell completions
-Date: Tue, 21 Nov 2023 09:42:40 +0000
-Message-ID: <268059.rc1400291330@nixpkgs.nixlore.dev>
-In-Reply-To: <268059.rc1397610376@nixpkgs.nixlore.dev>
-References: <268059@nixpkgs.nixlore.dev> <268059.rc1397610376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zapzap: init at 4.5.5.2
+Date: Tue, 21 Nov 2023 09:58:51 +0000
+Message-ID: <268553.rc1400316140@nixpkgs.nixlore.dev>
+In-Reply-To: <268553.patch.4ecb17e4cf84@nixpkgs.nixlore.dev>
+References: <268553@nixpkgs.nixlore.dev> <268553.patch.4ecb17e4cf84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268059#discussion_r1400291330
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268553#discussion_r1400316140
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
-> @@ -29,9 +32,22 @@ buildGoModule rec {
+> diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +    in
-> +    ''
-> +      installShellCompletion --cmd ${pname} \
-> +        --bash <(${trivy}/bin/${pname} completion bash) \
-> +        --fish <(${trivy}/bin/${pname} completion fish) \
-> +        --zsh <(${trivy}/bin/${pname} completion zsh)
-> +    '';
+> +    license = licenses.gpl3Only;
+> +    changelog = "https://github.com/zapzap-linux/zapzap/releases/tag/${version}";
+> +    platforms = platforms.unix;
+> +    maintainers = [ maintainers.eymeric ];
+> +  };
+> +}
+> +
 > +
 
-> As a note meta.mainProgram will default to pname so you only need to set it if there is an exception.
+```suggestion
+}
 
-Not since #246386, this handy behaviour has been deprecated.
+```
+just leave one final new line

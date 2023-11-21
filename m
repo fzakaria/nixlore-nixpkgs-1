@@ -1,27 +1,16 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xclicker: init at 1.5.0
-Date: Tue, 21 Nov 2023 22:25:16 +0000
-Message-ID: <269031.rc1401283305@nixpkgs.nixlore.dev>
-In-Reply-To: <269031.patch.67dac3658925@nixpkgs.nixlore.dev>
-References: <269031@nixpkgs.nixlore.dev> <269031.patch.67dac3658925@nixpkgs.nixlore.dev>
+Subject: Re: `linux-zen` VP9 VAAPI decoding stutters heavily on RX 6000 series GPUs
+Date: Tue, 21 Nov 2023 22:29:41 +0000
+Message-ID: <269016.c1821802346@nixpkgs.nixlore.dev>
+In-Reply-To: <269016@nixpkgs.nixlore.dev>
+References: <269016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269031#discussion_r1401283305
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269016#issuecomment-1821802346
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xc/xclicker/package.nix b/pkgs/by-name/xc/xclicker/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    owner = "robiot";
-> +    repo = "xclicker";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-3D49iMzCCT9Z2Pf5INHYFZusG0BQI7La7lLaSVM/4mc=";
-> +  };
-> +
-> +  # Change to fetchpatch after it's been upstreamed
-> +  patches = [ ./fix-malloc-size.patch ];
-
-suggestion: A URL to the upstream PR might be useful in the comment.
+I'll take a look at it tomorrow. As I have an RX 6650 XT, I should see the same issue you're experiencing. 
+There's also 6.6.2 out which may fix that. When I have the possibility, I will push that (Currently affected by a major internet outage since Monday. That's why I haven't done it yet.)

@@ -1,17 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/clamav: use StateDirectory to ensure creation
-Date: Tue, 21 Nov 2023 08:38:47 +0000
-Message-ID: <268506.c1820463190@nixpkgs.nixlore.dev>
-In-Reply-To: <268506@nixpkgs.nixlore.dev>
-References: <268506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] git-workspace: 1.3.0 -> 1.4.0
+Date: Tue, 21 Nov 2023 08:39:17 +0000
+Message-ID: <268481.merged.1700555957@nixpkgs.nixlore.dev>
+In-Reply-To: <268481@nixpkgs.nixlore.dev>
+References: <268481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268506#issuecomment-1820463190
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268481
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor I don't know if you are interested in further changes on this, but I've discovered that the default virus database for clamav is poor and they recommend another program to actually update definitions.
-I'm packaging [it](https://github.com/NixOS/nixpkgs/pull/268905) and will most likely be making some updates to this module to enable that additional updater (no breaking changes planned though).
-let me know if you are interested in the folllowup PRs (no worries if you are busy of course).
+Merged into release-23.05 as cd1fa1937abfc39d2a0c63b148e0cba6da7343a6.

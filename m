@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tile38: 1.32.0 -> 1.32.1
-Date: Tue, 21 Nov 2023 19:26:19 +0000
-Message-ID: <268987.merged.1700594779@nixpkgs.nixlore.dev>
-In-Reply-To: <268987@nixpkgs.nixlore.dev>
-References: <268987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satty: init at 0.7.0
+Date: Tue, 21 Nov 2023 19:28:16 +0000
+Message-ID: <268980.rc1401070468@nixpkgs.nixlore.dev>
+In-Reply-To: <268980.rc1400945059@nixpkgs.nixlore.dev>
+References: <268980@nixpkgs.nixlore.dev> <268980.rc1400945059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268987
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268980#discussion_r1401070468
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9e8c9acdbf83dbf510fe9e16378351ccb7f4527.
+> diff --git a/pkgs/by-name/sa/satty/package.nix b/pkgs/by-name/sa/satty/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +, gtk4
+> +, libadwaita
+> +, pango
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "satty";
+> +  version = "main-2023-11-21";
+
+Ah, thanks! Yes that does seem like it would work.

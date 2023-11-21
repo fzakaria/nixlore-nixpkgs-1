@@ -1,46 +1,56 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_009/100]_libdex:_0.3.0_=E2=86=92_0.3.1?=
-Date: Tue, 21 Nov 2023 19:49:57 +0000
-Message-ID: <269032.patch.a8943c22850c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_010/100]_libpanel:_1.2.0_=E2=86=92_1.3.0?=
+Date: Tue, 21 Nov 2023 19:49:58 +0000
+Message-ID: <269032.patch.a267f329ad9f@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/a8943c22850c8ba658b9e94e86ec7197d0b7ffd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/a267f329ad9f633043100a4197b3f8a6d1f10116
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libdex/-/compare/0.3.0...0.3.1
+https://gitlab.gnome.org/GNOME/libpanel/-/compare/1.2.0...1.3.0
 
-No build changes.
+License has been LGPL-3.0-or-later since the beginning:
+https://github.com/GNOME/libpanel/commit/063922beb5674a0df17d87b1ca56e3f73c2f5ebf
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
+Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/libdex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libpanel/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdex/default.nix b/pkgs/development/libraries/libdex/default.nix
-index 569bf6bb751e..a33182b62fe7 100644
---- a/pkgs/development/libraries/libdex/default.nix
-+++ b/pkgs/development/libraries/libdex/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/libraries/libpanel/default.nix b/pkgs/development/libraries/libpanel/default.nix
+index 3a9c80ed9c4c..65831fb25abb 100644
+--- a/pkgs/development/libraries/libpanel/default.nix
++++ b/pkgs/development/libraries/libpanel/default.nix
+@@ -15,14 +15,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "libdex";
--  version = "0.3.0";
-+  version = "0.3.1";
+   pname = "libpanel";
+-  version = "1.2.0";
++  version = "1.3.0";
  
    outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "dev";
  
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "libdex";
-     rev = version;
--    sha256 = "65TcN7C7uxONICKxVeBVE6oI1f0BKFkWt+TVxGf+s3k=";
-+    sha256 = "Z5v7KTGZq3fIWSaj1lQoTv+468axL9aZ4qnWNFImU0M=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/libpanel/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "2QVbu6uWJfP1zm0f1xMutuo0proHqH6ZOJAfuLMVgeI=";
++    sha256 = "2mdxFKynhBfsMdhJ1gW9KjWGTBgAevXjRX2cksuRZCA=";
    };
  
    nativeBuildInputs = [
+@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Dock/panel library for GTK 4";
+     homepage = "https://gitlab.gnome.org/GNOME/libpanel";
+-    license = licenses.lgpl21Plus;
++    license = licenses.lgpl3Plus;
+     maintainers = teams.gnome.members;
+     platforms = platforms.unix;
+   };

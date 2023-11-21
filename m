@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-modules: 0.10.2 -> 0.11.0
-Date: Tue, 21 Nov 2023 07:00:52 +0000
-Message-ID: <268790.merged.1700550052@nixpkgs.nixlore.dev>
-In-Reply-To: <268790@nixpkgs.nixlore.dev>
-References: <268790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ia-writer-quattro: init at unstable-2023-06-16
+Date: Tue, 21 Nov 2023 07:06:04 +0000
+Message-ID: <268798.c1820348825@nixpkgs.nixlore.dev>
+In-Reply-To: <268798@nixpkgs.nixlore.dev>
+References: <268798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268790
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268798#issuecomment-1820348825
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9493008d4b5583b5be8ce291e7a668a996053f20.
+Retry of https://github.com/NixOS/nixpkgs/pull/268647

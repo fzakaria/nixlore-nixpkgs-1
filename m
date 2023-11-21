@@ -1,17 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ia-writer-quattro: init at unstable-2023-06-16
-Date: Tue, 21 Nov 2023 21:38:14 +0000
-Message-ID: <268798.r1743169229@nixpkgs.nixlore.dev>
-In-Reply-To: <268798@nixpkgs.nixlore.dev>
-References: <268798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: 3.23.3 -> 3.23.8
+Date: Tue, 21 Nov 2023 21:38:53 +0000
+Message-ID: <269006.c1821733946@nixpkgs.nixlore.dev>
+In-Reply-To: <269006@nixpkgs.nixlore.dev>
+References: <269006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268798#pullrequestreview-1743169229
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269006#issuecomment-1821733946
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+@ofborg eval hplip

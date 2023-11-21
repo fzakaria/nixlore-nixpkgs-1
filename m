@@ -1,49 +1,54 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc12, gcc13: fix typos in comments around __FILE__ patch
-Date: Tue, 21 Nov 2023 10:22:13 +0000
-Message-ID: <268923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc12, gcc13: fix typos in comments around __FILE__ patch
+Date: Tue, 21 Nov 2023 10:22:14 +0000
+Message-ID: <268923.patch.149c501ca200@nixpkgs.nixlore.dev>
+In-Reply-To: <268923@nixpkgs.nixlore.dev>
+References: <268923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268923/commits/149c501ca20060f8bac3cc896c841634adee3688
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Noticed by Robert Schütz.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268923
-base-commit: 3d733b683aa213547ea4752c6ebacfc21fd37209
+ .../gcc/patches/12/mangle-NIX_STORE-in-__FILE__.patch         | 4 ++--
+ .../gcc/patches/13/mangle-NIX_STORE-in-__FILE__.patch         | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/patches/12/mangle-NIX_STORE-in-__FILE__.patch b/pkgs/development/compilers/gcc/patches/12/mangle-NIX_STORE-in-__FILE__.patch
+index d938d67a2d06..4e6c392ce76e 100644
+--- a/pkgs/development/compilers/gcc/patches/12/mangle-NIX_STORE-in-__FILE__.patch
++++ b/pkgs/development/compilers/gcc/patches/12/mangle-NIX_STORE-in-__FILE__.patch
+@@ -17,10 +17,10 @@ Ideally we would like to use `-fmacro-prefix-map=` feature of `gcc` as:
+   -fmacro-prefix-map=/nix/store/$hash1-nlohmann-json-ver=/nix/store/eeee.eee-nlohmann-json-ver
+   -fmacro-prefix-map=/nix/...
+ 
+-In practice it quickly exhausts argument lengtth limit due to `gcc`
++In practice it quickly exhausts argument length limit due to `gcc`
+ deficiency: https://gcc.gnu.org/PR111527
+ 
+-Until it;s fixed let's hardcode header mangling if $NIX_STORE variable
++Until it's fixed let's hardcode header mangling if $NIX_STORE variable
+ is present in the environment.
+ 
+ Tested as:
+diff --git a/pkgs/development/compilers/gcc/patches/13/mangle-NIX_STORE-in-__FILE__.patch b/pkgs/development/compilers/gcc/patches/13/mangle-NIX_STORE-in-__FILE__.patch
+index 57ae2111f020..ea0673219eb1 100644
+--- a/pkgs/development/compilers/gcc/patches/13/mangle-NIX_STORE-in-__FILE__.patch
++++ b/pkgs/development/compilers/gcc/patches/13/mangle-NIX_STORE-in-__FILE__.patch
+@@ -17,10 +17,10 @@ Ideally we would like to use `-fmacro-prefix-map=` feature of `gcc` as:
+   -fmacro-prefix-map=/nix/store/$hash1-nlohmann-json-ver=/nix/store/eeee.eee-nlohmann-json-ver
+   -fmacro-prefix-map=/nix/...
+ 
+-In practice it quickly exhausts argument lengtth limit due to `gcc`
++In practice it quickly exhausts argument length limit due to `gcc`
+ deficiency: https://gcc.gnu.org/PR111527
+ 
+-Until it;s fixed let's hardcode header mangling if $NIX_STORE variable
++Until it's fixed let's hardcode header mangling if $NIX_STORE variable
+ is present in the environment.
+ 
+ Tested as:

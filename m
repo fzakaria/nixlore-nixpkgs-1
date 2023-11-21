@@ -1,15 +1,29 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] newsraft: init at 0.21
-Date: Tue, 21 Nov 2023 03:41:45 +0000
-Message-ID: <268804.merged.1700538105@nixpkgs.nixlore.dev>
-In-Reply-To: <268804@nixpkgs.nixlore.dev>
-References: <268804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-your-shell: 1.3.0 -> 1.4.0
+Date: Tue, 21 Nov 2023 03:42:08 +0000
+Message-ID: <268831.rc1399992181@nixpkgs.nixlore.dev>
+In-Reply-To: <268831.patch.d35ce9dd3bb4@nixpkgs.nixlore.dev>
+References: <268831@nixpkgs.nixlore.dev> <268831.patch.d35ce9dd3bb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268831#discussion_r1399992181
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51a01a7e5515b469886c120e38db325c96694c2f.
+> diff --git a/pkgs/shells/nix-your-shell/default.nix b/pkgs/shells/nix-your-shell/default.nix
+> @@ -5,16 +5,16 @@
+> [...]
+> +  version = "1.4.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "MercuryTechnologies";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-5zHjz0NOKcZCuR6QaLrwOXih3Xoqf2uBrJnxTX/TQok=";
+> +    sha256 = "sha256-2fS91/qeZt4JwQQeA+26RTN6zdm8/HUxG8sJDobX0+0=";
+
+```suggestion
+    hash = "sha256-2fS91/qeZt4JwQQeA+26RTN6zdm8/HUxG8sJDobX0+0=";
+```

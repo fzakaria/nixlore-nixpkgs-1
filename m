@@ -1,29 +1,19 @@
-From: "deadendpl" <deadendpl@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] cp-p: init
-Date: Tue, 21 Nov 2023 18:01:57 +0000
-Message-ID: <269005.rc1400972607@nixpkgs.nixlore.dev>
-In-Reply-To: <269005.rc1400960916@nixpkgs.nixlore.dev>
-References: <269005@nixpkgs.nixlore.dev> <269005.rc1400960916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asap: 6.0.0 -> 6.0.1
+Date: Tue, 21 Nov 2023 18:01:58 +0000
+Message-ID: <268998.r1742744952@nixpkgs.nixlore.dev>
+In-Reply-To: <268998@nixpkgs.nixlore.dev>
+References: <268998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269005#discussion_r1400972607
-X-GitHub-Login: deadendpl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268998#pullrequestreview-1742744952
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/cp-p/default.nix b/pkgs/tools/misc/cp-p/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/Naheel-Azawy/cp-p";
-> +    description = "cp (and mv), with progress";
-> +    license = with lib.licenses; [ gpl3Only ];
-> +    maintainers = with lib.maintainers; [ ];
-> +    platforms = lib.platforms.all;
+Approved.
 
-It probably is. Most of that derivation was inspired by https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/tools/misc/dwt1-shell-color-scripts/default.nix#L47
+Builds on aarch64-linux, sounds fine. LGTM.
 
-This is dwt1-shell-color-scripts
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

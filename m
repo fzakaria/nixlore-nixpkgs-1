@@ -1,44 +1,90 @@
-From: "frogamic" <frogamic@users.noreply.github.com>
+From: "Dominic Shelton" <frogamic@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swaylock-fancy: unstable-2021-10-11 -> unstable-2023-11-21
-Date: Tue, 21 Nov 2023 01:44:17 +0000
-Message-ID: <268845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swaylock-fancy: unstable-2021-10-11 -> unstable-2023-11-21
+Date: Tue, 21 Nov 2023 01:44:18 +0000
+Message-ID: <268845.patch.8a66f36bc598@nixpkgs.nixlore.dev>
+In-Reply-To: <268845@nixpkgs.nixlore.dev>
+References: <268845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268845/commits/8a66f36bc598f7d87fed153ff1da017a8a84ef79
 X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Update to latest commit of swaylock-fancy
-* Update nix package formatting
-* Add myself as maintainer (previously unmaintained)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also update formatting and add myself as maintainer
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/268845
-base-commit: 216c141741a5afb1074c1d0ee711e0ed6432f479
+ .../window-managers/sway/lock-fancy.nix       | 36 +++++++++++++------
+ 1 file changed, 26 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/sway/lock-fancy.nix b/pkgs/applications/window-managers/sway/lock-fancy.nix
+index 2eb817b9b1f8..83d56def4dcc 100644
+--- a/pkgs/applications/window-managers/sway/lock-fancy.nix
++++ b/pkgs/applications/window-managers/sway/lock-fancy.nix
+@@ -1,5 +1,17 @@
+-{ lib, stdenv, fetchFromGitHub, coreutils, grim, gawk, jq, swaylock
+-, imagemagick, getopt, fontconfig, wmctrl, makeWrapper, bash
++{ lib
++, stdenv
++, fetchFromGitHub
++, coreutils
++, grim
++, gawk
++, jq
++, swaylock
++, imagemagick
++, getopt
++, fontconfig
++, wmctrl
++, makeWrapper
++, bash
+ }:
+ 
+ let
+@@ -14,19 +26,22 @@ let
+     fontconfig
+     wmctrl
+   ];
+-in stdenv.mkDerivation rec {
+-  pname = "swaylock-fancy-unstable";
+-  version = "2021-10-11";
++  mainProgram = "swaylock-fancy";
++in
++
++stdenv.mkDerivation {
++  pname = "swaylock-fancy";
++  version = "unstable-2023-11-21";
+ 
+   src = fetchFromGitHub {
+     owner = "Big-B";
+     repo = "swaylock-fancy";
+-    rev = "265fbfb438392339bf676b0a9dbe294abe2a699e";
+-    sha256 = "NjxeJyWYXBb1P8sXKgb2EWjF+cNodTE83r1YwRYoBjM=";
++    rev = "ff37ae3c6d0f100f81ff64fdb9d422c37de2f4f6";
++    hash = "sha256-oS4YCbZOIrMP4QSM5eHWzTn18k3w2OnJ2k+64x/DnuM=";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace swaylock-fancy \
++    substituteInPlace ${mainProgram} \
+       --replace "/usr/share" "$out/share"
+   '';
+ 
+@@ -37,7 +52,7 @@ in stdenv.mkDerivation rec {
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+ 
+   postInstall = ''
+-    wrapProgram $out/bin/swaylock-fancy \
++    wrapProgram $out/bin/${mainProgram} \
+       --prefix PATH : "${depsPath}"
+   '';
+ 
+@@ -46,6 +61,7 @@ in stdenv.mkDerivation rec {
+     homepage = "https://github.com/Big-B/swaylock-fancy";
+     license = licenses.mit;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ frogamic ];
++    inherit mainProgram;
+   };
+ }

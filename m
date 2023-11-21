@@ -1,81 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-automl: 2.11.3 -> 2.11.4
-Date: Tue, 21 Nov 2023 08:39:13 +0000
-Message-ID: <268906.patch.a0cd9771a898@nixpkgs.nixlore.dev>
-In-Reply-To: <268906@nixpkgs.nixlore.dev>
-References: <268906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] decker: 1.32 -> 1.37
+Date: Tue, 21 Nov 2023 08:39:56 +0000
+Message-ID: <268907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268906/commits/a0cd9771a89857be1abbe367cefd4b3384285f9c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268907
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-cloud-python/tree/google-cloud-automl-v2.11.4/packages/google-cloud-automl
----
- .../google-cloud-automl/default.nix           | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/google-cloud-automl/default.nix b/pkgs/development/python-modules/google-cloud-automl/default.nix
-index b12ee489cc29..b45492a171f8 100644
---- a/pkgs/development/python-modules/google-cloud-automl/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-automl/default.nix
-@@ -12,20 +12,25 @@
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-automl";
--  version = "2.11.3";
--  format = "setuptools";
-+  version = "2.11.4";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-VcqQn7w2sTpDHKfniwkwsEXDa8YIV+G1jlbPOu8NVl0=";
-+    hash = "sha256-oUMXQWkwHMFI26hpe36mAyoh+bQogtyoDgTaBRactUU=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     google-api-core
-     proto-plus
-@@ -58,14 +63,11 @@ buildPythonPackage rec {
-     rm -r google
-   '';
- 
--  disabledTestPaths = [
--    # requires credentials
--    "tests/system/gapic/v1beta1/test_system_tables_client_v1.py"
--  ];
--
-   disabledTests = [
--    # requires credentials
-+    # Test requires credentials
-     "test_prediction_client_client_info"
-+    # Test requires project ID
-+    "test_list_models"
-   ];
- 
-   pythonImportsCheck = [
-@@ -76,8 +78,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Cloud AutoML API client library";
--    homepage = "https://github.com/googleapis/python-automl";
--    changelog = "https://github.com/googleapis/python-automl/blob/v${version}/CHANGELOG.md";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-automl";
-+    changelog = "https://github.com/googleapis/google-cloud-python/tree/google-cloud-automl-v${version}/packages/google-cloud-automl";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ];
-   };
+https://github.com/JohnEarnest/Decker/compare/v1.32...v1.33
+https://github.com/JohnEarnest/Decker/compare/v1.33...v1.34
+https://github.com/JohnEarnest/Decker/compare/v1.34...v1.35
+https://github.com/JohnEarnest/Decker/compare/v1.35...v1.36
+https://github.com/JohnEarnest/Decker/compare/v1.36...v1.37
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268907
+base-commit: 144bf5dbc4a655f45fffc375ae7637ff5e2fb32f

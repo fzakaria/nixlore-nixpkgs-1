@@ -1,44 +1,63 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_035/100]_gnome.ghex:_44.2_=E2=86=92_45.beta?=
-Date: Tue, 21 Nov 2023 19:50:23 +0000
-Message-ID: <269032.patch.9f713fca3aaa@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_036/100]_libshumate:_1.0.5_=E2=86=92_1.1.beta?=
+Date: Tue, 21 Nov 2023 19:50:24 +0000
+Message-ID: <269032.patch.e25bb077695f@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/9f713fca3aaa7bf4016e4187fa204da5cfa6437d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/e25bb077695fc19415c36e1bbc1dc0b8fada2552
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/ghex/-/compare/44.2...45.beta
+https://gitlab.gnome.org/GNOME/libshumate/-/compare/1.0.5...1.1.beta
 
-No build changes.
+We are not pulling gtk-doc already.
+
+New sysprof-capture-4 dependency for profiling.
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/apps/ghex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libshumate/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/ghex/default.nix b/pkgs/desktops/gnome/apps/ghex/default.nix
-index d0d032b6ec3c..0092d20ada6d 100644
---- a/pkgs/desktops/gnome/apps/ghex/default.nix
-+++ b/pkgs/desktops/gnome/apps/ghex/default.nix
-@@ -22,13 +22,13 @@
+diff --git a/pkgs/development/libraries/libshumate/default.nix b/pkgs/development/libraries/libshumate/default.nix
+index e449a9085bbe..bec827b3edb2 100644
+--- a/pkgs/development/libraries/libshumate/default.nix
++++ b/pkgs/development/libraries/libshumate/default.nix
+@@ -12,13 +12,14 @@
+ , sqlite
+ , libsoup_3
+ , gtk4
++, libsysprof-capture
+ , xvfb-run
+ , gnome
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "ghex";
--  version = "44.2";
-+  version = "45.beta";
+   pname = "libshumate";
+-  version = "1.0.5";
++  version = "1.1.beta";
  
    outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/ghex/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "6+y0xoo30zk3uewmPIV23x2MaascHT4S1WaP0gB+kws=";
-+    sha256 = "9uMfdQQSk/8xrcnHGnL6Be+h48xbDYfDdTaPC6SFU4s=";
+   outputBin = "devdoc"; # demo app
+@@ -28,7 +29,7 @@ stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "libshumate";
+     rev = version;
+-    sha256 = "mHfhCKzLfP1BkqM+FiLUlo/I0TCe3G8C0lmO6007pMY=";
++    sha256 = "KY0vwGO2ooin2KXt05fRY1Q0S0JcQQ80rx3qkyuJpTw=";
    };
  
    nativeBuildInputs = [
+@@ -46,6 +47,7 @@ stdenv.mkDerivation rec {
+     sqlite
+     libsoup_3
+     gtk4
++    libsysprof-capture
+   ];
+ 
+   nativeCheckInputs = [

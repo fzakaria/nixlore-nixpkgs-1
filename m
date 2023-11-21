@@ -1,44 +1,42 @@
-From: "Pavel Sobolev" <paveloom@riseup.net>
+From: "Pavel Sobolev" <paveloomm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] swift-driver: force-unwrap file handles in `swift-tools-support-core`
-Date: Tue, 21 Nov 2023 18:23:56 +0000
-Message-ID: <269015.patch.647e9c866874@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] sourcekit-lsp: force-unwrap file handles in `swift-tools-support-core`
+Date: Tue, 21 Nov 2023 18:23:57 +0000
+Message-ID: <269015.patch.d231730525f5@nixpkgs.nixlore.dev>
 In-Reply-To: <269015@nixpkgs.nixlore.dev>
 References: <269015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269015/commits/647e9c86687479311e86b887f8faf2dc16684087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269015/commits/d231730525f543e661a8be96b832b714d5d52faa
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/swift/swift-driver/default.nix  |  5 ++-
+ .../compilers/swift/sourcekit-lsp/default.nix |  3 ++
  .../patches/force-unwrap-file-handles.patch   | 33 +++++++++++++++++++
- 2 files changed, 37 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/swift/swift-driver/patches/force-unwrap-file-handles.patch
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/compilers/swift/sourcekit-lsp/patches/force-unwrap-file-handles.patch
 
-diff --git a/pkgs/development/compilers/swift/swift-driver/default.nix b/pkgs/development/compilers/swift/swift-driver/default.nix
-index 60fe2aeb9c92..d69a4da0eb3e 100644
---- a/pkgs/development/compilers/swift/swift-driver/default.nix
-+++ b/pkgs/development/compilers/swift/swift-driver/default.nix
-@@ -52,7 +52,10 @@ stdenv.mkDerivation {
-     })
-   ];
+diff --git a/pkgs/development/compilers/swift/sourcekit-lsp/default.nix b/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
+index 5cf928dc424b..caba3e3441f3 100644
+--- a/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
++++ b/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
+@@ -40,6 +40,9 @@ stdenv.mkDerivation {
+     swiftpmMakeMutable indexstore-db
+     patch -p1 -d .build/checkouts/indexstore-db -i ${./patches/indexstore-db-macos-target.patch}
  
--  configurePhase = generated.configure;
-+  configurePhase = generated.configure + ''
 +    swiftpmMakeMutable swift-tools-support-core
 +    patch -p1 -d .build/checkouts/swift-tools-support-core -i ${./patches/force-unwrap-file-handles.patch}
-+  '';
- 
-   # TODO: Tests depend on indexstore-db being provided by an existing Swift
-   # toolchain. (ie. looks for `../lib/libIndexStore.so` relative to swiftc.
-diff --git a/pkgs/development/compilers/swift/swift-driver/patches/force-unwrap-file-handles.patch b/pkgs/development/compilers/swift/swift-driver/patches/force-unwrap-file-handles.patch
++
+     # This toggles a section specific to Xcode XCTest, which doesn't work on
+     # Darwin, where we also use swift-corelibs-xctest.
+     substituteInPlace Sources/LSPTestSupport/PerfTestCase.swift \
+diff --git a/pkgs/development/compilers/swift/sourcekit-lsp/patches/force-unwrap-file-handles.patch b/pkgs/development/compilers/swift/sourcekit-lsp/patches/force-unwrap-file-handles.patch
 new file mode 100644
 index 000000000000..a2f2d38c37c8
 --- /dev/null
-+++ b/pkgs/development/compilers/swift/swift-driver/patches/force-unwrap-file-handles.patch
++++ b/pkgs/development/compilers/swift/sourcekit-lsp/patches/force-unwrap-file-handles.patch
 @@ -0,0 +1,33 @@
 +From 8d9ab4b6ed24a97e8af0cc338a52aacdcf438b8c Mon Sep 17 00:00:00 2001
 +From: Pavel Sobolev <paveloom@riseup.net>

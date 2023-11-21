@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.txtorcon: 23.5.0 -> 23.11.0
-Date: Tue, 21 Nov 2023 12:39:54 +0000
-Message-ID: <268952.patch.764053bc0213@nixpkgs.nixlore.dev>
-In-Reply-To: <268952@nixpkgs.nixlore.dev>
-References: <268952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.torch: choose magma at the expression level
+Date: Tue, 21 Nov 2023 12:41:02 +0000
+Message-ID: <268746.rc1400543884@nixpkgs.nixlore.dev>
+In-Reply-To: <268746.patch.395b7cc35b0f@nixpkgs.nixlore.dev>
+References: <268746@nixpkgs.nixlore.dev> <268746.patch.395b7cc35b0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268952/commits/764053bc02134c8bc2a936f33b6313f2c67ed518
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268746#discussion_r1400543884
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/txtorcon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -589,6 +589,8 @@ The module update takes care of the new config syntax and the data itself (user
+>  
+>  - `python3.pkgs.flitBuildHook` has been removed. Use `flit-core` and `format = "pyproject"` instead.
+>  
+> +- `magma` now defaults to `magma-hip` instead of `magma-cuda`
 
-diff --git a/pkgs/development/python-modules/txtorcon/default.nix b/pkgs/development/python-modules/txtorcon/default.nix
-index c1acef68d19a..03da40472d5b 100644
---- a/pkgs/development/python-modules/txtorcon/default.nix
-+++ b/pkgs/development/python-modules/txtorcon/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "txtorcon";
--  version = "23.5.0";
-+  version = "23.11.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-k/2Aqd1QX2mNCGT+k9uLapwRRLX+uRUwggtw7YmCZRw=";
-+    hash = "sha256-cfha6T121yZRAFnJ7XTmCLxaXJ99EDhTtJ5BQoBAai8=";
-   };
- 
-   propagatedBuildInputs = [
+This is probably a good place to advertise `nixpkgs.config.cudaSupport` again.

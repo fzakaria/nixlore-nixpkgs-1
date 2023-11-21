@@ -1,44 +1,44 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_049/100]_gnome.nautilus:_45.beta_=E2=86=92_45.beta2?=
-Date: Tue, 21 Nov 2023 19:50:37 +0000
-Message-ID: <269032.patch.d92f4f9f0ae1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_050/100]_gnome-builder:_45.beta_=E2=86=92_45.rc?=
+Date: Tue, 21 Nov 2023 19:50:38 +0000
+Message-ID: <269032.patch.c9fa856f436c@nixpkgs.nixlore.dev>
 In-Reply-To: <269032@nixpkgs.nixlore.dev>
 References: <269032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/d92f4f9f0ae1ca8f33014e165cac7bdba1e09164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269032/commits/c9fa856f436c90fb904cb435e898fee71c9c0e0c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/nautilus/-/compare/45.beta...45.beta2
+https://gitlab.gnome.org/GNOME/gnome-builder/-/compare/45.beta...45.rc
 
-Lots of design changes. No build changes.
+meson change looks okay
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/core/nautilus/default.nix | 4 ++--
+ pkgs/applications/editors/gnome-builder/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
-index b35ea2504c33..5146d82d6943 100644
---- a/pkgs/desktops/gnome/core/nautilus/default.nix
-+++ b/pkgs/desktops/gnome/core/nautilus/default.nix
-@@ -38,13 +38,13 @@
+diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
+index 4d177847adfb..655defa40c2f 100644
+--- a/pkgs/applications/editors/gnome-builder/default.nix
++++ b/pkgs/applications/editors/gnome-builder/default.nix
+@@ -41,13 +41,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "nautilus";
+   pname = "gnome-builder";
 -  version = "45.beta";
-+  version = "45.beta2";
++  version = "45.rc";
  
-   outputs = [ "out" "dev" "devdoc" ];
+   outputs = [ "out" "devdoc" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "rRutphecuWZMdmRKRqG+y1slEVb4Gg2R6uv16TPoLJ8=";
-+    sha256 = "N5hHx2AJGxP+vbdv3r4pJRF1T2APg1DNg+JB9f7uJbc=";
+-    sha256 = "FsWu7oWP9uRnY6mvqGXay2YcMcrGwpDS+42J6gmhqy0=";
++    sha256 = "6HaJEW8IUwua3FyVV929ID7T0u0IJPfTbMtketnv5hw=";
    };
  
    patches = [

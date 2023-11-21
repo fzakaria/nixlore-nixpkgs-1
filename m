@@ -1,44 +1,46 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/34] libvirt: Fix build with libxml2 2.12
-Date: Tue, 21 Nov 2023 21:30:31 +0000
-Message-ID: <269060.patch.1a7d5992fcdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/34] openconnect: Fix build with libxml2 2.12
+Date: Tue, 21 Nov 2023 21:30:32 +0000
+Message-ID: <269060.patch.51cc8fab4f6e@nixpkgs.nixlore.dev>
 In-Reply-To: <269060@nixpkgs.nixlore.dev>
 References: <269060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060/commits/1a7d5992fcdcc358df12a0cdc7c7ad9f4adc09af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060/commits/51cc8fab4f6eb612ed577a66d1d6d4c673b1dbfe
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libvirt/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/tools/networking/openconnect/common.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-index 4c3740e4ba7c..8b11d22f0841 100644
---- a/pkgs/development/libraries/libvirt/default.nix
-+++ b/pkgs/development/libraries/libvirt/default.nix
-@@ -9,6 +9,7 @@
- , dnsmasq
- , docutils
- , fetchFromGitLab
-+, fetchpatch
- , gettext
- , glib
- , gnutls
-@@ -126,6 +127,13 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/networking/openconnect/common.nix b/pkgs/tools/networking/openconnect/common.nix
+index e35c8d71cce9..d6b8b86e331b 100644
+--- a/pkgs/tools/networking/openconnect/common.nix
++++ b/pkgs/tools/networking/openconnect/common.nix
+@@ -4,6 +4,7 @@
  
-   patches = [
-     ./0001-meson-patch-in-an-install-prefix-for-building-on-nix.patch
-+
+ { lib
+ , stdenv
++, fetchpatch
+ , pkg-config
+ , gnutls
+ , p11-kit
+@@ -24,6 +25,15 @@ stdenv.mkDerivation rec {
+   pname = "openconnect";
+   inherit version src;
+ 
++  patches = [
 +    # Fix build with libxml 2.12.
-+    # Part of 9.10.
++    # https://gitlab.com/openconnect/openconnect/-/merge_requests/505
 +    (fetchpatch {
-+      url = "https://gitlab.com/libvirt/libvirt/-/commit/7a5f232be2269e74943a029c0e8b1b0124674a6c.patch";
-+      hash = "sha256-hwqCnqO7Cc69NK+xMRu58PqoWbWOadEc2sAoeN1XcTg=";
++      url = "https://gitlab.com/openconnect/openconnect/-/commit/06af9454c29b3aff53aede30cfb15071be4ddc14.patch";
++      hash = "sha256-lPTgfj6b9Jv1P/Cs88PbDd0m0kSqG5Uce+5ea9vyDzQ=";
 +    })
-   ] ++ lib.optionals enableZfs [
-     (substituteAll {
-       src = ./0002-substitute-zfs-and-zpool-commands.patch;
++  ];
++
+   outputs = [ "out" "dev" ];
+ 
+   configureFlags = [

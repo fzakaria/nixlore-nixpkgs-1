@@ -1,15 +1,25 @@
-From: "malkmusl" <malkmusl@users.noreply.github.com>
+From: "ohlus" <ohlus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'GstBase', version '1.0' not found
-Date: Tue, 21 Nov 2023 21:04:40 +0000
-Message-ID: <268021.c1821677870@nixpkgs.nixlore.dev>
-In-Reply-To: <268021@nixpkgs.nixlore.dev>
-References: <268021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neotest: add dependencies
+Date: Tue, 21 Nov 2023 21:13:49 +0000
+Message-ID: <267847.rc1401199669@nixpkgs.nixlore.dev>
+In-Reply-To: <267847.patch.34ef81b3ab89@nixpkgs.nixlore.dev>
+References: <267847@nixpkgs.nixlore.dev> <267847.patch.34ef81b3ab89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268021#issuecomment-1821677870
-X-GitHub-Login: malkmusl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267847#discussion_r1401199669
+X-GitHub-Login: ohlus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the channel and removed the temp fix still not working...
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -847,6 +847,10 @@ self: super: {
+>      dependencies = with self; [ plenary-nvim ];
+>    };
+>  
+> +  neotest = super.neorg.overrideAttrs {
+
+Shouldn't it be `super.neotest.overrideAttrs`?
+It looks like a copy paste error from the previous neorg attribute.
+
+I think this is the reason why my nixvim config stopped working.

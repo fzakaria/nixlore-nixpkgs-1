@@ -1,20 +1,51 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: Add -H:PageSize=64K build option on aarch64
-Date: Tue, 21 Nov 2023 13:06:14 +0000
-Message-ID: <268774.r1741979876@nixpkgs.nixlore.dev>
-In-Reply-To: <268774@nixpkgs.nixlore.dev>
-References: <268774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 0.53.4 -> 0.53.5
+Date: Tue, 21 Nov 2023 13:10:58 +0000
+Message-ID: <268957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268774#pullrequestreview-1741979876
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268957
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Description of changes
 
-I have some concerns about the current implementation:
-- How compatible is `nixpkgs` with Asahi in general? Are most binaries (especially the ones build from source with `stdenv`, e.g.: most programs that link to `glibc`) compatible with Asahi? Otherwise I don't see a good motivation to fix one package only, it seems that if you want to run `babashka` in Asahi it would be better to run the static binary from upstream
-- Does this change brings any significant performance impact? Asahi is a really small amount of users and making the performance worse for every other user there (especially considering that most ARM systems are underpowered) seems unwisely
-- If both questions above have acceptable answers, them I would prefer to fix this in `buildGraalvmNativeImage` instead. Otherwise all other Native Image binaries (e.g.: `clojure-lsp`) would still be broken in Asahi (BTW, can someone test if other Native Image binaries are broken in Asahi?)
+https://github.com/gruntwork-io/terragrunt/releases/tag/v0.53.5
+
+https://github.com/gruntwork-io/terragrunt/compare/v0.53.4...v0.53.5
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/268957
+base-commit: 86eb3a994ed6f101ed4b3c19025e8133423bcca8

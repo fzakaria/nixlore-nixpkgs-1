@@ -1,15 +1,20 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/labeler.yml: autolabel jupyter stuff
-Date: Tue, 21 Nov 2023 23:37:31 +0000
-Message-ID: <269076.c1821864179@nixpkgs.nixlore.dev>
-In-Reply-To: <269076@nixpkgs.nixlore.dev>
-References: <269076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] wrapFirefox: unpin ffmpeg version
+Date: Tue, 21 Nov 2023 23:37:57 +0000
+Message-ID: <269081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269076#issuecomment-1821864179
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269081
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I just saw your feedback about moving things around in those PRs. Let me respond over there...
+Bot-based backport to `release-23.11`, triggered by a label in #269038.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269081
+base-commit: 32f1166613f044bb35b5b59bab7dea6190fa35a9

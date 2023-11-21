@@ -1,21 +1,34 @@
-From: "laikq" <laikq@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zotero_7: init at 7.0.0-beta
-Date: Tue, 21 Nov 2023 16:48:53 +0000
-Message-ID: <268612.c1821292079@nixpkgs.nixlore.dev>
-In-Reply-To: <268612@nixpkgs.nixlore.dev>
-References: <268612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.torch: choose magma at the expression level
+Date: Tue, 21 Nov 2023 16:49:04 +0000
+Message-ID: <268746.r1742523114@nixpkgs.nixlore.dev>
+In-Reply-To: <268746@nixpkgs.nixlore.dev>
+References: <268746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268612#issuecomment-1821292079
-X-GitHub-Login: laikq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268746#pullrequestreview-1742523114
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for putting in the work! :sparkling_heart: It is nice to have Zotero 7 beta available to circumvent CVE-2023-5217.
+Approved.
 
-I could replicate that zotero_7 works on x86_64-linux, with the error messages you mentioned.
+LGTM
+```console
+nixpkgs on  fix/torch-choose-args [$] took 1h28m29s 
+❯ nix build -f './.' --arg config '{ allowUnfree = true; }' -L --print-out-paths python3Packages.torch python3Packages.torchWithCuda python3Packages.torchWithRocm
+/nix/store/xgfm0iy0d174qlx5i3qki9klycpacb91-python3.11-torch-2.0.1
+/nix/store/3q14mnr45i4nd4mswxgg3hrma8i44045-python3.11-torch-2.0.1
+/nix/store/cfh6yc237lwhafjdaigqykxvqcnknxkx-python3.11-torch-2.0.1
 
-I see you removed the postPatch (`sed -i '/pref("app.update.enabled", true);/c\pref("app.update.enabled", false);' defaults/preferences/prefs.js`), as the file no longer exists. However, Zotero 7 still comes with an updater binary — do we need to disable the auto-updating mechanism here, or is it enough to not manually install the updater?
+nixpkgs on  fix/torch-choose-args [$] took 4s 
+❯ nix build -f './.' --arg config '{ allowUnfree = true; cudaSupport = true; }' -L --print-out-paths python3Packages.torch
+/nix/store/3q14mnr45i4nd4mswxgg3hrma8i44045-python3.11-torch-2.0.1
 
-I'm not an active nixpkgs contributor, but maybe it's OK to leave the derivations in two separate files, it's the same for the [Julia compiler](https://github.com/NixOS/nixpkgs/blob/e4ad989506ec7d71f7302cc3067abd82730a4beb/pkgs/development/compilers/julia/1.8.nix#L80). I guess the commits should be merged into one before merging though.
+nixpkgs on  fix/torch-choose-args [$] 
+❯ nix build -f './.' --arg config '{ rocmSupport = true; }' -L --print-out-paths python3Packages.torch
+/nix/store/cfh6yc237lwhafjdaigqykxvqcnknxkx-python3.11-torch-2.0.1
+```
+
+Reviewed-by: Madouura <Madouura@users.noreply.github.com>

@@ -1,82 +1,49 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update
-Date: Tue, 21 Nov 2023 15:17:09 +0000
-Message-ID: <268971.c1821123403@nixpkgs.nixlore.dev>
-In-Reply-To: <268971@nixpkgs.nixlore.dev>
-References: <268971@nixpkgs.nixlore.dev>
+Subject: Build failure: gphotos-sync
+Date: Tue, 21 Nov 2023 15:18:29 +0000
+Message-ID: <268981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268971#issuecomment-1821123403
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268981
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268971` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  2 packages marked as broken and skipped:
+Steps to reproduce the behavior:
+1. upgrade to revision e4ad989506ec7d71f7302cc3067abd82730a4beb
+1. build `gphotos-sync`
 
-- emanote
-- emanote.data
+### Build log
 
-  3 packages failed to build:
+```
+> nix log /nix/store/vqwvb591jnapxhb24n5ls0plriqlanv1-python3.11-plum-py-0.8.6.drv
+```
 
-- geph.gui
-- vesktop
-- wrangler
+[log.txt](https://github.com/NixOS/nixpkgs/files/13421238/tmp.7xpvInZoBE.txt)
 
-  53 packages built:
+error: 1 dependencies of derivation '/nix/store/v0fphjbzygav12r5y5hwd34d7prk5x8r-python3.11-exif-1.6.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/bavb5fsx8za5v29qpbbsr4gpaqb9dff4-gphotos-sync-3.1.2.drv' failed to build
 
-- akkoma-frontends.akkoma-fe
-- balena-cli
-- bat-extras.prettybat
-- commitlint
-- concurrently
-- create-cycle-app
-- discourse
-- discourseAllPlugins
-- documenso
-- elmPackages.elm-doc-preview
-- elmPackages.elm-pages
-- elmPackages.elm-spa
-- emacsPackages.lsp-bridge
-- emojione
-- fast-cli
-- graphite-cli
-- homepage-dashboard
-- image_optim
-- joplin
-- lemmy-ui
-- lighthouse
-- lv_img_conv
-- mastodon-bot
-- matrix-appservice-irc
-- mx-puppet-discord
-- nodehun
-- openvscode-server
-- pgrok
-- pgrok.server
-- pm2
-- postcss-cli
-- pot
-- pscid
-- pyright
-- sharedown
-- shout
-- tandoor-recipes
-- teck-programmer
-- theLoungePlugins.plugins.closepms
-- theLoungePlugins.plugins.giphy
-- theLoungePlugins.themes.flat-blue
-- theLoungePlugins.themes.flat-dark
-- uppy-companion
-- vimPlugins.coc-go
-- vimPlugins.coc-markdownlint
-- vimPlugins.coc-pyright
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-tslint
-- vimPlugins.coc-tsserver
-- vimPlugins.coc-vetur
-- vscode-extensions.ms-python.vscode-pylance
-- vscode-extensions.rust-lang.rust-analyzer
-- wasm-text-gen
+### Notify maintainers
+
+- @dnr
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.61, NixOS, 23.11 (Tapir), 23.11.20231114.bf744fe`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/kcmipm57ph9bpzz8bs80iiijiwbyzwy3-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/268981

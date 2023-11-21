@@ -1,42 +1,44 @@
-From: "squalus" <squalus@squalus.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] standardnotes: 3.167.2 -> 3.181.23
-Date: Tue, 21 Nov 2023 02:57:43 +0000
-Message-ID: <268852.patch.3d10e2d3a8bb@nixpkgs.nixlore.dev>
-In-Reply-To: <268852@nixpkgs.nixlore.dev>
-References: <268852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.psycopg: 3.1.12 -> 3.1.13
+Date: Tue, 21 Nov 2023 02:58:31 +0000
+Message-ID: <268847.c1820135824@nixpkgs.nixlore.dev>
+In-Reply-To: <268847@nixpkgs.nixlore.dev>
+References: <268847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268852/commits/3d10e2d3a8bb5954cbded6ee51f98294e5b1b4cc
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268847#issuecomment-1820135824
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ed7bf9cdcd36602e7a38770610c96bbfe9b1b44)
----
- pkgs/applications/editors/standardnotes/src.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 268847` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/standardnotes/src.json b/pkgs/applications/editors/standardnotes/src.json
-index ab59232d859e..62e1ae0d9525 100644
---- a/pkgs/applications/editors/standardnotes/src.json
-+++ b/pkgs/applications/editors/standardnotes/src.json
-@@ -1,13 +1,13 @@
- {
--  "version": "3.167.2",
-+  "version": "3.181.23",
-   "deb": {
-     "x86_64-linux": {
--      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.167.2/standard-notes-3.167.2-linux-amd64.deb",
--      "hash": "sha512-xW08R1oZm8lw8Iap/TT29WJCagmcQNWXzdSDY8pArG9Fjv8nm+DcV6paVL35Hj35Dk9CJdf1KxeTRB9JW6u3dg=="
-+      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.181.23/standard-notes-3.181.23-linux-amd64.deb",
-+      "hash": "sha512-zWjST3guI0qifvZIwSLJ0nIpU12Mu3+m25Xdoqv0BQC7tscChEdCGUAJRUKHEf0b8l4uvp8qBGHiBOfbrIi//w=="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.167.2/standard-notes-3.167.2-linux-arm64.deb",
--      "hash": "sha512-ua0lg6aK++RDi4WyCYygHoQasYD4+I21ip5To9ImMN072vJSyAoz9gxs8HBF+uEl4/uUBdlMCQHEioYMeJCwbw=="
-+      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.181.23/standard-notes-3.181.23-linux-arm64.deb",
-+      "hash": "sha512-7R5Ym44mrVgUiqdt6NL8F9uUUOroQRxwn30xKThyIQm2HGRUJivRfOws98El9zV8bKG1khk4DZaMiLQSMjrtaQ=="
-     }
-   }
- }
+  26 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- pgcli (python311Packages.pgcli)
+- pgcli.dist (python311Packages.pgcli.dist)
+- python310Packages.pgcli
+- python310Packages.pgcli.dist
+- python310Packages.pgspecial
+- python310Packages.pgspecial.dist
+- python310Packages.pgvector
+- python310Packages.pgvector.dist
+- python310Packages.psycopg
+- python310Packages.psycopg.dist
+- python310Packages.psycopg.doc
+- python310Packages.pytest-postgresql
+- python310Packages.pytest-postgresql.dist
+- python311Packages.pgspecial
+- python311Packages.pgspecial.dist
+- python311Packages.pgvector
+- python311Packages.pgvector.dist
+- python311Packages.psycopg
+- python311Packages.psycopg.dist
+- python311Packages.psycopg.doc
+- python311Packages.pytest-postgresql
+- python311Packages.pytest-postgresql.dist

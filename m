@@ -1,22 +1,22 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.neotest: add dependencies
-Date: Tue, 21 Nov 2023 22:02:13 +0000
-Message-ID: <267847.rc1401260074@nixpkgs.nixlore.dev>
-In-Reply-To: <267847.rc1401199669@nixpkgs.nixlore.dev>
-References: <267847@nixpkgs.nixlore.dev> <267847.rc1401199669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmpp-bridge: init at 0.6.0
+Date: Tue, 21 Nov 2023 22:22:30 +0000
+Message-ID: <268002.rc1401281128@nixpkgs.nixlore.dev>
+In-Reply-To: <268002.patch.5f2651eb3f22@nixpkgs.nixlore.dev>
+References: <268002@nixpkgs.nixlore.dev> <268002.patch.5f2651eb3f22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267847#discussion_r1401260074
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268002#discussion_r1401281128
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -847,6 +847,10 @@ self: super: {
->      dependencies = with self; [ plenary-nvim ];
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6497,6 +6497,12 @@
+>      githubId = 127353;
+>      name = "Geoffrey Huntley";
 >    };
->  
-> +  neotest = super.neorg.overrideAttrs {
+> +  gigahawk = {
 
-@ohlus is the one to thank here, I'm just approving the MR (no commit bit unfortunately).
+SPLIT

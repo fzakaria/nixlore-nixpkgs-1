@@ -1,45 +1,45 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/34] grilo-plugins: Fix build with libxml2 2.12
-Date: Tue, 21 Nov 2023 21:30:42 +0000
-Message-ID: <269060.patch.f91bc8cee2d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/34] gtranslator: Fix build with libxml2 2.12
+Date: Tue, 21 Nov 2023 21:30:43 +0000
+Message-ID: <269060.patch.48aa4ec63d53@nixpkgs.nixlore.dev>
 In-Reply-To: <269060@nixpkgs.nixlore.dev>
 References: <269060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060/commits/f91bc8cee2d92552e30f3fd5a30fda26eeb00b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060/commits/48aa4ec63d532b5f5f29c7fd440a9f125f487755
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/grilo-plugins/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/tools/text/gtranslator/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/libraries/grilo-plugins/default.nix b/pkgs/development/libraries/grilo-plugins/default.nix
-index 88b83a32918f..9380cb665782 100644
---- a/pkgs/development/libraries/grilo-plugins/default.nix
-+++ b/pkgs/development/libraries/grilo-plugins/default.nix
-@@ -1,5 +1,7 @@
--{ lib, stdenv
-+{ stdenv
-+, lib
+diff --git a/pkgs/tools/text/gtranslator/default.nix b/pkgs/tools/text/gtranslator/default.nix
+index 5c9c7c868738..b795feb571fa 100644
+--- a/pkgs/tools/text/gtranslator/default.nix
++++ b/pkgs/tools/text/gtranslator/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
  , fetchurl
 +, fetchpatch
- , substituteAll
  , meson
  , ninja
-@@ -51,6 +53,13 @@ stdenv.mkDerivation rec {
-         gst-plugins-bad
-       ]);
-     })
-+
-+    # Fix build with libxml2 2.12
-+    # https://gitlab.gnome.org/GNOME/grilo-plugins/-/merge_requests/140
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/grilo-plugins/-/commit/b07f872defd826ebcf10931a138f8d7ef7d6657e.patch";
-+      hash = "sha256-t9T3AyCe9TKHdRhgzNRp5djGQYvPOMwEP39JcW8FPAA=";
-+    })
-   ];
+ , pkg-config
+@@ -29,6 +30,14 @@ stdenv.mkDerivation rec {
+     sha256 = "MBAgTfXHpa4Cf1owsVRNaXfUF/Dku53il/CtGoAzGHM=";
+   };
  
++  patches = [
++    # Fix build with libxml2 2.12
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gtranslator/-/commit/db991f4c897f8a13bfb2db6f1b8bc60f39a98e4d.patch";
++      hash = "sha256-AFhxMXoJM/x6U92HzPP721vNIUQZPRQ0eEReZREmKiQ=";
++    })
++  ];
++
    nativeBuildInputs = [
+     meson
+     ninja

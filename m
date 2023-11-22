@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lunar-client: 3.1.0 -> 3.1.3, add mainProgram
-Date: Wed, 22 Nov 2023 14:58:23 +0000
-Message-ID: <269018.c1822930291@nixpkgs.nixlore.dev>
-In-Reply-To: <269018@nixpkgs.nixlore.dev>
-References: <269018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.slack-bolt: 1.18.0 -> 1.18.1
+Date: Wed, 22 Nov 2023 14:59:55 +0000
+Message-ID: <268999.merged.1700665195@nixpkgs.nixlore.dev>
+In-Reply-To: <268999@nixpkgs.nixlore.dev>
+References: <268999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269018#issuecomment-1822930291
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268999
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2951
+Merged into master as dc78a010f44d71536b7546d2ca0d2088c9dcf02d.

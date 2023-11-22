@@ -1,24 +1,20 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare: unstable-2023-04-23 -> unstable-2023-10-22; harec: unstable-2023-04-23 -> unstable-2023-10-23
-Date: Tue, 21 Nov 2023 23:47:36 +0000
-Message-ID: <266456.c1821871604@nixpkgs.nixlore.dev>
-In-Reply-To: <266456@nixpkgs.nixlore.dev>
-References: <266456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web,desktop}: 1.11.47 -> 1.11.50
+Date: Wed, 22 Nov 2023 00:02:32 +0000
+Message-ID: <266296.c1821882391@nixpkgs.nixlore.dev>
+In-Reply-To: <266296@nixpkgs.nixlore.dev>
+References: <266296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266456#issuecomment-1821871604
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266296#issuecomment-1821882391
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@majiru, @pbsds, I was thinking about the changes I've made to `qbe` on both `hare` and `harec`. 
+Just move the --offline flag to between yarn and run like it is already done for element-desktop
 
-As of now:
+Did also the update to 1.11.50, please pick
 
-1. if the user overrides the `qbe` argument of `harec` with `override`, any change made to its `src` or `version` would not matter, since they are locally overwritten.
-1. Moreover, the change made to `hare` will cause breakage to any code that needs the `qbe` argument on it, since it is now removed.
-
-Are those acceptable changes?
-
-**Note**: Do feel free to ignore this comment, if this is considered a misused `ping`.
+https://github.com/SuperSandro2000/nixpkgs/commit/c51e749de1de598baecdc09980728bbaf960b5e7
+https://github.com/SuperSandro2000/nixpkgs/commit/4a91e6c30692b9e9fafa1a5c0f177ec1f9e748b9

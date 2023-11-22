@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] murex: 5.1.2210 -> 5.2.7610
-Date: Wed, 22 Nov 2023 07:13:11 +0000
-Message-ID: <269033.r1743704381@nixpkgs.nixlore.dev>
-In-Reply-To: <269033@nixpkgs.nixlore.dev>
-References: <269033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.slack-bolt: 1.18.0 -> 1.18.1
+Date: Wed, 22 Nov 2023 07:27:47 +0000
+Message-ID: <268999.c1822240958@nixpkgs.nixlore.dev>
+In-Reply-To: <268999@nixpkgs.nixlore.dev>
+References: <268999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269033#pullrequestreview-1743704381
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268999#issuecomment-1822240958
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+@ofborg eval

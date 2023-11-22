@@ -1,15 +1,25 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadical: 1.8.0 -> 1.9.0
-Date: Wed, 22 Nov 2023 01:14:56 +0000
-Message-ID: <269004.c1821937415@nixpkgs.nixlore.dev>
-In-Reply-To: <269004@nixpkgs.nixlore.dev>
-References: <269004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] cp-p: init
+Date: Wed, 22 Nov 2023 01:16:38 +0000
+Message-ID: <269005.rc1401390789@nixpkgs.nixlore.dev>
+In-Reply-To: <269005.rc1400958256@nixpkgs.nixlore.dev>
+References: <269005@nixpkgs.nixlore.dev> <269005.rc1400958256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269004#issuecomment-1821937415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269005#discussion_r1401390789
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/tools/misc/cp-p/default.nix b/pkgs/tools/misc/cp-p/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation {
+> +  name = "cp-p";
+> +  pname = "cp-p";
+
+name is just pname+version, please make the requested change

@@ -1,37 +1,38 @@
 From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] edk2: building of `antlr` and `dlg` should be built with native architecture.
-Date: Wed, 22 Nov 2023 16:46:33 +0000
-Message-ID: <269238.patch.4be08bc4da73@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] edk2: Fix OVMF cross compilation
+Date: Wed, 22 Nov 2023 16:46:34 +0000
+Message-ID: <269238.patch.626cbf7f60e1@nixpkgs.nixlore.dev>
 In-Reply-To: <269238@nixpkgs.nixlore.dev>
 References: <269238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269238/commits/4be08bc4da73d92c480b02bc9eead05b90784639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269238/commits/626cbf7f60e10900da6049863fa8ea6e7b91836b
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They should be built with native architecture
 ---
- pkgs/development/compilers/edk2/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/compilers/edk2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
-index 9896712274eb..68312def69c5 100644
+index 68312def69c5..0f216334b097 100644
 --- a/pkgs/development/compilers/edk2/default.nix
 +++ b/pkgs/development/compilers/edk2/default.nix
-@@ -75,6 +75,13 @@ edk2 = stdenv.mkDerivation rec {
+@@ -118,13 +118,13 @@ edk2 = stdenv.mkDerivation rec {
  
-   hardeningDisable = [ "format" "fortify" ];
+       prePatch = ''
+         rm -rf BaseTools
+-        ln -sv ${edk2}/BaseTools BaseTools
++        ln -sv ${buildPackages.edk2}/BaseTools BaseTools
+       '';
  
-+  # Fix cross-compilation issue, use build cc/c++ for building antlr and dlg
-+  postPatch = ''
-+    substituteInPlace BaseTools/Source/C/VfrCompile/GNUmakefile \
-+      --replace '$(MAKE) -C Pccts/antlr' '$(MAKE) -C Pccts/antlr CC=cc CXX=c++' \
-+      --replace '$(MAKE) -C Pccts/dlg' '$(MAKE) -C Pccts/dlg CC=cc CXX=c++'
-+  '';
-+
-   installPhase = ''
-     mkdir -vp $out
-     mv -v BaseTools $out
+       configurePhase = ''
+         runHook preConfigure
+         export WORKSPACE="$PWD"
+-        . ${edk2}/edksetup.sh BaseTools
++        . ${buildPackages.edk2}/edksetup.sh BaseTools
+         runHook postConfigure
+       '';
+ 

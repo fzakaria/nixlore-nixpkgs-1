@@ -1,29 +1,15 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pw3270: init at 5.4
-Date: Wed, 22 Nov 2023 14:15:03 +0000
-Message-ID: <268994.rc1402131598@nixpkgs.nixlore.dev>
-In-Reply-To: <268994.patch.7f1ea97cf4e1@nixpkgs.nixlore.dev>
-References: <268994@nixpkgs.nixlore.dev> <268994.patch.7f1ea97cf4e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpi-imager: 1.8.1 -> 1.8.3
+Date: Wed, 22 Nov 2023 14:16:00 +0000
+Message-ID: <268914.merged.1700662560@nixpkgs.nixlore.dev>
+In-Reply-To: <268914@nixpkgs.nixlore.dev>
+References: <268914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268994#discussion_r1402131598
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268914
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pw/pw3270/package.nix b/pkgs/by-name/pw/pw3270/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +  '';
-> +
-> +  enableParallelBuilds = true;
-> +
-> +  meta = with lib; {
-> +    description = "3270 Emulator for gtk";
-> +    homepage = "https://softwarepublico.gov.br/social/pw3270/";
-> +    license = licenses.lgpl3;
-
-```suggestion
-    license = licenses.lgpl3Plus;
-```
+Merged into master as d3902aa3c7d6b06c5a92473a1048c49f0cb5e216.

@@ -1,17 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localsend: don't move binary to bin/localsend
-Date: Wed, 22 Nov 2023 18:56:40 +0000
-Message-ID: <269253.r1745171401@nixpkgs.nixlore.dev>
-In-Reply-To: <269253@nixpkgs.nixlore.dev>
-References: <269253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] fluentd: fix service startup
+Date: Wed, 22 Nov 2023 18:56:54 +0000
+Message-ID: <269260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269253#pullrequestreview-1745171401
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269260
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #269185.
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269260
+base-commit: a8df862a33ceb5f099d2c61fb17c46d191f95e07

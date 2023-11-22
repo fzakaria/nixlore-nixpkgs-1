@@ -1,15 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xclicker: init at 1.5.0
-Date: Wed, 22 Nov 2023 09:02:19 +0000
-Message-ID: <269031.c1822360041@nixpkgs.nixlore.dev>
-In-Reply-To: <269031@nixpkgs.nixlore.dev>
-References: <269031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] {tor,mullvad}-browser: add support for GPU acceleration
+Date: Wed, 22 Nov 2023 09:10:42 +0000
+Message-ID: <269003.r1743889895@nixpkgs.nixlore.dev>
+In-Reply-To: <269003@nixpkgs.nixlore.dev>
+References: <269003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269031#issuecomment-1822360041
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269003#pullrequestreview-1743889895
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch has been merged, changed to `fetchpatch`
+Approved.
+
+Reviewed-by: felschr <felschr@users.noreply.github.com>

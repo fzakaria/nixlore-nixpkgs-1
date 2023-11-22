@@ -1,49 +1,78 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-desktop: migrate to prefetch-yarn-deps
-Date: Wed, 22 Nov 2023 22:26:07 +0000
-Message-ID: <269318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-desktop: migrate to prefetch-yarn-deps
+Date: Wed, 22 Nov 2023 22:26:08 +0000
+Message-ID: <269318.patch.4df54803189c@nixpkgs.nixlore.dev>
+In-Reply-To: <269318@nixpkgs.nixlore.dev>
+References: <269318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269318/commits/4df54803189c5f150b6a3fdbe8a40e11f7b5b765
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#240174
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269318
-base-commit: 7b1d7da3fefe77e8d1d860f7e78bec9cc64b57ae
+ .../instant-messengers/element/element-desktop.nix          | 6 +++---
+ .../instant-messengers/element/seshat/default.nix           | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+index 7611f4dfa03f..4eb5707fe256 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+@@ -3,7 +3,7 @@
+ , fetchFromGitHub
+ , makeWrapper
+ , makeDesktopItem
+-, fixup_yarn_lock
++, prefetch-yarn-deps
+ , yarn
+ , nodejs
+ , fetchYarnDeps
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: builtins.removeAttrs pinData [ "hashes" ] // {
+     sha256 = desktopYarnHash;
+   };
+ 
+-  nativeBuildInputs = [ yarn fixup_yarn_lock nodejs makeWrapper jq ]
++  nativeBuildInputs = [ yarn prefetch-yarn-deps nodejs makeWrapper jq ]
+     ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle ];
+ 
+   inherit seshat;
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: builtins.removeAttrs pinData [ "hashes" ] // {
+ 
+     export HOME=$(mktemp -d)
+     yarn config --offline set yarn-offline-mirror $offlineCache
+-    fixup_yarn_lock yarn.lock
++    fixup-yarn-lock yarn.lock
+     yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+     patchShebangs node_modules/
+ 
+diff --git a/pkgs/applications/networking/instant-messengers/element/seshat/default.nix b/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
+index b24b0d7b71ba..980e22c0c3e3 100644
+--- a/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, callPackage, sqlcipher, nodejs, python3, yarn, fixup_yarn_lock, CoreServices, fetchYarnDeps, removeReferencesTo }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub, callPackage, sqlcipher, nodejs, python3, yarn, prefetch-yarn-deps, CoreServices, fetchYarnDeps, removeReferencesTo }:
+ 
+ let
+   pinData = lib.importJSON ./pin.json;
+@@ -16,7 +16,7 @@ in rustPlatform.buildRustPackage rec {
+ 
+   sourceRoot = "${src.name}/seshat-node/native";
+ 
+-  nativeBuildInputs = [ nodejs python3 yarn ];
++  nativeBuildInputs = [ nodejs python3 yarn prefetch-yarn-deps ];
+   buildInputs = [ sqlcipher ] ++ lib.optional stdenv.isDarwin CoreServices;
+ 
+   npm_config_nodedir = nodejs;
+@@ -33,7 +33,7 @@ in rustPlatform.buildRustPackage rec {
+     export HOME=$PWD/tmp
+     mkdir -p $HOME
+     yarn config --offline set yarn-offline-mirror $yarnOfflineCache
+-    ${fixup_yarn_lock}/bin/fixup_yarn_lock yarn.lock
++    fixup-yarn-lock yarn.lock
+     yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+     patchShebangs node_modules/
+     node_modules/.bin/neon build --release

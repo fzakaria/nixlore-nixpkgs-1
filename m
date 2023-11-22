@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/labeler.yml: autolabel jupyter stuff
-Date: Wed, 22 Nov 2023 15:02:28 +0000
-Message-ID: <269076.merged.1700665348@nixpkgs.nixlore.dev>
-In-Reply-To: <269076@nixpkgs.nixlore.dev>
-References: <269076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxd-ui: 0.2 -> 0.4
+Date: Wed, 22 Nov 2023 15:05:51 +0000
+Message-ID: <269199.c1822943710@nixpkgs.nixlore.dev>
+In-Reply-To: <269199@nixpkgs.nixlore.dev>
+References: <269199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269076
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269199#issuecomment-1822943710
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef1e06441eb06fd11070b19d0a1fbb36f1ee04d3.
+Yeah, I'm not doubting it's broken nor suggesting the PR changes are bad. I was just wondering if we can test this better. Unfortunately, the current nixos test does not actually validate the bundled javascript. The UI test only validates that LXD is correctly serving the UI HTML file.

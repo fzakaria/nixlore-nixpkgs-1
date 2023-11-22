@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] JetBrains Update
-Date: Tue, 21 Nov 2023 21:41:10 +0000
-Message-ID: <265558.r1743174523@nixpkgs.nixlore.dev>
-In-Reply-To: <265558@nixpkgs.nixlore.dev>
-References: <265558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.{shiboken6,pyside6}: 6.5.2 -> 6.6.0
+Date: Wed, 22 Nov 2023 04:40:55 +0000
+Message-ID: <265987.rc1401496648@nixpkgs.nixlore.dev>
+In-Reply-To: <265987.rc1400460544@nixpkgs.nixlore.dev>
+References: <265987@nixpkgs.nixlore.dev> <265987.rc1400460544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265558#pullrequestreview-1743174523
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265987#discussion_r1401496648
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
+> @@ -47,6 +54,10 @@ stdenv'.mkDerivation rec {
+>      "-DBUILD_TESTS=OFF"
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace cmake/ShibokenHelpers.cmake --replace '#!/bin/bash' "#!$SHELL"
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+you can just inherit postConfigure in pyside6

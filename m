@@ -1,66 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper-estimator: 3.5.0 -> 3.6.0
-Date: Wed, 22 Nov 2023 03:06:04 +0000
-Message-ID: <269107.patch.07b1f2711ba6@nixpkgs.nixlore.dev>
-In-Reply-To: <269107@nixpkgs.nixlore.dev>
-References: <269107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: 2.2.0 -> 2.2.1; zfsUnstable: 2.2.1-unstable-2023-10-21 -> 2.2.1
+Date: Wed, 22 Nov 2023 03:24:02 +0000
+Message-ID: <269097.c1822029634@nixpkgs.nixlore.dev>
+In-Reply-To: <269097@nixpkgs.nixlore.dev>
+References: <269097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269107/commits/07b1f2711ba63704f9f24e95f2b768f6e207f8e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269097#issuecomment-1822029634
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/klipper-estimator/default.nix | 9 +++++----
- pkgs/top-level/all-packages.nix                      | 2 +-
- 2 files changed, 6 insertions(+), 5 deletions(-)
+nixpkgs-review output
+```
+71 packages updated:
+appvm-unstable booster ceph ceph ceph-client ceph-csi check_zfs collectd diffoscope docker-machine-kvm docker-machine-kvm2 easysnap-unstable gnome-boxes guestfs-tools libguestfs libguestfs librenms libvirt libvirt-glib mgmt-unstable minikube minishift multipass nixops-unstable ocaml-libvirt partitionmanager perl5.36.1-Sys-Virt perl5.38.0-Sys-Virt python3.10-guestfs python3.10-libvirt python3.10-py-libzfs python3.11-guestfs python3.11-libvirt python3.11-py-libzfs qemu ruby3.1.4-ruby-libvirt ruby3.2.2-ruby-libvirt ruby3.3.0-preview3-ruby-libvirt samba sanoid vagrant virt-manager virt-manager-qt virt-top virt-viewer linuxKernel.packages.linux_4_19_hardened.zfs (2.2.0-4.19.297 → 2.2.1-4.19.297) linuxKernel.packages.linux_4_19.zfs (2.2.0-4.19.299 → 2.2.1-4.19.299) linuxKernel.packages.linux_5_10_hardened.zfs (2.2.0-5.10.199 → 2.2.1-5.10.199) linuxKernel.packages.linux_5_10.zfs (2.2.0-5.10.201 → 2.2.1-5.10.201) linuxKernel.packages.linux_5_15_hardened.zfs (2.2.0-5.15.137 → 2.2.1-5.15.137) linuxKernel.packages.linux_5_15.zfs (2.2.0-5.15.139 → 2.2.1-5.15.139) linuxKernel.packages.linux_5_4_hardened.zfs (2.2.0-5.4.259 → 2.2.1-5.4.259) linuxKernel.packages.linux_5_4.zfs (2.2.0-5.4.261 → 2.2.1-5.4.261) linuxKernel.packages.linux_hardened.zfs (2.2.0-6.1.61 → 2.2.1-6.1.61) linuxKernel.packages.linux_6_1_hardened.zfs (2.2.0-6.1.61 → 2.2.1-6.1.61) linuxKernel.packages.linux_xanmod.zfs (2.2.0-6.1.62 → 2.2.1-6.1.62) linuxKernel.packages.linux_libre.zfs (2.2.0-6.1.63 → 2.2.1-6.1.63) linuxKernel.packages.linux_6_1.zfs (2.2.0-6.1.63 → 2.2.1-6.1.63) linuxKernel.packages.linux_6_5_hardened.zfs (2.2.0-6.5.10 → 2.2.1-6.5.10) linuxKernel.packages.linux_lqx.zfs (2.2.0-6.5.11 → 2.2.1-6.5.11) linuxKernel.packages.linux_xanmod_latest.zfs (2.2.0-6.5.11 → 2.2.1-6.5.11) linuxKernel.packages.linux_xanmod_stable.zfs (2.2.0-6.5.11 → 2.2.1-6.5.11) linuxKernel.packages.linux_6_5.zfs (2.2.0-6.5.12 → 2.2.1-6.5.12) linuxKernel.packages.linux_testing_bcachefs.zfs (2.2.0-6.5.12-bcachefs-unstable-2023-06-28 → 2.2.1-6.5.12-bcachefs-unstable-2023-06-28) linuxKernel.packages.linux_zen.zfs (2.2.0-6.6.1 → 2.2.1-6.6.1) linuxKernel.packages.linux_6_6.zfs (2.2.0-6.6.2 → 2.2.1-6.6.2) linuxKernel.packages.linux_latest_libre.zfs (2.2.0-6.6.2 → 2.2.1-6.6.2) zfs (2.2.0 → 2.2.1) zfstools zpool-auto-expand-partitions zxfer
 
-diff --git a/pkgs/applications/misc/klipper-estimator/default.nix b/pkgs/applications/misc/klipper-estimator/default.nix
-index 979c1f70ba1c..baecf249a6b9 100644
---- a/pkgs/applications/misc/klipper-estimator/default.nix
-+++ b/pkgs/applications/misc/klipper-estimator/default.nix
-@@ -6,24 +6,25 @@
- , openssl
- , libgit2
- , Security
-+, SystemConfiguration
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "klipper-estimator";
--  version = "3.5.0";
-+  version = "3.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "Annex-Engineering";
-     repo = "klipper_estimator";
-     rev = "v${version}";
--    hash = "sha256-sq0HWK+zH7Rj/XFgMrI4+SVhBXPbvvoSr3A/1Aq/Fa8=";
-+    hash = "sha256-1Od4sIHrg52DezV5DCg2NVv/2nbXQW3fK6f9aqVmlTk=";
-   };
- 
--  cargoHash = "sha256-QHSydaE867HaY7vBoV+v4p7G5qbQy5l3TemD3k41T4A=";
-+  cargoHash = "sha256-5O2KUTegK5ArTalJ57/Kn9lzlkmAIXnzluljvfrIc5U=";
- 
-   buildInputs =
-     [ openssl ]
--    ++ lib.optionals stdenv.isDarwin [ libgit2 Security ];
-+    ++ lib.optionals stdenv.isDarwin [ libgit2 Security SystemConfiguration ];
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 47e6879dd8aa..db0b0c4b105c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5821,7 +5821,7 @@ with pkgs;
-   klipper-genconf = callPackage ../servers/klipper/klipper-genconf.nix { };
- 
-   klipper-estimator = callPackage ../applications/misc/klipper-estimator {
--    inherit (darwin.apple_sdk.frameworks) Security;
-+    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
-   };
- 
-   klipperscreen = callPackage ../applications/misc/klipperscreen { };
+$ nix build --nix-path nixpkgs=/home/amarshall/.cache/nixpkgs-review/rev-3ac3a21f7918b09440debc526a4a3003d6f9edaa/nixpkgs nixpkgs-overlays=/run/user/1000/tmpjnuj9di1 --extra-experimental-features nix-command no-url-literals --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed -f /home/amarshall/.cache/nixpkgs-review/rev-3ac3a21f7918b09440debc526a4a3003d6f9edaa/build.nix -j3
+91 packages built:
+appvm booster ceph ceph-client ceph-csi ceph.dev ceph.doc libceph ceph.man check_zfs collectd diffoscope diffoscope.dist diffoscope.man docker-machine-kvm docker-machine-kvm2 easysnap gnome.gnome-boxes guestfs-tools libguestfs libguestfs-with-appliance librenms libvirt libvirt-glib libvirt-glib.dev libvirt-glib.devdoc linuxKernel.packages.linux_4_19.zfs linuxKernel.packages.linux_4_19_hardened.zfs linuxKernel.packages.linux_5_10.zfs linuxKernel.packages.linux_5_10_hardened.zfs linuxKernel.packages.linux_5_15.zfs linuxKernel.packages.linux_5_15_hardened.zfs linuxKernel.packages.linux_5_4.zfs linuxKernel.packages.linux_5_4_hardened.zfs linuxKernel.packages.linux_6_1.zfs linuxKernel.packages.linux_hardened.zfs linuxKernel.packages.linux_6_5.zfs linuxKernel.packages.linux_6_5_hardened.zfs linuxKernel.packages.linux_6_6.zfs linuxKernel.packages.linux_latest_libre.zfs linuxKernel.packages.linux_libre.zfs linuxKernel.packages.linux_lqx.zfs linuxKernel.packages.linux_testing_bcachefs.zfs linuxKernel.packages.linux_xanmod.zfs linuxKernel.packages.linux_xanmod_latest.zfs linuxKernel.packages.linux_zen.zfs mgmt minikube minishift multipass nixops_unstable nixops_unstable.dist ocamlPackages.ocaml_libvirt partition-manager perl536Packages.SysVirt perl536Packages.SysVirt.devdoc perl538Packages.SysVirt perl538Packages.SysVirt.devdoc python310Packages.guestfs python310Packages.guestfs.dist python310Packages.libvirt python310Packages.libvirt.dist python310Packages.py-libzfs python310Packages.py-libzfs.dist python311Packages.guestfs python311Packages.guestfs.dist python311Packages.libvirt python311Packages.libvirt.dist python311Packages.py-libzfs python311Packages.py-libzfs.dist qemu_full qemu_full.debug qemu_full.ga rubyPackages.ruby-libvirt rubyPackages_3_2.ruby-libvirt rubyPackages_3_3.ruby-libvirt samba4Full samba4Full.dev samba4Full.man sanoid vagrant virt-manager virt-manager-qt virt-manager.dist virt-top virt-viewer zfs zfs.dev zfstools zpool-auto-expand-partitions zxfer
+
+
+error: build log of '/nix/store/k4xj39lfkmndmp5dk6qi6wr1ylv738i5-zfs-user-2.2.1.drv^*' is not available
+error: build log of '/nix/store/k4xj39lfkmndmp5dk6qi6wr1ylv738i5-zfs-user-2.2.1.drv^*' is not available
+error: build log of '/nix/store/q1xvfj2v6l63ymdd5ljnks27qrcgpl0v-zfstools-0.3.6.drv^*' is not available
+```

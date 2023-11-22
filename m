@@ -1,35 +1,15 @@
-From: "Jerry Starke" <42114389+JerrySM64@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxKernel.kernels.linux_lqx: 6.5.11-lqx2 -> 6.6.2-lqx1
-Date: Wed, 22 Nov 2023 18:21:12 +0000
-Message-ID: <269254.patch.63bba56eebc7@nixpkgs.nixlore.dev>
-In-Reply-To: <269254@nixpkgs.nixlore.dev>
-References: <269254@nixpkgs.nixlore.dev>
+Subject: Re: Chromium/Electron applications can no longer find libGL/etc.
+Date: Wed, 22 Nov 2023 18:23:00 +0000
+Message-ID: <269104.c1823264998@nixpkgs.nixlore.dev>
+In-Reply-To: <269104@nixpkgs.nixlore.dev>
+References: <269104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269254/commits/63bba56eebc7b9878bf582fb666684c1f93067cf
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269104#issuecomment-1823264998
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 5e9e53d58000..26b6bbbba9ef 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -11,9 +11,9 @@ let
-   };
-   # ./update-zen.py lqx
-   lqxVariant = {
--    version = "6.5.11"; #lqx
--    suffix = "lqx2"; #lqx
--    sha256 = "0rak2ald95bwb5qlp8pf2g93a0gkv8rypiv5s8dpds3cilwmxrg9"; #lqx
-+    version = "6.6.2"; #lqx
-+    suffix = "lqx1"; #lqx
-+    sha256 = "0nkfvsvmy8crcc2razipjkai36fkp86lwq4yfjq8klik6vrn5bvh"; #lqx
-     isLqx = true;
-   };
-   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
+The dlopen happens in libexec/chromium/libGLESv2.so, which doesn't have libGL in its RUNPATH.

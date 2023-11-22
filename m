@@ -1,47 +1,23 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: 0.1.7 -> 0.1.11
-Date: Wed, 22 Nov 2023 15:41:03 +0000
-Message-ID: <269222.patch.36aa613d0bbb@nixpkgs.nixlore.dev>
-In-Reply-To: <269222@nixpkgs.nixlore.dev>
-References: <269222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.total-connect-client: 2023.11 -> 2023.11.1
+Date: Wed, 22 Nov 2023 15:41:15 +0000
+Message-ID: <269220.c1823009899@nixpkgs.nixlore.dev>
+In-Reply-To: <269220@nixpkgs.nixlore.dev>
+References: <269220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269222/commits/36aa613d0bbb159764bf1b30351435dcb97379a0
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269220#issuecomment-1823009899
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ollama/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 269220` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/ollama/default.nix b/pkgs/tools/misc/ollama/default.nix
-index 30be00d72a15..c0ac7f415f95 100644
---- a/pkgs/tools/misc/ollama/default.nix
-+++ b/pkgs/tools/misc/ollama/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "ollama";
--  version = "0.1.7";
-+  version = "0.1.11";
- 
-   src = fetchFromGitHub {
-     owner = "jmorganca";
-     repo = "ollama";
-     rev = "v${version}";
--    hash = "sha256-rzcuRU2qcYTMo/GxiSHwJYnvA9samfWlztMEhOGzbRg=";
-+    hash = "sha256-Jc6w+zQS/L3GKbfCaJO281LAgVdxNrseT0GX04N9MMY=";
-   };
- 
-   patches = [
-@@ -30,7 +30,7 @@ buildGoModule rec {
-       --subst-var-by llamaCppServer "${llama-cpp}/bin/llama-cpp-server"
-   '';
- 
--  vendorHash = "sha256-Qt5QVqRkwK61BJPVhFWtox6b9E8BpAIseNB0yhh+/90=";
-+  vendorHash = "sha256-fuSHaDDpkuQThYVNoEjnHgWkgh/LFLNHNss5Gezlv5w=";
- 
-   ldflags = [
-     "-s"
+  5 packages built:
+
+- home-assistant-component-tests.totalconnect
+- python310Packages.total-connect-client
+- python310Packages.total-connect-client.dist
+- python311Packages.total-connect-client
+- python311Packages.total-connect-client.dist

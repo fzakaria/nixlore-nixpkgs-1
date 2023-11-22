@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/systemd: Refactor & link manpages in option descriptions
-Date: Wed, 22 Nov 2023 14:57:15 +0000
-Message-ID: <268997.c1822928324@nixpkgs.nixlore.dev>
-In-Reply-To: <268997@nixpkgs.nixlore.dev>
-References: <268997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lunar-client: 3.1.0 -> 3.1.3, add mainProgram
+Date: Wed, 22 Nov 2023 14:58:23 +0000
+Message-ID: <269018.c1822930291@nixpkgs.nixlore.dev>
+In-Reply-To: <269018@nixpkgs.nixlore.dev>
+References: <269018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268997#issuecomment-1822928324
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269018#issuecomment-1822930291
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this be backported to the 23.11 branch as well?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2951

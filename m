@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferretdb: 1.14.0 -> 1.15.0
-Date: Wed, 22 Nov 2023 13:57:05 +0000
-Message-ID: <269168.merged.1700661425@nixpkgs.nixlore.dev>
-In-Reply-To: <269168@nixpkgs.nixlore.dev>
-References: <269168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.qiskit-terra: fix cargo deps hash
+Date: Wed, 22 Nov 2023 13:57:16 +0000
+Message-ID: <269188.c1822822878@nixpkgs.nixlore.dev>
+In-Reply-To: <269188@nixpkgs.nixlore.dev>
+References: <269188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269168
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269188#issuecomment-1822822878
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53bf48c749eebf459a2ef8993a43cea221b84f96.
+Can you set `disabled = pythonAtLeast "3.11"` instead of `meta.broken`? The native code has not been updated for 3.11.

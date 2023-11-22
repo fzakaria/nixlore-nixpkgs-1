@@ -1,19 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] llvmPackages: Deduping
-Date: Wed, 22 Nov 2023 19:41:52 +0000
-Message-ID: <268812.r1745272187@nixpkgs.nixlore.dev>
-In-Reply-To: <268812@nixpkgs.nixlore.dev>
-References: <268812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normcap: refactor, wrap with runtime inputs, enable checks, add maintainer
+Date: Wed, 22 Nov 2023 19:43:25 +0000
+Message-ID: <268840.r1745275311@nixpkgs.nixlore.dev>
+In-Reply-To: <268840@nixpkgs.nixlore.dev>
+References: <268840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268812#pullrequestreview-1745272187
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268840#pullrequestreview-1745275311
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Cool! I like incremental deduplication
+Just one thing I missed when this package was packaged, maybe you could move it to by-name as in https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Reviewed-by: TheBrainScrambler <TheBrainScrambler@users.noreply.github.com>

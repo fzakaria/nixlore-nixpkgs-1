@@ -1,49 +1,65 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] luaPackages.luasnip: init at 2.1.0-1
-Date: Wed, 22 Nov 2023 17:06:57 +0000
-Message-ID: <269242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] luaPackages.luasnip: init at 2.1.1-1
+Date: Wed, 22 Nov 2023 17:06:58 +0000
+Message-ID: <269242.patch.d00d51e45129@nixpkgs.nixlore.dev>
+In-Reply-To: <269242@nixpkgs.nixlore.dev>
+References: <269242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269242/commits/d00d51e45129abc69a22ffdb733cb630f3ee3765
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Hanging on https://github.com/L3MON4D3/LuaSnip/issues/1065
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269242
-base-commit: fefcf28f8260da8be4f344e2a26f14881798a3c5
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 23 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 78cfca24d96b..c0f416edcb9e 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -73,6 +73,7 @@ luaposix,,,,34.1.1-1,,vyp lblasc
+ luarepl,,,,,,
+ luarocks-build-rust-mlua,,,,,,mrcjkb
+ luasec,,,,,,flosse
++luasnip,,,,,,
+ luasocket,,,,,,
+ luasql-sqlite3,,,,,,vyp
+ luassert,,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index fcde2f41ddce..0bd4d885504e 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2183,6 +2183,29 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++luasnip = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, jsregexp, lua, luaOlder }:
++buildLuarocksPackage {
++  pname = "luasnip";
++  version = "2.1.1-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/luasnip-2.1.1-1.rockspec";
++    sha256 = "1jrdai8qsanr6x2vqp70hipsxrxh0abvwr2xwh9p4wr29k4wyycb";
++  }).outPath;
++  src = fetchzip {
++    url    = "https://github.com/L3MON4D3/LuaSnip/archive/v2.1.1.zip";
++    sha256 = "0mbpwf3sxfrmrza13d9w0hlcmzlrj551g332syp1qhs94abfnnrd";
++  };
++
++  disabled = (luaOlder "5.1");
++  propagatedBuildInputs = [ jsregexp lua ];
++
++  meta = {
++    homepage = "https://github.com/L3MON4D3/LuaSnip";
++    description = "Snippet Engine for Neovim written in Lua.";
++    license.fullName = "Apache-2.0";
++  };
++}) {};
++
+ luasocket = callPackage({ buildLuarocksPackage, fetchgit, fetchurl, lua, luaOlder }:
+ buildLuarocksPackage {
+   pname = "luasocket";

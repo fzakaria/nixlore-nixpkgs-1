@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simp_le: 0.17.0 -> 0.20.0
-Date: Wed, 22 Nov 2023 15:01:32 +0000
-Message-ID: <266533.rc1402199940@nixpkgs.nixlore.dev>
-In-Reply-To: <266533.rc1402105778@nixpkgs.nixlore.dev>
-References: <266533@nixpkgs.nixlore.dev> <266533.rc1402105778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.programs.neovim: add vimdiffAlias option
+Date: Wed, 22 Nov 2023 15:34:59 +0000
+Message-ID: <266117.c1822999119@nixpkgs.nixlore.dev>
+In-Reply-To: <266117@nixpkgs.nixlore.dev>
+References: <266117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266533#discussion_r1402199940
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266117#issuecomment-1822999119
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/simp_le/default.nix b/pkgs/tools/admin/simp_le/default.nix
-> @@ -17,10 +18,13 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +    runHook preCheck
->      $out/bin/simp_le --test
-> +    runHook postCheck
->    '';
->  
-> -  propagatedBuildInputs = with python3Packages; [ acme setuptools-scm josepy idna ];
-> +
-> +  propagatedBuildInputs = with python3Packages; [ acme setuptools-scm josepy idna setuptools ];
-
-This is still unaddressed. I doubt that `setuptools` is a runtime dependency.
+neovim made the choice to remove vimdiff to make things simpler, I see no point of reintroducing the complexity in nixpkgs. What for ? nvim -d is the same number of characters, syntax doesn't change. you can add yourself a vimdiff executable or `nvim -d`

@@ -1,29 +1,17 @@
-From: "ivan770" <ivan@ivan770.me>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mako: add mainProgram
-Date: Wed, 22 Nov 2023 15:17:37 +0000
-Message-ID: <269216.patch.8bfe8944cf48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mako: add mainProgram
+Date: Wed, 22 Nov 2023 15:19:11 +0000
+Message-ID: <269216.r1744667830@nixpkgs.nixlore.dev>
 In-Reply-To: <269216@nixpkgs.nixlore.dev>
 References: <269216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269216/commits/8bfe8944cf48f7d2c0e9af812d551340e09e6cd2
-X-GitHub-Login: ivan770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269216#pullrequestreview-1744667830
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mako/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/applications/misc/mako/default.nix b/pkgs/applications/misc/mako/default.nix
-index ffad5a5684fa..b4eeb51049be 100644
---- a/pkgs/applications/misc/mako/default.nix
-+++ b/pkgs/applications/misc/mako/default.nix
-@@ -35,5 +35,6 @@ stdenv.mkDerivation rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ dywedir synthetica ];
-     platforms = platforms.linux;
-+    mainProgram = "mako";
-   };
- }
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

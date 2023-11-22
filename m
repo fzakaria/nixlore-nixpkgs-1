@@ -1,67 +1,38 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "dag-h" <dag-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "23.11 beta release"
-Date: Wed, 22 Nov 2023 20:40:17 +0000
-Message-ID: <269277.patch.be6349fdee1e@nixpkgs.nixlore.dev>
-In-Reply-To: <269277@nixpkgs.nixlore.dev>
-References: <269277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] overwitch, nixos/overwitch: init at 1.0
+Date: Wed, 22 Nov 2023 20:46:12 +0000
+Message-ID: <269278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269277/commits/be6349fdee1e4622e442b665d929cafaeadbc42a
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269278
+X-GitHub-Login: dag-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This line shouldn't be changed from pre to beta on master, only in the beta branch
+## Description of changes
 
-https://nixos.github.io/release-wiki/Branch-Off.html#on-the-release-branch
+Closes #165104.
 
-This reverts commit dc7b3febf8d862328d8704de5c8437d2df442c76.
+Overwitch is an Overbridge 2 device client for JACK (JACK Audio Connection Kit).
 
-Revert "nixos/release: fix versionSuffix eval"
+The package requires udev/hwdb rules to be set to function properly, so these have been added in the new `nixos/overwitch` module. The package can conditionally be built without the GTK GUI. The package has therefore been added as both `overwitch` (CLI only) and `overwitch-gtk` (CLI and GUI). 
 
-This reverts commit 625c450024e24c55cac035372bc49b39f8df005b.
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [X] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/config/nix-channel.nix | 2 +-
- nixos/modules/misc/version.nix       | 1 -
- nixos/release.nix                    | 2 +-
- 3 files changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
-index 893eaa0afe43..a7ca7a5c74a4 100644
---- a/nixos/modules/config/nix-channel.nix
-+++ b/nixos/modules/config/nix-channel.nix
-@@ -70,7 +70,7 @@ in
-       defaultChannel = mkOption {
-         internal = true;
-         type = types.str;
--        default = "https://nixos.org/channels/nixos-23.11";
-+        default = "https://nixos.org/channels/nixos-unstable";
-         description = lib.mdDoc "Default NixOS channel to which the root user is subscribed.";
-       };
-     };
-diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-index 2837004a8df2..45dbf45b3ae7 100644
---- a/nixos/modules/misc/version.nix
-+++ b/nixos/modules/misc/version.nix
-@@ -27,7 +27,6 @@ let
-     HOME_URL = lib.optionalString (cfg.distroId == "nixos") "https://nixos.org/";
-     DOCUMENTATION_URL = lib.optionalString (cfg.distroId == "nixos") "https://nixos.org/learn.html";
-     SUPPORT_URL = lib.optionalString (cfg.distroId == "nixos") "https://nixos.org/community.html";
--    SUPPORT_END = "2024-06-30";
-     BUG_REPORT_URL = lib.optionalString (cfg.distroId == "nixos") "https://github.com/NixOS/nixpkgs/issues";
-   } // lib.optionalAttrs (cfg.variant_id != null) {
-     VARIANT_ID = cfg.variant_id;
-diff --git a/nixos/release.nix b/nixos/release.nix
-index a1b4508ca40b..2acc5ade7848 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -12,7 +12,7 @@ let
- 
-   version = fileContents ../.version;
-   versionSuffix =
--    (if stableBranch then "." else "beta") + "${toString (nixpkgs.revCount - 551362)}.${nixpkgs.shortRev}";
-+    (if stableBranch then "." else "pre") + "${toString nixpkgs.revCount}.${nixpkgs.shortRev}";
- 
-   # Run the tests for each platform.  You can run a test by doing
-   # e.g. ‘nix-build release.nix -A tests.login.x86_64-linux’,
+GitHub: https://github.com/NixOS/nixpkgs/pull/269278
+base-commit: af3fe78509c6df2dad1fbaec0cb90f2558b5211b

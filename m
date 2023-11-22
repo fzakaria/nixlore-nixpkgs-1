@@ -1,51 +1,76 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomnatong: init at 5.07
-Date: Wed, 22 Nov 2023 15:45:18 +0000
-Message-ID: <269224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomnatong: init at 5.07
+Date: Wed, 22 Nov 2023 15:45:19 +0000
+Message-ID: <269224.patch.08d0d50a4abd@nixpkgs.nixlore.dev>
+In-Reply-To: <269224@nixpkgs.nixlore.dev>
+References: <269224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269224/commits/08d0d50a4abd76863f0e2f72a5948876b1e3975c
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds Nom Na Tong, a Hán Nôm font.
-
-Homepage: http://nomfoundation.org/nom-tools/Nom-Font
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269224
-base-commit: b482c6ff1bac463adbac30d952b2aef72f074a25
+ pkgs/by-name/no/nomnatong/package.nix | 51 +++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/no/nomnatong/package.nix
+
+diff --git a/pkgs/by-name/no/nomnatong/package.nix b/pkgs/by-name/no/nomnatong/package.nix
+new file mode 100644
+index 000000000000..e4913f463e6b
+--- /dev/null
++++ b/pkgs/by-name/no/nomnatong/package.nix
+@@ -0,0 +1,51 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, python3Packages
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "nomnatong";
++  version = "5.07";
++
++  src = fetchFromGitHub {
++    owner = "nomfoundation";
++    repo = "font";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-31sqjOIrJByfTx4Ez6KvQDApCeVYMQnGeiM9INMR3zI=";
++  };
++
++  nativeBuildInputs = [
++    python3Packages.afdko
++    python3Packages.fonttools
++  ];
++
++  sourceRoot = "${finalAttrs.src.name}/src";
++
++  buildPhase = ''
++    runHook preBuild
++
++    makeotf -r -f font.pfa -omitMacNames -ff features.txt -mf FontMenuNameDB -ga -ci UnicodeVariationSequences.txt
++    otf2ttf NomNaTong-Regular.otf
++    sfntedit -d DSIG NomNaTong-Regular.otf
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm444 NomNaTong-Regular.otf -t $out/share/fonts/opentype/
++    install -Dm444 NomNaTong-Regular.ttf -t $out/share/fonts/truetype/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "http://nomfoundation.org/nom-tools/Nom-Font";
++    description = "The Hán-Nôm Coded Character Set and Nom Na Tong Regular Reference Font";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ eclairevoyant ];
++    platforms = lib.platforms.all;
++  };
++})

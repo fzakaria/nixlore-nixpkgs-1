@@ -1,21 +1,35 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "Vincent Ambo" <mail@tazj.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix-serve: fix module compatibility with unflaked Nix
-Date: Wed, 22 Nov 2023 20:55:03 +0000
-Message-ID: <269280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix-serve: fix module compatibility with unflaked Nix
+Date: Wed, 22 Nov 2023 20:55:04 +0000
+Message-ID: <269280.patch.b2f67d3f4847@nixpkgs.nixlore.dev>
+In-Reply-To: <269280@nixpkgs.nixlore.dev>
+References: <269280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269280/commits/b2f67d3f4847c61bf0b3fc4c41796c87df9f92b3
 X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The option `extra-allowed-users` was introduced in Nix 2.4, and fails config validation on Nix 2.3.
-
-Relates to https://github.com/NixOS/nix/issues/9412
-
-Breakage discovered in https://cl.tvl.fyi/c/depot/+/10083, commit that introduced the bug was 44cf4801c0937b76cc6f416a0b160b5d1b3286af
-
+The option `extra-allowed-users` was introduced in Nix 2.4, and fails
+config validation on Nix 2.3.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269280
-base-commit: 754f40a5ffe658704381e6cb01d7f8fb030e8ac9
+ nixos/modules/services/networking/nix-serve.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/nix-serve.nix b/nixos/modules/services/networking/nix-serve.nix
+index 8c4352bc95e8..86bb603e1271 100644
+--- a/nixos/modules/services/networking/nix-serve.nix
++++ b/nixos/modules/services/networking/nix-serve.nix
+@@ -67,7 +67,9 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    nix.settings.extra-allowed-users = [ "nix-serve" ];
++    nix.settings = lib.optionalAttrs (lib.versionAtLeast config.nix.package.version "2.4") {
++      extra-allowed-users = [ "nix-serve" ];
++    };
+ 
+     systemd.services.nix-serve = {
+       description = "nix-serve binary cache server";

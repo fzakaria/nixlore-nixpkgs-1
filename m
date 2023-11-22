@@ -1,49 +1,67 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "Mike cm" <mikecmcleod@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.wsgi-intercept: disable failing tests
-Date: Wed, 22 Nov 2023 10:49:48 +0000
-Message-ID: <269161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wsgi-intercept: amended in line with comments.
+Date: Wed, 22 Nov 2023 10:49:49 +0000
+Message-ID: <269161.patch.9e25cab74823@nixpkgs.nixlore.dev>
+In-Reply-To: <269161@nixpkgs.nixlore.dev>
+References: <269161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269161/commits/9e25cab74823b75b536b2414fbb19533ea91989d
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-With the updated packages in unstable the current version of wsgi-intercept fails.
-This update fixes those issues.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269161
-base-commit: b13bb492c717df11eaf63ad4af9a6d143b2fb8fa
+ .../python-modules/wsgi-intercept/default.nix        | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wsgi-intercept/default.nix b/pkgs/development/python-modules/wsgi-intercept/default.nix
+index 6e943a0b34f7..4045e3326089 100644
+--- a/pkgs/development/python-modules/wsgi-intercept/default.nix
++++ b/pkgs/development/python-modules/wsgi-intercept/default.nix
+@@ -7,13 +7,14 @@
+ , pytestCheckHook
+ , pythonOlder
+ , requests
++, setuptools
+ , urllib3
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "wsgi-intercept";
+   version = "1.12.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -23,6 +24,10 @@ buildPythonPackage rec {
+     hash = "sha256-StUxEN91fU7qoptH9iKJFpZWIBIOtIe6S4gvdBgN48E=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     six
+   ];
+@@ -36,6 +41,9 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
++    # Tests require network access
++    "test_urllib3"
++    "test_requests"
+     "test_http_not_intercepted"
+     "test_https_not_intercepted"
+     "test_https_no_ssl_verification_not_intercepted"
+@@ -49,6 +57,6 @@ buildPythonPackage rec {
+     description = "Module that acts as a WSGI application in place of a real URI for testing";
+     homepage = "https://github.com/cdent/wsgi-intercept";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ mikecm ];
+   };
+ }

@@ -1,48 +1,99 @@
-From: "fomichevmi" <fomichevmi@users.noreply.github.com>
+From: "fomichevmi" <59839128+fomichevmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluentd: fix service startup
-Date: Wed, 22 Nov 2023 13:41:10 +0000
-Message-ID: <269185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluentd: fix service start up
+Date: Wed, 22 Nov 2023 13:41:11 +0000
+Message-ID: <269185.patch.b478bbda9b95@nixpkgs.nixlore.dev>
+In-Reply-To: <269185@nixpkgs.nixlore.dev>
+References: <269185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269185/commits/b478bbda9b9578abcc5d424affd0cf3335261e4a
 X-GitHub-Login: fomichevmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-"rexml" was moved from default to bundled gems in ruby 3.0.0. This causes fluentd service to fail with the error "aws-sdk-core/xml/parser.rb in `set_default_engine': Unable to find a compatible xml library)". This fix provides default xml engine and fixes fluentd behaviour
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+"rexml" was moved from default to bundled gems in ruby 3.0.0. This causes fluentd service to fail with the error "aws-sdk-core/xml/parser.rb in `set_default_engine': Unable to find a compatible xml library)". This fix provides default xml engine and fixes fluentd startup problem.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269185
-base-commit: faf93f97506e045a1eb0744036816d2c848014be
+ pkgs/tools/misc/fluentd/Gemfile.lock |  6 +++++
+ pkgs/tools/misc/fluentd/gemset.nix   | 33 +++++++++++++++++++++++++++-
+ 2 files changed, 38 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/fluentd/Gemfile.lock b/pkgs/tools/misc/fluentd/Gemfile.lock
+index 4489fba02081..f8d002614fe5 100644
+--- a/pkgs/tools/misc/fluentd/Gemfile.lock
++++ b/pkgs/tools/misc/fluentd/Gemfile.lock
+@@ -13,6 +13,7 @@ GEM
+       aws-partitions (~> 1, >= 1.651.0)
+       aws-sigv4 (~> 1.5)
+       jmespath (~> 1, >= 1.6.1)
++      nokogiri (~> 1.0)
+     aws-sdk-firehose (1.50.0)
+       aws-sdk-core (~> 3, >= 3.165.0)
+       aws-sigv4 (~> 1.1)
+@@ -120,12 +121,17 @@ GEM
+     http_parser.rb (0.8.0)
+     jmespath (1.6.2)
+     ltsv (0.1.2)
++    mini_portile2 (2.8.2)
+     mongo (2.18.2)
+       bson (>= 4.14.1, < 5.0.0)
+     msgpack (1.6.0)
+     multi_json (1.15.0)
+     multipart-post (2.2.3)
++    nokogiri (1.15.2)
++      mini_portile2 (2.8.2)
++      racc (1.6.2)
+     public_suffix (5.0.1)
++    racc (1.6.2)
+     rake (13.0.6)
+     ruby-kafka (1.5.0)
+       digest-crc
+diff --git a/pkgs/tools/misc/fluentd/gemset.nix b/pkgs/tools/misc/fluentd/gemset.nix
+index 993045684676..16417bb0e4e9 100644
+--- a/pkgs/tools/misc/fluentd/gemset.nix
++++ b/pkgs/tools/misc/fluentd/gemset.nix
+@@ -1,4 +1,35 @@
+ {
++  mini_portile2 = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0z7f38iq37h376n9xbl4gajdrnwzq284c9v1py4imw3gri2d5cj6";
++      type = "gem";
++    };
++    version = "2.8.2";
++  };
++  racc = {
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "09jgz6r0f7v84a7jz9an85q8vvmp743dqcsdm3z9c8rqcqv6pljq";
++      type = "gem";
++    };
++    version = "1.6.2";
++  };
++  nokogiri = {
++    dependencies = ["mini_portile2" "racc"];
++    groups = ["default" "development" "test"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1mr2ibfk874ncv0qbdkynay738w2mfinlkhnbd5lyk5yiw5q1p10";
++      type = "gem";
++    };
++    version = "1.15.2";
++  };
+   addressable = {
+     dependencies = ["public_suffix"];
+     groups = ["default"];
+@@ -42,7 +73,7 @@
+     version = "1.58.0";
+   };
+   aws-sdk-core = {
+-    dependencies = ["aws-eventstream" "aws-partitions" "aws-sigv4" "jmespath"];
++    dependencies = ["aws-eventstream" "aws-partitions" "aws-sigv4" "jmespath" "nokogiri"];
+     groups = ["default"];
+     platforms = [];
+     source = {

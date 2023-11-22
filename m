@@ -1,17 +1,22 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Support setting machineId
-Date: Wed, 22 Nov 2023 12:40:26 +0000
-Message-ID: <268995.c1822698935@nixpkgs.nixlore.dev>
-In-Reply-To: <268995@nixpkgs.nixlore.dev>
-References: <268995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: fix risc-v build failure
+Date: Wed, 22 Nov 2023 12:43:24 +0000
+Message-ID: <268755.rc1401990215@nixpkgs.nixlore.dev>
+In-Reply-To: <268755.rc1401981347@nixpkgs.nixlore.dev>
+References: <268755@nixpkgs.nixlore.dev> <268755.rc1401981347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268995#issuecomment-1822698935
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268755#discussion_r1401990215
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> document it in the NixOS manual about which situations may require to use a persistent `machine-id` you pass on the command line and to provide a simple snippet to do so.
+> diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
+> @@ -138,6 +138,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      "CFLAGS=-D_FILE_OFFSET_BITS=64"
+>      "CXXFLAGS=-D_FILE_OFFSET_BITS=64"
+>    ]
+> +  # Workaround missing atomic ops with gcc <13
 
-@RaitoBezarius What part of the manual do you think this should go in?
+The workaround is not harmful when using gcc 13, just unnecessary. I'll remove it from cmake and everywhere else after we switch to gcc 13

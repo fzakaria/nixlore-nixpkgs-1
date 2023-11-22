@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensbi: also build for riscv32
-Date: Wed, 22 Nov 2023 14:18:26 +0000
-Message-ID: <269156.merged.1700662706@nixpkgs.nixlore.dev>
-In-Reply-To: <269156@nixpkgs.nixlore.dev>
-References: <269156@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.aarch64-android.gettext
+Date: Wed, 22 Nov 2023 14:18:28 +0000
+Message-ID: <269172.c1822859478@nixpkgs.nixlore.dev>
+In-Reply-To: <269172@nixpkgs.nixlore.dev>
+References: <269172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269156
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269172#issuecomment-1822859478
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd2476d2404d1a21019fa476435ad978a384411f.
+Note that you're cross-compiling to an exotic [Tier 4 platfrom](https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md#tier-4) here. It is not generally supported. Do not ping general package maintainers about its issues.

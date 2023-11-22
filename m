@@ -1,15 +1,29 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nilaway: init at unstable-2023-11-17
-Date: Wed, 22 Nov 2023 14:14:29 +0000
-Message-ID: <268970.merged.1700662469@nixpkgs.nixlore.dev>
-In-Reply-To: <268970@nixpkgs.nixlore.dev>
-References: <268970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pw3270: init at 5.4
+Date: Wed, 22 Nov 2023 14:15:03 +0000
+Message-ID: <268994.rc1402131598@nixpkgs.nixlore.dev>
+In-Reply-To: <268994.patch.7f1ea97cf4e1@nixpkgs.nixlore.dev>
+References: <268994@nixpkgs.nixlore.dev> <268994.patch.7f1ea97cf4e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268970
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268994#discussion_r1402131598
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82cce7df14d2bcec4c5622475d8434d462307578.
+> diff --git a/pkgs/by-name/pw/pw3270/package.nix b/pkgs/by-name/pw/pw3270/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  '';
+> +
+> +  enableParallelBuilds = true;
+> +
+> +  meta = with lib; {
+> +    description = "3270 Emulator for gtk";
+> +    homepage = "https://softwarepublico.gov.br/social/pw3270/";
+> +    license = licenses.lgpl3;
+
+```suggestion
+    license = licenses.lgpl3Plus;
+```

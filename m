@@ -1,25 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.arrow: 1.0.3.1 -> 1.2.3
-Date: Wed, 22 Nov 2023 15:24:37 +0000
-Message-ID: <268640.r1744679199@nixpkgs.nixlore.dev>
-In-Reply-To: <268640@nixpkgs.nixlore.dev>
-References: <268640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/hardware/ipu6: update all related packages
+Date: Wed, 22 Nov 2023 15:25:55 +0000
+Message-ID: <268618.c1822983460@nixpkgs.nixlore.dev>
+In-Reply-To: <268618@nixpkgs.nixlore.dev>
+References: <268618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268640#pullrequestreview-1744679199
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268618#issuecomment-1822983460
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I tried applying just the patch from here, and while it builds, I can't get the camera to output any signal.
 
-LGTM
-
-Result of nixpkgs-review pr 268640 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- kodiPackages.arrow
-- kodiPackages.trakt
-- kodiPackages.trakt-module
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I didn't try cherry-picking in https://github.com/NixOS/nixpkgs/compare/master...andresilva:nixpkgs:ipu6-updates in addition to the changes from here.

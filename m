@@ -1,18 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "gernotfeichter" <gernotfeichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add libglvnd to rpath
-Date: Wed, 22 Nov 2023 20:00:48 +0000
-Message-ID: <268715.c1823434218@nixpkgs.nixlore.dev>
-In-Reply-To: <268715@nixpkgs.nixlore.dev>
-References: <268715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alp: init at 1.1.17
+Date: Wed, 22 Nov 2023 20:01:59 +0000
+Message-ID: <268588.c1823435428@nixpkgs.nixlore.dev>
+In-Reply-To: <268588@nixpkgs.nixlore.dev>
+References: <268588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268715#issuecomment-1823434218
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268588#issuecomment-1823435428
+X-GitHub-Login: gernotfeichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that's a bummer.
-I've been a bit trigger-happy with the merge button here, honestly.
-
-Still haven't come around to write tests for this :(
+All current requests should be done from my side -> converted the draft to PR; kindly awaiting further review or merge. Thanks so far taking the time!

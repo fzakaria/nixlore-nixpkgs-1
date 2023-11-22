@@ -1,15 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "starzation" <starzation@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mpvScripts.thumbfast:_unstable-2023-06-06_?= =?utf-8?q?=E2=86=92_2023-06-08?=
-Date: Wed, 22 Nov 2023 10:54:36 +0000
-Message-ID: <266487.merged.1700650476@nixpkgs.nixlore.dev>
-In-Reply-To: <266487@nixpkgs.nixlore.dev>
-References: <266487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hare: unstable-2023-04-23 -> unstable-2023-10-22; harec: unstable-2023-04-23 -> unstable-2023-10-23
+Date: Wed, 22 Nov 2023 10:57:29 +0000
+Message-ID: <266456.rc1401870863@nixpkgs.nixlore.dev>
+In-Reply-To: <266456.patch.fbbff51a1c67@nixpkgs.nixlore.dev>
+References: <266456@nixpkgs.nixlore.dev> <266456.patch.fbbff51a1c67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266487
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266456#discussion_r1401870863
+X-GitHub-Login: starzation
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb502b4d17fb2912444b0b6e9813f71ba2ebbfd9.
+> diff --git a/pkgs/development/compilers/hare/harec/default.nix b/pkgs/development/compilers/hare/harec/default.nix
+> @@ -2,34 +2,51 @@
+> [...]
+> +  passthru = {
+> +    # We create this attribute so that the `hare` package can access the
+> +    # overwritten `qbe`.
+> +    qbeUnstable = qbe';
+> +  };
+> +
+>    meta = {
+>      homepage = "http://harelang.org/";
+
+These should be `https`

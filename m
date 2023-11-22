@@ -1,28 +1,51 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "robbins" <robbins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs: 2.2.0 -> 2.2.1; zfsUnstable: 2.2.1-unstable-2023-10-21 -> 2.2.1
-Date: Wed, 22 Nov 2023 03:24:02 +0000
-Message-ID: <269097.c1822029634@nixpkgs.nixlore.dev>
-In-Reply-To: <269097@nixpkgs.nixlore.dev>
-References: <269097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-studio-for-platform: init at 2023.1.1.19
+Date: Wed, 22 Nov 2023 03:25:27 +0000
+Message-ID: <269108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269097#issuecomment-1822029634
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269108
+X-GitHub-Login: robbins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review output
-```
-71 packages updated:
-appvm-unstable booster ceph ceph ceph-client ceph-csi check_zfs collectd diffoscope docker-machine-kvm docker-machine-kvm2 easysnap-unstable gnome-boxes guestfs-tools libguestfs libguestfs librenms libvirt libvirt-glib mgmt-unstable minikube minishift multipass nixops-unstable ocaml-libvirt partitionmanager perl5.36.1-Sys-Virt perl5.38.0-Sys-Virt python3.10-guestfs python3.10-libvirt python3.10-py-libzfs python3.11-guestfs python3.11-libvirt python3.11-py-libzfs qemu ruby3.1.4-ruby-libvirt ruby3.2.2-ruby-libvirt ruby3.3.0-preview3-ruby-libvirt samba sanoid vagrant virt-manager virt-manager-qt virt-top virt-viewer linuxKernel.packages.linux_4_19_hardened.zfs (2.2.0-4.19.297 → 2.2.1-4.19.297) linuxKernel.packages.linux_4_19.zfs (2.2.0-4.19.299 → 2.2.1-4.19.299) linuxKernel.packages.linux_5_10_hardened.zfs (2.2.0-5.10.199 → 2.2.1-5.10.199) linuxKernel.packages.linux_5_10.zfs (2.2.0-5.10.201 → 2.2.1-5.10.201) linuxKernel.packages.linux_5_15_hardened.zfs (2.2.0-5.15.137 → 2.2.1-5.15.137) linuxKernel.packages.linux_5_15.zfs (2.2.0-5.15.139 → 2.2.1-5.15.139) linuxKernel.packages.linux_5_4_hardened.zfs (2.2.0-5.4.259 → 2.2.1-5.4.259) linuxKernel.packages.linux_5_4.zfs (2.2.0-5.4.261 → 2.2.1-5.4.261) linuxKernel.packages.linux_hardened.zfs (2.2.0-6.1.61 → 2.2.1-6.1.61) linuxKernel.packages.linux_6_1_hardened.zfs (2.2.0-6.1.61 → 2.2.1-6.1.61) linuxKernel.packages.linux_xanmod.zfs (2.2.0-6.1.62 → 2.2.1-6.1.62) linuxKernel.packages.linux_libre.zfs (2.2.0-6.1.63 → 2.2.1-6.1.63) linuxKernel.packages.linux_6_1.zfs (2.2.0-6.1.63 → 2.2.1-6.1.63) linuxKernel.packages.linux_6_5_hardened.zfs (2.2.0-6.5.10 → 2.2.1-6.5.10) linuxKernel.packages.linux_lqx.zfs (2.2.0-6.5.11 → 2.2.1-6.5.11) linuxKernel.packages.linux_xanmod_latest.zfs (2.2.0-6.5.11 → 2.2.1-6.5.11) linuxKernel.packages.linux_xanmod_stable.zfs (2.2.0-6.5.11 → 2.2.1-6.5.11) linuxKernel.packages.linux_6_5.zfs (2.2.0-6.5.12 → 2.2.1-6.5.12) linuxKernel.packages.linux_testing_bcachefs.zfs (2.2.0-6.5.12-bcachefs-unstable-2023-06-28 → 2.2.1-6.5.12-bcachefs-unstable-2023-06-28) linuxKernel.packages.linux_zen.zfs (2.2.0-6.6.1 → 2.2.1-6.6.1) linuxKernel.packages.linux_6_6.zfs (2.2.0-6.6.2 → 2.2.1-6.6.2) linuxKernel.packages.linux_latest_libre.zfs (2.2.0-6.6.2 → 2.2.1-6.6.2) zfs (2.2.0 → 2.2.1) zfstools zpool-auto-expand-partitions zxfer
+## Description of changes
 
-$ nix build --nix-path nixpkgs=/home/amarshall/.cache/nixpkgs-review/rev-3ac3a21f7918b09440debc526a4a3003d6f9edaa/nixpkgs nixpkgs-overlays=/run/user/1000/tmpjnuj9di1 --extra-experimental-features nix-command no-url-literals --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed -f /home/amarshall/.cache/nixpkgs-review/rev-3ac3a21f7918b09440debc526a4a3003d6f9edaa/build.nix -j3
-91 packages built:
-appvm booster ceph ceph-client ceph-csi ceph.dev ceph.doc libceph ceph.man check_zfs collectd diffoscope diffoscope.dist diffoscope.man docker-machine-kvm docker-machine-kvm2 easysnap gnome.gnome-boxes guestfs-tools libguestfs libguestfs-with-appliance librenms libvirt libvirt-glib libvirt-glib.dev libvirt-glib.devdoc linuxKernel.packages.linux_4_19.zfs linuxKernel.packages.linux_4_19_hardened.zfs linuxKernel.packages.linux_5_10.zfs linuxKernel.packages.linux_5_10_hardened.zfs linuxKernel.packages.linux_5_15.zfs linuxKernel.packages.linux_5_15_hardened.zfs linuxKernel.packages.linux_5_4.zfs linuxKernel.packages.linux_5_4_hardened.zfs linuxKernel.packages.linux_6_1.zfs linuxKernel.packages.linux_hardened.zfs linuxKernel.packages.linux_6_5.zfs linuxKernel.packages.linux_6_5_hardened.zfs linuxKernel.packages.linux_6_6.zfs linuxKernel.packages.linux_latest_libre.zfs linuxKernel.packages.linux_libre.zfs linuxKernel.packages.linux_lqx.zfs linuxKernel.packages.linux_testing_bcachefs.zfs linuxKernel.packages.linux_xanmod.zfs linuxKernel.packages.linux_xanmod_latest.zfs linuxKernel.packages.linux_zen.zfs mgmt minikube minishift multipass nixops_unstable nixops_unstable.dist ocamlPackages.ocaml_libvirt partition-manager perl536Packages.SysVirt perl536Packages.SysVirt.devdoc perl538Packages.SysVirt perl538Packages.SysVirt.devdoc python310Packages.guestfs python310Packages.guestfs.dist python310Packages.libvirt python310Packages.libvirt.dist python310Packages.py-libzfs python310Packages.py-libzfs.dist python311Packages.guestfs python311Packages.guestfs.dist python311Packages.libvirt python311Packages.libvirt.dist python311Packages.py-libzfs python311Packages.py-libzfs.dist qemu_full qemu_full.debug qemu_full.ga rubyPackages.ruby-libvirt rubyPackages_3_2.ruby-libvirt rubyPackages_3_3.ruby-libvirt samba4Full samba4Full.dev samba4Full.man sanoid vagrant virt-manager virt-manager-qt virt-manager.dist virt-top virt-viewer zfs zfs.dev zfstools zpool-auto-expand-partitions zxfer
+`android-studio-for-platform` is a variant of the Android Studio IDE designed specifically for working on AOSP.
 
+https://developer.android.com/studio/platform
 
-error: build log of '/nix/store/k4xj39lfkmndmp5dk6qi6wr1ylv738i5-zfs-user-2.2.1.drv^*' is not available
-error: build log of '/nix/store/k4xj39lfkmndmp5dk6qi6wr1ylv738i5-zfs-user-2.2.1.drv^*' is not available
-error: build log of '/nix/store/q1xvfj2v6l63ymdd5ljnks27qrcgpl0v-zfstools-0.3.6.drv^*' is not available
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269108
+base-commit: ba1a718f343b934a5285ca12853a2df41d72465b

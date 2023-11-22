@@ -1,21 +1,20 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostree: support cross compilation
+Subject: [PATCH 0/1] [Backport release-23.11] sssd: add adcli path
 Date: Wed, 22 Nov 2023 21:44:48 +0000
-Message-ID: <269169.c1823549127@nixpkgs.nixlore.dev>
-In-Reply-To: <269169@nixpkgs.nixlore.dev>
-References: <269169@nixpkgs.nixlore.dev>
+Message-ID: <269291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269169#issuecomment-1823549127
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269291
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe that fix isn't required anymore and this could also be fixed by removing the statement:
-> 
-> ```
-> --replace "INTROSPECTION_SCANNER_ENV" "# DISABLED"
-> ```
+Bot-based backport to `release-23.11`, triggered by a label in #268927.
 
-yep, this works too. applied ✅
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269291
+base-commit: 84d566bc8ab19885d281c12a6cbcc20dd11e93ec

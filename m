@@ -1,16 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.fileset.maybeMissing`: init
-Date: Wed, 22 Nov 2023 18:47:00 +0000
-Message-ID: <265964.c1823297775@nixpkgs.nixlore.dev>
-In-Reply-To: <265964@nixpkgs.nixlore.dev>
-References: <265964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.{shiboken6,pyside6}: 6.5.2 -> 6.6.0
+Date: Wed, 22 Nov 2023 19:16:31 +0000
+Message-ID: <265987.rc1402602218@nixpkgs.nixlore.dev>
+In-Reply-To: <265987.rc1401636845@nixpkgs.nixlore.dev>
+References: <265987@nixpkgs.nixlore.dev> <265987.rc1401636845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265964#issuecomment-1823297775
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265987#discussion_r1402602218
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #269259
+> diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
+> @@ -47,14 +54,18 @@ stdenv'.mkDerivation rec {
+>      "-DBUILD_TESTS=OFF"
+>    ];
+>  
+> -  # Due to Shiboken.abi3.so being linked to libshiboken6.abi3.so.6.5 in the build tree,
+> +  postPatch = ''
+> +    substituteInPlace cmake/ShibokenHelpers.cmake --replace '#!/bin/bash' '#!''${BASH}'
+
+some comment would be nice.

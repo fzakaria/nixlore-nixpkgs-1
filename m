@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium/Electron applications can no longer find libGL/etc.
-Date: Wed, 22 Nov 2023 18:23:00 +0000
-Message-ID: <269104.c1823264998@nixpkgs.nixlore.dev>
-In-Reply-To: <269104@nixpkgs.nixlore.dev>
-References: <269104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.6.1-zen1 -> 6.6.2-zen1 ; linuxKernel.kernels.linux_lqx: 6.5.11-lqx2 -> 6.6.2-lqx1
+Date: Wed, 22 Nov 2023 18:23:02 +0000
+Message-ID: <269254.c1823265055@nixpkgs.nixlore.dev>
+In-Reply-To: <269254@nixpkgs.nixlore.dev>
+References: <269254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269104#issuecomment-1823264998
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269254#issuecomment-1823265055
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dlopen happens in libexec/chromium/libGLESv2.so, which doesn't have libGL in its RUNPATH.
+CC @thiagokokada if you want to review it. Sorry that it took so long. Again, major internet outage. Special thanks to my friend for letting me use his internet for that.

@@ -1,37 +1,33 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] gnatcoll-python3: use python 3.9
-Date: Wed, 22 Nov 2023 16:24:13 +0000
-Message-ID: <269234.patch.6ebb5175554b@nixpkgs.nixlore.dev>
-In-Reply-To: <269234@nixpkgs.nixlore.dev>
-References: <269234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bqscales: fix build
+Date: Wed, 22 Nov 2023 16:24:31 +0000
+Message-ID: <269227.c1823087557@nixpkgs.nixlore.dev>
+In-Reply-To: <269227@nixpkgs.nixlore.dev>
+References: <269227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269234/commits/6ebb5175554ba19d92f911cda3601cb81c1a3d3d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269227#issuecomment-1823087557
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FFI glue code used by the package fails to compile against Python 3.10.
+Result of `nixpkgs-review pr 269227` at e9fda01c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit 4fdaabaaa38cf08a6e5a2e75aa93ad2c9e9b59fd)
----
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+  4 packages built successfully:
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e13eb7086edf..feb3575d1921 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21729,7 +21729,10 @@ with pkgs;
-   gnatcoll-iconv = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "iconv"; };
-   gnatcoll-lzma = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "lzma"; };
-   gnatcoll-omp = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "omp"; };
--  gnatcoll-python3 = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "python3"; };
-+  gnatcoll-python3 = callPackage ../development/libraries/ada/gnatcoll/bindings.nix {
-+    component = "python3";
-+    python3 = python39;
-+  };
-   gnatcoll-readline = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "readline"; };
-   gnatcoll-syslog = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "syslog"; };
-   gnatcoll-zlib = callPackage ../development/libraries/ada/gnatcoll/bindings.nix { component = "zlib"; };
+- python310Packages.bqplot
+- python310Packages.bqscales
+- python311Packages.bqplot
+- python311Packages.bqscales
+
+--------
+
+Result of `nixpkgs-review pr 269227` at e9fda01c run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- python310Packages.bqplot
+- python310Packages.bqscales
+- python311Packages.bqplot
+- python311Packages.bqscales

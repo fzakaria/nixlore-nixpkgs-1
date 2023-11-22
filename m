@@ -1,22 +1,20 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awk-language-server: init at 0.10.6
-Date: Wed, 22 Nov 2023 13:53:11 +0000
-Message-ID: <269164.rc1402085862@nixpkgs.nixlore.dev>
-In-Reply-To: <269164@nixpkgs.nixlore.dev>
-References: <269164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.qiskit-terra: fix cargo deps hash
+Date: Wed, 22 Nov 2023 13:54:06 +0000
+Message-ID: <269188.c1822816607@nixpkgs.nixlore.dev>
+In-Reply-To: <269188@nixpkgs.nixlore.dev>
+References: <269188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269164#discussion_r1402085862
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269188#issuecomment-1822816607
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18330,6 +18330,8 @@ with pkgs;
->  
->    ansible-language-server = callPackage ../development/tools/language-servers/ansible-language-server { };
->  
-> +  awk-language-server = callPackage ../development/tools/language-servers/awk-language-server { };
+```
+$ grep -lr cargoDeps pkgs/development/python-modules | wc -l
+50
+```
 
-please move to `pkgs/by-name` and remove this
+Yeah... seems kinda dangerous to have tooling not recognize this.

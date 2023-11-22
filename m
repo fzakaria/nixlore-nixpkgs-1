@@ -1,24 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestral-gui: fix crash on wayland by using `qtwayland` and `qt6.callPackage`
-Date: Wed, 22 Nov 2023 21:39:26 +0000
-Message-ID: <268978.rc1402736999@nixpkgs.nixlore.dev>
-In-Reply-To: <268978.rc1401426275@nixpkgs.nixlore.dev>
-References: <268978@nixpkgs.nixlore.dev> <268978.rc1401426275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: add libglvnd to rpath
+Date: Wed, 22 Nov 2023 21:40:10 +0000
+Message-ID: <268715.c1823543581@nixpkgs.nixlore.dev>
+In-Reply-To: <268715@nixpkgs.nixlore.dev>
+References: <268715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268978#discussion_r1402736999
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268715#issuecomment-1823543581
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/maestral-qt/default.nix b/pkgs/applications/networking/maestral-qt/default.nix
-> @@ -28,6 +29,7 @@ python3.pkgs.buildPythonApplication rec {
->    ];
->  
->    buildInputs = [
-> +    qtwayland
->      qt6.qtbase
->      qt6.qtsvg  # Needed for the systray icon
-
-Oh and you need to fix the parameters too, replacing `qt6` with the actually used components, squash the commits after everything.
+Running element-desktop from my branch (that is, https://github.com/NixOS/nixpkgs/pull/268715/commits/c475ac3248877ce62bca18c659c7e9e2f9ee651e) and element-desktop from https://github.com/NixOS/nixpkgs/commit/fdc53c5b2f1ee4446dd5709b06a071353d8f991a uses a different electron. The latter one is already cached in hydra and the former I still have to build myself. https://github.com/NixOS/nixpkgs/commit/fdc53c5b2f1ee4446dd5709b06a071353d8f991a indeed still has the same issue for me as well....
+I'll continue investigating in the next few days when I have more time.

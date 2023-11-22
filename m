@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deltachat-desktop: 1.41.1 -> 1.41.2
-Date: Wed, 22 Nov 2023 17:36:05 +0000
-Message-ID: <267870.closed.1700674565@nixpkgs.nixlore.dev>
-In-Reply-To: <267870@nixpkgs.nixlore.dev>
-References: <267870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djview: 4.10.6 -> 4.12
+Date: Wed, 22 Nov 2023 18:19:19 +0000
+Message-ID: <267944.r1745074444@nixpkgs.nixlore.dev>
+In-Reply-To: <267944@nixpkgs.nixlore.dev>
+References: <267944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267870
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267944#pullrequestreview-1745074444
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Code changes are concise and simple, I approve.
+
+Reviewed-by: Anton-Latukha <Anton-Latukha@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ramonacat" <ramonacat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.aiohttp: 3.8.6 -> 3.9.1
-Date: Wed, 22 Nov 2023 10:43:06 +0000
-Message-ID: <268935.c1822523317@nixpkgs.nixlore.dev>
-In-Reply-To: <268935@nixpkgs.nixlore.dev>
-References: <268935@nixpkgs.nixlore.dev>
+Subject: Re: No /dev/spidev0.0 after enabling device tree overlay on raspberry pi 4
+Date: Wed, 22 Nov 2023 10:45:02 +0000
+Message-ID: <268713.c1822526656@nixpkgs.nixlore.dev>
+In-Reply-To: <268713@nixpkgs.nixlore.dev>
+References: <268713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268935#issuecomment-1822523317
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268713#issuecomment-1822526656
+X-GitHub-Login: ramonacat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't we patch their `pyproject.toml` such that we can use a newer aiohttp with Python 3.11?
+I've been fighting the same problem the past few days, not sure if this solution is correct, but it seems to work: https://github.com/ramonacat/nix-configs/blob/main/machines/modules/ananas/hardware.nix#L36

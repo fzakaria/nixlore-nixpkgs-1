@@ -1,15 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] beets: fix building
-Date: Wed, 22 Nov 2023 21:12:26 +0000
-Message-ID: <269274.merged.1700687546@nixpkgs.nixlore.dev>
-In-Reply-To: <269274@nixpkgs.nixlore.dev>
-References: <269274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin: migrate to prefetch-yarn-deps
+Date: Wed, 22 Nov 2023 21:12:33 +0000
+Message-ID: <269276.c1823511052@nixpkgs.nixlore.dev>
+In-Reply-To: <269276@nixpkgs.nixlore.dev>
+References: <269276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269274
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269276#issuecomment-1823511052
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 84d566bc8ab19885d281c12a6cbcc20dd11e93ec.
+Result of `nixpkgs-review pr 269276` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist

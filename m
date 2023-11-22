@@ -1,49 +1,62 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.mathcomp-word:_2.1_=E2=86=92_{2.2,_3.0}?=
-Date: Wed, 22 Nov 2023 09:23:01 +0000
-Message-ID: <269144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.mathcomp-word:_2.1_=E2=86=92_{2.2,_3.0}?=
+Date: Wed, 22 Nov 2023 09:23:02 +0000
+Message-ID: <269144.patch.c64716163639@nixpkgs.nixlore.dev>
+In-Reply-To: <269144@nixpkgs.nixlore.dev>
+References: <269144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269144/commits/c64716163639288d5376f8c4399f1ce8809404e4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Support for latest versions of Coq and math-comp.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269144
-base-commit: da41de71f62bf7fb989a04e39629b8adbf8aa8b5
+ .../coq-modules/mathcomp-word/default.nix     | 24 +++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/mathcomp-word/default.nix b/pkgs/development/coq-modules/mathcomp-word/default.nix
+index c829870e457b..db8a23ea658a 100644
+--- a/pkgs/development/coq-modules/mathcomp-word/default.nix
++++ b/pkgs/development/coq-modules/mathcomp-word/default.nix
+@@ -1,22 +1,32 @@
+-{ coq, mkCoqDerivation, mathcomp, lib, version ? null }:
++{ fetchurl, coq, mkCoqDerivation, mathcomp, lib, version ? null }:
+ 
+-mkCoqDerivation {
++let
+   namePrefix = [ "coq" "mathcomp" ];
+   pname = "word";
++  fetcher = { domain, owner, repo, rev, sha256, ...}:
++  fetchurl {
++    url = "https://${domain}/${owner}/${repo}/releases/download/${rev}/${lib.concatStringsSep "-" (namePrefix ++ [ pname ])}-${rev}.tbz";
++    inherit sha256;
++  };
++in
++
++mkCoqDerivation {
++  inherit namePrefix pname fetcher;
+   owner = "jasmin-lang";
+   repo = "coqword";
+   useDune = true;
+ 
+   releaseRev = v: "v${v}";
+ 
+-  release."2.1".sha256 = "sha256-oN/zvnePq64Nt7l/zIDLdhb4t9ayKxnZCsn+pzqS030=";
+-  release."2.0".sha256 = "sha256-x9AEFadlYiIIOxAhjv4Vc/dxdRZC7AdWQ6AByvLOFDk=";
+-  release."1.1".sha256 = "sha256:0jb28vgkr4xpg9d6k85rq7abpx5ch612iw9ps5w8q80q1jpjlc4z";
+-  release."1.0".sha256 = "sha256:0703m97rnivcbc7vvbd9rl2dxs6l8n52cbykynw61c6w9rhxspcg";
++  release."3.0".sha256 = "sha256-xEgx5HHDOimOJbNMtIVf/KG3XBemOS9XwoCoW6btyJ4=";
++  release."2.2".sha256 = "sha256-8BB6SToCrMZTtU78t2K+aExuxk9O1lCqVQaa8wabSm8=";
++  release."2.1".sha256 = "sha256-895gZzwwX8hN9UUQRhcgRlphHANka9R0PRotfmSEelA=";
++  release."2.0".sha256 = "sha256-ySg3AviGGY5jXqqn1cP6lTw3aS5DhawXEwNUgj7pIjA=";
+ 
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch [ coq.version mathcomp.version ] [
+-    { cases = [ (range "8.12" "8.18") (isGe "1.12") ]; out = "2.1"; }
++    { cases = [ (range "8.16" "8.18") (isGe "2.0")          ]; out = "3.0"; }
++    { cases = [ (range "8.12" "8.18") (range "1.12" "1.18") ]; out = "2.2"; }
+   ] null;
+ 
+   propagatedBuildInputs = [ mathcomp.algebra mathcomp.ssreflect mathcomp.fingroup ];

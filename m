@@ -1,51 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.qiskit-terra: fix cargo deps hash
-Date: Wed, 22 Nov 2023 14:09:07 +0000
-Message-ID: <269188.c1822843631@nixpkgs.nixlore.dev>
-In-Reply-To: <269188@nixpkgs.nixlore.dev>
-References: <269188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.skytemple-files: fix build
+Date: Wed, 22 Nov 2023 14:10:17 +0000
+Message-ID: <269193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269188#issuecomment-1822843631
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269193
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-16 minutes in :tired_face: 
+## Description of changes
 
-```
-qiskit-terra> ============================= test session starts ==============================
-qiskit-terra> platform linux -- Python 3.10.13, pytest-7.4.3, pluggy-1.3.0
-qiskit-terra> rootdir: /nix/store/safwl7zzf7gcajivg1jgwclza9n93f2v-python3.10-qiskit-terra-0.25.1/lib/python3.10/site-packages
-qiskit-terra> plugins: hypothesis-6.84.3
-qiskit-terra> collected 21730 items / 433 deselected / 21297 selected                        
-qiskit-terra> 
-qiskit-terra> test/python/test_examples.py s                                           [  0%]
-qiskit-terra> test/python/test_qasm_parser.py .......                                  [  0%]
-qiskit-terra> test/python/test_user_config.py .............                            [  0%]
-qiskit-terra> test/python/test_util.py ..                                              [  0%]
-qiskit-terra> test/python/test_version.py .                                            [  0%]
-qiskit-terra> test/python/algorithms/test_amplitude_estimators.py .................... [  0%]
-qiskit-terra> ........................................                                 [  0%]
-qiskit-terra> test/python/algorithms/test_aux_ops_evaluator.py ....                    [  0%]
-qiskit-terra> test/python/algorithms/test_backendv1.py s..                             [  0%]
-qiskit-terra> test/python/algorithms/test_backendv2.py ..                              [  0%]
-qiskit-terra> test/python/algorithms/test_entangler_map.py ...                         [  0%]
-qiskit-terra> test/python/algorithms/test_grover.py .................................. [  0%]
-qiskit-terra> ................................                                         [  0%]
-qiskit-terra> test/python/algorithms/test_measure_error_mitigation.py ssssssssssssss   [  0%]
-qiskit-terra> test/python/algorithms/test_numpy_eigen_solver.py ............           [  0%]
-qiskit-terra> test/python/algorithms/test_numpy_minimum_eigen_solver.py ..........     [  0%]
-qiskit-terra> test/python/algorithms/test_observables_evaluator.py ........            [  0%]
-qiskit-terra> test/python/algorithms/test_phase_estimator.py ......................... [  1%]
-qiskit-terra> ............................                                             [  1%]
-qiskit-terra> test/python/algorithms/test_qaoa.py ...................                  [  1%]
-qiskit-terra> test/python/algorithms/test_skip_qobj_validation.py .s.                  [  1%]
-qiskit-terra> test/python/algorithms/test_validation.py ....                           [  1%]
-qiskit-terra> test/python/algorithms/test_vqd.py s.....s..s.......sss                  [  1%]
-qiskit-terra> test/python/algorithms/test_vqe.py .s..........s...........ssssssss      [  1%]
-qiskit-terra> test/python/algorithms/eigensolvers/test_numpy_eigensolver.py .......... [  1%]
-qiskit-terra> ................                                                         [  1%]
-qiskit-terra> test/python/algorithms/eigensolvers/test_vqd.py ........................ [  1%]
-```
+Pillow 10.1.0 broke skytemple, so I'm fixing it to work. ZHF: #265948
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269193
+base-commit: 67ac683847b8473533ed2ff403bc6400282e8137

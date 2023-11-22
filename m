@@ -1,15 +1,15 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zotero_7: init at 7.0.0-beta
-Date: Wed, 22 Nov 2023 18:38:31 +0000
-Message-ID: <268612.c1823286346@nixpkgs.nixlore.dev>
-In-Reply-To: <268612@nixpkgs.nixlore.dev>
-References: <268612@nixpkgs.nixlore.dev>
+Subject: Re: `linux-zen` VP9 VAAPI decoding stutters heavily on RX 6000 series GPUs
+Date: Wed, 22 Nov 2023 18:57:39 +0000
+Message-ID: <269016.c1823317723@nixpkgs.nixlore.dev>
+In-Reply-To: <269016@nixpkgs.nixlore.dev>
+References: <269016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268612#issuecomment-1823286346
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269016#issuecomment-1823317723
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, if you are able to maintain that package as well. Thanks!
+It is specifically a `RX 6950 XT`. Curious that it does not reproduce on your end. I have a `100Hz` screen which maybe can be related?

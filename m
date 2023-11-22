@@ -1,15 +1,17 @@
-From: "undefined-moe" <undefined-moe@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add prometheus-mongodb-exporter
-Date: Wed, 22 Nov 2023 01:43:03 +0000
-Message-ID: <268991.c1821957129@nixpkgs.nixlore.dev>
-In-Reply-To: <268991@nixpkgs.nixlore.dev>
-References: <268991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitmproxy2swagger: 0.10.1 -> 0.11.0
+Date: Wed, 22 Nov 2023 02:13:02 +0000
+Message-ID: <269052.r1743438418@nixpkgs.nixlore.dev>
+In-Reply-To: <269052@nixpkgs.nixlore.dev>
+References: <269052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268991#issuecomment-1821957129
-X-GitHub-Login: undefined-moe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269052#pullrequestreview-1743438418
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,44 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] AdaCore 24 updates
-Date: Wed, 22 Nov 2023 14:53:53 +0000
-Message-ID: <269160.c1822922252@nixpkgs.nixlore.dev>
-In-Reply-To: <269160@nixpkgs.nixlore.dev>
-References: <269160@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-23.11]_bork:_7.0.1_=E2=86=92_7.0.?= =?utf-8?q?2?=
+Date: Wed, 22 Nov 2023 14:57:01 +0000
+Message-ID: <269210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269160#issuecomment-1822922252
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269210
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269160` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #269027.
 
-  1 package failed to build:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- gnatcoll-python3
-
-  20 packages built:
-
-- alire
-- emacsPackages.ada-mode
-- gnatcoll-core
-- gnatcoll-db2ada
-- gnatcoll-gmp
-- gnatcoll-iconv
-- gnatcoll-lzma
-- gnatcoll-omp
-- gnatcoll-postgres
-- gnatcoll-readline
-- gnatcoll-sql
-- gnatcoll-sqlite
-- gnatcoll-syslog
-- gnatcoll-xref
-- gnatcoll-zlib
-- gnatinspect
-- gprbuild
-- gprbuild-boot
-- spark2014
-- xmlada
-
-</details
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269210
+base-commit: f98022bca0a4cb8e7e02ca7309172fa527550c29

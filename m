@@ -1,36 +1,51 @@
-From: "robbins" <robbins@users.noreply.github.com>
+From: "dixslyf" <dixslyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio-for-platform: init at 2023.1.1.19
-Date: Wed, 22 Nov 2023 03:47:36 +0000
-Message-ID: <269108.c1822044141@nixpkgs.nixlore.dev>
-In-Reply-To: <269108@nixpkgs.nixlore.dev>
-References: <269108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] catppuccin-gtk: 0.7.0 -> 0.7.1
+Date: Wed, 22 Nov 2023 03:58:37 +0000
+Message-ID: <269110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269108#issuecomment-1822044141
-X-GitHub-Login: robbins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269110
+X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with a local checkout of LineageOS 20 and functionality like adding subprojects and code autocomplete work correctly.
+## Description of changes
 
-However, during a Soong sync I am seeing these errors:
-```
-prebuilts/clang/host/linux-x86/clang-r450784d/bin/clang++.real: error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory
-```
-```
-FAILED: out/soong/.intermediates/frameworks/base/tests/CanvasCompare/CanvasCompare-rscript/gen/CanvasCompare.res.zip out/soong/.intermediates/frameworks/base/tests/CanvasCompare/CanvasCompare-rscript/gen/CanvasCompare.srcjar
-out/host/linux-x86/bin/sbox --sandbox-path out/soong/.temp --output-dir out/soong/.intermediates/frameworks/base/tests/CanvasCompare/CanvasCompare-rscript/gen --manifest out/soong/.intermediates/frameworks/base/tests/CanvasCompare/CanvasCompare-rscript/genrule.sbox.textproto
-The failing command was run inside an sbox sandbox in temporary directory
-out/soong/.temp/sbox/c7603a3277e04d500de513a7e486813cf2376486
-The failing command line can be found in
-out/soong/.temp/sbox/c7603a3277e04d500de513a7e486813cf2376486/sbox_command.0.bash
-out/soong/.temp/sbox/c7603a3277e04d500de513a7e486813cf2376486/tools/out/bin/llvm-rs-cc: error while loading shared libraries: libncurses.so.5: cannot open shared object file: No such file or directory
-```
+https://github.com/catppuccin/gtk/compare/v0.7.0...v0.7.1
 
-Adding `zlib.dev` and `ncurses5.dev` to the LD_LIBRARY_PATH section did not fix the issue.
+Also adds an update script.
 
- 
-It's possible that running ASfP inside a FHS shell such as https://nixos.wiki/wiki/Android#Building_Android_on_NixOS should successfully provide these dependencies, however I didn't test that yet. I'm also unsure, since it's essentially a compilation dependency, if we should try to provide these in the standalone ASfP derivation or if the assumption is that this will always be run from inside a shell like the one linked above that provides all compilation dependencies needed.
+## Things done
 
-I guess this question also applies to the 4 Soong dependencies already added as well.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269110
+base-commit: eb746540a970e1fd1c45c92c75dbc87ffb77f3a1

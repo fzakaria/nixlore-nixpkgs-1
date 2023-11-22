@@ -1,15 +1,15 @@
 From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] murex: 5.1.2210 -> 5.2.7610
-Date: Wed, 22 Nov 2023 14:04:42 +0000
-Message-ID: <269033.merged.1700661882@nixpkgs.nixlore.dev>
-In-Reply-To: <269033@nixpkgs.nixlore.dev>
-References: <269033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xflr5: 6.47 -> 6.61
+Date: Wed, 22 Nov 2023 14:08:49 +0000
+Message-ID: <268779.merged.1700662129@nixpkgs.nixlore.dev>
+In-Reply-To: <268779@nixpkgs.nixlore.dev>
+References: <268779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268779
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47b74591570838b3102a264976b0b89d804d656b.
+Merged into master as d68237057b97674095ce01074d6822b645f42b2d.

@@ -1,16 +1,15 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `fahcontrol`
-Date: Wed, 22 Nov 2023 10:40:07 +0000
-Message-ID: <268675.c1822518637@nixpkgs.nixlore.dev>
-In-Reply-To: <268675@nixpkgs.nixlore.dev>
-References: <268675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.aiohttp: 3.8.6 -> 3.9.1
+Date: Wed, 22 Nov 2023 10:43:06 +0000
+Message-ID: <268935.c1822523317@nixpkgs.nixlore.dev>
+In-Reply-To: <268935@nixpkgs.nixlore.dev>
+References: <268935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268675#issuecomment-1822518637
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268935#issuecomment-1822523317
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I encountered the exact same failure when building `gimp` with python2 extensions.
-I found a fix: #269158 that works for me. Please see if that works for you!
+Can't we patch their `pyproject.toml` such that we can use a newer aiohttp with Python 3.11?

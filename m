@@ -1,42 +1,50 @@
-From: "nicoo" <nicoo@mur.at>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_bork:_7.0.1_=E2=86=92_7.0.2?=
-Date: Wed, 22 Nov 2023 14:57:02 +0000
-Message-ID: <269210.patch.fbc6728f8091@nixpkgs.nixlore.dev>
-In-Reply-To: <269210@nixpkgs.nixlore.dev>
-References: <269210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.ddterm: unbreak
+Date: Wed, 22 Nov 2023 14:57:06 +0000
+Message-ID: <269211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269210/commits/fbc6728f8091b6cb5ff8d5e7cccb86cc837eebc6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269211
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2e0be900aaade853e8e1567ddbf2739dfed50984)
----
- pkgs/development/python-modules/bork/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/bork/default.nix b/pkgs/development/python-modules/bork/default.nix
-index 2b3b27108d1b..29357c0cc439 100644
---- a/pkgs/development/python-modules/bork/default.nix
-+++ b/pkgs/development/python-modules/bork/default.nix
-@@ -15,15 +15,15 @@
- 
- buildPythonPackage rec {
-   pname = "bork";
--  version = "7.0.1";
-+  version = "7.0.2";
-   pyproject = true;
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "duckinator";
-     repo = pname;
--    rev = "refs/tags/v${version}";
--    hash = "sha256-y/p2uuU+QKgJSdJmMt3oebm/zcuatYWTW8Jl79YxA3g=";
-+    rev = "v${version}";
-+    hash = "sha256-sHCPT6nTenE6mbTifNPtg0OMNIJCs7LRcF8Xuk+MwLs=";
-   };
- 
-   propagatedBuildInputs = [
+fixes https://hydra.nixos.org/build/241558776
+ZHF https://github.com/NixOS/nixpkgs/issues/265948
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269211
+base-commit: 3ccf65f738553bf3d3ee7ebeb2e885c2d9653007

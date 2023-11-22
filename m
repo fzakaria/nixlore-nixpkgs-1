@@ -1,42 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libde265: 1.0.12 -> 1.0.14
-Date: Wed, 22 Nov 2023 07:32:23 +0000
-Message-ID: <269131.patch.a6de9da2a51b@nixpkgs.nixlore.dev>
-In-Reply-To: <269131@nixpkgs.nixlore.dev>
-References: <269131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mkdocstrings-python: 1.7.3 -> 1.7.5
+Date: Wed, 22 Nov 2023 07:35:06 +0000
+Message-ID: <269118.r1743731222@nixpkgs.nixlore.dev>
+In-Reply-To: <269118@nixpkgs.nixlore.dev>
+References: <269118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269131/commits/a6de9da2a51bf7044b4bca6daa5d6891fa34b2d4
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269118#pullrequestreview-1743731222
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://github.com/strukturag/libde265/releases/tag/v1.0.13
-- https://github.com/strukturag/libde265/releases/tag/v1.0.14
----
- pkgs/development/libraries/libde265/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libde265/default.nix b/pkgs/development/libraries/libde265/default.nix
-index 9c1a10f9f5b1..de366da98b96 100644
---- a/pkgs/development/libraries/libde265/default.nix
-+++ b/pkgs/development/libraries/libde265/default.nix
-@@ -14,14 +14,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: rec {
--  version = "1.0.12";
-+  version = "1.0.14";
-   pname = "libde265";
- 
-   src = fetchFromGitHub {
-     owner = "strukturag";
-     repo = "libde265";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pl1r3n4T4FcJ4My/wCE54R2fmTdrlJOvgb2U0MZf1BI=";
-+    hash = "sha256-aZRtF4wYWxi/6ORNu7yVxFFdkvJTvBwPinL5lC0Mlqg=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

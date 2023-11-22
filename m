@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mihaimaruseac" <mihaimaruseac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vulkan-tools-lunarg
-Date: Wed, 22 Nov 2023 19:19:50 +0000
-Message-ID: <268938.c1823368311@nixpkgs.nixlore.dev>
-In-Reply-To: <268938@nixpkgs.nixlore.dev>
-References: <268938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tensorflow-probability: 0.21.0 -> 0.24.0
+Date: Wed, 22 Nov 2023 19:20:42 +0000
+Message-ID: <268911.c1823370668@nixpkgs.nixlore.dev>
+In-Reply-To: <268911@nixpkgs.nixlore.dev>
+References: <268911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268938#issuecomment-1823368311
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268911#issuecomment-1823370668
+X-GitHub-Login: mihaimaruseac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it work with the input `nixpkgs.url = "github:nixos/nixpkgs/master"` ? The change may yet to reach `nixos-unstable`
+Yes, version of packages in TF ecosystem need to be in sync in general
+
+Edit: came to this while looking for #258546 to point to TF team

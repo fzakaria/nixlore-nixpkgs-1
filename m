@@ -1,49 +1,73 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.bqscales: fix build
-Date: Wed, 22 Nov 2023 16:00:28 +0000
-Message-ID: <269227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.bqscales: fix build
+Date: Wed, 22 Nov 2023 16:00:29 +0000
+Message-ID: <269227.patch.e9fda01ca977@nixpkgs.nixlore.dev>
+In-Reply-To: <269227@nixpkgs.nixlore.dev>
+References: <269227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269227/commits/e9fda01ca9779be81a049124db2bb9330181e675
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://hydra.nixos.org/build/241872101
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269227
-base-commit: 01b6d8bd71495595ca79f22a7376faa41f3738d5
+ .../python-modules/bqscales/default.nix       | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bqscales/default.nix b/pkgs/development/python-modules/bqscales/default.nix
+index c8fa7879bd75..a5fae24a13eb 100644
+--- a/pkgs/development/python-modules/bqscales/default.nix
++++ b/pkgs/development/python-modules/bqscales/default.nix
+@@ -5,7 +5,6 @@
+ , hatchling
+ , hatch-jupyter-builder
+ , jupyterlab
+-, jupyter-packaging
+ , ipywidgets
+ , numpy
+ , traitlets
+@@ -15,7 +14,7 @@
+ buildPythonPackage rec {
+   pname = "bqscales";
+   version = "0.3.3";
+-  format = "pyproject";
++  pyproject = true;
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+@@ -23,24 +22,10 @@ buildPythonPackage rec {
+     hash = "sha256-SlnNw4dWOzRedwIN3kCyl95qVqkY92QGOMS3Eyoqk0I=";
+   };
+ 
+-  # We relax dependencies here instead of pulling in a patch because upstream
+-  # has released a new version using hatch-jupyter-builder, but it is not yet
+-  # trivial to upgrade to that.
+-  #
+-  # Per https://github.com/bqplot/bqscales/issues/76, jupyterlab is not needed
+-  # as a build dependency right now.
+-  #
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace '"jupyterlab==3.*",' "" \
+-      --replace 'jupyter_packaging~=' 'jupyter_packaging>='
+-  '';
+-
+   nativeBuildInputs = [
+     hatch-jupyter-builder
+     hatchling
+     jupyterlab
+-    jupyter-packaging
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -50,6 +35,8 @@ buildPythonPackage rec {
+     traittypes
+   ];
+ 
++  env.SKIP_JUPYTER_BUILDER = 1;
++
+   # no tests in PyPI dist
+   doCheck = false;
+ 

@@ -1,57 +1,49 @@
-From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.polars: remove patch for rustc < 1.73; fix build
-Date: Wed, 22 Nov 2023 22:16:35 +0000
-Message-ID: <269309.patch.ea4c2e92bcdd@nixpkgs.nixlore.dev>
-In-Reply-To: <269309@nixpkgs.nixlore.dev>
-References: <269309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thelounge: migrate to prefetch-yarn-deps
+Date: Wed, 22 Nov 2023 22:17:11 +0000
+Message-ID: <269310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269309/commits/ea4c2e92bcdd19d2df5490d441f11141e3e98b29
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269310
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/polars/all_horizontal.patch      | 13 -------------
- pkgs/development/python-modules/polars/default.nix  |  7 -------
- 2 files changed, 20 deletions(-)
- delete mode 100644 pkgs/development/python-modules/polars/all_horizontal.patch
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/polars/all_horizontal.patch b/pkgs/development/python-modules/polars/all_horizontal.patch
-deleted file mode 100644
-index 3caf548d4ac0..000000000000
---- a/pkgs/development/python-modules/polars/all_horizontal.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/crates/polars-lazy/src/frame/mod.rs b/crates/polars-lazy/src/frame/mod.rs
--index 2d2ede651..be24b8809 100644
----- a/crates/polars-lazy/src/frame/mod.rs
--+++ b/crates/polars-lazy/src/frame/mod.rs
--@@ -25,7 +25,7 @@ pub use parquet::*;
-- use polars_core::frame::explode::MeltArgs;
-- use polars_core::prelude::*;
-- use polars_io::RowCount;
---use polars_plan::dsl::all_horizontal;
--+use polars_plan::dsl::functions::all_horizontal;
-- pub use polars_plan::frame::{AllowedOptimizations, OptState};
-- use polars_plan::global::FETCH_ROWS;
-- #[cfg(any(feature = "ipc", feature = "parquet", feature = "csv"))]
-diff --git a/pkgs/development/python-modules/polars/default.nix b/pkgs/development/python-modules/polars/default.nix
-index fc82d8638569..991a3a3684cd 100644
---- a/pkgs/development/python-modules/polars/default.nix
-+++ b/pkgs/development/python-modules/polars/default.nix
-@@ -32,13 +32,6 @@ buildPythonPackage {
-   disabled = pythonOlder "3.6";
-   src = rootSource;
- 
--  patches = [
--    # workaround for apparent rustc bug
--    # remove when we're at Rust 1.73
--    # https://github.com/pola-rs/polars/issues/12050
--    ./all_horizontal.patch
--  ];
--
-   # Cargo.lock file is sometimes behind actual release which throws an error,
-   # thus the `sed` command
-   # Make sure to check that the right substitutions are made when updating the package
+#240174
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269310
+base-commit: 20a73f36fa616bfda0c515e6081d6e0769aa4a14

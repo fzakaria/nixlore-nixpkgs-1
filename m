@@ -1,13 +1,13 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maestral-gui: fix crash on wayland by using `qtwayland` and `qt6.callPackage`
-Date: Wed, 22 Nov 2023 21:36:00 +0000
-Message-ID: <268978.rc1402734760@nixpkgs.nixlore.dev>
+Date: Wed, 22 Nov 2023 21:38:31 +0000
+Message-ID: <268978.rc1402736398@nixpkgs.nixlore.dev>
 In-Reply-To: <268978.rc1401426275@nixpkgs.nixlore.dev>
 References: <268978@nixpkgs.nixlore.dev> <268978.rc1401426275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268978#discussion_r1402734760
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268978#discussion_r1402736398
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 >      qt6.qtbase
 >      qt6.qtsvg  # Needed for the systray icon
 
-@NickCao Ah, that means that those inputs are implicitly controlled by the variant of `callPackage` (`Qt5` vs `Qt6`)? And that would also mean that the derivation remains the same for both Qt versions but is built as requested by `callPackage`?
+There are some minor differences between qt5 and qt6 modules, but mostly the derivation can be shared. And yes all the modules are brought into the scope by qt{5,6}.callPackage.

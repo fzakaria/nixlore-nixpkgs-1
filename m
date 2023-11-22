@@ -1,235 +1,134 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] apt: adopt and refactor
-Date: Wed, 22 Nov 2023 12:46:38 +0000
-Message-ID: <269180.patch.4f68dc290cc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] apt-offline: adopt and refactor
+Date: Wed, 22 Nov 2023 12:46:39 +0000
+Message-ID: <269180.patch.671e68b28ce0@nixpkgs.nixlore.dev>
 In-Reply-To: <269180@nixpkgs.nixlore.dev>
 References: <269180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269180/commits/4f68dc290cc71cb4efaec2cc1199ad7c7f4d36d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269180/commits/671e68b28ce0e3e11349cf0c6485fc99219cefdf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- finalAttrs design pattern
-- split outputs
+- remove rec
 - remove nested with
 ---
- pkgs/by-name/ap/apt/package.nix               | 98 +++++++++++++++++++
- pkgs/tools/package-management/apt/default.nix | 87 ----------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 98 insertions(+), 89 deletions(-)
- create mode 100644 pkgs/by-name/ap/apt/package.nix
- delete mode 100644 pkgs/tools/package-management/apt/default.nix
+ pkgs/by-name/ap/apt-offline/package.nix | 45 +++++++++++++++++++++++++
+ pkgs/tools/misc/apt-offline/default.nix | 40 ----------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 45 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/ap/apt-offline/package.nix
+ delete mode 100644 pkgs/tools/misc/apt-offline/default.nix
 
-diff --git a/pkgs/by-name/ap/apt/package.nix b/pkgs/by-name/ap/apt/package.nix
+diff --git a/pkgs/by-name/ap/apt-offline/package.nix b/pkgs/by-name/ap/apt-offline/package.nix
 new file mode 100644
-index 000000000000..05e14338a630
+index 000000000000..4eef07f030c5
 --- /dev/null
-+++ b/pkgs/by-name/ap/apt/package.nix
-@@ -0,0 +1,98 @@
++++ b/pkgs/by-name/ap/apt-offline/package.nix
+@@ -0,0 +1,45 @@
 +{ lib
-+, stdenv
-+, fetchurl
-+, bzip2
-+, cmake
-+, curl
-+, db
-+, docbook_xml_dtd_45
-+, docbook_xsl
-+, doxygen
-+, dpkg
-+, gettext
-+, gnutls
-+, gtest
-+, libgcrypt
-+, libgpg-error
-+, libseccomp
-+, libtasn1
-+, libxslt
-+, lz4
-+, p11-kit
-+, perlPackages
-+, pkg-config
-+, triehash
-+, udev
-+, w3m
-+, xxHash
-+, xz
-+, zstd
-+, withDocs ? true
-+, withNLS ? true
++, fetchFromGitHub
++, python3Packages
++, gnupg
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "apt";
-+  version = "2.7.6";
++let
++  pname = "apt-offline";
++  version = "1.8.4";
 +
-+  src = fetchurl {
-+    url = "mirror://debian/pool/main/a/apt/apt_${finalAttrs.version}.tar.xz";
-+    hash = "sha256-hoP1Tv8L9U5R4CWzSL0HdND9Q3eZYW9IUSlWzxXAX2c=";
++  src = fetchFromGitHub {
++    owner = "rickysarraf";
++    repo = "apt-offline";
++    rev = "v${version}";
++    hash = "sha256-RBf/QG0ewLS6gnQTBXi0I18z8QrxoBAqEXZ7dro9z5A=";
 +  };
++in
++python3Packages.buildPythonApplication {
++  inherit pname version src;
 +
-+  # cycle detection; lib can't be split
-+  outputs = [ "out" "dev" "doc" "man" ];
++  postPatch = ''
++    substituteInPlace org.debian.apt.aptoffline.policy \
++      --replace /usr/bin/ "$out/bin"
 +
-+  nativeBuildInputs = [
-+    cmake
-+    gtest
-+    (lib.getBin libxslt)
-+    pkg-config
-+    triehash
-+  ];
++    substituteInPlace apt_offline_core/AptOfflineCoreLib.py \
++      --replace /usr/bin/gpgv "${gnupg}/bin/gpgv"
++  '';
 +
-+  buildInputs = [
-+    bzip2
-+    curl
-+    db
-+    dpkg
-+    gnutls
-+    libgcrypt
-+    libgpg-error
-+    libseccomp
-+    libtasn1
-+    lz4
-+    p11-kit
-+    perlPackages.perl
-+    udev
-+    xxHash
-+    xz
-+    zstd
-+  ] ++ lib.optionals withDocs [
-+    docbook_xml_dtd_45
-+    doxygen
-+    perlPackages.Po4a
-+    w3m
-+  ] ++ lib.optionals withNLS [
-+    gettext
-+  ];
++  preFixup = ''
++    rm "$out/bin/apt-offline-gui"
++    rm "$out/bin/apt-offline-gui-pkexec"
++  '';
 +
-+  cmakeFlags = [
-+    (lib.cmakeOptionType "filepath" "BERKELEY_INCLUDE_DIRS" "${lib.getDev db}/include")
-+    (lib.cmakeOptionType "filepath" "DOCBOOK_XSL""${docbook_xsl}/share/xml/docbook-xsl")
-+    (lib.cmakeOptionType "filepath" "GNUTLS_INCLUDE_DIR" "${lib.getDev gnutls}/include")
-+    (lib.cmakeFeature "DROOT_GROUP" "root")
-+    (lib.cmakeBool "USE_NLS" withNLS)
-+    (lib.cmakeBool "WITH_DOC" withDocs)
-+  ];
++  doCheck = false; # API incompatibilities, maybe?
++
++  pythonImportsCheck = [ "apt_offline_core" ];
 +
 +  meta = {
-+    homepage = "https://salsa.debian.org/apt-team/apt";
-+    description = "Command-line package management tools used on Debian-based systems";
-+    changelog = "https://salsa.debian.org/apt-team/apt/-/raw/${finalAttrs.version}/debian/changelog";
-+    license = with lib.licenses; [ gpl2Plus ];
-+    mainProgram = "apt";
++    homepage = "https://github.com/rickysarraf/apt-offline";
++    description = "Offline APT package manager";
++    license = with lib.licenses; [ gpl3Plus ];
++    mainProgram = "apt-offline";
 +    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.linux;
 +  };
-+})
-diff --git a/pkgs/tools/package-management/apt/default.nix b/pkgs/tools/package-management/apt/default.nix
++}
+diff --git a/pkgs/tools/misc/apt-offline/default.nix b/pkgs/tools/misc/apt-offline/default.nix
 deleted file mode 100644
-index 6991a5a3cd64..000000000000
---- a/pkgs/tools/package-management/apt/default.nix
+index 585033068d17..000000000000
+--- a/pkgs/tools/misc/apt-offline/default.nix
 +++ /dev/null
-@@ -1,87 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, bzip2
--, cmake
--, curl
--, db
--, docbook_xml_dtd_45
--, docbook_xsl
--, dpkg
--, gnutls
--, gtest
--, libgcrypt
--, libseccomp
--, libtasn1
--, libxslt
--, lz4
--, perlPackages
--, pkg-config
--, triehash
--, udev
--, xxHash
--, xz
--, zstd
--, withDocs ? true , w3m, doxygen
--, withNLS ? true , gettext
--}:
+@@ -1,40 +0,0 @@
+-{ lib, fetchFromGitHub, python3Packages, nix-update-script, gnupg }:
 -
--stdenv.mkDerivation rec {
--  pname = "apt";
--  version = "2.7.6";
+-python3Packages.buildPythonApplication rec {
+-  pname = "apt-offline";
+-  version = "1.8.4";
 -
--  src = fetchurl {
--    url = "mirror://debian/pool/main/a/apt/apt_${version}.tar.xz";
--    hash = "sha256-hoP1Tv8L9U5R4CWzSL0HdND9Q3eZYW9IUSlWzxXAX2c=";
+-  src = fetchFromGitHub {
+-    owner = "rickysarraf";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "RBf/QG0ewLS6gnQTBXi0I18z8QrxoBAqEXZ7dro9z5A=";
 -  };
 -
--  nativeBuildInputs = [
--    cmake
--    gtest
--    libxslt.bin
--    pkg-config
--    triehash
--  ];
+-  postPatch = ''
+-    substituteInPlace org.debian.apt.aptoffline.policy \
+-      --replace /usr/bin/ "$out/bin"
 -
--  buildInputs = [
--    bzip2
--    curl
--    db
--    dpkg
--    gnutls
--    libgcrypt
--    libseccomp
--    libtasn1
--    lz4
--    perlPackages.perl
--    udev
--    xxHash
--    xz
--    zstd
--  ] ++ lib.optionals withDocs [
--    docbook_xml_dtd_45
--    doxygen
--    perlPackages.Po4a
--    w3m
--  ] ++ lib.optionals withNLS [
--    gettext
--  ];
+-    substituteInPlace apt_offline_core/AptOfflineCoreLib.py \
+-      --replace /usr/bin/gpgv "${gnupg}/bin/gpgv"
+-  '';
 -
--  cmakeFlags = [
--    "-DBERKELEY_INCLUDE_DIRS=${db.dev}/include"
--    "-DDOCBOOK_XSL=${docbook_xsl}/share/xml/docbook-xsl"
--    "-DGNUTLS_INCLUDE_DIR=${gnutls.dev}/include"
--    "-DROOT_GROUP=root"
--    "-DUSE_NLS=${if withNLS then "ON" else "OFF"}"
--    "-DWITH_DOC=${if withDocs then "ON" else "OFF"}"
--  ];
+-  preFixup = ''
+-    rm "$out/bin/apt-offline-gui"
+-    rm "$out/bin/apt-offline-gui-pkexec"
+-  '';
+-
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "apt_offline_core" ];
+-
+-  passthru.updateScript = nix-update-script { };
 -
 -  meta = with lib; {
--    homepage = "https://salsa.debian.org/apt-team/apt";
--    description = "Command-line package management tools used on Debian-based systems";
--    changelog = "https://salsa.debian.org/apt-team/apt/-/raw/${version}/debian/changelog";
--    license = licenses.gpl2Plus;
+-    homepage = "https://github.com/rickysarraf/apt-offline";
+-    description = "Offline APT package manager";
+-    license = licenses.gpl3;
+-    maintainers = [ ];
 -    platforms = platforms.linux;
--    maintainers = with maintainers; [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0031ff1a5ec3..893dbc992dad 100644
+index 893dbc992dad..394131f8ba85 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -40290,8 +40290,6 @@ with pkgs;
+@@ -3252,8 +3252,6 @@ with pkgs;
  
-   eiciel = callPackage ../tools/filesystems/eiciel { };
+   apt-cacher-ng = callPackage ../servers/http/apt-cacher-ng { };
  
--  apt = callPackage ../tools/package-management/apt { };
+-  apt-offline = callPackage ../tools/misc/apt-offline { };
 -
-   apx = callPackage ../tools/package-management/apx { };
+   aptly = callPackage ../tools/misc/aptly { };
  
-   dpkg = callPackage ../tools/package-management/dpkg { };
+   ArchiSteamFarm = callPackage ../applications/misc/ArchiSteamFarm { };

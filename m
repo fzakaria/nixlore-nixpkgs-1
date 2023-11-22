@@ -1,15 +1,17 @@
-From: "c4lliope" <c4lliope@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Enable `wxWebView` in `wxGTK32`.
-Date: Wed, 22 Nov 2023 03:22:02 +0000
-Message-ID: <268348.c1822028363@nixpkgs.nixlore.dev>
-In-Reply-To: <268348@nixpkgs.nixlore.dev>
-References: <268348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapNeovimUnstable: add appName option
+Date: Wed, 22 Nov 2023 07:08:42 +0000
+Message-ID: <268412.c1822222001@nixpkgs.nixlore.dev>
+In-Reply-To: <268412@nixpkgs.nixlore.dev>
+References: <268412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268348#issuecomment-1822028363
-X-GitHub-Login: c4lliope
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268412#issuecomment-1822222001
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased. I did so this morning also to bypass a changelog collision. Hope this rebase succeeds then.
+> by "an alias" do you refer to `ln -s $out/bin/nvim $out/bin/${appName}` ? I would put it in a fixupPhase. `mv bin/nvim bin/${appName}` for instance. The `nvim` executable must disappear if you create an appname version of it else you will get "nvim" collisions (you might have some for the providers too, I had not put #190812 in case someone relied on those but we might be able to remove them).
+
+Makes sense. I'll close this and add a section to the docs in a separate PR.

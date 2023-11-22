@@ -1,17 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] cp-p: init
-Date: Wed, 22 Nov 2023 07:34:28 +0000
-Message-ID: <269005.r1743730398@nixpkgs.nixlore.dev>
-In-Reply-To: <269005@nixpkgs.nixlore.dev>
-References: <269005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.gitdb: 4.0.10 -> 4.0.11
+Date: Wed, 22 Nov 2023 07:36:32 +0000
+Message-ID: <268913.merged.1700638592@nixpkgs.nixlore.dev>
+In-Reply-To: <268913@nixpkgs.nixlore.dev>
+References: <268913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269005#pullrequestreview-1743730398
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268913
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The scripts also depend on coreutils to be in `$PATH`, so it's probably best to [resholve](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/misc/resholve/README.md) it.
+Merged into master as 6cf687b12d174a064c81bb79d5be1299cfcd42f3.

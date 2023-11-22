@@ -1,47 +1,17 @@
-From: "noisersup" <patryk@kwiatek.xyz>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferretdb: 1.14.0 -> 1.15.0
-Date: Wed, 22 Nov 2023 11:30:23 +0000
-Message-ID: <269168.patch.b2b85c4f11a6@nixpkgs.nixlore.dev>
-In-Reply-To: <269168@nixpkgs.nixlore.dev>
-References: <269168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] pdk: init at 3.0.0
+Date: Wed, 22 Nov 2023 11:31:38 +0000
+Message-ID: <269137.r1744171989@nixpkgs.nixlore.dev>
+In-Reply-To: <269137@nixpkgs.nixlore.dev>
+References: <269137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269168/commits/b2b85c4f11a68d6956ca0022eaba5ff29f74685f
-X-GitHub-Login: noisersup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269137#pullrequestreview-1744171989
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/ferretdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
-index ba46d7f01289..ba678355033e 100644
---- a/pkgs/servers/nosql/ferretdb/default.nix
-+++ b/pkgs/servers/nosql/ferretdb/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGo121Module rec {
-   pname = "ferretdb";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "FerretDB";
-     repo = "FerretDB";
-     rev = "v${version}";
--    hash = "sha256-x5In8cBRki3rHaAB+iSglL19UCD8DtITr5gjb8KKuAw=";
-+    hash = "sha256-J9pY84jaVsi31XdoAh3+fNgFNS88Nxxcs+hRV+bPn/M=";
-   };
- 
-   postPatch = ''
-@@ -20,7 +20,7 @@ buildGo121Module rec {
-     echo nixpkgs     > build/version/package.txt
-   '';
- 
--  vendorHash = "sha256-0DFNDfJmBFpgzarg9FaGb8GV11LhA1N8oq0kSXIWxi8=";
-+  vendorHash = "sha256-NDLxf8aobamtR5/xn7YPgWQid4NZvj7v249tP1VGXfs=";
- 
-   CGO_ENABLED = 0;
- 
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>

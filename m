@@ -1,80 +1,34 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] gnatcoll-*: 23.0.0 -> 24.0.0
-Date: Wed, 22 Nov 2023 10:39:27 +0000
-Message-ID: <269160.patch.47a20307b715@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] emacs.pkgs.ada-mode: fix installPhase
+Date: Wed, 22 Nov 2023 10:39:28 +0000
+Message-ID: <269160.patch.697f2b77b6f4@nixpkgs.nixlore.dev>
 In-Reply-To: <269160@nixpkgs.nixlore.dev>
 References: <269160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269160/commits/47a20307b71522a9f4851f74f40c3245ec469b02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269160/commits/697f2b77b6f4e04ec04652c6a474f7dc5ee3a03d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The invocation of the install.sh script changed in 8.1.0 or 8.0 to no
+longer accept the --prefix flag, instead the path needs to be given as
+the first argument alone.
 ---
- pkgs/development/libraries/ada/gnatcoll/bindings.nix | 4 ++--
- pkgs/development/libraries/ada/gnatcoll/core.nix     | 4 ++--
- pkgs/development/libraries/ada/gnatcoll/db.nix       | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ .../applications/editors/emacs/elisp-packages/elpa-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ada/gnatcoll/bindings.nix b/pkgs/development/libraries/ada/gnatcoll/bindings.nix
-index 146bf1091a70..c8896c14c32f 100644
---- a/pkgs/development/libraries/ada/gnatcoll/bindings.nix
-+++ b/pkgs/development/libraries/ada/gnatcoll/bindings.nix
-@@ -34,13 +34,13 @@ in
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+index 84c991ad17c2..2a6cb016cdc8 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+@@ -98,7 +98,7 @@ self: let
+         '';
  
- stdenv.mkDerivation rec {
-   pname = "gnatcoll-${component}";
--  version = "23.0.0";
-+  version = "24.0.0";
+         postInstall = (old.postInstall or "") + "\n" + ''
+-          ./install.sh --prefix=$out
++          ./install.sh "$out"
+         '';
  
-   src = fetchFromGitHub {
-     owner = "AdaCore";
-     repo = "gnatcoll-bindings";
-     rev = "v${version}";
--    sha256 = "1jnnfsvll4jh6ip0fww4mh2cm61h7dzpxz3zaa2psrc1w54x34nn";
-+    sha256 = "00aakpmr67r72l1h3jpkaw83p1a2mjjvfk635yy5c1nss3ji1qjm";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/ada/gnatcoll/core.nix b/pkgs/development/libraries/ada/gnatcoll/core.nix
-index 171e9b99eec3..7fdd4e99d550 100644
---- a/pkgs/development/libraries/ada/gnatcoll/core.nix
-+++ b/pkgs/development/libraries/ada/gnatcoll/core.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnatcoll-core";
--  version = "23.0.0";
-+  version = "24.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "AdaCore";
-     repo = "gnatcoll-core";
-     rev = "v${version}";
--    sha256 = "11q66xszqvpc9jyyzivcakik27d23yniahjdznb47wyqkxphm1dl";
-+    sha256 = "1cks2w0inj9hvamsdxjriwxnx1igmx2khhr6kwxshsl30rs8nzvb";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/ada/gnatcoll/db.nix b/pkgs/development/libraries/ada/gnatcoll/db.nix
-index 6b4ce3677d1f..6eacff1ddb82 100644
---- a/pkgs/development/libraries/ada/gnatcoll/db.nix
-+++ b/pkgs/development/libraries/ada/gnatcoll/db.nix
-@@ -55,13 +55,13 @@ stdenv.mkDerivation rec {
-     if onlyExecutable
-     then builtins.replaceStrings [ "_" ] [ "-" ] component
-     else "gnatcoll-${component}";
--  version = "23.0.0";
-+  version = "24.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "AdaCore";
-     repo = "gnatcoll-db";
-     rev = "v${version}";
--    sha256 = "1j77ina17myahlsvbyiycgxkncd7ijc7jrvzwa4gagx0fwjk7prh";
-+    sha256 = "0jq76s4s7q2x93jh8la6r0i3jkpvgsfj12vbbaqabh410xccyr3p";
-   };
- 
-   # Link executables dynamically unless specified by the platform,
+         meta = old.meta // {

@@ -1,20 +1,19 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] normcap: refactor, wrap with runtime inputs, enable checks, add maintainer
-Date: Wed, 22 Nov 2023 19:32:48 +0000
-Message-ID: <268840.c1823398499@nixpkgs.nixlore.dev>
-In-Reply-To: <268840@nixpkgs.nixlore.dev>
-References: <268840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] llvmPackages: Deduping
+Date: Wed, 22 Nov 2023 19:41:52 +0000
+Message-ID: <268812.r1745272187@nixpkgs.nixlore.dev>
+In-Reply-To: <268812@nixpkgs.nixlore.dev>
+References: <268812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268840#issuecomment-1823398499
-X-GitHub-Login: TheBrainScrambler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268812#pullrequestreview-1745272187
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Cool! I like incremental deduplication
 
-- normcap
-- normcap.dist
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

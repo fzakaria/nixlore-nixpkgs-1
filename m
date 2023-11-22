@@ -1,79 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python311Packages.ical: 5.1.1 -> 6.1.0
-Date: Wed, 22 Nov 2023 23:33:26 +0000
-Message-ID: <269335.patch.e3240328ea2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python311Packages.gcal-sync: 5.0.0 -> 6.0.1
+Date: Wed, 22 Nov 2023 23:33:27 +0000
+Message-ID: <269335.patch.ae397fd2c82d@nixpkgs.nixlore.dev>
 In-Reply-To: <269335@nixpkgs.nixlore.dev>
 References: <269335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269335/commits/e3240328ea2f144b30b182a6f2021a7b36fc3c86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269335/commits/ae397fd2c82dc7bf5364c8e5f748a2d1ae8a891c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/allenporter/ical/releases/tag/6.0.0
-https://github.com/allenporter/ical/releases/tag/6.1.0
-(cherry picked from commit 5614bbae90face6f6b2195c7be1361ed65ed60f6)
+https://github.com/allenporter/gcal_sync/releases/tag/6.0.0
+https://github.com/allenporter/gcal_sync/releases/tag/6.0.1
+(cherry picked from commit be884b15c483ca7b1cdda519352b92bda8510c41)
 ---
- pkgs/development/python-modules/ical/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/gcal-sync/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
-index 8da513c5b787..b0ae3c59c6b8 100644
---- a/pkgs/development/python-modules/ical/default.nix
-+++ b/pkgs/development/python-modules/ical/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, python-dateutil
- , buildPythonPackage
- , emoji
- , fetchFromGitHub
-@@ -13,13 +12,15 @@
+diff --git a/pkgs/development/python-modules/gcal-sync/default.nix b/pkgs/development/python-modules/gcal-sync/default.nix
+index b62a8867698b..873a047b434c 100644
+--- a/pkgs/development/python-modules/gcal-sync/default.nix
++++ b/pkgs/development/python-modules/gcal-sync/default.nix
+@@ -9,12 +9,13 @@
+ , pytest-asyncio
  , pytestCheckHook
  , pythonOlder
- , pythonRelaxDepsHook
-+, python-dateutil
- , pyyaml
 +, setuptools
  }:
  
  buildPythonPackage rec {
-   pname = "ical";
--  version = "5.1.1";
+   pname = "gcal-sync";
+-  version = "5.0.0";
 -  format = "setuptools";
-+  version = "6.1.0";
++  version = "6.0.1";
 +  pyproject = true;
  
    disabled = pythonOlder "3.10";
  
-@@ -27,11 +28,12 @@ buildPythonPackage rec {
+@@ -22,9 +23,13 @@ buildPythonPackage rec {
      owner = "allenporter";
-     repo = pname;
+     repo = "gcal_sync";
      rev = "refs/tags/${version}";
--    hash = "sha256-ewKQzjtVgx9c6h67epgFNhY4MjR7kFNCr4EKZ+UF2xA=";
-+    hash = "sha256-1tf/R9CridAdNkS6/G0C1v+lZghS7WV5MVnVuBv1zvI=";
+-    hash = "sha256-vlPAAGY6h/nV9bNOUXharm1aeKfaL7ImzbvAPlpMV5k=";
++    hash = "sha256-8ye15xn6h2YOMQTC1iJtY05WXe4bKyOn3tvPfNdS3y0=";
    };
  
-   nativeBuildInputs = [
-     pythonRelaxDepsHook
++  nativeBuildInputs = [
 +    setuptools
-   ];
- 
-   pythonRelaxDeps = [
-@@ -39,7 +41,6 @@ buildPythonPackage rec {
-   ];
- 
++  ];
++
    propagatedBuildInputs = [
--    emoji
-     python-dateutil
-     tzdata
-     pydantic
-@@ -47,6 +48,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    emoji
-     freezegun
-     pytest-asyncio
-     pytest-benchmark
+     aiohttp
+     ical

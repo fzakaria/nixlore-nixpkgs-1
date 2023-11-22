@@ -1,15 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scryer-prolog: 0.9.2 -> 0.9.3
-Date: Wed, 22 Nov 2023 14:26:45 +0000
-Message-ID: <265825.merged.1700663205@nixpkgs.nixlore.dev>
-In-Reply-To: <265825@nixpkgs.nixlore.dev>
-References: <265825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feather: init at 2.5.2
+Date: Wed, 22 Nov 2023 14:59:33 +0000
+Message-ID: <265694.c1822932428@nixpkgs.nixlore.dev>
+In-Reply-To: <265694@nixpkgs.nixlore.dev>
+References: <265694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265825
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265694#issuecomment-1822932428
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d5ad96daafedb2d5c49ab204db57d97168900a5.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1245

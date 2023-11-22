@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.junit2html: refactor
-Date: Wed, 22 Nov 2023 07:29:29 +0000
-Message-ID: <269039.merged.1700638169@nixpkgs.nixlore.dev>
-In-Reply-To: <269039@nixpkgs.nixlore.dev>
-References: <269039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] cp-p: init
+Date: Wed, 22 Nov 2023 07:34:28 +0000
+Message-ID: <269005.r1743730398@nixpkgs.nixlore.dev>
+In-Reply-To: <269005@nixpkgs.nixlore.dev>
+References: <269005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269039
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269005#pullrequestreview-1743730398
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1308d628e8d1b82b8601b5b9233460f8cd5075e0.
+Changes requested.
+
+The scripts also depend on coreutils to be in `$PATH`, so it's probably best to [resholve](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/misc/resholve/README.md) it.

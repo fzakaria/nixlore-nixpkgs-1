@@ -1,15 +1,15 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cutter: fix build; switch from qt5 to qt6
-Date: Wed, 22 Nov 2023 14:14:13 +0000
-Message-ID: <268874.c1822852334@nixpkgs.nixlore.dev>
-In-Reply-To: <268874@nixpkgs.nixlore.dev>
-References: <268874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilaway: init at unstable-2023-11-17
+Date: Wed, 22 Nov 2023 14:14:29 +0000
+Message-ID: <268970.merged.1700662469@nixpkgs.nixlore.dev>
+In-Reply-To: <268970@nixpkgs.nixlore.dev>
+References: <268970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268874#issuecomment-1822852334
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268970
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea, I just tried to build it and looked at what include files were missing. However, I've now switched to a cleaner fix written by Cutter developers.
+Merged into master as 82cce7df14d2bcec4c5622475d8434d462307578.

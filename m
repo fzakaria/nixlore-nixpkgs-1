@@ -1,17 +1,15 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pot: 2.6.6 -> 2.7.0
-Date: Wed, 22 Nov 2023 20:41:22 +0000
-Message-ID: <268484.r1745343510@nixpkgs.nixlore.dev>
-In-Reply-To: <268484@nixpkgs.nixlore.dev>
-References: <268484@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Wootomation
+Date: Wed, 22 Nov 2023 21:03:39 +0000
+Message-ID: <268537.c1823499909@nixpkgs.nixlore.dev>
+In-Reply-To: <268537@nixpkgs.nixlore.dev>
+References: <268537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268484#pullrequestreview-1745343510
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268537#issuecomment-1823499909
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-[pnpm-deps](https://github.com/NixOS/nixpkgs/pull/268484/checks?check_run_id=18824536514)
+Tried to package it, but it seems like one of the node dependencies, `tauri-plugin-log` is a git dependency and it doesn't have a `package-lock.json`. This makes it throw an error, so I couldn't go any further.

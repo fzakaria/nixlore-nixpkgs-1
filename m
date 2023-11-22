@@ -1,25 +1,19 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/starship: change module logic that sets STARSHIP_CONFIG to not override user config
-Date: Wed, 22 Nov 2023 17:16:10 +0000
-Message-ID: <268156.rc1402439081@nixpkgs.nixlore.dev>
-In-Reply-To: <268156.patch.ed84add1578e@nixpkgs.nixlore.dev>
-References: <268156@nixpkgs.nixlore.dev> <268156.patch.ed84add1578e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins.Nvim-R: init at 2023-11-16
+Date: Wed, 22 Nov 2023 17:20:04 +0000
+Message-ID: <268384.c1823184904@nixpkgs.nixlore.dev>
+In-Reply-To: <268384@nixpkgs.nixlore.dev>
+References: <268384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268156#discussion_r1402439081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268384#issuecomment-1823184904
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
-> @@ -44,21 +44,27 @@ in
->    config = mkIf cfg.enable {
->      programs.bash.${initOption} = ''
->        if [[ $TERM != "dumb" ]]; then
-> -        export STARSHIP_CONFIG=${settingsFile}
-> +        if [[ ! -f "$HOME/.config/starship.toml" ]]; then
-
-this looks weird, aint that an XDG path ? shouldn't it be using `${XDG_CONFIG_HOME:-.config}` ? is it possible to ask the starship executable instead what settings it loaded ?
-
-Does  the home-manager module export STARSHIP_CONFIG ? in which case nixos could just set it conditionnally.
+ > I havent been able to test all that much
+ 
+ considering your change is a one-liner I guess not. I dont see why we should undergo the maintainance that comes with a new package if you weren't motivated enough to test it. 
+ 
+ TIP: `nix run nixpkgs#vimPluginsUpdater -- update` to actually generate the nix derivation that you can build and test

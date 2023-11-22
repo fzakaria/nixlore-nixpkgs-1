@@ -1,27 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmol: 16.1.43 -> 16.1.45
-Date: Wed, 22 Nov 2023 16:17:53 +0000
-Message-ID: <268453.r1744856260@nixpkgs.nixlore.dev>
-In-Reply-To: <268453@nixpkgs.nixlore.dev>
-References: <268453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/starship: change module logic that sets STARSHIP_CONFIG to not override user config
+Date: Wed, 22 Nov 2023 17:16:10 +0000
+Message-ID: <268156.rc1402439081@nixpkgs.nixlore.dev>
+In-Reply-To: <268156.patch.ed84add1578e@nixpkgs.nixlore.dev>
+References: <268156@nixpkgs.nixlore.dev> <268156.patch.ed84add1578e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268453#pullrequestreview-1744856260
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268156#discussion_r1402439081
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
+> @@ -44,21 +44,27 @@ in
+>    config = mkIf cfg.enable {
+>      programs.bash.${initOption} = ''
+>        if [[ $TERM != "dumb" ]]; then
+> -        export STARSHIP_CONFIG=${settingsFile}
+> +        if [[ ! -f "$HOME/.config/starship.toml" ]]; then
 
-LGTM
+this looks weird, aint that an XDG path ? shouldn't it be using `${XDG_CONFIG_HOME:-.config}` ? is it possible to ask the starship executable instead what settings it loaded ?
 
-Result of nixpkgs-review pr 268453 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-
-- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
-- jmol
-- labplot
-- sage
-- sageWithDoc
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Does  the home-manager module export STARSHIP_CONFIG ? in which case nixos could just set it conditionnally.

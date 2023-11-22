@@ -1,68 +1,52 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.ddterm: unbreak
-Date: Wed, 22 Nov 2023 18:41:44 +0000
-Message-ID: <269211.c1823291172@nixpkgs.nixlore.dev>
-In-Reply-To: <269211@nixpkgs.nixlore.dev>
-References: <269211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome.gnome-calculator: add itself to wrapper path
+Date: Wed, 22 Nov 2023 18:42:03 +0000
+Message-ID: <269258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269211#issuecomment-1823291172
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269258
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The revert would look something like this:
-```diff
-index e195ebc9b8e3..ec7148a6763f 100644
---- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-+++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-@@ -1,6 +1,7 @@
- { lib
- , ddcutil
- , easyeffects
-+, fetchpatch
- , gjs
- , glib
- , gnome
-@@ -49,9 +50,20 @@ super: lib.trivial.pipe super [
-   (patchExtension "ddterm@amezin.github.com" (old: {
-     nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
-     buildInputs = [ vte ];
-+    patches = [
-+      (fetchpatch {
-+        name = "use-same-gjs-interpreter-when-launching-script.patch";
-+        url = "https://github.com/ddterm/gnome-shell-extension-ddterm/commit/0a263a15a6ac82274ebf3e4f6b98e7b226e8188a.diff";
-+        hash = "sha256-pU1PbAPMRUvalLn+FxzLEW6EuJBi8hQFeV8iBymjRZc=";
-+        revert = true;
-+      })
-+    ];
-     postFixup = ''
-+      # fetchpatch strips file permission changes
-+      # https://github.com/NixOS/nixpkgs/issues/266556
-+      wrapGApp_() { chmod +x "$1" && wrapGApp "$1"; }
-       wrapGApp "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm"
--      wrapGApp "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/ddterm/app/dependencies-notification.js"
-+      wrapGApp_ "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/ddterm/app/dependencies-notification.js"
-     '';
-   }))
-```
-while a store-patch is much more succinct, but does not guarantee that the `${gappsWrapperArgs[@]}` `makeWrapper` arguments take effect.
-```diff
---- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-+++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-@@ -51,7 +51,10 @@ super: lib.trivial.pipe super [
-     buildInputs = [ vte ];
-     postFixup = ''
-       wrapGApp "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm"
--      wrapGApp "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/ddterm/app/dependencies-notification.js"
-+      substituteInPlace "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/ddterm/app/dependencies-notification.js" \
-+        --replace \
-+          'function get_interpreter() {' \
-+          'function get_interpreter() { return "${lib.getExe gjs}";'
-     '';
-   }))
-```
-[This line change](https://github.com/ddterm/gnome-shell-extension-ddterm/commit/0a263a15a6ac82274ebf3e4f6b98e7b226e8188a#diff-22378ea9dd56013e8579f5bc48a0f599955b6d8fe4d67bed5ab6b00ae2ce7a75R122) may indicate that the wrapper is not needed?
+## Description of changes
 
-Any preferences? I'd go for the latter option
+Search provider (in libexec) expects gnome-calculator to be in PATH, and this adds just that.
+
+This fixes calculator in gnome search.
+![image](https://github.com/NixOS/nixpkgs/assets/6453661/2c3d8fef-8ec8-4aab-bdd9-134c3e22632b)
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269258
+base-commit: 2858c280d22dd1a68d9da4ef84384eee1c130fb9

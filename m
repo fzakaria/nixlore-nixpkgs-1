@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains-toolbox: 2.1.0.18144 -> 2.1.1.18388
-Date: Wed, 22 Nov 2023 12:04:40 +0000
-Message-ID: <269175.patch.fe2c39b7e9d9@nixpkgs.nixlore.dev>
-In-Reply-To: <269175@nixpkgs.nixlore.dev>
-References: <269175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 0.11.5 -> 0.11.6
+Date: Wed, 22 Nov 2023 12:06:47 +0000
+Message-ID: <269140.r1744230687@nixpkgs.nixlore.dev>
+In-Reply-To: <269140@nixpkgs.nixlore.dev>
+References: <269140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269175/commits/fe2c39b7e9d9068febbe2369d7372e609cc54cb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269140#pullrequestreview-1744230687
+X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/jetbrains-toolbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
-index b3800d6c7e11..a5255eee366b 100644
---- a/pkgs/applications/misc/jetbrains-toolbox/default.nix
-+++ b/pkgs/applications/misc/jetbrains-toolbox/default.nix
-@@ -10,11 +10,11 @@
- }:
- let
-   pname = "jetbrains-toolbox";
--  version = "2.1.0.18144";
-+  version = "2.1.1.18388";
- 
-   src = fetchzip {
-     url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}.tar.gz";
--    sha256 = "sha256-K65naW+RWAy4uxQq2GQmL0kwCH+G73ez1kgTtnTwjEw=";
-+    sha256 = "sha256-E3pvuzZtK09jGwqkxwzkTUfgzsJMEUyd0Id5VbZdMlY=";
-     stripRoot = false;
-   };
- 
+Reviewed-by: ZenithalHourlyRate <ZenithalHourlyRate@users.noreply.github.com>

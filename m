@@ -1,15 +1,29 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: regression bcachefs cannot be used with /dev/disk/by-* anymore
-Date: Wed, 22 Nov 2023 15:37:05 +0000
-Message-ID: <268123.c1823002738@nixpkgs.nixlore.dev>
-In-Reply-To: <268123@nixpkgs.nixlore.dev>
-References: <268123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gupnp_1_6: 1.6.5 -> 1.6.6
+Date: Wed, 22 Nov 2023 16:00:05 +0000
+Message-ID: <268539.r1744798760@nixpkgs.nixlore.dev>
+In-Reply-To: <268539@nixpkgs.nixlore.dev>
+References: <268539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268123#issuecomment-1823002738
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268539#pullrequestreview-1744798760
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also affected by this on 23.11-beta https://github.com/NixOS/nixpkgs/issues/269218
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 268539 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
+
+- gnome.rygel
+- gnome.rygel.dev
+- gupnp-tools
+- gupnp_1_6
+- gupnp_1_6.dev
+- gupnp_1_6.devdoc
+- upnp-router-control
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localsend: fix mainProgram on linux
-Date: Wed, 22 Nov 2023 18:54:59 +0000
-Message-ID: <269239.closed.1700679299@nixpkgs.nixlore.dev>
-In-Reply-To: <269239@nixpkgs.nixlore.dev>
-References: <269239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluentd: fix service startup
+Date: Wed, 22 Nov 2023 18:56:25 +0000
+Message-ID: <269185.merged.1700679385@nixpkgs.nixlore.dev>
+In-Reply-To: <269185@nixpkgs.nixlore.dev>
+References: <269185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269239
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269185
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4648a958e3aaffd860ce26b79cbc67c6e4a02a71.

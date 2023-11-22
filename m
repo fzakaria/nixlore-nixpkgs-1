@@ -1,48 +1,17 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] muzika: migrate to prefetch-yarn-deps
-Date: Wed, 22 Nov 2023 22:31:28 +0000
-Message-ID: <269323.patch.862514ab2f90@nixpkgs.nixlore.dev>
-In-Reply-To: <269323@nixpkgs.nixlore.dev>
-References: <269323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.ddterm: unbreak
+Date: Wed, 22 Nov 2023 22:32:46 +0000
+Message-ID: <269211.c1823588200@nixpkgs.nixlore.dev>
+In-Reply-To: <269211@nixpkgs.nixlore.dev>
+References: <269211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269323/commits/862514ab2f906d0ea49318209e68493115c9a337
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269211#issuecomment-1823588200
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/muzika/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Wrapping will be almost certainly needed if the script uses any typelibs or settings schemas not used by GNOME Shell. If only glib typelibs are used, those should be available in gjs even without any extra environment variables. If the spawned process does not inherit environment variables from GNOME Shell, wrapper will be needed for any settings schemas.
 
-diff --git a/pkgs/applications/audio/muzika/default.nix b/pkgs/applications/audio/muzika/default.nix
-index 01f09a5bef92..6605ebc9dcca 100644
---- a/pkgs/applications/audio/muzika/default.nix
-+++ b/pkgs/applications/audio/muzika/default.nix
-@@ -2,7 +2,7 @@
- , desktop-file-utils
- , fetchFromGitHub
- , fetchYarnDeps
--, fixup_yarn_lock
-+, prefetch-yarn-deps
- , gjs
- , glib-networking
- , gobject-introspection
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     wrapGAppsHook4
-     yarn
-+    prefetch-yarn-deps
-   ];
- 
-   buildInputs = [
-@@ -61,7 +62,7 @@ stdenv.mkDerivation rec {
-   preConfigure = ''
-     export HOME="$PWD"
-     yarn config --offline set yarn-offline-mirror $yarnOfflineCache
--    ${fixup_yarn_lock}/bin/fixup_yarn_lock yarn.lock
-+    fixup-yarn-lock yarn.lock
-   '';
- 
-   mesonFlags = [
+But since it looks like the upstream patch was introduced because of NixOS in the first place, we might want to revert it upstream.

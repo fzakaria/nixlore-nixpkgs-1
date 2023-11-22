@@ -1,15 +1,17 @@
-From: "alejandrosame" <alejandrosame@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2311: Add release notes on lib
-Date: Wed, 22 Nov 2023 19:16:36 +0000
-Message-ID: <268871.reopened.1700680596@nixpkgs.nixlore.dev>
-In-Reply-To: <268871@nixpkgs.nixlore.dev>
-References: <268871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-hyprland: 1.2.4 -> 1.2.5
+Date: Wed, 22 Nov 2023 19:18:17 +0000
+Message-ID: <269054.r1745217733@nixpkgs.nixlore.dev>
+In-Reply-To: <269054@nixpkgs.nixlore.dev>
+References: <269054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268871
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269054#pullrequestreview-1745217733
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

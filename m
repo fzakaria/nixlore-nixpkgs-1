@@ -1,49 +1,89 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Kamila Borowska" <kamila@borowska.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.skytemple-files: fix build
-Date: Wed, 22 Nov 2023 14:10:17 +0000
-Message-ID: <269193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.skytemple-files: fix build
+Date: Wed, 22 Nov 2023 14:10:18 +0000
+Message-ID: <269193.patch.885db56d0e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <269193@nixpkgs.nixlore.dev>
+References: <269193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269193/commits/885db56d0e8a0fd755920293f352727d2c6e1880
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Pillow 10.1.0 broke skytemple, so I'm fixing it to work. ZHF: #265948
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269193
-base-commit: 67ac683847b8473533ed2ff403bc6400282e8137
+ .../python-modules/skytemple-files/default.nix    | 15 +++++++++++++++
+ .../python-modules/skytemple-rust/default.nix     | 13 ++++++++++++-
+ 2 files changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/skytemple-files/default.nix b/pkgs/development/python-modules/skytemple-files/default.nix
+index d6a56883bc46..a02b04675b1e 100644
+--- a/pkgs/development/python-modules/skytemple-files/default.nix
++++ b/pkgs/development/python-modules/skytemple-files/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , appdirs
+ , dungeon-eos
+ , explorerscript
+@@ -38,6 +39,20 @@ buildPythonPackage rec {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    # Necessary for skytemple-files to work with Pillow 10.1.0.
++    # https://github.com/SkyTemple/skytemple-files/issues/449
++    (fetchpatch {
++      url = "https://github.com/SkyTemple/skytemple-files/commit/5dc6477d5411b43b80ba79cdaf3521d75d924233.patch";
++      hash = "sha256-0511IRjOcQikhnbu3FkXn92mLAkO+kV9J94Z3f7EBcU=";
++      includes = ["skytemple_files/graphics/kao/_model.py"];
++    })
++    (fetchpatch {
++      url = "https://github.com/SkyTemple/skytemple-files/commit/9548f7cf3b1d834555b41497cfc0bddab10fd3f6.patch";
++      hash = "sha256-a3GeR5IxXRIKY7I6rhKbOcQnoKxtH7Xf3Wx/BRFQHSc=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace skytemple_files/patch/arm_patcher.py skytemple_files/data/data_cd/armips_importer.py \
+       --replace "exec_name = os.getenv(\"SKYTEMPLE_ARMIPS_EXEC\", f\"{prefix}armips\")" "exec_name = \"${armips}/bin/armips\""
+diff --git a/pkgs/development/python-modules/skytemple-rust/default.nix b/pkgs/development/python-modules/skytemple-rust/default.nix
+index ddf1866a1056..d10ad3b7d18d 100644
+--- a/pkgs/development/python-modules/skytemple-rust/default.nix
++++ b/pkgs/development/python-modules/skytemple-rust/default.nix
+@@ -3,6 +3,7 @@
+ , buildPythonPackage
+ , cargo
+ , fetchFromGitHub
++, fetchpatch
+ , libiconv
+ , Foundation
+ , rustPlatform
+@@ -28,13 +29,23 @@ buildPythonPackage rec {
+     hash = "sha256-KQA8dfHnuysx9EUySJXZ/52Hfq6AbALwkBp3B1WJJuc=";
+   };
+ 
++  patches = [
++    # Necessary for python3Packages.skytemple-files tests to pass.
++    # https://github.com/SkyTemple/skytemple-files/issues/449
++    (fetchpatch {
++      url = "https://github.com/SkyTemple/skytemple-rust/commit/eeeac215c58eda2375dc499aaa1950df0e859802.patch";
++      hash = "sha256-9oUrwI+ZMI0Pg8F/nzLkf0YNkO9WSMkUAqDk4GuGfQo=";
++      includes = [ "src/st_kao.rs" ];
++    })
++  ];
++
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Foundation ];
+   nativeBuildInputs = [ setuptools-rust rustPlatform.cargoSetupHook cargo rustc ];
+   propagatedBuildInputs = [ range-typed-integers ];
+ 
+   GETTEXT_SYSTEM = true;
+ 
+-  doCheck = false; # there are no tests
++  doCheck = false; # tests for this package are in skytemple-files package
+   pythonImportsCheck = [ "skytemple_rust" ];
+ 
+   meta = with lib; {

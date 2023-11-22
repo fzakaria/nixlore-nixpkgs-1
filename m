@@ -1,33 +1,49 @@
-From: "lcnbr" <lcnbr@users.noreply.github.com>
+From: "ivan770" <ivan770@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nsys-ui not seeing opengl
-Date: Wed, 22 Nov 2023 15:11:49 +0000
-Message-ID: <269215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mako: add mainProgram
+Date: Wed, 22 Nov 2023 15:17:36 +0000
+Message-ID: <269216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269215
-X-GitHub-Login: lcnbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269216
+X-GitHub-Login: ivan770
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-when launching nsys-ui from the cli, I get the following error:
+Added the `mainProgram` attribute to `mako`
 
-```
-Warning: Failed to get OpenGL version. OpenGL version 2.0 or higher is required.
-OpenGL version is too low (0). Falling back to Mesa software rendering.
-qt.qpa.wayland: Creating a fake screen in order for Qt not to crash
-qt.qpa.wayland: Creating a fake screen in order for Qt not to crash
-```
-### Steps To Reproduce
+## Things done
 
-I added the line `cudaPackages_12_2.cudatoolkit` to my nixos config: https://github.com/lcnbr/nixosConf/blob/ded6634f1d1edee1c24cdf2cc27e6556c17fd0bb/home-manager/packages/default.nix#L16C5-L16C34
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
+### Priorities
 
-### Notify maintainers
+Add a :+1: [reaction] to [pull requests you find important].
 
-@ConnorBaker @samuela @SomeoneSerge
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/269215
+GitHub: https://github.com/NixOS/nixpkgs/pull/269216
+base-commit: ef1e06441eb06fd11070b19d0a1fbb36f1ee04d3

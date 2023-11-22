@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyatag: 3.5.1 -> 0.3.7.1
-Date: Wed, 22 Nov 2023 15:38:05 +0000
-Message-ID: <269219.c1823004533@nixpkgs.nixlore.dev>
-In-Reply-To: <269219@nixpkgs.nixlore.dev>
-References: <269219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.ddterm: unbreak
+Date: Wed, 22 Nov 2023 15:38:24 +0000
+Message-ID: <269211.c1823005086@nixpkgs.nixlore.dev>
+In-Reply-To: <269211@nixpkgs.nixlore.dev>
+References: <269211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269219#issuecomment-1823004533
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269211#issuecomment-1823005086
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269219` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I don't know enough js nor gnome-shell to understand the issue. From what i gather i assume they want to run the script from js with the proper runtime instead of relying on its shebang?
 
-  5 packages built:
-
-- home-assistant-component-tests.atag
-- python310Packages.pyatag
-- python310Packages.pyatag.dist
-- python311Packages.pyatag
-- python311Packages.pyatag.dist
+Then a revert is better :+1:

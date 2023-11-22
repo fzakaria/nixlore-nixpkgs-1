@@ -1,15 +1,17 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unimatrix: init at unstable-2023-04-25
-Date: Tue, 21 Nov 2023 21:51:12 +0000
-Message-ID: <264716.c1821755677@nixpkgs.nixlore.dev>
-In-Reply-To: <264716@nixpkgs.nixlore.dev>
-References: <264716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyqt6: 6.5.2 -> 6.6.0
+Date: Wed, 22 Nov 2023 01:16:12 +0000
+Message-ID: <264877.r1743400709@nixpkgs.nixlore.dev>
+In-Reply-To: <264877@nixpkgs.nixlore.dev>
+References: <264877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264716#issuecomment-1821755677
-X-GitHub-Login: Anomalocaridid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264877#pullrequestreview-1743400709
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Approved.
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>

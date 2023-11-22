@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graphene-hardened-malloc: migrate to by-name, build light variant
-Date: Wed, 22 Nov 2023 14:59:32 +0000
-Message-ID: <266540.c1822932392@nixpkgs.nixlore.dev>
-In-Reply-To: <266540@nixpkgs.nixlore.dev>
-References: <266540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simp_le: 0.17.0 -> 0.20.0
+Date: Wed, 22 Nov 2023 15:01:32 +0000
+Message-ID: <266533.rc1402199940@nixpkgs.nixlore.dev>
+In-Reply-To: <266533.rc1402105778@nixpkgs.nixlore.dev>
+References: <266533@nixpkgs.nixlore.dev> <266533.rc1402105778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266540#issuecomment-1822932392
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266533#discussion_r1402199940
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/admin/simp_le/default.nix b/pkgs/tools/admin/simp_le/default.nix
+> @@ -17,10 +18,13 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +    runHook preCheck
+>      $out/bin/simp_le --test
+> +    runHook postCheck
+>    '';
+>  
+> -  propagatedBuildInputs = with python3Packages; [ acme setuptools-scm josepy idna ];
+> +
+> +  propagatedBuildInputs = with python3Packages; [ acme setuptools-scm josepy idna setuptools ];
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1245
+This is still unaddressed. I doubt that `setuptools` is a runtime dependency.

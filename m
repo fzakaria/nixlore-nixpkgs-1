@@ -1,19 +1,30 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimal-bootstrap.mes: 0.24.2 -> 0.25
-Date: Wed, 22 Nov 2023 17:42:32 +0000
-Message-ID: <268839.r1745013812@nixpkgs.nixlore.dev>
-In-Reply-To: <268839@nixpkgs.nixlore.dev>
-References: <268839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satty: init at 0.7.0
+Date: Wed, 22 Nov 2023 17:51:20 +0000
+Message-ID: <268980.rc1402478411@nixpkgs.nixlore.dev>
+In-Reply-To: <268980.patch.aa92c1f31747@nixpkgs.nixlore.dev>
+References: <268980@nixpkgs.nixlore.dev> <268980.patch.aa92c1f31747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268839#pullrequestreview-1745013812
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268980#discussion_r1402478411
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sa/satty/package.nix b/pkgs/by-name/sa/satty/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    glib
+> +    gtk4
+> +    libadwaita
+> +    pango
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Satty - A Screenshot Annotation Tool inspired by Swappy and Flameshot";
 
-Love the minimal-bootstrap project!
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+```suggestion
+    description = "A screenshot annotation tool inspired by Swappy and Flameshot";
+```
+See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes

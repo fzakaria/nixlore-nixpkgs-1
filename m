@@ -1,49 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.odp-amsterdam: update disabled
-Date: Wed, 22 Nov 2023 06:17:34 +0000
-Message-ID: <269120.patch.d8dda06d7da2@nixpkgs.nixlore.dev>
-In-Reply-To: <269120@nixpkgs.nixlore.dev>
-References: <269120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] pyqt6: 6.5.2 -> 6.6.0
+Date: Wed, 22 Nov 2023 06:19:07 +0000
+Message-ID: <269121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269120/commits/d8dda06d7da294d33705c552063baad86135042b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269121
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- adjust inputs
----
- pkgs/development/python-modules/odp-amsterdam/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-23.11`, triggered by a label in #264877.
 
-diff --git a/pkgs/development/python-modules/odp-amsterdam/default.nix b/pkgs/development/python-modules/odp-amsterdam/default.nix
-index 600db93a8ef0..7beb139c508f 100644
---- a/pkgs/development/python-modules/odp-amsterdam/default.nix
-+++ b/pkgs/development/python-modules/odp-amsterdam/default.nix
-@@ -8,14 +8,15 @@
- , pytest-asyncio
- , pytestCheckHook
- , pytz
-+, yarl
- }:
- 
- buildPythonPackage rec {
-   pname = "odp-amsterdam";
-   version = "6.0.0";
--  format = "pyproject";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "klaasnicolaas";
-@@ -37,6 +38,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     aiohttp
-     pytz
-+    yarl
-   ];
- 
-   nativeCheckInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269121
+base-commit: 2b6bc00026d2d5fe137455f6e843b9451c771622

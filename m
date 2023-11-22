@@ -1,15 +1,20 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/systemd: Refactor & link manpages in option descriptions
-Date: Wed, 22 Nov 2023 12:44:25 +0000
-Message-ID: <268997.c1822704860@nixpkgs.nixlore.dev>
-In-Reply-To: <268997@nixpkgs.nixlore.dev>
-References: <268997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normcap: refactor, wrap with runtime inputs, enable checks, add maintainer
+Date: Wed, 22 Nov 2023 12:48:22 +0000
+Message-ID: <268840.c1822710471@nixpkgs.nixlore.dev>
+In-Reply-To: <268840@nixpkgs.nixlore.dev>
+References: <268840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268997#issuecomment-1822704860
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268840#issuecomment-1822710471
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Rebased due to eval failure)
+Result of `nixpkgs-review pr 268840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- normcap
+- normcap.dist

@@ -1,41 +1,78 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python311Packages.aiocomelit: 0.5.0 -> 0.6.0
-Date: Wed, 22 Nov 2023 16:05:24 +0000
-Message-ID: <269229.patch.d26a220d3b33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python311Packages.ical: 5.1.1 -> 6.1.0
+Date: Wed, 22 Nov 2023 16:05:25 +0000
+Message-ID: <269229.patch.5614bbae90fa@nixpkgs.nixlore.dev>
 In-Reply-To: <269229@nixpkgs.nixlore.dev>
 References: <269229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269229/commits/d26a220d3b33680c6117186ebadb0d0d1ea0fc8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269229/commits/5614bbae90face6f6b2195c7be1361ed65ed60f6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/chemelli74/aiocomelit/blob/0.6.0/CHANGELOG.md
+https://github.com/allenporter/ical/releases/tag/6.0.0
+https://github.com/allenporter/ical/releases/tag/6.1.0
 ---
- pkgs/development/python-modules/aiocomelit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ical/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiocomelit/default.nix b/pkgs/development/python-modules/aiocomelit/default.nix
-index 86cc79d62699..82007382c23a 100644
---- a/pkgs/development/python-modules/aiocomelit/default.nix
-+++ b/pkgs/development/python-modules/aiocomelit/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
+index 8da513c5b787..b0ae3c59c6b8 100644
+--- a/pkgs/development/python-modules/ical/default.nix
++++ b/pkgs/development/python-modules/ical/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, python-dateutil
+ , buildPythonPackage
+ , emoji
+ , fetchFromGitHub
+@@ -13,13 +12,15 @@
+ , pytestCheckHook
+ , pythonOlder
+ , pythonRelaxDepsHook
++, python-dateutil
+ , pyyaml
++, setuptools
+ }:
  
  buildPythonPackage rec {
-   pname = "aiocomelit";
--  version = "0.5.0";
-+  version = "0.6.0";
-   format = "pyproject";
+   pname = "ical";
+-  version = "5.1.1";
+-  format = "setuptools";
++  version = "6.1.0";
++  pyproject = true;
  
    disabled = pythonOlder "3.10";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "chemelli74";
-     repo = "aiocomelit";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2wdgG22/Cln5uWQoT3Fs9tOLgB1X8J6AEqxV5R+lqno=";
-+    hash = "sha256-bs+iSe4vu0ej4SQww6mvQqboVKfQrkd9OirBLGbU3gs=";
+ 
+@@ -27,11 +28,12 @@ buildPythonPackage rec {
+     owner = "allenporter";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ewKQzjtVgx9c6h67epgFNhY4MjR7kFNCr4EKZ+UF2xA=";
++    hash = "sha256-1tf/R9CridAdNkS6/G0C1v+lZghS7WV5MVnVuBv1zvI=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
+     pythonRelaxDepsHook
++    setuptools
+   ];
+ 
+   pythonRelaxDeps = [
+@@ -39,7 +41,6 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    emoji
+     python-dateutil
+     tzdata
+     pydantic
+@@ -47,6 +48,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    emoji
+     freezegun
+     pytest-asyncio
+     pytest-benchmark

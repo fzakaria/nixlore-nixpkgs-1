@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "quickdudley" <quickdudley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git-cola: 4.2.1 -> 4.4.0
-Date: Wed, 22 Nov 2023 20:32:43 +0000
-Message-ID: <268577.merged.1700685163@nixpkgs.nixlore.dev>
-In-Reply-To: <268577@nixpkgs.nixlore.dev>
-References: <268577@nixpkgs.nixlore.dev>
+Subject: Re: ibus libpinyin not translating keypresses
+Date: Wed, 22 Nov 2023 20:43:06 +0000
+Message-ID: <268611.c1823479739@nixpkgs.nixlore.dev>
+In-Reply-To: <268611@nixpkgs.nixlore.dev>
+References: <268611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268577
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268611#issuecomment-1823479739
+X-GitHub-Login: quickdudley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af3fe78509c6df2dad1fbaec0cb90f2558b5211b.
+I can no longer replicate it.

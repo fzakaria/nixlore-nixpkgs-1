@@ -1,73 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] home-assistant: 2023.11.2 -> 2023.11.3
-Date: Wed, 22 Nov 2023 23:33:31 +0000
-Message-ID: <269335.patch.21dc4451925e@nixpkgs.nixlore.dev>
-In-Reply-To: <269335@nixpkgs.nixlore.dev>
-References: <269335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydrus: 552 -> 553
+Date: Wed, 22 Nov 2023 23:34:26 +0000
+Message-ID: <269336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269335/commits/21dc4451925e8585e2b11a15f8fd9f8ba9514896
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269336
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2023.11.3
-(cherry picked from commit 9952892cb68c376738d1b18ffbe1099139483864)
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- pkgs/servers/home-assistant/default.nix            | 6 +++---
- 2 files changed, 5 insertions(+), 4 deletions(-)
+Diff: https://github.com/hydrusnetwork/hydrus/compare/refs/tags/v552...v553
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 5c2a067b3f28..0ed97c596724 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
- 
- {
--  version = "2023.11.2";
-+  version = "2023.11.3";
-   components = {
-     "3_day_blinds" = ps: with ps; [
-     ];
-@@ -4871,6 +4871,7 @@
-       pymitv
-     ];
-     "xmpp" = ps: with ps; [
-+      emoji
-       slixmpp
-     ];
-     "xs1" = ps: with ps; [
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 04485f013993..8f5768fbd2c1 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -324,7 +324,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
- 
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2023.11.2";
-+  hassVersion = "2023.11.3";
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -340,7 +340,7 @@ in python.pkgs.buildPythonApplication rec {
-   # Primary source is the pypi sdist, because it contains translations
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cnneRq0hIyvgKo0du/52ze0IVs8TgTPNQM3T1kyy03s=";
-+    hash = "sha256-llGHI6LVpTo9m2RMtcDSkW2wWraje2OkVFx5P7lzZ30=";
-   };
- 
-   # Secondary source is git for tests
-@@ -348,7 +348,7 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = "refs/tags/${version}";
--    hash = "sha256-OljfYmlXSJVoWWsd4jcSF4nI/FXHqRA8e4LN5AaPVv8=";
-+    hash = "sha256-KD53O+UlAjGfVGp4kbLgpgU7j0A+KqZZT492WmeCOnQ=";
-   };
- 
-   nativeBuildInputs = with python.pkgs; [
+## Description of changes
+
+Some nice bugfixes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269336
+base-commit: 3bfde9f7106b94cd81ba8c59bf225fb96521c87e

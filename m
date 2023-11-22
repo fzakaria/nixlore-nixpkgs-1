@@ -1,18 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Support setting machineId
-Date: Wed, 22 Nov 2023 12:15:59 +0000
-Message-ID: <268995.c1822662987@nixpkgs.nixlore.dev>
-In-Reply-To: <268995@nixpkgs.nixlore.dev>
-References: <268995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.tabula-py: 2.8.2 -> 2.9.0
+Date: Wed, 22 Nov 2023 12:24:37 +0000
+Message-ID: <268944.merged.1700655877@nixpkgs.nixlore.dev>
+In-Reply-To: <268944@nixpkgs.nixlore.dev>
+References: <268944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268995#issuecomment-1822662987
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268944
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After speaking about @flokli on this,
-
-@nbraud I would recommend the way forward is to document it in the NixOS manual about which situations may require to use a persistent `machine-id` you pass on the command line and to provide a simple snippet to do so.
-More involved situations should probably have an out-of-tree NixOS module to perform the regex testing if needed.
+Merged into master as 7ad2f0fbfc7fb2c6d020ec176655cd11c074966c.

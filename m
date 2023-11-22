@@ -1,58 +1,47 @@
-From: "axeltlarsson" <axeltlarsson@users.noreply.github.com>
+From: "noisersup" <noisersup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: tectonic
-Date: Wed, 22 Nov 2023 11:18:49 +0000
-Message-ID: <269167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ferretdb: 1.14.0 -> 1.15.0
+Date: Wed, 22 Nov 2023 11:30:22 +0000
+Message-ID: <269168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269167
-X-GitHub-Login: axeltlarsson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269168
+X-GitHub-Login: noisersup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. `nix shell nixpkgs#tectonic` on aarch64-darwin.
+## Things done
 
-### Build log
-```
-error: linking with `/nix/store/3fpl3hs6ii820yxp0rbafx5phnmj8ng7-clang-wrapper-16.0.6/bin/cc` failed: exit status: 1
-  |
-  = note: LC_ALL="C" PATH="/nix/store/2jdssgjk1i4gjz4w9k8nz3831wq7sxdw-rustc-1.73.0/lib/rustlib/aarch64-apple-darwin/bin:/nix/store/46zkgqp0wk7rwd2n7paa561ch5xjkkyz-cargo-1.73.0/bin:/nix/store/51dr5rx4c63z1h9qqlwpfnv73xg8kij6-cargo-auditable-0.6.1/bin:/nix/store/hglj9mby09jrbgxma6q0h0457kkb0a43-pkg-config-wrapper-0.29.2/bin:/nix/store/nghmh9gq10i38c696k1114iq1gc>
-  = note: Undefined symbols for architecture arm64:
-...
-```
-https://gist.github.com/AxelTLarsson/59c6d05fd38a65f2d22506e39da1b757
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-
-Tectonic fails to build on macOS Sonoma, aarch64-darwin.
-
-### Notify maintainers
-
-@lluchs @doronbehar
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.1.0, macOS 14.1.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - channels(axel): `""`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
 ### Priorities
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/269167
+GitHub: https://github.com/NixOS/nixpkgs/pull/269168
+base-commit: cb502b4d17fb2912444b0b6e9813f71ba2ebbfd9

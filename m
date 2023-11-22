@@ -1,46 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deltachat-desktop: 1.41.1 -> 1.41.4
-Date: Wed, 22 Nov 2023 17:36:38 +0000
-Message-ID: <269245.patch.4eb81e6784a9@nixpkgs.nixlore.dev>
-In-Reply-To: <269245@nixpkgs.nixlore.dev>
-References: <269245@nixpkgs.nixlore.dev>
+Subject: cudaPackages: document CUDA release deprecation, removal, and default version policy
+Date: Wed, 22 Nov 2023 17:39:39 +0000
+Message-ID: <269246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269245/commits/4eb81e6784a99411aff27395ad224fd4996fd083
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269246
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deltachat/deltachat-desktop/compare/v1.41.1...v1.41.4
+Currently, we don't have a policy for:
 
-Changelog: https://github.com/deltachat/deltachat-desktop/blob/v1.41.4/CHANGELOG.md
-(cherry picked from commit 8b636829b2b12104a42ed48fd7cf7267cf526764)
+1. Deprecation of CUDA releases.
+2. Removal of CUDA releases.
+3. When changing the default version of CUDA is acceptable.
+
+This is a tracking issue to provide a place to discuss solutions to these problems.
+
+Problems we've run into:
+
+1. Default capabilities are directly influenced by the CUDA version we support.
+2. No way for out-of-tree users to easily add their own modules.
+    - If we were to remove support for a release of CUDA, how would an out-of-tree user handle that? They would need to either fork Nixpkgs to add their own manifests etc. or use an older copy of Nixpkgs and back port whatever changes they need -- though this approach becomes very complicated if they try to back port changes related to the CUDA modules.
+
+@NixOS/cuda-maintainers any additional thoughts?
+
 ---
- .../instant-messengers/deltachat-desktop/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-index fea9da80d19e..c3117c80a8ae 100644
---- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-@@ -35,16 +35,16 @@ let
- in
- buildNpmPackage rec {
-   pname = "deltachat-desktop";
--  version = "1.41.1";
-+  version = "1.41.4";
- 
-   src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-desktop";
-     rev = "v${version}";
--    hash = "sha256-ITcBIm47OiGy/i6jnG6r1OoStjRPystOts6ViLioLNY=";
-+    hash = "sha256-T2EPCYQ2N414sUEqpXtx459sZZXOnHgXM0/dz3Wi9hw=";
-   };
- 
--  npmDepsHash = "sha256-+t6m2kDUOh6kIkbZgol/CQciDTxUZSkTr1amPywrMb4=";
-+  npmDepsHash = "sha256-q60qrTN6H1AfJGhula8dzRwnKw2l+X0BOIvnKZh5t2s=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+GitHub: https://github.com/NixOS/nixpkgs/issues/269246

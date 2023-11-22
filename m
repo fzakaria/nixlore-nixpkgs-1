@@ -1,15 +1,15 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] colloid-kde: unstable-2022-07-13 -> unstable-2023-07-04
-Date: Wed, 22 Nov 2023 10:15:26 +0000
-Message-ID: <264413.merged.1700648126@nixpkgs.nixlore.dev>
-In-Reply-To: <264413@nixpkgs.nixlore.dev>
-References: <264413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] graphite-kde-theme: 2022-02-08 -> unstable-2023-10-25
+Date: Wed, 22 Nov 2023 10:16:30 +0000
+Message-ID: <264422.merged.1700648190@nixpkgs.nixlore.dev>
+In-Reply-To: <264422@nixpkgs.nixlore.dev>
+References: <264422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264422
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd509de23e8c2e214ff35cb3a447c42c7a0fe4aa.
+Merged into master as 2c8d4198c86bee2e49267fa982283b9a39bed99c.

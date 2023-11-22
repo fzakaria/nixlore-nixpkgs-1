@@ -1,70 +1,52 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/lxd-ui: add a basic selenium test to check the UI is functioning
-Date: Wed, 22 Nov 2023 14:34:04 +0000
-Message-ID: <269199.patch.78f17a3aaa29@nixpkgs.nixlore.dev>
-In-Reply-To: <269199@nixpkgs.nixlore.dev>
-References: <269199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] akira-unstable: unbreak by removing vala-lint dependency
+Date: Wed, 22 Nov 2023 14:35:58 +0000
+Message-ID: <269200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269199/commits/78f17a3aaa292cb65b6141f8ee9e07a0ccf9976f
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269200
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/lxd/ui.nix | 33 ++++++++++++++++++++++++++++++++-
- 1 file changed, 32 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/tests/lxd/ui.nix b/nixos/tests/lxd/ui.nix
-index 86cb30d8c2b6..ff651725ba70 100644
---- a/nixos/tests/lxd/ui.nix
-+++ b/nixos/tests/lxd/ui.nix
-@@ -11,9 +11,37 @@ import ../make-test-python.nix ({ pkgs, lib, ... }: {
-       lxd.ui.enable = true;
-     };
- 
--    environment.systemPackages = [ pkgs.curl ];
-+    environment.systemPackages =
-+      let
-+        seleniumScript = pkgs.writers.writePython3Bin "selenium-script"
-+          {
-+            libraries = with pkgs.python3Packages; [ selenium ];
-+          } ''
-+          from selenium import webdriver
-+          from selenium.webdriver.common.by import By
-+          from selenium.webdriver.firefox.options import Options
-+          from selenium.webdriver.support.ui import WebDriverWait
-+
-+          options = Options()
-+          options.add_argument("--headless")
-+          service = webdriver.FirefoxService(executable_path="${lib.getExe pkgs.geckodriver}")  # noqa: E501
-+
-+          driver = webdriver.Firefox(options=options, service=service)
-+          driver.implicitly_wait(10)
-+          driver.get("https://localhost:8443/ui")
-+
-+          wait = WebDriverWait(driver, 60)
-+
-+          assert len(driver.find_elements(By.CLASS_NAME, "l-application")) > 0
-+          assert len(driver.find_elements(By.CLASS_NAME, "l-navigation__drawer")) > 0
-+
-+          driver.close()
-+        '';
-+      in
-+      with pkgs; [ curl firefox-unwrapped geckodriver seleniumScript ];
-   };
- 
-+
-   testScript = ''
-     machine.wait_for_unit("sockets.target")
-     machine.wait_for_unit("lxd.service")
-@@ -31,5 +59,8 @@ import ../make-test-python.nix ({ pkgs, lib, ... }: {
- 
-     # Ensure the endpoint returns an HTML page with 'LXD UI' in the title
-     machine.succeed("curl -kLs https://localhost:8443/ui | grep '<title>LXD UI</title>'")
-+
-+    # Ensure the application is actually rendered by the Javascript
-+    machine.succeed("PYTHONUNBUFFERED=1 selenium-script")
-   '';
- })
+ZHF #265948
+fixes https://hydra.nixos.org/build/241858923
+
+Our vala-lint seems hit by https://github.com/vala-lang/vala-lint/issues/181, (https://hydra.nixos.org/build/241858665)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269200
+base-commit: 0840c28c430f5ace0514f722965407e7616b5b46

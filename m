@@ -1,139 +1,37 @@
-From: "happysalada" <raphael@megzari.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/clamav: add fangfrisch updater
-Date: Wed, 22 Nov 2023 04:48:03 +0000
-Message-ID: <269112.patch.87cfb0758463@nixpkgs.nixlore.dev>
-In-Reply-To: <269112@nixpkgs.nixlore.dev>
-References: <269112@nixpkgs.nixlore.dev>
+Subject: Package... Misconfiguration? usb-modeswitch-data
+Date: Wed, 22 Nov 2023 04:51:41 +0000
+Message-ID: <269113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269112/commits/87cfb0758463dbf0202df2b591d97483dd48aedd
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269113
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/clamav.nix | 90 ++++++++++++++++++++++
- 1 file changed, 90 insertions(+)
+### Describe the bug
+When installing `usb-modeswitch-data` one would expect it to install the files as appropriate; specifically such that `udev` finds rules and is able to act on them. (Please rename the issue to somthing better, I couldn't think of anything)
 
-diff --git a/nixos/modules/services/security/clamav.nix b/nixos/modules/services/security/clamav.nix
-index a43435f2cdbb..c3893f4b09b2 100644
---- a/nixos/modules/services/security/clamav.nix
-+++ b/nixos/modules/services/security/clamav.nix
-@@ -15,6 +15,9 @@ let
- 
-   clamdConfigFile = pkgs.writeText "clamd.conf" (toKeyValue cfg.daemon.settings);
-   freshclamConfigFile = pkgs.writeText "freshclam.conf" (toKeyValue cfg.updater.settings);
-+  fangfrischConfigFile = pkgs.writeText "fangfrisch.conf" ''
-+    ${lib.generators.toINI {} cfg.fangfrisch.settings}
-+  '';
- in
- {
-   imports = [
-@@ -66,6 +69,36 @@ in
-           '';
-         };
-       };
-+      fangfrisch = {
-+        enable = mkEnableOption (lib.mdDoc "ClamAV fangfrisch updater");
-+
-+        interval = mkOption {
-+          type = types.str;
-+          default = "hourly";
-+          description = lib.mdDoc ''
-+            How often freshclam is invoked. See systemd.time(7) for more
-+            information about the format.
-+          '';
-+        };
-+
-+        settings = mkOption {
-+          type = lib.types.submodule {
-+            freeformType = with types; attrsOf (attrsOf (oneOf [ str int bool ]));
-+          };
-+          default = { };
-+          example = {
-+            securiteinfo = {
-+              enabled = "yes";
-+              customer_id = "your customer_id";
-+            };
-+          };
-+          description = lib.mdDoc ''
-+            fangfrisch configuration. Refer to <https://rseichter.github.io/fangfrisch/#_configuration>,
-+            for details on supported values.
-+            Note that by default urlhaus and sanesecurity are enabled.
-+          '';
-+        };
-+      };
-     };
-   };
- 
-@@ -98,6 +131,15 @@ in
-       DatabaseMirror = [ "database.clamav.net" ];
-     };
- 
-+    services.clamav.fangfrisch.settings = {
-+      DEFAULT.db_url = mkDefault "sqlite:////var/lib/clamav/fangfrisch_db.sqlite";
-+      DEFAULT.local_directory = mkDefault stateDir;
-+      DEFAULT.log_level = mkDefault "INFO";
-+      urlhaus.enabled = mkDefault "yes";
-+      urlhaus.max_size = mkDefault "2MB";
-+      sanesecurity.enabled = mkDefault "yes";
-+    };
-+
-     environment.etc."clamav/freshclam.conf".source = freshclamConfigFile;
-     environment.etc."clamav/clamd.conf".source = clamdConfigFile;
- 
-@@ -146,5 +188,53 @@ in
-         PrivateDevices = "yes";
-       };
-     };
-+
-+    systemd.services.clamav-fangfrisch-init = mkIf cfg.fangfrisch.enable {
-+      wantedBy = [ "multi-user.target" ];
-+      # if the sqlite file can be found assume the database has already been initialised
-+      script = ''
-+        db_url="${cfg.fangfrisch.settings.DEFAULT.db_url}"
-+        db_path="''${db_url#sqlite:///}"
-+
-+        if [ ! -f "$db_path" ]; then
-+          ${pkgs.fangfrisch}/bin/fangfrisch --conf ${fangfrischConfigFile} initdb
-+        fi
-+      '';
-+      serviceConfig = {
-+        Type = "oneshot";
-+        StateDirectory = "clamav";
-+        RuntimeDirectory = "clamav";
-+        User = clamavUser;
-+        Group = clamavGroup;
-+        PrivateTmp = "yes";
-+        PrivateDevices = "yes";
-+      };
-+    };
-+
-+    systemd.timers.clamav-fangfrisch = mkIf cfg.fangfrisch.enable {
-+      description = "Timer for ClamAV virus database updater (fangfrisch)";
-+      wantedBy = [ "timers.target" ];
-+      timerConfig = {
-+        OnCalendar = cfg.fangfrisch.interval;
-+        Unit = "clamav-fangfrisch.service";
-+      };
-+    };
-+
-+    systemd.services.clamav-fangfrisch = mkIf cfg.fangfrisch.enable {
-+      description = "ClamAV virus database updater (fangfrisch)";
-+      restartTriggers = [ fangfrischConfigFile ];
-+      after = [ "network-online.target" "clamav-fangfrisch-init.service" ];
-+
-+      serviceConfig = {
-+        Type = "oneshot";
-+        ExecStart = "${pkgs.fangfrisch}/bin/fangfrisch --conf ${fangfrischConfigFile} refresh";
-+        StateDirectory = "clamav";
-+        RuntimeDirectory = "clamav";
-+        User = clamavUser;
-+        Group = clamavGroup;
-+        PrivateTmp = "yes";
-+        PrivateDevices = "yes";
-+      };
-+    };
-   };
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `usb-modeswitch` and `usb-modeswitch-data`
+2. Connect a device that needs them to work
+3. It doesn't work
+
+### Expected behavior
+udev should detect the device being detected, and automatically run `usb-modeswitch` with the correct parameters to switch the device to the correct mode.
+
+So far as I can tell, this does not happen - `/etc/usb-modeswitch.d` is not populated and the rules for udev are not installed.
+
+### Notify maintainers
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269113

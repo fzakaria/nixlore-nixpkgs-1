@@ -1,22 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: fix risc-v build failure
-Date: Wed, 22 Nov 2023 12:43:24 +0000
-Message-ID: <268755.rc1401990215@nixpkgs.nixlore.dev>
-In-Reply-To: <268755.rc1401981347@nixpkgs.nixlore.dev>
-References: <268755@nixpkgs.nixlore.dev> <268755.rc1401981347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/systemd: Refactor & link manpages in option descriptions
+Date: Wed, 22 Nov 2023 12:44:25 +0000
+Message-ID: <268997.c1822704860@nixpkgs.nixlore.dev>
+In-Reply-To: <268997@nixpkgs.nixlore.dev>
+References: <268997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268755#discussion_r1401990215
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268997#issuecomment-1822704860
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-> @@ -138,6 +138,8 @@ stdenv.mkDerivation (finalAttrs: {
->      "CFLAGS=-D_FILE_OFFSET_BITS=64"
->      "CXXFLAGS=-D_FILE_OFFSET_BITS=64"
->    ]
-> +  # Workaround missing atomic ops with gcc <13
-
-The workaround is not harmful when using gcc 13, just unnecessary. I'll remove it from cmake and everywhere else after we switch to gcc 13
+(Rebased due to eval failure)

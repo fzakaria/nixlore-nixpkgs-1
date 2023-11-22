@@ -1,54 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python311Packages.zwave-js-server-python: 0.53.1 -> 0.54.0
-Date: Wed, 22 Nov 2023 16:05:29 +0000
-Message-ID: <269229.patch.ce47f8f7ae07@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] home-assistant: 2023.11.2 -> 2023.11.3
+Date: Wed, 22 Nov 2023 16:05:30 +0000
+Message-ID: <269229.patch.9952892cb68c@nixpkgs.nixlore.dev>
 In-Reply-To: <269229@nixpkgs.nixlore.dev>
 References: <269229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269229/commits/ce47f8f7ae07e2edcff8212cb5ea2eacb5742578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269229/commits/9952892cb68c376738d1b18ffbe1099139483864
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/zwave-js-server-python/releases/tag/0.54.0
+https://github.com/home-assistant/core/releases/tag/2023.11.3
 ---
- .../python-modules/zwave-js-server-python/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 3 ++-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-index 52f2422bab85..fbddedbe867f 100644
---- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
-+++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-@@ -6,12 +6,13 @@
- , pytest-aiohttp
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 5c2a067b3f28..0ed97c596724 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "zwave-js-server-python";
--  version = "0.53.1";
--  format = "setuptools";
-+  version = "0.54.0";
-+  pyproject = true;
+ {
+-  version = "2023.11.2";
++  version = "2023.11.3";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+@@ -4871,6 +4871,7 @@
+       pymitv
+     ];
+     "xmpp" = ps: with ps; [
++      emoji
+       slixmpp
+     ];
+     "xs1" = ps: with ps; [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 04485f013993..8f5768fbd2c1 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -324,7 +324,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   disabled = pythonOlder "3.11";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2023.11.2";
++  hassVersion = "2023.11.3";
  
-@@ -19,9 +20,13 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-WfKZraF/mh1YTgK2YXnP5JHqjj5oWI9PeZAvt75btr8=";
-+    hash = "sha256-FdA8GHwe/An53CqPxE6QUwXTxk3HSqLBrk1dMaVWamA=";
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -340,7 +340,7 @@ in python.pkgs.buildPythonApplication rec {
+   # Primary source is the pypi sdist, because it contains translations
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-cnneRq0hIyvgKo0du/52ze0IVs8TgTPNQM3T1kyy03s=";
++    hash = "sha256-llGHI6LVpTo9m2RMtcDSkW2wWraje2OkVFx5P7lzZ30=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     aiohttp
-     pydantic
+   # Secondary source is git for tests
+@@ -348,7 +348,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-OljfYmlXSJVoWWsd4jcSF4nI/FXHqRA8e4LN5AaPVv8=";
++    hash = "sha256-KD53O+UlAjGfVGp4kbLgpgU7j0A+KqZZT492WmeCOnQ=";
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [

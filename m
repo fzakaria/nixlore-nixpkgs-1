@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluentd: fix service startup
-Date: Wed, 22 Nov 2023 18:57:07 +0000
-Message-ID: <269185.c1823316543@nixpkgs.nixlore.dev>
-In-Reply-To: <269185@nixpkgs.nixlore.dev>
-References: <269185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] `lib.fileset.maybeMissing`: init
+Date: Wed, 22 Nov 2023 18:59:45 +0000
+Message-ID: <269259.merged.1700679585@nixpkgs.nixlore.dev>
+In-Reply-To: <269259@nixpkgs.nixlore.dev>
+References: <269259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269185#issuecomment-1823316543
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269259
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Merged into release-23.11 as 55824d399118f84cb428d9644a7fb94b4d374d40.

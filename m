@@ -1,39 +1,52 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nagios: 4.4.14 -> 4.5.0
-Date: Wed, 22 Nov 2023 23:25:14 +0000
-Message-ID: <269330.patch.f54615a134ea@nixpkgs.nixlore.dev>
-In-Reply-To: <269330@nixpkgs.nixlore.dev>
-References: <269330@nixpkgs.nixlore.dev>
+Subject: Documentation: jupyter doc & API discussion
+Date: Wed, 22 Nov 2023 23:26:04 +0000
+Message-ID: <269331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269330/commits/f54615a134ea34cad87d9fd09192de8b4758dcba
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269331
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NagiosEnterprises/nagioscore/compare/nagios-4.5.0...nagios-4.4.14
----
- pkgs/servers/monitoring/nagios/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Problem
 
-diff --git a/pkgs/servers/monitoring/nagios/default.nix b/pkgs/servers/monitoring/nagios/default.nix
-index 6f357ccb08c8..442eed82478e 100644
---- a/pkgs/servers/monitoring/nagios/default.nix
-+++ b/pkgs/servers/monitoring/nagios/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nagios";
--  version = "4.4.14";
-+  version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "NagiosEnterprises";
-     repo = "nagioscore";
-     rev = "refs/tags/nagios-${version}";
--    hash = "sha256-EJKMgU3Nzfefq2VXxBrfDDrQZWZvj7HqKnWR9j75fGI=";
-+    hash = "sha256-km0vB/bopysS7eejDFDKaonXzTzBonIqiw1T+C2lKiQ=";
-   };
- 
-   patches = [ ./nagios.patch ];
+I first thought I could rely on jupyterwith (now jupyenv https://github.com/tweag/jupyenv) but it has been unreliable and having strong (jupyter) foundations in nixpkgs is helpful anyway.
+Jupyter is so complex, it's the perfect ecosystem for nix to shine (notwithstanding the everevoling python packages).
+
+## Proposal
+
+With 23.05 branched off, I wonder if anyone would be willing to start documenting how to create a jupyter notebook with several kernels avaialbe in the nixpkgs documentation ?
+I am currently trying to build one such notebook so I could prepare a skeleton but I might be short on time.
+My goal would be to just get the ball rolling so that we have a nice doc for 24.05 .
+
+@thomasjm you might be the most motivated with the quarto project ?
+
+@natsukium @GTrunSec @GaetanLepage
+
+- [ ] use nixos/modules/services/development/jupyter/kernel-options.nix in jupyterLib with evalModules outside the nixos module
+- [ ] convert top-level jupyter pkgs/development/python-modules/jupyter/default.nix in attrset ?
+
+## Checklist
+
+- [ ] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [ ] checked [open documentation issues] for possible duplicates
+- [ ] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269331

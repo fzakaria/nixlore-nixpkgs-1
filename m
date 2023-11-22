@@ -1,43 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.elastic-transport: 8.4.1 -> 8.10.0
-Date: Wed, 22 Nov 2023 07:45:53 +0000
-Message-ID: <269134.patch.bd9f242542af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.elasticsearch8: 8.10.1 -> 8.11.0
+Date: Wed, 22 Nov 2023 07:45:54 +0000
+Message-ID: <269134.patch.418cbc31ed7d@nixpkgs.nixlore.dev>
 In-Reply-To: <269134@nixpkgs.nixlore.dev>
 References: <269134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269134/commits/bd9f242542afd5b2567ada0e2d7206ed2f02c253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269134/commits/418cbc31ed7db53ac0c575e7e1756ef62da1d367
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/elastic/elastic-transport-python/compare/refs/tags/v8.4.1...v8.10.0
-
-Changelog: https://github.com/elastic/elastic-transport-python/releases/tag/v8.10.0
+Changelog: https://github.com/elastic/elasticsearch-py/releases/tag/v8.11.0
 ---
- pkgs/development/python-modules/elastic-transport/default.nix | 4 ++--
+ pkgs/development/python-modules/elasticsearch8/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
-index c4d41f7d2fac..f8645e795629 100644
---- a/pkgs/development/python-modules/elastic-transport/default.nix
-+++ b/pkgs/development/python-modules/elastic-transport/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/elasticsearch8/default.nix b/pkgs/development/python-modules/elasticsearch8/default.nix
+index 3ab17cb180d0..b3c06adb539e 100644
+--- a/pkgs/development/python-modules/elasticsearch8/default.nix
++++ b/pkgs/development/python-modules/elasticsearch8/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "elastic-transport";
--  version = "8.4.1";
-+  version = "8.10.0";
+   pname = "elasticsearch8";
+-  version = "8.10.1";
++  version = "8.11.0";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "elastic";
-     repo = "elastic-transport-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-hrI8GJaI3K/3B0Vng0WvoabDP2Y8/60/tHNKo/Xq6JM=";
-+    hash = "sha256-4W9p9niHf2EMY+sS1RCdqWndzvpz8pKrIlLo3NxJ8mk=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-naLy7xSqHlz8QNbQhM+iydJi8m6DQqBWlDLijOOT7ak=";
++    hash = "sha256-+y9U5fscYLAfP6IhLxzUUOENaNC4i8NAPEFtVP5+HG4=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [

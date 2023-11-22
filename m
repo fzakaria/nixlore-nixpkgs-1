@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-23.11] AdaCore 24 updates
-Date: Wed, 22 Nov 2023 16:24:08 +0000
-Message-ID: <269234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] AdaCore 24 updates
+Date: Wed, 22 Nov 2023 16:24:09 +0000
+Message-ID: <269160.c1823086936@nixpkgs.nixlore.dev>
+In-Reply-To: <269160@nixpkgs.nixlore.dev>
+References: <269160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269160#issuecomment-1823086936
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #269160.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/269234
-base-commit: f98022bca0a4cb8e7e02ca7309172fa527550c29
+Successfully created backport PR for `release-23.11`:
+- #269234

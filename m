@@ -1,15 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowdown: 1.0.2 -> 1.1.0
-Date: Wed, 22 Nov 2023 14:11:39 +0000
-Message-ID: <268463.merged.1700662299@nixpkgs.nixlore.dev>
-In-Reply-To: <268463@nixpkgs.nixlore.dev>
-References: <268463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-order: 1.1.0 -> 1.2.0
+Date: Wed, 22 Nov 2023 14:40:22 +0000
+Message-ID: <268316.r1744577165@nixpkgs.nixlore.dev>
+In-Reply-To: <268316@nixpkgs.nixlore.dev>
+References: <268316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268463
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268316#pullrequestreview-1744577165
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc2c738ae75c1bee4c464b9b37df4a1a9b1aee14.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

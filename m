@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] normcap: refactor, wrap with runtime inputs, enable checks, add maintainer
-Date: Wed, 22 Nov 2023 15:42:27 +0000
-Message-ID: <268840.c1823012047@nixpkgs.nixlore.dev>
-In-Reply-To: <268840@nixpkgs.nixlore.dev>
-References: <268840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lunar-client: 3.1.0 -> 3.1.3, add mainProgram
+Date: Wed, 22 Nov 2023 16:01:18 +0000
+Message-ID: <269018.r1744801392@nixpkgs.nixlore.dev>
+In-Reply-To: <269018@nixpkgs.nixlore.dev>
+References: <269018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268840#issuecomment-1823012047
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269018#pullrequestreview-1744801392
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1246
+# Reviewed points
+
+Result of `nixpkgs-review pr 269018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lunar-client
+
+- [X] package name fits guidelines
+- [X] package version fits guidelines
+- [X] package builds on x86_64-linux
+- [X] executables tested on x86_64-linux
+- [X] all depending packages build
+
+Reviewed-by: onemoresuza <onemoresuza@users.noreply.github.com>

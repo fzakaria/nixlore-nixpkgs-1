@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-hypervisor: 35.0 -> 36.0
-Date: Wed, 22 Nov 2023 12:17:58 +0000
-Message-ID: <265051.merged.1700655478@nixpkgs.nixlore.dev>
-In-Reply-To: <265051@nixpkgs.nixlore.dev>
-References: <265051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kdesu: add option to use sudo instead of su
+Date: Wed, 22 Nov 2023 17:59:21 +0000
+Message-ID: <265037.merged.1700675961@nixpkgs.nixlore.dev>
+In-Reply-To: <265037@nixpkgs.nixlore.dev>
+References: <265037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265051
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265037
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92facb43dc1e3e12373b3779658e27ef836baecd.
+Merged into master as 5d4dec80e5dbe0c745343748f8c8572cc974fbd9.

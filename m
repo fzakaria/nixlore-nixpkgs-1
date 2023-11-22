@@ -1,45 +1,58 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "axeltlarsson" <axeltlarsson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blackmagic: fix darwin build
-Date: Wed, 22 Nov 2023 11:10:58 +0000
-Message-ID: <269166.patch.e1d85a214865@nixpkgs.nixlore.dev>
-In-Reply-To: <269166@nixpkgs.nixlore.dev>
-References: <269166@nixpkgs.nixlore.dev>
+Subject: Build failure: tectonic
+Date: Wed, 22 Nov 2023 11:18:49 +0000
+Message-ID: <269167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269166/commits/e1d85a214865eb022b7abed358957a6944fc706a
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269167
+X-GitHub-Login: axeltlarsson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/embedded/blackmagic/default.nix | 4 +---
- pkgs/development/embedded/blackmagic/helper.sh   | 1 -
- 2 files changed, 1 insertion(+), 4 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/embedded/blackmagic/default.nix b/pkgs/development/embedded/blackmagic/default.nix
-index cef7ba5f89ca..a422cdc54fc3 100644
---- a/pkgs/development/embedded/blackmagic/default.nix
-+++ b/pkgs/development/embedded/blackmagic/default.nix
-@@ -73,8 +73,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/blacksphere/blackmagic";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ pjones emily sorki ];
--    # fails on darwin with
--    # arm-none-eabi-gcc: error: unrecognized command line option '-iframework'
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/development/embedded/blackmagic/helper.sh b/pkgs/development/embedded/blackmagic/helper.sh
-index 9185253b39d4..77f84ef890d4 100755
---- a/pkgs/development/embedded/blackmagic/helper.sh
-+++ b/pkgs/development/embedded/blackmagic/helper.sh
-@@ -9,7 +9,6 @@ set -u
- out=${out:-/tmp}
- 
- ################################################################################
--export CFLAGS=$NIX_CFLAGS_COMPILE
- export MAKEFLAGS="\
-   ${enableParallelBuilding:+-j${NIX_BUILD_CORES}}"
- 
+Steps to reproduce the behavior:
+1. `nix shell nixpkgs#tectonic` on aarch64-darwin.
+
+### Build log
+```
+error: linking with `/nix/store/3fpl3hs6ii820yxp0rbafx5phnmj8ng7-clang-wrapper-16.0.6/bin/cc` failed: exit status: 1
+  |
+  = note: LC_ALL="C" PATH="/nix/store/2jdssgjk1i4gjz4w9k8nz3831wq7sxdw-rustc-1.73.0/lib/rustlib/aarch64-apple-darwin/bin:/nix/store/46zkgqp0wk7rwd2n7paa561ch5xjkkyz-cargo-1.73.0/bin:/nix/store/51dr5rx4c63z1h9qqlwpfnv73xg8kij6-cargo-auditable-0.6.1/bin:/nix/store/hglj9mby09jrbgxma6q0h0457kkb0a43-pkg-config-wrapper-0.29.2/bin:/nix/store/nghmh9gq10i38c696k1114iq1gc>
+  = note: Undefined symbols for architecture arm64:
+...
+```
+https://gist.github.com/AxelTLarsson/59c6d05fd38a65f2d22506e39da1b757
+
+### Additional context
+
+Tectonic fails to build on macOS Sonoma, aarch64-darwin.
+
+### Notify maintainers
+
+@lluchs @doronbehar
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.1.0, macOS 14.1.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(axel): `""`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269167

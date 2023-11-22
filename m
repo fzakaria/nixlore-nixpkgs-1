@@ -1,17 +1,19 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "GTrunSec" <GTrunSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacert: 3.92 -> 3.95
-Date: Wed, 22 Nov 2023 10:51:03 +0000
-Message-ID: <268940.r1744097893@nixpkgs.nixlore.dev>
-In-Reply-To: <268940@nixpkgs.nixlore.dev>
-References: <268940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copier: 8.1.0 -> 8.3.0
+Date: Wed, 22 Nov 2023 11:02:07 +0000
+Message-ID: <268738.c1822553875@nixpkgs.nixlore.dev>
+In-Reply-To: <268738@nixpkgs.nixlore.dev>
+References: <268738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268940#pullrequestreview-1744097893
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268738#issuecomment-1822553875
+X-GitHub-Login: GTrunSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+- nix run github:copier-org/copier -- --version
+- passed on `x86_64-linux`
+```
+copier 9.0.1.dev20231121164554+nix.git.50d478e
+```

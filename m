@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-hyprland: 1.2.4 -> 1.2.5
-Date: Wed, 22 Nov 2023 19:18:17 +0000
-Message-ID: <269054.r1745217733@nixpkgs.nixlore.dev>
-In-Reply-To: <269054@nixpkgs.nixlore.dev>
-References: <269054@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vulkan-tools-lunarg
+Date: Wed, 22 Nov 2023 19:19:50 +0000
+Message-ID: <268938.c1823368311@nixpkgs.nixlore.dev>
+In-Reply-To: <268938@nixpkgs.nixlore.dev>
+References: <268938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269054#pullrequestreview-1745217733
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268938#issuecomment-1823368311
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Does it work with the input `nixpkgs.url = "github:nixos/nixpkgs/master"` ? The change may yet to reach `nixos-unstable`

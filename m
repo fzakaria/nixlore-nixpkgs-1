@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akira-unstable: unbreak by removing vala-lint dependency
-Date: Wed, 22 Nov 2023 18:50:17 +0000
-Message-ID: <269200.c1823302460@nixpkgs.nixlore.dev>
-In-Reply-To: <269200@nixpkgs.nixlore.dev>
-References: <269200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-machete: 3.17.9 -> 3.20.0
+Date: Wed, 22 Nov 2023 18:51:14 +0000
+Message-ID: <269249.rc1402559871@nixpkgs.nixlore.dev>
+In-Reply-To: <269249.rc1402526736@nixpkgs.nixlore.dev>
+References: <269249@nixpkgs.nixlore.dev> <269249.rc1402526736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269200#issuecomment-1823302460
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269249#discussion_r1402559871
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried reverting a4f2ad82d5e04525f00c1cb4eff8f60c084c7ffb and i still get the same error
+> diff --git a/pkgs/applications/version-management/git-machete/default.nix b/pkgs/applications/version-management/git-machete/default.nix
+> @@ -8,17 +8,18 @@
+>  , nix-update-script
+>  , testers
+>  , git-machete
+> +, zsh
+
+Ah, that's a left-over from my trying to get it working. I've removed it. Thanks!

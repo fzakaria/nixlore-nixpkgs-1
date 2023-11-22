@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pygls: 1.1.2 -> 1.2.0
-Date: Wed, 22 Nov 2023 16:06:59 +0000
-Message-ID: <269230.patch.35e7c357c814@nixpkgs.nixlore.dev>
-In-Reply-To: <269230@nixpkgs.nixlore.dev>
-References: <269230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustpython: 0.2.0 -> 0.3.0
+Date: Wed, 22 Nov 2023 16:08:19 +0000
+Message-ID: <269228.rc1402340963@nixpkgs.nixlore.dev>
+In-Reply-To: <269228.rc1402333797@nixpkgs.nixlore.dev>
+References: <269228@nixpkgs.nixlore.dev> <269228.rc1402333797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269230/commits/35e7c357c814138dcc5f4f2f6d5919a1a9ae47ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269228#discussion_r1402340963
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/rustpython/default.nix b/pkgs/development/interpreters/python/rustpython/default.nix
+> @@ -9,28 +9,30 @@
+> [...]
+> -      "rustpython-doc-0.1.0" = "sha256-4xBiV1FcYA05cWs9fQV+OklZEU1VZunhCo9deOSWPe8=";
+> +      "rustpython-ast-0.3.0" = "sha256-5IR/G6Y9OE0+gTvU1iTob0TxfiV3O9elA/0BUy2GA8g=";
+> +      "rustpython-doc-0.3.0" = "sha256-34ERuLFKzUD9Xmf1zlafe42GLWZfUlw17ejf/NN6yH4=";
+> +      "unicode_names2-0.6.0" = "sha256-eWg9+ISm/vztB0KIdjhq5il2ZnwGJQCleCYfznCI3Wg=";
+>      };
+>    };
+>  
+>    patches = [
 
-diff --git a/pkgs/development/python-modules/pygls/default.nix b/pkgs/development/python-modules/pygls/default.nix
-index 91d7fa7eb519..34ed59e96061 100644
---- a/pkgs/development/python-modules/pygls/default.nix
-+++ b/pkgs/development/python-modules/pygls/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pygls";
--  version = "1.1.2";
-+  version = "1.2.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "openlawlibrary";
-     repo = "pygls";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OfLlYTgVCg+oiYww0RjRTjiBwTZBSNqJRryo8gZEmk4=";
-+    hash = "sha256-hIr06qzOkObEcrIgFUloAPBJdOtcipl4htpbbUVkbdw=";
-   };
- 
-   nativeBuildInputs = [
+Indeed !

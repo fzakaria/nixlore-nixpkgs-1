@@ -1,15 +1,39 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nsys-ui not seeing opengl
-Date: Wed, 22 Nov 2023 15:24:50 +0000
-Message-ID: <269215.c1822981648@nixpkgs.nixlore.dev>
-In-Reply-To: <269215@nixpkgs.nixlore.dev>
-References: <269215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] AdaCore 24 updates
+Date: Wed, 22 Nov 2023 15:25:38 +0000
+Message-ID: <269160.c1822982963@nixpkgs.nixlore.dev>
+In-Reply-To: <269160@nixpkgs.nixlore.dev>
+References: <269160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269215#issuecomment-1822981648
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269160#issuecomment-1822982963
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lcnbr eiher we forget to addOpenGLRunpath in cudatoolkit (didn't check but unlikely at this point), or you didn't enable the nvidia driver (I see the `hardware.opengl.enable`, but I didn't find any occurrences of "nvidia" in the linked repo)
+Result of `nixpkgs-review pr 269160` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  21 packages built:
+
+- alire
+- emacsPackages.ada-mode
+- gnatcoll-core
+- gnatcoll-db2ada
+- gnatcoll-gmp
+- gnatcoll-iconv
+- gnatcoll-lzma
+- gnatcoll-omp
+- gnatcoll-postgres
+- gnatcoll-python3
+- gnatcoll-readline
+- gnatcoll-sql
+- gnatcoll-sqlite
+- gnatcoll-syslog
+- gnatcoll-xref
+- gnatcoll-zlib
+- gnatinspect
+- gprbuild
+- gprbuild-boot
+- spark2014
+- xmlada

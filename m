@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 2.3.9 -> 2.3.10
-Date: Tue, 21 Nov 2023 23:26:03 +0000
-Message-ID: <264435.c1821855249@nixpkgs.nixlore.dev>
-In-Reply-To: <264435@nixpkgs.nixlore.dev>
-References: <264435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colloid-kde: unstable-2022-07-13 -> unstable-2023-07-04
+Date: Wed, 22 Nov 2023 10:15:26 +0000
+Message-ID: <264413.merged.1700648126@nixpkgs.nixlore.dev>
+In-Reply-To: <264413@nixpkgs.nixlore.dev>
+References: <264413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264435#issuecomment-1821855249
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264413
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah I see now that it created new entries in the CI list, instead of overwriting the broken ones. Ok so this seems all good 👍
+Merged into master as dd509de23e8c2e214ff35cb3a447c42c7a0fe4aa.

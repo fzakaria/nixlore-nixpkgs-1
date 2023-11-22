@@ -1,56 +1,62 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "mtzanidakis" <mtzanidakis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchfossil: support SRI hashes
-Date: Wed, 22 Nov 2023 08:48:29 +0000
-Message-ID: <269141.patch.c034d14c4163@nixpkgs.nixlore.dev>
-In-Reply-To: <269141@nixpkgs.nixlore.dev>
-References: <269141@nixpkgs.nixlore.dev>
+Subject: cups-brother-hl1210w installed; driver not available on CUPS
+Date: Wed, 22 Nov 2023 09:07:15 +0000
+Message-ID: <269142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269141/commits/c034d14c4163964be3f35003cad46e0fb4aa8ae6
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269142
+X-GitHub-Login: mtzanidakis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchfossil/default.nix | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+Hi there
 
-diff --git a/pkgs/build-support/fetchfossil/default.nix b/pkgs/build-support/fetchfossil/default.nix
-index 7866c403ec42..3f3bf69db047 100644
---- a/pkgs/build-support/fetchfossil/default.nix
-+++ b/pkgs/build-support/fetchfossil/default.nix
-@@ -1,7 +1,15 @@
- {stdenv, lib, fossil, cacert}:
+### Describe the bug
+I installed `cups-brother-hl1210w` but the driver is not available on CUPS; the printer (Brother HL-1223WE)  is detected correctly.
+My system is on `nixos-unstable`. 
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add to configuration.nix
+```
+  services = {
+    avahi = {
+      enable = true;
+      nssmdns = true;
+      openFirewall = true;
+    };
+
+    printing = {
+      enable = true;
+      drivers = with pkgs; [
+        cups-brother-hl1210w
+      ];
+    };
+  };
+```
+2. Try to add the printer on CUPS.
+
+### Metadata
+```
+% nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.1-zen1, NixOS, 23.11 (Tapir), 23.11.20231119.e4ad989`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - channels(manolis): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
  
--{name ? null, url, rev, sha256}:
-+{ name ? null
-+, url
-+, rev
-+, sha256 ? ""
-+, hash ? ""
-+}:
- 
-+if hash != "" && sha256 != "" then
-+  throw "Only one of sha256 or hash can be set"
-+else
- stdenv.mkDerivation {
-   name = "fossil-archive" + (lib.optionalString (name != null) "-${name}");
-   builder = ./builder.sh;
-@@ -11,9 +19,14 @@ stdenv.mkDerivation {
-   # https://www.fossil-scm.org/index.html/doc/trunk/www/env-opts.md
-   impureEnvVars = [ "http_proxy" ];
- 
--  outputHashAlgo = "sha256";
-+  outputHashAlgo = if hash != "" then null else "sha256";
-   outputHashMode = "recursive";
--  outputHash = sha256;
-+  outputHash = if hash != "" then
-+    hash
-+  else if sha256 != "" then
-+    sha256
-+  else
-+    lib.fakeSha256;
- 
-   inherit url rev;
-   preferLocalBuild = true;
+% lpinfo -v
+network dnssd://Brother%20HL-1210W%20series._pdl-datastream._tcp.local/?uuid=XXX-XXX
+network dnssd://Brother%20HL-1210W%20series._printer._tcp.local/?uuid=XXX-XXX
+
+% lpstat -v -p
+lpstat: No destinations added.
+lpstat: No destinations added.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269142

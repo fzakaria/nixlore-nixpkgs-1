@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pot: 2.6.6 -> 2.7.0
-Date: Wed, 22 Nov 2023 12:51:47 +0000
-Message-ID: <268484.c1822715619@nixpkgs.nixlore.dev>
-In-Reply-To: <268484@nixpkgs.nixlore.dev>
-References: <268484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] comfyui: init
+Date: Wed, 22 Nov 2023 13:18:08 +0000
+Message-ID: <268378.c1822755940@nixpkgs.nixlore.dev>
+In-Reply-To: <268378@nixpkgs.nixlore.dev>
+References: <268378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268484#issuecomment-1822715619
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#issuecomment-1822755940
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> this should be moved to python-packages/by-name, added to python-packages.nix
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2949
+I don't think that'll work:
+
+https://github.com/NixOS/nixpkgs/blob/1aeb6d1456ba48c8b4753b092966ea62a8682194/pkgs/development/interpreters/python/passthrufun.nix#L28

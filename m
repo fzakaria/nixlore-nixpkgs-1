@@ -1,15 +1,15 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skytemple-files: fix build
-Date: Wed, 22 Nov 2023 14:10:26 +0000
-Message-ID: <269193.c1822845659@nixpkgs.nixlore.dev>
-In-Reply-To: <269193@nixpkgs.nixlore.dev>
-References: <269193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 5.0.5 -> 5.0.6
+Date: Wed, 22 Nov 2023 14:15:24 +0000
+Message-ID: <269066.merged.1700662524@nixpkgs.nixlore.dev>
+In-Reply-To: <269066@nixpkgs.nixlore.dev>
+References: <269066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269193#issuecomment-1822845659
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269066
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build skytemple
+Merged into master as c6dc2626854fa69c4065b771d54e3639e9d87f5a.

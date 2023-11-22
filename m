@@ -1,17 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "chromium: add libglvnd to rpath"
-Date: Wed, 22 Nov 2023 22:43:30 +0000
-Message-ID: <269308.r1745477269@nixpkgs.nixlore.dev>
-In-Reply-To: <269308@nixpkgs.nixlore.dev>
-References: <269308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourse: migrate to prefetch-yarn-deps
+Date: Wed, 22 Nov 2023 22:47:22 +0000
+Message-ID: <269287.c1823598410@nixpkgs.nixlore.dev>
+In-Reply-To: <269287@nixpkgs.nixlore.dev>
+References: <269287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269308#pullrequestreview-1745477269
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269287#issuecomment-1823598410
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 269287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+  2 packages built:
+
+- discourse
+- discourseAllPlugins

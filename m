@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11 with linuxPackages_latest
-Date: Wed, 22 Nov 2023 14:33:03 +0000
-Message-ID: <269037.c1822885954@nixpkgs.nixlore.dev>
-In-Reply-To: <269037@nixpkgs.nixlore.dev>
-References: <269037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-utility-libraries: 1.3.270 -> 1.3.268
+Date: Wed, 22 Nov 2023 14:33:41 +0000
+Message-ID: <268730.c1822887117@nixpkgs.nixlore.dev>
+In-Reply-To: <268730@nixpkgs.nixlore.dev>
+References: <268730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269037#issuecomment-1822885954
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268730#issuecomment-1822887117
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is the nvidia driver assumed to be generally compatible with any future kernel version when it is clearly not?
-
-The nvidia-x11 packages should mark themselves broken when newer than the last known good kernel version. The last known good kernel version should then manually be bumped when verified to be working.
+FODs won't get rebuilt as long as it's already in your store, try replacing the hash with `lib.fakeHash` and build again.

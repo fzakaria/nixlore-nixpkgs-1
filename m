@@ -1,27 +1,15 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] cp-p: init
-Date: Wed, 22 Nov 2023 01:28:48 +0000
-Message-ID: <269005.rc1401397013@nixpkgs.nixlore.dev>
-In-Reply-To: <269005.rc1400957651@nixpkgs.nixlore.dev>
-References: <269005@nixpkgs.nixlore.dev> <269005.rc1400957651@nixpkgs.nixlore.dev>
+Date: Wed, 22 Nov 2023 01:28:53 +0000
+Message-ID: <269005.r1743407246@nixpkgs.nixlore.dev>
+In-Reply-To: <269005@nixpkgs.nixlore.dev>
+References: <269005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269005#discussion_r1401397013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269005#pullrequestreview-1743407246
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/cp-p/default.nix b/pkgs/tools/misc/cp-p/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    mkdir -p $out/bin
-> +    cp cp-p mv-p $out/bin/
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/Naheel-Azawy/cp-p";
-> +    description = "cp (and mv), with progress";
-> +    license = with lib.licenses; [ gpl3Only ];
-
-@hmenke the readme explicity says GPL3, so I disagree. gpl3Only is fine.
+Changes requested.

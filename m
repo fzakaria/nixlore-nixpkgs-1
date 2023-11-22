@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheAnt_1_9: remove
-Date: Wed, 22 Nov 2023 14:50:05 +0000
-Message-ID: <266987.r1744598560@nixpkgs.nixlore.dev>
-In-Reply-To: <266987@nixpkgs.nixlore.dev>
-References: <266987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brill: init at 4.000.073
+Date: Wed, 22 Nov 2023 20:22:31 +0000
+Message-ID: <267038.rc1402679652@nixpkgs.nixlore.dev>
+In-Reply-To: <267038.rc1400097398@nixpkgs.nixlore.dev>
+References: <267038@nixpkgs.nixlore.dev> <267038.rc1400097398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266987#pullrequestreview-1744598560
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267038#discussion_r1402679652
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/fonts/brill/default.nix b/pkgs/data/fonts/brill/default.nix
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I think something must have gone wrong when I squashed the commits. I'll remove the old one in a moment.

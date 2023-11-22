@@ -1,37 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdrm: 2.4.117 -> 2.4.118
-Date: Wed, 22 Nov 2023 07:26:48 +0000
-Message-ID: <269129.patch.e874a50b4220@nixpkgs.nixlore.dev>
-In-Reply-To: <269129@nixpkgs.nixlore.dev>
-References: <269129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pychromecast: 13.0.7 -> 13.0.8
+Date: Wed, 22 Nov 2023 07:31:11 +0000
+Message-ID: <269123.r1743726063@nixpkgs.nixlore.dev>
+In-Reply-To: <269123@nixpkgs.nixlore.dev>
+References: <269123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269129/commits/e874a50b42201ac2a389d587f4e32adbb3eb3e73
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269123#pullrequestreview-1743726063
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.freedesktop.org/mesa/drm/-/compare/libdrm-2.4.117...libdrm-2.4.118?from_project_id=177&straight=false
----
- pkgs/development/libraries/libdrm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 63a8522bd073..a7ead8f22747 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdrm";
--  version = "2.4.117";
-+  version = "2.4.118";
- 
-   src = fetchurl {
-     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-ooiNaePrHIp3rcCKdaYPuuAfDSCNJvA00aEuNiNhJCs=";
-+    hash = "sha256-p3e9hfK1/JxX+IbIIFgwBXgxfK/bx30Kdp1+mpVnq4g=";
-   };
- 
-   outputs = [ "out" "dev" "bin" ];
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

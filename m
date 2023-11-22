@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] mcuboot-imgtool: fix pname
-Date: Wed, 22 Nov 2023 23:30:56 +0000
-Message-ID: <269334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcuboot-imgtool: fix pname
+Date: Wed, 22 Nov 2023 23:30:57 +0000
+Message-ID: <269334.patch.c6ead3584ba9@nixpkgs.nixlore.dev>
+In-Reply-To: <269334@nixpkgs.nixlore.dev>
+References: <269334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269334/commits/c6ead3584ba97e33b536970d35d9ca9072fb4f4b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #268556.
+When I introduced the package I ended mixing projects, so now I am
+fixing the pname as intended.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
+(cherry picked from commit 1375f28c0e96163f72017542cfa7f6ae9e7c3bcf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269334
-base-commit: 6ef82175d9a954e13dee253c21c2daa1d255ecdc
+ pkgs/by-name/mc/mcuboot-imgtool/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mc/mcuboot-imgtool/package.nix b/pkgs/by-name/mc/mcuboot-imgtool/package.nix
+index 812c07f83463..2eae400e2d7b 100644
+--- a/pkgs/by-name/mc/mcuboot-imgtool/package.nix
++++ b/pkgs/by-name/mc/mcuboot-imgtool/package.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+-  pname = "mfgtool-imgtool";
++  pname = "mcuboot-imgtool";
+   version = "2.0.0";
+   pyproject = true;
+ 

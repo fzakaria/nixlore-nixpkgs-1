@@ -1,32 +1,20 @@
-From: "Eden Krasnopolsky" <35879078+edenkras@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/applications/misc/rofi-blocks/default.nix
-Date: Wed, 22 Nov 2023 00:02:09 +0000
-Message-ID: <269086.patch.ba139707c9be@nixpkgs.nixlore.dev>
-In-Reply-To: <269086@nixpkgs.nixlore.dev>
-References: <269086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] jupyter: fix runtime error
+Date: Wed, 22 Nov 2023 00:28:29 +0000
+Message-ID: <269087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269086/commits/ba139707c9be53a0edc4647d26a739d8ceccf86a
-X-GitHub-Login: edenkras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269087
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
----
- pkgs/applications/misc/rofi-blocks/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #268078.
 
-diff --git a/pkgs/applications/misc/rofi-blocks/default.nix b/pkgs/applications/misc/rofi-blocks/default.nix
-index f36f6b37acc5..b1825a581a53 100644
---- a/pkgs/applications/misc/rofi-blocks/default.nix
-+++ b/pkgs/applications/misc/rofi-blocks/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     owner = "OmarCastro";
-     repo = "rofi-blocks";
-     rev = "0a2ba561aa9a31586c0bc8203f8836a18a1f664e";
--    sha256 = "sha256-U955hzd55xiV5XdQ18iUIwNLn2JrvuHsItgUSf6ww58=";
-+    hash = "sha256-U955hzd55xiV5XdQ18iUIwNLn2JrvuHsItgUSf6ww58=";
-   };
- 
-   patches = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269087
+base-commit: 2b6bc00026d2d5fe137455f6e843b9451c771622

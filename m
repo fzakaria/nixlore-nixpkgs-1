@@ -1,31 +1,15 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "undefined-moe" <undefined-moe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lunar-client: 3.1.0 -> 3.1.3, add mainProgram
-Date: Wed, 22 Nov 2023 16:01:18 +0000
-Message-ID: <269018.r1744801392@nixpkgs.nixlore.dev>
-In-Reply-To: <269018@nixpkgs.nixlore.dev>
-References: <269018@nixpkgs.nixlore.dev>
+Subject: Re: Package request: prometheus-mongodb-exporter
+Date: Wed, 22 Nov 2023 16:07:20 +0000
+Message-ID: <268875.closed.1700669240@nixpkgs.nixlore.dev>
+In-Reply-To: <268875@nixpkgs.nixlore.dev>
+References: <268875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269018#pullrequestreview-1744801392
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268875
+X-GitHub-Login: undefined-moe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-# Reviewed points
-
-Result of `nixpkgs-review pr 269018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- lunar-client
-
-- [X] package name fits guidelines
-- [X] package version fits guidelines
-- [X] package builds on x86_64-linux
-- [X] executables tested on x86_64-linux
-- [X] all depending packages build
-
-Reviewed-by: onemoresuza <onemoresuza@users.noreply.github.com>
+Closed.

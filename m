@@ -1,15 +1,16 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.psycopg: 3.1.12 -> 3.1.13
-Date: Wed, 22 Nov 2023 14:47:51 +0000
-Message-ID: <268847.merged.1700664471@nixpkgs.nixlore.dev>
-In-Reply-To: <268847@nixpkgs.nixlore.dev>
-References: <268847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: downgrade Ruby from 3.2 to 3.1
+Date: Wed, 22 Nov 2023 14:48:03 +0000
+Message-ID: <268764.c1822911908@nixpkgs.nixlore.dev>
+In-Reply-To: <268764@nixpkgs.nixlore.dev>
+References: <268764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268847
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268764#issuecomment-1822911908
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe729520fd7d736d6975826957f0fe6eaa8a775d.
+Successfully created backport PR for `release-23.11`:
+- #269204

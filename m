@@ -1,17 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: compiler-rt (x86_64-linux -> aarch64-android)
-Date: Wed, 22 Nov 2023 09:53:32 +0000
-Message-ID: <269077.c1822440764@nixpkgs.nixlore.dev>
-In-Reply-To: <269077@nixpkgs.nixlore.dev>
-References: <269077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/syncoid: use string type for sshKey options
+Date: Wed, 22 Nov 2023 09:58:30 +0000
+Message-ID: <269153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269077#issuecomment-1822440764
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269153
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reckenrode I guess this needs something similar to 71a741517a6f9? I don't think it is worth to start backporting this stuff to 23.05 now though.
+Bot-based backport to `release-23.05`, triggered by a label in #252747.
 
-@axelkar Can you please check if `master` is affected by your issue and report the nixpkgs revision you are testing here?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269153
+base-commit: f836f3712413609fa9b2c548e50cc4fb42ef99aa

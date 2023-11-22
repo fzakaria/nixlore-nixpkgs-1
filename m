@@ -1,15 +1,27 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-good: add openssl dependency
-Date: Wed, 22 Nov 2023 23:03:17 +0000
-Message-ID: <267733.c1823608735@nixpkgs.nixlore.dev>
-In-Reply-To: <267733@nixpkgs.nixlore.dev>
-References: <267733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xscreensaver: Add service module and suid wrapper patch
+Date: Wed, 22 Nov 2023 23:19:03 +0000
+Message-ID: <267697.rc1402790847@nixpkgs.nixlore.dev>
+In-Reply-To: <267697.rc1394464554@nixpkgs.nixlore.dev>
+References: <267697@nixpkgs.nixlore.dev> <267697.rc1394464554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267733#issuecomment-1823608735
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267697#discussion_r1402790847
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Odd, it works for me. If it doesn't, try clearing gstreamer cache.
+> diff --git a/pkgs/by-name/xs/xscreensaver/xscreensaver-wrapper-prefix.patch b/pkgs/by-name/xs/xscreensaver/xscreensaver-wrapper-prefix.patch
+> @@ -0,0 +1,32 @@
+> [...]
+> + {
+> ++  static const char *wrapper_path = NIXOS_WRAPPER_PREFIX;
+> +   static const char *def_path = DEFAULT_PATH_PREFIX;
+> +   const char *opath = getenv("PATH");
+> +   char *npath;
+> +   if (! opath) opath = "/bin:/usr/bin";  /* WTF */
+> +-  npath = (char *) malloc(strlen(def_path) + strlen(opath) + 20);
+> ++  npath = (char *) malloc(strlen(wrapper_path) + strlen(def_path) + strlen(opath) + 24);
+
+I would add 32 and a comment like "defensive extra room".

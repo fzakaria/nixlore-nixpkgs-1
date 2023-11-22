@@ -1,53 +1,139 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/clamav: add fangfrisch updater
-Date: Wed, 22 Nov 2023 04:48:02 +0000
-Message-ID: <269112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/clamav: add fangfrisch updater
+Date: Wed, 22 Nov 2023 04:48:03 +0000
+Message-ID: <269112.patch.87cfb0758463@nixpkgs.nixlore.dev>
+In-Reply-To: <269112@nixpkgs.nixlore.dev>
+References: <269112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269112/commits/87cfb0758463dbf0202df2b591d97483dd48aedd
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I've added the fangfrisch updater option to clamav which according to arch linux, is necessary to get proper virus definitions for linux.
-
-enabling it is just one line clamav.fangfrisch.enable = true;
-
-I'm leaving this running for a day just to be sure.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269112
-base-commit: f1df2acd4134c269a7754a44373d77d066bebea5
+ nixos/modules/services/security/clamav.nix | 90 ++++++++++++++++++++++
+ 1 file changed, 90 insertions(+)
+
+diff --git a/nixos/modules/services/security/clamav.nix b/nixos/modules/services/security/clamav.nix
+index a43435f2cdbb..c3893f4b09b2 100644
+--- a/nixos/modules/services/security/clamav.nix
++++ b/nixos/modules/services/security/clamav.nix
+@@ -15,6 +15,9 @@ let
+ 
+   clamdConfigFile = pkgs.writeText "clamd.conf" (toKeyValue cfg.daemon.settings);
+   freshclamConfigFile = pkgs.writeText "freshclam.conf" (toKeyValue cfg.updater.settings);
++  fangfrischConfigFile = pkgs.writeText "fangfrisch.conf" ''
++    ${lib.generators.toINI {} cfg.fangfrisch.settings}
++  '';
+ in
+ {
+   imports = [
+@@ -66,6 +69,36 @@ in
+           '';
+         };
+       };
++      fangfrisch = {
++        enable = mkEnableOption (lib.mdDoc "ClamAV fangfrisch updater");
++
++        interval = mkOption {
++          type = types.str;
++          default = "hourly";
++          description = lib.mdDoc ''
++            How often freshclam is invoked. See systemd.time(7) for more
++            information about the format.
++          '';
++        };
++
++        settings = mkOption {
++          type = lib.types.submodule {
++            freeformType = with types; attrsOf (attrsOf (oneOf [ str int bool ]));
++          };
++          default = { };
++          example = {
++            securiteinfo = {
++              enabled = "yes";
++              customer_id = "your customer_id";
++            };
++          };
++          description = lib.mdDoc ''
++            fangfrisch configuration. Refer to <https://rseichter.github.io/fangfrisch/#_configuration>,
++            for details on supported values.
++            Note that by default urlhaus and sanesecurity are enabled.
++          '';
++        };
++      };
+     };
+   };
+ 
+@@ -98,6 +131,15 @@ in
+       DatabaseMirror = [ "database.clamav.net" ];
+     };
+ 
++    services.clamav.fangfrisch.settings = {
++      DEFAULT.db_url = mkDefault "sqlite:////var/lib/clamav/fangfrisch_db.sqlite";
++      DEFAULT.local_directory = mkDefault stateDir;
++      DEFAULT.log_level = mkDefault "INFO";
++      urlhaus.enabled = mkDefault "yes";
++      urlhaus.max_size = mkDefault "2MB";
++      sanesecurity.enabled = mkDefault "yes";
++    };
++
+     environment.etc."clamav/freshclam.conf".source = freshclamConfigFile;
+     environment.etc."clamav/clamd.conf".source = clamdConfigFile;
+ 
+@@ -146,5 +188,53 @@ in
+         PrivateDevices = "yes";
+       };
+     };
++
++    systemd.services.clamav-fangfrisch-init = mkIf cfg.fangfrisch.enable {
++      wantedBy = [ "multi-user.target" ];
++      # if the sqlite file can be found assume the database has already been initialised
++      script = ''
++        db_url="${cfg.fangfrisch.settings.DEFAULT.db_url}"
++        db_path="''${db_url#sqlite:///}"
++
++        if [ ! -f "$db_path" ]; then
++          ${pkgs.fangfrisch}/bin/fangfrisch --conf ${fangfrischConfigFile} initdb
++        fi
++      '';
++      serviceConfig = {
++        Type = "oneshot";
++        StateDirectory = "clamav";
++        RuntimeDirectory = "clamav";
++        User = clamavUser;
++        Group = clamavGroup;
++        PrivateTmp = "yes";
++        PrivateDevices = "yes";
++      };
++    };
++
++    systemd.timers.clamav-fangfrisch = mkIf cfg.fangfrisch.enable {
++      description = "Timer for ClamAV virus database updater (fangfrisch)";
++      wantedBy = [ "timers.target" ];
++      timerConfig = {
++        OnCalendar = cfg.fangfrisch.interval;
++        Unit = "clamav-fangfrisch.service";
++      };
++    };
++
++    systemd.services.clamav-fangfrisch = mkIf cfg.fangfrisch.enable {
++      description = "ClamAV virus database updater (fangfrisch)";
++      restartTriggers = [ fangfrischConfigFile ];
++      after = [ "network-online.target" "clamav-fangfrisch-init.service" ];
++
++      serviceConfig = {
++        Type = "oneshot";
++        ExecStart = "${pkgs.fangfrisch}/bin/fangfrisch --conf ${fangfrischConfigFile} refresh";
++        StateDirectory = "clamav";
++        RuntimeDirectory = "clamav";
++        User = clamavUser;
++        Group = clamavGroup;
++        PrivateTmp = "yes";
++        PrivateDevices = "yes";
++      };
++    };
+   };
+ }

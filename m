@@ -1,27 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docuseal: init at 2.1.7
-Date: Tue, 21 Nov 2023 22:36:55 +0000
-Message-ID: <266880.rc1401295234@nixpkgs.nixlore.dev>
-In-Reply-To: <266880.rc1398291664@nixpkgs.nixlore.dev>
-References: <266880@nixpkgs.nixlore.dev> <266880.rc1398291664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpvScripts.buildLua: Add `extraScripts` parameter, infer `scriptName` better
+Date: Wed, 22 Nov 2023 13:13:57 +0000
+Message-ID: <266926.merged.1700658837@nixpkgs.nixlore.dev>
+In-Reply-To: <266926@nixpkgs.nixlore.dev>
+References: <266926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266880#discussion_r1401295234
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266926
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/docuseal.nix b/nixos/modules/services/web-apps/docuseal.nix
-> @@ -0,0 +1,143 @@
-> [...]
-> +    NODE_ENV = "production";
-> +    WORKDIR = "/var/lib/docuseal";
-> +
-> +    PORT = toString (cfg.port);
-> +    HOST = cfg.host;
-> +  } // lib.optionalAttrs (cfg.database_url != null) {
-> +    DATABASE_URL = cfg.database_url;
-> +  } // cfg.extraConfig;
-
-fixed.
+Merged into master as faf93f97506e045a1eb0744036816d2c848014be.

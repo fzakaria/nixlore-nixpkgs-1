@@ -1,34 +1,20 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bpf-linker: add workaround for #166205
-Date: Wed, 22 Nov 2023 14:52:13 +0000
-Message-ID: <269207.patch.9b158afe07b1@nixpkgs.nixlore.dev>
-In-Reply-To: <269207@nixpkgs.nixlore.dev>
-References: <269207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] akira-unstable: unbreak by removing vala-lint dependency
+Date: Wed, 22 Nov 2023 14:52:17 +0000
+Message-ID: <269208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269207/commits/9b158afe07b1209be9a0c8bec772c61b46088929
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269208
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bpf-linker/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-23.11`, triggered by a label in #269200.
 
-diff --git a/pkgs/development/tools/bpf-linker/default.nix b/pkgs/development/tools/bpf-linker/default.nix
-index 49780a7772e4..8c5cb8863e3d 100644
---- a/pkgs/development/tools/bpf-linker/default.nix
-+++ b/pkgs/development/tools/bpf-linker/default.nix
-@@ -31,6 +31,11 @@ rustPlatform.buildRustPackage rec {
-   # rust-src and `-Z build-std=core` are required to properly run the tests
-   doCheck = false;
- 
-+  # Work around https://github.com/NixOS/nixpkgs/issues/166205.
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
-+  };
-+
-   meta = with lib; {
-     description = "Simple BPF static linker";
-     homepage = "https://github.com/aya-rs/bpf-linker";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269208
+base-commit: 089614f698cd7ed42737195bf4a28b4bfbdad4fe

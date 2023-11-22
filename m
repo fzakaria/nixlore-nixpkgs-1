@@ -1,17 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plum-py: unbreak by disabling a test
-Date: Wed, 22 Nov 2023 19:58:40 +0000
-Message-ID: <269189.c1823432037@nixpkgs.nixlore.dev>
-In-Reply-To: <269189@nixpkgs.nixlore.dev>
-References: <269189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ha-mqtt-discoverable: 0.10.0 -> 0.11.0
+Date: Wed, 22 Nov 2023 20:00:10 +0000
+Message-ID: <269267.c1823433558@nixpkgs.nixlore.dev>
+In-Reply-To: <269267@nixpkgs.nixlore.dev>
+References: <269267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269189#issuecomment-1823432037
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269267#issuecomment-1823433558
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i think the commit message needs to use `python311Packages` rather than `python3Packages` to get ofborg to queue builds.
+Result of `nixpkgs-review pr 269267` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@ofborg build python311Packages.plum-py
+  6 packages built:
+
+- ha-mqtt-discoverable-cli
+- ha-mqtt-discoverable-cli.dist
+- python310Packages.ha-mqtt-discoverable
+- python310Packages.ha-mqtt-discoverable.dist
+- python311Packages.ha-mqtt-discoverable
+- python311Packages.ha-mqtt-discoverable.dist

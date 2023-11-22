@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feather: init at 2.5.2
-Date: Wed, 22 Nov 2023 14:59:33 +0000
-Message-ID: <265694.c1822932428@nixpkgs.nixlore.dev>
-In-Reply-To: <265694@nixpkgs.nixlore.dev>
-References: <265694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zigpy: 0.58.1 -> 0.59.0
+Date: Wed, 22 Nov 2023 15:00:28 +0000
+Message-ID: <265610.closed.1700665228@nixpkgs.nixlore.dev>
+In-Reply-To: <265610@nixpkgs.nixlore.dev>
+References: <265610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265694#issuecomment-1822932428
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265610
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1245
+Closed without merging.

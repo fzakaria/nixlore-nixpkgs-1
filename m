@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyrainbird: 4.0.0 -> 4.0.1
-Date: Wed, 22 Nov 2023 02:17:44 +0000
-Message-ID: <269044.merged.1700619464@nixpkgs.nixlore.dev>
-In-Reply-To: <269044@nixpkgs.nixlore.dev>
-References: <269044@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_bork:_7.0.1_=E2=86=92_7.0.2?=
+Date: Wed, 22 Nov 2023 02:18:47 +0000
+Message-ID: <269027.r1743442693@nixpkgs.nixlore.dev>
+In-Reply-To: <269027@nixpkgs.nixlore.dev>
+References: <269027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269027#pullrequestreview-1743442693
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d57cc45010dc8fe6c5a2c5fbce90157e57f01fe.
+Approved.
+
+Diff: https://github.com/duckinator/bork/compare/v7.0.1...v7.0.2
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

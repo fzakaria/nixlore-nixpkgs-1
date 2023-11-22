@@ -1,41 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python311Packages.python-matter-server: 4.0.1 -> 4.0.2
-Date: Wed, 22 Nov 2023 16:05:27 +0000
-Message-ID: <269229.patch.dff079046dc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python311Packages.velbus-aio: 2023.10.2 -> 2023.11.0
+Date: Wed, 22 Nov 2023 16:05:28 +0000
+Message-ID: <269229.patch.11450d22ff86@nixpkgs.nixlore.dev>
 In-Reply-To: <269229@nixpkgs.nixlore.dev>
 References: <269229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269229/commits/dff079046dc66cbf84ac2df982181a8cf9465a93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269229/commits/11450d22ff86e2d27f4a84b351bbcdc0252fe970
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/python-matter-server/releases/tag/4.0.2
+https://github.com/Cereal2nd/velbus-aio/releases/tag/2023.11.0
 ---
- .../python-modules/python-matter-server/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/velbus-aio/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
-index 904cd312d56b..36e6ca30fcbd 100644
---- a/pkgs/development/python-modules/python-matter-server/default.nix
-+++ b/pkgs/development/python-modules/python-matter-server/default.nix
-@@ -28,7 +28,7 @@
+diff --git a/pkgs/development/python-modules/velbus-aio/default.nix b/pkgs/development/python-modules/velbus-aio/default.nix
+index 6a7fd953c423..6808c1d906d6 100644
+--- a/pkgs/development/python-modules/velbus-aio/default.nix
++++ b/pkgs/development/python-modules/velbus-aio/default.nix
+@@ -6,12 +6,13 @@
+ , pyserial
+ , pyserial-asyncio
+ , pytestCheckHook
++, setuptools
+ }:
  
  buildPythonPackage rec {
-   pname = "python-matter-server";
--  version = "4.0.1";
-+  version = "4.0.2";
-   format = "pyproject";
+   pname = "velbus-aio";
+-  version = "2023.10.2";
+-  format = "setuptools";
++  version = "2023.11.0";
++  pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "python-matter-server";
+   disabled = pythonOlder "3.7";
+ 
+@@ -19,10 +20,14 @@ buildPythonPackage rec {
+     owner = "Cereal2nd";
+     repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-zCw5sj+UgY0egjXGzcbOb7VATeLY80+8Mv9owmdA+f0=";
-+    hash = "sha256-fyVvmYznYuhDhU3kApXgXjkPdwhJFxoFq3U87ichmt8=";
+-    hash = "sha256-qRKVjiRrRg1YwwYCSp6KGvaS7QnYLIW5rum3X7vEANM=";
++    hash = "sha256-j0NGeuxhtxmlpal9MpnlHqGv47uTVx1Lyfy9u0cEtYg=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     backoff
+     pyserial

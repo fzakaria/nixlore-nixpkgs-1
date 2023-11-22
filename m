@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgeotiff: add geospatial team to maintainers
-Date: Wed, 22 Nov 2023 13:37:22 +0000
-Message-ID: <267605.rc1402060588@nixpkgs.nixlore.dev>
-In-Reply-To: <267605.patch.1783a96f194d@nixpkgs.nixlore.dev>
-References: <267605@nixpkgs.nixlore.dev> <267605.patch.1783a96f194d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 8.1.3 -> 8.2.0
+Date: Wed, 22 Nov 2023 13:50:56 +0000
+Message-ID: <267666.c1822811192@nixpkgs.nixlore.dev>
+In-Reply-To: <267666@nixpkgs.nixlore.dev>
+References: <267666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267605#discussion_r1402060588
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267666#issuecomment-1822811192
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgeotiff/default.nix b/pkgs/development/libraries/libgeotiff/default.nix
-> @@ -38,12 +38,12 @@ stdenv.mkDerivation rec {
-> [...]
->    #hardeningDisable = [ "format" ];
->  
-> -  meta = {
-> +  meta = with lib; {
->      description = "Library implementing attempt to create a tiff based interchange format for georeferenced raster imagery";
->      homepage = "https://github.com/OSGeo/libgeotiff";
->      changelog = "https://github.com/OSGeo/libgeotiff/blob/${src.rev}/libgeotiff/NEWS";
->      license = lib.licenses.mit;
-
-```suggestion
-    license = licenses.mit;
-```
+As a followup without pasting the entire test log, all of these are timing out because they can't connect to SPICE, which if I recall correctly has always been true. LGTM!

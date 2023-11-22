@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civo: 1.0.68 -> 1.0.69
-Date: Wed, 22 Nov 2023 21:06:16 +0000
-Message-ID: <269282.patch.e699137b1f55@nixpkgs.nixlore.dev>
-In-Reply-To: <269282@nixpkgs.nixlore.dev>
-References: <269282@nixpkgs.nixlore.dev>
+Subject: `lib.fileset.gitTracked` should support out-of-tree builds
+Date: Wed, 22 Nov 2023 21:06:28 +0000
+Message-ID: <269283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269282/commits/e699137b1f55dfa2599f06c75893fa0ae2655a53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269283
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/civo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/networking/cluster/civo/default.nix b/pkgs/applications/networking/cluster/civo/default.nix
-index f33d11a4c9a4..aaf76d727c62 100644
---- a/pkgs/applications/networking/cluster/civo/default.nix
-+++ b/pkgs/applications/networking/cluster/civo/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "civo";
--  version = "1.0.68";
-+  version = "1.0.69";
- 
-   src = fetchFromGitHub {
-     owner  = "civo";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "sha256-qvcMA8oPDyi8WoIzr/3mu+2cHDXn5rgLUmnsGdOQXVM=";
-+    sha256 = "sha256-gecvS7Vwg1TQTjbDsKrwnf5/eA7XOnIvb6xw8MZDUkU=";
-   };
- 
--  vendorHash = "sha256-C+XaX78iGKw6Ll7PMPFWWAy6fRwjrmbLhFdmqJPMrxc=";
-+  vendorHash = "sha256-cJIdF+zujftCIBzzzUpXLUWXCP4+n+gSaPJsatEQuOs=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Currently, using `gitTracked ./.` in a local project fails when that project is fetched with e.g. `fetchGit`, since there's no `.git` directory in that case.
+
+### Steps to reproduce
+
+With https://github.com/infinisil/gitTracked-example/blob/main/default.nix:
+
+```
+$ nix-instantiate https://github.com/infinisil/gitTracked-example/tarball/master --eval -A outPath
+error: lib.fileset.gitTracked: Expected the argument (/nix/store/sdhphiawzjiw9yxr50iqf729sd14wmy1-source) to point to a local working tree of a Git repository, but it's not.
+```
+
+### Proposed solution
+
+Detect whether the passed path is already in the Nix store, in which case just return the set of all its files. Only fail if that's not the case.
+A bit icky but might be fine? Needs a bit more thought.
+
+This issue is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269283

@@ -1,30 +1,15 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pw3270: init at 5.4
-Date: Wed, 22 Nov 2023 14:11:54 +0000
-Message-ID: <268994.rc1402127315@nixpkgs.nixlore.dev>
-In-Reply-To: <268994.patch.5cc0c69b1df8@nixpkgs.nixlore.dev>
-References: <268994@nixpkgs.nixlore.dev> <268994.patch.5cc0c69b1df8@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vulkan-tools-lunarg
+Date: Wed, 22 Nov 2023 14:12:20 +0000
+Message-ID: <268938.c1822849056@nixpkgs.nixlore.dev>
+In-Reply-To: <268938@nixpkgs.nixlore.dev>
+References: <268938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268994#discussion_r1402127315
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268938#issuecomment-1822849056
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libv3270/package.nix b/pkgs/by-name/li/libv3270/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  '';
-> +
-> +  enableParallelBuilds = true;
-> +
-> +  meta = with lib; {
-> +    description = "3270 Virtual Terminal for GTK";
-> +    homepage = "https://github.com/PerryWerneck/libv3270";
-> +    license = licenses.lgpl3;
-
-```suggestion
-    license = licenses.lgpl3Plus;
-```
-Just `licenses.lgpl3` is deprecated
+Likely fixed in #268730, can you retry?

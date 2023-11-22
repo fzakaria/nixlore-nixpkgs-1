@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.aarch64-android.gettext
-Date: Wed, 22 Nov 2023 14:18:28 +0000
-Message-ID: <269172.c1822859478@nixpkgs.nixlore.dev>
-In-Reply-To: <269172@nixpkgs.nixlore.dev>
-References: <269172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/labeler.yml: autolabel jupyter stuff
+Date: Wed, 22 Nov 2023 14:21:03 +0000
+Message-ID: <269076.r1744533570@nixpkgs.nixlore.dev>
+In-Reply-To: <269076@nixpkgs.nixlore.dev>
+References: <269076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269172#issuecomment-1822859478
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269076#pullrequestreview-1744533570
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that you're cross-compiling to an exotic [Tier 4 platfrom](https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md#tier-4) here. It is not generally supported. Do not ping general package maintainers about its issues.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

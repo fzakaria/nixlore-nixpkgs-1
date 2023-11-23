@@ -1,26 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tor-browser: 13.0.1 -> 13.0.5, mullvad-browser: 13.0.1 -> 13.0.4
-Date: Thu, 23 Nov 2023 21:57:57 +0000
-Message-ID: <269163.r1747041498@nixpkgs.nixlore.dev>
-In-Reply-To: <269163@nixpkgs.nixlore.dev>
-References: <269163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: migrate to prefetch-yarn-deps
+Date: Thu, 23 Nov 2023 21:59:52 +0000
+Message-ID: <269319.merged.1700776792@nixpkgs.nixlore.dev>
+In-Reply-To: <269319@nixpkgs.nixlore.dev>
+References: <269319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269163#pullrequestreview-1747041498
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269319
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I am surprised to have them both in the same PR, but they LGTM.
-
-Result of `nixpkgs-review pr 269163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- mullvad-browser
-- tor-browser
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+Merged into master as 40de5938426b06886a2b441142031c29e0eb8dc1.

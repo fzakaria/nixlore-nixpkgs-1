@@ -1,52 +1,67 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] photofield: 0.11.0 -> 0.13.0
-Date: Thu, 23 Nov 2023 12:13:59 +0000
-Message-ID: <269433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] photofield: 0.11.0 -> 0.13.0
+Date: Thu, 23 Nov 2023 12:14:00 +0000
+Message-ID: <269433.patch.f8adf710cb2e@nixpkgs.nixlore.dev>
+In-Reply-To: <269433@nixpkgs.nixlore.dev>
+References: <269433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269433/commits/f8adf710cb2e298b37649132791c93bebc69954b
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 https://github.com/SmilyOrg/photofield/compare/v0.11.0...v0.13.0
-
-Fixes https://hydra.nixos.org/build/241777169
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/265948
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269433
-base-commit: b69f44d25153e4784a19ab41a768ebbec581f0be
+ pkgs/servers/photofield/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/photofield/default.nix b/pkgs/servers/photofield/default.nix
+index 7ac5282fb978..2ea4738d3e5a 100644
+--- a/pkgs/servers/photofield/default.nix
++++ b/pkgs/servers/photofield/default.nix
+@@ -9,13 +9,13 @@
+ 
+ let
+   pname = "photofield-ui";
+-  version = "0.11.0";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "SmilyOrg";
+     repo = "photofield";
+-    rev = "v${version}";
+-    hash = "sha256-AqOhagqH0wRKjwcRHFVw0izC0DBv9uY3B5MMDBJoFVE=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-6pJvOn3sN6zfjt2dVZ/xH6pSXM0WgbG7au9tSVUGYys=";
+   };
+ 
+   webui = buildNpmPackage {
+@@ -24,7 +24,7 @@ let
+ 
+     sourceRoot = "${src.name}/ui";
+ 
+-    npmDepsHash = "sha256-YVyaZsFh5bolDzMd5rXWrbbXQZBeEIV6Fh/kwN+rvPk=";
++    npmDepsHash = "sha256-trKcNuhRdiabFKMafOLtPg8x1bQHLOif6Hm4k5bTAYc=";
+ 
+     installPhase = ''
+       mkdir -p $out/share
+@@ -37,7 +37,7 @@ buildGoModule rec {
+   pname = "photofield";
+   inherit version src;
+ 
+-  vendorHash = "sha256-0rrBHkKZfStwzIv5Us/8Db6z3ZSqassCMWQMpScZq7Y=";
++  vendorHash = "sha256-4JFP3vs/Z8iSKgcwfxpdnQpO9kTF68XQArFHYP8IoDQ=";
+ 
+   preBuild = ''
+     cp -r ${webui}/share/photofield-ui ui/dist
+@@ -50,7 +50,7 @@ buildGoModule rec {
+     "-X main.builtBy=Nix"
+   ];
+ 
+-  tags = [ "embedstatic" ];
++  tags = [ "embedui" ];
+ 
+   doCheck = false; # tries to modify filesytem
+ 

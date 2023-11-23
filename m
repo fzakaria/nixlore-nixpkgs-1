@@ -1,22 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/sudo-rs: cleanup
-Date: Thu, 23 Nov 2023 16:26:16 +0000
-Message-ID: <263471.rc1403581108@nixpkgs.nixlore.dev>
-In-Reply-To: <263471.patch.bcc2d1238a1c@nixpkgs.nixlore.dev>
-References: <263471@nixpkgs.nixlore.dev> <263471.patch.bcc2d1238a1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: consolidate info on manual linux kernel configs
+Date: Thu, 23 Nov 2023 16:41:58 +0000
+Message-ID: <263056.rc1403594512@nixpkgs.nixlore.dev>
+In-Reply-To: <263056.rc1403514758@nixpkgs.nixlore.dev>
+References: <263056@nixpkgs.nixlore.dev> <263056.rc1403514758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263471#discussion_r1403581108
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263056#discussion_r1403594512
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/sudo-rs.nix b/nixos/modules/security/sudo-rs.nix
-> @@ -208,6 +187,8 @@ in
->    ###### implementation
+> diff --git a/doc/packages/linux.section.md b/doc/packages/linux.section.md
+> @@ -2,40 +2,125 @@
+> [...]
+> +}
+> +```
 >  
->    config = mkIf cfg.enable {
-> +    security.sudo.enable = mkDefault false;
+> -    3.  Run `make oldconfig ARCH={i386,x86_64,um}` and answer all questions. (For the uml configuration, also add `SHELL=bash`.) Make sure to keep the configuration consistent between platforms (i.e., don’t enable some feature on `i686` and disable it on `x86_64`).
+> +:::
+>  
+> -    4.  If needed, you can also run `make menuconfig`:
+> +Additional attributes can be used with `linuxManualConfig` for further customisation. You're encouraged to read the source for `pkgs.linuxManualConfig` to understand how to use them.
 
-is there an assertion that throws if both sudo and sudo-rs are enabled?
+Added another link here just to make it easier for the reader.

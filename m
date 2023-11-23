@@ -1,34 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_20: 20.9.0 -> 20.10.0
-Date: Thu, 23 Nov 2023 06:11:28 +0000
-Message-ID: <269377.patch.120a67bbfa93@nixpkgs.nixlore.dev>
-In-Reply-To: <269377@nixpkgs.nixlore.dev>
-References: <269377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyngo: init at 1.6.0
+Date: Thu, 23 Nov 2023 06:14:11 +0000
+Message-ID: <269186.r1745756377@nixpkgs.nixlore.dev>
+In-Reply-To: <269186@nixpkgs.nixlore.dev>
+References: <269186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269377/commits/120a67bbfa93d9fd830310344cae0291068318bd
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269186#pullrequestreview-1745756377
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v20.10.0
----
- pkgs/development/web/nodejs/v20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index a66db24b0e0f..5868c5d9a990 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -8,8 +8,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "20.9.0";
--  sha256 = "sha256-oj2WgQq/BFVCazSdR85TEPMwlbe8BXG5zFEPSBw6RRk=";
-+  version = "20.10.0";
-+  sha256 = "sha256-MuslbuvYys1VdOZjHlS0K+fsjr4lrUeoymhUA7rRVTU=";
-   patches = [
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

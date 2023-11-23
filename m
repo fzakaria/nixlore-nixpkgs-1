@@ -1,33 +1,40 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beekeeper-studio: 3.6.2 -> 4.0.3, refactor
-Date: Thu, 23 Nov 2023 07:50:23 +0000
-Message-ID: <269338.rc1403007619@nixpkgs.nixlore.dev>
-In-Reply-To: <269338.rc1402851414@nixpkgs.nixlore.dev>
-References: <269338@nixpkgs.nixlore.dev> <269338.rc1402851414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alice-lg: add passthru.tests
+Date: Thu, 23 Nov 2023 08:07:37 +0000
+Message-ID: <269395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269338#discussion_r1403007619
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269395
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beekeeper-studio/package.nix b/pkgs/by-name/be/beekeeper-studio/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  extraInstallCommands = ''
-> +    mv $out/bin/{${pname}-${version},${pname}}
-> +    source "${makeWrapper}/nix-support/setup-hook"
-> +    wrapProgram $out/bin/${pname} \
-> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-> +    install -Dm444 ${appimageContents}/${pname}.desktop -t $out/share/applications/
-> +    install -Dm444 ${appimageContents}/${pname}.png -t $out/share/pixmaps/
+## Description of changes
 
-Looks like icons/hicolor doesn't have any icons in root.
+## Things done
 
-Also noticed that `file` can see resolutions, perhaps I could parse its output and then create appropriate directory.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Would be also a nice idea to have it solved for everyone by having some nativebuildinput/script/whatever you call it to just pass to it directory with icons/direct path to icon and it would create appropriate structure in $out.
-
-unless if that's already solved and I'm blind.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269395
+base-commit: b663808bc0cee7472208802df81b88b52f4a4c70

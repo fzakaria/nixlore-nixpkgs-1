@@ -1,49 +1,48 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@speicherleck.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] citrix_workspace: make reproducible
-Date: Thu, 23 Nov 2023 12:58:34 +0000
-Message-ID: <269440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] citrix_workspace: make reproducible
+Date: Thu, 23 Nov 2023 12:58:35 +0000
+Message-ID: <269440.patch.14bdc832def8@nixpkgs.nixlore.dev>
+In-Reply-To: <269440@nixpkgs.nixlore.dev>
+References: <269440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269440/commits/14bdc832def8e70770d2dd406d29588604b200c2
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-citrix_workspace is a remote desktop solution. Our build is not reproducible for the sole reason that the upstream install script calls `date` at some point. A standard application of `faketime` fixes this.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269440
-base-commit: 6b46f22fdb2bc4a6f229dde1786ddf9950184b30
+ .../networking/remote/citrix-workspace/generic.nix           | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+index 052369bfcc92..03d56274bd79 100644
+--- a/pkgs/applications/networking/remote/citrix-workspace/generic.nix
++++ b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+@@ -4,6 +4,7 @@
+ , gnome2, mesa, nss, nspr, gtk_engines, freetype, dconf, libpng12, libxml2
+ , libjpeg, libredirect, tzdata, cacert, systemd, libcxxabi, libcxx, e2fsprogs, symlinkJoin
+ , libpulseaudio, pcsclite, glib-networking, llvmPackages_12, opencv4
++, libfaketime
+ 
+ , homepage, version, prefix, hash
+ 
+@@ -59,6 +60,7 @@ stdenv.mkDerivation rec {
+     more
+     which
+     wrapGAppsHook
++    libfaketime
+   ];
+ 
+   buildInputs = [
+@@ -153,7 +155,8 @@ stdenv.mkDerivation rec {
+ 
+     # Run upstream installer in the store-path.
+     sed -i -e 's,^ANSWER="",ANSWER="$INSTALLER_YES",g' -e 's,/bin/true,true,g' ./${prefix}/hinst
+-    ${stdenv.shell} ${prefix}/hinst CDROM "$(pwd)"
++    source_date=$(date --utc --date=@$SOURCE_DATE_EPOCH "+%F %T")
++    faketime -f "$source_date" ${stdenv.shell} ${prefix}/hinst CDROM "$(pwd)"
+ 
+     if [ -f "$ICAInstDir/util/setlog" ]; then
+       chmod +x "$ICAInstDir/util/setlog"

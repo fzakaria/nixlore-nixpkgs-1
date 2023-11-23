@@ -1,74 +1,57 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.bqscales: fix build
-Date: Thu, 23 Nov 2023 02:43:19 +0000
-Message-ID: <269355.patch.1316a755dd58@nixpkgs.nixlore.dev>
-In-Reply-To: <269355@nixpkgs.nixlore.dev>
-References: <269355@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] Ensure all jobset attributes evaluate, and check that in CT
+Date: Thu, 23 Nov 2023 02:45:05 +0000
+Message-ID: <269356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269355/commits/1316a755dd584dd23c0889f786034261f438de1d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e9fda01ca9779be81a049124db2bb9330181e675)
----
- .../python-modules/bqscales/default.nix       | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+#### Description
 
-diff --git a/pkgs/development/python-modules/bqscales/default.nix b/pkgs/development/python-modules/bqscales/default.nix
-index c8fa7879bd75..a5fae24a13eb 100644
---- a/pkgs/development/python-modules/bqscales/default.nix
-+++ b/pkgs/development/python-modules/bqscales/default.nix
-@@ -5,7 +5,6 @@
- , hatchling
- , hatch-jupyter-builder
- , jupyterlab
--, jupyter-packaging
- , ipywidgets
- , numpy
- , traitlets
-@@ -15,7 +14,7 @@
- buildPythonPackage rec {
-   pname = "bqscales";
-   version = "0.3.3";
--  format = "pyproject";
-+  pyproject = true;
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-@@ -23,24 +22,10 @@ buildPythonPackage rec {
-     hash = "sha256-SlnNw4dWOzRedwIN3kCyl95qVqkY92QGOMS3Eyoqk0I=";
-   };
- 
--  # We relax dependencies here instead of pulling in a patch because upstream
--  # has released a new version using hatch-jupyter-builder, but it is not yet
--  # trivial to upgrade to that.
--  #
--  # Per https://github.com/bqplot/bqscales/issues/76, jupyterlab is not needed
--  # as a build dependency right now.
--  #
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace '"jupyterlab==3.*",' "" \
--      --replace 'jupyter_packaging~=' 'jupyter_packaging>='
--  '';
--
-   nativeBuildInputs = [
-     hatch-jupyter-builder
-     hatchling
-     jupyterlab
--    jupyter-packaging
-   ];
- 
-   propagatedBuildInputs = [
-@@ -50,6 +35,8 @@ buildPythonPackage rec {
-     traittypes
-   ];
- 
-+  env.SKIP_JUPYTER_BUILDER = 1;
-+
-   # no tests in PyPI dist
-   doCheck = false;
- 
+aka ["eval checks go brrrr"](https://github.com/NixOS/nixpkgs/pull/269403)
+
+Please review the commits individually.  Produced as part of the non-Hydra tooling used to validate
+
+- https://github.com/NixOS/nixpkgs/pull/268097
+
+
+#### Description of changes
+
+This PR adds `release-attrpaths-superset.nix`, which walks the entire nixpkgs tree and emits a superset of all release attrnames in only 44 seconds on a 3ghz CPU, using less than 5 gbytes of memory.  By comparison, on the same CPU the `nix-env -qaP` hack used by ofborg on every PR submission requires waiting **25 minutes** and peaks at 58 gbytes, even with checkMeta turned off.  Full details below.  This is:
+
+- 33x faster (or 2.9% of the elapsed time)
+- 12.5x less memory (or 8.0% of the peak memory usage)
+
+If all you need is the attrnames -- for example to launch a mass rebuild -- then you're done.  If you want to replace the ofborg `outpaths.nix` step, see the follow-up PR:
+
+- https://github.com/NixOS/nixpkgs/pull/269403
+
+#### Validation
+
+To confirm that the `release-attrpaths-superset.nix` really are a superset of the slower method, run
+
+```
+nix-build pkgs/test/release/release-attrpaths-superset.nix -A failures
+```
+
+#### Additional CT ([Continuous Testing](https://en.wikipedia.org/wiki/Continuous_testing)) check
+
+This PR adds `recurseForRelease=false` where necessary within nixpkgs in order to make this possible -- it screens out infinite recursions and several non-`tryEval`-catchable failures (for example, [passing a mistyped argument to a builtin](https://nixos.org/manual/nix/unstable/language/builtins#builtins-tryEval), which is an uncatchable error) and infinite recursions.
+
+Finding all the places where it was necessary to add this was a lot of tedious work, so to make sure that work is not undone, `lib/tests/release.nix` now verifies that `release-attrpaths-superset.nix` evaluates successfully.
+
+Although it doesn't really fit in `lib/tests`, there isn't anywhere else it can be placed and still be run by ofborg on every commit.  If some other such place materializes in the future I would be happy to relocate it, but since ofborg is out-of-tree this PR should not block on that happening.
+
+
+
+#### Fixes
+
+- https://github.com/NixOS/nixpkgs/issues/269357
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269356
+base-commit: d384270823d34858e9e42ae26fee3ab48bd951a6

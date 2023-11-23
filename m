@@ -1,13 +1,13 @@
-From: "fazo96" <fazo96@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] comfyui: init
-Date: Thu, 23 Nov 2023 20:22:06 +0000
-Message-ID: <268378.rc1403705171@nixpkgs.nixlore.dev>
+Date: Thu, 23 Nov 2023 20:31:52 +0000
+Message-ID: <268378.rc1403708846@nixpkgs.nixlore.dev>
 In-Reply-To: <268378.rc1401289369@nixpkgs.nixlore.dev>
 References: <268378@nixpkgs.nixlore.dev> <268378.rc1401289369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1403705171
-X-GitHub-Login: fazo96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1403708846
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  comfyui-custom-nodes = recurseIntoAttrs (callPackage ../by-name/co/comfyui/custom-nodes.nix { });
 
-@Madouura looks much better, but shouldn't we use the naming scheme `comfyWithRocm` to match `torchWithRocm`?
+``withRocm`` and ``withCuda`` is arguably outdated.
+We should probably eventually change it to ``torch-rocm`` (or ``torch-hip``) and ``torch-cuda``.

@@ -1,15 +1,17 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fsautocomplete: doesn't attach to NixVim (neovim) since upgrade
-Date: Thu, 23 Nov 2023 21:41:45 +0000
-Message-ID: <269448.c1824934506@nixpkgs.nixlore.dev>
-In-Reply-To: <269448@nixpkgs.nixlore.dev>
-References: <269448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: migrate to prefetch-yarn-deps
+Date: Thu, 23 Nov 2023 21:44:49 +0000
+Message-ID: <269294.r1747028098@nixpkgs.nixlore.dev>
+In-Reply-To: <269294@nixpkgs.nixlore.dev>
+References: <269294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269448#issuecomment-1824934506
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269294#pullrequestreview-1747028098
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on it.
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>

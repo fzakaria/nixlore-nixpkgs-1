@@ -1,54 +1,179 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] kamailio: 5.7.2 -> 5.7.3, refactor expression
-Date: Thu, 23 Nov 2023 15:54:30 +0000
-Message-ID: <269455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] kamailio: refactor expression
+Date: Thu, 23 Nov 2023 15:54:31 +0000
+Message-ID: <269455.patch.c1bf4079c0fe@nixpkgs.nixlore.dev>
+In-Reply-To: <269455@nixpkgs.nixlore.dev>
+References: <269455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269455/commits/c1bf4079c0fe8b53281ac7cfa128a122e28df2e6
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
+* remove pkgs from input
 * do not override build and install phase (not needed)
-* fix src URL for autoupdates
+* fix src ULR for autoupdates
 * enable parallel builds
 * move some packages to nativeBuildInputs
-* allow for building with extra modules
-* enable TLS
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269455
-base-commit: 4ff48c9f84ce419a72629fda478077cdf9b73dc3
+ pkgs/servers/sip/kamailio/default.nix | 118 ++++++++++++++++----------
+ 1 file changed, 75 insertions(+), 43 deletions(-)
+
+diff --git a/pkgs/servers/sip/kamailio/default.nix b/pkgs/servers/sip/kamailio/default.nix
+index 2db991ceacac..22260a43b573 100644
+--- a/pkgs/servers/sip/kamailio/default.nix
++++ b/pkgs/servers/sip/kamailio/default.nix
+@@ -1,76 +1,108 @@
+ { callPackage
+ , fetchurl
+ , lib
+-, pkgs
+ , stdenv
++, pkg-config
++, which
++, bison
++, flex
++, json_c
++, libevent
++, libxml2
++, mariadb-connector-c
++, pcre
++, gnugrep
++, gawk
++, coreutils
++, gdb
++, gnused
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kamailio";
+   version = "5.7.2";
+ 
+-  meta = {
+-    description = "Fast and flexible SIP server, proxy, SBC, and load balancer";
+-    homepage = "https://www.kamailio.org/";
+-    license = lib.licenses.gpl2Only;
+-    maintainers = with lib.maintainers; [ mawis ];
+-    platforms = lib.platforms.linux;
+-  };
+-
+   src = fetchurl {
+-    url = "https://www.kamailio.org/pub/kamailio/5.7.2/src/kamailio-${finalAttrs.version}_src.tar.gz";
++    url = "https://www.kamailio.org/pub/kamailio/${finalAttrs.version}/src/kamailio-${finalAttrs.version}_src.tar.gz";
+     hash = "sha256-csmgZ9qNb6kg03N9mM1/ZsMh+Ay+EHbi1aOStCJQMSI=";
+   };
+ 
+-  buildInputs = with pkgs; [
+-    bison
+-    flex
+-    gnugrep
+-    json_c.dev
+-    libevent.dev
+-    libxml2.dev
+-    mariadb-connector-c.dev
+-    pcre.dev
++  buildInputs = [
++    json_c
++    libevent
++    libxml2
++    mariadb-connector-c
++    pcre
+   ];
+ 
+-  nativeBuildInputs = with pkgs; [
++  nativeBuildInputs = [
+     pkg-config
+     which
++    bison
++    flex
+   ];
+ 
+-  configurePhase = ''
++  configurePhase = let
++    modules = [
++      "db_mysql"
++      "dialplan"
++      "jsonrpcc"
++      "json"
++      "lcr"
++      "presence"
++      "presence_conference"
++      "presence_dialoginfo"
++      "presence_mwi"
++      "presence_profile"
++      "presence_reginfo"
++      "presence_xml"
++      "pua"
++      "pua_bla"
++      "pua_dialoginfo"
++      "pua_json"
++      "pua_reginfo"
++      "pua_rpc"
++      "pua_usrloc"
++      "pua_xmpp"
++      "regex"
++      "rls"
++      "xcap_client"
++      "xcap_server"
++    ];
++   in ''
+     runHook preConfigure
+ 
+-    make PREFIX="$out" include_modules="db_mysql dialplan jsonrpcc json lcr presence presence_conference presence_dialoginfo presence_mwi presence_profile presence_reginfo presence_xml pua pua_bla pua_dialoginfo pua_json pua_reginfo pua_rpc pua_usrloc pua_xmpp regex rls xcap_client xcap_server" cfg
++    make PREFIX="$out" include_modules="${lib.concatStringsSep " " modules}" cfg
+ 
+     runHook postConfigure
+   '';
+ 
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    make MYSQLCFG=${pkgs.mariadb-connector-c.dev}/bin/mariadb_config all
+-
+-    runHook postBuild
++  preInstall = ''
++    makeFlagsArray+=(PREFIX="$out" "MYSQLCFG=${lib.getDev mariadb-connector-c}/bin/mariadb_config")
+   '';
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    make MYSQLCFG=${pkgs.mariadb-connector-c.dev}/bin/mariadb_config install
+-    echo 'MD5="${pkgs.coreutils}/bin/md5sum"' >> $out/etc/kamailio/kamctlrc
+-    echo 'AWK="${pkgs.gawk}/bin/awk"' >> $out/etc/kamailio/kamctlrc
+-    echo 'GDB="${pkgs.gdb}/bin/gdb"' >> $out/etc/kamailio/kamctlrc
+-    echo 'GREP="${pkgs.gnugrep}/bin/grep "' >> $out/etc/kamailio/kamctlrc
+-    echo 'EGREP="${pkgs.gnugrep}/bin/grep -E"' >> $out/etc/kamailio/kamctlrc
+-    echo 'SED="${pkgs.gnused}/bin/sed"' >> $out/etc/kamailio/kamctlrc
+-    echo 'LAST_LINE="${pkgs.coreutils}/bin/tail -n 1"' >> $out/etc/kamailio/kamctlrc
+-    echo 'EXPR="${pkgs.gnugrep}/bin/expr"' >> $out/etc/kamailio/kamctlrc
+-
+-    runHook postInstall
++  postInstall = ''
++    echo 'MD5="${coreutils}/bin/md5sum"' >> $out/etc/kamailio/kamctlrc
++    echo 'AWK="${gawk}/bin/awk"' >> $out/etc/kamailio/kamctlrc
++    echo 'GDB="${gdb}/bin/gdb"' >> $out/etc/kamailio/kamctlrc
++    echo 'GREP="${gnugrep}/bin/grep "' >> $out/etc/kamailio/kamctlrc
++    echo 'EGREP="${gnugrep}/bin/grep -E"' >> $out/etc/kamailio/kamctlrc
++    echo 'SED="${gnused}/bin/sed"' >> $out/etc/kamailio/kamctlrc
++    echo 'LAST_LINE="${coreutils}/bin/tail -n 1"' >> $out/etc/kamailio/kamctlrc
++    echo 'EXPR="${gnugrep}/bin/expr"' >> $out/etc/kamailio/kamctlrc
+   '';
+ 
++  enableParallelBuilding = true;
++
+   passthru.tests = {
+-    kamailio-bin = callPackage ./test-kamailio-bin {};
++    kamailio-bin = callPackage ./test-kamailio-bin { };
++  };
++
++  meta = {
++    description = "Fast and flexible SIP server, proxy, SBC, and load balancer";
++    homepage = "https://www.kamailio.org/";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ mawis ];
++    platforms = lib.platforms.linux;
+   };
+ })

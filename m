@@ -1,66 +1,35 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teleport_11: add patch for recursive chown vulnerability
-Date: Thu, 23 Nov 2023 23:43:48 +0000
-Message-ID: <269524.patch.c2d3e959281a@nixpkgs.nixlore.dev>
-In-Reply-To: <269524@nixpkgs.nixlore.dev>
-References: <269524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Ensure all jobset attributes evaluate, and check that in CT
+Date: Thu, 23 Nov 2023 23:46:10 +0000
+Message-ID: <269356.c1825000693@nixpkgs.nixlore.dev>
+In-Reply-To: <269356@nixpkgs.nixlore.dev>
+References: <269356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269524/commits/c2d3e959281a830ed6099b9e2e696746f72a4a2d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356#issuecomment-1825000693
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no known CVE, but warranted a security release of teleport
-12+
----
- pkgs/servers/teleport/11/default.nix | 11 +++++++++--
- pkgs/servers/teleport/generic.nix    |  4 +++-
- 2 files changed, 12 insertions(+), 3 deletions(-)
+I too dislike `recurseIntoAttrs`, particularly because it has magical effects on `nix-env` (i.e. the interpreter).
 
-diff --git a/pkgs/servers/teleport/11/default.nix b/pkgs/servers/teleport/11/default.nix
-index 269ec4f78ad8..740845406b7e 100644
---- a/pkgs/servers/teleport/11/default.nix
-+++ b/pkgs/servers/teleport/11/default.nix
-@@ -1,4 +1,4 @@
--{ callPackage, ... }@args:
-+{ callPackage, fetchpatch, ... }@args:
- callPackage ../generic.nix ({
-   version = "11.3.25";
-   hash = "sha256-KIbRn90BUJp8Uc8GMHuIMMSn5tJQbxzE0ntngx1ELaE=";
-@@ -10,4 +10,11 @@ callPackage ../generic.nix ({
-       "rdp-rs-0.1.0" = "sha256-GJfUyiYQwcDTMqt+iik3mFI0f6mu13RJ2XuoDzlg9sU=";
-     };
-   };
--} // builtins.removeAttrs args [ "callPackage" ])
-+  goPatches = [
-+    (fetchpatch {
-+      name = "recursive-chown-vuln-fix.patch";
-+      url = "https://github.com/gravitational/teleport/commit/1ffde1695bf9614df87a40a4845e315e227bb35d.patch";
-+      hash = "sha256-fcAlaJEcQJQl0TuzfXKg1nNdnDYmppD+ntDOLAT8xAY=";
-+    })
-+  ];
-+} // builtins.removeAttrs args [ "callPackage" "fetchpatch" ])
-diff --git a/pkgs/servers/teleport/generic.nix b/pkgs/servers/teleport/generic.nix
-index 2598315f1c52..191eccd8c240 100644
---- a/pkgs/servers/teleport/generic.nix
-+++ b/pkgs/servers/teleport/generic.nix
-@@ -17,6 +17,8 @@
- , yarn2nix-moretea
- , nixosTests
- 
-+, goPatches ? []
-+
- , withRdpClient ? true
- 
- , version
-@@ -118,7 +120,7 @@ buildGoModule rec {
-     ./test.patch
-     ./0001-fix-add-nix-path-to-exec-env.patch
-     ./rdpclient.patch
--  ];
-+  ] ++ goPatches;
- 
-   # Reduce closure size for client machines
-   outputs = [ "out" "client" ];
+`recurseForRelease` is temporary; I would like to see it removed after the following events happen:
+
+1. It becomes possible to walk the `all-packages.nix` tree without eval failing (this PR)
+2. We add CI which prevents people from merging changes that break (1) (also this PR)
+3. We encourage package maintainers to fix their broken eval and remove `recurseForRelease={true,false}` flags from their packages.
+4. We deprecate `recurseForRelease`
+5. We remove `recurseForRelease`
+
+Essentially `recurseForRelease` was a way for me to do 1 and 2 without deep invasive changes into other peoples' packages, like totally restructuring them.
+
+The intended semantics of `recurseForRelease` are that an attrpath rooted at `pkgs` is part of the unfiltered release jobset iff:
+- The attrpath leads to a value for which `isDerivation` is `true`
+- No proper prefix of the attrpath has `recurseForRelease=false`
+- Any proper prefix of the attrpath which leads to a value for which `isDerivation` is `true` also has a subattribute `recurseForRelease` with the value `true`
+  - This is, unfortunately, necessary because there are Hydra release jobnames which have proper prefixes which are attrnames of derivations (wtf).
+- No attrname in the attrpath belongs to the [list of forbidden attrnames](https://github.com/NixOS/nixpkgs/pull/269356/commits/7477b7a2bc161ccc47fac9f062d16f5cb016132b#diff-fce201b8ccdd5d232a9d7f78487c50e904146367d4094552cda6bd3078ac2021R48-R74).
+  - I admit that this list is gross; I would like to shrink it, ideally to the empty set.  But it is a *lot* of work.  It's also the kind of work that is easily undone if we don't have CI requiring that the jobset tree can be walked.
+
+I will add a comment with the above semantics.

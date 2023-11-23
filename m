@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_1: init at 2.1.13
-Date: Thu, 23 Nov 2023 15:16:49 +0000
-Message-ID: <269452.rc1403512744@nixpkgs.nixlore.dev>
-In-Reply-To: <269452.patch.e04c0b0d99fb@nixpkgs.nixlore.dev>
-References: <269452@nixpkgs.nixlore.dev> <269452.patch.e04c0b0d99fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/nvidia: load `nvidia-uvm` kernel module via `softdep`
+Date: Thu, 23 Nov 2023 15:19:53 +0000
+Message-ID: <269367.c1824604376@nixpkgs.nixlore.dev>
+In-Reply-To: <269367@nixpkgs.nixlore.dev>
+References: <269367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269452#discussion_r1403512744
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269367#issuecomment-1824604376
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -210,13 +210,21 @@ in
-> [...]
->          type = types.package;
->          default = if config.boot.zfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs;
->          defaultText = literalExpression "if config.boot.zfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs";
->          description = lib.mdDoc "Configured ZFS userland tools package.";
->        };
->  
-> +      modulePackage = mkOption {
-> +        type = types.package;
-
-This is necessary to enable users to choose their "kernel module" package.
+We require backports to be cherry-picked from master with a reference to the original commit (`-x`).

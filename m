@@ -1,119 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.35.0 -> 1.36.0
-Date: Thu, 23 Nov 2023 07:40:54 +0000
-Message-ID: <269133.c1823926251@nixpkgs.nixlore.dev>
-In-Reply-To: <269133@nixpkgs.nixlore.dev>
-References: <269133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] php: November bumps: (8.1.26, 8.2.13, 8.3.0)
+Date: Thu, 23 Nov 2023 07:41:04 +0000
+Message-ID: <269393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269133#issuecomment-1823926251
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269393
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+PR in draft until official release announcement
 
-  1 package marked as broken and skipped:
+## Description of changes
 
-- netbox_3_5
+## Things done
 
-  97 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- alerta-server
-- alerta-server.dist
-- cura
-- gns3-gui
-- gns3-gui.dist
-- gns3-server
-- gns3-server.dist
-- home-assistant-component-tests.sentry
-- ledfx
-- ledfx.dist
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-- moodle-dl
-- moodle-dl.dist
-- mozphab
-- mozphab.dist
-- netbox (netbox_3_6)
-- notus-scanner (python311Packages.notus-scanner)
-- notus-scanner.dist (python311Packages.notus-scanner.dist)
-- octoprint
-- octoprint.dist
-- openai-full
-- openai-full.dist
-- ospd-openvas
-- ospd-openvas.dist
-- peering-manager
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-- python310Packages.django-rq
-- python310Packages.django-rq.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.k-diffusion
-- python310Packages.k-diffusion.dist
-- python310Packages.notus-scanner
-- python310Packages.notus-scanner.dist
-- python310Packages.sentry-sdk
-- python310Packages.sentry-sdk.dist
-- python310Packages.skrl
-- python310Packages.skrl.dist
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-loggers.dist
-- python310Packages.spacy-lookups-data
-- python310Packages.spacy-lookups-data.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.wagtail-localize
-- python310Packages.wagtail-localize.dist
-- python310Packages.wandb
-- python310Packages.wandb.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.django-rq
-- python311Packages.django-rq.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.sentry-sdk
-- python311Packages.sentry-sdk.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.wagtail-localize
-- python311Packages.wagtail-localize.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- skytemple
-- skytemple.dist
-- tts
-- tts.dist
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269393
+base-commit: a51ea9ca17622486ba0d44a68f8bf65eb5b47b33

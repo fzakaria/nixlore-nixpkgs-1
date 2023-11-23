@@ -1,20 +1,24 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.labelbox: 3.52.0 -> 3.56.0; fix build
-Date: Thu, 23 Nov 2023 15:46:18 +0000
-Message-ID: <269427.c1824641114@nixpkgs.nixlore.dev>
-In-Reply-To: <269427@nixpkgs.nixlore.dev>
-References: <269427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs_2_1: init at 2.1.13
+Date: Thu, 23 Nov 2023 15:50:46 +0000
+Message-ID: <269452.rc1403549282@nixpkgs.nixlore.dev>
+In-Reply-To: <269452.rc1403539722@nixpkgs.nixlore.dev>
+References: <269452@nixpkgs.nixlore.dev> <269452.rc1403539722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269427#issuecomment-1824641114
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269452#discussion_r1403549282
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269427` at 68c2c3d5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
+> @@ -193,6 +196,10 @@ let
+>  
+>  in {
+>  
+> +  superstable = makeZfsTest "superstable" {
+> +    zfsSuffix = "SuperStable";
+> +  };
 
-  2 packages built successfully:
-
-- python310Packages.labelbox
-- python311Packages.labelbox
+It has a better "stability" property than the average property (etymology of `super`). I think it's more accurate to describe what it is than `oldstable` given that oldstable and stable doesn't have the same stability quality.

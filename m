@@ -1,51 +1,183 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/aide: init module
-Date: Thu, 23 Nov 2023 05:50:56 +0000
-Message-ID: <269375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/aide: init module
+Date: Thu, 23 Nov 2023 05:50:57 +0000
+Message-ID: <269375.patch.cdc64bb9174d@nixpkgs.nixlore.dev>
+In-Reply-To: <269375@nixpkgs.nixlore.dev>
+References: <269375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269375/commits/cdc64bb9174dec47500436e240a46c0bc19fc95e
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-initial stab at making a module for aide the advanced intrusion detection environment file integrity checker.
-
-I'm opening this PR early just to see if anyone is interested in this. I'm testing as I go, feedback is welcome.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269375
-base-commit: 56746b6d6cf8557ce5d7f811c33ed75170c8b4e1
+ nixos/modules/module-list.nix            |   1 +
+ nixos/modules/services/security/aide.nix | 145 +++++++++++++++++++++++
+ 2 files changed, 146 insertions(+)
+ create mode 100644 nixos/modules/services/security/aide.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index cafde7f9efdf..57ceb91360b6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1155,6 +1155,7 @@
+   ./services/search/qdrant.nix
+   ./services/search/typesense.nix
+   ./services/security/aesmd.nix
++  ./services/security/aide.nix
+   ./services/security/authelia.nix
+   ./services/security/certmgr.nix
+   ./services/security/cfssl.nix
+diff --git a/nixos/modules/services/security/aide.nix b/nixos/modules/services/security/aide.nix
+new file mode 100644
+index 000000000000..6a9316c6505e
+--- /dev/null
++++ b/nixos/modules/services/security/aide.nix
+@@ -0,0 +1,145 @@
++{ config, lib, pkgs, ... }:
++with lib;
++let
++  cfg = config.services.aide;
++  configFile = pkgs.writeText "aide.conf" ''
++    # The location of the database
++    database=${cfg.database_url}
++
++    # The location of the log file
++    log_file=/var/log/aide/aide.log
++
++    # Directories to be checked
++    ${lib.concatStringsSep "\n" (map (dir: ''
++    ${dir} NORMAL
++    '')
++    cfg.directories)}
++
++    # Files to be checked
++    ${lib.concatStringsSep "\n" (map (file: ''
++    ${file} NORMAL
++    '')
++    cfg.files)}
++  '';
++in
++{
++  options = {
++    services.aide = {
++      enable = mkEnableOption (lib.mdDoc "AIDE file integrity checker");
++
++      interval = mkOption {
++        type = types.str;
++        default = "*-*-* 04:00:00";
++        description = lib.mdDoc ''
++          How often aide is invoked. See systemd.time(7) for more
++          information about the format.
++        '';
++      };
++
++      database_url = mkOption {
++        type = types.str;
++        description = mdDoc "Database URL.";
++        default = "file:/var/lib/aide/aide.db";
++        example = "file:/var/lib/aide/aide.db";
++      };
++
++      directories = mkOption {
++        type = with types; listOf str;
++        description = lib.mdDoc ''
++          list of directories to be checked by aide
++        '';
++        default = [
++          "/etc"
++          "/bin"
++          "/sbin"
++          "/usr"
++          "/var"
++          "/home"
++          "/opt"
++        ];
++      };
++
++      files = mkOption {
++        type = with types; listOf str;
++        description = lib.mdDoc ''
++          list of files to be checked by aide
++        '';
++        default = [
++          "/etc/passwd"
++          "/etc/shadow"
++          "/etc/group"
++          "/etc/gshadow"
++          "/etc/hosts"
++          "/etc/hostname"
++          "/etc/resolv.conf"
++          "/etc/fstab"
++          "/etc/inittab"
++          "/etc/init.d"
++          "/etc/rc.local"
++          "/etc/crontab"
++          "/etc/cron.d"
++          "/etc/cron.daily"
++          "/etc/cron.weekly"
++          "/etc/cron.monthly"
++          "/etc/ssh/sshd_config"
++          "/etc/ssh/ssh_config"
++          "/etc/ssh/ssh_host_rsa_key"
++          "/etc/ssh/ssh_host_dsa_key"
++          "/etc/ssh/ssh_host_ecdsa_key"
++        ];
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.aide ];
++
++    systemd.services.aide-init = {
++      wantedBy = [ "multi-user.target" ];
++      # if the sqlite file can be found assume the database has already been initialised
++      script = ''
++        db_url="${cfg.database_url}"
++        db_path="''${db_url#file:}"
++        if [ ! -f "$db_path" ]; then
++          ${pkgs.aide}/bin/aide --config=${configFile} --init
++        fi
++      '';
++      serviceConfig = {
++        Type = "oneshot";
++        StateDirectory = "aide";
++        LogsDirectory = "aide";
++        PrivateTmp = "yes";
++        PrivateDevices = "yes";
++        DynamicUser = true;
++        ReadOnlyPaths = cfg.directories ++ cfg.files;
++      };
++    };
++
++    systemd.timers.aide = {
++      description = "Timer for AIDE file integrity checker";
++      wantedBy = [ "timers.target" ];
++      timerConfig = {
++        OnCalendar = cfg.interval;
++        Unit = "aide.service";
++      };
++    };
++
++    systemd.services.aide = {
++      description = "Advanced Intrusion Detection Environment file integrity checker";
++      after = [ "aide-init.service" ];
++      restartTriggers = [ configFile ];
++
++      serviceConfig = {
++        ExecStart = "${pkgs.aide}/bin/aide --config=${configFile} --check";
++        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++        DynamicUser = true;
++        StateDirectory = "aide";
++        LogsDirectory = "aide";
++        PrivateTmp = "yes";
++        PrivateDevices = "yes";
++        PrivateNetwork = "yes";
++        ReadOnlyPaths = cfg.directories ++ cfg.files;
++      };
++    };
++  };
++}

@@ -1,27 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_1: init at 2.1.13
-Date: Thu, 23 Nov 2023 20:29:43 +0000
-Message-ID: <269452.rc1403708045@nixpkgs.nixlore.dev>
-In-Reply-To: <269452.rc1403512744@nixpkgs.nixlore.dev>
-References: <269452@nixpkgs.nixlore.dev> <269452.rc1403512744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] addDriverRunpath: init
+Date: Thu, 23 Nov 2023 20:31:33 +0000
+Message-ID: <269475.c1824881147@nixpkgs.nixlore.dev>
+In-Reply-To: <269475@nixpkgs.nixlore.dev>
+References: <269475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269452#discussion_r1403708045
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269475#issuecomment-1824881147
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -210,13 +210,21 @@ in
-> [...]
->          type = types.package;
->          default = if config.boot.zfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs;
->          defaultText = literalExpression "if config.boot.zfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs";
->          description = lib.mdDoc "Configured ZFS userland tools package.";
->        };
->  
-> +      modulePackage = mkOption {
-> +        type = types.package;
+This is obviously an improvement.
 
-I can make it internal and do the smart select inside the NixOS module.
+Since we don't change the names too often, I wonder if we do want the new name to suggest that there should be one "merged" path for all of the impure dependencies: be that libgbm, or libcuda, or whatever is the next thing. This means that if we expose something impure to a program, we expose everything at once.
+
+Btw the [link](https://github.com/jonringer/rfcs/blob/hardware-driver/rfcs/0121-hardware-driver.md) to the rendered rfc is now broken

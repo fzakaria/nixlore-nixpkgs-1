@@ -1,26 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: 0.0.28-15409-fd6829f75 -> 0.0.29-15726-ebf48800e
-Date: Thu, 23 Nov 2023 11:04:28 +0000
-Message-ID: <269237.rc1403227272@nixpkgs.nixlore.dev>
-In-Reply-To: <269237.patch.4076d9881218@nixpkgs.nixlore.dev>
-References: <269237@nixpkgs.nixlore.dev> <269237.patch.4076d9881218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.can: 4.2.2 -> 4.3.0
+Date: Thu, 23 Nov 2023 11:15:28 +0000
+Message-ID: <269421.c1824246643@nixpkgs.nixlore.dev>
+In-Reply-To: <269421@nixpkgs.nixlore.dev>
+References: <269421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269237#discussion_r1403227272
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269421#issuecomment-1824246643
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-> @@ -34,10 +31,12 @@
->  
->  let
->    # Keep these separate so the update script can regex them
-> -  rpcs3GitVersion = "15409-fd6829f75";
-> -  rpcs3Version = "0.0.28-15409-fd6829f75";
-> -  rpcs3Revision = "fd6829f7576da07e3bb90de8821834d3ce44610c";
-> -  rpcs3Hash = "sha256-I/CYDE7te8xxKjTyH1Mb45uemya5Sfjb96MQWlkFAbk=";
-> +  rpcs3GitVersion = "15726-ebf48800e";
+Result of `nixpkgs-review pr 269421` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That information is duplicated, we could dedupe it
+  23 packages built:
+
+- expliot
+- expliot.dist
+- gallia
+- gallia.dist
+- klipper
+- python310Packages.can
+- python310Packages.can.dist
+- python310Packages.canopen
+- python310Packages.canopen.dist
+- python310Packages.cantools
+- python310Packages.cantools.dist
+- python310Packages.pycyphal
+- python310Packages.pycyphal.dist
+- python311Packages.can
+- python311Packages.can.dist
+- python311Packages.canopen
+- python311Packages.canopen.dist
+- python311Packages.cantools
+- python311Packages.cantools.dist
+- python311Packages.pycyphal
+- python311Packages.pycyphal.dist
+- yakut
+- yakut.dist

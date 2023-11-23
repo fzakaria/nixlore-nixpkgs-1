@@ -1,48 +1,96 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sgdboop: init at 1.2.8
-Date: Thu, 23 Nov 2023 05:00:06 +0000
-Message-ID: <269369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cd: init at 5.14
+Date: Thu, 23 Nov 2023 05:00:07 +0000
+Message-ID: <269369.patch.12b8d86867cd@nixpkgs.nixlore.dev>
+In-Reply-To: <269369@nixpkgs.nixlore.dev>
+References: <269369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269369/commits/12b8d86867cd1878f2187059e4c48b287a8f593c
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I haven't tested the browser integration but I think stuff like this works:
-
-```
-SGDBoop 'sgdb://boop/grid/74165/nonsteam'
-```
-
-Fixes #220937.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269369
-base-commit: 4b9a194b2d67ae7ff5265700fc424cf32f371135
+ pkgs/development/libraries/cd/default.nix | 57 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/libraries/cd/default.nix
+
+diff --git a/pkgs/development/libraries/cd/default.nix b/pkgs/development/libraries/cd/default.nix
+new file mode 100644
+index 000000000000..df8ab516b847
+--- /dev/null
++++ b/pkgs/development/libraries/cd/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, stdenv
++, fetchurl
++
++, lsb-release
++, which
++, pkg-config
++, gtk3
++, fontconfig
++, ftgl
++, libGLU
++}:
++
++stdenv.mkDerivation rec {
++  pname = "cd";
++  version = "5.14";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/canvasdraw/${version}/Docs%20and%20Sources/${pname}-${version}_Sources.tar.gz";
++    sha256 = "sha256-xE7cBBExyaakKTPIeaZE1r2CjWCyikuFWpzeYV/Fr08=";
++  };
++
++  buildInputs = [
++    lsb-release
++    which
++    pkg-config
++    gtk3
++    fontconfig
++    ftgl
++    libGLU
++  ];
++
++  sourceRoot = "cd/src";
++
++  makeFlags = [
++    "USE_PKGCONFIG=Yes"
++    "USE_GTK3=Yes"
++    "cd"
++    "cdgl"
++    "cdcontextplus"
++  ];
++
++  installPhase = ''
++    install -m755 -d "$out/lib"
++    install -m644 ../lib/*/lib*.so "$out/lib"
++    install -m755 -d "$out/include"
++    install -m644 ../include/* "$out/include"
++  '';
++
++  meta = {
++    description = "C platform-independent graphics library, aka canvasdraw";
++    homepage = "http://www.tecgraf.puc-rio.br/cd/";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.puffnfresh ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 11769b120333..ff9c7ac3a658 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7152,6 +7152,8 @@ with pkgs;
+ 
+   cc2538-bsl = callPackage ../tools/misc/cc2538-bsl { };
+ 
++  cd = callPackage ../development/libraries/cd { };
++
+   code-browser-qt = libsForQt5.callPackage ../applications/editors/code-browser { withQt = true; };
+   code-browser-gtk2 = callPackage ../applications/editors/code-browser { withGtk2 = true; };
+   code-browser-gtk = callPackage ../applications/editors/code-browser { withGtk3 = true; };

@@ -1,285 +1,51 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "judofyr" <judofyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python311Packages.click
-Date: Thu, 23 Nov 2023 22:11:30 +0000
-Message-ID: <269506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbtools: fix build on latest Clang
+Date: Thu, 23 Nov 2023 22:12:36 +0000
+Message-ID: <269507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269506
-X-GitHub-Login: ruro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269507
+X-GitHub-Login: judofyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Fixes NixOS/nixpkgs#269503 by overriding `-Werror` which is set by the package.
 
-Steps to reproduce the behavior:
-1. have a filesystem that doesn't accept non-utf8 characters
-2. build `python-click` (i.e. `nix build nixpkgs#python311Packages.click --rebuild`)
+I ran `nix build .#mdbtools` locally and ran `./result/bin/mdb-export --help` and saw that it succeeded. I haven't tested any other functionality.
 
-### Build log
-```
-=================================== FAILURES ===================================
-_________________________ test_file_surrogates[type0] __________________________
+## Description of changes
 
-self = <click.types.File object at 0xf63ffab0>
-value = PosixPath('/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type0_0/\udcff')
-param = None, ctx = None
+## Things done
 
-    def convert(
-        self,
-        value: t.Union[str, "os.PathLike[str]", t.IO[t.Any]],
-        param: t.Optional["Parameter"],
-        ctx: t.Optional["Context"],
-    ) -> t.IO[t.Any]:
-        if _is_file_like(value):
-            return value
-    
-        value = t.cast("t.Union[str, os.PathLike[str]]", value)
-    
-        try:
-            lazy = self.resolve_lazy_flag(value)
-    
-            if lazy:
-                lf = LazyFile(
-                    value, self.mode, self.encoding, self.errors, atomic=self.atomic
-                )
-    
-                if ctx is not None:
-                    ctx.call_on_close(lf.close_intelligently)
-    
-                return t.cast(t.IO[t.Any], lf)
-    
->           f, should_close = open_stream(
-                value, self.mode, self.encoding, self.errors, atomic=self.atomic
-            )
-
-/nix/store/y9dhvsz01b8n3bccpgwk6kfhhgglblfs-python3.11-click-8.1.7/lib/python3.11/site-packages/click/types.py:724: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/nix/store/y9dhvsz01b8n3bccpgwk6kfhhgglblfs-python3.11-click-8.1.7/lib/python3.11/site-packages/click/_compat.py:396: in open_stream
-    return _wrap_io_open(filename, mode, encoding, errors), True
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-file = '/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type0_0/\udcff'
-mode = 'r', encoding = None, errors = 'strict'
-
-    def _wrap_io_open(
-        file: t.Union[str, "os.PathLike[str]", int],
-        mode: str,
-        encoding: t.Optional[str],
-        errors: t.Optional[str],
-    ) -> t.IO[t.Any]:
-        """Handles not passing ``encoding`` and ``errors`` in binary mode."""
-        if "b" in mode:
-            return open(file, mode)
-    
->       return open(file, mode, encoding=encoding, errors=errors)
-E       OSError: [Errno 84] Invalid or incomplete multibyte or wide character: '/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type0_0/\udcff'
-
-/nix/store/y9dhvsz01b8n3bccpgwk6kfhhgglblfs-python3.11-click-8.1.7/lib/python3.11/site-packages/click/_compat.py:370: OSError
-
-During handling of the above exception, another exception occurred:
-
-type = <click.types.File object at 0xf63ffab0>
-tmp_path = PosixPath('/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type0_0')
-
-    @pytest.mark.parametrize(
-        "type",
-        [
-            click.File(mode="r"),
-            click.File(mode="r", lazy=True),
-        ],
-    )
-    def test_file_surrogates(type, tmp_path):
-        path = tmp_path / "\udcff"
-    
-        with pytest.raises(click.BadParameter, match="�': No such file or directory"):
->           type.convert(path, None, None)
-
-tests/test_types.py:229: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/nix/store/y9dhvsz01b8n3bccpgwk6kfhhgglblfs-python3.11-click-8.1.7/lib/python3.11/site-packages/click/types.py:741: in convert
-    self.fail(f"'{format_filename(value)}': {e.strerror}", param, ctx)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = <click.types.File object at 0xf63ffab0>
-message = "'/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type0_0/�': Invalid or incomplete multibyte or wide character"
-param = None, ctx = None
-
-    def fail(
-        self,
-        message: str,
-        param: t.Optional["Parameter"] = None,
-        ctx: t.Optional["Context"] = None,
-    ) -> "t.NoReturn":
-        """Helper method to fail with an invalid value message."""
->       raise BadParameter(message, ctx=ctx, param=param)
-E       click.exceptions.BadParameter: '/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type0_0/�': Invalid or incomplete multibyte or wide character
-
-/nix/store/y9dhvsz01b8n3bccpgwk6kfhhgglblfs-python3.11-click-8.1.7/lib/python3.11/site-packages/click/types.py:136: BadParameter
-
-During handling of the above exception, another exception occurred:
-
-type = <click.types.File object at 0xf63ffab0>
-tmp_path = PosixPath('/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type0_0')
-
-    @pytest.mark.parametrize(
-        "type",
-        [
-            click.File(mode="r"),
-            click.File(mode="r", lazy=True),
-        ],
-    )
-    def test_file_surrogates(type, tmp_path):
-        path = tmp_path / "\udcff"
-    
->       with pytest.raises(click.BadParameter, match="�': No such file or directory"):
-E       AssertionError: Regex pattern did not match.
-E        Regex: "�': No such file or directory"
-E        Input: "'/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type0_0/�': Invalid or incomplete multibyte or wide character"
-
-tests/test_types.py:228: AssertionError
-_________________________ test_file_surrogates[type1] __________________________
-
-self = <click.types.File object at 0xf63ffa30>
-value = PosixPath('/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type1_0/\udcff')
-param = None, ctx = None
-
-    def convert(
-        self,
-        value: t.Union[str, "os.PathLike[str]", t.IO[t.Any]],
-        param: t.Optional["Parameter"],
-        ctx: t.Optional["Context"],
-    ) -> t.IO[t.Any]:
-        if _is_file_like(value):
-            return value
-    
-        value = t.cast("t.Union[str, os.PathLike[str]]", value)
-    
-        try:
-            lazy = self.resolve_lazy_flag(value)
-    
-            if lazy:
->               lf = LazyFile(
-                    value, self.mode, self.encoding, self.errors, atomic=self.atomic
-                )
-
-/nix/store/y9dhvsz01b8n3bccpgwk6kfhhgglblfs-python3.11-click-8.1.7/lib/python3.11/site-packages/click/types.py:715: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = <[RecursionError('maximum recursion depth exceeded') raised in repr()] LazyFile object at 0xf63b0c30>
-filename = PosixPath('/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type1_0/\udcff')
-mode = 'r', encoding = None, errors = 'strict', atomic = False
-
-    def __init__(
-        self,
-        filename: t.Union[str, "os.PathLike[str]"],
-        mode: str = "r",
-        encoding: t.Optional[str] = None,
-        errors: t.Optional[str] = "strict",
-        atomic: bool = False,
-    ):
-        self.name: str = os.fspath(filename)
-        self.mode = mode
-        self.encoding = encoding
-        self.errors = errors
-        self.atomic = atomic
-        self._f: t.Optional[t.IO[t.Any]]
-        self.should_close: bool
-    
-        if self.name == "-":
-            self._f, self.should_close = open_stream(filename, mode, encoding, errors)
-        else:
-            if "r" in mode:
-                # Open and close the file in case we're opening it for
-                # reading so that we can catch at least some errors in
-                # some cases early.
->               open(filename, mode).close()
-E               OSError: [Errno 84] Invalid or incomplete multibyte or wide character: '/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type1_0/\udcff'
-
-/nix/store/y9dhvsz01b8n3bccpgwk6kfhhgglblfs-python3.11-click-8.1.7/lib/python3.11/site-packages/click/utils.py:136: OSError
-
-During handling of the above exception, another exception occurred:
-
-type = <click.types.File object at 0xf63ffa30>
-tmp_path = PosixPath('/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type1_0')
-
-    @pytest.mark.parametrize(
-        "type",
-        [
-            click.File(mode="r"),
-            click.File(mode="r", lazy=True),
-        ],
-    )
-    def test_file_surrogates(type, tmp_path):
-        path = tmp_path / "\udcff"
-    
-        with pytest.raises(click.BadParameter, match="�': No such file or directory"):
->           type.convert(path, None, None)
-
-tests/test_types.py:229: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/nix/store/y9dhvsz01b8n3bccpgwk6kfhhgglblfs-python3.11-click-8.1.7/lib/python3.11/site-packages/click/types.py:741: in convert
-    self.fail(f"'{format_filename(value)}': {e.strerror}", param, ctx)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = <click.types.File object at 0xf63ffa30>
-message = "'/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type1_0/�': Invalid or incomplete multibyte or wide character"
-param = None, ctx = None
-
-    def fail(
-        self,
-        message: str,
-        param: t.Optional["Parameter"] = None,
-        ctx: t.Optional["Context"] = None,
-    ) -> "t.NoReturn":
-        """Helper method to fail with an invalid value message."""
->       raise BadParameter(message, ctx=ctx, param=param)
-E       click.exceptions.BadParameter: '/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type1_0/�': Invalid or incomplete multibyte or wide character
-
-/nix/store/y9dhvsz01b8n3bccpgwk6kfhhgglblfs-python3.11-click-8.1.7/lib/python3.11/site-packages/click/types.py:136: BadParameter
-
-During handling of the above exception, another exception occurred:
-
-type = <click.types.File object at 0xf63ffa30>
-tmp_path = PosixPath('/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type1_0')
-
-    @pytest.mark.parametrize(
-        "type",
-        [
-            click.File(mode="r"),
-            click.File(mode="r", lazy=True),
-        ],
-    )
-    def test_file_surrogates(type, tmp_path):
-        path = tmp_path / "\udcff"
-    
->       with pytest.raises(click.BadParameter, match="�': No such file or directory"):
-E       AssertionError: Regex pattern did not match.
-E        Regex: "�': No such file or directory"
-E        Input: "'/build/pytest-of-nixbld/pytest-0/test_file_surrogates_type1_0/�': Invalid or incomplete multibyte or wide character"
-
-tests/test_types.py:228: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_types.py::test_file_surrogates[type0] - AssertionError: Regex pattern did not match.
-FAILED tests/test_types.py::test_file_surrogates[type1] - AssertionError: Regex pattern did not match.
-============= 2 failed, 586 passed, 22 skipped, 1 xfailed in 0.97s =============
-```
-### Additional context
-
-I think that this is a known issue with ZFS and darwin. There is precedent for this kind of issue in #205780 + #205846, so the solution is probably just to disable the `tests/test_types.py::test_file_surrogates` tests.
-
-Edit: I have verified that adding `test_file_surrogates` to `disabledTests` fixed the issue.
-
-### Notify maintainers
-
-@NickCao
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ### Priorities
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/269506
+GitHub: https://github.com/NixOS/nixpkgs/pull/269507
+base-commit: 4237bae3f3dab8922fd88544d6f24d2055ec001b

@@ -1,85 +1,49 @@
-From: "Brian McKenna" <brian@brianmckenna.org>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] sgdboop: init at 1.2.8
-Date: Thu, 23 Nov 2023 05:00:10 +0000
-Message-ID: <269369.patch.e0edb4a8be57@nixpkgs.nixlore.dev>
-In-Reply-To: <269369@nixpkgs.nixlore.dev>
-References: <269369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.jupyter-core: 5.3.1 -> 5.5.0
+Date: Thu, 23 Nov 2023 05:07:31 +0000
+Message-ID: <269370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269369/commits/e0edb4a8be57283ba03d8fe6dee033ddac0baa59
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269370
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/games/sgdboop/default.nix | 46 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/tools/games/sgdboop/default.nix
+## Description of changes
 
-diff --git a/pkgs/tools/games/sgdboop/default.nix b/pkgs/tools/games/sgdboop/default.nix
-new file mode 100644
-index 000000000000..2c5d69731947
---- /dev/null
-+++ b/pkgs/tools/games/sgdboop/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, curl
-+, iup
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "sgdboop";
-+  version = "1.2.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "SteamGridDB";
-+    repo = "SGDBoop";
-+    rev = "v${version}";
-+    hash = "sha256-bdSzTwObMEBe1pHTDwXeJ3GXmOwwFp4my7qTmifX218=";
-+  };
-+
-+  makeFlags = [
-+    # Makefile copies a bundled libiup.so, so put it somewhere it won't be found
-+    "USER_LIB_PATH=ignored"
-+
-+    # The Flakepak install just copies things to /app - otherwise wants to do things with XDG
-+    "FLATPAK_ID=fake"
-+  ];
-+
-+  postPatch = ''
-+    sed -i "s|Exec=|Exec=$out/bin/|" linux-release/com.steamgriddb.SGDBoop.desktop
-+    sed -i "s|/app/|$out/|g" Makefile
-+  '';
-+
-+  postInstall = ''
-+    rm -r "$out/share/metainfo"
-+  '';
-+
-+  buildInputs = [ curl iup ];
-+
-+  meta = {
-+    description = "A program used for applying custom artwork to Steam, using SteamGridDB";
-+    homepage = "https://github.com/SteamGridDB/SGDBoop/";
-+    license = lib.licenses.cc-by-nc-sa-40;
-+    maintainers = [ lib.maintainers.puffnfresh ];
-+    mainProgram = "SGDBoop";
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 849d917372ab..bfe6a7cca82d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38439,6 +38439,8 @@ with pkgs;
- 
-   steam-rom-manager = callPackage ../tools/games/steam-rom-manager { };
- 
-+  sgdboop = callPackage ../tools/games/sgdboop { };
-+
-   sdlpop = callPackage ../games/sdlpop { };
- 
-   stepmania = callPackage ../games/stepmania { };
+Diff: https://github.com/jupyter/jupyter_core/compare/refs/tags/v5.3.1...v5.5.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269370
+base-commit: 77b9e1de3851b2f722d06af5ea23c7e3f8a6b72a

@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-your-shell: 1.3.0 -> 1.4.0
-Date: Thu, 23 Nov 2023 13:13:48 +0000
-Message-ID: <268831.merged.1700745228@nixpkgs.nixlore.dev>
-In-Reply-To: <268831@nixpkgs.nixlore.dev>
-References: <268831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dirty-equals: 0.7.0 -> 0.7.1
+Date: Thu, 23 Nov 2023 13:14:45 +0000
+Message-ID: <268826.c1824421268@nixpkgs.nixlore.dev>
+In-Reply-To: <268826@nixpkgs.nixlore.dev>
+References: <268826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268831
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268826#issuecomment-1824421268
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4e8ce5877464d7422376bd702913f77f4bf2024.
+@ofborg eval

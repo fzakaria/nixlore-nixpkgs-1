@@ -1,10 +1,12 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.labelbox: 3.52.0 -> 3.56.0; fix build
-Date: Thu, 23 Nov 2023 11:20:46 +0000
-Message-ID: <269427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.labelbox: 3.52.0 -> 3.56.0
+Date: Thu, 23 Nov 2023 11:20:47 +0000
+Message-ID: <269427.patch.68c2c3d58fde@nixpkgs.nixlore.dev>
+In-Reply-To: <269427@nixpkgs.nixlore.dev>
+References: <269427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269427/commits/68c2c3d58fde250550f9aa285ae9677bddfeeb42
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,121 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Labelbox/labelbox-python/compare/v.3.52.0...v.3.56.0
 
 Changelog: https://github.com/Labelbox/labelbox-python/blob/v.3.56.0/CHANGELOG.md
-
-https://hydra.nixos.org/build/241860089
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269427
-base-commit: fa094c6dd42f8e62334a146e463e3e4684d405c0
+ .../python-modules/labelbox/default.nix       | 40 +++++++------------
+ 1 file changed, 15 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
+index c0b635abf460..cf71b36b3c2b 100644
+--- a/pkgs/development/python-modules/labelbox/default.nix
++++ b/pkgs/development/python-modules/labelbox/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, backoff
+ , buildPythonPackage
+ , fetchFromGitHub
+ , geojson
+@@ -7,21 +6,17 @@
+ , imagesize
+ , nbconvert
+ , nbformat
+-, ndjson
+ , numpy
+-, opencv
+-  # , opencv-python
++, opencv4
+ , packaging
+ , pillow
+ , pydantic
+-  # , pygeotile
+ , pyproj
+-, pytest-cases
+ , pytestCheckHook
++, python-dateutil
+ , pythonOlder
+-, pythonRelaxDepsHook
+-, rasterio
+ , requests
++, setuptools
+ , shapely
+ , tqdm
+ , typeguard
+@@ -30,8 +25,8 @@
+ 
+ buildPythonPackage rec {
+   pname = "labelbox";
+-  version = "3.52.0";
+-  format = "setuptools";
++  version = "3.56.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -39,7 +34,7 @@ buildPythonPackage rec {
+     owner = "Labelbox";
+     repo = "labelbox-python";
+     rev = "refs/tags/v.${version}";
+-    hash = "sha256-t0Q+6tnUPK2oqjdAwwYeSebgn2EQ1fBivw115L8ndOg=";
++    hash = "sha256-JRh14XpW/iGeBWrslm7weCP/vyJ7eZICqRgQpE2wjXs=";
+   };
+ 
+   postPatch = ''
+@@ -48,18 +43,13 @@ buildPythonPackage rec {
+   '';
+ 
+   nativeBuildInputs = [
+-    pythonRelaxDepsHook
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "backoff"
++    setuptools
+   ];
+ 
+   propagatedBuildInputs = [
+-    backoff
+     google-api-core
+-    ndjson
+     pydantic
++    python-dateutil
+     requests
+     tqdm
+   ];
+@@ -70,7 +60,7 @@ buildPythonPackage rec {
+       geojson
+       numpy
+       pillow
+-      # opencv-python
++      opencv4
+       typeguard
+       imagesize
+       pyproj
+@@ -83,10 +73,15 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     nbconvert
+     nbformat
+-    pytest-cases
+     pytestCheckHook
+   ] ++ passthru.optional-dependencies.data;
+ 
++  # disable pytest_plugins which requires `pygeotile`
++  preCheck = ''
++    substituteInPlace tests/conftest.py \
++      --replace "pytest_plugins" "_pytest_plugins"
++  '';
++
+   disabledTestPaths = [
+     # Requires network access
+     "tests/integration"
+@@ -94,11 +89,6 @@ buildPythonPackage rec {
+     "tests/data"
+   ];
+ 
+-  pytestFlagsArray = [
+-    # see tox.ini
+-    "-k 'not notebooks'"
+-  ];
+-
+   pythonImportsCheck = [
+     "labelbox"
+   ];

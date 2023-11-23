@@ -1,113 +1,85 @@
 From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] iup: init at 3.31
-Date: Thu, 23 Nov 2023 05:00:09 +0000
-Message-ID: <269369.patch.499956e475a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] sgdboop: init at 1.2.8
+Date: Thu, 23 Nov 2023 05:00:10 +0000
+Message-ID: <269369.patch.e0edb4a8be57@nixpkgs.nixlore.dev>
 In-Reply-To: <269369@nixpkgs.nixlore.dev>
 References: <269369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269369/commits/499956e475a902c024755d7d3e8364dc2a81393b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269369/commits/e0edb4a8be57283ba03d8fe6dee033ddac0baa59
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/iup/default.nix | 74 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 76 insertions(+)
- create mode 100644 pkgs/development/libraries/iup/default.nix
+ pkgs/tools/games/sgdboop/default.nix | 46 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/games/sgdboop/default.nix
 
-diff --git a/pkgs/development/libraries/iup/default.nix b/pkgs/development/libraries/iup/default.nix
+diff --git a/pkgs/tools/games/sgdboop/default.nix b/pkgs/tools/games/sgdboop/default.nix
 new file mode 100644
-index 000000000000..3e20d5ed6290
+index 000000000000..2c5d69731947
 --- /dev/null
-+++ b/pkgs/development/libraries/iup/default.nix
-@@ -0,0 +1,74 @@
++++ b/pkgs/tools/games/sgdboop/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
 +, stdenv
-+, fetchurl
-+
-+, lsb-release
-+, which
-+, pkg-config
-+, gtk3
-+, cd
-+, libGLU
-+, ftgl  
-+, im
++, fetchFromGitHub
++, curl
++, iup
 +}:
 +
-+
 +stdenv.mkDerivation rec {
-+  pname = "iup";
-+  version = "3.31";
++  pname = "sgdboop";
++  version = "1.2.8";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/iup/${version}/Docs%20and%20Sources/${pname}-${version}_Sources.tar.gz";
-+    sha256 = "sha256-rYL2KweC5G/31KsWdl3yHLF+Z6xrjnLFDMhVH/VKFHQ=";
++  src = fetchFromGitHub {
++    owner = "SteamGridDB";
++    repo = "SGDBoop";
++    rev = "v${version}";
++    hash = "sha256-bdSzTwObMEBe1pHTDwXeJ3GXmOwwFp4my7qTmifX218=";
 +  };
 +
-+  buildInputs = [
-+    lsb-release
-+    which
-+    pkg-config
-+    gtk3
-+    cd
-+    libGLU
-+    ftgl
-+    im
-+  ];
-+
 +  makeFlags = [
-+    "USE_PKGCONFIG=Yes"
-+    "USE_GTK3=Yes"
-+    "USE_STATIC="
-+    "LINK_CAIRO=Yes"
++    # Makefile copies a bundled libiup.so, so put it somewhere it won't be found
++    "USER_LIB_PATH=ignored"
 +
-+    "iup"
-+    "iupgtk"
-+    "iupcd"
-+    "iupcontrols"
-+    "iupgl"
-+    "iup_plot"
-+    "iup_mglplot"
-+    "iupglcontrols"
-+    "iupim"
-+    "iupole"
-+    "iup_scintilla"
-+    "iupim"
-+    "iuptuio"
-+    "iupimglib"
-+    "ledc"
-+    "iupview"
++    # The Flakepak install just copies things to /app - otherwise wants to do things with XDG
++    "FLATPAK_ID=fake"
 +  ];
 +
-+  installPhase = ''
-+    install -m755 -d "$out/lib"
-+    install -m644 lib/*/lib*.so "$out/lib"
-+    install -m755 -d "$out/include"
-+    install -m644 include/* "$out/include"
++  postPatch = ''
++    sed -i "s|Exec=|Exec=$out/bin/|" linux-release/com.steamgriddb.SGDBoop.desktop
++    sed -i "s|/app/|$out/|g" Makefile
 +  '';
 +
++  postInstall = ''
++    rm -r "$out/share/metainfo"
++  '';
++
++  buildInputs = [ curl iup ];
++
 +  meta = {
-+    description = "C cross platform GUI toolkit";
-+    homepage = "https://www.tecgraf.puc-rio.br/iup/";
-+    license = lib.licenses.mit;
++    description = "A program used for applying custom artwork to Steam, using SteamGridDB";
++    homepage = "https://github.com/SteamGridDB/SGDBoop/";
++    license = lib.licenses.cc-by-nc-sa-40;
 +    maintainers = [ lib.maintainers.puffnfresh ];
++    mainProgram = "SGDBoop";
 +    platforms = lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f9f496d2512d..849d917372ab 100644
+index 849d917372ab..bfe6a7cca82d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22236,6 +22236,8 @@ with pkgs;
+@@ -38439,6 +38439,8 @@ with pkgs;
  
-   itk = itk_5;
+   steam-rom-manager = callPackage ../tools/games/steam-rom-manager { };
  
-+  iup = callPackage ../development/libraries/iup { };
++  sgdboop = callPackage ../tools/games/sgdboop { };
 +
-   jama = callPackage ../development/libraries/jama { };
+   sdlpop = callPackage ../games/sdlpop { };
  
-   jansson = callPackage ../development/libraries/jansson { };
+   stepmania = callPackage ../games/stepmania { };

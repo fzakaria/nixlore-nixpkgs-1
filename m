@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linien: init at 1.0.0
-Date: Thu, 23 Nov 2023 03:15:56 +0000
-Message-ID: <269358.rc1402881522@nixpkgs.nixlore.dev>
+Date: Thu, 23 Nov 2023 03:18:52 +0000
+Message-ID: <269358.rc1402882520@nixpkgs.nixlore.dev>
 In-Reply-To: <269358.rc1402876614@nixpkgs.nixlore.dev>
 References: <269358@nixpkgs.nixlore.dev> <269358.rc1402876614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#discussion_r1402881522
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#discussion_r1402882520
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchFromGitHub {
 
-i am not familiar with by-name loading code, will it only load `package.nix` ?
+I can also transfer it to other than with pkgs/by-name. Not sure where to put it though

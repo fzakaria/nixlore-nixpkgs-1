@@ -1,24 +1,435 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_1: init at 2.1.13
-Date: Thu, 23 Nov 2023 15:42:35 +0000
-Message-ID: <269452.rc1403539722@nixpkgs.nixlore.dev>
-In-Reply-To: <269452.patch.e04c0b0d99fb@nixpkgs.nixlore.dev>
-References: <269452@nixpkgs.nixlore.dev> <269452.patch.e04c0b0d99fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.nbconvert: 7.8.0 -> 7.11.0
+Date: Thu, 23 Nov 2023 15:45:22 +0000
+Message-ID: <269382.c1824639979@nixpkgs.nixlore.dev>
+In-Reply-To: <269382@nixpkgs.nixlore.dev>
+References: <269382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269452#discussion_r1403539722
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269382#issuecomment-1824639979
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
-> @@ -193,6 +196,10 @@ let
->  
->  in {
->  
-> +  superstable = makeZfsTest "superstable" {
-> +    zfsSuffix = "SuperStable";
-> +  };
+There are no new failures.
 
-Maybe `oldstable` would be better? Because what exactly `superstable` means without context?
+Result of `nixpkgs-review pr 269382` at e64951ca run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  25 packages marked as broken and skipped:
+
+- python310Packages.elegy
+- python310Packages.jupyter-contrib-nbextensions
+- python310Packages.qiskit
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-machine-learning
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-terra
+- python310Packages.treex
+- python310Packages.unstructured-inference
+- python311Packages.elegy
+- python311Packages.jupyter-contrib-nbextensions
+- python311Packages.qiskit
+- python311Packages.qiskit-aer
+- python311Packages.qiskit-finance
+- python311Packages.qiskit-ibmq-provider
+- python311Packages.qiskit-ignis
+- python311Packages.qiskit-machine-learning
+- python311Packages.qiskit-nature
+- python311Packages.qiskit-optimization
+- python311Packages.qiskit-terra
+- python311Packages.treex
+
+  11 packages failed to build:
+
+- python310Packages.bambi
+- python310Packages.cirq
+- python310Packages.labelbox <https://gist.github.com/natsukium/78010dbb8ca78a7eee90d873e1b6a77e>
+- python310Packages.phik <https://gist.github.com/natsukium/e8b4de97431fdcd31917a6837d5e6c4e>
+- python310Packages.pymc
+- python311Packages.bambi
+- python311Packages.cirq
+- python311Packages.labelbox <https://gist.github.com/natsukium/7f2882c782a619c800f84fd59790ec47>
+- python311Packages.phik <https://gist.github.com/natsukium/7acb1fb66cf9921b78011fd5225500f8>
+- python311Packages.pymc
+- wolfram-notebook
+
+  178 packages built successfully:
+
+- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
+- ihaskell
+- jupyter
+- jupyter-all
+- labplot
+- manim
+- nbqa
+- opsdroid
+- python310Packages.ansible-kernel
+- python310Packages.arviz
+- python310Packages.augmax
+- python310Packages.batchspawner
+- python310Packages.bqplot
+- python310Packages.bqscales
+- python310Packages.cirq-ft
+- python310Packages.dalle-mini
+- python310Packages.datashader
+- python310Packages.dockerspawner
+- python310Packages.einops
+- python310Packages.encodec
+- python310Packages.experiment-utilities
+- python310Packages.fastai
+- python310Packages.flax
+- python310Packages.folium
+- python310Packages.ipytablewidgets
+- python310Packages.jupyter
+- python310Packages.jupyter-collaboration
+- python310Packages.jupyter-contrib-core
+- python310Packages.jupyter-lsp
+- python310Packages.jupyter-nbextensions-configurator
+- python310Packages.jupyter-server
+- python310Packages.jupyter-server-fileid
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyter-sphinx
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab-server
+- python310Packages.jupytext
+- python310Packages.k-diffusion
+- python310Packages.layoutparser
+- python310Packages.livelossplot
+- python310Packages.memestra
+- python310Packages.mkdocs-jupyter
+- python310Packages.nbclassic
+- python310Packages.nbconflux
+- python310Packages.nbconvert
+- python310Packages.nbdev
+- python310Packages.nbdime
+- python310Packages.nbexec
+- python310Packages.nbsmoke
+- python310Packages.nbsphinx
+- python310Packages.nikola
+- python310Packages.nix-kernel
+- python310Packages.notebook
+- python310Packages.notebook-shim
+- python310Packages.notedown
+- python310Packages.oauthenticator
+- python310Packages.openllm
+- python310Packages.osmnx
+- python310Packages.pdfplumber
+- python310Packages.pweave
+- python310Packages.pydeck
+- python310Packages.pyls-memestra
+- python310Packages.pymoo
+- python310Packages.qgrid
+- python310Packages.rotary-embedding-torch
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-transformers
+- python310Packages.spyder
+- python310Packages.streamlit
+- python310Packages.textacy
+- python310Packages.textnets
+- python310Packages.thinc
+- python310Packages.tsfresh
+- python310Packages.unidic
+- python310Packages.unstructured-api-tools
+- python310Packages.vector
+- python310Packages.vega
+- python310Packages.vqgan-jax
+- python310Packages.wasabi
+- python310Packages.weasel
+- python310Packages.xarray-einstats
+- python311Packages.ansible-kernel
+- python311Packages.arviz
+- python311Packages.augmax
+- python311Packages.batchspawner
+- python311Packages.bqplot
+- python311Packages.bqscales
+- python311Packages.cirq-ft
+- python311Packages.dalle-mini
+- python311Packages.datashader
+- python311Packages.dockerspawner
+- python311Packages.einops
+- python311Packages.encodec
+- python311Packages.experiment-utilities
+- python311Packages.fastai
+- python311Packages.flax
+- python311Packages.folium
+- python311Packages.ipytablewidgets
+- python311Packages.jupyter
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-contrib-core
+- python311Packages.jupyter-lsp
+- python311Packages.jupyter-nbextensions-configurator
+- python311Packages.jupyter-server
+- python311Packages.jupyter-server-fileid
+- python311Packages.jupyter-server-mathjax
+- python311Packages.jupyter-sphinx
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterlab
+- python311Packages.jupyterlab-git
+- python311Packages.jupyterlab-lsp
+- python311Packages.jupyterlab-server
+- python311Packages.jupytext
+- python311Packages.k-diffusion
+- python311Packages.layoutparser
+- python311Packages.livelossplot
+- python311Packages.memestra
+- python311Packages.mkdocs-jupyter
+- python311Packages.nbclassic
+- python311Packages.nbconflux
+- python311Packages.nbconvert
+- python311Packages.nbdev
+- python311Packages.nbdime
+- python311Packages.nbexec
+- python311Packages.nbsmoke
+- python311Packages.nbsphinx
+- python311Packages.nikola
+- python311Packages.nix-kernel
+- python311Packages.notebook
+- python311Packages.notebook-shim
+- python311Packages.notedown
+- python311Packages.oauthenticator
+- python311Packages.openllm
+- python311Packages.osmnx
+- python311Packages.pdfplumber
+- python311Packages.pweave
+- python311Packages.pydeck
+- python311Packages.pyls-memestra
+- python311Packages.pymoo
+- python311Packages.qgrid
+- python311Packages.rotary-embedding-torch
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-transformers
+- spyder (python311Packages.spyder)
+- streamlit (python311Packages.streamlit)
+- python311Packages.textacy
+- python311Packages.textnets
+- python311Packages.thinc
+- python311Packages.tsfresh
+- python311Packages.unidic
+- python311Packages.unstructured-api-tools
+- python311Packages.vector
+- python311Packages.vega
+- python311Packages.vqgan-jax
+- python311Packages.wasabi
+- python311Packages.weasel
+- python311Packages.xarray-einstats
+- quarto
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- sage
+- sageWithDoc
+- tts
+
+--------
+
+Result of `nixpkgs-review pr 269382` at e64951ca run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  41 packages marked as broken and skipped:
+
+- manim
+- python310Packages.batchspawner
+- python310Packages.dockerspawner
+- python310Packages.encodec
+- python310Packages.jupyter-contrib-nbextensions
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.oauthenticator
+- python310Packages.openllm
+- python310Packages.qiskit
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-machine-learning
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-terra
+- python310Packages.unstructured-inference
+- python311Packages.batchspawner
+- python311Packages.dockerspawner
+- python311Packages.encodec
+- python311Packages.jupyter-contrib-nbextensions
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.oauthenticator
+- python311Packages.openllm
+- python311Packages.qiskit
+- python311Packages.qiskit-aer
+- python311Packages.qiskit-finance
+- python311Packages.qiskit-ibmq-provider
+- python311Packages.qiskit-ignis
+- python311Packages.qiskit-machine-learning
+- python311Packages.qiskit-nature
+- python311Packages.qiskit-optimization
+- python311Packages.qiskit-terra
+- tts
+
+  48 packages failed to build:
+
+- python310Packages.cirq
+- python310Packages.cirq-ft
+- python310Packages.einops <https://gist.github.com/natsukium/179e1e81b1d3a8b503fd71aa94799363>
+- python310Packages.fastai
+- python310Packages.k-diffusion
+- python310Packages.labelbox <https://gist.github.com/natsukium/23aeef40398093f1ad367a6658d49fa8>
+- python310Packages.layoutparser
+- python310Packages.mkdocs-jupyter <https://gist.github.com/natsukium/d9502467ab372cffc3a9a995b1e77c66>
+- python310Packages.nbexec <https://gist.github.com/natsukium/ad574b0aaf6b4b2cb02cb0f8c9dd3278>
+- python310Packages.pdfplumber
+- python310Packages.phik <https://gist.github.com/natsukium/434aae9625f67478350a5f57699ece21>
+- python310Packages.rotary-embedding-torch
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-transformers
+- python310Packages.textacy
+- python310Packages.textnets
+- python310Packages.thinc
+- python310Packages.tsfresh <https://gist.github.com/natsukium/c5b1c081763bca8caec55fa0e7249c49>
+- python310Packages.unidic
+- python310Packages.wasabi <https://gist.github.com/natsukium/4129f7ec83295459982606a62c9b06bf>
+- python310Packages.weasel
+- python310Packages.xarray-einstats
+- python311Packages.cirq
+- python311Packages.cirq-ft
+- python311Packages.einops <https://gist.github.com/natsukium/b3d726468854e273192b5b4c25a15b3a>
+- python311Packages.fastai
+- python311Packages.k-diffusion
+- python311Packages.labelbox <https://gist.github.com/natsukium/4ddba8dbd5aefe3ace46a4db1a39d145>
+- python311Packages.layoutparser
+- python311Packages.mkdocs-jupyter <https://gist.github.com/natsukium/86a22b4d6c1aac8016530b38809cd952>
+- python311Packages.nbexec <https://gist.github.com/natsukium/ba54d9d51dab704844caccd2b93675e9>
+- python311Packages.pdfplumber
+- python311Packages.phik <https://gist.github.com/natsukium/af4ee8e0f30c9226bb34017ef09df565>
+- python311Packages.rotary-embedding-torch
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-transformers
+- python311Packages.textacy
+- python311Packages.textnets
+- python311Packages.thinc
+- python311Packages.tsfresh <https://gist.github.com/natsukium/cfd6203300814049f8321fffbf0917fe>
+- python311Packages.unidic
+- python311Packages.wasabi <https://gist.github.com/natsukium/59f59a91e010058757a5a7ffcbf1dfe9>
+- python311Packages.weasel
+- python311Packages.xarray-einstats
+
+  93 packages built successfully:
+
+- jupyter
+- jupyter-all
+- nbqa
+- opsdroid
+- python310Packages.ansible-kernel
+- python310Packages.bqplot
+- python310Packages.bqscales
+- python310Packages.datashader
+- python310Packages.experiment-utilities
+- python310Packages.folium
+- python310Packages.ipytablewidgets
+- python310Packages.jupyter
+- python310Packages.jupyter-collaboration
+- python310Packages.jupyter-contrib-core
+- python310Packages.jupyter-lsp
+- python310Packages.jupyter-nbextensions-configurator
+- python310Packages.jupyter-server
+- python310Packages.jupyter-server-fileid
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyter-sphinx
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab-server
+- python310Packages.jupytext
+- python310Packages.livelossplot
+- python310Packages.memestra
+- python310Packages.nbclassic
+- python310Packages.nbconflux
+- python310Packages.nbconvert
+- python310Packages.nbdev
+- python310Packages.nbdime
+- python310Packages.nbsmoke
+- python310Packages.nbsphinx
+- python310Packages.nikola
+- python310Packages.nix-kernel
+- python310Packages.notebook
+- python310Packages.notebook-shim
+- python310Packages.notedown
+- python310Packages.osmnx
+- python310Packages.pweave
+- python310Packages.pydeck
+- python310Packages.pyls-memestra
+- python310Packages.pymoo
+- python310Packages.qgrid
+- python310Packages.streamlit
+- python310Packages.unstructured-api-tools
+- python310Packages.vega
+- python311Packages.ansible-kernel
+- python311Packages.bqplot
+- python311Packages.bqscales
+- python311Packages.datashader
+- python311Packages.experiment-utilities
+- python311Packages.folium
+- python311Packages.ipytablewidgets
+- python311Packages.jupyter
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-contrib-core
+- python311Packages.jupyter-lsp
+- python311Packages.jupyter-nbextensions-configurator
+- python311Packages.jupyter-server
+- python311Packages.jupyter-server-fileid
+- python311Packages.jupyter-server-mathjax
+- python311Packages.jupyter-sphinx
+- python311Packages.jupyterlab
+- python311Packages.jupyterlab-git
+- python311Packages.jupyterlab-lsp
+- python311Packages.jupyterlab-server
+- python311Packages.jupytext
+- python311Packages.livelossplot
+- python311Packages.memestra
+- python311Packages.nbclassic
+- python311Packages.nbconflux
+- python311Packages.nbconvert
+- python311Packages.nbdev
+- python311Packages.nbdime
+- python311Packages.nbsmoke
+- python311Packages.nbsphinx
+- python311Packages.nikola
+- python311Packages.nix-kernel
+- python311Packages.notebook
+- python311Packages.notebook-shim
+- python311Packages.notedown
+- python311Packages.osmnx
+- python311Packages.pweave
+- python311Packages.pydeck
+- python311Packages.pyls-memestra
+- python311Packages.pymoo
+- python311Packages.qgrid
+- streamlit (python311Packages.streamlit)
+- python311Packages.unstructured-api-tools
+- python311Packages.vega
+- quarto

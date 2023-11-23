@@ -1,32 +1,15 @@
-From: "gernotfeichter" <gernotfeichter@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alp: init at 1.1.17
-Date: Thu, 23 Nov 2023 20:48:57 +0000
-Message-ID: <268588.rc1403715706@nixpkgs.nixlore.dev>
-In-Reply-To: <268588.rc1403422318@nixpkgs.nixlore.dev>
-References: <268588@nixpkgs.nixlore.dev> <268588.rc1403422318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ell: 0.59 -> 0.60
+Date: Thu, 23 Nov 2023 21:02:55 +0000
+Message-ID: <268838.c1824899093@nixpkgs.nixlore.dev>
+In-Reply-To: <268838@nixpkgs.nixlore.dev>
+References: <268838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268588#discussion_r1403715706
-X-GitHub-Login: gernotfeichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268838#issuecomment-1824899093
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alp/package.nix b/pkgs/by-name/al/alp/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  };
-> +  vendorHash = "sha256-a2CQZKN/rPWh/Pn9gXfSArTCcGST472tsz1Kqm7M4vM=";
-> +  sourceRoot = "${src.name}/linux";
-> +  checkPhase = ''
-> +    go test -run Test_main_init
-> +  '';
-> +  buildPhase = ''
-> +    go build -o $GOPATH/bin/${pname} main.go
-
-I added
-```
-  # Executing Go commands directly in checkPhase and buildPhase below,
-  # because the default testsuite runs all go tests, some of which require docker.
-  # Docker is too expensive for https://github.com/NixOS/ofborg.
-```
+@ofborg build ell ofono iwd bluez

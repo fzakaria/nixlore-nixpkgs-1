@@ -1,27 +1,30 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linien: init at 1.0.0
-Date: Thu, 23 Nov 2023 03:18:52 +0000
-Message-ID: <269358.rc1402882520@nixpkgs.nixlore.dev>
-In-Reply-To: <269358.rc1402876614@nixpkgs.nixlore.dev>
-References: <269358@nixpkgs.nixlore.dev> <269358.rc1402876614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {wlroots_0_17, tinywl, dwl, waybox, wio}: update
+Date: Thu, 23 Nov 2023 03:27:24 +0000
+Message-ID: <269359.c1823778980@nixpkgs.nixlore.dev>
+In-Reply-To: <269359@nixpkgs.nixlore.dev>
+References: <269359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#discussion_r1402882520
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359#issuecomment-1823778980
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linien-client/package.nix b/pkgs/by-name/li/linien-client/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "linien-client";
-> +  version = "0.8.0";
-> +  format = "pyproject";
-> +
-> +  src = fetchFromGitHub {
+Result of `nixpkgs-review pr 269359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I can also transfer it to other than with pkgs/by-name. Not sure where to put it though
+  1 package failed to build:
+
+- tinywl
+
+  8 packages built:
+
+- grimblast
+- hyprland
+- hyprland.dev
+- hyprland.man
+- waybar
+- wlroots
+- wlroots.examples
+- xdg-desktop-portal-hyprland

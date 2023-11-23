@@ -1,15 +1,27 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/sudo-rs: cleanup
-Date: Thu, 23 Nov 2023 12:31:57 +0000
-Message-ID: <263471.c1824353868@nixpkgs.nixlore.dev>
-In-Reply-To: <263471@nixpkgs.nixlore.dev>
-References: <263471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: consolidate info on manual linux kernel configs
+Date: Thu, 23 Nov 2023 15:15:13 +0000
+Message-ID: <263056.rc1403511003@nixpkgs.nixlore.dev>
+In-Reply-To: <263056.patch.1d7ee9ff0901@nixpkgs.nixlore.dev>
+References: <263056@nixpkgs.nixlore.dev> <263056.patch.1d7ee9ff0901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263471#issuecomment-1824353868
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263056#discussion_r1403511003
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased due to merge conflict in release notes
+> diff --git a/pkgs/os-specific/linux/kernel/README.md b/pkgs/os-specific/linux/kernel/README.md
+> @@ -0,0 +1,27 @@
+> +# How to add a new (major) version of the Linux kernel to Nixpkgs:
+> +
+> +1.  Copy the old Nix expression (e.g., `linux-2.6.21.nix`) to the new one (e.g., `linux-2.6.22.nix`) and update it.
+> +
+> +2.  Add the new kernel to the `kernels` attribute set in `linux-kernels.nix` (e.g., create an attribute `kernel_2_6_22`).
+
+```suggestion
+2.  Add the new kernel to the `kernels` attribute set in [`linux-kernels.nix`](./linux-kernels.nix) (e.g., create an attribute `kernel_2_6_22`).
+```
+
+Since this will be rendered on GitHub, you can directly link to files and it will work!

@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mediawiki: update url option defaultText
-Date: Thu, 23 Nov 2023 10:38:20 +0000
-Message-ID: <269423.rc1403199236@nixpkgs.nixlore.dev>
-In-Reply-To: <269423.patch.401e56568738@nixpkgs.nixlore.dev>
-References: <269423@nixpkgs.nixlore.dev> <269423.patch.401e56568738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linien: init at 1.0.0
+Date: Thu, 23 Nov 2023 10:39:32 +0000
+Message-ID: <269358.rc1403200533@nixpkgs.nixlore.dev>
+In-Reply-To: <269358.patch.81e1f42ca5e6@nixpkgs.nixlore.dev>
+References: <269358@nixpkgs.nixlore.dev> <269358.patch.81e1f42ca5e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269423#discussion_r1403199236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#discussion_r1403200533
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-> @@ -231,10 +231,7 @@ in
->            else
->              "http://localhost";
->          defaultText = literalExpression ''
+> diff --git a/pkgs/development/python-modules/linien-common/default.nix b/pkgs/development/python-modules/linien-common/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    importlib-metadata
+> +    numpy
+> +    rpyc
+> +    scipy
+> +  ];
+> +
 
-```suggestion
-        defaultText = ''
-```
+Whats with tests and the pythonImportsCheck?

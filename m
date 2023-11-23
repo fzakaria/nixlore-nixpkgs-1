@@ -1,56 +1,51 @@
-From: "hulr" <hulr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-testinfra: 9.0.0 -> 10.0.0
-Date: Thu, 23 Nov 2023 20:53:30 +0000
-Message-ID: <269496.patch.b88b9a470017@nixpkgs.nixlore.dev>
-In-Reply-To: <269496@nixpkgs.nixlore.dev>
-References: <269496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 3.1.9 -> 3.1.10
+Date: Thu, 23 Nov 2023 20:55:17 +0000
+Message-ID: <269497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269496/commits/b88b9a4700174359f2623f7e195ba372a68cd60b
-X-GitHub-Login: hulr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269497
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-testinfra/default.nix        | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.1.9...3.1.10
 
-diff --git a/pkgs/development/python-modules/pytest-testinfra/default.nix b/pkgs/development/python-modules/pytest-testinfra/default.nix
-index df1ae78c8612..3f2cbf8d874a 100644
---- a/pkgs/development/python-modules/pytest-testinfra/default.nix
-+++ b/pkgs/development/python-modules/pytest-testinfra/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, pythonAtLeast
-+, pythonOlder
- , setuptools-scm
- , ansible-core
- , paramiko
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-testinfra";
--  version = "9.0.0";
-+  version = "10.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-UxGzaeBUaSD85GTDv5RbVevnWhJ1aPbWFelLiJE0AUk=";
-+    hash = "sha256-L7fQGFRYqbpmn/FNDdvsizkAxr3j+2+tmwlzdM5Kt30=";
-   };
- 
-   nativeBuildInputs = [
-@@ -52,8 +52,8 @@ buildPythonPackage rec {
-     "test_user_connection"
-     "test_sudo"
-     "test_docker_encoding"
--  ] ++ lib.optionals (pythonAtLeast "3.11") [
--    # broken because salt package only built for python 3.10
-+  ] ++ lib.optionals (pythonOlder "3.11") [
-+    # broken because salt package only built for python 3.11
-     "test_backend_importables"
-   ];
- 
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.1.10
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269497
+base-commit: 6e31010bb321acfebdb43952d9cde86eaf0e70ad

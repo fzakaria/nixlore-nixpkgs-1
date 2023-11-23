@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aws2cli: fix urllib3 build
-Date: Thu, 23 Nov 2023 01:43:55 +0000
-Message-ID: <268590.c1823728790@nixpkgs.nixlore.dev>
-In-Reply-To: <268590@nixpkgs.nixlore.dev>
-References: <268590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: add libglvnd to rpath
+Date: Thu, 23 Nov 2023 01:45:27 +0000
+Message-ID: <268715.c1823729547@nixpkgs.nixlore.dev>
+In-Reply-To: <268715@nixpkgs.nixlore.dev>
+References: <268715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268590#issuecomment-1823728790
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268715#issuecomment-1823729547
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1247
+I suppose for people subscribed here, I have opened #269345 with what is hopefully a proper fix. Needs testing, but I'm pretty confident in having found the immediate cause and a reasonable fix

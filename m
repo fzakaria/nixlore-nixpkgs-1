@@ -1,27 +1,31 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_1: init at 2.1.13
-Date: Thu, 23 Nov 2023 18:11:44 +0000
-Message-ID: <269452.rc1403649333@nixpkgs.nixlore.dev>
-In-Reply-To: <269452.rc1403512744@nixpkgs.nixlore.dev>
-References: <269452@nixpkgs.nixlore.dev> <269452.rc1403512744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: backport patches for block cloning tunable and default disable; zfsUnstable: 2.2.1-unstable-2023-10-21 -> 2.2.1
+Date: Thu, 23 Nov 2023 18:14:30 +0000
+Message-ID: <269465.rc1403650590@nixpkgs.nixlore.dev>
+In-Reply-To: <269465.patch.3ca5f2a4c4d2@nixpkgs.nixlore.dev>
+References: <269465@nixpkgs.nixlore.dev> <269465.patch.3ca5f2a4c4d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269452#discussion_r1403649333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269465#discussion_r1403650590
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -210,13 +210,21 @@ in
-> [...]
->          type = types.package;
->          default = if config.boot.zfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs;
->          defaultText = literalExpression "if config.boot.zfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs";
->          description = lib.mdDoc "Configured ZFS userland tools package.";
->        };
+> diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
+> @@ -25,4 +25,12 @@ callPackage ./generic.nix args {
+>    version = "2.2.0";
 >  
-> +      modulePackage = mkOption {
-> +        type = types.package;
+>    sha256 = "sha256-s1sdXSrLu6uSOmjprbUa4cFsE2Vj7JX5i75e4vRnlvg=";
+> +
+> +  extraPatches = [
+> +    ./brt-tunable.patch
 
-I am wondering if we should just drop the enableUnstable flag in a future PR and just have this option?
+Do you think we should check this in our zfs nixos test?
+
+```
+% zpool get all | grep feature@block_cloning
+zroot  feature@block_cloning          disabled                       local
+```
+
+after having the flag?

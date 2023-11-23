@@ -1,35 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313: 3.13.0a1 -> 3.13.0a2
-Date: Thu, 23 Nov 2023 12:47:34 +0000
-Message-ID: <269436.patch.0818809eae89@nixpkgs.nixlore.dev>
-In-Reply-To: <269436@nixpkgs.nixlore.dev>
-References: <269436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: November bumps: (8.1.26, 8.2.13, 8.3.0)
+Date: Thu, 23 Nov 2023 12:52:41 +0000
+Message-ID: <269393.c1824382529@nixpkgs.nixlore.dev>
+In-Reply-To: <269393@nixpkgs.nixlore.dev>
+References: <269393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269436/commits/0818809eae890a28372057835bde8f11b9173975
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269393#issuecomment-1824382529
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.python.org/downloads/release/python-3130a2/
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+PHP 8.2.13 has been officially released, trying to build it now:
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 8f775699f482..5ffc5da59413 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -109,9 +109,9 @@ in {
-       major = "3";
-       minor = "13";
-       patch = "0";
--      suffix = "a1";
-+      suffix = "a2";
-     };
--    hash = "sha256-8Cgb8izABBQ2HBT8kZcYPn6y6rtylla2lEIiT7tj7ss=";
-+    hash = "sha256-ttRrRBkMTAJCHraaBC0WsMVUgb3agYxsQW3CRBE6nC0=";
-     inherit (darwin) configd;
-     inherit passthruFun;
-   };
+@GrahamcOfBorg build php82

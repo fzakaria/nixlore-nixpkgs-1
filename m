@@ -1,38 +1,119 @@
-From: "Dominique Martinet" <asmadeus@codewreck.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libbpf: 1.2.2 -> 1.3.0
-Date: Thu, 23 Nov 2023 07:40:30 +0000
-Message-ID: <269392.patch.ea61bb8011fe@nixpkgs.nixlore.dev>
-In-Reply-To: <269392@nixpkgs.nixlore.dev>
-References: <269392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.35.0 -> 1.36.0
+Date: Thu, 23 Nov 2023 07:40:54 +0000
+Message-ID: <269133.c1823926251@nixpkgs.nixlore.dev>
+In-Reply-To: <269133@nixpkgs.nixlore.dev>
+References: <269133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269392/commits/ea61bb8011fe04867ea5e90a72e4be880129a840
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269133#issuecomment-1823926251
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libbpf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 269133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
-index 51f6ea471a6a..995bfba34a7f 100644
---- a/pkgs/os-specific/linux/libbpf/default.nix
-+++ b/pkgs/os-specific/linux/libbpf/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libbpf";
--  version = "1.2.2";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "libbpf";
-     repo = "libbpf";
-     rev = "v${version}";
--    sha256 = "sha256-SDDdz2HKEfzHloLkb0sv5ldTo+1yJDVc9O7nj4Cjznk=";
-+    sha256 = "sha256-wVCBLJK9nlS1N9/DrQtogoZmgWW4ECqInSeQTjUFhcY=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+  1 package marked as broken and skipped:
+
+- netbox_3_5
+
+  97 packages built:
+
+- alerta-server
+- alerta-server.dist
+- cura
+- gns3-gui
+- gns3-gui.dist
+- gns3-server
+- gns3-server.dist
+- home-assistant-component-tests.sentry
+- ledfx
+- ledfx.dist
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse-unwrapped
+- matrix-synapse-unwrapped.dist
+- moodle-dl
+- moodle-dl.dist
+- mozphab
+- mozphab.dist
+- netbox (netbox_3_6)
+- notus-scanner (python311Packages.notus-scanner)
+- notus-scanner.dist (python311Packages.notus-scanner.dist)
+- octoprint
+- octoprint.dist
+- openai-full
+- openai-full.dist
+- ospd-openvas
+- ospd-openvas.dist
+- peering-manager
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python310Packages.django-rq
+- python310Packages.django-rq.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.notus-scanner
+- python310Packages.notus-scanner.dist
+- python310Packages.sentry-sdk
+- python310Packages.sentry-sdk.dist
+- python310Packages.skrl
+- python310Packages.skrl.dist
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-loggers.dist
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-lookups-data.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.wagtail-localize
+- python310Packages.wagtail-localize.dist
+- python310Packages.wandb
+- python310Packages.wandb.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.django-rq
+- python311Packages.django-rq.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.sentry-sdk
+- python311Packages.sentry-sdk.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.wagtail-localize
+- python311Packages.wagtail-localize.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- skytemple
+- skytemple.dist
+- tts
+- tts.dist

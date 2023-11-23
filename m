@@ -1,17 +1,15 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "diegobfernandez" <diegobfernandez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pw3270: init at 5.4
-Date: Thu, 23 Nov 2023 23:21:10 +0000
-Message-ID: <268994.r1747087599@nixpkgs.nixlore.dev>
-In-Reply-To: <268994@nixpkgs.nixlore.dev>
-References: <268994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: Add -H:PageSize=64K build option on aarch64
+Date: Thu, 23 Nov 2023 23:28:49 +0000
+Message-ID: <268774.c1824992308@nixpkgs.nixlore.dev>
+In-Reply-To: <268774@nixpkgs.nixlore.dev>
+References: <268774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268994#pullrequestreview-1747087599
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268774#issuecomment-1824992308
+X-GitHub-Login: diegobfernandez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Lurkki14 <Lurkki14@users.noreply.github.com>
+Got it. I will close this one and reference it in a new PR with the changes in `buildGraalvmNativeImage`. The changes are ready I just didn't had the chance to test all packages that rely on it (so far I tested babashka, clojure-lsp and cljfmt).

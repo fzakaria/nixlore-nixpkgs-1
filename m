@@ -1,62 +1,30 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] dnf5: 5.1.7 -> 5.1.8
-Date: Thu, 23 Nov 2023 22:30:20 +0000
-Message-ID: <269512.patch.0890159e5c99@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] dnf5: re-enable tests
+Date: Thu, 23 Nov 2023 22:30:21 +0000
+Message-ID: <269512.patch.990e21fdafd5@nixpkgs.nixlore.dev>
 In-Reply-To: <269512@nixpkgs.nixlore.dev>
 References: <269512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269512/commits/0890159e5c99068cc54c235a169f7a85ea8bf2d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269512/commits/990e21fdafd59bc6d73b7eed21e0ffcf2a58a261
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `libyaml`, as the following output was observed:
-
-dnf5> -- Checking for module 'modulemd-2.0>=2.11.2'
-dnf5> --   Found modulemd-2.0, version 2.15.0
-dnf5> Package yaml-0.1 was not found in the pkg-config search path.
-dnf5> Perhaps you should add the directory containing `yaml-0.1.pc'
-dnf5> to the PKG_CONFIG_PATH environment variable
-dnf5> Package 'yaml-0.1', required by 'modulemd-2.0', not found
 ---
- pkgs/tools/package-management/dnf5/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/package-management/dnf5/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/tools/package-management/dnf5/default.nix b/pkgs/tools/package-management/dnf5/default.nix
-index 97c9ba29b6a7..d33bc6b5100c 100644
+index d33bc6b5100c..67ef59cdcb0d 100644
 --- a/pkgs/tools/package-management/dnf5/default.nix
 +++ b/pkgs/tools/package-management/dnf5/default.nix
-@@ -14,6 +14,7 @@
- , libsmartcols
- , libsolv
- , libxml2
-+, libyaml
- , pcre2
- , rpm
- , sdbus-cpp
-@@ -25,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dnf5";
--  version = "5.1.7";
-+  version = "5.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "rpm-software-management";
-     repo = "dnf5";
-     rev = finalAttrs.version;
--    hash = "sha256-SXgl4YFWl1A3N2/IkDftvBl6Rwhnymxe8AqqaekGHTc=";
-+    hash = "sha256-4ht2KraWKL774QPfZz1OgAuFtPVsMis9WiDS+QFP8JY=";
-   };
- 
-   nativeBuildInputs = [ cmake createrepo_c gettext help2man pkg-config ];
-@@ -44,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libsmartcols
-     libsolv
-     libxml2
-+    libyaml
-     pcre2.dev
-     rpm
-     sdbus-cpp
+@@ -62,7 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DWITH_PERL5=OFF"
+     "-DWITH_PYTHON3=OFF"
+     "-DWITH_RUBY=OFF"
+-    "-DWITH_TESTS=OFF"
+     # TODO: fix man installation paths
+     "-DWITH_MAN=OFF"
+     "-DWITH_PLUGIN_RHSM=OFF" # Red Hat Subscription Manager plugin

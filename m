@@ -1,78 +1,42 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fetchNpmDeps: add forceEmptyCache option
-Date: Thu, 23 Nov 2023 13:04:22 +0000
-Message-ID: <269441.patch.965187197ea6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] buildNpmPackage: add forceEmptyCache option
+Date: Thu, 23 Nov 2023 13:04:23 +0000
+Message-ID: <269441.patch.153161bb480e@nixpkgs.nixlore.dev>
 In-Reply-To: <269441@nixpkgs.nixlore.dev>
 References: <269441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269441/commits/965187197ea6b5de13f9e133eb3e7f57029984b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269441/commits/153161bb480e204d5611f8e27ec29743ad636919
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 05dc145e807dd0f04c7057c2f433ab4abc105e0a)
+(cherry picked from commit 8e3009d95c3334369a59ac9b02dab4393bb7c1c7)
 ---
- .../node/fetch-npm-deps/default.nix           | 22 ++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ pkgs/build-support/node/build-npm-package/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
-index 66e5671c6061..c31c5154dfc4 100644
---- a/pkgs/build-support/node/fetch-npm-deps/default.nix
-+++ b/pkgs/build-support/node/fetch-npm-deps/default.nix
-@@ -36,8 +36,8 @@
-           '';
-         };
+diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+index 357a0bd07322..e5fc9c355bda 100644
+--- a/pkgs/build-support/node/build-npm-package/default.nix
++++ b/pkgs/build-support/node/build-npm-package/default.nix
+@@ -15,6 +15,9 @@
+   # Whether to force the usage of Git dependencies that have install scripts, but not a lockfile.
+   # Use with care.
+ , forceGitDeps ? false
++  # Whether to force allow an empty dependency cache.
++  # This can be enabled if there are truly no remote dependencies, but generally an empty cache indicates something is wrong.
++, forceEmptyCache ? false
+   # Whether to make the cache writable prior to installing dependencies.
+   # Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
+ , makeCacheWritable ? false
+@@ -39,7 +42,7 @@
  
--        makeTest = { name, src, hash, forceGitDeps ? false }: testers.invalidateFetcherByDrvHash fetchNpmDeps {
--          inherit name hash forceGitDeps;
-+        makeTest = { name, src, hash, forceGitDeps ? false, forceEmptyCache ? false }: testers.invalidateFetcherByDrvHash fetchNpmDeps {
-+          inherit name hash forceGitDeps forceEmptyCache;
- 
-           src = makeTestSrc { inherit name src; };
-         };
-@@ -98,6 +98,20 @@
-           hash = "sha256-VzQhArHoznYSXUT7l9HkJV4yoSOmoP8eYTLel1QwmB4=";
-         };
- 
-+        # This package has no resolved deps whatsoever, which will not actually work but does test the forceEmptyCache option.
-+        emptyCache = makeTest {
-+          name = "empty-cache";
-+
-+          src = fetchurl {
-+            url = "https://raw.githubusercontent.com/bufbuild/protobuf-es/v1.2.1/package-lock.json";
-+            hash = "sha256-UdBUEb4YRHsbvyjymIyjemJEiaI9KQRirqt+SFSK0wA=";
-+          };
-+
-+          hash = "sha256-Cdv40lQjRszzJtJydZt25uYfcJVeJGwH54A+agdH9wI=";
-+
-+          forceEmptyCache = true;
-+        };
-+
-         # This package contains both hosted Git shorthand, and a bundled dependency that happens to override an existing one.
-         etherpadLite1818 = makeTest {
-           name = "etherpad-lite-1.8.18";
-@@ -124,6 +138,7 @@
-     { name ? "npm-deps"
-     , hash ? ""
-     , forceGitDeps ? false
-+    , forceEmptyCache ? false
-     , ...
-     } @ args:
-     let
-@@ -136,6 +151,7 @@
-         };
- 
-       forceGitDeps_ = lib.optionalAttrs forceGitDeps { FORCE_GIT_DEPS = true; };
-+      forceEmptyCache_ = lib.optionalAttrs forceEmptyCache { FORCE_EMPTY_CACHE = true; };
-     in
-     stdenvNoCC.mkDerivation (args // {
-       inherit name;
-@@ -174,5 +190,5 @@
-         else "/no-cert-file.crt";
- 
-       outputHashMode = "recursive";
--    } // hash_ // forceGitDeps_);
-+    } // hash_ // forceGitDeps_ // forceEmptyCache_);
- }
+ let
+   npmDeps = fetchNpmDeps {
+-    inherit forceGitDeps src srcs sourceRoot prePatch patches postPatch;
++    inherit forceGitDeps forceEmptyCache src srcs sourceRoot prePatch patches postPatch;
+     name = "${name}-npm-deps";
+     hash = npmDepsHash;
+   };

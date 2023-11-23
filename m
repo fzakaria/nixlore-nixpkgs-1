@@ -1,15 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bqscales: fix build
-Date: Thu, 23 Nov 2023 02:42:48 +0000
-Message-ID: <269227.merged.1700707368@nixpkgs.nixlore.dev>
-In-Reply-To: <269227@nixpkgs.nixlore.dev>
-References: <269227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] python311Packages.bqscales: fix build
+Date: Thu, 23 Nov 2023 02:43:18 +0000
+Message-ID: <269355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269227
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269355
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28c44b64c8b9e9ea8bb240c2251624f17f303423.
+Bot-based backport to `release-23.11`, triggered by a label in #269227.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269355
+base-commit: 63eb681a6dfc214b2828e7ec7cb59fad680da1f2

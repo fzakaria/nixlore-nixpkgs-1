@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.radioparadise: 1.0.5 -> 2.0.0
-Date: Thu, 23 Nov 2023 23:28:58 +0000
-Message-ID: <269476.merged.1700782138@nixpkgs.nixlore.dev>
-In-Reply-To: <269476@nixpkgs.nixlore.dev>
-References: <269476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmospwd: restrict platform to x86_64-linux
+Date: Thu, 23 Nov 2023 23:29:50 +0000
+Message-ID: <269202.r1747090107@nixpkgs.nixlore.dev>
+In-Reply-To: <269202@nixpkgs.nixlore.dev>
+References: <269202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269476
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269202#pullrequestreview-1747090107
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecbb7ad92a082f76b7004a8422bb9313dc0b658e.
+Approved.
+
+Reviewed-by: t4ccer <t4ccer@users.noreply.github.com>

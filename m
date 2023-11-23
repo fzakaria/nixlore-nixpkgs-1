@@ -1,23 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "gernotfeichter" <gernotfeichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] besu: 23.10.0 -> 23.10.2
-Date: Thu, 23 Nov 2023 20:03:56 +0000
-Message-ID: <268703.r1746951214@nixpkgs.nixlore.dev>
-In-Reply-To: <268703@nixpkgs.nixlore.dev>
-References: <268703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alp: init at 1.1.17
+Date: Thu, 23 Nov 2023 20:09:18 +0000
+Message-ID: <268588.rc1403700289@nixpkgs.nixlore.dev>
+In-Reply-To: <268588.rc1403376425@nixpkgs.nixlore.dev>
+References: <268588@nixpkgs.nixlore.dev> <268588.rc1403376425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268703#pullrequestreview-1746951214
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268588#discussion_r1403700289
+X-GitHub-Login: gernotfeichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -240,6 +240,8 @@ with pkgs;
+>  
+>    alire = callPackage ../development/tools/build-managers/alire { };
+>  
+> +  alp = callPackage ../by-name/al/alp/package.nix { };
+> +
 
-LGTM
-
-Result of nixpkgs-review pr 268703 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- besu
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+applied and squashed

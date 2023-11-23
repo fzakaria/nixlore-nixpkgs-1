@@ -1,40 +1,39 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Janik H." <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alice-lg: add passthru.tests
-Date: Thu, 23 Nov 2023 08:07:37 +0000
-Message-ID: <269395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alice-lg: add passthru.tests
+Date: Thu, 23 Nov 2023 08:07:38 +0000
+Message-ID: <269395.patch.1468c6749109@nixpkgs.nixlore.dev>
+In-Reply-To: <269395@nixpkgs.nixlore.dev>
+References: <269395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269395/commits/1468c67491091ac5a98611a5e7194ce6d9637278
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269395
-base-commit: b663808bc0cee7472208802df81b88b52f4a4c70
+ pkgs/servers/alice-lg/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/alice-lg/default.nix b/pkgs/servers/alice-lg/default.nix
+index d60404016ca9..c81ca8f5c121 100644
+--- a/pkgs/servers/alice-lg/default.nix
++++ b/pkgs/servers/alice-lg/default.nix
+@@ -5,6 +5,7 @@
+ , stdenv
+ , yarn
+ , nodejs
++, nixosTests
+ , git
+ , prefetch-yarn-deps
+ }:
+@@ -74,6 +75,8 @@ buildGoModule rec {
+   subPackages = [ "cmd/alice-lg" ];
+   doCheck = false;
+ 
++  passthru.tests = nixosTests.alice-lg;
++
+   meta = with lib; {
+     homepage = "https://github.com/alice-lg/alice-lg";
+     description = "A looking-glass for BGP sessions";

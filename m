@@ -1,31 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixVersions.unstable: 2.18 -> 2.19
-Date: Thu, 23 Nov 2023 12:57:25 +0000
-Message-ID: <269439.patch.8c0d678afe36@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixVersions.nix_2_19: 2.19.1 -> 2.19.2
+Date: Thu, 23 Nov 2023 12:57:26 +0000
+Message-ID: <269439.patch.5da3da619097@nixpkgs.nixlore.dev>
 In-Reply-To: <269439@nixpkgs.nixlore.dev>
 References: <269439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269439/commits/8c0d678afe36eed22e0eae93c9fe6b2238580b29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269439/commits/5da3da619097434d7c3bc417edb9fa2870f5246f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/package-management/nix/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index bed88a22c27d..c1af8f710b80 100644
+index c1af8f710b80..4652ddb76a5b 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -264,7 +264,7 @@ in lib.makeExtensible (self: ({
+@@ -238,11 +238,8 @@ in lib.makeExtensible (self: ({
+   };
  
-   stable = addFallbackPathsCheck self.nix_2_18;
+   nix_2_19 = common {
+-    version = "2.19.1";
+-    hash = "sha256-OzAeQwlAF4l0h2uBWGIPvGBYNL6MpBfrdRKwHTRQXl4=";
+-    patches = [
+-      patch-rapidcheck-shared
+-    ];
++    version = "2.19.2";
++    hash = "sha256-iA8DqS+W2fWTfR+nNJSvMHqQ+4NpYMRT3b+2zS6JTvE=";
+   };
  
--  unstable = self.nix_2_18;
-+  unstable = self.nix_2_19;
- } // lib.optionalAttrs config.allowAliases {
-   nix_2_4 = throw "nixVersions.nix_2_4 has been removed";
- 
+   # The minimum Nix version supported by Nixpkgs

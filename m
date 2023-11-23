@@ -1,70 +1,55 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] waybox: 0.2.0 -> 0.2.2
-Date: Thu, 23 Nov 2023 02:50:57 +0000
-Message-ID: <269359.patch.fbb468d36937@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] wio: unstable-2023-05-28 -> unstable-2023-11-23
+Date: Thu, 23 Nov 2023 02:50:58 +0000
+Message-ID: <269359.patch.55037435f8ba@nixpkgs.nixlore.dev>
 In-Reply-To: <269359@nixpkgs.nixlore.dev>
 References: <269359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359/commits/fbb468d36937fe4dcc558ee089b233f4f8b44eb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359/commits/55037435f8ba1dd1392d094495457542fb74d787
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/waybox/package.nix | 8 ++++++--
- pkgs/top-level/all-packages.nix    | 2 +-
+ pkgs/by-name/wi/wio/package.nix | 6 +++---
+ pkgs/top-level/all-packages.nix | 4 ++++
  2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wa/waybox/package.nix b/pkgs/by-name/wa/waybox/package.nix
-index 3274660b0752..70ec30f50db2 100644
---- a/pkgs/by-name/wa/waybox/package.nix
-+++ b/pkgs/by-name/wa/waybox/package.nix
-@@ -5,6 +5,8 @@
- , libGL
- , libxkbcommon
- , libxml2
-+, libevdev
-+, libinput
- , mesa
- , meson
- , ninja
-@@ -19,13 +21,13 @@
+diff --git a/pkgs/by-name/wi/wio/package.nix b/pkgs/by-name/wi/wio/package.nix
+index 73255a38208b..e8378f2fc560 100644
+--- a/pkgs/by-name/wi/wio/package.nix
++++ b/pkgs/by-name/wi/wio/package.nix
+@@ -20,13 +20,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "waybox";
--  version = "0.2.0";
-+  version = "0.2.2";
+   pname = "wio";
+-  version = "unstable-2023-05-28";
++  version = "unstable-2023-11-23";
  
    src = fetchFromGitHub {
-     owner = "wizbright";
-     repo = "waybox";
-     rev = finalAttrs.version;
--    hash = "sha256-G8dRa4hgev3x58uqp5To5OzF3zcPSuT3NL9MPnWf2M8=";
-+    hash = "sha256-hAXS9laDfigWR2pfNmdPiOeez3NpTIuKHnpeQyYa9IQ=";
+     owner = "Rubo3";
+     repo = "wio";
+-    rev = "9d33d60839d3005ee16b5b04ae7f42c049939058";
+-    hash = "sha256-ylJ8VHQU4TWLrhxGRo6HHOB7RWTVAThMQRw0uAFboNE=";
++    rev = "77c33b555589068350078d634a256a8fbb7ffe6b";
++    hash = "sha256-Wff8RPHfmgPYJ3cO0h5onHtWIvOYDqLjvF1O4uODuCY=";
    };
  
    nativeBuildInputs = [
-@@ -40,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
-     libGL
-     libxkbcommon
-     libxml2
-+    libevdev
-+    libinput
-     mesa # for libEGL
-     pixman
-     udev
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 496e61bff2d1..95ca69679432 100644
+index 95ca69679432..2194aa1cf5c1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32765,7 +32765,7 @@ with pkgs;
-   kitti3 = python3.pkgs.callPackage ../applications/window-managers/i3/kitti3.nix { };
+@@ -14955,6 +14955,10 @@ with pkgs;
  
-   waybox = callPackage ../by-name/wa/waybox/package.nix {
--    wlroots = wlroots_0_15;
+   whsniff = callPackage ../applications/networking/sniffers/whsniff { };
+ 
++  wio = callPackage ../by-name/wi/wio/package.nix {
 +    wlroots = wlroots_0_17;
-   };
- 
-   workstyle = callPackage ../applications/window-managers/i3/workstyle.nix { };
++  };
++
+   wiiuse = callPackage ../development/libraries/wiiuse {
+     inherit (darwin) libobjc;
+     inherit (darwin.apple_sdk.frameworks) Foundation IOBluetooth;

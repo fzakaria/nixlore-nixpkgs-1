@@ -1,24 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "spacefault" <spacefault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildLuarocksPackage: save luarocks config as derivation
-Date: Thu, 23 Nov 2023 23:06:13 +0000
-Message-ID: <269402.rc1403781061@nixpkgs.nixlore.dev>
-In-Reply-To: <269402.rc1403580812@nixpkgs.nixlore.dev>
-References: <269402@nixpkgs.nixlore.dev> <269402.rc1403580812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-secrets: 7.2 -> 8.0
+Date: Thu, 23 Nov 2023 23:08:27 +0000
+Message-ID: <269386.r1747083921@nixpkgs.nixlore.dev>
+In-Reply-To: <269386@nixpkgs.nixlore.dev>
+References: <269386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269402#discussion_r1403781061
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269386#pullrequestreview-1747083921
+X-GitHub-Login: spacefault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
-> @@ -111,6 +112,12 @@ let
->    # explicitly inherit this for it to be available as a shell variable in the
->    # builder
->    rocksSubdir = "${self.pname}-${self.version}-rocks";
-> +
-> +  configFile = writeTextFile {
-> +    name = pname + "-luarocks-config";
+Approved.
 
-good suggestion ty
+Result of `nixpkgs-review pr 269386` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gnome-secrets
+
+Reviewed-by: spacefault <spacefault@users.noreply.github.com>

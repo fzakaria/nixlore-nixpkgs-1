@@ -1,24 +1,17 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linien: init at 1.0.0
-Date: Thu, 23 Nov 2023 04:45:10 +0000
-Message-ID: <269358.rc1402911414@nixpkgs.nixlore.dev>
-In-Reply-To: <269358.rc1402901242@nixpkgs.nixlore.dev>
-References: <269358@nixpkgs.nixlore.dev> <269358.rc1402901242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: migrate to prefetch-yarn-deps
+Date: Thu, 23 Nov 2023 04:48:30 +0000
+Message-ID: <269295.r1745700409@nixpkgs.nixlore.dev>
+In-Reply-To: <269295@nixpkgs.nixlore.dev>
+References: <269295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#discussion_r1402911414
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269295#pullrequestreview-1745700409
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linien-client/package.nix b/pkgs/by-name/li/linien-client/package.nix
-> @@ -0,0 +1,29 @@
-> +{ lib
-> +, python3
-> +, linien-common
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication rec {
+Approved.
 
-Will move client and common to python-modules and retain server and gui in pkgs/by-name
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>

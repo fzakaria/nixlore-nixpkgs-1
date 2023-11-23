@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] python3Packages.plum-py: unbreak by disabling a test
-Date: Thu, 23 Nov 2023 05:19:42 +0000
-Message-ID: <269371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plum-py: unbreak by disabling a test
+Date: Thu, 23 Nov 2023 05:19:43 +0000
+Message-ID: <269189.c1823832598@nixpkgs.nixlore.dev>
+In-Reply-To: <269189@nixpkgs.nixlore.dev>
+References: <269189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269189#issuecomment-1823832598
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #269189.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/269371
-base-commit: 0395b5b87ff313133f4af6a1e785887d6d82bb6d
+Successfully created backport PR for `release-23.11`:
+- #269371

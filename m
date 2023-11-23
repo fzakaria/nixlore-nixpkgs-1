@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-appdirs: Fix typo in `meta.homepage`
-Date: Thu, 23 Nov 2023 05:20:37 +0000
-Message-ID: <269177.merged.1700716837@nixpkgs.nixlore.dev>
-In-Reply-To: <269177@nixpkgs.nixlore.dev>
-References: <269177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {wlroots_0_17, tinywl, dwl, waybox, wio}: update
+Date: Thu, 23 Nov 2023 05:21:08 +0000
+Message-ID: <269359.c1823833331@nixpkgs.nixlore.dev>
+In-Reply-To: <269359@nixpkgs.nixlore.dev>
+References: <269359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269177
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359#issuecomment-1823833331
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd7f8526c6882fc77b2dedb1638ad038688b933d.
+@ofborg test tinywl

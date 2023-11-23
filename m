@@ -1,57 +1,76 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Ensure all jobset attributes evaluate, and check that in CT
-Date: Thu, 23 Nov 2023 02:45:05 +0000
-Message-ID: <269356@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] pkgs/top-level/release.nix: add attrNamesOnly option
+Date: Thu, 23 Nov 2023 02:45:06 +0000
+Message-ID: <269356.patch.02a2822def0f@nixpkgs.nixlore.dev>
+In-Reply-To: <269356@nixpkgs.nixlore.dev>
+References: <269356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356/commits/02a2822def0f4779f026d93080e0b7852c47fb22
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Description
-
-aka ["eval checks go brrrr"](https://github.com/NixOS/nixpkgs/pull/269403)
-
-Please review the commits individually.  Produced as part of the non-Hydra tooling used to validate
-
-- https://github.com/NixOS/nixpkgs/pull/268097
-
-
-#### Description of changes
-
-This PR adds `release-attrpaths-superset.nix`, which walks the entire nixpkgs tree and emits a superset of all release attrnames in only 44 seconds on a 3ghz CPU, using less than 5 gbytes of memory.  By comparison, on the same CPU the `nix-env -qaP` hack used by ofborg on every PR submission requires waiting **25 minutes** and peaks at 58 gbytes, even with checkMeta turned off.  Full details below.  This is:
-
-- 33x faster (or 2.9% of the elapsed time)
-- 12.5x less memory (or 8.0% of the peak memory usage)
-
-If all you need is the attrnames -- for example to launch a mass rebuild -- then you're done.  If you want to replace the ofborg `outpaths.nix` step, see the follow-up PR:
-
-- https://github.com/NixOS/nixpkgs/pull/269403
-
-#### Validation
-
-To confirm that the `release-attrpaths-superset.nix` really are a superset of the slower method, run
-
-```
-nix-build pkgs/test/release/release-attrpaths-superset.nix -A failures
-```
-
-#### Additional CT ([Continuous Testing](https://en.wikipedia.org/wiki/Continuous_testing)) check
-
-This PR adds `recurseForRelease=false` where necessary within nixpkgs in order to make this possible -- it screens out infinite recursions and several non-`tryEval`-catchable failures (for example, [passing a mistyped argument to a builtin](https://nixos.org/manual/nix/unstable/language/builtins#builtins-tryEval), which is an uncatchable error) and infinite recursions.
-
-Finding all the places where it was necessary to add this was a lot of tedious work, so to make sure that work is not undone, `lib/tests/release.nix` now verifies that `release-attrpaths-superset.nix` evaluates successfully.
-
-Although it doesn't really fit in `lib/tests`, there isn't anywhere else it can be placed and still be run by ofborg on every commit.  If some other such place materializes in the future I would be happy to relocate it, but since ofborg is out-of-tree this PR should not block on that happening.
-
-
-
-#### Fixes
-
-- https://github.com/NixOS/nixpkgs/issues/269357
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269356
-base-commit: d384270823d34858e9e42ae26fee3ab48bd951a6
+ pkgs/top-level/release.nix | 32 +++++++++++++++++++++++++++-----
+ 1 file changed, 27 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 9b5c60141520..f2b38b4a8964 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -37,9 +37,23 @@
+       "openssl-1.1.1w"
+     ];
+   }; }
++
++  # This flag, if set to true, will inhibit the use of `mapTestOn`
++  # and `release-lib.packagePlatforms`.  Generally, it causes the
++  # resulting tree of attributes to *not* have a ".${system}"
++  # suffixed upon every job name like Hydra expects.
++  #
++  # This flag exists mainly for use by
++  # pkgs/top-level/release-attrnames-superset.nix; see that file for
++  # full details.  The exact behavior of this flag may change; it
++  # should be considered an internal implementation detail of
++  # pkgs/top-level/.
++  #
++, attrNamesOnly ? false
+ }:
+ 
+-with import ./release-lib.nix { inherit supportedSystems scrubJobs nixpkgsArgs; };
++let release-lib = import ./release-lib.nix { inherit supportedSystems scrubJobs nixpkgsArgs; }; in
++with release-lib;
+ 
+ let
+ 
+@@ -239,9 +253,9 @@ let
+   # 'nonPackageAttrs' and jobs pulled in from 'pkgs'.
+   # Conflicts usually cause silent job drops like in
+   #   https://github.com/NixOS/nixpkgs/pull/182058
+-  jobs = lib.attrsets.unionOfDisjoint
+-    nonPackageJobs
+-    (mapTestOn ((packagePlatforms pkgs) // {
++  jobs = let
++    packagePlatforms = if attrNamesOnly then lib.id else release-lib.packagePlatforms;
++    packageJobs = {
+       haskell.compiler = packagePlatforms pkgs.haskell.compiler;
+       haskellPackages = packagePlatforms pkgs.haskellPackages;
+       # Build selected packages (HLS) for multiple Haskell compilers to rebuild
+@@ -275,6 +289,14 @@ let
+       darwin = packagePlatforms pkgs.darwin // {
+         xcode = {};
+       };
+-    } ));
++    };
++    mapTestOn-packages =
++      if attrNamesOnly
++      then pkgs // packageJobs
++      else mapTestOn ((packagePlatforms pkgs) // packageJobs);
++  in
++    lib.attrsets.unionOfDisjoint
++      nonPackageJobs
++      mapTestOn-packages;
+ 
+ in jobs

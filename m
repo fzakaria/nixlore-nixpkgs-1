@@ -1,25 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linien: init at 1.0.0
-Date: Thu, 23 Nov 2023 04:41:01 +0000
-Message-ID: <269358.rc1402910087@nixpkgs.nixlore.dev>
-In-Reply-To: <269358.rc1402901242@nixpkgs.nixlore.dev>
-References: <269358@nixpkgs.nixlore.dev> <269358.rc1402901242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] python311Packages.jupyter-server: 2.7.3 -> 2.10.1
+Date: Thu, 23 Nov 2023 04:45:02 +0000
+Message-ID: <269368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#discussion_r1402910087
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269368
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linien-client/package.nix b/pkgs/by-name/li/linien-client/package.nix
-> @@ -0,0 +1,29 @@
-> +{ lib
-> +, python3
-> +, linien-common
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication rec {
+Bot-based backport to `release-23.11`, triggered by a label in #262699.
 
-Indeed, they don't provide scripts.
-https://github.com/search?q=repo%3Alinien-org%2Flinien+entry_points&type=code
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269368
+base-commit: 2081ae0dc84d54310fc5bf359612fa77ccb210ec

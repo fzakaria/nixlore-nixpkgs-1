@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lpc-checksum: init at 3.0.0
-Date: Thu, 23 Nov 2023 08:19:47 +0000
-Message-ID: <268561.c1823963621@nixpkgs.nixlore.dev>
-In-Reply-To: <268561@nixpkgs.nixlore.dev>
-References: <268561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dirty-equals: 0.7.0 -> 0.7.1
+Date: Thu, 23 Nov 2023 08:34:19 +0000
+Message-ID: <268826.c1823979590@nixpkgs.nixlore.dev>
+In-Reply-To: <268826@nixpkgs.nixlore.dev>
+References: <268826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268561#issuecomment-1823963621
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268826#issuecomment-1823979590
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #269397
+@ofborg build python311Packages.dirty-equals python311Packages.fastapi python311Packages.watchfiles python311Packages.pydantic-core

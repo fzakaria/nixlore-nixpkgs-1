@@ -1,42 +1,47 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] buildNpmPackage: add forceEmptyCache option
-Date: Thu, 23 Nov 2023 13:04:23 +0000
-Message-ID: <269441.patch.153161bb480e@nixpkgs.nixlore.dev>
-In-Reply-To: <269441@nixpkgs.nixlore.dev>
-References: <269441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Ensure all jobset attributes evaluate, and check that in CT
+Date: Thu, 23 Nov 2023 13:06:02 +0000
+Message-ID: <269356.c1824409125@nixpkgs.nixlore.dev>
+In-Reply-To: <269356@nixpkgs.nixlore.dev>
+References: <269356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269441/commits/153161bb480e204d5611f8e27ec29743ad636919
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356#issuecomment-1824409125
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e3009d95c3334369a59ac9b02dab4393bb7c1c7)
----
- pkgs/build-support/node/build-npm-package/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+#### Measurements
 
-diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-index 357a0bd07322..e5fc9c355bda 100644
---- a/pkgs/build-support/node/build-npm-package/default.nix
-+++ b/pkgs/build-support/node/build-npm-package/default.nix
-@@ -15,6 +15,9 @@
-   # Whether to force the usage of Git dependencies that have install scripts, but not a lockfile.
-   # Use with care.
- , forceGitDeps ? false
-+  # Whether to force allow an empty dependency cache.
-+  # This can be enabled if there are truly no remote dependencies, but generally an empty cache indicates something is wrong.
-+, forceEmptyCache ? false
-   # Whether to make the cache writable prior to installing dependencies.
-   # Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
- , makeCacheWritable ? false
-@@ -39,7 +42,7 @@
- 
- let
-   npmDeps = fetchNpmDeps {
--    inherit forceGitDeps src srcs sourceRoot prePatch patches postPatch;
-+    inherit forceGitDeps forceEmptyCache src srcs sourceRoot prePatch patches postPatch;
-     name = "${name}-npm-deps";
-     hash = npmDepsHash;
-   };
+According to GNU Time `release-attrpaths-superset.nix` consumes:,
+
+```
+Command being timed: "nix-instantiate --eval --strict --json pkgs/top-level/release-attrpaths-superset.nix -A names"
+User time (seconds): 44.88
+System time (seconds): 8.09
+Percent of CPU this job got: 99%
+Elapsed (wall clock) time (h:mm:ss or m:ss): 0:53.20
+Average shared text size (kbytes): 0
+Average unshared data size (kbytes): 0
+Average stack size (kbytes): 0
+Average total size (kbytes): 0
+Maximum resident set size (kbytes): 4823028
+Average resident set size (kbytes): 0
+```
+
+Compared to `release-outpaths.nix`:
+
+```
+Command being timed: "nix-env -qaP --no-name --out-path --arg checkMeta false --argstr path /git/work/pr/release-outpaths -f pkgs/top-level/release-outpaths.nix"
+User time (seconds): 1294.48
+System time (seconds): 224.37
+Percent of CPU this job got: 99%
+Elapsed (wall clock) time (h:mm:ss or m:ss): 25:25.01
+Average shared text size (kbytes): 0
+Average unshared data size (kbytes): 0
+Average stack size (kbytes): 0
+Average total size (kbytes): 0
+Maximum resident set size (kbytes): 58336672
+Average resident set size (kbytes): 0
+```

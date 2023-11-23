@@ -1,12 +1,12 @@
 From: "Chen" <i@cuichen.cc>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_sublime4-dev:_4155_=E2=86=92_4168?=
-Date: Thu, 23 Nov 2023 00:53:30 +0000
-Message-ID: <269344.patch.15df0c29a199@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_sublime4:_4152_=E2=86=92_4169?=
+Date: Thu, 23 Nov 2023 00:53:31 +0000
+Message-ID: <269344.patch.24490cae20a2@nixpkgs.nixlore.dev>
 In-Reply-To: <269344@nixpkgs.nixlore.dev>
 References: <269344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269344/commits/15df0c29a19966b2b5ad8f16c0f1857597c6729f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269344/commits/24490cae20a2063a349e8a78338e0529eab36060
 X-GitHub-Login: cu1ch3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/sublime/4/packages.nix b/pkgs/applications/editors/sublime/4/packages.nix
-index ac64c8eac9bc..8197cebd0061 100644
+index 8197cebd0061..d583467ad832 100644
 --- a/pkgs/applications/editors/sublime/4/packages.nix
 +++ b/pkgs/applications/editors/sublime/4/packages.nix
-@@ -11,9 +11,9 @@ in
+@@ -5,9 +5,9 @@ let
+ in
+   {
+     sublime4 = common {
+-      buildVersion = "4152";
+-      x64sha256 = "bt48g1GZWYlwQcZQboUHU8GZYmA7cb2fc6Ylrh5NNVQ=";
+-      aarch64sha256 = "nSH5a5KRYzqLMnLo2mFk3WpjL9p6Qh3zNy8oFPEHHoA=";
++      buildVersion = "4169";
++      x64sha256 = "jk9wKC0QgfhiHDYUcnDhsmgJsBPOUmCkyvQeI54IJJ4=";
++      aarch64sha256 = "/W/xGbE+8gGu1zNh6lERZrfG9Dh9QUGkYiqTzp216JI=";
      } {};
  
      sublime4-dev = common {
--      buildVersion = "4155";
-+      buildVersion = "4168";
-       dev = true;
--      x64sha256 = "owcux1/CjXQsJ8/6ex3CWV1/Wvh/ofZFH7yNQtxl9d4=";
--      aarch64sha256 = "YAcdpBDmaajQPvyp8ypJNom+XOKx2YKA2uylfxlKuZY=";
-+      x64sha256 = "KfW1Mh78CUBTmthHQd1s15a7GrmssSnWZ1RgaarJeag=";
-+      aarch64sha256 = "qJ9oix1kwWN+TUb5/WSKyHcHzB+Q87XolMOhmqx1OFc=";
-     } {};
-   }

@@ -1,41 +1,15 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "jcf" <jcf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddclient: 3.11.1 -> 3.11.2
-Date: Thu, 23 Nov 2023 19:46:08 +0000
-Message-ID: <269486.patch.1aafac5ceb5c@nixpkgs.nixlore.dev>
-In-Reply-To: <269486@nixpkgs.nixlore.dev>
-References: <269486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Remove more GraalVM references
+Date: Thu, 23 Nov 2023 19:48:35 +0000
+Message-ID: <269479.c1824856488@nixpkgs.nixlore.dev>
+In-Reply-To: <269479@nixpkgs.nixlore.dev>
+References: <269479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269486/commits/1aafac5ceb5ce7b2a6f981c510da5ec5c7e21449
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269479#issuecomment-1824856488
+X-GitHub-Login: jcf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ddclient/ddclient/blob/4a1b06630b90b3e6ff1d837b849bdbc68a2f53f9/ChangeLog.md#2023-11-23-v3112
----
- pkgs/tools/networking/ddclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/ddclient/default.nix b/pkgs/tools/networking/ddclient/default.nix
-index 53401cf4acf3..ec84c7c526cb 100644
---- a/pkgs/tools/networking/ddclient/default.nix
-+++ b/pkgs/tools/networking/ddclient/default.nix
-@@ -5,7 +5,7 @@ let
- in
- perlPackages.buildPerlPackage rec {
-   pname = "ddclient";
--  version = "3.11.1";
-+  version = "3.11.2";
- 
-   outputs = [ "out" ];
- 
-@@ -13,7 +13,7 @@ perlPackages.buildPerlPackage rec {
-     owner = "ddclient";
-     repo = "ddclient";
-     rev = "v${version}";
--    sha256 = "sha256-OM+JW3HP0llzyJNqmP5PLZ30TOvC2nA1bWwOspTbZZM=";
-+    sha256 = "sha256-d1G+AM28nBpMWh1QBjm78KKeOL5b5arxERYRCXohwBg=";
-   };
- 
-   postPatch = ''
+I've added the tests based on my reading of the docs. I hope they're useful. Happy to remove if they're not.

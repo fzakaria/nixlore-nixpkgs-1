@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] wireplumber: 0.4.15 -> 0.4.16
-Date: Thu, 23 Nov 2023 09:59:50 +0000
-Message-ID: <269411.merged.1700733590@nixpkgs.nixlore.dev>
-In-Reply-To: <269411@nixpkgs.nixlore.dev>
-References: <269411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxd-ui: 0.2 -> 0.4
+Date: Thu, 23 Nov 2023 10:00:12 +0000
+Message-ID: <269199.rc1403156083@nixpkgs.nixlore.dev>
+In-Reply-To: <269199.patch.d834d97b92a3@nixpkgs.nixlore.dev>
+References: <269199@nixpkgs.nixlore.dev> <269199.patch.d834d97b92a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269411
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269199#discussion_r1403156083
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as bba39cc3642af57bb2f73c702f8175e95022467a.
+> diff --git a/pkgs/tools/admin/lxd/ui.nix b/pkgs/tools/admin/lxd/ui.nix
+> @@ -1,35 +1,61 @@
+> [...]
+> +  version = "0.4";
+>  
+>    src = fetchFromGitHub {
+>      owner = "canonical";
+>      repo = "lxd-ui";
+>      rev = "refs/tags/${version}";
+> -    sha256 = "sha256-DygWNktangFlAqinBm6wWsRLGmX6yjhmRJ2iU0yjcgk=";
+> +    sha256 = "sha256-l9Fp/Vm7NxMCp5QcM8+frFyfahhPG7TyF6NhfU1SEaA=";
+
+```suggestion
+    hash = "sha256-l9Fp/Vm7NxMCp5QcM8+frFyfahhPG7TyF6NhfU1SEaA=";
+```

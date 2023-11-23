@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytorch-lightning: 2.1.1 -> 2.1.2
-Date: Thu, 23 Nov 2023 03:22:10 +0000
-Message-ID: <263884.merged.1700709730@nixpkgs.nixlore.dev>
-In-Reply-To: <263884@nixpkgs.nixlore.dev>
-References: <263884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilv: 0.24.20 -> 0.24.22
+Date: Thu, 23 Nov 2023 08:32:57 +0000
+Message-ID: <263921.c1823978121@nixpkgs.nixlore.dev>
+In-Reply-To: <263921@nixpkgs.nixlore.dev>
+References: <263921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263884
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263921#issuecomment-1823978121
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92e906f3c6fefe5afae554392218655b3e909e6b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2958

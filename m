@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium/electron/element-desktop on wayland fails to find libEGL.so
-Date: Thu, 23 Nov 2023 09:59:05 +0000
-Message-ID: <268490.closed.1700733545@nixpkgs.nixlore.dev>
-In-Reply-To: <268490@nixpkgs.nixlore.dev>
-References: <268490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bloaty: 1.1 -> unstable-2023-11-06
+Date: Thu, 23 Nov 2023 10:01:32 +0000
+Message-ID: <268380.rc1403157720@nixpkgs.nixlore.dev>
+In-Reply-To: <268380.patch.c20eff42cfbc@nixpkgs.nixlore.dev>
+References: <268380@nixpkgs.nixlore.dev> <268380.patch.c20eff42cfbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268490
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268380#discussion_r1403157720
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/bloaty/default.nix b/pkgs/development/tools/bloaty/default.nix
+> @@ -1,14 +1,15 @@
+>  { lib, stdenv, cmake, zlib, fetchFromGitHub }:
+>  
+>  stdenv.mkDerivation rec {
+> -  version = "1.1";
+> +  version = "unstable-2023-11-06";
+>    pname = "bloaty";
+
+```suggestion
+  pname = "bloaty";
+  version = "unstable-2023-11-06";
+```

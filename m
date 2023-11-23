@@ -1,38 +1,35 @@
 From: "James Conroy-Finn" <git@invetica.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] jet: Remove references to GraalVM derivation
-Date: Thu, 23 Nov 2023 19:11:23 +0000
-Message-ID: <269479.patch.e9180043219a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] cljfmt: Remove references to GraalVM derivation
+Date: Thu, 23 Nov 2023 19:11:24 +0000
+Message-ID: <269479.patch.df99d99aed04@nixpkgs.nixlore.dev>
 In-Reply-To: <269479@nixpkgs.nixlore.dev>
 References: <269479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269479/commits/e9180043219afaa2a6ff5b291b561bb3e8aa87fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269479/commits/df99d99aed04bbd8d65eb2ea49d72353a4d221d5
 X-GitHub-Login: jcf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/jet/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ pkgs/by-name/cl/cljfmt/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/tools/jet/default.nix b/pkgs/development/tools/jet/default.nix
-index 5341944e14cd..7fb232dc50b3 100644
---- a/pkgs/development/tools/jet/default.nix
-+++ b/pkgs/development/tools/jet/default.nix
-@@ -1,4 +1,9 @@
--{ lib, buildGraalvmNativeImage, fetchurl }:
-+{ lib
-+, buildGraalvmNativeImage
+diff --git a/pkgs/by-name/cl/cljfmt/package.nix b/pkgs/by-name/cl/cljfmt/package.nix
+index 1c6f30cc9d76..9be40d69f708 100644
+--- a/pkgs/by-name/cl/cljfmt/package.nix
++++ b/pkgs/by-name/cl/cljfmt/package.nix
+@@ -1,5 +1,7 @@
+ { lib
+ , buildGraalvmNativeImage
 +, graalvmCEPackages
 +, removeReferencesTo
-+, fetchurl
-+}:
- 
- buildGraalvmNativeImage rec {
-   pname = "jet";
-@@ -9,6 +14,10 @@ buildGraalvmNativeImage rec {
-     sha256 = "sha256-250/1DBNCXlU1b4jjLUUOXI+uSbOyPXtBN1JJRpdmFc=";
+ , fetchurl
+ , nix-update-script
+ , testers
+@@ -15,6 +17,10 @@ buildGraalvmNativeImage rec {
+     sha256 = "sha256-vEldQ7qV375mHMn3OUdn0FaPd+f/v9g+C+PuzbSTWtk=";
    };
  
 +  graalvmDrv = graalvmCEPackages.graalvm-ce;
@@ -42,14 +39,14 @@ index 5341944e14cd..7fb232dc50b3 100644
    extraNativeImageBuildArgs = [
      "-H:+ReportExceptionStackTraces"
      "-H:Log=registerResource:"
-@@ -16,6 +25,10 @@ buildGraalvmNativeImage rec {
-     "--no-server"
+@@ -24,6 +30,10 @@ buildGraalvmNativeImage rec {
+     "--no-fallback"
    ];
  
 +  postInstall = ''
 +    remove-references-to -t ${graalvmDrv} $out/bin/${pname}
 +  '';
 +
-   meta = with lib; {
-     description = "CLI to transform between JSON, EDN, YAML and Transit, powered with a minimal query language";
-     homepage = "https://github.com/borkdude/jet";
+   passthru.updateScript = nix-update-script { };
+ 
+   passthru.tests.version = testers.testVersion {

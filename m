@@ -1,16 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `lib.fileset.fileFilter` should allow filtering by file subpath/components
-Date: Thu, 23 Nov 2023 22:18:17 +0000
-Message-ID: <269504.c1824964374@nixpkgs.nixlore.dev>
-In-Reply-To: <269504@nixpkgs.nixlore.dev>
-References: <269504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] rl-2311: Add release notes on lib
+Date: Thu, 23 Nov 2023 22:21:57 +0000
+Message-ID: <269509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269504#issuecomment-1824964374
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269509
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An alternative solution that is equally powerful is for the users to do some `readDir` and returning file sets from that.
-Might not feel "integrated", but seems quite efficient, because it's constructive rather than O(nm) steps where `m` is the complexity of the predicate reaching its return value.
+Bot-based backport to `release-23.11`, triggered by a label in #268871.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269509
+base-commit: 0c393719cefbe7eb7c8817a984695bbd5bc1e307

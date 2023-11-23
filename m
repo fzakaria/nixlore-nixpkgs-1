@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] {wlroots_0_17, tinywl, dwl, waybox, wio}: update
-Date: Thu, 23 Nov 2023 12:56:05 +0000
-Message-ID: <269359.rc1403355628@nixpkgs.nixlore.dev>
-In-Reply-To: <269359.patch.01800a5ad15c@nixpkgs.nixlore.dev>
-References: <269359@nixpkgs.nixlore.dev> <269359.patch.01800a5ad15c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313: 3.13.0a1 -> 3.13.0a2
+Date: Thu, 23 Nov 2023 12:56:23 +0000
+Message-ID: <269436.r1746415491@nixpkgs.nixlore.dev>
+In-Reply-To: <269436@nixpkgs.nixlore.dev>
+References: <269436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359#discussion_r1403355628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269436#pullrequestreview-1746415491
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-> @@ -20,14 +21,16 @@
-> [...]
->  
->  , enableXWayland ? true
->  , xwayland ? null
->  }:
->  
->  let
-> -  generic = { version, hash, extraBuildInputs ? [ ], extraNativeBuildInputs ? [ ], extraPatch ? "" }:
-> +  generic = { version, hash, extraBuildInputs ? [ ], extraNativeBuildInputs ? [ ], extraPatch ? [ ], extraPostPatch ? "" }:
+Approved.
 
-I wouldn't name them all with extra as a prefix
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,42 +1,27 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] buildNpmPackage: add forceEmptyCache option
-Date: Thu, 23 Nov 2023 12:55:52 +0000
-Message-ID: <269438.patch.a4955a67ff2d@nixpkgs.nixlore.dev>
-In-Reply-To: <269438@nixpkgs.nixlore.dev>
-References: <269438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {wlroots_0_17, tinywl, dwl, waybox, wio}: update
+Date: Thu, 23 Nov 2023 12:56:05 +0000
+Message-ID: <269359.rc1403355628@nixpkgs.nixlore.dev>
+In-Reply-To: <269359.patch.01800a5ad15c@nixpkgs.nixlore.dev>
+References: <269359@nixpkgs.nixlore.dev> <269359.patch.01800a5ad15c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269438/commits/a4955a67ff2d4567dfccccf2b97add03a96d170c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359#discussion_r1403355628
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e3009d95c3334369a59ac9b02dab4393bb7c1c7)
----
- pkgs/build-support/node/build-npm-package/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
+> @@ -20,14 +21,16 @@
+> [...]
+>  
+>  , enableXWayland ? true
+>  , xwayland ? null
+>  }:
+>  
+>  let
+> -  generic = { version, hash, extraBuildInputs ? [ ], extraNativeBuildInputs ? [ ], extraPatch ? "" }:
+> +  generic = { version, hash, extraBuildInputs ? [ ], extraNativeBuildInputs ? [ ], extraPatch ? [ ], extraPostPatch ? "" }:
 
-diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-index eecea8b76758..42c6a9c065b2 100644
---- a/pkgs/build-support/node/build-npm-package/default.nix
-+++ b/pkgs/build-support/node/build-npm-package/default.nix
-@@ -21,6 +21,9 @@
-   # Whether to force the usage of Git dependencies that have install scripts, but not a lockfile.
-   # Use with care.
- , forceGitDeps ? false
-+  # Whether to force allow an empty dependency cache.
-+  # This can be enabled if there are truly no remote dependencies, but generally an empty cache indicates something is wrong.
-+, forceEmptyCache ? false
-   # Whether to make the cache writable prior to installing dependencies.
-   # Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
- , makeCacheWritable ? false
-@@ -42,7 +45,7 @@
- , npmWorkspace ? null
- , nodejs ? topLevelArgs.nodejs
- , npmDeps ?  fetchNpmDeps {
--  inherit forceGitDeps src srcs sourceRoot prePatch patches postPatch;
-+  inherit forceGitDeps forceEmptyCache src srcs sourceRoot prePatch patches postPatch;
-   name = "${name}-npm-deps";
-   hash = npmDepsHash;
- }
+I wouldn't name them all with extra as a prefix

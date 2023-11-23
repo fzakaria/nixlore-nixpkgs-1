@@ -1,49 +1,115 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Omf fixups
-Date: Thu, 23 Nov 2023 20:21:06 +0000
-Message-ID: <269493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] oh-my-fish: refactor
+Date: Thu, 23 Nov 2023 20:21:07 +0000
+Message-ID: <269493.patch.ef40fbe0d4a7@nixpkgs.nixlore.dev>
+In-Reply-To: <269493@nixpkgs.nixlore.dev>
+References: <269493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269493/commits/ef40fbe0d4a7c9eb126618397184331c695d3ad4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/212158
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269493
-base-commit: 2819a35bf404632b73c44c247df0bfcf89d57349
+ pkgs/shells/fish/oh-my-fish/default.nix | 36 ++++++++++++-------------
+ pkgs/shells/fish/oh-my-fish/omf-install |  6 +++++
+ 2 files changed, 24 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/shells/fish/oh-my-fish/omf-install
+
+diff --git a/pkgs/shells/fish/oh-my-fish/default.nix b/pkgs/shells/fish/oh-my-fish/default.nix
+index 6c09599972d1..0801eb628347 100644
+--- a/pkgs/shells/fish/oh-my-fish/default.nix
++++ b/pkgs/shells/fish/oh-my-fish/default.nix
+@@ -3,7 +3,7 @@
+ , fetchFromGitHub
+ , fish
+ , runtimeShell
+-, writeShellScript
++, substituteAll
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -11,41 +11,41 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "unstable-2022-03-27";
+ 
+   src = fetchFromGitHub {
+-    owner = finalAttrs.pname;
+-    repo = finalAttrs.pname;
++    owner = "oh-my-fish";
++    repo = "oh-my-fish";
+     rev = "d428b723c8c18fef3b2a00b8b8b731177f483ad8";
+     hash = "sha256-msItKEPe7uSUpDAfCfdYZjt5NyfM3KtOrLUTO9NGqlg=";
+   };
+ 
+-  strictDeps = true;
+   buildInputs = [
+     fish
+   ];
+ 
++  strictDeps = true;
++
+   dontConfigure = true;
+   dontBuild = true;
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -pv $out/bin $out/share/${finalAttrs.pname}
+-    cp -vr * $out/share/${finalAttrs.pname}
+-
+-    cat << EOF > $out/bin/omf-install
+-    #!${runtimeShell}
++    mkdir -pv $out/bin $out/share/oh-my-fish
++    cp -vr * $out/share/oh-my-fish
+ 
+-    ${fish}/bin/fish \\
+-      $out/share/${finalAttrs.pname}/bin/install \\
+-      --noninteractive \\
+-      --offline=$out/share/${finalAttrs.pname}
++    cp -v ${substituteAll {
++      name = "omf-install";
++      src = ./omf-install;
++      OMF = placeholder "out";
++      inherit fish runtimeShell;
++    }} $out/bin/omf-install
+ 
+-    EOF
+     chmod +x $out/bin/omf-install
++    cat $out/bin/omf-install
+ 
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/oh-my-fish/oh-my-fish";
+     description = "The Fish Shell Framework";
+     longDescription = ''
+@@ -53,10 +53,10 @@ stdenv.mkDerivation (finalAttrs: {
+       which extend or modify the look of your shell. It's fast, extensible and
+       easy to use.
+     '';
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ AndersonTorres ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
+     mainProgram = "omf-install";
+-    platforms = fish.meta.platforms;
++    inherit (fish.meta) platforms;
+   };
+ })
+ # TODO: customize the omf-install script
+diff --git a/pkgs/shells/fish/oh-my-fish/omf-install b/pkgs/shells/fish/oh-my-fish/omf-install
+new file mode 100644
+index 000000000000..0b8be218e38a
+--- /dev/null
++++ b/pkgs/shells/fish/oh-my-fish/omf-install
+@@ -0,0 +1,6 @@
++#!@runtimeShell@
++
++@fish@/bin/fish \
++    @OMF@/share/oh-my-fish/bin/install \
++    --noninteractive \
++    --offline=@OMF@/share/oh-my-fish

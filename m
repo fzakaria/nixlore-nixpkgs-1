@@ -1,30 +1,27 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "fazo96" <fazo96@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] comfyui: init
-Date: Thu, 23 Nov 2023 21:28:16 +0000
-Message-ID: <268378.rc1403737291@nixpkgs.nixlore.dev>
-In-Reply-To: <268378.rc1401276274@nixpkgs.nixlore.dev>
-References: <268378@nixpkgs.nixlore.dev> <268378.rc1401276274@nixpkgs.nixlore.dev>
+Date: Thu, 23 Nov 2023 21:31:01 +0000
+Message-ID: <268378.rc1403738068@nixpkgs.nixlore.dev>
+In-Reply-To: <268378.rc1403735362@nixpkgs.nixlore.dev>
+References: <268378@nixpkgs.nixlore.dev> <268378.rc1403735362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1403737291
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1403738068
+X-GitHub-Login: fazo96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/comfyui/custom-nodes.nix b/pkgs/by-name/co/comfyui/custom-nodes.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/nixos/modules/services/web-apps/comfyui.nix b/nixos/modules/services/web-apps/comfyui.nix
+> @@ -0,0 +1,139 @@
 > [...]
+> +        description = mdDoc "path to the folders which stores models, custom nodes, input and output files";
+> +      };
 > +
-> +    src = fetchFromGitHub {
-> +      owner = "ssitu";
-> +      repo = "ComfyUI_UltimateSDUpscale";
-> +      rev = "6ea48202a76ccf5904ddfa85f826efa80dd50520";
-> +      hash = "sha256-fUZ0AO+LARa+x30Iu+8jvEDun4T3f9G0DOlB2XNxY9Q=";
-> +      fetchSubmodules = true;
-> +    };
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = (
+> +          if config.cudaSupport
+> +          then pkgs.comfyui
 
-I think I misread the code here on my first review pass.
-This is probably fine as it is, and we can safely ignore my comment here.
-May want to consider patching shebangs with ``patchShebangs`` on the output however.
-Just if you see anything particularly bad like ``#!/bin/bash``, ``#!/bin/python3``, etc.
+nice catch, I made a typo

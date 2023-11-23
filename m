@@ -1,35 +1,19 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.postgis: fix build on clang 12+
-Date: Wed, 22 Nov 2023 23:52:08 +0000
-Message-ID: <269340.patch.b6d4be13d055@nixpkgs.nixlore.dev>
-In-Reply-To: <269340@nixpkgs.nixlore.dev>
-References: <269340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 12.68 -> 12.70
+Date: Thu, 23 Nov 2023 00:00:50 +0000
+Message-ID: <269192.r1745543990@nixpkgs.nixlore.dev>
+In-Reply-To: <269192@nixpkgs.nixlore.dev>
+References: <269192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269340/commits/b6d4be13d055408c55651f45f1142aba0c26dd87
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269192#pullrequestreview-1745543990
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Work around https://github.com/NixOS/nixpkgs/issues/166205
----
- pkgs/servers/sql/postgresql/ext/postgis.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-index 583bde82f481..fdefb2f2faa8 100644
---- a/pkgs/servers/sql/postgresql/ext/postgis.nix
-+++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
-@@ -31,7 +31,10 @@ stdenv.mkDerivation rec {
-   dontDisableStatic = true;
- 
-   # postgis config directory assumes /include /lib from the same root for json-c library
--  NIX_LDFLAGS = "-L${lib.getLib json_c}/lib";
-+  NIX_LDFLAGS = "-L${lib.getLib json_c}/lib"
-+    # Work around https://github.com/NixOS/nixpkgs/issues/166205.
-+    + lib.optionalString (stdenv.cc.isClang && stdenv.cc.libcxx != null) " -l${stdenv.cc.libcxx.cxxabi.libName}";
-+
- 
-   preConfigure = ''
-     sed -i 's@/usr/bin/file@${file}/bin/file@' configure
+LGTM
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>

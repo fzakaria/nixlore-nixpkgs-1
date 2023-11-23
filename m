@@ -1,24 +1,19 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 2.1.66 -> 23.10.1
-Date: Thu, 23 Nov 2023 15:27:02 +0000
-Message-ID: <264796.c1824614332@nixpkgs.nixlore.dev>
-In-Reply-To: <264796@nixpkgs.nixlore.dev>
-References: <264796@nixpkgs.nixlore.dev>
+Subject: Re: Freenet plugin WebofTrust fails to install
+Date: Thu, 23 Nov 2023 18:14:06 +0000
+Message-ID: <264890.c1824795417@nixpkgs.nixlore.dev>
+In-Reply-To: <264890@nixpkgs.nixlore.dev>
+References: <264890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264796#issuecomment-1824614332
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264890#issuecomment-1824795417
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264796` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Confirming, that this is reproducible.
 
-  6 packages built:
+>        at plugins.WebOfTrust.WebOfTrust.openDatabase(WebOfTrust.java:676)
 
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- mnemosyne
-- mnemosyne.dist
+my guess would be, that it tries to open a new database in the nix store dir, which is read-only.

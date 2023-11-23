@@ -1,43 +1,38 @@
 From: "James Conroy-Finn" <git@invetica.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] clojure-lsp: Remove references to GraalVM derivation
-Date: Thu, 23 Nov 2023 19:11:22 +0000
-Message-ID: <269479.patch.24b9f263ec3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] jet: Remove references to GraalVM derivation
+Date: Thu, 23 Nov 2023 19:11:23 +0000
+Message-ID: <269479.patch.e9180043219a@nixpkgs.nixlore.dev>
 In-Reply-To: <269479@nixpkgs.nixlore.dev>
 References: <269479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269479/commits/24b9f263ec3b63ff7d86bea4e4e58149593ed1a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269479/commits/e9180043219afaa2a6ff5b291b561bb3e8aa87fa
 X-GitHub-Login: jcf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/clojure-lsp/default.nix        | 20 ++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+ pkgs/development/tools/jet/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-index 5102c8deed00..024bc6a2b8ae 100644
---- a/pkgs/development/tools/misc/clojure-lsp/default.nix
-+++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
-@@ -1,4 +1,14 @@
--{ lib, stdenv, buildGraalvmNativeImage, babashka, fetchurl, fetchFromGitHub, clojure, writeScript }:
+diff --git a/pkgs/development/tools/jet/default.nix b/pkgs/development/tools/jet/default.nix
+index 5341944e14cd..7fb232dc50b3 100644
+--- a/pkgs/development/tools/jet/default.nix
++++ b/pkgs/development/tools/jet/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, buildGraalvmNativeImage, fetchurl }:
 +{ lib
-+, stdenv
 +, buildGraalvmNativeImage
 +, graalvmCEPackages
 +, removeReferencesTo
-+, babashka
 +, fetchurl
-+, fetchFromGitHub
-+, clojure
-+, writeScript
 +}:
  
  buildGraalvmNativeImage rec {
-   pname = "clojure-lsp";
-@@ -16,11 +26,19 @@ buildGraalvmNativeImage rec {
-     sha256 = "c301821ac6914999a44f5c1cd371d46b248fe9a2e31d43a666d0bc2656cfdd78";
+   pname = "jet";
+@@ -9,6 +14,10 @@ buildGraalvmNativeImage rec {
+     sha256 = "sha256-250/1DBNCXlU1b4jjLUUOXI+uSbOyPXtBN1JJRpdmFc=";
    };
  
 +  graalvmDrv = graalvmCEPackages.graalvm-ce;
@@ -45,14 +40,16 @@ index 5102c8deed00..024bc6a2b8ae 100644
 +  nativeBuildInputs = [ removeReferencesTo ];
 +
    extraNativeImageBuildArgs = [
-     "--no-fallback"
-     "--native-image-info"
+     "-H:+ReportExceptionStackTraces"
+     "-H:Log=registerResource:"
+@@ -16,6 +25,10 @@ buildGraalvmNativeImage rec {
+     "--no-server"
    ];
  
 +  postInstall = ''
 +    remove-references-to -t ${graalvmDrv} $out/bin/${pname}
 +  '';
 +
-   doCheck = true;
-   checkPhase = ''
-     runHook preCheck
+   meta = with lib; {
+     description = "CLI to transform between JSON, EDN, YAML and Transit, powered with a minimal query language";
+     homepage = "https://github.com/borkdude/jet";

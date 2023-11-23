@@ -1,61 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] exiftool: 12.68 -> 12.70
-Date: Thu, 23 Nov 2023 20:28:52 +0000
-Message-ID: <269341.c1824879648@nixpkgs.nixlore.dev>
-In-Reply-To: <269341@nixpkgs.nixlore.dev>
-References: <269341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs_2_1: init at 2.1.13
+Date: Thu, 23 Nov 2023 20:29:31 +0000
+Message-ID: <269452.rc1403707977@nixpkgs.nixlore.dev>
+In-Reply-To: <269452.rc1403512744@nixpkgs.nixlore.dev>
+References: <269452@nixpkgs.nixlore.dev> <269452.rc1403512744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269341#issuecomment-1824879648
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269452#discussion_r1403707977
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269341` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -210,13 +210,21 @@ in
+> [...]
+>          type = types.package;
+>          default = if config.boot.zfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs;
+>          defaultText = literalExpression "if config.boot.zfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs";
+>          description = lib.mdDoc "Configured ZFS userland tools package.";
+>        };
+>  
+> +      modulePackage = mkOption {
+> +        type = types.package;
 
-  1 package failed to build:
-
-- photofield
-
-  39 packages built:
-
-- digikam
-- exiftool (perl538Packages.ImageExifTool)
-- exiftool.devdoc (perl538Packages.ImageExifTool.devdoc)
-- fgallery
-- gcstar
-- hugin
-- img2pdf (python311Packages.img2pdf)
-- img2pdf.dist (python311Packages.img2pdf.dist)
-- manga-cli
-- mat2 (python311Packages.mat2)
-- mat2.dist (python311Packages.mat2.dist)
-- megapixels
-- metadata-cleaner
-- ocrmypdf (python311Packages.ocrmypdf)
-- ocrmypdf.dist (python311Packages.ocrmypdf.dist)
-- paperless-ngx
-- pdfarranger
-- pdfarranger.dist
-- perl536Packages.ImageExifTool
-- perl536Packages.ImageExifTool.devdoc
-- phockup
-- photoprism
-- pict-rs
-- pict-rs_0_3
-- python310Packages.img2pdf
-- python310Packages.img2pdf.dist
-- python310Packages.mat2
-- python310Packages.mat2.dist
-- python310Packages.ocrmypdf
-- python310Packages.ocrmypdf.dist
-- python310Packages.recoll
-- recoll (python311Packages.recoll)
-- rapid-photo-downloader
-- rapid-photo-downloader.dist
-- shutter
-- styx
-- styx.lib
-- styx.themes
-- timelapse-deflicker
+It sounds good to me, but do we have any situation where the ZFS package and module package can be meaningfully different?

@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.regress: init at 0.4.2
-Date: Thu, 23 Nov 2023 11:03:08 +0000
-Message-ID: <269426.patch.2f2e8a83f2e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] check-jsonschema: 0.25.0 -> 0.27.1
+Date: Thu, 23 Nov 2023 11:03:09 +0000
+Message-ID: <269426.patch.fb1140271139@nixpkgs.nixlore.dev>
 In-Reply-To: <269426@nixpkgs.nixlore.dev>
 References: <269426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269426/commits/2f2e8a83f2e2f422afdd96208c8e2597537bef07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269426/commits/fb11402711393735e892d1f55a94824c49c2b290
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,59 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- .../python-modules/regress/default.nix        | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/regress/default.nix
+ pkgs/development/tools/check-jsonschema/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/regress/default.nix b/pkgs/development/python-modules/regress/default.nix
-new file mode 100644
-index 000000000000..16abf3da5ed7
---- /dev/null
-+++ b/pkgs/development/python-modules/regress/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, rustPlatform
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "regress";
-+  version = "0.4.2";
-+
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-d+pRVDBe2GPg32sw4w92SO4OXGgIWomJ5+1j/Yw6wEg=";
-+  };
-+
-+  nativeBuildInputs = with rustPlatform; [ cargoSetupHook maturinBuildHook ];
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-9euFjFCRsXmOxG2BApUl3LJYqadWMTw6uU4S35HDcXw=";
-+  };
-+
-+  meta = with lib; {
-+    description = "Python bindings to the Rust regress crate, exposing ECMA regular expressions.";
-+    homepage = "https://github.com/Julian/regress";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.matthiasbeyer ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 35554ba70d38..d73e66888428 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6569,6 +6569,8 @@ self: super: with self; {
+diff --git a/pkgs/development/tools/check-jsonschema/default.nix b/pkgs/development/tools/check-jsonschema/default.nix
+index 01b31266d0a3..f9a6f047551d 100644
+--- a/pkgs/development/tools/check-jsonschema/default.nix
++++ b/pkgs/development/tools/check-jsonschema/default.nix
+@@ -4,7 +4,7 @@ with python3.pkgs;
  
-   rtmixer = callPackage ../development/python-modules/rtmixer { };
+ buildPythonApplication rec {
+   pname = "check-jsonschema";
+-  version = "0.25.0";
++  version = "0.27.1";
+   format = "setuptools";
  
-+  regress = callPackage ../development/python-modules/regress { };
-+
-   mail-parser = callPackage ../development/python-modules/mail-parser { };
+   disabled = pythonOlder "3.7";
+@@ -13,7 +13,7 @@ buildPythonApplication rec {
+     owner = "python-jsonschema";
+     repo = "check-jsonschema";
+     rev = version;
+-    hash = "sha256-Hss4MgE09v2KvL8OIapFgocO+5EWE2WEr5xBAjhwNeE=";
++    hash = "sha256-P6pp/Qr2pnUctDc10xmRGarcNhpgtF1lnv+GBorTneE=";
+   };
  
-   makefun = callPackage ../development/python-modules/makefun { };
+   propagatedBuildInputs = [
+@@ -21,6 +21,7 @@ buildPythonApplication rec {
+     jsonschema
+     requests
+     click
++    regress
+   ];
+ 
+   nativeCheckInputs = [

@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aws2cli: fix urllib3 build
-Date: Thu, 23 Nov 2023 02:05:26 +0000
-Message-ID: <268590.c1823739818@nixpkgs.nixlore.dev>
-In-Reply-To: <268590@nixpkgs.nixlore.dev>
-References: <268590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maestral-gui: fix crash on wayland by using `qtwayland` and `qt6.callPackage`
+Date: Thu, 23 Nov 2023 03:15:38 +0000
+Message-ID: <268978.merged.1700709338@nixpkgs.nixlore.dev>
+In-Reply-To: <268978@nixpkgs.nixlore.dev>
+References: <268978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268590#issuecomment-1823739818
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268978
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt thank you !
+Merged into master as 28ce4476900d8e7a57198d41e2ede87c39a51bba.

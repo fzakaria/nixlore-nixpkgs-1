@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapFirefox: fix error message
-Date: Thu, 23 Nov 2023 23:15:14 +0000
-Message-ID: <269515.c1824987646@nixpkgs.nixlore.dev>
-In-Reply-To: <269515@nixpkgs.nixlore.dev>
-References: <269515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] `lib.fileset.fileFilter`: Predicate attribute for file extension
+Date: Thu, 23 Nov 2023 23:16:14 +0000
+Message-ID: <269520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269515#issuecomment-1824987646
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269520
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The attribute should be wrapFirefox, other than that this lgtm.
+Bot-based backport to `release-23.11`, triggered by a label in #266362.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269520
+base-commit: f57f9dba55515eb957a85a3c246e7d5e5c343812

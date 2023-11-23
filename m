@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p11-kit: 0.25.0 -> 0.25.3
+Subject: Re: [PATCH 0/1] shadow: 4.14.1 -> 4.14.2
 Date: Thu, 23 Nov 2023 08:32:58 +0000
-Message-ID: <264218.c1823978138@nixpkgs.nixlore.dev>
-In-Reply-To: <264218@nixpkgs.nixlore.dev>
-References: <264218@nixpkgs.nixlore.dev>
+Message-ID: <264349.c1823978164@nixpkgs.nixlore.dev>
+In-Reply-To: <264349@nixpkgs.nixlore.dev>
+References: <264349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264218#issuecomment-1823978138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264349#issuecomment-1823978164
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

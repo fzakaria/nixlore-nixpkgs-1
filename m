@@ -1,27 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpvScripts.videoclip: init at 0-unstable-2024-03-08
-Date: Thu, 23 Nov 2023 04:18:32 +0000
-Message-ID: <269272.rc1402901953@nixpkgs.nixlore.dev>
-In-Reply-To: <269272.patch.a8e2eae54c71@nixpkgs.nixlore.dev>
-References: <269272@nixpkgs.nixlore.dev> <269272.patch.a8e2eae54c71@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linien: init at 1.0.0
+Date: Thu, 23 Nov 2023 04:20:44 +0000
+Message-ID: <269358.r1745680999@nixpkgs.nixlore.dev>
+In-Reply-To: <269358@nixpkgs.nixlore.dev>
+References: <269358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269272#discussion_r1402901953
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#pullrequestreview-1745680999
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/videoclip.nix b/pkgs/applications/video/mpv/scripts/videoclip.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  passthru.scriptName = "videoclip";
-> +
-> +  meta = with lib; {
-> +    description = "Easily create videoclips with mpv.";
-> +    homepage = "https://github.com/Ajatt-Tools/videoclip";
-> +    license = licenses.gpl3;
-> +    platforms = platforms.all;
-> +    maintainers = with maintainers; [ ayes-web ];
+overall, i think there no point of exposing python libraries in pkgs/by-name since they wont be able to be used in python.pkgs
 
-are you added to the maintainers list? if not please do so in the first commit, then init this paxkage in the second commit
+this is a bit of a new ground for me, ( and i assume many others )
+
+some options:
+
+- move library bits into python-modules (  either import them in apps here, or move everything there and use toPythonApplication in pkgs/by-name
+- only expose applications in pkgs/by-name

@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] [DO NOT MERGE] Temporary Plasma 6 integration branch
-Date: Thu, 23 Nov 2023 14:34:12 +0000
-Message-ID: <266868.rc1403464893@nixpkgs.nixlore.dev>
-In-Reply-To: <266868.patch.834c685ee558@nixpkgs.nixlore.dev>
-References: <266868@nixpkgs.nixlore.dev> <266868.patch.834c685ee558@nixpkgs.nixlore.dev>
+Date: Thu, 23 Nov 2023 17:05:16 +0000
+Message-ID: <266868.rc1403611882@nixpkgs.nixlore.dev>
+In-Reply-To: <266868.rc1403464893@nixpkgs.nixlore.dev>
+References: <266868@nixpkgs.nixlore.dev> <266868.rc1403464893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#discussion_r1403464893
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#discussion_r1403611882
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Qt Cryptographic Architecture";
 > +    homepage = "http://delta.affinix.com/qca";
 
-That isn't resolving and using a repo that is unmaintained for 10 (!) years for crypto sounds like a gigantic red flag.
+https://invent.kde.org/libraries/qca not unmaintained

@@ -1,39 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setzer: 61 -> 62
-Date: Thu, 23 Nov 2023 12:55:02 +0000
-Message-ID: <269437.patch.770c9bb52e41@nixpkgs.nixlore.dev>
-In-Reply-To: <269437@nixpkgs.nixlore.dev>
-References: <269437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {wlroots_0_17, tinywl, dwl, waybox, wio}: update
+Date: Thu, 23 Nov 2023 12:55:20 +0000
+Message-ID: <269359.rc1403353988@nixpkgs.nixlore.dev>
+In-Reply-To: <269359.patch.74cff0aa8d4b@nixpkgs.nixlore.dev>
+References: <269359@nixpkgs.nixlore.dev> <269359.patch.74cff0aa8d4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269437/commits/770c9bb52e41e2e508de9d0f38fc5a364d8616c9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359#discussion_r1403353988
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cvfosammmm/Setzer/compare/v61...v62
----
- pkgs/applications/editors/setzer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix b/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix
+> @@ -2,38 +2,9 @@
+> [...]
+> -    NIX_CFLAGS_COMPILE = toString [
+> -      "-Wno-error=sign-conversion"
+> -    ];
+> -  });
+> -in
+>  wlroots.overrideAttrs
+>    (old: {
+>      version = "0.17.0-dev";
 
-diff --git a/pkgs/applications/editors/setzer/default.nix b/pkgs/applications/editors/setzer/default.nix
-index 8da51bd97a62..bd69a865be0e 100644
---- a/pkgs/applications/editors/setzer/default.nix
-+++ b/pkgs/applications/editors/setzer/default.nix
-@@ -20,13 +20,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "setzer";
--  version = "61";
-+  version = "62";
- 
-   src = fetchFromGitHub {
-     owner = "cvfosammmm";
-     repo = "Setzer";
-     rev = "v${version}";
--    hash = "sha256-7qkQelB0Y+DBihhaYVVQjK66pk8p2Sjhno87bW554SY=";
-+    hash = "sha256-CynYWzFnsr5FoNwBlK4k8c+EE22NP0OrpEFrSiEtxUU=";
-   };
- 
-   format = "other";
+Isn't this fully released by now?

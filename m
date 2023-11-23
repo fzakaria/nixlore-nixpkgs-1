@@ -1,52 +1,76 @@
-From: "rhododendrox" <rhododendrox@users.noreply.github.com>
+From: "rhododendrox" <rhododendrox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libplacebo: 5.264.1 -> 6.338.1
-Date: Thu, 23 Nov 2023 10:03:26 +0000
-Message-ID: <269415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libplacebo: 5.264.1 -> 6.338.1
+Date: Thu, 23 Nov 2023 10:03:27 +0000
+Message-ID: <269415.patch.2fecacbe0bbd@nixpkgs.nixlore.dev>
+In-Reply-To: <269415@nixpkgs.nixlore.dev>
+References: <269415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269415/commits/2fecacbe0bbd69a6f9c5ad6d07c9793ba30d67e7
 X-GitHub-Login: rhododendrox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-An attempt to update libplacebo since last time it was tried (see #243134) a good number of packages were broken.
-A list of the changes can be found on the [tag section](https://code.videolan.org/videolan/libplacebo/-/tags) of the project repository.
-
-This closes #242503.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269415
-base-commit: db1ec4df1e56cb0ac18b6f431365f9295c21595f
+ .../libraries/libplacebo/default.nix          | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/libplacebo/default.nix b/pkgs/development/libraries/libplacebo/default.nix
+index 60a3f8989578..c303ffb29558 100644
+--- a/pkgs/development/libraries/libplacebo/default.nix
++++ b/pkgs/development/libraries/libplacebo/default.nix
+@@ -10,21 +10,22 @@
+ , shaderc
+ , lcms2
+ , libGL
+-, xorg
++, libX11
+ , libunwind
+ , libdovi
++, xxHash
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libplacebo";
+-  version = "5.264.1";
++  version = "6.338.1";
+ 
+   src = fetchFromGitLab {
+     domain = "code.videolan.org";
+     owner = "videolan";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-YEefuEfJURi5/wswQKskA/J1UGzessQQkBpltJ0Spq8=";
++    hash = "sha256-NZmwR3+lIC2PF+k+kqCjoMYkMM/PKOJmDwAq7t6YONY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -41,18 +42,19 @@ stdenv.mkDerivation rec {
+     shaderc
+     lcms2
+     libGL
+-    xorg.libX11
++    libX11
+     libunwind
+     libdovi
++    xxHash
+   ];
+ 
+-  mesonFlags = [
+-    "-Dvulkan-registry=${vulkan-headers}/share/vulkan/registry/vk.xml"
+-    "-Ddemos=false" # Don't build and install the demo programs
+-    "-Dd3d11=disabled" # Disable the Direct3D 11 based renderer
+-    "-Dglslang=disabled" # rely on shaderc for GLSL compilation instead
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    "-Dunwind=disabled" # libplacebo doesn’t build with `darwin.libunwind`
++  mesonFlags = with lib; [
++    (mesonOption "vulkan-registry" "${vulkan-headers}/share/vulkan/registry/vk.xml")
++    (mesonBool "demos" false) # Don't build and install the demo programs
++    (mesonEnable "d3d11" false) # Disable the Direct3D 11 based renderer
++    (mesonEnable "glslang" false) # rely on shaderc for GLSL compilation instead
++  ] ++ optionals stdenv.isDarwin [
++    (mesonEnable "unwind" false) # libplacebo doesn’t build with `darwin.libunwind`
+   ];
+ 
+   postPatch = ''

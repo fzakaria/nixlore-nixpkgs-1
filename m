@@ -1,12 +1,12 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssl_3_2: init at 3.2.0
-Date: Thu, 23 Nov 2023 15:05:14 +0000
-Message-ID: <269450.patch.1d19b2cb78d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openssl_3_1: remove and explicitely state versioning
+Date: Thu, 23 Nov 2023 15:05:15 +0000
+Message-ID: <269450.patch.9de58c34dc5a@nixpkgs.nixlore.dev>
 In-Reply-To: <269450@nixpkgs.nixlore.dev>
 References: <269450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269450/commits/1d19b2cb78d9a2d1bff3b9b1c2a9aa719c5cc376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269450/commits/9de58c34dc5a579598f7908a0504d11a355d5918
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,95 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
- .../3.2/use-etc-ssl-certs-darwin.patch        | 13 +++++++++++
- .../openssl/3.2/use-etc-ssl-certs.patch       | 13 +++++++++++
- .../development/libraries/openssl/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 ++-
- 4 files changed, 51 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/openssl/3.2/use-etc-ssl-certs-darwin.patch
- create mode 100644 pkgs/development/libraries/openssl/3.2/use-etc-ssl-certs.patch
+ .../development/libraries/openssl/default.nix | 30 +++++--------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 2 files changed, 7 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/3.2/use-etc-ssl-certs-darwin.patch b/pkgs/development/libraries/openssl/3.2/use-etc-ssl-certs-darwin.patch
-new file mode 100644
-index 000000000000..e8b07b4ae599
---- /dev/null
-+++ b/pkgs/development/libraries/openssl/3.2/use-etc-ssl-certs-darwin.patch
-@@ -0,0 +1,13 @@
-+diff --git a/include/internal/common.h b/include/internal/common.h
-+index 15666f1..d91e25b 100644
-+--- a/include/internal/common.h
-++++ b/include/internal/common.h
-+@@ -83,7 +83,7 @@ __owur static ossl_inline int ossl_assert_int(int expr, const char *exprstr,
-+ # ifndef OPENSSL_SYS_VMS
-+ #  define X509_CERT_AREA          OPENSSLDIR
-+ #  define X509_CERT_DIR           OPENSSLDIR "/certs"
-+-#  define X509_CERT_FILE          OPENSSLDIR "/cert.pem"
-++#  define X509_CERT_FILE          "/nix/var/nix/profiles/default/etc/ssl/certs/ca-bundle.crt"
-+ #  define X509_PRIVATE_DIR        OPENSSLDIR "/private"
-+ #  define CTLOG_FILE              OPENSSLDIR "/ct_log_list.cnf"
-+ # else
-diff --git a/pkgs/development/libraries/openssl/3.2/use-etc-ssl-certs.patch b/pkgs/development/libraries/openssl/3.2/use-etc-ssl-certs.patch
-new file mode 100644
-index 000000000000..13a36fbcd031
---- /dev/null
-+++ b/pkgs/development/libraries/openssl/3.2/use-etc-ssl-certs.patch
-@@ -0,0 +1,13 @@
-+diff --git a/include/internal/common.h b/include/internal/common.h
-+index 15666f1..d91e25b 100644
-+--- a/include/internal/common.h
-++++ b/include/internal/common.h
-+@@ -83,7 +83,7 @@ __owur static ossl_inline int ossl_assert_int(int expr, const char *exprstr,
-+ # ifndef OPENSSL_SYS_VMS
-+ #  define X509_CERT_AREA          OPENSSLDIR
-+ #  define X509_CERT_DIR           OPENSSLDIR "/certs"
-+-#  define X509_CERT_FILE          OPENSSLDIR "/cert.pem"
-++#  define X509_CERT_FILE          "/etc/ssl/certs/ca-certificates.crt"
-+ #  define X509_PRIVATE_DIR        OPENSSLDIR "/private"
-+ #  define CTLOG_FILE              OPENSSLDIR "/ct_log_list.cnf"
-+ # else
 diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 3aeafccb1edb..487a2322945c 100644
+index 487a2322945c..a8e178c7e6d3 100644
 --- a/pkgs/development/libraries/openssl/default.nix
 +++ b/pkgs/development/libraries/openssl/default.nix
-@@ -301,4 +301,27 @@ in {
-       license = licenses.asl20;
+@@ -234,6 +234,13 @@ let
+   });
+ 
+ in {
++  # intended version "policy":
++  # - 1.1 as long as some package exists, which does not build without it
++  # - latest 3.x LTS
++  # - latest 3.x non-LTS as preview/for development
++  #
++  # - other versions in between only when reasonable need is stated for some package
++  # - backport every security critical fix release e.g. 3.0.y -> 3.0.y+1 but no new version, e.g. 3.1 -> 3.2
+ 
+   # If you do upgrade here, please update in pkgs/top-level/release.nix
+   # the permitted insecure version to ensure it gets cached for our users
+@@ -279,29 +286,6 @@ in {
      };
    };
-+
-+  openssl_3_2 = common {
-+    version = "3.2.0";
-+    hash = "sha256-FMgm8Hx+QzcG+1xp+p4l2rlWhIRLTJYqLPG/GD60aQ4=";
-+
-+    patches = [
-+      ./3.0/nix-ssl-cert-file.patch
-+
-+      # openssl will only compile in KTLS if the current kernel supports it.
-+      # This patch disables build-time detection.
-+      ./3.0/openssl-disable-kernel-detection.patch
-+
-+      (if stdenv.hostPlatform.isDarwin
-+       then ./3.2/use-etc-ssl-certs-darwin.patch
-+       else ./3.2/use-etc-ssl-certs.patch)
-+    ];
-+
-+    withDocs = true;
-+
-+    extraMeta = with lib; {
-+      license = licenses.asl20;
-+    };
-+  };
- }
+ 
+-  openssl_3_1 = common {
+-    version = "3.1.4";
+-    hash = "sha256-hAr1Nmq5tSK95SWCa+PvD7Cvgcap69hMqmAP6hcx7uM=";
+-
+-    patches = [
+-      ./3.0/nix-ssl-cert-file.patch
+-
+-      # openssl will only compile in KTLS if the current kernel supports it.
+-      # This patch disables build-time detection.
+-      ./3.0/openssl-disable-kernel-detection.patch
+-
+-      (if stdenv.hostPlatform.isDarwin
+-       then ./use-etc-ssl-certs-darwin.patch
+-       else ./use-etc-ssl-certs.patch)
+-    ];
+-
+-    withDocs = true;
+-
+-    extraMeta = with lib; {
+-      license = licenses.asl20;
+-    };
+-  };
+-
+   openssl_3_2 = common {
+     version = "3.2.0";
+     hash = "sha256-FMgm8Hx+QzcG+1xp+p4l2rlWhIRLTJYqLPG/GD60aQ4=";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f90eee57aa8..44a0a1bd5ce9 100644
+index 44a0a1bd5ce9..5376e3141488 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24402,7 +24402,8 @@ with pkgs;
+@@ -24402,7 +24402,6 @@ with pkgs;
    inherit (callPackages ../development/libraries/openssl { })
      openssl_1_1
      openssl_3
--    openssl_3_1;
-+    openssl_3_1
-+    openssl_3_2;
+-    openssl_3_1
+     openssl_3_2;
  
    opensubdiv = callPackage ../development/libraries/opensubdiv { };
- 

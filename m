@@ -1,49 +1,105 @@
-From: "felixsanz" <felixsanz@users.noreply.github.com>
+From: "felixsanz" <me@felixsanz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.diffusers: init at 0.23.1
-Date: Thu, 23 Nov 2023 19:44:42 +0000
-Message-ID: <269485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.diffusers: init at 0.23.1
+Date: Thu, 23 Nov 2023 19:44:43 +0000
+Message-ID: <269485.patch.2840c479bbbf@nixpkgs.nixlore.dev>
+In-Reply-To: <269485@nixpkgs.nixlore.dev>
+References: <269485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269485/commits/2840c479bbbf64133e13873c953d3e723cdbbea3
 X-GitHub-Login: felixsanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269485
-base-commit: 4cbe7cec1d71f11ef9a2b54540fe6f6f34e2a9c8
+ maintainers/maintainer-list.nix               |  5 ++
+ .../python-modules/diffusers/default.nix      | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/diffusers/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6848ff87e8e1..ca2f463c94ac 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5819,6 +5819,11 @@
+     name = "Felix Albrigtsen";
+     matrix = "@felixalb:feal.no";
+   };
++  felixsanz = {
++    name = "Félix Sanz";
++    github = "felixsanz";
++    githubId = 6182099;
++  };
+   felixscheinost = {
+     name = "Felix Scheinost";
+     email = "felix.scheinost@posteo.de";
+diff --git a/pkgs/development/python-modules/diffusers/default.nix b/pkgs/development/python-modules/diffusers/default.nix
+new file mode 100644
+index 000000000000..f233dd5603b3
+--- /dev/null
++++ b/pkgs/development/python-modules/diffusers/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, setuptools
++, filelock
++, huggingface-hub
++, importlib-metadata
++, numpy
++, pillow
++, regex
++, requests
++, safetensors
++}:
++
++buildPythonPackage rec {
++  pname = "diffusers";
++  version = "0.23.1";
++
++  disabled = pythonOlder "3.8";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-ospWvOU8f4/Cnn46rgrx2/XXdtmvx8k3+wHJXBeJ2gM=";
++  };
++
++  propagatedBuildInputs = [
++    setuptools
++    filelock
++    huggingface-hub
++    importlib-metadata
++    numpy
++    pillow
++    regex
++    requests
++    safetensors
++  ];
++
++  # TODO FIXME
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Diffusers: State-of-the-art diffusion models for image and audio generation in PyTorch";
++    homepage = "https://github.com/huggingface/diffusers";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ felixsanz ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 35554ba70d38..fbed3b7fb012 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2800,6 +2800,8 @@ self: super: with self; {
+ 
+   diffsync = callPackage ../development/python-modules/diffsync { };
+ 
++  diffusers = callPackage ../development/python-modules/diffusers { };
++
+   digital-ocean = callPackage ../development/python-modules/digitalocean { };
+ 
+   digi-xbee = callPackage ../development/python-modules/digi-xbee { };

@@ -1,23 +1,20 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergerfs-tools: 20190411 -> 20230912, add makefu as maintainer
-Date: Thu, 23 Nov 2023 07:10:10 +0000
-Message-ID: <269306.r1745804769@nixpkgs.nixlore.dev>
-In-Reply-To: <269306@nixpkgs.nixlore.dev>
-References: <269306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos: fix bcachefs filesystem with symlinks
+Date: Thu, 23 Nov 2023 07:16:13 +0000
+Message-ID: <269388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269306#pullrequestreview-1745804769
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269388
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #268127.
 
-Result of `nixpkgs-review pr 269306` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-  1 package built:
-
-- mergerfs-tools
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269388
+base-commit: 087c8413f1478c64468f7e81f4875c38414274a9

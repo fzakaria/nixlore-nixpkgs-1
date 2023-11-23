@@ -1,49 +1,49 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] openjfx21: 21-ga -> 21.0.1-ga
-Date: Thu, 23 Nov 2023 16:58:12 +0000
-Message-ID: <269464.patch.58b32e99bbae@nixpkgs.nixlore.dev>
-In-Reply-To: <269464@nixpkgs.nixlore.dev>
-References: <269464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zfs: backport patches for block cloning tunable and default disable; zfsUnstable: 2.2.1-unstable-2023-10-21 -> 2.2.1
+Date: Thu, 23 Nov 2023 16:58:39 +0000
+Message-ID: <269465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269464/commits/58b32e99bbae755a8bcbcbf5f243067fce277c4a
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269465
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/openjfx/21.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/21.nix b/pkgs/development/compilers/openjdk/openjfx/21.nix
-index 2f0d83f9f251..5a5dd6e82e10 100644
---- a/pkgs/development/compilers/openjdk/openjfx/21.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/21.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, fetchpatch, writeText, openjdk17_headless
-+{ stdenv, lib, fetchFromGitHub, writeText, openjdk17_headless
- , openjdk19_headless, gradle_7, pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst
- , libXxf86vm, glib, alsa-lib, ffmpeg_4, python3, ruby, icu68
- , withMedia ? true
-@@ -7,7 +7,7 @@
- 
- let
-   major = "21";
--  update = "";
-+  update = ".0.1";
-   build = "-ga";
-   repover = "${major}${update}${build}";
-   gradle_ = (gradle_7.override {
-@@ -20,9 +20,9 @@ let
- 
-     src = fetchFromGitHub {
-       owner = "openjdk";
--      repo = "jfx";
-+      repo = "jfx21u";
-       rev = repover;
--      hash = "sha256-deNAGfnA6gwcAa64l0AWdkX+vJd3ZOfIgAifSl+/m+s=";
-+      hash = "sha256-13kQWfJ5nCppeboECrI3fEUislyXgDnp3SZPsDEHPJU=";
-     };
- 
-     buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4 icu68 ];
+Alternative to https://github.com/NixOS/nixpkgs/pull/269097. Still bumping zfsUnstable to 2.2.1 as I feel that probably still makes sense.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269465
+base-commit: 631766b842cf735a1b6548a6bb389b103dbe3b82

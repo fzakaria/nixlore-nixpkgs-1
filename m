@@ -1,57 +1,51 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/26] delete obsolete leftover shell script
-Date: Thu, 23 Nov 2023 09:36:13 +0000
-Message-ID: <269403.patch.857dbcda0229@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] nohydra: fix the sagetex problem
+Date: Thu, 23 Nov 2023 09:36:14 +0000
+Message-ID: <269403.patch.a1c3535eca86@nixpkgs.nixlore.dev>
 In-Reply-To: <269403@nixpkgs.nixlore.dev>
 References: <269403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269403/commits/857dbcda02293b0b4ee1b7e836708f14c3dcf3eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269403/commits/a1c3535eca8681b9adb62cdfe2171e8f950a57b6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/nohydra/build-everything.nix  |  0
- pkgs/top-level/release-outpaths-parallel.nix |  2 +-
- pkgs/top-level/release-outpaths-parallel.sh  | 13 -------------
- 3 files changed, 1 insertion(+), 14 deletions(-)
- delete mode 100644 pkgs/top-level/nohydra/build-everything.nix
- delete mode 100755 pkgs/top-level/release-outpaths-parallel.sh
+ pkgs/top-level/nohydra/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/nohydra/build-everything.nix b/pkgs/top-level/nohydra/build-everything.nix
-deleted file mode 100644
-index e69de29bb2d1..000000000000
-diff --git a/pkgs/top-level/release-outpaths-parallel.nix b/pkgs/top-level/release-outpaths-parallel.nix
-index 8c624cb864b1..2f28a157c2f6 100644
---- a/pkgs/top-level/release-outpaths-parallel.nix
-+++ b/pkgs/top-level/release-outpaths-parallel.nix
-@@ -12,7 +12,7 @@ the number of cores -- this helps in two ways:
-    (on one core) by making the job size smaller.
+diff --git a/pkgs/top-level/nohydra/default.nix b/pkgs/top-level/nohydra/default.nix
+index 40d06dd74dd4..012d706e0556 100644
+--- a/pkgs/top-level/nohydra/default.nix
++++ b/pkgs/top-level/nohydra/default.nix
+@@ -231,9 +231,17 @@ let
+       let
+         drvFile-discarded = builtins.unsafeDiscardStringContext drvFile;
+         imported = import drvFile;
+-        outputs = map
+-          (output: builtins.unsafeDiscardStringContext (output.outputName or "out"))
+-          imported.all;
++
++        # some derivations, notably pkgs.sagetex, lack an "out"
++        # output.  So we must calculate the name of a valid output;
++        # if we fail to do so, we get errors like:
++        #
++        # error: derivation '/nix/store/k2ihki1cbdz7fma845xpdadnkd3s36zf-sagetex-3.6.1.drv' lacks an 'outputName' attribute
++        # error: derivation '/nix/store/9v3nww63p1cagai3nj1cggpc8g9v0jic-sagetex-3.6.1.drv' does not have wanted outputs 'out'
++        #
++        outputName =
++          builtins.unsafeDiscardStringContext
++            ((builtins.elemAt imported.all 0).outputName or "out");
+       in {
+         name = "";
+         type = "derivation";
+@@ -242,6 +250,7 @@ let
+             inherit outputs;
+           };
+         };
++        inherit outputName;
+       })
+       unrealised-drvpaths;
  
- */
--# see release-outpaths-parallel.sh
-+# see pkgs/top-level/nohydra
- { lib ? import ../../lib
- , checkMeta
- , includeBroken ? true
-diff --git a/pkgs/top-level/release-outpaths-parallel.sh b/pkgs/top-level/release-outpaths-parallel.sh
-deleted file mode 100755
-index 16dff0e1439e..000000000000
---- a/pkgs/top-level/release-outpaths-parallel.sh
-+++ /dev/null
-@@ -1,13 +0,0 @@
--#!/usr/bin/env bash
--
--set -x
--CHECK_META=$1
--
--nix-instantiate --eval --strict --json pkgs/top-level/release-attrpaths-superset.nix -A names > release-attrpaths-superset.out
--
--NUM_CHUNKS=$((4*$NIX_BUILD_CORES))
--
--parallel -j $NIX_BUILD_CORES \
--  nix-env -qaP --no-name --out-path -f pkgs/top-level/release-outpaths-parallel.nix --arg checkMeta "$1" --arg numChunks $NUM_CHUNKS --arg myChunk \
--  -- $(seq 0 $(($NUM_CHUNKS-1))) \
--| sort

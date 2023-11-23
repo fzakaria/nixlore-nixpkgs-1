@@ -1,22 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harmonia: 0.7.2 -> 0.7.3 (fixes build)
-Date: Wed, 22 Nov 2023 22:28:23 +0000
-Message-ID: <265404.rc1402767153@nixpkgs.nixlore.dev>
-In-Reply-To: <265404.rc1391352410@nixpkgs.nixlore.dev>
-References: <265404@nixpkgs.nixlore.dev> <265404.rc1391352410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: Set systemd unit to restart on-failure
+Date: Thu, 23 Nov 2023 22:15:31 +0000
+Message-ID: <265465.rc1403765124@nixpkgs.nixlore.dev>
+In-Reply-To: <265465.patch.79e7841ff70d@nixpkgs.nixlore.dev>
+References: <265465@nixpkgs.nixlore.dev> <265465.patch.79e7841ff70d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265404#discussion_r1402767153
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265465#discussion_r1403765124
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/harmonia.nix b/nixos/modules/services/networking/harmonia.nix
-> @@ -28,6 +28,8 @@ in
->    };
->  
->    config = lib.mkIf cfg.enable {
-> +    nix.settings.extra-allowed-users = [ "harmonia" ];
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -376,7 +376,9 @@ in
+>          ReadWriteDirectories = cfg.dataDir;
+>          StateDirectory = mkIf (cfg.dataDir == "/var/lib/caddy") [ "caddy" ];
+>          LogsDirectory = mkIf (cfg.logDir == "/var/log/caddy") [ "caddy" ];
+> -        Restart = "on-abnormal";
+> +        Restart = "on-failure";
+> +        RestartPreventExitStatus = 1;
+> +        RestartSecs = "5s";
 
-Normally yes but in the past I somehow ended up in a situation were that wasn't the case and I got very confused.
+```suggestion
+        RestartSec = "5s";
+```
+
+Typo (my bad, didn't catch that in my original review)
+See https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html#RestartSec=
+
+Do you want to fix it or should I? :)

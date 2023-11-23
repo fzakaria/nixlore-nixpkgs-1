@@ -1,19 +1,28 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] addDriverRunpath: init
-Date: Thu, 23 Nov 2023 20:31:33 +0000
-Message-ID: <269475.c1824881147@nixpkgs.nixlore.dev>
-In-Reply-To: <269475@nixpkgs.nixlore.dev>
-References: <269475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] exiftool: 12.68 -> 12.70
+Date: Thu, 23 Nov 2023 20:31:56 +0000
+Message-ID: <269341.c1824881360@nixpkgs.nixlore.dev>
+In-Reply-To: <269341@nixpkgs.nixlore.dev>
+References: <269341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269475#issuecomment-1824881147
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269341#issuecomment-1824881360
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is obviously an improvement.
+> 1 package failed to build:
+>
+> * photofield
 
-Since we don't change the names too often, I wonder if we do want the new name to suggest that there should be one "merged" path for all of the impure dependencies: be that libgbm, or libcuda, or whatever is the next thing. This means that if we expose something impure to a program, we expose everything at once.
+It's already broken on the base branch:
 
-Btw the [link](https://github.com/jonringer/rfcs/blob/hardware-driver/rfcs/0121-hardware-driver.md) to the rendered rfc is now broken
+```
+[...]
+Building subPackage .                                                                                                                                                                                                                         
+# github.com/pyroscope-io/godeltaprof/internal/pprof                                                                                                                                                                                          
+vendor/github.com/pyroscope-io/godeltaprof/internal/pprof/delta_mutex.go:25:20: undefined: runtime_cyclesPerSecond                                                                                                                            
+vendor/github.com/pyroscope-io/godeltaprof/internal/pprof/proto.go:400:8: undefined: runtime_expandFinalInlineFrame
+error: builder for '/nix/store/sz3mli2mxbqdy40ama9gafgv6jpnhbj9-photofield-0.11.0.drv' failed with exit code 1;
+```

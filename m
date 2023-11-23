@@ -1,27 +1,21 @@
-From: "fazo96" <fazo96@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] comfyui: init
-Date: Thu, 23 Nov 2023 21:31:01 +0000
-Message-ID: <268378.rc1403738068@nixpkgs.nixlore.dev>
-In-Reply-To: <268378.rc1403735362@nixpkgs.nixlore.dev>
-References: <268378@nixpkgs.nixlore.dev> <268378.rc1403735362@nixpkgs.nixlore.dev>
+Date: Thu, 23 Nov 2023 21:31:35 +0000
+Message-ID: <268378.rc1403738287@nixpkgs.nixlore.dev>
+In-Reply-To: <268378.rc1401276516@nixpkgs.nixlore.dev>
+References: <268378@nixpkgs.nixlore.dev> <268378.rc1401276516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1403738068
-X-GitHub-Login: fazo96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1403738287
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/comfyui.nix b/nixos/modules/services/web-apps/comfyui.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +        description = mdDoc "path to the folders which stores models, custom nodes, input and output files";
-> +      };
-> +
-> +      package = mkOption {
-> +        type = types.package;
-> +        default = (
-> +          if config.cudaSupport
-> +          then pkgs.comfyui
+> diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
+> @@ -0,0 +1,103 @@
+> +{ lib
+> +, python311
 
-nice catch, I made a typo
+Okay, so since we can't move this to ``python-packages``, the version, ``python311`` makes sense here.
+However, this needs to be changed instead to ``python311Packages``, again, for splicing reasons.

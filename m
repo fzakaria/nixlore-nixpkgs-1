@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxd-ui: 0.2 -> 0.4
-Date: Thu, 23 Nov 2023 08:28:09 +0000
-Message-ID: <269199.c1823972714@nixpkgs.nixlore.dev>
-In-Reply-To: <269199@nixpkgs.nixlore.dev>
-References: <269199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chainsaw: 2.8.0 -> 2.8.1
+Date: Thu, 23 Nov 2023 08:33:07 +0000
+Message-ID: <269132.r1745908371@nixpkgs.nixlore.dev>
+In-Reply-To: <269132@nixpkgs.nixlore.dev>
+References: <269132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269199#issuecomment-1823972714
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269132#pullrequestreview-1745908371
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2956
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>

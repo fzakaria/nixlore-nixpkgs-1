@@ -1,15 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs: 2.2.0 -> 2.2.1; zfsUnstable: 2.2.1-unstable-2023-10-21 -> 2.2.1
-Date: Thu, 23 Nov 2023 15:32:55 +0000
-Message-ID: <269097.c1824622651@nixpkgs.nixlore.dev>
-In-Reply-To: <269097@nixpkgs.nixlore.dev>
-References: <269097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: migrate to prefetch-yarn-deps
+Date: Thu, 23 Nov 2023 15:33:38 +0000
+Message-ID: <269301.r1746697121@nixpkgs.nixlore.dev>
+In-Reply-To: <269301@nixpkgs.nixlore.dev>
+References: <269301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269097#issuecomment-1824622651
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269301#pullrequestreview-1746697121
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened https://github.com/NixOS/nixpkgs/pull/269452 related to this. If you want to continue maintaining the 2.2.x series, please step up in that PR so I can add you. I am not planning to address the 2.2.x series situation as a maintainer of ZFS as I am effectively removing myself from 2.2.x.
+https://github.com/NixOS/nixpkgs/pull/269010 seems unrelated. I guess you meant to link to https://github.com/NixOS/nixpkgs/issues/240174.
+
+Works fine. Testing yourself would be appreciated, of course.
+
+Please sort alphabetically the second block of the inputs at the top, and the first block in both `nativeBuildInputs`.

@@ -1,25 +1,29 @@
-From: "sergeykranga" <sergeykranga@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 23.05: EC2 Instance Status Check failure when using gp3 volumes and enabling cloud-init
-Date: Thu, 23 Nov 2023 17:37:49 +0000
-Message-ID: <268986.c1824767132@nixpkgs.nixlore.dev>
-In-Reply-To: <268986@nixpkgs.nixlore.dev>
-References: <268986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rl-2311: Add release notes on lib
+Date: Thu, 23 Nov 2023 18:19:01 +0000
+Message-ID: <268871.rc1403652800@nixpkgs.nixlore.dev>
+In-Reply-To: <268871.patch.38664f70d146@nixpkgs.nixlore.dev>
+References: <268871@nixpkgs.nixlore.dev> <268871.patch.38664f70d146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268986#issuecomment-1824767132
-X-GitHub-Login: sergeykranga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268871#discussion_r1403652800
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looking at the versions of cloud-init used in all of these channels, it is jumping major versions. looking at the changelog, unfortunately i can't tell what can cause the issue, or whether cloud-init has anything to do with it at all:
-```
-# https://github.com/NixOS/nixpkgs/blob/22.11/pkgs/tools/virtualization/cloud-init/default.nix
-22.11: cloud-init-22.4
-# https://github.com/NixOS/nixpkgs/blob/23.05/pkgs/tools/virtualization/cloud-init/default.nix
-23.05: cloud-init-23.1.2
-# https://github.com/NixOS/nixpkgs/blob/24.05-pre/pkgs/tools/virtualization/cloud-init/default.nix
-24.05: cloud-init-23.3.3
-```
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -606,3 +601,98 @@ The module update takes care of the new config syntax and the data itself (user
+> [...]
+> +  or [`builtins.foldl'`](https://nixos.org/manual/nix/stable/language/builtins.html#builtins-foldl') instead.
+> +- [`lib.attrsets.foldlAttrs`](https://nixos.org/manual/nixpkgs/unstable#function-library-lib.attrsets.foldlAttrs)
+> +  now always evaluates the initial accumulator argument first.
+> +
+> +Module system:
+> +- `lib.types.string` is now fully deprecated and gives a warning when used.
+> +- Now that the internal NixOS transition to Markdown documentation is complete,
+> +  `lib.options.literalDocBook` is has been removed after deprecation in 22.11.
 
-by the way thanks for checking, this has been driving me nuts and i hope i'm not crazy
+```suggestion
+  `lib.options.literalDocBook` has been removed after deprecation in 22.11.
+```

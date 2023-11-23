@@ -1,27 +1,20 @@
-From: "vancluever" <vancluever@users.noreply.github.com>
+From: "cu1ch3n" <cu1ch3n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xscreensaver: Add service module and suid wrapper patch
-Date: Thu, 23 Nov 2023 00:43:02 +0000
-Message-ID: <267697.rc1402826257@nixpkgs.nixlore.dev>
-In-Reply-To: <267697.rc1394464554@nixpkgs.nixlore.dev>
-References: <267697@nixpkgs.nixlore.dev> <267697.rc1394464554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aaaaxy: 1.4.72 -> 1.4.101
+Date: Thu, 23 Nov 2023 01:08:56 +0000
+Message-ID: <267556.c1823712557@nixpkgs.nixlore.dev>
+In-Reply-To: <267556@nixpkgs.nixlore.dev>
+References: <267556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267697#discussion_r1402826257
-X-GitHub-Login: vancluever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267556#issuecomment-1823712557
+X-GitHub-Login: cu1ch3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xs/xscreensaver/xscreensaver-wrapper-prefix.patch b/pkgs/by-name/xs/xscreensaver/xscreensaver-wrapper-prefix.patch
-> @@ -0,0 +1,32 @@
-> [...]
-> + {
-> ++  static const char *wrapper_path = NIXOS_WRAPPER_PREFIX;
-> +   static const char *def_path = DEFAULT_PATH_PREFIX;
-> +   const char *opath = getenv("PATH");
-> +   char *npath;
-> +   if (! opath) opath = "/bin:/usr/bin";  /* WTF */
-> +-  npath = (char *) malloc(strlen(def_path) + strlen(opath) + 20);
-> ++  npath = (char *) malloc(strlen(wrapper_path) + strlen(def_path) + strlen(opath) + 24);
+Result of `nixpkgs-review pr 267556` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done now!
+  2 packages built:
+
+- aaaaxy
+- aaaaxy.testing_infra

@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvm-libs: 22.7.2 -> 22.7.3
-Date: Thu, 23 Nov 2023 11:21:00 +0000
-Message-ID: <269420.c1824254125@nixpkgs.nixlore.dev>
-In-Reply-To: <269420@nixpkgs.nixlore.dev>
-References: <269420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin: migrate to prefetch-yarn-deps
+Date: Thu, 23 Nov 2023 11:25:43 +0000
+Message-ID: <269276.r1746243099@nixpkgs.nixlore.dev>
+In-Reply-To: <269276@nixpkgs.nixlore.dev>
+References: <269276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269420#issuecomment-1824254125
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269276#pullrequestreview-1746243099
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269420` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Changes LGTM
 
-- gvm-libs
+Reviewed-by: gador <gador@users.noreply.github.com>

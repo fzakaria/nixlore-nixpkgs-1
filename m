@@ -1,18 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `lib.fileset.fileFilter` should allow filtering by file subpath/components
-Date: Thu, 23 Nov 2023 22:15:00 +0000
-Message-ID: <269504.c1824962634@nixpkgs.nixlore.dev>
+Date: Thu, 23 Nov 2023 22:16:24 +0000
+Message-ID: <269504.c1824963341@nixpkgs.nixlore.dev>
 In-Reply-To: <269504@nixpkgs.nixlore.dev>
 References: <269504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269504#issuecomment-1824962634
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269504#issuecomment-1824963341
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would be the most powerful function, and users catch on to that. If the function can do anything, so can they. However, their sets will require more computation at evaluation time, and there's a good chance they'll be harder to read.
+Indeed, I can't think of a good motivation for this right now. In fact I can only think of a reason why we shouldn't do this:
 
-Meanwhile, I haven't seen a concrete use case that needs such a function. Do you have a real world motivating use case for this?
-("parity with filterSource" would be one or a few degrees short of _real world_.)
+People might try this:
+```nix
+lib.fileset.fileFilter (file:
+  head file.components == ".git"
+) ./.
+```
+
+But that's really bad for performance.

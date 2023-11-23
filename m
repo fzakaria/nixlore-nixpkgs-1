@@ -1,49 +1,97 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.jupyter-core: 5.3.1 -> 5.5.0
-Date: Thu, 23 Nov 2023 05:07:31 +0000
-Message-ID: <269370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.jupyter-core: 5.3.1 -> 5.5.0
+Date: Thu, 23 Nov 2023 05:07:32 +0000
+Message-ID: <269370.patch.19362a619441@nixpkgs.nixlore.dev>
+In-Reply-To: <269370@nixpkgs.nixlore.dev>
+References: <269370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269370/commits/19362a61944170678aa208e8a9cdefb15fdc31f7
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/jupyter/jupyter_core/compare/refs/tags/v5.3.1...v5.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269370
-base-commit: 77b9e1de3851b2f722d06af5ea23c7e3f8a6b72a
+ .../python-modules/jupyter-core/default.nix         | 13 ++++++++++---
+ .../jupyter-core/tests_respect_pythonpath.patch     | 12 ++++++------
+ 2 files changed, 16 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyter-core/default.nix b/pkgs/development/python-modules/jupyter-core/default.nix
+index fb5880a4f226..cb71cad8ca2e 100644
+--- a/pkgs/development/python-modules/jupyter-core/default.nix
++++ b/pkgs/development/python-modules/jupyter-core/default.nix
+@@ -5,21 +5,22 @@
+ , hatchling
+ , platformdirs
+ , traitlets
++, pip
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "jupyter-core";
+-  version = "5.3.1";
++  version = "5.5.0";
+   disabled = pythonOlder "3.7";
+ 
+-  format = "pyproject";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jupyter";
+     repo = "jupyter_core";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-kQ7oNEC5L19PTPaX6C2bP5FYuzlsFsS0TABsw6VvoL8=";
++    hash = "sha256-GufCQUkR4283xMsyrbv5tDfJ8SeL35WBW5Aw2z6Ardc=";
+   };
+ 
+   patches = [
+@@ -36,6 +37,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    pip
+     pytestCheckHook
+   ];
+ 
+@@ -43,6 +45,11 @@ buildPythonPackage rec {
+     export HOME=$TMPDIR
+   '';
+ 
++  pytestFlagsArray = [
++    # suppress pytest.PytestUnraisableExceptionWarning: Exception ignored in: <socket.socket fd=-1, family=AddressFamily.AF_UNIX, type=SocketKind.SOCK_STREAM, proto=0>
++    "-W ignore::pytest.PytestUnraisableExceptionWarning"
++  ];
++
+   disabledTests = [
+     # creates a temporary script, which isn't aware of PYTHONPATH
+     "test_argv0"
+diff --git a/pkgs/development/python-modules/jupyter-core/tests_respect_pythonpath.patch b/pkgs/development/python-modules/jupyter-core/tests_respect_pythonpath.patch
+index eb061676c0e2..48b44ad56e70 100644
+--- a/pkgs/development/python-modules/jupyter-core/tests_respect_pythonpath.patch
++++ b/pkgs/development/python-modules/jupyter-core/tests_respect_pythonpath.patch
+@@ -1,8 +1,8 @@
+-diff --git a/jupyter_core/tests/test_command.py b/jupyter_core/tests/test_command.py
+-index 4ef38cd..08fba22 100644
+---- a/jupyter_core/tests/test_command.py
+-+++ b/jupyter_core/tests/test_command.py
+-@@ -174,7 +174,7 @@ def test_not_on_path(tmpdir):
++diff --git a/tests/test_command.py b/tests/test_command.py
++index a0833c1..67c2110 100644
++--- a/tests/test_command.py
+++++ b/tests/test_command.py
++@@ -191,7 +191,7 @@ def test_not_on_path(tmpdir):
+      witness_src = "#!{}\n{}\n".format(sys.executable, 'print("WITNESS ME")')
+      write_executable(witness, witness_src)
+  
+@@ -11,7 +11,7 @@ index 4ef38cd..08fba22 100644
+      if "SYSTEMROOT" in os.environ:  # Windows http://bugs.python.org/issue20614
+          env["SYSTEMROOT"] = os.environ["SYSTEMROOT"]
+      if sys.platform == "win32":
+-@@ -198,7 +198,7 @@ def test_path_priority(tmpdir):
++@@ -216,7 +216,7 @@ def test_path_priority(tmpdir):
+      witness_b_src = "#!{}\n{}\n".format(sys.executable, 'print("WITNESS B")')
+      write_executable(witness_b, witness_b_src)
+  

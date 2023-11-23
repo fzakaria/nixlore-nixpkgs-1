@@ -1,17 +1,27 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "vancluever" <vancluever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-good: add openssl dependency
-Date: Thu, 23 Nov 2023 00:14:34 +0000
-Message-ID: <267733.c1823683421@nixpkgs.nixlore.dev>
-In-Reply-To: <267733@nixpkgs.nixlore.dev>
-References: <267733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xscreensaver: Add service module and suid wrapper patch
+Date: Thu, 23 Nov 2023 00:43:02 +0000
+Message-ID: <267697.rc1402826257@nixpkgs.nixlore.dev>
+In-Reply-To: <267697.rc1394464554@nixpkgs.nixlore.dev>
+References: <267697@nixpkgs.nixlore.dev> <267697.rc1394464554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267733#issuecomment-1823683421
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267697#discussion_r1402826257
+X-GitHub-Login: vancluever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ...of course that works. WHY IS THERE A CACHE FOR THIS??? Thanks for pointing it out. I'll change the PR description. Maybe some other application can benefit from having https support in the regular gstreamer plugins?
+> diff --git a/pkgs/by-name/xs/xscreensaver/xscreensaver-wrapper-prefix.patch b/pkgs/by-name/xs/xscreensaver/xscreensaver-wrapper-prefix.patch
+> @@ -0,0 +1,32 @@
+> [...]
+> + {
+> ++  static const char *wrapper_path = NIXOS_WRAPPER_PREFIX;
+> +   static const char *def_path = DEFAULT_PATH_PREFIX;
+> +   const char *opath = getenv("PATH");
+> +   char *npath;
+> +   if (! opath) opath = "/bin:/usr/bin";  /* WTF */
+> +-  npath = (char *) malloc(strlen(def_path) + strlen(opath) + 20);
+> ++  npath = (char *) malloc(strlen(wrapper_path) + strlen(def_path) + strlen(opath) + 24);
 
-Well I could remove libsoup as a dep which would he nice.
+Done now!

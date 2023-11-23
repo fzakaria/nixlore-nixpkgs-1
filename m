@@ -1,28 +1,17 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linien: init at 1.0.0
-Date: Thu, 23 Nov 2023 13:41:07 +0000
-Message-ID: <269358.rc1403404704@nixpkgs.nixlore.dev>
-In-Reply-To: <269358.rc1402901706@nixpkgs.nixlore.dev>
-References: <269358@nixpkgs.nixlore.dev> <269358.rc1402901706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: 2.2.0 -> 2.2.1; zfsUnstable: 2.2.1-unstable-2023-10-21 -> 2.2.1
+Date: Thu, 23 Nov 2023 13:51:01 +0000
+Message-ID: <269097.c1824472888@nixpkgs.nixlore.dev>
+In-Reply-To: <269097@nixpkgs.nixlore.dev>
+References: <269097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#discussion_r1403404704
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269097#issuecomment-1824472888
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linien-server/package.nix b/pkgs/by-name/li/linien-server/package.nix
-> @@ -0,0 +1,32 @@
-> +{ lib
-> +, python3
-> +, linien-common
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication rec {
+@eadwu Unfortunately at least one person [indicated](https://github.com/openzfs/zfs/issues/15533#issuecomment-1823839838) that tunable did not fix the errors they saw.
 
-Running now with:
-```
-./result/bin/linien-server --fake
-```
-https://github.com/linien-org/linien/wiki/Development#optional-install-fake-server
+For me personally, I’m switching to 2.2.0 with patches to disable block cloning only. We could do the same.

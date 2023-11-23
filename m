@@ -1,76 +1,100 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] pkgs/top-level/release.nix: add attrNamesOnly option
-Date: Thu, 23 Nov 2023 02:45:06 +0000
-Message-ID: <269356.patch.02a2822def0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] pkgs/top-level/release-outpaths.nix: vendor from ofborg
+Date: Thu, 23 Nov 2023 02:45:07 +0000
+Message-ID: <269356.patch.5c9ec8597b9d@nixpkgs.nixlore.dev>
 In-Reply-To: <269356@nixpkgs.nixlore.dev>
 References: <269356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356/commits/02a2822def0f4779f026d93080e0b7852c47fb22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356/commits/5c9ec8597b9d2dc586c64b1897d1440d6284c968
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release.nix | 32 +++++++++++++++++++++++++++-----
- 1 file changed, 27 insertions(+), 5 deletions(-)
+This commit vendors `outpaths.nix` from ofborg commit
 
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 9b5c60141520..f2b38b4a8964 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -37,9 +37,23 @@
-       "openssl-1.1.1w"
-     ];
-   }; }
+  74f38efa7ef6f0e8e71ec3bfc675ae4fb57d7491
+---
+ pkgs/top-level/release-outpaths.nix | 72 +++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/top-level/release-outpaths.nix
+
+diff --git a/pkgs/top-level/release-outpaths.nix b/pkgs/top-level/release-outpaths.nix
+new file mode 100644
+index 000000000000..ff0fbdb80ea3
+--- /dev/null
++++ b/pkgs/top-level/release-outpaths.nix
+@@ -0,0 +1,72 @@
++#!/usr/bin/env nix-shell
++# When using as a callable script, passing `--argstr path some/path` overrides $PWD.
++#!nix-shell -p nix -i "nix-env -qaP --no-name --out-path --arg checkMeta true --argstr path $PWD -f"
 +
-+  # This flag, if set to true, will inhibit the use of `mapTestOn`
-+  # and `release-lib.packagePlatforms`.  Generally, it causes the
-+  # resulting tree of attributes to *not* have a ".${system}"
-+  # suffixed upon every job name like Hydra expects.
-+  #
-+  # This flag exists mainly for use by
-+  # pkgs/top-level/release-attrnames-superset.nix; see that file for
-+  # full details.  The exact behavior of this flag may change; it
-+  # should be considered an internal implementation detail of
-+  # pkgs/top-level/.
-+  #
-+, attrNamesOnly ? false
- }:
- 
--with import ./release-lib.nix { inherit supportedSystems scrubJobs nixpkgsArgs; };
-+let release-lib = import ./release-lib.nix { inherit supportedSystems scrubJobs nixpkgsArgs; }; in
-+with release-lib;
- 
- let
- 
-@@ -239,9 +253,9 @@ let
-   # 'nonPackageAttrs' and jobs pulled in from 'pkgs'.
-   # Conflicts usually cause silent job drops like in
-   #   https://github.com/NixOS/nixpkgs/pull/182058
--  jobs = lib.attrsets.unionOfDisjoint
--    nonPackageJobs
--    (mapTestOn ((packagePlatforms pkgs) // {
-+  jobs = let
-+    packagePlatforms = if attrNamesOnly then lib.id else release-lib.packagePlatforms;
-+    packageJobs = {
-       haskell.compiler = packagePlatforms pkgs.haskell.compiler;
-       haskellPackages = packagePlatforms pkgs.haskellPackages;
-       # Build selected packages (HLS) for multiple Haskell compilers to rebuild
-@@ -275,6 +289,14 @@ let
-       darwin = packagePlatforms pkgs.darwin // {
-         xcode = {};
-       };
--    } ));
++# Vendored from:
++#   https://raw.githubusercontent.com/NixOS/ofborg/74f38efa7ef6f0e8e71ec3bfc675ae4fb57d7491/ofborg/src/outpaths.nix
++{ checkMeta
++, path ? ./.
++}:
++let
++  lib = import (path + "/lib");
++  hydraJobs = import (path + "/pkgs/top-level/release.nix")
++    # Compromise: accuracy vs. resources needed for evaluation.
++    {
++      supportedSystems = [
++        "aarch64-linux"
++        "aarch64-darwin"
++        #"i686-linux"  # !!!
++        "x86_64-linux"
++        "x86_64-darwin"
++      ];
++
++      nixpkgsArgs = {
++        config = {
++          allowAliases = false;
++          allowBroken = true;
++          allowUnfree = true;
++          allowInsecurePredicate = x: true;
++          checkMeta = checkMeta;
++
++          handleEvalIssue = reason: errormsg:
++            let
++              fatalErrors = [
++                "unknown-meta"
++                "broken-outputs"
++              ];
++            in
++            if builtins.elem reason fatalErrors
++            then abort errormsg
++            else true;
++
++          inHydra = true;
++        };
++      };
 +    };
-+    mapTestOn-packages =
-+      if attrNamesOnly
-+      then pkgs // packageJobs
-+      else mapTestOn ((packagePlatforms pkgs) // packageJobs);
-+  in
-+    lib.attrsets.unionOfDisjoint
-+      nonPackageJobs
-+      mapTestOn-packages;
- 
- in jobs
++  recurseIntoAttrs = attrs: attrs // { recurseForDerivations = true; };
++
++  # hydraJobs leaves recurseForDerivations as empty attrmaps;
++  # that would break nix-env and we also need to recurse everywhere.
++  tweak = lib.mapAttrs
++    (name: val:
++      if name == "recurseForDerivations" then true
++      else if lib.isAttrs val && val.type or null != "derivation"
++      then recurseIntoAttrs (tweak val)
++      else val
++    );
++
++  # Some of these contain explicit references to platform(s) we want to avoid;
++  # some even (transitively) depend on ~/.nixpkgs/config.nix (!)
++  blacklist = [
++    "tarball"
++    "metrics"
++    "manual"
++    "darwin-tested"
++    "unstable"
++    "stdenvBootstrapTools"
++    "moduleSystem"
++    "lib-tests" # these just confuse the output
++  ];
++
++in
++tweak (builtins.removeAttrs hydraJobs blacklist)

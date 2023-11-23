@@ -1,19 +1,18 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsautocomplete: sdk_6_0 -> sdk_7_0
-Date: Thu, 23 Nov 2023 22:13:15 +0000
-Message-ID: <269502.c1824961737@nixpkgs.nixlore.dev>
-In-Reply-To: <269502@nixpkgs.nixlore.dev>
-References: <269502@nixpkgs.nixlore.dev>
+Subject: Re: `lib.fileset.fileFilter` should allow filtering by file subpath/components
+Date: Thu, 23 Nov 2023 22:15:00 +0000
+Message-ID: <269504.c1824962634@nixpkgs.nixlore.dev>
+In-Reply-To: <269504@nixpkgs.nixlore.dev>
+References: <269504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269502#issuecomment-1824961737
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269504#issuecomment-1824962634
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This would be the most powerful function, and users catch on to that. If the function can do anything, so can they. However, their sets will require more computation at evaluation time, and there's a good chance they'll be harder to read.
 
-  1 package built:
-
-- fsautocomplete
+Meanwhile, I haven't seen a concrete use case that needs such a function. Do you have a real world motivating use case for this?
+("parity with filterSource" would be one or a few degrees short of _real world_.)

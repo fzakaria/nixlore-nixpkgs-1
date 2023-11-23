@@ -1,36 +1,39 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.nvidia_x11: 545.29.02 -> 545.29.06
-Date: Thu, 23 Nov 2023 21:09:40 +0000
-Message-ID: <269262.c1824903356@nixpkgs.nixlore.dev>
-In-Reply-To: <269262@nixpkgs.nixlore.dev>
-References: <269262@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_woodpecker-server_1.0.5_=E2=86=92_2.0.0?=
+Date: Thu, 23 Nov 2023 21:09:41 +0000
+Message-ID: <269499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269262#issuecomment-1824903356
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269499
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still waiting for official github releases, but I decided to see if I could convince the fetcher to fall back to nvidia's CDN.
+- Package name: woodpecker-server
+- Latest released version: 2.0.0
 
-The following code works, but depends on the implementation of `fetchFromGithub` using `fetchzip` internally which is kind of cursed:
+- Current version on the unstable channel: 1.0.5
+- Current version on the stable/release channel: 0.15.11
 
-```nix
-  src = let 
-    cdn = fetchFromGitHub {
-      owner = "NVIDIA";
-      repo = "nvidia-settings";
-      rev = nvidia_x11.settingsVersion;
-      inherit sha256;
-    };
-  in 
-  cdn.override {
-    urls = cdn.urls ++ [
-      "https://download.nvidia.com/XFree86/nvidia-settings/nvidia-settings-${nvidia_x11.settingsVersion}.tar.bz2"
-    ];
-    url = "";
-    # distributions use different compression, force unpack to guess
-    extension = "tar.??";
-  };
-```
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+There is https://github.com/NixOS/nixpkgs/pull/267320 but I'm not sure if that is still being worked on as it was created before the 2.0.0 release.
+
+**Notify maintainers**
+
+@ambroisie @techknowlogick @adamcstephens
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+**Priorities**
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269499

@@ -1,41 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.homeassistant-stubs: 2023.11.2 -> 2023.11.3
-Date: Thu, 23 Nov 2023 01:44:35 +0000
-Message-ID: <269348.patch.badb35e7308e@nixpkgs.nixlore.dev>
-In-Reply-To: <269348@nixpkgs.nixlore.dev>
-References: <269348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beekeeper-studio: 3.6.2 -> 4.0.3, refactor
+Date: Thu, 23 Nov 2023 01:51:25 +0000
+Message-ID: <269338.rc1402851414@nixpkgs.nixlore.dev>
+In-Reply-To: <269338.patch.81d4190c484a@nixpkgs.nixlore.dev>
+References: <269338@nixpkgs.nixlore.dev> <269338.patch.81d4190c484a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269348/commits/badb35e7308ea0103fcdb6043523ba8650be9809
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269338#discussion_r1402851414
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2023.11.3
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/be/beekeeper-studio/package.nix b/pkgs/by-name/be/beekeeper-studio/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  extraInstallCommands = ''
+> +    mv $out/bin/{${pname}-${version},${pname}}
+> +    source "${makeWrapper}/nix-support/setup-hook"
+> +    wrapProgram $out/bin/${pname} \
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+> +    install -Dm444 ${appimageContents}/${pname}.desktop -t $out/share/applications/
+> +    install -Dm444 ${appimageContents}/${pname}.png -t $out/share/pixmaps/
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index b3652e734f19..b6d6d1517af8 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2023.11.2";
-+  version = "2023.11.3";
-   format = "pyproject";
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-stVfFXb5QfC+wZUSk53+jt/hb8kO1gCcgeOnHHpNlWE=";
-+    hash = "sha256-x3FcUmbUYAUKGAPb85SqJk1kTWFKxpJSX2J+rTRj1KY=";
-   };
- 
-   nativeBuildInputs = [
+Why change from `hicolor/512x512` to `pixmaps`? Is there a guide or standard i may view?

@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pdm
-Date: Thu, 23 Nov 2023 04:18:29 +0000
-Message-ID: <268683.c1823803378@nixpkgs.nixlore.dev>
-In-Reply-To: <268683@nixpkgs.nixlore.dev>
-References: <268683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gscan2pdf: fix build failure, add patches
+Date: Thu, 23 Nov 2023 04:45:06 +0000
+Message-ID: <268836.c1823815930@nixpkgs.nixlore.dev>
+In-Reply-To: <268836@nixpkgs.nixlore.dev>
+References: <268836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268683#issuecomment-1823803378
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268836#issuecomment-1823815930
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is a nixpkgs issue since we can't reproduce it in 23.05 or master.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1248

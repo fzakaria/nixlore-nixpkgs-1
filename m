@@ -1,29 +1,29 @@
 From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] cd: init at 5.14
-Date: Thu, 23 Nov 2023 05:00:07 +0000
-Message-ID: <269369.patch.12b8d86867cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] im: init at 3.15
+Date: Thu, 23 Nov 2023 05:00:08 +0000
+Message-ID: <269369.patch.e2b65c325f24@nixpkgs.nixlore.dev>
 In-Reply-To: <269369@nixpkgs.nixlore.dev>
 References: <269369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269369/commits/12b8d86867cd1878f2187059e4c48b287a8f593c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269369/commits/e2b65c325f249294975870d759500417bbf733d6
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cd/default.nix | 57 +++++++++++++++++++++++
+ pkgs/development/libraries/im/default.nix | 55 +++++++++++++++++++++++
  pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/libraries/cd/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/libraries/im/default.nix
 
-diff --git a/pkgs/development/libraries/cd/default.nix b/pkgs/development/libraries/cd/default.nix
+diff --git a/pkgs/development/libraries/im/default.nix b/pkgs/development/libraries/im/default.nix
 new file mode 100644
-index 000000000000..df8ab516b847
+index 000000000000..22feadf0e12f
 --- /dev/null
-+++ b/pkgs/development/libraries/cd/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/libraries/im/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, stdenv
 +, fetchurl
@@ -35,15 +35,18 @@ index 000000000000..df8ab516b847
 +, fontconfig
 +, ftgl
 +, libGLU
++, fftw
++, fftwFloat
++, lua
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "cd";
-+  version = "5.14";
++  pname = "im";
++  version = "3.15";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/canvasdraw/${version}/Docs%20and%20Sources/${pname}-${version}_Sources.tar.gz";
-+    sha256 = "sha256-xE7cBBExyaakKTPIeaZE1r2CjWCyikuFWpzeYV/Fr08=";
++    url = "mirror://sourceforge/imtoolkit/${version}/Docs%20and%20Sources/${pname}-${version}_Sources.tar.gz";
++    sha256 = "sha256-NsxCV/j1+BEouFS7O+KcXL3QkUdlKPMVr2ZtCTC5tX4=";
 +  };
 +
 +  buildInputs = [
@@ -54,17 +57,12 @@ index 000000000000..df8ab516b847
 +    fontconfig
 +    ftgl
 +    libGLU
++    fftw
++    fftwFloat
++    lua
 +  ];
 +
-+  sourceRoot = "cd/src";
-+
-+  makeFlags = [
-+    "USE_PKGCONFIG=Yes"
-+    "USE_GTK3=Yes"
-+    "cd"
-+    "cdgl"
-+    "cdcontextplus"
-+  ];
++  sourceRoot = "im/src";
 +
 +  installPhase = ''
 +    install -m755 -d "$out/lib"
@@ -74,23 +72,23 @@ index 000000000000..df8ab516b847
 +  '';
 +
 +  meta = {
-+    description = "C platform-independent graphics library, aka canvasdraw";
-+    homepage = "http://www.tecgraf.puc-rio.br/cd/";
++    description = "Toolkit for Digital Imaging";
++    homepage = "http://www.tecgraf.puc-rio.br/im/";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.puffnfresh ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 11769b120333..ff9c7ac3a658 100644
+index ff9c7ac3a658..f9f496d2512d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7152,6 +7152,8 @@ with pkgs;
+@@ -22136,6 +22136,8 @@ with pkgs;
  
-   cc2538-bsl = callPackage ../tools/misc/cc2538-bsl { };
+   ilmbase = callPackage ../development/libraries/ilmbase { };
  
-+  cd = callPackage ../development/libraries/cd { };
++  im = callPackage ../development/libraries/im { };
 +
-   code-browser-qt = libsForQt5.callPackage ../applications/editors/code-browser { withQt = true; };
-   code-browser-gtk2 = callPackage ../applications/editors/code-browser { withGtk2 = true; };
-   code-browser-gtk = callPackage ../applications/editors/code-browser { withGtk3 = true; };
+   imgui = callPackage ../development/libraries/imgui { };
+ 
+   imtui = callPackage ../development/libraries/imtui { };

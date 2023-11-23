@@ -1,59 +1,100 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/26] pkgs/top-level/all-packages.nix: remove self-referential top-level attributes
-Date: Thu, 23 Nov 2023 09:35:50 +0000
-Message-ID: <269403.patch.2ce630516f55@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/26] pkgs/top-level/release-outpaths.nix: vendor from ofborg
+Date: Thu, 23 Nov 2023 09:35:51 +0000
+Message-ID: <269403.patch.8e0624f73556@nixpkgs.nixlore.dev>
 In-Reply-To: <269403@nixpkgs.nixlore.dev>
 References: <269403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269403/commits/2ce630516f5533c46f9896359f209305fae58b94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269403/commits/8e0624f735569ce6e82bfe6dff75afb731d87453
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix  | 9 ++++++---
- pkgs/top-level/perl-packages.nix | 2 +-
- 2 files changed, 7 insertions(+), 4 deletions(-)
+This commit vendors `outpaths.nix` from ofborg commit
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c2cea37b8256..17651769c4b6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17885,8 +17885,8 @@ with pkgs;
-   python27Packages = python27.pkgs;
-   python38Packages = python38.pkgs;
-   python39Packages = python39.pkgs;
--  python310Packages = recurseIntoAttrs python310.pkgs;
--  python311Packages = recurseIntoAttrs python311.pkgs;
-+  python310Packages = builtins.removeAttrs (recurseIntoAttrs python310.pkgs) [ "pythonPackages" ];
-+  python311Packages = builtins.removeAttrs (recurseIntoAttrs python311.pkgs) [ "pythonPackages" ];
-   python312Packages = python312.pkgs;
-   python313Packages = python313.pkgs;
-   pypyPackages = pypy.pkgs;
-@@ -34709,7 +34709,10 @@ with pkgs;
- 
-   picosnitch = callPackage ../tools/networking/picosnitch { };
- 
--  pidginPackages = recurseIntoAttrs (callPackage ../applications/networking/instant-messengers/pidgin/pidgin-plugins { });
-+  pidginPackages =
-+    builtins.removeAttrs
-+      (recurseIntoAttrs (callPackage ../applications/networking/instant-messengers/pidgin/pidgin-plugins { }))
-+      ["pidginPackages"];
- 
-   inherit (pidginPackages) pidgin;
- 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 91135d86429a..5b5bb1317e99 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -23,7 +23,7 @@ in
- with self; {
- 
-   inherit perl;
--  perlPackages = self;
-+  perlPackages = builtins.removeAttrs self ["perlPackages"];
- 
-   # Check whether a derivation provides a perl module.
-   hasPerlModule = drv: drv ? perlModule ;
+  74f38efa7ef6f0e8e71ec3bfc675ae4fb57d7491
+---
+ pkgs/top-level/release-outpaths.nix | 72 +++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/top-level/release-outpaths.nix
+
+diff --git a/pkgs/top-level/release-outpaths.nix b/pkgs/top-level/release-outpaths.nix
+new file mode 100644
+index 000000000000..ff0fbdb80ea3
+--- /dev/null
++++ b/pkgs/top-level/release-outpaths.nix
+@@ -0,0 +1,72 @@
++#!/usr/bin/env nix-shell
++# When using as a callable script, passing `--argstr path some/path` overrides $PWD.
++#!nix-shell -p nix -i "nix-env -qaP --no-name --out-path --arg checkMeta true --argstr path $PWD -f"
++
++# Vendored from:
++#   https://raw.githubusercontent.com/NixOS/ofborg/74f38efa7ef6f0e8e71ec3bfc675ae4fb57d7491/ofborg/src/outpaths.nix
++{ checkMeta
++, path ? ./.
++}:
++let
++  lib = import (path + "/lib");
++  hydraJobs = import (path + "/pkgs/top-level/release.nix")
++    # Compromise: accuracy vs. resources needed for evaluation.
++    {
++      supportedSystems = [
++        "aarch64-linux"
++        "aarch64-darwin"
++        #"i686-linux"  # !!!
++        "x86_64-linux"
++        "x86_64-darwin"
++      ];
++
++      nixpkgsArgs = {
++        config = {
++          allowAliases = false;
++          allowBroken = true;
++          allowUnfree = true;
++          allowInsecurePredicate = x: true;
++          checkMeta = checkMeta;
++
++          handleEvalIssue = reason: errormsg:
++            let
++              fatalErrors = [
++                "unknown-meta"
++                "broken-outputs"
++              ];
++            in
++            if builtins.elem reason fatalErrors
++            then abort errormsg
++            else true;
++
++          inHydra = true;
++        };
++      };
++    };
++  recurseIntoAttrs = attrs: attrs // { recurseForDerivations = true; };
++
++  # hydraJobs leaves recurseForDerivations as empty attrmaps;
++  # that would break nix-env and we also need to recurse everywhere.
++  tweak = lib.mapAttrs
++    (name: val:
++      if name == "recurseForDerivations" then true
++      else if lib.isAttrs val && val.type or null != "derivation"
++      then recurseIntoAttrs (tweak val)
++      else val
++    );
++
++  # Some of these contain explicit references to platform(s) we want to avoid;
++  # some even (transitively) depend on ~/.nixpkgs/config.nix (!)
++  blacklist = [
++    "tarball"
++    "metrics"
++    "manual"
++    "darwin-tested"
++    "unstable"
++    "stdenvBootstrapTools"
++    "moduleSystem"
++    "lib-tests" # these just confuse the output
++  ];
++
++in
++tweak (builtins.removeAttrs hydraJobs blacklist)

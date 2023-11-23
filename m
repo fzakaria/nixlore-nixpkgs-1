@@ -1,27 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] corretto{11,17,19}: init at 11.0.20.9.1/17.0.8.8.1/19.0.2.7.1
-Date: Wed, 22 Nov 2023 20:25:13 +0000
-Message-ID: <263736.rc1402681590@nixpkgs.nixlore.dev>
-In-Reply-To: <263736.rc1400639389@nixpkgs.nixlore.dev>
-References: <263736@nixpkgs.nixlore.dev> <263736.rc1400639389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytorch-lightning: 2.1.1 -> 2.1.2
+Date: Thu, 23 Nov 2023 03:21:34 +0000
+Message-ID: <263884.r1745653842@nixpkgs.nixlore.dev>
+In-Reply-To: <263884@nixpkgs.nixlore.dev>
+References: <263884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263736#discussion_r1402681590
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263884#pullrequestreview-1745653842
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/corretto/mk-corretto.nix b/pkgs/development/compilers/corretto/mk-corretto.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +    # The rpm/deb task definitions require a Gradle plugin which we don't
-> +    # have and so the build fails. We'll simply remove them here because
-> +    # they are not needed anyways.
-> +    rm -rf installers/linux/universal/{rpm,deb}
-> +
-> +    # `/usr/bin/rsync` is invoked to copy the source tree. We don't have that.
-> +    for file in $(find installers -name "build.gradle"); do
-> +      substituteInPlace $file --replace "workingDir '/usr/bin'" "workingDir '.'"
+Approved.
 
-Ahh I didn't know the context so it was weird that the replacement didn't mention rsync
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

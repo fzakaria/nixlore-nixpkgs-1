@@ -1,34 +1,30 @@
-From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] figlet: ignore implicit-function-declaration; fix build
-Date: Thu, 23 Nov 2023 10:20:07 +0000
-Message-ID: <269418.patch.8542cb349af9@nixpkgs.nixlore.dev>
-In-Reply-To: <269418@nixpkgs.nixlore.dev>
-References: <269418@nixpkgs.nixlore.dev>
+Subject: libgbm should be impure
+Date: Thu, 23 Nov 2023 10:24:03 +0000
+Message-ID: <269419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269418/commits/8542cb349af94aea8623e3e65f0c743e34df3e5a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269419
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-figlet.c uses getopt from getopt.c with no function declaration.
----
- pkgs/tools/misc/figlet/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## Issue description
 
-diff --git a/pkgs/tools/misc/figlet/default.nix b/pkgs/tools/misc/figlet/default.nix
-index b297b03d86ba..f959440fc2ea 100644
---- a/pkgs/tools/misc/figlet/default.nix
-+++ b/pkgs/tools/misc/figlet/default.nix
-@@ -23,6 +23,10 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
-+  };
-+
-   makeFlags = [ "prefix=$(out)" "CC:=$(CC)" "LD:=$(CC)" ];
- 
-   postInstall = "cp -ar ${contributed}/* $out/share/figlet/";
+Currently, libgbm (a component of mesa) is linked into applications like any other library.
+Last year, mesa stopped working properly with libgbm versions other than the one produced by the same version of mesa.
+This is an issue because our mesa drivers are loaded impurely (from `/run/opengl-driver`) while libgbm is not, causing a mismatch.
+
+This issue prevents a commonly thought to be supported use-case of running apps from a channel different to your system's channel (i.e. system from nixos-23.05, app foo from nixos-unstable) from working as it quite honestly should.
+
+To fix that, we need to place and load libgbm from `/run/opengl-driver`.
+
+Alternatively, we could ask the mesa people to support differing libgbm versions but that's a hard sell given that we're the only distro that might run into this issue.
+
+Alternatively, alternatively, we could make mesa pure but that might not be desirable because you couldn't run older applications on newer hardware that wasn't supported at the time then anymore. Arguably though, that isn't the case right now either.
+
+cc @K900
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269419

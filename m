@@ -1,51 +1,58 @@
-From: "jcf" <jcf@users.noreply.github.com>
+From: "James Conroy-Finn" <git@invetica.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Remove more GraalVM references
-Date: Thu, 23 Nov 2023 19:11:21 +0000
-Message-ID: <269479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] clojure-lsp: Remove references to GraalVM derivation
+Date: Thu, 23 Nov 2023 19:11:22 +0000
+Message-ID: <269479.patch.24b9f263ec3b@nixpkgs.nixlore.dev>
+In-Reply-To: <269479@nixpkgs.nixlore.dev>
+References: <269479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269479/commits/24b9f263ec3b63ff7d86bea4e4e58149593ed1a2
 X-GitHub-Login: jcf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Same issue as https://github.com/NixOS/nixpkgs/issues/269029 but with clojure-lsp, cljfmt, jet and zprint.
-
-Based on feedback, the removal of references to the GraalVM derivation now takes place in the shared GraalVM builder.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269479
-base-commit: 1ea40b20f13e4e97da4e0773bd0a62a6cff69a51
+ .../tools/misc/clojure-lsp/default.nix        | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
+index 5102c8deed00..024bc6a2b8ae 100644
+--- a/pkgs/development/tools/misc/clojure-lsp/default.nix
++++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
+@@ -1,4 +1,14 @@
+-{ lib, stdenv, buildGraalvmNativeImage, babashka, fetchurl, fetchFromGitHub, clojure, writeScript }:
++{ lib
++, stdenv
++, buildGraalvmNativeImage
++, graalvmCEPackages
++, removeReferencesTo
++, babashka
++, fetchurl
++, fetchFromGitHub
++, clojure
++, writeScript
++}:
+ 
+ buildGraalvmNativeImage rec {
+   pname = "clojure-lsp";
+@@ -16,11 +26,19 @@ buildGraalvmNativeImage rec {
+     sha256 = "c301821ac6914999a44f5c1cd371d46b248fe9a2e31d43a666d0bc2656cfdd78";
+   };
+ 
++  graalvmDrv = graalvmCEPackages.graalvm-ce;
++
++  nativeBuildInputs = [ removeReferencesTo ];
++
+   extraNativeImageBuildArgs = [
+     "--no-fallback"
+     "--native-image-info"
+   ];
+ 
++  postInstall = ''
++    remove-references-to -t ${graalvmDrv} $out/bin/${pname}
++  '';
++
+   doCheck = true;
+   checkPhase = ''
+     runHook preCheck

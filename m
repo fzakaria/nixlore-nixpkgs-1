@@ -1,57 +1,15 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darling: unstable-2023-05-02 -> unstable-2023-11-07
-Date: Thu, 23 Nov 2023 00:42:40 +0000
-Message-ID: <269343.patch.46b793f1d14e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darling: unstable-2023-05-02 -> unstable-2023-11-07
+Date: Thu, 23 Nov 2023 00:43:41 +0000
+Message-ID: <269343.c1823700010@nixpkgs.nixlore.dev>
 In-Reply-To: <269343@nixpkgs.nixlore.dev>
 References: <269343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269343/commits/46b793f1d14e35c59e5c91ab35cbfbef0020a682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269343#issuecomment-1823700010
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/darling/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/emulators/darling/default.nix b/pkgs/applications/emulators/darling/default.nix
-index cc4d7265ce28..d26aae29b2e3 100644
---- a/pkgs/applications/emulators/darling/default.nix
-+++ b/pkgs/applications/emulators/darling/default.nix
-@@ -4,6 +4,7 @@
- , writeShellScript
- , fetchFromGitHub
- , fetchpatch
-+, nixosTests
- 
- , freetype
- , libjpeg
-@@ -107,14 +108,14 @@ let
-   ];
- in stdenv.mkDerivation {
-   pname = "darling";
--  version = "unstable-2023-05-02";
-+  version = "unstable-2023-11-07";
- 
-   src = fetchFromGitHub {
-     owner = "darlinghq";
-     repo = "darling";
--    rev = "557e7e9dece394a3f623825679474457e5b64fd0";
-+    rev = "34351655a40d2090e70b3033a577b8cdea967633";
-     fetchSubmodules = true;
--    hash = "sha256-SOoLaV7wg33qRHPQXkdMvrY++CvoG85kwd6IU6DkYa0=";
-+    hash = "sha256-Jhr7Do15vms8bJ8AczVSkuWrC7gUR5ZvU9/PfCmGGcg=";
-   };
- 
-   outputs = [ "out" "sdk" ];
-@@ -221,6 +222,8 @@ in stdenv.mkDerivation {
-       $out/libexec/darling/usr/libexec/darling/mldr
-   '';
- 
-+  passthru.tests.nixos = nixosTests.darling;
-+
-   meta = with lib; {
-     description = "Open-source Darwin/macOS emulation layer for Linux";
-     homepage = "https://www.darlinghq.org";
+@ofborg test darling

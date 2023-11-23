@@ -1,31 +1,47 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/26] pkgs/top-level/release-outpaths.nix: adjust default path value
-Date: Thu, 23 Nov 2023 09:35:52 +0000
-Message-ID: <269403.patch.f73063f69c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/26] pkgs/top-level/release-outpaths.nix: add attrNamesOnly option
+Date: Thu, 23 Nov 2023 09:35:53 +0000
+Message-ID: <269403.patch.90d21501bd4d@nixpkgs.nixlore.dev>
 In-Reply-To: <269403@nixpkgs.nixlore.dev>
 References: <269403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269403/commits/f73063f69c4925d0f186a3bdaab8f43a53af1229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269403/commits/90d21501bd4d219a6aa1e99b7a2e6df937e4d00f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-outpaths.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/release-outpaths.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/top-level/release-outpaths.nix b/pkgs/top-level/release-outpaths.nix
-index ff0fbdb80ea3..72af7ac764ab 100644
+index 72af7ac764ab..fbb2a53e4616 100644
 --- a/pkgs/top-level/release-outpaths.nix
 +++ b/pkgs/top-level/release-outpaths.nix
-@@ -5,7 +5,7 @@
- # Vendored from:
+@@ -6,12 +6,16 @@
  #   https://raw.githubusercontent.com/NixOS/ofborg/74f38efa7ef6f0e8e71ec3bfc675ae4fb57d7491/ofborg/src/outpaths.nix
  { checkMeta
--, path ? ./.
-+, path ? ./../..
+ , path ? ./../..
++
++# used by pkgs/top-level/release-attrnames-superset.nix
++, attrNamesOnly ? false
  }:
  let
    lib = import (path + "/lib");
+   hydraJobs = import (path + "/pkgs/top-level/release.nix")
+     # Compromise: accuracy vs. resources needed for evaluation.
+     {
++      inherit attrNamesOnly;
+       supportedSystems = [
+         "aarch64-linux"
+         "aarch64-darwin"
+@@ -29,6 +33,7 @@ let
+           checkMeta = checkMeta;
+ 
+           handleEvalIssue = reason: errormsg:
++            if attrNamesOnly then true else
+             let
+               fatalErrors = [
+                 "unknown-meta"

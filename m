@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.chex: 0.1.84 -> 0.1.85
-Date: Thu, 23 Nov 2023 08:55:22 +0000
-Message-ID: <269332.merged.1700729722@nixpkgs.nixlore.dev>
-In-Reply-To: <269332@nixpkgs.nixlore.dev>
-References: <269332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.polars: remove patch for rustc < 1.73; fix build
+Date: Thu, 23 Nov 2023 09:22:24 +0000
+Message-ID: <269309.c1824050432@nixpkgs.nixlore.dev>
+In-Reply-To: <269309@nixpkgs.nixlore.dev>
+References: <269309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269332
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269309#issuecomment-1824050432
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 291192ede8c42ce28de2236a3ae83b3b248f18db.
+No thank YOU for the fix !

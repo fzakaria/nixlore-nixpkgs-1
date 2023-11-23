@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jbae-89" <jbae-89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: add mainProgram
-Date: Thu, 23 Nov 2023 20:04:53 +0000
-Message-ID: <269360.c1824866242@nixpkgs.nixlore.dev>
-In-Reply-To: <269360@nixpkgs.nixlore.dev>
-References: <269360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-desktop: 0.61.14 -> 0.62.2
+Date: Thu, 23 Nov 2023 20:11:52 +0000
+Message-ID: <269471.c1824870276@nixpkgs.nixlore.dev>
+In-Reply-To: <269471@nixpkgs.nixlore.dev>
+References: <269471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269360#issuecomment-1824866242
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269471#issuecomment-1824870276
+X-GitHub-Login: jbae-89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #269491
+I'm having a hard time getting these corrected, it might be easier for someone else to just copy the PR or something

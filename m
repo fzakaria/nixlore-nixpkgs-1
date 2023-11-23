@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-word:_2.1_=E2=86=92_{2.2,_?= =?utf-8?q?3.0}?=
-Date: Thu, 23 Nov 2023 05:30:43 +0000
-Message-ID: <269144.c1823839226@nixpkgs.nixlore.dev>
-In-Reply-To: <269144@nixpkgs.nixlore.dev>
-References: <269144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rollbar: 0.16.3 -> 1.0.0
+Date: Thu, 23 Nov 2023 05:32:44 +0000
+Message-ID: <269125.r1745726765@nixpkgs.nixlore.dev>
+In-Reply-To: <269125@nixpkgs.nixlore.dev>
+References: <269125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269144#issuecomment-1823839226
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269125#pullrequestreview-1745726765
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested successfully there: coq-community/coq-nix-toolbox#182
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

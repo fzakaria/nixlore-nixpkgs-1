@@ -1,70 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "jl178" <jl178@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.nvim-treesitter: update grammars
-Date: Fri, 24 Nov 2023 12:57:14 +0000
-Message-ID: <269629.patch.445c59a38971@nixpkgs.nixlore.dev>
-In-Reply-To: <269629@nixpkgs.nixlore.dev>
-References: <269629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] databricks-cli: init at 0.209.1
+Date: Fri, 24 Nov 2023 13:00:54 +0000
+Message-ID: <269630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269629/commits/445c59a389711c5a43995cc376de80c3d4e63f86
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269630
+X-GitHub-Login: jl178
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/nvim-treesitter/generated.nix  | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-index 95e09dc2b84c..ca2006cfb8d9 100644
---- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-@@ -538,12 +538,12 @@
-   };
-   erlang = buildGrammar {
-     language = "erlang";
--    version = "0.0.0+rev=35ae91b";
-+    version = "0.0.0+rev=b7969b5";
-     src = fetchFromGitHub {
-       owner = "WhatsApp";
-       repo = "tree-sitter-erlang";
--      rev = "35ae91b2e9f5514c0ad6d6887f9859f28907c7d5";
--      hash = "sha256-sA1Sy2yHBACDlicLYX+BLdcy4cnpleaYYVcjPcgHtW0=";
-+      rev = "b7969b5f12c44038379901a6f2094c31afa2ec2f";
-+      hash = "sha256-wfzfUGulZ3d7En5b/DiTrMcBNi4JHT723nSOS055v6w=";
-     };
-     meta.homepage = "https://github.com/WhatsApp/tree-sitter-erlang";
-   };
-@@ -2165,12 +2165,12 @@
-   };
-   ssh_config = buildGrammar {
-     language = "ssh_config";
--    version = "0.0.0+rev=1651e63";
-+    version = "0.0.0+rev=9ff3cab";
-     src = fetchFromGitHub {
-       owner = "ObserverOfTime";
-       repo = "tree-sitter-ssh-config";
--      rev = "1651e637d57c667708add5440d3726f07e97d953";
--      hash = "sha256-jshQhWIeMcsUA7g2RGuH3DSfBfRhRx9dMOJVm/92Jkw=";
-+      rev = "9ff3cabeb738f94bfc3c2de4d3857133ad717e3f";
-+      hash = "sha256-uEm3Egz2/37TxmF24YklfVaxboQsbh5f9+TVcPAdpd0=";
-     };
-     meta.homepage = "https://github.com/ObserverOfTime/tree-sitter-ssh-config";
-   };
-@@ -2613,12 +2613,12 @@
-   };
-   wing = buildGrammar {
-     language = "wing";
--    version = "0.0.0+rev=635fa4b";
-+    version = "0.0.0+rev=d483d21";
-     src = fetchFromGitHub {
-       owner = "winglang";
-       repo = "wing";
--      rev = "635fa4b72ee913f3028bf6be54c40393edbc259d";
--      hash = "sha256-ruhmgc+EhrqPBli7CkXL+MevB+fnCQIeLqQbqZhFfbY=";
-+      rev = "d483d21ad212bc9641e88deee0db2dad670eaaf3";
-+      hash = "sha256-EmK4xFO1WlIw3zebshrvBqJeEa/C9d2ACCzeKd4EAyM=";
-     };
-     location = "libs/tree-sitter-wing";
-     generate = true;
+Added the databricks CLI as a separate package, since the previous [Python package](https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/development/python-modules/databricks-cli/default.nix#L60) is deprecated per: https://docs.databricks.com/en/archive/dev-tools/cli/index.html
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269630
+base-commit: 7049e9c7a31fe70accd23ad06b69366a5280e9e5

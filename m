@@ -1,29 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wio: init at unstable-2023-05-28
-Date: Fri, 24 Nov 2023 18:06:44 +0000
-Message-ID: <268858.rc1404572951@nixpkgs.nixlore.dev>
-In-Reply-To: <268858.patch.36aa15cc6120@nixpkgs.nixlore.dev>
-References: <268858@nixpkgs.nixlore.dev> <268858.patch.36aa15cc6120@nixpkgs.nixlore.dev>
+Subject: Re: usbmuxd.service is broken on nixos-unstable
+Date: Fri, 24 Nov 2023 19:11:44 +0000
+Message-ID: <268880.c1826008610@nixpkgs.nixlore.dev>
+In-Reply-To: <268880@nixpkgs.nixlore.dev>
+References: <268880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268858#discussion_r1404572951
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268880#issuecomment-1826008610
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wio/package.nix b/pkgs/by-name/wi/wio/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +, meson
-> +, ninja
-> +, pkg-config
-> +, udev
-> +, unstableGitUpdater
-> +, wayland
-> +, wayland-protocols
-> +, wlroots
-
-should use `wlroots_0_16`
-
-https://github.com/NixOS/nixpkgs/pull/269359  will break it
+Can confirm it works in latest nixos-unstable

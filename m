@@ -1,54 +1,79 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/30] python311Packages.django-ninja: 0.22.2 -> 1.0.1
-Date: Fri, 24 Nov 2023 13:07:33 +0000
-Message-ID: <269633.patch.3fcadd4b888b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/30] python311Packages.pythonfinder: 2.0.5 -> 2.0.6
+Date: Fri, 24 Nov 2023 13:07:34 +0000
+Message-ID: <269633.patch.4a22107281a3@nixpkgs.nixlore.dev>
 In-Reply-To: <269633@nixpkgs.nixlore.dev>
 References: <269633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269633/commits/3fcadd4b888b752be93e308f3fd0ea09796890e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269633/commits/4a22107281a3e5b27d499708b4dd7bba6ad424bb
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vitalik/django-ninja/compare/v0.22.2...v1.0.1
+Diff: https://github.com/sarugaku/pythonfinder/compare/refs/tags/2.0.5...2.0.6
 
-Changelog: https://github.com/vitalik/django-ninja/releases/tag/v1.0.1
+Changelog: https://github.com/sarugaku/pythonfinder/blob/v2.0.6/CHANGELOG.rst
 ---
- pkgs/development/python-modules/django-ninja/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../python-modules/pythonfinder/default.nix   | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-ninja/default.nix b/pkgs/development/python-modules/django-ninja/default.nix
-index 620960797ea0..2aa349e71bc7 100644
---- a/pkgs/development/python-modules/django-ninja/default.nix
-+++ b/pkgs/development/python-modules/django-ninja/default.nix
-@@ -13,15 +13,16 @@
+diff --git a/pkgs/development/python-modules/pythonfinder/default.nix b/pkgs/development/python-modules/pythonfinder/default.nix
+index 25e0484041a7..c9e0ca669c9a 100644
+--- a/pkgs/development/python-modules/pythonfinder/default.nix
++++ b/pkgs/development/python-modules/pythonfinder/default.nix
+@@ -3,6 +3,7 @@
+ , cached-property
+ , click
+ , fetchFromGitHub
++, fetchpatch
+ , packaging
+ , pydantic
+ , pytest-timeout
+@@ -13,8 +14,8 @@
  
  buildPythonPackage rec {
-   pname = "django-ninja";
--  version = "0.22.2";
+   pname = "pythonfinder";
+-  version = "2.0.5";
 -  format = "pyproject";
-+  version = "1.0.1";
++  version = "2.0.6";
 +  pyproject = true;
-+
+ 
    disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "vitalik";
-     repo = "django-ninja";
-     rev = "v${version}";
--    hash = "sha256-oeisurp9seSn3X/5jFF9DMm9nU6uDYIU1b6/J3o2be0=";
-+    hash = "sha256-hF6Z8i8M4mQtVPIupTSEIkJh0i/oMFFuE9PpODxq4fw=";
+@@ -22,11 +23,20 @@ buildPythonPackage rec {
+     owner = "sarugaku";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-L/+6w5lLqHO5c9CThoUPOHXRPVxBlOWFDAmfoYxRw5g=";
++    hash = "sha256-C/Em8Vmv7q030hmH3jU/apBRSSC9QFK9mbBWjBjJHXg=";
    };
  
-   propagatedBuildInputs = [ django pydantic ];
-@@ -38,7 +39,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     changelog = "https://github.com/vitalik/django-ninja/releases/tag/v${version}";
-     description = "Web framework for building APIs with Django and Python type hints";
--    homepage = "https://django-ninja.rest-framework.com/";
-+    homepage = "https://django-ninja.dev";
-     license = licenses.mit;
-     maintainers = with maintainers; [ elohmeier ];
-   };
++  patches = [
++    # https://github.com/sarugaku/pythonfinder/issues/142
++    (fetchpatch {
++      name = "pydantic_2-compatibility.patch";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/python-pythonfinder/-/raw/2.0.6-1/python-pythonfinder-2.0.6-pydantic2.patch";
++      hash = "sha256-mON1MeA+pj6VTB3zpBjF3LfB30wG0QH9nU4bD1djWwg=";
++    })
++  ];
++
+   postPatch = ''
+-    substituteInPlace setup.cfg \
++    substituteInPlace pyproject.toml \
+       --replace " --cov" ""
+   '';
+ 
+@@ -35,9 +45,10 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    cached-property
+     packaging
+     pydantic
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    cached-property
+   ];
+ 
+   passthru.optional-dependencies = {

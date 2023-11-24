@@ -1,22 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "buurro" <buurro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] comfyui: init
-Date: Fri, 24 Nov 2023 14:20:45 +0000
-Message-ID: <268378.rc1404403169@nixpkgs.nixlore.dev>
-In-Reply-To: <268378.rc1401289369@nixpkgs.nixlore.dev>
-References: <268378@nixpkgs.nixlore.dev> <268378.rc1401289369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.php-spx: change pname to spx
+Date: Fri, 24 Nov 2023 16:07:42 +0000
+Message-ID: <268098.c1825864842@nixpkgs.nixlore.dev>
+In-Reply-To: <268098@nixpkgs.nixlore.dev>
+References: <268098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1404403169
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268098#issuecomment-1825864842
+X-GitHub-Login: buurro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6955,6 +6955,8 @@ with pkgs;
->  
->    colormake = callPackage ../development/tools/build-managers/colormake { };
->  
-> +  comfyui-custom-nodes = recurseIntoAttrs (callPackage ../by-name/co/comfyui/custom-nodes.nix { });
+Hi! I was about to submit a PR for the same issue.
 
-Or alternatively, making it easy to override what `torch` is with an overlay. (it's not easy, right now).
+[This commit](https://github.com/buurro/nixpkgs/commit/a0dd736035c27344b2bc4be9a2da23d9260afa12) renames the extension and folder for consistency as suggested above.
+
+I'm testing the changes on x86_64-linux, aarch64-linux and x86_64-darwin.

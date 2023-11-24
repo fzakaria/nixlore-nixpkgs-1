@@ -1,15 +1,15 @@
-From: "MrScriptX" <MrScriptX@users.noreply.github.com>
+From: "sigprof" <sigprof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel panic on kernel 6.1.63 NixOS version 23.05
-Date: Fri, 24 Nov 2023 10:42:08 +0000
-Message-ID: <269603.c1825476365@nixpkgs.nixlore.dev>
-In-Reply-To: <269603@nixpkgs.nixlore.dev>
-References: <269603@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 120 crashing on WebGL on NixOS 23.05
+Date: Fri, 24 Nov 2023 10:48:09 +0000
+Message-ID: <269571.c1825489184@nixpkgs.nixlore.dev>
+In-Reply-To: <269571@nixpkgs.nixlore.dev>
+References: <269571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269603#issuecomment-1825476365
-X-GitHub-Login: MrScriptX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269571#issuecomment-1825489184
+X-GitHub-Login: sigprof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update : I do confirm it's a kernel issue. I upgraded the kernel to 6.6.2 and was able to boot, no issue whatsoever.
+`firefox-bin` also works without crashing even with WebGL enabled.

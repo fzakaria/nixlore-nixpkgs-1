@@ -1,15 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meilisearch: 1.3.1 -> 1.5.0
-Date: Fri, 24 Nov 2023 21:06:49 +0000
-Message-ID: <269585.c1826084612@nixpkgs.nixlore.dev>
-In-Reply-To: <269585@nixpkgs.nixlore.dev>
-References: <269585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] meilisearch: 1.3.1 -> 1.5.0
+Date: Fri, 24 Nov 2023 21:07:10 +0000
+Message-ID: <269718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269585#issuecomment-1826084612
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269718
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this!
+Bot-based backport to `release-23.11`, triggered by a label in #269585.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269718
+base-commit: 32daaa79e744279da4e60905229b6c2f72a532fc

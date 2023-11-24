@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergerfs-tools: 20190411 -> 20230912, add makefu as maintainer
-Date: Fri, 24 Nov 2023 11:23:09 +0000
-Message-ID: <269306.merged.1700824989@nixpkgs.nixlore.dev>
-In-Reply-To: <269306@nixpkgs.nixlore.dev>
-References: <269306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 1.2.2 -> 1.3.0
+Date: Fri, 24 Nov 2023 11:25:45 +0000
+Message-ID: <269392.c1825534201@nixpkgs.nixlore.dev>
+In-Reply-To: <269392@nixpkgs.nixlore.dev>
+References: <269392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269306
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269392#issuecomment-1825534201
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 299eac14da7ba8c993fae0065320753e167d8a7a.
+That's the issues with CI for PRs targeting `staging`.  IIRC they try to merge the PR with the target branch, and consequently the rebuild is typically way too expensive.

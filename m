@@ -1,33 +1,30 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] cudaPackages: 11.8 -> 12.2
-Date: Fri, 24 Nov 2023 13:27:41 +0000
-Message-ID: <269639.patch.1620cc6e9ad6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] suitesparse: fix the cuda12 variant
+Date: Fri, 24 Nov 2023 13:27:42 +0000
+Message-ID: <269639.patch.cd51c7049c15@nixpkgs.nixlore.dev>
 In-Reply-To: <269639@nixpkgs.nixlore.dev>
 References: <269639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269639/commits/1620cc6e9ad6672ebaf2201cbde7a90152ebbef7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269639/commits/cd51c7049c15c6f3c36b504d6a4391b049536188
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/libraries/science/math/suitesparse/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 33fa22066ba3..a2f31ec52902 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7324,9 +7324,7 @@ with pkgs;
-   # compatibility: https://www.tensorflow.org/install/source#gpu
-   cudaPackagesGoogle = cudaPackages_11;
- 
--  # TODO: try upgrading once there is a cuDNN release supporting CUDA 12. No
--  # such cuDNN release as of 2023-01-10.
--  cudaPackages = cudaPackages_11;
-+  cudaPackages = recurseIntoAttrs cudaPackages_12;
- 
-   # TODO: move to alias
-   cudatoolkit = cudaPackages.cudatoolkit;
+diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
+index abc2ff9a3701..45ea5900e286 100644
+--- a/pkgs/development/libraries/science/math/suitesparse/default.nix
++++ b/pkgs/development/libraries/science/math/suitesparse/default.nix
+@@ -41,6 +41,7 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals enableCuda [
+     cudaPackages.cuda_cudart.dev
+     cudaPackages.cuda_cudart.lib
++    cudaPackages.cuda_cccl.dev
+     cudaPackages.libcublas.dev
+     cudaPackages.libcublas.lib
+   ];

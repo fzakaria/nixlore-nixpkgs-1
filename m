@@ -1,32 +1,15 @@
-From: "koriko007" <koriko007@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Megacubo
-Date: Fri, 24 Nov 2023 18:18:47 +0000
-Message-ID: <269689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.meta: Avoid attrset allocation in platformMatch
+Date: Fri, 24 Nov 2023 18:20:10 +0000
+Message-ID: <269637.c1825977954@nixpkgs.nixlore.dev>
+In-Reply-To: <269637@nixpkgs.nixlore.dev>
+References: <269637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269689
-X-GitHub-Login: koriko007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269637#issuecomment-1825977954
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-<Megacubo is an intuitive, multi-language and cross-platform IPTV player with support for history, bookmarks and much more>
-
-**Metadata**
-
-* homepage URL: https://github.com/efoxbr/megacubo
-* source URL: https://github.com/efoxbr/megacubo/releases
-* license: GPL-3.0-or-later
-* platforms: linux,
-
-**Priorities**
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/269689
+This is a [massive improvement](https://github.com/NixOS/nixpkgs/pull/269637/checks?check_run_id=19010206405).

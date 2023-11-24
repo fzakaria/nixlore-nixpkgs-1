@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-notify_push: 0.6.3 -> 0.6.5
-Date: Thu, 23 Nov 2023 23:33:22 +0000
-Message-ID: <266496.c1824994280@nixpkgs.nixlore.dev>
-In-Reply-To: <266496@nixpkgs.nixlore.dev>
-References: <266496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nat: fix nat-nftables
+Date: Fri, 24 Nov 2023 00:51:08 +0000
+Message-ID: <266477.r1747118555@nixpkgs.nixlore.dev>
+In-Reply-To: <266477@nixpkgs.nixlore.dev>
+References: <266477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266496#issuecomment-1824994280
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266477#pullrequestreview-1747118555
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 @dotlambda @RaitoBezarius since this app got bumped in 23.11 this must be backported otherwise IIRC it will complain about a version mismatch.
+Approved.
+
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>

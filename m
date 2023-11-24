@@ -1,24 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs: backport patches for block cloning tunable and default disable; zfsUnstable: 2.2.1-unstable-2023-10-21 -> 2.2.1
-Date: Fri, 24 Nov 2023 16:43:21 +0000
-Message-ID: <269465.rc1404530481@nixpkgs.nixlore.dev>
-In-Reply-To: <269465.rc1403650590@nixpkgs.nixlore.dev>
-References: <269465@nixpkgs.nixlore.dev> <269465.rc1403650590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-new-workspace: init at 0.1.5
+Date: Fri, 24 Nov 2023 16:47:09 +0000
+Message-ID: <269510.rc1404532908@nixpkgs.nixlore.dev>
+In-Reply-To: <269510.rc1404499205@nixpkgs.nixlore.dev>
+References: <269510@nixpkgs.nixlore.dev> <269510.rc1404499205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269465#discussion_r1404530481
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269510#discussion_r1404532908
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
-> @@ -25,4 +25,12 @@ callPackage ./generic.nix args {
->    version = "2.2.0";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4797,6 +4797,8 @@ with pkgs;
 >  
->    sha256 = "sha256-s1sdXSrLu6uSOmjprbUa4cFsE2Vj7JX5i75e4vRnlvg=";
+>    sov = callPackage ../tools/wayland/sov { };
+>  
+> +  sway-new-workspace = callPackage ../tools/wayland/sway-new-workspace { };
 > +
-> +  extraPatches = [
-> +    ./brt-tunable.patch
 
-You can definitely encode version checking inside `makeZfsTest` if you want, you just have to use `package` and look at its version.
+Argh, I forgot about the RFC 140. Thanks!

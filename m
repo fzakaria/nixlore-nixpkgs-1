@@ -1,23 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "yannham" <yannham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Use cuda_compat drivers when available
-Date: Fri, 24 Nov 2023 13:08:32 +0000
-Message-ID: <267247.c1825654891@nixpkgs.nixlore.dev>
+Date: Fri, 24 Nov 2023 13:24:33 +0000
+Message-ID: <267247.c1825674112@nixpkgs.nixlore.dev>
 In-Reply-To: <267247@nixpkgs.nixlore.dev>
 References: <267247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267247#issuecomment-1825654891
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267247#issuecomment-1825674112
+X-GitHub-Login: yannham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could we do the same thing with the one from the compat library, and patch its libnvrm* dependencies directly with the right paths
+> However, I think we'd still want to (try) to link cuda_compat directly to the nixpkgs' apps, because we'd want them to work on vanilla/ubuntu jetsons as well
 
-We'd have to get hold of the jetpack `.deb` files in Nixpkgs, which we currently don't package. I also expect that the `libnvrm*` files will turn out to be kernel-locked, and we will have to link them impurely. Doesn't hurt to test though
+Good point, I totally forgot that you might use them without NixOS :sweat_smile:.
 
-> I wonder if doing something as dumb as including cuda_compat instead of l4t-cuda there would do the trick.
+So, from there, I propose to proceed with the original impure patch idea _à la OpenGL_ (I think I'll still keep a separate setup hook as in the current version, but patch the `rpath` as for `OpenGL` instead), and record somewhere (where would be the better place, documentation-wise?) that in the grand scheme of things we would like to do that purely if one day we get to package the l4t* via Nixpkgs.
 
-Indeed. If we deploy a jetpack-nixos, it probably only makes sense to deploy the compat cuda driver, since it offers pretty much a superset of the features in l4t-cuda's libcuda.so
-
-However, I think we'd still want to (try) to link cuda_compat directly to the nixpkgs' apps, because we'd want them to work on vanilla/ubuntu jetsons as well
+Does that sound reasonable to you, @SomeoneSerge ?

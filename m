@@ -1,15 +1,20 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Outdated apple SDK `Security` framework
-Date: Fri, 24 Nov 2023 14:09:11 +0000
-Message-ID: <269646.c1825728469@nixpkgs.nixlore.dev>
-In-Reply-To: <269646@nixpkgs.nixlore.dev>
-References: <269646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-23.11] libgit2, http-parser: Fix Windows Build
+Date: Fri, 24 Nov 2023 14:15:06 +0000
+Message-ID: <269647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269646#issuecomment-1825728469
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269647
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The newest available SDK in nixpkgs is 11.1. #229210 will add several of the missing SDKs (newer and older, hopefully). Until that PR is ready and merged, it won’t be possible to build packages that require newer APIs.
+Bot-based backport to `staging-23.11`, triggered by a label in #269326.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269647
+base-commit: 612b005233da5e683d6b7127c39053d9c53d0ed1

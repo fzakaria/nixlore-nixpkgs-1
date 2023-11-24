@@ -1,175 +1,135 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libpkgconf: migrate to by-name
-Date: Fri, 24 Nov 2023 18:36:01 +0000
-Message-ID: <269692.patch.865edde4f218@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lefthook: migrate to by-name
+Date: Fri, 24 Nov 2023 18:36:02 +0000
+Message-ID: <269692.patch.6fa111113297@nixpkgs.nixlore.dev>
 In-Reply-To: <269692@nixpkgs.nixlore.dev>
 References: <269692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269692/commits/865edde4f218c5fd6f03b1a59dc793aafd11facf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269692/commits/6fa111113297b6a39461e0b199f907e8a00e3817
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libpkgconf/package.nix        | 61 +++++++++++++++++++
- .../tools/misc/pkgconf/default.nix            | 61 -------------------
- pkgs/top-level/all-packages.nix               |  4 +-
- 3 files changed, 63 insertions(+), 63 deletions(-)
- create mode 100644 pkgs/by-name/li/libpkgconf/package.nix
- delete mode 100644 pkgs/development/tools/misc/pkgconf/default.nix
+ .../version-management/lefthook/default.nix   | 44 -------------------
+ pkgs/by-name/le/lefthook/package.nix          | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 44 insertions(+), 46 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/lefthook/default.nix
+ create mode 100644 pkgs/by-name/le/lefthook/package.nix
 
-diff --git a/pkgs/by-name/li/libpkgconf/package.nix b/pkgs/by-name/li/libpkgconf/package.nix
-new file mode 100644
-index 000000000000..f58bcd4b5edf
---- /dev/null
-+++ b/pkgs/by-name/li/libpkgconf/package.nix
-@@ -0,0 +1,61 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, removeReferencesTo
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pkgconf";
-+  version = "2.1.0";
-+
-+  src = fetchurl {
-+    url = "https://distfiles.dereferenced.org/pkgconf/pkgconf-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-Jm1YYe5RxSvHECk6HTZiKuFtBI1x7FYDSgLrnPlnd2E=";
-+  };
-+
-+  outputs = [ "out" "lib" "dev" "man" "doc" ];
-+
-+  nativeBuildInputs = [ removeReferencesTo ];
-+
-+  enableParallelBuilding = true;
-+
-+  # Debian has outputs like these too
-+  # (https://packages.debian.org/source/bullseye/pkgconf), so it is safe to
-+  # remove those references
-+  postFixup = ''
-+    remove-references-to \
-+      -t "${placeholder "out"}" \
-+      "${placeholder "lib"}"/lib/*
-+    remove-references-to \
-+      -t "${placeholder "dev"}" \
-+      "${placeholder "lib"}"/lib/* \
-+      "${placeholder "out"}"/bin/*
-+  ''
-+  # Move back share/aclocal. Yes, this normally goes in the dev output for good
-+  # reason, but in this case the dev output is for the `libpkgconf` library,
-+  # while the aclocal stuff is for the tool. The tool is already for use during
-+  # development, so there is no reason to have separate "dev-bin" and "dev-lib"
-+  # outputs or something.
-+  + ''
-+    mv ${placeholder "dev"}/share ${placeholder "out"}
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/pkgconf/pkgconf";
-+    description = "Package compiler and linker metadata toolkit";
-+    longDescription = ''
-+      pkgconf is a program which helps to configure compiler and linker flags
-+      for development libraries. It is similar to pkg-config from
-+      freedesktop.org.
-+
-+      libpkgconf is a library which provides access to most of pkgconf's
-+      functionality, to allow other tooling such as compilers and IDEs to
-+      discover and use libraries configured by pkgconf.
-+    '';
-+    changelog = "https://github.com/pkgconf/pkgconf/blob/pkgconf-${finalAttrs.version}/NEWS";
-+    license = lib.licenses.isc;
-+    mainProgram = "pkgconf";
-+    maintainers = with lib.maintainers; [ zaninime AndersonTorres ];
-+    platforms = lib.platforms.all;
-+  };
-+})
-diff --git a/pkgs/development/tools/misc/pkgconf/default.nix b/pkgs/development/tools/misc/pkgconf/default.nix
+diff --git a/pkgs/applications/version-management/lefthook/default.nix b/pkgs/applications/version-management/lefthook/default.nix
 deleted file mode 100644
-index f58bcd4b5edf..000000000000
---- a/pkgs/development/tools/misc/pkgconf/default.nix
+index 877f69ccbf2c..000000000000
+--- a/pkgs/applications/version-management/lefthook/default.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
+@@ -1,44 +0,0 @@
 -{ lib
--, stdenv
--, fetchurl
--, removeReferencesTo
+-, buildGoModule
+-, fetchFromGitHub
+-, installShellFiles
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "pkgconf";
--  version = "2.1.0";
+-let
+-  pname = "lefthook";
+-  version = "1.5.3";
+-in
+-buildGoModule rec {
+-  inherit pname version;
 -
--  src = fetchurl {
--    url = "https://distfiles.dereferenced.org/pkgconf/pkgconf-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Jm1YYe5RxSvHECk6HTZiKuFtBI1x7FYDSgLrnPlnd2E=";
+-  src = fetchFromGitHub {
+-    owner = "evilmartians";
+-    repo = "lefthook";
+-    rev = "v${version}";
+-    hash = "sha256-pC6kEDOXNcuMfDvXomPZVMWpS/aHR4P4pIhqNkXAGuc=";
 -  };
 -
--  outputs = [ "out" "lib" "dev" "man" "doc" ];
+-  vendorHash = "sha256-/VLS7+nPERjIU7V2CzqXH69Z3/y+GKZbAFn+KcRKRuA=";
 -
--  nativeBuildInputs = [ removeReferencesTo ];
+-  nativeBuildInputs = [ installShellFiles ];
 -
--  enableParallelBuilding = true;
+-  ldflags = [ "-s" "-w" ];
 -
--  # Debian has outputs like these too
--  # (https://packages.debian.org/source/bullseye/pkgconf), so it is safe to
--  # remove those references
--  postFixup = ''
--    remove-references-to \
--      -t "${placeholder "out"}" \
--      "${placeholder "lib"}"/lib/*
--    remove-references-to \
--      -t "${placeholder "dev"}" \
--      "${placeholder "lib"}"/lib/* \
--      "${placeholder "out"}"/bin/*
--  ''
--  # Move back share/aclocal. Yes, this normally goes in the dev output for good
--  # reason, but in this case the dev output is for the `libpkgconf` library,
--  # while the aclocal stuff is for the tool. The tool is already for use during
--  # development, so there is no reason to have separate "dev-bin" and "dev-lib"
--  # outputs or something.
--  + ''
--    mv ${placeholder "dev"}/share ${placeholder "out"}
+-  doCheck = false;
+-
+-  postInstall = ''
+-    installShellCompletion --cmd lefthook \
+-      --bash <($out/bin/lefthook completion bash) \
+-      --fish <($out/bin/lefthook completion fish) \
+-      --zsh <($out/bin/lefthook completion zsh)
 -  '';
 -
 -  meta = {
--    homepage = "https://github.com/pkgconf/pkgconf";
--    description = "Package compiler and linker metadata toolkit";
--    longDescription = ''
--      pkgconf is a program which helps to configure compiler and linker flags
--      for development libraries. It is similar to pkg-config from
--      freedesktop.org.
--
--      libpkgconf is a library which provides access to most of pkgconf's
--      functionality, to allow other tooling such as compilers and IDEs to
--      discover and use libraries configured by pkgconf.
--    '';
--    changelog = "https://github.com/pkgconf/pkgconf/blob/pkgconf-${finalAttrs.version}/NEWS";
--    license = lib.licenses.isc;
--    mainProgram = "pkgconf";
--    maintainers = with lib.maintainers; [ zaninime AndersonTorres ];
--    platforms = lib.platforms.all;
+-    description = "Fast and powerful Git hooks manager for any type of projects";
+-    homepage = "https://github.com/evilmartians/lefthook";
+-    changelog = "https://github.com/evilmartians/lefthook/raw/v${version}/CHANGELOG.md";
+-    license = lib.licenses.mit;
+-    mainProgram = "lefthook";
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
 -  };
--})
+-}
+diff --git a/pkgs/by-name/le/lefthook/package.nix b/pkgs/by-name/le/lefthook/package.nix
+new file mode 100644
+index 000000000000..877f69ccbf2c
+--- /dev/null
++++ b/pkgs/by-name/le/lefthook/package.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
++
++let
++  pname = "lefthook";
++  version = "1.5.3";
++in
++buildGoModule rec {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "evilmartians";
++    repo = "lefthook";
++    rev = "v${version}";
++    hash = "sha256-pC6kEDOXNcuMfDvXomPZVMWpS/aHR4P4pIhqNkXAGuc=";
++  };
++
++  vendorHash = "sha256-/VLS7+nPERjIU7V2CzqXH69Z3/y+GKZbAFn+KcRKRuA=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [ "-s" "-w" ];
++
++  doCheck = false;
++
++  postInstall = ''
++    installShellCompletion --cmd lefthook \
++      --bash <($out/bin/lefthook completion bash) \
++      --fish <($out/bin/lefthook completion fish) \
++      --zsh <($out/bin/lefthook completion zsh)
++  '';
++
++  meta = {
++    description = "Fast and powerful Git hooks manager for any type of projects";
++    homepage = "https://github.com/evilmartians/lefthook";
++    changelog = "https://github.com/evilmartians/lefthook/raw/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    mainProgram = "lefthook";
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ceb5ff5180b7..434166227783 100644
+index 434166227783..c0ca7145eb7b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19775,12 +19775,12 @@ with pkgs;
- 
-   pmccabe = callPackage ../development/tools/misc/pmccabe { };
- 
--  pkgconf-unwrapped = callPackage ../development/tools/misc/pkgconf { };
-+  pkgconf-unwrapped = libpkgconf;
-+
-   pkgconf = callPackage ../build-support/pkg-config-wrapper {
-     pkg-config = pkgconf-unwrapped;
-     baseBinName = "pkgconf";
+@@ -2533,8 +2533,6 @@ with pkgs;
+     buildGoModule = buildGo120Module;
    };
--  libpkgconf = pkgconf-unwrapped;
  
-   pkg-config-unwrapped = callPackage ../development/tools/misc/pkg-config { };
-   pkg-config = callPackage ../build-support/pkg-config-wrapper {
+-  lefthook = callPackage ../applications/version-management/lefthook { };
+-
+   legit = callPackage ../applications/version-management/legit { };
+ 
+   legit-web = callPackage ../applications/version-management/legit-web { };

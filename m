@@ -1,148 +1,53 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: Avoid allocating intermediate attrset when checking meta validity
-Date: Fri, 24 Nov 2023 02:33:05 +0000
-Message-ID: <269546.patch.9a0a097a9408@nixpkgs.nixlore.dev>
-In-Reply-To: <269546@nixpkgs.nixlore.dev>
-References: <269546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.frozendict: 2.3.8 -> 2.3.9
+Date: Fri, 24 Nov 2023 02:44:30 +0000
+Message-ID: <269547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269546/commits/9a0a097a9408733526a236de32b706e7706d0195
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269547
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a small performance optimization. It should be impercetible to most.
+Determine at build time if C version or pure-python version is to be used.
 
-Benchmarks:
+Diff: https://github.com/Marco-Sulla/python-frozendict/compare/refs/tags/v2.3.8...v2.3.9
 
-- Before
-``` json
-{
-  "cpuTime": 0.2777960002422333,
-  "envs": {
-    "bytes": 3832648,
-    "elements": 189513,
-    "number": 144784
-  },
-  "gc": {
-    "heapSize": 402915328,
-    "totalBytes": 50229344
-  },
-  "list": {
-    "bytes": 655304,
-    "concats": 3249,
-    "elements": 81913
-  },
-  "nrAvoided": 218962,
-  "nrFunctionCalls": 127718,
-  "nrLookups": 40946,
-  "nrOpUpdateValuesCopied": 1563978,
-  "nrOpUpdates": 8542,
-  "nrPrimOpCalls": 113032,
-  "nrThunks": 329605,
-  "sets": {
-    "bytes": 29774864,
-    "elements": 1824537,
-    "number": 36392
-  },
-  "sizes": {
-    "Attr": 16,
-    "Bindings": 16,
-    "Env": 16,
-    "Value": 24
-  },
-  "symbols": {
-    "bytes": 235909,
-    "number": 24432
-  },
-  "values": {
-    "bytes": 9691392,
-    "number": 403808
-  }
-}
-```
+Changelog: https://github.com/Marco-Sulla/python-frozendict/releases/tag/v2.3.9
 
-- After
-```
-{
-  "cpuTime": 0.2615779936313629,
-  "envs": {
-    "bytes": 3833832,
-    "elements": 189661,
-    "number": 144784
-  },
-  "gc": {
-    "heapSize": 402915328,
-    "totalBytes": 50212960
-  },
-  "list": {
-    "bytes": 655304,
-    "concats": 3249,
-    "elements": 81913
-  },
-  "nrAvoided": 218814,
-  "nrFunctionCalls": 127718,
-  "nrLookups": 40798,
-  "nrOpUpdateValuesCopied": 1563978,
-  "nrOpUpdates": 8542,
-  "nrPrimOpCalls": 113032,
-  "nrThunks": 329457,
-  "sets": {
-    "bytes": 29765392,
-    "elements": 1824093,
-    "number": 36244
-  },
-  "sizes": {
-    "Attr": 16,
-    "Bindings": 16,
-    "Env": 16,
-    "Value": 24
-  },
-  "symbols": {
-    "bytes": 235909,
-    "number": 24432
-  },
-  "values": {
-    "bytes": 9687840,
-    "number": 403660
-  }
-}
-```
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/stdenv/generic/check-meta.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index f2d9233b6fdd..ba073348abf3 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -479,16 +479,21 @@ let
- 
-   assertValidity = { meta, attrs }: let
-       validity = checkValidity attrs;
--    in validity // {
-+      inherit (validity) valid;
-+  in validity // {
-       # Throw an error if trying to evaluate a non-valid derivation
-       # or, alternatively, just output a warning message.
-       handled =
--        {
--          no = handleEvalIssue { inherit meta attrs; } { inherit (validity) reason errormsg; };
--          warn = handleEvalWarning { inherit meta attrs; } { inherit (validity) reason errormsg; };
--          yes = true;
--        }.${validity.valid};
--
-+        (
-+          if valid == "yes" then true
-+          else if valid == "no" then (
-+            handleEvalIssue { inherit meta attrs; } { inherit (validity) reason errormsg; }
-+          )
-+          else if valid == "warn" then (
-+            handleEvalWarning { inherit meta attrs; } { inherit (validity) reason errormsg; }
-+          )
-+          else throw "Unknown validitiy: '${valid}'"
-+        );
-   };
- 
- in { inherit assertValidity commonMeta; }
+GitHub: https://github.com/NixOS/nixpkgs/pull/269547
+base-commit: 5a09cb4b393d58f9ed0d9ca1555016a8543c2ac8

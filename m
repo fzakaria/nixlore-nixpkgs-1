@@ -1,53 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] river: 0.2.4 -> 0.2.5, rivercarro: 0.1.4 -> 0.3.0
-Date: Fri, 24 Nov 2023 12:01:40 +0000
-Message-ID: <269623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] river: 0.2.4 -> 0.2.5
+Date: Fri, 24 Nov 2023 12:01:41 +0000
+Message-ID: <269623.patch.a297f17c13d3@nixpkgs.nixlore.dev>
+In-Reply-To: <269623@nixpkgs.nixlore.dev>
+References: <269623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269623/commits/a297f17c13d345978406dc4ceef508ba9610df7c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog `river`: https://github.com/riverwm/river/releases/tag/v0.2.5
-Changelog `rivercarro`: https://git.sr.ht/~novakane/rivercarro/refs/v0.3.0
-
-cc @adamcstephens @moni-dz @rodrgz
-cc @kraem
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Changelog: https://github.com/riverwm/river/releases/tag/v0.2.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269623
-base-commit: 6182b0bde8d4a16f5470fa2ee77c07ad3b7088a1
+ pkgs/applications/window-managers/river/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
+index e149bdd65218..55ab62be1322 100644
+--- a/pkgs/applications/window-managers/river/default.nix
++++ b/pkgs/applications/window-managers/river/default.nix
+@@ -14,14 +14,14 @@
+ , wayland-protocols
+ , wlroots_0_16
+ , xwayland
+-, zig_0_10
++, zig_0_11
+ , withManpages ? true
+ , xwaylandSupport ? true
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "river";
+-  version = "0.2.4";
++  version = "0.2.5";
+ 
+   outputs = [ "out" ] ++ lib.optionals withManpages [ "man" ];
+ 
+@@ -30,14 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "river";
+     rev = "refs/tags/v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-cIcO6owM6eYn+obYVaBOVQpnBx4++KOqQk5Hzo3GcNs=";
++    hash = "sha256-Xd9hg7UGTBlEyw8BDpTQYq/IRC7vUXhMx9j7YcCaQ20=";
+   };
+ 
+   nativeBuildInputs = [
+     pkg-config
+     wayland
+     xwayland
+-    zig_0_10.hook
++    zig_0_11.hook
+   ]
+   ++ lib.optional withManpages scdoc;
+ 

@@ -1,15 +1,15 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.16.0 -> 0.16.1
-Date: Fri, 24 Nov 2023 01:40:02 +0000
-Message-ID: <269362.merged.1700790002@nixpkgs.nixlore.dev>
-In-Reply-To: <269362@nixpkgs.nixlore.dev>
-References: <269362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatekeeper: 3.13.3 -> 3.13.4
+Date: Fri, 24 Nov 2023 01:41:25 +0000
+Message-ID: <269342.merged.1700790085@nixpkgs.nixlore.dev>
+In-Reply-To: <269342@nixpkgs.nixlore.dev>
+References: <269342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269342
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acaef512db1666a1e0b9cb0ce64f3914c49e0dc0.
+Merged into master as bc724382000ad0becfda3d2ae72d4fb6d8325743.

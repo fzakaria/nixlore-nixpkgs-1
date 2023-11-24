@@ -1,12 +1,12 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nextcloud26: 26.0.8 -> 26.0.9
-Date: Fri, 24 Nov 2023 00:22:48 +0000
-Message-ID: <269527.patch.2fd8e3361591@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nextcloud27: 27.1.3 -> 27.1.4
+Date: Fri, 24 Nov 2023 00:22:49 +0000
+Message-ID: <269527.patch.2070d4b56584@nixpkgs.nixlore.dev>
 In-Reply-To: <269527@nixpkgs.nixlore.dev>
 References: <269527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269527/commits/2fd8e3361591e34697948411d8ab303302e93d7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269527/commits/2070d4b56584d6a0c453da6964b6f5c45c54b6fe
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 6cfecd47a92c..038773bdf526 100644
+index 038773bdf526..b5e1a94b129e 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -54,8 +54,8 @@ in {
-   '';
+@@ -60,8 +60,8 @@ in {
+   };
  
-   nextcloud26 = generic {
--    version = "26.0.8";
--    hash = "sha256-ydCay0RuM2AZYIKRM/jzdutvJ5pN73CCF/xxWBiSiH8=";
-+    version = "26.0.9";
-+    hash = "sha256-nVD8a+jjZXyfXrhEj6Fleofh2p5uq0DvYlXSNTMNiIE=";
-     packages = nextcloud26Packages;
+   nextcloud27 = generic {
+-    version = "27.1.3";
+-    hash = "sha256-HWFJNSReSjdbSsmRwC8yNZK3U5cvhviHY/2A7X0nV5M=";
++    version = "27.1.4";
++    hash = "sha256-vsZfIWa4LJMDuvR2weQk9xqhltrQEP/kwMOdA5kNWUw=";
+     packages = nextcloud27Packages;
    };
  

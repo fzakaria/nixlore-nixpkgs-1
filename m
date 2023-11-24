@@ -1,17 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] azuredatastudio 1.44.1 > 1.47
-Date: Fri, 24 Nov 2023 14:24:53 +0000
-Message-ID: <269635.r1748034718@nixpkgs.nixlore.dev>
-In-Reply-To: <269635@nixpkgs.nixlore.dev>
-References: <269635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envfs: 1.0.1 -> 1.0.2
+Date: Fri, 24 Nov 2023 14:25:39 +0000
+Message-ID: <269638.r1748036405@nixpkgs.nixlore.dev>
+In-Reply-To: <269638@nixpkgs.nixlore.dev>
+References: <269638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269635#pullrequestreview-1748034718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269638#pullrequestreview-1748036405
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

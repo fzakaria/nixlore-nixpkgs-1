@@ -1,93 +1,54 @@
 From: "Kamila Borowska" <kamila@borowska.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.skytemple-ssb-debugger: 1.4.4 -> 1.6.1
-Date: Fri, 24 Nov 2023 18:59:46 +0000
-Message-ID: <269695.patch.a8979e1c365f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] skytemple: 1.5.5 -> 1.6.0
+Date: Fri, 24 Nov 2023 18:59:47 +0000
+Message-ID: <269695.patch.366e918e5881@nixpkgs.nixlore.dev>
 In-Reply-To: <269695@nixpkgs.nixlore.dev>
 References: <269695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269695/commits/a8979e1c365f7172426c385875a2f5ff41ad1dbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269695/commits/366e918e5881c2f9b7d66fb3abc300c7c2da3802
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../skytemple-ssb-debugger/default.nix        | 33 +++++++++++++------
- 1 file changed, 23 insertions(+), 10 deletions(-)
+ pkgs/applications/misc/skytemple/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
-index 6f05b7324c82..b497c4406147 100644
---- a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
-+++ b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
-@@ -1,40 +1,53 @@
--{ lib
--, buildPythonPackage
-+{ buildPythonPackage
-+, explorerscript
- , fetchFromGitHub
- , gobject-introspection
- , gtk3
- , gtksourceview4
--, wrapGAppsHook
-+, importlib-metadata
-+, lib
-+, ndspy
- , nest-asyncio
-+, pmdsky-debug-py
- , pycairo
--, py-desmume
-+, pygobject3
- , pygtkspellcheck
--, setuptools
-+, pythonOlder
-+, range-typed-integers
- , skytemple-files
- , skytemple-icons
-+, skytemple-ssb-emulator
-+, wrapGAppsHook
- }:
+diff --git a/pkgs/applications/misc/skytemple/default.nix b/pkgs/applications/misc/skytemple/default.nix
+index 43e41b253bf8..9ef5acb28fe1 100644
+--- a/pkgs/applications/misc/skytemple/default.nix
++++ b/pkgs/applications/misc/skytemple/default.nix
+@@ -10,19 +10,20 @@
  
- buildPythonPackage rec {
-   pname = "skytemple-ssb-debugger";
--  version = "1.4.4";
-+  version = "1.6.1";
+ python3Packages.buildPythonApplication rec {
+   pname = "skytemple";
+-  version = "1.5.5";
++  version = "1.6.0";
 +  pyproject = true;
  
    src = fetchFromGitHub {
      owner = "SkyTemple";
      repo = pname;
-     rev = version;
--    hash = "sha256-/LBz0PCQI3QOAmOZk6Jynqi/+NN0w8gbY/S3YckRZ68=";
-+    hash = "sha256-Zqp/NSF3uoxktycg+Q3BLFUMzbHFKUkYCg+DvEcRydU=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-7sv0TzYMQLEaohy45JPPiK2wS3x4sXaevT/BfHaSbWw=";
++    hash = "sha256-AQ8Wxks7TTHP2h9Tc1LYG4neQ2uWebFIFoCOd3A6KB8=";
    };
  
-   buildInputs = [ gtk3 gtksourceview4 ];
-   nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
-   propagatedBuildInputs = [
-+    explorerscript
-+    ndspy
-     nest-asyncio
-+    pmdsky-debug-py
-     pycairo
--    py-desmume
-+    pygobject3
-     pygtkspellcheck
--    setuptools
-+    range-typed-integers
-     skytemple-files
+   buildInputs = [
+     gtk3
+     gtksourceview4
+-    # webkitgkt is used for rendering interactive statistics graph which
++    # webkitgtk is used for rendering interactive statistics graph which
+     # can be seen by opening a ROM, entering Pokemon section, selecting
+     # any Pokemon, and clicking Stats and Moves tab.
+     webkitgtk
+@@ -51,6 +52,7 @@ python3Packages.buildPythonApplication rec {
      skytemple-icons
-+    skytemple-ssb-emulator
-+  ] ++ lib.optionals (pythonOlder "3.10") [
-+    importlib-metadata
-   ];
+     skytemple-ssb-debugger
+     tilequant
++    wheel
+   ] ++ skytemple-files.optional-dependencies.spritecollab;
  
-   doCheck = false; # requires Pokémon Mystery Dungeon ROM
-@@ -44,6 +57,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/SkyTemple/skytemple-ssb-debugger";
-     description = "Script Engine Debugger for Pokémon Mystery Dungeon Explorers of Sky";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ xfix ];
-+    maintainers = with maintainers; [ marius851000 xfix ];
-   };
- }
+   doCheck = false; # there are no tests

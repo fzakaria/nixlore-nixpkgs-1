@@ -1,44 +1,20 @@
-From: "Chinmay D. Pai" <chinmay.pai@zerodha.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.24.2 -> 0.24.3
-Date: Fri, 24 Nov 2023 19:41:37 +0000
-Message-ID: <269701.patch.5ca8c2ca8736@nixpkgs.nixlore.dev>
-In-Reply-To: <269701@nixpkgs.nixlore.dev>
-References: <269701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] netbird: 0.24.2 -> 0.24.3
+Date: Fri, 24 Nov 2023 19:41:50 +0000
+Message-ID: <269702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269701/commits/5ca8c2ca87363079d6e44ff4e8ee05c84a959c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269702
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Chinmay D. Pai <chinmay.pai@zerodha.com>
-(cherry picked from commit 68ed814e09a0e5bbfbd57a6c83344eaa30069a45)
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #269670.
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index b9a9aa78d6fc..0cd954cca380 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -30,16 +30,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.24.2";
-+  version = "0.24.3";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-/gSQiBlcOeQQud8rXPIjY88+jjC0/6S+OTmFqhQxQVM=";
-+    hash = "sha256-r/2P0QeILO0t5GIXD6yrqdUdOpPzNfBIniPhKdlJ+0g=";
-   };
- 
--  vendorHash = "sha256-mSK5qQqPd6pTDLIBUa2MK8nNdi1VzNRU+GEaW+lGLpY=";
-+  vendorHash = "sha256-FTr36gndWTrpEKo7KXdZJIR7aM0jrEOTFm1JlxokRaw=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269702
+base-commit: 6f4c768dbd662fa076bd4797f3ddb80b51817c47

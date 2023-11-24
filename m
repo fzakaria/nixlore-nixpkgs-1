@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgit2, http-parser: Fix Windows Build
-Date: Fri, 24 Nov 2023 14:13:26 +0000
-Message-ID: <269326.c1825733795@nixpkgs.nixlore.dev>
-In-Reply-To: <269326@nixpkgs.nixlore.dev>
-References: <269326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs_2_1: init at 2.1.13
+Date: Fri, 24 Nov 2023 14:13:38 +0000
+Message-ID: <269452.rc1404396742@nixpkgs.nixlore.dev>
+In-Reply-To: <269452.patch.e04c0b0d99fb@nixpkgs.nixlore.dev>
+References: <269452@nixpkgs.nixlore.dev> <269452.patch.e04c0b0d99fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269326#issuecomment-1825733795
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269452#discussion_r1404396742
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a spurious failure because staging? At least it looks like a timeout and the backport I already made (to try out, and because conflicts will prevent the automatic one from working) passed CI fine.
+> diff --git a/pkgs/os-specific/linux/zfs/2_1.nix b/pkgs/os-specific/linux/zfs/2_1.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +} @ args:
+> +
+> +let
+> +  stdenv' = if kernel == null then stdenv else kernel.stdenv;
+> +in
+> +callPackage ./generic.nix args {
+> +  # You have to ensure that in `pkgs/top-level/linux-kernels.nix`
+> +  # this attribute is the correct one for this package.
+
+There is not a free way to assert this? Might be over engineered.

@@ -1,63 +1,110 @@
 From: "Jeff Huffman" <tejing@tejing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib.systems.elaborate: add libDir attribute
-Date: Fri, 24 Nov 2023 03:15:04 +0000
-Message-ID: <269551.patch.94a3c1758268@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/ldso: init module
+Date: Fri, 24 Nov 2023 03:15:05 +0000
+Message-ID: <269551.patch.bf6f0d3cf4e1@nixpkgs.nixlore.dev>
 In-Reply-To: <269551@nixpkgs.nixlore.dev>
 References: <269551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551/commits/94a3c175826801407a66f4f992407755fdebf83d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551/commits/bf6f0d3cf4e1ed8c146b4e028b80be26383f5036
 X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/default.nix                   | 7 +++++++
- pkgs/os-specific/linux/nix-ld/default.nix | 8 ++------
- 2 files changed, 9 insertions(+), 6 deletions(-)
+ nixos/modules/config/ldso.nix     | 58 +++++++++++++++++++++++++++++++
+ nixos/modules/module-list.nix     |  1 +
+ nixos/modules/programs/nix-ld.nix |  2 +-
+ 3 files changed, 60 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/config/ldso.nix
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index 9eec21cbf21b..6137d47e91a2 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -89,6 +89,13 @@ rec {
-         # is why we use the more obscure "bfd" and not "binutils" for this
-         # choice.
-         else                                     "bfd";
-+      # The standard lib directory name that non-nixpkgs binaries distributed
-+      # for this platform normally assume.
-+      libDir = if final.isLinux then
-+        if final.isx86_64 || final.isMips64 || final.isPower64
-+        then "lib64"
-+        else "lib"
-+      else null;
-       extensions = lib.optionalAttrs final.hasSharedLibraries {
-         sharedLibrary =
-           if      final.isDarwin  then ".dylib"
-diff --git a/pkgs/os-specific/linux/nix-ld/default.nix b/pkgs/os-specific/linux/nix-ld/default.nix
-index 5eebe6773147..bb6489ecdb17 100644
---- a/pkgs/os-specific/linux/nix-ld/default.nix
-+++ b/pkgs/os-specific/linux/nix-ld/default.nix
-@@ -5,11 +5,7 @@
- , ninja
- , nixosTests
- }:
--let
--  libDir = if builtins.elem stdenv.system [ "x86_64-linux" "mips64-linux" "powerpc64le-linux" ]
--           then "/lib64"
--           else "/lib";
--in
+diff --git a/nixos/modules/config/ldso.nix b/nixos/modules/config/ldso.nix
+new file mode 100644
+index 000000000000..e5ae13a21145
+--- /dev/null
++++ b/nixos/modules/config/ldso.nix
+@@ -0,0 +1,58 @@
++{ config, lib, pkgs, ... }:
 +
- stdenv.mkDerivation rec {
-   pname = "nix-ld";
-   version = "1.2.2";
-@@ -36,7 +32,7 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     mkdir -p $out/nix-support
++let
++  inherit (lib) last splitString mkOption types mdDoc optionals;
++
++  libDir = pkgs.stdenv.hostPlatform.libDir;
++  ldsoBasename = last (splitString "/" pkgs.stdenv.cc.bintools.dynamicLinker);
++
++  pkgs32 = pkgs.pkgsi686Linux;
++  libDir32 = pkgs32.stdenv.hostPlatform.libDir;
++  ldsoBasename32 = last (splitString "/" pkgs32.stdenv.cc.bintools.dynamicLinker);
++in {
++  options = {
++    environment.ldso = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      description = mdDoc ''
++        The executable to link into the normal FHS location of the ELF loader.
++      '';
++    };
++
++    environment.ldso32 = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      description = mdDoc ''
++        The executable to link into the normal FHS location of the 32-bit ELF loader.
++
++        This currently only works on x86_64 architectures.
++      '';
++    };
++  };
++
++  config = {
++    assertions = [
++      { assertion = isNull config.environment.ldso32 || pkgs.stdenv.isx86_64;
++        message = "Option environment.ldso32 currently only works on x86_64.";
++      }
++    ];
++
++    systemd.tmpfiles.rules = (
++      if isNull config.environment.ldso then [
++        "r /${libDir}/${ldsoBasename} - - - - -"
++      ] else [
++        "d /${libDir} 0755 root root - -"
++        "L+ /${libDir}/${ldsoBasename} - - - - ${config.environment.ldso}"
++      ]
++    ) ++ optionals pkgs.stdenv.isx86_64 (
++      if isNull config.environment.ldso32 then [
++        "r /${libDir32}/${ldsoBasename32} - - - - -"
++      ] else [
++        "d /${libDir32} 0755 root root - -"
++        "L+ /${libDir32}/${ldsoBasename32} - - - - ${config.environment.ldso32}"
++      ]
++    );
++  };
++
++  meta.maintainers = with lib.maintainers; [ tejing ];
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index fee7c35ed8f4..e2b1e4a58733 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -12,6 +12,7 @@
+   ./config/iproute2.nix
+   ./config/krb5/default.nix
+   ./config/ldap.nix
++  ./config/ldso.nix
+   ./config/locale.nix
+   ./config/malloc.nix
+   ./config/mysql.nix
+diff --git a/nixos/modules/programs/nix-ld.nix b/nixos/modules/programs/nix-ld.nix
+index e3a9bb16410c..6f36ce33640c 100644
+--- a/nixos/modules/programs/nix-ld.nix
++++ b/nixos/modules/programs/nix-ld.nix
+@@ -47,7 +47,7 @@ in
+   };
  
--    ldpath=${libDir}/$(basename $(< ${stdenv.cc}/nix-support/dynamic-linker))
-+    ldpath=/${stdenv.hostPlatform.libDir}/$(basename $(< ${stdenv.cc}/nix-support/dynamic-linker))
-     echo "$ldpath" > $out/nix-support/ldpath
-     mkdir -p $out/lib/tmpfiles.d/
-     cat > $out/lib/tmpfiles.d/nix-ld.conf <<EOF
+   config = lib.mkIf config.programs.nix-ld.enable {
+-    systemd.tmpfiles.packages = [ cfg.package ];
++    environment.ldso = "${cfg.package}/libexec/nix-ld";
+ 
+     environment.systemPackages = [ nix-ld-libraries ];
+ 

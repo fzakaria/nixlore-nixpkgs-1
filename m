@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mupdf: 1.23.5 -> 1.23.6
-Date: Fri, 24 Nov 2023 03:49:03 +0000
-Message-ID: <269556.patch.6073e62bb540@nixpkgs.nixlore.dev>
-In-Reply-To: <269556@nixpkgs.nixlore.dev>
-References: <269556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] postgresqlPackages.postgis: fix build on clang 12+
+Date: Fri, 24 Nov 2023 03:57:40 +0000
+Message-ID: <269557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269556/commits/6073e62bb540fe29ea476d274efeb56de9e998c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269557
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mupdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #269340.
 
-diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-index db08bd5c14ce..e4bf829191e3 100644
---- a/pkgs/applications/misc/mupdf/default.nix
-+++ b/pkgs/applications/misc/mupdf/default.nix
-@@ -60,12 +60,12 @@ let
- 
- in
- stdenv.mkDerivation rec {
--  version = "1.23.5";
-+  version = "1.23.6";
-   pname = "mupdf";
- 
-   src = fetchurl {
-     url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
--    sha256 = "sha256-blZ5zfqu+cfoniljlSIM4sEz7T3K1RpHhmczbG6uxwY=";
-+    sha256 = "sha256-rBHrhZ3UBEiOUVPNyWUbtDQeW6r007Pyfir8gvmq3Ck=";
-   };
- 
-   patches = [ ./0001-Use-command-v-in-favor-of-which.patch
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269557
+base-commit: ffb83e9be908e9fc49f7f0e7a58ba41c1d72d162

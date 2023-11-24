@@ -1,49 +1,79 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noweb: 2.12 -> 2.13
-Date: Fri, 24 Nov 2023 07:16:47 +0000
-Message-ID: <269579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noweb: 2.12 -> 2.13
+Date: Fri, 24 Nov 2023 07:16:48 +0000
+Message-ID: <269579.patch.8e63c751f7b0@nixpkgs.nixlore.dev>
+In-Reply-To: <269579@nixpkgs.nixlore.dev>
+References: <269579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269579/commits/8e63c751f7b0f173d3679a7be32c855910519289
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/nrnrnr/noweb/releases/tag/v2_13
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269579
-base-commit: babbc70adb1a72b43c14e3fbf74ecccfce5f1b1d
+ .../tools/literate-programming/noweb/default.nix | 11 ++++++-----
+ .../literate-programming/noweb/no-FAQ.patch      | 16 +++++++++-------
+ 2 files changed, 15 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/literate-programming/noweb/default.nix b/pkgs/development/tools/literate-programming/noweb/default.nix
+index 6b4452a39189..26ce4d6891af 100644
+--- a/pkgs/development/tools/literate-programming/noweb/default.nix
++++ b/pkgs/development/tools/literate-programming/noweb/default.nix
+@@ -1,17 +1,17 @@
+ { lib, stdenv, fetchFromGitHub, nawk, groff, icon-lang, useIcon ? true }:
+ 
+-stdenv.mkDerivation (finalAttrs: rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "noweb";
+-  version = "2.12";
++  version = "2.13";
+ 
+   src = fetchFromGitHub {
+     owner = "nrnrnr";
+     repo = "noweb";
+-    rev = "v${builtins.replaceStrings ["."] ["_"] version}";
+-    sha256 = "1160i2ghgzqvnb44kgwd6s3p4jnk9668rmc15jlcwl7pdf3xqm95";
++    rev = "v${builtins.replaceStrings ["."] ["_"] finalAttrs.version}";
++    sha256 = "sha256-COcWyrYkheRaSr2gqreRRsz9SYRTX2PSl7km+g98ljs=";
+   };
+ 
+-  sourceRoot = "${src.name}/src";
++  sourceRoot = "${finalAttrs.src.name}/src";
+ 
+   patches = [
+     # Remove FAQ
+@@ -20,6 +20,7 @@ stdenv.mkDerivation (finalAttrs: rec {
+ 
+   postPatch = ''
+     substituteInPlace Makefile --replace 'strip' '${stdenv.cc.targetPrefix}strip'
++    substituteInPlace Makefile --replace '`./gitversion`' '${finalAttrs.src.rev}'
+   '';
+ 
+   nativeBuildInputs = [ groff ] ++ lib.optionals useIcon [ icon-lang ];
+diff --git a/pkgs/development/tools/literate-programming/noweb/no-FAQ.patch b/pkgs/development/tools/literate-programming/noweb/no-FAQ.patch
+index 2fa601d35c83..7fa5c475c400 100644
+--- a/pkgs/development/tools/literate-programming/noweb/no-FAQ.patch
++++ b/pkgs/development/tools/literate-programming/noweb/no-FAQ.patch
+@@ -1,11 +1,13 @@
+---- a/Makefile	2006-06-12 22:14:20.000000000 +0200
+-+++ b/Makefile	2010-06-17 11:30:11.804018145 +0200
+-@@ -198,7 +198,7 @@
+- 	(cd elisp; ci -l $(CINAME) $(CIMSG) *.el)
+- 	ci -l $(CINAME) $(CIMSG) Makefile.nw INSTALL INSTALL.DOS README FAQ COPYRIGHT nwmake *.nw
++diff --git a/Makefile b/Makefile
++index 1897c09..770e108 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -195,7 +195,7 @@ install-elisp:
+  
++ uninstall-elisp:
++ 	rm -f $(ELISP)/noweb-mode.el
+ -source: FAQ
+ +source:
+- 	for i in c shell lib xdoc icon awk tex; do (cd $$i; make CPIF=">" source); done
++ 	for i in c shell lib xdoc icon awk tex; do (cd $$i && $(MAKE) CPIF=">" $@); done
+  	sleep 1
+- 	for i in c shell lib xdoc icon awk tex; do (cd $$i; make touch); done
++ 	for i in c shell lib xdoc icon awk tex; do (cd $$i && $(MAKE) touch); done

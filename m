@@ -1,17 +1,28 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use cuda_compat drivers when available
-Date: Fri, 24 Nov 2023 11:51:05 +0000
-Message-ID: <267247.c1825564003@nixpkgs.nixlore.dev>
-In-Reply-To: <267247@nixpkgs.nixlore.dev>
-References: <267247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marcel: init at 0.22.2
+Date: Fri, 24 Nov 2023 11:55:56 +0000
+Message-ID: <267461.rc1404274793@nixpkgs.nixlore.dev>
+In-Reply-To: <267461.patch.1b3b571e5327@nixpkgs.nixlore.dev>
+References: <267461@nixpkgs.nixlore.dev> <267461.patch.1b3b571e5327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267247#issuecomment-1825564003
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1404274793
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn! I just realized that we probably can't have the compat libcuda.so in dt_needed, because then we couldn't e.g. load the reverse dependencies inside the nix sandbox. This is because libcuda from compat has the libnvrm* libraries in dt_needed but they're impure. E.g. we couldn't import torch, if it loads libcublas, and that loads libcuda, and that fails to find libnvrm*
+> diff --git a/pkgs/by-name/ma/marcel/package.nix b/pkgs/by-name/ma/marcel/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  ];
+> +
+> +  doCheck = false; # cause the tests provided by marcel will read/write $HOME/.local/share/marcel and /tmp and use sudo
+> +
+> +  postFixup = ''
+> +    substituteInPlace $out/bin/marcel \
+> +        --replace python3 ${python3}/bin/python3
+> +    wrapProgram $out/bin/marcel \
 
-Unless that's all wrong  I guess we want to just modify the runpath...
+This is strange.
+Usually wrapProgram is a script available from makeWrapper package, but you are using it without the package...

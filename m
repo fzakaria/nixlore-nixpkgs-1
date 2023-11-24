@@ -1,19 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/65] default-gcc-version: 12 -> 13 if !isDarwin && !isAarch64
-Date: Fri, 24 Nov 2023 12:54:52 +0000
-Message-ID: <268097.c1825638269@nixpkgs.nixlore.dev>
-In-Reply-To: <268097@nixpkgs.nixlore.dev>
-References: <268097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] comfyui: init
+Date: Fri, 24 Nov 2023 13:09:25 +0000
+Message-ID: <268378.rc1404338536@nixpkgs.nixlore.dev>
+In-Reply-To: <268378.rc1401289369@nixpkgs.nixlore.dev>
+References: <268378@nixpkgs.nixlore.dev> <268378.rc1401289369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097#issuecomment-1825638269
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1404338536
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hrm, `pycairo` does not build with `gcc13` but it is unclear how to pin back its `stdenv` since it uses `buildPythonPackage`.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6955,6 +6955,8 @@ with pkgs;
+>  
+>    colormake = callPackage ../development/tools/build-managers/colormake { };
+>  
+> +  comfyui-custom-nodes = recurseIntoAttrs (callPackage ../by-name/co/comfyui/custom-nodes.nix { });
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/mk-python-derivation.nix#L105-L106
-
-Does that help?
+rocm is free now!

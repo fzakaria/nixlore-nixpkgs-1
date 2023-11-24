@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bat
-Date: Fri, 24 Nov 2023 14:05:52 +0000
-Message-ID: <269631.c1825724063@nixpkgs.nixlore.dev>
-In-Reply-To: <269631@nixpkgs.nixlore.dev>
-References: <269631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxGTK32: fix console crash
+Date: Fri, 24 Nov 2023 14:06:53 +0000
+Message-ID: <269587.c1825725678@nixpkgs.nixlore.dev>
+In-Reply-To: <269587@nixpkgs.nixlore.dev>
+References: <269587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269631#issuecomment-1825724063
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269587#issuecomment-1825725678
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think that this is a known issue with ZFS and darwin.
+> is anything in nixpkgs affected by this issue?
 
-I just tested this on a ZFS machine and I couldn't reproduce it, so yet again apples annoying filesystem strikes us.
-
-Please create a PR to skip this on darwin and check if that fixes your issue.
+Yes, building is not the issue, but e.g. running `veracrypt --text` breaks.

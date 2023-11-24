@@ -1,47 +1,75 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.xapian-lite: init at 2.0.0
-Date: Fri, 24 Nov 2023 08:52:18 +0000
-Message-ID: <269592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.xapian-lite: init at 2.0.0
+Date: Fri, 24 Nov 2023 08:52:19 +0000
+Message-ID: <269592.patch.3f86ee22eb3b@nixpkgs.nixlore.dev>
+In-Reply-To: <269592@nixpkgs.nixlore.dev>
+References: <269592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269592/commits/3f86ee22eb3baeb5d4147b64ccdfa2f354f0c7db
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269592
-base-commit: 869da636fea368dccc4331355894778f64c4a9bb
+ .../emacs/elisp-packages/manual-packages.nix  |  2 ++
+ .../manual-packages/xapian-lite/default.nix   | 36 +++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/xapian-lite/default.nix
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 117adcd47a9c..d53ee7056a89 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -93,6 +93,8 @@ in
+ 
+   wat-mode = callPackage ./manual-packages/wat-mode { };
+ 
++  xapian-lite = callPackage ./manual-packages/xapian-lite { };
++
+   yes-no = callPackage ./manual-packages/yes-no { };
+ 
+   youtube-dl = callPackage ./manual-packages/youtube-dl { };
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/xapian-lite/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/xapian-lite/default.nix
+new file mode 100644
+index 000000000000..67b5a96ee9c0
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/xapian-lite/default.nix
+@@ -0,0 +1,36 @@
++{ lib, stdenv, emacs, fetchFromSourcehut, xapian }:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xapian-lite";
++  version = "2.0.0";
++
++  src = fetchFromSourcehut {
++    owner = "~casouri";
++    repo = "xapian-lite";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-uFO5yxPHIUJjT3OV2hZKp7KgT3l73W95X2SAz6vhCpI=";
++    domain = "sr.ht";
++  };
++
++  preBuild = ''
++    rm emacs-module.h
++  '';
++
++  buildInputs = [ xapian emacs ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm444 -t $out/share/emacs/site-lisp/ xapian-lite${stdenv.targetPlatform.extensions.sharedLibrary}
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://git.sr.ht/~casouri/xapian-lite";
++    description = "A minimal Emacs dynamic module for Xapian";
++    maintainers = [ lib.maintainers.marsam ];
++    license = lib.licenses.gpl3Plus;
++    inherit (emacs.meta) platforms;
++  };
++})

@@ -1,16 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "MrScriptX" <MrScriptX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.hotfuzz: build dynamic module
-Date: Fri, 24 Nov 2023 10:36:14 +0000
-Message-ID: <269590.c1825468714@nixpkgs.nixlore.dev>
-In-Reply-To: <269590@nixpkgs.nixlore.dev>
-References: <269590@nixpkgs.nixlore.dev>
+Subject: Re: Kernel panic on kernel 6.1.63 NixOS version 23.05
+Date: Fri, 24 Nov 2023 10:42:08 +0000
+Message-ID: <269603.c1825476365@nixpkgs.nixlore.dev>
+In-Reply-To: <269603@nixpkgs.nixlore.dev>
+References: <269603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269590#issuecomment-1825468714
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269603#issuecomment-1825476365
+X-GitHub-Login: MrScriptX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I didn't notice the Melpa one.
-However, it doesn't generate the dynamic module. In the afternoon, I'm going to update this PR to generate the module.
+Update : I do confirm it's a kernel issue. I upgraded the kernel to 6.6.2 and was able to boot, no issue whatsoever.

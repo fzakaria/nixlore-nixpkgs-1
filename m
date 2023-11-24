@@ -1,10 +1,12 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.frozendict: 2.3.8 -> 2.3.9
-Date: Fri, 24 Nov 2023 02:44:30 +0000
-Message-ID: <269547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.frozendict: 2.3.8 -> 2.3.9
+Date: Fri, 24 Nov 2023 02:44:31 +0000
+Message-ID: <269547.patch.96a1dd0fa705@nixpkgs.nixlore.dev>
+In-Reply-To: <269547@nixpkgs.nixlore.dev>
+References: <269547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269547/commits/96a1dd0fa705294f4774b289b393de0c217a6af7
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,39 +17,61 @@ Determine at build time if C version or pure-python version is to be used.
 Diff: https://github.com/Marco-Sulla/python-frozendict/compare/refs/tags/v2.3.8...v2.3.9
 
 Changelog: https://github.com/Marco-Sulla/python-frozendict/releases/tag/v2.3.9
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269547
-base-commit: 5a09cb4b393d58f9ed0d9ca1555016a8543c2ac8
+ .../python-modules/frozendict/default.nix     | 27 ++++++++++---------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/frozendict/default.nix b/pkgs/development/python-modules/frozendict/default.nix
+index 3ed26a476b6e..6bd1622fa44d 100644
+--- a/pkgs/development/python-modules/frozendict/default.nix
++++ b/pkgs/development/python-modules/frozendict/default.nix
+@@ -8,18 +8,30 @@
+ 
+ buildPythonPackage rec {
+   pname = "frozendict";
+-  version = "2.3.8";
++  version = "2.3.9";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Marco-Sulla";
+     repo = "python-frozendict";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-4a0DvZOzNJqpop7wi+FagUR+8oaekz4EDNIYdUaAWC8=";
++    hash = "sha256-wVsTsUK6TES6YLGZGcHcGufrdVQrODyXrqczae8iTJ0=";
+   };
+ 
++  # build C version if it exists
++  preBuild = ''
++    version_str=$(python -c 'import sys; print("_".join(map(str, sys.version_info[:2])))')
++    if test -f src/frozendict/c_src/$version_str/frozendictobject.c; then
++      export CIBUILDWHEEL=1
++      export FROZENDICT_PURE_PY=0
++    else
++      export CIBUILDWHEEL=0
++      export FROZENDICT_PURE_PY=1
++    fi
++  '';
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
+@@ -28,15 +40,6 @@ buildPythonPackage rec {
+     "frozendict"
+   ];
+ 
+-  preCheck = ''
+-    pushd test
+-  '';
+-
+-  disabledTests = lib.optionals (pythonAtLeast "3.11") [
+-    # https://github.com/Marco-Sulla/python-frozendict/issues/68
+-    "test_c_extension"
+-  ];
+-
+   meta = with lib; {
+     description = "Module for immutable dictionary";
+     homepage = "https://github.com/Marco-Sulla/python-frozendict";

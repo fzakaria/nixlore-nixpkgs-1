@@ -1,63 +1,51 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mystmd: 1.1.29 -> 1.1.31
-Date: Fri, 24 Nov 2023 23:06:18 +0000
-Message-ID: <269737.patch.b4b12bbb9d84@nixpkgs.nixlore.dev>
-In-Reply-To: <269737@nixpkgs.nixlore.dev>
-References: <269737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.gridnet: 4.3.0 -> 5.0.0
+Date: Fri, 24 Nov 2023 23:06:25 +0000
+Message-ID: <269738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269737/commits/b4b12bbb9d8485c6b9378cf701d7308a79430926
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269738
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/executablebooks/mystmd/compare/mystmd@1.1.29...mystmd@1.1.31
+Diff: https://github.com/klaasnicolaas/python-gridnet/compare/refs/tags/v4.3.0...v5.0.0
 
-Changelog: https://github.com/executablebooks/mystmd/blob/mystmd@1.1.31/packages/myst-cli/CHANGELOG.md
+Changelog: https://github.com/klaasnicolaas/python-gridnet/releases/tag/v5.0.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/by-name/my/mystmd/package.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/my/mystmd/package.nix b/pkgs/by-name/my/mystmd/package.nix
-index 1529bc3c321a..79fbff2f2b07 100644
---- a/pkgs/by-name/my/mystmd/package.nix
-+++ b/pkgs/by-name/my/mystmd/package.nix
-@@ -1,17 +1,17 @@
--{ lib, buildNpmPackage, fetchFromGitHub, mystmd, testers }:
-+{ lib, buildNpmPackage, fetchFromGitHub, mystmd, testers, nix-update-script }:
- 
- buildNpmPackage rec {
-   pname = "mystmd";
--  version = "1.1.29";
-+  version = "1.1.31";
- 
-   src = fetchFromGitHub {
-     owner = "executablebooks";
-     repo = "mystmd";
-     rev = "mystmd@${version}";
--    hash = "sha256-vI30dAcHdVtfD3xWIEytlDaobRX7Wkc7xt8vVHdXJxY=";
-+    hash = "sha256-1zjz1HJxa8ww02MnqravCWM51bpuSpnLxn34Kazbt5o=";
-   };
- 
--  npmDepsHash = "sha256-l/jpNCVZe++o494W4EV86VAVdH9W8W8I0+dC2rBome8=";
-+  npmDepsHash = "sha256-7H3VKJAzbsKLhyFD7MoASsOyJwbt6vERO6LM2mpz/y0=";
- 
-   dontNpmInstall = true;
- 
-@@ -23,9 +23,12 @@ buildNpmPackage rec {
-     runHook postInstall
-   '';
- 
--  passthru.tests.version = testers.testVersion {
--    package = mystmd;
--    version = "v${version}";
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = mystmd;
-+      version = "v${version}";
-+    };
-+    updateScript = nix-update-script { };
-   };
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/269738
+base-commit: 238efb901493a7a04c5fff9ff8553ec513081642

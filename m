@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p11-kit: 0.25.0 -> 0.25.3
-Date: Fri, 24 Nov 2023 23:29:42 +0000
-Message-ID: <264218.merged.1700868582@nixpkgs.nixlore.dev>
-In-Reply-To: <264218@nixpkgs.nixlore.dev>
-References: <264218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mullvad-vpn: use resolvconf if enabled
+Date: Fri, 24 Nov 2023 23:32:24 +0000
+Message-ID: <264521.c1826137234@nixpkgs.nixlore.dev>
+In-Reply-To: <264521@nixpkgs.nixlore.dev>
+References: <264521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264218
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264521#issuecomment-1826137234
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6d7145ae228845bae067b94e2ba3ba4957c93c8e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/connected-to-mullvadvpn-but-no-internet-connection/35803/11

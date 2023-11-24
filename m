@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak: 22.0.5 -> 23.0.0
-Date: Fri, 24 Nov 2023 19:42:54 +0000
-Message-ID: <269703.patch.8d0da14dbbdb@nixpkgs.nixlore.dev>
-In-Reply-To: <269703@nixpkgs.nixlore.dev>
-References: <269703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wg-friendly-peer-names: unstable-2021-11-08 -> unstable-2021-12-10
+Date: Fri, 24 Nov 2023 19:44:00 +0000
+Message-ID: <269669.r1748380736@nixpkgs.nixlore.dev>
+In-Reply-To: <269669@nixpkgs.nixlore.dev>
+References: <269669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269703/commits/8d0da14dbbdbd8aa917dce4515635c934eb75316
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269669#pullrequestreview-1748380736
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/keycloak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-index 4ed62d93a040..a9f2e8e239f1 100644
---- a/pkgs/servers/keycloak/default.nix
-+++ b/pkgs/servers/keycloak/default.nix
-@@ -18,11 +18,11 @@ let
-   '';
- in stdenv.mkDerivation rec {
-   pname = "keycloak";
--  version = "22.0.5";
-+  version = "23.0.0";
- 
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
--    hash = "sha256-D08WPJUOIIDD9JTTq4C4+wzj/fTZvFbxVXWbVzx0MKY=";
-+    hash = "sha256-PlOlrWWIBE4wdGp6yVBYj4Ju1QRd/aCMrSv8+LffvFo=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper jre ];
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

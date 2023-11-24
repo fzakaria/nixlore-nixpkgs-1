@@ -1,47 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jakehamilton" <jakehamilton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kyverno: 1.10.4 -> 1.10.5
-Date: Fri, 24 Nov 2023 07:39:13 +0000
-Message-ID: <269581.patch.8d81d0a43fe5@nixpkgs.nixlore.dev>
-In-Reply-To: <269581@nixpkgs.nixlore.dev>
-References: <269581@nixpkgs.nixlore.dev>
+Subject: Package request: LocalAI
+Date: Fri, 24 Nov 2023 07:42:15 +0000
+Message-ID: <269582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269581/commits/8d81d0a43fe555aca6d5bd95529cab67b3263ffc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269582
+X-GitHub-Login: jakehamilton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kyverno/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/networking/cluster/kyverno/default.nix b/pkgs/applications/networking/cluster/kyverno/default.nix
-index 7a45eea58c42..05704c9831dd 100644
---- a/pkgs/applications/networking/cluster/kyverno/default.nix
-+++ b/pkgs/applications/networking/cluster/kyverno/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kyverno";
--  version = "1.10.4";
-+  version = "1.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "kyverno";
-     rev = "v${version}";
--    sha256 = "sha256-Qcy+LGvoDJZ+zpIJvC8P0c5pl6GpiDuq7sWdrdMojmg=";
-+    sha256 = "sha256-APv9Z8cxcG283sEvC3/xwNMXStytM2dr/pemTES0Ltk=";
-   };
- 
-   ldflags = [
-@@ -18,7 +18,7 @@ buildGoModule rec {
-     "-X github.com/kyverno/kyverno/pkg/version.BuildTime=1970-01-01_00:00:00"
-   ];
- 
--  vendorHash = "sha256-6JM5r/MUETmlMB/8Z82mpUe8bAym9ekb1HL24ik2OlE=";
-+  vendorHash = "sha256-R2810TRxKDPOBfdCSNFJ4425tHQC6R4d5Xltd7jK2V8=";
- 
-   subPackages = [ "cmd/cli/kubectl-kyverno" ];
- 
+The free, Open Source OpenAI alternative. Self-hosted, community-driven and local-first. Drop-in replacement for OpenAI running on consumer-grade hardware. No GPU required. Runs ggml, gguf, GPTQ, onnx, TF compatible models: llama, llama2, rwkv, whisper, vicuna, koala, cerebras, falcon, dolly, starcoder, and many others
+
+**Metadata**
+
+* homepage URL: https://localai.io/
+* source URL: https://github.com/mudler/LocalAI
+* license: mit
+* platforms: linux
+
+**Priorities**
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269582

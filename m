@@ -1,78 +1,59 @@
-From: "Jered Little" <jeredlittle1996@gmail.com>
+From: "ruro" <ruro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] databricks-cli: init at v0.209.1
-Date: Fri, 24 Nov 2023 13:00:55 +0000
-Message-ID: <269630.patch.66fbbcbf9fd2@nixpkgs.nixlore.dev>
-In-Reply-To: <269630@nixpkgs.nixlore.dev>
-References: <269630@nixpkgs.nixlore.dev>
+Subject: Build failure: bat
+Date: Fri, 24 Nov 2023 13:03:12 +0000
+Message-ID: <269631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269630/commits/66fbbcbf9fd2b83e58150318fffe167966dce7d0
-X-GitHub-Login: jl178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269631
+X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/databricks-cli/package.nix | 53 ++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/da/databricks-cli/package.nix
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
-new file mode 100644
-index 000000000000..4b104cbb0bc4
---- /dev/null
-+++ b/pkgs/by-name/da/databricks-cli/package.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, unzip
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "databricks-cli";
-+  version = "0.209.1";
-+
-+  src = {
-+    x86_64-linux = fetchurl {
-+      url = "https://github.com/databricks/cli/releases/download/v${version}/databricks_cli_${version}_linux_amd64.zip";
-+      sha256 = "sha256-E69QpKsZxysc6duq3sz392qG/AtfvYEwzyvUgDWxkVE=";
-+    };
-+    aarch64-linux = fetchurl {
-+      url = "https://github.com/databricks/cli/releases/download/v${version}/databricks_cli_${version}_linux_arm64.zip";
-+      sha256 = "sha256-UTPXMnrma66+lrXFKdfih5yJfAoQVBIHawzZ3yEdXOM=";
-+    };
-+    x86_64-darwin = fetchurl {
-+      url = "https://github.com/databricks/cli/releases/download/v${version}/databricks_cli_${version}_darwin_amd64.zip";
-+      sha256 = "sha256-GDoxPpfqsJShxtNeQ7uZTZw7sRlaNRES+sPribxNllI=";
-+    };
-+    aarch64-darwin = fetchurl {
-+      url = "https://github.com/databricks/cli/releases/download/v${version}/databricks_cli_${version}_darwin_arm64.zip";
-+      sha256 = "sha256-jyIoYTHJ/8lbBBVB5sUCCOdC7LCcTWywE5g3fOHa7XY=";
-+    };
-+  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+
-+  nativeBuildInputs = [ unzip ];
-+
-+  unpackPhase = ''
-+    unzip $src
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    $installPhase/databricks --version
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp databricks $out/bin/
-+  '';
-+
-+  meta = with lib; {
-+    description = "A command-line interface for Databricks";
-+    homepage = "https://github.com/databricks/cli";
-+    license = licenses.asl20;
-+    platforms = platforms.linux ++ platforms.darwin;
-+    maintainers = with maintainers; [ jl178 ];
-+  };
-+}
+Steps to reproduce the behavior:
+1. have a filesystem that doesn't accept non-utf8 characters
+2. build `bat` (i.e. `nix build nixpkgs#bat --rebuild`)
+
+### Build log
+
+```
+failures:
+
+---- file_with_invalid_utf8_filename stdout ----
+thread 'file_with_invalid_utf8_filename' panicked at tests/integration_tests.rs:1594:49:
+can create temporary file: Os { code: 84, kind: Uncategorized, message: "Invalid or incomplete multibyte or wide character" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    file_with_invalid_utf8_filename
+
+test result: FAILED. 109 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.18s
+
+error: test failed, to rerun pass `--test integration_tests`
+```
+
+### Additional context
+
+I think that this is a known issue with ZFS and darwin. There is precedent for this kind of issue in #205780 + #205846 and the consensus seems to be that it is acceptable to just disable such tests. Also, see #269506.
+
+I have verified that adding `--skip=file_with_invalid_utf8_filename` to `checkFlags` fixes the issue.
+
+### Notify maintainers
+
+@dywedir
+@lilyball
+@zowoq
+@SuperSandro2000
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269631

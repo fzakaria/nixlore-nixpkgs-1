@@ -1,20 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix_2_19: init at 2.19.1, nixVersions.unstable: 2.18 -> 2.19
-Date: Fri, 24 Nov 2023 12:03:21 +0000
-Message-ID: <269439.rc1404281448@nixpkgs.nixlore.dev>
-In-Reply-To: <269439.rc1403504155@nixpkgs.nixlore.dev>
-References: <269439@nixpkgs.nixlore.dev> <269439.rc1403504155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapidcheck: Build shared/static following defaults
+Date: Fri, 24 Nov 2023 12:05:12 +0000
+Message-ID: <269064.rc1404283014@nixpkgs.nixlore.dev>
+In-Reply-To: <269064.patch.98bdc2b3bb7a@nixpkgs.nixlore.dev>
+References: <269064@nixpkgs.nixlore.dev> <269064.patch.98bdc2b3bb7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269439#discussion_r1404281448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269064#discussion_r1404283014
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -235,7 +239,7 @@ in lib.makeExtensible (self: ({
+> @@ -113,6 +113,13 @@ let
+>      hash = "sha256-s1ybRFCjQaSGj7LKu0Z5g7UiHqdJGeD+iPoQL0vaiS0=";
+>    };
 >  
->    stable = addFallbackPathsCheck self.nix_2_18;
+> +  patch-rapidcheck-shared = fetchpatch2 {
 
-We can bump stable in a bit after determining that things are working as they should.
+FYI fetchpatch2 is only really required when renaming files ATM

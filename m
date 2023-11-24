@@ -1,17 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.attrsets.matchAttrs: Avoid some list allocations when walking structure
-Date: Fri, 24 Nov 2023 11:58:11 +0000
-Message-ID: <269552.c1825572150@nixpkgs.nixlore.dev>
-In-Reply-To: <269552@nixpkgs.nixlore.dev>
-References: <269552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] teleport_11: add patch for recursive chown vulnerability
+Date: Fri, 24 Nov 2023 12:00:19 +0000
+Message-ID: <269524.c1825574601@nixpkgs.nixlore.dev>
+In-Reply-To: <269524@nixpkgs.nixlore.dev>
+References: <269524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269552#issuecomment-1825572150
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269524#issuecomment-1825574601
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Umm, what does this function even do? The docs are very mysterious, there are no tests, and no code comments. Makes this very hard to review. Could you improve this a bit?
+Sorry for not chiming in in the original discussion.
 
-I've added some tests and improved the wording on the docs a bit.
+Looks like there is actually a v11 release with the fix: https://github.com/gravitational/teleport/releases/tag/v11.3.27 . Shall we update `teleport_11` to this version instead?

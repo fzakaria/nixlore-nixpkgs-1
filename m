@@ -1,48 +1,59 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] khard: 0.18.0 -> 0.19.0
-Date: Fri, 24 Nov 2023 10:50:25 +0000
-Message-ID: <269609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] khard: 0.18.0 -> 0.19.0
+Date: Fri, 24 Nov 2023 10:50:26 +0000
+Message-ID: <269609.patch.50cf210aeba6@nixpkgs.nixlore.dev>
+In-Reply-To: <269609@nixpkgs.nixlore.dev>
+References: <269609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269609/commits/50cf210aeba6697e58cf02e57110efcd59902c93
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-See https://github.com/lucc/khard/blob/v0.19.0/CHANGES#L4-L16 for the changelog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+See https://github.com/lucc/khard/blob/v0.19.0/CHANGES#L4-L16 for the
+changelog
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269609
-base-commit: b2063364e120e14ea5a120bd144ab75a1a3b83f5
+ pkgs/applications/misc/khard/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/khard/default.nix b/pkgs/applications/misc/khard/default.nix
+index ff1bb3aa2e90..95bdb681beec 100644
+--- a/pkgs/applications/misc/khard/default.nix
++++ b/pkgs/applications/misc/khard/default.nix
+@@ -1,12 +1,14 @@
+-{ lib, python3, fetchPypi, khard, testers }:
++{ lib, python3, fetchPypi, khard, testers, installShellFiles }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+-  version = "0.18.0";
++  version = "0.19.0";
+   pname = "khard";
++  format = "pyproject";
++  disabled = python3.pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "05860fdayqap128l7i6bcmi9kdyi2gx02g2pmh88d56xgysd927y";
++    hash = "sha256-5ki+adfz7m0+FbxC9+IXHLn8oeLKLkASuU15lyDATKQ=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -15,6 +17,7 @@ python3.pkgs.buildPythonApplication rec {
+     sphinxHook
+     sphinx-autoapi
+     sphinx-autodoc-typehints
++    installShellFiles
+   ];
+ 
+   sphinxBuilders = [ "man" ];
+@@ -28,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
+   ];
+ 
+   postInstall = ''
+-    install -D misc/zsh/_khard $out/share/zsh/site-functions/_khard
++    installShellCompletion --zsh misc/zsh/_khard
+   '';
+ 
+   preCheck = ''

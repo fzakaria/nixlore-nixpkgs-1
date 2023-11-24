@@ -1,29 +1,22 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcli: init at 2.0.0
-Date: Fri, 24 Nov 2023 23:33:15 +0000
-Message-ID: <269666.rc1404676157@nixpkgs.nixlore.dev>
-In-Reply-To: <269666@nixpkgs.nixlore.dev>
-References: <269666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-speech: 2.21.1 -> 2.22.0
+Date: Fri, 24 Nov 2023 23:33:16 +0000
+Message-ID: <269741.c1826137468@nixpkgs.nixlore.dev>
+In-Reply-To: <269741@nixpkgs.nixlore.dev>
+References: <269741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269666#discussion_r1404676157
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269741#issuecomment-1826137468
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gcli/default.nix b/pkgs/applications/version-management/gcli/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  pname = "gcli";
-> +  version = "2.0.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "herrhotzenplotz";
-> +    repo = "gcli";
-> +    rev = version;
-> +    sha256 = "sha256-ry+T39gFVPfHazAbv97UFpMIH1Dbbw6tZwsn9V4uRec=";
+Result of `nixpkgs-review pr 269741` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    hash = "sha256-ry+T39gFVPfHazAbv97UFpMIH1Dbbw6tZwsn9V4uRec=";
-```
+  4 packages built:
+
+- python310Packages.google-cloud-speech
+- python310Packages.google-cloud-speech.dist
+- python311Packages.google-cloud-speech
+- python311Packages.google-cloud-speech.dist

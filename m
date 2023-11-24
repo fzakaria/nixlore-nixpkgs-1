@@ -1,52 +1,32 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] open-watcom-v2: Fix on Darwin
-Date: Fri, 24 Nov 2023 08:52:52 +0000
-Message-ID: <269593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] open-watcom-v2: Fix on Darwin
+Date: Fri, 24 Nov 2023 08:52:53 +0000
+Message-ID: <269593.patch.58f5efed2f23@nixpkgs.nixlore.dev>
+In-Reply-To: <269593@nixpkgs.nixlore.dev>
+References: <269593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269593/commits/58f5efed2f23a08a26ad2ca46286d17949cf9186
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Untested, relying on OfBorg to check it for me.
-
-- First issue (missing C++ symbols when linking) looks related to https://github.com/NixOS/nixpkgs/issues/166205, applying workaround for it.
-- Second issue is that Clang 16, with libc++16, defaults to C++17 with C++17-removed things like `std::auto_ptr` unavailable. I'm checking if adding `-std` flags where needed is trivial, otherwise we'll throw a fat `env.NIX_CFLAGS_COMPILE` at the issue.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269593
-base-commit: fc23c7607944ec7b419d03aa24a8e686ac11a64b
+ pkgs/development/compilers/open-watcom/v2.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/compilers/open-watcom/v2.nix b/pkgs/development/compilers/open-watcom/v2.nix
+index 481c8dabb2d3..0c3165055dbc 100644
+--- a/pkgs/development/compilers/open-watcom/v2.nix
++++ b/pkgs/development/compilers/open-watcom/v2.nix
+@@ -47,6 +47,9 @@ stdenv.mkDerivation rec {
+     ghostscript
+   ];
+ 
++  # Work around https://github.com/NixOS/nixpkgs/issues/166205
++  env.NIX_LDFLAGS = lib.optionalString (stdenv.cc.isClang && stdenv.cc.libcxx != null) "-l${stdenv.cc.libcxx.cxxabi.libName}";
++
+   configurePhase = ''
+     runHook preConfigure
+ 

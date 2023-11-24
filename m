@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AsbjornOlling" <AsbjornOlling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] [DO NOT MERGE] Temporary Plasma 6 integration branch
-Date: Fri, 24 Nov 2023 11:41:41 +0000
-Message-ID: <266868.rc1404262741@nixpkgs.nixlore.dev>
-In-Reply-To: <266868.rc1403464893@nixpkgs.nixlore.dev>
-References: <266868@nixpkgs.nixlore.dev> <266868.rc1403464893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emocli: init at 1.0.0
+Date: Fri, 24 Nov 2023 15:57:48 +0000
+Message-ID: <266900.c1825854765@nixpkgs.nixlore.dev>
+In-Reply-To: <266900@nixpkgs.nixlore.dev>
+References: <266900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#discussion_r1404262741
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266900#issuecomment-1825854765
+X-GitHub-Login: AsbjornOlling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qca/default.nix b/pkgs/development/libraries/qca/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    (lib.cmakeBool "QT6" isQt6)
-> +    # tricks CMake into using this CA bundle file if it is not accessible (in a sandbox)
-> +    "-Dqca_CERTSTORE=/etc/ssl/certs/ca-certificates.crt"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Qt Cryptographic Architecture";
-> +    homepage = "http://delta.affinix.com/qca";
-
-Good catch, then we should not place false leads 
-```suggestion
-    homepage = "https://invent.kde.org/libraries/qca";
-```
+I changed a few things:
+- rely on libc from the stdenv instead of explicitly statically linking musl.
+- write `env.EMOCLI_DATAFILE` instead, for compatibility with structuredAttrs

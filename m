@@ -1,41 +1,52 @@
-From: "Patrick Steinhardt" <ps@pks.im>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal: fix disabling Geo location
-Date: Fri, 24 Nov 2023 06:25:27 +0000
-Message-ID: <269573.patch.f8dd4b46ccc9@nixpkgs.nixlore.dev>
-In-Reply-To: <269573@nixpkgs.nixlore.dev>
-References: <269573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] x2go{server,client}: remove myself as maintainer
+Date: Fri, 24 Nov 2023 06:27:18 +0000
+Message-ID: <269574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269573/commits/f8dd4b46ccc97a15a623c7a3833239d12b1e6e98
-X-GitHub-Login: pks-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269574
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "geoclue" Meson option is defined to have type "feature", which
-means that the set of possible options is "enabled", "disabled" or
-"auto". We pass "false" though when the user has disabled Geo location
-support, which is wrong and causes the build to fail:
+- x2goclient: remove myself as maintainer
+- x2goserver: remove myself as maintainer
 
-> meson.build:1:0: ERROR: Value "false" (of type "string") for combo option "Enable Geoclue support. Needed for location portal" is not one of the choices. Possible choices are (as string): "enabled", "disabled", "auto".
+## Description of changes
 
-This broke in c585543ccd50 (xdg-desktop-portal: 1.16.0 → 1.17.0,
-2023-08-08) where we started using the new Meson-based build system
-instead of the autotools-based one. Fix it by using "disabled" instead.
+I'm no longer using it
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/development/libraries/xdg-desktop-portal/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-index 18b42132e00b..8dea84aac453 100644
---- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-@@ -109,7 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dinstalled-tests=true"
-     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-   ] ++ lib.optionals (!enableGeoLocation) [
--    "-Dgeoclue=false"
-+    "-Dgeoclue=disabled"
-   ];
- 
-   doCheck = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/269574
+base-commit: c80b0906d5d0c27f59368ffc140376b8cccb2b95

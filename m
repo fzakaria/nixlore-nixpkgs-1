@@ -1,42 +1,30 @@
-From: "evalexpr" <evalexpr@users.noreply.github.com>
+From: "Jonathan Wilkins" <jonathan@wilkins.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] khal: no longer broken on Darwin
-Date: Fri, 24 Nov 2023 10:35:31 +0000
-Message-ID: <269607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] khal: no longer broken on Darwin
+Date: Fri, 24 Nov 2023 10:35:32 +0000
+Message-ID: <269607.patch.6224235f2b13@nixpkgs.nixlore.dev>
+In-Reply-To: <269607@nixpkgs.nixlore.dev>
+References: <269607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269607/commits/6224235f2b13ff9d8dbb834f4d78c633e7f230b9
 X-GitHub-Login: evalexpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Khal builds for me on aarch64 Darwin, unsure about x86_64.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This builds for me on aarch64 Darwin, unsure about x86_64.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269607
-base-commit: 19db0e265f166c6c069f836312ba56348da3ce64
+ pkgs/applications/misc/khal/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
+index a8de9a4ddec8..27bf5d1db267 100644
+--- a/pkgs/applications/misc/khal/default.nix
++++ b/pkgs/applications/misc/khal/default.nix
+@@ -86,6 +86,5 @@ python3.pkgs.buildPythonApplication rec {
+     homepage = "http://lostpackets.de/khal/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ gebner ];
+-    broken = stdenv.isDarwin;
+   };
+ }

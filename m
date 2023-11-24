@@ -1,19 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bloaty: 1.1 -> unstable-2023-11-06
-Date: Fri, 24 Nov 2023 11:39:40 +0000
-Message-ID: <268380.r1747804666@nixpkgs.nixlore.dev>
-In-Reply-To: <268380@nixpkgs.nixlore.dev>
-References: <268380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] comfyui: init
+Date: Fri, 24 Nov 2023 12:40:24 +0000
+Message-ID: <268378.rc1404313225@nixpkgs.nixlore.dev>
+In-Reply-To: <268378.rc1401289369@nixpkgs.nixlore.dev>
+References: <268378@nixpkgs.nixlore.dev> <268378.rc1401289369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268380#pullrequestreview-1747804666
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1404313225
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6955,6 +6955,8 @@ with pkgs;
+>  
+>    colormake = callPackage ../development/tools/build-managers/colormake { };
+>  
+> +  comfyui-custom-nodes = recurseIntoAttrs (callPackage ../by-name/co/comfyui/custom-nodes.nix { });
 
-lovely, thank you
+> That wouldn't be too hard, would simplify a LOT of things, and would actually make this PR simpler since we could just put comfyui under pkgs(Cuda|Rocm).
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Anyway, I think it's unreasonable to ask that every package that depends on torch declare two variants.
+Why is it so? To make hydra build and cache both version? Aren't both unfree and thus not cached anyway?

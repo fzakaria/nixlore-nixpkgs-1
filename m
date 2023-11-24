@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] terraform-providers: drop overrides
-Date: Fri, 24 Nov 2023 00:04:49 +0000
-Message-ID: <269389.merged.1700784289@nixpkgs.nixlore.dev>
-In-Reply-To: <269389@nixpkgs.nixlore.dev>
-References: <269389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmospwd: restrict platform to x86_64-linux
+Date: Fri, 24 Nov 2023 00:05:35 +0000
+Message-ID: <269202.merged.1700784335@nixpkgs.nixlore.dev>
+In-Reply-To: <269202@nixpkgs.nixlore.dev>
+References: <269202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269389
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269202
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d53a0c0d04f702ea6df1c0138d89396bcbd38d6.
+Merged into master as 3ccf65f738553bf3d3ee7ebeb2e885c2d9653007.

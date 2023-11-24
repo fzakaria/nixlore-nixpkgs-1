@@ -1,73 +1,40 @@
 From: "Jake Arkinstall" <65358059+jake-arkinstall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] Address suggestions by @sikmir
-Date: Fri, 24 Nov 2023 17:42:28 +0000
-Message-ID: <269686.patch.0c8d85e58c89@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] Address further changes suggested by @sikmir
+Date: Fri, 24 Nov 2023 17:42:29 +0000
+Message-ID: <269686.patch.4aa075d68c9a@nixpkgs.nixlore.dev>
 In-Reply-To: <269686@nixpkgs.nixlore.dev>
 References: <269686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269686/commits/0c8d85e58c89612ea12686b852dfea7c91a4c446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269686/commits/4aa075d68c9af19aea2283ea15a358c9603775f1
 X-GitHub-Login: jake-arkinstall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set wfview to 1.64 rather than the latest commit as suggested, and used
-libsForQt5.callPackage rather than callPackage.
 ---
- pkgs/applications/radio/wfview/default.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix            |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/applications/graphics/qcustomplot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/radio/wfview/default.nix b/pkgs/applications/radio/wfview/default.nix
-index 52ffebe870ef..8bc19b3e7383 100644
---- a/pkgs/applications/radio/wfview/default.nix
-+++ b/pkgs/applications/radio/wfview/default.nix
-@@ -1,12 +1,13 @@
- { stdenv, lib, fetchFromGitLab, qcustomplot, qt5, libopus, eigen, portaudio
- , rtaudio, hidapi, udev, pulseaudio }:
+diff --git a/pkgs/applications/graphics/qcustomplot/default.nix b/pkgs/applications/graphics/qcustomplot/default.nix
+index 9e8052ed64a1..6ee57447c44b 100644
+--- a/pkgs/applications/graphics/qcustomplot/default.nix
++++ b/pkgs/applications/graphics/qcustomplot/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, lib, fetchurl, qt5, gcc, cmake, pkg-config }:
 -stdenv.mkDerivation {
--  name = "wfview";
 +stdenv.mkDerivation rec {
-+  pname = "wfview";
-+  version = "1.64";
-   src = fetchFromGitLab {
-     owner = "eliggett";
-     repo = "wfview";
--    rev = "b68874d32878278e6e84668aaa44534255e7e1f5";
--    sha256 = "fCb7KSHv7J8DHfr4KYUeaR1lbqaI6IYTvU2O8/iejuQ=";
-+    rev = "v${version}";
-+    sha256 = "QdrCji+gktrWfJKf9+yPkmdzfXOMIh4lwG2JA8WVUT8=";
+   pname = "qcustomplot";
+   version = "2.1.1";
+   src = fetchurl {
+-    url = "https://www.qcustomplot.com/release/2.1.1/QCustomPlot-source.tar.gz";
++    url = "https://www.qcustomplot.com/release/${version}/QCustomPlot-source.tar.gz";
+     sha256 = "sha256:Xi0i3sd5248B81fL2yXlT7z5ca2u516ujXrSRESHGC8=";
    };
-   patches = [ ./remove-syscalls.patch ];
-   nativeBuildInputs = [ qt5.qmake qt5.wrapQtAppsHook ];
-@@ -36,7 +37,6 @@ stdenv.mkDerivation {
-     mkdir -p $out/usr/share/wfview/stylesheets;
-     cp $src/resources/wfview.desktop $out/usr/share/applications;
-     cp $src/resources/wfview.png $out/usr/share/icons/hicolor/256x256/apps;
--    cp $src/resources/org.wfview.wfview.metainfo.xml $out/usr/share/metainfo;
-     cp -r $src/qdarkstyle $out/usr/share/wfview/stylesheets;
-   '';
-   qmakeFlags = [ "../wfview.pro" ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 082cc72c51e8..90ca60a46c34 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31853,7 +31853,7 @@ with pkgs;
- 
-   welle-io = libsForQt5.callPackage ../applications/radio/welle-io { };
- 
--  wfview = callPackage ../applications/radio/wfview { };
-+  wfview = libsForQt5.callPackage ../applications/radio/wfview { };
- 
-   wireshark = qt6Packages.callPackage ../applications/networking/sniffers/wireshark {
-     inherit (darwin.apple_sdk_11_0.frameworks) ApplicationServices SystemConfiguration;
-@@ -34899,7 +34899,7 @@ with pkgs;
- 
-   qcomicbook = libsForQt5.callPackage ../applications/graphics/qcomicbook { };
- 
--  qcustomplot = callPackage ../applications/graphics/qcustomplot { };
-+  qcustomplot = libsForQt5.callPackage ../applications/graphics/qcustomplot { };
- 
-   qelectrotech = libsForQt5.callPackage ../applications/misc/qelectrotech { };
- 
+   patches = [ ./add-cmake.patch ];
+   cmakeFlags = [ "-DUSE_QT_VERSION=5" ];
+-  nativeBuildInputs = [ gcc cmake pkg-config ];
++  nativeBuildInputs = [ cmake pkg-config ];
+   dontWrapQtApps = true;
+   buildInputs = [ qt5.qtbase ];
+   meta = with lib; {

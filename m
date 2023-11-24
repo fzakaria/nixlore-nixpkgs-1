@@ -1,15 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: 2.0.5 -> 2.0.14
-Date: Fri, 24 Nov 2023 19:47:39 +0000
-Message-ID: <269652.c1826040488@nixpkgs.nixlore.dev>
-In-Reply-To: <269652@nixpkgs.nixlore.dev>
-References: <269652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] conan: 2.0.5 -> 2.0.14
+Date: Fri, 24 Nov 2023 19:48:49 +0000
+Message-ID: <269704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269652#issuecomment-1826040488
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269704
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Bot-based backport to `release-23.11`, triggered by a label in #269652.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269704
+base-commit: 6f4c768dbd662fa076bd4797f3ddb80b51817c47

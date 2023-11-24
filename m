@@ -1,43 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.sentry-sdk: 1.36.0 -> 1.37.1
-Date: Fri, 24 Nov 2023 23:34:54 +0000
-Message-ID: <269747.patch.122bb3e6daee@nixpkgs.nixlore.dev>
-In-Reply-To: <269747@nixpkgs.nixlore.dev>
-References: <269747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcli: init at 2.0.0
+Date: Fri, 24 Nov 2023 23:34:56 +0000
+Message-ID: <269666.rc1404676395@nixpkgs.nixlore.dev>
+In-Reply-To: <269666@nixpkgs.nixlore.dev>
+References: <269666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269747/commits/122bb3e6daee26ca2368e123bdf84c83adb87ab6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269666#discussion_r1404676395
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/getsentry/sentry-python/compare/refs/tags/1.36.0...1.37.1
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2229,6 +2229,8 @@ with pkgs;
+>  
+>    diff-so-fancy = callPackage ../applications/version-management/diff-so-fancy { };
+>  
+> +  gcli = callPackage ../applications/version-management/gcli { };
 
-Changelog: https://github.com/getsentry/sentry-python/blob/1.37.1/CHANGELOG.md
----
- pkgs/development/python-modules/sentry-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index 1de6ee56adea..cabee11f0d6d 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -41,7 +41,7 @@
- 
- buildPythonPackage rec {
-   pname = "sentry-sdk";
--  version = "1.36.0";
-+  version = "1.37.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-     owner = "getsentry";
-     repo = "sentry-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-4NncvZtBwAyMkfZBm44IubFA+f2bXrGy5HOYr70SoSg=";
-+    hash = "sha256-y1fZe3ql8twSsTl24bP0fqA6myMv71I6IgzOVucbuvM=";
-   };
- 
-   propagatedBuildInputs = [
+The program should be on the `pkgs/by-name/so/some-example/package.nix` hierarchy, as it is the new preferred way of adding packages.
+```suggestion
+```

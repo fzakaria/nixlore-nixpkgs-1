@@ -1,19 +1,19 @@
 From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zs: init at 0.4.1
-Date: Fri, 24 Nov 2023 18:57:58 +0000
-Message-ID: <265245.c1826000067@nixpkgs.nixlore.dev>
+Date: Fri, 24 Nov 2023 18:58:16 +0000
+Message-ID: <265245.r1748340459@nixpkgs.nixlore.dev>
 In-Reply-To: <265245@nixpkgs.nixlore.dev>
 References: <265245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265245#issuecomment-1826000067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265245#pullrequestreview-1748340459
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265245` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- zs
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

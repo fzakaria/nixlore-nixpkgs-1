@@ -1,15 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rpm: declare darwin as badPlatform
-Date: Fri, 24 Nov 2023 20:30:36 +0000
-Message-ID: <268572.merged.1700857836@nixpkgs.nixlore.dev>
+Date: Fri, 24 Nov 2023 20:31:08 +0000
+Message-ID: <268572.c1826066882@nixpkgs.nixlore.dev>
 In-Reply-To: <268572@nixpkgs.nixlore.dev>
 References: <268572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268572
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268572#issuecomment-1826066882
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f45e496dadada6fd788c0466c8d1b85ca6caa36.
+Successfully created backport PR for `release-23.11`:
+- #269711

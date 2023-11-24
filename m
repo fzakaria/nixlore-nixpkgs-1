@@ -1,48 +1,79 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmTools: update debian versions
-Date: Fri, 24 Nov 2023 17:04:32 +0000
-Message-ID: <269677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmTools: update debian versions
+Date: Fri, 24 Nov 2023 17:04:33 +0000
+Message-ID: <269677.patch.7ec994050c91@nixpkgs.nixlore.dev>
+In-Reply-To: <269677@nixpkgs.nixlore.dev>
+References: <269677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269677/commits/7ec994050c91efc414cf4fa16fd78924796bffb6
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-* [Debian 11.8 was released on October 7th, 2023](https://www.debian.org/releases/bullseye/)
-* [Debian 12.2 was released on October 7th, 2023](https://www.debian.org/releases/bookworm/)
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269677
-base-commit: 33576fdfce2d11204067d6cfa99a2f990ef2169a
+ pkgs/build-support/vm/default.nix | 42 +++++++++++++++++++++++--------
+ 1 file changed, 32 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 4ec5531192dc..1184d43ccb2c 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -1034,24 +1034,46 @@ rec {
+     };
+ 
+     debian11i386 = {
+-      name = "debian-11.6-bullseye-i386";
+-      fullName = "Debian 11.6 Bullseye (i386)";
++      name = "debian-11.8-bullseye-i386";
++      fullName = "Debian 11.8 Bullseye (i386)";
+       packagesList = fetchurl {
+-        url = "https://snapshot.debian.org/archive/debian/20230131T034648Z/dists/bullseye/main/binary-i386/Packages.xz";
+-        hash = "sha256-z9eG7RlvelEnZAaeCfIO+XxTZVL3d+zTA7ShU43l/pw=";
++        url = "https://snapshot.debian.org/archive/debian/20231124T031419Z/dists/bullseye/main/binary-i386/Packages.xz";
++        hash = "sha256-0bKSLLPhEC7FB5D1NA2jaQP0wTe/Qp1ddiA/NDVjRaI=";
+       };
+-      urlPrefix = "https://snapshot.debian.org/archive/debian/20230131T034648Z";
++      urlPrefix = "https://snapshot.debian.org/archive/debian/20231124T031419Z";
+       packages = commonDebianPackages;
+     };
+ 
+     debian11x86_64 = {
+-      name = "debian-11.6-bullseye-amd64";
+-      fullName = "Debian 11.6 Bullseye (amd64)";
++      name = "debian-11.8-bullseye-amd64";
++      fullName = "Debian 11.8 Bullseye (amd64)";
+       packagesList = fetchurl {
+-        url = "https://snapshot.debian.org/archive/debian/20230131T034648Z/dists/bullseye/main/binary-amd64/Packages.xz";
+-        hash = "sha256-mz0eCWdn6uWt40OxsSPheHzEnMeLE52yR/vpb48/VF0=";
++        url = "https://snapshot.debian.org/archive/debian/20231124T031419Z/dists/bullseye/main/binary-amd64/Packages.xz";
++        hash = "sha256-CYPsGgQgJZkh3JmbcAQkYDWP193qrkOADOgrMETZIeo=";
+       };
+-      urlPrefix = "https://snapshot.debian.org/archive/debian/20230131T034648Z";
++      urlPrefix = "https://snapshot.debian.org/archive/debian/20231124T031419Z";
++      packages = commonDebianPackages;
++    };
++
++    debian12i386 = {
++      name = "debian-12.2-bookworm-i386";
++      fullName = "Debian 12.2 Bookworm (i386)";
++      packagesList = fetchurl {
++        url = "https://snapshot.debian.org/archive/debian/20231124T031419Z/dists/bookworm/main/binary-i386/Packages.xz";
++        hash = "sha256-OeN9Q2HFM3GsPNhOa4VhM7qpwT66yUNwC+6Z8SbGEeQ=";
++      };
++      urlPrefix = "https://snapshot.debian.org/archive/debian/20231124T031419Z";
++      packages = commonDebianPackages;
++    };
++
++    debian12x86_64 = {
++      name = "debian-12.2-bookworm-amd64";
++      fullName = "Debian 12.2 Bookworm (amd64)";
++      packagesList = fetchurl {
++        url = "https://snapshot.debian.org/archive/debian/20231124T031419Z/dists/bookworm/main/binary-amd64/Packages.xz";
++        hash = "sha256-SZDElRfe9BlBwDlajQB79Qdn08rv8whYoQDeVCveKVs=";
++      };
++      urlPrefix = "https://snapshot.debian.org/archive/debian/20231124T031419Z";
+       packages = commonDebianPackages;
+     };
+   };

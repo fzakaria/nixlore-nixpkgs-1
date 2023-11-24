@@ -1,42 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.1.10 -> 3.1.11
-Date: Fri, 24 Nov 2023 11:43:25 +0000
-Message-ID: <269621.patch.da426647c434@nixpkgs.nixlore.dev>
-In-Reply-To: <269621@nixpkgs.nixlore.dev>
-References: <269621@nixpkgs.nixlore.dev>
+Subject: Re: Kernel panic on kernel 6.1.63 NixOS version 23.05
+Date: Fri, 24 Nov 2023 11:44:42 +0000
+Message-ID: <269603.c1825556563@nixpkgs.nixlore.dev>
+In-Reply-To: <269603@nixpkgs.nixlore.dev>
+References: <269603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269621/commits/da426647c434045527a18807ee882213d28cb02e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269603#issuecomment-1825556563
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.1.10...3.1.11
-
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.1.11
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 24b8f4149d76..654fab55d7ec 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.1.10";
-+  version = "3.1.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     rev = "refs/tags/${version}";
--    hash = "sha256-5p8xROB2aBmYMpYAJvm/3Yxxq+DwcyguokeE/9fPzdU=";
-+    hash = "sha256-BpMjpdZ7kmHGJZSHggUN0NYhhAo+ludMZQYOMxeGnl8=";
-   };
- 
-   patches = [
+You need to take a photo and upload the traceback of the kernel panic - otherwise noone is going to know what's causing this.

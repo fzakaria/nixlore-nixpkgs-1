@@ -1,19 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidious: unstable-2023-11-08 -> unstable-2023-11-21
-Date: Fri, 24 Nov 2023 09:57:40 +0000
-Message-ID: <269514.r1747654598@nixpkgs.nixlore.dev>
-In-Reply-To: <269514@nixpkgs.nixlore.dev>
-References: <269514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.ddterm: unbreak
+Date: Fri, 24 Nov 2023 10:05:18 +0000
+Message-ID: <269211.merged.1700820318@nixpkgs.nixlore.dev>
+In-Reply-To: <269211@nixpkgs.nixlore.dev>
+References: <269211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269514#pullrequestreview-1747654598
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269211
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on my instance, LGTM
-
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+Merged into master as 965d12abf859c9e6a1267b53c78e9051f719c69b.

@@ -1,57 +1,116 @@
-From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
+From: "zzzsyyy" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnome/eog: add jxl support
-Date: Fri, 24 Nov 2023 05:43:53 +0000
-Message-ID: <269563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnome: add `jxl` thumbnails and wallpapers support
+Date: Fri, 24 Nov 2023 05:43:54 +0000
+Message-ID: <269563.patch.7e657b9596dd@nixpkgs.nixlore.dev>
+In-Reply-To: <269563@nixpkgs.nixlore.dev>
+References: <269563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269563/commits/7e657b9596ddf4ce891f2870c177b7bdb6767001
 X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-should after https://github.com/NixOS/nixpkgs/pull/299988
-
-add `jxl` support for `gnome` and `eog`, closed #197005
-
-Testing on gnome(wayland)
-- [x] thumbnails in nautilus works
-- [x] setting jxl wallpaper by `settings` works
-- [x] setting `jxl` wallpaper by context menu works
-- [x] opening jxl using `eog` works
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269563
-base-commit: 666b73468d996a674b908f150ad8e1add83cd489
+ pkgs/desktops/gnome/core/gnome-control-center/default.nix     | 4 +++-
+ pkgs/desktops/gnome/core/gnome-shell/default.nix              | 4 +++-
+ pkgs/desktops/gnome/core/nautilus/default.nix                 | 2 ++
+ .../libraries/xdg-desktop-portal-gnome/default.nix            | 4 +++-
+ 4 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
+index 2042eede7c11..48566ba66945 100644
+--- a/pkgs/desktops/gnome/core/gnome-control-center/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
+@@ -31,6 +31,7 @@
+ , libgudev
+ , libadwaita
+ , libkrb5
++, libjxl
+ , libpulseaudio
+ , libpwquality
+ , librsvg
+@@ -173,10 +174,11 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   postInstall = ''
+-    # Pull in WebP support for gnome-backgrounds.
++    # Pull in WebP and JXL support for gnome-backgrounds.
+     # In postInstall to run before gappsWrapperArgsHook.
+     export GDK_PIXBUF_MODULE_FILE="${gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
+       extraLoaders = [
++        libjxl
+         librsvg
+         webp-pixbuf-loader
+       ];
+diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+index aa74bec26696..3a7da1173977 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+@@ -19,6 +19,7 @@
+ , unzip
+ , shared-mime-info
+ , libgweather
++, libjxl
+ , librsvg
+ , webp-pixbuf-loader
+ , geoclue2
+@@ -188,10 +189,11 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   postInstall = ''
+-    # Pull in WebP support for gnome-backgrounds.
++    # Pull in WebP and JXL support for gnome-backgrounds.
+     # In postInstall to run before gappsWrapperArgsHook.
+     export GDK_PIXBUF_MODULE_FILE="${gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
+       extraLoaders = [
++        libjxl
+         librsvg
+         webp-pixbuf-loader
+       ];
+diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
+index 7e2d44249376..9279d967ccbf 100644
+--- a/pkgs/desktops/gnome/core/nautilus/default.nix
++++ b/pkgs/desktops/gnome/core/nautilus/default.nix
+@@ -19,6 +19,7 @@
+ , shared-mime-info
+ , libnotify
+ , libexif
++, libjxl
+ , libseccomp
+ , librsvg
+ , webp-pixbuf-loader
+@@ -106,6 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gappsWrapperArgs+=(
+       # Thumbnailers
+       --prefix XDG_DATA_DIRS : "${gdk-pixbuf}/share"
++      --prefix XDG_DATA_DIRS : "${libjxl}/share"
+       --prefix XDG_DATA_DIRS : "${librsvg}/share"
+       --prefix XDG_DATA_DIRS : "${webp-pixbuf-loader}/share"
+       --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
+index 11f598b6544b..966109fa0086 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
+@@ -14,6 +14,7 @@
+ , xdg-desktop-portal
+ , wayland
+ , gnome
++, libjxl
+ , librsvg
+ , webp-pixbuf-loader
+ }:
+@@ -50,10 +51,11 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postInstall = ''
+-    # Pull in WebP support for gnome-backgrounds.
++    # Pull in WebP and JXL support for gnome-backgrounds.
+     # In postInstall to run before gappsWrapperArgsHook.
+     export GDK_PIXBUF_MODULE_FILE="${gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
+       extraLoaders = [
++        libjxl
+         librsvg
+         webp-pixbuf-loader
+       ];

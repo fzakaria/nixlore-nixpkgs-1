@@ -1,57 +1,77 @@
 From: "Kamila Borowska" <kamila@borowska.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python3Packages.explorerscript: 0.1.3 -> 0.1.4
-Date: Fri, 24 Nov 2023 18:59:38 +0000
-Message-ID: <269695.patch.b12c0b520684@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python3Packages.tilequant: 0.4.1.post0 -> 1.1.0
+Date: Fri, 24 Nov 2023 18:59:39 +0000
+Message-ID: <269695.patch.37df25da4020@nixpkgs.nixlore.dev>
 In-Reply-To: <269695@nixpkgs.nixlore.dev>
 References: <269695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269695/commits/b12c0b5206843f447871a6964879c2adbfa2b41c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269695/commits/37df25da40203d04dec9b0f3ef95bcf1af3d2bce
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/explorerscript/default.nix          | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/tilequant/default.nix      | 26 +++++++------------
+ 1 file changed, 10 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
-index dea302fb8f3a..476c0cc433fd 100644
---- a/pkgs/development/python-modules/explorerscript/default.nix
-+++ b/pkgs/development/python-modules/explorerscript/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/tilequant/default.nix b/pkgs/development/python-modules/tilequant/default.nix
+index c0d182693553..fe4a748fa238 100644
+--- a/pkgs/development/python-modules/tilequant/default.nix
++++ b/pkgs/development/python-modules/tilequant/default.nix
+@@ -1,44 +1,38 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
+-, gitpython
++, fetchPypi
+ , click
+ , ordered-set
+ , pythonOlder
+ , pillow
+ , sortedcollections
++, setuptools_dso
+ }:
  
  buildPythonPackage rec {
-   pname = "explorerscript";
--  version = "0.1.3";
-+  version = "0.1.4";
+   pname = "tilequant";
+-  version = "0.4.1.post0";
+-  format = "setuptools";
++  version = "1.1.0";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "SkyTemple";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-0U5n7e/utmgOTBuTypkBMeHZR7lji6lFimSjbC7hVRM=";
-+    hash = "sha256-oa9q5k3OREGn6pQiyLy22MNJTiY6Pm+xrwA4DBUhxp0=";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
+ 
+-  src = fetchFromGitHub {
+-    owner = "SkyTemple";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-7vU/AYnX7deOH3PjrseRIj9BUJMWzDlwR3UcMpBRyfc=";
+-    fetchSubmodules = true;
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-uW1g3nlT6Y+1beifo/MOlGxsGL7on/jcAROxSddySHk=";
    };
  
-   nativeBuildInputs = [
-@@ -29,8 +29,8 @@ buildPythonPackage rec {
-     # antlr output is rebuilt in postPatch step.
-     "antlr4-python3-runtime"
-     # igraph > 0.10.4 was marked as incompatible by upstream
--    # due to regression introduced in 0.10.5, which was fixed
--    # in igraph 0.10.6.
-+    # due to a breaking change introduced in 0.10.5. Later versions reverted
-+    # this change, and introduced a deprecation warning instead.
-     #
-     # https://github.com/igraph/python-igraph/issues/693
-     "igraph"
-@@ -61,6 +61,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/SkyTemple/explorerscript";
-     description = "A programming language + compiler/decompiler for creating scripts for Pokémon Mystery Dungeon Explorers of Sky";
-     license = licenses.mit;
--    maintainers = with maintainers; [ xfix ];
-+    maintainers = with maintainers; [ marius851000 xfix ];
-   };
- }
+-  buildInputs = [
+-    gitpython
+-  ];
+-
+   propagatedBuildInputs = [
+     click
+     ordered-set
+     pillow
+     sortedcollections
++    setuptools_dso
+   ];
+ 
+   doCheck = false; # there are no tests
+ 
+   pythonImportsCheck = [
+-    "skytemple_tilequant"
++    "tilequant"
+   ];
+ 
+   meta = with lib; {

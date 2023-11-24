@@ -1,83 +1,15 @@
-From: "aleksana" <me@aleksana.moe>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valent: unstable-2023-08-26 -> unstable-2023-11-11
-Date: Fri, 24 Nov 2023 15:34:36 +0000
-Message-ID: <269663.patch.5b44443d4b01@nixpkgs.nixlore.dev>
-In-Reply-To: <269663@nixpkgs.nixlore.dev>
-References: <269663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river: 0.2.4 -> 0.2.5, rivercarro: 0.1.4 -> 0.3.0
+Date: Fri, 24 Nov 2023 15:34:46 +0000
+Message-ID: <269623.merged.1700840086@nixpkgs.nixlore.dev>
+In-Reply-To: <269623@nixpkgs.nixlore.dev>
+References: <269623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269663/commits/5b44443d4b01b22b3246e7ad939f3e4faae5319a
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269623
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/valent/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/misc/valent/default.nix b/pkgs/applications/misc/valent/default.nix
-index e60803e5b6ee..75318acda6cc 100644
---- a/pkgs/applications/misc/valent/default.nix
-+++ b/pkgs/applications/misc/valent/default.nix
-@@ -5,7 +5,6 @@
- , meson
- , ninja
- , pkg-config
--, vala
- , wrapGAppsHook4
- , evolution-data-server-gtk4
- , glib
-@@ -14,7 +13,7 @@
- , gst_all_1
- , json-glib
- , libadwaita
--, libpeas
-+, libpeas2
- , libportal-gtk4
- , pulseaudio
- , sqlite
-@@ -22,14 +21,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "valent";
--  version = "unstable-2023-08-26";
-+  version = "unstable-2023-11-11";
- 
-   src = fetchFromGitHub {
-     owner = "andyholmes";
-     repo = "valent";
--    rev = "89d1e5a0312a0371bfcd9a95486805917c3729c0";
-+    rev = "51bca834b1c52a1cc49b79fe79d45dfcd9113c02";
-     fetchSubmodules = true;
--    hash = "sha256-28l+SkjVQkOA/5f5nT5BbqIV2BrMLmSK/YtDGYl1xjQ=";
-+    hash = "sha256-jmhio/vS+w37IW81XgV4xfb/6ralMgAlwi3zigr4t20=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,7 +36,6 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkg-config
--    vala
-     wrapGAppsHook4
-   ];
- 
-@@ -50,7 +48,7 @@ stdenv.mkDerivation rec {
-     gst_all_1.gst-plugins-base
-     json-glib
-     libadwaita
--    libpeas
-+    libpeas2
-     libportal-gtk4
-     pulseaudio
-     sqlite
-@@ -58,6 +56,8 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dplugin_bluez=true"
-+    # FIXME: libpeas2 (and libpeas) not compiled with -Dvapi=true
-+    "-Dvapi=false"
-   ];
- 
-   meta = with lib; {
+Merged into master as b2063364e120e14ea5a120bd144ab75a1a3b83f5.

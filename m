@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gnome.zenity (cross-compile to aarch64-linux)
-Date: Fri, 24 Nov 2023 20:33:40 +0000
-Message-ID: <269706.c1826067986@nixpkgs.nixlore.dev>
-In-Reply-To: <269706@nixpkgs.nixlore.dev>
-References: <269706@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gnomeExtensions.gsconnect_55_=E2=86=92_56?=
+Date: Fri, 24 Nov 2023 20:35:58 +0000
+Message-ID: <269566.c1826068916@nixpkgs.nixlore.dev>
+In-Reply-To: <269566@nixpkgs.nixlore.dev>
+References: <269566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269706#issuecomment-1826067986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269566#issuecomment-1826068916
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That looks more like a Qt issue.
+https://github.com/NixOS/nixpkgs/pull/269668

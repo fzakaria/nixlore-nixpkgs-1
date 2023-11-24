@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] stdenv Rust fixes
-Date: Fri, 24 Nov 2023 14:56:50 +0000
-Message-ID: <269615.merged.1700837810@nixpkgs.nixlore.dev>
-In-Reply-To: <269615@nixpkgs.nixlore.dev>
-References: <269615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxGTK32: fix console crash
+Date: Fri, 24 Nov 2023 15:05:46 +0000
+Message-ID: <269587.c1825797186@nixpkgs.nixlore.dev>
+In-Reply-To: <269587@nixpkgs.nixlore.dev>
+References: <269587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269615
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269587#issuecomment-1825797186
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as fa2be23fe02649acce5f1d6c4c5e81c3a083ef02.
+oh, why does this target `NixOS:staging`?

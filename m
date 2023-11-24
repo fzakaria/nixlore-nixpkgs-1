@@ -1,40 +1,31 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/30] remote-exec: pin pydantic_1
-Date: Fri, 24 Nov 2023 13:07:48 +0000
-Message-ID: <269633.patch.f2417e3573e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/30] stacs: pin pydantic_1
+Date: Fri, 24 Nov 2023 13:07:49 +0000
+Message-ID: <269633.patch.01fc3051548b@nixpkgs.nixlore.dev>
 In-Reply-To: <269633@nixpkgs.nixlore.dev>
 References: <269633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269633/commits/f2417e3573e799f664a2ad461770570d9eebd195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269633/commits/01fc3051548b4ca610c589f61356a3025117a963
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/remote-exec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/stacs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/remote-exec/default.nix b/pkgs/tools/misc/remote-exec/default.nix
-index afedab81cbd6..557bde26c465 100644
---- a/pkgs/tools/misc/remote-exec/default.nix
-+++ b/pkgs/tools/misc/remote-exec/default.nix
-@@ -3,7 +3,7 @@
- , fetchFromGitHub
- , buildPythonApplication
- , click
--, pydantic
-+, pydantic_1
- , toml
- , watchdog
- , pytestCheckHook
-@@ -29,7 +29,7 @@ buildPythonApplication rec {
+diff --git a/pkgs/tools/security/stacs/default.nix b/pkgs/tools/security/stacs/default.nix
+index 672cd082849c..205d85f0622e 100644
+--- a/pkgs/tools/security/stacs/default.nix
++++ b/pkgs/tools/security/stacs/default.nix
+@@ -20,7 +20,7 @@ python3.pkgs.buildPythonApplication rec {
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = with python3.pkgs; [
      click
 -    pydantic
 +    pydantic_1
-     toml
-     watchdog
+     typing-extensions
+     yara-python
    ];

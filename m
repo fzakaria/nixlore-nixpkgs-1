@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabianpage" <fabianpage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: 3.23.3 -> 3.23.8
-Date: Fri, 24 Nov 2023 10:38:04 +0000
-Message-ID: <269006.c1825471034@nixpkgs.nixlore.dev>
-In-Reply-To: <269006@nixpkgs.nixlore.dev>
-References: <269006@nixpkgs.nixlore.dev>
+Subject: Re: clj-kondo attempting to access graalvm-ce
+Date: Fri, 24 Nov 2023 11:19:16 +0000
+Message-ID: <269029.c1825526581@nixpkgs.nixlore.dev>
+In-Reply-To: <269029@nixpkgs.nixlore.dev>
+References: <269029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269006#issuecomment-1825471034
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269029#issuecomment-1825526581
+X-GitHub-Login: fabianpage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2961
+i have the same problem with clojure-lsp. Should it be possible to apply the same fix there?

@@ -1,38 +1,31 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] cudaPackages: bump the default 11 -> 12
-Date: Fri, 24 Nov 2023 13:27:39 +0000
-Message-ID: <269639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] cudaPackages_12: 12.0 -> 12.2
+Date: Fri, 24 Nov 2023 13:27:40 +0000
+Message-ID: <269639.patch.7d161de78111@nixpkgs.nixlore.dev>
+In-Reply-To: <269639@nixpkgs.nixlore.dev>
+References: <269639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269639/commits/7d161de78111dead45620ab77f7f97d99d044659
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-WIP. Addresses https://github.com/NixOS/nixpkgs/issues/222778
-
-## Things done
-
-- [ ] Check cudnn compatibility
-- [ ] Check eval
-- [ ] `nixpkgs-review --extra-nixpkgs-config '{ cudaSupport = true; }'`
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-- [ ] Backport everything except the major version bump itself
-
-@NixOS/cuda-maintainers
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269639
-base-commit: cec578e2b429bf59855063760d668cae355adb6d
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d156a6715ea..33fa22066ba3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7318,7 +7318,7 @@ with pkgs;
+   cudaPackages_12_1 = callPackage ./cuda-packages.nix { cudaVersion = "12.1"; };
+   cudaPackages_12_2 = callPackage ./cuda-packages.nix { cudaVersion = "12.2"; };
+   cudaPackages_12_3 = callPackage ./cuda-packages.nix { cudaVersion = "12.3"; };
+-  cudaPackages_12 = recurseIntoAttrs cudaPackages_12_0;
++  cudaPackages_12 = cudaPackages_12_2; # Latest supported by cudnn
+ 
+   # Use the older cudaPackages for tensorflow and jax, as determined by cudnn
+   # compatibility: https://www.tensorflow.org/install/source#gpu

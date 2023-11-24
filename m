@@ -1,40 +1,52 @@
-From: "agagniere" <agagniere@users.noreply.github.com>
+From: "Antoine" <antoine.gagniere@orolia2s.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conan: 2.0.5 -> 2.0.14
-Date: Fri, 24 Nov 2023 14:30:23 +0000
-Message-ID: <269652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conan: 2.0.5 -> 2.0.14
+Date: Fri, 24 Nov 2023 14:30:24 +0000
+Message-ID: <269652.patch.70ff5c1a9b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <269652@nixpkgs.nixlore.dev>
+References: <269652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269652/commits/70ff5c1a9b7fae2dc8d10ecfc0214e5bb6f52c7f
 X-GitHub-Login: agagniere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/conan-io/conan/releases/tag/2.0.14
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage) (tried but it froze my PC, it seems it fills the RAM)
-
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269652
-base-commit: 81ca4c3e22f912a5e3c7f292b623e96a308e20e1
+ pkgs/development/tools/build-managers/conan/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+index 9ea57a27f027..a0069cdfda5d 100644
+--- a/pkgs/development/tools/build-managers/conan/default.nix
++++ b/pkgs/development/tools/build-managers/conan/default.nix
+@@ -9,14 +9,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "conan";
+-  version = "2.0.5";
++  version = "2.0.14";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "conan-io";
+     repo = "conan";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-+ohUOQ9WBER/X0TDklf/qZCm9LhM1I1QRmED4FnkweM=";
++    hash = "sha256-zPN6OlEWYc/OvUb7LHF1/mZYrieG8n2bLcZ/IzwlvtE=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [
+@@ -45,11 +45,6 @@ python3.pkgs.buildPythonApplication rec {
+     pyopenssl
+   ];
+ 
+-  pythonRelaxDeps = [
+-    # This can be removed once conan is updated to 2.0.7+
+-    "PyYAML"
+-  ];
+-
+   nativeCheckInputs = [
+     git
+     pkg-config

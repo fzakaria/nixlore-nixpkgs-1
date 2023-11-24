@@ -1,19 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Remove more GraalVM references
-Date: Fri, 24 Nov 2023 10:18:10 +0000
-Message-ID: <269479.r1747687070@nixpkgs.nixlore.dev>
-In-Reply-To: <269479@nixpkgs.nixlore.dev>
-References: <269479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
+Date: Fri, 24 Nov 2023 10:29:14 +0000
+Message-ID: <269551.rc1404195395@nixpkgs.nixlore.dev>
+In-Reply-To: <269551.patch.0863f6d2da0b@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev> <269551.patch.0863f6d2da0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269479#pullrequestreview-1747687070
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1404195395
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/config/stub-ld.nix b/nixos/modules/config/stub-ld.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +
+> +    #include <stdio.h>
+> +
+> +    int main() {
+> +      fwrite(message, sizeof(unsigned char), message_len, stderr);
+> +      return 1;
+> +    }
+> +    EOF
 
-I thought this was less widespread than this.
-
-If this is affecting all binaries the best way to fix is to add it to the `buildGraalvmNativeImage` builder instead.
+Perhaps it'd be simpler to read the message from a file.

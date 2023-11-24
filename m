@@ -1,51 +1,57 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "Dawid Dziurla" <dawidd0811@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.pano: refresh patch
-Date: Fri, 24 Nov 2023 08:20:30 +0000
-Message-ID: <269588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.pano: refresh patch
+Date: Fri, 24 Nov 2023 08:20:31 +0000
+Message-ID: <269588.patch.2b2e00caecac@nixpkgs.nixlore.dev>
+In-Reply-To: <269588@nixpkgs.nixlore.dev>
+References: <269588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269588/commits/2b2e00caecac8799bb03bbc76da63833606ecfb2
 X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes: https://github.com/NixOS/nixpkgs/issues/269558
-
-~~Draft for now, because I didn't test the change on a live system.~~
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269588
-base-commit: fdbeeb3547695bb01c638f2c95368eb59c86961c
+ .../pano_at_elhan.io.patch                    | 31 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/pano_at_elhan.io.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/pano_at_elhan.io.patch
+index 448418d573ca..d5b61dba99aa 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/pano_at_elhan.io.patch
++++ b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/pano_at_elhan.io.patch
+@@ -1,10 +1,27 @@
++diff --git a/__nix-prepend-search-paths.js b/__nix-prepend-search-paths.js
++new file mode 100644
++index 0000000..bf3071b
++--- /dev/null
+++++ b/__nix-prepend-search-paths.js
++@@ -0,0 +1,3 @@
+++import GIRepository from 'gi://GIRepository';
+++GIRepository.Repository.prepend_search_path('@gsound@/lib/girepository-1.0');
+++GIRepository.Repository.prepend_search_path('@libgda@/lib/girepository-1.0');
+ diff --git a/extension.js b/extension.js
+-index 26561f2..01209e7 100644
++index a3d6741..6a38850 100644
+ --- a/extension.js
+ +++ b/extension.js
+-@@ -1,3 +1,5 @@
+-+imports.gi.GIRepository.Repository.prepend_search_path('@gsound@/lib/girepository-1.0')
+-+imports.gi.GIRepository.Repository.prepend_search_path('@libgda@/lib/girepository-1.0')
+- 
+- try {
+- 
++@@ -1,3 +1,4 @@
+++import './__nix-prepend-search-paths.js';
++ import Gio from 'gi://Gio';
++ import GLib from 'gi://GLib';
++ import Shell from 'gi://Shell';
++diff --git a/prefs.js b/prefs.js
++index 5dd94eb..634b2ef 100644
++--- a/prefs.js
+++++ b/prefs.js
++@@ -1,3 +1,4 @@
+++import './__nix-prepend-search-paths.js';
++ import Gdk from 'gi://Gdk';
++ import Gtk from 'gi://Gtk';
++ import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';

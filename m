@@ -1,15 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/invidious: cleanup, allow for easy scaling and load balancing, add http3-ytproxy
-Date: Fri, 24 Nov 2023 10:06:57 +0000
-Message-ID: <265857.c1825431458@nixpkgs.nixlore.dev>
-In-Reply-To: <265857@nixpkgs.nixlore.dev>
-References: <265857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.taskw: support relative paths in taskrc
+Date: Fri, 24 Nov 2023 21:35:40 +0000
+Message-ID: <265899.merged.1700861740@nixpkgs.nixlore.dev>
+In-Reply-To: <265899@nixpkgs.nixlore.dev>
+References: <265899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265857#issuecomment-1825431458
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265899
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated so the database changes now only apply by default for `system.stateVersion >= 24.05`.
+Merged into master as 61c5728e7e502e3f57fa3d79d597f622a0394f1d.

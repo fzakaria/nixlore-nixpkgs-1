@@ -1,200 +1,49 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.meta: Avoid attrset allocation in platformMatch
-Date: Fri, 24 Nov 2023 13:21:01 +0000
-Message-ID: <269637.patch.4b4d4138177f@nixpkgs.nixlore.dev>
-In-Reply-To: <269637@nixpkgs.nixlore.dev>
-References: <269637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] envfs: 1.0.1 -> 1.0.2
+Date: Fri, 24 Nov 2023 13:21:21 +0000
+Message-ID: <269638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269637/commits/4b4d4138177fd467cd8e726470824afac6ad3df5
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269638
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Benchmarks (`nix-instantiate ./. -A python3`)
+Diff: https://github.com/Mic92/envfs/compare/1.0.1...1.0.2
 
-- Before
-``` json
-{
-  "cpuTime": 0.30625399947166443,
-  "envs": {
-    "bytes": 4484216,
-    "elements": 221443,
-    "number": 169542
-  },
-  "gc": {
-    "heapSize": 402915328,
-    "totalBytes": 53091024
-  },
-  "list": {
-    "bytes": 749424,
-    "concats": 4242,
-    "elements": 93678
-  },
-  "nrAvoided": 253991,
-  "nrFunctionCalls": 149848,
-  "nrLookups": 49614,
-  "nrOpUpdateValuesCopied": 1588326,
-  "nrOpUpdates": 10106,
-  "nrPrimOpCalls": 130356,
-  "nrThunks": 359013,
-  "sets": {
-    "bytes": 30432320,
-    "elements": 1860540,
-    "number": 41480
-  },
-  "sizes": {
-    "Attr": 16,
-    "Bindings": 16,
-    "Env": 16,
-    "Value": 24
-  },
-  "symbols": {
-    "bytes": 236218,
-    "number": 24459
-  },
-  "values": {
-    "bytes": 10504632,
-    "number": 437693
-  }
-}
-```
+## Description of changes
 
-- After
-```
-{
-  "cpuTime": 0.29695799946784973,
-  "envs": {
-    "bytes": 3296712,
-    "elements": 169055,
-    "number": 121517
-  },
-  "gc": {
-    "heapSize": 402915328,
-    "totalBytes": 49044992
-  },
-  "list": {
-    "bytes": 504928,
-    "concats": 4242,
-    "elements": 63116
-  },
-  "nrAvoided": 175403,
-  "nrFunctionCalls": 110554,
-  "nrLookups": 44907,
-  "nrOpUpdateValuesCopied": 1588326,
-  "nrOpUpdates": 10106,
-  "nrPrimOpCalls": 82330,
-  "nrThunks": 306625,
-  "sets": {
-    "bytes": 29943328,
-    "elements": 1843076,
-    "number": 28382
-  },
-  "sizes": {
-    "Attr": 16,
-    "Bindings": 16,
-    "Env": 16,
-    "Value": 24
-  },
-  "symbols": {
-    "bytes": 236218,
-    "number": 24459
-  },
-  "values": {
-    "bytes": 9037752,
-    "number": 376573
-  }
-}
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- lib/meta.nix       | 32 ++++++++++++++++++++++----------
- lib/tests/misc.nix | 20 ++++++++++++++++++++
- 2 files changed, 42 insertions(+), 10 deletions(-)
-
-diff --git a/lib/meta.nix b/lib/meta.nix
-index 2e817c42327d..1a43016d27c4 100644
---- a/lib/meta.nix
-+++ b/lib/meta.nix
-@@ -3,6 +3,11 @@
- 
- { lib }:
- 
-+let
-+  inherit (lib) matchAttrs any all;
-+  inherit (builtins) isString;
-+
-+in
- rec {
- 
- 
-@@ -83,14 +88,21 @@ rec {
-      We can inject these into a pattern for the whole of a structured platform,
-      and then match that.
-   */
--  platformMatch = platform: elem: let
--      pattern =
--        if builtins.isString elem
--        then { system = elem; }
--        else if elem?parsed
--        then elem
--        else { parsed = elem; };
--    in lib.matchAttrs pattern platform;
-+  platformMatch = platform: elem: (
-+    # Check with simple string comparison if elem was a string.
-+    #
-+    # The majority of comparisons done with this function will be against meta.platforms
-+    # which contains a simple platform string.
-+    #
-+    # Avoiding an attrset allocation results in significant  performance gains (~2-30) across the board in OfBorg
-+    # because this is a hot path for nixpkgs.
-+    if isString elem then platform ? system && elem == platform.system
-+    else matchAttrs (
-+      # Normalize platform attrset.
-+      if elem ? parsed then elem
-+      else { parsed = elem; }
-+    ) platform
-+  );
- 
-   /* Check if a package is available on a given platform.
- 
-@@ -102,8 +114,8 @@ rec {
-        2. None of `meta.badPlatforms` pattern matches the given platform.
-   */
-   availableOn = platform: pkg:
--    ((!pkg?meta.platforms) || lib.any (platformMatch platform) pkg.meta.platforms) &&
--    lib.all (elem: !platformMatch platform elem) (pkg.meta.badPlatforms or []);
-+    ((!pkg?meta.platforms) || any (platformMatch platform) pkg.meta.platforms) &&
-+    all (elem: !platformMatch platform elem) (pkg.meta.badPlatforms or []);
- 
-   /* Get the corresponding attribute in lib.licenses
-      from the SPDX ID.
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 06cb5e763e2c..8f4a37149d92 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -1948,4 +1948,24 @@ runTests {
-   testGetExe'FailureSecondArg = testingThrow (
-     getExe' { type = "derivation"; } "dir/executable"
-   );
-+
-+  testPlatformMatch = {
-+    expr = meta.platformMatch { system = "x86_64-linux"; } "x86_64-linux";
-+    expected = true;
-+  };
-+
-+  testPlatformMatchAttrs = {
-+    expr = meta.platformMatch (systems.elaborate "x86_64-linux") (systems.elaborate "x86_64-linux").parsed;
-+    expected = true;
-+  };
-+
-+  testPlatformMatchNoMatch = {
-+    expr = meta.platformMatch { system = "x86_64-darwin"; } "x86_64-linux";
-+    expected = false;
-+  };
-+
-+  testPlatformMatchMissingSystem = {
-+    expr = meta.platformMatch { } "x86_64-linux";
-+    expected = false;
-+  };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/269638
+base-commit: 7049e9c7a31fe70accd23ad06b69366a5280e9e5

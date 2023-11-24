@@ -1,19 +1,17 @@
-From: "sagehane" <sagehane@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: portals.conf(5) not installed
-Date: Fri, 24 Nov 2023 16:49:22 +0000
-Message-ID: <269577.c1825913027@nixpkgs.nixlore.dev>
-In-Reply-To: <269577@nixpkgs.nixlore.dev>
-References: <269577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: 1.3 -> 1.5
+Date: Fri, 24 Nov 2023 16:52:01 +0000
+Message-ID: <269673.c1825915263@nixpkgs.nixlore.dev>
+In-Reply-To: <269673@nixpkgs.nixlore.dev>
+References: <269673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269577#issuecomment-1825913027
-X-GitHub-Login: sagehane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269673#issuecomment-1825915263
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just checked and `/nix/store/hgynmw3z684rcfk1418kdll49py8qkij-xdg-desktop-portal-1.18.1/share/man/man5/portals.conf.5.gz` is a valid path on my setup but it doesn't seem to symlink into `/run/current-system/sw/share/man/man5`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`MANPATH=/nix/store/hgynmw3z684rcfk1418kdll49py8qkij-xdg-desktop-portal-1.18.1/share/man man portals.conf` works fine.
-
-Calling `nix shell nixpkgs#xdg-desktop-portal` and then `man portals.conf` works too.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2962

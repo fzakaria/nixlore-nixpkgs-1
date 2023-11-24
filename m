@@ -1,35 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: the norg-meta grammar
-Date: Fri, 24 Nov 2023 13:47:34 +0000
-Message-ID: <269644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-23.11] python3Packages.numpy: fix cross compilation
+Date: Fri, 24 Nov 2023 13:55:21 +0000
+Message-ID: <269645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269644
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269645
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `staging-23.11`, triggered by a label in #268587.
 
-I've recently watched the videos on norg https://github.com/nvim-neorg/neorg and found the plugin very code. At some point though I had an error because my system was missing this treesitter grammar:
-https://github.com/nvim-neorg/tree-sitter-norg-meta
-
-It doesn't seem packaged yet (I checked unstable).
-
-**Metadata**
-
-* homepage URL: https://github.com/nvim-neorg/tree-sitter-norg-meta
-* source URL: https://github.com/nvim-neorg/tree-sitter-norg-meta
-* license: mit
-* platforms: unix, linux, darwin, ...
-
-**Priorities**
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/269644
+GitHub: https://github.com/NixOS/nixpkgs/pull/269645
+base-commit: 612b005233da5e683d6b7127c39053d9c53d0ed1

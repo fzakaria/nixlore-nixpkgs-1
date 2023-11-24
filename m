@@ -1,47 +1,175 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Migrate to by-name
-Date: Fri, 24 Nov 2023 18:36:00 +0000
-Message-ID: <269692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libpkgconf: migrate to by-name
+Date: Fri, 24 Nov 2023 18:36:01 +0000
+Message-ID: <269692.patch.865edde4f218@nixpkgs.nixlore.dev>
+In-Reply-To: <269692@nixpkgs.nixlore.dev>
+References: <269692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269692/commits/865edde4f218c5fd6f03b1a59dc793aafd11facf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269692
-base-commit: d2f4d3b7aff7efd236f0651bbb7f21fa395ca7af
+ pkgs/by-name/li/libpkgconf/package.nix        | 61 +++++++++++++++++++
+ .../tools/misc/pkgconf/default.nix            | 61 -------------------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 63 insertions(+), 63 deletions(-)
+ create mode 100644 pkgs/by-name/li/libpkgconf/package.nix
+ delete mode 100644 pkgs/development/tools/misc/pkgconf/default.nix
+
+diff --git a/pkgs/by-name/li/libpkgconf/package.nix b/pkgs/by-name/li/libpkgconf/package.nix
+new file mode 100644
+index 000000000000..f58bcd4b5edf
+--- /dev/null
++++ b/pkgs/by-name/li/libpkgconf/package.nix
+@@ -0,0 +1,61 @@
++{ lib
++, stdenv
++, fetchurl
++, removeReferencesTo
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pkgconf";
++  version = "2.1.0";
++
++  src = fetchurl {
++    url = "https://distfiles.dereferenced.org/pkgconf/pkgconf-${finalAttrs.version}.tar.xz";
++    hash = "sha256-Jm1YYe5RxSvHECk6HTZiKuFtBI1x7FYDSgLrnPlnd2E=";
++  };
++
++  outputs = [ "out" "lib" "dev" "man" "doc" ];
++
++  nativeBuildInputs = [ removeReferencesTo ];
++
++  enableParallelBuilding = true;
++
++  # Debian has outputs like these too
++  # (https://packages.debian.org/source/bullseye/pkgconf), so it is safe to
++  # remove those references
++  postFixup = ''
++    remove-references-to \
++      -t "${placeholder "out"}" \
++      "${placeholder "lib"}"/lib/*
++    remove-references-to \
++      -t "${placeholder "dev"}" \
++      "${placeholder "lib"}"/lib/* \
++      "${placeholder "out"}"/bin/*
++  ''
++  # Move back share/aclocal. Yes, this normally goes in the dev output for good
++  # reason, but in this case the dev output is for the `libpkgconf` library,
++  # while the aclocal stuff is for the tool. The tool is already for use during
++  # development, so there is no reason to have separate "dev-bin" and "dev-lib"
++  # outputs or something.
++  + ''
++    mv ${placeholder "dev"}/share ${placeholder "out"}
++  '';
++
++  meta = {
++    homepage = "https://github.com/pkgconf/pkgconf";
++    description = "Package compiler and linker metadata toolkit";
++    longDescription = ''
++      pkgconf is a program which helps to configure compiler and linker flags
++      for development libraries. It is similar to pkg-config from
++      freedesktop.org.
++
++      libpkgconf is a library which provides access to most of pkgconf's
++      functionality, to allow other tooling such as compilers and IDEs to
++      discover and use libraries configured by pkgconf.
++    '';
++    changelog = "https://github.com/pkgconf/pkgconf/blob/pkgconf-${finalAttrs.version}/NEWS";
++    license = lib.licenses.isc;
++    mainProgram = "pkgconf";
++    maintainers = with lib.maintainers; [ zaninime AndersonTorres ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/development/tools/misc/pkgconf/default.nix b/pkgs/development/tools/misc/pkgconf/default.nix
+deleted file mode 100644
+index f58bcd4b5edf..000000000000
+--- a/pkgs/development/tools/misc/pkgconf/default.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, removeReferencesTo
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "pkgconf";
+-  version = "2.1.0";
+-
+-  src = fetchurl {
+-    url = "https://distfiles.dereferenced.org/pkgconf/pkgconf-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Jm1YYe5RxSvHECk6HTZiKuFtBI1x7FYDSgLrnPlnd2E=";
+-  };
+-
+-  outputs = [ "out" "lib" "dev" "man" "doc" ];
+-
+-  nativeBuildInputs = [ removeReferencesTo ];
+-
+-  enableParallelBuilding = true;
+-
+-  # Debian has outputs like these too
+-  # (https://packages.debian.org/source/bullseye/pkgconf), so it is safe to
+-  # remove those references
+-  postFixup = ''
+-    remove-references-to \
+-      -t "${placeholder "out"}" \
+-      "${placeholder "lib"}"/lib/*
+-    remove-references-to \
+-      -t "${placeholder "dev"}" \
+-      "${placeholder "lib"}"/lib/* \
+-      "${placeholder "out"}"/bin/*
+-  ''
+-  # Move back share/aclocal. Yes, this normally goes in the dev output for good
+-  # reason, but in this case the dev output is for the `libpkgconf` library,
+-  # while the aclocal stuff is for the tool. The tool is already for use during
+-  # development, so there is no reason to have separate "dev-bin" and "dev-lib"
+-  # outputs or something.
+-  + ''
+-    mv ${placeholder "dev"}/share ${placeholder "out"}
+-  '';
+-
+-  meta = {
+-    homepage = "https://github.com/pkgconf/pkgconf";
+-    description = "Package compiler and linker metadata toolkit";
+-    longDescription = ''
+-      pkgconf is a program which helps to configure compiler and linker flags
+-      for development libraries. It is similar to pkg-config from
+-      freedesktop.org.
+-
+-      libpkgconf is a library which provides access to most of pkgconf's
+-      functionality, to allow other tooling such as compilers and IDEs to
+-      discover and use libraries configured by pkgconf.
+-    '';
+-    changelog = "https://github.com/pkgconf/pkgconf/blob/pkgconf-${finalAttrs.version}/NEWS";
+-    license = lib.licenses.isc;
+-    mainProgram = "pkgconf";
+-    maintainers = with lib.maintainers; [ zaninime AndersonTorres ];
+-    platforms = lib.platforms.all;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ceb5ff5180b7..434166227783 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19775,12 +19775,12 @@ with pkgs;
+ 
+   pmccabe = callPackage ../development/tools/misc/pmccabe { };
+ 
+-  pkgconf-unwrapped = callPackage ../development/tools/misc/pkgconf { };
++  pkgconf-unwrapped = libpkgconf;
++
+   pkgconf = callPackage ../build-support/pkg-config-wrapper {
+     pkg-config = pkgconf-unwrapped;
+     baseBinName = "pkgconf";
+   };
+-  libpkgconf = pkgconf-unwrapped;
+ 
+   pkg-config-unwrapped = callPackage ../development/tools/misc/pkg-config { };
+   pkg-config = callPackage ../build-support/pkg-config-wrapper {

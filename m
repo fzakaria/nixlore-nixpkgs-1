@@ -1,16 +1,20 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gnome.zenity (cross-compile to aarch64-linux)
+Subject: [PATCH 0/1] [Backport release-23.11] treewide: add mainProgram (pt. 2)
 Date: Fri, 24 Nov 2023 20:01:35 +0000
-Message-ID: <269706.c1826049240@nixpkgs.nixlore.dev>
-In-Reply-To: <269706@nixpkgs.nixlore.dev>
-References: <269706@nixpkgs.nixlore.dev>
+Message-ID: <269707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269706#issuecomment-1826049240
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269707
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notifying GNOME maintainers:
-@bobby285271 @hedning @jtojnar @dasj19 @amaxine
+Bot-based backport to `release-23.11`, triggered by a label in #269501.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269707
+base-commit: 6f4c768dbd662fa076bd4797f3ddb80b51817c47

@@ -1,15 +1,19 @@
-From: "Lillian-Violet" <Lillian-Violet@users.noreply.github.com>
+From: "jcf" <jcf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update azuredatastudio
-Date: Fri, 24 Nov 2023 13:25:26 +0000
-Message-ID: <269201.closed.1700832326@nixpkgs.nixlore.dev>
-In-Reply-To: <269201@nixpkgs.nixlore.dev>
-References: <269201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Remove more GraalVM references
+Date: Fri, 24 Nov 2023 13:25:45 +0000
+Message-ID: <269479.c1825675510@nixpkgs.nixlore.dev>
+In-Reply-To: <269479@nixpkgs.nixlore.dev>
+References: <269479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269201
-X-GitHub-Login: Lillian-Violet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269479#issuecomment-1825675510
+X-GitHub-Login: jcf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I thought this was less widespread than this.
+> 
+> If this is affecting all binaries the best way to fix is to add it to the `buildGraalvmNativeImage` builder instead.
+
+@thiagokokada I’ll see what I can later today. Watch this space!

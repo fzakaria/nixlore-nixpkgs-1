@@ -1,37 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: better retrieval of "parallel" setting in maintainers/scripts/rebuild-amount.sh
-Date: Fri, 24 Nov 2023 11:26:26 +0000
-Message-ID: <269616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: add the `wrapGAppsHook`
+Date: Fri, 24 Nov 2023 11:28:15 +0000
+Message-ID: <269594.r1747789989@nixpkgs.nixlore.dev>
+In-Reply-To: <269594@nixpkgs.nixlore.dev>
+References: <269594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269616
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269594#pullrequestreview-1747789989
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I wish I had discover the cool maintainers/scripts/rebuild-amount.sh before. 
+Approved.
 
-I tried to use it but got surprised by this code
-```
-# A slightly hacky way to get the config.
-parallel="$(echo 'config.rebuild-amount.parallel or false' | nix-repl . 2>/dev/null \
-            | grep -v '^\(nix-repl.*\)\?$' | tail -n 1 || true)"
+Thank you
 
-echo "Estimating rebuild amount by counting changed Hydra jobs (parallel=${parallel:-unset})."
-```
-
-nix-locate bin/nix-repl returns an emacs package. And I couldn't find a config.rebuild-amount.parallel setting in nixpkgs.
-Wouldn't it be simpler to pass the setting on the command line ?
-
-I haven't tested its impact on the script running time but I expect it makes a difference
-
-git blames @vcunat ;)
-
-EDIT: wouldn't it be great if the script could
-- output the time it took
-- memory profile, like max memory used ?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/269616
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

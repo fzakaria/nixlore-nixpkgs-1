@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.p1monitor: 2.3.1 -> 3.0.0
-Date: Fri, 24 Nov 2023 23:06:04 +0000
-Message-ID: <269736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.p1monitor: 2.3.1 -> 3.0.0
+Date: Fri, 24 Nov 2023 23:06:05 +0000
+Message-ID: <269736.patch.f9c56732d411@nixpkgs.nixlore.dev>
+In-Reply-To: <269736@nixpkgs.nixlore.dev>
+References: <269736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269736/commits/f9c56732d411ce1fbcfc57c75bc88bbeabae1a74
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,53 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/klaasnicolaas/python-p1monitor/compare/refs/tags/v2.3.1...v3.0.0
 
 Changelog: https://github.com/klaasnicolaas/python-p1monitor/releases/tag/v3.0.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269736
-base-commit: 238efb901493a7a04c5fff9ff8553ec513081642
+ .../python-modules/p1monitor/default.nix      | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/p1monitor/default.nix b/pkgs/development/python-modules/p1monitor/default.nix
+index 48d2044031f1..c45af36a8633 100644
+--- a/pkgs/development/python-modules/p1monitor/default.nix
++++ b/pkgs/development/python-modules/p1monitor/default.nix
+@@ -12,18 +12,24 @@
+ 
+ buildPythonPackage rec {
+   pname = "p1monitor";
+-  version = "2.3.1";
+-  format = "pyproject";
++  version = "3.0.0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.11";
+ 
+   src = fetchFromGitHub {
+     owner = "klaasnicolaas";
+     repo = "python-p1monitor";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-2NlFXeI+6ooh4D1OxUWwYrmM4zpL9gg8vhnseLjj2dM=";
++    hash = "sha256-ZtIY4HvRllqlLlf3j1+RMJuuQuq+BZbMuMn9n/v8H5M=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace '"0.0.0"' '"${version}"' \
++      --replace 'addopts = "--cov"' ""
++  '';
++
+   nativeBuildInputs = [
+     poetry-core
+   ];
+@@ -39,12 +45,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace '"0.0.0"' '"${version}"' \
+-      --replace 'addopts = "--cov"' ""
+-  '';
+-
+   pythonImportsCheck = [
+     "p1monitor"
+   ];

@@ -1,49 +1,61 @@
-From: "liclac" <liclac@users.noreply.github.com>
+From: "embr" <git@liclac.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix-web: 0.1.0 -> 0.2.0
-Date: Fri, 24 Nov 2023 21:05:13 +0000
-Message-ID: <269716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix-web: 0.1.0 -> 0.2.0
+Date: Fri, 24 Nov 2023 21:05:14 +0000
+Message-ID: <269716.patch.237c0484fe86@nixpkgs.nixlore.dev>
+In-Reply-To: <269716@nixpkgs.nixlore.dev>
+References: <269716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269716/commits/237c0484fe86d147654e54c1a264fad6d578c5c9
 X-GitHub-Login: liclac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://codeberg.org/gorgon/gorgon/releases/tag/nix-web-v0.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269716
-base-commit: 2a107bc64b22101157cad353272495add0947a59
+ pkgs/by-name/ni/nix-web/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nix-web/package.nix b/pkgs/by-name/ni/nix-web/package.nix
+index e41e760a2939..0058073d12e4 100644
+--- a/pkgs/by-name/ni/nix-web/package.nix
++++ b/pkgs/by-name/ni/nix-web/package.nix
+@@ -3,7 +3,8 @@
+ , fetchFromGitea
+ , pkg-config
+ , openssl
+-, nix
++, nixVersions
++, nixPackage ? nixVersions.nix_2_17
+ }:
+ 
+ let
+@@ -11,16 +12,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-web";
+-  version = "0.1.0";
++  version = "0.2.0";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "gorgon";
+     repo = "gorgon";
+     rev = "nix-web-v${version}";
+-    hash = "sha256-+IDvoMRuMt1nS69yFhPPVs+s6Dj0dgXVdjjd9f3+spk=";
++    hash = "sha256-M/0nlD2jUtvdWJ647QHrp8JcUUVYxiLJlGjnZ+cfpYU=";
+   };
+-  cargoHash = "sha256-uVBfIw++MRxgVAC+KzGVuMZra8oktUfHcZQk90FF1a8=";
++  cargoHash = "sha256-6kcpP/CFiy571B98Y96/cdcClH50gdyPLZ28Npva7B4=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ];
+@@ -36,7 +37,7 @@ rustPlatform.buildRustPackage rec {
+   cargoBuildFlags = cargoFlags;
+   cargoTestFlags = cargoFlags;
+ 
+-  NIX_WEB_BUILD_NIX_CLI_PATH = "${nix}/bin/nix";
++  NIX_WEB_BUILD_NIX_CLI_PATH = "${nixPackage}/bin/nix";
+ 
+   meta = with lib; {
+     description = "Web interface for the Nix store";

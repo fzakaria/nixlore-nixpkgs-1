@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libaom: 3.7.0 -> 3.7.1
-Date: Fri, 24 Nov 2023 23:26:43 +0000
-Message-ID: <268931.merged.1700868403@nixpkgs.nixlore.dev>
-In-Reply-To: <268931@nixpkgs.nixlore.dev>
-References: <268931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hareThirdParty.hare-json: init at unstable-2023-09-21
+Date: Fri, 24 Nov 2023 23:30:32 +0000
+Message-ID: <268982.c1826136720@nixpkgs.nixlore.dev>
+In-Reply-To: <268982@nixpkgs.nixlore.dev>
+References: <268982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268931
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268982#issuecomment-1826136720
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8f3d24861dd263ed9b929e8af52540e157df99f6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2965

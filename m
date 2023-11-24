@@ -1,51 +1,88 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Kamila Borowska" <kamila@borowska.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] universal-android-debloater: init at 0.6.1
-Date: Fri, 24 Nov 2023 15:28:10 +0000
-Message-ID: <269661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] universal-android-debloater: init at 0.6.1
+Date: Fri, 24 Nov 2023 15:28:11 +0000
+Message-ID: <269661.patch.6c6f790f33e9@nixpkgs.nixlore.dev>
+In-Reply-To: <269661@nixpkgs.nixlore.dev>
+References: <269661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269661/commits/6c6f790f33e9e06e8f702d19792809968fcc4788
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Based on https://github.com/NixOS/nixpkgs/pull/267729. Fixes #199619. Fixes #251561.
-
-cc @gesperon
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269661
-base-commit: 739d72c5c2181fc202d1a64fd1d575d1bdaca722
+ .../universal-android-debloater/package.nix   | 63 +++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/un/universal-android-debloater/package.nix
+
+diff --git a/pkgs/by-name/un/universal-android-debloater/package.nix b/pkgs/by-name/un/universal-android-debloater/package.nix
+new file mode 100644
+index 000000000000..3be147dabc97
+--- /dev/null
++++ b/pkgs/by-name/un/universal-android-debloater/package.nix
+@@ -0,0 +1,63 @@
++{ android-tools
++, clang
++, expat
++, fetchFromGitHub
++, fontconfig
++, freetype
++, lib
++, libglvnd
++, makeWrapper
++, mold
++, pkg-config
++, rustPlatform
++, xorg
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "universal-android-debloater";
++  version = "0.6.1";
++
++  src = fetchFromGitHub {
++    owner = "Universal-Debloater-Alliance";
++    repo = pname;
++    rev = version;
++    hash = "sha256-8s4/lAekW2glz4lH79UtbziToytT53m5wQGTVMBAqMU=";
++  };
++
++  cargoHash = "sha256-fMW9CmDyJ77PIuJ6QGI8nNZsuAZwkL9xf3xbbX13HKw=";
++
++  buildInputs = [
++    expat
++    fontconfig
++    freetype
++  ];
++
++  nativeBuildInputs = [
++    makeWrapper
++    mold
++    pkg-config
++  ];
++
++  nativeCheckInputs = [
++    clang
++  ];
++
++  preCheck = ''
++    export HOME="$(mktemp -d)"
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/uad_gui \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ fontconfig freetype libglvnd xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr ]} \
++      --suffix PATH : ${lib.makeBinPath [ android-tools ]}
++  '';
++
++  meta = with lib; {
++    description = "A tool to debloat non-rooted Android devices";
++    changelog = "https://github.com/Universal-Debloater-Alliance/universal-android-debloater/blob/${src.rev}/CHANGELOG.md";
++    homepage = "https://github.com/Universal-Debloater-Alliance/universal-android-debloater";
++    license = licenses.gpl3Only;
++    mainProgram = "uad_gui";
++    maintainers = with maintainers; [ xfix ];
++    platforms = platforms.linux;
++  };
++}

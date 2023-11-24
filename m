@@ -1,15 +1,15 @@
-From: "fabianpage" <fabianpage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clj-kondo attempting to access graalvm-ce
-Date: Fri, 24 Nov 2023 11:19:16 +0000
-Message-ID: <269029.c1825526581@nixpkgs.nixlore.dev>
-In-Reply-To: <269029@nixpkgs.nixlore.dev>
-References: <269029@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lldap
+Date: Fri, 24 Nov 2023 11:21:32 +0000
+Message-ID: <268571.closed.1700824892@nixpkgs.nixlore.dev>
+In-Reply-To: <268571@nixpkgs.nixlore.dev>
+References: <268571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269029#issuecomment-1825526581
-X-GitHub-Login: fabianpage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268571
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have the same problem with clojure-lsp. Should it be possible to apply the same fix there?
+Closed.

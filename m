@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] signal-desktop: 6.39.0 -> 6.39.1, 6.40.0-beta.1 -> 6.40.0-beta.2
-Date: Fri, 24 Nov 2023 19:36:10 +0000
-Message-ID: <269487.merged.1700854570@nixpkgs.nixlore.dev>
-In-Reply-To: <269487@nixpkgs.nixlore.dev>
-References: <269487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcstar: 1.7.3 -> 1.8.0
+Date: Fri, 24 Nov 2023 19:51:38 +0000
+Message-ID: <269096.r1748384328@nixpkgs.nixlore.dev>
+In-Reply-To: <269096@nixpkgs.nixlore.dev>
+References: <269096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269487
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269096#pullrequestreview-1748384328
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as cbd3f3722ac41a200c1655141e021cf12c3ba4e6.
+Approved.
+
+Tested briefly. The app works as intended.
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>

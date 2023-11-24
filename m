@@ -1,31 +1,36 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] gerrit: remove jammerful from meta.maintainers
-Date: Fri, 24 Nov 2023 15:29:15 +0000
-Message-ID: <269662.patch.be36b62bea55@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] maintainers: remove jammerful
+Date: Fri, 24 Nov 2023 15:29:16 +0000
+Message-ID: <269662.patch.c933413f2f47@nixpkgs.nixlore.dev>
 In-Reply-To: <269662@nixpkgs.nixlore.dev>
 References: <269662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269662/commits/be36b62bea5592b30355319192b28faaad86a2ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269662/commits/c933413f2f4766e09ded216430d1e66ae892a4f6
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+No contributions to GitHub since 2021-10-21.
 ---
- pkgs/applications/version-management/gerrit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gerrit/default.nix b/pkgs/applications/version-management/gerrit/default.nix
-index 4ec89b050931..49c5371af9a3 100644
---- a/pkgs/applications/version-management/gerrit/default.nix
-+++ b/pkgs/applications/version-management/gerrit/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     license = licenses.asl20;
-     description = "A web based code review and repository management for the git version control system";
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
--    maintainers = with maintainers; [ flokli jammerful zimbatm ];
-+    maintainers = with maintainers; [ flokli zimbatm ];
-     platforms = platforms.unix;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b22356e713c7..d71b933aa932 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8156,12 +8156,6 @@
+     githubId = 1358764;
+     name = "Jamie Magee";
    };
- }
+-  jammerful = {
+-    email = "jammerful@gmail.com";
+-    github = "jammerful";
+-    githubId = 20176306;
+-    name = "jammerful";
+-  };
+   janik = {
+     name = "Janik";
+     email = "janik@aq0.de";

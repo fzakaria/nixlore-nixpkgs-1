@@ -1,130 +1,54 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lib.getOptionalAttrs: init
-Date: Fri, 24 Nov 2023 08:05:18 +0000
-Message-ID: <269586.patch.37b853dc21e0@nixpkgs.nixlore.dev>
-In-Reply-To: <269586@nixpkgs.nixlore.dev>
-References: <269586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wxGTK32: fix console crash
+Date: Fri, 24 Nov 2023 08:16:16 +0000
+Message-ID: <269587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269586/commits/37b853dc21e0e2bab250facd98842719dc606f7d
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269587
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/attrsets.nix   | 40 +++++++++++++++++++++++++++++++++++++++-
- lib/default.nix    |  2 +-
- lib/tests/misc.nix | 21 +++++++++++++++++++++
- 3 files changed, 61 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 1b43be6507de..b3bbc62c42bb 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -7,7 +7,7 @@ let
-   inherit (builtins) head length;
-   inherit (lib.trivial) mergeAttrs warn;
-   inherit (lib.strings) concatStringsSep concatMapStringsSep escapeNixIdentifier sanitizeDerivationName;
--  inherit (lib.lists) foldr foldl' concatMap elemAt all partition groupBy take foldl;
-+  inherit (lib.lists) foldr foldl' concatMap elemAt all partition groupBy take foldl intersectLists;
- in
- 
- rec {
-@@ -575,6 +575,44 @@ rec {
-     names:
-     attrs: genAttrs names (name: attrs.${name});
- 
-+  /**
-+    Given a list of possible attribute names, return the set of
-+    attribuets whose name is in the list from the given set.
-+
-+    It works like `getAttrs` when the first attribute is a list,
-+    but skip attributes not in the input set
-+    instead of throwing the "attribute is missing" error.
-+
-+    # Inputs
-+
-+    `names`
-+
-+    : A list of possible attribute names to get out of `attrs`.
-+
-+    `attrs`
-+
-+    : The set to get the existing named attribute from.
-+
-+    # Type
-+
-+    ```
-+    getOptionalAttrs :: [String] -> AttrSet -> AttrSet
-+    ```
-+
-+    # Example
-+    :::{.example}
-+
-+    ## `lib.attrsets.getOptionalAttrs` usage example
-+    ```nix
-+    getOptionalAttrs [ "a" "b" "d" ] { a = 1; b = 2; c = 3; }
-+    => { a = 1; b = 2; }
-+    ```
-+    :::
-+  */
-+  getOptionalAttrs =
-+    names:
-+    attrs: getAttrs (intersectLists (attrNames attrs) names) attrs;
-+
-   /**
-     Collect each attribute named `attr` from a list of attribute
-     sets.  Sets that don't contain the named attribute are ignored.
-diff --git a/lib/default.nix b/lib/default.nix
-index 668c29640f9f..63a491ddc4f6 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -79,7 +79,7 @@ let
-     inherit (self.fixedPoints) fix fix' converge extends composeExtensions
-       composeManyExtensions makeExtensible makeExtensibleWithCustomName;
-     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
--      getAttrFromPath attrVals attrValues getAttrs catAttrs filterAttrs
-+      getAttrFromPath attrVals attrValues getAttrs getOptionalAttrs catAttrs filterAttrs
-       filterAttrsRecursive foldlAttrs foldAttrs collect nameValuePair mapAttrs
-       mapAttrs' mapAttrsToList attrsToList concatMapAttrs mapAttrsRecursive
-       mapAttrsRecursiveCond genAttrs isDerivation toDerivation optionalAttrs
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 1f0ffd227a35..827c2a3aea90 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -53,6 +53,7 @@ let
-     generators
-     genList
-     getAttrs
-+    getOptionalAttrs
-     getExe
-     getExe'
-     groupBy
-@@ -1874,6 +1875,26 @@ runTests {
-     expected = { };
-   };
- 
-+  testGetOptionalAttrsExample = {
-+    expr = getOptionalAttrs [ "a" "b" "d" ] { a = 1; b = 2; c = 3; };
-+    expected = { a = 1; b = 2; };
-+  };
-+
-+  testGetOptionalAttrsEmptyNames = {
-+    expr = getOptionalAttrs [ ] { a = 1; b = 2; c = 3; };
-+    expected = { };
-+  };
-+
-+  testGetOptionalAttrsEmptyValues = {
-+    expr = getOptionalAttrs [ "a" "b" "d" ] { };
-+    expected = { };
-+  };
-+
-+  testGetOptionalAttrsEmpty = {
-+    expr = getOptionalAttrs [ ] { };
-+    expected = { };
-+  };
-+
-   ## Levenshtein distance functions and co.
-   testCommonPrefixLengthEmpty = {
-     expr = strings.commonPrefixLength "" "hello";
+If console programs use the wxApp class it will
+crash with GTK3 with:
+"g_object_get: assertion 'G_IS_OBJECT (object)' failed"
+
+This patch fixes it.
+
+See https://github.com/wxWidgets/wxWidgets/issues/23981 and https://github.com/veracrypt/VeraCrypt/issues/1263
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269587
+base-commit: 1e92e4ce61090c68bfdb3a54ced00535e664e70d

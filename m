@@ -1,26 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.timm: 0.9.11 -> 0.9.12
-Date: Fri, 24 Nov 2023 20:08:51 +0000
-Message-ID: <269698.c1826052728@nixpkgs.nixlore.dev>
-In-Reply-To: <269698@nixpkgs.nixlore.dev>
-References: <269698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-cpufreq: 1.9.9 > 2.1.0
+Date: Fri, 24 Nov 2023 20:14:36 +0000
+Message-ID: <269671.closed.1700856876@nixpkgs.nixlore.dev>
+In-Reply-To: <269671@nixpkgs.nixlore.dev>
+References: <269671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269698#issuecomment-1826052728
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269671
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269698` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python310Packages.effdet
-- python310Packages.effdet.dist
-- python310Packages.timm
-- python310Packages.timm.dist
-- python311Packages.effdet
-- python311Packages.effdet.dist
-- python311Packages.timm
-- python311Packages.timm.dist
+Closed without merging.

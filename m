@@ -1,17 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgit2, http-parser: Fix Windows Build
-Date: Fri, 24 Nov 2023 11:28:54 +0000
-Message-ID: <269326.r1747790911@nixpkgs.nixlore.dev>
-In-Reply-To: <269326@nixpkgs.nixlore.dev>
-References: <269326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viu: 1.4.0 -> 1.5.0; orphan
+Date: Fri, 24 Nov 2023 11:31:56 +0000
+Message-ID: <269170.c1825541432@nixpkgs.nixlore.dev>
+In-Reply-To: <269170@nixpkgs.nixlore.dev>
+References: <269170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269326#pullrequestreview-1747790911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269170#issuecomment-1825541432
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+With this update uwufetch throws a core dump because of a buffer overflow
+cc @lourkeur who is the maintainer.

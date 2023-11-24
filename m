@@ -1,49 +1,73 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Kamila Borowska" <kamila@borowska.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] skytemple: 1.5.5 -> 1.6.0
-Date: Fri, 24 Nov 2023 18:59:36 +0000
-Message-ID: <269695@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python3Packages.setuptools_dso: init at 2.10
+Date: Fri, 24 Nov 2023 18:59:37 +0000
+Message-ID: <269695.patch.b3226c88b22b@nixpkgs.nixlore.dev>
+In-Reply-To: <269695@nixpkgs.nixlore.dev>
+References: <269695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269695/commits/b3226c88b22bef5c577781bab4ae9b0ee183bda7
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://download.skytemple.org/skytemple/1.6.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269695
-base-commit: 45827faa2132b8eade424f6bdd48d8828754341a
+ .../python-modules/setuptools_dso/default.nix | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/setuptools_dso/default.nix
+
+diff --git a/pkgs/development/python-modules/setuptools_dso/default.nix b/pkgs/development/python-modules/setuptools_dso/default.nix
+new file mode 100644
+index 000000000000..30fc6f7393b4
+--- /dev/null
++++ b/pkgs/development/python-modules/setuptools_dso/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, nose2
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "setuptools_dso";
++  version = "2.10";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-sjAZ9enOw3vF3zqXNbhu45SM5/sv2kIwfKC6SWJdG0Q=";
++  };
++
++  propagatedBuildInputs = [ setuptools ];
++
++  nativeCheckInputs = [ nose2 ];
++
++  checkPhase = ''
++    runHook preCheck
++    nose2 -v
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    description = "setuptools extension for building non-Python Dynamic Shared Objects";
++    homepage = "https://github.com/mdavidsaver/setuptools_dso";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ marius851000 xfix ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 35554ba70d38..aa4551dd89a4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12811,6 +12811,8 @@ self: super: with self; {
+ 
+   setuptools-declarative-requirements = callPackage ../development/python-modules/setuptools-declarative-requirements { };
+ 
++  setuptools_dso = callPackage ../development/python-modules/setuptools_dso { };
++
+   setuptools-generate = callPackage ../development/python-modules/setuptools-generate { };
+ 
+   setuptools-gettext = callPackage ../development/python-modules/setuptools-gettext { };

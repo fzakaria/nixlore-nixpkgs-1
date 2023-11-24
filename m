@@ -1,42 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ledfx: refactor
-Date: Fri, 24 Nov 2023 23:26:57 +0000
-Message-ID: <269744.patch.6c79332fb826@nixpkgs.nixlore.dev>
-In-Reply-To: <269744@nixpkgs.nixlore.dev>
-References: <269744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcli: init at 2.0.0
+Date: Fri, 24 Nov 2023 23:31:56 +0000
+Message-ID: <269666.rc1404675875@nixpkgs.nixlore.dev>
+In-Reply-To: <269666@nixpkgs.nixlore.dev>
+References: <269666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269744/commits/6c79332fb82683cf72bb9a7d4cb4026bf9ea1f3c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269666#discussion_r1404675875
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ledfx/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/version-management/gcli/default.nix b/pkgs/applications/version-management/gcli/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, stdenv
+> +, curl
+> +, autoreconfHook
+> +, pkg-config
+> +, yacc
 
-diff --git a/pkgs/applications/audio/ledfx/default.nix b/pkgs/applications/audio/ledfx/default.nix
-index 0e9494e76c72..54563b207f05 100644
---- a/pkgs/applications/audio/ledfx/default.nix
-+++ b/pkgs/applications/audio/ledfx/default.nix
-@@ -6,7 +6,7 @@
- python3.pkgs.buildPythonPackage rec {
-   pname = "ledfx";
-   version = "2.0.80";
--  format = "setuptools";
-+  pyproject= true;
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -20,6 +20,10 @@ python3.pkgs.buildPythonPackage rec {
-       --replace "~=" ">="
-   '';
- 
-+  nativeBuildInputs = with python3.pkgs; [
-+    poetry-core
-+  ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     aiohttp
-     aiohttp-cors
+Looks like ofBorg is unhappy about yacc (;
+```suggestion
+, byacc
+```

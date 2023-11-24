@@ -1,35 +1,31 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/30] frigate: pin pydantic_1
-Date: Fri, 24 Nov 2023 13:07:53 +0000
-Message-ID: <269633.patch.1a4f5254608a@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/30] home-assistant: pin pydantic_1
+Date: Fri, 24 Nov 2023 13:07:54 +0000
+Message-ID: <269633.patch.a2ae17c55a22@nixpkgs.nixlore.dev>
 In-Reply-To: <269633@nixpkgs.nixlore.dev>
 References: <269633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269633/commits/1a4f5254608a41fd69db47f82fece5f385469244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269633/commits/a2ae17c55a2239b27d2f8ee5c29d2ac4a5339b78
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/frigate/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/servers/home-assistant/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/video/frigate/default.nix b/pkgs/applications/video/frigate/default.nix
-index 5414193640f0..81798df47f27 100644
---- a/pkgs/applications/video/frigate/default.nix
-+++ b/pkgs/applications/video/frigate/default.nix
-@@ -25,6 +25,12 @@ let
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index ee4171df924f..1fdf52489a65 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -258,6 +258,8 @@ let
+         };
+       });
  
-   python = python3.override {
-     packageOverrides = self: super: {
 +      pydantic = super.pydantic_1;
 +
-+      versioningit = super.versioningit.overridePythonAttrs {
-+        # checkPhase requires pydantic>=2
-+        doCheck = false;
-+      };
-     };
-   };
- 
+       pydexcom = super.pydexcom.overridePythonAttrs (oldAttrs: rec {
+         version = "0.2.3";
+         src = fetchFromGitHub {

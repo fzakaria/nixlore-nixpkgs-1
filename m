@@ -1,18 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.attrsets.matchAttrs: Avoid some list allocations when walking structure
-Date: Fri, 24 Nov 2023 03:18:10 +0000
-Message-ID: <269552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.attrsets.matchAttrs: Avoid some list allocations when walking structure
+Date: Fri, 24 Nov 2023 03:18:11 +0000
+Message-ID: <269552.patch.013a0a1357c4@nixpkgs.nixlore.dev>
+In-Reply-To: <269552@nixpkgs.nixlore.dev>
+References: <269552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269552/commits/013a0a1357c446d0a46b4bbd8f68512fd9223257
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This largely trades list allocations for attrset lookups.
 Benchmarks (`nix-instantiate ./. -A python3`):
 
 - Before:
@@ -61,10 +60,11 @@ Benchmarks (`nix-instantiate ./. -A python3`):
   }
 }
 ```
+
 - After:
 ``` json
 {
-  "cpuTime": 0.25663599371910095,
+  "cpuTime": 0.2946169972419739,
   "envs": {
     "bytes": 3315224,
     "elements": 172735,
@@ -72,7 +72,7 @@ Benchmarks (`nix-instantiate ./. -A python3`):
   },
   "gc": {
     "heapSize": 402915328,
-    "totalBytes": 48715968
+    "totalBytes": 48718432
   },
   "list": {
     "bytes": 347568,
@@ -82,13 +82,13 @@ Benchmarks (`nix-instantiate ./. -A python3`):
   "nrAvoided": 173252,
   "nrFunctionCalls": 101140,
   "nrLookups": 73595,
-  "nrOpUpdateValuesCopied": 1587932,
+  "nrOpUpdateValuesCopied": 1587837,
   "nrOpUpdates": 10104,
   "nrPrimOpCalls": 83067,
   "nrThunks": 304216,
   "sets": {
-    "bytes": 29705776,
-    "elements": 1831778,
+    "bytes": 29704096,
+    "elements": 1831673,
     "number": 24833
   },
   "sizes": {
@@ -98,45 +98,97 @@ Benchmarks (`nix-instantiate ./. -A python3`):
     "Value": 24
   },
   "symbols": {
-    "bytes": 236168,
-    "number": 24454
+    "bytes": 236145,
+    "number": 24453
   },
   "values": {
-    "bytes": 8962224,
-    "number": 373426
+    "bytes": 8961552,
+    "number": 373398
   }
 }
 ```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269552
-base-commit: 64b86e474114f7c6135fbb58fd4753595a0b1510
+ lib/attrsets.nix   | 29 ++++++++++++++++++++---------
+ lib/tests/misc.nix | 20 ++++++++++++++++++++
+ 2 files changed, 40 insertions(+), 9 deletions(-)
+
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index bf6c90bf1be6..14ce9c257731 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -883,7 +883,10 @@ rec {
+     recursiveUpdateUntil (path: lhs: rhs: !(isAttrs lhs && isAttrs rhs)) lhs rhs;
+ 
+ 
+-  /* Returns true if the pattern is contained in the set. False otherwise.
++  /*
++    Recurse into every attribute set of the first argument and check that:
++    - Each attribute path also exists in the second argument.
++    - If the attribute's value is not a nested attribute set, it must have the same value in the right argument.
+ 
+      Example:
+        matchAttrs { cpu = {}; } { cpu = { bits = 64; }; }
+@@ -895,16 +898,24 @@ rec {
+   matchAttrs =
+     # Attribute set structure to match
+     pattern:
+-    # Attribute set to find patterns in
++    # Attribute set to check
+     attrs:
+     assert isAttrs pattern;
+-    all id (attrValues (zipAttrsWithNames (attrNames pattern) (n: values:
+-      let pat = head values; val = elemAt values 1; in
+-      if length values == 1 then false
+-      else if isAttrs pat then isAttrs val && matchAttrs pat val
+-      else pat == val
+-    ) [pattern attrs]));
+-
++    all
++    ( # Compare equality between `pattern` & `attrs`.
++      attr:
++      # Missing attr, not equal.
++      attrs ? ${attr} && (
++        let
++          lhs = pattern.${attr};
++          rhs = attrs.${attr};
++        in
++        # If attrset check recursively
++        if isAttrs lhs then isAttrs rhs && matchAttrs lhs rhs
++        else lhs == rhs
++      )
++    )
++    (attrNames pattern);
+ 
+   /* Override only the attributes that are already present in the old set
+     useful for deep-overriding.
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 06cb5e763e2c..57c1be4a2073 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -831,6 +831,26 @@ runTests {
+     };
+   };
+ 
++  testMatchAttrsMatchingExact = {
++    expr = matchAttrs { cpu = { bits = 64; }; } { cpu = { bits = 64; }; };
++    expected = true;
++  };
++
++  testMatchAttrsMismatch = {
++    expr = matchAttrs { cpu = { bits = 128; }; } { cpu = { bits = 64; }; };
++    expected = false;
++  };
++
++  testMatchAttrsMatchingImplicit = {
++    expr = matchAttrs { cpu = { }; } { cpu = { bits = 64; }; };
++    expected = true;
++  };
++
++  testMatchAttrsMissingAttrs = {
++    expr = matchAttrs { cpu = {}; } { };
++    expected = false;
++  };
++
+   testOverrideExistingEmpty = {
+     expr = overrideExisting {} { a = 1; };
+     expected = {};

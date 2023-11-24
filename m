@@ -1,17 +1,19 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] satty: init at 0.7.0
-Date: Fri, 24 Nov 2023 08:10:37 +0000
-Message-ID: <268980.c1825288523@nixpkgs.nixlore.dev>
+Date: Fri, 24 Nov 2023 08:26:14 +0000
+Message-ID: <268980.c1825304082@nixpkgs.nixlore.dev>
 In-Reply-To: <268980@nixpkgs.nixlore.dev>
 References: <268980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268980#issuecomment-1825288523
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268980#issuecomment-1825304082
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM! Maybe change the commit message to `satty: init at 0.7.0`.
+Result of `nixpkgs-review pr 268980` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I applied all the suggestions. Also renamed commit and PR to reflect the stable version.
+  1 package built:
+
+- satty

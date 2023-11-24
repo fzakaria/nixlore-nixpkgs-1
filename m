@@ -1,30 +1,16 @@
-From: "Jonathan Wilkins" <jonathan@wilkins.tech>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] khal: no longer broken on Darwin
-Date: Fri, 24 Nov 2023 10:35:32 +0000
-Message-ID: <269607.patch.6224235f2b13@nixpkgs.nixlore.dev>
-In-Reply-To: <269607@nixpkgs.nixlore.dev>
-References: <269607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.hotfuzz: build dynamic module
+Date: Fri, 24 Nov 2023 10:36:14 +0000
+Message-ID: <269590.c1825468714@nixpkgs.nixlore.dev>
+In-Reply-To: <269590@nixpkgs.nixlore.dev>
+References: <269590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269607/commits/6224235f2b13ff9d8dbb834f4d78c633e7f230b9
-X-GitHub-Login: evalexpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269590#issuecomment-1825468714
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds for me on aarch64 Darwin, unsure about x86_64.
----
- pkgs/applications/misc/khal/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
-index a8de9a4ddec8..27bf5d1db267 100644
---- a/pkgs/applications/misc/khal/default.nix
-+++ b/pkgs/applications/misc/khal/default.nix
-@@ -86,6 +86,5 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "http://lostpackets.de/khal/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ gebner ];
--    broken = stdenv.isDarwin;
-   };
- }
+Oh, I didn't notice the Melpa one.
+However, it doesn't generate the dynamic module. In the afternoon, I'm going to update this PR to generate the module.

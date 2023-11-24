@@ -1,57 +1,56 @@
-From: "Dawid Dziurla" <dawidd0811@gmail.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.pano: refresh patch
-Date: Fri, 24 Nov 2023 08:20:31 +0000
-Message-ID: <269588.patch.2b2e00caecac@nixpkgs.nixlore.dev>
-In-Reply-To: <269588@nixpkgs.nixlore.dev>
-References: <269588@nixpkgs.nixlore.dev>
+Subject: qbittorrent: terminated by signal SIGTRAP (Trace or breakpoint trap)
+Date: Fri, 24 Nov 2023 08:30:42 +0000
+Message-ID: <269589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269588/commits/2b2e00caecac8799bb03bbc76da63833606ecfb2
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269589
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pano_at_elhan.io.patch                    | 31 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 7 deletions(-)
+### Describe the bug
+I encountered this error when attempting to open files from qBittorrent:
+```console
+(qbittorrent:196145): GLib-GIO-ERROR **: 17:21:38.808: No GSettings schemas are installed on the system
+fish: Job 1, 'qbittorrent' terminated by signal SIGTRAP (Trace or breakpoint trap)
+```
+It's working fine on `qbittorrent-qt5`.
 
-diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/pano_at_elhan.io.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/pano_at_elhan.io.patch
-index 448418d573ca..d5b61dba99aa 100644
---- a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/pano_at_elhan.io.patch
-+++ b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/pano_at_elhan.io.patch
-@@ -1,10 +1,27 @@
-+diff --git a/__nix-prepend-search-paths.js b/__nix-prepend-search-paths.js
-+new file mode 100644
-+index 0000000..bf3071b
-+--- /dev/null
-++++ b/__nix-prepend-search-paths.js
-+@@ -0,0 +1,3 @@
-++import GIRepository from 'gi://GIRepository';
-++GIRepository.Repository.prepend_search_path('@gsound@/lib/girepository-1.0');
-++GIRepository.Repository.prepend_search_path('@libgda@/lib/girepository-1.0');
- diff --git a/extension.js b/extension.js
--index 26561f2..01209e7 100644
-+index a3d6741..6a38850 100644
- --- a/extension.js
- +++ b/extension.js
--@@ -1,3 +1,5 @@
--+imports.gi.GIRepository.Repository.prepend_search_path('@gsound@/lib/girepository-1.0')
--+imports.gi.GIRepository.Repository.prepend_search_path('@libgda@/lib/girepository-1.0')
-- 
-- try {
-- 
-+@@ -1,3 +1,4 @@
-++import './__nix-prepend-search-paths.js';
-+ import Gio from 'gi://Gio';
-+ import GLib from 'gi://GLib';
-+ import Shell from 'gi://Shell';
-+diff --git a/prefs.js b/prefs.js
-+index 5dd94eb..634b2ef 100644
-+--- a/prefs.js
-++++ b/prefs.js
-+@@ -1,3 +1,4 @@
-++import './__nix-prepend-search-paths.js';
-+ import Gdk from 'gi://Gdk';
-+ import Gtk from 'gi://Gtk';
-+ import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+### Steps To Reproduce
+Steps to reproduce the behavior:
+  1.  Run nix shell nixpkgs#qbittorrent.
+  2. Open qBittorrent.
+  3. Navigate to Files -> Add torrent files.
+  4. The app crashes.
+
+### Expected behavior
+It should open my File Manager.
+
+### Notify maintainers
+ @Anton-Latukha @kashw2 @paveloom 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.2-cachyos, NixOS, 23.11 (Tapir), 23.11.20231121.37e6adc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix Super) 2.19.0pre20231030_e5a5fbc`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/1zsi4q5yh56lhjy994bvr76y16207cap-source`
+```
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269589

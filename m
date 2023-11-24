@@ -1,15 +1,17 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking Issue] Remaining OpenSSL 1.1 dependents
-Date: Fri, 24 Nov 2023 21:16:09 +0000
-Message-ID: <269713.c1826088958@nixpkgs.nixlore.dev>
-In-Reply-To: <269713@nixpkgs.nixlore.dev>
-References: <269713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.timm: 0.9.11 -> 0.9.12
+Date: Fri, 24 Nov 2023 21:23:59 +0000
+Message-ID: <269698.r1748433946@nixpkgs.nixlore.dev>
+In-Reply-To: <269698@nixpkgs.nixlore.dev>
+References: <269698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269713#issuecomment-1826088958
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269698#pullrequestreview-1748433946
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream documentation for pcsc-safenet _claims_ that it's possible to make it work with newer OpenSSL releases. I haven't succeeded in doing so to date, but will take another shot at it.
+Approved.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

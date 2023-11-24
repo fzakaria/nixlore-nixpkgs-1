@@ -1,51 +1,105 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] remove jammerful
-Date: Fri, 24 Nov 2023 15:29:09 +0000
-Message-ID: <269662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos.shibboleth-sp: remove jammerful from meta.maintainers
+Date: Fri, 24 Nov 2023 15:29:10 +0000
+Message-ID: <269662.patch.d7605f18a97b@nixpkgs.nixlore.dev>
+In-Reply-To: <269662@nixpkgs.nixlore.dev>
+References: <269662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269662/commits/d7605f18a97b30416a202a6905df237f37fc7eeb
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-@jammerful has no contributions to GitHub since 2021-10-21.
-
-Latest contribution to Nixpkgs was a review: https://github.com/NixOS/nixpkgs/pull/89288, version 3.1.5 of Gerrit (now  3.8.3).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269662
-base-commit: 2873a73123077953f3e6f34964466018876d87c4
+ .../services/security/shibboleth-sp.nix       | 33 +++++++++----------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
+
+diff --git a/nixos/modules/services/security/shibboleth-sp.nix b/nixos/modules/services/security/shibboleth-sp.nix
+index e7897c3324cf..975de1efa2f2 100644
+--- a/nixos/modules/services/security/shibboleth-sp.nix
++++ b/nixos/modules/services/security/shibboleth-sp.nix
+@@ -1,44 +1,43 @@
+-{pkgs, config, lib, ...}:
++{ config, lib, pkgs, ... }:
+ 
+-with lib;
+ let
+   cfg = config.services.shibboleth-sp;
+ in {
+   options = {
+     services.shibboleth-sp = {
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = lib.mdDoc "Whether to enable the shibboleth service";
+       };
+ 
+-      configFile = mkOption {
+-        type = types.path;
+-        example = literalExpression ''"''${pkgs.shibboleth-sp}/etc/shibboleth/shibboleth2.xml"'';
++      configFile = lib.mkOption {
++        type = lib.types.path;
++        example = lib.literalExpression ''"''${pkgs.shibboleth-sp}/etc/shibboleth/shibboleth2.xml"'';
+         description = lib.mdDoc "Path to shibboleth config file";
+       };
+ 
+-      fastcgi.enable = mkOption {
+-        type = types.bool;
++      fastcgi.enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = lib.mdDoc "Whether to include the shibauthorizer and shibresponder FastCGI processes";
+       };
+ 
+-      fastcgi.shibAuthorizerPort = mkOption {
+-        type = types.int;
++      fastcgi.shibAuthorizerPort = lib.mkOption {
++        type = lib.types.int;
+         default = 9100;
+         description = lib.mdDoc "Port for shibauthorizer FastCGI process to bind to";
+       };
+ 
+-      fastcgi.shibResponderPort = mkOption {
+-        type = types.int;
++      fastcgi.shibResponderPort = lib.mkOption {
++        type = lib.types.int;
+         default = 9101;
+         description = lib.mdDoc "Port for shibauthorizer FastCGI process to bind to";
+       };
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     systemd.services.shibboleth-sp = {
+       description = "Provides SSO and federation for web applications";
+       after       = lib.optionals cfg.fastcgi.enable [ "shibresponder.service" "shibauthorizer.service" ];
+@@ -48,7 +47,7 @@ in {
+       };
+     };
+ 
+-    systemd.services.shibresponder = mkIf cfg.fastcgi.enable {
++    systemd.services.shibresponder = lib.mkIf cfg.fastcgi.enable {
+       description = "Provides SSO through Shibboleth via FastCGI";
+       after       = [ "network.target" ];
+       wantedBy    = [ "multi-user.target" ];
+@@ -59,7 +58,7 @@ in {
+       };
+     };
+ 
+-    systemd.services.shibauthorizer = mkIf cfg.fastcgi.enable {
++    systemd.services.shibauthorizer = lib.mkIf cfg.fastcgi.enable {
+       description = "Provides SSO through Shibboleth via FastCGI";
+       after       = [ "network.target" ];
+       wantedBy    = [ "multi-user.target" ];
+@@ -71,5 +70,5 @@ in {
+     };
+   };
+ 
+-  meta.maintainers = with lib.maintainers; [ jammerful ];
++  meta.maintainers = with lib.maintainers; [ ];
+ }

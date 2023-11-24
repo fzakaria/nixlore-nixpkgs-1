@@ -1,17 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.timm: 0.9.11 -> 0.9.12
-Date: Fri, 24 Nov 2023 21:23:59 +0000
-Message-ID: <269698.r1748433946@nixpkgs.nixlore.dev>
-In-Reply-To: <269698@nixpkgs.nixlore.dev>
-References: <269698@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking Issue] bcachefs in NixOS
+Date: Fri, 24 Nov 2023 21:25:21 +0000
+Message-ID: <269580.c1826093017@nixpkgs.nixlore.dev>
+In-Reply-To: <269580@nixpkgs.nixlore.dev>
+References: <269580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269698#pullrequestreview-1748433946
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269580#issuecomment-1826093017
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> We should also explore the fstab generator for multi-devices in systemd stage 1.
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+I guess thats behing systemdStage1? The other option would be to not write to fstab, but generate the systemd mount and device units, as the fstab generator is not able to handle multi device filesystems yet. and we could potentially just generate those units using nix.

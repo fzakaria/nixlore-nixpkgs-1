@@ -1,50 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navidrome: 0.50.0 -> 0.50.1
-Date: Fri, 24 Nov 2023 04:51:00 +0000
-Message-ID: <269561.patch.335893e573cf@nixpkgs.nixlore.dev>
-In-Reply-To: <269561@nixpkgs.nixlore.dev>
-References: <269561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems: Avoid allocating intermediate attrset when parsing skeleton list
+Date: Fri, 24 Nov 2023 04:54:26 +0000
+Message-ID: <269559.c1825146269@nixpkgs.nixlore.dev>
+In-Reply-To: <269559@nixpkgs.nixlore.dev>
+References: <269559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269561/commits/335893e573cf9fda889eb1803d78cb3e65fca79b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269559#issuecomment-1825146269
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/misc/navidrome/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-index 70e93501e12c..8c3b00857b4c 100644
---- a/pkgs/servers/misc/navidrome/default.nix
-+++ b/pkgs/servers/misc/navidrome/default.nix
-@@ -17,23 +17,23 @@
- 
- buildGoModule rec {
-   pname = "navidrome";
--  version = "0.50.0";
-+  version = "0.50.1";
- 
-   src = fetchFromGitHub {
-     owner = "navidrome";
-     repo = "navidrome";
-     rev = "v${version}";
--    hash = "sha256-NcAyr0X4a4dG9KAUW5oV2hR/uT0o1pZx7z2LRMm8RDY=";
-+    hash = "sha256-mbjc5fznJZmZrY1Rd+57ABN55Hyzg1XqZR/qwtesRIg=";
-   };
- 
--  vendorHash = "sha256-aAJjDFnacY6A0fdODSJiFkeA8Gb9VCirUB3RcKatx0w=";
-+  vendorHash = "sha256-PKj2zJhGR1yETLZ4as35cuwil3vfyFKfkKF/32YdAt8=";
- 
-   npmRoot = "ui";
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
-     sourceRoot = "${src.name}/ui";
--    hash = "sha256-hOLGReiC/mgVefpJ0NDM86FbJ/PbLu91JuJoJZ7NwT0=";
-+    hash = "sha256-7wMMBJE3zSm+eCIaLBjt+Q0OWh3u0XpS0XHnaH17Xsc=";
-   };
- 
-   nativeBuildInputs = [
+I think `{ "1" = ...; }.${toString (length l)}` constructs like is an anti-pattern & an eye sore that possibly encourages others to build in the same style (I just refactored away another occurrence of the same pattern from a critical path).
+It doesn't matter (much) for performance in this instance, but it does in general.

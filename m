@@ -1,32 +1,60 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] lib/tests/release.nix: fix pkgs.lib error by passing lib
-Date: Fri, 24 Nov 2023 16:49:07 +0000
-Message-ID: <269674.patch.8bb66a4929ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] php.packages.composer: 2.7.6 -> 2.7.7 (#318910)
+Date: Fri, 24 Nov 2023 16:49:08 +0000
+Message-ID: <269674.patch.8aeb30ae73b2@nixpkgs.nixlore.dev>
 In-Reply-To: <269674@nixpkgs.nixlore.dev>
 References: <269674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269674/commits/8bb66a4929ed907ac592a70cf0d123c1bef11f5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269674/commits/8aeb30ae73b20a53422fa3190d64e7e7b692ee79
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/tests/release.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+diff: https://github.com/composer/composer/compare/2.7.6..2.7.7
+changelog: https://github.com/composer/composer/releases/tag/2.7.7
 
-diff --git a/lib/tests/release.nix b/lib/tests/release.nix
-index ea6263ebf014..084fbd94d34c 100644
---- a/lib/tests/release.nix
-+++ b/lib/tests/release.nix
-@@ -25,8 +25,7 @@ in
-       #   https://github.com/NixOS/nixpkgs/issues/272591
-       #
-       [(import ../../pkgs/test/release {
--        inherit pkgs;
--        pkgs-path = pkgs.path;
-+        inherit pkgs lib nix;
-       })]
-     ;
+Fix: CVE-2024-35241, CVE-2024-35242
+---
+ pkgs/development/php-packages/composer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index d8bfca7c348f..150d069ca67c 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -15,13 +15,13 @@
  
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "composer";
+-  version = "2.7.6";
++  version = "2.7.7";
+ 
+   # Hash used by ../../../build-support/php/pkgs/composer-phar.nix to
+   # use together with the version from this package to keep the
+   # bootstrap phar file up-to-date together with the end user composer
+   # package.
+-  passthru.pharHash = "sha256-KdyaGe8zU12wYbMRgLKoM6fPjSz0FFszovg1BId7ugg=";
++  passthru.pharHash = "sha256-qrlAzVPShaVMUEZYIKIID8txgqS6Hl95Wr+xBBSktL4=";
+ 
+   composer = callPackage ../../../build-support/php/pkgs/composer-phar.nix {
+     inherit (finalAttrs) version;
+@@ -32,7 +32,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "composer";
+     repo = "composer";
+     rev = finalAttrs.version;
+-    hash = "sha256-LZwg3PR3zl07Nb6MS8oKkRfjLgqtT/c4sfUOzWE4S+U=";
++    hash = "sha256-N8el4oyz3ZGIXN2qmpf6Df0SIjuc1GjyuMuQCcR/xN4=";
+   };
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+@@ -86,7 +86,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-AyX57oV5Jf8U4B9tEl+b2Rnt/Igu7ockEap0wfN9b2Q=";
++    outputHash = "sha256-AsuiTDXJs7jN4N/dJr10BT2PH0f6K2CWDvI8zQW5L9c=";
+   };
+ 
+   installPhase = ''

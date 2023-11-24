@@ -1,15 +1,28 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_1: init at 2.1.13
-Date: Fri, 24 Nov 2023 13:26:46 +0000
-Message-ID: <269452.c1825676699@nixpkgs.nixlore.dev>
-In-Reply-To: <269452@nixpkgs.nixlore.dev>
-References: <269452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linien: init at 1.0.0
+Date: Fri, 24 Nov 2023 13:29:33 +0000
+Message-ID: <269358.rc1404356539@nixpkgs.nixlore.dev>
+In-Reply-To: <269358.rc1403200533@nixpkgs.nixlore.dev>
+References: <269358@nixpkgs.nixlore.dev> <269358.rc1403200533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269452#issuecomment-1825676699
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#discussion_r1404356539
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is ready for review @Mic92 @adamcstephens @amarshall, PTAL.
+> diff --git a/pkgs/development/python-modules/linien-common/default.nix b/pkgs/development/python-modules/linien-common/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    importlib-metadata
+> +    numpy
+> +    rpyc
+> +    scipy
+> +  ];
+> +
+
+I think we can add [these tests](https://github.com/linien-org/linien/tree/master/tests) like ipykernel. 
+https://github.com/NixOS/nixpkgs/tree/nixos-unstable/pkgs/development/python-modules/ipykernel

@@ -1,30 +1,30 @@
-From: "Lillian-Violet" <git@gladtherescake.eu>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Made a small format error doing it manually
-Date: Fri, 24 Nov 2023 13:14:49 +0000
-Message-ID: <269635.patch.198a3b3acf3a@nixpkgs.nixlore.dev>
-In-Reply-To: <269635@nixpkgs.nixlore.dev>
-References: <269635@nixpkgs.nixlore.dev>
+Subject: Add option to exclude fonts in GNOME
+Date: Fri, 24 Nov 2023 13:20:28 +0000
+Message-ID: <269636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269635/commits/198a3b3acf3a88f138b7064e717031f0acfb50e7
-X-GitHub-Login: Lillian-Violet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269636
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/azuredatastudio/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+In `services.xserver.desktopManager.gnome`, there are configurables to exclude packages. Could this be extended to the fonts?
 
-diff --git a/pkgs/applications/misc/azuredatastudio/default.nix b/pkgs/applications/misc/azuredatastudio/default.nix
-index 74f2f4587c09..0fee1fd06d2c 100644
---- a/pkgs/applications/misc/azuredatastudio/default.nix
-+++ b/pkgs/applications/misc/azuredatastudio/default.nix
-@@ -1,6 +1,4 @@
--{
--  stdenv
--  
-+{ stdenv
- , lib
- , fetchurl
- , copyDesktopItems
+https://github.com/NixOS/nixpkgs/blob/7049e9c7a31fe70accd23ad06b69366a5280e9e5/nixos/modules/services/x11/desktop-managers/gnome.nix#L431-L436
+
+I'm aware preferences can be set via [`fontconfig.defaultFonts`](https://github.com/tlvince/nixos-config/blob/9d33928299b33c205e7615017d7c4fda235b2342/configuration.nix#L85-L106) etc., but it'd be nice to have the option to not install them altogether.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.2, NixOS, 24.05 (Uakari), 24.05.20231122.19cbff5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269636

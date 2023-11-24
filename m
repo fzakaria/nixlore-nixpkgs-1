@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.ddterm: unbreak
-Date: Fri, 24 Nov 2023 10:05:18 +0000
-Message-ID: <269211.merged.1700820318@nixpkgs.nixlore.dev>
-In-Reply-To: <269211@nixpkgs.nixlore.dev>
-References: <269211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 1.2.2 -> 1.3.0
+Date: Fri, 24 Nov 2023 10:14:43 +0000
+Message-ID: <269392.r1747681805@nixpkgs.nixlore.dev>
+In-Reply-To: <269392@nixpkgs.nixlore.dev>
+References: <269392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269211
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269392#pullrequestreview-1747681805
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 965d12abf859c9e6a1267b53c78e9051f719c69b.
+Nit: standard commit naming would be `libbpf: 1.2.2 -> 1.3.0`

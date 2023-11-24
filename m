@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: 1.2.4 -> 1.2.5
-Date: Fri, 24 Nov 2023 18:41:12 +0000
-Message-ID: <269324.merged.1700851272@nixpkgs.nixlore.dev>
-In-Reply-To: <269324@nixpkgs.nixlore.dev>
-References: <269324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbclPackages.cl-environments: fix build
+Date: Fri, 24 Nov 2023 19:00:13 +0000
+Message-ID: <269540.r1748341519@nixpkgs.nixlore.dev>
+In-Reply-To: <269540@nixpkgs.nixlore.dev>
+References: <269540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269324
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269540#pullrequestreview-1748341519
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdbeeb3547695bb01c638f2c95368eb59c86961c.
+Approved.
+
+Reviewed-by: hraban <hraban@users.noreply.github.com>

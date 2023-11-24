@@ -1,47 +1,97 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] *: add myself to all openwrt packages as maintainer
-Date: Fri, 24 Nov 2023 03:46:21 +0000
-Message-ID: <269555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] *: add myself to all openwrt packages as maintainer
+Date: Fri, 24 Nov 2023 03:46:22 +0000
+Message-ID: <269555.patch.4ae56bced407@nixpkgs.nixlore.dev>
+In-Reply-To: <269555@nixpkgs.nixlore.dev>
+References: <269555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269555/commits/4ae56bced4076586d986eefd021c7def4858fb84
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269555
-base-commit: 00d4968679d4943b33639891a041daa07a4f7395
+ pkgs/development/libraries/libubox/default.nix     | 2 +-
+ pkgs/development/libraries/ubus/default.nix        | 2 +-
+ pkgs/development/libraries/uci/default.nix         | 2 +-
+ pkgs/development/libraries/ustream-ssl/default.nix | 2 +-
+ pkgs/tools/networking/netifd/default.nix           | 2 +-
+ pkgs/tools/networking/uqmi/default.nix             | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/libubox/default.nix b/pkgs/development/libraries/libubox/default.nix
+index 2e5859f88d35..f54e5c5a5afa 100644
+--- a/pkgs/development/libraries/libubox/default.nix
++++ b/pkgs/development/libraries/libubox/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation {
+     description = "C utility functions for OpenWrt";
+     homepage = "https://git.openwrt.org/?p=project/libubox.git;a=summary";
+     license = licenses.isc;
+-    maintainers = with maintainers; [ fpletz ];
++    maintainers = with maintainers; [ fpletz mkg20001 ];
+     mainProgram = "jshn";
+     platforms = platforms.all;
+   };
+diff --git a/pkgs/development/libraries/ubus/default.nix b/pkgs/development/libraries/ubus/default.nix
+index abdfd3e5c56f..bdfe4aa58552 100644
+--- a/pkgs/development/libraries/ubus/default.nix
++++ b/pkgs/development/libraries/ubus/default.nix
+@@ -19,6 +19,6 @@ stdenv.mkDerivation {
+     homepage = "https://git.openwrt.org/?p=project/ubus.git;a=summary";
+     license = licenses.lgpl21Only;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ mkg20001 ];
+   };
+ }
+diff --git a/pkgs/development/libraries/uci/default.nix b/pkgs/development/libraries/uci/default.nix
+index bbc4fcebdfc3..43e6cb9d697d 100644
+--- a/pkgs/development/libraries/uci/default.nix
++++ b/pkgs/development/libraries/uci/default.nix
+@@ -20,6 +20,6 @@ stdenv.mkDerivation {
+     homepage = "https://git.openwrt.org/?p=project/uci.git;a=summary";
+     license = licenses.lgpl21Only;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ mkg20001 ];
+   };
+ }
+diff --git a/pkgs/development/libraries/ustream-ssl/default.nix b/pkgs/development/libraries/ustream-ssl/default.nix
+index 76689da526d8..546e85fd96c7 100644
+--- a/pkgs/development/libraries/ustream-ssl/default.nix
++++ b/pkgs/development/libraries/ustream-ssl/default.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation {
+     description = "ustream SSL wrapper";
+     homepage = "https://git.openwrt.org/?p=project/ustream-ssl.git;a=summary";
+     license = licenses.isc;
+-    maintainers = with maintainers; [ fpletz ];
++    maintainers = with maintainers; [ fpletz mkg20001 ];
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/tools/networking/netifd/default.nix b/pkgs/tools/networking/netifd/default.nix
+index 315d58403825..25aada6e3c44 100644
+--- a/pkgs/tools/networking/netifd/default.nix
++++ b/pkgs/tools/networking/netifd/default.nix
+@@ -18,6 +18,6 @@ stdenv.mkDerivation {
+     homepage = "https://git.openwrt.org/?p=project/netifd.git;a=summary";
+     license = licenses.lgpl21Only;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ mkg20001 ];
+   };
+ }
+diff --git a/pkgs/tools/networking/uqmi/default.nix b/pkgs/tools/networking/uqmi/default.nix
+index 31c004986355..8050909487da 100644
+--- a/pkgs/tools/networking/uqmi/default.nix
++++ b/pkgs/tools/networking/uqmi/default.nix
+@@ -28,6 +28,6 @@ stdenv.mkDerivation {
+     homepage = "https://git.openwrt.org/?p=project/uqmi.git;a=summary";
+     license = licenses.gpl2Plus;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ fpletz ];
++    maintainers = with maintainers; [ fpletz mkg20001 ];
+   };
+ }

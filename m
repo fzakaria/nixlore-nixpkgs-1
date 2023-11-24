@@ -1,17 +1,20 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] teleport_11: add patch for recursive chown vulnerability
-Date: Fri, 24 Nov 2023 12:00:19 +0000
-Message-ID: <269524.c1825574601@nixpkgs.nixlore.dev>
-In-Reply-To: <269524@nixpkgs.nixlore.dev>
-References: <269524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_19: init at 2.19.1, nixVersions.unstable: 2.18 -> 2.19
+Date: Fri, 24 Nov 2023 12:03:21 +0000
+Message-ID: <269439.rc1404281448@nixpkgs.nixlore.dev>
+In-Reply-To: <269439.rc1403504155@nixpkgs.nixlore.dev>
+References: <269439@nixpkgs.nixlore.dev> <269439.rc1403504155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269524#issuecomment-1825574601
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269439#discussion_r1404281448
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for not chiming in in the original discussion.
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -235,7 +239,7 @@ in lib.makeExtensible (self: ({
+>  
+>    stable = addFallbackPathsCheck self.nix_2_18;
 
-Looks like there is actually a v11 release with the fix: https://github.com/gravitational/teleport/releases/tag/v11.3.27 . Shall we update `teleport_11` to this version instead?
+We can bump stable in a bit after determining that things are working as they should.

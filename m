@@ -1,52 +1,116 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] remnote: 1.12.64 -> 1.13.0
-Date: Fri, 24 Nov 2023 13:41:42 +0000
-Message-ID: <269642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: rename jgarcia to chewblacka
+Date: Fri, 24 Nov 2023 13:41:43 +0000
+Message-ID: <269642.patch.d91e9ecd5bd3@nixpkgs.nixlore.dev>
+In-Reply-To: <269642@nixpkgs.nixlore.dev>
+References: <269642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269642/commits/d91e9ecd5bd36982553cb38d3889c7890b65653a
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Changed my maintainers name from jgarcia to chewblacka (my github username) to avoid future issues such as here: https://github.com/NixOS/nixpkgs/issues/268203 where wrong user was pinged.
-
-- Updated remnote to 1.13.0
-https://feedback.remnote.com/changelog/remnote-1-13-all-new-image-occlusion-experience
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269642
-base-commit: 46e11ae73d8b8afaa10afe62b143ffb16775b263
+ maintainers/maintainer-list.nix                | 10 +++++-----
+ pkgs/applications/misc/get_iplayer/default.nix |  2 +-
+ pkgs/applications/misc/remnote/default.nix     |  2 +-
+ pkgs/by-name/cl/clamtk/package.nix             |  2 +-
+ pkgs/by-name/on/onedrivegui/package.nix        |  2 +-
+ pkgs/tools/package-management/apx/default.nix  |  2 +-
+ 6 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 141a79b38442..7206d92d40f6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3172,6 +3172,11 @@
+     githubId = 18648043;
+     name = "Daniel Cartwright";
+   };
++  chewblacka = {
++    github = "chewblacka";
++    githubId = 18430320;
++    name = "John Garcia";
++  };
+   Chili-Man = {
+     email = "dr.elhombrechile@gmail.com";
+     name = "Diego Rodriguez";
+@@ -8414,11 +8419,6 @@
+     githubId = 31008330;
+     name = "Jann Marc Villablanca";
+   };
+-  jgarcia = {
+-    github = "chewblacka";
+-    githubId = 18430320;
+-    name = "John Garcia";
+-  };
+   jgart = {
+     email = "jgart@dismail.de";
+     github = "jgarte";
+diff --git a/pkgs/applications/misc/get_iplayer/default.nix b/pkgs/applications/misc/get_iplayer/default.nix
+index 240370297d10..35a39918b165 100644
+--- a/pkgs/applications/misc/get_iplayer/default.nix
++++ b/pkgs/applications/misc/get_iplayer/default.nix
+@@ -49,7 +49,7 @@ perlPackages.buildPerlPackage rec {
+     license = licenses.gpl3Plus;
+     homepage = "https://github.com/get-iplayer/get_iplayer";
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ rika jgarcia ];
++    maintainers = with maintainers; [ rika chewblacka ];
+   };
+ 
+ }
+diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
+index 5ffc383f14f8..abe917a82dbb 100644
+--- a/pkgs/applications/misc/remnote/default.nix
++++ b/pkgs/applications/misc/remnote/default.nix
+@@ -44,7 +44,7 @@ in
+   meta = with lib; {
+     description = "A note-taking application focused on learning and productivity";
+     homepage = "https://remnote.com/";
+-    maintainers = with maintainers; [ max-niederman jgarcia ];
++    maintainers = with maintainers; [ max-niederman chewblacka ];
+     license = licenses.unfree;
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "remnote";
+diff --git a/pkgs/by-name/cl/clamtk/package.nix b/pkgs/by-name/cl/clamtk/package.nix
+index c0a62923d224..a3304ffcd0b0 100644
+--- a/pkgs/by-name/cl/clamtk/package.nix
++++ b/pkgs/by-name/cl/clamtk/package.nix
+@@ -69,7 +69,7 @@ perlPackages.buildPerlPackage rec {
+     license = licenses.gpl1Plus;
+     homepage = "https://github.com/dave-theunsub/clamtk";
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ jgarcia ShamrockLee ];
++    maintainers = with maintainers; [ chewblacka ShamrockLee ];
+   };
+ 
+ }
+diff --git a/pkgs/by-name/on/onedrivegui/package.nix b/pkgs/by-name/on/onedrivegui/package.nix
+index 6ffd81584f3e..f2db95e7dbc2 100644
+--- a/pkgs/by-name/on/onedrivegui/package.nix
++++ b/pkgs/by-name/on/onedrivegui/package.nix
+@@ -81,7 +81,7 @@ python3Packages.buildPythonApplication rec {
+     homepage = "https://github.com/bpozdena/OneDriveGUI";
+     description = "A simple GUI for Linux OneDrive Client, with multi-account support";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ jgarcia ];
++    maintainers = with maintainers; [ chewblacka ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/tools/package-management/apx/default.nix b/pkgs/tools/package-management/apx/default.nix
+index aa46c772c2b3..20f77dbfe442 100644
+--- a/pkgs/tools/package-management/apx/default.nix
++++ b/pkgs/tools/package-management/apx/default.nix
+@@ -37,7 +37,7 @@ buildGoModule rec {
+     homepage = "https://github.com/Vanilla-OS/apx";
+     changelog = "https://github.com/Vanilla-OS/apx/releases/tag/v${version}";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ dit7ya jgarcia ];
++    maintainers = with maintainers; [ dit7ya chewblacka ];
+     mainProgram = "apx";
+   };
+ }

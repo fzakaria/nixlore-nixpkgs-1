@@ -1,70 +1,48 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/30] python311Packages.fastapi-mail: 1.3.1 -> 1.4.1
-Date: Fri, 24 Nov 2023 13:07:38 +0000
-Message-ID: <269633.patch.415b748ccee1@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/30] python311Pacakges.napari-npe2: 0.7.2 -> 0.7.2-unstable-2023-10-20
+Date: Fri, 24 Nov 2023 13:07:39 +0000
+Message-ID: <269633.patch.6969dcda28e0@nixpkgs.nixlore.dev>
 In-Reply-To: <269633@nixpkgs.nixlore.dev>
 References: <269633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269633/commits/415b748ccee19a047a69a443260f3a5d7e781ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269633/commits/6969dcda28e075cd0591cf58670e162fe640f109
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sabuhish/fastapi-mail/compare/refs/tags/1.3.1...1.4.1
-
-Changelog: https://github.com/sabuhish/fastapi-mail/releases/tag/1.4.1
+Diff: https://github.com/napari/npe2/compare/v0.7.2...9d29e4d6dbbec75c2d36273647efd9ddfb59ded0
 ---
- .../python-modules/fastapi-mail/default.nix          | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/napari-npe2/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastapi-mail/default.nix b/pkgs/development/python-modules/fastapi-mail/default.nix
-index 52d3c4435724..258425e35f85 100644
---- a/pkgs/development/python-modules/fastapi-mail/default.nix
-+++ b/pkgs/development/python-modules/fastapi-mail/default.nix
-@@ -11,6 +11,7 @@
- , jinja2
- , poetry-core
- , pydantic
-+, pydantic-settings
- , pytest-asyncio
- , pytestCheckHook
- , python-multipart
-@@ -19,23 +20,23 @@
+diff --git a/pkgs/development/python-modules/napari-npe2/default.nix b/pkgs/development/python-modules/napari-npe2/default.nix
+index 53fffeaadcba..64659858258b 100644
+--- a/pkgs/development/python-modules/napari-npe2/default.nix
++++ b/pkgs/development/python-modules/napari-npe2/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "fastapi-mail";
--  version = "1.3.1";
--  format = "pyproject";
-+  version = "1.4.1";
-+  pyproject = true;
+   pname = "napari-npe2";
+-  version = "0.7.2";
++  version = "0.7.2-unstable-2023-10-20";
+   pyproject = true;
  
    disabled = pythonOlder "3.8";
- 
+@@ -25,11 +25,12 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "sabuhish";
--    repo = pname;
-+    repo = "fastapi-mail";
-     rev = "refs/tags/${version}";
--    hash = "sha256-m8d4y75+mSh9A+YVaV/yZhN3ckOe2mV1jdtfeNFtU/w=";
-+    hash = "sha256-2iTZqZIxlt1GKhElasTcnys18UbNNDwHoZziHBOIGBo=";
+     owner = "napari";
+     repo = "npe2";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-PjoLocNTkcAnBNRbPi+MZqZtQ2bjWPIUVz0+k8nIn2A=";
++    rev = "9d29e4d6dbbec75c2d36273647efd9ddfb59ded0";
++    hash = "sha256-JLu/5pXijPdpKY2z2rREtSKPiP33Yy4viegbxUiQg7Y=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace 'version = "1.2.5"' 'version = "${version}"' \
-       --replace 'aiosmtplib = "^2.0"' 'aiosmtplib = "*"' \
--      --replace 'pydantic = "^1.8"' 'pydantic = "*"' \
-+      --replace 'pydantic = "^2.0"' 'pydantic = "*"' \
-   '';
+-  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  # fix this in the next release
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.7.2";
  
    nativeBuildInputs = [
-@@ -52,6 +53,7 @@ buildPythonPackage rec {
-     httpx
-     jinja2
-     pydantic
-+    pydantic-settings
-     python-multipart
-   ];
- 
+     hatchling

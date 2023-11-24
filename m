@@ -1,16 +1,44 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Chinmay D. Pai" <chinmay.pai@zerodha.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.24.2 -> 0.24.3
+Subject: [PATCH 1/1] netbird: 0.24.2 -> 0.24.3
 Date: Fri, 24 Nov 2023 19:41:37 +0000
-Message-ID: <269670.c1826037620@nixpkgs.nixlore.dev>
-In-Reply-To: <269670@nixpkgs.nixlore.dev>
-References: <269670@nixpkgs.nixlore.dev>
+Message-ID: <269701.patch.5ca8c2ca8736@nixpkgs.nixlore.dev>
+In-Reply-To: <269701@nixpkgs.nixlore.dev>
+References: <269701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269670#issuecomment-1826037620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269701/commits/5ca8c2ca87363079d6e44ff4e8ee05c84a959c03
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #269701
+Signed-off-by: Chinmay D. Pai <chinmay.pai@zerodha.com>
+(cherry picked from commit 68ed814e09a0e5bbfbd57a6c83344eaa30069a45)
+---
+ pkgs/tools/networking/netbird/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+index b9a9aa78d6fc..0cd954cca380 100644
+--- a/pkgs/tools/networking/netbird/default.nix
++++ b/pkgs/tools/networking/netbird/default.nix
+@@ -30,16 +30,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "netbird";
+-  version = "0.24.2";
++  version = "0.24.3";
+ 
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-/gSQiBlcOeQQud8rXPIjY88+jjC0/6S+OTmFqhQxQVM=";
++    hash = "sha256-r/2P0QeILO0t5GIXD6yrqdUdOpPzNfBIniPhKdlJ+0g=";
+   };
+ 
+-  vendorHash = "sha256-mSK5qQqPd6pTDLIBUa2MK8nNdi1VzNRU+GEaW+lGLpY=";
++  vendorHash = "sha256-FTr36gndWTrpEKo7KXdZJIR7aM0jrEOTFm1JlxokRaw=";
+ 
+   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
+ 

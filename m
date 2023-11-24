@@ -1,53 +1,52 @@
-From: "Antoine" <antoine.gagniere@orolia2s.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conan: 2.0.5 -> 2.0.14
-Date: Fri, 24 Nov 2023 19:48:50 +0000
-Message-ID: <269704.patch.b55b023669a1@nixpkgs.nixlore.dev>
-In-Reply-To: <269704@nixpkgs.nixlore.dev>
-References: <269704@nixpkgs.nixlore.dev>
+Subject: Build failure: python311Packages.ffmpeg-python on Darwin
+Date: Fri, 24 Nov 2023 19:51:05 +0000
+Message-ID: <269705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269704/commits/b55b023669a11875b4bc8f8bb7c730533c54b4df
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269705
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/conan-io/conan/releases/tag/2.0.14
-(cherry picked from commit 70ff5c1a9b7fae2dc8d10ecfc0214e5bb6f52c7f)
----
- pkgs/development/tools/build-managers/conan/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
-index 9ea57a27f027..a0069cdfda5d 100644
---- a/pkgs/development/tools/build-managers/conan/default.nix
-+++ b/pkgs/development/tools/build-managers/conan/default.nix
-@@ -9,14 +9,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "conan";
--  version = "2.0.5";
-+  version = "2.0.14";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "conan-io";
-     repo = "conan";
-     rev = "refs/tags/${version}";
--    hash = "sha256-+ohUOQ9WBER/X0TDklf/qZCm9LhM1I1QRmED4FnkweM=";
-+    hash = "sha256-zPN6OlEWYc/OvUb7LHF1/mZYrieG8n2bLcZ/IzwlvtE=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
-@@ -45,11 +45,6 @@ python3.pkgs.buildPythonApplication rec {
-     pyopenssl
-   ];
- 
--  pythonRelaxDeps = [
--    # This can be removed once conan is updated to 2.0.7+
--    "PyYAML"
--  ];
--
-   nativeCheckInputs = [
-     git
-     pkg-config
+Steps to reproduce the behavior:
+1. Build `python311Packages.ffmpeg-python` on Darwin.
+
+### Build log
+
+https://hydra.nixos.org/build/241735319/nixlog/2
+
+### Additional context
+
+I first noticed this after the r128gain build (which depends on ffmpeg-python) broke ([Hydra link](https://hydra.nixos.org/build/241735319)). [This](https://hydra.nixos.org/build/241703607) is the first failure on Hydra.
+
+### Notify maintainers
+
+@AluisioASG
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 23.1.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/4h9p842jkjfmj2sm5i7s6pbnachinay7-source`
+```
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269705

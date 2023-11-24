@@ -1,15 +1,15 @@
-From: "jbae-89" <jbae-89@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-desktop: 0.61.14 -> 0.62.2
-Date: Fri, 24 Nov 2023 14:26:36 +0000
-Message-ID: <269471.closed.1700835996@nixpkgs.nixlore.dev>
-In-Reply-To: <269471@nixpkgs.nixlore.dev>
-References: <269471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-23.05] libgit2, http-parser: Fix Windows Build
+Date: Fri, 24 Nov 2023 14:27:55 +0000
+Message-ID: <269329.merged.1700836075@nixpkgs.nixlore.dev>
+In-Reply-To: <269329@nixpkgs.nixlore.dev>
+References: <269329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269471
-X-GitHub-Login: jbae-89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269329
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-23.05 as c90f74f1dc75eadb8de827ae2900ad123434f3f5.

@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/invoiceplane: Add settings option
-Date: Fri, 24 Nov 2023 10:25:46 +0000
-Message-ID: <268915.merged.1700821546@nixpkgs.nixlore.dev>
-In-Reply-To: <268915@nixpkgs.nixlore.dev>
-References: <268915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: 3.23.3 -> 3.23.8
+Date: Fri, 24 Nov 2023 10:38:04 +0000
+Message-ID: <269006.c1825471034@nixpkgs.nixlore.dev>
+In-Reply-To: <269006@nixpkgs.nixlore.dev>
+References: <269006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268915
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269006#issuecomment-1825471034
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f3f6a2a77c1908a6e0d66cb81e6f8077777afe6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2961

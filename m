@@ -1,52 +1,37 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rustc-wasm32: fix targetPlatform
-Date: Fri, 24 Nov 2023 11:22:04 +0000
-Message-ID: <269615.patch.032a41d172cb@nixpkgs.nixlore.dev>
-In-Reply-To: <269615@nixpkgs.nixlore.dev>
-References: <269615@nixpkgs.nixlore.dev>
+Subject: better retrieval of "parallel" setting in maintainers/scripts/rebuild-amount.sh
+Date: Fri, 24 Nov 2023 11:26:26 +0000
+Message-ID: <269616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269615/commits/032a41d172cbca4511daf980c3808830a8664d1f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269616
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous version stopped working when we started elaborating Rust
-metadata.  Here, I've made it a bit nicer by actually setting
-targetPlatform to an elaborated system.  Setting the config to wasi to
-get elaborate to understand it is a bit of a hack, but I think it's
-less of a hack than what we had before.
+## Issue description
+I wish I had discover the cool maintainers/scripts/rebuild-amount.sh before. 
 
-The only actual difference this makes to the rustc-wasm32 derivation
-compared to the previous working version, is that now crt-static is
-set.  This is probably the right thing anyway.
+I tried to use it but got surprised by this code
+```
+# A slightly hacky way to get the config.
+parallel="$(echo 'config.rebuild-amount.parallel or false' | nix-repl . 2>/dev/null \
+            | grep -v '^\(nix-repl.*\)\?$' | tail -n 1 || true)"
 
-Fixes: e3e57b8f1885 ("lib.systems: elaborate Rust metadata")
-(cherry picked from commit a578479a42a5d2033cc9fa77f236545f9bec5873)
+echo "Estimating rebuild amount by counting changed Hydra jobs (parallel=${parallel:-unset})."
+```
+
+nix-locate bin/nix-repl returns an emacs package. And I couldn't find a config.rebuild-amount.parallel setting in nixpkgs.
+Wouldn't it be simpler to pass the setting on the command line ?
+
+I haven't tested its impact on the script running time but I expect it makes a difference
+
+git blames @vcunat ;)
+
+EDIT: wouldn't it be great if the script could
+- output the time it took
+- memory profile, like max memory used ?
+
 ---
- pkgs/top-level/all-packages.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e13eb7086edf..0ffb457f28f9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16937,13 +16937,10 @@ with pkgs;
-   # https://github.com/NixOS/nixpkgs/issues/89426
-   rustc-wasm32 = (rustc.override {
-     stdenv = stdenv.override {
--      targetPlatform = stdenv.targetPlatform // {
--        parsed = {
--          cpu.name = "wasm32";
--          vendor.name = "unknown";
--          kernel.name = "unknown";
--          abi.name = "unknown";
--        };
-+      targetPlatform = lib.systems.elaborate {
-+        # lib.systems.elaborate won't recognize "unknown" as the last component.
-+        config = "wasm32-unknown-wasi";
-+        rust.config = "wasm32-unknown-unknown";
-       };
-     };
-   }).overrideAttrs (old: {
+GitHub: https://github.com/NixOS/nixpkgs/issues/269616

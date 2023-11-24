@@ -1,27 +1,21 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zfs_2_1: init at 2.1.13
-Date: Fri, 24 Nov 2023 14:39:42 +0000
-Message-ID: <269452.rc1404422383@nixpkgs.nixlore.dev>
-In-Reply-To: <269452.rc1404391949@nixpkgs.nixlore.dev>
-References: <269452@nixpkgs.nixlore.dev> <269452.rc1404391949@nixpkgs.nixlore.dev>
+Date: Fri, 24 Nov 2023 14:44:24 +0000
+Message-ID: <269452.c1825771172@nixpkgs.nixlore.dev>
+In-Reply-To: <269452@nixpkgs.nixlore.dev>
+References: <269452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269452#discussion_r1404422383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269452#issuecomment-1825771172
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -203,18 +204,26 @@ in
-> [...]
-> -        readOnly = true;
->          type = types.package;
-> -        default = if config.boot.zfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs;
-> -        defaultText = literalExpression "if config.boot.zfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs";
-> -        description = lib.mdDoc "Configured ZFS userland tools package.";
-> +        default = if cfgZfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs;
-> +        defaultText = literalExpression "if unstable is enabled then pkgs.zfsUnstable else pkgs.zfs";
-> +        description = lib.mdDoc "Configured ZFS userland tools package, use `pkgs.zfsUnstable` if you want to track the unstable ZFS.";
+> Note we might not be completely out of the woods with zfs v2.1 as far as corruption issues go, as it's _also_ affected (see [openzfs/zfs#15533](https://github.com/openzfs/zfs/issues/15533)). There's a (very new) PR allegedly fixing it.
+> 
+> Best summary of recent open corruption issues I could find: [openzfs/zfs#15526 (comment)](https://github.com/openzfs/zfs/issues/15526#issuecomment-1825113314)
+> 
+> And I've completely lost track as to what workaround applies to which zfs version..
 
-Nope, this is not the latest ZFS. This is the staging ZFS technically.
+I pulled the fix in the upcoming push I am going to do.

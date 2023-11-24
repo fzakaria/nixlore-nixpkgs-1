@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asn: 0.74 -> 0.75
-Date: Fri, 24 Nov 2023 22:59:41 +0000
-Message-ID: <269597.r1748462575@nixpkgs.nixlore.dev>
-In-Reply-To: <269597@nixpkgs.nixlore.dev>
-References: <269597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyside6-essentials: init at 6.7.0
+Date: Fri, 24 Nov 2023 22:59:49 +0000
+Message-ID: <269569.r1748462595@nixpkgs.nixlore.dev>
+In-Reply-To: <269569@nixpkgs.nixlore.dev>
+References: <269569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269597#pullrequestreview-1748462575
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269569#pullrequestreview-1748462595
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+this should be built from source instead. I have a suspicion it's already being built by the pyside6 derivation, just not getting installed properly (and I suppose it should be installed in its own output if so)

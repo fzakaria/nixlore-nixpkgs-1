@@ -1,31 +1,20 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hotdoc: fix clang header finding with llvm 16
-Date: Fri, 24 Nov 2023 02:16:58 +0000
-Message-ID: <269543.patch.0e0f557a20ac@nixpkgs.nixlore.dev>
-In-Reply-To: <269543@nixpkgs.nixlore.dev>
-References: <269543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] touchosc: 1.2.4.180 -> 1.2.5.183
+Date: Fri, 24 Nov 2023 02:19:27 +0000
+Message-ID: <269544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269543/commits/0e0f557a20ac6164e67c0688ddefaa9bad433c80
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269544
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/hotdoc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #267581.
 
-diff --git a/pkgs/development/tools/hotdoc/default.nix b/pkgs/development/tools/hotdoc/default.nix
-index 6758f1b44e9b..4f58f961b9f8 100644
---- a/pkgs/development/tools/hotdoc/default.nix
-+++ b/pkgs/development/tools/hotdoc/default.nix
-@@ -100,7 +100,7 @@ buildPythonApplication rec {
-   postPatch = ''
-     substituteInPlace hotdoc/extensions/c/c_extension.py \
-       --replace "shutil.which('llvm-config')" 'True' \
--      --replace "subprocess.check_output(['llvm-config', '--version']).strip().decode()" '"${llvmPackages.libclang.version}"' \
-+      --replace "subprocess.check_output(['llvm-config', '--version']).strip().decode()" '"${lib.versions.major llvmPackages.libclang.version}"' \
-       --replace "subprocess.check_output(['llvm-config', '--prefix']).strip().decode()" '"${llvmPackages.libclang.lib}"' \
-       --replace "subprocess.check_output(['llvm-config', '--libdir']).strip().decode()" '"${llvmPackages.libclang.lib}/lib"'
-   '';
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269544
+base-commit: 4b052e640efb46444962f54c1ffb06ed04b42a34

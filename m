@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: Avoid allocating intermediate attrset when checking meta validity
-Date: Fri, 24 Nov 2023 09:03:23 +0000
-Message-ID: <269546.rc1404104530@nixpkgs.nixlore.dev>
+Date: Fri, 24 Nov 2023 09:08:38 +0000
+Message-ID: <269546.rc1404109621@nixpkgs.nixlore.dev>
 In-Reply-To: <269546.rc1404102248@nixpkgs.nixlore.dev>
 References: <269546@nixpkgs.nixlore.dev> <269546.rc1404102248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269546#discussion_r1404104530
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269546#discussion_r1404109621
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          else if valid == "yes" then true
 > +          else "Unknown validitiy: '${valid}'"
 
-What does this mean? I think this error message is better than what we had before.
+Previously the code would fail, and so now it should too. Yes the error message is better.
+
+From a types perspective, this code either returns `true` or throws an error. Returning a string here instead would be a type error.

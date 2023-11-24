@@ -1,108 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.trio: 0.22.2 -> 0.23.1
-Date: Fri, 24 Nov 2023 13:38:04 +0000
-Message-ID: <269641.patch.b2a5604c09eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.anyio: 4.0.0 -> 4.1.0
+Date: Fri, 24 Nov 2023 13:38:05 +0000
+Message-ID: <269641.patch.360ef8b95eb7@nixpkgs.nixlore.dev>
 In-Reply-To: <269641@nixpkgs.nixlore.dev>
 References: <269641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269641/commits/b2a5604c09ebbd82a59e58f0a6c892860c59df24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269641/commits/360ef8b95eb79adc793c1956a589d0124613f1c5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-trio/trio/releases/tag/v0.23.0
-https://github.com/python-trio/trio/releases/tag/v0.23.1
+https://github.com/agronholm/anyio/releases/tag/4.1.0
 ---
- .../python-modules/trio/default.nix           | 48 +++++++++++++------
- 1 file changed, 33 insertions(+), 15 deletions(-)
+ pkgs/development/python-modules/anyio/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
-index c01db3259a7d..648f91f07b9b 100644
---- a/pkgs/development/python-modules/trio/default.nix
-+++ b/pkgs/development/python-modules/trio/default.nix
-@@ -1,20 +1,29 @@
--{ lib, buildPythonPackage, fetchPypi, pythonOlder
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, stdenv
-+
-+# build-system
-+, setuptools
-+
-+# dependencies
- , attrs
--, sortedcontainers
--, async-generator
- , exceptiongroup
- , idna
- , outcome
-+, sniffio
-+, sortedcontainers
-+
-+# tests
-+, astor
-+, coreutils
-+, jedi
-+, pyopenssl
- , pytestCheckHook
- , pytest-trio
--, pyopenssl
- , trustme
--, sniffio
--, stdenv
--, jedi
--, astor
- , yapf
--, coreutils
- }:
+diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
+index 06112cccdc3f..61732769d504 100644
+--- a/pkgs/development/python-modules/anyio/default.nix
++++ b/pkgs/development/python-modules/anyio/default.nix
+@@ -28,16 +28,16 @@
  
- let
-@@ -28,22 +37,26 @@ let
- in
  buildPythonPackage rec {
-   pname = "trio";
--  version = "0.22.2";
--  format = "setuptools";
--  disabled = pythonOlder "3.7";
-+  version = "0.23.1";
+   pname = "anyio";
+-  version = "4.0.0";
+-  format = "pyproject";
++  version = "4.1.0";
 +  pyproject = true;
-+
+ 
+-  disabled = pythonOlder "3.7";
 +  disabled = pythonOlder "3.8";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-OIfPGMi8yJRDNCAwVGg4jax2ky6WaK+hxJqjgGtqzLM=";
-+    hash = "sha256-FviffcyPe53N7B/Nhj4MA5r20PmiL439Vvdddexz/Ug=";
+   src = fetchFromGitHub {
+     owner = "agronholm";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-gUFd2gHWIElYfzOvg7Yx7iJyhU6+iAcJpHTVsJtxTsk=";
++    hash = "sha256-PEDPliWJX3QypwsvJTAJhrQnJx8lWXQQSdyjN0I8L+I=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     attrs
--    sortedcontainers
--    async-generator
-     idna
-     outcome
-     sniffio
-+    sortedcontainers
-   ] ++ lib.optionals (pythonOlder "3.11") [
-     exceptiongroup
-   ];
-@@ -81,6 +94,11 @@ buildPythonPackage rec {
-     "test_static_tool_sees_class_members"
-   ];
+   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -64,13 +64,13 @@ buildPythonPackage rec {
+   doCheck = !(stdenv.isDarwin && stdenv.isAarch64);
  
-+  disabledTestPaths = [
-+    # linters
-+    "trio/_tests/tools/test_gen_exports.py"
-+  ];
-+
-   pytestFlagsArray = [
-     "-W" "ignore::DeprecationWarning"
-   ];
+   nativeCheckInputs = [
++    exceptiongroup
+     hypothesis
+     psutil
+     pytest-mock
+     pytest-xdist
+     pytestCheckHook
+     trustme
+-  ] ++ lib.optionals (pythonOlder "3.12") [
+     uvloop
+   ] ++ passthru.optional-dependencies.trio;
+ 

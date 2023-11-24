@@ -1,49 +1,78 @@
-From: "jl178" <jl178@users.noreply.github.com>
+From: "Jered Little" <jeredlittle1996@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] databricks-cli: init at 0.209.1
-Date: Fri, 24 Nov 2023 13:00:54 +0000
-Message-ID: <269630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] databricks-cli: init at v0.209.1
+Date: Fri, 24 Nov 2023 13:00:55 +0000
+Message-ID: <269630.patch.66fbbcbf9fd2@nixpkgs.nixlore.dev>
+In-Reply-To: <269630@nixpkgs.nixlore.dev>
+References: <269630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269630/commits/66fbbcbf9fd2b83e58150318fffe167966dce7d0
 X-GitHub-Login: jl178
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added the databricks CLI as a separate package, since the previous [Python package](https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/development/python-modules/databricks-cli/default.nix#L60) is deprecated per: https://docs.databricks.com/en/archive/dev-tools/cli/index.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269630
-base-commit: 7049e9c7a31fe70accd23ad06b69366a5280e9e5
+ pkgs/by-name/da/databricks-cli/package.nix | 53 ++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/da/databricks-cli/package.nix
+
+diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
+new file mode 100644
+index 000000000000..4b104cbb0bc4
+--- /dev/null
++++ b/pkgs/by-name/da/databricks-cli/package.nix
+@@ -0,0 +1,53 @@
++{ lib
++, stdenv
++, fetchurl
++, unzip
++}:
++
++stdenv.mkDerivation rec {
++  pname = "databricks-cli";
++  version = "0.209.1";
++
++  src = {
++    x86_64-linux = fetchurl {
++      url = "https://github.com/databricks/cli/releases/download/v${version}/databricks_cli_${version}_linux_amd64.zip";
++      sha256 = "sha256-E69QpKsZxysc6duq3sz392qG/AtfvYEwzyvUgDWxkVE=";
++    };
++    aarch64-linux = fetchurl {
++      url = "https://github.com/databricks/cli/releases/download/v${version}/databricks_cli_${version}_linux_arm64.zip";
++      sha256 = "sha256-UTPXMnrma66+lrXFKdfih5yJfAoQVBIHawzZ3yEdXOM=";
++    };
++    x86_64-darwin = fetchurl {
++      url = "https://github.com/databricks/cli/releases/download/v${version}/databricks_cli_${version}_darwin_amd64.zip";
++      sha256 = "sha256-GDoxPpfqsJShxtNeQ7uZTZw7sRlaNRES+sPribxNllI=";
++    };
++    aarch64-darwin = fetchurl {
++      url = "https://github.com/databricks/cli/releases/download/v${version}/databricks_cli_${version}_darwin_arm64.zip";
++      sha256 = "sha256-jyIoYTHJ/8lbBBVB5sUCCOdC7LCcTWywE5g3fOHa7XY=";
++    };
++  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++
++  nativeBuildInputs = [ unzip ];
++
++  unpackPhase = ''
++    unzip $src
++  '';
++
++  doCheck = true;
++  checkPhase = ''
++    $installPhase/databricks --version
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp databricks $out/bin/
++  '';
++
++  meta = with lib; {
++    description = "A command-line interface for Databricks";
++    homepage = "https://github.com/databricks/cli";
++    license = licenses.asl20;
++    platforms = platforms.linux ++ platforms.darwin;
++    maintainers = with maintainers; [ jl178 ];
++  };
++}

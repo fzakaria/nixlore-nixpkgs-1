@@ -1,15 +1,20 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.pano: refresh patch
-Date: Fri, 24 Nov 2023 10:23:38 +0000
-Message-ID: <269588.c1825452814@nixpkgs.nixlore.dev>
-In-Reply-To: <269588@nixpkgs.nixlore.dev>
-References: <269588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nextcloud-notify_push: 0.6.3 -> 0.6.5
+Date: Fri, 24 Nov 2023 10:31:03 +0000
+Message-ID: <269605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269588#issuecomment-1825452814
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269605
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, let's maybe try this approach. My knowledge about GNOME extensions is very limited to be honest.
+Bot-based backport to `release-23.11`, triggered by a label in #266496.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269605
+base-commit: ffcadd021d929dd87dcc3a3fc39098e13cbc8f60

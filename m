@@ -1,18 +1,193 @@
-From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv Rust fixes
-Date: Fri, 24 Nov 2023 02:15:52 +0000
-Message-ID: <268168.c1825068805@nixpkgs.nixlore.dev>
-In-Reply-To: <268168@nixpkgs.nixlore.dev>
-References: <268168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/65] default-gcc-version: 12 -> 13 if !isDarwin && !isAarch64
+Date: Fri, 24 Nov 2023 06:45:19 +0000
+Message-ID: <268097.c1825215670@nixpkgs.nixlore.dev>
+In-Reply-To: <268097@nixpkgs.nixlore.dev>
+References: <268097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268168#issuecomment-1825068805
-X-GitHub-Login: EricTheMagician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097#issuecomment-1825215670
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm currently running this patchset to fix lldap for my deployments.
+I have filtered the following derivations which are FODs for no-longer-available (and not on `cache.nixos.org`) files, or which depend on such FODs:
 
-@bendlas 
-I'm also having issues with `lldap`. How did you apply the fix? Do you have your nix config publicly available?
+```
+/nix/store/30j3i4m1w8nbcx06y5hdqa3fs9izl8pv-PacketTracer_731_amd64.deb.drv
+/nix/store/yvxmvm0zaahp1m6bjq7j2q8s2k5pdivx-jdk-8u281-linux-x64.tar.gz.drv
+/nix/store/hmwmxs9s4a1mvk4zg432nljz69vsrpqv-intel-oneapi-mkl-common-devel-2023.1.0-2023.1.0-46342.noarch.rpm.drv
+/nix/store/5g4vk6bab166vfvsv8va9x5x2l2vlf6h-intel-oneapi-mkl-common-2023.1.0-2023.1.0-46342.noarch.rpm.drv
+/nix/store/cwa62kck6b2bnsxihinlvh4a14kvs5pi-intel-oneapi-tbb-2021.9.0-2021.9.0-43484.x86_64.rpm.drv
+/nix/store/058g917fvhhk9znh7zz7n6nmm35chn5z-discord-development-0.0.0.tar.gz.drv
+/nix/store/3nkz9f0v276d0i7853ra7s10paqh2vkc-intel-oneapi-mkl-devel-2023.1.0-2023.1.0-46342.x86_64.rpm.drv
+/nix/store/alarsviqjg7iyd7xl9bxlhdm0xp8ygvf-intel-oneapi-mkl-2023.1.0-2023.1.0-46342.x86_64.rpm.drv
+/nix/store/vydz2flcd7j3gbbn5knfbrhz47dal6yb-intel-oneapi-openmp-2023.1.0-2023.1.0-46305.x86_64.rpm.drv
+/nix/store/pls2mri27dd2p0sy60cm8yzkq0nkhq8r-CCEmuX-cct.jar.drv
+/nix/store/2g8071725zi6d5iw37smkg08pmbm4xdv-SIRIUS-7.4.3.drv
+/nix/store/mrgbn488j7mc9xnir8npfccgz9qvi9yy-CiscoPacketTracer_821_Ubuntu_64bit.deb.drv
+/nix/store/1vfj5sqk35f2mnnrc9jd084g7l41v79s-Mathematica_13.3.0_BNDL_LINUX.sh.drv
+/nix/store/30j3i4m1w8nbcx06y5hdqa3fs9izl8pv-PacketTracer_731_amd64.deb.drv
+/nix/store/v936irinvakd6c4wp39499zxwix515nj-TensorRT-8.5.1.7.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv
+/nix/store/6vs3lvgmrspx9mdg4vsndqwhq3adj8y2-TensorRT-8.5.2.2.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv
+/nix/store/4kamx810s0w8p8b8cym65qdsmwjjhixk-TensorRT-8.5.3.1.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv
+/nix/store/1bmglxpmakz66yky7k58kbmkd3z8v20p-TensorRT-8.6.0.12.Linux.x86_64-gnu.cuda-11.8.tar.gz.drv
+/nix/store/xxv5d6gajvfp7vwl3dgpd1i628figvxv-WolframEngine_13.3.0_LINUX.sh.drv
+/nix/store/51zs7x336n0n01kgihf8faqn5xg40wpg-PacketTracer7drv.drv
+/nix/store/3417ivan55dd95aniqmajaj5c0ksx08l-cudatoolkit-11.8-tensorrt-8.5.3.1.drv
+/nix/store/fvplhvvn6cg5h93ynxalfmn4bjjlc02c-cisco-pt7.desktop.desktop.drv
+/nix/store/qc4108vvvqjdxyzff6a02hjh9dmd13mf-packettracer7-init.drv
+/nix/store/4b2p6zq70mpg4pqsxw4czwywsisch5ym-packettracer7-bwrap.drv
+/nix/store/w7wf7bh1mp0lf6jvcfcmrppa0wiynl4a-packettracer7.drv
+/nix/store/ria9aq094dpz5ipma1rw2kgck9zmzywb-diamond_3_10-base_x64-111-2-x86_64-linux.rpm.drv
+/nix/store/yilbd4r0zfi5zg9q3pwilhm2idfx3szz-everspace_1_3_5_3655_32896.sh.drv
+/nix/store/kvq6a35vxq5y4b3y27680nn0cmby1y1i-factorio_alpha_x64-1.1.94.tar.xz.drv
+/nix/store/jbl1dk78w2cpsmz9ykfmi0ln1ibvb77b-0.7.1.drv
+/nix/store/bcmqlbb2b8phws48v48wrxx50kv2a6mi-iaca-version-v3.0-lin64.zip.drv
+/nix/store/73x4pq74q0yqjr6zaqpvs8hjcnpzzw1j-ibtws_9542.jar.drv
+/nix/store/xlvrl2qhgyxj6sgcwsv72c5ci5ff33kj-HipChat4-4.30.5.1682-Linux.deb.drv
+/nix/store/njml6m96bm309v00vh6idvra04mz8y96-adom_noteye_linux_ubuntu_64_1.2.0_pre23.tar.gz.drv
+/nix/store/n8xzk90w8pfki9diyzjqxi16db231fkf-jdk-11.0.10_linux-x64_bin.tar.gz.drv
+/nix/store/yvxmvm0zaahp1m6bjq7j2q8s2k5pdivx-jdk-8u281-linux-x64.tar.gz.drv
+/nix/store/831cfw0jqyn4ihn92pjzb4vfc3jfgssa-oraclejdk-8u281.drv
+/nix/store/qa9bm7k212hfgigxi8q7d6v2yk56in8n-oraclejre-8u281.drv
+/nix/store/3v3c2k6kjvrv9jnw7zks3gmhhcrr383c-bass24-linux.zip.drv
+/nix/store/izm89kb2izrmfyv40q7ram7lz2f8w9z8-linuxx64-23.2.0.10.tar.gz.drv
+/nix/store/xpichxy0rcvrs13ifj3hlxy5m8kxskdw-amoeba_1.1-29.1.debian.tar.xz.drv
+/nix/store/1phymnfp9797fj5g8x7d07ggyr7znhcg-cloudflare-certmgr-pull-51.patch.drv
+/nix/store/g36krv29ksv7ksdr21jyvc2y446blcn8-linuxx64-23.7.0.17.tar.gz.drv
+/nix/store/nbrb2wph39jnmhcnpzqdx3931q2z814l-flexoptix-app-5.16.0-latest.AppImage.drv
+/nix/store/0f15gnq6qjmx7whf5ibc5wk71jkpcwk7-flexoptix-app-5.16.0-latest-extracted.drv
+/nix/store/3n4nyhw2diy0ska87g69mcq7x7q302wn-flexoptix-app-5.16.0-latest-init.drv
+/nix/store/3xfhdsigsfahyyb1djgvy623jas72l9b-flexoptix-app-5.16.0-latest-bwrap.drv
+/nix/store/r3hxhj2aai56b3wv0mklmrc1w52kd7gp-linux64-0.8.0.tar.gz.drv
+/nix/store/5g4vk6bab166vfvsv8va9x5x2l2vlf6h-intel-oneapi-mkl-common-2023.1.0-2023.1.0-46342.noarch.rpm.drv
+/nix/store/2sh79wqdyalswxhzbajdlfvcfb64i35r-vessel-12082012-bin.drv
+/nix/store/3j2ayp92mlnxlg6zykw43d2n6pyqggmi-source.drv
+/nix/store/mvpaaa1l8sd7zy3b1bvbhnm3f3470hyf-CH9344SER_LINUX.zip.drv
+/nix/store/cwa62kck6b2bnsxihinlvh4a14kvs5pi-intel-oneapi-tbb-2021.9.0-2021.9.0-43484.x86_64.rpm.drv
+/nix/store/8jhy6g2xk4q1hrimri3h5f6b7cr36ax3-source.drv
+/nix/store/q0ly9naj243gzpfrgsn8v0r6snfw1lm9-source.drv
+/nix/store/xgldw7a47jj56f4drl3vvh88lwbdxpyf-source.drv
+/nix/store/yghmzjqd7ifnc66hyvighqzagj4nf23a-source.drv
+/nix/store/wcsb2br66sm9kb1bh3jh82xl8dbrycmc-source.drv
+/nix/store/hmwmxs9s4a1mvk4zg432nljz69vsrpqv-intel-oneapi-mkl-common-devel-2023.1.0-2023.1.0-46342.noarch.rpm.drv
+/nix/store/942h0d5wjdbafh8cynvf04wydsgn7fjd-source.drv
+/nix/store/058g917fvhhk9znh7zz7n6nmm35chn5z-discord-development-0.0.0.tar.gz.drv
+/nix/store/0f15gnq6qjmx7whf5ibc5wk71jkpcwk7-flexoptix-app-5.16.0-latest-extracted.drv
+/nix/store/0jnlk3mp9na7vz3r3f8sc6ngjmrpwh9c-bitcoin-abc-0.26.2.drv
+/nix/store/0np97q90yi9mxnnkbyzdn3b47y9nhmb0-ddcci-driver-4.19.297-0.4.4.drv
+/nix/store/1bmglxpmakz66yky7k58kbmkd3z8v20p-TensorRT-8.6.0.12.Linux.x86_64-gnu.cuda-11.8.tar.gz.drv
+/nix/store/1phymnfp9797fj5g8x7d07ggyr7znhcg-cloudflare-certmgr-pull-51.patch.drv
+/nix/store/1vfj5sqk35f2mnnrc9jd084g7l41v79s-Mathematica_13.3.0_BNDL_LINUX.sh.drv
+/nix/store/250clicadzs4k1f692as93i88msrfhwa-cryptodev-linux-1.13-6.5.11.drv
+/nix/store/2ac7w01kl4r1v14m7rzdyr4y2x2b9lp8-chicken-canvas-draw-1.1.2.drv
+/nix/store/2s7ppng43r90j4z7w8x0f4h4g5b9nks1-ipu6-drivers-unstable-2023-08-28.drv
+/nix/store/2sh79wqdyalswxhzbajdlfvcfb64i35r-vessel-12082012-bin.drv
+/nix/store/2sh79wqdyalswxhzbajdlfvcfb64i35r-vessel-12082012-bin.drv
+/nix/store/30j3i4m1w8nbcx06y5hdqa3fs9izl8pv-PacketTracer_731_amd64.deb.drv
+/nix/store/3i47zw7dbchwjb4jgxdva5agj5kcjbmf-chipsec-1.10.6.drv
+/nix/store/3j2ayp92mlnxlg6zykw43d2n6pyqggmi-source.drv
+/nix/store/3lg69vq6bjkp6gprynqa84166q2b7bfj-can-isotp-20200910.drv
+/nix/store/3n4nyhw2diy0ska87g69mcq7x7q302wn-flexoptix-app-5.16.0-latest-init.drv
+/nix/store/3nkz9f0v276d0i7853ra7s10paqh2vkc-intel-oneapi-mkl-devel-2023.1.0-2023.1.0-46342.x86_64.rpm.drv
+/nix/store/3ra7imhsmmr1q9gl8iwc9s3qfzf9plv8-broadcom-sta-6.30.223.271-5.4.260.drv
+/nix/store/3v3c2k6kjvrv9jnw7zks3gmhhcrr383c-bass24-linux.zip.drv
+/nix/store/3xfhdsigsfahyyb1djgvy623jas72l9b-flexoptix-app-5.16.0-latest-bwrap.drv
+/nix/store/4hv8bgd4w0j31cgyqc6yp41v47rryv0l-flexc++-2.05.00.drv
+/nix/store/4k1k7h3l8ar34106agj4w7fcxvqkqkhl-emacs-sql-presto-20190113.1742.drv
+/nix/store/4kamx810s0w8p8b8cym65qdsmwjjhixk-TensorRT-8.5.3.1.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv
+/nix/store/55mq0a9rp78ba0yaj5r6r02wwz1payss-citations-0.5.2.drv
+/nix/store/59mp844ccqzx1lzdyy1b51gqw9a907rh-flashmq-1.4.5.drv
+/nix/store/59s9529lhilm4lg9yhq999sam1mvsvyi-draco-1.5.6.drv
+/nix/store/5g4vk6bab166vfvsv8va9x5x2l2vlf6h-intel-oneapi-mkl-common-2023.1.0-2023.1.0-46342.noarch.rpm.drv
+/nix/store/5qgnhrn6qrp9l67z94zrynq38fa6mlys-copper-4.6.drv
+/nix/store/63rk4cspkfwaqh799k9mc85amgl6mmjm-chicken-begin-syntax-0.2.1.drv
+/nix/store/67idxkapk8nhmsh9j6m7ckp7vf7gpswr-chicken-svn-client-1.2.drv
+/nix/store/6m9cp15hkrw8j6rqn6n5dmybkvywxfih-chicken-qt-light-1.0.drv
+/nix/store/6vs3lvgmrspx9mdg4vsndqwhq3adj8y2-TensorRT-8.5.2.2.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv
+/nix/store/73x4pq74q0yqjr6zaqpvs8hjcnpzzw1j-ibtws_9542.jar.drv
+/nix/store/76fxdbni5j7n6wp2f9jpiiyn9igkawyh-decklink-12.5a15.drv
+/nix/store/7ppszb9llpwmfqfys70383va529qv3bp-fluxus-0.19.drv
+/nix/store/7w5llj9jjm714g87xv5yf4mg0xs5881h-c0-unstable-2023-09-05.drv
+/nix/store/7wzz76parygblp00cqkyp7nnhnizjzli-can-isotp-20200910.drv
+/nix/store/831cfw0jqyn4ihn92pjzb4vfc3jfgssa-oraclejdk-8u281.drv
+/nix/store/8hzni997rgnmagmi92mrjlgdqj9nw9jq-contour-0.3.1.200.drv
+/nix/store/8k6h78fn12xxk2d9f66rvd84bkz7awdx-dddvb-0.9.38-pre.6.drv
+/nix/store/942h0d5wjdbafh8cynvf04wydsgn7fjd-source.drv
+/nix/store/942h0d5wjdbafh8cynvf04wydsgn7fjd-source.drv
+/nix/store/9cr9k5nipd86n6x29rpvnh6wgr2j1k9k-chicken-sundials-2.17.drv
+/nix/store/9p94xz2rik9hn53kxb18s1g5a9blfxgd-chia-plotter-1.1.8.drv
+/nix/store/9xy8q8c7ji6r1zjjq4bb8gdy12n2bb8a-cstore_fdw-unstable-2022-03-08.drv
+/nix/store/akigqvq9r6c6qxady5xq936d19sqpj9m-can-isotp-20200910.drv
+/nix/store/alarsviqjg7iyd7xl9bxlhdm0xp8ygvf-intel-oneapi-mkl-2023.1.0-2023.1.0-46342.x86_64.rpm.drv
+/nix/store/ay2iqwkb0vmvc7hpfrv6c3gdzlqq4f92-bobcat-5.11.01.drv
+/nix/store/ay2iqwkb0vmvc7hpfrv6c3gdzlqq4f92-bobcat-5.11.01.drv
+/nix/store/bcmqlbb2b8phws48v48wrxx50kv2a6mi-iaca-version-v3.0-lin64.zip.drv
+/nix/store/c33sp113zlxdh3nljdrfj5i2ckwxk78g-cstore_fdw-unstable-2022-03-08.drv
+/nix/store/cc7jwn1w394ga2pm95g62nn4zxwv2kag-bsnes-hd-10.6-beta.drv
+/nix/store/cwa62kck6b2bnsxihinlvh4a14kvs5pi-intel-oneapi-tbb-2021.9.0-2021.9.0-43484.x86_64.rpm.drv
+/nix/store/d85hzyhkv9dl0pjfcjh1xpj41jr1rx7k-chicken-crypt-1.0.1.drv
+/nix/store/di3a0ajiyxyyvpjcx4hvf88n7ys6gmgk-colobot-0.2.0-alpha.drv
+/nix/store/dx5f6907dll0399ap32dm5ncmgjn7l5c-gmni-1.0.drv
+/nix/store/f8vn55jgg9zvdggm184qwg4jha86w17x-can-isotp-20200910.drv
+/nix/store/fcqndi4y98m994zcz8c31d8w361qwhl2-chicken-system-0.8.drv
+/nix/store/fyz5wwxvwzxl05b6jx37fcszcnxnmxzv-can-isotp-20200910.drv
+/nix/store/g36krv29ksv7ksdr21jyvc2y446blcn8-linuxx64-23.7.0.17.tar.gz.drv
+/nix/store/gwkh42yh2iw3x86hf9lbphwg8gz3gvrg-evtest-qt-0.2.0.drv
+/nix/store/h0islxhyh8np0x2dfrrxlkmhjhw54hzz-btcdeb-unstable-2022-04-03.drv
+/nix/store/hmwmxs9s4a1mvk4zg432nljz69vsrpqv-intel-oneapi-mkl-common-devel-2023.1.0-2023.1.0-46342.noarch.rpm.drv
+/nix/store/ibc8vw73c94w1fs4ng21y4c0nh1zp3zs-ddcci-driver-4.19.298-0.4.4.drv
+/nix/store/izm89kb2izrmfyv40q7ram7lz2f8w9z8-linuxx64-23.2.0.10.tar.gz.drv
+/nix/store/jbl1dk78w2cpsmz9ykfmi0ln1ibvb77b-0.7.1.drv
+/nix/store/jiplrm3v68sxkzirm8ayy066ybh7xc7x-chicken-F-operator-4.1.3.drv
+/nix/store/kvq6a35vxq5y4b3y27680nn0cmby1y1i-factorio_alpha_x64-1.1.94.tar.xz.drv
+/nix/store/kx8izlxvh2pqvda965rwyra5l7j0gnkv-arrayfire-3.7.3.drv
+/nix/store/l9jf8g9wlfsz00smqx0cbggdynja3sk3-c3c-unstable-2021-07-30.drv
+/nix/store/lqp41a0kc1pq3yq310f6g5dr8420bx9i-bazel-6.4.0.drv
+/nix/store/micm1rifx83zv5w5s0lzkgsqb3vjgjlb-cataract-1.1.0.drv
+/nix/store/mj7qag3yv2cvlxagn4l4jm09l08xg10c-can-isotp-20200910.drv
+/nix/store/mrgbn488j7mc9xnir8npfccgz9qvi9yy-CiscoPacketTracer_821_Ubuntu_64bit.deb.drv
+/nix/store/mvpaaa1l8sd7zy3b1bvbhnm3f3470hyf-CH9344SER_LINUX.zip.drv
+/nix/store/n8xzk90w8pfki9diyzjqxi16db231fkf-jdk-11.0.10_linux-x64_bin.tar.gz.drv
+/nix/store/nbrb2wph39jnmhcnpzqdx3931q2z814l-flexoptix-app-5.16.0-latest.AppImage.drv
+/nix/store/njml6m96bm309v00vh6idvra04mz8y96-adom_noteye_linux_ubuntu_64_1.2.0_pre23.tar.gz.drv
+/nix/store/nmwb0k9w7sj6kzi8axyz2lcpxzgcvgzn-can-isotp-20200910.drv
+/nix/store/p3y2wvap5xd6558x1px9ms8h6gf8751v-clipcat-0.5.0.drv
+/nix/store/pls2mri27dd2p0sy60cm8yzkq0nkhq8r-CCEmuX-cct.jar.drv
+/nix/store/pls2mri27dd2p0sy60cm8yzkq0nkhq8r-CCEmuX-cct.jar.drv
+/nix/store/pscvi5w2j369lq6k9pdv4dbxvmdz835r-cstore_fdw-unstable-2022-03-08.drv
+/nix/store/q0ly9naj243gzpfrgsn8v0r6snfw1lm9-source.drv
+/nix/store/qa9bm7k212hfgigxi8q7d6v2yk56in8n-oraclejre-8u281.drv
+/nix/store/r3hxhj2aai56b3wv0mklmrc1w52kd7gp-linux64-0.8.0.tar.gz.drv
+/nix/store/r3hxhj2aai56b3wv0mklmrc1w52kd7gp-linux64-0.8.0.tar.gz.drv
+/nix/store/r8j19d1y6f9nvz1kw0618qcy6jjkdf1j-aseprite-1.2.40.drv
+/nix/store/r8n47hm675sv9mj990g52bjgni757g2s-cardboard-unstable-2021-05-10.drv
+/nix/store/ria9aq094dpz5ipma1rw2kgck9zmzywb-diamond_3_10-base_x64-111-2-x86_64-linux.rpm.drv
+/nix/store/rs104jwr1n1k2g8vad6z6lh839l9j05n-can-isotp-20200910.drv
+/nix/store/s31wsjwv0spvj0hjhhgwpqp5khdlasvw-cryptodev-linux-1.13-6.5.11-bcachefs-unstable-2023-06-28.drv
+/nix/store/s4gddjckf617yx6qijd1v1nxwdgw2mxb-cl-gtk4.webkit2-1.0.0.drv
+/nix/store/sqw2hz3wbczgambih74k04i0aq9am9lj-aeon-0.14.2.2.drv
+/nix/store/ssar0bpjvmvpn0pci8yp067f2fwjabak-mkl-2023.1.0.46342.drv
+/nix/store/v0xlli236lynrja3ffihdjamqf7qm515-dddvb-0.9.38-pre.6.drv
+/nix/store/v936irinvakd6c4wp39499zxwix515nj-TensorRT-8.5.1.7.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv
+/nix/store/vvs8fzh0avrbbqkkbx4ykjqhxri74sp9-criu-3.17.1.drv
+/nix/store/vydz2flcd7j3gbbn5knfbrhz47dal6yb-intel-oneapi-openmp-2023.1.0-2023.1.0-46305.x86_64.rpm.drv
+/nix/store/wcsb2br66sm9kb1bh3jh82xl8dbrycmc-source.drv
+/nix/store/wcsb2br66sm9kb1bh3jh82xl8dbrycmc-source.drv
+/nix/store/wdc6bjqx1ib7j58bv0if94a07r7h36dx-broadcom-sta-6.30.223.271-5.4.259.drv
+/nix/store/x9sd5kp995i8s147ld7q0zpgdgr8a83l-decklink-12.5a15.drv
+/nix/store/xgldw7a47jj56f4drl3vvh88lwbdxpyf-source.drv
+/nix/store/xlvrl2qhgyxj6sgcwsv72c5ci5ff33kj-HipChat4-4.30.5.1682-Linux.deb.drv
+/nix/store/xpichxy0rcvrs13ifj3hlxy5m8kxskdw-amoeba_1.1-29.1.debian.tar.xz.drv
+/nix/store/xxv5d6gajvfp7vwl3dgpd1i628figvxv-WolframEngine_13.3.0_LINUX.sh.drv
+/nix/store/yc3p7dqc7pbwaqdkbm8byaxi678raj2s-bitcoind-knots-23.0.knots20220529.drv
+/nix/store/yghmzjqd7ifnc66hyvighqzagj4nf23a-source.drv
+/nix/store/yidljmxq8c49c47yy68i02jkqqgx8jq2-darkice-1.4.drv
+/nix/store/yilbd4r0zfi5zg9q3pwilhm2idfx3szz-everspace_1_3_5_3655_32896.sh.drv
+/nix/store/yvxmvm0zaahp1m6bjq7j2q8s2k5pdivx-jdk-8u281-linux-x64.tar.gz.drv
+/nix/store/yxmyjiq3xg9kv44varsday9hzbzc83n1-dddvb-0.9.38-pre.6.drv
+/nix/store/z7mss9zsmjd7fg9m7k5fz88x211jy2h7-cryptodev-linux-1.13-6.5.11.drv
+/nix/store/zlyrnrxgrsmrcjcr5vv1hpy17d96gyxd-cryptodev-linux-1.13-6.5.10.drv
+```

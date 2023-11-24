@@ -1,15 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.jupyter-core: 5.3.1 -> 5.5.0
-Date: Fri, 24 Nov 2023 00:49:53 +0000
-Message-ID: <269370.merged.1700786993@nixpkgs.nixlore.dev>
-In-Reply-To: <269370@nixpkgs.nixlore.dev>
-References: <269370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] python311Packages.jupyter-core: 5.3.1 -> 5.5.0
+Date: Fri, 24 Nov 2023 00:50:24 +0000
+Message-ID: <269530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269370
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269530
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7faac2d324acca79833c8e7faae286cf611bbbe3.
+Bot-based backport to `release-23.11`, triggered by a label in #269370.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269530
+base-commit: 6f7cf3afc8bad683b93eb5f8247ffbe80a349e1d

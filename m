@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass: 1.15.8 -> 1.15.9
-Date: Sat, 25 Nov 2023 16:54:52 +0000
-Message-ID: <269874.merged.1700931292@nixpkgs.nixlore.dev>
-In-Reply-To: <269874@nixpkgs.nixlore.dev>
-References: <269874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: disable documentation search index generation
+Date: Sat, 25 Nov 2023 16:54:57 +0000
+Message-ID: <269927.c1826376370@nixpkgs.nixlore.dev>
+In-Reply-To: <269927@nixpkgs.nixlore.dev>
+References: <269927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269874
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269927#issuecomment-1826376370
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e51ea43b8bd8f33461d5a7d46b3c11184f0a3ed9.
+Oof. Is there no other way to do this? Having the docs available locally is ... occasionally useful.

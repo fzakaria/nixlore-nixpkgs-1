@@ -1,304 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.uri-template: 1.2.0 -> 1.3.0
-Date: Sat, 25 Nov 2023 10:53:46 +0000
-Message-ID: <269810.c1826279791@nixpkgs.nixlore.dev>
-In-Reply-To: <269810@nixpkgs.nixlore.dev>
-References: <269810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add das-g to geospatial team
+Date: Sat, 25 Nov 2023 10:54:01 +0000
+Message-ID: <269841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269810#issuecomment-1826279791
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269841
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269810` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  14 packages marked as broken and skipped:
+Add myself to the geospatial maintainers team.
 
-- python310Packages.elegy
-- python310Packages.elegy.dist
-- python310Packages.jupyter-contrib-nbextensions
-- python310Packages.jupyter-contrib-nbextensions.dist
-- python310Packages.treex
-- python310Packages.treex.dist
-- python310Packages.unstructured-inference
-- python310Packages.unstructured-inference.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.jupyter-contrib-nbextensions
-- python311Packages.jupyter-contrib-nbextensions.dist
-- python311Packages.treex
-- python311Packages.treex.dist
+@imincik #ZurichZHF
 
-  6 packages failed to build:
+## Things done
 
-- powerdns-admin
-- python310Packages.phik
-- python310Packages.phik.dist
-- python311Packages.phik
-- python311Packages.phik.dist
-- wolfram-notebook
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  260 packages built:
+### Priorities
 
-- bikeshed
-- bikeshed.dist
-- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
-- ihaskell
-- jupyter
-- jupyter-all
-- labplot
-- manim
-- manim.dist
-- nbqa
-- nbqa.dist
-- python310Packages.ansible-kernel
-- python310Packages.ansible-kernel.dist
-- python310Packages.arviz
-- python310Packages.arviz.dist
-- python310Packages.augmax
-- python310Packages.augmax.dist
-- python310Packages.bambi
-- python310Packages.bambi.dist
-- python310Packages.batchspawner
-- python310Packages.batchspawner.dist
-- python310Packages.bqplot
-- python310Packages.bqplot.dist
-- python310Packages.bqscales
-- python310Packages.bqscales.dist
-- python310Packages.bravado-core
-- python310Packages.bravado-core.dist
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-- python310Packages.dockerspawner
-- python310Packages.dockerspawner.dist
-- python310Packages.einops
-- python310Packages.einops.dist
-- python310Packages.encodec
-- python310Packages.encodec.dist
-- python310Packages.experiment-utilities
-- python310Packages.experiment-utilities.dist
-- python310Packages.flax
-- python310Packages.flax.dist
-- python310Packages.ipytablewidgets
-- python310Packages.ipytablewidgets.dist
-- python310Packages.json-home-client
-- python310Packages.json-home-client.dist
-- python310Packages.jupyter
-- python310Packages.jupyter-collaboration
-- python310Packages.jupyter-collaboration.dist
-- python310Packages.jupyter-contrib-core
-- python310Packages.jupyter-contrib-core.dist
-- python310Packages.jupyter-events
-- python310Packages.jupyter-events.dist
-- python310Packages.jupyter-lsp
-- python310Packages.jupyter-lsp.dist
-- python310Packages.jupyter-nbextensions-configurator
-- python310Packages.jupyter-nbextensions-configurator.dist
-- python310Packages.jupyter-server
-- python310Packages.jupyter-server-fileid
-- python310Packages.jupyter-server-fileid.dist
-- python310Packages.jupyter-server-mathjax
-- python310Packages.jupyter-server-mathjax.dist
-- python310Packages.jupyter-server.dist
-- python310Packages.jupyter.dist
-- python310Packages.jupyterhub
-- python310Packages.jupyterhub-ldapauthenticator
-- python310Packages.jupyterhub-ldapauthenticator.dist
-- python310Packages.jupyterhub-systemdspawner
-- python310Packages.jupyterhub-systemdspawner.dist
-- python310Packages.jupyterhub-tmpauthenticator
-- python310Packages.jupyterhub-tmpauthenticator.dist
-- python310Packages.jupyterhub.dist
-- python310Packages.jupyterlab
-- python310Packages.jupyterlab-git
-- python310Packages.jupyterlab-git.dist
-- python310Packages.jupyterlab-lsp
-- python310Packages.jupyterlab-lsp.dist
-- python310Packages.jupyterlab-server
-- python310Packages.jupyterlab-server.dist
-- python310Packages.jupyterlab.dist
-- python310Packages.jupytext
-- python310Packages.jupytext.dist
-- python310Packages.k-diffusion
-- python310Packages.k-diffusion.dist
-- python310Packages.layoutparser
-- python310Packages.layoutparser.dist
-- python310Packages.mkdocs-jupyter
-- python310Packages.mkdocs-jupyter.dist
-- python310Packages.nbclassic
-- python310Packages.nbclassic.dist
-- python310Packages.nbdev
-- python310Packages.nbdev.dist
-- python310Packages.nbdime
-- python310Packages.nbdime.dist
-- python310Packages.nikola
-- python310Packages.nikola.dist
-- python310Packages.nix-kernel
-- python310Packages.nix-kernel.dist
-- python310Packages.notebook
-- python310Packages.notebook-shim
-- python310Packages.notebook-shim.dist
-- python310Packages.notebook.dist
-- python310Packages.notedown
-- python310Packages.notedown.dist
-- python310Packages.oauthenticator
-- python310Packages.oauthenticator.dist
-- python310Packages.openllm
-- python310Packages.openllm.dist
-- python310Packages.pdfplumber
-- python310Packages.pdfplumber.dist
-- python310Packages.pydeck
-- python310Packages.pydeck.dist
-- python310Packages.pymc
-- python310Packages.pymc.dist
-- python310Packages.pymoo
-- python310Packages.pymoo.dist
-- python310Packages.qgrid
-- python310Packages.qgrid.dist
-- python310Packages.rotary-embedding-torch
-- python310Packages.rotary-embedding-torch.dist
-- python310Packages.streamlit
-- python310Packages.streamlit.dist
-- python310Packages.tsfresh
-- python310Packages.tsfresh.dist
-- python310Packages.uri-template
-- python310Packages.uri-template.dist
-- python310Packages.vector
-- python310Packages.vector.dist
-- python310Packages.vega
-- python310Packages.vega.dist
-- python310Packages.vqgan-jax
-- python310Packages.vqgan-jax.dist
-- python310Packages.xarray-einstats
-- python310Packages.xarray-einstats.dist
-- python311Packages.ansible-kernel
-- python311Packages.ansible-kernel.dist
-- python311Packages.arviz
-- python311Packages.arviz.dist
-- python311Packages.augmax
-- python311Packages.augmax.dist
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.batchspawner
-- python311Packages.batchspawner.dist
-- python311Packages.bqplot
-- python311Packages.bqplot.dist
-- python311Packages.bqscales
-- python311Packages.bqscales.dist
-- python311Packages.bravado-core
-- python311Packages.bravado-core.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.dockerspawner
-- python311Packages.dockerspawner.dist
-- python311Packages.einops
-- python311Packages.einops.dist
-- python311Packages.encodec
-- python311Packages.encodec.dist
-- python311Packages.experiment-utilities
-- python311Packages.experiment-utilities.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.ipytablewidgets
-- python311Packages.ipytablewidgets.dist
-- python311Packages.json-home-client
-- python311Packages.json-home-client.dist
-- python311Packages.jupyter
-- python311Packages.jupyter-collaboration
-- python311Packages.jupyter-collaboration.dist
-- python311Packages.jupyter-contrib-core
-- python311Packages.jupyter-contrib-core.dist
-- python311Packages.jupyter-events
-- python311Packages.jupyter-events.dist
-- python311Packages.jupyter-lsp
-- python311Packages.jupyter-lsp.dist
-- python311Packages.jupyter-nbextensions-configurator
-- python311Packages.jupyter-nbextensions-configurator.dist
-- python311Packages.jupyter-server
-- python311Packages.jupyter-server-fileid
-- python311Packages.jupyter-server-fileid.dist
-- python311Packages.jupyter-server-mathjax
-- python311Packages.jupyter-server-mathjax.dist
-- python311Packages.jupyter-server.dist
-- python311Packages.jupyter.dist
-- python311Packages.jupyterhub
-- python311Packages.jupyterhub-ldapauthenticator
-- python311Packages.jupyterhub-ldapauthenticator.dist
-- python311Packages.jupyterhub-systemdspawner
-- python311Packages.jupyterhub-systemdspawner.dist
-- python311Packages.jupyterhub-tmpauthenticator
-- python311Packages.jupyterhub-tmpauthenticator.dist
-- python311Packages.jupyterhub.dist
-- python311Packages.jupyterlab
-- python311Packages.jupyterlab-git
-- python311Packages.jupyterlab-git.dist
-- python311Packages.jupyterlab-lsp
-- python311Packages.jupyterlab-lsp.dist
-- python311Packages.jupyterlab-server
-- python311Packages.jupyterlab-server.dist
-- python311Packages.jupyterlab.dist
-- python311Packages.jupytext
-- python311Packages.jupytext.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.layoutparser
-- python311Packages.layoutparser.dist
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
-- python311Packages.nbclassic
-- python311Packages.nbclassic.dist
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- python311Packages.nbdime
-- python311Packages.nbdime.dist
-- python311Packages.nikola
-- python311Packages.nikola.dist
-- python311Packages.nix-kernel
-- python311Packages.nix-kernel.dist
-- python311Packages.notebook
-- python311Packages.notebook-shim
-- python311Packages.notebook-shim.dist
-- python311Packages.notebook.dist
-- python311Packages.notedown
-- python311Packages.notedown.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
-- python311Packages.openllm
-- python311Packages.openllm.dist
-- python311Packages.pdfplumber
-- python311Packages.pdfplumber.dist
-- python311Packages.pydeck
-- python311Packages.pydeck.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.pymoo
-- python311Packages.pymoo.dist
-- python311Packages.qgrid
-- python311Packages.qgrid.dist
-- python311Packages.rotary-embedding-torch
-- python311Packages.rotary-embedding-torch.dist
-- streamlit (python311Packages.streamlit)
-- streamlit.dist (python311Packages.streamlit.dist)
-- python311Packages.tsfresh
-- python311Packages.tsfresh.dist
-- python311Packages.uri-template
-- python311Packages.uri-template.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python311Packages.vega
-- python311Packages.vega.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- python311Packages.xarray-einstats
-- python311Packages.xarray-einstats.dist
-- quarto
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- sage
-- sageWithDoc
-- tts
-- tts.dist
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269841
+base-commit: 18349c881d32f41fbcba2518ecd365ceb022207d

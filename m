@@ -1,19 +1,22 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: 0.32.2 -> 0.32.3
-Date: Sat, 25 Nov 2023 22:04:44 +0000
-Message-ID: <269325.c1826429308@nixpkgs.nixlore.dev>
-In-Reply-To: <269325@nixpkgs.nixlore.dev>
-References: <269325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nextcloud27: 27.1.3 -> 27.1.4; nextcloud26: 26.0.8 -> 26.0.9
+Date: Sat, 25 Nov 2023 22:12:16 +0000
+Message-ID: <269527.rc1405245322@nixpkgs.nixlore.dev>
+In-Reply-To: <269527.patch.79e3ab84dd10@nixpkgs.nixlore.dev>
+References: <269527@nixpkgs.nixlore.dev> <269527.patch.79e3ab84dd10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269325#issuecomment-1826429308
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269527#discussion_r1405245322
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To activate support for `icu_calendar`, you can utilize:
-```nix
-pkgs.i3status-rust.override { withICUCalendar = true; }
-```
-Given that the `withICUCalendar` argument defaults to false, the default behavior of `i3status-rust` remains unchanged. You can continue using it without explicitly configuring any arguments. I've initiated #269993 for this purpose, and I'd be grateful if you could test it out.
+> diff --git a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
+> @@ -62,6 +65,7 @@ in {
+>  
+>        services.postgresql = {
+>          enable = true;
+> +        package = pkgs.postgresql_14;
+
+Why is this needed?

@@ -1,51 +1,102 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushellPlugins: update for nu 0.87.1 and build on hydra
-Date: Sat, 25 Nov 2023 10:34:12 +0000
-Message-ID: <269837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushellPlugins: update for nu 0.87.1 and build on hydra
+Date: Sat, 25 Nov 2023 10:34:13 +0000
+Message-ID: <269837.patch.5f78e31af068@nixpkgs.nixlore.dev>
+In-Reply-To: <269837@nixpkgs.nixlore.dev>
+References: <269837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269837/commits/5f78e31af068767ff10805f06e459b20562f15a3
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-build nushellPlugins on hydra and updates various plugins for nushell 0.87.1
-
-note that regex will be broken but I've opened an issue upstream for that.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269837
-base-commit: 3a3fb38255cb74a06ef4a61f27486012cc13a771
+ pkgs/shells/nushell/plugins/formats.nix | 2 +-
+ pkgs/shells/nushell/plugins/gstat.nix   | 2 +-
+ pkgs/shells/nushell/plugins/net.nix     | 8 ++++----
+ pkgs/shells/nushell/plugins/query.nix   | 2 +-
+ pkgs/top-level/all-packages.nix         | 4 ++--
+ 5 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
+index 15c134018e65..279edd1f6bca 100644
+--- a/pkgs/shells/nushell/plugins/formats.nix
++++ b/pkgs/shells/nushell/plugins/formats.nix
+@@ -11,7 +11,7 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell_plugin_formats";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-fpqXXgvTuRnU4NkJ/B4m3VTkeujE7sMWOma4KEvlxYw=";
++  cargoHash = "sha256-rryKNRCf8i/jlqN5O6+UDvV5tDNxcVxS+KewCaIlZVM=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = lib.optionals stdenv.isDarwin [ IOKit Foundation ];
+diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
+index 10ab89368a86..5e3a8186245f 100644
+--- a/pkgs/shells/nushell/plugins/gstat.nix
++++ b/pkgs/shells/nushell/plugins/gstat.nix
+@@ -11,7 +11,7 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell_plugin_gstat";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-o/cOHlwo2TBlO+e6DBBKf5x6bgVGozVNMGRb2nCWPT4=";
++  cargoHash = "sha256-9wUOKj6kMfXEFdYvVBqxme4MRkR6HORx+spTVT9t9VM=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
+diff --git a/pkgs/shells/nushell/plugins/net.nix b/pkgs/shells/nushell/plugins/net.nix
+index 031fa30eb61e..97fa54b19634 100644
+--- a/pkgs/shells/nushell/plugins/net.nix
++++ b/pkgs/shells/nushell/plugins/net.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "nu-plugin-net";
+-  version = "unstable-2023-10-24";
++  version = "unstable-2023-11-15";
+ 
+   src = fetchFromGitHub {
+     owner = "fennewald";
+     repo = "nu_plugin_net";
+-    rev = "8b63996ea2ff8bf282c9b0f5f6d01960cfe3d074";
+-    hash = "sha256-QFo2cMI41GDBsuPNay5MyVyY+HdrLjAWedz8kDNA3JY=";
++    rev = "20a0a18be0e11650f453d6f186d99d3691a1cd6a";
++    hash = "sha256-GHUis38mz9sI5s+E/eLyA0XPyuNpPoS1TyhU3pMEsvs=";
+   };
+ 
+-  cargoHash = "sha256-ekfUQOsaWdpDASnRzoYh5Y/p3BnP7rvSYCCWQ6DJDnE=";
++  cargoHash = "sha256-T5kUVtJty8pfPihtkJqCgF3AUFcBuu2cwX4cVGM8n5U=";
+ 
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
+index 72094adc2a70..0994182305c4 100644
+--- a/pkgs/shells/nushell/plugins/query.nix
++++ b/pkgs/shells/nushell/plugins/query.nix
+@@ -10,7 +10,7 @@
+ rustPlatform.buildRustPackage {
+   pname = "nushell_plugin_query";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-seqr4FZHg/f/8iMwSurJRKr41pUbKKti6H2z/JfYkuU=";
++  cargoHash = "sha256-HCGq0tvSNvWlZBD0Kn9H9qKFW+VgGON3z2ly3qaURSE=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ IOKit CoreFoundation ];
+   cargoBuildFlags = [ "--package nu_plugin_query" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e3b70de5f064..443f87acfada 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28321,9 +28321,9 @@ with pkgs;
+ 
+   nu_scripts = callPackage ../shells/nushell/nu_scripts { };
+ 
+-  nushellPlugins = callPackage ../shells/nushell/plugins {
++  nushellPlugins = recurseIntoAttrs (callPackage ../shells/nushell/plugins {
+     inherit (darwin.apple_sdk_11_0.frameworks) IOKit CoreFoundation Foundation Security;
+-  };
++  });
+ 
+   nettools = if stdenv.isLinux
+     then callPackage ../os-specific/linux/net-tools { }

@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-11-20
-Date: Sat, 25 Nov 2023 20:52:44 +0000
-Message-ID: <269416.c1826417622@nixpkgs.nixlore.dev>
-In-Reply-To: <269416@nixpkgs.nixlore.dev>
-References: <269416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hdbscan: Fix build
+Date: Sat, 25 Nov 2023 21:28:57 +0000
+Message-ID: <269435.c1826423595@nixpkgs.nixlore.dev>
+In-Reply-To: <269435@nixpkgs.nixlore.dev>
+References: <269435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269416#issuecomment-1826417622
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269435#issuecomment-1826423595
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+The _commit message_ should be e.g. `python3Packages.hdbscan: fix build`

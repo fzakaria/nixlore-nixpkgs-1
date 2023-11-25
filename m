@@ -1,27 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prusa-slicer: 2.6.1 -> 2.7.0
-Date: Sat, 25 Nov 2023 14:44:42 +0000
-Message-ID: <269758.rc1405128686@nixpkgs.nixlore.dev>
-In-Reply-To: <269758@nixpkgs.nixlore.dev>
-References: <269758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddosify: 1.0.5 -> 1.0.6
+Date: Sat, 25 Nov 2023 14:45:12 +0000
+Message-ID: <269812.r1749198678@nixpkgs.nixlore.dev>
+In-Reply-To: <269812@nixpkgs.nixlore.dev>
+References: <269812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269758#discussion_r1405128686
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269812#pullrequestreview-1749198678
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libbgcode/default.nix b/pkgs/development/libraries/libbgcode/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +, heatshrink
-> +, zlib
-> +, boost
-> +, catch2
-> +}:
-> +
-> +let
-> +  src = fetchFromGitHub {
+Approved.
 
-since this var is not reused you can put it after version
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

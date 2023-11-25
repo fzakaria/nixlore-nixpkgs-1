@@ -1,22 +1,17 @@
-From: "pongo1231" <pongo1231@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] extest: init at 1.0.2
-Date: Sat, 25 Nov 2023 13:55:18 +0000
-Message-ID: <269881.rc1405003903@nixpkgs.nixlore.dev>
-In-Reply-To: <269881@nixpkgs.nixlore.dev>
-References: <269881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] gnomeExtensions.freon: fix patch
+Date: Sat, 25 Nov 2023 13:56:22 +0000
+Message-ID: <269870.r1749015903@nixpkgs.nixlore.dev>
+In-Reply-To: <269870@nixpkgs.nixlore.dev>
+References: <269870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269881#discussion_r1405003903
-X-GitHub-Login: pongo1231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269870#pullrequestreview-1749015903
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -37755,6 +37755,8 @@ with pkgs;
->  
->    endless-sky = callPackage ../games/endless-sky { };
->  
-> +  extest = callPackage ../games/extest { };
+Approved.
 
-AFAIK new packages should prefer pkgs/by-name/ instead to avoid merge conflicts.
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

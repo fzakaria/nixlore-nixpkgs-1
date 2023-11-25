@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] photofield: 0.11.0 -> 0.13.0
-Date: Sat, 25 Nov 2023 00:57:15 +0000
-Message-ID: <269433.c1826172737@nixpkgs.nixlore.dev>
-In-Reply-To: <269433@nixpkgs.nixlore.dev>
-References: <269433@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.click
+Date: Sat, 25 Nov 2023 01:06:22 +0000
+Message-ID: <269506.c1826174396@nixpkgs.nixlore.dev>
+In-Reply-To: <269506@nixpkgs.nixlore.dev>
+References: <269506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269433#issuecomment-1826172737
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269506#issuecomment-1826174396
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds for me on macos 10.15 & nixos x86_64, but connecting to `http://127.0.0.1:8080` just gives me a 404 on both.
+This is likely due to a setting like formD normalization on the relevant pool. Can't recommend enabling any normalization when building on ZFS.

@@ -1,51 +1,36 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ejabberd: ensure erlang cookie is made
-Date: Sat, 25 Nov 2023 14:43:46 +0000
-Message-ID: <269908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ejabberd: ensure erlang cookie is made
+Date: Sat, 25 Nov 2023 14:43:47 +0000
+Message-ID: <269908.patch.2ca79e7f9d14@nixpkgs.nixlore.dev>
+In-Reply-To: <269908@nixpkgs.nixlore.dev>
+References: <269908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269908/commits/2ca79e7f9d14ebc34495affc576eccd4f17aa5e2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tries to fix flaky nixos tests, which currently is plaguing hydra. I'm unable to reproduce locally, but https://github.com/NixOS/nixpkgs/pull/257225#issuecomment-1815346071 extracted the salient error from the logs.
-
 Apply the same fix as found in `couchdb` and `rabbitmq`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269908
-base-commit: 6eb9a67923ce5a01f3a158b0fd040bd7b23fb0e4
+ nixos/modules/services/networking/ejabberd.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/modules/services/networking/ejabberd.nix b/nixos/modules/services/networking/ejabberd.nix
+index 3feafc3bb3bd..72dffac9365b 100644
+--- a/nixos/modules/services/networking/ejabberd.nix
++++ b/nixos/modules/services/networking/ejabberd.nix
+@@ -125,6 +125,12 @@ in {
+         if [ -z "$(ls -A '${cfg.spoolDir}')" ]; then
+           touch "${cfg.spoolDir}/.firstRun"
+         fi
++
++        if ! test -e ${cfg.spoolDir}/.erlang.cookie; then
++          touch ${cfg.spoolDir}/.erlang.cookie
++          chmod 600 ${cfg.spoolDir}/.erlang.cookie
++          dd if=/dev/random bs=16 count=1 | base64 > ${cfg.spoolDir}/.erlang.cookie
++        fi
+       '';
+ 
+       postStart = ''

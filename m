@@ -1,19 +1,19 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civo: 1.0.68 -> 1.0.69
-Date: Sat, 25 Nov 2023 12:14:58 +0000
-Message-ID: <269864.c1826294494@nixpkgs.nixlore.dev>
-In-Reply-To: <269864@nixpkgs.nixlore.dev>
-References: <269864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrscan: Pin libclang to version 15
+Date: Sat, 25 Nov 2023 12:15:56 +0000
+Message-ID: <269854.r1748824168@nixpkgs.nixlore.dev>
+In-Reply-To: <269854@nixpkgs.nixlore.dev>
+References: <269854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269864#issuecomment-1826294494
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269854#pullrequestreview-1748824168
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Thanks.
 
-- civo
+Reviewed-by: sayanarijit <sayanarijit@users.noreply.github.com>

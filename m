@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] darling: unstable-2023-05-02 -> unstable-2023-11-07
-Date: Sat, 25 Nov 2023 01:09:25 +0000
-Message-ID: <269528.merged.1700874565@nixpkgs.nixlore.dev>
-In-Reply-To: <269528@nixpkgs.nixlore.dev>
-References: <269528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
+Date: Sat, 25 Nov 2023 01:33:12 +0000
+Message-ID: <269551.rc1404700143@nixpkgs.nixlore.dev>
+In-Reply-To: <269551.rc1404195710@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev> <269551.rc1404195710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269528
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1404700143
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 56359ec4ad0e0b06717fdbe58ee34f926917bd7e.
+> diff --git a/nixos/modules/config/stub-ld.nix b/nixos/modules/config/stub-ld.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +      return 1;
+> +    }
+> +    EOF
+> +    mkdir -p $out/{${libDir},lib/tmpfiles.d}
+> +    $CC main.c -o $out/${libDir}/${ldsoBasename}
+> +    cat <<EOF >$out/lib/tmpfiles.d/nixos-stub-ld-${system}.conf
+> +    L+ /${libDir}/${ldsoBasename} - - - - $out/${libDir}/${ldsoBasename}
+> +    EOF
+
+Fair point. I ended up doing it this way because I was copying nix-ld, but given that I'm doing everything from one nixos module, that does make more sense.

@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs: backport patches for block cloning tunable and default disable; zfsUnstable: 2.2.1-unstable-2023-10-21 -> 2.2.1
-Date: Sat, 25 Nov 2023 00:53:23 +0000
-Message-ID: <269465.c1826172006@nixpkgs.nixlore.dev>
-In-Reply-To: <269465@nixpkgs.nixlore.dev>
-References: <269465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] photofield: 0.11.0 -> 0.13.0
+Date: Sat, 25 Nov 2023 00:57:15 +0000
+Message-ID: <269433.c1826172737@nixpkgs.nixlore.dev>
+In-Reply-To: <269433@nixpkgs.nixlore.dev>
+References: <269433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269465#issuecomment-1826172006
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269433#issuecomment-1826172737
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We may want to wait for 2.2.2? Block cloning does not appear to be the issue, and there is a partial mitigation for 2.2.0 or prevoius versions in `boot.kernelParams = [ "zfs.zfs_dmu_offset_next_sync=0" ];`.
+Builds for me on macos 10.15 & nixos x86_64, but connecting to `http://127.0.0.1:8080` just gives me a 404 on both.

@@ -1,26 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymc: 5.9.2 -> 5.10.0
-Date: Sat, 25 Nov 2023 10:40:46 +0000
-Message-ID: <269836.c1826277698@nixpkgs.nixlore.dev>
-In-Reply-To: <269836@nixpkgs.nixlore.dev>
-References: <269836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-pam: fix cross-compilation from darwin
+Date: Sat, 25 Nov 2023 10:44:08 +0000
+Message-ID: <269724.rc1404841775@nixpkgs.nixlore.dev>
+In-Reply-To: <269724.patch.4eed370ae917@nixpkgs.nixlore.dev>
+References: <269724@nixpkgs.nixlore.dev> <269724.patch.4eed370ae917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269836#issuecomment-1826277698
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269724#discussion_r1404841775
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269836` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+> @@ -26,6 +26,12 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> +  # Case-insensitivity workaround for https://github.com/linux-pam/linux-pam/issues/569
+> +  prePatch = lib.optionalString stdenv.buildPlatform.isDarwin ''
+> +    rm CHANGELOG
+> +    touch ChangeLog
+> +  '';
 
-  8 packages built:
+```suggestion
+  postPatch = if (stdenv.isDarwin && (stdenv.buildPlatform != stdenv.hostPlatform)) then ''
+    rm CHANGELOG
+    touch ChangeLog
+  '' else null;
+```
 
-- python310Packages.bambi
-- python310Packages.bambi.dist
-- python310Packages.pymc
-- python310Packages.pymc.dist
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
+I image there will be a huge rebuild otherwise.

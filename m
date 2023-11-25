@@ -1,17 +1,54 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass: 1.15.8 -> 1.15.9
-Date: Sat, 25 Nov 2023 16:44:06 +0000
-Message-ID: <269874.r1749215356@nixpkgs.nixlore.dev>
-In-Reply-To: <269874@nixpkgs.nixlore.dev>
-References: <269874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.minikerberos: 0.4.2 -> 0.4.3
+Date: Sat, 25 Nov 2023 16:44:11 +0000
+Message-ID: <269935.c1826374315@nixpkgs.nixlore.dev>
+In-Reply-To: <269935@nixpkgs.nixlore.dev>
+References: <269935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269874#pullrequestreview-1749215356
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269935#issuecomment-1826374315
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 269935` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+  36 packages built:
+
+- crackmapexec
+- crackmapexec.dist
+- knowsmore
+- knowsmore.dist
+- python310Packages.aardwolf
+- python310Packages.aardwolf.dist
+- python310Packages.aiosmb
+- python310Packages.aiosmb.dist
+- python310Packages.asyauth
+- python310Packages.asyauth.dist
+- python310Packages.lsassy
+- python310Packages.lsassy.dist
+- python310Packages.minikerberos
+- python310Packages.minikerberos.dist
+- python310Packages.msldap
+- python310Packages.msldap.dist
+- python310Packages.pypykatz
+- python310Packages.pypykatz.dist
+- python310Packages.winsspi
+- python310Packages.winsspi.dist
+- python311Packages.aardwolf
+- python311Packages.aardwolf.dist
+- python311Packages.aiosmb
+- python311Packages.aiosmb.dist
+- python311Packages.asyauth
+- python311Packages.asyauth.dist
+- python311Packages.lsassy
+- python311Packages.lsassy.dist
+- python311Packages.minikerberos
+- python311Packages.minikerberos.dist
+- python311Packages.msldap
+- python311Packages.msldap.dist
+- python311Packages.pypykatz
+- python311Packages.pypykatz.dist
+- python311Packages.winsspi
+- python311Packages.winsspi.dist

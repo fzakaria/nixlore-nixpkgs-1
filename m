@@ -1,16 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages: gtk2 -> gtk3
-Date: Fri, 24 Nov 2023 23:24:19 +0000
-Message-ID: <268028.c1826134873@nixpkgs.nixlore.dev>
-In-Reply-To: <268028@nixpkgs.nixlore.dev>
-References: <268028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llpp: 41 -> 42
+Date: Sat, 25 Nov 2023 00:39:04 +0000
+Message-ID: <267999.rc1404694604@nixpkgs.nixlore.dev>
+In-Reply-To: <267999.rc1398032300@nixpkgs.nixlore.dev>
+References: <267999@nixpkgs.nixlore.dev> <267999.rc1398032300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268028#issuecomment-1826134873
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267999#discussion_r1404694604
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #269743
+> diff --git a/pkgs/applications/misc/llpp/default.nix b/pkgs/applications/misc/llpp/default.nix
+> @@ -59,7 +53,7 @@ stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      homepage = "https://repo.or.cz/w/llpp.git";
+>      description = "A MuPDF based PDF pager written in OCaml";
+> -    platforms = platforms.linux;
+> +    platforms = platforms.linux ++ platforms.darwin;
+>      maintainers = with maintainers; [ pSub ];
+>      license = licenses.gpl3;
+
+Hi, sorry for the delay. I created https://github.com/NixOS/nixpkgs/pull/269757 addressing your suggestions. Thanks!

@@ -1,46 +1,34 @@
 From: "Tom Westerhout" <14264576+twesterhout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] halide: ::aligned_alloc is not available on x86_64-darwin
-Date: Sat, 25 Nov 2023 11:13:26 +0000
-Message-ID: <269849.patch.52f618c237de@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] halide: disable fuzzing tests
+Date: Sat, 25 Nov 2023 11:13:27 +0000
+Message-ID: <269849.patch.7c51b4a02022@nixpkgs.nixlore.dev>
 In-Reply-To: <269849@nixpkgs.nixlore.dev>
 References: <269849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269849/commits/52f618c237def913925ff5b4379163533d33b183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269849/commits/7c51b4a02022701b143dfc6c98a229931e2c196e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c841f93dd98880f5a62c4995a3c9082f4478d2d6)
+(cherry picked from commit f6370efdfbb57b08b5ee1b18a535dea1b2938c52)
 ---
- pkgs/development/compilers/halide/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/halide/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
-index 9e04c5a2424b..232a006e4cf5 100644
+index 232a006e4cf5..7684ffded9ea 100644
 --- a/pkgs/development/compilers/halide/default.nix
 +++ b/pkgs/development/compilers/halide/default.nix
-@@ -34,8 +34,11 @@ stdenv.mkDerivation rec {
-     #define HALIDE_CPP_COMPILER_HAS_FLOAT16' \
-                 '#if defined(__x86_64__) || defined(__i386__)
-     #define HALIDE_CPP_COMPILER_HAS_FLOAT16'
--
--    # AvailabilityVersions.h is part of Apple SDK, and we do not want to depend on it
-+  ''
-+  # Note: on x86_64-darwin, clang fails to find AvailabilityVersions.h, so we remove it.
-+  # Halide uses AvailabilityVersions.h and TargetConditionals.h to determine whether
-+  # ::aligned_alloc is available. For us, it isn't.
-+  + lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
-     substituteInPlace 'src/runtime/HalideBuffer.h' \
-       --replace '#ifdef __APPLE__
-     #include <AvailabilityVersions.h>
-@@ -43,7 +46,7 @@ stdenv.mkDerivation rec {
-     #endif' \
-                 ' ' \
-       --replace 'TARGET_OS_OSX && (__MAC_OS_X_VERSION_MIN_REQUIRED < __MAC_10_15)' \
--                '0' \
-+                '1' \
-       --replace 'TARGET_OS_IPHONE && (__IPHONE_OS_VERSION_MIN_REQUIRED < __IPHONE_14_0)' \
-                 '0'
-   '';
+@@ -57,6 +57,10 @@ stdenv.mkDerivation rec {
+     "-DTARGET_WEBASSEMBLY=OFF"
+     # Disable performance tests since they may fail on busy machines
+     "-DWITH_TEST_PERFORMANCE=OFF"
++    # Disable fuzzing tests -- this has become the default upstream after the
++    # v16 release (See https://github.com/halide/Halide/commit/09c5d1d19ec8e6280ccbc01a8a12decfb27226ba)
++    # These tests also fail to compile on Darwin because of some missing command line options...
++    "-DWITH_TEST_FUZZ=OFF"
+   ];
+ 
+   doCheck = true;

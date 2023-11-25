@@ -1,35 +1,29 @@
-From: "wyndon" <wyndon@proton.me>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeromq: fix paths in pkg-config file
-Date: Sat, 25 Nov 2023 15:34:46 +0000
-Message-ID: <269920.patch.283960913a1e@nixpkgs.nixlore.dev>
-In-Reply-To: <269920@nixpkgs.nixlore.dev>
-References: <269920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: 4.4.2 -> 5
+Date: Sat, 25 Nov 2023 15:37:31 +0000
+Message-ID: <269852.rc1405143005@nixpkgs.nixlore.dev>
+In-Reply-To: <269852.patch.aa9baf420610@nixpkgs.nixlore.dev>
+References: <269852@nixpkgs.nixlore.dev> <269852.patch.aa9baf420610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269920/commits/283960913a1eff83bfa8ad578cf4754f94bf4227
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269852#discussion_r1405143005
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/zeromq/4.x.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+> @@ -1,102 +1,84 @@
+> [...]
+> -  };
+> -
+>    meta = with lib; {
+>      description = "Matrix group messaging app";
+>      homepage = "https://gitlab.gnome.org/GNOME/fractal";
+> -    license = licenses.gpl3;
+> -    maintainers = teams.gnome.members ++ (with maintainers; [ dtzWill ]);
+> -    platforms = platforms.unix;
 
-diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
-index 6a0e173db3a9..2a4119e0fe22 100644
---- a/pkgs/development/libraries/zeromq/4.x.nix
-+++ b/pkgs/development/libraries/zeromq/4.x.nix
-@@ -26,6 +26,12 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = lib.optional enableDrafts "-DENABLE_DRAFTS=ON";
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace '$'{prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
-+      --replace '$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
-+  '';
-+
-   meta = with lib; {
-     branch = "4";
-     homepage = "http://www.zeromq.org";
+Why was `platforms` dropped?
+
+Also, I've requested review from both the maintainers, but I would be inclined to merge them into the new release rather than replacing.

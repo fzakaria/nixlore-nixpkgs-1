@@ -1,50 +1,48 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] awscli2: 2.13.33 -> 2.13.38
-Date: Sat, 25 Nov 2023 17:30:18 +0000
-Message-ID: <269947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] awscli2: 2.13.33 -> 2.13.38
+Date: Sat, 25 Nov 2023 17:30:19 +0000
+Message-ID: <269947.patch.0f983f2bdfe9@nixpkgs.nixlore.dev>
+In-Reply-To: <269947@nixpkgs.nixlore.dev>
+References: <269947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269947/commits/0f983f2bdfe9286de21feb4de76b6f6960accdc9
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- awscli2: 2.13.33 -> 2.13.38
-- awscli2: fix meta.homepage
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+https://github.com/aws/aws-cli/compare/2.13.33...2.13.38
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269947
-base-commit: d63d482d12b85b3065344c7150cfbf5dfbb17465
+ pkgs/tools/admin/awscli2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+index 5582f63ffc0c..d96baa4318e9 100644
+--- a/pkgs/tools/admin/awscli2/default.nix
++++ b/pkgs/tools/admin/awscli2/default.nix
+@@ -36,21 +36,21 @@ let
+ in
+ with py.pkgs; buildPythonApplication rec {
+   pname = "awscli2";
+-  version = "2.13.33"; # N.B: if you change this, check if overrides are still up-to-date
++  version = "2.13.38"; # N.B: if you change this, check if overrides are still up-to-date
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "aws-cli";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-5ANfMa7b72z5E1EH9+dJ9avLDBnSEFGqvDOFFzLbZcM=";
++    hash = "sha256-BsdvmF2ZoiO5uTkrd1G0cgP3/nAPR+nDMO2Se4Tt990=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace 'cryptography>=3.3.2,<40.0.2' 'cryptography>=3.3.2' \
+       --replace 'flit_core>=3.7.1,<3.8.1' 'flit_core>=3.7.1' \
+-      --replace 'awscrt>=0.16.4,<=0.19.6' 'awscrt>=0.16.4' \
++      --replace 'awscrt>=0.16.4,<=0.19.12' 'awscrt>=0.16.4' \
+       --replace 'docutils>=0.10,<0.20' 'docutils>=0.10' \
+       --replace 'prompt-toolkit>=3.0.24,<3.0.39' 'prompt-toolkit>=3.0.24'
+ 

@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e3-core: init at 22.3.1
-Date: Sat, 25 Nov 2023 13:10:08 +0000
-Message-ID: <267758.merged.1700917808@nixpkgs.nixlore.dev>
-In-Reply-To: <267758@nixpkgs.nixlore.dev>
-References: <267758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.84 -> 0.3.85
+Date: Sat, 25 Nov 2023 18:34:08 +0000
+Message-ID: <267862.c1826394184@nixpkgs.nixlore.dev>
+In-Reply-To: <267862@nixpkgs.nixlore.dev>
+References: <267862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267758
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267862#issuecomment-1826394184
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21dc638b828491b365f05ce49aa8ea816956a35c.
+Successfully created backport PR for `staging-23.11`:
+- #269958

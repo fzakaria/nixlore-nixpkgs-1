@@ -1,51 +1,49 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] llpp: remove unused inputs
-Date: Sat, 25 Nov 2023 00:37:44 +0000
-Message-ID: <269757.patch.3a2c9f34999f@nixpkgs.nixlore.dev>
-In-Reply-To: <269757@nixpkgs.nixlore.dev>
-References: <269757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] prusa-slicer: 2.6.1 -> 2.7.0
+Date: Sat, 25 Nov 2023 00:40:08 +0000
+Message-ID: <269758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269757/commits/3a2c9f34999f2a4c5a020e0401cf9c30aec76e3a
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269758
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/llpp/default.nix | 25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/llpp/default.nix b/pkgs/applications/misc/llpp/default.nix
-index 0b0267633eb8..03c1702b2073 100644
---- a/pkgs/applications/misc/llpp/default.nix
-+++ b/pkgs/applications/misc/llpp/default.nix
-@@ -1,5 +1,26 @@
--{ stdenv, lib, substituteAll, makeWrapper, fetchFromGitHub, fetchpatch, ocaml, pkg-config, mupdf, libX11, jbig2dec, openjpeg, libjpeg , lcms2, harfbuzz,
--libGLU, libGL, gumbo, freetype, zlib, xclip, inotify-tools, procps, darwin }:
-+{ stdenv
-+, lib
-+, makeWrapper
-+, fetchFromGitHub
-+, ocaml
-+, pkg-config
-+, mupdf
-+, libX11
-+, jbig2dec
-+, openjpeg
-+, libjpeg
-+, lcms2
-+, harfbuzz
-+, libGLU
-+, libGL
-+, gumbo
-+, freetype
-+, zlib
-+, xclip
-+, inotify-tools
-+, procps
-+, darwin
-+}:
- 
- assert lib.versionAtLeast (lib.getVersion ocaml) "4.07";
- 
+https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.7.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269758
+base-commit: b0dbba562dc99d14aaa80a50db4330d75fc16582

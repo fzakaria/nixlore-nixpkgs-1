@@ -1,32 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages with meta.license as string are always considered as free
-Date: Sat, 25 Nov 2023 14:48:54 +0000
-Message-ID: <269788.c1826350301@nixpkgs.nixlore.dev>
-In-Reply-To: <269788@nixpkgs.nixlore.dev>
-References: <269788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gmmlib: 22.3.12 -> 22.3.14
+Date: Sat, 25 Nov 2023 14:49:01 +0000
+Message-ID: <269803.r1749199032@nixpkgs.nixlore.dev>
+In-Reply-To: <269803@nixpkgs.nixlore.dev>
+References: <269803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269788#issuecomment-1826350301
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269803#pullrequestreview-1749199032
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-License can be an attrset
+Approved.
 
-For example this
-
-```
-license  = {
-    fullName = "Oracle VM VirtualBox Extension Pack Personal Use and Evaluation License (PUEL)";
-    url = "https://www.virtualbox.org/wiki/VirtualBox_PUEL";
-    free = false;
-};
-```
-
-is the same thing as
-```
-license = licenses.virtualbox-puel
-```
-
-https://github.com/NixOS/nixpkgs/blob/f2d3ee6d90350ed6fa9f8cc927decad45c6bab33/lib/licenses.nix#L1137-L1140
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

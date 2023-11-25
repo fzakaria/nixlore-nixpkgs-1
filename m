@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql12JitPackages.pg_auto_failover: 2.0 -> 2.1
-Date: Sat, 25 Nov 2023 11:02:49 +0000
-Message-ID: <269829.closed.1700910169@nixpkgs.nixlore.dev>
-In-Reply-To: <269829@nixpkgs.nixlore.dev>
-References: <269829@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnome.zenity (cross-compile to aarch64-linux)
+Date: Sat, 25 Nov 2023 11:03:56 +0000
+Message-ID: <269706.c1826281572@nixpkgs.nixlore.dev>
+In-Reply-To: <269706@nixpkgs.nixlore.dev>
+References: <269706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269829
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269706#issuecomment-1826281572
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Artturin but why zenity depends on qt*? It pure gtk4+adwaita app, it shouldn't

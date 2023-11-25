@@ -1,27 +1,17 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prusa-slicer: 2.6.1 -> 2.7.0
-Date: Sat, 25 Nov 2023 18:14:41 +0000
-Message-ID: <269758.rc1405192023@nixpkgs.nixlore.dev>
-In-Reply-To: <269758.rc1405184680@nixpkgs.nixlore.dev>
-References: <269758@nixpkgs.nixlore.dev> <269758.rc1405184680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages: bump the default 11 -> 12
+Date: Sat, 25 Nov 2023 18:16:21 +0000
+Message-ID: <269639.c1826391029@nixpkgs.nixlore.dev>
+In-Reply-To: <269639@nixpkgs.nixlore.dev>
+References: <269639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269758#discussion_r1405192023
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269639#issuecomment-1826391029
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libbgcode/package.nix b/pkgs/by-name/li/libbgcode/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    boost
-> +    catch2
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/prusa3d/libbgcode";
-> +    description = "Prusa Block & Binary G-code reader / writer / converter";
-> +    license = licenses.agpl3;
+TF seems to have [introduced CUDA 12 support](https://github.com/tensorflow/tensorflow/commit/3de44168950a5972ba4cfa7e3c6cbf4cffa67fe6) in version 2.15.0, so if we upgrade TF we can likely get rid of `cudaPackagesGoogle`. I'm guessing that JAX's CUDA support is constrained by XLA/TF.
 
-Isn't that only for python bindings, which aren't built there? There is no other explicit mentions of license, so I assumed agpl-3-only (Same as prusa-slicer)
+Completing a TF upgrade should not be a blocker for this PR IMHO, but just wanted to note that for future work.

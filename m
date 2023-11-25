@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.slackclient: 3.23.0 -> 3.26.0
-Date: Sat, 25 Nov 2023 10:36:31 +0000
-Message-ID: <269619.merged.1700908591@nixpkgs.nixlore.dev>
-In-Reply-To: <269619@nixpkgs.nixlore.dev>
-References: <269619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 1.23.6 -> 1.23.7
+Date: Sat, 25 Nov 2023 10:40:15 +0000
+Message-ID: <269715.merged.1700908815@nixpkgs.nixlore.dev>
+In-Reply-To: <269715@nixpkgs.nixlore.dev>
+References: <269715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269619
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269715
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6e261526ebe0762e1fb7a80cd320d09602ade5a.
+Merged into master as 18349c881d32f41fbcba2518ecd365ceb022207d.

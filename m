@@ -1,30 +1,20 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] OVMF: mark broken on Darwin
-Date: Sat, 25 Nov 2023 12:36:07 +0000
-Message-ID: <269877.patch.b0eed3a0ac4c@nixpkgs.nixlore.dev>
-In-Reply-To: <269877@nixpkgs.nixlore.dev>
-References: <269877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] DisnixWebService: fix build for Axis2 1.8.1
+Date: Sat, 25 Nov 2023 12:39:23 +0000
+Message-ID: <269878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269877/commits/b0eed3a0ac4c3313fef96c45239521bb73931005
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269878
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/241925714/nixlog/2
----
- pkgs/applications/virtualization/OVMF/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-23.11`, triggered by a label in #269328.
 
-diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index d46932006f49..ca2c0f890d9a 100644
---- a/pkgs/applications/virtualization/OVMF/default.nix
-+++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -118,5 +118,6 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
-     license = lib.licenses.bsd2;
-     inherit (edk2.meta) platforms;
-     maintainers = with lib.maintainers; [ adamcstephens raitobezarius ];
-+    broken = stdenv.isDarwin;
-   };
- })
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269878
+base-commit: befb8730e16ed34e76975882050873c9ab5393bc

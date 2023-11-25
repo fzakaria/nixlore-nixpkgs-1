@@ -1,53 +1,39 @@
-From: "augustebaum" <augustebaum@users.noreply.github.com>
+From: "Auguste Baum" <auguste.apple@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.wasmer-compiler-llvm: fix build failure
-Date: Sat, 25 Nov 2023 17:37:45 +0000
-Message-ID: <269948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.wasmer-compiler-llvm: fix build failure
+Date: Sat, 25 Nov 2023 17:37:46 +0000
+Message-ID: <269948.patch.c4cd72586f1a@nixpkgs.nixlore.dev>
+In-Reply-To: <269948@nixpkgs.nixlore.dev>
+References: <269948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269948/commits/c4cd72586f1ac64fc9aafdd06178e4e6218d2eda
 X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Build: https://hydra.nixos.org/build/242068107
-
-Lower LLVM version to 14 from 16; the [README](https://github.com/wasmerio/wasmer-python/tree/9d3f2ddd59f612da2273a70237db8fffb610aa20#testing) specifies version 12.0 is needed.
-
-#ZurichZHF
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269948
-base-commit: b69f44d25153e4784a19ab41a768ebbec581f0be
+ pkgs/development/python-modules/wasmer/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/wasmer/default.nix b/pkgs/development/python-modules/wasmer/default.nix
+index 7ac1626c3b6f..947022eab4f6 100644
+--- a/pkgs/development/python-modules/wasmer/default.nix
++++ b/pkgs/development/python-modules/wasmer/default.nix
+@@ -8,6 +8,7 @@
+ , libiconv
+ , libffi
+ , libxml2
++, llvm_14
+ , ncurses
+ , zlib
+ }:
+@@ -93,7 +94,7 @@ in
+     pname = "wasmer-compiler-llvm";
+     buildAndTestSubdir = "packages/compiler-llvm";
+     cargoHash = "sha256-xawbf5gXXV+7I2F2fDSaMvjtFvGDBtqX7wL3c28TSbA=";
+-    extraNativeBuildInputs = [ rustc.llvm ];
++    extraNativeBuildInputs = [ llvm_14 ];
+     extraBuildInputs = [ libffi libxml2.out ncurses zlib ];
+   };
+ 

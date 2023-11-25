@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] cargo-watch: fix build on darwin
-Date: Sat, 25 Nov 2023 09:43:41 +0000
-Message-ID: <269826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-watch: fix build on darwin
+Date: Sat, 25 Nov 2023 09:43:42 +0000
+Message-ID: <269720.c1826266562@nixpkgs.nixlore.dev>
+In-Reply-To: <269720@nixpkgs.nixlore.dev>
+References: <269720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269720#issuecomment-1826266562
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #269720.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/269826
-base-commit: 439a862a109780ee0450d2a3383d15e544da59d0
+Successfully created backport PR for `release-23.11`:
+- #269826

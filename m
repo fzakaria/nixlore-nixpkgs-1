@@ -1,55 +1,71 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "jkachmar" <git@jkachmar.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: fix lua_package_path
-Date: Sat, 25 Nov 2023 18:30:39 +0000
-Message-ID: <269957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: fix lua_package_path
+Date: Sat, 25 Nov 2023 18:30:40 +0000
+Message-ID: <269957.patch.cae592ffece1@nixpkgs.nixlore.dev>
+In-Reply-To: <269957@nixpkgs.nixlore.dev>
+References: <269957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269957/commits/cae592ffece1b1619354ef6868a90707fb5789fd
 X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+'lua-nginx-module' requires both 'lua-resty-core' and
+'lua-resty-lrucache' to be present in 'lua_package_path'.
 
-Conditionally adds `pkgs.luaModules.lua-resty-core` & `pkgs.luaModules.lua-resty-lrucache` to the `lua_package_path` when either of `nginxModules.lua` or `nginxModules.lua-upstream` are enabled.
-
-Closes https://github.com/NixOS/nixpkgs/issues/227759.
-
-## TODO
-
-i wrote this on my macOS machine & haven't had a chance to test it on a NixOS machine yet. idk if CI will do this automatically, but i might have made some really obvious mistakes.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+cf. https://github.com/openresty/lua-nginx-module/issues/1633
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269957
-base-commit: bc99f0f4d6ac6efff20367e0c4b348f9e34b2b54
+ .../services/web-servers/nginx/default.nix    | 22 ++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index cf70dc325945..bc2f42a5d661 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -151,6 +151,10 @@ let
+       quic_bpf on;
+     ''}
+ 
++    ${optionalString cfg.hasLuaModule ''
++      lua_package_path "${pkgs.luaPackages.lua-resty-core}/lib/?.lua;${pkgs.luaPackages.lua-resty-lrucache}/lib/?.lua;;";
++    ''}
++
+     ${cfg.config}
+ 
+     ${optionalString (cfg.eventsConfig != "" || cfg.config == "") ''
+@@ -662,6 +666,18 @@ in
+         '';
+       };
+ 
++      hasLuaModule = mkOption {
++        type = types.bool;
++        readOnly = true;
++        description = lib.mdDoc ''
++          Predicate that returns true if a `lua` module has been added to
++          `services.nginx.additionalModules`.
++
++          Used to set `lua_package_path` in the nginx config, so that the module
++          can function properly.
++        '';
++      };
++
+       logError = mkOption {
+         default = "stderr";
+         type = types.str;
+@@ -1190,9 +1206,13 @@ in
+       groups = config.users.groups;
+     }) dependentCertNames;
+ 
+-    services.nginx.additionalModules = optional cfg.recommendedBrotliSettings pkgs.nginxModules.brotli
++    services.nginx.additionalModules = lib.optional cfg.recommendedBrotliSettings pkgs.nginxModules.brotli
+       ++ lib.optional cfg.recommendedZstdSettings pkgs.nginxModules.zstd;
+ 
++    services.nginx.hasLuaModule = lib.lists.any
++      (mod: (lib.strings.match "lua" mod.name) != null)
++      config.services.nginx.additionalModules;
++
+     services.nginx.virtualHosts.localhost = mkIf cfg.statusPage {
+       listenAddresses = lib.mkDefault ([
+         "0.0.0.0"

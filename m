@@ -1,47 +1,31 @@
-From: "Joseph Stahl" <1269177+josephst@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whois: add implicit.patch to fix builds with clang 16
-Date: Sat, 25 Nov 2023 19:59:23 +0000
-Message-ID: <269978.patch.cda7e5350c3b@nixpkgs.nixlore.dev>
-In-Reply-To: <269978@nixpkgs.nixlore.dev>
-References: <269978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {mcrypt,libmcrypt}: fix build on darwin
+Date: Sat, 25 Nov 2023 20:01:15 +0000
+Message-ID: <269600.rc1405216923@nixpkgs.nixlore.dev>
+In-Reply-To: <269600.rc1405203795@nixpkgs.nixlore.dev>
+References: <269600@nixpkgs.nixlore.dev> <269600.rc1405203795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269978/commits/cda7e5350c3b62c8946a1449b9e0ff956cd6dd7b
-X-GitHub-Login: josephst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269600#discussion_r1405216923
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on work from Macports by @ryandesign.
+> diff --git a/pkgs/development/libraries/libmcrypt/default.nix b/pkgs/development/libraries/libmcrypt/default.nix
+> @@ -18,6 +18,10 @@ stdenv.mkDerivation rec {
+>        "ac_cv_func_realloc_0_nonnull=yes"
+>      ];
+>  
+> +    env = lib.optionalAttrs stdenv.cc.isClang {
+> +      NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration -Wno-implicit-int";
+> +    };
 
-Clang 16 now reports error (instead of warning)
-for -Wimplicit-function-declaration which was breaking builds
----
- pkgs/tools/networking/whois/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/whois/default.nix b/pkgs/tools/networking/whois/default.nix
-index fe4950d5c240..992303ec6072 100644
---- a/pkgs/tools/networking/whois/default.nix
-+++ b/pkgs/tools/networking/whois/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, perl, gettext, pkg-config, libidn2, libiconv }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, perl, gettext, pkg-config, libidn2, libiconv }:
- 
- stdenv.mkDerivation rec {
-   version = "5.5.20";
-@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-0vQ6GBBtNA6Phlqhl3NZvEJqoyZ1um7VdkpsIRKhsm4=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/macports/macports-ports/raw/93de4e9fc1e5e8427bf98f48209e783a5e8fab57/net/whois/files/implicit.patch";
-+      extraPrefix = "";
-+      hash = "sha256-ogVylQz//tpXxPNIWIHkhghvToU1z1D1FfnUBdZLyRY=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ perl gettext pkg-config ];
-   buildInputs = [ libidn2 libiconv ];
- 
+Just more short form, I guess empty string is not a problem (or not?). But no problem, up to you)
+Out of curiosity:
+```sh
+$ ag -c "env = lib.optionalAttrs stdenv.cc.isClang" | wc -l
+      34
+$ ag -c "NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang" | wc -l
+      28
+```

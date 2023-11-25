@@ -1,55 +1,38 @@
-From: "seirl" <seirl@users.noreply.github.com>
+From: "Antoine Pietri" <antoine.pietri1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pyvoro: mark as broken and unmaintained, preparing for removal
-Date: Sat, 25 Nov 2023 13:18:16 +0000
-Message-ID: <269886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyvoro: mark as broken and unmaintained, preparing for removal
+Date: Sat, 25 Nov 2023 13:18:17 +0000
+Message-ID: <269886.patch.7aa812b06df7@nixpkgs.nixlore.dev>
+In-Reply-To: <269886@nixpkgs.nixlore.dev>
+References: <269886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269886/commits/7aa812b06df7453c6dbf93bd57a1e69bcb841926
 X-GitHub-Login: seirl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Cython generated code is vendored directly and no longer compatible with newer versions of the CPython C API.
-
-Upstream explicitly removed the Cython source files from the source distribution, making it impossible for us to force-compile them: https://github.com/joe-jordan/pyvoro/commit/922bba6db32d44c2e1825228627a25aa891f9bc1
-
-No upstream activity since 2014.
-
-No reverse dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269886
-base-commit: 3ccf35fa5339d4d21f649db625305f1886d12cb9
+ pkgs/development/python-modules/pyvoro/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pyvoro/default.nix b/pkgs/development/python-modules/pyvoro/default.nix
+index 802ad73a6411..595fa345f303 100644
+--- a/pkgs/development/python-modules/pyvoro/default.nix
++++ b/pkgs/development/python-modules/pyvoro/default.nix
+@@ -20,5 +20,15 @@ buildPythonPackage rec {
+     description = "2D and 3D Voronoi tessellations: a python entry point for the voro++ library";
+     license = licenses.mit;
+     maintainers = [ ];
++
++    # Cython generated code is vendored directly and no longer compatible with
++    # newer versions of the CPython C API.
++    #
++    # Upstream explicitly removed the Cython source files from the source
++    # distribution, making it impossible for us to force-compile them:
++    # https://github.com/joe-jordan/pyvoro/commit/922bba6db32d44c2e1825228627a25aa891f9bc1
++    #
++    # No upstream activity since 2014.
++    broken = true;
+   };
+ }

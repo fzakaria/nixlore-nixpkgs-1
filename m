@@ -1,19 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: migrate to prefetch-yarn-deps
-Date: Sat, 25 Nov 2023 14:20:54 +0000
-Message-ID: <269885.c1826344239@nixpkgs.nixlore.dev>
-In-Reply-To: <269885@nixpkgs.nixlore.dev>
-References: <269885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerrit: 3.8.2 -> 3.8.3
+Date: Sat, 25 Nov 2023 14:24:19 +0000
+Message-ID: <269891.merged.1700922259@nixpkgs.nixlore.dev>
+In-Reply-To: <269891@nixpkgs.nixlore.dev>
+References: <269891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269885#issuecomment-1826344239
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269891
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269885` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tilt
+Merged into master as 272e6f94668c882c82e7b5f2218a4fdf9a7a868e.

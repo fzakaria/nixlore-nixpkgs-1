@@ -1,17 +1,26 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Elserjo" <Elserjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxGTK32: fix console crash
-Date: Sat, 25 Nov 2023 07:02:49 +0000
-Message-ID: <269587.c1826235405@nixpkgs.nixlore.dev>
-In-Reply-To: <269587@nixpkgs.nixlore.dev>
-References: <269587@nixpkgs.nixlore.dev>
+Subject: flacon 11.3.0 does not include sox utility
+Date: Sat, 25 Nov 2023 07:08:36 +0000
+Message-ID: <269804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269587#issuecomment-1826235405
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269804
+X-GitHub-Login: Elserjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on `nixos-unstable`, updated to 1.26.7, `veracrypt --text` shows the help text and exits 1, but doesn't crash
-`veracrypt --text --create` prompts for user input, but i don't know how to use this
-`veracrypt --text --test` also works
+### Describe the bug
+
+After upgrade flacon from 11.2.0 to 11.3.0 i have noticed, that i can not split audiofiles anymore. Flacon informs me, that sox utility is not installed. 
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open audio file that have cue sheet in flacon;
+2.  Convert button is non active and flacon informs me about error.
+
+### Expected behavior
+flacon should have sox utility to split audio files.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269804

@@ -1,137 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.phik: refactor, disable failing tests
-Date: Sat, 25 Nov 2023 08:20:32 +0000
-Message-ID: <269810.patch.fc1c549b56d9@nixpkgs.nixlore.dev>
-In-Reply-To: <269810@nixpkgs.nixlore.dev>
-References: <269810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tectonic: fixes #269167: tectonic build failure
+Date: Sat, 25 Nov 2023 08:21:46 +0000
+Message-ID: <269786.c1826252313@nixpkgs.nixlore.dev>
+In-Reply-To: <269786@nixpkgs.nixlore.dev>
+References: <269786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269810/commits/fc1c549b56d95855891e2ac3a64bf9468cd2f7e8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269786#issuecomment-1826252313
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/phik/default.nix           | 68 ++++++++++++-------
- 1 file changed, 44 insertions(+), 24 deletions(-)
+@ink-splatters greetings !
 
-diff --git a/pkgs/development/python-modules/phik/default.nix b/pkgs/development/python-modules/phik/default.nix
-index adf507cb048b..bbc26de99cf7 100644
---- a/pkgs/development/python-modules/phik/default.nix
-+++ b/pkgs/development/python-modules/phik/default.nix
-@@ -2,27 +2,29 @@
- , buildPythonPackage
- , cmake
- , fetchFromGitHub
--, isPy3k
--, pytestCheckHook
--, nbconvert
- , joblib
- , jupyter
- , jupyter-client
--, numpy
--, scipy
--, pandas
- , matplotlib
-+, nbconvert
- , ninja
- , numba
-+, numpy
-+, pandas
- , pybind11
-+, pytestCheckHook
-+, pythonOlder
- , scikit-build
-+, scipy
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "phik";
-   version = "0.12.3";
--  disabled = !isPy3k;
--  format = "pyproject";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "KaveIO";
-@@ -31,11 +33,11 @@ buildPythonPackage rec {
-     hash = "sha256-9o3EDhgmne2J1QfzjjNQc1mUcyCzoVrCnWXqjWkiZU0=";
-   };
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--    nbconvert
--    jupyter
--    jupyter-client
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    scikit-build
-+    setuptools
-   ];
- 
-   propagatedBuildInputs = [
-@@ -48,17 +50,20 @@ buildPythonPackage rec {
-     pybind11
-   ];
- 
--  # uses setuptools to drive build process
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    nbconvert
-+    jupyter
-+    jupyter-client
-+  ];
-+
-+  # Uses setuptools to drive build process
-   dontUseCmakeConfigure = true;
- 
--  nativeBuildInputs = [
--    cmake
--    ninja
--    scikit-build
-+  pythonImportsCheck = [
-+    "phik"
-   ];
- 
--  pythonImportsCheck = [ "phik" ];
--
-   postInstall = ''
-     rm -r $out/bin
-   '';
-@@ -68,12 +73,27 @@ buildPythonPackage rec {
-     rm -r phik
-   '';
- 
-+  disabledTests = [
-+    # TypeError: 'numpy.float64' object cannot be interpreted as an integer
-+    # https://github.com/KaveIO/PhiK/issues/73
-+    "test_significance_matrix_hybrid"
-+    "test_significance_matrix_mc"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Don't test integrations
-+    "tests/phik_python/integration/"
-+  ];
-+
-   meta = with lib; {
-     description = "Phi_K correlation analyzer library";
--    longDescription = "Phi_K is a new and practical correlation coefficient based on several refinements to Pearson’s hypothesis test of independence of two variables.";
--    homepage = "https://phik.readthedocs.io/en/latest/";
--    changelog = "https://github.com/KaveIO/PhiK/blob/${src.rev}/CHANGES.rst";
--    maintainers = with maintainers; [ melsigl ];
-+    longDescription = ''
-+      Phi_K is a new and practical correlation coefficient based on several refinements to
-+      Pearson’s hypothesis test of independence of two variables.
-+    '';
-+    homepage = "https://phik.readthedocs.io/";
-+    changelog = "https://github.com/KaveIO/PhiK/blob/${version}/CHANGES.rst";
-     license = licenses.asl20;
-+    maintainers = with maintainers; [ melsigl ];
-   };
- }
+thank you for your contribution. Can you please update commit message and PR title to match contribution guidelines.
+
+This is done so that CI can run automated tests for appropriate packages.

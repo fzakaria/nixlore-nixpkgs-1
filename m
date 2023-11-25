@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typescript: 5.2.2 -> 5.3.2
-Date: Sat, 25 Nov 2023 12:53:05 +0000
-Message-ID: <269882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typescript: 5.2.2 -> 5.3.2
+Date: Sat, 25 Nov 2023 12:53:06 +0000
+Message-ID: <269882.patch.6e269f0dfffe@nixpkgs.nixlore.dev>
+In-Reply-To: <269882@nixpkgs.nixlore.dev>
+References: <269882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269882/commits/6e269f0dfffe32d90f5491e38454209f125f449d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,60 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/microsoft/TypeScript/compare/v5.2.2...v5.3.2
 
 Changelog: https://github.com/microsoft/TypeScript/releases/tag/v5.3.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269882
-base-commit: 1fb123914bf5f632bb3fe00f854a643de36895cf
+ pkgs/development/compilers/typescript/default.nix | 12 ++++++++----
+ .../typescript/disable-dprint-dstBundler.patch    | 15 +++++++++++++++
+ 2 files changed, 23 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/compilers/typescript/disable-dprint-dstBundler.patch
+
+diff --git a/pkgs/development/compilers/typescript/default.nix b/pkgs/development/compilers/typescript/default.nix
+index af60548c32e0..ae59f26757c7 100644
+--- a/pkgs/development/compilers/typescript/default.nix
++++ b/pkgs/development/compilers/typescript/default.nix
+@@ -1,17 +1,21 @@
+-{ lib, buildNpmPackage, fetchFromGitHub }:
++{ lib, buildNpmPackage, fetchFromGitHub}:
+ 
+ buildNpmPackage rec {
+   pname = "typescript";
+-  version = "5.2.2";
++  version = "5.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "TypeScript";
+     rev = "v${version}";
+-    hash = "sha256-wjoqDmCudN5+9C3GrP1viiXBvsWgU0UIYWaFeK/TJEY=";
++    hash = "sha256-lwc2bYC2f8x3Np/LxbN+5x6Apuekp7LmHXNutqL9Z2E=";
+   };
+ 
+-  npmDepsHash = "sha256-7Wm6nlpqZRNqBU0mYFZRVWQkO4uqvrKrp2h2aEmZtow=";
++  patches = [
++    ./disable-dprint-dstBundler.patch
++  ];
++
++  npmDepsHash = "sha256-vD/tax5RjREdsdte3ONahVf9GPOkxPqeP9jmsxjCYkY=";
+ 
+   meta = with lib; {
+     description = "A superset of JavaScript that compiles to clean JavaScript output";
+diff --git a/pkgs/development/compilers/typescript/disable-dprint-dstBundler.patch b/pkgs/development/compilers/typescript/disable-dprint-dstBundler.patch
+new file mode 100644
+index 000000000000..95ccf411a93e
+--- /dev/null
++++ b/pkgs/development/compilers/typescript/disable-dprint-dstBundler.patch
+@@ -0,0 +1,15 @@
++Disable dprint on dstBundler
++
++dprint fails on sandbox, because it requires internet access to install its
++plugins.
++
++--- a/scripts/dtsBundler.mjs
+++++ b/scripts/dtsBundler.mjs
++@@ -430,5 +430,5 @@
++     return result.replace(/\r\n/g, "\n");
++ }
++ 
++-fs.writeFileSync(output, dprint(publicContents));
++-fs.writeFileSync(internalOutput, dprint(internalContents));
+++fs.writeFileSync(output, publicContents);
+++fs.writeFileSync(internalOutput, internalContents);

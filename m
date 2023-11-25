@@ -1,40 +1,64 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] OVMF: disable `sourceDebug` by default
-Date: Sat, 25 Nov 2023 12:36:05 +0000
-Message-ID: <269877.patch.770194fac17e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] OVMF: support RISC-V
+Date: Sat, 25 Nov 2023 12:36:06 +0000
+Message-ID: <269877.patch.db9b8f36df1a@nixpkgs.nixlore.dev>
 In-Reply-To: <269877@nixpkgs.nixlore.dev>
 References: <269877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269877/commits/770194fac17ea9bb018e612f426239f4f13c1785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269877/commits/db9b8f36df1ae8fe6bc0337d8f25ea7b7031301e
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`sourceDebug` enables a source-level debugger agent inside the UEFI code
-that can be leveraged via a certain bus (USB or serial for example) to debug the platform.
-
-See: https://github.com/tianocore/tianocore.github.io/wiki/SourceLevelDebugPkg for more information.
-`sourceDebug` is almost something you never want when you debug UEFI in a virtual machine.
-
-Debugging with GDB can be achieved via: https://github.com/tianocore/tianocore.github.io/wiki/How-to-debug-OVMF-with-QEMU-using-GDB.
+Built according to https://github.com/tianocore/edk2/tree/master/OvmfPkg/RiscVVirt
+and https://salsa.debian.org/qemu-team/edk2/-/commit/884f2fa7ed958d1469567a8a2648662541f138dc.
 ---
- pkgs/applications/virtualization/OVMF/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../virtualization/OVMF/default.nix             | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index eada778e1c69..20353696d161 100644
+index 20353696d161..d46932006f49 100644
 --- a/pkgs/applications/virtualization/OVMF/default.nix
 +++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -7,7 +7,9 @@
- , tpmSupport ? false
- , tlsSupport ? false
- , debug ? false
--, sourceDebug ? debug
-+# Usually, this option is broken, do not use it except if you know what you are
-+# doing.
-+, sourceDebug ? false
- }:
+@@ -22,6 +22,8 @@ let
+     "OvmfPkg/OvmfPkgX64.dsc"
+   else if stdenv.hostPlatform.isAarch then
+     "ArmVirtPkg/ArmVirtQemu.dsc"
++  else if stdenv.hostPlatform.isRiscV then
++    "OvmfPkg/RiscVVirt/RiscVVirtQemu.dsc"
+   else
+     throw "Unsupported architecture";
  
- assert csmSupport -> seabios != null;
+@@ -69,7 +71,8 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
+     cp ${seabios}/Csm16.bin OvmfPkg/Csm/Csm16/Csm16.bin
+   '';
+ 
+-  postFixup = if stdenv.hostPlatform.isAarch then ''
++  postFixup = (
++    if stdenv.hostPlatform.isAarch then ''
+     mkdir -vp $fd/FV
+     mkdir -vp $fd/AAVMF
+     mv -v $out/FV/QEMU_{EFI,VARS}.fd $fd/FV
+@@ -82,10 +85,18 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
+     # Also add symlinks for Fedora dir layout: https://src.fedoraproject.org/cgit/rpms/edk2.git/tree/edk2.spec
+     ln -s $fd/FV/AAVMF_CODE.fd $fd/AAVMF/QEMU_EFI-pflash.raw
+     ln -s $fd/FV/AAVMF_VARS.fd $fd/AAVMF/vars-template-pflash.raw
+-  '' else ''
++  ''
++  else if stdenv.hostPlatform.isRiscV then ''
++    mkdir -vp $fd/FV
++
++    mv -v $out/FV/RISCV_VIRT_{CODE,VARS}.fd $fd/FV/
++    truncate -s 32M $fd/FV/RISCV_VIRT_CODE.fd
++    truncate -s 32M $fd/FV/RISCV_VIRT_VARS.fd
++  ''
++  else ''
+     mkdir -vp $fd/FV
+     mv -v $out/FV/OVMF{,_CODE,_VARS}.fd $fd/FV
+-  '';
++  '');
+ 
+   dontPatchELF = true;
+ 

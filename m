@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libkiwix: 12.1.1 -> 13.0.0
-Date: Sat, 25 Nov 2023 18:10:17 +0000
-Message-ID: <269953.patch.6bd93c3878b4@nixpkgs.nixlore.dev>
-In-Reply-To: <269953@nixpkgs.nixlore.dev>
-References: <269953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prusa-slicer: 2.6.1 -> 2.7.0
+Date: Sat, 25 Nov 2023 18:14:41 +0000
+Message-ID: <269758.rc1405192023@nixpkgs.nixlore.dev>
+In-Reply-To: <269758.rc1405184680@nixpkgs.nixlore.dev>
+References: <269758@nixpkgs.nixlore.dev> <269758.rc1405184680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269953/commits/6bd93c3878b46c52c9191d0237122075b2540a97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269758#discussion_r1405192023
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/kiwix/lib.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/libbgcode/package.nix b/pkgs/by-name/li/libbgcode/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    boost
+> +    catch2
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/prusa3d/libbgcode";
+> +    description = "Prusa Block & Binary G-code reader / writer / converter";
+> +    license = licenses.agpl3;
 
-diff --git a/pkgs/applications/misc/kiwix/lib.nix b/pkgs/applications/misc/kiwix/lib.nix
-index aa9117997c08..8666f18558f1 100644
---- a/pkgs/applications/misc/kiwix/lib.nix
-+++ b/pkgs/applications/misc/kiwix/lib.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libkiwix";
--  version = "12.1.1";
-+  version = "13.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "kiwix";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-hcwLxfn1fiUAiwsnIddv4HukvVrFePtx7sDQUD1lGUA=";
-+    sha256 = "sha256-IdQYvQlA7Y0F0DctCQ3Fi817uWXalVrpQOxb2O7vMLU=";
-   };
- 
-   nativeBuildInputs = [
+Isn't that only for python bindings, which aren't built there? There is no other explicit mentions of license, so I assumed agpl-3-only (Same as prusa-slicer)

@@ -1,43 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.pdunehd: 1.3.2 -> 1.3.3
-Date: Sat, 25 Nov 2023 09:23:19 +0000
-Message-ID: <269822.patch.6c3adfb4c3a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.pdunehd: add changelog to meta
+Date: Sat, 25 Nov 2023 09:23:20 +0000
+Message-ID: <269822.patch.9814de5032ed@nixpkgs.nixlore.dev>
 In-Reply-To: <269822@nixpkgs.nixlore.dev>
 References: <269822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269822/commits/6c3adfb4c3a7ad2f53fbbefceb7399297d51f1b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269822/commits/9814de5032ed4bb09f6fe0c2468013cc7a1d94a1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/valentinalexeev/pdunehd/compare/1.3.2...1.3.3
-
-Changelog: https://github.com/valentinalexeev/pdunehd/releases/tag/1.3.3
 ---
- pkgs/development/python-modules/pdunehd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pdunehd/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pdunehd/default.nix b/pkgs/development/python-modules/pdunehd/default.nix
-index 63eca0dab825..8b01a45ec69a 100644
+index 8b01a45ec69a..e3ae53ecb85e 100644
 --- a/pkgs/development/python-modules/pdunehd/default.nix
 +++ b/pkgs/development/python-modules/pdunehd/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "pdunehd";
--  version = "1.3.2";
-+  version = "1.3.3";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "valentinalexeev";
      repo = "pdunehd";
-     rev = version;
--    sha256 = "06p0k82nf89rsakr8d2hdb19dp1wqp9bsf54lwb0qma47iakljjh";
-+    sha256 = "sha256-8CL7ZQ+tV0CKdqWWiPDbo6Q5d1iIj/vNbYshdjUpYSw=";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     sha256 = "sha256-8CL7ZQ+tV0CKdqWWiPDbo6Q5d1iIj/vNbYshdjUpYSw=";
    };
  
-   propagatedBuildInputs = [
+@@ -30,6 +30,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python wrapper for Dune HD media player API";
+     homepage = "https://github.com/valentinalexeev/pdunehd";
++    changelog = "https://github.com/valentinalexeev/pdunehd/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ dotlambda ];
+   };

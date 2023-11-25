@@ -1,15 +1,17 @@
-From: "sdier" <sdier@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyqt6: fix build on darwin
-Date: Sat, 25 Nov 2023 14:19:34 +0000
-Message-ID: <269894.c1826342958@nixpkgs.nixlore.dev>
-In-Reply-To: <269894@nixpkgs.nixlore.dev>
-References: <269894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymc: 5.9.2 -> 5.10.0
+Date: Sat, 25 Nov 2023 14:20:49 +0000
+Message-ID: <269836.r1749186798@nixpkgs.nixlore.dev>
+In-Reply-To: <269836@nixpkgs.nixlore.dev>
+References: <269836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269894#issuecomment-1826342958
-X-GitHub-Login: sdier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269836#pullrequestreview-1749186798
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also built python311Packages.pyqt6 successfully on macOS 14.0 on aarch64-darwin.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

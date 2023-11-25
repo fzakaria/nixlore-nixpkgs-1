@@ -1,97 +1,17 @@
-From: "Scott Dier" <scott@dier.name>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.moto: 4.2.6 -> 4.2.10
-Date: Sat, 25 Nov 2023 15:47:38 +0000
-Message-ID: <269922.patch.348fb6cba574@nixpkgs.nixlore.dev>
-In-Reply-To: <269922@nixpkgs.nixlore.dev>
-References: <269922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Skip `sqlite3_bind_bug68849.phpt` php unit test on i686 linux
+Date: Sat, 25 Nov 2023 15:49:38 +0000
+Message-ID: <269897.c1826361790@nixpkgs.nixlore.dev>
+In-Reply-To: <269897@nixpkgs.nixlore.dev>
+References: <269897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269922/commits/348fb6cba5744813850944e376e11d489a08ec41
-X-GitHub-Login: sdier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269897#issuecomment-1826361790
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add AWS environment variables required for some tests to pass.
----
- .../python-modules/moto/default.nix           | 33 +++++++++++--------
- 1 file changed, 19 insertions(+), 14 deletions(-)
+Hi @drupol 
 
-diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
-index 2dc5bd55ee73..a76f39fc2a52 100644
---- a/pkgs/development/python-modules/moto/default.nix
-+++ b/pkgs/development/python-modules/moto/default.nix
-@@ -37,19 +37,20 @@
- # tests
- , freezegun
- , pytestCheckHook
-+, pytest-order
- , pytest-xdist
- }:
- 
- buildPythonPackage rec {
-   pname = "moto";
--  version = "4.2.6";
-+  version = "4.2.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zgpV1+dWxZpaQ5LHCXqlylPgCqLdP3AACTNWvhXnrvk=";
-+    hash = "sha256-kllf4odHSjGsPvhHlB67CX6P+ww9bBBuR89XPbBpM7I=";
-   };
- 
-   nativeBuildInputs = [
-@@ -95,12 +96,20 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     freezegun
-     pytestCheckHook
-+    pytest-order
-     pytest-xdist
-   ] ++ passthru.optional-dependencies.all;
- 
-+  # Some tests depend on AWS credentials environment variables to be set.
-+  env.AWS_ACCESS_KEY_ID = "ak";
-+  env.AWS_SECRET_ACCESS_KEY = "sk";
-+
-   pytestFlagsArray = [
-     "-m" "'not network and not requires_docker'"
- 
-+    # Matches upstream configuration, presumably due to expensive setup/teardown.
-+    "--dist" "loadscope"
-+
-     # Fails at local name resolution
-     "--deselect=tests/test_s3/test_multiple_accounts_server.py::TestAccountIdResolution::test_with_custom_request_header"
-     "--deselect=tests/test_s3/test_server.py::test_s3_server_post_cors_multiple_origins"
-@@ -120,21 +129,17 @@ buildPythonPackage rec {
-     # https://github.com/getmoto/moto/pull/6938
-     "--deselect=tests/test_awslambda/test_lambda_layers_invoked.py::test_invoke_local_lambda_layers"
- 
--    # Racy, expects two timestamp two differ
--    # https://github.com/getmoto/moto/issues/6946
--    "--deselect=tests/test_databrew/test_databrew_recipes.py::test_publish_recipe"
-+    # Flaky under parallel execution
-+    "--deselect=tests/test_cloudformation/test_server.py::test_cloudformation_server_get"
-+    "--deselect=tests/test_core/test_moto_api.py::TestModelDataResetForClassDecorator::test_should_find_bucket"
-   ];
- 
-   disabledTestPaths = [
--    # Requires pytest-ordering, which is unmaintained
--    # https://github.com/getmoto/moto/issues/6937
--    # botocore.exceptions.NoCredentialsError: Unable to locate credentials
--    "tests/test_dynamodb/test_dynamodb_statements.py"
--    "tests/test_lakeformation/test_resource_tags_integration.py"
--    "tests/test_redshiftdata/test_redshiftdata.py"
--    "tests/test_s3/test_s3_file_handles.py"
--    "tests/test_s3/test_s3.py"
--    "tests/test_s3/test_s3_select.py"
-+    # Flaky under parallel execution, Connection Reset errors to localhost.
-+    "tests/test_moto_api/recorder/test_recorder.py"
-+
-+    # Flaky under parallel execution
-+    "tests/test_resourcegroupstaggingapi/*.py"
- 
-     # Tries to access the network
-     "tests/test_batch/test_batch_jobs.py"
+I actually discussed this with @infinisil -- the motivation was that the patch should fail if someone alters (and thus presumably fixes) the test. The idea is that there's an actionable "notification"  if the situation improves (through a broken build), whereas `rm`ing the test would continue to do so unless someone stays on top of the issue and remembers to clean it up later on (and thus forever ignore this test if that doesn't happen).

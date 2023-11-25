@@ -1,17 +1,25 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quvi: drop
+Subject: Re: [PATCH 0/1] wl-gammactl: don't need wlroots
 Date: Sat, 25 Nov 2023 19:48:09 +0000
-Message-ID: <269966.rc1405213530@nixpkgs.nixlore.dev>
-In-Reply-To: <269966.rc1405212565@nixpkgs.nixlore.dev>
-References: <269966@nixpkgs.nixlore.dev> <269966.rc1405212565@nixpkgs.nixlore.dev>
+Message-ID: <269975.rc1405213529@nixpkgs.nixlore.dev>
+In-Reply-To: <269975.rc1405211393@nixpkgs.nixlore.dev>
+References: <269975@nixpkgs.nixlore.dev> <269975.rc1405211393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269966#discussion_r1405213530
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269975#discussion_r1405213529
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> diff --git a/pkgs/tools/wayland/wl-gammactl/dont-need-wlroots.diff b/pkgs/tools/wayland/wl-gammactl/dont-need-wlroots.diff
+> @@ -0,0 +1,20 @@
+> +diff --git a/meson.build b/meson.build
+> +index 5253f52..f5ff82e 100644
+> +--- a/meson.build
+> ++++ b/meson.build
+> +@@ -6,7 +6,6 @@ project(
 
-Oops, that is done now. Thanks for being sharp!
+Yes, I open a pr to upstream https://github.com/mischw/wl-gammactl/pull/15
+
+But the upstream seems no longer actively maintained...

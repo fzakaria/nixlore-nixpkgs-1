@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geist-font: init at 1.1.0
-Date: Sat, 25 Nov 2023 16:47:15 +0000
-Message-ID: <264285.r1748819150@nixpkgs.nixlore.dev>
-In-Reply-To: <264285@nixpkgs.nixlore.dev>
-References: <264285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/manual: init chapter on fhs binaries
+Date: Sat, 25 Nov 2023 18:29:48 +0000
+Message-ID: <264433.c1826393467@nixpkgs.nixlore.dev>
+In-Reply-To: <264433@nixpkgs.nixlore.dev>
+References: <264433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264285#pullrequestreview-1748819150
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264433#issuecomment-1826393467
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Just to stay in sync: I read and am grateful for all of the feedback. I'll be rewriting this script, hopefully next week. Been occupied elsewhere so far

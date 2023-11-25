@@ -1,17 +1,17 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "camelpunch" <camelpunch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immudb: 1.5.0 -> 1.9DOM.0
-Date: Sat, 25 Nov 2023 08:55:36 +0000
-Message-ID: <267522.r1748803350@nixpkgs.nixlore.dev>
-In-Reply-To: <267522@nixpkgs.nixlore.dev>
-References: <267522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3proxy: init
+Date: Sat, 25 Nov 2023 09:02:10 +0000
+Message-ID: <267421.c1826259354@nixpkgs.nixlore.dev>
+In-Reply-To: <267421@nixpkgs.nixlore.dev>
+References: <267421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267522#pullrequestreview-1748803350
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267421#issuecomment-1826259354
+X-GitHub-Login: camelpunch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks like the Ofborg failure was due to lack of disk space. Is there a way to re-run?
 
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+EDIT: re-running by making some more bits parametrised.

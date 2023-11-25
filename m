@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] karmor: 0.14.2 -> 0.14.3
-Date: Sat, 25 Nov 2023 14:37:11 +0000
-Message-ID: <269850.r1749197935@nixpkgs.nixlore.dev>
+Date: Sat, 25 Nov 2023 14:37:19 +0000
+Message-ID: <269850.merged.1700923039@nixpkgs.nixlore.dev>
 In-Reply-To: <269850@nixpkgs.nixlore.dev>
 References: <269850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269850#pullrequestreview-1749197935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269850
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 4da05b15776897334fdac30e2f65c62c18033296.

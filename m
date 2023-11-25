@@ -1,17 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Sat, 25 Nov 2023 08:30:19 +0000
-Message-ID: <269551.r1748800947@nixpkgs.nixlore.dev>
-In-Reply-To: <269551@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev>
+Date: Sat, 25 Nov 2023 08:31:14 +0000
+Message-ID: <269551.rc1404801879@nixpkgs.nixlore.dev>
+In-Reply-To: <269551.rc1404800288@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev> <269551.rc1404800288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#pullrequestreview-1748800947
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1404801879
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is indeed a good topic for a guide on nix.dev. Probably doesn't need to be much more than that if there is reference documentation one can link to. 
+> diff --git a/nixos/modules/config/stub-ld.nix b/nixos/modules/config/stub-ld.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  message = ''
+> +    You seem to be trying to run a dynamically linked executable that
+> +    wasn't made for NixOS. This is possible, but not without extra steps,
+> +    because NixOS, by design, does not have a global library path.
+> +
+> +    There are several solutions available:
+> +
+> +    1. If the program is packaged in nixpkgs, use that version.
 
-It's not really NixOS specific, and only needs a note on NixOS with links to the relevant options.
+Good idea.

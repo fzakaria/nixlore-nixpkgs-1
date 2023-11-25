@@ -1,17 +1,27 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: migrate to prefetch-yarn-deps
-Date: Sat, 25 Nov 2023 07:22:08 +0000
-Message-ID: <269301.c1826239023@nixpkgs.nixlore.dev>
-In-Reply-To: <269301@nixpkgs.nixlore.dev>
-References: <269301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
+Date: Sat, 25 Nov 2023 07:36:59 +0000
+Message-ID: <269551.rc1404781131@nixpkgs.nixlore.dev>
+In-Reply-To: <269551.rc1404201784@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev> <269551.rc1404201784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269301#issuecomment-1826239023
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1404781131
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please sort alphabetically the first block of the second `nativeBuildInputs`, too:
+> diff --git a/nixos/modules/config/stub-ld.nix b/nixos/modules/config/stub-ld.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +         and usually works, but isn't a particularly good long-term solution.
+> +    '';
+> +
+> +    inherit (pkgs.stdenv) system;
+> +
+> +    libDir = if elem system [ "x86_64-linux" "mips64-linux" "powerpc64le-linux" ]
+> +             then "lib64"
+> +             else "lib";
 
-https://github.com/Stunkymonkey/nixpkgs/blob/e6f87087810b8b2252676fbaf0ced81b8693cd6c/pkgs/games/anki/default.nix#L136-L139
+Ah, that explains it.

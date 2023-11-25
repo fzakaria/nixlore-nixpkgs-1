@@ -1,19 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC stdenv broken when cross-compiling to same system and `depsBuildBuild` contains `buildPackages.stdenv.cc`
-Date: Sat, 25 Nov 2023 02:34:32 +0000
-Message-ID: <265121.c1826192925@nixpkgs.nixlore.dev>
-In-Reply-To: <265121@nixpkgs.nixlore.dev>
-References: <265121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzdata: copy leap-seconds.list to $out/share/zoneinfo
+Date: Sat, 25 Nov 2023 02:34:42 +0000
+Message-ID: <265124.c1826192965@nixpkgs.nixlore.dev>
+In-Reply-To: <265124@nixpkgs.nixlore.dev>
+References: <265124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265121#issuecomment-1826192925
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265124#issuecomment-1826192965
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lilyball here's the links
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-[make-derivation.nix: lib.warn if drv.__spliced missing](https://github.com/NixOS/nixpkgs/pull/263082)
-
-[bash: avoid using unspliced dependency](https://github.com/NixOS/nixpkgs/pull/265162)
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1252

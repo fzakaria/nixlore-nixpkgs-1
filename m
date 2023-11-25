@@ -1,51 +1,85 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "Dawid Dziurla" <dawidd0811@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.pop-shell: unstable-2023-04-27 -> unstable-2023-11-10
-Date: Sat, 25 Nov 2023 13:46:50 +0000
-Message-ID: <269893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.pop-shell: unstable-2023-04-27 -> unstable-2023-11-10
+Date: Sat, 25 Nov 2023 13:46:51 +0000
+Message-ID: <269893.patch.da87e679f599@nixpkgs.nixlore.dev>
+In-Reply-To: <269893@nixpkgs.nixlore.dev>
+References: <269893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269893/commits/da87e679f59942b6b2b49ef3de7cb30f59af66bb
 X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes: https://github.com/NixOS/nixpkgs/issues/269687
-
-![image](https://github.com/NixOS/nixpkgs/assets/9713907/51b86069-ed20-48d8-a454-0e214083ba43)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269893
-base-commit: 85458fd2416b4168d04a85f89fd19eb931eee210
+ .../gnome/extensions/pop-shell/default.nix    |  6 ++---
+ .../gnome/extensions/pop-shell/fix-gjs.patch  | 25 ++++++++-----------
+ 2 files changed, 14 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/pop-shell/default.nix b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
+index e40689348625..2c383b45f48d 100644
+--- a/pkgs/desktops/gnome/extensions/pop-shell/default.nix
++++ b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-pop-shell";
+-  version = "unstable-2023-04-27";
++  version = "unstable-2023-11-10";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "shell";
+-    rev = "b5acccefcaa653791d25f70a22c0e04f1858d96e";
+-    hash = "sha256-w6EBHKWJ4L3ZRVmFqZhCqHGumbElQXk9udYSnwjIl6c=";
++    rev = "aafc9458a47a68c396933c637de00421f5198a2a";
++    hash = "sha256-74lZbEYHj7fufRSbuI2SN9rqbB3gpRa0V96qjAFc01s=";
+   };
+ 
+   nativeBuildInputs = [ glib gjs typescript ];
+diff --git a/pkgs/desktops/gnome/extensions/pop-shell/fix-gjs.patch b/pkgs/desktops/gnome/extensions/pop-shell/fix-gjs.patch
+index 83b4cea8b920..4d072f88708a 100644
+--- a/pkgs/desktops/gnome/extensions/pop-shell/fix-gjs.patch
++++ b/pkgs/desktops/gnome/extensions/pop-shell/fix-gjs.patch
+@@ -1,29 +1,26 @@
+ diff --git a/src/extension.ts b/src/extension.ts
+-index c3833e9..611e84c 100644
++index f34e865..f12d4db 100644
+ --- a/src/extension.ts
+ +++ b/src/extension.ts
+-@@ -544,7 +544,7 @@ export class Ext extends Ecs.System<ExtEvent> {
+-             return true
+-         }
++@@ -556,7 +556,7 @@ export class Ext extends Ecs.System<ExtEvent> {
++             return true;
++         };
+  
+--        const ipc = utils.async_process_ipc(["gjs", path])
+-+        const ipc = utils.async_process_ipc([path])
++-        const ipc = utils.async_process_ipc(['gjs', '--module', path]);
+++        const ipc = utils.async_process_ipc([path]);
+  
+          if (ipc) {
+              const generator = (stdout: any, res: any) => {
+ diff --git a/src/panel_settings.ts b/src/panel_settings.ts
+-index 5d02d33..1cd70d0 100644
++index fbcafbf..ef409ee 100644
+ --- a/src/panel_settings.ts
+ +++ b/src/panel_settings.ts
+-@@ -348,7 +348,7 @@ function color_selector(ext: Ext, menu: any) {
++@@ -352,7 +352,7 @@ function color_selector(ext: Ext, menu: any) {
+      color_selector_item.add_child(color_button);
+      color_button.connect('button-press-event', () => {
+-         let path = Me.dir.get_path() + "/color_dialog/main.js";
+--        let resp = GLib.spawn_command_line_async(`gjs ${path}`);
++         let path = get_current_path() + '/color_dialog/main.js';
++-        let resp = GLib.spawn_command_line_async(`gjs --module ${path}`);
+ +        let resp = GLib.spawn_command_line_async(`${path}`);
+          if (!resp) {
+- 
+              return null;
+--- 
+-2.37.3
+-
++         }

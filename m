@@ -1,91 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libdeltachat: 1.131.6 -> 1.131.7
-Date: Sat, 25 Nov 2023 06:51:04 +0000
-Message-ID: <269801.patch.8395af32dc3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] deltachat-desktop: 1.41.4 -> 1.42.1
+Date: Sat, 25 Nov 2023 06:51:05 +0000
+Message-ID: <269801.patch.3d8eb1b5f767@nixpkgs.nixlore.dev>
 In-Reply-To: <269801@nixpkgs.nixlore.dev>
 References: <269801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269801/commits/8395af32dc3c5fa28d43e741d14ba6a14fa1d240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269801/commits/3d8eb1b5f7677720e097ec86de8cf92b15aed172
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deltachat/deltachat-core-rust/compare/v1.131.6...v1.131.7
+Diff: https://github.com/deltachat/deltachat-desktop/compare/v1.41.4...v1.42.1
 
-Changelog: https://github.com/deltachat/deltachat-core-rust/blob/v1.131.7/CHANGELOG.md
+Changelog: https://github.com/deltachat/deltachat-desktop/blob/v1.42.1/CHANGELOG.md
 ---
- pkgs/development/libraries/libdeltachat/Cargo.lock  | 10 +++++-----
- pkgs/development/libraries/libdeltachat/default.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ .../instant-messengers/deltachat-desktop/default.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdeltachat/Cargo.lock b/pkgs/development/libraries/libdeltachat/Cargo.lock
-index 45ed5539d5de..966dcb72535e 100644
---- a/pkgs/development/libraries/libdeltachat/Cargo.lock
-+++ b/pkgs/development/libraries/libdeltachat/Cargo.lock
-@@ -1087,7 +1087,7 @@ dependencies = [
- 
- [[package]]
- name = "deltachat"
--version = "1.131.6"
-+version = "1.131.7"
- dependencies = [
-  "ansi_term",
-  "anyhow",
-@@ -1165,7 +1165,7 @@ dependencies = [
- 
- [[package]]
- name = "deltachat-jsonrpc"
--version = "1.131.6"
-+version = "1.131.7"
- dependencies = [
-  "anyhow",
-  "async-channel 2.1.0",
-@@ -1189,7 +1189,7 @@ dependencies = [
- 
- [[package]]
- name = "deltachat-repl"
--version = "1.131.6"
-+version = "1.131.7"
- dependencies = [
-  "ansi_term",
-  "anyhow",
-@@ -1204,7 +1204,7 @@ dependencies = [
- 
- [[package]]
- name = "deltachat-rpc-server"
--version = "1.131.6"
-+version = "1.131.7"
- dependencies = [
-  "anyhow",
-  "deltachat",
-@@ -1229,7 +1229,7 @@ dependencies = [
- 
- [[package]]
- name = "deltachat_ffi"
--version = "1.131.6"
-+version = "1.131.7"
- dependencies = [
-  "anyhow",
-  "deltachat",
-diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
-index 8a762f6f6bd7..23046ccd2e10 100644
---- a/pkgs/development/libraries/libdeltachat/default.nix
-+++ b/pkgs/development/libraries/libdeltachat/default.nix
-@@ -30,13 +30,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "libdeltachat";
--  version = "1.131.6";
-+  version = "1.131.7";
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+index c3117c80a8ae..f7abc714e184 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+@@ -35,16 +35,16 @@ let
+ in
+ buildNpmPackage rec {
+   pname = "deltachat-desktop";
+-  version = "1.41.4";
++  version = "1.42.1";
  
    src = fetchFromGitHub {
      owner = "deltachat";
-     repo = "deltachat-core-rust";
+     repo = "deltachat-desktop";
      rev = "v${version}";
--    hash = "sha256-/LWWqa8f+ODP4LDIx9U9kRCFYI+5N6KztFDPbc2TiF0=";
-+    hash = "sha256-QzNZBBQ0fFqQByaNRNebtnoljC4rQqVTxbNz2M3LDAc=";
+-    hash = "sha256-T2EPCYQ2N414sUEqpXtx459sZZXOnHgXM0/dz3Wi9hw=";
++    hash = "sha256-Ua4HN02203l2FgeMotqLjcRSEHFP/4OTrl8sPS/0C+k=";
    };
  
-   patches = [
+-  npmDepsHash = "sha256-q60qrTN6H1AfJGhula8dzRwnKw2l+X0BOIvnKZh5t2s=";
++  npmDepsHash = "sha256-c9ZwShmHIoFJ2mAabKyYkYsCMXqxUf+tAS1a1/7s0qo=";
+ 
+   nativeBuildInputs = [
+     makeWrapper

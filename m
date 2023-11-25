@@ -1,42 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ddosify: 1.0.5 -> 1.0.6
-Date: Sat, 25 Nov 2023 08:28:19 +0000
-Message-ID: <269812.patch.bcfbc2e0f27e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ddosify: refactor
+Date: Sat, 25 Nov 2023 08:28:20 +0000
+Message-ID: <269812.patch.efc80f379c11@nixpkgs.nixlore.dev>
 In-Reply-To: <269812@nixpkgs.nixlore.dev>
 References: <269812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269812/commits/bcfbc2e0f27e965221f8f9212e26d9afc3733cd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269812/commits/efc80f379c114f9070a7f2a9433bff40c9e30dde
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ddosify/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/ddosify/default.nix | 23 +++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/tools/ddosify/default.nix b/pkgs/development/tools/ddosify/default.nix
-index a9d5205f8b46..7a47665bf062 100644
+index 7a47665bf062..b1e659ec8d6d 100644
 --- a/pkgs/development/tools/ddosify/default.nix
 +++ b/pkgs/development/tools/ddosify/default.nix
-@@ -2,16 +2,16 @@
+@@ -1,29 +1,34 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
  
  buildGoModule rec {
    pname = "ddosify";
--  version = "1.0.5";
-+  version = "1.0.6";
+   version = "1.0.6";
  
    src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-oCbEAEBZJsMnnVu2N6eiQiaywovWmGUSVpUyWyS7TpM=";
-+    sha256 = "sha256-5K/qXtdlDC09dEjRwYvoh9SapGLNmvywDMiNdwZDDTQ=";
+-    owner = pname;
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-5K/qXtdlDC09dEjRwYvoh9SapGLNmvywDMiNdwZDDTQ=";
++    owner = "ddosify";
++    repo = "ddosify";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-5K/qXtdlDC09dEjRwYvoh9SapGLNmvywDMiNdwZDDTQ=";
    };
  
--  vendorHash = "sha256-cGhMhX+SEv9fejViLZrEwXg584o204OQ5iR6AkxKnXo=";
-+  vendorHash = "sha256-Wg4JzA2aEwNBsDrkauFUb9AS38ITLBGex9QHzDcdpoM=";
+   vendorHash = "sha256-Wg4JzA2aEwNBsDrkauFUb9AS38ITLBGex9QHzDcdpoM=";
  
    ldflags = [
-     "-s" "-w"
+-    "-s" "-w"
+-    "-X main.GitVersion=${version}"
+-    "-X main.GitCommit=unknown"
+-    "-X main.BuildDate=unknown"
++    "-s"
++    "-w"
++    "-X=main.GitVersion=${version}"
++    "-X=main.GitCommit=unknown"
++    "-X=main.BuildDate=unknown"
+   ];
+ 
+   # TestCreateHammerMultipartPayload error occurred - Get "https://upload.wikimedia.org/wikipedia/commons/b/bd/Test.svg"
+   doCheck = false;
+ 
+   doInstallCheck = true;
++
+   installCheckPhase = ''
+     $out/bin/ddosify -version | grep ${version} > /dev/null
+   '';

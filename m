@@ -1,41 +1,40 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] edk2: support RISC-V
-Date: Sat, 25 Nov 2023 12:36:04 +0000
-Message-ID: <269877.patch.6a2ed3adf2d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] OVMF: disable `sourceDebug` by default
+Date: Sat, 25 Nov 2023 12:36:05 +0000
+Message-ID: <269877.patch.770194fac17e@nixpkgs.nixlore.dev>
 In-Reply-To: <269877@nixpkgs.nixlore.dev>
 References: <269877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269877/commits/6a2ed3adf2d4e503676ca6dc16467ec88608eb7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269877/commits/770194fac17ea9bb018e612f426239f4f13c1785
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDK2 has a good support of RISC-V nowadays.
+`sourceDebug` enables a source-level debugger agent inside the UEFI code
+that can be leveraged via a certain bus (USB or serial for example) to debug the platform.
+
+See: https://github.com/tianocore/tianocore.github.io/wiki/SourceLevelDebugPkg for more information.
+`sourceDebug` is almost something you never want when you debug UEFI in a virtual machine.
+
+Debugging with GDB can be achieved via: https://github.com/tianocore/tianocore.github.io/wiki/How-to-debug-OVMF-with-QEMU-using-GDB.
 ---
- pkgs/development/compilers/edk2/default.nix | 4 +++-
+ pkgs/applications/virtualization/OVMF/default.nix | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
-index cc1f357c5850..70afb8ba714b 100644
---- a/pkgs/development/compilers/edk2/default.nix
-+++ b/pkgs/development/compilers/edk2/default.nix
-@@ -21,6 +21,8 @@ else if stdenv.isAarch32 then
-   "ARM"
- else if stdenv.isAarch64 then
-   "AARCH64"
-+else if stdenv.hostPlatform.isRiscV64 then
-+  "RISCV64"
- else
-   throw "Unsupported architecture";
+diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+index eada778e1c69..20353696d161 100644
+--- a/pkgs/applications/virtualization/OVMF/default.nix
++++ b/pkgs/applications/virtualization/OVMF/default.nix
+@@ -7,7 +7,9 @@
+ , tpmSupport ? false
+ , tlsSupport ? false
+ , debug ? false
+-, sourceDebug ? debug
++# Usually, this option is broken, do not use it except if you know what you are
++# doing.
++, sourceDebug ? false
+ }:
  
-@@ -92,7 +94,7 @@ edk2 = stdenv.mkDerivation rec {
-     description = "Intel EFI development kit";
-     homepage = "https://github.com/tianocore/tianocore.github.io/wiki/EDK-II/";
-     license = licenses.bsd2;
--    platforms = with platforms; aarch64 ++ arm ++ i686 ++ x86_64;
-+    platforms = with platforms; aarch64 ++ arm ++ i686 ++ x86_64 ++ riscv64;
-   };
- 
-   passthru = {
+ assert csmSupport -> seabios != null;

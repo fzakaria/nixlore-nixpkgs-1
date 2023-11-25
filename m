@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] usql: fix build with clang 12+
-Date: Sat, 25 Nov 2023 02:53:41 +0000
-Message-ID: <269778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usql: fix build with clang 12+
+Date: Sat, 25 Nov 2023 02:53:42 +0000
+Message-ID: <269778.patch.aa8fed1cb4f2@nixpkgs.nixlore.dev>
+In-Reply-To: <269778@nixpkgs.nixlore.dev>
+References: <269778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269778/commits/aa8fed1cb4f2a0fbb6f51613d2f1dd823398446a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #269290.
+See #166205
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 811294e5f07c03a4fe8e76a0a052c4b4dd5929c4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269778
-base-commit: 56359ec4ad0e0b06717fdbe58ee34f926917bd7e
+ pkgs/by-name/us/usql/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/us/usql/package.nix b/pkgs/by-name/us/usql/package.nix
+index 2faeda9b09b9..07cada7aed51 100644
+--- a/pkgs/by-name/us/usql/package.nix
++++ b/pkgs/by-name/us/usql/package.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , fetchFromGitHub
+ , buildGoModule
+ , unixODBC
+@@ -49,6 +50,11 @@ buildGoModule rec {
+     "no_adodb"
+   ];
+ 
++  # Work around https://github.com/NixOS/nixpkgs/issues/166205.
++  env = lib.optionalAttrs stdenv.cc.isClang {
++    NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
++  };
++
+   ldflags = [
+     "-s"
+     "-w"

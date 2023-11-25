@@ -1,80 +1,27 @@
-From: "Yaroslav Bolyukin" <iam@lach.pw>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] prusa-slicer: 2.6.1 -> 2.7.0
-Date: Sat, 25 Nov 2023 00:40:11 +0000
-Message-ID: <269758.patch.a9c11e323a47@nixpkgs.nixlore.dev>
-In-Reply-To: <269758@nixpkgs.nixlore.dev>
-References: <269758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prusa-slicer: 2.6.1 -> 2.7.0
+Date: Sat, 25 Nov 2023 00:41:36 +0000
+Message-ID: <269758.rc1404694923@nixpkgs.nixlore.dev>
+In-Reply-To: <269758.patch.a9c11e323a47@nixpkgs.nixlore.dev>
+References: <269758@nixpkgs.nixlore.dev> <269758.patch.a9c11e323a47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269758/commits/a9c11e323a474597c18f4fcef66919c3f54a1e3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269758#discussion_r1404694923
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/prusa-slicer/default.nix             | 30 +++++++++----------
- 1 file changed, 14 insertions(+), 16 deletions(-)
+> diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+> @@ -66,9 +69,27 @@ let
+> [...]
+> +let
+> +  src = fetchFromGitHub {
+> +    owner = "prusa3d";
+> +    repo = "PrusaSlicer";
+> +    hash = "sha256-S0z2v6knkQ+xlABB1zedEGtlxA/65X/vxLh304StfbE=";
+> +    rev = "version_${finalAttrs.version}";
+> +  };
+> +  heatshrink-cmake = heatshrink.overrideAttrs (old: {
 
-diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-index 0c9907764f22..8114f2ecb416 100644
---- a/pkgs/applications/misc/prusa-slicer/default.nix
-+++ b/pkgs/applications/misc/prusa-slicer/default.nix
-@@ -32,6 +32,9 @@
- , tbb_2021_8
- , wxGTK32
- , xorg
-+, libbgcode
-+, heatshrink
-+, catch2
- , fetchpatch
- , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
- , wxGTK-override ? null
-@@ -68,7 +71,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prusa-slicer";
--  version = "2.6.1";
-+  version = "2.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "prusa3d";
-+    repo = "PrusaSlicer";
-+    hash = "sha256-S0z2v6knkQ+xlABB1zedEGtlxA/65X/vxLh304StfbE=";
-+    rev = "version_${finalAttrs.version}";
-+  };
- 
-   nativeBuildInputs = [
-     cmake
-@@ -102,6 +112,9 @@ stdenv.mkDerivation (finalAttrs: {
-     tbb_2021_8
-     wxGTK-override'
-     xorg.libX11
-+    libbgcode
-+    heatshrink
-+    catch2
-   ] ++ lib.optionals withSystemd [
-     systemd
-   ];
-@@ -143,21 +156,6 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace "#ifdef __APPLE__" "#if 0"
-   '';
- 
--  patches = [
--    # wxWidgets: CheckResizerFlags assert fix
--    (fetchpatch {
--      url = "https://github.com/prusa3d/PrusaSlicer/commit/24a5ebd65c9d25a0fd69a3716d079fd1b00eb15c.patch";
--      hash = "sha256-MNGtaI7THu6HEl9dMwcO1hkrCtIkscoNh4ulA2cKtZA=";
--    })
--  ];
--
--  src = fetchFromGitHub {
--    owner = "prusa3d";
--    repo = "PrusaSlicer";
--    hash = "sha256-t5lnBL7SZVfyR680ZK29YXgE3pag+uVv4+BGJZq40/A=";
--    rev = "version_${finalAttrs.version}";
--  };
--
-   cmakeFlags = [
-     "-DSLIC3R_STATIC=0"
-     "-DSLIC3R_FHS=1"
+I'm not sure how to deal with such repackaging. Should be another package created, with CMakeLists.txt/Config.cmake.in vendored from prusa-slicer?

@@ -1,15 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python/hooks: use python.pythonVersion in catchConflicts to support other Pythons
-Date: Sat, 25 Nov 2023 14:11:14 +0000
-Message-ID: <269862.c1826336283@nixpkgs.nixlore.dev>
-In-Reply-To: <269862@nixpkgs.nixlore.dev>
-References: <269862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundix: fix meta attribute
+Date: Sat, 25 Nov 2023 14:13:19 +0000
+Message-ID: <269868.merged.1700921599@nixpkgs.nixlore.dev>
+In-Reply-To: <269868@nixpkgs.nixlore.dev>
+References: <269868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269862#issuecomment-1826336283
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269868
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also fixes pypy on darwin.
+Merged into master as b0a49f1bf173a211702edcbf60a6d27d64ede130.

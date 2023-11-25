@@ -1,17 +1,53 @@
-From: "ivan770" <ivan770@users.noreply.github.com>
+From: "considerate" <considerate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: disable documentation search index generation
-Date: Sat, 25 Nov 2023 16:56:43 +0000
-Message-ID: <269927.c1826376688@nixpkgs.nixlore.dev>
-In-Reply-To: <269927@nixpkgs.nixlore.dev>
-References: <269927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos-render-docs: take header and footer on CLI
+Date: Sat, 25 Nov 2023 16:57:04 +0000
+Message-ID: <269942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269927#issuecomment-1826376688
-X-GitHub-Login: ivan770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269942
+X-GitHub-Login: considerate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oof. Is there no other way to do this? Having the docs available locally is ... occasionally useful.
+## Description of changes
 
-The docs will still be available locally. This PR disables only search index generation, which was added in this commit - https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/6b619dd1b31083a80c54f08bf37e751fd160624b
+This PR generalizes nixos-render-docs for manpage generation to take the header preamble and footer postscript as file paths as CLI flags --header and --footer.
+
+The driving use-case for this is to support generation of the home-manager manpages https://github.com/nix-community/home-manager/pull/4673 using this package now that optionsDocBook has been deprecated.
+
+I originally created this PR at https://github.com/NixOS/nixpkgs/pull/269905 but I mistook how to get this merged into `release-23.11` by targeting that branch directly. When changing the base branch to `master` it caused a mass review request. This is my second attempt at this.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269942
+base-commit: e51ea43b8bd8f33461d5a7d46b3c11184f0a3ed9

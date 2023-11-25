@@ -1,26 +1,19 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-pam: fix cross-compilation from darwin
-Date: Sat, 25 Nov 2023 10:58:45 +0000
-Message-ID: <269724.rc1404845887@nixpkgs.nixlore.dev>
-In-Reply-To: <269724.rc1404841775@nixpkgs.nixlore.dev>
-References: <269724@nixpkgs.nixlore.dev> <269724.rc1404841775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddosify: 1.0.5 -> 1.0.6
+Date: Sat, 25 Nov 2023 10:59:55 +0000
+Message-ID: <269812.c1826280817@nixpkgs.nixlore.dev>
+In-Reply-To: <269812@nixpkgs.nixlore.dev>
+References: <269812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269724#discussion_r1404845887
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269812#issuecomment-1826280817
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-> @@ -26,6 +26,12 @@ stdenv.mkDerivation rec {
->      })
->    ];
->  
-> +  # Case-insensitivity workaround for https://github.com/linux-pam/linux-pam/issues/569
-> +  prePatch = lib.optionalString stdenv.buildPlatform.isDarwin ''
-> +    rm CHANGELOG
-> +    touch ChangeLog
-> +  '';
+Result of `nixpkgs-review pr 269812` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks! I assumed it would be fine since `linux-pam` is only supposed to be used on Linux. But `ofborg` has been struggling for some reason.
+  1 package built:
+
+- ddosify

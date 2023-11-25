@@ -1,33 +1,17 @@
-From: "Robbe Van Petegem" <git@robbevp.be>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.arrterian.nix-env-selector: 1.0.9 -> 1.0.10
-Date: Sat, 25 Nov 2023 14:36:50 +0000
-Message-ID: <269906.patch.94e1bc18ff1a@nixpkgs.nixlore.dev>
-In-Reply-To: <269906@nixpkgs.nixlore.dev>
-References: <269906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karmor: 0.14.2 -> 0.14.3
+Date: Sat, 25 Nov 2023 14:37:11 +0000
+Message-ID: <269850.r1749197935@nixpkgs.nixlore.dev>
+In-Reply-To: <269850@nixpkgs.nixlore.dev>
+References: <269850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269906/commits/94e1bc18ff1a1f8777823b1ab11af4a32f1f1080
-X-GitHub-Login: robbevp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269850#pullrequestreview-1749197935
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 5f3366ebc1fe..4fdd8ad0ef67 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -276,8 +276,8 @@ let
-         mktplcRef = {
-           name = "nix-env-selector";
-           publisher = "arrterian";
--          version = "1.0.9";
--          sha256 = "sha256-TkxqWZ8X+PAonzeXQ+sI9WI+XlqUHll7YyM7N9uErk0=";
-+          version = "1.0.10";
-+          sha256 = "sha256-b3Sr0bwU2VJgl2qcdsUROZ3jnK+YUuzJMySvSD7goj8=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

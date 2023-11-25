@@ -1,25 +1,24 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.llm: init at version 0.12
-Date: Fri, 24 Nov 2023 18:52:57 +0000
-Message-ID: <264835.c1825997421@nixpkgs.nixlore.dev>
-In-Reply-To: <264835@nixpkgs.nixlore.dev>
-References: <264835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt5.qtbase: ignore hook propagated from buildPlatform
+Date: Sat, 25 Nov 2023 00:40:16 +0000
+Message-ID: <264964.rc1404694774@nixpkgs.nixlore.dev>
+In-Reply-To: <264964.patch.b0e9e6397692@nixpkgs.nixlore.dev>
+References: <264964@nixpkgs.nixlore.dev> <264964.patch.b0e9e6397692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264835#issuecomment-1825997421
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264964#discussion_r1404694774
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey @aldoborrero I tried to add your repository as a flakes input. do you have an example how to do this correctly with a nixpkgs.overlay and using llm.withplugins? i want to try to add llm-lmc
+> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+> @@ -353,7 +351,8 @@ let
+>  
+>        wrapQtAppsHook = callPackage ({ makeBinaryWrapper, qtbase, qtwayland }: makeSetupHook {
+>          name = "wrap-qt5-apps-hook";
+> -        propagatedBuildInputs = [ qtbase.dev makeBinaryWrapper ]
+> +        propagatedBuildInputs = [ makeBinaryWrapper ];
+> +        depsTargetTargetPropagated = [ qtbase.dev ]
 
-I manually added llm-mlc to my config but probably these commands don't work yet:
-```
-llm mlc pip install --pre --force-reinstall \
-  mlc-ai-nightly \
-  mlc-chat-nightly \
-  -f https://mlc.ai/wheels
-llm mlc setup
-```
-we might need to package mlc-ai and mlc-chat manually and add them to propagatedBuildInputs to llm-mlc
+what about the build tools?

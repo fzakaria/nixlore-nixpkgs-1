@@ -1,15 +1,18 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geoserver: fix startup script and add nixos test
-Date: Sat, 25 Nov 2023 14:22:32 +0000
-Message-ID: <268187.merged.1700922152@nixpkgs.nixlore.dev>
-In-Reply-To: <268187@nixpkgs.nixlore.dev>
-References: <268187@nixpkgs.nixlore.dev>
+Subject: Re: Trenchbroom
+Date: Sat, 25 Nov 2023 16:23:25 +0000
+Message-ID: <268274.c1826370354@nixpkgs.nixlore.dev>
+In-Reply-To: <268274@nixpkgs.nixlore.dev>
+References: <268274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268187
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268274#issuecomment-1826370354
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4706651a1612f3b86d2481603369bcd7db175baf.
+Are you running Wayland by any chance? I just hit this. Switching to X11 fixed it:
+```
+QT_QPA_PLATFORM=xcb trenchbroom
+```

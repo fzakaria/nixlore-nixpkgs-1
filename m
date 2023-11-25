@@ -1,27 +1,29 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Sat, 25 Nov 2023 07:36:59 +0000
-Message-ID: <269551.rc1404781131@nixpkgs.nixlore.dev>
-In-Reply-To: <269551.rc1404201784@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev> <269551.rc1404201784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mods: 0.2.0 -> 1.1.0
+Date: Sat, 25 Nov 2023 08:18:29 +0000
+Message-ID: <269434.rc1404798152@nixpkgs.nixlore.dev>
+In-Reply-To: <269434.patch.0ee02499f336@nixpkgs.nixlore.dev>
+References: <269434@nixpkgs.nixlore.dev> <269434.patch.0ee02499f336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1404781131
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269434#discussion_r1404798152
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/stub-ld.nix b/nixos/modules/config/stub-ld.nix
-> @@ -0,0 +1,81 @@
+> diff --git a/pkgs/tools/misc/mods/default.nix b/pkgs/tools/misc/mods/default.nix
+> @@ -8,16 +8,16 @@
 > [...]
-> +         and usually works, but isn't a particularly good long-term solution.
-> +    '';
-> +
-> +    inherit (pkgs.stdenv) system;
-> +
-> +    libDir = if elem system [ "x86_64-linux" "mips64-linux" "powerpc64le-linux" ]
-> +             then "lib64"
-> +             else "lib";
+> -    hash = "sha256-jOvXT/KAfSN9E4ZgntCbTu05VJu1jhGtv6gEgLStd98=";
+> +    hash = "sha256-ZWH3YuN1cmdw96/HVzsp1u70ziUfupUeBjJiNI5a538=";
+>    };
+>  
+> -  vendorHash = "sha256-GNGX8dyTtzRSUznEV/do1H7GEf6nYf0w+CLCZfkktfg=";
+> +  vendorHash = "sha256-PgaxqfgtwBYnzyL2F/OPJP1rdmLOtBCTKEPhMgvC6XA=";
+>  
+>    ldflags = [ "-s" "-w" "-X=main.version=${version}" ];
 
-Ah, that explains it.
+```suggestion
+  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
+```

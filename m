@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qadwaitadecorations: init at 0.1.3
-Date: Sat, 25 Nov 2023 09:37:14 +0000
-Message-ID: <264774.c1826265307@nixpkgs.nixlore.dev>
-In-Reply-To: <264774@nixpkgs.nixlore.dev>
-References: <264774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: 5.4.4 -> 5.4.5
+Date: Sat, 25 Nov 2023 13:03:09 +0000
+Message-ID: <264862.r1748828288@nixpkgs.nixlore.dev>
+In-Reply-To: <264862@nixpkgs.nixlore.dev>
+References: <264862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264774#issuecomment-1826265307
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264862#pullrequestreview-1748828288
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2968
+Reviewed-by: marsam <marsam@users.noreply.github.com>

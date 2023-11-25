@@ -1,27 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Sat, 25 Nov 2023 07:11:20 +0000
-Message-ID: <269551.rc1404772859@nixpkgs.nixlore.dev>
-In-Reply-To: <269551.rc1404201784@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev> <269551.rc1404201784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_19: init at 2.19.1, nixVersions.unstable: 2.18 -> 2.19
+Date: Sat, 25 Nov 2023 07:19:00 +0000
+Message-ID: <269439.c1826238401@nixpkgs.nixlore.dev>
+In-Reply-To: <269439@nixpkgs.nixlore.dev>
+References: <269439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1404772859
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269439#issuecomment-1826238401
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/stub-ld.nix b/nixos/modules/config/stub-ld.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +         and usually works, but isn't a particularly good long-term solution.
-> +    '';
-> +
-> +    inherit (pkgs.stdenv) system;
-> +
-> +    libDir = if elem system [ "x86_64-linux" "mips64-linux" "powerpc64le-linux" ]
-> +             then "lib64"
-> +             else "lib";
-
-[`hostPlatform` is an alias to `stdenv.hostPlatform`](https://github.com/NixOS/nixpkgs/blob/86a8472db9c125fef4da159e7d0e90dbcb739873/pkgs/top-level/aliases.nix#L1030). Same with `system`. I think ofBorg was made to not like aliases, probably for good reason.
+There is a fatal error on darwin that doesn't look great
+```
+       >   GEN    src/libexpr/primops/derivation.nix.gen.hh
+       >   GEN    src/libexpr/fetchurl.nix.gen.hh
+       >   CXX    src/libexpr/eval.o
+       > src/libexpr/eval.cc:519:18: fatal error: 'flake/call-flake.nix.gen.hh' file not found
+       >         #include "flake/call-flake.nix.gen.hh"
+       >                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       > 1 error generated.
+       > make: *** [mk/patterns.mk:3: src/libexpr/eval.o] Error 1
+       > rm src/nix/doc/files/profiles.md
+       For full logs, run 'nix log /nix/store/cwhq42qdbwp2wxyqanf7q79dqsvmzpp0-nix-2.19.1.drv'.
+```

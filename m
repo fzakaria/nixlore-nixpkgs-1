@@ -1,15 +1,21 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gnome.zenity (cross-compile to aarch64-linux)
-Date: Sat, 25 Nov 2023 11:03:56 +0000
-Message-ID: <269706.c1826281572@nixpkgs.nixlore.dev>
-In-Reply-To: <269706@nixpkgs.nixlore.dev>
-References: <269706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.3.43 -> 6.3.44
+Date: Sat, 25 Nov 2023 11:04:23 +0000
+Message-ID: <269842.c1826281639@nixpkgs.nixlore.dev>
+In-Reply-To: <269842@nixpkgs.nixlore.dev>
+References: <269842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269706#issuecomment-1826281572
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269842#issuecomment-1826281639
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin but why zenity depends on qt*? It pure gtk4+adwaita app, it shouldn't
+Result of `nixpkgs-review pr 269842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- metasploit
+- msfpc
+- social-engineer-toolkit

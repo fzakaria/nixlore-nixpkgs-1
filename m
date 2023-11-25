@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pycontrol4: 1.1.0 -> 1.1.2
-Date: Sat, 25 Nov 2023 22:08:03 +0000
-Message-ID: <269843.merged.1700950083@nixpkgs.nixlore.dev>
-In-Reply-To: <269843@nixpkgs.nixlore.dev>
-References: <269843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wofi-pass: init at 23.1.2
+Date: Sat, 25 Nov 2023 22:09:43 +0000
+Message-ID: <269769.rc1405244715@nixpkgs.nixlore.dev>
+In-Reply-To: <269769.rc1405183147@nixpkgs.nixlore.dev>
+References: <269769@nixpkgs.nixlore.dev> <269769.rc1405183147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269843
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269769#discussion_r1405244715
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9112fadbc539ac3418b3b668971d2c7f0c15f66.
+> diff --git a/pkgs/tools/security/pass/wofi-pass.nix b/pkgs/tools/security/pass/wofi-pass.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  buildInputs = [ makeWrapper ];
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp -a wofi-pass $out/bin/wofi-pass
+
+It should be all good now, thanks !

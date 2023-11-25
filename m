@@ -1,19 +1,27 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Sat, 25 Nov 2023 04:57:42 +0000
-Message-ID: <269551.c1826215745@nixpkgs.nixlore.dev>
-In-Reply-To: <269551@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] addDriverRunpath: init
+Date: Sat, 25 Nov 2023 05:04:13 +0000
+Message-ID: <269475.rc1404733702@nixpkgs.nixlore.dev>
+In-Reply-To: <269475.patch.20f5e3a13745@nixpkgs.nixlore.dev>
+References: <269475@nixpkgs.nixlore.dev> <269475.patch.20f5e3a13745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1826215745
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269475#discussion_r1404733702
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I honestly don't feel like the manuals are quite the right place for this to exist. It's more introductory content than reference content. It needs to be *somewhere*, though. Right now, afaik, there just isn't a resource which clearly lays out the options one has when trying to run software on nixos that isn't in nixpkgs.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -226,6 +226,12 @@ with pkgs;
+> [...]
+>    chkservice = callPackage ../tools/admin/chkservice { };
+>  
+> +  # addDriverRunpath is the preferred package name, as this enables
+> +  # many more scenarios than just opengl now.
+> +  addDriverRunpath = callPackage ../build-support/add-driver-runpath { };
+> +
+> +  # addOpenGLRunpath should be added to aliases.nix after the 24.05 branch-off.
+> +  # Post 24.11 branch-off, this should throw an error in aliases.nix.
 
-@NixOS/documentation-team may want to weigh in here.
-
-Where should this live?
+This is possible to do programmatically.

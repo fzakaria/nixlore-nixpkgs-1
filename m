@@ -1,27 +1,27 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wofi-pass: init at 23.1.2
-Date: Sat, 25 Nov 2023 22:10:54 +0000
-Message-ID: <269769.rc1405245021@nixpkgs.nixlore.dev>
-In-Reply-To: <269769.rc1405158897@nixpkgs.nixlore.dev>
-References: <269769@nixpkgs.nixlore.dev> <269769.rc1405158897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_git: remove
+Date: Sat, 25 Nov 2023 22:11:06 +0000
+Message-ID: <269994.rc1405245072@nixpkgs.nixlore.dev>
+In-Reply-To: <269994.patch.b84c55eba8ca@nixpkgs.nixlore.dev>
+References: <269994@nixpkgs.nixlore.dev> <269994.patch.b84c55eba8ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269769#discussion_r1405245021
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269994#discussion_r1405245072
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pass/wofi-pass.nix b/pkgs/tools/security/pass/wofi-pass.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+> @@ -1,423 +0,0 @@
 > [...]
-> +  '';
-> +
-> +  wrapperPath = lib.makeBinPath [
-> +    coreutils
-> +    findutils
-> +    gnugrep
-> +    libnotify
-> +    (pass-wayland.withExtensions (ext: [ ext.pass-otp ]))
+> -, runCommand
+> -, fetchpatch
+> -, cmake
+> -, darwin
+> -, ninja
+> -, python3
+> -, libffi
+> -, enableGoldPlugin ? (!stdenv.isDarwin && !stdenv.targetPlatform.isWasi)
 
-This should be fixed with the `WithExtensions` parameter added in the latest commit.
+This is `enableGoldPlugin ? libbfd.hasPluginAPI` in 15 because https://github.com/nixos/nixpkgs/commit/b9a9dfc3d4596825d98bb87b7f488ff1a5d765f1 wasn't ported to git

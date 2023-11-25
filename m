@@ -1,31 +1,42 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "sielicki" <sielicki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {mcrypt,libmcrypt}: fix build on darwin
-Date: Sat, 25 Nov 2023 20:01:15 +0000
-Message-ID: <269600.rc1405216923@nixpkgs.nixlore.dev>
-In-Reply-To: <269600.rc1405203795@nixpkgs.nixlore.dev>
-References: <269600@nixpkgs.nixlore.dev> <269600.rc1405203795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libhdhomerun: bump 20220303 -> 20231109
+Date: Sat, 25 Nov 2023 20:03:53 +0000
+Message-ID: <269979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269600#discussion_r1405216923
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269979
+X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libmcrypt/default.nix b/pkgs/development/libraries/libmcrypt/default.nix
-> @@ -18,6 +18,10 @@ stdenv.mkDerivation rec {
->        "ac_cv_func_realloc_0_nonnull=yes"
->      ];
->  
-> +    env = lib.optionalAttrs stdenv.cc.isClang {
-> +      NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration -Wno-implicit-int";
-> +    };
+## Description of changes
 
-Just more short form, I guess empty string is not a problem (or not?). But no problem, up to you)
-Out of curiosity:
-```sh
-$ ag -c "env = lib.optionalAttrs stdenv.cc.isClang" | wc -l
-      34
-$ ag -c "NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang" | wc -l
-      28
-```
+bump libhdhomerun, fix darwin build with new changes upstream, add myself as a maintainer.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269979
+base-commit: 6119bd305429d8f15662e7ea61cf9663a3a52270

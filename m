@@ -1,41 +1,23 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql16Packages.plpgsql_check: 2.6.1 -> 2.6.2
-Date: Sat, 25 Nov 2023 22:07:51 +0000
-Message-ID: <269998.patch.75144f62b408@nixpkgs.nixlore.dev>
-In-Reply-To: <269998@nixpkgs.nixlore.dev>
-References: <269998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-gammactl: don't need wlroots
+Date: Sat, 25 Nov 2023 22:07:53 +0000
+Message-ID: <269975.rc1405244363@nixpkgs.nixlore.dev>
+In-Reply-To: <269975.rc1405211393@nixpkgs.nixlore.dev>
+References: <269975@nixpkgs.nixlore.dev> <269975.rc1405211393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269998/commits/75144f62b408fbc013db6efb124d5f7ee7256691
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269975#discussion_r1405244363
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/okbob/plpgsql_check/compare/v2.6.1...v2.6.2
+> diff --git a/pkgs/tools/wayland/wl-gammactl/dont-need-wlroots.diff b/pkgs/tools/wayland/wl-gammactl/dont-need-wlroots.diff
+> @@ -0,0 +1,20 @@
+> +diff --git a/meson.build b/meson.build
+> +index 5253f52..f5ff82e 100644
+> +--- a/meson.build
+> ++++ b/meson.build
+> +@@ -6,7 +6,6 @@ project(
 
-Changelog: https://github.com/okbob/plpgsql_check/releases/tag/v2.6.2
----
- pkgs/servers/sql/postgresql/ext/plpgsql_check.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-index 61836a4573d7..c3aaa5e9e740 100644
---- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "plpgsql_check";
--  version = "2.6.1";
-+  version = "2.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-mC8cDLfTu/gpMjNfXGCAV8EhE+kMq2MofzibIWijX3w=";
-+    hash = "sha256-JYlcd4VveSoQM/PIRRCeCLfJTDRGRl3zrc6iAd1V3aE=";
-   };
- 
-   buildInputs = [ postgresql ];
+are you fixing  the package to get rid of an old wlroots derivation or do you actually use the package ? just curious if there is some active fork, anyway last commit is from 2021 so i suppose it's recent enough.

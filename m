@@ -1,15 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bundix: fix meta attribute
-Date: Sat, 25 Nov 2023 14:13:19 +0000
-Message-ID: <269868.merged.1700921599@nixpkgs.nixlore.dev>
-In-Reply-To: <269868@nixpkgs.nixlore.dev>
-References: <269868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] bundix: fix meta attribute
+Date: Sat, 25 Nov 2023 14:13:51 +0000
+Message-ID: <269901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269868
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269901
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0a49f1bf173a211702edcbf60a6d27d64ede130.
+Bot-based backport to `release-23.11`, triggered by a label in #269868.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269901
+base-commit: 9c85e4f1e751b4aac8c261c3c24c970e777ea205

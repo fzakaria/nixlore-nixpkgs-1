@@ -1,42 +1,30 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdlib: 1.8.19 -> 1.8.21
-Date: Sat, 25 Nov 2023 04:08:03 +0000
-Message-ID: <269783.patch.48ad37bcd477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.8.19 -> 1.8.21
+Date: Sat, 25 Nov 2023 04:15:18 +0000
+Message-ID: <269783.c1826209188@nixpkgs.nixlore.dev>
 In-Reply-To: <269783@nixpkgs.nixlore.dev>
 References: <269783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269783/commits/48ad37bcd477675b0dbadcadc26afebe050e2d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269783#issuecomment-1826209188
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tdlib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 269783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
-index 118dc26f2f56..575aef5ba4f3 100644
---- a/pkgs/development/libraries/tdlib/default.nix
-+++ b/pkgs/development/libraries/tdlib/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tdlib";
--  version = "1.8.19";
-+  version = "1.8.21";
- 
-   src = fetchFromGitHub {
-     owner = "tdlib";
-@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
-     # The tdlib authors do not set tags for minor versions, but
-     # external programs depending on tdlib constrain the minor
-     # version, hence we set a specific commit with a known version.
--    rev = "2589c3fd46925f5d57e4ec79233cd1bd0f5d0c09";
--    hash = "sha256-mbhxuJjrV3nC8Ja7N0WWF9ByHovJLmoLLuuzoU4khjU=";
-+    rev = "3870c29b158b75ca5e48e0eebd6b5c3a7994a000";
-+    hash = "sha256-MCzgovcEZa34ZkwbbwfXHm2qitHwL2Tpr8p7+PxNhYk=";
-   };
- 
-   buildInputs = [ gperf openssl readline zlib ];
+  1 package marked as broken and skipped:
+
+- pidginPackages.tdlib-purple
+
+  8 packages built:
+
+- emacsPackages.telega
+- python310Packages.python-telegram
+- python310Packages.python-telegram.dist
+- python311Packages.python-telegram
+- python311Packages.python-telegram.dist
+- tdlib
+- tg
+- tg.dist

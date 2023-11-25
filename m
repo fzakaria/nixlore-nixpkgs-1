@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig-proxy: 6.20.0 -> 6.21.0
-Date: Sat, 25 Nov 2023 14:26:30 +0000
-Message-ID: <269888.r1749196905@nixpkgs.nixlore.dev>
-In-Reply-To: <269888@nixpkgs.nixlore.dev>
-References: <269888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Skip `sqlite3_bind_bug68849.phpt` php unit test on i686 linux
+Date: Sat, 25 Nov 2023 14:26:33 +0000
+Message-ID: <269897.r1749196908@nixpkgs.nixlore.dev>
+In-Reply-To: <269897@nixpkgs.nixlore.dev>
+References: <269897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269888#pullrequestreview-1749196905
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269897#pullrequestreview-1749196908
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi,
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Thanks for your contribution.
+
+Got a simple remark... Wouldn't it be shorter to add a `rm <path-to-the-test-file>` in a phase instead of a patch ?

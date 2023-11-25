@@ -1,17 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/invidious: cleanup, allow for easy scaling and load balancing, add http3-ytproxy
-Date: Fri, 24 Nov 2023 23:54:00 +0000
-Message-ID: <265857.c1826147765@nixpkgs.nixlore.dev>
-In-Reply-To: <265857@nixpkgs.nixlore.dev>
-References: <265857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: run patchShebangs on the configure script when it's a file
+Date: Sat, 25 Nov 2023 16:16:34 +0000
+Message-ID: <265738.rc1405159794@nixpkgs.nixlore.dev>
+In-Reply-To: <265738.patch.e68001550de9@nixpkgs.nixlore.dev>
+References: <265738@nixpkgs.nixlore.dev> <265738.patch.e68001550de9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265857#issuecomment-1826147765
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265738#discussion_r1405159794
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If `stateVersion` is anything less than `24.05`, the default database user stays `kemal` to not break compatibility with externally provisioned databases. For automatically provisioned databases the assertion is triggered to prompt users to manually set the database user to `invidious` which will then create the new user in postgres and change the owner of the database to the new user. I think this should be enough to not break compatibility.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1273,6 +1273,10 @@ configurePhase() {
+>                  prependToVar configureFlags --disable-static
+>              fi
+>          fi
+> +
+> +        if [ -z "${dontPatchShebangsInConfigure:-}" ]; then
 
-Oh I see ! I missed the warning part. Thanks :)
+Changed to be more specific

@@ -1,145 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.humanize: 4.8.0 -> 4.9.0
-Date: Sat, 25 Nov 2023 10:53:47 +0000
-Message-ID: <269480.c1826279797@nixpkgs.nixlore.dev>
+Date: Sat, 25 Nov 2023 10:54:32 +0000
+Message-ID: <269480.r1748816697@nixpkgs.nixlore.dev>
 In-Reply-To: <269480@nixpkgs.nixlore.dev>
 References: <269480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269480#issuecomment-1826279797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269480#pullrequestreview-1748816697
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269480` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  127 packages built:
+Change looks good to me.
 
-- agda-pkg
-- agda-pkg.dist
-- datalad
-- datalad.dist
-- fit-trackee
-- fit-trackee.dist
-- ghunt
-- ghunt.dist
-- gnome-keysign
-- gnome-keysign.dist
-- klaus (python311Packages.klaus)
-- klaus.dist (python311Packages.klaus.dist)
-- magic-wormhole (python311Packages.magic-wormhole)
-- magic-wormhole.dist (python311Packages.magic-wormhole.dist)
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- opsdroid
-- opsdroid.dist
-- paperless-ngx
-- pg_activity
-- pg_activity.dist
-- python310Packages.awswrangler
-- python310Packages.awswrangler.dist
-- python310Packages.cassandra-driver
-- python310Packages.cassandra-driver.dist
-- python310Packages.delorean
-- python310Packages.delorean.dist
-- python310Packages.flask-common
-- python310Packages.flask-common.dist
-- python310Packages.flower
-- python310Packages.flower.dist
-- python310Packages.gehomesdk
-- python310Packages.gehomesdk.dist
-- python310Packages.gekitchen
-- python310Packages.gekitchen.dist
-- python310Packages.gremlinpython
-- python310Packages.gremlinpython.dist
-- python310Packages.heudiconv
-- python310Packages.heudiconv.dist
-- python310Packages.humanize
-- python310Packages.humanize.dist
-- python310Packages.karton-mwdb-reporter
-- python310Packages.karton-mwdb-reporter.dist
-- python310Packages.klaus
-- python310Packages.klaus.dist
-- python310Packages.magic-wormhole
-- python310Packages.magic-wormhole.dist
-- python310Packages.maya
-- python310Packages.maya.dist
-- python310Packages.mqtt2influxdb
-- python310Packages.mqtt2influxdb.dist
-- python310Packages.mwdblib
-- python310Packages.mwdblib.dist
-- python310Packages.pycron
-- python310Packages.pycron.dist
-- python310Packages.radish-bdd
-- python310Packages.radish-bdd.dist
-- python310Packages.secure
-- python310Packages.secure.dist
-- python310Packages.torchio
-- python310Packages.torchio.dist
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.cassandra-driver
-- python311Packages.cassandra-driver.dist
-- python311Packages.delorean
-- python311Packages.delorean.dist
-- python311Packages.flask-common
-- python311Packages.flask-common.dist
-- python311Packages.flower
-- python311Packages.flower.dist
-- python311Packages.gehomesdk
-- python311Packages.gehomesdk.dist
-- python311Packages.gekitchen
-- python311Packages.gekitchen.dist
-- python311Packages.gremlinpython
-- python311Packages.gremlinpython.dist
-- python311Packages.heudiconv
-- python311Packages.heudiconv.dist
-- python311Packages.humanize
-- python311Packages.humanize.dist
-- python311Packages.karton-mwdb-reporter
-- python311Packages.karton-mwdb-reporter.dist
-- python311Packages.maya
-- python311Packages.maya.dist
-- python311Packages.mqtt2influxdb
-- python311Packages.mqtt2influxdb.dist
-- python311Packages.mwdblib
-- python311Packages.mwdblib.dist
-- python311Packages.pycron
-- python311Packages.pycron.dist
-- python311Packages.radish-bdd
-- python311Packages.radish-bdd.dist
-- python311Packages.secure
-- python311Packages.secure.dist
-- python311Packages.torchio
-- python311Packages.torchio.dist
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
-- tahoe-lafs
-- tahoe-lafs.dist
-- tahoe-lafs.doc
-- tahoe-lafs.info
-- terraform-compliance
-- terraform-compliance.dist
-- todoman
-- todoman.dist
-- twtxt
-- twtxt.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

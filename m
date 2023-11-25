@@ -2,14 +2,14 @@ From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: gnome.zenity (cross-compile to aarch64-linux)
 Date: Sat, 25 Nov 2023 00:18:18 +0000
-Message-ID: <269706.c1826162868@nixpkgs.nixlore.dev>
+Message-ID: <269706.closed.1700871498@nixpkgs.nixlore.dev>
 In-Reply-To: <269706@nixpkgs.nixlore.dev>
 References: <269706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269706#issuecomment-1826162868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269706
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created https://github.com/NixOS/nixpkgs/issues/269756
+Closed.

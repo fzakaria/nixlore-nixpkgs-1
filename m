@@ -1,27 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prusa-slicer: 2.6.1 -> 2.7.0
-Date: Sat, 25 Nov 2023 03:52:12 +0000
-Message-ID: <269758.rc1404712729@nixpkgs.nixlore.dev>
-In-Reply-To: <269758.rc1404694923@nixpkgs.nixlore.dev>
-References: <269758@nixpkgs.nixlore.dev> <269758.rc1404694923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] stdenv: Avoid some list allocations in check-meta when checking licenses
+Date: Sat, 25 Nov 2023 03:59:46 +0000
+Message-ID: <269735.closed.1700884786@nixpkgs.nixlore.dev>
+In-Reply-To: <269735@nixpkgs.nixlore.dev>
+References: <269735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269758#discussion_r1404712729
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269735
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-> @@ -66,9 +69,27 @@ let
-> [...]
-> +let
-> +  src = fetchFromGitHub {
-> +    owner = "prusa3d";
-> +    repo = "PrusaSlicer";
-> +    hash = "sha256-S0z2v6knkQ+xlABB1zedEGtlxA/65X/vxLh304StfbE=";
-> +    rev = "version_${finalAttrs.version}";
-> +  };
-> +  heatshrink-cmake = heatshrink.overrideAttrs (old: {
-
-this one looks promising: https://github.com/kickmaker/heatshrink
+Closed without merging.

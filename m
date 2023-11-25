@@ -1,27 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal: 4.4.2 -> 5
-Date: Sat, 25 Nov 2023 15:56:57 +0000
-Message-ID: <269852.rc1405148909@nixpkgs.nixlore.dev>
-In-Reply-To: <269852.rc1405143005@nixpkgs.nixlore.dev>
-References: <269852@nixpkgs.nixlore.dev> <269852.rc1405143005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] pyqt6: fix build on darwin
+Date: Sat, 25 Nov 2023 15:57:06 +0000
+Message-ID: <269924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269852#discussion_r1405148909
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269924
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-> @@ -1,102 +1,84 @@
-> [...]
-> -  };
-> -
->    meta = with lib; {
->      description = "Matrix group messaging app";
->      homepage = "https://gitlab.gnome.org/GNOME/fractal";
-> -    license = licenses.gpl3;
-> -    maintainers = teams.gnome.members ++ (with maintainers; [ dtzWill ]);
-> -    platforms = platforms.unix;
+Bot-based backport to `release-23.11`, triggered by a label in #269894.
 
-Looks like you got what I meant.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269924
+base-commit: 21af6ad5395bce8fab79a6bdc8dd2c33e4673650

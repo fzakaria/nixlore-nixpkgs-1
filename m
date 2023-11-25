@@ -1,47 +1,23 @@
-From: "Marco Rebhan" <me@dblsaiko.net>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kakoune: fix compiling with clang for macOS
-Date: Sat, 25 Nov 2023 13:14:55 +0000
-Message-ID: <269884.patch.6bcb7fade49e@nixpkgs.nixlore.dev>
-In-Reply-To: <269884@nixpkgs.nixlore.dev>
-References: <269884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] tor-browser: 13.0.1 -> 13.0.5, mullvad-browser: 13.0.1 -> 13.0.4
+Date: Sat, 25 Nov 2023 13:16:22 +0000
+Message-ID: <269764.c1826305479@nixpkgs.nixlore.dev>
+In-Reply-To: <269764@nixpkgs.nixlore.dev>
+References: <269764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269884/commits/6bcb7fade49e4ab3de4b538853810020abe4decb
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269764#issuecomment-1826305479
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/kakoune/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+I'm getting a glxtest error on startup (on a GNOME + Wayland system):
+```console
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: glxtest: libEGL missing (t=0.252773) [GFX1-]: glxt
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: glxtest: libEGL missing (t=0.252773) |[1][GFX1-]: 
+```
 
-diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
-index 5ca75e76cdf4..fa0e485d7128 100644
---- a/pkgs/applications/editors/kakoune/default.nix
-+++ b/pkgs/applications/editors/kakoune/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   pname = "kakoune-unwrapped";
-@@ -9,6 +9,18 @@ stdenv.mkDerivation rec {
-     rev = "v${version}";
-     sha256 = "sha256-RR3kw39vEjsg+6cIY6cK2i3ecGHlr1yzuBKaDtGlOGo=";
-   };
-+  patches = [
-+    # Use explicit target types for gather calls to bypass clang regression
-+    #
-+    # Since clang-16 there has been a regression in the P0522R0 support.
-+    # (Bug report at https://github.com/llvm/llvm-project/issue/63281)
-+    #
-+    # Closes mawww/kakoune#4892
-+    (fetchpatch {
-+      url = "https://github.com/mawww/kakoune/commit/7577fa1b668ea81eb9b7b9af690a4161187129dd.patch";
-+      hash = "sha256-M0jKaEDhkpvX+n7k8Jf2lWaRNy8bqZ1kRHR4eG4npss=";
-+    })
-+  ];
-   makeFlags = [ "debug=no" "PREFIX=${placeholder "out"}" ];
- 
-   preConfigure = ''
+This only happens on 23.11 & unstable, 23.05 still works.
+Since this It'll just fallback to software rendering and doesn't break the general usability I'm still ok to merge this.
+GPU acceleration was only recently added in #267085, and I'll create a new PR to fix this.

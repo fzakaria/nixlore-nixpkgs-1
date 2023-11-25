@@ -1,32 +1,54 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bundix: update homepage
-Date: Sat, 25 Nov 2023 14:13:53 +0000
-Message-ID: <269901.patch.0e276e262e64@nixpkgs.nixlore.dev>
-In-Reply-To: <269901@nixpkgs.nixlore.dev>
-References: <269901@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] gst_all_1.*,python3Packages.gst-python: 1.22.6 -> 1.22.7
+Date: Sat, 25 Nov 2023 14:16:24 +0000
+Message-ID: <269902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269901/commits/0e276e262e64f1b07d094da1b82c11f5690473d1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269902
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 42c6b58de0b5cac0e661874494cc86e101089b1e)
----
- pkgs/development/ruby-modules/bundix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
-index 82dcca4e71a8..784144909a36 100644
---- a/pkgs/development/ruby-modules/bundix/default.nix
-+++ b/pkgs/development/ruby-modules/bundix/default.nix
-@@ -41,7 +41,7 @@ buildRubyGem rec {
-       The output is then usable by the bundlerEnv derivation to list all the
-       dependencies of a ruby package.
-     '';
--    homepage = "https://github.com/manveru/bundix";
-+    homepage = "https://github.com/nix-community/bundix";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ manveru marsam zimbatm ];
-     platforms = lib.platforms.all;
+GStreamer bump, with a few security fixes in gst-plugins-bad: https://gstreamer.freedesktop.org/releases/1.22/#1.22.7
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+  - [x] x86_64-linux -> aarch64-linux (cross)
+  - [x] x86_64-linux (with `qt5Support` override via `nheko`)
+  - [x] x86_64-linux (with `gtkSupport` override via `pitivi`)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - [x] `gst-*-1.0` utils
+  - [x] `piviti` graphical usage (since it makes significant internal use of GStreamer Editing Services)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269902
+base-commit: b5687d6ba3b30879bc5ba4abe0204f11f18236cb

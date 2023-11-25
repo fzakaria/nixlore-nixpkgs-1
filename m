@@ -1,44 +1,64 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vala-lint: unstable-2023-05-25 -> unstable-2023-11-12
-Date: Sat, 25 Nov 2023 05:52:19 +0000
-Message-ID: <269795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vala-lint: unstable-2023-05-25 -> unstable-2023-11-12
+Date: Sat, 25 Nov 2023 05:52:20 +0000
+Message-ID: <269795.patch.07714f67d5be@nixpkgs.nixlore.dev>
+In-Reply-To: <269795@nixpkgs.nixlore.dev>
+References: <269795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269795/commits/07714f67d5be01250719631262aeb34046a2d01b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/vala-lang/vala-lint/compare/4d21b8a2be8b77052176d06d0cf10a8b319117c4...95cf9e61a73fe4a0f69fd8c275c9548703f79838
-
-Disable auto-fix test per https://github.com/vala-lang/vala-lint/issues/181
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269795
-base-commit: 4909f031150c9effe9f62caea1270a9a1bfd7030
+ pkgs/development/tools/vala-lint/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/vala-lint/default.nix b/pkgs/development/tools/vala-lint/default.nix
+index 063563da3790..56566230ef49 100644
+--- a/pkgs/development/tools/vala-lint/default.nix
++++ b/pkgs/development/tools/vala-lint/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchFromGitHub
+ , glib
++, json-glib
+ , meson
+ , ninja
+ , pantheon
+@@ -14,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vala-lint";
+-  version = "unstable-2023-05-25";
++  version = "unstable-2023-11-12";
+ 
+   src = fetchFromGitHub {
+     owner = "vala-lang";
+     repo = "vala-lint";
+-    rev = "4d21b8a2be8b77052176d06d0cf10a8b319117c4";
+-    sha256 = "sha256-OnBeiYm83XjAezHEBEA2LvJ5ErVOyKclXJcS0cYaLIg=";
++    rev = "95cf9e61a73fe4a0f69fd8c275c9548703f79838";
++    sha256 = "sha256-w5jW/JM1sR9gIIVl3WJNK9jpaA4CMr56Wt4AuxUlkW8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -34,8 +35,15 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     glib
++    json-glib
+   ];
+ 
++  postPatch = ''
++    # https://github.com/vala-lang/vala-lint/issues/181
++    substituteInPlace test/meson.build \
++      --replace "test('auto-fix', auto_fix_test, env: test_envars)" ""
++  '';
++
+   doCheck = true;
+ 
+   passthru = {

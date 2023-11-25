@@ -1,60 +1,50 @@
-From: "SamLukeYes" <samlukeyes123@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onedrivegui: add wayland support
-Date: Sat, 25 Nov 2023 06:14:59 +0000
-Message-ID: <269798.patch.433a763589a1@nixpkgs.nixlore.dev>
-In-Reply-To: <269798@nixpkgs.nixlore.dev>
-References: <269798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] poetry: 1.7.0 -> 1.7.1
+Date: Sat, 25 Nov 2023 06:27:21 +0000
+Message-ID: <269799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269798/commits/433a763589a15a80e1b1104627efee13f16ad987
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269799
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/onedrivegui/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## Description of changes
+Diff: https://github.com/python-poetry/poetry/compare/refs/tags/1.7.0...1.7.1
 
-diff --git a/pkgs/by-name/on/onedrivegui/package.nix b/pkgs/by-name/on/onedrivegui/package.nix
-index 6ffd81584f3e..7fa4facdc4c3 100644
---- a/pkgs/by-name/on/onedrivegui/package.nix
-+++ b/pkgs/by-name/on/onedrivegui/package.nix
-@@ -4,8 +4,8 @@
- , writeText
- , copyDesktopItems
- , makeDesktopItem
--, makeWrapper
- , onedrive
-+, qt6
- }:
- 
- let
-@@ -34,12 +34,17 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-HutziAzhIDYP8upNPieL2GNrxPBHUCVs09FFxdSqeBs=";
-   };
- 
--  nativeBuildInputs = [ copyDesktopItems makeWrapper ];
-+  nativeBuildInputs = [ copyDesktopItems qt6.wrapQtAppsHook ];
-+
-+  buildInputs = with qt6; [
-+    qtbase qtwayland
-+  ];
- 
-   propagatedBuildInputs = with python3Packages; [ pyside6 requests ];
- 
-   # wrap manually to avoid having a bash script in $out/bin with a .py extension
-   dontWrapPythonPrograms = true;
-+  dontWrapQtApps = true;
- 
-   doCheck = false; # No tests defined
-   pythonImportsCheck = [ "OneDriveGUI" ];
-@@ -71,7 +76,7 @@ python3Packages.buildPythonApplication rec {
-     # we put our own executable wrapper in place instead
-     rm -r $out/bin/*
- 
--    makeWrapper ${python3Packages.python.interpreter} $out/bin/onedrivegui \
-+    makeQtWrapper ${python3Packages.python.interpreter} $out/bin/onedrivegui \
-       --prefix PATH : ${lib.makeBinPath [ onedrive ]} \
-       --prefix PYTHONPATH : ${python3Packages.makePythonPath (propagatedBuildInputs ++ [(placeholder "out")])} \
-       --add-flags $out/lib/${python3Packages.python.libPrefix}/site-packages/OneDriveGUI.py
+Changelog: https://github.com/python-poetry/poetry/blob/refs/tags/1.7.1/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269799
+base-commit: 4909f031150c9effe9f62caea1270a9a1bfd7030

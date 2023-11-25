@@ -1,39 +1,49 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rocksdb: fix build of versions < 8
-Date: Sat, 25 Nov 2023 11:29:05 +0000
-Message-ID: <269856.patch.11e39b43a077@nixpkgs.nixlore.dev>
-In-Reply-To: <269856@nixpkgs.nixlore.dev>
-References: <269856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uni: 2.5.1 -> 2.6.0
+Date: Sat, 25 Nov 2023 11:30:07 +0000
+Message-ID: <269857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269856/commits/11e39b43a0772cc4ead0101646e8fd4fd78f32ea
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269857
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a code that triggers "unused-but-set-variable" warning
-(in versions 7.x and 6.x) which is promoted to error.
-There is another code that triggers "deprecated-copy" warning
-(in versions 6.x).
-This change prevents this promotion, so older versions of rocksdb
-build successfully again.
----
- pkgs/development/libraries/rocksdb/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+https://github.com/arp242/uni/releases/tag/v2.6.0
 
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index f33f90830887..c25a349ba32d 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -48,6 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ] ++ lib.optionals stdenv.cc.isClang [
-     "-Wno-error=unused-private-field"
-     "-faligned-allocation"
-+  ] ++ lib.optionals (lib.versionOlder finalAttrs.version "8") [
-+    "-Wno-error=unused-but-set-variable"
-+  ] ++ lib.optionals (lib.versionOlder finalAttrs.version "7") [
-+    "-Wno-error=deprecated-copy"
-   ]);
- 
-   cmakeFlags = [
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269857
+base-commit: 3c49f77e2f94c1f4438775853fcca4ab128cfc0a

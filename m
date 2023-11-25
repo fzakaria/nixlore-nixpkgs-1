@@ -1,51 +1,69 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP hanko: init at 0.9.0
-Date: Sat, 25 Nov 2023 10:47:43 +0000
-Message-ID: <269840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hanko: init at 0.9.0
+Date: Sat, 25 Nov 2023 10:47:44 +0000
+Message-ID: <269840.patch.9067b8994e64@nixpkgs.nixlore.dev>
+In-Reply-To: <269840@nixpkgs.nixlore.dev>
+References: <269840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269840/commits/9067b8994e649c6443b312ba17b62da104343656
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://www.hanko.io/
-
-To test it you need a `config.yaml` with a database and SMTP server as described in https://github.com/teamhanko/hanko/tree/main/backend
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269840
-base-commit: 18349c881d32f41fbcba2518ecd365ceb022207d
+ pkgs/by-name/ha/hanko/package.nix | 44 +++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/ha/hanko/package.nix
+
+diff --git a/pkgs/by-name/ha/hanko/package.nix b/pkgs/by-name/ha/hanko/package.nix
+new file mode 100644
+index 000000000000..b4b45cb7d79c
+--- /dev/null
++++ b/pkgs/by-name/ha/hanko/package.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "hanko";
++  version = "0.9.0";
++
++  src = "${fetchFromGitHub {
++    owner = "teamhanko";
++    repo = "hanko";
++    rev = "backend/v${version}";
++    hash = "sha256-TCbMejq1kVjju+yUtUen+TbqM1vbBa5XZyjqnZXTa1I=";
++  }}/backend";
++
++  vendorHash = "sha256-G9QehqeFAlKK3r+YsoEVj+o6yFo7FQ9O4JzcbJjUOM4=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  # instead of the go generate script that uses git
++  preBuild = ''
++    echo ${version} > build_info/version.txt
++  '';
++
++  postInstall = ''
++    mv $out/bin/backend $out/bin/hanko
++  '';
++
++  # requires socket connection
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Auth and user management for the passkey era";
++    homepage = "https://github.com/teamhanko/hanko/";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ dit7ya ];
++    mainProgram = "hanko";
++    platforms = platforms.all;
++  };
++}

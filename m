@@ -1,12 +1,12 @@
 From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] prusa-slicer: 2.6.1 -> 2.7.0
-Date: Sat, 25 Nov 2023 03:49:37 +0000
-Message-ID: <269758.rc1404712526@nixpkgs.nixlore.dev>
+Date: Sat, 25 Nov 2023 03:52:12 +0000
+Message-ID: <269758.rc1404712729@nixpkgs.nixlore.dev>
 In-Reply-To: <269758.rc1404694923@nixpkgs.nixlore.dev>
 References: <269758@nixpkgs.nixlore.dev> <269758.rc1404694923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269758#discussion_r1404712526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269758#discussion_r1404712729
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +  heatshrink-cmake = heatshrink.overrideAttrs (old: {
 
-we may want to switch to a maintained fork
+this one looks promising: https://github.com/kickmaker/heatshrink

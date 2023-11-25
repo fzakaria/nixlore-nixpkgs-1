@@ -1,17 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.humanize: 4.8.0 -> 4.9.0
-Date: Sat, 25 Nov 2023 02:55:58 +0000
-Message-ID: <269480.r1748660390@nixpkgs.nixlore.dev>
-In-Reply-To: <269480@nixpkgs.nixlore.dev>
-References: <269480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
+Date: Sat, 25 Nov 2023 03:54:19 +0000
+Message-ID: <269551.c1826205795@nixpkgs.nixlore.dev>
+In-Reply-To: <269551@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269480#pullrequestreview-1748660390
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1826205795
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
+Hmm, should I add a new section to the nixpkgs manual? Or perhaps just link to https://nix.dev/tutorials/packaging-existing-software?

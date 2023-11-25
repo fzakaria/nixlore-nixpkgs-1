@@ -1,15 +1,20 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtwebengine: set correct platforms
-Date: Sat, 25 Nov 2023 11:36:37 +0000
-Message-ID: <269853.merged.1700912197@nixpkgs.nixlore.dev>
-In-Reply-To: <269853@nixpkgs.nixlore.dev>
-References: <269853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] qt6.qtwebengine: set correct platforms
+Date: Sat, 25 Nov 2023 11:37:05 +0000
+Message-ID: <269860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269853
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269860
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 966103055551481fc706f8d21bdaf67ae4bc6a82.
+Bot-based backport to `release-23.11`, triggered by a label in #269853.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269860
+base-commit: a4f2191d13dc572cf7f6d5f51dc94de4adb797b5

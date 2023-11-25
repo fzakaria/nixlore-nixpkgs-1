@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] pyqt6: fix build on darwin
-Date: Sat, 25 Nov 2023 15:57:06 +0000
-Message-ID: <269924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyqt6: fix build on darwin
+Date: Sat, 25 Nov 2023 15:57:07 +0000
+Message-ID: <269894.c1826363282@nixpkgs.nixlore.dev>
+In-Reply-To: <269894@nixpkgs.nixlore.dev>
+References: <269894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269894#issuecomment-1826363282
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #269894.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/269924
-base-commit: 21af6ad5395bce8fab79a6bdc8dd2c33e4673650
+Successfully created backport PR for `release-23.11`:
+- #269924

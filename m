@@ -1,49 +1,59 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nelua: unstable-2023-09-16 -> unstable-2023-11-19
-Date: Sat, 25 Nov 2023 13:34:04 +0000
-Message-ID: <269890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nelua: unstable-2023-09-16 -> unstable-2023-11-19
+Date: Sat, 25 Nov 2023 13:34:05 +0000
+Message-ID: <269890.patch.81b30e41be72@nixpkgs.nixlore.dev>
+In-Reply-To: <269890@nixpkgs.nixlore.dev>
+References: <269890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269890/commits/81b30e41be72dc3ea3fb0a0230302c2068b62266
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/edubart/nelua-lang/compare/596fcca5c77932da8a07c249de59a9dff3099495...e82695abf0a68a30a593cefb0bf1143cf9e14b6b
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269890
-base-commit: 3ccf35fa5339d4d21f649db625305f1886d12cb9
+ .../development/interpreters/nelua/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/nelua/default.nix b/pkgs/development/interpreters/nelua/default.nix
+index fe4448c2f8d6..5871d166c7db 100644
+--- a/pkgs/development/interpreters/nelua/default.nix
++++ b/pkgs/development/interpreters/nelua/default.nix
+@@ -1,22 +1,30 @@
+-{ lib, stdenv, fetchFromGitHub, luaPackages }:
++{ lib, stdenv, fetchFromGitHub, luaPackages, unstableGitUpdater }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "nelua";
+-  version = "unstable-2023-09-16";
++  version = "unstable-2023-11-19";
+ 
+   src = fetchFromGitHub {
+     owner = "edubart";
+     repo = "nelua-lang";
+-    rev = "596fcca5c77932da8a07c249de59a9dff3099495";
+-    hash = "sha256-gXTlAxW7s3VBiC1fGU0aUlGspHlvyY7FC5KLeU2FyGQ=";
++    rev = "e82695abf0a68a30a593cefb0bf1143cf9e14b6b";
++    hash = "sha256-Srgoq07JQirxmZcDvw4UdfoYZ5HFT0PbYPoHY99BW/c=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace lualib/nelua/version.lua \
++      --replace "NELUA_GIT_HASH = nil" "NELUA_GIT_HASH = '${src.rev}'" \
++      --replace "NELUA_GIT_DATE = nil" "NELUA_GIT_DATE = '${lib.removePrefix "unstable-" version}'"
++  '';
++
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
+   nativeCheckInputs = [ luaPackages.luacheck ];
+ 
+   doCheck = true;
+ 
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = with lib; {
+     description = "Minimal, efficient, statically-typed and meta-programmable systems programming language heavily inspired by Lua, which compiles to C and native code";
+     homepage = "https://nelua.io/";

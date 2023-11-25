@@ -1,43 +1,15 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "leg7" <leg7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngrep: improve meta.license
-Date: Sat, 25 Nov 2023 21:11:39 +0000
-Message-ID: <269988.patch.eb602b02dedd@nixpkgs.nixlore.dev>
-In-Reply-To: <269988@nixpkgs.nixlore.dev>
-References: <269988@nixpkgs.nixlore.dev>
+Subject: Re: Bug: appimage-run fails to run any appimage
+Date: Sat, 25 Nov 2023 21:16:49 +0000
+Message-ID: <269721.c1826421556@nixpkgs.nixlore.dev>
+In-Reply-To: <269721@nixpkgs.nixlore.dev>
+References: <269721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269988/commits/eb602b02dedd22b29c08808b405c7f158d0cb8dc
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269721#issuecomment-1826421556
+X-GitHub-Login: leg7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace stringy license with attrset. Also update the comments, as
-upstream now document the license in README.md and LICENSE.
-
-Ref https://github.com/NixOS/nixpkgs/issues/269788
----
- pkgs/tools/networking/ngrep/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/networking/ngrep/default.nix b/pkgs/tools/networking/ngrep/default.nix
-index bee8678d1c93..c44f6e1eb832 100644
---- a/pkgs/tools/networking/ngrep/default.nix
-+++ b/pkgs/tools/networking/ngrep/default.nix
-@@ -44,10 +44,12 @@ stdenv.mkDerivation rec {
-       more common packet sniffing tools, such as tcpdump and snoop.
-     '';
-     homepage = "https://github.com/jpr5/ngrep/";
--    # <ngrep>/doc/README.txt says that ngrep itself is licensed under a
--    # 'BSD-like' license but that the 'regex' library (in the ngrep tarball) is
--    # GPLv2.
--    license = "ngrep";  # Some custom BSD-style, see LICENSE.txt
-+    license = {
-+      shortName = "ngrep";  # BSD-style, see README.md and LICENSE
-+      url = "https://github.com/jpr5/ngrep/blob/master/LICENSE";
-+      free = true;
-+      redistributable = true;
-+    };
-     platforms = with platforms; linux ++ darwin;
-     maintainers = [ maintainers.bjornfor ];
-   };
+this is not a question it's a bug. I haven't been able to run appimages for like 6 months

@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.tcxreader: 0.4.4 -> 0.4.5
-Date: Sat, 25 Nov 2023 20:21:27 +0000
-Message-ID: <269851.c1826412852@nixpkgs.nixlore.dev>
-In-Reply-To: <269851@nixpkgs.nixlore.dev>
-References: <269851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages: bump the default 11 -> 12
+Date: Sat, 25 Nov 2023 20:25:04 +0000
+Message-ID: <269639.c1826413421@nixpkgs.nixlore.dev>
+In-Reply-To: <269639@nixpkgs.nixlore.dev>
+References: <269639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269851#issuecomment-1826412852
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269639#issuecomment-1826413421
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NickCao, is there any easy automatic solution or only manual patching?
-
-Has to be by hand for now.
+@aidalgol could you confirm I didn't break the existing trt packages? Or maybe I ask you again after the nixpkgs-review, because I'll probably have to push more fix-ups

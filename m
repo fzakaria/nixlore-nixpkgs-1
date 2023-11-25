@@ -1,34 +1,38 @@
-From: "Lorenz Brun" <lorenz@brun.one>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gns3-gui: fix running on Wayland
-Date: Sat, 25 Nov 2023 09:59:06 +0000
-Message-ID: <269832.patch.29cdb0812714@nixpkgs.nixlore.dev>
-In-Reply-To: <269832@nixpkgs.nixlore.dev>
-References: <269832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pgvector: 0.2.3 -> 0.2.4
+Date: Sat, 25 Nov 2023 09:59:19 +0000
+Message-ID: <269751.c1826269491@nixpkgs.nixlore.dev>
+In-Reply-To: <269751@nixpkgs.nixlore.dev>
+References: <269751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269832/commits/29cdb081271435fd0a0d3e60751ff95b91d8e66f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269751#issuecomment-1826269491
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running GNS3 on Wayland it currently crashes on startup as it's
-missing the Wayland backend.
+pgvector on aarch64-darwin fails because of darwin sandbox.
 
-(cherry picked from commit b2192f0e719c1d2e0a10288490bbd3c2070f847b)
----
- pkgs/applications/networking/gns3/gui.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 269751` at 15b9f1be run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/gns3/gui.nix b/pkgs/applications/networking/gns3/gui.nix
-index 85f0d7c0e638..67a60559d99d 100644
---- a/pkgs/applications/networking/gns3/gui.nix
-+++ b/pkgs/applications/networking/gns3/gui.nix
-@@ -35,6 +35,7 @@ python3.pkgs.buildPythonApplication rec {
-     setuptools
-     sip_4 (pyqt5.override { withWebSockets = true; })
-     truststore
-+    qt5.qtwayland
-   ] ++ lib.optionals (pythonOlder "3.9") [
-     importlib-resources
-   ];
+  2 packages failed to build:
+
+- python310Packages.pgvector <https://gist.github.com/natsukium/60838826113536af569c1c358ade3446>
+- python311Packages.pgvector <https://gist.github.com/natsukium/2bdc955eba5dd9b4002bb71703d644df>
+
+  2 packages built successfully:
+
+- python310Packages.sqlmodel
+- python311Packages.sqlmodel
+
+--------
+
+Result of `nixpkgs-review pr 269751` at 15b9f1be run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- python310Packages.pgvector
+- python310Packages.sqlmodel
+- python311Packages.pgvector
+- python311Packages.sqlmodel

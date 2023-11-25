@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "deadendpl" <deadendpl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igraph: 0.10.7 -> 0.10.8
-Date: Sat, 25 Nov 2023 19:05:14 +0000
-Message-ID: <268742.c1826399760@nixpkgs.nixlore.dev>
-In-Reply-To: <268742@nixpkgs.nixlore.dev>
-References: <268742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] cp-p: init
+Date: Sat, 25 Nov 2023 19:22:54 +0000
+Message-ID: <269005.c1826403316@nixpkgs.nixlore.dev>
+In-Reply-To: <269005@nixpkgs.nixlore.dev>
+References: <269005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268742#issuecomment-1826399760
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269005#issuecomment-1826403316
+X-GitHub-Login: deadendpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #269968
+I tried to change those commits in only 2 but I don't understand `git rebase` at all. How can I achieve this without getting confused?

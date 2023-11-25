@@ -1,17 +1,17 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: migrate to prefetch-yarn-deps
-Date: Sat, 25 Nov 2023 13:08:00 +0000
-Message-ID: <269301.r1748828755@nixpkgs.nixlore.dev>
-In-Reply-To: <269301@nixpkgs.nixlore.dev>
-References: <269301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-new-workspace: init at 0.1.5
+Date: Sat, 25 Nov 2023 13:57:08 +0000
+Message-ID: <269510.r1749020499@nixpkgs.nixlore.dev>
+In-Reply-To: <269510@nixpkgs.nixlore.dev>
+References: <269510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269301#pullrequestreview-1748828755
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269510#pullrequestreview-1749020499
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: paveloom <paveloom@users.noreply.github.com>
+Reviewed-by: Lurkki14 <Lurkki14@users.noreply.github.com>

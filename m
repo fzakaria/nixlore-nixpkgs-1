@@ -1,10 +1,12 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpunit: 10.4.1 -> 10.4.2
-Date: Sat, 25 Nov 2023 20:15:38 +0000
-Message-ID: <269982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpunit: 10.4.1 -> 10.4.2
+Date: Sat, 25 Nov 2023 20:15:39 +0000
+Message-ID: <269982.patch.8a31407d7c55@nixpkgs.nixlore.dev>
+In-Reply-To: <269982@nixpkgs.nixlore.dev>
+References: <269982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269982/commits/8a31407d7c55e8956ff55e69ea0cd97d782334f5
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,119 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/sebastianbergmann/phpunit/compare/10.4.1...10.4.2
 
 Changelog: https://github.com/sebastianbergmann/phpunit/blob/10.4.2/ChangeLog-10.4.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269982
-base-commit: 3820cc90caa77cb888e6f1b0f62eb7a788de644a
+ .../tools/misc/phpunit/composer.lock          | 24 +++++++++----------
+ .../tools/misc/phpunit/default.nix            | 10 ++++----
+ 2 files changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/phpunit/composer.lock b/pkgs/development/tools/misc/phpunit/composer.lock
+index 3ae3a0fc52cf..b5b0a7cedb7f 100644
+--- a/pkgs/development/tools/misc/phpunit/composer.lock
++++ b/pkgs/development/tools/misc/phpunit/composer.lock
+@@ -234,16 +234,16 @@
+         },
+         {
+             "name": "phpunit/php-code-coverage",
+-            "version": "10.1.7",
++            "version": "10.1.9",
+             "source": {
+                 "type": "git",
+                 "url": "https://github.com/sebastianbergmann/php-code-coverage.git",
+-                "reference": "355324ca4980b8916c18b9db29f3ef484078f26e"
++                "reference": "a56a9ab2f680246adcf3db43f38ddf1765774735"
+             },
+             "dist": {
+                 "type": "zip",
+-                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/355324ca4980b8916c18b9db29f3ef484078f26e",
+-                "reference": "355324ca4980b8916c18b9db29f3ef484078f26e",
++                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/a56a9ab2f680246adcf3db43f38ddf1765774735",
++                "reference": "a56a9ab2f680246adcf3db43f38ddf1765774735",
+                 "shasum": ""
+             },
+             "require": {
+@@ -300,7 +300,7 @@
+             "support": {
+                 "issues": "https://github.com/sebastianbergmann/php-code-coverage/issues",
+                 "security": "https://github.com/sebastianbergmann/php-code-coverage/security/policy",
+-                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/10.1.7"
++                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/10.1.9"
+             },
+             "funding": [
+                 {
+@@ -308,7 +308,7 @@
+                     "type": "github"
+                 }
+             ],
+-            "time": "2023-10-04T15:34:17+00:00"
++            "time": "2023-11-23T12:23:20+00:00"
+         },
+         {
+             "name": "phpunit/php-file-iterator",
+@@ -1470,16 +1470,16 @@
+         },
+         {
+             "name": "theseer/tokenizer",
+-            "version": "1.2.1",
++            "version": "1.2.2",
+             "source": {
+                 "type": "git",
+                 "url": "https://github.com/theseer/tokenizer.git",
+-                "reference": "34a41e998c2183e22995f158c581e7b5e755ab9e"
++                "reference": "b2ad5003ca10d4ee50a12da31de12a5774ba6b96"
+             },
+             "dist": {
+                 "type": "zip",
+-                "url": "https://api.github.com/repos/theseer/tokenizer/zipball/34a41e998c2183e22995f158c581e7b5e755ab9e",
+-                "reference": "34a41e998c2183e22995f158c581e7b5e755ab9e",
++                "url": "https://api.github.com/repos/theseer/tokenizer/zipball/b2ad5003ca10d4ee50a12da31de12a5774ba6b96",
++                "reference": "b2ad5003ca10d4ee50a12da31de12a5774ba6b96",
+                 "shasum": ""
+             },
+             "require": {
+@@ -1508,7 +1508,7 @@
+             "description": "A small library for converting tokenized PHP source code into XML and potentially other formats",
+             "support": {
+                 "issues": "https://github.com/theseer/tokenizer/issues",
+-                "source": "https://github.com/theseer/tokenizer/tree/1.2.1"
++                "source": "https://github.com/theseer/tokenizer/tree/1.2.2"
+             },
+             "funding": [
+                 {
+@@ -1516,7 +1516,7 @@
+                     "type": "github"
+                 }
+             ],
+-            "time": "2021-07-28T10:34:58+00:00"
++            "time": "2023-11-20T00:12:19+00:00"
+         }
+     ],
+     "packages-dev": [],
+diff --git a/pkgs/development/tools/misc/phpunit/default.nix b/pkgs/development/tools/misc/phpunit/default.nix
+index 90feb8628e08..3442f95c3164 100644
+--- a/pkgs/development/tools/misc/phpunit/default.nix
++++ b/pkgs/development/tools/misc/phpunit/default.nix
+@@ -2,19 +2,19 @@
+ 
+ php.buildComposerProject (finalAttrs: {
+   pname = "phpunit";
+-  version = "10.4.1";
++  version = "10.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "sebastianbergmann";
+     repo = "phpunit";
+     rev = finalAttrs.version;
+-    hash = "sha256-AKUMCa8QuXqE0HrMaxR8SvhdoYjL/CmaTzf5UhszPPw=";
++    hash = "sha256-7hgDeg8K+Iuo8Lb8mV5ACQV3BDBotKIZ0/IdlLCXuIc=";
+   };
+ 
+-  # TODO: Open a PR against https://github.com/sebastianbergmann/phpunit
+-  # Missing `composer.lock` from the repository.
++  # Add missing composer.lock
++  # https://github.com/sebastianbergmann/phpunit/pull/5576
+   composerLock = ./composer.lock;
+-  vendorHash = "sha256-xFXf9Nc6OxvZJ4Bt9zFhhdsJY4VwnztfCE4j5tOqQKQ=";
++  vendorHash = "sha256-PYcXB8MEhZabAreR2GluyrEkgnTvUEgEkfFnUT5Fqps=";
+ 
+   meta = {
+     changelog = "https://github.com/sebastianbergmann/phpunit/blob/${finalAttrs.version}/ChangeLog-${lib.versions.majorMinor finalAttrs.version}.md";

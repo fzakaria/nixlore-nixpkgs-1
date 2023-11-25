@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wofi-pass: init at 23.1.2
-Date: Sat, 25 Nov 2023 17:41:55 +0000
-Message-ID: <269769.rc1405183981@nixpkgs.nixlore.dev>
-In-Reply-To: <269769.rc1405158799@nixpkgs.nixlore.dev>
-References: <269769@nixpkgs.nixlore.dev> <269769.rc1405158799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nikto: 2.2.0 -> 2.5.0
+Date: Sat, 25 Nov 2023 17:41:58 +0000
+Message-ID: <269949.c1826384910@nixpkgs.nixlore.dev>
+In-Reply-To: <269949@nixpkgs.nixlore.dev>
+References: <269949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269769#discussion_r1405183981
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269949#issuecomment-1826384910
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pass/wofi-pass.nix b/pkgs/tools/security/pass/wofi-pass.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "A script to make wofi work with password-store";
-> +    homepage = "https://github.com/schmidtandreas/wofi-pass";
-> +    maintainers = with lib.maintainers; [ akechishiro ];
-> +    license = lib.licenses.gpl2Plus;
-> +    platforms = with lib.platforms; linux;
-
-Why?
+@bjornfor just in case you can help, since I saw you are a maintainer of a package using perl as well (another network analysis tool).

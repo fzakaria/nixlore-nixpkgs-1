@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libhdhomerun: bump 20220303 -> 20231109
-Date: Sat, 25 Nov 2023 20:07:23 +0000
-Message-ID: <269979.c1826410401@nixpkgs.nixlore.dev>
-In-Reply-To: <269979@nixpkgs.nixlore.dev>
-References: <269979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {mcrypt,libmcrypt}: fix build on darwin
+Date: Sat, 25 Nov 2023 20:08:15 +0000
+Message-ID: <269600.rc1405218639@nixpkgs.nixlore.dev>
+In-Reply-To: <269600.rc1405203795@nixpkgs.nixlore.dev>
+References: <269600@nixpkgs.nixlore.dev> <269600.rc1405203795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269979#issuecomment-1826410401
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269600#discussion_r1405218639
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By changing the branch without rebasing, lots of code owners were subscribed to this PR, something we can't undo. Please open a new PR.
+> diff --git a/pkgs/development/libraries/libmcrypt/default.nix b/pkgs/development/libraries/libmcrypt/default.nix
+> @@ -18,6 +18,10 @@ stdenv.mkDerivation rec {
+>        "ac_cv_func_realloc_0_nonnull=yes"
+>      ];
+>  
+> +    env = lib.optionalAttrs stdenv.cc.isClang {
+> +      NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration -Wno-implicit-int";
+> +    };
+
+The only difference I can think of is that `optionalAttrs` doesn't invalidate existing Linux builds unnecessarily. I think.

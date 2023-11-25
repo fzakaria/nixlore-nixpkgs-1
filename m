@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.rapidfuzz: 3.4.0 -> 3.5.2
-Date: Sat, 25 Nov 2023 19:04:36 +0000
-Message-ID: <268745.c1826399663@nixpkgs.nixlore.dev>
-In-Reply-To: <268745@nixpkgs.nixlore.dev>
-References: <268745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] igraph: 0.10.7 -> 0.10.8
+Date: Sat, 25 Nov 2023 19:04:43 +0000
+Message-ID: <268742.merged.1700939083@nixpkgs.nixlore.dev>
+In-Reply-To: <268742@nixpkgs.nixlore.dev>
+References: <268742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268745#issuecomment-1826399663
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268742
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #269967
+Merged into master as 371f37fef52e3351dac3797ea7283bb2a4d0e6c1.

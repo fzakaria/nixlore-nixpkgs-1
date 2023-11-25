@@ -1,17 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: enable support for MT798X
-Date: Sat, 25 Nov 2023 16:18:28 +0000
-Message-ID: <269898.r1749211516@nixpkgs.nixlore.dev>
-In-Reply-To: <269898@nixpkgs.nixlore.dev>
-References: <269898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: 1.3 -> 1.5
+Date: Sat, 25 Nov 2023 16:20:52 +0000
+Message-ID: <269673.c1826369921@nixpkgs.nixlore.dev>
+In-Reply-To: <269673@nixpkgs.nixlore.dev>
+References: <269673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269898#pullrequestreview-1749211516
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269673#issuecomment-1826369921
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+There seems to be a bunch of asset files in `share/irpf` marked executable, could you `chmod -x` them?

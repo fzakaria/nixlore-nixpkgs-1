@@ -1,23 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pytraccar: 1.0.0 -> 2.0.0
-Date: Sat, 25 Nov 2023 01:37:44 +0000
-Message-ID: <265317.c1826180805@nixpkgs.nixlore.dev>
-In-Reply-To: <265317@nixpkgs.nixlore.dev>
-References: <265317@nixpkgs.nixlore.dev>
+Subject: Re: GCC stdenv broken when cross-compiling to same system and `depsBuildBuild` contains `buildPackages.stdenv.cc`
+Date: Sat, 25 Nov 2023 02:34:32 +0000
+Message-ID: <265121.c1826192925@nixpkgs.nixlore.dev>
+In-Reply-To: <265121@nixpkgs.nixlore.dev>
+References: <265121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265317#issuecomment-1826180805
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265121#issuecomment-1826192925
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265317` at 3574e016 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@lilyball here's the links
 
-  1 package failed to build:
+[make-derivation.nix: lib.warn if drv.__spliced missing](https://github.com/NixOS/nixpkgs/pull/263082)
 
-- home-assistant-component-tests.traccar <https://gist.github.com/natsukium/a7ecc4180ccc85afccc1b4b30d0617f4>
-
-  1 package built successfully:
-
-- python311Packages.pytraccar
+[bash: avoid using unspliced dependency](https://github.com/NixOS/nixpkgs/pull/265162)

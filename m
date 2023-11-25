@@ -1,64 +1,44 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rivercarro: 0.1.4 -> 0.3.0
-Date: Sat, 25 Nov 2023 14:47:27 +0000
-Message-ID: <269909.patch.0b9a89d6e2f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] river: 0.2.5 -> 0.2.6
+Date: Sat, 25 Nov 2023 14:47:28 +0000
+Message-ID: <269909.patch.0f0b9e065b63@nixpkgs.nixlore.dev>
 In-Reply-To: <269909@nixpkgs.nixlore.dev>
 References: <269909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269909/commits/0b9a89d6e2f64802a6168a5521f156c96e287b09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269909/commits/0f0b9e065b632a6a2b721ac0cd0e32e5791190ba
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.sr.ht/~novakane/rivercarro/refs/v0.3.0
----
- pkgs/applications/misc/rivercarro/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Diff: https://github.com/riverwm/river/compare/refs/tags/v0.2.5...v0.2.6
 
-diff --git a/pkgs/applications/misc/rivercarro/default.nix b/pkgs/applications/misc/rivercarro/default.nix
-index 59537500878e..5962b49ffc6a 100644
---- a/pkgs/applications/misc/rivercarro/default.nix
-+++ b/pkgs/applications/misc/rivercarro/default.nix
-@@ -4,26 +4,28 @@
- , pkg-config
- , river
- , wayland
--, zig_0_9
-+, wayland-protocols
-+, zig_0_11
- }:
+Changelog: https://github.com/ifreund/river/releases/tag/v0.2.6
+(cherry picked from commit 3e96f75e85822d7b643b894eb1d0c4665122f82e)
+---
+ pkgs/applications/window-managers/river/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
+index 55ab62be1322..4c59222d31bb 100644
+--- a/pkgs/applications/window-managers/river/default.nix
++++ b/pkgs/applications/window-managers/river/default.nix
+@@ -21,7 +21,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rivercarro";
--  version = "0.1.4";
-+  version = "0.3.0";
+   pname = "river";
+-  version = "0.2.5";
++  version = "0.2.6";
  
-   src = fetchFromSourcehut {
-     owner = "~novakane";
-     repo = "rivercarro";
-     rev = "v${finalAttrs.version}";
+   outputs = [ "out" ] ++ lib.optionals withManpages [ "man" ];
+ 
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "river";
+     rev = "refs/tags/v${finalAttrs.version}";
      fetchSubmodules = true;
--    hash = "sha256-eATbbwIt5ytEVLPodyq9vFF9Rs5S1xShpvNYQnfwdV4=";
-+    hash = "sha256-lucwn9MmyVd4pynuG/ZAXnZ384wdS0gi7JN44vNQA1I=";
+-    hash = "sha256-Xd9hg7UGTBlEyw8BDpTQYq/IRC7vUXhMx9j7YcCaQ20=";
++    hash = "sha256-JPb8l5ANxYCqinWNoQK5PAyn4CaiSj0e9mAhZwd9HOw=";
    };
  
    nativeBuildInputs = [
-     pkg-config
-     river
-     wayland
--    zig_0_9.hook
-+    wayland-protocols
-+    zig_0_11.hook
-   ];
- 
-   meta = with lib; {
-@@ -42,6 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://git.sr.ht/~novakane/rivercarro/refs/v${finalAttrs.version}";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ kraem ];
--    inherit (zig_0_9.meta) platforms;
-+    inherit (zig_0_11.meta) platforms;
-   };
- })

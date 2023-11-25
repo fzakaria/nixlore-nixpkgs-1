@@ -1,49 +1,78 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages: translate stringy licenses
-Date: Sat, 25 Nov 2023 09:18:58 +0000
-Message-ID: <269820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages: translate stringy licenses
+Date: Sat, 25 Nov 2023 09:18:59 +0000
+Message-ID: <269820.patch.4f920540c56e@nixpkgs.nixlore.dev>
+In-Reply-To: <269820@nixpkgs.nixlore.dev>
+References: <269820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269820/commits/4f920540c56e17efa005160629f50b1d50077b9e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 cc #269788
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269820
-base-commit: 5719ed68537d46a8bf0c13b3a2204c0c169fb6be
+ pkgs/development/python-modules/cytoolz/default.nix     | 4 ++--
+ pkgs/development/python-modules/pillow-simd/default.nix | 2 +-
+ pkgs/development/python-modules/pycollada/default.nix   | 2 +-
+ pkgs/development/python-modules/pyopengl/default.nix    | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cytoolz/default.nix b/pkgs/development/python-modules/cytoolz/default.nix
+index ce24c505b83b..fafc31d65882 100644
+--- a/pkgs/development/python-modules/cytoolz/default.nix
++++ b/pkgs/development/python-modules/cytoolz/default.nix
+@@ -32,10 +32,10 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  meta = {
++  meta = with lib; {
+     homepage = "https://github.com/pytoolz/cytoolz/";
+     description = "Cython implementation of Toolz: High performance functional utilities";
+-    license = "licenses.bsd3";
++    license = licenses.bsd3;
+     maintainers = with lib.maintainers; [ fridh ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/pillow-simd/default.nix b/pkgs/development/python-modules/pillow-simd/default.nix
+index ca0d947d37b1..55842f20019d 100644
+--- a/pkgs/development/python-modules/pillow-simd/default.nix
++++ b/pkgs/development/python-modules/pillow-simd/default.nix
+@@ -31,7 +31,7 @@ import ../pillow/generic.nix (rec {
+ 
+       Currently, Pillow-SIMD can be compiled with SSE4 (default) or AVX2 support.
+     '';
+-    license = "http://www.pythonware.com/products/pil/license.htm";
++    license = licenses.hpnd;
+     maintainers = with maintainers; [ ];
+   };
+ } // args )
+diff --git a/pkgs/development/python-modules/pycollada/default.nix b/pkgs/development/python-modules/pycollada/default.nix
+index 06daa9194610..24f4d26fe02d 100644
+--- a/pkgs/development/python-modules/pycollada/default.nix
++++ b/pkgs/development/python-modules/pycollada/default.nix
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python library for reading and writing collada documents";
+     homepage = "http://pycollada.github.io/";
+-    license = "BSD"; # they don't specify which BSD variant
++    license = licenses.bsd3;
+     platforms = with platforms; linux ++ darwin;
+     maintainers = with maintainers; [ bjornfor ];
+   };
+diff --git a/pkgs/development/python-modules/pyopengl/default.nix b/pkgs/development/python-modules/pyopengl/default.nix
+index 318f2aa033b6..428bd4084ae0 100644
+--- a/pkgs/development/python-modules/pyopengl/default.nix
++++ b/pkgs/development/python-modules/pyopengl/default.nix
+@@ -69,7 +69,7 @@ buildPythonPackage rec {
+       Python 2.5) ctypes library, and is provided under an extremely
+       liberal BSD-style Open-Source license.
+     '';
+-    license = "BSD-style";
++    license = licenses.bsd3;
+     platforms = platforms.mesaPlatforms;
+   };
+ 

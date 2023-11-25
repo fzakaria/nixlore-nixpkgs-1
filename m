@@ -1,41 +1,15 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/42] python311Packages.gst-python: 1.22.6 -> 1.22.7
-Date: Sat, 25 Nov 2023 09:53:41 +0000
-Message-ID: <269828.patch.0c4903bc061a@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/42] Merge branch 'release-23.11' into staging-next-23.11
+Date: Sat, 25 Nov 2023 09:53:42 +0000
+Message-ID: <269828.patch.11d11d0e0506@nixpkgs.nixlore.dev>
 In-Reply-To: <269828@nixpkgs.nixlore.dev>
 References: <269828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269828/commits/0c4903bc061a27e68a61b8604595c65515e87c06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269828/commits/11d11d0e050647433b898ae96fc139271892dca7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0e55a04e65b0814b15f65a1807d8a0bc310848d2)
----
- pkgs/development/python-modules/gst-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-index abc5d52ece6d..16f99016fed3 100644
---- a/pkgs/development/python-modules/gst-python/default.nix
-+++ b/pkgs/development/python-modules/gst-python/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "gst-python";
--  version = "1.22.6";
-+  version = "1.22.7";
- 
-   format = "other";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gst-python/${pname}-${version}.tar.xz";
--    hash = "sha256-Ud4tbROxLOCV6sl8C5TuWcKuujcSu3Rit4xNV93hdsU=";
-+    hash = "sha256-HvjfdggBL6RpMpeZyVDsCHc3ptq60wA8IwZYtYxxAXI=";
-   };
- 
-   # Python 2.x is not supported.
+[nixlore: commit 11d11d0e050647433b898ae96fc139271892dca7 is a merge and has no patch of its own.]

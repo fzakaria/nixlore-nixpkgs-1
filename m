@@ -1,32 +1,45 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.radios: fix darwin sandbox build
-Date: Sat, 25 Nov 2023 23:33:38 +0000
-Message-ID: <270009.patch.a9d204e786e7@nixpkgs.nixlore.dev>
-In-Reply-To: <270009@nixpkgs.nixlore.dev>
-References: <270009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_*: fix old llvm and lldb builds on Darwin
+Date: Sat, 25 Nov 2023 23:34:24 +0000
+Message-ID: <270007.c1826442756@nixpkgs.nixlore.dev>
+In-Reply-To: <270007@nixpkgs.nixlore.dev>
+References: <270007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270009/commits/a9d204e786e703a3f0f538b6aae7d0d89dab4860
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270007#issuecomment-1826442756
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6b6e39e08d450645af644320b11fa15fcea3343e)
----
- pkgs/development/python-modules/radios/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 270007` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/radios/default.nix b/pkgs/development/python-modules/radios/default.nix
-index 608a21ca2be7..73630f59fd3a 100644
---- a/pkgs/development/python-modules/radios/default.nix
-+++ b/pkgs/development/python-modules/radios/default.nix
-@@ -62,6 +62,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "radios" ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = with lib; {
-     description = "Asynchronous Python client for the Radio Browser API";
-     homepage = "https://github.com/frenck/python-radios";
+  27 packages built:
+
+- lldb_6
+- lldb_6.dev
+- lldb_6.lib
+- llvmPackages_7.clang-polly-unwrapped
+- llvmPackages_7.clang-polly-unwrapped.dev
+- llvmPackages_7.clang-polly-unwrapped.lib
+- llvmPackages_7.clang-polly-unwrapped.python
+- llvmPackages_7.llvm-polly (llvmPackages_7.libllvm-polly)
+- llvmPackages_7.llvm-polly.dev (llvmPackages_7.libllvm-polly.dev)
+- llvmPackages_7.llvm-polly.lib (llvmPackages_7.libllvm-polly.lib)
+- llvmPackages_7.llvm-polly.python (llvmPackages_7.libllvm-polly.python)
+- llvmPackages_8.clang-polly-unwrapped
+- llvmPackages_8.clang-polly-unwrapped.dev
+- llvmPackages_8.clang-polly-unwrapped.lib
+- llvmPackages_8.clang-polly-unwrapped.python
+- llvmPackages_8.llvm-polly (llvmPackages_8.libllvm-polly)
+- llvmPackages_8.llvm-polly.dev (llvmPackages_8.libllvm-polly.dev)
+- llvmPackages_8.llvm-polly.lib (llvmPackages_8.libllvm-polly.lib)
+- llvmPackages_8.llvm-polly.python (llvmPackages_8.libllvm-polly.python)
+- llvmPackages_9.clang-polly-unwrapped
+- llvmPackages_9.clang-polly-unwrapped.dev
+- llvmPackages_9.clang-polly-unwrapped.lib
+- llvmPackages_9.clang-polly-unwrapped.python
+- llvmPackages_9.llvm-polly (llvmPackages_9.libllvm-polly)
+- llvmPackages_9.llvm-polly.dev (llvmPackages_9.libllvm-polly.dev)
+- llvmPackages_9.llvm-polly.lib (llvmPackages_9.libllvm-polly.lib)
+- llvmPackages_9.llvm-polly.python (llvmPackages_9.libllvm-polly.python)

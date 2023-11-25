@@ -1,67 +1,34 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] llvmPackages_{7,8,9}.{llvm-polly,libllvm-polly}: mark as broken on Darwin
-Date: Sat, 25 Nov 2023 11:10:41 +0000
-Message-ID: <269846.patch.d1dd52ba9d4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] llvmPackages_6.lldb: mark as broken on Darwin
+Date: Sat, 25 Nov 2023 11:10:42 +0000
+Message-ID: <269846.patch.4bec4c18bc85@nixpkgs.nixlore.dev>
 In-Reply-To: <269846@nixpkgs.nixlore.dev>
 References: <269846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269846/commits/d1dd52ba9d4c1e16997a8b9cdac9e23c9e3c05c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269846/commits/4bec4c18bc85f47a58dad8790b3d4945eb7f0c25
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLVM 7: https://hydra.nixos.org/build/241887929/nixlog/2/tail
-LLVM 8: https://hydra.nixos.org/build/241896618/nixlog/2/tail
-LLVM 9: https://hydra.nixos.org/build/241909092/nixlog/2/tail
+https://hydra.nixos.org/build/241919281/nixlog/2/tail
 
-If you care about them, please send a PR.
+It is missing a DebugSymbols framework and I am no Darwin maintainer alas.
 ---
- pkgs/development/compilers/llvm/7/llvm/default.nix | 3 +++
- pkgs/development/compilers/llvm/8/llvm/default.nix | 3 +++
- pkgs/development/compilers/llvm/9/llvm/default.nix | 3 +++
- 3 files changed, 9 insertions(+)
+ pkgs/development/compilers/llvm/6/lldb/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/7/llvm/default.nix b/pkgs/development/compilers/llvm/7/llvm/default.nix
-index 97ac428a7f55..bab7abae2af6 100644
---- a/pkgs/development/compilers/llvm/7/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/7/llvm/default.nix
-@@ -295,6 +295,9 @@ in stdenv.mkDerivation (rec {
-       widely used in academic research. Code in the LLVM project is licensed
-       under the "Apache 2.0 License with LLVM exceptions".
+diff --git a/pkgs/development/compilers/llvm/6/lldb/default.nix b/pkgs/development/compilers/llvm/6/lldb/default.nix
+index e64584edf29d..468a82e3c06d 100644
+--- a/pkgs/development/compilers/llvm/6/lldb/default.nix
++++ b/pkgs/development/compilers/llvm/6/lldb/default.nix
+@@ -83,6 +83,7 @@ stdenv.mkDerivation rec {
+       disassembler.
      '';
-+
-+    # polly is broken on Darwin.
-+    broken = (llvm_meta.broken or false) || (enablePolly && stdenv.isDarwin);
+     # never built on aarch64-darwin since first introduction in nixpkgs
+-    broken = stdenv.isDarwin && stdenv.isAarch64;
++    # stopped building on x86_64-darwin at some point because of the missing DebugSymbols framework.
++    broken = (llvm_meta.broken or false) || stdenv.isDarwin;
    };
- } // lib.optionalAttrs enableManpages {
-   pname = "llvm-manpages";
-diff --git a/pkgs/development/compilers/llvm/8/llvm/default.nix b/pkgs/development/compilers/llvm/8/llvm/default.nix
-index 8a0fea85e260..a5b728e907bd 100644
---- a/pkgs/development/compilers/llvm/8/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/8/llvm/default.nix
-@@ -292,6 +292,9 @@ in stdenv.mkDerivation (rec {
-       widely used in academic research. Code in the LLVM project is licensed
-       under the "Apache 2.0 License with LLVM exceptions".
-     '';
-+
-+    # polly is broken on Darwin.
-+    broken = (llvm_meta.broken or false) || (enablePolly && stdenv.isDarwin);
-   };
- } // lib.optionalAttrs enableManpages {
-   pname = "llvm-manpages";
-diff --git a/pkgs/development/compilers/llvm/9/llvm/default.nix b/pkgs/development/compilers/llvm/9/llvm/default.nix
-index 526030d6b34d..22da7110e949 100644
---- a/pkgs/development/compilers/llvm/9/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/9/llvm/default.nix
-@@ -307,6 +307,9 @@ in stdenv.mkDerivation (rec {
-       widely used in academic research. Code in the LLVM project is licensed
-       under the "Apache 2.0 License with LLVM exceptions".
-     '';
-+
-+    # polly is broken on Darwin.
-+    broken = (llvm_meta.broken or false) || (enablePolly && stdenv.isDarwin);
-   };
- } // lib.optionalAttrs enableManpages {
-   pname = "llvm-manpages";
+ }

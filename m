@@ -1,36 +1,19 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quisk: 4.2.22 -> 4.2.24
-Date: Sat, 25 Nov 2023 12:14:42 +0000
-Message-ID: <269866.patch.7a0623b4fc5a@nixpkgs.nixlore.dev>
-In-Reply-To: <269866@nixpkgs.nixlore.dev>
-References: <269866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] civo: 1.0.68 -> 1.0.69
+Date: Sat, 25 Nov 2023 12:14:58 +0000
+Message-ID: <269864.c1826294494@nixpkgs.nixlore.dev>
+In-Reply-To: <269864@nixpkgs.nixlore.dev>
+References: <269864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269866/commits/7a0623b4fc5a07f25035890b10f08c3694343e0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269864#issuecomment-1826294494
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/quisk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 269864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/radio/quisk/default.nix b/pkgs/applications/radio/quisk/default.nix
-index 785f5cd8d94b..310395c0308a 100644
---- a/pkgs/applications/radio/quisk/default.nix
-+++ b/pkgs/applications/radio/quisk/default.nix
-@@ -8,11 +8,11 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "quisk";
--  version = "4.2.22";
-+  version = "4.2.24";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-F6xSE1EgWlHlrd4W79tmhTg/FS7QUPH3NWzWIljAAg4=";
-+    sha256 = "sha256-myxWcx1/a9sMv+sfa0Gwjx72t0rGoxn5USEfFgfKEro=";
-   };
- 
-   buildInputs = [
+  1 package built:
+
+- civo

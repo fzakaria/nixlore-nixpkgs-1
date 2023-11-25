@@ -1,15 +1,20 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] gnomeExtensions.pano: refresh patch
-Date: Sat, 25 Nov 2023 12:21:11 +0000
-Message-ID: <269714.merged.1700914871@nixpkgs.nixlore.dev>
-In-Reply-To: <269714@nixpkgs.nixlore.dev>
-References: <269714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gnomeExtensions.ddterm: unbreak
+Date: Sat, 25 Nov 2023 12:22:15 +0000
+Message-ID: <269869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269714
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269869
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as befb8730e16ed34e76975882050873c9ab5393bc.
+Bot-based backport to `release-23.11`, triggered by a label in #269211.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269869
+base-commit: befb8730e16ed34e76975882050873c9ab5393bc

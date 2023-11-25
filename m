@@ -1,52 +1,105 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/42] libglvnd: enable 64-bit file APIs
-Date: Sat, 25 Nov 2023 09:53:06 +0000
-Message-ID: <269828.patch.1086c89ba12d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/42] nss_latest: 3.94 -> 3.95
+Date: Sat, 25 Nov 2023 09:53:07 +0000
+Message-ID: <269828.patch.65a2e39b90f7@nixpkgs.nixlore.dev>
 In-Reply-To: <269828@nixpkgs.nixlore.dev>
 References: <269828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269828/commits/1086c89ba12d72491001daab2290730a0605f606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269828/commits/65a2e39b90f753d7cd0d5fa58fe04669079e9eea
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change 32-bit programs like `wine` or `mesa-demos` fail to
-start on filesystems with 64-bit inodes.
+- https://github.com/nss-dev/nss/blob/NSS_3_95_RTM/doc/rst/releases/nss_3_95.rst
+- switch to fetching from github, because they forgot/failed to upload a release tarball (again)
 
-Pull the patch pending upstream inclusion:
-https://gitlab.freedesktop.org/glvnd/libglvnd/-/merge_requests/288
-
-(cherry picked from commit 8f0842b0ca7274521cf0c2783d29c481c3a9dad5)
+(cherry picked from commit 0e06e6f4f87be5ccbe30bce91bd9f8fe165ef293)
 ---
- pkgs/development/libraries/libglvnd/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/libraries/nss/esr.nix     |  2 +-
+ pkgs/development/libraries/nss/generic.nix | 24 ++++++++++------------
+ pkgs/development/libraries/nss/latest.nix  |  4 ++--
+ 3 files changed, 14 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
-index b7ccb7085fb2..a7480d6ffb95 100644
---- a/pkgs/development/libraries/libglvnd/default.nix
-+++ b/pkgs/development/libraries/libglvnd/default.nix
-@@ -1,4 +1,5 @@
- { stdenv, lib, fetchFromGitLab
-+, fetchpatch
- , autoreconfHook, pkg-config, python3, addOpenGLRunpath
- , libX11, libXext, xorgproto
- }:
-@@ -15,6 +16,16 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-2U9JtpGyP4lbxtVJeP5GUgh5XthloPvFIw28+nldYx8=";
+diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
+index fe3cc87192af..55e09511aab1 100644
+--- a/pkgs/development/libraries/nss/esr.nix
++++ b/pkgs/development/libraries/nss/esr.nix
+@@ -1,4 +1,4 @@
+ import ./generic.nix {
+   version = "3.90";
+-  hash = "sha256-ms1lNMQdjq0Z/Kb8s//+0vnwnEN8PXn+5qTuZoqqk7Y=";
++  hash = "sha256-ZEG6ZcEymQ8Yw02ziT2LFWuvwZ1rRuT93rRHGYM22yQ=";
+ }
+diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+index 592dbffbdffc..82bbd2f4a13f 100644
+--- a/pkgs/development/libraries/nss/generic.nix
++++ b/pkgs/development/libraries/nss/generic.nix
+@@ -1,7 +1,7 @@
+-{ version, hash }:
++{ version, hash, github ? false }:
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitHub
+ , nspr
+ , perl
+ , zlib
+@@ -26,8 +26,10 @@ stdenv.mkDerivation rec {
+   pname = "nss";
+   inherit version;
+ 
+-  src = fetchurl {
+-    url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
++  src = fetchFromGitHub {
++    owner = "nss-dev";
++    repo = "nss";
++    rev = "NSS_${lib.replaceStrings ["."] ["_"] version}_RTM";
+     inherit hash;
    };
  
-+  patches = [
-+    # Enable 64-bit file APIs on 32-bit systems:
-+    #   https://gitlab.freedesktop.org/glvnd/libglvnd/-/merge_requests/288
-+    (fetchpatch {
-+      name = "large-file.patch";
-+      url = "https://gitlab.freedesktop.org/glvnd/libglvnd/-/commit/956d2d3f531841cabfeddd940be4c48b00c226b4.patch";
-+      hash = "sha256-Y6YCzd/jZ1VZP9bFlHkHjzSwShXeA7iJWdyfxpgT2l0=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook pkg-config python3 addOpenGLRunpath ];
-   buildInputs = [ libX11 libXext xorgproto ];
+@@ -50,25 +52,21 @@ stdenv.mkDerivation rec {
+     ./remove-c25519-support.patch
+   ];
  
+-  patchFlags = [ "-p0" ];
+-
+   postPatch = ''
+-    patchShebangs nss
++    patchShebangs .
+ 
+-    for f in nss/coreconf/config.gypi nss/build.sh; do
++    for f in coreconf/config.gypi build.sh; do
+       substituteInPlace "$f" --replace "/usr/bin/env" "${buildPackages.coreutils}/bin/env"
+     done
+ 
+-    substituteInPlace nss/coreconf/config.gypi --replace "/usr/bin/grep" "${buildPackages.coreutils}/bin/env grep"
++    substituteInPlace coreconf/config.gypi --replace "/usr/bin/grep" "${buildPackages.coreutils}/bin/env grep"
+   '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace nss/coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
+-    substituteInPlace nss/coreconf/config.gypi --replace "'DYLIB_INSTALL_NAME_BASE': '@executable_path'" "'DYLIB_INSTALL_NAME_BASE': '$out/lib'"
++    substituteInPlace coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
++    substituteInPlace coreconf/config.gypi --replace "'DYLIB_INSTALL_NAME_BASE': '@executable_path'" "'DYLIB_INSTALL_NAME_BASE': '$out/lib'"
+   '';
+ 
+   outputs = [ "out" "dev" "tools" ];
+ 
+-  preConfigure = "cd nss";
+-
+   buildPhase =
+     let
+       getArch = platform:
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index c4d619e77144..a759e2c86f5e 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,6 +5,6 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+ 
+ import ./generic.nix {
+-  version = "3.94";
+-  hash = "sha256-RjrhgO6eXunjrU9ikyZlfiNngMyGVXKpMKFlIKutndg=";
++  version = "3.95";
++  hash = "sha256-qgSbzlRbU+gElC2ae3FEGRUFSM1JHd/lNGNXC0x4xt4=";
+ }

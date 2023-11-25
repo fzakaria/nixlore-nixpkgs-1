@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddns-go: 5.6.4 -> 5.6.6
-Date: Sat, 25 Nov 2023 18:07:28 +0000
-Message-ID: <269316.merged.1700935648@nixpkgs.nixlore.dev>
-In-Reply-To: <269316@nixpkgs.nixlore.dev>
-References: <269316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpostal: fix on darwin
+Date: Sat, 25 Nov 2023 19:27:36 +0000
+Message-ID: <269292.merged.1700940456@nixpkgs.nixlore.dev>
+In-Reply-To: <269292@nixpkgs.nixlore.dev>
+References: <269292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269316
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269292
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc99f0f4d6ac6efff20367e0c4b348f9e34b2b54.
+Merged into master as 59e7944d2a7d49264525dd6d9a91a3d86b0f0526.

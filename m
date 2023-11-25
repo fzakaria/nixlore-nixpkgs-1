@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.humanize: 4.8.0 -> 4.9.0
-Date: Sat, 25 Nov 2023 10:54:40 +0000
-Message-ID: <269480.merged.1700909680@nixpkgs.nixlore.dev>
-In-Reply-To: <269480@nixpkgs.nixlore.dev>
-References: <269480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] petsc: 3.19.2 -> 3.19.4, fix tests, add more options
+Date: Sat, 25 Nov 2023 11:10:17 +0000
+Message-ID: <269243.merged.1700910617@nixpkgs.nixlore.dev>
+In-Reply-To: <269243@nixpkgs.nixlore.dev>
+References: <269243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269480
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269243
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59c352d9edd875127604e1a7de8e0aa50fb11063.
+Merged into master as 3c49f77e2f94c1f4438775853fcca4ab128cfc0a.

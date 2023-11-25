@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readline: 8.2p1 -> 8.2p7
-Date: Sat, 25 Nov 2023 12:55:28 +0000
-Message-ID: <269128.merged.1700916928@nixpkgs.nixlore.dev>
-In-Reply-To: <269128@nixpkgs.nixlore.dev>
-References: <269128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.jsonschema: 4.19.0 -> 4.20.0, python3Packages.regress: init at 0.4.2, check-jsonschema: 0.25.0 -> 0.27.1
+Date: Sat, 25 Nov 2023 13:04:44 +0000
+Message-ID: <269426.c1826303318@nixpkgs.nixlore.dev>
+In-Reply-To: <269426@nixpkgs.nixlore.dev>
+References: <269426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269128
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269426#issuecomment-1826303318
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8235ec19b49be83f136513fff0ead6312f43c557.
+I'm surprised by the number of rebuilds. @mweinelt should this target staging?

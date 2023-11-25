@@ -1,40 +1,717 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.scmrepo: 1.4.1 -> 1.5.0
-Date: Sat, 25 Nov 2023 04:52:35 +0000
-Message-ID: <269787.patch.adaf7d671e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <269787@nixpkgs.nixlore.dev>
-References: <269787@nixpkgs.nixlore.dev>
+Subject: Packages with meta.license as string are always considered as free
+Date: Sat, 25 Nov 2023 04:54:42 +0000
+Message-ID: <269788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269787/commits/adaf7d671e8aeb9de60c2fa92ef8c6e8ac9a54b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269788
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scmrepo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Due to a logic bug in `check-meta.nix` all packages where `meta.license` is a bare string are always considered to be free.
+We should consider all licenses that we do not know to be free to be unfree.
 
-diff --git a/pkgs/development/python-modules/scmrepo/default.nix b/pkgs/development/python-modules/scmrepo/default.nix
-index fb650d2d95ac..36e69d778db8 100644
---- a/pkgs/development/python-modules/scmrepo/default.nix
-+++ b/pkgs/development/python-modules/scmrepo/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "scmrepo";
--  version = "1.4.1";
-+  version = "1.5.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-ZK3M689vv3Kr2OoNdxaCs9Spo6h6xJmhTsPajKHYtkA=";
-+    hash = "sha256-eEK2U1gTw3PP7kt2lNjiEs8yZX9Cmty0LIgZqg7FsJc=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+The current implementation looks like:
+``` nix
+isUnfree = licenses: lib.lists.any (l: !l.free or true) licenses;
+```
+which always evaluates to `!true` for strings.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-instantiate ./. -A boehmgc`
+
+### Expected behavior
+All unknown licenses are considered unfree.
+
+### Proposed solution
+I suggest that we fix the issue by first making all `meta.license` fields structured on all packages.
+Once that's done we can change `isUnfree` from `check-meta.nix` to correctly return `true` for bare strings. 
+
+### Methodology
+I've dumped the script I've used to find packages with bare strings as meta.license in https://gist.github.com/adisbladis/b5aa64ded97712e062728bd033e90fa2.
+
+### Notify maintainers
+Affected packages:
+- [x] `andagii`: @7c6f434c
+- [x] `baekmuk-ttf`: 
+- [ ] `base16-builder`: 
+- [x] `boehmgc`: @AndersonTorres
+- [x] `bookletimposer`: @necessarily-equal
+- [x] `boolstuff`: @MarcWeber
+- [x] `buddy`: 
+- [x] `bundix`: @manveru @marsam @zimbatm
+- [x] `chickenPackages_5.chickenEggs.F-operator`: 
+- [x] `chickenPackages_5.chickenEggs.accents-substitute`: 
+- [x] `chickenPackages_5.chickenEggs.abnf`: 
+- [x] `chickenPackages_5.chickenEggs.address-info`: 
+- [x] `chickenPackages_5.chickenEggs.aes`: 
+- [x] `chickenPackages_5.chickenEggs.advice`: 
+- [x] `chickenPackages_5.chickenEggs.agrep`: 
+- [x] `chickenPackages_5.chickenEggs.alist-lib`: 
+- [x] `chickenPackages_5.chickenEggs.amb`: 
+- [x] `chickenPackages_5.chickenEggs.allegro`: 
+- [x] `chickenPackages_5.chickenEggs.anaphora`: 
+- [x] `chickenPackages_5.chickenEggs.ansi-escape-sequences`: 
+- [x] `chickenPackages_5.chickenEggs.amqp`: 
+- [x] `chickenPackages_5.chickenEggs.apropos`: 
+- [x] `chickenPackages_5.chickenEggs.args`: 
+- [x] `chickenPackages_5.chickenEggs.arcadedb`: 
+- [x] `chickenPackages_5.chickenEggs.arrays`: 
+- [x] `chickenPackages_5.chickenEggs.atom`: 
+- [x] `chickenPackages_5.chickenEggs.awful-path-matchers`: 
+- [x] `chickenPackages_5.chickenEggs.awful`: 
+- [x] `chickenPackages_5.chickenEggs.awful-postgresql`: 
+- [x] `chickenPackages_5.chickenEggs.awful-sse`: 
+- [x] `chickenPackages_5.chickenEggs.awful-sqlite3`: 
+- [x] `chickenPackages_5.chickenEggs.awful-ssl`: 
+- [x] `chickenPackages_5.chickenEggs.awful-static-pages`: 
+- [x] `chickenPackages_5.chickenEggs.base64`: 
+- [x] `chickenPackages_5.chickenEggs.begin-syntax`: 
+- [x] `chickenPackages_5.chickenEggs.bencode`: 
+- [x] `chickenPackages_5.chickenEggs.beaker`: 
+- [x] `chickenPackages_5.chickenEggs.big-chicken`: 
+- [x] `chickenPackages_5.chickenEggs.biglists`: 
+- [x] `chickenPackages_5.chickenEggs.binary-search`: 
+- [x] `chickenPackages_5.chickenEggs.bitstring`: 
+- [x] `chickenPackages_5.chickenEggs.blob-utils`: 
+- [x] `chickenPackages_5.chickenEggs.7off`: 
+- [x] `chickenPackages_5.chickenEggs.blas`: 
+- [x] `chickenPackages_5.chickenEggs.bloom-filter`: 
+- [x] `chickenPackages_5.chickenEggs.blosc`: 
+- [x] `chickenPackages_5.chickenEggs.box`: 
+- [x] `chickenPackages_5.chickenEggs.breadcrumbs`: 
+- [x] `chickenPackages_5.chickenEggs.breadline`: 
+- [x] `chickenPackages_5.chickenEggs.byte-blob`: 
+- [x] `chickenPackages_5.chickenEggs.cairo`: 
+- [x] `chickenPackages_5.chickenEggs.callable-data-structures`: 
+- [x] `chickenPackages_5.chickenEggs.callable-sequences`: 
+- [x] `chickenPackages_5.chickenEggs.canvas-draw`: 
+- [x] `chickenPackages_5.chickenEggs.chalk`: 
+- [x] `chickenPackages_5.chickenEggs.char-set-literals`: 
+- [x] `chickenPackages_5.chickenEggs.check-errors`: 
+- [x] `chickenPackages_5.chickenEggs.checks`: 
+- [x] `chickenPackages_5.chickenEggs.chibi-generic`: 
+- [x] `chickenPackages_5.chickenEggs.chicken-belt`: 
+- [x] `chickenPackages_5.chickenEggs.chicken-doc`: 
+- [x] `chickenPackages_5.chickenEggs.awful-salmonella-tar`: 
+- [x] `chickenPackages_5.chickenEggs.chicken-doc-html`: 
+- [x] `chickenPackages_5.chickenEggs.chicken-doc-admin`: 
+- [x] `chickenPackages_5.chickenEggs.chickadee`: 
+- [x] `chickenPackages_5.chickenEggs.cis`: 
+- [x] `chickenPackages_5.chickenEggs.clojurian`: 
+- [x] `chickenPackages_5.chickenEggs.cjson`: 
+- [x] `chickenPackages_5.chickenEggs.cluckcheck`: 
+- [x] `chickenPackages_5.chickenEggs.color`: 
+- [x] `chickenPackages_5.chickenEggs.awful-sql-de-lite`: 
+- [x] `chickenPackages_5.chickenEggs.commands`: 
+- [x] `chickenPackages_5.chickenEggs.compile-file`: 
+- [x] `chickenPackages_5.chickenEggs.comparse`: 
+- [x] `chickenPackages_5.chickenEggs.condition-utils`: 
+- [x] `chickenPackages_5.chickenEggs.concurrent-native-callbacks`: 
+- [x] `chickenPackages_5.chickenEggs.clucker`: 
+- [x] `chickenPackages_5.chickenEggs.continuations`: 
+- [x] `chickenPackages_5.chickenEggs.coops`: 
+- [x] `chickenPackages_5.chickenEggs.crc`: 
+- [x] `chickenPackages_5.chickenEggs.coops-utils`: 
+- [x] `chickenPackages_5.chickenEggs.crypto-tools`: 
+- [x] `chickenPackages_5.chickenEggs.bindings`: 
+- [x] `chickenPackages_5.chickenEggs.csm`: 
+- [x] `chickenPackages_5.chickenEggs.comic-snarfer`: 
+- [x] `chickenPackages_5.chickenEggs.csv-abnf`: 
+- [x] `chickenPackages_5.chickenEggs.datatype`: 
+- [x] `chickenPackages_5.chickenEggs.debugger-protocol`: 
+- [x] `chickenPackages_5.chickenEggs.define-options`: 
+- [x] `chickenPackages_5.chickenEggs.defstruct`: 
+- [x] `chickenPackages_5.chickenEggs.define-record-and-printer`: 
+- [x] `chickenPackages_5.chickenEggs.dollar`: 
+- [x] `chickenPackages_5.chickenEggs.digraph`: 
+- [x] `chickenPackages_5.chickenEggs.dot-locking`: 
+- [x] `chickenPackages_5.chickenEggs.directory-utils`: 
+- [x] `chickenPackages_5.chickenEggs.dotted-lambdas`: 
+- [x] `chickenPackages_5.chickenEggs.dyn-vector`: 
+- [x] `chickenPackages_5.chickenEggs.dataframe`: 
+- [x] `chickenPackages_5.chickenEggs.edn`: 
+- [x] `chickenPackages_5.chickenEggs.egg-tarballs`: 
+- [x] `chickenPackages_5.chickenEggs.edward`: 
+- [x] `chickenPackages_5.chickenEggs.endian-blob`: 
+- [x] `chickenPackages_5.chickenEggs.elliptic-curves`: 
+- [x] `chickenPackages_5.chickenEggs.ephem`: 
+- [x] `chickenPackages_5.chickenEggs.envsubst`: 
+- [x] `chickenPackages_5.chickenEggs.epoxy`: 
+- [x] `chickenPackages_5.chickenEggs.endian-port`: 
+- [x] `chickenPackages_5.chickenEggs.error-utils`: 
+- [x] `chickenPackages_5.chickenEggs.ersatz`: 
+- [x] `chickenPackages_5.chickenEggs.espeak`: 
+- [x] `chickenPackages_5.chickenEggs.expand-full`: 
+- [x] `chickenPackages_5.chickenEggs.exif`: 
+- [x] `chickenPackages_5.chickenEggs.estraier-client`: 
+- [x] `chickenPackages_5.chickenEggs.expat`: 
+- [x] `chickenPackages_5.chickenEggs.ezxdisp`: 
+- [x] `chickenPackages_5.chickenEggs.dust`: 
+- [x] `chickenPackages_5.chickenEggs.fast-generic`: 
+- [x] `chickenPackages_5.chickenEggs.fancypants`: 
+- [x] `chickenPackages_5.chickenEggs.fcp`: 
+- [x] `chickenPackages_5.chickenEggs.feature-test`: 
+- [x] `chickenPackages_5.chickenEggs.ezd`: 
+- [x] `chickenPackages_5.chickenEggs.filepath`: 
+- [x] `chickenPackages_5.chickenEggs.foreigners`: 
+- [x] `chickenPackages_5.chickenEggs.fmt`: 
+- [x] `chickenPackages_5.chickenEggs.ftl`: 
+- [x] `chickenPackages_5.chickenEggs.fp-utils`: 
+- [x] `chickenPackages_5.chickenEggs.freetype`: 
+- [x] `chickenPackages_5.chickenEggs.fx-utils`: 
+- [x] `chickenPackages_5.chickenEggs.fuse`: 
+- [x] `chickenPackages_5.chickenEggs.forcible`: 
+- [x] `chickenPackages_5.chickenEggs.getopt-long`: 
+- [x] `chickenPackages_5.chickenEggs.getopt-utils`: 
+- [x] `chickenPackages_5.chickenEggs.generics`: 
+- [x] `chickenPackages_5.chickenEggs.geo-utils`: 
+- [x] `chickenPackages_5.chickenEggs.gl-math`: 
+- [x] `chickenPackages_5.chickenEggs.git`: 
+- [x] `chickenPackages_5.chickenEggs.glfw3`: 
+- [x] `chickenPackages_5.chickenEggs.gemrefinder`: 
+- [x] `chickenPackages_5.chickenEggs.gl-utils`: 
+- [x] `chickenPackages_5.chickenEggs.glls`: 
+- [x] `chickenPackages_5.chickenEggs.gnuplot-pipe`: 
+- [x] `chickenPackages_5.chickenEggs.gl-type`: 
+- [x] `chickenPackages_5.chickenEggs.gochan`: 
+- [x] `chickenPackages_5.chickenEggs.graph-scc`: 
+- [x] `chickenPackages_5.chickenEggs.graph-cycles`: 
+- [x] `chickenPackages_5.chickenEggs.graph-dfs`: 
+- [x] `chickenPackages_5.chickenEggs.graph-bfs`: 
+- [x] `chickenPackages_5.chickenEggs.hahn`: 
+- [x] `chickenPackages_5.chickenEggs.graph-separators`: 
+- [x] `chickenPackages_5.chickenEggs.henrietta`: 
+- [x] `chickenPackages_5.chickenEggs.heap-o-rama`: 
+- [x] `chickenPackages_5.chickenEggs.henrietta-cache`: 
+- [x] `chickenPackages_5.chickenEggs.henrietta-cache-git`: 
+- [x] `chickenPackages_5.chickenEggs.holes`: 
+- [x] `chickenPackages_5.chickenEggs.http-client`: 
+- [x] `chickenPackages_5.chickenEggs.hopefully`: 
+- [x] `chickenPackages_5.chickenEggs.hmac`: 
+- [x] `chickenPackages_5.chickenEggs.html-parser`: 
+- [x] `chickenPackages_5.chickenEggs.hyperscene`: 
+- [x] `chickenPackages_5.chickenEggs.http-session`: 
+- [x] `chickenPackages_5.chickenEggs.icu`: 
+- [x] `chickenPackages_5.chickenEggs.intarweb`: 
+- [x] `chickenPackages_5.chickenEggs.imlib2`: 
+- [x] `chickenPackages_5.chickenEggs.hyde`: 
+- [x] `chickenPackages_5.chickenEggs.introspect`: 
+- [x] `chickenPackages_5.chickenEggs.ioctl`: 
+- [x] `chickenPackages_5.chickenEggs.iset`: 
+- [x] `chickenPackages_5.chickenEggs.irc`: 
+- [x] `chickenPackages_5.chickenEggs.isaac`: 
+- [x] `chickenPackages_5.chickenEggs.iterators`: 
+- [x] `chickenPackages_5.chickenEggs.internet-message`: 
+- [x] `chickenPackages_5.chickenEggs.iup`: 
+- [x] `chickenPackages_5.chickenEggs.jsmin`: 
+- [x] `chickenPackages_5.chickenEggs.lalr`: 
+- [x] `chickenPackages_5.chickenEggs.kd-tree`: 
+- [x] `chickenPackages_5.chickenEggs.json-utils`: 
+- [x] `chickenPackages_5.chickenEggs.json-abnf`: 
+- [x] `chickenPackages_5.chickenEggs.lazy-seq`: 
+- [x] `chickenPackages_5.chickenEggs.ldif-sexpr`: 
+- [x] `chickenPackages_5.chickenEggs.lexgen`: 
+- [x] `chickenPackages_5.chickenEggs.linenoise`: 
+- [x] `chickenPackages_5.chickenEggs.lazy-ffi`: 
+- [x] `chickenPackages_5.chickenEggs.leveldb`: 
+- [x] `chickenPackages_5.chickenEggs.list-comprehensions`: 
+- [x] `chickenPackages_5.chickenEggs.llrb-syntax`: 
+- [x] `chickenPackages_5.chickenEggs.list-utils`: 
+- [x] `chickenPackages_5.chickenEggs.levenshtein`: 
+- [x] `chickenPackages_5.chickenEggs.llrb-tree`: 
+- [x] `chickenPackages_5.chickenEggs.locale`: 
+- [x] `chickenPackages_5.chickenEggs.locals`: 
+- [x] `chickenPackages_5.chickenEggs.loop`: 
+- [x] `chickenPackages_5.chickenEggs.lmdb-ht`: 
+- [x] `chickenPackages_5.chickenEggs.mailbox`: 
+- [x] `chickenPackages_5.chickenEggs.macaw`: 
+- [x] `chickenPackages_5.chickenEggs.magic`: 
+- [x] `chickenPackages_5.chickenEggs.lowdown`: 
+- [x] `chickenPackages_5.chickenEggs.manual-labor`: 
+- [x] `chickenPackages_5.chickenEggs.math`: 
+- [x] `chickenPackages_5.chickenEggs.matrico`: 
+- [x] `chickenPackages_5.chickenEggs.mdh`: 
+- [x] `chickenPackages_5.chickenEggs.memory-mapped-files`: 
+- [x] `chickenPackages_5.chickenEggs.memoize`: 
+- [x] `chickenPackages_5.chickenEggs.markdown-svnwiki`: 
+- [x] `chickenPackages_5.chickenEggs.memcached`: 
+- [x] `chickenPackages_5.chickenEggs.medea`: 
+- [x] `chickenPackages_5.chickenEggs.message-digest-primitive`: 
+- [x] `chickenPackages_5.chickenEggs.message-digest-type`: 
+- [x] `chickenPackages_5.chickenEggs.messages`: 
+- [x] `chickenPackages_5.chickenEggs.message-digest`: 
+- [x] `chickenPackages_5.chickenEggs.miscmacros`: 
+- [x] `chickenPackages_5.chickenEggs.micro-stats`: 
+- [x] `chickenPackages_5.chickenEggs.message-digest-utils`: 
+- [x] `chickenPackages_5.chickenEggs.micro-benchmark`: 
+- [x] `chickenPackages_5.chickenEggs.modular-arithmetic`: 
+- [x] `chickenPackages_5.chickenEggs.mistie`: 
+- [x] `chickenPackages_5.chickenEggs.module-declarations`: 
+- [x] `chickenPackages_5.chickenEggs.monad`: 
+- [x] `chickenPackages_5.chickenEggs.moremacros`: 
+- [x] `chickenPackages_5.chickenEggs.msgpack`: 
+- [x] `chickenPackages_5.chickenEggs.mpd-client`: 
+- [x] `chickenPackages_5.chickenEggs.mpi`: 
+- [x] `chickenPackages_5.chickenEggs.multipart-form-data`: 
+- [x] `chickenPackages_5.chickenEggs.minissh`: 
+- [x] `chickenPackages_5.chickenEggs.nrepl`: 
+- [x] `chickenPackages_5.chickenEggs.npdiff`: 
+- [x] `chickenPackages_5.chickenEggs.number-limits`: 
+- [x] `chickenPackages_5.chickenEggs.object-evict`: 
+- [x] `chickenPackages_5.chickenEggs.opencl`: 
+- [x] `chickenPackages_5.chickenEggs.ncurses`: 
+- [x] `chickenPackages_5.chickenEggs.opengl`: 
+- [x] `chickenPackages_5.chickenEggs.operations`: 
+- [x] `chickenPackages_5.chickenEggs.openssl`: 
+- [x] `chickenPackages_5.chickenEggs.noise`: 
+- [x] `chickenPackages_5.chickenEggs.pathname-expand`: 
+- [x] `chickenPackages_5.chickenEggs.parley`: 
+- [x] `chickenPackages_5.chickenEggs.pdf`: 
+- [x] `chickenPackages_5.chickenEggs.oauth`: 
+- [x] `chickenPackages_5.chickenEggs.pigeon-hole`: 
+- [x] `chickenPackages_5.chickenEggs.pipes`: 
+- [x] `chickenPackages_5.chickenEggs.pkg-config`: 
+- [x] `chickenPackages_5.chickenEggs.pledge`: 
+- [x] `chickenPackages_5.chickenEggs.posix-groups`: 
+- [x] `chickenPackages_5.chickenEggs.posix-mq`: 
+- [x] `chickenPackages_5.chickenEggs.posix-regex`: 
+- [x] `chickenPackages_5.chickenEggs.plot`: 
+- [x] `chickenPackages_5.chickenEggs.posix-shm`: 
+- [x] `chickenPackages_5.chickenEggs.posix-utils`: 
+- [x] `chickenPackages_5.chickenEggs.postgresql`: 
+- [x] `chickenPackages_5.chickenEggs.premodules`: 
+- [x] `chickenPackages_5.chickenEggs.protobj`: 
+- [x] `chickenPackages_5.chickenEggs.procedural-macros`: 
+- [x] `chickenPackages_5.chickenEggs.pseudolists`: 
+- [x] `chickenPackages_5.chickenEggs.protobuf`: 
+- [x] `chickenPackages_5.chickenEggs.pstk`: 
+- [x] `chickenPackages_5.chickenEggs.pthreads`: 
+- [x] `chickenPackages_5.chickenEggs.pastiche`: 
+- [x] `chickenPackages_5.chickenEggs.qt-light`: 
+- [x] `chickenPackages_5.chickenEggs.r7rs`: 
+- [x] `chickenPackages_5.chickenEggs.pyffi`: 
+- [x] `chickenPackages_5.chickenEggs.pwdb`: 
+- [x] `chickenPackages_5.chickenEggs.record-variants`: 
+- [x] `chickenPackages_5.chickenEggs.rbf`: 
+- [x] `chickenPackages_5.chickenEggs.random-mtzig`: 
+- [x] `chickenPackages_5.chickenEggs.rb-tree`: 
+- [x] `chickenPackages_5.chickenEggs.regex`: 
+- [x] `chickenPackages_5.chickenEggs.rfc3339`: 
+- [x] `chickenPackages_5.chickenEggs.qwiki`: 
+- [x] `chickenPackages_5.chickenEggs.regex-case`: 
+- [x] `chickenPackages_5.chickenEggs.rest-bind`: 
+- [x] `chickenPackages_5.chickenEggs.ripemd`: 
+- [x] `chickenPackages_5.chickenEggs.rlimit`: 
+- [x] `chickenPackages_5.chickenEggs.rope`: 
+- [x] `chickenPackages_5.chickenEggs.rocksdb`: 
+- [x] `chickenPackages_5.chickenEggs.remote-mailbox`: 
+- [x] `chickenPackages_5.chickenEggs.s11n`: 
+- [x] `chickenPackages_5.chickenEggs.rss`: 
+- [x] `chickenPackages_5.chickenEggs.salmonella`: 
+- [x] `chickenPackages_5.chickenEggs.redis`: 
+- [x] `chickenPackages_5.chickenEggs.salmonella-html-report`: 
+- [x] `chickenPackages_5.chickenEggs.salmonella-diff`: 
+- [x] `chickenPackages_5.chickenEggs.sandbox`: 
+- [x] `chickenPackages_5.chickenEggs.scheme2c-compatibility`: 
+- [x] `chickenPackages_5.chickenEggs.scan-input-lines`: 
+- [x] `chickenPackages_5.chickenEggs.schematic`: 
+- [x] `chickenPackages_5.chickenEggs.scss`: 
+- [x] `chickenPackages_5.chickenEggs.scmfmt`: 
+- [x] `chickenPackages_5.chickenEggs.salmonella-feeds`: 
+- [x] `chickenPackages_5.chickenEggs.sdl-base`: 
+- [x] `chickenPackages_5.chickenEggs.salt`: 
+- [x] `chickenPackages_5.chickenEggs.scsh-process`: 
+- [x] `chickenPackages_5.chickenEggs.sdl2`: 
+- [x] `chickenPackages_5.chickenEggs.sendfile`: 
+- [x] `chickenPackages_5.chickenEggs.sdl2-image`: 
+- [x] `chickenPackages_5.chickenEggs.semantic-version`: 
+- [x] `chickenPackages_5.chickenEggs.sdl2-ttf`: 
+- [x] `chickenPackages_5.chickenEggs.sequences-utils`: 
+- [x] `chickenPackages_5.chickenEggs.server-test`: 
+- [x] `chickenPackages_5.chickenEggs.sequences`: 
+- [x] `chickenPackages_5.chickenEggs.sha2`: 
+- [x] `chickenPackages_5.chickenEggs.silex`: 
+- [x] `chickenPackages_5.chickenEggs.simple-exceptions`: 
+- [x] `chickenPackages_5.chickenEggs.shen`: 
+- [x] `chickenPackages_5.chickenEggs.simple-loops`: 
+- [x] `chickenPackages_5.chickenEggs.simple-contracts`: 
+- [x] `chickenPackages_5.chickenEggs.simple-cells`: 
+- [x] `chickenPackages_5.chickenEggs.simple-sequences`: 
+- [x] `chickenPackages_5.chickenEggs.simple-tests`: 
+- [x] `chickenPackages_5.chickenEggs.siphash`: 
+- [x] `chickenPackages_5.chickenEggs.skiplists`: 
+- [x] `chickenPackages_5.chickenEggs.slib-arraymap`: 
+- [x] `chickenPackages_5.chickenEggs.slib-compat`: 
+- [x] `chickenPackages_5.chickenEggs.slib-wt-tree`: 
+- [x] `chickenPackages_5.chickenEggs.slice`: 
+- [x] `chickenPackages_5.chickenEggs.simple-timer`: 
+- [x] `chickenPackages_5.chickenEggs.smtp`: 
+- [x] `chickenPackages_5.chickenEggs.soil`: 
+- [x] `chickenPackages_5.chickenEggs.slib-charplot`: 
+- [x] `chickenPackages_5.chickenEggs.socket`: 
+- [x] `chickenPackages_5.chickenEggs.spiffy`: 
+- [x] `chickenPackages_5.chickenEggs.sparse-vectors`: 
+- [x] `chickenPackages_5.chickenEggs.spiffy-cookies`: 
+- [x] `chickenPackages_5.chickenEggs.spiffy-request-vars`: 
+- [x] `chickenPackages_5.chickenEggs.spiffy-directory-listing`: 
+- [x] `chickenPackages_5.chickenEggs.spiffy-cgi-handlers`: 
+- [x] `chickenPackages_5.chickenEggs.spiffy-sexpr-log`: 
+- [x] `chickenPackages_5.chickenEggs.spiffy-uri-match`: 
+- [x] `chickenPackages_5.chickenEggs.sourcehut`: 
+- [x] `chickenPackages_5.chickenEggs.spock`: 
+- [x] `chickenPackages_5.chickenEggs.sql-de-lite`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-1`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-101`: 
+- [x] `chickenPackages_5.chickenEggs.sq`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-113`: 
+- [x] `chickenPackages_5.chickenEggs.sqlite3`: 
+- [x] `chickenPackages_5.chickenEggs.sqlite3pth`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-116`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-127`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-117`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-121`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-128`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-13`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-132`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-133`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-14`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-141`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-18`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-203`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-19`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-25`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-29`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-37`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-34`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-4-comprehensions`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-42`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-45`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-47`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-41`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-27`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-63`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-64`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-69`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-71`: 
+- [x] `chickenPackages_5.chickenEggs.srfi-99`: 
+- [x] `chickenPackages_5.chickenEggs.stack`: 
+- [x] `chickenPackages_5.chickenEggs.ssql`: 
+- [x] `chickenPackages_5.chickenEggs.stalin`: 
+- [x] `chickenPackages_5.chickenEggs.stemmer`: 
+- [x] `chickenPackages_5.chickenEggs.statistics`: 
+- [x] `chickenPackages_5.chickenEggs.string-utils`: 
+- [x] `chickenPackages_5.chickenEggs.stfl`: 
+- [x] `chickenPackages_5.chickenEggs.stty`: 
+- [x] `chickenPackages_5.chickenEggs.sundials`: 
+- [x] `chickenPackages_5.chickenEggs.svnwiki-sxml`: 
+- [x] `chickenPackages_5.chickenEggs.sxml-serializer`: 
+- [x] `chickenPackages_5.chickenEggs.svgpath`: 
+- [x] `chickenPackages_5.chickenEggs.svnwiki2html`: 
+- [x] `chickenPackages_5.chickenEggs.symbol-utils`: 
+- [x] `chickenPackages_5.chickenEggs.synch`: 
+- [x] `chickenPackages_5.chickenEggs.system-information`: 
+- [x] `chickenPackages_5.chickenEggs.tabular`: 
+- [x] `chickenPackages_5.chickenEggs.system`: 
+- [x] `chickenPackages_5.chickenEggs.tcp-server`: 
+- [x] `chickenPackages_5.chickenEggs.taglib`: 
+- [x] `chickenPackages_5.chickenEggs.tcp6`: 
+- [x] `chickenPackages_5.chickenEggs.test`: 
+- [x] `chickenPackages_5.chickenEggs.this`: 
+- [x] `chickenPackages_5.chickenEggs.thread-utils`: 
+- [x] `chickenPackages_5.chickenEggs.test-generative`: 
+- [x] `chickenPackages_5.chickenEggs.test-new-egg`: 
+- [x] `chickenPackages_5.chickenEggs.test-utils`: 
+- [x] `chickenPackages_5.chickenEggs.tiger-hash`: 
+- [x] `chickenPackages_5.chickenEggs.tiny-prolog`: 
+- [x] `chickenPackages_5.chickenEggs.tokyocabinet`: 
+- [x] `chickenPackages_5.chickenEggs.topham`: 
+- [x] `chickenPackages_5.chickenEggs.traversal`: 
+- [x] `chickenPackages_5.chickenEggs.timed-resource`: 
+- [x] `chickenPackages_5.chickenEggs.trie`: 
+- [x] `chickenPackages_5.chickenEggs.tree-walkers`: 
+- [x] `chickenPackages_5.chickenEggs.tweetnacl`: 
+- [x] `chickenPackages_5.chickenEggs.type-extensions`: 
+- [x] `chickenPackages_5.chickenEggs.typed-records`: 
+- [x] `chickenPackages_5.chickenEggs.udp`: 
+- [x] `chickenPackages_5.chickenEggs.unitconv`: 
+- [x] `chickenPackages_5.chickenEggs.unsafe`: 
+- [x] `chickenPackages_5.chickenEggs.uri-common`: 
+- [x] `chickenPackages_5.chickenEggs.unitex-named-chars`: 
+- [x] `chickenPackages_5.chickenEggs.udp6`: 
+- [x] `chickenPackages_5.chickenEggs.uri-generic`: 
+- [x] `chickenPackages_5.chickenEggs.uri-match`: 
+- [x] `chickenPackages_5.chickenEggs.utf8`: 
+- [x] `chickenPackages_5.chickenEggs.vector-lib`: 
+- [x] `chickenPackages_5.chickenEggs.uuid`: 
+- [x] `chickenPackages_5.chickenEggs.uuid-lib`: 
+- [x] `chickenPackages_5.chickenEggs.vectr`: 
+- [x] `chickenPackages_5.chickenEggs.vlist`: 
+- [x] `chickenPackages_5.chickenEggs.web-colors`: 
+- [x] `chickenPackages_5.chickenEggs.webview`: 
+- [x] `chickenPackages_5.chickenEggs.x11-colors`: 
+- [x] `chickenPackages_5.chickenEggs.with-current-directory`: 
+- [x] `chickenPackages_5.chickenEggs.ws-client`: 
+- [x] `chickenPackages_5.chickenEggs.xlib`: 
+- [x] `chickenPackages_5.chickenEggs.yasos`: 
+- [x] `chickenPackages_5.chickenEggs.z3`: 
+- [x] `chickenPackages_5.chickenEggs.zlib`: 
+- [x] `chickenPackages_5.chickenEggs.xml-rpc`: 
+- [x] `chickenPackages_5.chickenEggs.zmq`: 
+- [x] `chickenPackages_5.chickenEggs.zstd`: 
+- [x] `chickenPackages_5.chickenEggs.zxcvbn`: 
+- [x] `chickenPackages_5.chickenEggs.zshbrev`: 
+- [x] `concurrently`: 
+- [ ] `commitlint`: 
+- [ ] `create-cycle-app`: 
+- [ ] `cscope`: @viric
+- [ ] `csslint`: 
+- [ ] `distcc`: @anderspapitto
+- [ ] `doclifter`: 
+- [ ] `elmPackages.elm-analyse`: 
+- [ ] `elmPackages.elm-doc-preview`: 
+- [ ] `elmPackages.elm-git-install`: 
+- [ ] `elmPackages.elm-live`: 
+- [ ] `elmPackages.elm-upgrade`: 
+- [ ] `elmPackages.elm-xref`: 
+- [ ] `elmPackages.elm-verify-examples`: 
+- [ ] `fcgi`: 
+- [ ] `fast-cli`: 
+- [ ] `freeimage`: @viric @L-as
+- [ ] `freetts`: @svanderburg
+- [ ] `gitit`: @sternenseemann @Profpatsch
+- [ ] `hscolour`: 
+- [ ] `imapnotify`: 
+- [ ] `ja2-stracciatella`: 
+- [ ] `jade`: 
+- [ ] `joplin`: 
+- [ ] `lambdabot`: @ncfavier
+- [ ] `lessc`: 
+- [ ] `lib3ds`: 
+- [ ] `lhs2tex`: @nomeata
+- [ ] `libfpx`: 
+- [ ] `libmcrypt`: 
+- [ ] `libmhash`: 
+- [ ] `libofx`: 
+- [ ] `liboop`: 
+- [x] `libretro.fbalpha2012`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.fbneo`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.fmsx`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.genesis-plus-gx`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.mame2000`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.mame2003`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.mame2003-plus`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.mame2010`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.mame2015`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.opera`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.picodrive`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.snes9x`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.snes9x2002`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.snes9x2005`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.snes9x2005-plus`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [x] `libretro.snes9x2010`: @aanderse @edwtjo @MP2E @thiagokokada @hrdinka
+- [ ] `linuxKernel.packages.linux_4_19.ndiswrapper`: 
+- [ ] `linuxKernel.packages.linux_4_19.virtualboxGuestAdditions`: @svanderburg
+- [ ] `mastodon-bot`: 
+- [ ] `megam`: @Leixb
+- [ ] `mlton`: 
+- [ ] `mlton20130715`: 
+- [ ] `mlton20180207Binary`: 
+- [ ] `mlton20180207`: 
+- [ ] `mlton20210107`: 
+- [ ] `mltonHEAD`: 
+- [ ] `mpage`: 
+- [ ] `nafees`: @bergey
+- [ ] `nethack`: @abbradar
+- [ ] `nethack-qt`: @abbradar
+- [ ] `nethack-x11`: @abbradar
+- [ ] `neverball`: @viric
+- [x] `ngrep`: @bjornfor
+- [ ] `node2nix`: 
+- [ ] `ocamlPackages.camlzip`: @maggesi
+- [x] `ocamlPackages.caqti`: @bcc32
+- [x] `ocamlPackages.caqti-async`: @bcc32
+- [x] `ocamlPackages.caqti-driver-mariadb`: @bcc32
+- [x] `ocamlPackages.caqti-driver-postgresql`: @bcc32
+- [x] `ocamlPackages.caqti-dynload`: @bcc32
+- [x] `ocamlPackages.caqti-lwt`: @bcc32
+- [x] `ocamlPackages.caqti-driver-sqlite3`: @bcc32
+- [x] `ocamlPackages.caqti-type-calendar`: @bcc32
+- [ ] `ocamlPackages.ocamlnet`: @maggesi
+- [ ] `ocamlPackages.ssl`: @anmonteiro @dali99 @maggesi
+- [ ] `ocaml_make`: 
+- [x] `open-dyslexic`: @rycee
+- [ ] `openscenegraph`: @aanderse @7c6f434c
+- [ ] `pam_ldap`: 
+- [ ] `paratype-pt-mono`: @7c6f434c
+- [ ] `paratype-pt-sans`: @7c6f434c
+- [ ] `paratype-pt-serif`: @7c6f434c
+- [ ] `playwright-test`: 
+- [ ] `pm2`: 
+- [x] `postcss-cli`: @Luflosi
+- [ ] `pscid`: 
+- [ ] `purescript-psa`: 
+- [ ] `pulp`: 
+- [ ] `pyright`: 
+- [x] `python310Packages.cytoolz`: @FRidh
+- [x] `python310Packages.paypalrestsdk`: 
+- [x] `python310Packages.pillow-simd`: 
+- [x] `python310Packages.pycollada`: @bjornfor
+- [x] `python310Packages.pyopengl`: 
+- [x] `python311Packages.cytoolz`: @FRidh
+- [x] `python311Packages.paypalrestsdk`: 
+- [x] `python311Packages.pillow-simd`: 
+- [x] `python311Packages.pycollada`: @bjornfor
+- [x] `python311Packages.pyopengl`: 
+- [ ] `rman`: 
+- [ ] `sauerbraten`: @7c6f434c @ajs124
+- [ ] `shout`: 
+- [ ] `sloc`: 
+- [ ] `soapui`: @Gerschtli
+- [ ] `squashfuse`: 
+- [ ] `ssldump`: @aycanirican
+- [x] `sudo`: @delroth
+- [ ] `superlu`: 
+- [ ] `sutils`: @meisternu
+- [x] `t1utils`: @bjornfor
+- [ ] `tcp_wrappers`: 
+- [x] `teck-udev-rules`: @lourkeur
+- [ ] `tecla`: 
+- [x] `teensy-udev-rules`: @aidalgol
+- [x] `teeworlds`: @astsmtl @Luflosi
+- [x] `teeworlds-server`: @astsmtl @Luflosi
+- [ ] `teck-programmer`: 
+- [ ] `theLoungePlugins.themes.abyss`: 
+- [ ] `theLoungePlugins.themes.amoled`: 
+- [ ] `theLoungePlugins.themes.amoled-sourcecodepro`: 
+- [ ] `theLoungePlugins.themes.bdefault`: 
+- [ ] `theLoungePlugins.themes.bmorning`: 
+- [ ] `theLoungePlugins.themes.chord`: 
+- [ ] `theLoungePlugins.themes.classic`: 
+- [ ] `theLoungePlugins.themes.common`: 
+- [ ] `theLoungePlugins.themes.crypto`: 
+- [ ] `theLoungePlugins.themes.discordapp`: 
+- [ ] `theLoungePlugins.themes.dracula`: 
+- [ ] `theLoungePlugins.themes.dracula-official`: 
+- [ ] `theLoungePlugins.themes.gruvbox`: 
+- [ ] `theLoungePlugins.themes.hexified`: 
+- [ ] `theLoungePlugins.themes.ion`: 
+- [ ] `theLoungePlugins.themes.light`: 
+- [ ] `theLoungePlugins.themes.midnight`: 
+- [ ] `theLoungePlugins.plugins.shortcuts`: 
+- [ ] `theLoungePlugins.themes.mininapse`: 
+- [ ] `theLoungePlugins.themes.monokai-console`: 
+- [ ] `theLoungePlugins.themes.mortified`: 
+- [ ] `theLoungePlugins.themes.neuron-fork`: 
+- [ ] `theLoungePlugins.themes.new-morning`: 
+- [ ] `theLoungePlugins.themes.new-morning-compact`: 
+- [ ] `theLoungePlugins.themes.nologo`: 
+- [ ] `theLoungePlugins.themes.nord`: 
+- [ ] `theLoungePlugins.themes.flat-dark`: 
+- [ ] `theLoungePlugins.themes.onedark`: 
+- [ ] `theLoungePlugins.themes.purplenight`: 
+- [ ] `theLoungePlugins.themes.seraphimrp`: 
+- [ ] `theLoungePlugins.themes.scoutlink`: 
+- [ ] `theLoungePlugins.themes.solarized`: 
+- [ ] `theLoungePlugins.themes.solarized-fork-monospace`: 
+- [ ] `theLoungePlugins.themes.zenburn`: 
+- [ ] `theLoungePlugins.themes.zenburn-monospace`: 
+- [ ] `theLoungePlugins.themes.zenburn-sourcecodepro`: 
+- [ ] `theLoungePlugins.themes.flat-blue`: 
+- [ ] `theLoungePlugins.plugins.giphy`: 
+- [ ] `theLoungePlugins.plugins.closepms`: 
+- [ ] `tla`: 
+- [ ] `torque`: 
+- [ ] `ttf2pt1`: 
+- [ ] `twurl`: @brechtcs
+- [ ] `unifont_upper`: @Mathnerd314 @vrthra
+- [ ] `unifont`: @rycee @vrthra
+- [ ] `unnethack`: @abbradar
+- [ ] `unscii`: @7c6f434c
+- [ ] `uppy-companion`: 
+- [ ] `vimPlugins.coc-clangd`: 
+- [ ] `vimPlugins.coc-cmake`: 
+- [ ] `vimPlugins.coc-diagnostic`: 
+- [ ] `vimPlugins.coc-emmet`: 
+- [ ] `vimPlugins.coc-docker`: 
+- [ ] `vimPlugins.coc-css`: 
+- [ ] `vimPlugins.coc-go`: 
+- [ ] `vimPlugins.coc-haxe`: 
+- [ ] `vimPlugins.coc-highlight`: 
+- [ ] `vimPlugins.coc-flutter`: 
+- [ ] `vimPlugins.coc-eslint`: 
+- [ ] `vimPlugins.coc-json`: 
+- [ ] `vimPlugins.coc-lists`: 
+- [ ] `vimPlugins.coc-ltex`: 
+- [ ] `vimPlugins.coc-markdownlint`: 
+- [ ] `vimPlugins.coc-java`: 
+- [ ] `vimPlugins.coc-nginx`: 
+- [ ] `vimPlugins.coc-explorer`: 
+- [ ] `vimPlugins.coc-pairs`: 
+- [ ] `vimPlugins.coc-pyright`: 
+- [ ] `vimPlugins.coc-python`: 
+- [ ] `vimPlugins.coc-jest`: 
+- [ ] `vimPlugins.coc-rls`: 
+- [ ] `vimPlugins.coc-r-lsp`: 
+- [ ] `vimPlugins.coc-rust-analyzer`: 
+- [ ] `vimPlugins.coc-html`: 
+- [ ] `vimPlugins.coc-smartf`: 
+- [ ] `vimPlugins.coc-snippets`: 
+- [ ] `vimPlugins.coc-git`: 
+- [ ] `vimPlugins.coc-sqlfluff`: 
+- [ ] `vimPlugins.coc-prettier`: 
+- [ ] `vimPlugins.coc-sumneko-lua`: 
+- [ ] `vimPlugins.coc-solargraph`: 
+- [ ] `vimPlugins.coc-texlab`: 
+- [ ] `vimPlugins.coc-tabnine`: 
+- [ ] `vimPlugins.coc-tslint`: 
+- [ ] `vimPlugins.coc-sh`: 
+- [ ] `vimPlugins.coc-toml`: 
+- [ ] `vimPlugins.coc-ultisnips`: 
+- [ ] `vimPlugins.coc-tsserver`: 
+- [ ] `vimPlugins.coc-vimlsp`: 
+- [ ] `vimPlugins.coc-vimtex`: 
+- [ ] `vimPlugins.coc-wxml`: 
+- [ ] `vimPlugins.coc-yaml`: 
+- [ ] `vimPlugins.coc-tslint-plugin`: 
+- [ ] `vimPlugins.coc-yank`: 
+- [ ] `vimPlugins.coc-metals`: 
+- [ ] `vimPlugins.coc-vetur`: 
+- [ ] `vimPlugins.coc-stylelint`: 
+- [ ] `vimPlugins.coc-spell-checker`: 
+- [ ] `wasm-strip`: 
+- [ ] `wast-refmt`: 
+- [ ] `wasm-text-gen`: 
+- [ ] `webassemblyjs-cli`: 
+- [ ] `webassemblyjs-repl`: 
+- [ ] `wooting-udev-rules`: @davidtwco
+- [ ] `wootility`: @davidtwco
+- [ ] `wring`: 
+- [ ] `wrangler`: 
+- [x] `xearth`: @MarcFontaine
+- [ ] `xtitle`: @meisternu
+- [ ] `xtrlock-pam`: 
+- [ ] `zd1211fw`: 
+- [ ] `zsh`: @pSub @Artturin
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/269788

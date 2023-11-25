@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: fix passthru adapter
-Date: Sat, 25 Nov 2023 01:26:56 +0000
-Message-ID: <264887.r1748521003@nixpkgs.nixlore.dev>
-In-Reply-To: <264887@nixpkgs.nixlore.dev>
-References: <264887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mockoon: 5.0.0 -> 5.1.0
+Date: Sat, 25 Nov 2023 07:32:01 +0000
+Message-ID: <264930.r1748790342@nixpkgs.nixlore.dev>
+In-Reply-To: <264930@nixpkgs.nixlore.dev>
+References: <264930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264887#pullrequestreview-1748521003
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264930#pullrequestreview-1748790342
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM
+
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>

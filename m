@@ -1,33 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mediawiki: don't assume language of main page
-Date: Sat, 25 Nov 2023 00:50:00 +0000
-Message-ID: <269762.patch.28cd85ad8fd8@nixpkgs.nixlore.dev>
-In-Reply-To: <269762@nixpkgs.nixlore.dev>
-References: <269762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] tor-browser: 13.0.1 -> 13.0.5, mullvad-browser: 13.0.1 -> 13.0.4
+Date: Sat, 25 Nov 2023 00:52:26 +0000
+Message-ID: <269763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269762/commits/28cd85ad8fd891bd3a1fe1a02979b7464659258a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269763
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mainpage might be named Hauptseite and mediawiki redirects from
-/wiki/ on its own to there
----
- nixos/modules/services/web-apps/mediawiki.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.05`, triggered by a label in #269163.
 
-diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-index a11660a041de..52592ae2e6c4 100644
---- a/nixos/modules/services/web-apps/mediawiki.nix
-+++ b/nixos/modules/services/web-apps/mediawiki.nix
-@@ -575,7 +575,7 @@ in
- 
-           # Explicit access to the root website, redirect to main page (adapt as needed)
-           "= /".extraConfig = ''
--            return 301 /wiki/Main_Page;
-+            return 301 /wiki/;
-           '';
- 
-           # Every other entry point will be disallowed.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269763
+base-commit: cbd3f3722ac41a200c1655141e021cf12c3ba4e6

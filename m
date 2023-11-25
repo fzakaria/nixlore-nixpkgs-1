@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: init at 1.0.0-rc3
-Date: Sat, 25 Nov 2023 17:29:25 +0000
-Message-ID: <268665.rc1405180859@nixpkgs.nixlore.dev>
-In-Reply-To: <268665.rc1405165605@nixpkgs.nixlore.dev>
-References: <268665@nixpkgs.nixlore.dev> <268665.rc1405165605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Build Nim packages with lockfiles, remove nimPackages
+Date: Sat, 25 Nov 2023 18:07:56 +0000
+Message-ID: <268685.c1826389483@nixpkgs.nixlore.dev>
+In-Reply-To: <268685@nixpkgs.nixlore.dev>
+References: <268685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268665#discussion_r1405180859
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685#issuecomment-1826389483
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +, phpOverrideArgs ? {}
-> +}:
-> +
-> +let
-> +  phpEmbedWithZts = php.override {
-> +    embedSupport = true;
-> +    ztsSupport = true;
-> +  } // (lib.filterAttrs (n: v: !(builtins.elem n [ "embedSupport" "ztsSupport" ])) phpOverrideArgs);
-
-Yes, I would remove it after giving a second thought.
+Haven't had a chance to test these changes myself yet, but I agree with pbsds; Newlines in the lockfiles would be a very welcome change. While the files will be slightly bigger, it makes the diffs smaller and easier to parse.

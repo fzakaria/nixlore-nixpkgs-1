@@ -1,43 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] poetry: 1.7.0 -> 1.7.1
-Date: Sat, 25 Nov 2023 06:27:22 +0000
-Message-ID: <269799.patch.334cf93916bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] poetryPlugins.poetry-plugin-up: 0.7.0 -> 0.7.1
+Date: Sat, 25 Nov 2023 06:27:23 +0000
+Message-ID: <269799.patch.5427e0b5b33d@nixpkgs.nixlore.dev>
 In-Reply-To: <269799@nixpkgs.nixlore.dev>
 References: <269799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269799/commits/334cf93916bb1ec4d52831809c02b6e81c341068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269799/commits/5427e0b5b33dce61c730864a52371b4270ddc38c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-poetry/poetry/compare/refs/tags/1.7.0...1.7.1
+Diff: https://github.com/MousaZeidBaker/poetry-plugin-up/compare/refs/tags/0.7.0...0.7.1
 
-Changelog: https://github.com/python-poetry/poetry/blob/refs/tags/1.7.1/CHANGELOG.md
+Changelog: https://github.com/MousaZeidBaker/poetry-plugin-up/releases/tag/0.7.1
 ---
- pkgs/tools/package-management/poetry/unwrapped.nix | 4 ++--
+ .../package-management/poetry/plugins/poetry-plugin-up.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/package-management/poetry/unwrapped.nix b/pkgs/tools/package-management/poetry/unwrapped.nix
-index e384c96e1f8e..dc0a3cb6e157 100644
---- a/pkgs/tools/package-management/poetry/unwrapped.nix
-+++ b/pkgs/tools/package-management/poetry/unwrapped.nix
-@@ -41,7 +41,7 @@
+diff --git a/pkgs/tools/package-management/poetry/plugins/poetry-plugin-up.nix b/pkgs/tools/package-management/poetry/plugins/poetry-plugin-up.nix
+index e737173a857e..77b6e44c9273 100644
+--- a/pkgs/tools/package-management/poetry/plugins/poetry-plugin-up.nix
++++ b/pkgs/tools/package-management/poetry/plugins/poetry-plugin-up.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "poetry";
--  version = "1.7.0";
-+  version = "1.7.1";
+   pname = "poetry-plugin-up";
+-  version = "0.7.0";
++  version = "0.7.1";
    format = "pyproject";
  
-   disabled = pythonOlder "3.8";
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-     owner = "python-poetry";
+   src = fetchFromGitHub {
+     owner = "MousaZeidBaker";
      repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-au+4TOh/sA1+XZqXvWkKxfSdurusBR4l8jsPg6acUM8=";
-+    hash = "sha256-PM3FIZYso7p0Oe0RpiPuxHrQrgnMlkT5SVeaJPK/J94=";
+-    hash = "sha256-RjyRnCrHLKBJm8WMzQd0WcfpO8Ve+ydvUTN4EnVunlI=";
++    hash = "sha256-ProwMnkg8LaPvb4aYyO1PR30iMSNE9oyKgCIX4O5j+E=";
    };
  
    nativeBuildInputs = [

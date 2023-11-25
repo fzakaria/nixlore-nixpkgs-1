@@ -1,43 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] river: 0.2.5 -> 0.2.6
-Date: Sat, 25 Nov 2023 12:57:42 +0000
-Message-ID: <269883.patch.3e96f75e8582@nixpkgs.nixlore.dev>
-In-Reply-To: <269883@nixpkgs.nixlore.dev>
-References: <269883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uni: 2.5.1 -> 2.6.0
+Date: Sat, 25 Nov 2023 13:03:23 +0000
+Message-ID: <269876.c1826303069@nixpkgs.nixlore.dev>
+In-Reply-To: <269876@nixpkgs.nixlore.dev>
+References: <269876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269883/commits/3e96f75e85822d7b643b894eb1d0c4665122f82e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269876#issuecomment-1826303069
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/riverwm/river/compare/refs/tags/v0.2.5...v0.2.6
-
-Changelog: https://github.com/ifreund/river/releases/tag/v0.2.6
----
- pkgs/applications/window-managers/river/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
-index 55ab62be1322..4c59222d31bb 100644
---- a/pkgs/applications/window-managers/river/default.nix
-+++ b/pkgs/applications/window-managers/river/default.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "river";
--  version = "0.2.5";
-+  version = "0.2.6";
- 
-   outputs = [ "out" ] ++ lib.optionals withManpages [ "man" ];
- 
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "river";
-     rev = "refs/tags/v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-Xd9hg7UGTBlEyw8BDpTQYq/IRC7vUXhMx9j7YcCaQ20=";
-+    hash = "sha256-JPb8l5ANxYCqinWNoQK5PAyn4CaiSj0e9mAhZwd9HOw=";
-   };
- 
-   nativeBuildInputs = [
+I was first... https://github.com/NixOS/nixpkgs/pull/269857

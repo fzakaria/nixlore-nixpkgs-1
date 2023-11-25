@@ -1,29 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wofi-pass: init at 23.1.2
-Date: Sat, 25 Nov 2023 17:38:57 +0000
-Message-ID: <269769.rc1405183147@nixpkgs.nixlore.dev>
-In-Reply-To: <269769.patch.76c0d6b39b40@nixpkgs.nixlore.dev>
-References: <269769@nixpkgs.nixlore.dev> <269769.patch.76c0d6b39b40@nixpkgs.nixlore.dev>
+Subject: Re: Packages with meta.license as string are always considered as free
+Date: Sat, 25 Nov 2023 17:39:22 +0000
+Message-ID: <269788.c1826384394@nixpkgs.nixlore.dev>
+In-Reply-To: <269788@nixpkgs.nixlore.dev>
+References: <269788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269769#discussion_r1405183147
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269788#issuecomment-1826384394
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pass/wofi-pass.nix b/pkgs/tools/security/pass/wofi-pass.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +
-> +  buildInputs = [ makeWrapper ];
-> +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp -a wofi-pass $out/bin/wofi-pass
+> string licenses should be eval error, with a helpful error message
 
-```suggestion
-    install -Dm755 wofi-pass -t $out/bin
-```
+For now a warning is better.

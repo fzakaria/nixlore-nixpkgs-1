@@ -1,106 +1,205 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metasploit: 6.3.43 -> 6.3.44
-Date: Sat, 25 Nov 2023 10:55:53 +0000
-Message-ID: <269842.patch.b6877b6051d8@nixpkgs.nixlore.dev>
-In-Reply-To: <269842@nixpkgs.nixlore.dev>
-References: <269842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.vulture: 2.9.1 -> 2.10
+Date: Sat, 25 Nov 2023 10:58:42 +0000
+Message-ID: <269819.c1826280635@nixpkgs.nixlore.dev>
+In-Reply-To: <269819@nixpkgs.nixlore.dev>
+References: <269819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269842/commits/b6877b6051d8107899d74d34fc57adc196e12ff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269819#issuecomment-1826280635
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/metasploit/Gemfile      |  2 +-
- pkgs/tools/security/metasploit/Gemfile.lock |  8 ++++----
- pkgs/tools/security/metasploit/default.nix  | 15 ++++++++++-----
- pkgs/tools/security/metasploit/gemset.nix   |  6 +++---
- 4 files changed, 18 insertions(+), 13 deletions(-)
+Result of `nixpkgs-review pr 269819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/metasploit/Gemfile b/pkgs/tools/security/metasploit/Gemfile
-index 539e6b8bc8d9..e7de6a9a982e 100644
---- a/pkgs/tools/security/metasploit/Gemfile
-+++ b/pkgs/tools/security/metasploit/Gemfile
-@@ -1,4 +1,4 @@
- # frozen_string_literal: true
- source "https://rubygems.org"
- 
--gem "metasploit-framework", git: "https://github.com/rapid7/metasploit-framework", ref: "refs/tags/6.3.43"
-+gem "metasploit-framework", git: "https://github.com/rapid7/metasploit-framework", ref: "refs/tags/6.3.44"
-diff --git a/pkgs/tools/security/metasploit/Gemfile.lock b/pkgs/tools/security/metasploit/Gemfile.lock
-index adc032baf213..9a129de0728c 100644
---- a/pkgs/tools/security/metasploit/Gemfile.lock
-+++ b/pkgs/tools/security/metasploit/Gemfile.lock
-@@ -1,9 +1,9 @@
- GIT
-   remote: https://github.com/rapid7/metasploit-framework
--  revision: 58dcabe21524d8b2c4d05618ca8509dc42cc6515
--  ref: refs/tags/6.3.43
-+  revision: 54a9eee7f85d369feef55d6a340340ad965f80a0
-+  ref: refs/tags/6.3.44
-   specs:
--    metasploit-framework (6.3.43)
-+    metasploit-framework (6.3.44)
-       actionpack (~> 7.0.0)
-       activerecord (~> 7.0.0)
-       activesupport (~> 7.0.0)
-@@ -462,4 +462,4 @@ DEPENDENCIES
-   metasploit-framework!
- 
- BUNDLED WITH
--   2.4.20
-+   2.4.22
-diff --git a/pkgs/tools/security/metasploit/default.nix b/pkgs/tools/security/metasploit/default.nix
-index 6f88b96cd6ad..6f9af0634e97 100644
---- a/pkgs/tools/security/metasploit/default.nix
-+++ b/pkgs/tools/security/metasploit/default.nix
-@@ -15,17 +15,22 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "metasploit-framework";
--  version = "6.3.43";
-+  version = "6.3.44";
- 
-   src = fetchFromGitHub {
-     owner = "rapid7";
-     repo = "metasploit-framework";
--    rev = version;
--    sha256 = "sha256-IWdSxXhJFGbNTo9xqEjBJNEWB6imzdwzgnXoUbfao/g=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-LBmyFE617G2ryEAp5fig3G2T/goa9NXUggu0XH4X1xs=";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ (python3.withPackages (ps: [ ps.requests ])) ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    (python3.withPackages (ps: [ ps.requests ]))
-+  ];
- 
-   dontPatchELF = true; # stay away from exploit executables
- 
-diff --git a/pkgs/tools/security/metasploit/gemset.nix b/pkgs/tools/security/metasploit/gemset.nix
-index cf24944c4030..5f3386d4f2eb 100644
---- a/pkgs/tools/security/metasploit/gemset.nix
-+++ b/pkgs/tools/security/metasploit/gemset.nix
-@@ -654,12 +654,12 @@
-     platforms = [];
-     source = {
-       fetchSubmodules = false;
--      rev = "58dcabe21524d8b2c4d05618ca8509dc42cc6515";
--      sha256 = "1y53vavm3s3mh8rxrkd6m03idl94q54ahwcg9v6nc529g32m4rr1";
-+      rev = "54a9eee7f85d369feef55d6a340340ad965f80a0";
-+      sha256 = "06yp2xz5rd0bhbadbx0s1bz96vfwl3wfaaa0r2mnvv5m9qab469c";
-       type = "git";
-       url = "https://github.com/rapid7/metasploit-framework";
-     };
--    version = "6.3.43";
-+    version = "6.3.44";
-   };
-   metasploit-model = {
-     groups = ["default"];
+  187 packages built:
+
+- activitywatch
+- aw-watcher-afk
+- aw-watcher-afk.dist
+- bitwarden-menu
+- bitwarden-menu.dist
+- buku
+- buku.dist
+- cmake-format
+- cmake-format.dist
+- cockpit
+- conan
+- conan.dist
+- cve-bin-tool
+- cve-bin-tool.dist
+- flitter
+- isort (python311Packages.isort)
+- isort.dist (python311Packages.isort.dist)
+- keepmenu
+- keepmenu.dist
+- nbqa
+- nbqa.dist
+- pokete
+- prospector
+- prospector.dist
+- pylint (python311Packages.pylint)
+- pylint.dist (python311Packages.pylint.dist)
+- python310Packages.avro-python3
+- python310Packages.avro-python3.dist
+- python310Packages.betterproto
+- python310Packages.betterproto.dist
+- python310Packages.diff-cover
+- python310Packages.diff-cover.dist
+- python310Packages.dragonfly
+- python310Packages.dragonfly.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.flake8-import-order
+- python310Packages.flake8-import-order.dist
+- python310Packages.isort
+- python310Packages.isort.dist
+- python310Packages.jupytext
+- python310Packages.jupytext.dist
+- python310Packages.mkdocs-jupyter
+- python310Packages.mkdocs-jupyter.dist
+- python310Packages.mypy-boto3-builder
+- python310Packages.mypy-boto3-builder.dist
+- python310Packages.pipdeptree
+- python310Packages.pipdeptree.dist
+- python310Packages.pylama
+- python310Packages.pylama.dist
+- python310Packages.pylint
+- python310Packages.pylint-celery
+- python310Packages.pylint-celery.dist
+- python310Packages.pylint-django
+- python310Packages.pylint-django.dist
+- python310Packages.pylint-flask
+- python310Packages.pylint-flask.dist
+- python310Packages.pylint-plugin-utils
+- python310Packages.pylint-plugin-utils.dist
+- python310Packages.pylint.dist
+- python310Packages.pyls-flake8
+- python310Packages.pyls-flake8.dist
+- python310Packages.pyls-isort
+- python310Packages.pyls-isort.dist
+- python310Packages.pyls-memestra
+- python310Packages.pyls-memestra.dist
+- python310Packages.pyls-spyder
+- python310Packages.pyls-spyder.dist
+- python310Packages.pylsp-mypy
+- python310Packages.pylsp-mypy.dist
+- python310Packages.pylsp-rope
+- python310Packages.pylsp-rope.dist
+- python310Packages.pynput
+- python310Packages.pynput.dist
+- python310Packages.pytest-isort
+- python310Packages.pytest-isort.dist
+- python310Packages.pytest-pylint
+- python310Packages.pytest-pylint.dist
+- python310Packages.python-lsp-black
+- python310Packages.python-lsp-black.dist
+- python310Packages.python-lsp-ruff
+- python310Packages.python-lsp-ruff.dist
+- python310Packages.python-lsp-server
+- python310Packages.python-lsp-server.dist
+- python310Packages.setuptools-lint
+- python310Packages.setuptools-lint.dist
+- python310Packages.spacy
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-lookups-data.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.spyder
+- python310Packages.spyder.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.vulture
+- python310Packages.vulture.dist
+- python310Packages.weasel
+- python310Packages.weasel.dist
+- python310Packages.zimports
+- python310Packages.zimports.dist
+- python311Packages.avro-python3
+- python311Packages.avro-python3.dist
+- python311Packages.betterproto
+- python311Packages.betterproto.dist
+- python311Packages.diff-cover
+- python311Packages.diff-cover.dist
+- python311Packages.dragonfly
+- python311Packages.dragonfly.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.flake8-import-order
+- python311Packages.flake8-import-order.dist
+- python311Packages.jupytext
+- python311Packages.jupytext.dist
+- python311Packages.mkdocs-jupyter
+- python311Packages.mkdocs-jupyter.dist
+- python311Packages.mypy-boto3-builder
+- python311Packages.mypy-boto3-builder.dist
+- python311Packages.pipdeptree
+- python311Packages.pipdeptree.dist
+- python311Packages.pylama
+- python311Packages.pylama.dist
+- python311Packages.pylint-celery
+- python311Packages.pylint-celery.dist
+- python311Packages.pylint-django
+- python311Packages.pylint-django.dist
+- python311Packages.pylint-flask
+- python311Packages.pylint-flask.dist
+- python311Packages.pylint-plugin-utils
+- python311Packages.pylint-plugin-utils.dist
+- python311Packages.pyls-flake8
+- python311Packages.pyls-flake8.dist
+- python311Packages.pyls-isort
+- python311Packages.pyls-isort.dist
+- python311Packages.pyls-memestra
+- python311Packages.pyls-memestra.dist
+- python311Packages.pyls-spyder
+- python311Packages.pyls-spyder.dist
+- python311Packages.pylsp-mypy
+- python311Packages.pylsp-mypy.dist
+- python311Packages.pylsp-rope
+- python311Packages.pylsp-rope.dist
+- python311Packages.pynput
+- python311Packages.pynput.dist
+- python311Packages.pytest-isort
+- python311Packages.pytest-isort.dist
+- python311Packages.pytest-pylint
+- python311Packages.pytest-pylint.dist
+- python311Packages.python-lsp-black
+- python311Packages.python-lsp-black.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.python-lsp-server
+- python311Packages.python-lsp-server.dist
+- python311Packages.setuptools-lint
+- python311Packages.setuptools-lint.dist
+- python311Packages.spacy
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- spyder (python311Packages.spyder)
+- spyder.dist (python311Packages.spyder.dist)
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.vulture
+- python311Packages.vulture.dist
+- python311Packages.weasel
+- python311Packages.weasel.dist
+- remarkable-mouse
+- remarkable-mouse.dist
+- sqlfluff
+- sqlfluff.dist
+- streamdeck-ui
+- streamdeck-ui.dist
+- thonny
+- thonny.dist
+- todoman
+- todoman.dist
+- vimPlugins.vim-isort

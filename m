@@ -1,19 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: migrate to prefetch-yarn-deps
-Date: Sat, 25 Nov 2023 11:35:15 +0000
-Message-ID: <269301.r1748820536@nixpkgs.nixlore.dev>
-In-Reply-To: <269301@nixpkgs.nixlore.dev>
-References: <269301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edk2 cross fix
+Date: Sat, 25 Nov 2023 11:45:03 +0000
+Message-ID: <269238.c1826288966@nixpkgs.nixlore.dev>
+In-Reply-To: <269238@nixpkgs.nixlore.dev>
+References: <269238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269301#pullrequestreview-1748820536
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269238#issuecomment-1826288966
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me, thank you!
-
-Reviewed-by: euank <euank@users.noreply.github.com>
+This is an incorrect fix.

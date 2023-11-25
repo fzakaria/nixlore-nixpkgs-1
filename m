@@ -1,64 +1,30 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] OVMF: support RISC-V
-Date: Sat, 25 Nov 2023 12:36:06 +0000
-Message-ID: <269877.patch.db9b8f36df1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] OVMF: mark broken on Darwin
+Date: Sat, 25 Nov 2023 12:36:07 +0000
+Message-ID: <269877.patch.b0eed3a0ac4c@nixpkgs.nixlore.dev>
 In-Reply-To: <269877@nixpkgs.nixlore.dev>
 References: <269877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269877/commits/db9b8f36df1ae8fe6bc0337d8f25ea7b7031301e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269877/commits/b0eed3a0ac4c3313fef96c45239521bb73931005
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built according to https://github.com/tianocore/edk2/tree/master/OvmfPkg/RiscVVirt
-and https://salsa.debian.org/qemu-team/edk2/-/commit/884f2fa7ed958d1469567a8a2648662541f138dc.
+https://hydra.nixos.org/build/241925714/nixlog/2
 ---
- .../virtualization/OVMF/default.nix             | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ pkgs/applications/virtualization/OVMF/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index 20353696d161..d46932006f49 100644
+index d46932006f49..ca2c0f890d9a 100644
 --- a/pkgs/applications/virtualization/OVMF/default.nix
 +++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -22,6 +22,8 @@ let
-     "OvmfPkg/OvmfPkgX64.dsc"
-   else if stdenv.hostPlatform.isAarch then
-     "ArmVirtPkg/ArmVirtQemu.dsc"
-+  else if stdenv.hostPlatform.isRiscV then
-+    "OvmfPkg/RiscVVirt/RiscVVirtQemu.dsc"
-   else
-     throw "Unsupported architecture";
- 
-@@ -69,7 +71,8 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
-     cp ${seabios}/Csm16.bin OvmfPkg/Csm/Csm16/Csm16.bin
-   '';
- 
--  postFixup = if stdenv.hostPlatform.isAarch then ''
-+  postFixup = (
-+    if stdenv.hostPlatform.isAarch then ''
-     mkdir -vp $fd/FV
-     mkdir -vp $fd/AAVMF
-     mv -v $out/FV/QEMU_{EFI,VARS}.fd $fd/FV
-@@ -82,10 +85,18 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
-     # Also add symlinks for Fedora dir layout: https://src.fedoraproject.org/cgit/rpms/edk2.git/tree/edk2.spec
-     ln -s $fd/FV/AAVMF_CODE.fd $fd/AAVMF/QEMU_EFI-pflash.raw
-     ln -s $fd/FV/AAVMF_VARS.fd $fd/AAVMF/vars-template-pflash.raw
--  '' else ''
-+  ''
-+  else if stdenv.hostPlatform.isRiscV then ''
-+    mkdir -vp $fd/FV
-+
-+    mv -v $out/FV/RISCV_VIRT_{CODE,VARS}.fd $fd/FV/
-+    truncate -s 32M $fd/FV/RISCV_VIRT_CODE.fd
-+    truncate -s 32M $fd/FV/RISCV_VIRT_VARS.fd
-+  ''
-+  else ''
-     mkdir -vp $fd/FV
-     mv -v $out/FV/OVMF{,_CODE,_VARS}.fd $fd/FV
--  '';
-+  '');
- 
-   dontPatchELF = true;
- 
+@@ -118,5 +118,6 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
+     license = lib.licenses.bsd2;
+     inherit (edk2.meta) platforms;
+     maintainers = with lib.maintainers; [ adamcstephens raitobezarius ];
++    broken = stdenv.isDarwin;
+   };
+ })

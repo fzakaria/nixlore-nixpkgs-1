@@ -1,41 +1,41 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] edk2: fix cross compilation
-Date: Sat, 25 Nov 2023 12:36:02 +0000
-Message-ID: <269877.patch.ff3adab3708e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] edk2: 202308 -> 202311
+Date: Sat, 25 Nov 2023 12:36:03 +0000
+Message-ID: <269877.patch.e99c920fb105@nixpkgs.nixlore.dev>
 In-Reply-To: <269877@nixpkgs.nixlore.dev>
 References: <269877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269877/commits/ff3adab3708ec2f8ce2e4b7316e3c8f4456da638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269877/commits/e99c920fb1055850540ff8d31b7d347b7088fccc
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libuuid` is actually a dependency of the host platform and
-should not be tucked in `depBuildBuild`.
-
-Also, we don't need `buildPackages.util-linux` for the compilation.
+https://github.com/tianocore/edk2/releases/tag/edk2-stable202311
 ---
- pkgs/development/compilers/edk2/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/edk2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
-index d34ae7b8143e..7973cd157b47 100644
+index 7973cd157b47..cc1f357c5850 100644
 --- a/pkgs/development/compilers/edk2/default.nix
 +++ b/pkgs/development/compilers/edk2/default.nix
-@@ -60,11 +60,12 @@ edk2 = stdenv.mkDerivation rec {
-   '';
+@@ -31,7 +31,7 @@ buildType = if stdenv.isDarwin then
  
-   nativeBuildInputs = [ pythonEnv ];
--  depsBuildBuild = [ buildPackages.stdenv.cc buildPackages.util-linux buildPackages.bash ];
-+  depsBuildBuild = [ buildPackages.stdenv.cc buildPackages.bash ];
-+  depsHostHost = [ libuuid ];
-   strictDeps = true;
+ edk2 = stdenv.mkDerivation rec {
+   pname = "edk2";
+-  version = "202308";
++  version = "202311";
  
-   # trick taken from https://src.fedoraproject.org/rpms/edk2/blob/08f2354cd280b4ce5a7888aa85cf520e042955c3/f/edk2.spec#_319
--  ${"GCC5_${targetArch}_PREFIX"}=stdenv.cc.targetPrefix;
-+  ${"GCC5_${targetArch}_PREFIX"} = stdenv.cc.targetPrefix;
+   patches = [
+     # pass targetPrefix as an env var
+@@ -46,7 +46,7 @@ edk2 = stdenv.mkDerivation rec {
+     repo = "edk2";
+     rev = "edk2-stable${edk2.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-Eoi1xf/hw/Knr7n0f0rgVof7wTgrHkmvV4eJjJV1NhM=";
++    hash = "sha256-gC/If8U9qo70rGvNl3ld/mmZszwY0w/5Ge/K21mhzYw=";
+   };
  
-   makeFlags = [ "-C BaseTools" ];
- 
+   # We don't want EDK2 to keep track of OpenSSL,

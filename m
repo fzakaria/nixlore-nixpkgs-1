@@ -1,15 +1,19 @@
-From: "MatrixManAtYrService" <MatrixManAtYrService@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nushell
-Date: Sat, 25 Nov 2023 21:23:31 +0000
-Message-ID: <269989.closed.1700947411@nixpkgs.nixlore.dev>
-In-Reply-To: <269989@nixpkgs.nixlore.dev>
-References: <269989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] augeas: 1.12.0 -> 1.14.1; fix darwin build
+Date: Sat, 25 Nov 2023 21:25:19 +0000
+Message-ID: <269839.r1749237640@nixpkgs.nixlore.dev>
+In-Reply-To: <269839@nixpkgs.nixlore.dev>
+References: <269839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269989
-X-GitHub-Login: MatrixManAtYrService
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269839#pullrequestreview-1749237640
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM, `nixpkgs-review` happy, macos 10.15 & nixos x86_64. Python package importable on both platforms.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

@@ -1,41 +1,41 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] git-credential-gopass: 1.15.9 -> 1.15.10
-Date: Sat, 25 Nov 2023 19:59:03 +0000
-Message-ID: <269977.patch.05663b6a89ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] gopass-summon-provider: 1.15.9 -> 1.15.10
+Date: Sat, 25 Nov 2023 19:59:04 +0000
+Message-ID: <269977.patch.661506832b34@nixpkgs.nixlore.dev>
 In-Reply-To: <269977@nixpkgs.nixlore.dev>
 References: <269977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269977/commits/05663b6a89ec91baba3463f254c5b326ec19aa4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269977/commits/661506832b348d603ec07bbf3cdcd5d6ebd02823
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gopasspw/git-credential-gopass/compare/v1.15.9...v1.15.10
+Diff: https://github.com/gopasspw/gopass-summon-provider/compare/v1.15.9...v1.15.10
 
-Changelog: https://github.com/gopasspw/git-credential-gopass/blob/v1.15.10/CHANGELOG.md
+Changelog: https://github.com/gopasspw/gopass-summon-provider/blob/v1.15.10/CHANGELOG.md
 ---
- pkgs/tools/security/gopass/git-credential.nix | 6 +++---
+ pkgs/tools/security/gopass/summon.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
-index 5c38ed942233..038cdaf84167 100644
---- a/pkgs/tools/security/gopass/git-credential.nix
-+++ b/pkgs/tools/security/gopass/git-credential.nix
+diff --git a/pkgs/tools/security/gopass/summon.nix b/pkgs/tools/security/gopass/summon.nix
+index 25e41df7437d..48740f91954c 100644
+--- a/pkgs/tools/security/gopass/summon.nix
++++ b/pkgs/tools/security/gopass/summon.nix
 @@ -7,16 +7,16 @@
  
  buildGoModule rec {
-   pname = "git-credential-gopass";
+   pname = "gopass-summon-provider";
 -  version = "1.15.9";
 +  version = "1.15.10";
  
    src = fetchFromGitHub {
      owner = "gopasspw";
-     repo = "git-credential-gopass";
+     repo = "gopass-summon-provider";
      rev = "v${version}";
--    hash = "sha256-8gHOWi4Xa5McbKVWborclgFqOpuQApUDW9wV849855I=";
-+    hash = "sha256-DQPjnCwpFOKN0ObPXPbwy7GK1VsPSj+pcLKjfSPPPRo=";
+-    hash = "sha256-Ob/G1xDAgPlh2aM+TwbpycqhTodHNs97pvBpCWTYxXE=";
++    hash = "sha256-S4BPUl7KuRakHr2fvNobChfevFw1UAbAdpFUkwXcmxs=";
    };
  
 -  vendorHash = "sha256-znmBV6sLx0g7zKkkv3S4TfVQu79ch5epq8l2uImF/Go=";

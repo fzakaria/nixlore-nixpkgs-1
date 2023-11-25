@@ -1,34 +1,54 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] llvmPackages_6.lldb: mark as broken on Darwin
-Date: Sat, 25 Nov 2023 11:10:42 +0000
-Message-ID: <269846.patch.4bec4c18bc85@nixpkgs.nixlore.dev>
-In-Reply-To: <269846@nixpkgs.nixlore.dev>
-References: <269846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pylint: 2.17.5 -> 3.0.1, python311Packages.astroid: 2.15.6 -> 3.0.1, nbqa: 1.7.0 -> 1.7.1
+Date: Sat, 25 Nov 2023 11:11:22 +0000
+Message-ID: <269847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269846/commits/4bec4c18bc85f47a58dad8790b3d4945eb7f0c25
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269847
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/241919281/nixlog/2/tail
+## Description of changes
 
-It is missing a DebugSymbols framework and I am no Darwin maintainer alas.
+Changelogs:
+- python311Packages.astroid: https://github.com/PyCQA/astroid/blob/refs/tags/v3.0.1/ChangeLog
+- pylint: https://github.com/pylint-dev/pylint/releases/tag/v3.0.1
+- nbqa: https://github.com/nbQA-dev/nbQA/compare/1.7.0...1.7.1
+
+cc @l0b0 @geluk
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/development/compilers/llvm/6/lldb/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/llvm/6/lldb/default.nix b/pkgs/development/compilers/llvm/6/lldb/default.nix
-index e64584edf29d..468a82e3c06d 100644
---- a/pkgs/development/compilers/llvm/6/lldb/default.nix
-+++ b/pkgs/development/compilers/llvm/6/lldb/default.nix
-@@ -83,6 +83,7 @@ stdenv.mkDerivation rec {
-       disassembler.
-     '';
-     # never built on aarch64-darwin since first introduction in nixpkgs
--    broken = stdenv.isDarwin && stdenv.isAarch64;
-+    # stopped building on x86_64-darwin at some point because of the missing DebugSymbols framework.
-+    broken = (llvm_meta.broken or false) || stdenv.isDarwin;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/269847
+base-commit: 1327fd5accf1ae5ebee90a17023077fea352a8f5

@@ -1,40 +1,15 @@
-From: "Lorenz Brun" <lorenz@brun.one>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernel: enable support for MT798X
-Date: Sat, 25 Nov 2023 14:02:05 +0000
-Message-ID: <269898.patch.4915a2e7821a@nixpkgs.nixlore.dev>
-In-Reply-To: <269898@nixpkgs.nixlore.dev>
-References: <269898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] gnomeExtensions.freon: fix patch
+Date: Sat, 25 Nov 2023 14:04:36 +0000
+Message-ID: <269870.merged.1700921076@nixpkgs.nixlore.dev>
+In-Reply-To: <269870@nixpkgs.nixlore.dev>
+References: <269870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269898/commits/4915a2e7821a29dd68dcdfe8de4ab16653acd69b
-X-GitHub-Login: lorenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269870
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds two kernel config settings, one to make MediaTek network
-modules visible (so the modules get built) and one to support the
-SoC-integrated MT7915E variant in the module.
-
-This gets the MT798X series of SoCs working with a stock NixOS kernel.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 2954ee8f78b9..4b38ffc5069c 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -275,6 +275,12 @@ let
-       INFINIBAND = module;
-       INFINIBAND_IPOIB = module;
-       INFINIBAND_IPOIB_CM = yes;
-+    } // optionalAttrs (stdenv.hostPlatform.system == "aarch64-linux") {
-+      # Not enabled by default, hides modules behind it
-+      NET_VENDOR_MEDIATEK = yes;
-+      # Enable SoC interface for MT7915 module, required for MT798X.
-+      MT7986_WMAC = whenBetween "5.18" "6.6" yes;
-+      MT798X_WMAC = whenAtLeast "6.6" yes;
-     };
- 
-     wireless = {
+Merged into release-23.11 as a4487f136448a1fa400fb1177cae01c43501982c.

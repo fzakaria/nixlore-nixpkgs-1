@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: 5.2p15 -> 5.2p21
-Date: Sat, 25 Nov 2023 16:37:06 +0000
-Message-ID: <269400.merged.1700930226@nixpkgs.nixlore.dev>
-In-Reply-To: <269400@nixpkgs.nixlore.dev>
-References: <269400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: migrate to prefetch-yarn-deps
+Date: Sat, 25 Nov 2023 16:41:18 +0000
+Message-ID: <269301.merged.1700930478@nixpkgs.nixlore.dev>
+In-Reply-To: <269301@nixpkgs.nixlore.dev>
+References: <269301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269400
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269301
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9cf5ae4871b11627980369ad57d741932c3c7747.
+Merged into master as d9229abc0b4fe558a992d6e2e4acb4e162fd5934.

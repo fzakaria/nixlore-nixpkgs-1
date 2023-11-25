@@ -1,17 +1,17 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prqlc: 0.10.0 -> 0.10.1
-Date: Sat, 25 Nov 2023 07:30:14 +0000
-Message-ID: <268457.r1748790180@nixpkgs.nixlore.dev>
-In-Reply-To: <268457@nixpkgs.nixlore.dev>
-References: <268457@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vesktop-pnpm-deps
+Date: Sat, 25 Nov 2023 07:48:32 +0000
+Message-ID: <268517.c1826246689@nixpkgs.nixlore.dev>
+In-Reply-To: <268517@nixpkgs.nixlore.dev>
+References: <268517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268457#pullrequestreview-1748790180
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268517#issuecomment-1826246689
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @Scrumplex I'm sorry, but what about other cases with using pnpm? It throws this error in dev shell when installing/upgrading. I found `strict-ssl=false` in .npmrc fixes the issue, but is this correct behaviour?
 
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+Perhaps this should be tracked in a new issue. Not sure what'd be the best way forward

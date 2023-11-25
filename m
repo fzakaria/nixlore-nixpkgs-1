@@ -1,59 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsodium: 1.0.18 -> 1.0.19, drop -Ofast flag
-Date: Sat, 25 Nov 2023 12:40:20 +0000
-Message-ID: <269879.patch.ca68d6a2a7ec@nixpkgs.nixlore.dev>
-In-Reply-To: <269879@nixpkgs.nixlore.dev>
-References: <269879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] psutils: fix build on darwin by setting -std=c89
+Date: Sat, 25 Nov 2023 12:41:58 +0000
+Message-ID: <269858.merged.1700916118@nixpkgs.nixlore.dev>
+In-Reply-To: <269858@nixpkgs.nixlore.dev>
+References: <269858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269879/commits/ca68d6a2a7ec86574379c7ae9825021c51ca5d41
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269858
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/jedisct1/libsodium/releases/tag/1.0.19-RELEASE
----
- .../libraries/libsodium/default.nix           | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/libraries/libsodium/default.nix b/pkgs/development/libraries/libsodium/default.nix
-index b3a00d89a5d5..5ecd27f60078 100644
---- a/pkgs/development/libraries/libsodium/default.nix
-+++ b/pkgs/development/libraries/libsodium/default.nix
-@@ -1,21 +1,29 @@
--{ lib, stdenv, fetchurl, autoreconfHook
-+{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook
- , testers
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libsodium";
--  version = "1.0.18";
-+  version = "1.0.19";
- 
-   src = fetchurl {
-     url = "https://download.libsodium.org/libsodium/releases/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
--    sha256 = "1h9ncvj23qbbni958knzsli8dvybcswcjbx0qjjgi922nf848l3g";
-+    hash = "sha256-AY15/goEXMoHMx03vQy1ey6DjFG8SP2DehRy5QBou+o=";
-   };
- 
-   outputs = [ "out" "dev" ];
- 
--  patches = lib.optional stdenv.hostPlatform.isMinGW ./mingw-no-fortify.patch;
--
--  nativeBuildInputs = lib.optional stdenv.hostPlatform.isMinGW autoreconfHook;
-+  patches = [
-+    # Drop -Ofast as it breaks floating point arithmetics in downstream
-+    # users.
-+    (fetchpatch {
-+      name = "drop-Ofast.patch";
-+      url  = "https://github.com/jedisct1/libsodium/commit/ffd1e374989197b44d815ac8b5d8f0b43b6ce534.patch";
-+      hash = "sha256-jG0VirIoFBwYmRx6zHSu2xe6pXYwbeqNVhPJxO6eJEY=";
-+    })
-+  ] ++ lib.optional stdenv.hostPlatform.isMinGW ./mingw-no-fortify.patch;
-+
-+  nativeBuildInputs = [ autoreconfHook ];
- 
-   separateDebugInfo = stdenv.isLinux && stdenv.hostPlatform.libc != "musl";
- 
+Merged into release-23.11 as 93895d35955782810d63ec5f0511705ca0b73dea.

@@ -1,44 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.igraph: 0.11.2 -> 0.11.3
-Date: Sat, 25 Nov 2023 19:05:15 +0000
-Message-ID: <269968.patch.8f1a9609dbc7@nixpkgs.nixlore.dev>
-In-Reply-To: <269968@nixpkgs.nixlore.dev>
-References: <269968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {mcrypt,libmcrypt}: fix build on darwin
+Date: Sat, 25 Nov 2023 19:05:56 +0000
+Message-ID: <269600.c1826399910@nixpkgs.nixlore.dev>
+In-Reply-To: <269600@nixpkgs.nixlore.dev>
+References: <269600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269968/commits/8f1a9609dbc75033f8b606e396734d61796f735a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269600#issuecomment-1826399910
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/igraph/python-igraph/compare/refs/tags/0.11.2...0.11.3
+Result of `nixpkgs-review pr 269600` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/igraph/python-igraph/blob/refs/tags/0.11.3/CHANGELOG.md
-(cherry picked from commit ab08d2f8d72951c35d793e09a6a0ec8bd5cf5657)
----
- pkgs/development/python-modules/igraph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  2 packages failed to build:
 
-diff --git a/pkgs/development/python-modules/igraph/default.nix b/pkgs/development/python-modules/igraph/default.nix
-index e85f78d4ca5a..4aebfc1cecd1 100644
---- a/pkgs/development/python-modules/igraph/default.nix
-+++ b/pkgs/development/python-modules/igraph/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "igraph";
--  version = "0.11.2";
-+  version = "0.11.3";
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "igraph";
-     repo = "python-igraph";
-     rev = "refs/tags/${version}";
--    hash = "sha256-evYnUv2PWO+LbVBBQPa708dQb8Wq8SQ92bJ6clQNV/g=";
-+    hash = "sha256-Pki0ygcQeuC5E4SwhzGX7oIe9LUSgoBKiXbtcpjL3ng=";
-   };
- 
-   postPatch = ''
+- mcrypt
+- steghide
+
+  1 package built:
+
+- libmcrypt
+
+mcrypt:
+```sh
+mcrypt.gaa:109:3: error: call to undeclared function 'mcrypt_license'; ISO C99 and later do not support implicit function declarations...
+```
+steghide:
+```sh
+./SampleValue.h:170:40: error: no template named 'binary_function' in namespace 'std'; did you mean '__binary_function'?
+struct SampleValuesEqual : public std::binary_function<SampleValue*, SampleValue*, bool> {
+                                  ~~~~~^~~~~~~~~~~~~~~
+                                       __binary_function
+```

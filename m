@@ -1,17 +1,17 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mmctl: 7.10.5 -> 9.2.2
-Date: Sat, 25 Nov 2023 15:06:48 +0000
-Message-ID: <269709.r1749200709@nixpkgs.nixlore.dev>
-In-Reply-To: <269709@nixpkgs.nixlore.dev>
-References: <269709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmrig: 6.20.0 -> 6.21.0
+Date: Sat, 25 Nov 2023 15:08:16 +0000
+Message-ID: <269664.r1749200859@nixpkgs.nixlore.dev>
+In-Reply-To: <269664@nixpkgs.nixlore.dev>
+References: <269664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269709#pullrequestreview-1749200709
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269664#pullrequestreview-1749200859
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

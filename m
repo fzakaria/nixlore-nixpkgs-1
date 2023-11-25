@@ -1,17 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {mcrypt,libmcrypt}: fix build on darwin
-Date: Sat, 25 Nov 2023 20:42:23 +0000
-Message-ID: <269600.r1749234957@nixpkgs.nixlore.dev>
-In-Reply-To: <269600@nixpkgs.nixlore.dev>
-References: <269600@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 120 various crashes
+Date: Sat, 25 Nov 2023 20:43:12 +0000
+Message-ID: <269887.c1826416229@nixpkgs.nixlore.dev>
+In-Reply-To: <269887@nixpkgs.nixlore.dev>
+References: <269887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269600#pullrequestreview-1749234957
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269887#issuecomment-1826416229
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue should be resolved through #269680.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+> another thing is when you click "restart" on the crashreporter, it doesn't restart.
+
+Yeah, I'm aware, but I haven't dug into that yet.

@@ -1,37 +1,51 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emscripten: 3.1.47 -> 3.1.50
-Date: Sat, 25 Nov 2023 14:52:04 +0000
-Message-ID: <269904.c1826350873@nixpkgs.nixlore.dev>
-In-Reply-To: <269904@nixpkgs.nixlore.dev>
-References: <269904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fakechroot: apply patch to fix crash in __readlinkat_chk
+Date: Sat, 25 Nov 2023 14:52:59 +0000
+Message-ID: <269911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269904#issuecomment-1826350873
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269911
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269904` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  6 packages failed to build:
+https://github.com/NixOS/nixpkgs/pull/246134
+https://github.com/dex4er/fakechroot/issues/114
+https://github.com/dex4er/fakechroot/pull/115
 
-- emscriptenPackages.libxml2
-- emscriptenPackages.libxml2.bin
-- emscriptenPackages.libxml2.dev
-- emscriptenPackages.libxml2.doc
-- emscriptenPackages.xmlmirror
-- emscriptenPackages.xmlmirror.doc
+## Things done
 
-  10 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- emscripten
-- emscriptenPackages.json_c
-- emscriptenPackages.json_c.dev
-- emscriptenPackages.zlib
-- faust
-- faust2csound
-- faust2firefox
-- faust2jackrust
-- faust2ladspa
-- faust2lv2
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269911
+base-commit: 4a07a64355e123e7b79bdac6e4fea54ca7a07b00

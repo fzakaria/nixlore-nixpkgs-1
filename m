@@ -1,75 +1,52 @@
-From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.augeas: 1.1.0 -> 1.2.0
-Date: Sat, 25 Nov 2023 21:26:05 +0000
-Message-ID: <269990.patch.84436456bdbd@nixpkgs.nixlore.dev>
-In-Reply-To: <269990@nixpkgs.nixlore.dev>
-References: <269990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.XLConnect: fix build
+Date: Sat, 25 Nov 2023 21:26:33 +0000
+Message-ID: <269991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269990/commits/84436456bdbd7d4a8722209c3078c283b06525e2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269991
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hercules-team/python-augeas/releases/tag/v1.2.0
-(cherry picked from commit 998308f5fddb9c6b9a8098aa6a5eba3ca1b3d8e7)
----
- .../python-modules/augeas/default.nix         | 34 +++++++++++--------
- 1 file changed, 20 insertions(+), 14 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/augeas/default.nix b/pkgs/development/python-modules/augeas/default.nix
-index 6b70f3675268..4872a4ac18d9 100644
---- a/pkgs/development/python-modules/augeas/default.nix
-+++ b/pkgs/development/python-modules/augeas/default.nix
-@@ -1,30 +1,36 @@
--{ stdenv, lib, buildPythonPackage, fetchFromGitHub, augeas, cffi }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, buildPythonPackage
-+, unittestCheckHook
-+, pkg-config
-+, augeas
-+, cffi
-+, pkgs # for libxml2
-+}:
- buildPythonPackage rec {
-     pname = "augeas";
--    version = "1.1.0";
-+    version = "1.2.0";
- 
-     src = fetchFromGitHub {
-       owner = "hercules-team";
-       repo = "python-augeas";
-       rev = "v${version}";
--      sha256 = "12q52ilcx059rn544x3712xq6myn99niz131l0fs3xx67456pajh";
-+      hash = "sha256-Lq8ckra3sqN38zo1d5JsEq6U5TtLKRmqysoWNwR9J9A=";
-     };
- 
--    # TODO: not very nice!
--    postPatch =
--      let libname = "libaugeas${stdenv.hostPlatform.extensions.sharedLibrary}";
--      in
--      ''
--        substituteInPlace augeas/ffi.py \
--          --replace 'ffi.dlopen("augeas")' \
--                    'ffi.dlopen("${lib.makeLibraryPath [augeas]}/${libname}")'
--      '';
-+    nativeBuildInputs = [ pkg-config ];
- 
--    propagatedBuildInputs = [ cffi augeas ];
-+    buildInputs = [ augeas pkgs.libxml2 ];
- 
--    doCheck = false;
-+    propagatedBuildInputs = [ cffi ];
-+
-+    nativeCheckInputs = [ unittestCheckHook ];
-+
-+    pythonImportsCheck = [ "augeas" ];
- 
-     meta = with lib; {
-+      changelog = "https://github.com/hercules-team/python-augeas/releases/tag/v${version}";
-       description = "Pure python bindings for augeas";
-       homepage = "https://github.com/hercules-team/python-augeas";
-       license = licenses.lgpl2Plus;
+Closes https://github.com/NixOS/nixpkgs/issues/235297
+
+This PR fixes the build for `rPackages.XLConnect`
+The fix was to simply have `jdk` in `nativeBuildInputs`, because it is only used during the build to check the java version. The `jdk` will actually be used through `rJava`, so here it is only a build-time "dependency".
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/269991
+base-commit: effbeb808ba113bb9eb899eed38baec8ad2f32ad

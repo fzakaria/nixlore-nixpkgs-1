@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.84 -> 0.3.85
-Date: Sat, 25 Nov 2023 18:34:08 +0000
-Message-ID: <267862.c1826394184@nixpkgs.nixlore.dev>
-In-Reply-To: <267862@nixpkgs.nixlore.dev>
-References: <267862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foliate: 2.6.4 -> 3.0.1
+Date: Sat, 25 Nov 2023 20:46:58 +0000
+Message-ID: <267929.merged.1700945218@nixpkgs.nixlore.dev>
+In-Reply-To: <267929@nixpkgs.nixlore.dev>
+References: <267929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267862#issuecomment-1826394184
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267929
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.11`:
-- #269958
+Merged into master as 1558dea73b15a4ea7694c127a9502781b4efd4b3.

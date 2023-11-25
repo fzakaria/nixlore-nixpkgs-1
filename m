@@ -1,77 +1,17 @@
-From: "Linschlager" <linus4123@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hidapi: fix darwin build
-Date: Sat, 25 Nov 2023 18:21:18 +0000
-Message-ID: <269955.patch.0a091fccccde@nixpkgs.nixlore.dev>
-In-Reply-To: <269955@nixpkgs.nixlore.dev>
-References: <269955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages: bump the default 11 -> 12
+Date: Sat, 25 Nov 2023 18:25:49 +0000
+Message-ID: <269639.c1826392763@nixpkgs.nixlore.dev>
+In-Reply-To: <269639@nixpkgs.nixlore.dev>
+References: <269639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269955/commits/0a091fccccde0d481063e972ec0af5f4b7a2e700
-X-GitHub-Login: Linschlager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269639#issuecomment-1826392763
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-darwin.nix | 8 ++++++++
- .../haskell-modules/configuration-hackage2nix/main.yaml   | 1 -
- pkgs/development/haskell-modules/configuration-nix.nix    | 2 --
- pkgs/development/haskell-modules/hackage-packages.nix     | 1 -
- 4 files changed, 8 insertions(+), 4 deletions(-)
+> TF seems to have [introduced CUDA 12 support](https://github.com/tensorflow/tensorflow/commit/3de44168950a5972ba4cfa7e3c6cbf4cffa67fe6) in version 2.15.0, so if we upgrade TF we can likely get rid of cudaPackagesGoogle. I'm guessing that JAX's CUDA support is constrained by XLA/TF.
 
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 2dbfac30da5a..e306884cf4fd 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -123,6 +123,14 @@ self: super: ({
-     __darwinAllowLocalNetworking = true;
-   });
- 
-+  hidapi =
-+    addExtraLibraries [
-+      darwin.apple_sdk.frameworks.AppKit
-+      darwin.apple_sdk.frameworks.IOKit
-+      darwin.apple_sdk.frameworks.CoreFoundation
-+    ]
-+    (super.hidapi.override { systemd = null; });
-+
-   hmatrix = addBuildDepend darwin.apple_sdk.frameworks.Accelerate super.hmatrix;
- 
-   blas-hs = overrideCabal (drv: {
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index eb323003ef34..f824cfbf22a8 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -640,7 +640,6 @@ unsupported-platforms:
-   haskell-snake:                                [ platforms.darwin ]
-   hcwiid:                                       [ platforms.darwin ]
-   HDRUtils:                                     [ platforms.darwin ]
--  hidapi:                                       [ platforms.darwin ]
-   hinotify-bytestring:                          [ platforms.darwin ]
-   honk:                                         [ platforms.darwin ]
-   HSoM:                                         [ platforms.darwin ]
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 037019be4de3..fcd37d55f1cd 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -625,8 +625,6 @@ self: super: builtins.intersectAttrs super {
-   # https://github.com/haskell-fswatch/hfsnotify/issues/62
-   fsnotify = dontCheck super.fsnotify;
- 
--  hidapi = addExtraLibrary pkgs.udev super.hidapi;
--
-   hs-GeoIP = super.hs-GeoIP.override { GeoIP = pkgs.geoipWithDatabase; };
- 
-   discount = super.discount.override { markdown = pkgs.discount; };
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 2507663441ff..e608ebeec372 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -146371,7 +146371,6 @@ self: {
-        librarySystemDepends = [ systemd ];
-        description = "Haskell bindings to HIDAPI";
-        license = lib.licenses.mit;
--       badPlatforms = lib.platforms.darwin;
-      }) {inherit (pkgs) systemd;};
- 
-   "hidden-char" = callPackage
+I feel like TF has been generally lagging behind and offering a narrower compatibility window, compared to anything else including pytorch. That's the reason we had the overrides inheriting tensorflow-bin's cudaPackages for tensorflow and jax, isn't it? I don't expect this to change. I anticipate that with the next cuda release we'd have to reintroduce the pins

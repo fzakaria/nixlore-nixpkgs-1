@@ -1,27 +1,52 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/42] staging-next-23.11 iteration 1 - 2023-11-25
-Date: Sat, 25 Nov 2023 09:53:05 +0000
-Message-ID: <269828@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/42] libglvnd: enable 64-bit file APIs
+Date: Sat, 25 Nov 2023 09:53:06 +0000
+Message-ID: <269828.patch.1086c89ba12d@nixpkgs.nixlore.dev>
+In-Reply-To: <269828@nixpkgs.nixlore.dev>
+References: <269828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269828/commits/1086c89ba12d72491001daab2290730a0605f606
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-23.11/unstable#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-23.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-23.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-23.11 PR: (none)
-- - - 
-##### Significant breakages
-(will be edited based on progress)
- - [x] [`libreoffice`](#issuecomment-1829260859)
+Without the change 32-bit programs like `wine` or `mesa-demos` fail to
+start on filesystems with 64-bit inodes.
 
+Pull the patch pending upstream inclusion:
+https://gitlab.freedesktop.org/glvnd/libglvnd/-/merge_requests/288
+
+(cherry picked from commit 8f0842b0ca7274521cf0c2783d29c481c3a9dad5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269828
-base-commit: 06b8a5a030e528b0cffabc4d2327cba0f0284772
+ pkgs/development/libraries/libglvnd/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
+index b7ccb7085fb2..a7480d6ffb95 100644
+--- a/pkgs/development/libraries/libglvnd/default.nix
++++ b/pkgs/development/libraries/libglvnd/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv, lib, fetchFromGitLab
++, fetchpatch
+ , autoreconfHook, pkg-config, python3, addOpenGLRunpath
+ , libX11, libXext, xorgproto
+ }:
+@@ -15,6 +16,16 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-2U9JtpGyP4lbxtVJeP5GUgh5XthloPvFIw28+nldYx8=";
+   };
+ 
++  patches = [
++    # Enable 64-bit file APIs on 32-bit systems:
++    #   https://gitlab.freedesktop.org/glvnd/libglvnd/-/merge_requests/288
++    (fetchpatch {
++      name = "large-file.patch";
++      url = "https://gitlab.freedesktop.org/glvnd/libglvnd/-/commit/956d2d3f531841cabfeddd940be4c48b00c226b4.patch";
++      hash = "sha256-Y6YCzd/jZ1VZP9bFlHkHjzSwShXeA7iJWdyfxpgT2l0=";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook pkg-config python3 addOpenGLRunpath ];
+   buildInputs = [ libX11 libXext xorgproto ];
+ 

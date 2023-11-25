@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nextcloud27: 27.1.3 -> 27.1.4; nextcloud26: 26.0.8 -> 26.0.9
-Date: Sat, 25 Nov 2023 06:01:25 +0000
-Message-ID: <269527.c1826226151@nixpkgs.nixlore.dev>
-In-Reply-To: <269527@nixpkgs.nixlore.dev>
-References: <269527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
+Date: Sat, 25 Nov 2023 06:39:58 +0000
+Message-ID: <269551.c1826231847@nixpkgs.nixlore.dev>
+In-Reply-To: <269551@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269527#issuecomment-1826226151
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1826231847
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice if someone could fix the NixOS test.
+@mic92 As the maintainer of `nix-ld`, any comments on adding `libDir` to the platform attrset, how this interacts with `nix-ld`, or how this is implemented, generally? Should I change the `nix-ld` ~~module~~(EDIT: package) to use `libDir` in this PR as well?

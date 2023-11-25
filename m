@@ -1,17 +1,25 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dash: migrate to prefetch-yarn-deps
-Date: Sat, 25 Nov 2023 15:53:14 +0000
-Message-ID: <269907.r1749205339@nixpkgs.nixlore.dev>
-In-Reply-To: <269907@nixpkgs.nixlore.dev>
-References: <269907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: 4.4.2 -> 5
+Date: Sat, 25 Nov 2023 15:55:52 +0000
+Message-ID: <269852.rc1405147845@nixpkgs.nixlore.dev>
+In-Reply-To: <269852.rc1405144409@nixpkgs.nixlore.dev>
+References: <269852@nixpkgs.nixlore.dev> <269852.rc1405144409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269907#pullrequestreview-1749205339
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269852#discussion_r1405147845
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+> @@ -95,8 +81,8 @@ stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      description = "Matrix group messaging app";
+>      homepage = "https://gitlab.gnome.org/GNOME/fractal";
+> -    license = licenses.gpl3;
+> -    maintainers = teams.gnome.members ++ (with maintainers; [ dtzWill ]);
+> -    platforms = platforms.unix;
+> +    license = licenses.gpl3Only;
 
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+https://gitlab.gnome.org/GNOME/fractal/-/blob/5/LICENSE?ref_type=tags ?

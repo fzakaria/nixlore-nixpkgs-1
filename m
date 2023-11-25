@@ -1,15 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] conan: 2.0.5 -> 2.0.14
-Date: Sat, 25 Nov 2023 09:47:59 +0000
-Message-ID: <269704.merged.1700905679@nixpkgs.nixlore.dev>
-In-Reply-To: <269704@nixpkgs.nixlore.dev>
-References: <269704@nixpkgs.nixlore.dev>
+Subject: Re: Why is linting a build error in writers.writePython3?
+Date: Sat, 25 Nov 2023 09:48:15 +0000
+Message-ID: <269811.c1826267341@nixpkgs.nixlore.dev>
+In-Reply-To: <269811@nixpkgs.nixlore.dev>
+References: <269811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269704
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269811#issuecomment-1826267341
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 32ec743c1bfc855133daa70402802686cb06c463.
+I don't know where the documentation is, ([perhaps not yet added](https://github.com/NixOS/nixpkgs/issues/89759)), but you can add the error codes you want to ignore to `flakeIgnore`.
+https://nixos.wiki/wiki/Nix-writers

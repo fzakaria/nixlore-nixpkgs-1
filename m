@@ -1,40 +1,81 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] extest: init at 1.0.2
-Date: Sat, 25 Nov 2023 12:53:03 +0000
-Message-ID: <269881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] extest: init at 1.0.2
+Date: Sat, 25 Nov 2023 12:53:04 +0000
+Message-ID: <269881.patch.5c18d7079dc4@nixpkgs.nixlore.dev>
+In-Reply-To: <269881@nixpkgs.nixlore.dev>
+References: <269881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269881/commits/5c18d7079dc4547515fe55ebe63ad139c2058c00
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/269881
-base-commit: 8bee50f7085e913db0f1809f6287d4d84aef5af0
+ nixos/modules/programs/steam.nix   | 11 +++++++++++
+ pkgs/by-name/ex/extest/package.nix | 26 ++++++++++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ex/extest/package.nix
+
+diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+index c7f1e622f7ba..a52dfca67e1c 100644
+--- a/nixos/modules/programs/steam.nix
++++ b/nixos/modules/programs/steam.nix
+@@ -56,6 +56,8 @@ in {
+           # use the setuid wrapped bubblewrap
+           bubblewrap = "${config.security.wrapperDir}/..";
+         };
++      } // optionalAttrs cfg.extest.enable {
++        extraEnv.LD_PRELOAD = "${pkgs.pkgsi686Linux.extest}/lib/libextest.so";
+       });
+       description = lib.mdDoc ''
+         The Steam package to use. Additional libraries are added from the system
+@@ -114,6 +116,15 @@ in {
+         };
+       };
+     };
++
++    extest.enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mdDoc ''
++        Load the extest library into Steam, to translate X11 input events to
++        uinput events (e.g. for using Steam Input on Wayland)
++      '';
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+diff --git a/pkgs/by-name/ex/extest/package.nix b/pkgs/by-name/ex/extest/package.nix
+new file mode 100644
+index 000000000000..a0df42265da5
+--- /dev/null
++++ b/pkgs/by-name/ex/extest/package.nix
+@@ -0,0 +1,26 @@
++{ lib
++, fetchFromGitHub
++, rustPlatform
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "extest";
++  version = "1.0.2";
++
++  src = fetchFromGitHub {
++    owner = "Supreeeme";
++    repo = "extest";
++    rev = version;
++    hash = "sha256-qdTF4n3uhkl3WFT+7bAlwCjxBx3ggTN6i3WzFg+8Jrw=";
++  };
++
++  cargoHash = "sha256-JZPiTzr9KaaqiXKhsGOYmYMtjNzPQzKhqyfSlbeqME8=";
++
++  meta = with lib; {
++    description = "X11 XTEST reimplementation primarily for Steam Controller on Wayland";
++    homepage = "https://github.com/Supreeeme/extest";
++    platforms = platforms.linux;
++    license = licenses.mit;
++    maintainers = [ maintainers.puffnfresh ];
++  };
++}

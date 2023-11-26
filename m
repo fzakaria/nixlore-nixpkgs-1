@@ -1,86 +1,27 @@
-From: "4JX" <79868816+4JX@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.arcmenu: 44 -> 52
-Date: Sun, 26 Nov 2023 13:46:04 +0000
-Message-ID: <270142.patch.b59ed689c4bd@nixpkgs.nixlore.dev>
-In-Reply-To: <270142@nixpkgs.nixlore.dev>
-References: <270142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] mmdebstrap: init at 1.4.0
+Date: Sun, 26 Nov 2023 13:47:20 +0000
+Message-ID: <270095.rc1405403330@nixpkgs.nixlore.dev>
+In-Reply-To: <270095.patch.1523a9e52245@nixpkgs.nixlore.dev>
+References: <270095@nixpkgs.nixlore.dev> <270095.patch.1523a9e52245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270142/commits/b59ed689c4bd5bc8394734def7edff7ef602ed7d
-X-GitHub-Login: 4JX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270095#discussion_r1405403330
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome/extensions/arcmenu/default.nix      |  6 +--
- .../gnome/extensions/arcmenu/fix_gmenu.patch  | 41 ++++++++++++++-----
- 2 files changed, 34 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/by-name/mm/mmdebstrap/package.nix b/pkgs/by-name/mm/mmdebstrap/package.nix
+> @@ -0,0 +1,126 @@
+> [...]
+> +    mv mmdebstrap $out/bin/
+> +    mv mmdebstrap-autopkgtest-build-qemu $out/bin/
+> +    mv tarfilter $out/bin/mmtarfilter
+> +
+> +    mkdir -p $out/man/man1/
+> +    mv mmdebstrap.1 $out/man/man1/
+> +    mv mmdebstrap-autopkgtest-build-qemu.1 $out/man/man1/
+> +    mv tarfilter.1 $out/man/man1/mmtarfilter.1
 
-diff --git a/pkgs/desktops/gnome/extensions/arcmenu/default.nix b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
-index 8a0c7c29deb6..a4e1fea6931c 100644
---- a/pkgs/desktops/gnome/extensions/arcmenu/default.nix
-+++ b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-arcmenu";
--  version = "44";
-+  version = "52";
- 
-   src = fetchFromGitLab {
-     owner = "arcmenu";
-     repo = "ArcMenu";
--    rev = "v44.1";
--    sha256 = "sha256-+aPBRxjL5lgdm96SbRZnp+9o9nl2N8Rb3dehMAv883c=";
-+    rev = "v${version}";
-+    sha256 = "sha256-nZRdNkS4JfSwtqQsROKa1+eqcgwMQwVsqgeWVPpZIi0=";
-   };
- 
-   patches = [
-diff --git a/pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch b/pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch
-index 3fd46e080649..a61eda35636c 100644
---- a/pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch
-+++ b/pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch
-@@ -1,10 +1,31 @@
----- a/extension.js
--+++ b/extension.js
--@@ -20,6 +20,8 @@
-- const ExtensionUtils = imports.misc.extensionUtils;
-- const Me = ExtensionUtils.getCurrentExtension();
--
--+imports.gi.GIRepository.Repository.prepend_search_path('@gmenu_path@');
--+
-- const Constants = Me.imports.constants;
-- const Controller = Me.imports.controller;
-+--- a/menuWidgets.js
-++++ b/menuWidgets.js
-+@@ -3,7 +3,11 @@ 
-+ import Atk from 'gi://Atk';
-+ import Clutter from 'gi://Clutter';
-+ import Gio from 'gi://Gio';
-+ import GLib from 'gi://GLib';
-+-import GMenu from 'gi://GMenu';
-++
-++import GIRepository from 'gi://GIRepository';
-++GIRepository.Repository.prepend_search_path('@gmenu_path@');
-++const {default: GMenu} = await import('gi://GMenu');
-++
-+ import GObject from 'gi://GObject';
-+ import Graphene from 'gi://Graphene';
-+ import Pango from 'gi://Pango';
-+--- a/menulayouts/baseMenuLayout.js
-++++ b/menulayouts/baseMenuLayout.js
-+@@ -1,7 +1,11 @@
-+ import Clutter from 'gi://Clutter';
-+ import Gio from 'gi://Gio';
-+ import GLib from 'gi://GLib';
-+-import GMenu from 'gi://GMenu';
-++
-++import GIRepository from 'gi://GIRepository';
-++GIRepository.Repository.prepend_search_path('@gmenu_path@');
-++const {default: GMenu} = await import('gi://GMenu');
-++
-+ import GObject from 'gi://GObject';
-+ import Shell from 'gi://Shell';
-+ import St from 'gi://St';
+Manpages are installed via `installManPage` from the `installShellFiles` package.

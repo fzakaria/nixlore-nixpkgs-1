@@ -1,16 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] gst_all_1.*,python3Packages.gst-python: 1.22.6 -> 1.22.7
+Subject: [PATCH 02/14] Merge staging-next-23.11 into staging-23.11
 Date: Sun, 26 Nov 2023 05:17:29 +0000
-Message-ID: <269902.c1826563299@nixpkgs.nixlore.dev>
-In-Reply-To: <269902@nixpkgs.nixlore.dev>
-References: <269902@nixpkgs.nixlore.dev>
+Message-ID: <270047.patch.3837935ba7a7@nixpkgs.nixlore.dev>
+In-Reply-To: <270047@nixpkgs.nixlore.dev>
+References: <270047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269902#issuecomment-1826563299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270047/commits/3837935ba7a7073528681a8f63a17a78c5107759
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.11`:
-- #270047
+[nixlore: commit 3837935ba7a7073528681a8f63a17a78c5107759 is a merge and has no patch of its own.]

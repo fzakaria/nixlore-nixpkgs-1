@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtbase: derive plugin load path from PATH
-Date: Sun, 26 Nov 2023 03:56:21 +0000
-Message-ID: <270036.c1826482105@nixpkgs.nixlore.dev>
-In-Reply-To: <270036@nixpkgs.nixlore.dev>
-References: <270036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] newsflash: 2.3.1 -> 3.0.2
+Date: Sun, 26 Nov 2023 04:02:48 +0000
+Message-ID: <270039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270036#issuecomment-1826482105
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270039
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build qt6.qtbase qt6.qtdeclarative telegram-desktop
+Bot-based backport to `release-23.11`, triggered by a label in #258567.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270039
+base-commit: d572fb05455ec85f5cf2fa069784be09f97de941

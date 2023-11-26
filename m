@@ -1,15 +1,17 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] fetchFromGitHub add LFS support & Spacenav updates
-Date: Sun, 26 Nov 2023 15:07:54 +0000
-Message-ID: <263120.c1826808705@nixpkgs.nixlore.dev>
-In-Reply-To: <263120@nixpkgs.nixlore.dev>
-References: <263120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/sudo-rs: cleanup
+Date: Sun, 26 Nov 2023 18:56:39 +0000
+Message-ID: <263471.r1749400278@nixpkgs.nixlore.dev>
+In-Reply-To: <263471@nixpkgs.nixlore.dev>
+References: <263471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263120#issuecomment-1826808705
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263471#pullrequestreview-1749400278
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested the module and spnavcfg. Also tested that it works in Blender 3.5.1 (using a spacemouse wireless)
+Approved.
+
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>

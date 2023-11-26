@@ -1,49 +1,77 @@
 From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] apt: fix apt-key's shell dependencies
-Date: Sun, 26 Nov 2023 10:24:08 +0000
-Message-ID: <270095.patch.8ff70ef50c81@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] jetring: init at 0.31
+Date: Sun, 26 Nov 2023 10:24:09 +0000
+Message-ID: <270095.patch.38548fadad54@nixpkgs.nixlore.dev>
 In-Reply-To: <270095@nixpkgs.nixlore.dev>
 References: <270095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270095/commits/8ff70ef50c817c75f997dc8d159acf4399def1ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270095/commits/38548fadad545864d050b7f7809d48538f279b62
 X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apt/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/je/jetring/package.nix | 52 +++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/je/jetring/package.nix
 
-diff --git a/pkgs/by-name/ap/apt/package.nix b/pkgs/by-name/ap/apt/package.nix
-index c006fe9586f0..7e9496fd7523 100644
---- a/pkgs/by-name/ap/apt/package.nix
-+++ b/pkgs/by-name/ap/apt/package.nix
-@@ -19,6 +19,7 @@
- , libxslt
- , lz4
- , p11-kit
-+, patsh
- , perlPackages
- , pkg-config
- , triehash
-@@ -47,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     gtest
-     (lib.getBin libxslt)
-+    patsh
-     pkg-config
-     triehash
-   ];
-@@ -83,6 +85,10 @@ stdenv.mkDerivation (finalAttrs: {
-     # the following error:
-     # E: Unable to determine a suitable packaging system type
-     ln -s ${lib.getBin dpkg}/bin/dpkg $out/bin/dpkg
+diff --git a/pkgs/by-name/je/jetring/package.nix b/pkgs/by-name/je/jetring/package.nix
+new file mode 100644
+index 000000000000..ed98d4f689e3
+--- /dev/null
++++ b/pkgs/by-name/je/jetring/package.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, gnupg
++, perl
++, jetring
++}:
 +
-+    # apt-key is a shell script, as such, we need to specify its dependencies,
-+    # since $PATH could be controlled by other packages
-+    patsh -f $out/bin/apt-key -s ${builtins.storeDir}
-   '';
- 
-   patches = [
++stdenv.mkDerivation (finalAttrs: {
++  pname = "jetring";
++  version = "0.31";
++
++  src = fetchFromGitLab {
++    domain = "salsa.debian.org";
++    owner = "debian";
++    repo = "${finalAttrs.pname}";
++    rev = "debian/${finalAttrs.version}";
++    hash = "sha256-IXm0N5HAzm+o5ipULYQQo+VmQ9MbIrwZ+xRD9O6q43A=";
++  };
++
++  buildInputs = [
++    gnupg
++    perl
++  ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    PROGS=(jetring-accept jetring-apply jetring-build jetring-diff
++      jetring-explode jetring-gen jetring-review jetring-signindex
++      jetring-checksum)
++
++    mkdir -p $out/bin/
++    mv "''${PROGS[@]}" $out/bin/
++
++    mkdir -p $out/man/man{1,7}
++    mv *.1 $out/man/man1
++    mv *.7 $out/man/man7
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://packages.debian.org/sid/jetring";
++    description = "gpg keyring maintenance using changesets";
++    license = with lib.licenses; [ gpl2 ];
++    maintainers = with lib.maintainers; [ MakiseKurisu ];
++    platforms = lib.platforms.all;
++  };
++})

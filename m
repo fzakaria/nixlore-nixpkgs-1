@@ -1,46 +1,79 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "Tony Zorman" <soliditsallgood@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/emacs: Remove absolute paths from documentation
-Date: Sun, 26 Nov 2023 10:25:03 +0000
-Message-ID: <270096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/emacs: Remove absolute paths from documentation
+Date: Sun, 26 Nov 2023 10:25:04 +0000
+Message-ID: <270096.patch.13da2e946399@nixpkgs.nixlore.dev>
+In-Reply-To: <270096@nixpkgs.nixlore.dev>
+References: <270096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270096/commits/13da2e946399b570144a4f9b3e45688664b0600e
 X-GitHub-Login: slotThe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Apart from being bad practice, absolute paths may be confusing; especially the `services.emacs.package` definition in the "Running Emacs as a service" section. Remove them.
+Apart from being bad practice, absolute paths may be confusing;
+especially the `services.emacs.package` definition in the "Running
+Emacs as a service" section. Remove them.
 
 Supersedes: https://github.com/NixOS/nixpkgs/pull/192019
 
-@balsoft @AndersonTorres
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Alexander Bantyev <balsoft@balsoft.ru>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270096
-base-commit: 26dc8777161c6ae36fd3ddd23dc1c8bc65fe4368
+ nixos/modules/services/editors/emacs.md | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/editors/emacs.md b/nixos/modules/services/editors/emacs.md
+index 9db1bd594175..02f47b098d86 100644
+--- a/nixos/modules/services/editors/emacs.md
++++ b/nixos/modules/services/editors/emacs.md
+@@ -172,9 +172,9 @@ nix-env -f "<nixpkgs>" -qaP -A emacs.pkgs.orgPackages
+ :::
+ 
+ If you are on NixOS, you can install this particular Emacs for all users by
+-adding it to the list of system packages (see
+-[](#sec-declarative-package-mgmt)). Simply modify your file
+-{file}`configuration.nix` to make it contain:
++putting the `emacs.nix` file in `/etc/nixos` and adding it to the list of
++system packages (see [](#sec-declarative-package-mgmt)). Simply modify your
++file {file}`configuration.nix` to make it contain:
+ ::: {.example #module-services-emacs-configuration-nix}
+ ### Custom Emacs in `configuration.nix`
+ 
+@@ -182,7 +182,7 @@ adding it to the list of system packages (see
+ {
+  environment.systemPackages = [
+    # [...]
+-   (import /path/to/emacs.nix { inherit pkgs; })
++   (import ./emacs.nix { inherit pkgs; })
+   ];
+ }
+ ```
+@@ -197,8 +197,8 @@ https://nixos.org/nixpkgs/manual/#sec-modify-via-packageOverrides
+ -->
+ 
+ If you are not on NixOS or want to install this particular Emacs only for
+-yourself, you can do so by adding it to your
+-{file}`~/.config/nixpkgs/config.nix` (see
++yourself, you can do so by putting `emacs.nix` in `~/.config/nixpkgs` and
++adding it to your {file}`~/.config/nixpkgs/config.nix` (see
+ [Nixpkgs manual](https://nixos.org/nixpkgs/manual/#sec-modify-via-packageOverrides)):
+ ::: {.example #module-services-emacs-config-nix}
+ ### Custom Emacs in `~/.config/nixpkgs/config.nix`
+@@ -206,7 +206,7 @@ yourself, you can do so by adding it to your
+ ```
+ {
+   packageOverrides = super: let self = super.pkgs; in {
+-    myemacs = import /path/to/emacs.nix { pkgs = self; };
++    myemacs = import ./emacs.nix { pkgs = self; };
+   };
+ }
+ ```
+@@ -264,7 +264,6 @@ To install and enable the {command}`systemd` user service for Emacs
+ daemon, add the following to your {file}`configuration.nix`:
+ ```
+ services.emacs.enable = true;
+-services.emacs.package = import /home/cassou/.emacs.d { pkgs = pkgs; };
+ ```
+ 
+ The {var}`services.emacs.package` option allows a custom

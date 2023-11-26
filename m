@@ -1,17 +1,24 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libplacebo: 5.264.1 -> 6.338.1
-Date: Sun, 26 Nov 2023 11:45:13 +0000
-Message-ID: <269415.c1826761286@nixpkgs.nixlore.dev>
-In-Reply-To: <269415@nixpkgs.nixlore.dev>
-References: <269415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs_2_1: init at 2.1.13
+Date: Sun, 26 Nov 2023 11:47:27 +0000
+Message-ID: <269452.c1826761676@nixpkgs.nixlore.dev>
+In-Reply-To: <269452@nixpkgs.nixlore.dev>
+References: <269452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269415#issuecomment-1826761286
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269452#issuecomment-1826761676
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While we wait for this ffmpeg issue to be resolved, we could update libplacebo only for mpv by creating a new package for the new version. This way the other packages would still build without problems and we could update mpv to 0.37.0.
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
 
-I was thinking this too. I was going to first try ffmpeg 6.1, which might have a fix, but I'm not having success building it, will try it again later.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-269452-to-release-23.05 origin/release-23.05
+cd .worktree/backport-269452-to-release-23.05
+git switch --create backport-269452-to-release-23.05
+git cherry-pick -x e04c0b0d99fb66e4ab52dc47840f237f92242c4f b026c45bf62b0c14836e8f30ce870336456218ee
+```

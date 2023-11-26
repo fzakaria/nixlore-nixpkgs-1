@@ -1,50 +1,51 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zfsUnstable: 2.2.1-unstable-2023-10-21 -> 2.2.1
-Date: Sun, 26 Nov 2023 23:18:13 +0000
-Message-ID: <270295.patch.e0350ce89963@nixpkgs.nixlore.dev>
-In-Reply-To: <270295@nixpkgs.nixlore.dev>
-References: <270295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esbuild: 0.19.7 -> 0.19.8
+Date: Sun, 26 Nov 2023 23:21:28 +0000
+Message-ID: <270296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270295/commits/e0350ce89963b4e12e4c87dc732de6228d31a617
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270296
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
-(cherry picked from commit 55b737831baa6080203ec490a8bfe5f9df420ae0)
----
- pkgs/os-specific/linux/zfs/unstable.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Diff: https://github.com/evanw/esbuild/compare/v0.19.7...v0.19.8
 
-diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-index 9c7e14c31bf3..18d1ae7f9d17 100644
---- a/pkgs/os-specific/linux/zfs/unstable.nix
-+++ b/pkgs/os-specific/linux/zfs/unstable.nix
-@@ -12,21 +12,20 @@ in
- callPackage ./generic.nix args {
-   # check the release notes for compatible kernels
-   kernelCompatible = if stdenv'.isx86_64 || removeLinuxDRM
--    then kernel.kernelOlder "6.6"
-+    then kernel.kernelOlder "6.7"
-     else kernel.kernelOlder "6.2";
- 
-   latestCompatibleLinuxPackages = if stdenv'.isx86_64 || removeLinuxDRM
--    then linuxKernel.packages.linux_6_5
-+    then linuxKernel.packages.linux_6_6
-     else linuxKernel.packages.linux_6_1;
- 
-   # this package should point to a version / git revision compatible with the latest kernel release
-   # IMPORTANT: Always use a tagged release candidate or commits from the
-   # zfs-<version>-staging branch, because this is tested by the OpenZFS
-   # maintainers.
--  version = "2.2.1-unstable-2023-10-21";
--  rev = "95785196f26e92d82cf4445654ba84e4a9671c57";
-+  version = "2.2.1";
- 
--  sha256 = "sha256-s1sdXSrLu6uSOmjprbUa4cFsE2Vj7JX5i75e4vRnlvg=";
-+  sha256 = "sha256-2Q/Nhp3YKgMCLPNRNBq5r9U4GeuYlWMWAsjsQy3vFW4=";
- 
-   isUnstable = true;
- }
+Changelog: https://github.com/evanw/esbuild/blob/v0.19.8/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270296
+base-commit: 45827faa2132b8eade424f6bdd48d8828754341a

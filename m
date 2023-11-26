@@ -1,58 +1,50 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.gevent: 22.10.2 -> 23.9.1
-Date: Sun, 26 Nov 2023 00:38:07 +0000
-Message-ID: <270019.patch.faf7b4acbf05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.gevent: add some key reverse-dependencies to passthru.tests
+Date: Sun, 26 Nov 2023 00:38:08 +0000
+Message-ID: <270019.patch.22c8c101cc10@nixpkgs.nixlore.dev>
 In-Reply-To: <270019@nixpkgs.nixlore.dev>
 References: <270019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270019/commits/faf7b4acbf050beb7927d51199abeb0c31afc5ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270019/commits/22c8c101cc103b07c311522d944bc88e167ea36d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2023-41419
 ---
- pkgs/development/python-modules/gevent/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/gevent/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/development/python-modules/gevent/default.nix b/pkgs/development/python-modules/gevent/default.nix
-index 938cb99cf8fa..78e2d46eda13 100644
+index 78e2d46eda13..52e058df47b1 100644
 --- a/pkgs/development/python-modules/gevent/default.nix
 +++ b/pkgs/development/python-modules/gevent/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , fetchPypi
--, fetchpatch
- , buildPythonPackage
- , isPyPy
- , python
-@@ -18,25 +17,16 @@
+@@ -13,6 +13,12 @@
+ , zope_event
+ , zope_interface
+ , pythonOlder
++
++# for passthru.tests
++, dulwich
++, gunicorn
++, opentracing
++, pika
+ }:
  
  buildPythonPackage rec {
-   pname = "gevent";
--  version = "22.10.2";
-+  version = "23.9.1";
-   format = "pyproject";
+@@ -55,6 +61,14 @@ buildPythonPackage rec {
+     "gevent.events"
+   ];
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HKAdoXbuN7NSeicC99QNvJ/7jPx75aA7+k+e7EXlXEY=";
-+    hash = "sha256-csACI1OQ1G+Uk4qWkg2IVtT/2d32KjA6DXwRiJQJfjQ=";
-   };
- 
--  patches = [
--    # Replace deprecated pkg_resources with importlib-metadata
--    (fetchpatch {
--      url = "https://github.com/gevent/gevent/commit/bd96d8e14dc99f757de22ab4bb98439f912dab1e.patch";
--      hash = "sha256-Y+cxIScuEgAVYmmxBJ8OI+JuJ4G+iiROTcRdWglo3l0=";
--      includes = [ "src/gevent/events.py" ];
--    })
--  ];
--
-   nativeBuildInputs = [
-     cython_3
-     setuptools
++  passthru.tests = {
++    inherit
++      dulwich
++      gunicorn
++      opentracing
++      pika;
++  } // lib.filterAttrs (k: v: lib.hasInfix "gevent" k) python.pkgs;
++
+   meta = with lib; {
+     description = "Coroutine-based networking library";
+     homepage = "http://www.gevent.org/";

@@ -1,51 +1,45 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.11] zfs: 2.2.0 -> 2.2.1
-Date: Sun, 26 Nov 2023 23:18:11 +0000
-Message-ID: <270295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zfs: 2.2.0 -> 2.2.1
+Date: Sun, 26 Nov 2023 23:18:12 +0000
+Message-ID: <270295.patch.3283cdc931db@nixpkgs.nixlore.dev>
+In-Reply-To: <270295@nixpkgs.nixlore.dev>
+References: <270295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270295/commits/3283cdc931db590f4cf7dc933ec8a2571e92b49c
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/269097
+Now supports Kernel 6.6.
 
 (cherry picked from commit 365cc96597f674e9c1c70eb08fc84f0d2f9b25b3)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270295
-base-commit: 3020da0a4fa4e136358e2c12874ec3fb224ee21f
+ pkgs/os-specific/linux/zfs/stable.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
+index 3e53ba902cbd..76a2787c4c77 100644
+--- a/pkgs/os-specific/linux/zfs/stable.nix
++++ b/pkgs/os-specific/linux/zfs/stable.nix
+@@ -14,15 +14,15 @@ callPackage ./generic.nix args {
+   # check the release notes for compatible kernels
+   kernelCompatible =
+     if stdenv'.isx86_64 || removeLinuxDRM
+-    then kernel.kernelOlder "6.6"
++    then kernel.kernelOlder "6.7"
+     else kernel.kernelOlder "6.2";
+ 
+   latestCompatibleLinuxPackages = if stdenv'.isx86_64 || removeLinuxDRM
+-    then linuxKernel.packages.linux_6_5
++    then linuxKernel.packages.linux_6_6
+     else linuxKernel.packages.linux_6_1;
+ 
+   # this package should point to the latest release.
+-  version = "2.2.0";
++  version = "2.2.1";
+ 
+-  sha256 = "sha256-s1sdXSrLu6uSOmjprbUa4cFsE2Vj7JX5i75e4vRnlvg=";
++  sha256 = "sha256-2Q/Nhp3YKgMCLPNRNBq5r9U4GeuYlWMWAsjsQy3vFW4=";
+ }

@@ -1,19 +1,17 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.3.43 -> 6.3.44
-Date: Sun, 26 Nov 2023 23:56:39 +0000
-Message-ID: <269842.r1749453947@nixpkgs.nixlore.dev>
-In-Reply-To: <269842@nixpkgs.nixlore.dev>
-References: <269842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shavee: 0.5.1 -> 0.7.3
+Date: Sun, 26 Nov 2023 23:57:34 +0000
+Message-ID: <270021.r1749454144@nixpkgs.nixlore.dev>
+In-Reply-To: <270021@nixpkgs.nixlore.dev>
+References: <270021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269842#pullrequestreview-1749453947
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270021#pullrequestreview-1749454144
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-tested msfconsole, lgtm
-
-Reviewed-by: makefu <makefu@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

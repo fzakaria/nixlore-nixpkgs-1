@@ -1,59 +1,29 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.anthropic: 0.5.0 -> 0.7.4
-Date: Sun, 26 Nov 2023 07:32:57 +0000
-Message-ID: <270055.patch.5c7713662979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.anthropic: 0.5.0 -> 0.7.4
+Date: Sun, 26 Nov 2023 07:43:00 +0000
+Message-ID: <270055.c1826712788@nixpkgs.nixlore.dev>
 In-Reply-To: <270055@nixpkgs.nixlore.dev>
 References: <270055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270055/commits/5c77136629795251e98001932a37fbfb8db246df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270055#issuecomment-1826712788
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anthropics/anthropic-sdk-python/compare/refs/tags/v0.5.0...v0.7.4
+Result of `nixpkgs-review pr 270055` at 5c771366 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v0.7.4
----
- pkgs/development/python-modules/anthropic/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+  2 packages built successfully:
 
-diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
-index 8086ecec1139..228342f97082 100644
---- a/pkgs/development/python-modules/anthropic/default.nix
-+++ b/pkgs/development/python-modules/anthropic/default.nix
-@@ -4,6 +4,7 @@
- , hatchling
- , anyio
- , distro
-+, dirty-equals
- , httpx
- , pydantic
- , pytest-asyncio
-@@ -16,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "anthropic";
--  version = "0.5.0";
-+  version = "0.7.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +26,7 @@ buildPythonPackage rec {
-     owner = "anthropics";
-     repo = "anthropic-sdk-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+EiFp55tPsILl6uuTh9qmeQDMKlUzegn3xUo6BupN2E=";
-+    hash = "sha256-iLHzoWgAMDZ0AJGVXw2Xnaby07FbhJqNGfW5bPNgfws=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,6 +43,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    dirty-equals
-     pytest-asyncio
-     pytestCheckHook
-     respx
+- python310Packages.anthropic
+- python311Packages.anthropic
+
+--------
+
+Result of `nixpkgs-review pr 270055` at 5c771366 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python310Packages.anthropic
+- python311Packages.anthropic

@@ -1,15 +1,15 @@
-From: "gaykitty" <gaykitty@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stargazer: 1.0.5 -> 1.1.0
-Date: Sun, 26 Nov 2023 18:14:00 +0000
-Message-ID: <269766.c1826858623@nixpkgs.nixlore.dev>
-In-Reply-To: <269766@nixpkgs.nixlore.dev>
-References: <269766@nixpkgs.nixlore.dev>
+Subject: Re: Sweet Home 3D not starting
+Date: Sun, 26 Nov 2023 18:29:29 +0000
+Message-ID: <270010.c1826862730@nixpkgs.nixlore.dev>
+In-Reply-To: <270010@nixpkgs.nixlore.dev>
+References: <270010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269766#issuecomment-1826858623
-X-GitHub-Login: gaykitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270010#issuecomment-1826862730
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How would I go about getting this update back ported to 23.11/23.05?
+Just to confirm, which GPU do you use?

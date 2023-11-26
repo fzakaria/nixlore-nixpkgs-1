@@ -1,40 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.peaqevcore: 19.5.13 -> 19.5.16
-Date: Sun, 26 Nov 2023 09:19:24 +0000
-Message-ID: <270078.patch.ca5ff8f063b8@nixpkgs.nixlore.dev>
-In-Reply-To: <270078@nixpkgs.nixlore.dev>
-References: <270078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pysigma: 0.10.6 -> 0.10.9
+Date: Sun, 26 Nov 2023 09:19:27 +0000
+Message-ID: <270073.c1826731925@nixpkgs.nixlore.dev>
+In-Reply-To: <270073@nixpkgs.nixlore.dev>
+References: <270073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270078/commits/ca5ff8f063b8a39453f57b228524a074ecd14306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270073#issuecomment-1826731925
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/elden1337/peaqev-core/releases/tag/19.5.16
----
- pkgs/development/python-modules/peaqevcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 270073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/peaqevcore/default.nix b/pkgs/development/python-modules/peaqevcore/default.nix
-index 32b8701daa2f..bdb783b3ad5a 100644
---- a/pkgs/development/python-modules/peaqevcore/default.nix
-+++ b/pkgs/development/python-modules/peaqevcore/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "peaqevcore";
--  version = "19.5.13";
-+  version = "19.5.16";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-0WixwsBvfRgHxKrs/eAhzDNgFIpPdUbfEdJxnlaGmCA=";
-+    hash = "sha256-utQJcJAP+gF1kNyPBHHKxdL/tXobia8pEauJQND4B0w=";
-   };
- 
-   postPatch = ''
+  38 packages built:
+
+- python310Packages.pysigma
+- python310Packages.pysigma-backend-elasticsearch
+- python310Packages.pysigma-backend-elasticsearch.dist
+- python310Packages.pysigma-backend-insightidr
+- python310Packages.pysigma-backend-insightidr.dist
+- python310Packages.pysigma-backend-opensearch
+- python310Packages.pysigma-backend-opensearch.dist
+- python310Packages.pysigma-backend-qradar
+- python310Packages.pysigma-backend-qradar.dist
+- python310Packages.pysigma-backend-splunk
+- python310Packages.pysigma-backend-splunk.dist
+- python310Packages.pysigma-pipeline-crowdstrike
+- python310Packages.pysigma-pipeline-crowdstrike.dist
+- python310Packages.pysigma-pipeline-sysmon
+- python310Packages.pysigma-pipeline-sysmon.dist
+- python310Packages.pysigma-pipeline-windows
+- python310Packages.pysigma-pipeline-windows.dist
+- python310Packages.pysigma.dist
+- python311Packages.pysigma
+- python311Packages.pysigma-backend-elasticsearch
+- python311Packages.pysigma-backend-elasticsearch.dist
+- python311Packages.pysigma-backend-insightidr
+- python311Packages.pysigma-backend-insightidr.dist
+- python311Packages.pysigma-backend-opensearch
+- python311Packages.pysigma-backend-opensearch.dist
+- python311Packages.pysigma-backend-qradar
+- python311Packages.pysigma-backend-qradar.dist
+- python311Packages.pysigma-backend-splunk
+- python311Packages.pysigma-backend-splunk.dist
+- python311Packages.pysigma-pipeline-crowdstrike
+- python311Packages.pysigma-pipeline-crowdstrike.dist
+- python311Packages.pysigma-pipeline-sysmon
+- python311Packages.pysigma-pipeline-sysmon.dist
+- python311Packages.pysigma-pipeline-windows
+- python311Packages.pysigma-pipeline-windows.dist
+- python311Packages.pysigma.dist
+- sigma-cli
+- sigma-cli.dist

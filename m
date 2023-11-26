@@ -1,73 +1,60 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] arcan: 0.6.2.1-unstable-2023-10-14 -> 0.6.2.1-unstable-2023-11-18
-Date: Sun, 26 Nov 2023 23:58:44 +0000
-Message-ID: <270301.patch.297954c14976@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] xarcan: unstable-2022-06-14 -> unstable-2023-11-03
+Date: Sun, 26 Nov 2023 23:58:45 +0000
+Message-ID: <270301.patch.8eb80d7b8c1b@nixpkgs.nixlore.dev>
 In-Reply-To: <270301@nixpkgs.nixlore.dev>
 References: <270301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270301/commits/297954c149762aa82ecd1fd2aa60d0cc989e7c8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270301/commits/8eb80d7b8c1b9d2c09930ed172380b0b00defd84
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arcan/package.nix | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ pkgs/by-name/xa/xarcan/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ar/arcan/package.nix b/pkgs/by-name/ar/arcan/package.nix
-index a26e0d65d2d6..ce4fc7256b77 100644
---- a/pkgs/by-name/ar/arcan/package.nix
-+++ b/pkgs/by-name/ar/arcan/package.nix
-@@ -4,7 +4,7 @@
- , SDL2
- , callPackage
- , cmake
--, espeak
-+, espeak-ng
- , ffmpeg
- , file
- , freetype
-@@ -55,11 +55,15 @@
+diff --git a/pkgs/by-name/xa/xarcan/package.nix b/pkgs/by-name/xa/xarcan/package.nix
+index b979b64a06c5..fb43766e7207 100644
+--- a/pkgs/by-name/xa/xarcan/package.nix
++++ b/pkgs/by-name/xa/xarcan/package.nix
+@@ -38,13 +38,13 @@
  
- let
-   allSources = {
--    letoram-arcan-src = fetchFromGitHub {
--      owner = "letoram";
--      repo = "arcan";
--      rev = "85c8564bdbee8468a5716bea64daf1d78937ffbf";
--      hash = "sha256-etmj1vpZTjxbmr4UiLBEK57WFJ1NeEnY5WfBYajX3ls=";
-+    letoram-arcan = {
-+      pname = "arcan";
-+      version = "0.6.2.1-unstable-2023-11-18";
-+      src = fetchFromGitHub {
-+        owner = "letoram";
-+        repo = "arcan";
-+        rev = "0950ee236f96a555729498d0fdf91c16901037f5";
-+        hash = "sha256-TxadRlidy4KRaQ4HunPO6ISJqm6JwnMRM8y6dX6vqJ4=";
-+      };
-     };
-     letoram-openal-src = fetchFromGitHub {
-       owner = "letoram";
-@@ -88,10 +92,7 @@ let
+ stdenv.mkDerivation (finalPackages: {
+   pname = "xarcan";
+-  version = "unstable-2022-06-14";
++  version = "unstable-2023-11-03";
+ 
+   src = fetchFromGitHub {
+     owner = "letoram";
+     repo = "xarcan";
+-    rev = "02111f4925453c0c545e9193c6a5e22c0d4e98c3";
+-    hash = "sha256-rp2sNRbv0OZdfyqZfsv/v3TGQY5uyXWqbvlmUDd7iBk=";
++    rev = "380ea856307f593535dfc8b23799938db69e31b0";
++    hash = "sha256-RdizezCbJylQDkOmUdqL0lBTNLsjyvo+lKAjfZXTXf4=";
    };
- in
- stdenv.mkDerivation (finalAttrs: {
--  pname = "arcan";
--  version = "0.6.2.1-unstable-2023-10-14";
--
--  src = allSources.letoram-arcan-src;
-+  inherit (allSources.letoram-arcan) pname version src;
  
    nativeBuildInputs = [
-     cmake
-@@ -141,7 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
-     xz
-   ]
-   ++ lib.optionals useEspeak [
--    espeak
-+    espeak-ng
+@@ -104,7 +104,7 @@ stdenv.mkDerivation (finalPackages: {
+     "--with-xkb-path=${xkeyboard_config}/share/X11/xkb"
    ];
  
-   # Emulate external/git/clone.sh
+-  meta = with lib; {
++  meta =  {
+     homepage = "https://github.com/letoram/letoram";
+     description = "Patched Xserver that bridges connections to Arcan";
+     longDescription = ''
+@@ -112,8 +112,8 @@ stdenv.mkDerivation (finalPackages: {
+       arcan-shmif to map Xlib/Xcb/X clients to a running arcan instance. It
+       allows running an X session as a window under Arcan.
+     '';
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = platforms.unix;
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.unix;
+   };
+ })

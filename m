@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer-bin: remove version from name
-Date: Sun, 26 Nov 2023 23:44:37 +0000
-Message-ID: <270259.c1826941658@nixpkgs.nixlore.dev>
-In-Reply-To: <270259@nixpkgs.nixlore.dev>
-References: <270259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aldente: 1.22.3 -> 1.24
+Date: Sun, 26 Nov 2023 23:44:38 +0000
+Message-ID: <270298.c1826941663@nixpkgs.nixlore.dev>
+In-Reply-To: <270298@nixpkgs.nixlore.dev>
+References: <270298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270259#issuecomment-1826941658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270298#issuecomment-1826941663
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

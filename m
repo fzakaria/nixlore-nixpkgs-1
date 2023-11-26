@@ -1,70 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] ripgrep: 13.0.0 -> 14.0.1
-Date: Sun, 26 Nov 2023 13:00:04 +0000
-Message-ID: <270135.patch.271a11a2d614@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] lucky-commit: 2.2.1 -> 2.2.2
+Date: Sun, 26 Nov 2023 13:00:05 +0000
+Message-ID: <270135.patch.7ca3c3816c35@nixpkgs.nixlore.dev>
 In-Reply-To: <270135@nixpkgs.nixlore.dev>
 References: <270135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270135/commits/271a11a2d6145f0a4c842779599251e8efcb3d48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270135/commits/7ca3c3816c358cb77b1cd51954e8b497a57a1b04
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/ripgrep/default.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ .../version-management/lucky-commit/default.nix             | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
-index 456956986cb4..9e1512342ab9 100644
---- a/pkgs/tools/text/ripgrep/default.nix
-+++ b/pkgs/tools/text/ripgrep/default.nix
-@@ -1,7 +1,6 @@
- { lib, stdenv
- , fetchFromGitHub
- , rustPlatform
--, asciidoctor
- , installShellFiles
- , pkg-config
- , Security
-@@ -11,18 +10,18 @@
+diff --git a/pkgs/applications/version-management/lucky-commit/default.nix b/pkgs/applications/version-management/lucky-commit/default.nix
+index a484aa6c3290..4e8db1fef606 100644
+--- a/pkgs/applications/version-management/lucky-commit/default.nix
++++ b/pkgs/applications/version-management/lucky-commit/default.nix
+@@ -9,16 +9,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "ripgrep";
--  version = "13.0.0";
-+  version = "14.0.1";
+   pname = "lucky-commit";
+-  version = "2.2.1";
++  version = "2.2.2";
  
    src = fetchFromGitHub {
-     owner = "BurntSushi";
+     owner = "not-an-aardvark";
      repo = pname;
-     rev = version;
--    sha256 = "0pdcjzfi0fclbzmmf701fdizb95iw427vy3m1svy6gdn2zwj3ldr";
-+    sha256 = "sha256-yVRjOwifxjxuvuwF2d7QCNb7PaT3ELoGP34T2RE1ZVY=";
+     rev = "v${version}";
+-    sha256 = "sha256-0RSNlzmwat89ewQrjdGxLcXo01d+UaPZlteaxZCBRyE=";
++    sha256 = "sha256-DrgZBzcJmqSP7iCHZyy623iRZYfTE/z/zzx7I+BAOBo=";
    };
  
--  cargoSha256 = "1kfdgh8dra4jxgcdb0lln5wwrimz0dpp33bq3h7jgs8ngaq2a9wp";
-+  cargoSha256 = "sha256-c4rJYZkAa8vqw3/ccOjGMoyzqq7CVDAMOme9/ORmx9M=";
+-  cargoSha256 = "sha256-8r/EGIiN+HTtChgLTdOS+Y7AdmjswqD4BZtYlL5UiEo=";
++  cargoHash = "sha256-5P0CiLCf86Jul4EaIDqHGkp4XNifLKnWJZXtrLkpLMY=";
  
--  nativeBuildInputs = [ asciidoctor installShellFiles ]
-+  nativeBuildInputs = [ installShellFiles ]
-     ++ lib.optional withPCRE2 pkg-config;
-   buildInputs = lib.optional withPCRE2 pcre2
-     ++ lib.optional stdenv.isDarwin Security;
-@@ -30,10 +29,13 @@ rustPlatform.buildRustPackage rec {
-   buildFeatures = lib.optional withPCRE2 "pcre2";
+   buildInputs = lib.optional withOpenCL (if stdenv.isDarwin then OpenCL else ocl-icd);
  
-   preFixup = ''
--    installManPage $releaseDir/build/ripgrep-*/out/rg.1
-+    $out/bin/rg --generate man > rg.1
-+    installManPage rg.1
- 
--    installShellCompletion $releaseDir/build/ripgrep-*/out/rg.{bash,fish}
--    installShellCompletion --zsh complete/_rg
-+    installShellCompletion --cmd rg \
-+      --bash <($out/bin/rg --generate complete-bash) \
-+      --fish <($out/bin/rg --generate complete-fish) \
-+      --zsh <($out/bin/rg --generate complete-zsh)
-   '';
- 
-   doInstallCheck = true;

@@ -1,62 +1,96 @@
 From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] debian-archive-keyring: init at 2023.4
-Date: Sun, 26 Nov 2023 10:24:10 +0000
-Message-ID: <270095.patch.8053d43c6434@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] apt: init module
+Date: Sun, 26 Nov 2023 10:24:11 +0000
+Message-ID: <270095.patch.969e382f45d2@nixpkgs.nixlore.dev>
 In-Reply-To: <270095@nixpkgs.nixlore.dev>
 References: <270095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270095/commits/8053d43c6434fc9fffb57ed65fd99b8d03cedcce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270095/commits/969e382f45d2450dc3d2db971f20aece750d3fe4
 X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../de/debian-archive-keyring/package.nix     | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/de/debian-archive-keyring/package.nix
+ nixos/modules/programs/apt.nix | 71 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 nixos/modules/programs/apt.nix
 
-diff --git a/pkgs/by-name/de/debian-archive-keyring/package.nix b/pkgs/by-name/de/debian-archive-keyring/package.nix
+diff --git a/nixos/modules/programs/apt.nix b/nixos/modules/programs/apt.nix
 new file mode 100644
-index 000000000000..a4f8e9ca5cf1
+index 000000000000..ebd491732d40
 --- /dev/null
-+++ b/pkgs/by-name/de/debian-archive-keyring/package.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, gnupg
-+, jetring
-+, debian-archive-keyring
-+}:
++++ b/nixos/modules/programs/apt.nix
+@@ -0,0 +1,71 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "debian-archive-keyring";
-+  version = "2023.4";
++with lib;
 +
-+  src = fetchFromGitLab {
-+    domain = "salsa.debian.org";
-+    owner = "release-team";
-+    repo = "${finalAttrs.pname}";
-+    rev = "${finalAttrs.version}";
-+    hash = "sha256-RjHC4AJ0xyVmELVjX/WBmZYsKWFqcg8F5j+9+18jwj4=";
++let
++  cfg = config.programs.apt;
++in
++
++{
++  meta.maintainers = [ maintainers.MakiseKurisu ];
++
++  ###### interface
++  options.programs.apt = {
++    enable = mkEnableOption (mdDoc ''
++      Whether to enable {command}`apt`, the package manager for Debian-based systems.
++
++      Please be aware that this option **DOES NOT** enable {command}`apt` as a
++      package manager on NixOS. It is mainly to allow programs to use {command}`apt`
++      to work on Debian-based root file systems.
++    '');
++
++    package = mkOption {
++      type = types.package;
++      default = pkgs.apt;
++      defaultText = literalExpression "pkgs.apt";
++      description = mdDoc ''
++        {command}`apt` package to use.
++      '';
++    };
++
++    keyringPackages = mkOption {
++      type = with types; listOf package;
++      default = with pkgs; [
++          debian-archive-keyring
++      ];
++      defaultText = literalExpression ''
++        with pkgs; [
++          debian-archive-keyring
++        ];
++      '';
++      description = mdDoc ''
++        Archive keyring packages for {command}`apt`.
++
++        Packages specified here will have its `/etc/apt/trusted.gpg.d` content symbolic
++        linked in the rootfs, so {command}`apt` could use them to verify the archive
++        content.
++      '';
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    gnupg
-+    jetring
-+  ];
-+
-+  makeFlags = [
-+    "DESTDIR=${placeholder "out"}"
-+  ];
-+
-+  meta = {
-+    homepage = "https://packages.debian.org/sid/debian-archive-keyring";
-+    description = "GnuPG archive keys of the Debian archive";
-+    license = with lib.licenses; [ publicDomain ];
-+    maintainers = with lib.maintainers; [ MakiseKurisu ];
-+    platforms = lib.platforms.all;
++  ###### implementation
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    users.users._apt = {
++      isSystemUser = true;
++      group = "nogroup";
++    };
++    environment.etc =
++      let
++        trusted = pkgs: map (p: "${getBin p}/etc/apt/trusted.gpg.d") pkgs;
++        buildEtc = p: attrsets.concatMapAttrs (n: v: {
++          "apt/trusted.gpg.d/${n}" = {
++            source = "${p}/${n}";
++          };
++        }) (builtins.readDir p);
++        buildEtcForEach = t: map buildEtc t;
++        keyrings = pkgs: attrsets.mergeAttrsList (buildEtcForEach (trusted pkgs));
++      in
++      keyrings cfg.keyringPackages;
 +  };
-+})
++}

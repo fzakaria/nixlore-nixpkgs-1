@@ -1,33 +1,22 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] voxelands: remove override libpng
-Date: Sun, 26 Nov 2023 17:53:50 +0000
-Message-ID: <270210.patch.7441a313b1ab@nixpkgs.nixlore.dev>
-In-Reply-To: <270210@nixpkgs.nixlore.dev>
-References: <270210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yamlpath: mark as broken
+Date: Sun, 26 Nov 2023 17:58:24 +0000
+Message-ID: <270193.rc1405442830@nixpkgs.nixlore.dev>
+In-Reply-To: <270193.rc1405436008@nixpkgs.nixlore.dev>
+References: <270193@nixpkgs.nixlore.dev> <270193.rc1405436008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270210/commits/7441a313b1ab16e1f82947b77b68a1b860c8acfe
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270193#discussion_r1405442830
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/yamlpath/default.nix b/pkgs/development/tools/yamlpath/default.nix
+> @@ -46,5 +46,6 @@ python3.pkgs.buildPythonApplication rec {
+>       '';
+>      license = licenses.isc;
+>      maintainers = with maintainers; [ Flakebi ];
+> +    broken = true;
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d3e5a64dc013..69a7a0425de2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38583,9 +38583,7 @@ with pkgs;
- 
-   vms-empire = callPackage ../games/vms-empire { };
- 
--  voxelands = callPackage ../games/voxelands {
--    libpng = libpng12;
--  };
-+  voxelands = callPackage ../games/voxelands { };
- 
-   vvvvvv = callPackage ../games/vvvvvv {
-     inherit (darwin.apple_sdk.frameworks) Foundation IOKit;
+Makes sense. Thanks! :)

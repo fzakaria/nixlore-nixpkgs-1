@@ -1,15 +1,23 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swayfx-unwrapped: fix meta.mainProgram
-Date: Sun, 26 Nov 2023 03:35:08 +0000
-Message-ID: <270031.merged.1700969708@nixpkgs.nixlore.dev>
-In-Reply-To: <270031@nixpkgs.nixlore.dev>
-References: <270031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustic-rs: fix build on darwin
+Date: Sun, 26 Nov 2023 03:39:30 +0000
+Message-ID: <269892.r1749259842@nixpkgs.nixlore.dev>
+In-Reply-To: <269892@nixpkgs.nixlore.dev>
+References: <269892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270031
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269892#pullrequestreview-1749259842
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 671a3f6916617fd37e74c830c5307602d5f7b002.
+Approved.
+
+Result of `nixpkgs-review pr 269892` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rustic-rs
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

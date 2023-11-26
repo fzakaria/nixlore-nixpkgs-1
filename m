@@ -1,15 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashcat: fix darwin build
-Date: Sun, 26 Nov 2023 18:08:29 +0000
-Message-ID: <270065.merged.1701022109@nixpkgs.nixlore.dev>
-In-Reply-To: <270065@nixpkgs.nixlore.dev>
-References: <270065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] hashcat: fix darwin build
+Date: Sun, 26 Nov 2023 18:09:03 +0000
+Message-ID: <270213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270065
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270213
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b016575818f24db9c33c43546ec978f4582ce5a5.
+Bot-based backport to `release-23.11`, triggered by a label in #270065.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270213
+base-commit: a47fdb7719c6ffba0b2d600c1774d8f35b097fca

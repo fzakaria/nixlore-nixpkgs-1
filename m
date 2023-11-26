@@ -1,15 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Systemd package rewrite
-Date: Sun, 26 Nov 2023 00:42:58 +0000
-Message-ID: <269620.c1826454643@nixpkgs.nixlore.dev>
-In-Reply-To: <269620@nixpkgs.nixlore.dev>
-References: <269620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] gvisor: 20221102.1 -> 20231113.0
+Date: Sun, 26 Nov 2023 00:44:10 +0000
+Message-ID: <270022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269620#issuecomment-1826454643
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270022
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This shouldn't have gone to master, too many rebuilds
+Bot-based backport to `release-23.11`, triggered by a label in #268853.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270022
+base-commit: 7720124fa22e835808270c1fface913e3d2e4e0b

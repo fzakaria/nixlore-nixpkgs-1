@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {tor,mullvad}-browser: add missing libGL required for wayland
-Date: Sun, 26 Nov 2023 13:36:45 +0000
-Message-ID: <269889.c1826786717@nixpkgs.nixlore.dev>
-In-Reply-To: <269889@nixpkgs.nixlore.dev>
-References: <269889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupdf: 1.23.5 -> 1.23.6
+Date: Sun, 26 Nov 2023 13:36:58 +0000
+Message-ID: <269556.merged.1701005818@nixpkgs.nixlore.dev>
+In-Reply-To: <269556@nixpkgs.nixlore.dev>
+References: <269556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269889#issuecomment-1826786717
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269556
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #270140
+Merged into staging as 0cfb9bd7a795cca107f410a97454ab8be9d70e9f.

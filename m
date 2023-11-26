@@ -1,62 +1,49 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "ostrolucky" <ostrolucky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/attrsets: add genAttrs'
-Date: Sun, 26 Nov 2023 12:25:14 +0000
-Message-ID: <270127.patch.7bbba3ffda2c@nixpkgs.nixlore.dev>
-In-Reply-To: <270127@nixpkgs.nixlore.dev>
-References: <270127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpExtensions.relay: 0.6.3 -> 0.6.8
+Date: Sun, 26 Nov 2023 12:28:25 +0000
+Message-ID: <270128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270127/commits/7bbba3ffda2c9dc5f674e01ce169b1b56d6fce5d
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270128
+X-GitHub-Login: ostrolucky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/attrsets.nix   | 14 ++++++++++++++
- lib/tests/misc.nix |  7 +++++++
- 2 files changed, 21 insertions(+)
+## Description of changes
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index bf6c90bf1be6..afb8362f0de1 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -651,6 +651,20 @@ rec {
-     f:
-     listToAttrs (map (n: nameValuePair n (f n)) names);
- 
-+  /* Generate an attribute set by mapping over a list of items
-+     Taking two functions, one to apply for the name and one to
-+     apply for the value of the attribute set.
-+
-+    Example:
-+       genAttrs' [ {a = 2; b.c = "a" } {a = 1; b.c = "b"} ]
-+          (i: i.b.c) (i: i.a)
-+       => { a = 2; b = 1; }
-+
-+    Type:
-+      genAttrs' :: [ a ] -> (a -> String) -> (a -> Any) -> AttrSet
-+  */
-+  genAttrs' = items: f: g:
-+    listToAttrs (map (i: nameValuePair (f i) (g i)) items);
- 
-   /* Check whether the argument is a derivation. Any set with
-      `{ type = "derivation"; }` counts as a derivation.
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 137f06c4e7d3..033ac4409197 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -789,6 +789,13 @@ runTests {
-     expr = attrsets.genAttrs [ "foo" "bar" ] (name: "${name}123");
-     expected = { foo = "foo123"; bar = "bar123"; };
-   };
-+  testGenAttrsPrime = {
-+    expr = attrsets.genAttrs' [ { foo = "a"; bar = "b"; } { foo = "c"; bar = "d"; } ] (x: x.foo) (x: "${toString x.foo}${toString x.bar}");
-+    expected = {
-+      a = "ab";
-+      c = "cd";
-+    };
-+  };
- 
-   testMergeAttrsListExample1 = {
-     expr = attrsets.mergeAttrsList [ { a = 0; b = 1; } { c = 2; d = 3; } ];
+Solves #269713 and https://github.com/NixOS/nixpkgs/pull/227753#discussion_r1175628432
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [~] (Package updates) Added a release notes entry if the change is major or breaking
+  - [~] (Module updates) Added a release notes entry if the change is significant
+  - [~] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270128
+base-commit: 4ff48c9f84ce419a72629fda478077cdf9b73dc3

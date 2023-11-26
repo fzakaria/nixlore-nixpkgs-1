@@ -1,17 +1,28 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.11] dnf5: 5.1.7 -> 5.1.8, re-enable tests, add man pages
-Date: Sun, 26 Nov 2023 17:06:58 +0000
-Message-ID: <270148.r1749377699@nixpkgs.nixlore.dev>
-In-Reply-To: <270148@nixpkgs.nixlore.dev>
-References: <270148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yamlpath: mark as broken
+Date: Sun, 26 Nov 2023 17:09:52 +0000
+Message-ID: <270193.rc1405436008@nixpkgs.nixlore.dev>
+In-Reply-To: <270193.patch.02e9c1685dae@nixpkgs.nixlore.dev>
+References: <270193@nixpkgs.nixlore.dev> <270193.patch.02e9c1685dae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270148#pullrequestreview-1749377699
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270193#discussion_r1405436008
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/yamlpath/default.nix b/pkgs/development/tools/yamlpath/default.nix
+> @@ -46,5 +46,6 @@ python3.pkgs.buildPythonApplication rec {
+>       '';
+>      license = licenses.isc;
+>      maintainers = with maintainers; [ Flakebi ];
+> +    broken = true;
 
-Reviewed-by: malt3 <malt3@users.noreply.github.com>
+Could be helpful to add a comment about the issue.
+
+```suggestion
+   # No support for ruamel.yaml > 0.17.21 
+   # https://github.com/wwkimball/yamlpath/issues/217
+    broken = true;
+```

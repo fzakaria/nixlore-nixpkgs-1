@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages: translate stringy licenses
-Date: Sun, 26 Nov 2023 07:00:56 +0000
-Message-ID: <269820.merged.1700982056@nixpkgs.nixlore.dev>
-In-Reply-To: <269820@nixpkgs.nixlore.dev>
-References: <269820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipcat: 0.5.1 -> 0.6.2
+Date: Sun, 26 Nov 2023 07:01:28 +0000
+Message-ID: <269895.merged.1700982088@nixpkgs.nixlore.dev>
+In-Reply-To: <269895@nixpkgs.nixlore.dev>
+References: <269895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269820
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269895
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f4895da0272aefe7d75a306b6f680d9192434d8.
+Merged into master as d588537b901fe0020ab4405dd5829713da329b7c.

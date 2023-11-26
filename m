@@ -1,40 +1,22 @@
-From: "Auguste Baum" <auguste.apple@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wasmer-compiler-llvm: fix build failure
-Date: Sun, 26 Nov 2023 09:21:31 +0000
-Message-ID: <270080.patch.2fec28b38940@nixpkgs.nixlore.dev>
-In-Reply-To: <270080@nixpkgs.nixlore.dev>
-References: <270080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.peaqevcore: 19.5.13 -> 19.5.16
+Date: Sun, 26 Nov 2023 09:33:08 +0000
+Message-ID: <270078.c1826734725@nixpkgs.nixlore.dev>
+In-Reply-To: <270078@nixpkgs.nixlore.dev>
+References: <270078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270080/commits/2fec28b38940521e84ecb7b6dc0bf22b6621b389
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270078#issuecomment-1826734725
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c4cd72586f1ac64fc9aafdd06178e4e6218d2eda)
----
- pkgs/development/python-modules/wasmer/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 270078` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/wasmer/default.nix b/pkgs/development/python-modules/wasmer/default.nix
-index 7ac1626c3b6f..947022eab4f6 100644
---- a/pkgs/development/python-modules/wasmer/default.nix
-+++ b/pkgs/development/python-modules/wasmer/default.nix
-@@ -8,6 +8,7 @@
- , libiconv
- , libffi
- , libxml2
-+, llvm_14
- , ncurses
- , zlib
- }:
-@@ -93,7 +94,7 @@ in
-     pname = "wasmer-compiler-llvm";
-     buildAndTestSubdir = "packages/compiler-llvm";
-     cargoHash = "sha256-xawbf5gXXV+7I2F2fDSaMvjtFvGDBtqX7wL3c28TSbA=";
--    extraNativeBuildInputs = [ rustc.llvm ];
-+    extraNativeBuildInputs = [ llvm_14 ];
-     extraBuildInputs = [ libffi libxml2.out ncurses zlib ];
-   };
- 
+  4 packages built:
+
+- python310Packages.peaqevcore
+- python310Packages.peaqevcore.dist
+- python311Packages.peaqevcore
+- python311Packages.peaqevcore.dist

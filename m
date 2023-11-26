@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: fix disabling Geo location
-Date: Sun, 26 Nov 2023 16:03:38 +0000
-Message-ID: <269573.c1826822207@nixpkgs.nixlore.dev>
-In-Reply-To: <269573@nixpkgs.nixlore.dev>
-References: <269573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haredo: init at 1.0.5
+Date: Sun, 26 Nov 2023 16:07:45 +0000
+Message-ID: <269767.c1826823340@nixpkgs.nixlore.dev>
+In-Reply-To: <269767@nixpkgs.nixlore.dev>
+References: <269767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269573#issuecomment-1826822207
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#issuecomment-1826823340
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #270180
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2982

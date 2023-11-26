@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update moto and dependency py-partiql-parser to latest versions
-Date: Sun, 26 Nov 2023 19:08:10 +0000
-Message-ID: <269922.r1749401615@nixpkgs.nixlore.dev>
-In-Reply-To: <269922@nixpkgs.nixlore.dev>
-References: <269922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fakechroot: apply patch to fix crash in __readlinkat_chk
+Date: Sun, 26 Nov 2023 19:11:08 +0000
+Message-ID: <269911.r1749402196@nixpkgs.nixlore.dev>
+In-Reply-To: <269911@nixpkgs.nixlore.dev>
+References: <269911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269922#pullrequestreview-1749401615
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269911#pullrequestreview-1749402196
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One nit, otherwise lgtm.
+Approved.
+
+@yorickvP for some reason now ofborg-eval fails, although nixpkgs-review worked :shrug: 
+
+but I can confirm that it fixes crash, reproducible via https://discourse.nixos.org/t/cant-get-coredump-from-nixbld-user/31090
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

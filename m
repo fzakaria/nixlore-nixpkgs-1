@@ -1,51 +1,396 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eris-go: 20230914 -> 20231219
-Date: Sun, 26 Nov 2023 15:34:08 +0000
-Message-ID: <270166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tup: decompose setup hook into more functions
+Date: Sun, 26 Nov 2023 15:34:09 +0000
+Message-ID: <270166.patch.010fa7181217@nixpkgs.nixlore.dev>
+In-Reply-To: <270166@nixpkgs.nixlore.dev>
+References: <270166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270166/commits/010fa7181217b61e6c80c4c4b8fd8f1538b0193f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update for async offline transfers and ERIS-FS.
-
-https://codeberg.org/eris/eris-go/compare/ac7860d...20231219
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+This makes it possible to call the body of the configure and build
+phases without calling or changing the order of other hooks.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270166
-base-commit: 1d17e304ac93dde75178d7ad47abbecc0357c937
+ pkgs/by-name/tu/tup/fusermount-setuid.patch   | 31 +++++++
+ pkgs/by-name/tu/tup/package.nix               | 81 +++++++++++++++++++
+ pkgs/by-name/tu/tup/setup-hook.sh             | 47 +++++++++++
+ .../tools/build-managers/tup/default.nix      | 81 -------------------
+ .../tup/fusermount-setuid.patch               | 31 -------
+ .../tools/build-managers/tup/setup-hook.sh    | 44 ----------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 7 files changed, 159 insertions(+), 158 deletions(-)
+ create mode 100644 pkgs/by-name/tu/tup/fusermount-setuid.patch
+ create mode 100644 pkgs/by-name/tu/tup/package.nix
+ create mode 100644 pkgs/by-name/tu/tup/setup-hook.sh
+ delete mode 100644 pkgs/development/tools/build-managers/tup/default.nix
+ delete mode 100644 pkgs/development/tools/build-managers/tup/fusermount-setuid.patch
+ delete mode 100644 pkgs/development/tools/build-managers/tup/setup-hook.sh
+
+diff --git a/pkgs/by-name/tu/tup/fusermount-setuid.patch b/pkgs/by-name/tu/tup/fusermount-setuid.patch
+new file mode 100644
+index 000000000000..34b77ab8659a
+--- /dev/null
++++ b/pkgs/by-name/tu/tup/fusermount-setuid.patch
+@@ -0,0 +1,31 @@
++# Tup needs a setuid fusermount which may be outside $PATH.
++
++diff --git a/src/tup/server/fuse_server.c b/src/tup/server/fuse_server.c
++index d4ab648d..2dc9294b 100644
++--- a/src/tup/server/fuse_server.c
+++++ b/src/tup/server/fuse_server.c
++@@ -105,16 +105,21 @@ static void *fuse_thread(void *arg)
++ #if defined(__linux__)
++ static int os_unmount(void)
++ {
++-	int rc;
++ #ifdef FUSE3
++-	rc = system("fusermount3 -u -z " TUP_MNT);
+++#define FUSERMOUNT "fusermount3"
++ #else
++-	rc = system("fusermount -u -z " TUP_MNT);
+++#define FUSERMOUNT "fusermount"
++ #endif
+++	int rc;
+++	const char *cmd = (access("/run/wrappers/bin/" FUSERMOUNT, X_OK) == 0)
+++		? "/run/wrappers/bin/" FUSERMOUNT " -u -z " TUP_MNT
+++		: FUSERMOUNT " -u -z " TUP_MNT;
+++	rc = system(cmd);
++ 	if(rc == -1) {
++ 		perror("system");
++ 	}
++ 	return rc;
+++#undef FUSERMOUNT
++ }
++ #elif defined(__APPLE__)
++ static int os_unmount(void)
+diff --git a/pkgs/by-name/tu/tup/package.nix b/pkgs/by-name/tu/tup/package.nix
+new file mode 100644
+index 000000000000..902508129cb2
+--- /dev/null
++++ b/pkgs/by-name/tu/tup/package.nix
+@@ -0,0 +1,81 @@
++{ lib, stdenv, fetchFromGitHub, fuse3, macfuse-stubs, pkg-config, sqlite, pcre }:
++
++let
++  fuse = if stdenv.isDarwin then macfuse-stubs else fuse3;
++in stdenv.mkDerivation rec {
++  pname = "tup";
++  version = "0.7.11";
++  outputs = [ "bin" "man" "out" ];
++
++  src = fetchFromGitHub {
++    owner = "gittup";
++    repo = "tup";
++    rev = "v${version}";
++    hash = "sha256-Q2Y5ErcfhLChi9Wezn8+7eNXYX2UXW1fBOqEclmgzOo=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ fuse pcre sqlite ];
++
++  patches = [ ./fusermount-setuid.patch ];
++
++  configurePhase = ''
++    substituteInPlace  src/tup/link.sh --replace '`git describe' '`echo ${version}'
++
++    for f in Tupfile Tuprules.tup src/tup/server/Tupfile build.sh; do
++      substituteInPlace "$f" \
++        --replace "pkg-config"  "${stdenv.cc.targetPrefix}pkg-config" \
++        --replace "pcre-config" "${stdenv.cc.targetPrefix}pkg-config libpcre"
++    done
++
++    cat << EOF > tup.config
++    CONFIG_CC=${stdenv.cc.targetPrefix}cc
++    CONFIG_AR=${stdenv.cc.targetPrefix}ar
++    CONFIG_TUP_USE_SYSTEM_SQLITE=y
++    EOF
++  '';
++
++  # Regular tup builds require fusermount to have suid, which nix cannot
++  # currently provide in a build environment, so we bootstrap and use 'tup
++  # generate' instead
++  buildPhase = ''
++    runHook preBuild
++    ./build.sh
++    ./build/tup init
++    ./build/tup generate script.sh
++    ./script.sh
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -D tup -t $bin/bin/
++    install -D tup.1 -t $man/share/man/man1/
++    runHook postInstall
++  '';
++
++  setupHook = ./setup-hook.sh;
++
++  meta = with lib; {
++    description = "A fast, file-based build system";
++    longDescription = ''
++      Tup is a file-based build system for Linux, OSX, and Windows. It inputs a list
++      of file changes and a directed acyclic graph (DAG), then processes the DAG to
++      execute the appropriate commands required to update dependent files. Updates are
++      performed with very little overhead since tup implements powerful build
++      algorithms to avoid doing unnecessary work. This means you can stay focused on
++      your project rather than on your build system.
++    '';
++    homepage = "https://gittup.org/tup/";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ ehmry ];
++    platforms = platforms.unix;
++
++    # TODO: Remove once nixpkgs uses newer SDKs that supports '*at' functions.
++    # Probably MacOS SDK 10.13 or later. Check the current version in
++    # ../../../../os-specific/darwin/apple-sdk/default.nix
++    #
++    # https://github.com/gittup/tup/commit/3697c74
++    broken = stdenv.isDarwin;
++  };
++}
+diff --git a/pkgs/by-name/tu/tup/setup-hook.sh b/pkgs/by-name/tu/tup/setup-hook.sh
+new file mode 100644
+index 000000000000..a9fbf35c32f8
+--- /dev/null
++++ b/pkgs/by-name/tu/tup/setup-hook.sh
+@@ -0,0 +1,47 @@
++#!/bin/sh
++
++tupConfigure() {
++    echo -n CONFIG_TUP_ARCH= >> tup.config
++    case "$system" in
++    "i686-*")      echo i386 >> tup.config;;
++    "x86_64-*")    echo x86_64 >> tup.config;;
++    "powerpc-*")   echo powerpc >> tup.config;;
++    "powerpc64-*") echo powerpc64 >> tup.config;;
++    "ia64-*")      echo ia64 >> tup.config;;
++    "alpha-*")     echo alpha >> tup.config;;
++    "sparc-*")     echo sparc >> tup.config;;
++    "aarch64-*")   echo arm64 >> tup.config;;
++    "arm*")        echo arm >> tup.config;;
++    esac
++
++    echo "${tupConfig-}" >> tup.config
++
++    tup init
++    tup generate --verbose tupBuild.sh
++}
++
++tupConfigurePhase() {
++    runHook preConfigure
++    tupConfigure
++    runHook postConfigure
++}
++
++if [ -z "${dontUseTupConfigure-}" -a -z "${configurePhase-}" ]; then
++    configurePhase=tupConfigurePhase
++fi
++
++tupBuild() {
++    pushd .
++    ./tupBuild.sh
++    popd
++}
++
++tupBuildPhase() {
++    runHook preBuild
++    tupBuild
++    runHook postBuild
++}
++
++if [ -z "${dontUseTupBuild-}" -a -z "${buildPhase-}" ]; then
++    buildPhase=tupBuildPhase
++fi
+diff --git a/pkgs/development/tools/build-managers/tup/default.nix b/pkgs/development/tools/build-managers/tup/default.nix
+deleted file mode 100644
+index 902508129cb2..000000000000
+--- a/pkgs/development/tools/build-managers/tup/default.nix
++++ /dev/null
+@@ -1,81 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, fuse3, macfuse-stubs, pkg-config, sqlite, pcre }:
+-
+-let
+-  fuse = if stdenv.isDarwin then macfuse-stubs else fuse3;
+-in stdenv.mkDerivation rec {
+-  pname = "tup";
+-  version = "0.7.11";
+-  outputs = [ "bin" "man" "out" ];
+-
+-  src = fetchFromGitHub {
+-    owner = "gittup";
+-    repo = "tup";
+-    rev = "v${version}";
+-    hash = "sha256-Q2Y5ErcfhLChi9Wezn8+7eNXYX2UXW1fBOqEclmgzOo=";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ fuse pcre sqlite ];
+-
+-  patches = [ ./fusermount-setuid.patch ];
+-
+-  configurePhase = ''
+-    substituteInPlace  src/tup/link.sh --replace '`git describe' '`echo ${version}'
+-
+-    for f in Tupfile Tuprules.tup src/tup/server/Tupfile build.sh; do
+-      substituteInPlace "$f" \
+-        --replace "pkg-config"  "${stdenv.cc.targetPrefix}pkg-config" \
+-        --replace "pcre-config" "${stdenv.cc.targetPrefix}pkg-config libpcre"
+-    done
+-
+-    cat << EOF > tup.config
+-    CONFIG_CC=${stdenv.cc.targetPrefix}cc
+-    CONFIG_AR=${stdenv.cc.targetPrefix}ar
+-    CONFIG_TUP_USE_SYSTEM_SQLITE=y
+-    EOF
+-  '';
+-
+-  # Regular tup builds require fusermount to have suid, which nix cannot
+-  # currently provide in a build environment, so we bootstrap and use 'tup
+-  # generate' instead
+-  buildPhase = ''
+-    runHook preBuild
+-    ./build.sh
+-    ./build/tup init
+-    ./build/tup generate script.sh
+-    ./script.sh
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -D tup -t $bin/bin/
+-    install -D tup.1 -t $man/share/man/man1/
+-    runHook postInstall
+-  '';
+-
+-  setupHook = ./setup-hook.sh;
+-
+-  meta = with lib; {
+-    description = "A fast, file-based build system";
+-    longDescription = ''
+-      Tup is a file-based build system for Linux, OSX, and Windows. It inputs a list
+-      of file changes and a directed acyclic graph (DAG), then processes the DAG to
+-      execute the appropriate commands required to update dependent files. Updates are
+-      performed with very little overhead since tup implements powerful build
+-      algorithms to avoid doing unnecessary work. This means you can stay focused on
+-      your project rather than on your build system.
+-    '';
+-    homepage = "https://gittup.org/tup/";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ ehmry ];
+-    platforms = platforms.unix;
+-
+-    # TODO: Remove once nixpkgs uses newer SDKs that supports '*at' functions.
+-    # Probably MacOS SDK 10.13 or later. Check the current version in
+-    # ../../../../os-specific/darwin/apple-sdk/default.nix
+-    #
+-    # https://github.com/gittup/tup/commit/3697c74
+-    broken = stdenv.isDarwin;
+-  };
+-}
+diff --git a/pkgs/development/tools/build-managers/tup/fusermount-setuid.patch b/pkgs/development/tools/build-managers/tup/fusermount-setuid.patch
+deleted file mode 100644
+index 34b77ab8659a..000000000000
+--- a/pkgs/development/tools/build-managers/tup/fusermount-setuid.patch
++++ /dev/null
+@@ -1,31 +0,0 @@
+-# Tup needs a setuid fusermount which may be outside $PATH.
+-
+-diff --git a/src/tup/server/fuse_server.c b/src/tup/server/fuse_server.c
+-index d4ab648d..2dc9294b 100644
+---- a/src/tup/server/fuse_server.c
+-+++ b/src/tup/server/fuse_server.c
+-@@ -105,16 +105,21 @@ static void *fuse_thread(void *arg)
+- #if defined(__linux__)
+- static int os_unmount(void)
+- {
+--	int rc;
+- #ifdef FUSE3
+--	rc = system("fusermount3 -u -z " TUP_MNT);
+-+#define FUSERMOUNT "fusermount3"
+- #else
+--	rc = system("fusermount -u -z " TUP_MNT);
+-+#define FUSERMOUNT "fusermount"
+- #endif
+-+	int rc;
+-+	const char *cmd = (access("/run/wrappers/bin/" FUSERMOUNT, X_OK) == 0)
+-+		? "/run/wrappers/bin/" FUSERMOUNT " -u -z " TUP_MNT
+-+		: FUSERMOUNT " -u -z " TUP_MNT;
+-+	rc = system(cmd);
+- 	if(rc == -1) {
+- 		perror("system");
+- 	}
+- 	return rc;
+-+#undef FUSERMOUNT
+- }
+- #elif defined(__APPLE__)
+- static int os_unmount(void)
+diff --git a/pkgs/development/tools/build-managers/tup/setup-hook.sh b/pkgs/development/tools/build-managers/tup/setup-hook.sh
+deleted file mode 100644
+index 6116e207ac43..000000000000
+--- a/pkgs/development/tools/build-managers/tup/setup-hook.sh
++++ /dev/null
+@@ -1,44 +0,0 @@
+-#!/bin/sh
+-
+-tupConfigurePhase() {
+-    runHook preConfigure
+-
+-    echo -n CONFIG_TUP_ARCH= >> tup.config
+-    case "$system" in
+-    "i686-*")      echo i386 >> tup.config;;
+-    "x86_64-*")    echo x86_64 >> tup.config;;
+-    "powerpc-*")   echo powerpc >> tup.config;;
+-    "powerpc64-*") echo powerpc64 >> tup.config;;
+-    "ia64-*")      echo ia64 >> tup.config;;
+-    "alpha-*")     echo alpha >> tup.config;;
+-    "sparc-*")     echo sparc >> tup.config;;
+-    "aarch64-*")   echo arm64 >> tup.config;;
+-    "arm*")        echo arm >> tup.config;;
+-    esac
+-
+-    echo "${tupConfig-}" >> tup.config
+-
+-    tup init
+-    tup generate --verbose tupBuild.sh
+-
+-    runHook postConfigure
+-}
+-
+-if [ -z "${dontUseTupConfigure-}" -a -z "${configurePhase-}" ]; then
+-    configurePhase=tupConfigurePhase
+-fi
+-
+-
+-tupBuildPhase() {
+-    runHook preBuild
+-
+-    pushd .
+-    ./tupBuild.sh
+-    popd
+-
+-    runHook postBuild
+-}
+-
+-if [ -z "${dontUseTupBuild-}" -a -z "${buildPhase-}" ]; then
+-    buildPhase=tupBuildPhase
+-fi
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a5a6f9df840..f9524af16286 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41258,8 +41258,6 @@ with pkgs;
+ 
+   tp-auto-kbbl = callPackage ../tools/system/tp-auto-kbbl { };
+ 
+-  tup = callPackage ../development/tools/build-managers/tup { };
+-
+   turtle-build = callPackage ../development/tools/build-managers/turtle-build { };
+ 
+   tusk = callPackage ../applications/office/tusk { };

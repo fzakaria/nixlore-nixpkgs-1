@@ -1,54 +1,33 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchpijul is broken: unable to get local issuer certificate
-Date: Sun, 26 Nov 2023 20:32:11 +0000
-Message-ID: <270252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 1.20.5-1 -> 1.21.1-0
+Date: Sun, 26 Nov 2023 20:34:05 +0000
+Message-ID: <270195.r1749412294@nixpkgs.nixlore.dev>
+In-Reply-To: <270195@nixpkgs.nixlore.dev>
+References: <270195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270252
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270195#pullrequestreview-1749412294
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The pijul fetcher throws a certificate error when used, for example with the following command:
-```
-% nix build -I nixpkgs=flake:nixpkgs/master --impure --expr '(import <nixpkgs> {}).fetchpijul {url = "https://nest.pijul.com/pijul/pijul";}
-```
-> Repository created at /nix/store/5fijkz7p9y1fsqbry4fk40j26pgh77bv-fetchpijul
-> Error: error sending request for url (https://nest.pijul.com/pijul/pijul/.pijul?channel=main&id=): error trying to connect: error:0A000086:SSL routines:tls_post_process_server_certificate:certificate verify failed:ssl/statem/statem_clnt.c:1889: (unable to get local issuer certificate)
+Approved.
 
-Related: https://github.com/NixOS/nixpkgs/issues/3382
+Result of `nixpkgs-review pr 270195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use fetchpijul (for example like in the command above)
-3. Fetch fails with above error
+  2 packages built:
 
-### Expected behavior
-Repository gets fetched successfully
+- forgejo
+- forgejo.data
 
-### Notify maintainers
+-----
 
-@nrabulinski
+Result of `nixpkgs-review pr 270195` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.63, NixOS, 23.11 (Tapir), 23.11.20231121.cccc85f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
-### Priorities
+  2 packages built:
 
-Add a :+1: [reaction] to [issues you find important].
+- forgejo
+- forgejo.data
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/270252
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

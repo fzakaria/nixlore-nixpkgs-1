@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbclPackages.cl-environments: fix build
-Date: Sun, 26 Nov 2023 14:00:20 +0000
-Message-ID: <269540.c1826792177@nixpkgs.nixlore.dev>
-In-Reply-To: <269540@nixpkgs.nixlore.dev>
-References: <269540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dnf5: 5.1.7 -> 5.1.8, re-enable tests, add man pages
+Date: Sun, 26 Nov 2023 14:07:03 +0000
+Message-ID: <269512.merged.1701007623@nixpkgs.nixlore.dev>
+In-Reply-To: <269512@nixpkgs.nixlore.dev>
+References: <269512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269540#issuecomment-1826792177
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269512
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil I don't have write access to the NixOS/nixpkgs repo so I can't actually merge this for you.
+Merged into master as bcbf8ac86ac141bfa70b692a2b0d21525c5e37dd.

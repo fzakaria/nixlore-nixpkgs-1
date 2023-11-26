@@ -1,23 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {CONTRIBUTING,PULL_REQUEST_TEMPLATE}.md: update NixOS release
-Date: Sun, 26 Nov 2023 17:05:08 +0000
-Message-ID: <270196.rc1405435348@nixpkgs.nixlore.dev>
-In-Reply-To: <270196.patch.43a3d2d90e47@nixpkgs.nixlore.dev>
-References: <270196@nixpkgs.nixlore.dev> <270196.patch.43a3d2d90e47@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] lp_solve: ignore implicit int warnings
+Date: Sun, 26 Nov 2023 17:06:34 +0000
+Message-ID: <270192.r1749377647@nixpkgs.nixlore.dev>
+In-Reply-To: <270192@nixpkgs.nixlore.dev>
+References: <270192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270196#discussion_r1405435348
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270192#pullrequestreview-1749377647
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -24,7 +24,7 @@ For new packages please briefly describe the package or provide a link to its ho
->    - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
->  - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
->  - [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-> -- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-> +- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.11 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md))
+Approved.
 
-should I keep 23.05 in here and remove it when it's EOL?
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

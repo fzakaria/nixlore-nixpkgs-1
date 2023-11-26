@@ -1,49 +1,97 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] otus-lisp: 2.4 -> 2.5
-Date: Sun, 26 Nov 2023 14:45:38 +0000
-Message-ID: <270157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] otus-lisp: move to by-name structure
+Date: Sun, 26 Nov 2023 14:45:39 +0000
+Message-ID: <270157.patch.7beab0f407b7@nixpkgs.nixlore.dev>
+In-Reply-To: <270157@nixpkgs.nixlore.dev>
+References: <270157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270157/commits/7beab0f407b735bb9a9be2c753ab2946a81cccdf
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://github.com/yuriy-chumak/ol/compare/2.4...2.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270157
-base-commit: 474aae6071deb7843afca6c745aff4f19a1e747c
+ pkgs/by-name/ot/otus-lisp/package.nix         | 25 +++++++++++++++++++
+ .../compilers/otus-lisp/default.nix           | 25 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 25 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/by-name/ot/otus-lisp/package.nix
+ delete mode 100644 pkgs/development/compilers/otus-lisp/default.nix
+
+diff --git a/pkgs/by-name/ot/otus-lisp/package.nix b/pkgs/by-name/ot/otus-lisp/package.nix
+new file mode 100644
+index 000000000000..5338734e6c6d
+--- /dev/null
++++ b/pkgs/by-name/ot/otus-lisp/package.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchFromGitHub, xxd }:
++
++stdenv.mkDerivation rec {
++  pname = "otus-lisp";
++  version = "2.4";
++
++  src = fetchFromGitHub {
++    owner = "yuriy-chumak";
++    repo = "ol";
++    rev = version;
++    sha256 = "sha256-+6qH1BhvMkuG2rUOfo9qMjMjhCib9KONQTBWS27c3Ts=";
++  };
++
++  nativeBuildInputs = [ xxd ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = {
++    description = "A purely functional dialect of Lisp";
++    homepage = "https://yuriy-chumak.github.io/ol/";
++    license = with lib.licenses; [ mit lgpl3Only ]; # dual licensed
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ nagy ];
++  };
++}
+diff --git a/pkgs/development/compilers/otus-lisp/default.nix b/pkgs/development/compilers/otus-lisp/default.nix
+deleted file mode 100644
+index 5338734e6c6d..000000000000
+--- a/pkgs/development/compilers/otus-lisp/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, xxd }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "otus-lisp";
+-  version = "2.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "yuriy-chumak";
+-    repo = "ol";
+-    rev = version;
+-    sha256 = "sha256-+6qH1BhvMkuG2rUOfo9qMjMjhCib9KONQTBWS27c3Ts=";
+-  };
+-
+-  nativeBuildInputs = [ xxd ];
+-
+-  makeFlags = [ "PREFIX=$(out)" ];
+-
+-  meta = {
+-    description = "A purely functional dialect of Lisp";
+-    homepage = "https://yuriy-chumak.github.io/ol/";
+-    license = with lib.licenses; [ mit lgpl3Only ]; # dual licensed
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ nagy ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 573dbfd78d5b..e6b438fd50bf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3306,8 +3306,6 @@ with pkgs;
+ 
+   owl-lisp = callPackage ../development/compilers/owl-lisp { };
+ 
+-  otus-lisp = callPackage ../development/compilers/otus-lisp { };
+-
+   ascii = callPackage ../tools/text/ascii { };
+ 
+   asciinema = callPackage ../tools/misc/asciinema { };

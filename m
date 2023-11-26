@@ -1,28 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nikto: 2.2.0 -> 2.5.0
-Date: Sun, 26 Nov 2023 09:32:35 +0000
-Message-ID: <269949.c1826734613@nixpkgs.nixlore.dev>
-In-Reply-To: <269949@nixpkgs.nixlore.dev>
-References: <269949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.5.1 -> 4.5.2
+Date: Sun, 26 Nov 2023 09:38:20 +0000
+Message-ID: <270035.c1826735706@nixpkgs.nixlore.dev>
+In-Reply-To: <270035@nixpkgs.nixlore.dev>
+References: <270035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269949#issuecomment-1826734613
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270035#issuecomment-1826735706
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me on x86-64 as well.
+Result of `nixpkgs-review pr 270035` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```bash
-...ew/pr-269949-1]$ ./results/nikto/bin/nikto -h 192.168.1.1
-- Nikto v2.5.0
----------------------------------------------------------------------------
-+ Target IP:          192.168.1.1
-+ Target Hostname:    192.168.1.1
-+ Target Port:        80
-+ Start Time:         2023-11-26 10:31:50 (GMT1)
----------------------------------------------------------------------------
-+ Server: No banner retrieved
-[...]
-``
+  2 packages built:
+
+- webcord
+- webcord-vencord

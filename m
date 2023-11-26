@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.aiolifx-themes: 0.4.9 -> 0.4.10
-Date: Sun, 26 Nov 2023 22:12:33 +0000
-Message-ID: <270178.merged.1701036753@nixpkgs.nixlore.dev>
-In-Reply-To: <270178@nixpkgs.nixlore.dev>
-References: <270178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.95.1 -> 1.96.1
+Date: Sun, 26 Nov 2023 22:15:05 +0000
+Message-ID: <270264.c1826912504@nixpkgs.nixlore.dev>
+In-Reply-To: <270264@nixpkgs.nixlore.dev>
+References: <270264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270178
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270264#issuecomment-1826912504
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64b86e474114f7c6135fbb58fd4753595a0b1510.
+The nixos test should be failing due to the now enforced tls certificate check in synapse cli tools (at least this was the case on my last attempt)

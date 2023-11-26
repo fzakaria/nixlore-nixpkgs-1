@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metabase: 0.47.6 -> 0.47.8
-Date: Sun, 26 Nov 2023 21:25:49 +0000
-Message-ID: <270017.merged.1701033949@nixpkgs.nixlore.dev>
-In-Reply-To: <270017@nixpkgs.nixlore.dev>
-References: <270017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] skytemple: 1.5.5 -> 1.6.0
+Date: Sun, 26 Nov 2023 21:37:27 +0000
+Message-ID: <269695.c1826904010@nixpkgs.nixlore.dev>
+In-Reply-To: <269695@nixpkgs.nixlore.dev>
+References: <269695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270017
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269695#issuecomment-1826904010
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 804e88afeeca755b8d76ba8cc57fb2a2aca8a943.
+Testing if setuptools_dso builds after applying a patch for aarch64 support.
+
+@ofborg build python3Packages.setuptools_dso

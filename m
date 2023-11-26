@@ -1,47 +1,70 @@
-From: "rake5k" <rake5k@users.noreply.github.com>
+From: "Christian Harke" <christian@harke.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spectrwm: unstable-2023-05-07 -> 3.5.1
-Date: Sun, 26 Nov 2023 16:30:06 +0000
-Message-ID: <270187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: christianharke -> rake5k
+Date: Sun, 26 Nov 2023 16:30:07 +0000
+Message-ID: <270187.patch.916666515a94@nixpkgs.nixlore.dev>
+In-Reply-To: <270187@nixpkgs.nixlore.dev>
+References: <270187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270187/commits/916666515a9418eafb503f0092c1bcf5fb855f56
 X-GitHub-Login: rake5k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+I changed my GH user handle in the meantime, this fixes the discrepancy
+stemming from it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270187
-base-commit: 12bfe1a0ac0e77542bc74135d1f03951c9b4ca02
+ maintainers/maintainer-list.nix                | 18 +++++++++---------
+ .../window-managers/spectrwm/default.nix       |  2 +-
+ 2 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 141a79b38442..c238ea456295 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3259,15 +3259,6 @@
+     githubId = 1103294;
+     name = "Christopher Rosset";
+   };
+-  christianharke = {
+-    email = "christian@harke.ch";
+-    github = "rake5k";
+-    githubId = 13007345;
+-    name = "Christian Harke";
+-    keys = [{
+-      fingerprint = "4EBB 30F1 E89A 541A A7F2  52BE 830A 9728 6309 66F4";
+-    }];
+-  };
+   christophcharles = {
+     github = "christophcharles";
+     githubId = 23055925;
+@@ -14986,6 +14977,15 @@
+     githubId = 314564;
+     name = "Ryan Lahfa";
+   };
++  rake5k = {
++    email = "christian@harke.ch";
++    github = "rake5k";
++    githubId = 13007345;
++    name = "Christian Harke";
++    keys = [{
++      fingerprint = "4EBB 30F1 E89A 541A A7F2 52BE 830A 9728 6309 66F4";
++    }];
++  };
+   rakesh4g = {
+     email = "rakeshgupta4u@gmail.com";
+     github = "Rakesh4G";
+diff --git a/pkgs/applications/window-managers/spectrwm/default.nix b/pkgs/applications/window-managers/spectrwm/default.nix
+index 7c4a1faddb31..ac7f559f8a6b 100644
+--- a/pkgs/applications/window-managers/spectrwm/default.nix
++++ b/pkgs/applications/window-managers/spectrwm/default.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     description = "A tiling window manager";
+     homepage    = "https://github.com/conformal/spectrwm";
+-    maintainers = with maintainers; [ christianharke ];
++    maintainers = with maintainers; [ rake5k ];
+     license     = licenses.isc;
+     platforms   = platforms.all;
+ 

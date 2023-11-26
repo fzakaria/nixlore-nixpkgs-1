@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Build Nim packages with lockfiles, remove nimPackages
-Date: Sun, 26 Nov 2023 12:34:21 +0000
-Message-ID: <268685.rc1405391170@nixpkgs.nixlore.dev>
-In-Reply-To: <268685.rc1405057338@nixpkgs.nixlore.dev>
-References: <268685@nixpkgs.nixlore.dev> <268685.rc1405057338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesonlsp: init at 4.2.2
+Date: Sun, 26 Nov 2023 13:11:25 +0000
+Message-ID: <269042.c1826781048@nixpkgs.nixlore.dev>
+In-Reply-To: <269042@nixpkgs.nixlore.dev>
+References: <269042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685#discussion_r1405391170
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269042#issuecomment-1826781048
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/nim.section.md b/doc/languages-frameworks/nim.section.md
-
-I imagine 24.05 since the branchoff has already happened
+Added those as runtime dependencies.

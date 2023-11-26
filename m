@@ -1,17 +1,20 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] photofield: 0.11.0 -> 0.13.0
-Date: Sun, 26 Nov 2023 20:12:35 +0000
-Message-ID: <270015.r1749409712@nixpkgs.nixlore.dev>
-In-Reply-To: <270015@nixpkgs.nixlore.dev>
-References: <270015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages: bump the default 11 -> 12
+Date: Sun, 26 Nov 2023 20:18:25 +0000
+Message-ID: <269639.c1826886274@nixpkgs.nixlore.dev>
+In-Reply-To: <269639@nixpkgs.nixlore.dev>
+References: <269639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270015#pullrequestreview-1749409712
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269639#issuecomment-1826886274
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+This is how I tested TensorRT when first adding it to `nixpkgs`, if you want to test without having to wait for me.
+```console
+$ NIX_PATH=nixpkgs=$PWD NIXPKGS_ALLOW_UNFREE=1 nix-shell -p 'python310.withPackages (pypkgs: [ pypkgs.tensorrt ])'
+$ python3 -c 'import tensorrt; assert tensorrt.Builder(tensorrt.Logger())'
+```
+I think it would be the same, only with `python311` in place of `python310` now.

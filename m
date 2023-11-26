@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.pop-shell: unstable-2023-04-27 -> unstable-2023-11-10
-Date: Sun, 26 Nov 2023 08:43:39 +0000
-Message-ID: <269893.c1826724650@nixpkgs.nixlore.dev>
-In-Reply-To: <269893@nixpkgs.nixlore.dev>
-References: <269893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Avoid some list allocations in check-meta when checking licenses
+Date: Sun, 26 Nov 2023 08:47:48 +0000
+Message-ID: <269782.c1826725413@nixpkgs.nixlore.dev>
+In-Reply-To: <269782@nixpkgs.nixlore.dev>
+References: <269782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269893#issuecomment-1826724650
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269782#issuecomment-1826725413
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #270063
+In a quest to find more systemic ways to do these optimizations: could singleton lists be special cased in the interpreter to improve performance?

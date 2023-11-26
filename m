@@ -1,43 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "olafklingt" <olafklingt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.imap-tools: 1.4.0 -> 1.5.0
-Date: Sun, 26 Nov 2023 23:00:00 +0000
-Message-ID: <270293.patch.42761d63ddd5@nixpkgs.nixlore.dev>
-In-Reply-To: <270293@nixpkgs.nixlore.dev>
-References: <270293@nixpkgs.nixlore.dev>
+Subject: Documentation: pkgs.nixos
+Date: Sun, 26 Nov 2023 23:01:50 +0000
+Message-ID: <270294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270293/commits/42761d63ddd59f8871393448d5af6bfeeb0866b2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270294
+X-GitHub-Login: olafklingt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ikvk/imap_tools/compare/refs/tags/v1.4.0...v1.5.0
+## Problem
 
-Changelog: https://github.com/ikvk/imap_tools/blob/v1.5.0/docs/release_notes.rst
+[pkgs.nixos](https://github.com/NixOS/nixpkgs/blob/627af21e87ce5d6a456f485292ac4ac2bc1f469f/pkgs/top-level/all-packages.nix#L40671C10-L40671C10) is missing documentaiton
+
+## Proposal
+
+it should be documented in the nixpkgs manual but where?
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/development/python-modules/imap-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/imap-tools/default.nix b/pkgs/development/python-modules/imap-tools/default.nix
-index 94f2257cc12c..6f9182bc1220 100644
---- a/pkgs/development/python-modules/imap-tools/default.nix
-+++ b/pkgs/development/python-modules/imap-tools/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "imap-tools";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   disabled = pythonOlder "3.5";
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "ikvk";
-     repo = "imap_tools";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-bTYfAXc/2bRj8TBd9mmg0EGjUcUu6aiZXl8MF0+1xcs=";
-+    hash = "sha256-kY6Y8Uu1HwSkcmlKL5+zPh4n+4mofX2aoPVXAZvInlI=";
-   };
- 
-   nativeCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/270294

@@ -1,94 +1,83 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "caldwell" <caldwell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/acme: add syntax highlighting to code blocks
-Date: Sun, 26 Nov 2023 18:52:56 +0000
-Message-ID: <270224.patch.5a64fb279993@nixpkgs.nixlore.dev>
-In-Reply-To: <270224@nixpkgs.nixlore.dev>
-References: <270224@nixpkgs.nixlore.dev>
+Subject: nixos/telegraf: Missing path for `smartctl` (from the `smartmontools` package)
+Date: Sun, 26 Nov 2023 18:53:31 +0000
+Message-ID: <270225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270224/commits/5a64fb279993d632a4866c16e26aa14e5769d903
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270225
+X-GitHub-Login: caldwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/acme/default.md | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+### Describe the bug
+I added the `smart` input plugin to telegraf in nixos:
+```nix
+  services.telegraf.enable = true;
+  services.telegraf.extraConfig = {
+    outputs = {
+      ...snip...
+    };
+    inputs = {
+      cpu = { };
+      disk = { };
+      diskio = { };
+      kernel = { };
+      mem = { };
+      processes = { };
+      smart = { };
+      swap = { };
+      system = { };
+      net = { };
+    };
+  };
+```
 
-diff --git a/nixos/modules/security/acme/default.md b/nixos/modules/security/acme/default.md
-index 31548ad181a7..51ee0428d84e 100644
---- a/nixos/modules/security/acme/default.md
-+++ b/nixos/modules/security/acme/default.md
-@@ -45,7 +45,7 @@ placeholder certificates in place of the real ACME certs. The placeholder
- certs are overwritten when the ACME certs arrive. For
- `foo.example.com` the config would look like this:
- 
--```
-+```nix
- security.acme.acceptTerms = true;
- security.acme.defaults.email = "admin+acme@example.com";
- services.nginx = {
-@@ -88,7 +88,7 @@ This example uses a vhost called `certs.example.com`, with
- the intent that you will generate certs for all your vhosts and redirect
- everyone to HTTPS.
- 
--```
-+```nix
- security.acme.acceptTerms = true;
- security.acme.defaults.email = "admin+acme@example.com";
- 
-@@ -136,7 +136,7 @@ services.httpd = {
- 
- Now you need to configure ACME to generate a certificate.
- 
--```
-+```nix
- security.acme.certs."foo.example.com" = {
-   webroot = "/var/lib/acme/.challenges";
-   email = "foo@example.com";
-@@ -167,7 +167,7 @@ see the [lego docs](https://go-acme.github.io/lego/dns/)
- for provider/server specific configuration values. For the sake of these
- docs, we will provide a fully self-hosted example using bind.
- 
--```
-+```nix
- services.bind = {
-   enable = true;
-   extraConfig = ''
-@@ -199,7 +199,7 @@ The {file}`dnskeys.conf` and {file}`certs.secret`
- must be kept secure and thus you should not keep their contents in your
- Nix config. Instead, generate them one time with a systemd service:
- 
--```
-+```nix
- systemd.services.dns-rfc2136-conf = {
-   requiredBy = ["acme-example.com.service" "bind.service"];
-   before = ["acme-example.com.service" "bind.service"];
-@@ -250,7 +250,7 @@ first, however instead of setting the options for one certificate
- you will set them as defaults
- (e.g. [](#opt-security.acme.defaults.dnsProvider)).
- 
--```
-+```nix
- # Configure ACME appropriately
- security.acme.acceptTerms = true;
- security.acme.defaults.email = "admin+acme@example.com";
-@@ -287,7 +287,7 @@ There is no way to change the user the ACME module uses (it will always be
- Below is an example configuration for OpenSMTPD, but this pattern
- can be applied to any service.
- 
--```
-+```nix
- # Configure ACME however you like (DNS or HTTP validation), adding
- # the following configuration for the relevant certificate.
- # Note: You cannot use `systemctl reload` here as that would mean
-@@ -340,7 +340,7 @@ to be regenerated. In this scenario lego will produce the error `JWS verificatio
- The solution is to simply delete the associated accounts file and
- re-run the affected service(s).
- 
--```
-+```shell
- # Find the accounts folder for the certificate
- systemctl cat acme-example.com.service | grep -Po 'accounts/[^:]*'
- export accountdir="$(!!)"
+The telegraf systemd service fails to start, giving this error in the journal:
+```
+Nov 26 09:18:43 la telegraf[2404903]: 2023-11-26T17:18:43Z E! [telegraf] Error running agent: could not initialize input inputs.smart: smartctl not found: verify that smartctl is installed and it is in your PATH (or specified in config): provided path does not exist: []
+Nov 26 09:18:43 la systemd[1]: telegraf.service: Main process exited, code=exited, status=1/FAILURE
+Nov 26 09:18:43 la systemd[1]: telegraf.service: Failed with result 'exit-code'.
+Nov 26 09:18:43 la systemd[1]: telegraf.service: Scheduled restart job, restart counter is at 5.
+Nov 26 09:18:43 la systemd[1]: Stopped Telegraf Agent.
+Nov 26 09:18:43 la systemd[1]: telegraf.service: Start request repeated too quickly.
+Nov 26 09:18:43 la systemd[1]: telegraf.service: Failed with result 'exit-code'.
+Nov 26 09:18:43 la systemd[1]: Failed to start Telegraf Agent.
+```
+
+It appears as if the path is not being set up right when `smart` is enabled.
+
+I found [this discussion](https://discourse.nixos.org/t/telegraf-does-not-find-pgrep-is-it-packaged-wrongly/33381/4) and was able adapt the workaround mentioned there:
+
+```nix
+  systemd.services.telegraf.path = with pkgs; [
+    smartmontools
+  ];
+```
+
+### Expected behavior
+It would be nicer if it automatically added the path when the user enables the `smart` input plugin. Something like #256928.
+
+### Notify maintainers
+@mic92 @roblabla @timstott @zowoq
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.113, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270225

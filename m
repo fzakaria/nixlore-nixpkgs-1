@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numix-icon-theme-square: 23.10.09 -> 23.11.11
-Date: Sun, 26 Nov 2023 15:53:12 +0000
-Message-ID: <270053.merged.1701013992@nixpkgs.nixlore.dev>
-In-Reply-To: <270053@nixpkgs.nixlore.dev>
-References: <270053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.5.1 -> 4.5.2
+Date: Sun, 26 Nov 2023 15:55:49 +0000
+Message-ID: <270035.merged.1701014149@nixpkgs.nixlore.dev>
+In-Reply-To: <270035@nixpkgs.nixlore.dev>
+References: <270035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270035
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ff869a109f38a5cf44397492ee977010cc23537.
+Merged into master as 7e97af288adc09a76e91bcd1e4e43b699ae3dad7.

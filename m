@@ -1,42 +1,86 @@
-From: "4JX" <4JX@users.noreply.github.com>
+From: "4JX" <79868816+4JX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.arcmenu: 44 -> 52
-Date: Sun, 26 Nov 2023 13:46:03 +0000
-Message-ID: <270142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.arcmenu: 44 -> 52
+Date: Sun, 26 Nov 2023 13:46:04 +0000
+Message-ID: <270142.patch.b59ed689c4bd@nixpkgs.nixlore.dev>
+In-Reply-To: <270142@nixpkgs.nixlore.dev>
+References: <270142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270142/commits/b59ed689c4bd5bc8394734def7edff7ef602ed7d
 X-GitHub-Login: 4JX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Version `44` no longer works on GNOME 45 so its due time for an update. Patch was adapted from the logic of https://github.com/NixOS/nixpkgs/commit/64fb2f4bf2549fa3ba28e1275fd1b3a3ae8c3a4d, there's probably a cleaner way to do this without repetition, but it works.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270142
-base-commit: a7b439681fd66a4758924f8dd0696ad2b75be3fb
+ .../gnome/extensions/arcmenu/default.nix      |  6 +--
+ .../gnome/extensions/arcmenu/fix_gmenu.patch  | 41 ++++++++++++++-----
+ 2 files changed, 34 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/arcmenu/default.nix b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
+index 8a0c7c29deb6..a4e1fea6931c 100644
+--- a/pkgs/desktops/gnome/extensions/arcmenu/default.nix
++++ b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-arcmenu";
+-  version = "44";
++  version = "52";
+ 
+   src = fetchFromGitLab {
+     owner = "arcmenu";
+     repo = "ArcMenu";
+-    rev = "v44.1";
+-    sha256 = "sha256-+aPBRxjL5lgdm96SbRZnp+9o9nl2N8Rb3dehMAv883c=";
++    rev = "v${version}";
++    sha256 = "sha256-nZRdNkS4JfSwtqQsROKa1+eqcgwMQwVsqgeWVPpZIi0=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch b/pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch
+index 3fd46e080649..a61eda35636c 100644
+--- a/pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch
++++ b/pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch
+@@ -1,10 +1,31 @@
+---- a/extension.js
+-+++ b/extension.js
+-@@ -20,6 +20,8 @@
+- const ExtensionUtils = imports.misc.extensionUtils;
+- const Me = ExtensionUtils.getCurrentExtension();
+-
+-+imports.gi.GIRepository.Repository.prepend_search_path('@gmenu_path@');
+-+
+- const Constants = Me.imports.constants;
+- const Controller = Me.imports.controller;
++--- a/menuWidgets.js
+++++ b/menuWidgets.js
++@@ -3,7 +3,11 @@ 
++ import Atk from 'gi://Atk';
++ import Clutter from 'gi://Clutter';
++ import Gio from 'gi://Gio';
++ import GLib from 'gi://GLib';
++-import GMenu from 'gi://GMenu';
+++
+++import GIRepository from 'gi://GIRepository';
+++GIRepository.Repository.prepend_search_path('@gmenu_path@');
+++const {default: GMenu} = await import('gi://GMenu');
+++
++ import GObject from 'gi://GObject';
++ import Graphene from 'gi://Graphene';
++ import Pango from 'gi://Pango';
++--- a/menulayouts/baseMenuLayout.js
+++++ b/menulayouts/baseMenuLayout.js
++@@ -1,7 +1,11 @@
++ import Clutter from 'gi://Clutter';
++ import Gio from 'gi://Gio';
++ import GLib from 'gi://GLib';
++-import GMenu from 'gi://GMenu';
+++
+++import GIRepository from 'gi://GIRepository';
+++GIRepository.Repository.prepend_search_path('@gmenu_path@');
+++const {default: GMenu} = await import('gi://GMenu');
+++
++ import GObject from 'gi://GObject';
++ import Shell from 'gi://Shell';
++ import St from 'gi://St';

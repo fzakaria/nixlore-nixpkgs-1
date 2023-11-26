@@ -1,16 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osquery: Apply unreleased upstream patch to build using Clang 16
-Date: Sun, 26 Nov 2023 12:42:25 +0000
-Message-ID: <270101.c1826774227@nixpkgs.nixlore.dev>
-In-Reply-To: <270101@nixpkgs.nixlore.dev>
-References: <270101@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cardano-node
+Date: Sun, 26 Nov 2023 12:46:17 +0000
+Message-ID: <270118.c1826775230@nixpkgs.nixlore.dev>
+In-Reply-To: <270118@nixpkgs.nixlore.dev>
+References: <270118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270101#issuecomment-1826774227
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270118#issuecomment-1826775230
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build osquery
-@ofborg test osquery
+just fyi, for now you can use the upstream as a flake :) https://github.com/input-output-hk/cardano-node/blob/master/flake.nix
+
+looks like they already provide package + nixos modules

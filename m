@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayfx: wrap like sway
-Date: Sun, 26 Nov 2023 18:31:36 +0000
-Message-ID: <270013.c1826863215@nixpkgs.nixlore.dev>
-In-Reply-To: <270013@nixpkgs.nixlore.dev>
-References: <270013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-render-docs: take header and footer on CLI
+Date: Sun, 26 Nov 2023 18:35:23 +0000
+Message-ID: <269942.merged.1701023723@nixpkgs.nixlore.dev>
+In-Reply-To: <269942@nixpkgs.nixlore.dev>
+References: <269942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270013#issuecomment-1826863215
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269942
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also blocks Hydra's eval.  Consequently things don't build and `nixos-unstable` channel won't advance.
+Merged into master as 0efe7d42dcf0b6fde5577e20bbe99dcf562fc855.

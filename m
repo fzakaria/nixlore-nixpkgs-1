@@ -1,30 +1,17 @@
-From: "Benoit de Chezelles" <bew@users.noreply.github.com>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jo: add meta.mainProgram
-Date: Sun, 26 Nov 2023 19:13:29 +0000
-Message-ID: <270235.patch.eb6d53c50440@nixpkgs.nixlore.dev>
-In-Reply-To: <270235@nixpkgs.nixlore.dev>
-References: <270235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kapacitor: fix build of embedded `libflux` dependency with current rust
+Date: Sun, 26 Nov 2023 19:13:48 +0000
+Message-ID: <270233.c1826872352@nixpkgs.nixlore.dev>
+In-Reply-To: <270233@nixpkgs.nixlore.dev>
+References: <270233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270235/commits/eb6d53c504407c878ae238b90a393eb23bc32b90
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270233#issuecomment-1826872352
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/jo/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@offlinehacker @totoroot 
 
-diff --git a/pkgs/development/tools/jo/default.nix b/pkgs/development/tools/jo/default.nix
-index 4145fca812c9..06c4fa6477ff 100644
---- a/pkgs/development/tools/jo/default.nix
-+++ b/pkgs/development/tools/jo/default.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A small utility to create JSON objects";
-     homepage = "https://github.com/jpmens/jo";
-+    mainProgram = "jo";
-     license = licenses.gpl2Plus;
-     maintainers = [maintainers.markus1189];
-     platforms = platforms.all;
+I hope this is an adequate measure to get rid of the build error. If you know of a better fix (or way to include the patch), please let me know :)

@@ -1,52 +1,167 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/attrsets: Add `imapAttrs` and `imapAttrs'`
-Date: Sun, 26 Nov 2023 05:26:51 +0000
-Message-ID: <270049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/attrsets: Add imap0Attrs and imap0Attrs'
+Date: Sun, 26 Nov 2023 05:26:52 +0000
+Message-ID: <270049.patch.6d87d0454381@nixpkgs.nixlore.dev>
+In-Reply-To: <270049@nixpkgs.nixlore.dev>
+References: <270049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270049/commits/6d87d04543816897ebf63072d670b2d90531b723
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As wished by @infinisil in #197004 I'm splitting each function into other PRs to merge incrementally.
-
-Main changes from #197004 is that I'm no longer including them in `lib/default.nix` ref: #266103
-And I've added types and tests.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Co-authored-by: h7x4 <h7x4@nani.wtf>
+Co-authored-by: Silvan Mosberger <silvan.mosberger@moduscreate.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270049
-base-commit: 9bdcfbf9915d75a96cbccc4daa9b2185b9918643
+ lib/attrsets.nix   | 80 ++++++++++++++++++++++++++++++++++++++++++++++
+ lib/tests/misc.nix | 37 +++++++++++++++++++++
+ 2 files changed, 117 insertions(+)
+
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index d47e72bb2910..89eac87d33a3 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -28,6 +28,7 @@ let
+     groupBy
+     take
+     foldl
++    imap0
+     ;
+ in
+ 
+@@ -1054,6 +1055,85 @@ rec {
+   */
+   mapAttrs' = f: set: listToAttrs (mapAttrsToList f set);
+ 
++  /*
++    Map the values of an attribute set to the result of
++    calling a function on each attribute.
++
++    The function takes three positional arguments:
++    1. (Int): The attribute's alphabetical index (starting at 0).
++    2. (String): The attribute's name
++    3. (Any): The attribute's value.
++
++    This function is similar to [`builtins.mapAttrs`](https://nixos.org/manual/nix/stable/language/builtins.html#builtins-mapAttrs)
++    but additionally passes the index to the function.
++
++    # Inputs
++
++    `f`
++
++    : A function to use when mapping over the attributes
++
++    `set`
++
++    : The set to map over
++
++    # Type
++      imap0Attrs :: (Int -> String -> a -> b) -> { ... :: a } -> { ... :: b }
++
++    # Examples
++    :::{.example}
++    ## Simple example
++    ```nix
++      imap0Attrs (i: name: value: value + i)
++         { a = 1; b = 1; c = 1; }
++      => { a = 1; b = 2; c = 3; }
++    ```
++
++    :::
++  */
++  imap0Attrs =
++    f: set: listToAttrs (imap0 (i: attr: nameValuePair attr (f i attr set.${attr})) (attrNames set));
++
++  /*
++    Map the names and values of an attribute set to a new set using a function.
++
++    The function takes three positional arguments
++
++    1. (Int): The attribute's alphabetical index
++    2. (String): The attribute's name
++    3. (Any): The attribute's value
++
++    and should output a name value pair like `{ name = "a-new-name", value = "any value"}`.
++    You can use a function like `NameValuePair`.
++
++    This function is similar to `lib.mapAttrs'` but addtionally passes the index to the function.
++
++    # Inputs
++
++    `f`
++
++    : A function taking three arguments and returning a name value pair `{name :: String; value:: Any}`
++
++    `set`
++
++    : The set to map over
++
++    # Type
++       imap0Attrs' :: (Int -> String -> { ... :: a } -> {name :: String; value:: b}) -> { ... :: a } -> { ... :: b}
++
++    # Example
++    :::{.example}
++    ## Simple example
++
++    ```
++      imap0Attrs' (i: name: value: nameValuePair "${name}${toString i}" (value + i))
++         { a = 2; b = 3; }
++      => { a0 = 2; b1 = 4 }
++    ```
++    :::
++  */
++  imap0Attrs' = f: set: listToAttrs (imap0 (i: attr: f i attr set.${attr}) (attrNames set));
++
+   /**
+     Call a function for each attribute in the given set and return
+     the result in a list.
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index bb5603de75bd..593e74c1eedc 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -1639,6 +1639,43 @@ runTests {
+     };
+   };
+ 
++  testImap0Attrs = {
++    expr =
++      attrsets.imap0Attrs
++        (
++          i: name: value:
++          value + i
++        )
++        {
++          a = 1;
++          b = 2;
++          c = 3;
++        };
++    expected = {
++      a = 1;
++      b = 3;
++      c = 5;
++    };
++  };
++  testImapAttrsPrime = {
++    expr =
++      attrsets.imap0Attrs'
++        (
++          i: name: value:
++          nameValuePair "${name}${toString i}" (value + i)
++        )
++        {
++          a = 1;
++          b = 2;
++          c = 3;
++        };
++    expected = {
++      a0 = 1;
++      b1 = 3;
++      c2 = 5;
++    };
++  };
++
+   testListCommonPrefixExample1 = {
+     expr = lists.commonPrefix [ 1 2 3 4 5 6 ] [ 1 2 4 8 ];
+     expected = [

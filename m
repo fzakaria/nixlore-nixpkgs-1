@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: fix disabling Geo location
-Date: Sun, 26 Nov 2023 16:03:14 +0000
-Message-ID: <269573.c1826822110@nixpkgs.nixlore.dev>
-In-Reply-To: <269573@nixpkgs.nixlore.dev>
-References: <269573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stargazer: 1.0.5 -> 1.1.0
+Date: Sun, 26 Nov 2023 16:03:25 +0000
+Message-ID: <269766.c1826822159@nixpkgs.nixlore.dev>
+In-Reply-To: <269766@nixpkgs.nixlore.dev>
+References: <269766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269573#issuecomment-1826822110
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269766#issuecomment-1826822159
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> Could you add the nixos test to `passthru.tests` please?
+
+Done! I think. This is my first time hearing of `passthru.tests`.

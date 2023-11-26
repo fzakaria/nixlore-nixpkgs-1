@@ -1,39 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_vcv-rack_2.4.0_=E2=86=92_2.4.1?=
-Date: Sun, 26 Nov 2023 17:24:02 +0000
-Message-ID: <270200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] jellyfin-web: 10.8.11 -> 10.8.12
+Date: Sun, 26 Nov 2023 17:25:04 +0000
+Message-ID: <270104.merged.1701019504@nixpkgs.nixlore.dev>
+In-Reply-To: <270104@nixpkgs.nixlore.dev>
+References: <270104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270200
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270104
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: vcv-rack
-- Latest released version: 2.4.1
-- Current version on the unstable channel: 2.4.0
-- Current version on the stable/release channel: 2.3.0
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@nathyong  
-@jpotier  
-@ddelabru  
-
-https://github.com/VCVRack/Rack/blob/v2/CHANGELOG.md#241-2023-08-24
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
-**Priorities**
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/270200
+Merged into release-23.11 as d509d3db16a5d59d2fcb37c976d051f1d92b485a.

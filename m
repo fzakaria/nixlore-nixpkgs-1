@@ -1,15 +1,15 @@
-From: "vancluever" <vancluever@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xscreensaver: Add service module and suid wrapper patch
-Date: Sat, 25 Nov 2023 19:37:10 +0000
-Message-ID: <267697.c1826405767@nixpkgs.nixlore.dev>
-In-Reply-To: <267697@nixpkgs.nixlore.dev>
-References: <267697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix_workspace: 23.07.0 -> 23.09.0
+Date: Sun, 26 Nov 2023 18:01:00 +0000
+Message-ID: <267562.c1826848558@nixpkgs.nixlore.dev>
+In-Reply-To: <267562@nixpkgs.nixlore.dev>
+References: <267562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267697#issuecomment-1826405767
-X-GitHub-Login: vancluever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267562#issuecomment-1826848558
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the support in this @AndersonTorres and @7c6f434c!
+I just force-pushed to resolve the merge conflict. I believe this PR is good to merge :-)

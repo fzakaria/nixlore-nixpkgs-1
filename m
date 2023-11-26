@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pyregion: 2.1.1 -> 2.2.0; fix darwin build
-Date: Sun, 26 Nov 2023 04:35:53 +0000
-Message-ID: <270042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pyregion: 2.1.1 -> 2.2.0; fix darwin build
+Date: Sun, 26 Nov 2023 04:35:54 +0000
+Message-ID: <270042.patch.83263612a9f1@nixpkgs.nixlore.dev>
+In-Reply-To: <270042@nixpkgs.nixlore.dev>
+References: <270042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270042/commits/83263612a9f10213d50fb248f75d14af7a3a1589
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,141 +14,115 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/astropy/pyregion/blob/2.2.0/CHANGES.rst
 
-add -Wno-error=int-conversion for clang to not error out on cython generated code. (code returns NULL rather than 0). gcc warns but does not error.
-
-- enable all unit tests for darwin
-- cleanup the propagatedBuildInputs
-- remove stale substitueInPlace
-
-ZHF: #265948
-https://hydra.nixos.org/build/241194996
-
-darwin failures due to https://hydra.nixos.org/build/241694951 which will be fixed when this and #270027 are merged
-
-Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages failed to build:
-
-- python310Packages.aplpy
-- python310Packages.aplpy.dist
-- python310Packages.glueviz
-- python310Packages.glueviz.dist
-- python310Packages.pvextractor
-- python310Packages.pvextractor.dist
-- python310Packages.spectral-cube
-- python310Packages.spectral-cube.dist
-- python311Packages.aplpy
-- python311Packages.aplpy.dist
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
-
-  4 packages built:
-
-- python310Packages.pyregion
-- python310Packages.pyregion.dist
-- python311Packages.pyregion
-- python311Packages.pyregion.dist
-
-<hr>
-
-with this PR and #270027 all packages build
-
-Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  28 packages built:
-
-- python310Packages.aplpy
-- python310Packages.aplpy.dist
-- python310Packages.astropy-healpix
-- python310Packages.astropy-healpix.dist
-- python310Packages.glueviz
-- python310Packages.glueviz.dist
-- python310Packages.pvextractor
-- python310Packages.pvextractor.dist
-- python310Packages.pyregion
-- python310Packages.pyregion.dist
-- python310Packages.reproject
-- python310Packages.reproject.dist
-- python310Packages.spectral-cube
-- python310Packages.spectral-cube.dist
-- python311Packages.aplpy
-- python311Packages.aplpy.dist
-- python311Packages.astropy-healpix
-- python311Packages.astropy-healpix.dist
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python311Packages.pyregion
-- python311Packages.pyregion.dist
-- python311Packages.reproject
-- python311Packages.reproject.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
-
-<hr>
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  20 packages built:
-
-- python310Packages.aplpy
-- python310Packages.aplpy.dist
-- python310Packages.glueviz
-- python310Packages.glueviz.dist
-- python310Packages.pvextractor
-- python310Packages.pvextractor.dist
-- python310Packages.pyregion
-- python310Packages.pyregion.dist
-- python310Packages.spectral-cube
-- python310Packages.spectral-cube.dist
-- python311Packages.aplpy
-- python311Packages.aplpy.dist
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python311Packages.pyregion
-- python311Packages.pyregion.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+add -Wno-error=int-conversion for clang to not error out on generated
+code. (code returns NULL rather than 0). gcc warns but does not error.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270042
-base-commit: 46e11ae73d8b8afaa10afe62b143ffb16775b263
+ .../python-modules/pyregion/default.nix       | 64 +++++++++----------
+ 1 file changed, 30 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyregion/default.nix b/pkgs/development/python-modules/pyregion/default.nix
+index 30c63528514f..6f1affd9063e 100644
+--- a/pkgs/development/python-modules/pyregion/default.nix
++++ b/pkgs/development/python-modules/pyregion/default.nix
+@@ -3,64 +3,59 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , fetchpatch
+-, pyparsing
+-, numpy
++# needed to build
+ , cython
++, oldest-supported-numpy
++, setuptools
++, setuptools-scm
++, wheel
++# needed to run
+ , astropy
+-, astropy-helpers
++, numpy
++, pyparsing
++# needed to check
+ , pytestCheckHook
+ , pytest-astropy
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyregion";
+-  version = "2.1.1";
++  version = "2.2.0";
++  pyproject = true;
+ 
+   # pypi src contains cython-produced .c files which don't compile
+   # with python3.9
+   src = fetchFromGitHub {
+     owner = "astropy";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-xo+XbBJ2HKql9rd7Ma84JofRg8M4u6vmz44Qo8JhEBc=";
++    rev = version;
++    hash = "sha256-r2STKnZwNvonXATrQ5q9NVD9QftlWI1RWl4F+GZSxVg=";
++  };
++
++  env = {
++    SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  } // lib.optionalAttrs stdenv.cc.isClang {
++    # Try to remove on next update.  generated code returns a NULL in a
++    # function where an int is expected.
++    NIX_CFLAGS_COMPILE = "-Wno-error=int-conversion";
+   };
+ 
+   propagatedBuildInputs = [
+-    pyparsing
+-    numpy
+     astropy
+-    cython
++    numpy
++    pyparsing
+   ];
+ 
+-  # Upstream patches needed for the tests to pass
+-  # See https://github.com/astropy/pyregion/pull/157/
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/astropy/pyregion/pull/157/commits/082649730d353a0d0c0ee9619be1aa501aabba62.patch";
+-      hash = "sha256-4mHZt3S29ZfK+QKavm6DLBwVxGl/ga7W7GEcQ5ewxuo=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/astropy/pyregion/pull/157/commits/c448a465dd56887979da62aec6138fc89bb37b19.patch";
+-      hash = "sha256-GEtvScmVbAdE4E5Xx0hNOPommvzcnJ3jNZpBmY3PbyE=";
+-    })
++  nativeBuildInputs = [
++    cython
++    oldest-supported-numpy
++    setuptools
++    setuptools-scm
++    wheel
+   ];
+ 
+-  nativeBuildInputs = [ astropy-helpers cython ];
+-
+   nativeCheckInputs = [ pytestCheckHook pytest-astropy ];
+ 
+-  disabledTests = lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-    # Skipping 2 tests because it's failing. Domain knowledge was unavailable on decision.
+-    # Error logs: https://gist.github.com/superherointj/3f616f784014eeb2e3039b0f4037e4e9
+-    "test_calculate_rotation_angle"
+-    "test_region"
+-  ];
+-
+-  # Disable automatic update of the astropy-helper module
+-  postPatch = ''
+-    substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
+-  '';
+-
+   # Tests must be run in the build directory
+   preCheck = ''
+     pushd build/lib.*
+@@ -70,6 +65,7 @@ buildPythonPackage rec {
+   '';
+ 
+   meta = with lib; {
++    changelog = "https://github.com/astropy/pyregion/blob/${version}/CHANGES.rst";
+     description = "Python parser for ds9 region files";
+     homepage = "https://github.com/astropy/pyregion";
+     license = licenses.mit;

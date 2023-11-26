@@ -1,41 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.attrsets.matchAttrs: Avoid some list allocations when walking structure
-Date: Sun, 26 Nov 2023 19:06:17 +0000
-Message-ID: <269552.rc1405461270@nixpkgs.nixlore.dev>
-In-Reply-To: <269552.patch.013a0a1357c4@nixpkgs.nixlore.dev>
-References: <269552@nixpkgs.nixlore.dev> <269552.patch.013a0a1357c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kamailio: 5.7.2 -> 5.7.3, refactor expression
+Date: Sun, 26 Nov 2023 19:09:04 +0000
+Message-ID: <269455.rc1405461680@nixpkgs.nixlore.dev>
+In-Reply-To: <269455.patch.3b8d3c6c6179@nixpkgs.nixlore.dev>
+References: <269455@nixpkgs.nixlore.dev> <269455.patch.3b8d3c6c6179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269552#discussion_r1405461270
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269455#discussion_r1405461680
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -895,16 +898,24 @@ rec {
+> diff --git a/pkgs/servers/sip/kamailio/default.nix b/pkgs/servers/sip/kamailio/default.nix
+> @@ -1,76 +1,111 @@
 > [...]
-> +    ( # Compare equality between `pattern` & `attrs`.
-> +      attr:
-> +      let
-> +        lhs = pattern.${attr};
-> +        rhs = attrs.${attr};
-> +      in (
-> +        # Missing attr, not equal.
-> +        if ! hasAttr attr attrs then false
+> +    echo 'GREP="${gnugrep}/bin/grep "' >> $out/etc/kamailio/kamctlrc
+> +    echo 'EGREP="${gnugrep}/bin/grep -E"' >> $out/etc/kamailio/kamctlrc
+> +    echo 'SED="${gnused}/bin/sed"' >> $out/etc/kamailio/kamctlrc
+> +    echo 'LAST_LINE="${coreutils}/bin/tail -n 1"' >> $out/etc/kamailio/kamctlrc
+> +    echo 'EXPR="${gnugrep}/bin/expr"' >> $out/etc/kamailio/kamctlrc
+>    '';
+>  
+> +  enableParallelBuilding = true;
 
-Can be reduced to `&&`
-
-```diff
-- if ! hasAttr attr attrs then false
-+ hasAttr attr attrs && (
-- else
-```
-
-Function applications can be avoided
-
-```diff
-- if ! hasAttr attr attrs then false
-+ attrs?${attr} && (
-- else
-```
+I'm not sure this is needed.

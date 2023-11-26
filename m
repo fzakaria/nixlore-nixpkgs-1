@@ -1,53 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] php81Extensions.datadog_trace: 0.93.1 -> 0.94.0
-Date: Sun, 26 Nov 2023 12:59:55 +0000
-Message-ID: <270135.patch.1b732db24bf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] Merge pull request #264661 from schoettl/dolibarr-with-package
+Date: Sun, 26 Nov 2023 12:59:56 +0000
+Message-ID: <270135.patch.fbbbcfb8792e@nixpkgs.nixlore.dev>
 In-Reply-To: <270135@nixpkgs.nixlore.dev>
 References: <270135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270135/commits/1b732db24bf4ef1f0bb28c60834cccf2c00c5f08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270135/commits/fbbbcfb8792ed4787f5e45c7f38902c897e7bb77
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/datadog_trace/Cargo.lock  | 2 +-
- pkgs/development/php-packages/datadog_trace/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/php-packages/datadog_trace/Cargo.lock b/pkgs/development/php-packages/datadog_trace/Cargo.lock
-index b2633f3a06c1..982fe7ed4518 100644
---- a/pkgs/development/php-packages/datadog_trace/Cargo.lock
-+++ b/pkgs/development/php-packages/datadog_trace/Cargo.lock
-@@ -678,7 +678,7 @@ dependencies = [
- 
- [[package]]
- name = "datadog-php-profiling"
--version = "0.93.1"
-+version = "0.94.0"
- dependencies = [
-  "ahash 0.8.3",
-  "anyhow",
-diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
-index 7e9d3164ccfe..8c1c8dab8ea9 100644
---- a/pkgs/development/php-packages/datadog_trace/default.nix
-+++ b/pkgs/development/php-packages/datadog_trace/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPecl rec {
-   pname = "ddtrace";
--  version = "0.93.1";
-+  version = "0.94.0";
- 
-   src = fetchFromGitHub {
-     owner = "DataDog";
-     repo = "dd-trace-php";
-     rev = version;
-     fetchSubmodules = true;
--    hash = "sha256-eiqwcSDwxkuYEsseHdjBE3KFnTnD/7BMyz/DNVAKUIA=";
-+    hash = "sha256-1EdA68zynm0M4NJH8kFmrtprUzWpjObarxNigY8viY8=";
-   };
- 
-   cargoDeps = rustPlatform.importCargoLock {
+[nixlore: commit fbbbcfb8792ed4787f5e45c7f38902c897e7bb77 is a merge and has no patch of its own.]

@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.447 -> 8.3.449
-Date: Sun, 26 Nov 2023 01:13:26 +0000
-Message-ID: <270003.merged.1700961206@nixpkgs.nixlore.dev>
-In-Reply-To: <270003@nixpkgs.nixlore.dev>
-References: <270003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Systemd package rewrite"
+Date: Sun, 26 Nov 2023 01:14:32 +0000
+Message-ID: <270024.r1749250806@nixpkgs.nixlore.dev>
+In-Reply-To: <270024@nixpkgs.nixlore.dev>
+References: <270024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270003
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270024#pullrequestreview-1749250806
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec60dd76008c2a91413e4e516cdaa2c2db0dbe88.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

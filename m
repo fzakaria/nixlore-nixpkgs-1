@@ -1,15 +1,19 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vcv-rack_2.4.0_=E2=86=92_2.4.1?=
-Date: Sun, 26 Nov 2023 20:16:13 +0000
-Message-ID: <270200.c1826885824@nixpkgs.nixlore.dev>
-In-Reply-To: <270200@nixpkgs.nixlore.dev>
-References: <270200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-rt_latest: remove patch that doesn't apply
+Date: Sun, 26 Nov 2023 20:18:21 +0000
+Message-ID: <270214.r1749410396@nixpkgs.nixlore.dev>
+In-Reply-To: <270214@nixpkgs.nixlore.dev>
+References: <270214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270200#issuecomment-1826885824
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270214#pullrequestreview-1749410396
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kranzes may be trying something with https://github.com/NixOS/nixpkgs/pull/270241 so I'll wait a bit
+Approved.
+
+yeah looks like a mistake it wasn't removed, thanks!
+
+Reviewed-by: lf- <lf-@users.noreply.github.com>

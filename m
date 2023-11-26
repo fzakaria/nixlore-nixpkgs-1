@@ -1,51 +1,42 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tetex: remove override libpng
-Date: Sun, 26 Nov 2023 11:09:48 +0000
-Message-ID: <270107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tetex: remove override libpng
+Date: Sun, 26 Nov 2023 11:09:49 +0000
+Message-ID: <270107.patch.16c1bdef1621@nixpkgs.nixlore.dev>
+In-Reply-To: <270107@nixpkgs.nixlore.dev>
+References: <270107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270107/commits/16c1bdef162104ecff54343d665cd6b60cef211d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#259879
-
-with `libpng` it does not compile.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270107
-base-commit: 15b39c2238c7316f2900f57e4c8545c90c942d4a
+ pkgs/tools/typesetting/tex/tetex/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix              | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/tetex/default.nix b/pkgs/tools/typesetting/tex/tetex/default.nix
+index d15386417218..0b9c7564ec13 100644
+--- a/pkgs/tools/typesetting/tex/tetex/default.nix
++++ b/pkgs/tools/typesetting/tex/tetex/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, flex, bison, zlib, libpng, ncurses, ed, automake }:
++{ lib, stdenv, fetchurl, flex, bison, zlib, libpng12, libpng ? libpng12, ncurses, ed, automake }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tetex";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 44e8876d1977..4f658771ea56 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5440,7 +5440,7 @@ with pkgs;
+ 
+   pplatex = callPackage ../tools/typesetting/tex/pplatex { };
+ 
+-  tetex = callPackage ../tools/typesetting/tex/tetex { libpng = libpng12; };
++  tetex = callPackage ../tools/typesetting/tex/tetex { };
+ 
+   tex-match = callPackage ../tools/typesetting/tex/tex-match { };
+ 

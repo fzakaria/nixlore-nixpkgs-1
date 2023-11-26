@@ -1,227 +1,90 @@
-From: "maralorn" <mail@maralorn.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-output-monitor: 2.0.0.7 -> 2.1.1
-Date: Sun, 26 Nov 2023 15:14:58 +0000
-Message-ID: <270161.patch.98a0153ced0f@nixpkgs.nixlore.dev>
-In-Reply-To: <270161@nixpkgs.nixlore.dev>
-References: <270161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.tldextract: 5.1.0 -> 5.1.1
+Date: Sun, 26 Nov 2023 15:20:27 +0000
+Message-ID: <270077.c1826811767@nixpkgs.nixlore.dev>
+In-Reply-To: <270077@nixpkgs.nixlore.dev>
+References: <270077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270161/commits/98a0153ced0f944cf0fd2d6b3819383935af4878
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270077#issuecomment-1826811767
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nix-output-monitor/generated-package.nix  | 153 +++---------------
- pkgs/tools/nix/nix-output-monitor/update.sh   |   8 +-
- 2 files changed, 28 insertions(+), 133 deletions(-)
+Result of `nixpkgs-review pr 270077` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/nix/nix-output-monitor/generated-package.nix b/pkgs/tools/nix/nix-output-monitor/generated-package.nix
-index 7d993282601b..7c41b6e1b6af 100644
---- a/pkgs/tools/nix/nix-output-monitor/generated-package.nix
-+++ b/pkgs/tools/nix/nix-output-monitor/generated-package.nix
-@@ -1,147 +1,44 @@
- # This file has been autogenerate with cabal2nix.
- # Update via ./update.sh"
--{
--  mkDerivation,
--  ansi-terminal,
--  async,
--  attoparsec,
--  base,
--  bytestring,
--  cassava,
--  containers,
--  data-default,
--  directory,
--  extra,
--  fetchzip,
--  filepath,
--  hermes-json,
--  HUnit,
--  lib,
--  lock-file,
--  MemoTrie,
--  mtl,
--  nix-derivation,
--  optics,
--  random,
--  relude,
--  safe,
--  stm,
--  streamly-core,
--  strict,
--  strict-types,
--  terminal-size,
--  text,
--  time,
--  typed-process,
--  wcwidth,
--  word8,
-+{ mkDerivation, ansi-terminal, async, attoparsec, base, bytestring
-+, cassava, containers, data-default, directory, extra, fetchzip
-+, filepath, hermes-json, HUnit, lib, lock-file, MemoTrie
-+, nix-derivation, optics, random, relude, safe, stm, streamly-core
-+, strict, strict-types, terminal-size, text, time, transformers
-+, typed-process, unix, word8
- }:
- mkDerivation {
-   pname = "nix-output-monitor";
--  version = "2.0.0.7";
-+  version = "2.1.1";
-   src = fetchzip {
--    url = "https://github.com/maralorn/nix-output-monitor/archive/refs/tags/v2.0.0.7.tar.gz";
--    sha256 = "1b2c9kfz80rv2r1s7h6iikyq3bn32h1fv2yq65wkhg3in7qg49jp";
-+    url = "https://code.maralorn.de/maralorn/nix-output-monitor/archive/v2.1.1.tar.gz";
-+    sha256 = "1k1gdx7yczz7xm096i8lk09zq6yw1yj8izx6czymfd4qqwj2y49l";
-   };
-   isLibrary = true;
-   isExecutable = true;
-   libraryHaskellDepends = [
--    ansi-terminal
--    async
--    attoparsec
--    base
--    bytestring
--    cassava
--    containers
--    data-default
--    directory
--    extra
--    filepath
--    hermes-json
--    lock-file
--    MemoTrie
--    mtl
--    nix-derivation
--    optics
--    relude
--    safe
--    stm
--    streamly-core
--    strict
--    strict-types
--    terminal-size
--    text
--    time
--    wcwidth
--    word8
-+    ansi-terminal async attoparsec base bytestring cassava containers
-+    data-default directory extra filepath hermes-json lock-file
-+    MemoTrie nix-derivation optics relude safe stm streamly-core strict
-+    strict-types terminal-size text time transformers word8
-   ];
-   executableHaskellDepends = [
--    ansi-terminal
--    async
--    attoparsec
--    base
--    bytestring
--    cassava
--    containers
--    data-default
--    directory
--    extra
--    filepath
--    hermes-json
--    lock-file
--    MemoTrie
--    mtl
--    nix-derivation
--    optics
--    relude
--    safe
--    stm
--    streamly-core
--    strict
--    strict-types
--    terminal-size
--    text
--    time
--    typed-process
--    wcwidth
--    word8
-+    ansi-terminal async attoparsec base bytestring cassava containers
-+    data-default directory extra filepath hermes-json lock-file
-+    MemoTrie nix-derivation optics relude safe stm streamly-core strict
-+    strict-types terminal-size text time transformers typed-process
-+    unix word8
-   ];
-   testHaskellDepends = [
--    ansi-terminal
--    async
--    attoparsec
--    base
--    bytestring
--    cassava
--    containers
--    data-default
--    directory
--    extra
--    filepath
--    hermes-json
--    HUnit
--    lock-file
--    MemoTrie
--    mtl
--    nix-derivation
--    optics
--    random
--    relude
--    safe
--    stm
--    streamly-core
--    strict
--    strict-types
--    terminal-size
--    text
--    time
--    typed-process
--    wcwidth
--    word8
-+    ansi-terminal async attoparsec base bytestring cassava containers
-+    data-default directory extra filepath hermes-json HUnit lock-file
-+    MemoTrie nix-derivation optics random relude safe stm streamly-core
-+    strict strict-types terminal-size text time transformers
-+    typed-process word8
-   ];
-   homepage = "https://github.com/maralorn/nix-output-monitor";
--  description = "Parses output of nix-build to show additional information";
-+  description = "Processes output of Nix commands to show helpful and pretty information";
-   license = lib.licenses.agpl3Plus;
-   mainProgram = "nom";
--  maintainers = [lib.maintainers.maralorn];
-+  maintainers = [ lib.maintainers.maralorn ];
- }
-diff --git a/pkgs/tools/nix/nix-output-monitor/update.sh b/pkgs/tools/nix/nix-output-monitor/update.sh
-index b25a65fca2d7..a83043df66ee 100755
---- a/pkgs/tools/nix/nix-output-monitor/update.sh
-+++ b/pkgs/tools/nix/nix-output-monitor/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p cabal2nix curl jq alejandra
-+#!nix-shell -i bash -p cabal2nix curl jq
- #
- # This script will update the nix-output-monitor derivation to the latest version using
- # cabal2nix.
-@@ -12,7 +12,7 @@ script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
- derivation_file="${script_dir}/generated-package.nix"
- 
- # This is the latest released version of nix-output-monitor on GitHub.
--new_version=$(curl --silent "https://api.github.com/repos/maralorn/nix-output-monitor/releases" | jq '.[0].tag_name' --raw-output)
-+new_version=$(curl --silent "https://code.maralorn.de/api/v1/repos/maralorn/nix-output-monitor/releases" | jq '.[0].tag_name' --raw-output)
- 
- echo "Updating nix-output-monitor to version $new_version."
- echo "Running cabal2nix and outputting to ${derivation_file}..."
-@@ -24,9 +24,7 @@ EOF
- 
- cabal2nix \
-   --maintainer maralorn \
--  "https://github.com/maralorn/nix-output-monitor/archive/refs/tags/${new_version}.tar.gz" \
-+  "https://code.maralorn.de/maralorn/nix-output-monitor/archive/${new_version}.tar.gz" \
-   >> "$derivation_file"
- 
--alejandra "${derivation_file}" | cat
--
- echo "Finished."
+  72 packages built:
+
+- certbot-full
+- cloudhunter
+- corsair (python311Packages.corsair-scan)
+- corsair.dist (python311Packages.corsair-scan.dist)
+- ghauri
+- ghauri.dist
+- ioccheck
+- ioccheck.dist
+- lexicon (python311Packages.dns-lexicon)
+- lexicon.dist (python311Packages.dns-lexicon.dist)
+- python310Packages.asyncwhois
+- python310Packages.asyncwhois.dist
+- python310Packages.certauth
+- python310Packages.certauth.dist
+- python310Packages.certbot-dns-ovh
+- python310Packages.certbot-dns-ovh.dist
+- python310Packages.corsair-scan
+- python310Packages.corsair-scan.dist
+- python310Packages.dns-lexicon
+- python310Packages.dns-lexicon.dist
+- python310Packages.scrapy
+- python310Packages.scrapy-deltafetch
+- python310Packages.scrapy-deltafetch.dist
+- python310Packages.scrapy-fake-useragent
+- python310Packages.scrapy-fake-useragent.dist
+- python310Packages.scrapy-splash
+- python310Packages.scrapy-splash.dist
+- python310Packages.scrapy.dist
+- python310Packages.shodan
+- python310Packages.shodan.dist
+- python310Packages.surt
+- python310Packages.surt.dist
+- python310Packages.tldextract
+- python310Packages.tldextract.dist
+- python310Packages.warcio
+- python310Packages.warcio.dist
+- python310Packages.wsgiprox
+- python310Packages.wsgiprox.dist
+- python311Packages.asyncwhois
+- python311Packages.asyncwhois.dist
+- python311Packages.certauth
+- python311Packages.certauth.dist
+- python311Packages.certbot-dns-ovh
+- python311Packages.certbot-dns-ovh.dist
+- python311Packages.scrapy
+- python311Packages.scrapy-deltafetch
+- python311Packages.scrapy-deltafetch.dist
+- python311Packages.scrapy-fake-useragent
+- python311Packages.scrapy-fake-useragent.dist
+- python311Packages.scrapy-splash
+- python311Packages.scrapy-splash.dist
+- python311Packages.scrapy.dist
+- python311Packages.shodan
+- python311Packages.shodan.dist
+- python311Packages.surt
+- python311Packages.surt.dist
+- python311Packages.tldextract
+- python311Packages.tldextract.dist
+- python311Packages.warcio
+- python311Packages.warcio.dist
+- python311Packages.wsgiprox
+- python311Packages.wsgiprox.dist
+- qutebrowser
+- qutebrowser-qt5
+- qutebrowser-qt5.dist
+- qutebrowser.dist
+- sewer
+- sewer.dist
+- theharvester
+- theharvester.dist
+- wtfis
+- wtfis.dist

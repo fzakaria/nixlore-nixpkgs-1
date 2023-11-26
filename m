@@ -1,51 +1,32 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "the-furry-hubofeverything" <hubblethewolverine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbird-ui: fix broken systray icon path (resolves build failure)
-Date: Sun, 26 Nov 2023 10:06:50 +0000
-Message-ID: <270091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbird-ui: fix broken systray icon path
+Date: Sun, 26 Nov 2023 10:06:51 +0000
+Message-ID: <270091.patch.19b442691f9a@nixpkgs.nixlore.dev>
+In-Reply-To: <270091@nixpkgs.nixlore.dev>
+References: <270091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270091/commits/19b442691f9ad2f6b173a33dfce56f1d21cc2a93
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The filename for the icon changed since https://github.com/netbirdio/netbird/commit/6d4240a5ae2c1bc16a469dd407a8a6a858c833f0
-
-Because of this, netbird-ui fails to build.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Resolves build failure
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270091
-base-commit: 8a96f54dbee15139e6be1e8833cae7f136108a66
+ pkgs/tools/networking/netbird/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+index 0cd954cca380..c74d08029986 100644
+--- a/pkgs/tools/networking/netbird/default.nix
++++ b/pkgs/tools/networking/netbird/default.nix
+@@ -89,7 +89,7 @@ buildGoModule rec {
+       '')
+       modules) + lib.optionalString (stdenv.isLinux && ui) ''
+     mkdir -p $out/share/pixmaps
+-    cp $src/client/ui/disconnected.png $out/share/pixmaps/netbird.png
++    cp $src/client/ui/netbird-systemtray-default.png $out/share/pixmaps/netbird.png
+ 
+     mkdir -p $out/share/applications
+     cp $src/client/ui/netbird.desktop $out/share/applications/netbird.desktop

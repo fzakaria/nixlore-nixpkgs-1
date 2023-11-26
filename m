@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-23.11]_inkscape:_1.3_?= =?utf-8?q?=E2=86=92_1.3.1?=
-Date: Sun, 26 Nov 2023 23:28:47 +0000
-Message-ID: <270199.merged.1701041327@nixpkgs.nixlore.dev>
-In-Reply-To: <270199@nixpkgs.nixlore.dev>
-References: <270199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {CONTRIBUTING,PULL_REQUEST_TEMPLATE}.md: update NixOS release
+Date: Sun, 26 Nov 2023 23:36:44 +0000
+Message-ID: <270196.rc1405509626@nixpkgs.nixlore.dev>
+In-Reply-To: <270196.rc1405435348@nixpkgs.nixlore.dev>
+References: <270196@nixpkgs.nixlore.dev> <270196.rc1405435348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270199
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270196#discussion_r1405509626
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 20fd38001f3a2763f3682ef4e8fe0a925728b3f9.
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -24,7 +24,7 @@ For new packages please briefly describe the package or provide a link to its ho
+>    - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+>  - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+>  - [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+> -- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+> +- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.11 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md))
+
+I guess it should be both 23.05 and 23.11 for now

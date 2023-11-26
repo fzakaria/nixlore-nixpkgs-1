@@ -1,36 +1,74 @@
-From: "Arjun31415" <arjunp0710@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mailspring: 1.13.1 -> 1.13.2
-Date: Sun, 26 Nov 2023 13:14:24 +0000
-Message-ID: <270136.patch.a59fa5e111f0@nixpkgs.nixlore.dev>
-In-Reply-To: <270136@nixpkgs.nixlore.dev>
-References: <270136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liberasurecode: ignore strict prototypes on clang; fix darwin
+Date: Sun, 26 Nov 2023 13:17:32 +0000
+Message-ID: <270137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270136/commits/a59fa5e111f0e40f34175ba24680e817e6f1d23a
-X-GitHub-Login: Arjun31415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270137
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/mailspring/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+can not file an issue at https://github.com/openstack/liberasurecode
+clang fails because global functions do not include the header which has the function prototypes, and some of the function prototypes which take no arguments are not written to clangs liking. nonetheless, ignore the warning for clang.
 
-diff --git a/pkgs/applications/networking/mailreaders/mailspring/default.nix b/pkgs/applications/networking/mailreaders/mailspring/default.nix
-index ba466ca3b93e..1fb833c1526f 100644
---- a/pkgs/applications/networking/mailreaders/mailspring/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mailspring/default.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mailspring";
--  version = "1.13.1";
-+  version = "1.13.2";
- 
-   src = fetchurl {
-     url = "https://github.com/Foundry376/Mailspring/releases/download/${version}/mailspring-${version}-amd64.deb";
--    hash = "sha256-6brbPybpM+KVJidw6HplVqFDLrMMw7/uJ/KCZmjZBQQ=";
-+    hash = "sha256-KEoKUg5CRYP0kNT4jr7pjUp6gK4cQ/qQEiOBNCrhbFM=";
-   };
- 
-   nativeBuildInputs = [
+ZHF: #265948
+https://hydra.nixos.org/build/241932295
+
+Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages built:
+
+- liberasurecode
+- liberasurecode.dev
+- liberasurecode.doc
+- python310Packages.pyeclib
+- python310Packages.pyeclib.dist
+- python310Packages.swift
+- python310Packages.swift.dist
+- python311Packages.pyeclib
+- python311Packages.pyeclib.dist
+- python311Packages.swift
+- python311Packages.swift.dist
+
+<hr>
+
+no changes for x64 linux
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270137
+base-commit: 5689f242a1532ee4281e64fa98170db18ce6d234

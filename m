@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] edk2/OVMF: various fixes (cross), features (RISC-V), security updates (2023-11)
-Date: Sun, 26 Nov 2023 01:18:30 +0000
-Message-ID: <269877.c1826459643@nixpkgs.nixlore.dev>
-In-Reply-To: <269877@nixpkgs.nixlore.dev>
-References: <269877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Systemd package rewrite"
+Date: Sun, 26 Nov 2023 01:19:26 +0000
+Message-ID: <270024.merged.1700961566@nixpkgs.nixlore.dev>
+In-Reply-To: <270024@nixpkgs.nixlore.dev>
+References: <270024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269877#issuecomment-1826459643
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270024
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test incus.virtual-machine lxd.virtual-machine
+Merged into master as 16500715eb22d556a7616022263aa52b4e18e891.

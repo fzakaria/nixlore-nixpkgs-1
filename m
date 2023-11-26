@@ -1,31 +1,54 @@
-From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
+From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/forgejo docs: correct phrasing
-Date: Sun, 26 Nov 2023 20:47:00 +0000
-Message-ID: <270256.patch.0e893a9f2241@nixpkgs.nixlore.dev>
-In-Reply-To: <270256@nixpkgs.nixlore.dev>
-References: <270256@nixpkgs.nixlore.dev>
+Subject: rl-23.11: New outline proposal
+Date: Sun, 26 Nov 2023 20:56:46 +0000
+Message-ID: <270257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270256/commits/0e893a9f22416cbcf2c23c492c87232a81327e4a
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270257
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/forgejo.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Currently, the outline of previous release notes looks like:
+```
+- Highlights
+- New services
+- Backwards incompatibilities
+- Other notable changes
+- Nixpkgs internals
+```
 
-diff --git a/nixos/modules/services/misc/forgejo.md b/nixos/modules/services/misc/forgejo.md
-index 3df8bc20976a..14b21933e6b0 100644
---- a/nixos/modules/services/misc/forgejo.md
-+++ b/nixos/modules/services/misc/forgejo.md
-@@ -20,7 +20,7 @@ If you experience issues with your instance using `services.gitea`,
+For 23.11, proposed outline:
+```
+- Intro
+- NIXOS
+    + breaking changes
+        * A
+        * B
+        * ...
+    + new services 
+- NIXPKGS
+    + lib
+    + internals
+- RELEASE TOC
+```
+
+## Rationale
+ All entries can be split into:
+  - **breaking changes**: those that require the user to take action or change default value.
+  - **new services**: the user might be interested in using some new functionality.
+  - **internals**: non visible changes, possibly refactors that at least aim to maintain compatibility.
  
- ::: {.note}
- Migrating is, while not strictly necessary at this point, highly recommended.
--Both modules and projects are likely to divide further with each release.
-+Both modules and projects are likely to diverge further with each release.
- Which might lead to an even more involved migration.
- :::
- 
+ The previous **highlights** and **other notable changes** are redundant sections. Check [this commit](https://github.com/alejandrosame/nixpkgs/commit/1cd8ded2785db3f27cb4e2c810ec6b65c61c97e7) to see how the **highlights** entries can be moved to either **backwards incompatibilities** or **new services** section.
+
+ With the introduction of nixpkgs lib release notes with [PR 268871](https://github.com/NixOS/nixpkgs/pull/268871), the nixpkgs section of the release notes deserves being highlighted on its own.
+
+ The table of contents (TOC) should go last to prevent breaking the normal reading flow. At least breaking changes should have headings referencing the software they involve, so it appears in the TOC for quick scanning.
+
+ The intro to the release notes will be prose where the release will be hyped up, and readers will be redirected to the TOC if they wish to quickly scan what's relevant for them.
+
+@riotbib @figsoda @RaitoBezarius @infinisil
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270257

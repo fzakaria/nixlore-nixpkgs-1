@@ -1,41 +1,20 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] python311Packages.gst-python: 1.22.6 -> 1.22.7
-Date: Sun, 26 Nov 2023 05:17:23 +0000
-Message-ID: <270046.patch.5959b9051c50@nixpkgs.nixlore.dev>
-In-Reply-To: <270046@nixpkgs.nixlore.dev>
-References: <270046@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] [Backport staging-23.11] gst_all_1.*,python3Packages.gst-python: 1.22.6 -> 1.22.7
+Date: Sun, 26 Nov 2023 05:17:27 +0000
+Message-ID: <270047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270046/commits/5959b9051c50c08b93bb131ee18e7f04374c5028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270047
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0e55a04e65b0814b15f65a1807d8a0bc310848d2)
----
- pkgs/development/python-modules/gst-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-23.11`, triggered by a label in #269902.
 
-diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-index 2f9ced5aec75..389e3e43c68b 100644
---- a/pkgs/development/python-modules/gst-python/default.nix
-+++ b/pkgs/development/python-modules/gst-python/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "gst-python";
--  version = "1.22.6";
-+  version = "1.22.7";
- 
-   format = "other";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gst-python/${pname}-${version}.tar.xz";
--    hash = "sha256-Ud4tbROxLOCV6sl8C5TuWcKuujcSu3Rit4xNV93hdsU=";
-+    hash = "sha256-HvjfdggBL6RpMpeZyVDsCHc3ptq60wA8IwZYtYxxAXI=";
-   };
- 
-   # Python 2.x is not supported.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270047
+base-commit: 2564af380be6686e2b076b6680e15618abf23611

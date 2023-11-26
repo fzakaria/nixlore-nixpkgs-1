@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] rustic-rs: fix build on darwin
-Date: Sun, 26 Nov 2023 03:41:06 +0000
-Message-ID: <270033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustic-rs: fix build on darwin
+Date: Sun, 26 Nov 2023 03:41:07 +0000
+Message-ID: <269892.c1826480340@nixpkgs.nixlore.dev>
+In-Reply-To: <269892@nixpkgs.nixlore.dev>
+References: <269892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269892#issuecomment-1826480340
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #269892.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/270033
-base-commit: d572fb05455ec85f5cf2fa069784be09f97de941
+Successfully created backport PR for `release-23.11`:
+- #270033

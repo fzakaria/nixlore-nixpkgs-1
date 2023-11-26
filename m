@@ -1,28 +1,23 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxedo-rs: 0.2.3 -> 0.3.0
-Date: Sun, 26 Nov 2023 07:08:48 +0000
-Message-ID: <268559.rc1405339649@nixpkgs.nixlore.dev>
-In-Reply-To: <268559.patch.25041c54e20a@nixpkgs.nixlore.dev>
-References: <268559@nixpkgs.nixlore.dev> <268559.patch.25041c54e20a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hound: adopt, rework, cleanup
+Date: Sun, 26 Nov 2023 08:21:29 +0000
+Message-ID: <268983.rc1405352204@nixpkgs.nixlore.dev>
+In-Reply-To: <268983.patch.c2332637aceb@nixpkgs.nixlore.dev>
+References: <268983@nixpkgs.nixlore.dev> <268983.patch.c2332637aceb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268559#discussion_r1405339649
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268983#discussion_r1405352204
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tuxedo-rs/default.nix b/pkgs/os-specific/linux/tuxedo-rs/default.nix
-> @@ -1,29 +1,38 @@
-> [...]
->  , fetchFromGitHub
->  , rustPlatform
-> +, testers
-> +, tuxedo-rs
->  }:
->  let
->  
-> +  pname = "tuxedo-rs";
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -288,7 +288,7 @@ in
+>        telegraf = 256;
+>        gitlab-runner = 257;
+>        postgrey = 258;
+> -      hound = 259;
+> +      # hound = 259; # unused, removed 2023-11-21
 
-Not sure if deduping `pname` is a good idea, since the repository location might one day change without the package name changing..
-Deduping `version` is a good idea, I think.
+For things like backup and restore, it's generally useful to have a stable UID between machines. Otherwise, use `DynamicUser = true` so that the UIDs fix themselves automatically.

@@ -1,38 +1,37 @@
 From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] mmdebstrap: use stdenvNoCC
-Date: Sun, 26 Nov 2023 10:24:20 +0000
-Message-ID: <270095.patch.3638ee99252a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] debian-archive-keyring: use stdenvNoCC
+Date: Sun, 26 Nov 2023 10:24:21 +0000
+Message-ID: <270095.patch.2af4ef33c621@nixpkgs.nixlore.dev>
 In-Reply-To: <270095@nixpkgs.nixlore.dev>
 References: <270095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270095/commits/3638ee99252a19b29f0c4ce196bb8e62cc22435f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270095/commits/2af4ef33c621440d1b45484abaf98ee09e82d9a2
 X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mm/mmdebstrap/package.nix | 4 ++--
+ pkgs/by-name/de/debian-archive-keyring/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mm/mmdebstrap/package.nix b/pkgs/by-name/mm/mmdebstrap/package.nix
-index bda4d9290d34..3aff09371702 100644
---- a/pkgs/by-name/mm/mmdebstrap/package.nix
-+++ b/pkgs/by-name/mm/mmdebstrap/package.nix
-@@ -1,5 +1,5 @@
+diff --git a/pkgs/by-name/de/debian-archive-keyring/package.nix b/pkgs/by-name/de/debian-archive-keyring/package.nix
+index 5604d538951c..f7d4936cbbac 100644
+--- a/pkgs/by-name/de/debian-archive-keyring/package.nix
++++ b/pkgs/by-name/de/debian-archive-keyring/package.nix
+@@ -1,12 +1,12 @@
  { lib
 -, stdenv
 +, stdenvNoCC
- , fetchFromGitea
- 
- , glibc
-@@ -23,7 +23,7 @@
- , mmdebstrap
+ , fetchFromGitLab
+ , gnupg
+ , jetring
+ , debian-archive-keyring
  }:
  
 -stdenv.mkDerivation (finalAttrs: {
 +stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "mmdebstrap";
-   version = "1.4.0";
+   pname = "debian-archive-keyring";
+   version = "2023.4";
  

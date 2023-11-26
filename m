@@ -1,30 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyme: 1.5.2 -> 1.6.0, add version test
-Date: Sun, 26 Nov 2023 17:58:48 +0000
-Message-ID: <270001.rc1405442880@nixpkgs.nixlore.dev>
-In-Reply-To: <270001.patch.cc390604e685@nixpkgs.nixlore.dev>
-References: <270001@nixpkgs.nixlore.dev> <270001.patch.cc390604e685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.tcxreader: 0.4.4 -> 0.4.5
+Date: Sun, 26 Nov 2023 18:02:02 +0000
+Message-ID: <269851.c1826848839@nixpkgs.nixlore.dev>
+In-Reply-To: <269851@nixpkgs.nixlore.dev>
+References: <269851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270001#discussion_r1405442880
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269851#issuecomment-1826848839
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cy/cyme/package.nix b/pkgs/by-name/cy/cyme/package.nix
-> @@ -40,7 +48,14 @@ rustPlatform.buildRustPackage rec {
-> [...]
->  
-> -  passthru.updateScript = nix-update-script { };
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +    tests.version = testers.testVersion {
-> +      package = cyme;
-> +      command = "cyme --version";
-> +      version = "cyme ${version}";
+Result of `nixpkgs-review pr 269851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      inherit version;
-```
-I believe `--version` is default.
+  4 packages built:
+
+- python310Packages.tcxreader
+- python310Packages.tcxreader.dist
+- python311Packages.tcxreader
+- python311Packages.tcxreader.dist

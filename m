@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib2geom: skip failing test on musl
-Date: Sun, 26 Nov 2023 15:07:03 +0000
-Message-ID: <266553.merged.1701011223@nixpkgs.nixlore.dev>
-In-Reply-To: <266553@nixpkgs.nixlore.dev>
-References: <266553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pytest-regressions: align dependencies with upstream
+Date: Sun, 26 Nov 2023 15:46:04 +0000
+Message-ID: <266301.merged.1701013564@nixpkgs.nixlore.dev>
+In-Reply-To: <266301@nixpkgs.nixlore.dev>
+References: <266301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266553
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266301
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14c62b156ad73cd4c5fefe36287e06a587b1ffa3.
+Merged into staging as 993f056be665a8d4e0b5a85695f931d26bb5dab2.

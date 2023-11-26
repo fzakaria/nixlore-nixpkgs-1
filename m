@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] python311Packages.radios: 0.1.1 -> 0.3.0
-Date: Sun, 26 Nov 2023 16:22:04 +0000
-Message-ID: <270009.merged.1701015724@nixpkgs.nixlore.dev>
-In-Reply-To: <270009@nixpkgs.nixlore.dev>
-References: <270009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayfx: wrap like sway
+Date: Sun, 26 Nov 2023 16:23:34 +0000
+Message-ID: <270013.c1826827218@nixpkgs.nixlore.dev>
+In-Reply-To: <270013@nixpkgs.nixlore.dev>
+References: <270013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270009
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270013#issuecomment-1826827218
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 5ff37cd458bf299375d5a64a3d998052690bb91a.
+Ah I'm sorry 😞 I really should've waited a bit longer before self-merging - didn't mean to cause this churn. I was just getting frustrated that my swayfx setup kept breaking and was too eager to push for an upstream fix.
+
+I'd prefer to go for a proper fix, but I opened a revert PR here as a temporary quick fix: https://github.com/NixOS/nixpkgs/pull/270185.

@@ -1,47 +1,62 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] get-google-fonts: init at unstable-2020-06-30
-Date: Sun, 26 Nov 2023 21:24:23 +0000
-Message-ID: <270265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] get-google-fonts: init at unstable-2020-06-30
+Date: Sun, 26 Nov 2023 21:24:24 +0000
+Message-ID: <270265.patch.9118b07e4aa2@nixpkgs.nixlore.dev>
+In-Reply-To: <270265@nixpkgs.nixlore.dev>
+References: <270265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270265/commits/9118b07e4aa2480e7e296135de8823e966e7c696
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270265
-base-commit: 2580b79ca42c46225339ad80d4d29894659e31ed
+ pkgs/by-name/ge/get-google-fonts/package.nix | 37 ++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ge/get-google-fonts/package.nix
+
+diff --git a/pkgs/by-name/ge/get-google-fonts/package.nix b/pkgs/by-name/ge/get-google-fonts/package.nix
+new file mode 100644
+index 000000000000..64c4197e8761
+--- /dev/null
++++ b/pkgs/by-name/ge/get-google-fonts/package.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildNpmPackage
++, fetchFromGitHub
++, fetchpatch
++}:
++
++buildNpmPackage {
++  pname = "get-google-fonts";
++  version = "1.2.2-unstable-2020-06-30";
++
++  src = fetchFromGitHub {
++    owner = "MrMaxie";
++    repo = "get-google-fonts";
++    rev = "2f8b15f6d7072533ca2ad5e0b74ccf28a313e8c8";
++    hash = "sha256-LD+ur0GB2uefggQsdQRkKMwWB39HGiYYiJIrTLudcLc=";
++  };
++
++  patches = [
++    # update lock file to contain all necessary information
++    # https://github.com/MrMaxie/get-google-fonts/pull/27
++    (fetchpatch {
++      url = "https://github.com/MrMaxie/get-google-fonts/commit/f2c818fc7c9ee228db020305f432fd08eda7dc5f.patch";
++      hash = "sha256-BszZdAZWpnkNETKYvSElg0lCjgcP7BNeXfMvePKAio4=";
++    })
++  ];
++
++  npmDepsHash = "sha256-VUphB0Qq94rlcGrrsO2Nat/bD2IZTtdevGKsXFu/YdQ=";
++
++  dontBuild = true;
++
++  meta = with lib; {
++    description = "Downloads and adapts Google fonts to working offline";
++    homepage = "https://github.com/MrMaxie/get-google-fonts";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}

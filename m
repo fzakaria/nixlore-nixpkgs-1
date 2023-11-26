@@ -1,27 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Build Nim packages with lockfiles, remove nimPackages
-Date: Sun, 26 Nov 2023 10:28:51 +0000
-Message-ID: <268685.rc1405371719@nixpkgs.nixlore.dev>
-In-Reply-To: <268685.rc1405087083@nixpkgs.nixlore.dev>
-References: <268685@nixpkgs.nixlore.dev> <268685.rc1405087083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.simpful: 2.11.0 -> 2.11.1
+Date: Sun, 26 Nov 2023 10:30:27 +0000
+Message-ID: <268814.c1826746032@nixpkgs.nixlore.dev>
+In-Reply-To: <268814@nixpkgs.nixlore.dev>
+References: <268814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685#discussion_r1405371719
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268814#issuecomment-1826746032
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/nim.section.md b/doc/languages-frameworks/nim.section.md
-> @@ -1,82 +1,73 @@
-> [...]
-> -## Nim library packages in Nixpkgs {#nim-library-packages-in-nixpkgs}
-> -
-> +## Lockfiles {#nim-lockfiles}
-> +Nim lockfiles are created with the `nim_lk` utility.
-> +Run `nim_lk` with the source directory as an argument and it will print a lockfile to stdout.
-> +```sh
-> +$ cd nixpkgs
-> +$ nix run -f . nim_lk -- $(nix eval --raw -f . ttop.src) > pkgs/by-name/tt/ttop/lock.json
+Result of `nixpkgs-review pr 268814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If it means writing Python then it's not going to me to implement it.
+  16 packages built:
+
+- python310Packages.aiortm
+- python310Packages.aiortm.dist
+- python310Packages.fuzzytm
+- python310Packages.fuzzytm.dist
+- python310Packages.pyfume
+- python310Packages.pyfume.dist
+- python310Packages.simpful
+- python310Packages.simpful.dist
+- python311Packages.aiortm
+- python311Packages.aiortm.dist
+- python311Packages.fuzzytm
+- python311Packages.fuzzytm.dist
+- python311Packages.pyfume
+- python311Packages.pyfume.dist
+- python311Packages.simpful
+- python311Packages.simpful.dist

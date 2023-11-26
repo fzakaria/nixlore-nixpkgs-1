@@ -1,51 +1,61 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsane: remove override libpng
-Date: Sun, 26 Nov 2023 18:52:33 +0000
-Message-ID: <270223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsane: remove override libpng
+Date: Sun, 26 Nov 2023 18:52:34 +0000
+Message-ID: <270223.patch.fa3d11ad3b5c@nixpkgs.nixlore.dev>
+In-Reply-To: <270223@nixpkgs.nixlore.dev>
+References: <270223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270223/commits/fa3d11ad3b5c54ac91bd1bbf5eb14dd5dfc8d2c2
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#259879
-
-untested, but compilation works.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270223
-base-commit: 5631ea37394bb38556cbb2b4142cd28ba49ff2d9
+ pkgs/applications/graphics/sane/xsane.nix | 8 ++++++++
+ pkgs/top-level/all-packages.nix           | 5 +----
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/graphics/sane/xsane.nix b/pkgs/applications/graphics/sane/xsane.nix
+index cd64c7b8d44e..471e2141b5b8 100644
+--- a/pkgs/applications/graphics/sane/xsane.nix
++++ b/pkgs/applications/graphics/sane/xsane.nix
+@@ -11,6 +11,7 @@
+ , gimpSupport ? false
+ , gimp
+ , nix-update-script
++, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -25,6 +26,13 @@ stdenv.mkDerivation rec {
+     hash = "sha256-oOg94nUsT9LLKnHocY0S5g02Y9a1UazzZAjpEI/s+yM=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://src.fedoraproject.org/rpms/xsane/raw/rawhide/f/xsane-0.998-libpng.patch";
++      hash = "sha256-0z292+Waa2g0PCQpUebdWprl9VDyBOY0XgqMJaIcRb8=";
++    })
++  ];
++
+   preConfigure = ''
+     sed -e '/SANE_CAP_ALWAYS_SETTABLE/d' -i src/xsane-back-gtk.c
+     chmod a+rX -R .
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d3e5a64dc013..bac97fe97569 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41540,10 +41540,7 @@ with pkgs;
+ 
+   xpad = callPackage ../applications/misc/xpad { };
+ 
+-  xsane = callPackage ../applications/graphics/sane/xsane.nix {
+-    libpng = libpng12;
+-    sane-backends = sane-backends.override { libpng = libpng12; };
+-  };
++  xsane = callPackage ../applications/graphics/sane/xsane.nix { };
+ 
+   xsser = python3Packages.callPackage ../tools/security/xsser { };
+ 

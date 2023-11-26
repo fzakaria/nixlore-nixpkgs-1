@@ -1,47 +1,52 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: passthru accept-flake-config
-Date: Sun, 26 Nov 2023 18:06:58 +0000
-Message-ID: <270212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild: passthru accept-flake-config
+Date: Sun, 26 Nov 2023 18:06:59 +0000
+Message-ID: <270212.patch.89ef7b76f3be@nixpkgs.nixlore.dev>
+In-Reply-To: <270212@nixpkgs.nixlore.dev>
+References: <270212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270212/commits/89ef7b76f3be2540cbb3d99a20c99029d481a613
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270212
-base-commit: aa51f78737b949a0f8e389148069d066c73df28a
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8  | 2 ++
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8 b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
+index d947361b3bc5..e5607f6e6c7a 100644
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
+@@ -34,6 +34,7 @@
+ .Op Fl -show-trace
+ .Op Fl I Va NIX_PATH
+ .Op Fl -verbose | v
++.Op Fl -accept-flake-config
+ .Op Fl -impure
+ .Op Fl -max-jobs | j Va number
+ .Op Fl -keep-failed | K
+@@ -393,6 +394,7 @@ accepts various Nix-related flags, including
+ .Fl -max-jobs Ns ,
+ .Fl j Ns ,
+ .Fl I Ns ,
++.Fl -accept-flake-config Ns ,
+ .Fl -show-trace Ns ,
+ .Fl -keep-failed Ns ,
+ .Fl -keep-going Ns ,
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index dddae8da2068..fb24c6ffb823 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -82,7 +82,7 @@ while [ "$#" -gt 0 ]; do
+         j="$1"; shift 1
+         extraBuildFlags+=("$i" "$j")
+         ;;
+-      -j*|--quiet|--print-build-logs|-L|--no-build-output|-Q| --show-trace|--keep-going|-k|--keep-failed|-K|--fallback|--refresh|--repair|--impure|--offline|--no-net)
++      --accept-flake-config|-j*|--quiet|--print-build-logs|-L|--no-build-output|-Q| --show-trace|--keep-going|-k|--keep-failed|-K|--fallback|--refresh|--repair|--impure|--offline|--no-net)
+         extraBuildFlags+=("$i")
+         ;;
+       --verbose|-v|-vv|-vvv|-vvvv|-vvvvv)

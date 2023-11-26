@@ -1,50 +1,24 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] mmdebstrap: convert to installManPage
-Date: Sun, 26 Nov 2023 10:24:23 +0000
-Message-ID: <270095.patch.1523a9e52245@nixpkgs.nixlore.dev>
-In-Reply-To: <270095@nixpkgs.nixlore.dev>
-References: <270095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal: 1.18.1 -> 1.18.2
+Date: Sun, 26 Nov 2023 10:25:01 +0000
+Message-ID: <270085.c1826744982@nixpkgs.nixlore.dev>
+In-Reply-To: <270085@nixpkgs.nixlore.dev>
+References: <270085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270095/commits/1523a9e5224588d40e1422bfb05a405f58bcaba0
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270085#issuecomment-1826744982
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mm/mmdebstrap/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 270085` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/mm/mmdebstrap/package.nix b/pkgs/by-name/mm/mmdebstrap/package.nix
-index 3aff09371702..924abbba54ed 100644
---- a/pkgs/by-name/mm/mmdebstrap/package.nix
-+++ b/pkgs/by-name/mm/mmdebstrap/package.nix
-@@ -4,6 +4,7 @@
- 
- , glibc
- , help2man
-+, installShellFiles
- , makeWrapper
- , patsh
- 
-@@ -38,6 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     glibc
-     help2man
-+    installShellFiles
-     makeWrapper
-     patsh
-   ];
-@@ -68,10 +70,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     mv mmdebstrap-autopkgtest-build-qemu $out/bin/
-     mv tarfilter $out/bin/mmtarfilter
- 
--    mkdir -p $out/man/man1/
--    mv mmdebstrap.1 $out/man/man1/
--    mv mmdebstrap-autopkgtest-build-qemu.1 $out/man/man1/
--    mv tarfilter.1 $out/man/man1/mmtarfilter.1
-+    installManPage *.1
- 
-     mkdir -p $out/lib/apt/solvers/
-     mv proxysolver $out/lib/apt/solvers/mmdebstrap-dump-solution
+  6 packages built:
+
+- fractal
+- xdg-desktop-portal
+- xdg-desktop-portal-gnome
+- xdg-desktop-portal-gtk
+- xdg-desktop-portal-xapp
+- xdg-desktop-portal.installedTests

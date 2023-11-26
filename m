@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quvi: drop
-Date: Sun, 26 Nov 2023 02:26:46 +0000
-Message-ID: <269966.merged.1700965606@nixpkgs.nixlore.dev>
-In-Reply-To: <269966@nixpkgs.nixlore.dev>
-References: <269966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tmate-ssh-server: fix tmate-client-config script
+Date: Sun, 26 Nov 2023 02:34:31 +0000
+Message-ID: <269954.r1749256529@nixpkgs.nixlore.dev>
+In-Reply-To: <269954@nixpkgs.nixlore.dev>
+References: <269954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269966
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269954#pullrequestreview-1749256529
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cab3caa97c6ae59d6d154d8a4b75726613c70f4b.
+Could you also remove `sd` from `runtimeInputs`?

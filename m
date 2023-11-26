@@ -1,24 +1,79 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Systemd package rewrite
-Date: Sun, 26 Nov 2023 00:53:50 +0000
-Message-ID: <269620.c1826456099@nixpkgs.nixlore.dev>
-In-Reply-To: <269620@nixpkgs.nixlore.dev>
-References: <269620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "Systemd package rewrite"
+Date: Sun, 26 Nov 2023 00:56:17 +0000
+Message-ID: <270024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269620#issuecomment-1826456099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270024
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a diff in systemdMinimal
+Reverts NixOS/nixpkgs#269620
 
-```
-+ /nix/store/7pxp8bgm6g7lbrksklsr8i39b1a4z7kx-systemd-minimal-libs-254.3.drv:{dev}
-      • The environments do not match:
-          mesonFlags=''
-          -Dversion-tag=254.3 -Dtime-epoch=1690536449 -Dmode=release -Ddbuspolicydir=/1rz4g4znpzjwh1xymhjpm42vipw92pr73vdgl6xs1hycac8kf2n9/share/dbus-1/system.d -Ddbussessionservicedir=/1rz4g4znpzjwh1xymhjpm42vipw92pr73vdgl6xs1hycac8kf2n9/share/dbus-1/services -Ddbussystemservicedir=/1rz4g4znpzjwh1xymhjpm42vipw92pr73vdgl6xs1hycac8kf2n9/share/dbus-1/system-services -Dpam=false -Dpamconfdir=/1rz4g4znpzjwh1xymhjpm42vipw92pr73vdgl6xs1hycac8kf2n9/etc/pam.d -Drootprefix=/1rz4g4znpzjwh1xymhjpm42vipw92pr73vdgl6xs1hycac8kf2n9 -Dpkgconfiglibdir=/02qcpld1y6xhs5gz9bchpxaw0xdhmsp5dv88lh25r2ss44kh8dxz/lib/pkgconfig -Dpkgconfigdatadir=/02qcpld1y6xhs5gz9bchpxaw0xdhmsp5dv88lh25r2ss44kh8dxz/share/pkgconfig -Dloadkeys-path=/nix/store/h61z387009jczng21m881kr10lys2f2w-kbd-2.6.3/bin/loadkeys -Dsetfont-path=/nix/store/h61z387009jczng21m881kr10lys2f2w-kbd-2.6.3/bin/setfont -Dtty-gid=3 -Ddebug-shell=/nix/store/x88ivkf7rmrhd5x3cvyv5vh3zqqdnhsk-bash-interactive-5.2-p15/bin/bash -Dglib=false -Dtests=false -Dacl=false -Danalyze=false -Daudit=false -Dgcrypt=false -Dimportd=false -Dlz4=false -Dhomed=false -Dlogind=false -Dlocaled=false -Dhostnamed=false -Dmachined=false -Dnetworkd=false -Doomd=false -Dpolkit=false -Dlibcryptsetup=false -Dportabled=false -Dhwdb=false -Dremote=false -Dtimedated=false -Dtimesyncd=false -Duserdb=false -Dcoredump=false -Dfirstboot=false -Dresolve=false -Dsplit-usr=false -Dlibcurl=false -Dlibidn=false -Dlibidn2=false -Dfirstboot=false -Dsysusers=false -Drepart=false -Dsysupdate=false -Dquotacheck=false -Dldconfig=false -Dsmack=true -Db_pie=true -Dinstall-sysconfdir=false -Dsbat-distro=nixos -Dsbat-distro-summary=NixOS -Dsbat-distro-url=https://nixos.org/ -Dsbat-distro-pkgname=systemd-minimal-libs -Dsbat-distro-version=254.3 -Dsystem-uid-max=999 -Dsystem-gid-max=999 -Dsysvinit-path= -Dsysvrcnd-path= -Dsulogin-path=/nix/store/05dii7y9kgxz85yv31kgpc0dmwgnmyvp-util-linux-minimal-2.39.2-login/bin/sulogin -Dnologin-path=/nix/store/05dii7y9kgxz85yv31kgpc0dmwgnmyvp-util-linux-minimal-2.39.2-login/bin/nologin -Dmount-path=/nix/store/904n4i7lf2q4y3n4q8rnhdwlgx0vlic3-util-linux-minimal-2.39.2-mount/bin/mount -Dumount-path=/nix/store/904n4i7lf2q4y3n4q8rnhdwlgx0vlic3-util-linux-minimal-2.39.2-mount/bin/umount -Dcreate-log-dirs=false -Ddefault-hierarchy=unified -Dman=true -Defi=false -Dbootloader=false -Dukify=false -Dbashcompletiondir=no -Dzshcompletiondir=no -Dnss-myhostname=false -Dnss-mymachines=false -Dnss-resolve=false -Dnss-systemd=false -Dbpf-framework=false -Dtpm2=false -Dutmp=true -Dgshadow=true -Didn=true -Dkmod=true -Dkmod-path=/nix/store/djaryncvgyybm8qrzznhxby2wsbdvh8l-kmod-31/bin/kmod
-```
+- eab0837b6803f776a5eb055ffcc9c8041807036a caused a mass-rebuild on master
 
-![image](https://github.com/NixOS/nixpkgs/assets/56650223/b07ef7f1-5566-4640-9b81-1db22d8f7ea2)
+- self-merge on a critical package without review and not waiting for the active owner team
+
+Below are the reverts of the commits from that PR
+
+Revert "systemd: migrate to by-name"
+
+This reverts commit 33d2a40d6751477472a2eeb0531ef7ddbf1cc695.
+
+Revert "systemd: add meta.longDescription"
+
+This reverts commit 7c588d141dafe72381bb1bef5c67353349bb1fde.
+
+Revert "systemd: cosmetic rewording of code"
+
+This reverts commit d91b8d9fcbaa4514f1a3bdcf1df1b19b38c5df06.
+
+Revert "systemd: cosmetic rewording of comments"
+
+This reverts commit bc563998c0fc0455781f9a90b5a0541de4c15014.
+
+Revert "systemd: remove some redundancy on mesonFlags"
+
+This reverts commit eab0837b6803f776a5eb055ffcc9c8041807036a.
+
+Revert "systemd: use  lib.meson* functions"
+
+This reverts commit 1129756b1a44deeeb08d09e4745f2aa8ed428282.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270024
+base-commit: b7a2c41788518c080ef3b51631f78985cfdd0228

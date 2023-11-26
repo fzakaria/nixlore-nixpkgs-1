@@ -1,10 +1,10 @@
 From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: cardano-node
-Date: Sun, 26 Nov 2023 11:48:57 +0000
-Message-ID: <270118@nixpkgs.nixlore.dev>
+Subject: Package request: cardano-wallet
+Date: Sun, 26 Nov 2023 11:50:23 +0000
+Message-ID: <270119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270119
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,18 +12,19 @@ Content-Transfer-Encoding: 8bit
 
 **Project description**
 
-Node for the Cardano cryptocurrency.
+CLI wallet for Cardano cryptocurrency.
 
 Related issues:
-- Cardano CLI wallet: https://github.com/NixOS/nixpkgs/issues/270119
-- Daedalus GUI wallet for Cardano: https://github.com/NixOS/nixpkgs/issues/32516
+
+- Cardano node: https://github.com/NixOS/nixpkgs/issues/270118
+- Cardano GUI wallet: https://github.com/NixOS/nixpkgs/issues/32516
 
 **Metadata**
 
-* homepage URL: https://cardano.org/
-* source URL: https://github.com/input-output-hk/cardano-node
+* homepage URL: https://github.com/cardano-foundation/cardano-wallet
+* source URL: https://github.com/cardano-foundation/cardano-wallet
 * license: Apache 2.0
-* platforms: linux, window, darwin, unix ?
+* platforms: unix, linux, darwin, windows ?
 
 **Priorities**
 
@@ -33,4 +34,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/270118
+GitHub: https://github.com/NixOS/nixpkgs/issues/270119

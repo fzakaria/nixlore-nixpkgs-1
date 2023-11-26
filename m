@@ -1,21 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm2pgsql:_1.9.2_=E2=86=92_1.10.0?=
-Date: Sun, 26 Nov 2023 17:38:09 +0000
-Message-ID: <270173.c1826843971@nixpkgs.nixlore.dev>
-In-Reply-To: <270173@nixpkgs.nixlore.dev>
-References: <270173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-output-monitor: 2.0.0.7 -> 2.1.1
+Date: Sun, 26 Nov 2023 17:38:27 +0000
+Message-ID: <270161.r1749381480@nixpkgs.nixlore.dev>
+In-Reply-To: <270161@nixpkgs.nixlore.dev>
+References: <270161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270173#issuecomment-1826843971
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270161#pullrequestreview-1749381480
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess `opencv` not found (instead of `cimg`), so no osm2pgsql-gen binary, no install-gen target.
+Approved.
 
-Yes ! you are right.
-
-```
--- Did not find opencv and/or potrace library. Not building osm2pgsql-gen.
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

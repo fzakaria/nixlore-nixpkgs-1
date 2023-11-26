@@ -1,50 +1,223 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "ppenguin" <hieronymusv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freecad: add freecad-wayland to fix native wayland
-Date: Sun, 26 Nov 2023 15:53:47 +0000
-Message-ID: <270176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freecad: add freecad-wayland that runs on wayland natively
+Date: Sun, 26 Nov 2023 15:53:48 +0000
+Message-ID: <270176.patch.e25140126319@nixpkgs.nixlore.dev>
+In-Reply-To: <270176@nixpkgs.nixlore.dev>
+References: <270176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270176/commits/e2514012631946c9e6723dae89dfcb3699af928f
 X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+freecad: add freecad-wayland that runs on wayland natively (no xwayland)
 
-The current `FreeCAD` in `nixpkgs` would only run on `xwayland` when running in a `wayland` environment.
-This PR adds a `freecad-wayland` attribute that runs natively on `wayland` (i.e. no `xwayland`). It is for now done under a separate attribute to minimise the impact on the existing package (since the wrapper sets the `QPA_PLATFORM` on the original package).
+reformat
 
-## Things done
+all-packages
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+fix freecad
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270176
-base-commit: 984a495f68ee8181b4e8f46dd5600e3d8b9c7ab5
+ pkgs/by-name/fr/freecad/package.nix | 120 +++++++++++++++-------------
+ pkgs/top-level/all-packages.nix     |   2 +
+ 2 files changed, 67 insertions(+), 55 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+index b0146582b1a3..bfcb940e0c8b 100644
+--- a/pkgs/by-name/fr/freecad/package.nix
++++ b/pkgs/by-name/fr/freecad/package.nix
+@@ -5,7 +5,7 @@
+ , eigen
+ , fetchFromGitHub
+ , fmt
+-, freecad  # for passthru.tests
++, freecad
+ , gfortran
+ , gts
+ , hdf5
+@@ -30,11 +30,10 @@
+ , wrapGAppsHook3
+ , xercesc
+ , zlib
++, withWayland ? false
+ }:
+-
+ let
+   opencascade-occt = opencascade-occt_7_6;
+-  boost = python311Packages.boost;
+   inherit (libsForQt5)
+     qtbase
+     qttools
+@@ -42,8 +41,11 @@ let
+     qtx11extras
+     qtxmlpatterns
+     soqt
+-    wrapQtAppsHook;
++    wrapQtAppsHook
++    ;
++  inherit (libsForQt5.qt5) qtwayland;
+   inherit (python311Packages)
++    boost
+     gitpython
+     matplotlib
+     pivy
+@@ -54,7 +56,8 @@ let
+     python
+     pyyaml
+     scipy
+-    shiboken2;
++    shiboken2
++    ;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "freecad";
+@@ -77,45 +80,48 @@ stdenv.mkDerivation (finalAttrs: {
+     wrapGAppsHook3
+   ];
+ 
+-  buildInputs = [
+-    gitpython # for addon manager
+-    boost
+-    coin3d
+-    doxygen
+-    eigen
+-    fmt
+-    gts
+-    hdf5
+-    libGLU
+-    libXmu
+-    libf2c
+-    matplotlib
+-    medfile
+-    mpi
+-    ode
+-    opencascade-occt
+-    pivy
+-    ply # for openSCAD file support
+-    pycollada
+-    pyside2
+-    pyside2-tools
+-    python
+-    pyyaml # (at least for) PyrateWorkbench
+-    qtbase
+-    qttools
+-    qtwebengine
+-    qtxmlpatterns
+-    scipy
+-    shiboken2
+-    soqt
+-    swig
+-    vtk
+-    xercesc
+-    zlib
+-  ] ++ lib.optionals spaceNavSupport [
+-    libspnav
+-    qtx11extras
+-  ];
++  buildInputs =
++    [
++      gitpython # for addon manager
++      boost
++      coin3d
++      doxygen
++      eigen
++      fmt
++      gts
++      hdf5
++      libGLU
++      libXmu
++      libf2c
++      matplotlib
++      medfile
++      mpi
++      ode
++      opencascade-occt
++      pivy
++      ply # for openSCAD file support
++      pycollada
++      pyside2
++      pyside2-tools
++      python
++      pyyaml # (at least for) PyrateWorkbench
++      qtbase
++      qttools
++      qtwayland
++      qtwebengine
++      qtxmlpatterns
++      scipy
++      shiboken2
++      soqt
++      swig
++      vtk
++      xercesc
++      zlib
++    ]
++    ++ lib.optionals spaceNavSupport [
++      libspnav
++      qtx11extras
++    ];
+ 
+   patches = [
+     ./0001-NIXOS-don-t-ignore-PYTHONPATH.patch
+@@ -127,7 +133,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DBUILD_QT5=ON"
+     "-DSHIBOKEN_INCLUDE_DIR=${shiboken2}/include"
+     "-DSHIBOKEN_LIBRARY=Shiboken2::libshiboken"
+-    ("-DPYSIDE_INCLUDE_DIR=${pyside2}/include"
++    (
++      "-DPYSIDE_INCLUDE_DIR=${pyside2}/include"
+       + ";${pyside2}/include/PySide2/QtCore"
+       + ";${pyside2}/include/PySide2/QtWidgets"
+       + ";${pyside2}/include/PySide2/QtGui"
+@@ -144,11 +151,12 @@ stdenv.mkDerivation (finalAttrs: {
+     qtWrapperArgs+=(--prefix PYTHONPATH : "$PYTHONPATH")
+   '';
+ 
+-  qtWrapperArgs = [
+-    "--set COIN_GL_NO_CURRENT_CONTEXT_CHECK 1"
+-    "--prefix PATH : ${libredwg}/bin"
+-    "--set QT_QPA_PLATFORM xcb"
+-  ];
++  qtWrapperArgs =
++    [
++      "--set COIN_GL_NO_CURRENT_CONTEXT_CHECK 1"
++      "--prefix PATH : ${libredwg}/bin"
++    ]
++    ++ lib.optionals (!withWayland) [ "--set QT_QPA_PLATFORM xcb" ];
+ 
+   postFixup = ''
+     mv $out/share/doc $out
+@@ -164,11 +172,13 @@ stdenv.mkDerivation (finalAttrs: {
+     # parse argv. This should catch if that ever regresses and also ensures
+     # that PYTHONPATH is still respected enough for the FreeCAD console to
+     # successfully run and check that it was included in `sys.path`.
+-    python-path = runCommand "freecad-test-console" {
+-      nativeBuildInputs = [ freecad ];
+-    } ''
+-      HOME="$(mktemp -d)" PYTHONPATH="$(pwd)/test" FreeCADCmd --log-file $out -c "if not '$(pwd)/test' in sys.path: sys.exit(1)" </dev/null
+-    '';
++    python-path =
++      runCommand "freecad-test-console"
++        {
++          nativeBuildInputs = [ freecad ];
++        } ''
++        HOME="$(mktemp -d)" PYTHONPATH="$(pwd)/test" FreeCADCmd --log-file $out -c "if not '$(pwd)/test' in sys.path: sys.exit(1)" </dev/null
++      '';
+   };
+ 
+   meta = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a2a18fff0194..77da46f28092 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36176,6 +36176,8 @@ with pkgs;
+ 
+   forge-mtg = callPackage ../games/forge-mtg { };
+ 
++  freecad-wayland = freecad.override { withWayland = true; };
++
+   freeciv = callPackage ../games/freeciv {
+     sdl2Client = false;
+     gtkClient = true;

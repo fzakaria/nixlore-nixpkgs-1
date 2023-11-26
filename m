@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xearth: improve meta.license
-Date: Sun, 26 Nov 2023 17:32:42 +0000
-Message-ID: <270113.c1826842832@nixpkgs.nixlore.dev>
-In-Reply-To: <270113@nixpkgs.nixlore.dev>
-References: <270113@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm2pgsql:_1.9.2_=E2=86=92_1.10.0?=
+Date: Sun, 26 Nov 2023 17:32:55 +0000
+Message-ID: <270173.c1826842876@nixpkgs.nixlore.dev>
+In-Reply-To: <270173@nixpkgs.nixlore.dev>
+References: <270173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270113#issuecomment-1826842832
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270173#issuecomment-1826842876
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+I guess `opencv` not found (instead of `cimg`), so no osm2pgsql-gen binary, no install-gen target.

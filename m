@@ -1,17 +1,19 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-scarlett-gui: unstable-2022-08-11 -> 0.3.2
-Date: Sun, 26 Nov 2023 11:04:25 +0000
-Message-ID: <269923.r1749323659@nixpkgs.nixlore.dev>
-In-Reply-To: <269923@nixpkgs.nixlore.dev>
-References: <269923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayfx: wrap like sway
+Date: Sun, 26 Nov 2023 11:09:08 +0000
+Message-ID: <270013.c1826754055@nixpkgs.nixlore.dev>
+In-Reply-To: <270013@nixpkgs.nixlore.dev>
+References: <270013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269923#pullrequestreview-1749323659
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270013#issuecomment-1826754055
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> broke my system
 
-Reviewed-by: SebTM <SebTM@users.noreply.github.com>
+Ofc, this would break the ability to override sway. We have to use `lib.makeOverridable` to do it properly.
+
+@kira-bruneau could you revert this?

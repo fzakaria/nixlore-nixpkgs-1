@@ -1,48 +1,20 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] preserves-tools: init at 4.992.2
-Date: Sun, 26 Nov 2023 14:18:30 +0000
-Message-ID: <270150.patch.475fa8df9cad@nixpkgs.nixlore.dev>
-In-Reply-To: <270150@nixpkgs.nixlore.dev>
-References: <270150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] iaito: fix desktop entry icon
+Date: Sun, 26 Nov 2023 14:20:54 +0000
+Message-ID: <270151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270150/commits/475fa8df9cadd822f1236d8962af9e48387b613a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270151
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://preserves.dev/
----
- pkgs/by-name/pr/preserves-tools/package.nix | 22 +++++++++++++++++++++
- 1 file changed, 22 insertions(+)
- create mode 100644 pkgs/by-name/pr/preserves-tools/package.nix
+Bot-based backport to `release-23.11`, triggered by a label in #270125.
 
-diff --git a/pkgs/by-name/pr/preserves-tools/package.nix b/pkgs/by-name/pr/preserves-tools/package.nix
-new file mode 100644
-index 000000000000..7b8407aea02f
---- /dev/null
-+++ b/pkgs/by-name/pr/preserves-tools/package.nix
-@@ -0,0 +1,22 @@
-+{ lib, rustPlatform, fetchCrate }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "preserves-tools";
-+  version = "4.992.2";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    hash = "sha256-1IX6jTAH6qWE8X7YtIka5Z4y70obiVotOXzRnu+Z6a0=";
-+  };
-+
-+  cargoHash = "sha256-D/ZCKRqZtPoCJ9t+5+q1Zm79z3K6Rew4eyuyDiGVGUs=";
-+
-+  meta = {
-+    description =
-+      "Command-line utilities for working with Preserves documents";
-+    homepage = "https://preserves.dev/doc/preserves-tool.html";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ ehmry ];
-+    mainProgram = "preserves-tool";
-+  };
-+}
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270151
+base-commit: 6601717ea765a0e0c81125ea21923181b4278c9e

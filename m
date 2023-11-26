@@ -1,30 +1,31 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "hartman8227" <hartman8227@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.clarifai: 9.7.1 -> 9.10.4; python311Packages.clarifai-grpc: 9.10.0 -> 9.10.5
-Date: Sun, 26 Nov 2023 08:13:36 +0000
-Message-ID: <270059.r1749300385@nixpkgs.nixlore.dev>
-In-Reply-To: <270059@nixpkgs.nixlore.dev>
-References: <270059@nixpkgs.nixlore.dev>
+Subject: Package request: icloud-for-linux
+Date: Sun, 26 Nov 2023 08:20:14 +0000
+Message-ID: <270060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270059#pullrequestreview-1749300385
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270060
+X-GitHub-Login: hartman8227
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Project enables syncing with iCloud on Linux. Presently is seems to only be packaged in snap format.
 
-Result of `nixpkgs-review pr 270059` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages built:
+**Metadata**
 
-- python310Packages.clarifai
-- python310Packages.clarifai-grpc
-- python310Packages.clarifai-grpc.dist
-- python310Packages.clarifai.dist
-- python311Packages.clarifai
-- python311Packages.clarifai-grpc
-- python311Packages.clarifai-grpc.dist
-- python311Packages.clarifai.dist
+* homepage URL: https://github.com/cross-platform/icloud-for-linux
+* source URL: https://github.com/cross-platform/icloud-for-linux
+* license: GPL 3
+* platforms: Linux
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+**Priorities**
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270060

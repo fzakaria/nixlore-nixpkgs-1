@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.rapidgzip: 0.10.3 -> 0.10.4
-Date: Sun, 26 Nov 2023 14:08:15 +0000
-Message-ID: <270149.patch.522a4348d89f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.rapidgzip: add changelog to meta
+Date: Sun, 26 Nov 2023 14:08:16 +0000
+Message-ID: <270149.patch.b4ebded26a53@nixpkgs.nixlore.dev>
 In-Reply-To: <270149@nixpkgs.nixlore.dev>
 References: <270149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270149/commits/522a4348d89f08c20696f2137521a5b049604026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270149/commits/b4ebded26a536cc6a9bee54f31c989646d9d826f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rapidgzip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/rapidgzip/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/rapidgzip/default.nix b/pkgs/development/python-modules/rapidgzip/default.nix
-index ace2bad62016..37d2e3d7ad07 100644
+index 37d2e3d7ad07..450746876669 100644
 --- a/pkgs/development/python-modules/rapidgzip/default.nix
 +++ b/pkgs/development/python-modules/rapidgzip/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "rapidgzip";
--  version = "0.10.3";
-+  version = "0.10.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gtxF9V7OQb34Z0cCuTh/Lbe1ttCbdaY0zpM3KHHGGuw=";
-+    hash = "sha256-dTVQTxzgjHAUuoWA2+asMI5g2fIWvHEl46bdTIAxAvg=";
-   };
- 
-   nativeBuildInputs = [ nasm ];
+@@ -27,6 +27,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python library for parallel decompression and seeking within compressed gzip files";
+     homepage = "https://github.com/mxmlnkn/rapidgzip";
++    changelog = "https://github.com/mxmlnkn/rapidgzip/blob/rapidgzip-v${version}/python/rapidgzip/CHANGELOG.md";
+     license = licenses.mit; # dual MIT and asl20, https://internals.rust-lang.org/t/rationale-of-apache-dual-licensing/8952
+     maintainers = with lib.maintainers; [ mxmlnkn ];
+     platforms = platforms.all;

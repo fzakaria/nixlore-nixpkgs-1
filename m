@@ -1,26 +1,23 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: 3.12.5 -> 3.13.8
-Date: Sun, 26 Nov 2023 12:27:56 +0000
-Message-ID: <270043.r1749335867@nixpkgs.nixlore.dev>
-In-Reply-To: <270043@nixpkgs.nixlore.dev>
-References: <270043@nixpkgs.nixlore.dev>
+Subject: Re: superTuxKart: `irr_driver: Couldn't initialise irrlicht device`
+Date: Sun, 26 Nov 2023 12:29:53 +0000
+Message-ID: <269959.c1826771336@nixpkgs.nixlore.dev>
+In-Reply-To: <269959@nixpkgs.nixlore.dev>
+References: <269959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270043#pullrequestreview-1749335867
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269959#issuecomment-1826771336
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Build fails with
+Works on NixOS.
 
 ```
-
-src/meson.build:94:18: ERROR: Include dir reshade/source does not exist.
+[info   ] [IrrDriver Logger]: ..:: Antarctica Rendering Engine 2.0 ::..
+[info   ] [IrrDriver Logger]: SDL Version 2.26.5
+[info   ] [IrrDriver Logger]: Using renderer: OpenGL 4.6
 ```
 
-Looking at https://github.com/ValveSoftware/gamescope/compare/3.12.5...3.13.8
-
-reshade and SPIRV-Headers were added as new submodules. I assume we need to fetch reshade and add it to the source tree
+You're on non-NixOS, and the game is trying to use OpenGL, so likely https://github.com/NixOS/nixpkgs/issues/9415. Please check if https://nixos.org/manual/nixpkgs/unstable/#sec-opengl or https://github.com/guibou/nixGL fixes it.

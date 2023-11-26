@@ -1,49 +1,52 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twilio-cli: 5.16.1 -> 5.16.2
-Date: Sun, 26 Nov 2023 15:39:48 +0000
-Message-ID: <270168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twilio-cli: 5.16.1 -> 5.16.2
+Date: Sun, 26 Nov 2023 15:39:49 +0000
+Message-ID: <270168.patch.fb7dbcf3debb@nixpkgs.nixlore.dev>
+In-Reply-To: <270168@nixpkgs.nixlore.dev>
+References: <270168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270168/commits/fb7dbcf3debb4f6882a929a784fd40e7842f948b
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/twilio/twilio-cli/blob/5.16.2/CHANGES.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270168
-base-commit: bbf3fa0108d36036f1dbd719253ab8ea75c35777
+ pkgs/development/tools/twilio-cli/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/twilio-cli/default.nix b/pkgs/development/tools/twilio-cli/default.nix
+index 0a7434a2ddf6..9a89aa22c809 100644
+--- a/pkgs/development/tools/twilio-cli/default.nix
++++ b/pkgs/development/tools/twilio-cli/default.nix
+@@ -1,15 +1,15 @@
+-{ lib, stdenvNoCC, nodejs, fetchzip, testers }:
++{ lib, stdenvNoCC, nodejs-slim, fetchzip, testers }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "twilio-cli";
+-  version = "5.16.1";
++  version = "5.16.2";
+ 
+   src = fetchzip {
+     url = "https://twilio-cli-prod.s3.amazonaws.com/twilio-v${finalAttrs.version}/twilio-v${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-J/0g0HLn25KwQvphCq32qgX4Pdu+OmZT3UImcTS1o1M=";
++    hash = "sha256-5YIv4Y46PnyvYt1GQZUrL1/00LldbGDqGjjpys3Sphs=";
+   };
+ 
+-  buildInputs = [ nodejs ];
++  buildInputs = [ nodejs-slim ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -31,7 +31,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/twilio/twilio-cli/blob/${finalAttrs.version}/CHANGES.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ marsam ];
+-    platforms = nodejs.meta.platforms;
++    platforms = nodejs-slim.meta.platforms;
+     mainProgram = "twilio";
+   };
+ })

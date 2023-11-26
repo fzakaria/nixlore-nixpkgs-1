@@ -1,19 +1,17 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_*: mark various LLVM packages as broken on Darwin
-Date: Sun, 26 Nov 2023 11:43:43 +0000
-Message-ID: <269846.c1826761026@nixpkgs.nixlore.dev>
-In-Reply-To: <269846@nixpkgs.nixlore.dev>
-References: <269846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-23.11] edk2/OVMF: various fixes (cross), features (RISC-V), security updates (2023-11)
+Date: Sun, 26 Nov 2023 11:46:26 +0000
+Message-ID: <270026.r1749329274@nixpkgs.nixlore.dev>
+In-Reply-To: <270026@nixpkgs.nixlore.dev>
+References: <270026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269846#issuecomment-1826761026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270026#pullrequestreview-1749329274
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Fixes #265948.
-> 
-> I don't think you want to close the ZHF issue by merging this 😉
+Approved.
 
-Right :D.
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

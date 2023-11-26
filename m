@@ -1,17 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libedit: manually define __STDC_ISO_10646__ to fix the build issue against musl
-Date: Sun, 26 Nov 2023 16:00:25 +0000
-Message-ID: <270143.c1826821366@nixpkgs.nixlore.dev>
-In-Reply-To: <270143@nixpkgs.nixlore.dev>
-References: <270143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] xdg-desktop-portal: fix disabling Geo location
+Date: Sun, 26 Nov 2023 16:03:37 +0000
+Message-ID: <270180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270143#issuecomment-1826821366
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270180
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`musl.git` says `include/stdc-predef.h:#define __STDC_ISO_10646__ 201206L`. Thus it feels like it should Just Work.
+Bot-based backport to `release-23.11`, triggered by a label in #269573.
 
-Do you know why the build for `pkgsMusl.libedit` does not fail today? Could it be that `pkgsCross.musl64.llvmPackages_16.libcxxStdenv` wrapper is using wrong path to default `musl` headers?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270180
+base-commit: 757c42d77d8ba91fa187ee9e2526b0aab8e31058

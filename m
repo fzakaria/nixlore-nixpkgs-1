@@ -1,17 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm2pgsql:_1.9.2_=E2=86=92_1.10.0?=
-Date: Sun, 26 Nov 2023 20:27:44 +0000
-Message-ID: <270173.r1749411531@nixpkgs.nixlore.dev>
-In-Reply-To: <270173@nixpkgs.nixlore.dev>
-References: <270173@nixpkgs.nixlore.dev>
+Subject: osu-lazer-bin: remove `version` from `name`
+Date: Sun, 26 Nov 2023 20:31:26 +0000
+Message-ID: <270251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270173#pullrequestreview-1749411531
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270251
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
+The package includes the version in the name. This means users must change name predicates (i.e. allowUnfreePredicate) for each version change. This was confirmed to be undesirable here: https://github.com/NixOS/nixpkgs/pull/222118#discussion_r1367480657. I guess we just forgot to remove it.
 
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+CC @stepbrobd @thiagokokada
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270251

@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opengrok: 1.12.21 -> 1.12.23
-Date: Sun, 26 Nov 2023 18:35:19 +0000
-Message-ID: <270216.patch.baf854234261@nixpkgs.nixlore.dev>
-In-Reply-To: <270216@nixpkgs.nixlore.dev>
-References: <270216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] darwin.linuxBuilder: Fix working directory in documentation
+Date: Sun, 26 Nov 2023 18:35:23 +0000
+Message-ID: <270217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270216/commits/baf854234261a3002457cdd2a1b8b78908c5c625
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270217
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/opengrok/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #248554.
 
-diff --git a/pkgs/development/tools/misc/opengrok/default.nix b/pkgs/development/tools/misc/opengrok/default.nix
-index 37593e0090ca..a17c2b44e8a4 100644
---- a/pkgs/development/tools/misc/opengrok/default.nix
-+++ b/pkgs/development/tools/misc/opengrok/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opengrok";
--  version = "1.12.21";
-+  version = "1.12.23";
- 
-   # binary distribution
-   src = fetchurl {
-     url = "https://github.com/oracle/opengrok/releases/download/${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-SjA5J9fILU/FBNXRS/cvGZVWAK2qqOyMsd6wC/CJYaE=";
-+    hash = "sha256-dBEdd6ZwSVaQSeIWRPUIMRY6wyLuFiXwtYViQUDUjj8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270217
+base-commit: a47fdb7719c6ffba0b2d600c1774d8f35b097fca

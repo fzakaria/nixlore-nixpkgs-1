@@ -1,52 +1,50 @@
 From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] jetring: convert to installManPage
-Date: Sun, 26 Nov 2023 10:24:22 +0000
-Message-ID: <270095.patch.0b470ec47833@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] mmdebstrap: convert to installManPage
+Date: Sun, 26 Nov 2023 10:24:23 +0000
+Message-ID: <270095.patch.1523a9e52245@nixpkgs.nixlore.dev>
 In-Reply-To: <270095@nixpkgs.nixlore.dev>
 References: <270095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270095/commits/0b470ec47833d25a07f38924074202829100573c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270095/commits/1523a9e5224588d40e1422bfb05a405f58bcaba0
 X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/je/jetring/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/mm/mmdebstrap/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/je/jetring/package.nix b/pkgs/by-name/je/jetring/package.nix
-index 6e01f75934f6..29967929433f 100644
---- a/pkgs/by-name/je/jetring/package.nix
-+++ b/pkgs/by-name/je/jetring/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenvNoCC
- , fetchFromGitLab
+diff --git a/pkgs/by-name/mm/mmdebstrap/package.nix b/pkgs/by-name/mm/mmdebstrap/package.nix
+index 3aff09371702..924abbba54ed 100644
+--- a/pkgs/by-name/mm/mmdebstrap/package.nix
++++ b/pkgs/by-name/mm/mmdebstrap/package.nix
+@@ -4,6 +4,7 @@
+ 
+ , glibc
+ , help2man
 +, installShellFiles
- , gnupg
- , perl
- , jetring
-@@ -18,6 +19,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-IXm0N5HAzm+o5ipULYQQo+VmQ9MbIrwZ+xRD9O6q43A=";
-   };
+ , makeWrapper
+ , patsh
  
-+  nativeBuildInputs = [
+@@ -38,6 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     glibc
+     help2man
 +    installShellFiles
-+  ];
-+
-   buildInputs = [
-     gnupg
-     perl
-@@ -35,9 +40,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     mkdir -p $out/bin/
-     mv "''${PROGS[@]}" $out/bin/
+     makeWrapper
+     patsh
+   ];
+@@ -68,10 +70,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     mv mmdebstrap-autopkgtest-build-qemu $out/bin/
+     mv tarfilter $out/bin/mmtarfilter
  
--    mkdir -p $out/man/man{1,7}
--    mv *.1 $out/man/man1
--    mv *.7 $out/man/man7
-+    installManPage *.1 *.7
+-    mkdir -p $out/man/man1/
+-    mv mmdebstrap.1 $out/man/man1/
+-    mv mmdebstrap-autopkgtest-build-qemu.1 $out/man/man1/
+-    mv tarfilter.1 $out/man/man1/mmtarfilter.1
++    installManPage *.1
  
-     runHook postInstall
-   '';
+     mkdir -p $out/lib/apt/solvers/
+     mv proxysolver $out/lib/apt/solvers/mmdebstrap-dump-solution

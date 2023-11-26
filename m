@@ -1,17 +1,15 @@
 From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update moto and dependency py-partiql-parser to latest versions
-Date: Sun, 26 Nov 2023 17:09:22 +0000
-Message-ID: <269922.r1749377993@nixpkgs.nixlore.dev>
+Date: Sun, 26 Nov 2023 17:10:23 +0000
+Message-ID: <269922.c1826837974@nixpkgs.nixlore.dev>
 In-Reply-To: <269922@nixpkgs.nixlore.dev>
 References: <269922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269922#pullrequestreview-1749377993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269922#issuecomment-1826837974
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+FWIW, while the rebuild count is high, these are mostly tiny rebuilds (Python packages), and a whole nixpkgs-review run took only 25min here. I'd suggest staying on master and not retargeting to staging. Many of the rebuilds are also broken at head, fwiw.

@@ -1,25 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gradience_0.4.1_=E2=86=92_0.8.0-beta1?=
-Date: Sun, 26 Nov 2023 15:58:59 +0000
-Message-ID: <270074.c1826820993@nixpkgs.nixlore.dev>
-In-Reply-To: <270074@nixpkgs.nixlore.dev>
-References: <270074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] sbclPackages.cl-environments: fix build
+Date: Sun, 26 Nov 2023 15:59:10 +0000
+Message-ID: <270172.c1826821048@nixpkgs.nixlore.dev>
+In-Reply-To: <270172@nixpkgs.nixlore.dev>
+References: <270172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270074#issuecomment-1826820993
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270172#issuecomment-1826821048
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, for now I have it available here if u need it: `nix run github:surfaceflinger/flake#gradience`
-
-I had to patch out shell theme switching because it didn't work with my GNOME. `gsettings list-schemas` for some reason doesn't list schemas related to my extensions - idk why. "Patch" is here: https://github.com/GradienceTeam/Gradience/blob/main/gradience/backend/theming/shell.py
-I also made [the package](https://github.com/surfaceflinger/flake/blob/master/packages/gradience/default.nix) a bit simpler in comparison to [what's in nixpkgs](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/misc/gradience/default.nix#L78)
-
-Also, as of today, current main branch of Gradience still doesn't theme latest GTK4/Libadwaita/adw-gtk3 properly. So if you just want to change Adwaita accent color, put eg. this into ur `.config/gtk-{3.0,4.0}/gtk.css`
-
-```
-@define-color accent_color #e8cbe0;
-@define-color accent_bg_color #a86487;
-```
+Is this necessary? Afaik 23.11 has sbcl 2.3.9 which doesn't need this fix, does it?

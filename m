@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify window can't be resized/interacted with
-Date: Sun, 26 Nov 2023 14:30:19 +0000
-Message-ID: <269790.c1826799447@nixpkgs.nixlore.dev>
-In-Reply-To: <269790@nixpkgs.nixlore.dev>
-References: <269790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupdf: 1.23.5 -> 1.23.6
+Date: Sun, 26 Nov 2023 14:33:10 +0000
+Message-ID: <269556.c1826800094@nixpkgs.nixlore.dev>
+In-Reply-To: <269556@nixpkgs.nixlore.dev>
+References: <269556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269790#issuecomment-1826799447
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269556#issuecomment-1826800094
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any error output?
-Is the error new or did you use spotify before already? If so, wild guess would be dropping the cache (e.g. `mv ~/.cache/spotify ~/.cache/spotify.bak` to not throw it away if that wasn't the problem)
+This should probably be backported too given it's a patch-level bump and I don't see any breaking changes

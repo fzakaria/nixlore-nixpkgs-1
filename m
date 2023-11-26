@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cirq-core: fix build on aarch64
-Date: Sun, 26 Nov 2023 16:43:02 +0000
-Message-ID: <269945.c1826831802@nixpkgs.nixlore.dev>
-In-Reply-To: <269945@nixpkgs.nixlore.dev>
-References: <269945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: disable documentation search index generation
+Date: Sun, 26 Nov 2023 16:44:37 +0000
+Message-ID: <269927.c1826832122@nixpkgs.nixlore.dev>
+In-Reply-To: <269927@nixpkgs.nixlore.dev>
+References: <269927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269945#issuecomment-1826831802
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269927#issuecomment-1826832122
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.cirq-core
+Awesome, thanks for looking into it!

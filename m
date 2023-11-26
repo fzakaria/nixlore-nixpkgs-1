@@ -1,46 +1,53 @@
-From: "K900" <me@0upti.me>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: /lib/libexec -> /libexec
-Date: Sun, 26 Nov 2023 07:56:25 +0000
-Message-ID: <270058.patch.54c8998ba18d@nixpkgs.nixlore.dev>
-In-Reply-To: <270058@nixpkgs.nixlore.dev>
-References: <270058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.clarifai: 9.7.1 -> 9.10.4; python311Packages.clarifai-grpc: 9.10.0 -> 9.10.5
+Date: Sun, 26 Nov 2023 08:02:58 +0000
+Message-ID: <270059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270058/commits/54c8998ba18d253786b1fd56a712c92693151b4c
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270059
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/lib/libexec doesn't exist.
----
- nixos/modules/i18n/input-method/ibus.nix | 2 +-
- nixos/modules/programs/environment.nix   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
-index 2a35afad2ac7..a81ce828b13d 100644
---- a/nixos/modules/i18n/input-method/ibus.nix
-+++ b/nixos/modules/i18n/input-method/ibus.nix
-@@ -47,7 +47,7 @@ in
-       panel = mkOption {
-         type = with types; nullOr path;
-         default = null;
--        example = literalExpression ''"''${pkgs.plasma5Packages.plasma-desktop}/lib/libexec/kimpanel-ibus-panel"'';
-+        example = literalExpression ''"''${pkgs.plasma5Packages.plasma-desktop}/libexec/kimpanel-ibus-panel"'';
-         description = lib.mdDoc "Replace the IBus panel with another panel.";
-       };
-     };
-diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
-index 6cf9257d035a..8ac723f42f61 100644
---- a/nixos/modules/programs/environment.nix
-+++ b/nixos/modules/programs/environment.nix
-@@ -45,7 +45,7 @@ in
-         GTK_PATH = [ "/lib/gtk-2.0" "/lib/gtk-3.0" "/lib/gtk-4.0" ];
-         XDG_CONFIG_DIRS = [ "/etc/xdg" ];
-         XDG_DATA_DIRS = [ "/share" ];
--        LIBEXEC_PATH = [ "/lib/libexec" ];
-+        LIBEXEC_PATH = [ "/libexec" ];
-       };
- 
-     environment.pathsToLink = [ "/lib/gtk-2.0" "/lib/gtk-3.0" "/lib/gtk-4.0" ];
+Diff: https://github.com/Clarifai/clarifai-python/compare/9.7.3...9.10.4
+Changelog: https://github.com/Clarifai/clarifai-python/releases/tag/9.10.4
+
+Diff: https://github.com/Clarifai/clarifai-python-grpc/compare/9.10.0...9.10.5
+Changelog: https://github.com/Clarifai/clarifai-python-grpc/releases/tag/9.10.5
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270059
+base-commit: d588537b901fe0020ab4405dd5829713da329b7c

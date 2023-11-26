@@ -1,37 +1,19 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: cardano-wallet
-Date: Sun, 26 Nov 2023 11:50:23 +0000
-Message-ID: <270119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: fix broken systray icon path (resolves build failure)
+Date: Sun, 26 Nov 2023 11:53:30 +0000
+Message-ID: <270091.r1749330367@nixpkgs.nixlore.dev>
+In-Reply-To: <270091@nixpkgs.nixlore.dev>
+References: <270091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270119
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270091#pullrequestreview-1749330367
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-CLI wallet for Cardano cryptocurrency.
+LGTM!
 
-Related issues:
-
-- Cardano node: https://github.com/NixOS/nixpkgs/issues/270118
-- Cardano GUI wallet: https://github.com/NixOS/nixpkgs/issues/32516
-
-**Metadata**
-
-* homepage URL: https://github.com/cardano-foundation/cardano-wallet
-* source URL: https://github.com/cardano-foundation/cardano-wallet
-* license: Apache 2.0
-* platforms: unix, linux, darwin, windows ?
-
-**Priorities**
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/270119
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

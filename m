@@ -1,39 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python311Packages.warcio: add format
-Date: Sun, 26 Nov 2023 09:19:17 +0000
-Message-ID: <270077.patch.7e8ae9222a96@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python311Packages.warcio: refactor
+Date: Sun, 26 Nov 2023 09:19:18 +0000
+Message-ID: <270077.patch.841819b8db2a@nixpkgs.nixlore.dev>
 In-Reply-To: <270077@nixpkgs.nixlore.dev>
 References: <270077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270077/commits/7e8ae9222a96a248d75f19e95c84c1e7b2d0669d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270077/commits/841819b8db2a7ffb45cd81484cb312b17ee67534
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
 ---
- pkgs/development/python-modules/warcio/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-modules/warcio/default.nix         | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/warcio/default.nix b/pkgs/development/python-modules/warcio/default.nix
-index 8e38db90050e..3f29153c0a10 100644
+index 3f29153c0a10..47af36478133 100644
 --- a/pkgs/development/python-modules/warcio/default.nix
 +++ b/pkgs/development/python-modules/warcio/default.nix
-@@ -9,11 +9,15 @@
- , requests
- , wsgiprox
+@@ -2,14 +2,14 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , fetchpatch
+-, six
+-, setuptools
+-, pytestCheckHook
+ , httpbin
+-, requests
+-, wsgiprox
  , multidict
-+, pythonOlder
++, pytestCheckHook
+ , pythonOlder
++, requests
++, setuptools
++, six
++, wsgiprox
  }:
  
  buildPythonPackage rec {
-   pname = "warcio";
-   version = "1.7.4";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+@@ -40,16 +40,20 @@ buildPythonPackage rec {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "webrecorder";
+   nativeCheckInputs = [
+-    pytestCheckHook
+     httpbin
++    multidict # Optional. Without this, one test in test/test_utils.py is skipped.
++    pytestCheckHook
+     requests
+     wsgiprox
+-    multidict # Optional. Without this, one test in test/test_utils.py is skipped.
+   ];
+ 
+-  pytestFlagsArray = [ "--offline" ];
++  pytestFlagsArray = [
++    "--offline"
++  ];
+ 
+-  pythonImportsCheck = [ "warcio" ];
++  pythonImportsCheck = [
++    "warcio"
++  ];
+ 
+   meta = with lib; {
+     description = "Streaming WARC/ARC library for fast web archive IO";

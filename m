@@ -1,29 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] mmdebstrap: init at 1.4.0
-Date: Sun, 26 Nov 2023 13:43:49 +0000
-Message-ID: <270095.rc1405402711@nixpkgs.nixlore.dev>
-In-Reply-To: <270095.patch.2af4ef33c621@nixpkgs.nixlore.dev>
-References: <270095@nixpkgs.nixlore.dev> <270095.patch.2af4ef33c621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] {tor,mullvad}-browser: add missing libGL required for wayland
+Date: Sun, 26 Nov 2023 13:44:10 +0000
+Message-ID: <270140.c1826788441@nixpkgs.nixlore.dev>
+In-Reply-To: <270140@nixpkgs.nixlore.dev>
+References: <270140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270095#discussion_r1405402711
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270140#issuecomment-1826788441
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/debian-archive-keyring/package.nix b/pkgs/by-name/de/debian-archive-keyring/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    gnupg
-> +    jetring
-> +  ];
-> +
-> +  makeFlags = [
-> +    "DESTDIR=${placeholder "out"}"
+Result of `nixpkgs-review pr 270140` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-DESTDIR is not recommended.
+  2 packages built:
 
-Have you tried PREFIX instead?
+- mullvad-browser
+- tor-browser

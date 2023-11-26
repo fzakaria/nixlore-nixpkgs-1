@@ -1,55 +1,67 @@
 From: "Manuel Frischknecht" <manuel.frischknecht@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] osquery: add unreleased upstream patch for current Clang version
-Date: Sun, 26 Nov 2023 13:27:02 +0000
-Message-ID: <270138.patch.e0f67235f209@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] osquery: also apply `Use-locale.h-instead-of-removed-xlocale.h-header.patch` on aarch64
+Date: Sun, 26 Nov 2023 13:27:03 +0000
+Message-ID: <270138.patch.594d177d66e4@nixpkgs.nixlore.dev>
 In-Reply-To: <270138@nixpkgs.nixlore.dev>
 References: <270138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270138/commits/e0f67235f20922be93a50bfa60b2dd93c069f273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270138/commits/594d177d66e4a5a9960ce3475ea95452868c2e33
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-osquery uses vendored boost libraries that still rely on old
-standard types like `std::unary_function` (deprecated since
-C++11, removed in C++17) which breaks the build with Clang 16.
+The patch file fixes a build issue due to a missing `xlocale.h` header,
+but *only* for x86. aarch64 actually has the same issue, so expanding
+it hopefully also fixes that build, too.
 
-Upstream already contains a fix [1] that hasn't been released yet.
-
-[1]: https://github.com/osquery/osquery/commit/222991a15b4ae0a0fb919e4965603616536e1b0a
-
-(cherry picked from commit c9e65df9df9de665981916fdbf101937dd0af1db)
+(cherry picked from commit 8110ae5f411700bc186e768f01ec5103deebe181)
 ---
- pkgs/tools/system/osquery/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ ...-instead-of-removed-xlocale.h-header.patch | 31 ++++++++++---------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
-index a7c8f18214fa..a5d7fa3d4413 100644
---- a/pkgs/tools/system/osquery/default.nix
-+++ b/pkgs/tools/system/osquery/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , cmake
- , fetchFromGitHub
-+, fetchpatch
- , git
- , llvmPackages
- , nixosTests
-@@ -32,6 +33,15 @@ buildStdenv.mkDerivation rec {
-     ./Remove-circular-definition-of-AUDIT_FILTER_EXCLUDE.patch
-     # For current state of compilation against glibc in the clangWithLLVM toolchain, refer to the upstream issue in https://github.com/osquery/osquery/issues/7823.
-     ./Remove-system-controls-table.patch
-+
-+    # osquery uses a vendored boost library that still relies on old standard types (e.g. `std::unary_function`)
-+    # which have been removed as of C++17. The patch is already checked in upstream, but there have been no
-+    # releases yet. Can likely be removed with versions > 5.10.2.
-+    (fetchpatch {
-+      name = "fix-build-on-clang-16.patch";
-+      url  = "https://github.com/osquery/osquery/commit/222991a15b4ae0a0fb919e4965603616536e1b0a.patch";
-+      hash = "sha256-PdzEoeR1LXVri1Cd+7KMhKmDC8yZhAx3f1+9tjLJKyo=";
-+    })
-   ];
- 
- 
+diff --git a/pkgs/tools/system/osquery/Use-locale.h-instead-of-removed-xlocale.h-header.patch b/pkgs/tools/system/osquery/Use-locale.h-instead-of-removed-xlocale.h-header.patch
+index 63dd5a387f30..6c6765309053 100644
+--- a/pkgs/tools/system/osquery/Use-locale.h-instead-of-removed-xlocale.h-header.patch
++++ b/pkgs/tools/system/osquery/Use-locale.h-instead-of-removed-xlocale.h-header.patch
+@@ -1,15 +1,21 @@
+-From: Jack Baldry <jack.baldry@grafana.com>
+-Date: Tue, 15 Nov 2022 14:34:33 -0400
+-Subject: [PATCH] Use locale.h instead of removed xlocale.h header
+-
+-https://sourceware.org/glibc/wiki/Release/2.26#Removal_of_.27xlocale.h.27
+-
+-Signed-off-by: Jack Baldry <jack.baldry@grafana.com>
+----
+- libraries/cmake/source/augeas/gnulib/generated/linux/x86_64/lib/locale.h  | 4 ++--
+- 1 file changed, 2 insertions(+), 2 deletions(-)
+-
++diff --git a/libraries/cmake/source/augeas/gnulib/generated/linux/aarch64/lib/locale.h b/libraries/cmake/source/augeas/gnulib/generated/linux/aarch64/lib/locale.h
++index 4f9baece2..afe947956 100644
++--- a/libraries/cmake/source/augeas/gnulib/generated/linux/aarch64/lib/locale.h
+++++ b/libraries/cmake/source/augeas/gnulib/generated/linux/aarch64/lib/locale.h
++@@ -48,9 +48,9 @@
++ /* NetBSD 5.0 mis-defines NULL.  */
++ #include <stddef.h>
++ 
++-/* Mac OS X 10.5 defines the locale_t type in <xlocale.h>.  */
+++/* Mac OS X 10.5 defines the locale_t type in <locale.h>.  */
++ #if 1
++-# include <xlocale.h>
+++# include <locale.h>
++ #endif
++ 
++ /* The definitions of _GL_FUNCDECL_RPL etc. are copied here.  */
+ diff --git a/libraries/cmake/source/augeas/gnulib/generated/linux/x86_64/lib/locale.h b/libraries/cmake/source/augeas/gnulib/generated/linux/x86_64/lib/locale.h
++index 4f9baece2..afe947956 100644
+ --- a/libraries/cmake/source/augeas/gnulib/generated/linux/x86_64/lib/locale.h
+ +++ b/libraries/cmake/source/augeas/gnulib/generated/linux/x86_64/lib/locale.h
+ @@ -48,9 +48,9 @@
+@@ -24,6 +30,3 @@ diff --git a/libraries/cmake/source/augeas/gnulib/generated/linux/x86_64/lib/loc
+  #endif
+  
+  /* The definitions of _GL_FUNCDECL_RPL etc. are copied here.  */
+--- 
+-2.38.1
+-

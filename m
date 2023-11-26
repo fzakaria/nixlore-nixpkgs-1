@@ -1,27 +1,16 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/systemd-timesyncd: tmpfiles.rules -> tmpfiles.settings
-Date: Sun, 26 Nov 2023 14:30:10 +0000
-Message-ID: <270000.rc1405410665@nixpkgs.nixlore.dev>
-In-Reply-To: <270000.rc1405408380@nixpkgs.nixlore.dev>
-References: <270000@nixpkgs.nixlore.dev> <270000.rc1405408380@nixpkgs.nixlore.dev>
+Subject: Re: Spotify window can't be resized/interacted with
+Date: Sun, 26 Nov 2023 14:30:19 +0000
+Message-ID: <269790.c1826799447@nixpkgs.nixlore.dev>
+In-Reply-To: <269790@nixpkgs.nixlore.dev>
+References: <269790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270000#discussion_r1405410665
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269790#issuecomment-1826799447
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-timesyncd.nix b/nixos/tests/systemd-timesyncd.nix
-> @@ -15,13 +15,14 @@ in {
-> [...]
-> -        "r /var/lib/systemd/timesync -"
-> -        "d /var/lib/systemd -"
-> -        "d /var/lib/private/systemd/timesync -"
-> -        "L /var/lib/systemd/timesync - - - - /var/lib/private/systemd/timesync"
-> -        "d /var/lib/private/systemd/timesync - systemd-timesync systemd-timesync -"
-> -      ];
-> +      systemd.tmpfiles.settings.systemd-timesyncd-test = {
-> +        "/var/lib/systemd/timesync"."R" = { };
-
-for Raito
+Any error output?
+Is the error new or did you use spotify before already? If so, wild guess would be dropping the cache (e.g. `mv ~/.cache/spotify ~/.cache/spotify.bak` to not throw it away if that wasn't the problem)

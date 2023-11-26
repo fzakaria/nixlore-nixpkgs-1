@@ -1,43 +1,27 @@
-From: "olafklingt" <olafklingt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: pkgs.path
-Date: Sun, 26 Nov 2023 22:58:35 +0000
-Message-ID: <270292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Remove GTK2 from a typical plasma installation
+Date: Sun, 26 Nov 2023 22:59:42 +0000
+Message-ID: <270266.rc1405503519@nixpkgs.nixlore.dev>
+In-Reply-To: <270266.rc1405500621@nixpkgs.nixlore.dev>
+References: <270266@nixpkgs.nixlore.dev> <270266.rc1405500621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270292
-X-GitHub-Login: olafklingt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270266#discussion_r1405503519
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+> diff --git a/pkgs/applications/audio/calf/default.nix b/pkgs/applications/audio/calf/default.nix
+> @@ -16,8 +16,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -    cairo expat fftwSinglePrec fluidsynth glib gtk2 libjack2 ladspaH
+> -    libglade lv2
+> +    expat fftwSinglePrec fluidsynth glib libjack2 ladspaH lv2
+> +  ];
+> +
+> +  configureFlags = [
+> +    # depends on gtk2
+> +    "--without-gui"
 
-[pkgs.path](
-https://github.com/NixOS/nixpkgs/blob/627af21e87ce5d6a456f485292ac4ac2bc1f469f/pkgs/top-level/all-packages.nix#L84) is not in the nixpkgs manual
-
-## Proposal
-
-It should be documented but where?
-
-## Checklist
-
-- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [x] checked [open documentation issues] for possible duplicates
-- [x] checked [open documentation pull requests] for possible solutions
-
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
-
-### Priorities
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/270292
+Yeah.  If you can make it work with GTK3 (which I think should be possible) then I'm all for it, but otherwise this would break things.

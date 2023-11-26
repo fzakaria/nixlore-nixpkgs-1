@@ -1,51 +1,2710 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chia: drop
-Date: Sun, 26 Nov 2023 20:37:04 +0000
-Message-ID: <270254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chia: drop
+Date: Sun, 26 Nov 2023 20:37:05 +0000
+Message-ID: <270254.patch.517d5ab0b564@nixpkgs.nixlore.dev>
+In-Reply-To: <270254@nixpkgs.nixlore.dev>
+References: <270254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270254/commits/517d5ab0b5646a36a971503b5c638aa7106d8ad5
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Remove the `chia` derivation and its exclusive references, and disband the chia team.
-
-For the record, these packages always required a ton of hacks and tricks to maintain in-tree because of very specific dependencies and other idiosyncrasies and I don't have the resources to do that anymore. It may work better out-of-tree in something like [chia.nix](https://github.com/lourkeur/chia.nix).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270254
-base-commit: 21b0b939cb054e293b48e3f819f4552b310b998d
+ maintainers/team-list.nix                     |    8 -
+ .../blockchains/chia-dev-tools/default.nix    |   65 -
+ .../chia-dev-tools/fix-paths.patch            |   13 -
+ .../blockchains/chia-plotter/default.nix      |   73 -
+ .../dont_fetch_dependencies.patch             |   63 -
+ .../applications/blockchains/chia/default.nix |   98 --
+ .../python-modules/blspy/default.nix          |   78 -
+ .../blspy/dont_fetch_dependencies.patch       |   64 -
+ .../python-modules/chia-rs/Cargo.lock         | 1476 -----------------
+ .../python-modules/chia-rs/default.nix        |   54 -
+ .../python-modules/chia-rs/fix-build.patch    |   12 -
+ .../python-modules/chiabip158/default.nix     |   40 -
+ .../python-modules/chiapos/default.nix        |   62 -
+ .../chiapos/dont_fetch_dependencies.patch     |   41 -
+ .../python-modules/chiavdf/default.nix        |   54 -
+ .../chiavdf/dont_fetch_dependencies.patch     |   14 -
+ .../python-modules/clvm-rs/default.nix        |   51 -
+ .../python-modules/clvm-tools-rs/default.nix  |   40 -
+ .../python-modules/clvm-tools/default.nix     |   53 -
+ .../python-modules/clvm/default.nix           |   52 -
+ .../concurrent-log-handler/default.nix        |    2 +-
+ .../keyrings-cryptfile/default.nix            |    2 +-
+ .../keyrings-cryptfile/fix-testsuite.patch    |   14 -
+ pkgs/top-level/all-packages.nix               |    6 +-
+ pkgs/top-level/python-packages.nix            |   18 +-
+ 25 files changed, 13 insertions(+), 2440 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/chia-dev-tools/default.nix
+ delete mode 100644 pkgs/applications/blockchains/chia-dev-tools/fix-paths.patch
+ delete mode 100644 pkgs/applications/blockchains/chia-plotter/default.nix
+ delete mode 100644 pkgs/applications/blockchains/chia-plotter/dont_fetch_dependencies.patch
+ delete mode 100644 pkgs/applications/blockchains/chia/default.nix
+ delete mode 100644 pkgs/development/python-modules/blspy/default.nix
+ delete mode 100644 pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
+ delete mode 100644 pkgs/development/python-modules/chia-rs/Cargo.lock
+ delete mode 100644 pkgs/development/python-modules/chia-rs/default.nix
+ delete mode 100644 pkgs/development/python-modules/chia-rs/fix-build.patch
+ delete mode 100644 pkgs/development/python-modules/chiabip158/default.nix
+ delete mode 100644 pkgs/development/python-modules/chiapos/default.nix
+ delete mode 100644 pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
+ delete mode 100644 pkgs/development/python-modules/chiavdf/default.nix
+ delete mode 100644 pkgs/development/python-modules/chiavdf/dont_fetch_dependencies.patch
+ delete mode 100644 pkgs/development/python-modules/clvm-rs/default.nix
+ delete mode 100644 pkgs/development/python-modules/clvm-tools-rs/default.nix
+ delete mode 100644 pkgs/development/python-modules/clvm-tools/default.nix
+ delete mode 100644 pkgs/development/python-modules/clvm/default.nix
+ delete mode 100644 pkgs/development/python-modules/keyrings-cryptfile/fix-testsuite.patch
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index a738d33127da..55037d9a7204 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -127,14 +127,6 @@ with lib.maintainers; {
+     enableFeatureFreezePing = true;
+   };
+ 
+-  chia = {
+-    members = [
+-      lourkeur
+-    ];
+-    scope = "Maintain the Chia blockchain and its dependencies";
+-    shortName = "Chia Blockchain";
+-  };
+-
+   coq = {
+     members = [
+       cohencyril
+diff --git a/pkgs/applications/blockchains/chia-dev-tools/default.nix b/pkgs/applications/blockchains/chia-dev-tools/default.nix
+deleted file mode 100644
+index 287a711d2348..000000000000
+--- a/pkgs/applications/blockchains/chia-dev-tools/default.nix
++++ /dev/null
+@@ -1,65 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, substituteAll
+-, python3Packages
+-, chia
+-,
+-}:
+-python3Packages.buildPythonApplication rec {
+-  pname = "chia-dev-tools";
+-  version = "1.1.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "Chia-Network";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-qWWLQ+SkoRu5cLytwwrslqsKORy+4ebO8brULEFGaF0=";
+-  };
+-
+-  patches = [
+-    (substituteAll {
+-      src = ./fix-paths.patch;
+-      inherit chia;
+-    })
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "==" ">="
+-  '';
+-
+-  nativeBuildInputs = [
+-    python3Packages.setuptools-scm
+-  ];
+-
+-  # give a hint to setuptools-scm on package version
+-  SETUPTOOLS_SCM_PRETEND_VERSION = "v${version}";
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    anyio
+-    (toPythonModule chia)
+-    pytest # required at runtime by the "test" command
+-    pytest-asyncio
+-    pytimeparse
+-  ];
+-
+-  nativeCheckInputs = with python3Packages; [
+-    pytestCheckHook
+-  ];
+-
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-  postCheck = "unset HOME";
+-
+-  disabledTests = [
+-    "test_spendbundles"
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://www.chia.net/";
+-    description = "Utility for developing in the Chia ecosystem: Chialisp functions, object inspection, RPC client and more";
+-    license = with licenses; [ asl20 ];
+-    maintainers = teams.chia.members;
+-  };
+-}
+diff --git a/pkgs/applications/blockchains/chia-dev-tools/fix-paths.patch b/pkgs/applications/blockchains/chia-dev-tools/fix-paths.patch
+deleted file mode 100644
+index 9fb8fefe197a..000000000000
+--- a/pkgs/applications/blockchains/chia-dev-tools/fix-paths.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/cdv/cmds/sim_utils.py b/cdv/cmds/sim_utils.py
+-index e59ba8f..20912ff 100644
+---- a/cdv/cmds/sim_utils.py
+-+++ b/cdv/cmds/sim_utils.py
+-@@ -67,7 +67,7 @@ async def start_async(root_path: Path, group: Any, restart: bool) -> None:
+- 
+-     from chia.cmds.start_funcs import async_start
+- 
+--    sys.argv[0] = str(Path(sys.executable).parent / "chia")  # this gives the correct path to the chia executable
+-+    sys.argv[0] = "@chia@/bin/chia"  # this gives the correct path to the chia executable
+-     if root_path.exists():
+-         config = load_config(root_path, "config.yaml")
+-         await async_start(root_path, config, group, restart)
+diff --git a/pkgs/applications/blockchains/chia-plotter/default.nix b/pkgs/applications/blockchains/chia-plotter/default.nix
+deleted file mode 100644
+index 5c0fa18739fb..000000000000
+--- a/pkgs/applications/blockchains/chia-plotter/default.nix
++++ /dev/null
+@@ -1,73 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, stdenv
+-, libsodium
+-, cmake
+-, substituteAll
+-, python3Packages
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "chia-plotter";
+-  version = "1.1.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "madMAx43v3r";
+-    repo = "chia-plotter";
+-    rev = "9d7fd929919d1adde6404cb4718a665a81bcef6d";
+-    sha256 = "sha256-TMAly+Qof2DHPRHqE1nZuHQaCeMo0jEd8MWy4OlXrcs=";
+-    fetchSubmodules = true;
+-  };
+-
+-  patches = [
+-    # prevent CMake from trying to get libraries on the Internet
+-    (substituteAll {
+-      src = ./dont_fetch_dependencies.patch;
+-      pybind11_src = python3Packages.pybind11.src;
+-      relic_src = fetchFromGitHub {
+-        owner = "Chia-Network";
+-        repo = "relic";
+-        rev = "1d98e5abf3ca5b14fd729bd5bcced88ea70ecfd7";
+-        hash = "sha256-IfTD8DvTEXeLUoKe4Ejafb+PEJW5DV/VXRYuutwGQHU=";
+-      };
+-      sodium_src = fetchFromGitHub {
+-        owner = "AmineKhaldi";
+-        repo = "libsodium-cmake";
+-        rev = "f73a3fe1afdc4e37ac5fe0ddd401bf521f6bba65"; # pinned by upstream
+-        sha256 = "sha256-lGz7o6DQVAuEc7yTp8bYS2kwjzHwGaNjugDi1ruRJOA=";
+-        fetchSubmodules = true;
+-      };
+-    })
+-  ];
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  buildInputs = [ libsodium ];
+-
+-  # These flags come from the upstream build script:
+-  # https://github.com/madMAx43v3r/chia-plotter/blob/974d6e5f1440f68c48492122ca33828a98864dfc/make_devel.sh#L7
+-  CXXFLAGS = "-O3 -fmax-errors=1";
+-  cmakeFlags = [
+-    "-DARITH=easy"
+-    "-DBUILD_BLS_PYTHON_BINDINGS=false"
+-    "-DBUILD_BLS_TESTS=false"
+-    "-DBUILD_BLS_BENCHMARKS=false"
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -D -m 755 chia_plot $out/bin/chia_plot
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/madMAx43v3r/chia-plotter";
+-    description = "New implementation of a chia plotter which is designed as a processing pipeline";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ ilyakooo0 ];
+-    mainProgram = "chia_plot";
+-  };
+-}
+diff --git a/pkgs/applications/blockchains/chia-plotter/dont_fetch_dependencies.patch b/pkgs/applications/blockchains/chia-plotter/dont_fetch_dependencies.patch
+deleted file mode 100644
+index b7474af4c963..000000000000
+--- a/pkgs/applications/blockchains/chia-plotter/dont_fetch_dependencies.patch
++++ /dev/null
+@@ -1,63 +0,0 @@
+-diff --git a/lib/bls-signatures/python-bindings/CMakeLists.txt b/lib/bls-signatures/python-bindings/CMakeLists.txt
+-index 255e3bb..5f99c3a 100644
+---- a/lib/bls-signatures/python-bindings/CMakeLists.txt
+-+++ b/lib/bls-signatures/python-bindings/CMakeLists.txt
+-@@ -6,8 +6,7 @@ include(FetchContent)
+- 
+- FetchContent_Declare(
+-   pybind11
+--  GIT_REPOSITORY https://github.com/pybind/pybind11.git
+--  GIT_TAG        v2.6.2
+-+  SOURCE_DIR @pybind11_src@
+- )
+- FetchContent_MakeAvailable(pybind11 relic)
+-
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 6922167..23d8da6 100644
+---- a/lib/bls-signatures/CMakeLists.txt
+-+++ b/lib/bls-signatures/CMakeLists.txt
+-@@ -31,29 +31,18 @@ set(CMAKE_MODULE_PATH
+- include(FetchContent)
+- 
+- FetchContent_Declare(Sodium
+--  GIT_REPOSITORY https://github.com/AmineKhaldi/libsodium-cmake.git
+--  # Latest commit at the moment this was added here
+--  # Anchored to libsodium v1.0.18
+--  GIT_TAG f73a3fe1afdc4e37ac5fe0ddd401bf521f6bba65
+-+  URL @sodium_src@
+- )
+- set(SODIUM_PCH "on" CACHE STRING "")
+- set(SODIUM_DISABLE_TESTS "on" CACHE STRING "")
+- set(SODIUM_CHIA_MINIMAL "on" CACHE STRING "")
+- FetchContent_MakeAvailable(Sodium)
+- 
+--if (DEFINED ENV{RELIC_MAIN})
+--  set(RELIC_GIT_TAG "origin/main")
+--else ()
+--  # This is currently anchored to upstream aecdcae7956f542fbee2392c1f0feb0a8ac41dc5
+--  set(RELIC_GIT_TAG "1d98e5abf3ca5b14fd729bd5bcced88ea70ecfd7")
+--endif ()
+--
+- message(STATUS "Relic will be built from: ${RELIC_GIT_TAG}")
+- 
+- FetchContent_Declare(
+-   relic
+--  GIT_REPOSITORY https://github.com/Chia-Network/relic.git
+--  GIT_TAG ${RELIC_GIT_TAG}
+-+  SOURCE_DIR @relic_src@
+- )
+- 
+- # Relic related options
+- 
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 970ec74..948441a 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -38,6 +38,7 @@ include_directories(
+- 	${BLAKE3_PATH}
+- 	${CMAKE_BINARY_DIR}/_deps/relic-src/include
+- 	${CMAKE_BINARY_DIR}/_deps/relic-build/include
+-+     @relic_src@/include
+- )
+- 
+- IF (WIN32)
+diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+deleted file mode 100644
+index a07a0ea1e281..000000000000
+--- a/pkgs/applications/blockchains/chia/default.nix
++++ /dev/null
+@@ -1,98 +0,0 @@
+-{ lib
+-, cacert
+-, fetchFromGitHub
+-, python3Packages
+-}:
+-
+-let chia = python3Packages.buildPythonApplication rec {
+-  pname = "chia";
+-  version = "1.7.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "Chia-Network";
+-    repo = "chia-blockchain";
+-    rev = version;
+-    fetchSubmodules = true;
+-    hash = "sha256-hsh2HHpm103JfUTPwk+8zIkhVrglIP8xMovFIibn8+g=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "==" ">="
+-
+-    cp ${cacert}/etc/ssl/certs/ca-bundle.crt mozilla-ca/cacert.pem
+-  '';
+-
+-  nativeBuildInputs = [
+-    python3Packages.setuptools-scm
+-  ];
+-
+-  # give a hint to setuptools-scm on package version
+-  SETUPTOOLS_SCM_PRETEND_VERSION = "v${version}";
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    aiofiles
+-    aiohttp
+-    aiosqlite
+-    bitstring
+-    blspy
+-    chiapos
+-    chiavdf
+-    chiabip158
+-    chia-rs
+-    click
+-    clvm
+-    clvm-rs
+-    clvm-tools
+-    clvm-tools-rs
+-    colorama
+-    colorlog
+-    concurrent-log-handler
+-    cryptography
+-    dnslib
+-    dnspython
+-    fasteners
+-    filelock
+-    keyrings-cryptfile
+-    psutil
+-    pyyaml
+-    setproctitle
+-    setuptools # needs pkg_resources at runtime
+-    sortedcontainers
+-    watchdog
+-    websockets
+-    zstd
+-  ];
+-
+-  nativeCheckInputs = with python3Packages; [
+-    pytestCheckHook
+-  ];
+-
+-  # Testsuite is expensive and non-deterministic, so it is available in
+-  # passthru.tests instead.
+-  doCheck = false;
+-
+-  disabledTests = [
+-    "test_spend_through_n"
+-    "test_spend_zero_coin"
+-    "test_default_cached_master_passphrase"
+-    "test_using_legacy_keyring"
+-  ];
+-
+-  preCheck = ''
+-    export HOME=`mktemp -d`
+-  '';
+-
+-  passthru.tests = {
+-    chiaWithTests = chia.overrideAttrs (_: { doCheck = true; });
+-  };
+-
+-  meta = with lib; {
+-    homepage = "https://www.chia.net/";
+-    description = "Chia is a modern cryptocurrency built from scratch, designed to be efficient, decentralized, and secure.";
+-    license = with licenses; [ asl20 ];
+-    maintainers = teams.chia.members;
+-    platforms = platforms.all;
+-  };
+-};
+-in chia
+diff --git a/pkgs/development/python-modules/blspy/default.nix b/pkgs/development/python-modules/blspy/default.nix
+deleted file mode 100644
+index 929f1c90b7ce..000000000000
+--- a/pkgs/development/python-modules/blspy/default.nix
++++ /dev/null
+@@ -1,78 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, fetchFromGitHub
+-, setuptools-scm
+-, substituteAll
+-, cmake
+-, boost
+-, gmp
+-, pybind11
+-, pythonOlder
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "blspy";
+-  version = "1.0.16";
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-XABdS6CCUJpZ9N1Vra078V0HoDU32u1l3yz96ZKHwFc=";
+-  };
+-
+-  patches = [
+-    # prevent CMake from trying to get libraries on the Internet
+-    (substituteAll {
+-      src = ./dont_fetch_dependencies.patch;
+-      pybind11_src = pybind11.src;
+-      relic_src = fetchFromGitHub {
+-        owner = "Chia-Network";
+-        repo = "relic";
+-        rev = "215c69966cb78b255995f0ee9c86bbbb41c3c42b"; # pinned by blspy
+-        hash = "sha256-wivK18Cp7BMZJvrYxJgSHInRZgFgsgSzd0YIy5IWoYA=";
+-      };
+-      sodium_src = fetchFromGitHub {
+-        owner = "AmineKhaldi";
+-        repo = "libsodium-cmake";
+-        rev = "f73a3fe1afdc4e37ac5fe0ddd401bf521f6bba65"; # pinned by blspy
+-        hash = "sha256-lGz7o6DQVAuEc7yTp8bYS2kwjzHwGaNjugDi1ruRJOA=";
+-        fetchSubmodules = true;
+-      };
+-      catch2_src = fetchFromGitHub {
+-        owner = "catchorg";
+-        repo = "Catch2";
+-        rev = "v3.0.0-preview5"; # pinned by blspy
+-        hash = "sha256-IQ1yGZo3nKHTqScUoq3i3Njxqvk7uW8hQ3GT0/SxGaw=";
+-      };
+-    })
+-  ];
+-
+-  # ImportError: cannot import name 'setuptools' from 'setuptools'
+-  # this is resolved in the next release, v2
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "from setuptools import Extension, setup, setuptools" "from setuptools import Extension, setup"
+-  '';
+-
+-  nativeBuildInputs = [ cmake setuptools-scm ];
+-
+-  buildInputs = [ boost gmp.static pybind11 ];
+-
+-  pythonImportsCheck = [
+-    "blspy"
+-  ];
+-
+-  # Note: upstream testsuite is just a single test.py script outside of any framework
+-  doCheck = false;
+-
+-  # CMake needs to be run by setuptools rather than by its hook
+-  dontConfigure = true;
+-
+-  meta = with lib; {
+-    description = "BLS signatures with aggregation";
+-    homepage = "https://github.com/Chia-Network/bls-signatures/";
+-    license = licenses.asl20;
+-    maintainers = teams.chia.members;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch b/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
+deleted file mode 100644
+index 6acc6f878f51..000000000000
+--- a/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
++++ /dev/null
+@@ -1,64 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 7922652..d85b058 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -31,29 +31,18 @@ set(CMAKE_MODULE_PATH
+- include(FetchContent)
+- 
+- FetchContent_Declare(Sodium
+--  GIT_REPOSITORY https://github.com/AmineKhaldi/libsodium-cmake.git
+--  # Latest commit at the moment this was added here
+--  # Anchored to libsodium v1.0.18
+--  GIT_TAG f73a3fe1afdc4e37ac5fe0ddd401bf521f6bba65
+-+  URL /nix/store/2nj48a8vb7rzxhwaigdcpa0yyax7yrv7-source
+- )
+- set(SODIUM_PCH "on" CACHE STRING "")
+- set(SODIUM_DISABLE_TESTS "on" CACHE STRING "")
+- set(SODIUM_CHIA_MINIMAL "on" CACHE STRING "")
+- FetchContent_MakeAvailable(Sodium)
+- 
+--if (DEFINED ENV{RELIC_MAIN})
+--  set(RELIC_GIT_TAG "origin/main")
+--else ()
+--  # This is currently anchored to upstream aecdcae7956f542fbee2392c1f0feb0a8ac41dc5
+--  set(RELIC_GIT_TAG "215c69966cb78b255995f0ee9c86bbbb41c3c42b")
+--endif ()
+--
+- message(STATUS "Relic will be built from: ${RELIC_GIT_TAG}")
+- 
+- FetchContent_Declare(
+-   relic
+--  GIT_REPOSITORY https://github.com/Chia-Network/relic.git
+--  GIT_TAG ${RELIC_GIT_TAG}
+-+  SOURCE_DIR /nix/store/6r9v1cmmy535q2y0pk0bkjh3ppyzb2ch-source
+- )
+- 
+- # Relic related options
+-diff --git a/python-bindings/CMakeLists.txt b/python-bindings/CMakeLists.txt
+-index 2e331c3..d9aa940 100644
+---- a/python-bindings/CMakeLists.txt
+-+++ b/python-bindings/CMakeLists.txt
+-@@ -1,8 +1,7 @@
+- 
+- FetchContent_Declare(
+-   pybind11
+--  GIT_REPOSITORY https://github.com/pybind/pybind11.git
+--  GIT_TAG        v2.10.0
+-+  SOURCE_DIR @pybind11_src@
+- )
+- FetchContent_MakeAvailable(pybind11 relic)
+- 
+-diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+-index 3164f7f..15a955e 100644
+---- a/src/CMakeLists.txt
+-+++ b/src/CMakeLists.txt
+-@@ -37,8 +37,7 @@ install(FILES $<TARGET_FILE:bls> DESTINATION lib)
+- if(BUILD_BLS_TESTS)
+-   FetchContent_Declare(
+-     Catch2
+--    GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+--    GIT_TAG        v3.0.0-preview5
+-+    URL @catch2_src@
+-   )
+-   FetchContent_MakeAvailable(Catch2)
+-   add_executable(runtest test.cpp)
+diff --git a/pkgs/development/python-modules/chia-rs/Cargo.lock b/pkgs/development/python-modules/chia-rs/Cargo.lock
+deleted file mode 100644
+index 5e120ecc88d8..000000000000
+--- a/pkgs/development/python-modules/chia-rs/Cargo.lock
++++ /dev/null
+@@ -1,1476 +0,0 @@
+-# This file is automatically @generated by Cargo.
+-# It is not intended for manual editing.
+-version = 3
+-
+-[[package]]
+-name = "anes"
+-version = "0.1.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4b46cbb362ab8752921c97e041f5e366ee6297bd428a31275b9fcf1e380f7299"
+-
+-[[package]]
+-name = "anyhow"
+-version = "1.0.65"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "98161a4e3e2184da77bb14f02184cdd111e83bbbcc9979dfee3c44b9a85f5602"
+-
+-[[package]]
+-name = "atomic-polyfill"
+-version = "0.1.11"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e3ff7eb3f316534d83a8a2c3d1674ace8a5a71198eba31e2e2b597833f699b28"
+-dependencies = [
+- "critical-section",
+-]
+-
+-[[package]]
+-name = "atty"
+-version = "0.2.14"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d9b39be18770d11421cdb1b9947a45dd3f37e93092cbf377614828a319d5fee8"
+-dependencies = [
+- "hermit-abi 0.1.19",
+- "libc",
+- "winapi",
+-]
+-
+-[[package]]
+-name = "autocfg"
+-version = "1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d468802bab17cbc0cc575e9b053f41e72aa36bfa6b7f55e3529ffa43161b97fa"
+-
+-[[package]]
+-name = "bitflags"
+-version = "1.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
+-
+-[[package]]
+-name = "bitvec"
+-version = "1.0.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1bc2832c24239b0141d5674bb9174f9d68a8b5b3f2753311927c172ca46f7e9c"
+-dependencies = [
+- "funty",
+- "radium",
+- "tap",
+- "wyz",
+-]
+-
+-[[package]]
+-name = "block-buffer"
+-version = "0.9.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4152116fd6e9dadb291ae18fc1ec3575ed6d84c29642d97890f4b4a3417297e4"
+-dependencies = [
+- "generic-array",
+-]
+-
+-[[package]]
+-name = "block-buffer"
+-version = "0.10.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "69cce20737498f97b993470a6e536b8523f0af7892a4f928cceb1ac5e52ebe7e"
+-dependencies = [
+- "generic-array",
+-]
+-
+-[[package]]
+-name = "bls12_381"
+-version = "0.7.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "62250ece575fa9b22068b3a8d59586f01d426dd7785522efd97632959e71c986"
+-dependencies = [
+- "ff",
+- "group",
+- "pairing",
+- "rand_core",
+- "subtle",
+-]
+-
+-[[package]]
+-name = "bls12_381_plus"
+-version = "0.7.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c7c681aa947677ec0c5ccfa6f14c0dd039ddbaa7b12952bf146bd5226a5f9880"
+-dependencies = [
+- "digest 0.9.0",
+- "ff",
+- "group",
+- "heapless",
+- "pairing",
+- "rand_core",
+- "serde",
+- "subtle",
+- "zeroize",
+-]
+-
+-[[package]]
+-name = "bumpalo"
+-version = "3.11.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "572f695136211188308f16ad2ca5c851a712c464060ae6974944458eb83880ba"
+-
+-[[package]]
+-name = "byteorder"
+-version = "1.4.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "14c189c53d098945499cdfa7ecc63567cf3886b3332b312a5b4585d8d3a6a610"
+-
+-[[package]]
+-name = "cast"
+-version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
+-
+-[[package]]
+-name = "cfg-if"
+-version = "1.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
+-
+-[[package]]
+-name = "chia"
+-version = "0.2.0"
+-dependencies = [
+- "chia-protocol",
+- "clvm-utils",
+- "clvmr",
+- "hex",
+- "num-traits",
+- "pyo3",
+-]
+-
+-[[package]]
+-name = "chia-bls"
+-version = "0.2.0"
+-dependencies = [
+- "anyhow",
+- "bls12_381_plus",
+- "criterion",
+- "group",
+- "hex",
+- "hkdf",
+- "num-bigint",
+- "rand",
+- "sha2 0.9.9",
+- "tiny-bip39",
+-]
+-
+-[[package]]
+-name = "chia-protocol"
+-version = "0.2.0"
+-dependencies = [
+- "chia_py_streamable_macro",
+- "chia_streamable_macro",
+- "clvmr",
+- "hex",
+- "pyo3",
+- "sha2 0.10.2",
+-]
+-
+-[[package]]
+-name = "chia_py_streamable_macro"
+-version = "0.1.2"
+-dependencies = [
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "chia_rs"
+-version = "0.2.0"
+-dependencies = [
+- "chia",
+- "chia-protocol",
+- "chia_py_streamable_macro",
+- "chia_streamable_macro",
+- "clvmr",
+- "hex",
+- "pyo3",
+-]
+-
+-[[package]]
+-name = "chia_streamable_macro"
+-version = "0.2.3"
+-dependencies = [
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "chia_wasm"
+-version = "0.2.0"
+-dependencies = [
+- "chia",
+- "wasm-bindgen",
+- "wasm-bindgen-test",
+-]
+-
+-[[package]]
+-name = "ciborium"
+-version = "0.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b0c137568cc60b904a7724001b35ce2630fd00d5d84805fbb608ab89509d788f"
+-dependencies = [
+- "ciborium-io",
+- "ciborium-ll",
+- "serde",
+-]
+-
+-[[package]]
+-name = "ciborium-io"
+-version = "0.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "346de753af073cc87b52b2083a506b38ac176a44cfb05497b622e27be899b369"
+-
+-[[package]]
+-name = "ciborium-ll"
+-version = "0.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "213030a2b5a4e0c0892b6652260cf6ccac84827b83a85a534e178e3906c4cf1b"
+-dependencies = [
+- "ciborium-io",
+- "half",
+-]
+-
+-[[package]]
+-name = "clap"
+-version = "3.2.23"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "71655c45cb9845d3270c9d6df84ebe72b4dad3c2ba3f7023ad47c144e4e473a5"
+-dependencies = [
+- "bitflags",
+- "clap_lex",
+- "indexmap",
+- "textwrap",
+-]
+-
+-[[package]]
+-name = "clap_lex"
+-version = "0.2.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2850f2f5a82cbf437dd5af4d49848fbdfc27c157c3d010345776f952765261c5"
+-dependencies = [
+- "os_str_bytes",
+-]
+-
+-[[package]]
+-name = "clvm-utils"
+-version = "0.2.0"
+-dependencies = [
+- "clvmr",
+-]
+-
+-[[package]]
+-name = "clvmr"
+-version = "0.2.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8c6bb157d96f8309f2081663887e055b6f500f00d50235290690988d11197e84"
+-dependencies = [
+- "bls12_381",
+- "hex",
+- "lazy_static",
+- "num-bigint",
+- "num-integer",
+- "num-traits",
+- "sha2 0.10.2",
+-]
+-
+-[[package]]
+-name = "console_error_panic_hook"
+-version = "0.1.7"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a06aeb73f470f66dcdbf7223caeebb85984942f22f1adb2a088cf9668146bbbc"
+-dependencies = [
+- "cfg-if",
+- "wasm-bindgen",
+-]
+-
+-[[package]]
+-name = "cpufeatures"
+-version = "0.2.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "28d997bd5e24a5928dd43e46dc529867e207907fe0b239c3477d924f7f2ca320"
+-dependencies = [
+- "libc",
+-]
+-
+-[[package]]
+-name = "criterion"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7c76e09c1aae2bc52b3d2f29e13c6572553b30c4aa1b8a49fd70de6412654cb"
+-dependencies = [
+- "anes",
+- "atty",
+- "cast",
+- "ciborium",
+- "clap",
+- "criterion-plot",
+- "itertools",
+- "lazy_static",
+- "num-traits",
+- "oorandom",
+- "plotters",
+- "rayon",
+- "regex",
+- "serde",
+- "serde_derive",
+- "serde_json",
+- "tinytemplate",
+- "walkdir",
+-]
+-
+-[[package]]
+-name = "criterion-plot"
+-version = "0.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6b50826342786a51a89e2da3a28f1c32b06e387201bc2d19791f622c673706b1"
+-dependencies = [
+- "cast",
+- "itertools",
+-]
+-
+-[[package]]
+-name = "critical-section"
+-version = "1.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6548a0ad5d2549e111e1f6a11a6c2e2d00ce6a3dafe22948d67c2b443f775e52"
+-
+-[[package]]
+-name = "crossbeam-channel"
+-version = "0.5.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c2dd04ddaf88237dc3b8d8f9a3c1004b506b54b3313403944054d23c0870c521"
+-dependencies = [
+- "cfg-if",
+- "crossbeam-utils",
+-]
+-
+-[[package]]
+-name = "crossbeam-deque"
+-version = "0.8.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "715e8152b692bba2d374b53d4875445368fdf21a94751410af607a5ac677d1fc"
+-dependencies = [
+- "cfg-if",
+- "crossbeam-epoch",
+- "crossbeam-utils",
+-]
+-
+-[[package]]
+-name = "crossbeam-epoch"
+-version = "0.9.13"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "01a9af1f4c2ef74bb8aa1f7e19706bc72d03598c8a570bb5de72243c7a9d9d5a"
+-dependencies = [
+- "autocfg",
+- "cfg-if",
+- "crossbeam-utils",
+- "memoffset",
+- "scopeguard",
+-]
+-
+-[[package]]
+-name = "crossbeam-utils"
+-version = "0.8.14"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4fb766fa798726286dbbb842f174001dab8abc7b627a1dd86e0b7222a95d929f"
+-dependencies = [
+- "cfg-if",
+-]
+-
+-[[package]]
+-name = "crypto-common"
+-version = "0.1.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1bfb12502f3fc46cca1bb51ac28df9d618d813cdc3d2f25b9fe775a34af26bb3"
+-dependencies = [
+- "generic-array",
+- "typenum",
+-]
+-
+-[[package]]
+-name = "crypto-mac"
+-version = "0.11.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b1d1a86f49236c215f271d40892d5fc950490551400b02ef360692c29815c714"
+-dependencies = [
+- "generic-array",
+- "subtle",
+-]
+-
+-[[package]]
+-name = "ctor"
+-version = "0.1.26"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6d2301688392eb071b0bf1a37be05c469d3cc4dbbd95df672fe28ab021e6a096"
+-dependencies = [
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "digest"
+-version = "0.9.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d3dd60d1080a57a05ab032377049e0591415d2b31afd7028356dbf3cc6dcb066"
+-dependencies = [
+- "generic-array",
+-]
+-
+-[[package]]
+-name = "digest"
+-version = "0.10.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8168378f4e5023e7218c89c891c0fd8ecdb5e5e4f18cb78f38cf245dd021e76f"
+-dependencies = [
+- "block-buffer 0.10.3",
+- "crypto-common",
+- "subtle",
+-]
+-
+-[[package]]
+-name = "either"
+-version = "1.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "90e5c1c8368803113bf0c9584fc495a58b86dc8a29edbf8fe877d21d9507e797"
+-
+-[[package]]
+-name = "ff"
+-version = "0.12.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d013fc25338cc558c5c2cfbad646908fb23591e2404481826742b651c9af7160"
+-dependencies = [
+- "bitvec",
+- "rand_core",
+- "subtle",
+-]
+-
+-[[package]]
+-name = "funty"
+-version = "2.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e6d5a32815ae3f33302d95fdcb2ce17862f8c65363dcfd29360480ba1001fc9c"
+-
+-[[package]]
+-name = "generic-array"
+-version = "0.14.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bff49e947297f3312447abdca79f45f4738097cc82b06e72054d2223f601f1b9"
+-dependencies = [
+- "typenum",
+- "version_check",
+-]
+-
+-[[package]]
+-name = "getrandom"
+-version = "0.2.8"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c05aeb6a22b8f62540c194aac980f2115af067bfe15a0734d7277a768d396b31"
+-dependencies = [
+- "cfg-if",
+- "libc",
+- "wasi",
+-]
+-
+-[[package]]
+-name = "ghost"
+-version = "0.1.7"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "41973d4c45f7a35af8753ba3457cc99d406d863941fd7f52663cff54a5ab99b3"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "group"
+-version = "0.12.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7391856def869c1c81063a03457c676fbcd419709c3dfb33d8d319de484b154d"
+-dependencies = [
+- "byteorder",
+- "ff",
+- "rand_core",
+- "subtle",
+-]
+-
+-[[package]]
+-name = "half"
+-version = "1.8.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "eabb4a44450da02c90444cf74558da904edde8fb4e9035a9a6a4e15445af0bd7"
+-
+-[[package]]
+-name = "hash32"
+-version = "0.2.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b0c35f58762feb77d74ebe43bdbc3210f09be9fe6742234d573bacc26ed92b67"
+-dependencies = [
+- "byteorder",
+-]
+-
+-[[package]]
+-name = "hashbrown"
+-version = "0.12.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8a9ee70c43aaf417c914396645a0fa852624801b24ebb7ae78fe8272889ac888"
+-
+-[[package]]
+-name = "heapless"
+-version = "0.7.16"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "db04bc24a18b9ea980628ecf00e6c0264f3c1426dac36c00cb49b6fbad8b0743"
+-dependencies = [
+- "atomic-polyfill",
+- "hash32",
+- "rustc_version",
+- "spin",
+- "stable_deref_trait",
+-]
+-
+-[[package]]
+-name = "hermit-abi"
+-version = "0.1.19"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "62b467343b94ba476dcb2500d242dadbb39557df889310ac77c5d99100aaac33"
+-dependencies = [
+- "libc",
+-]
+-
+-[[package]]
+-name = "hermit-abi"
+-version = "0.2.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ee512640fe35acbfb4bb779db6f0d80704c2cacfa2e39b601ef3e3f47d1ae4c7"
+-dependencies = [
+- "libc",
+-]
+-
+-[[package]]
+-name = "hex"
+-version = "0.4.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+-
+-[[package]]
+-name = "hkdf"
+-version = "0.11.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "01706d578d5c281058480e673ae4086a9f4710d8df1ad80a5b03e39ece5f886b"
+-dependencies = [
+- "digest 0.9.0",
+- "hmac 0.11.0",
+-]
+-
+-[[package]]
+-name = "hmac"
+-version = "0.11.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2a2a2320eb7ec0ebe8da8f744d7812d9fc4cb4d09344ac01898dbcb6a20ae69b"
+-dependencies = [
+- "crypto-mac",
+- "digest 0.9.0",
+-]
+-
+-[[package]]
+-name = "hmac"
+-version = "0.12.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e"
+-dependencies = [
+- "digest 0.10.6",
+-]
+-
+-[[package]]
+-name = "indexmap"
+-version = "1.9.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1885e79c1fc4b10f0e172c475f458b7f7b93061064d98c3293e98c5ba0c8b399"
+-dependencies = [
+- "autocfg",
+- "hashbrown",
+-]
+-
+-[[package]]
+-name = "indoc"
+-version = "0.3.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "47741a8bc60fb26eb8d6e0238bbb26d8575ff623fdc97b1a2c00c050b9684ed8"
+-dependencies = [
+- "indoc-impl",
+- "proc-macro-hack",
+-]
+-
+-[[package]]
+-name = "indoc-impl"
+-version = "0.3.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ce046d161f000fffde5f432a0d034d0341dc152643b2598ed5bfce44c4f3a8f0"
+-dependencies = [
+- "proc-macro-hack",
+- "proc-macro2",
+- "quote",
+- "syn",
+- "unindent",
+-]
+-
+-[[package]]
+-name = "instant"
+-version = "0.1.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7a5bbe824c507c5da5956355e86a746d82e0e1464f65d862cc5e71da70e94b2c"
+-dependencies = [
+- "cfg-if",
+-]
+-
+-[[package]]
+-name = "inventory"
+-version = "0.1.11"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f0eb5160c60ba1e809707918ee329adb99d222888155835c6feedba19f6c3fd4"
+-dependencies = [
+- "ctor",
+- "ghost",
+- "inventory-impl",
+-]
+-
+-[[package]]
+-name = "inventory-impl"
+-version = "0.1.11"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7e41b53715c6f0c4be49510bb82dee2c1e51c8586d885abe65396e82ed518548"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "itertools"
+-version = "0.10.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b0fd2260e829bddf4cb6ea802289de2f86d6a7a690192fbe91b3f46e0f2c8473"
+-dependencies = [
+- "either",
+-]
+-
+-[[package]]
+-name = "itoa"
+-version = "1.0.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fad582f4b9e86b6caa621cabeb0963332d92eea04729ab12892c2533951e6440"
+-
+-[[package]]
+-name = "js-sys"
+-version = "0.3.52"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ce791b7ca6638aae45be056e068fc756d871eb3b3b10b8efa62d1c9cec616752"
+-dependencies = [
+- "wasm-bindgen",
+-]
+-
+-[[package]]
+-name = "lazy_static"
+-version = "1.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e2abad23fbc42b3700f2f279844dc832adb2b2eb069b2df918f455c4e18cc646"
+-
+-[[package]]
+-name = "libc"
+-version = "0.2.139"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "201de327520df007757c1f0adce6e827fe8562fbc28bfd9c15571c66ca1f5f79"
+-
+-[[package]]
+-name = "lock_api"
+-version = "0.4.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "435011366fe56583b16cf956f9df0095b405b82d76425bc8981c0e22e60ec4df"
+-dependencies = [
+- "autocfg",
+- "scopeguard",
+-]
+-
+-[[package]]
+-name = "log"
+-version = "0.4.17"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "abb12e687cfb44aa40f41fc3978ef76448f9b6038cad6aef4259d3c095a2382e"
+-dependencies = [
+- "cfg-if",
+-]
+-
+-[[package]]
+-name = "memoffset"
+-version = "0.7.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5de893c32cde5f383baa4c04c5d6dbdd735cfd4a794b0debdb2bb1b421da5ff4"
+-dependencies = [
+- "autocfg",
+-]
+-
+-[[package]]
+-name = "num-bigint"
+-version = "0.4.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f93ab6289c7b344a8a9f60f88d80aa20032336fe78da341afc91c8a2341fc75f"
+-dependencies = [
+- "autocfg",
+- "num-integer",
+- "num-traits",
+-]
+-
+-[[package]]
+-name = "num-integer"
+-version = "0.1.45"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "225d3389fb3509a24c93f5c29eb6bde2586b98d9f016636dff58d7c6f7569cd9"
+-dependencies = [
+- "autocfg",
+- "num-traits",
+-]
+-
+-[[package]]
+-name = "num-traits"
+-version = "0.2.15"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "578ede34cf02f8924ab9447f50c28075b4d3e5b269972345e7e0372b38c6cdcd"
+-dependencies = [
+- "autocfg",
+-]
+-
+-[[package]]
+-name = "num_cpus"
+-version = "1.15.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0fac9e2da13b5eb447a6ce3d392f23a29d8694bff781bf03a16cd9ac8697593b"
+-dependencies = [
+- "hermit-abi 0.2.6",
+- "libc",
+-]
+-
+-[[package]]
+-name = "once_cell"
+-version = "1.17.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6f61fba1741ea2b3d6a1e3178721804bb716a68a6aeba1149b5d52e3d464ea66"
+-
+-[[package]]
+-name = "oorandom"
+-version = "11.1.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0ab1bc2a289d34bd04a330323ac98a1b4bc82c9d9fcb1e66b63caa84da26b575"
+-
+-[[package]]
+-name = "opaque-debug"
+-version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "624a8340c38c1b80fd549087862da4ba43e08858af025b236e509b6649fc13d5"
+-
+-[[package]]
+-name = "os_str_bytes"
+-version = "6.4.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9b7820b9daea5457c9f21c69448905d723fbd21136ccf521748f23fd49e723ee"
+-
+-[[package]]
+-name = "pairing"
+-version = "0.22.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "135590d8bdba2b31346f9cd1fb2a912329f5135e832a4f422942eb6ead8b6b3b"
+-dependencies = [
+- "group",
+-]
+-
+-[[package]]
+-name = "parking_lot"
+-version = "0.11.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7d17b78036a60663b797adeaee46f5c9dfebb86948d1255007a1d6be0271ff99"
+-dependencies = [
+- "instant",
+- "lock_api",
+- "parking_lot_core",
+-]
+-
+-[[package]]
+-name = "parking_lot_core"
+-version = "0.8.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "60a2cfe6f0ad2bfc16aefa463b497d5c7a5ecd44a23efa72aa342d90177356dc"
+-dependencies = [
+- "cfg-if",
+- "instant",
+- "libc",
+- "redox_syscall",
+- "smallvec",
+- "winapi",
+-]
+-
+-[[package]]
+-name = "paste"
+-version = "0.1.18"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "45ca20c77d80be666aef2b45486da86238fabe33e38306bd3118fe4af33fa880"
+-dependencies = [
+- "paste-impl",
+- "proc-macro-hack",
+-]
+-
+-[[package]]
+-name = "paste-impl"
+-version = "0.1.18"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d95a7db200b97ef370c8e6de0088252f7e0dfff7d047a28528e47456c0fc98b6"
+-dependencies = [
+- "proc-macro-hack",
+-]
+-
+-[[package]]
+-name = "pbkdf2"
+-version = "0.11.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "83a0692ec44e4cf1ef28ca317f14f8f07da2d95ec3fa01f86e4467b725e60917"
+-dependencies = [
+- "digest 0.10.6",
+-]
+-
+-[[package]]
+-name = "plotters"
+-version = "0.3.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2538b639e642295546c50fcd545198c9d64ee2a38620a628724a3b266d5fbf97"
+-dependencies = [
+- "num-traits",
+- "plotters-backend",
+- "plotters-svg",
+- "wasm-bindgen",
+- "web-sys",
+-]
+-
+-[[package]]
+-name = "plotters-backend"
+-version = "0.3.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "193228616381fecdc1224c62e96946dfbc73ff4384fba576e052ff8c1bea8142"
+-
+-[[package]]
+-name = "plotters-svg"
+-version = "0.3.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f9a81d2759aae1dae668f783c308bc5c8ebd191ff4184aaa1b37f65a6ae5a56f"
+-dependencies = [
+- "plotters-backend",
+-]
+-
+-[[package]]
+-name = "ppv-lite86"
+-version = "0.2.17"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5b40af805b3121feab8a3c29f04d8ad262fa8e0561883e7653e024ae4479e6de"
+-
+-[[package]]
+-name = "proc-macro-hack"
+-version = "0.5.20+deprecated"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dc375e1527247fe1a97d8b7156678dfe7c1af2fc075c9a4db3690ecd2a148068"
+-
+-[[package]]
+-name = "proc-macro2"
+-version = "1.0.49"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "57a8eca9f9c4ffde41714334dee777596264c7825420f521abc92b5b5deb63a5"
+-dependencies = [
+- "unicode-ident",
+-]
+-
+-[[package]]
+-name = "pyo3"
+-version = "0.15.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7cf01dbf1c05af0a14c7779ed6f3aa9deac9c3419606ac9de537a2d649005720"
+-dependencies = [
+- "cfg-if",
+- "indoc",
+- "inventory",
+- "libc",
+- "parking_lot",
+- "paste",
+- "pyo3-build-config",
+- "pyo3-macros",
+- "unindent",
+-]
+-
+-[[package]]
+-name = "pyo3-build-config"
+-version = "0.15.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "779239fc40b8e18bc8416d3a37d280ca9b9fb04bda54b98037bb6748595c2410"
+-dependencies = [
+- "once_cell",
+-]
+-
+-[[package]]
+-name = "pyo3-macros"
+-version = "0.15.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "67701eb32b1f9a9722b4bc54b548ff9d7ebfded011c12daece7b9063be1fd755"
+-dependencies = [
+- "pyo3-macros-backend",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "pyo3-macros-backend"
+-version = "0.15.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f44f09e825ee49a105f2c7b23ebee50886a9aee0746f4dd5a704138a64b0218a"
+-dependencies = [
+- "proc-macro2",
+- "pyo3-build-config",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "quote"
+-version = "1.0.23"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8856d8364d252a14d474036ea1358d63c9e6965c8e5c1885c18f73d70bff9c7b"
+-dependencies = [
+- "proc-macro2",
+-]
+-
+-[[package]]
+-name = "radium"
+-version = "0.7.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dc33ff2d4973d518d823d61aa239014831e521c75da58e3df4840d3f47749d09"
+-
+-[[package]]
+-name = "rand"
+-version = "0.8.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404"
+-dependencies = [
+- "libc",
+- "rand_chacha",
+- "rand_core",
+-]
+-
+-[[package]]
+-name = "rand_chacha"
+-version = "0.3.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88"
+-dependencies = [
+- "ppv-lite86",
+- "rand_core",
+-]
+-
+-[[package]]
+-name = "rand_core"
+-version = "0.6.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
+-dependencies = [
+- "getrandom",
+-]
+-
+-[[package]]
+-name = "rayon"
+-version = "1.6.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6db3a213adf02b3bcfd2d3846bb41cb22857d131789e01df434fb7e7bc0759b7"
+-dependencies = [
+- "either",
+- "rayon-core",
+-]
+-
+-[[package]]
+-name = "rayon-core"
+-version = "1.10.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cac410af5d00ab6884528b4ab69d1e8e146e8d471201800fa1b4524126de6ad3"
+-dependencies = [
+- "crossbeam-channel",
+- "crossbeam-deque",
+- "crossbeam-utils",
+- "num_cpus",
+-]
+-
+-[[package]]
+-name = "redox_syscall"
+-version = "0.2.16"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fb5a58c1855b4b6819d59012155603f0b22ad30cad752600aadfcb695265519a"
+-dependencies = [
+- "bitflags",
+-]
+-
+-[[package]]
+-name = "regex"
+-version = "1.7.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "48aaa5748ba571fb95cd2c85c09f629215d3a6ece942baa100950af03a34f733"
+-dependencies = [
+- "regex-syntax",
+-]
+-
+-[[package]]
+-name = "regex-syntax"
+-version = "0.6.28"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "456c603be3e8d448b072f410900c09faf164fbce2d480456f50eea6e25f9c848"
+-
+-[[package]]
+-name = "rustc-hash"
+-version = "1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "08d43f7aa6b08d49f382cde6a7982047c3426db949b1424bc4b7ec9ae12c6ce2"
+-
+-[[package]]
+-name = "rustc_version"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bfa0f585226d2e68097d4f95d113b15b83a82e819ab25717ec0590d9584ef366"
+-dependencies = [
+- "semver",
+-]
+-
+-[[package]]
+-name = "ryu"
+-version = "1.0.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7b4b9743ed687d4b4bcedf9ff5eaa7398495ae14e61cba0a295704edbc7decde"
+-
+-[[package]]
+-name = "same-file"
+-version = "1.0.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502"
+-dependencies = [
+- "winapi-util",
+-]
+-
+-[[package]]
+-name = "scoped-tls"
+-version = "1.0.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e1cf6437eb19a8f4a6cc0f7dca544973b0b78843adbfeb3683d1a94a0024a294"
+-
+-[[package]]
+-name = "scopeguard"
+-version = "1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d29ab0c6d3fc0ee92fe66e2d99f700eab17a8d57d1c1d3b748380fb20baa78cd"
+-
+-[[package]]
+-name = "semver"
+-version = "1.0.16"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "58bc9567378fc7690d6b2addae4e60ac2eeea07becb2c64b9f218b53865cba2a"
+-
+-[[package]]
+-name = "serde"
+-version = "1.0.152"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bb7d1f0d3021d347a83e556fc4683dea2ea09d87bccdf88ff5c12545d89d5efb"
+-dependencies = [
+- "serde_derive",
+-]
+-
+-[[package]]
+-name = "serde_derive"
+-version = "1.0.152"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "af487d118eecd09402d70a5d72551860e788df87b464af30e5ea6a38c75c541e"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "serde_json"
+-version = "1.0.91"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "877c235533714907a8c2464236f5c4b2a17262ef1bd71f38f35ea592c8da6883"
+-dependencies = [
+- "itoa",
+- "ryu",
+- "serde",
+-]
+-
+-[[package]]
+-name = "sha2"
+-version = "0.9.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4d58a1e1bf39749807d89cf2d98ac2dfa0ff1cb3faa38fbb64dd88ac8013d800"
+-dependencies = [
+- "block-buffer 0.9.0",
+- "cfg-if",
+- "cpufeatures",
+- "digest 0.9.0",
+- "opaque-debug",
+-]
+-
+-[[package]]
+-name = "sha2"
+-version = "0.10.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "55deaec60f81eefe3cce0dc50bda92d6d8e88f2a27df7c5033b42afeb1ed2676"
+-dependencies = [
+- "cfg-if",
+- "cpufeatures",
+- "digest 0.10.6",
+-]
+-
+-[[package]]
+-name = "smallvec"
+-version = "1.10.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a507befe795404456341dfab10cef66ead4c041f62b8b11bbb92bffe5d0953e0"
+-
+-[[package]]
+-name = "spin"
+-version = "0.9.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7f6002a767bff9e83f8eeecf883ecb8011875a21ae8da43bffb817a57e78cc09"
+-dependencies = [
+- "lock_api",
+-]
+-
+-[[package]]
+-name = "stable_deref_trait"
+-version = "1.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a8f112729512f8e442d81f95a8a7ddf2b7c6b8a1a6f509a95864142b30cab2d3"
+-
+-[[package]]
+-name = "subtle"
+-version = "2.4.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6bdef32e8150c2a081110b42772ffe7d7c9032b606bc226c8260fd97e0976601"
+-
+-[[package]]
+-name = "syn"
+-version = "1.0.107"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1f4064b5b16e03ae50984a5a8ed5d4f8803e6bc1fd170a3cda91a1be4b18e3f5"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "unicode-ident",
+-]
+-
+-[[package]]
+-name = "synstructure"
+-version = "0.12.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f36bdaa60a83aca3921b5259d5400cbf5e90fc51931376a9bd4a0eb79aa7210f"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+- "unicode-xid",
+-]
+-
+-[[package]]
+-name = "tap"
+-version = "1.0.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "55937e1799185b12863d447f42597ed69d9928686b8d88a1df17376a097d8369"
+-
+-[[package]]
+-name = "textwrap"
+-version = "0.16.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "222a222a5bfe1bba4a77b45ec488a741b3cb8872e5e499451fd7d0129c9c7c3d"
+-
+-[[package]]
+-name = "thiserror"
+-version = "1.0.38"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6a9cd18aa97d5c45c6603caea1da6628790b37f7a34b6ca89522331c5180fed0"
+-dependencies = [
+- "thiserror-impl",
+-]
+-
+-[[package]]
+-name = "thiserror-impl"
+-version = "1.0.38"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1fb327af4685e4d03fa8cbcf1716380da910eeb2bb8be417e7f9fd3fb164f36f"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "tiny-bip39"
+-version = "1.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "62cc94d358b5a1e84a5cb9109f559aa3c4d634d2b1b4de3d0fa4adc7c78e2861"
+-dependencies = [
+- "anyhow",
+- "hmac 0.12.1",
+- "once_cell",
+- "pbkdf2",
+- "rand",
+- "rustc-hash",
+- "sha2 0.10.2",
+- "thiserror",
+- "unicode-normalization",
+- "wasm-bindgen",
+- "zeroize",
+-]
+-
+-[[package]]
+-name = "tinytemplate"
+-version = "1.2.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "be4d6b5f19ff7664e8c98d03e2139cb510db9b0a60b55f8e8709b689d939b6bc"
+-dependencies = [
+- "serde",
+- "serde_json",
+-]
+-
+-[[package]]
+-name = "tinyvec"
+-version = "1.6.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "87cc5ceb3875bb20c2890005a4e226a4651264a5c75edb2421b52861a0a0cb50"
+-dependencies = [
+- "tinyvec_macros",
+-]
+-
+-[[package]]
+-name = "tinyvec_macros"
+-version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cda74da7e1a664f795bb1f8a87ec406fb89a02522cf6e50620d016add6dbbf5c"
+-
+-[[package]]
+-name = "typenum"
+-version = "1.16.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "497961ef93d974e23eb6f433eb5fe1b7930b659f06d12dec6fc44a8f554c0bba"
+-
+-[[package]]
+-name = "unicode-ident"
+-version = "1.0.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "84a22b9f218b40614adcb3f4ff08b703773ad44fa9423e4e0d346d5db86e4ebc"
+-
+-[[package]]
+-name = "unicode-normalization"
+-version = "0.1.22"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5c5713f0fc4b5db668a2ac63cdb7bb4469d8c9fed047b1d0292cc7b0ce2ba921"
+-dependencies = [
+- "tinyvec",
+-]
+-
+-[[package]]
+-name = "unicode-xid"
+-version = "0.2.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f962df74c8c05a667b5ee8bcf162993134c104e96440b663c8daa176dc772d8c"
+-
+-[[package]]
+-name = "unindent"
+-version = "0.1.11"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e1766d682d402817b5ac4490b3c3002d91dfa0d22812f341609f97b08757359c"
+-
+-[[package]]
+-name = "version_check"
+-version = "0.9.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "49874b5167b65d7193b8aba1567f5c7d93d001cafc34600cee003eda787e483f"
+-
+-[[package]]
+-name = "walkdir"
+-version = "2.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "808cf2735cd4b6866113f648b791c6adc5714537bc222d9347bb203386ffda56"
+-dependencies = [
+- "same-file",
+- "winapi",
+- "winapi-util",
+-]
+-
+-[[package]]
+-name = "wasi"
+-version = "0.11.0+wasi-snapshot-preview1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9c8d87e72b64a3b4db28d11ce29237c246188f4f51057d65a7eab63b7987e423"
+-
+-[[package]]
+-name = "wasm-bindgen"
+-version = "0.2.75"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b608ecc8f4198fe8680e2ed18eccab5f0cd4caaf3d83516fa5fb2e927fda2586"
+-dependencies = [
+- "cfg-if",
+- "wasm-bindgen-macro",
+-]
+-
+-[[package]]
+-name = "wasm-bindgen-backend"
+-version = "0.2.75"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "580aa3a91a63d23aac5b6b267e2d13cb4f363e31dce6c352fca4752ae12e479f"
+-dependencies = [
+- "bumpalo",
+- "lazy_static",
+- "log",
+- "proc-macro2",
+- "quote",
+- "syn",
+- "wasm-bindgen-shared",
+-]
+-
+-[[package]]
+-name = "wasm-bindgen-futures"
+-version = "0.4.25"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "16646b21c3add8e13fdb8f20172f8a28c3dbf62f45406bcff0233188226cfe0c"
+-dependencies = [
+- "cfg-if",
+- "js-sys",
+- "wasm-bindgen",
+- "web-sys",
+-]
+-
+-[[package]]
+-name = "wasm-bindgen-macro"
+-version = "0.2.75"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "171ebf0ed9e1458810dfcb31f2e766ad6b3a89dbda42d8901f2b268277e5f09c"
+-dependencies = [
+- "quote",
+- "wasm-bindgen-macro-support",
+-]
+-
+-[[package]]
+-name = "wasm-bindgen-macro-support"
+-version = "0.2.75"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6c2657dd393f03aa2a659c25c6ae18a13a4048cebd220e147933ea837efc589f"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+- "wasm-bindgen-backend",
+- "wasm-bindgen-shared",
+-]
+-
+-[[package]]
+-name = "wasm-bindgen-shared"
+-version = "0.2.75"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2e0c4a743a309662d45f4ede961d7afa4ba4131a59a639f29b0069c3798bbcc2"
+-
+-[[package]]
+-name = "wasm-bindgen-test"
+-version = "0.3.25"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ce783b6c3854292723f498b7bfcf65a782a320b6f1cb3012d08dfbc603fa62f5"
+-dependencies = [
+- "console_error_panic_hook",
+- "js-sys",
+- "scoped-tls",
+- "wasm-bindgen",
+- "wasm-bindgen-futures",
+- "wasm-bindgen-test-macro",
+-]
+-
+-[[package]]
+-name = "wasm-bindgen-test-macro"
+-version = "0.3.25"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3859815cf8435b92f3a34381bef950daffc1403bbb77ef99e35422a7b0abb194"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+-]
+-
+-[[package]]
+-name = "web-sys"
+-version = "0.3.52"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "01c70a82d842c9979078c772d4a1344685045f1a5628f677c2b2eab4dd7d2696"
+-dependencies = [
+- "js-sys",
+- "wasm-bindgen",
+-]
+-
+-[[package]]
+-name = "winapi"
+-version = "0.3.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
+-dependencies = [
+- "winapi-i686-pc-windows-gnu",
+- "winapi-x86_64-pc-windows-gnu",
+-]
+-
+-[[package]]
+-name = "winapi-i686-pc-windows-gnu"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
+-
+-[[package]]
+-name = "winapi-util"
+-version = "0.1.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "70ec6ce85bb158151cae5e5c87f95a8e97d2c0c4b001223f33a334e3ce5de178"
+-dependencies = [
+- "winapi",
+-]
+-
+-[[package]]
+-name = "winapi-x86_64-pc-windows-gnu"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
+-
+-[[package]]
+-name = "wyz"
+-version = "0.5.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "05f360fc0b24296329c78fda852a1e9ae82de9cf7b27dae4b7f62f118f77b9ed"
+-dependencies = [
+- "tap",
+-]
+-
+-[[package]]
+-name = "zeroize"
+-version = "1.5.7"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c394b5bd0c6f669e7275d9c20aa90ae064cb22e75a1cad54e1b34088034b149f"
+-dependencies = [
+- "zeroize_derive",
+-]
+-
+-[[package]]
+-name = "zeroize_derive"
+-version = "1.3.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "44bf07cb3e50ea2003396695d58bf46bc9887a1f362260446fad6bc4e79bd36c"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+- "synstructure",
+-]
+diff --git a/pkgs/development/python-modules/chia-rs/default.nix b/pkgs/development/python-modules/chia-rs/default.nix
+deleted file mode 100644
+index 7afec2e1a426..000000000000
+--- a/pkgs/development/python-modules/chia-rs/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ buildPythonPackage
+-, lib
+-, fetchFromGitHub
+-, pytestCheckHook
+-, rustPlatform
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "chia-rs";
+-  version = "0.2.10";
+-
+-  src = fetchFromGitHub {
+-    owner = "chia-network";
+-    repo = "chia_rs";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-MFVWdpfvmvGfWIuVdrigGucP52/dB4xCO4Pn1RvUJnM=";
+-  };
+-
+-  patches = [
+-    # undo a hack from upstream that confuses our build hook
+-    ./fix-build.patch
+-  ];
+-
+-  cargoDeps = rustPlatform.importCargoLock {
+-    lockFile = ./Cargo.lock;
+-  };
+-
+-  postPatch = ''
+-    cp ${./Cargo.lock} Cargo.lock
+-  '';
+-
+-  nativeBuildInputs = with rustPlatform; [
+-    cargoSetupHook
+-    maturinBuildHook
+-  ];
+-
+-  preBuild = ''
+-    # avoid ENOENT in maturinBuildHook
+-    touch wheel/Cargo.lock
+-  '';
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  buildAndTestSubdir = "wheel";
+-
+-  meta = with lib; {
+-    description = "Rust crate & wheel with consensus code";
+-    homepage = "https://github.com/Chia-Network/chia_rs/";
+-    license = licenses.asl20;
+-    maintainers = teams.chia.members;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/chia-rs/fix-build.patch b/pkgs/development/python-modules/chia-rs/fix-build.patch
+deleted file mode 100644
+index cf793f78a744..000000000000
+--- a/pkgs/development/python-modules/chia-rs/fix-build.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+---- a/Cargo.toml
+-+++ b/Cargo.toml
+-@@ -1,8 +1,5 @@
+--# the "wheel" crate is excluded from the workspace because pyo3 has problems with
+--# "cargo test" and "cargo bench"
+- [workspace]
+--members = ["wasm", "chia_streamable_macro", "chia-bls", "clvm-utils", "chia-protocol", "chia_py_streamable_macro"]
+--exclude = ["wheel"]
+-+members = ["wasm", "wheel", "chia_streamable_macro", "chia-bls", "clvm-utils", "chia-protocol", "chia_py_streamable_macro"]
+- 
+- [package]
+- name = "chia"
+diff --git a/pkgs/development/python-modules/chiabip158/default.nix b/pkgs/development/python-modules/chiabip158/default.nix
+deleted file mode 100644
+index d926a3e5e218..000000000000
+--- a/pkgs/development/python-modules/chiabip158/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ stdenv
+-, lib
+-, buildPythonPackage
+-, fetchPypi
+-, cmake
+-, pybind11
+-, pythonOlder
+-, pytestCheckHook
+-, setuptools-scm
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "chiabip158";
+-  version = "1.3";
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-HUgYVVQ7yc2X3ffnV7mCZf+oFUHl/29Mb4n91dRJ7gc=";
+-  };
+-
+-  nativeBuildInputs = [ cmake setuptools-scm ];
+-
+-  buildInputs = [ pybind11 ];
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  # CMake needs to be run by setuptools rather than by its hook
+-  dontConfigure = true;
+-
+-  meta = with lib; {
+-    broken = stdenv.isDarwin;
+-    description = "Chia's implementation of BIP 158";
+-    homepage = "https://www.chia.net/";
+-    license = licenses.asl20;
+-    maintainers = teams.chia.members;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/chiapos/default.nix b/pkgs/development/python-modules/chiapos/default.nix
+deleted file mode 100644
+index 501a8f543b2b..000000000000
+--- a/pkgs/development/python-modules/chiapos/default.nix
++++ /dev/null
+@@ -1,62 +0,0 @@
+-{ stdenv
+-, lib
+-, substituteAll
+-, buildPythonPackage
+-, fetchPypi
+-, catch2
+-, cmake
+-, cxxopts
+-, ghc_filesystem
+-, pybind11
+-, pytestCheckHook
+-, pythonOlder
+-, psutil
+-, setuptools-scm
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "chiapos";
+-  version = "1.0.11";
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-TMRf9549z3IQzGt5c53Rk1Vq3tdrpZ3Pqc8jhj4AKzo=";
+-  };
+-
+-  patches = [
+-    # prevent CMake from trying to get libraries on the Internet
+-    (substituteAll {
+-      src = ./dont_fetch_dependencies.patch;
+-      inherit cxxopts ghc_filesystem;
+-      catch2_src = catch2.src;
+-      pybind11_src = pybind11.src;
+-    })
+-  ];
+-
+-  nativeBuildInputs = [ cmake setuptools-scm ];
+-
+-  buildInputs = [ pybind11 ];
+-
+-  nativeCheckInputs = [
+-    psutil
+-    pytestCheckHook
+-  ];
+-
+-  # A fix for cxxopts >=3.1
+-  postPatch = ''
+-    substituteInPlace src/cli.cpp \
+-      --replace "cxxopts::OptionException" "cxxopts::exceptions::exception"
+-  '';
+-
+-  # CMake needs to be run by setuptools rather than by its hook
+-  dontConfigure = true;
+-
+-  meta = with lib; {
+-    broken = stdenv.isDarwin;
+-    description = "Chia proof of space library";
+-    homepage = "https://www.chia.net/";
+-    license = licenses.asl20;
+-    maintainers = teams.chia.members;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch b/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
+deleted file mode 100644
+index 86dfad747d85..000000000000
+--- a/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
++++ /dev/null
+@@ -1,41 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index d1dd25d..96abc65 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -21,23 +21,20 @@ include(${CMAKE_INSTALL_PREFIX}/share/cmake/pybind11/pybind11Config.cmake)
+- else()
+- FetchContent_Declare(
+-   pybind11-src
+--  GIT_REPOSITORY https://github.com/pybind/pybind11.git
+--  GIT_TAG        v2.10.0
+-+  SOURCE_DIR @pybind11_src@
+- )
+- FetchContent_MakeAvailable(pybind11-src)
+- endif()
+- 
+- FetchContent_Declare(
+-   cxxopts
+--  GIT_REPOSITORY https://github.com/jarro2783/cxxopts.git
+--  GIT_TAG        v2.2.1
+-+  SOURCE_DIR @cxxopts@
+- )
+- FetchContent_MakeAvailable(cxxopts)
+- 
+- FetchContent_Declare(
+-   gulrak
+--  GIT_REPOSITORY https://github.com/gulrak/filesystem.git
+--  GIT_TAG        v1.5.6
+-+  SOURCE_DIR @ghc_filesystem@
+- )
+- FetchContent_MakeAvailable(gulrak)
+- 
+-@@ -150,8 +147,7 @@ ENDIF()
+- 
+- FetchContent_Declare(
+-   Catch2
+--  GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+--  GIT_TAG        v2.13.7
+-+  SOURCE_DIR     @catch2_src@
+- )
+- FetchContent_MakeAvailable(Catch2)
+- 
+diff --git a/pkgs/development/python-modules/chiavdf/default.nix b/pkgs/development/python-modules/chiavdf/default.nix
+deleted file mode 100644
+index acd5e4ea0926..000000000000
+--- a/pkgs/development/python-modules/chiavdf/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ lib
+-, stdenv
+-, buildPythonPackage
+-, fetchPypi
+-, setuptools-scm
+-, substituteAll
+-, cmake
+-, boost
+-, gmp
+-, pybind11
+-, pytestCheckHook
+-, pythonOlder
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "chiavdf";
+-  version = "1.0.11";
+-  disabled = pythonOlder "3.8";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-PjUgpMTdWLMFQdnrpeWmn8vA8SlORjmu52ODc/2hivE=";
+-  };
+-
+-  patches = [
+-    # prevent CMake from trying to get libraries on the Internet
+-    (substituteAll {
+-      src = ./dont_fetch_dependencies.patch;
+-      pybind11_src = pybind11.src;
+-    })
+-  ];
+-
+-  # x86 instructions are needed for this component
+-  BUILD_VDF_CLIENT = lib.optionalString (!stdenv.isx86_64) "N";
+-
+-  nativeBuildInputs = [ cmake setuptools-scm ];
+-
+-  buildInputs = [ boost gmp pybind11 ];
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  # CMake needs to be run by setuptools rather than by its hook
+-  dontConfigure = true;
+-
+-  meta = with lib; {
+-    broken = stdenv.isDarwin;
+-    description = "Chia verifiable delay function utilities";
+-    homepage = "https://www.chia.net/";
+-    license = licenses.asl20;
+-    maintainers = teams.chia.members;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/chiavdf/dont_fetch_dependencies.patch b/pkgs/development/python-modules/chiavdf/dont_fetch_dependencies.patch
+deleted file mode 100644
+index 1bcea2e68b31..000000000000
+--- a/pkgs/development/python-modules/chiavdf/dont_fetch_dependencies.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+-diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+-index fb92c4d..9fa52ef 100644
+---- a/src/CMakeLists.txt
+-+++ b/src/CMakeLists.txt
+-@@ -31,8 +31,7 @@ include(FetchContent)
+- 
+- FetchContent_Declare(
+-   pybind11-src
+--  GIT_REPOSITORY https://github.com/pybind/pybind11.git
+--  GIT_TAG        v2.10.0
+-+  SOURCE_DIR @pybind11_src@
+- )
+- FetchContent_MakeAvailable(pybind11-src)
+- 
+diff --git a/pkgs/development/python-modules/clvm-rs/default.nix b/pkgs/development/python-modules/clvm-rs/default.nix
+deleted file mode 100644
+index f51df558c0ae..000000000000
+--- a/pkgs/development/python-modules/clvm-rs/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, buildPythonPackage
+-, rustPlatform
+-, pythonOlder
+-, openssl
+-, perl
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "clvm_rs";
+-  version = "0.3.0";
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "Chia-Network";
+-    repo = "clvm_rs";
+-    rev = version;
+-    hash = "sha256-DJviuIBJg+MF0NvmdeWK31nV+q4UZCRdmdbEAJqwXXg=";
+-  };
+-
+-  cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src;
+-    name = "${pname}-${version}";
+-    hash = "sha256-bgXUSm3M8J7E2ohPjPIimHJvz1ivWrsliKZlgchOdhQ=";
+-  };
+-
+-  format = "pyproject";
+-
+-  buildAndTestSubdir = "wheel";
+-
+-  nativeBuildInputs = [
+-    perl # used by openssl-sys to configure
+-  ] ++ (with rustPlatform; [
+-    cargoSetupHook
+-    maturinBuildHook
+-  ]);
+-
+-  buildInputs = [ openssl ];
+-
+-  pythonImportsCheck = [ "clvm_rs" ];
+-
+-  meta = with lib; {
+-    broken = stdenv.isDarwin;
+-    homepage = "https://chialisp.com/";
+-    description = "Rust implementation of clvm";
+-    license = licenses.asl20;
+-    maintainers = teams.chia.members;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/clvm-tools-rs/default.nix b/pkgs/development/python-modules/clvm-tools-rs/default.nix
+deleted file mode 100644
+index a69362c66051..000000000000
+--- a/pkgs/development/python-modules/clvm-tools-rs/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, buildPythonPackage
+-, rustPlatform
+-, pythonOlder
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "clvm-tools-rs";
+-  version = "0.1.30";
+-  disabled = pythonOlder "3.7";
+-  format = "pyproject";
+-
+-  src = fetchFromGitHub {
+-    owner = "Chia-Network";
+-    repo = "clvm_tools_rs";
+-    rev = version;
+-    hash = "sha256-7eGOJgcZcSGmvLJc5BVfWarcu9kQb/uEcnG70JWXDSw=";
+-  };
+-
+-  cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src;
+-    name = "${pname}-${version}";
+-    hash = "sha256-46WEmp1FT6biM9A2M7z5onb45XhWjePKb6NSwLjuemc=";
+-  };
+-
+-  nativeBuildInputs = with rustPlatform; [
+-    cargoSetupHook
+-    maturinBuildHook
+-  ];
+-
+-  pythonImportsCheck = [ "clvm_tools_rs" ];
+-
+-  meta = with lib; {
+-    homepage = "https://chialisp.com/";
+-    description = "Rust port of clvm_tools";
+-    license = licenses.asl20;
+-    maintainers = teams.chia.members;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/clvm-tools/default.nix b/pkgs/development/python-modules/clvm-tools/default.nix
+deleted file mode 100644
+index 9312c18ade5d..000000000000
+--- a/pkgs/development/python-modules/clvm-tools/default.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pythonOlder
+-, clvm
+-, clvm-tools-rs
+-, setuptools-scm
+-, pytestCheckHook
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "clvm_tools";
+-  version = "0.4.6";
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "Chia-Network";
+-    repo = "clvm_tools";
+-    rev = version;
+-    hash = "sha256-MAtVTSv1RR2/7QEKCOEQ+QH5vK4aE0Us2TXyRRAMl8U=";
+-  };
+-
+-  nativeBuildInputs = [
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    clvm
+-    clvm-tools-rs
+-  ];
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  pythonImportsCheck = [
+-    "clvm_tools"
+-  ];
+-
+-  disabledTests = [
+-    "test_cmd_unknown-1_txt"
+-  ];
+-
+-  # give a hint to setuptools-scm on package version
+-  SETUPTOOLS_SCM_PRETEND_VERSION="v${version}";
+-
+-  meta = with lib; {
+-    description = "Tools for clvm development";
+-    homepage = "https://www.chialisp.com/";
+-    license = licenses.asl20;
+-    maintainers = teams.chia.members;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/clvm/default.nix b/pkgs/development/python-modules/clvm/default.nix
+deleted file mode 100644
+index a633f85b0a6e..000000000000
+--- a/pkgs/development/python-modules/clvm/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pythonOlder
+-, blspy
+-, setuptools-scm
+-, pytestCheckHook
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "clvm";
+-  version = "0.9.7";
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "Chia-Network";
+-    repo = "clvm";
+-    rev = version;
+-    hash = "sha256-kTmuiy0IbTGjDokZjxp3p8lr/0uVxG/0pRN2hETLBtA=";
+-  };
+-
+-  nativeBuildInputs = [
+-    setuptools-scm
+-  ];
+-
+-  # give a hint to setuptools-scm on package version
+-  SETUPTOOLS_SCM_PRETEND_VERSION = "v${version}";
+-
+-  propagatedBuildInputs = [
+-    blspy
+-  ];
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  disabledTestPaths = [
+-    # all tests in this file have a circular dependency on clvm-tools
+-    "tests/cmds_test.py"
+-  ];
+-
+-  pythonImportsCheck = [
+-    "clvm"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Chia Lisp virtual machine";
+-    homepage = "https://www.chia.net/";
+-    license = licenses.asl20;
+-    maintainers = teams.chia.members;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/concurrent-log-handler/default.nix b/pkgs/development/python-modules/concurrent-log-handler/default.nix
+index d971c8008936..bdf74940c950 100644
+--- a/pkgs/development/python-modules/concurrent-log-handler/default.nix
++++ b/pkgs/development/python-modules/concurrent-log-handler/default.nix
+@@ -27,6 +27,6 @@ buildPythonPackage rec {
+     description = "Python logging handler that allows multiple processes to safely write to the same log file concurrently";
+     homepage = "https://pypi.org/project/concurrent-log-handler";
+     license = licenses.asl20;
+-    maintainers = teams.chia.members;
++    maintainers = [ maintainers.lourkeur ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/keyrings-cryptfile/default.nix b/pkgs/development/python-modules/keyrings-cryptfile/default.nix
+index 4a640d7b1b7c..f15e65a32b57 100644
+--- a/pkgs/development/python-modules/keyrings-cryptfile/default.nix
++++ b/pkgs/development/python-modules/keyrings-cryptfile/default.nix
+@@ -50,6 +50,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/frispete/keyrings.cryptfile";
+     changelog = "https://github.com/frispete/keyrings.cryptfile/blob/v${version}/CHANGES.md";
+     license = licenses.mit;
+-    maintainers = teams.chia.members;
++    maintainers = [ maintainers.lourkeur ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/keyrings-cryptfile/fix-testsuite.patch b/pkgs/development/python-modules/keyrings-cryptfile/fix-testsuite.patch
+deleted file mode 100644
+index 8e32a64e5292..000000000000
+--- a/pkgs/development/python-modules/keyrings-cryptfile/fix-testsuite.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+-diff --git a/setup.cfg b/setup.cfg
+-index ec7eb30..7ffd831 100644
+---- a/setup.cfg
+-+++ b/setup.cfg
+-@@ -5,9 +5,6 @@ dists = clean --all sdist bdist_wheel
+- [wheel]
+- universal = 1
+- 
+--[tool:pytest]
+--addopts = -s --cov=keyrings/cryptfile
+--
+- [egg_info]
+- tag_build = 
+- tag_date = 0
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3193ba6e52b8..67f1f3ebfe4b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37015,11 +37015,11 @@ with pkgs;
+ 
+   cgminer = callPackage ../applications/blockchains/cgminer { };
+ 
+-  chia = callPackage ../applications/blockchains/chia { };
++  chia = throw "chia has been removed. see https://github.com/NixOS/nixpkgs/pull/270254";
+ 
+-  chia-dev-tools = callPackage ../applications/blockchains/chia-dev-tools { };
++  chia-dev-tools = throw "chia-dev-tools has been removed. see https://github.com/NixOS/nixpkgs/pull/270254";
+ 
+-  chia-plotter = callPackage ../applications/blockchains/chia-plotter { };
++  chia-plotter = throw "chia-plotter has been removed. see https://github.com/NixOS/nixpkgs/pull/270254";
+ 
+   clboss = callPackage ../applications/blockchains/clboss { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3ab0f26e4204..0f843f29f8e2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1524,8 +1524,6 @@ self: super: with self; {
+ 
+   blosc2 = callPackage ../development/python-modules/blosc2 { };
+ 
+-  blspy = callPackage ../development/python-modules/blspy { };
+-
+   bluemaestro-ble = callPackage ../development/python-modules/bluemaestro-ble { };
+ 
+   bluepy = callPackage ../development/python-modules/bluepy { };
+@@ -1976,13 +1974,13 @@ self: super: with self; {
+ 
+   chex = callPackage ../development/python-modules/chex { };
+ 
+-  chiabip158 = callPackage ../development/python-modules/chiabip158 { };
++  chiabip158 = throw "chiabip158 has been removed. see https://github.com/NixOS/nixpkgs/pull/270254";
+ 
+-  chiapos = callPackage ../development/python-modules/chiapos { };
++  chiapos = throw "chiapos has been removed. see https://github.com/NixOS/nixpkgs/pull/270254";
+ 
+-  chiavdf = callPackage ../development/python-modules/chiavdf { };
++  chiavdf = throw "chiavdf has been removed. see https://github.com/NixOS/nixpkgs/pull/270254";
+ 
+-  chia-rs = callPackage ../development/python-modules/chia-rs { };
++  chia-rs = throw "chia-rs has been removed. see https://github.com/NixOS/nixpkgs/pull/270254";
+ 
+   chirpstack-api = callPackage ../development/python-modules/chirpstack-api { };
+ 
+@@ -2150,13 +2148,13 @@ self: super: with self; {
+ 
+   clustershell = callPackage ../development/python-modules/clustershell { };
+ 
+-  clvm = callPackage ../development/python-modules/clvm { };
++  clvm = throw "clvm has been removed. see https://github.com/NixOS/nixpkgs/pull/270254";
+ 
+-  clvm-rs = callPackage ../development/python-modules/clvm-rs { };
++  clvm-rs = throw "clvm-rs has been removed. see https://github.com/NixOS/nixpkgs/pull/270254";
+ 
+-  clvm-tools = callPackage ../development/python-modules/clvm-tools { };
++  clvm-tools = throw "clvm-tools has been removed. see https://github.com/NixOS/nixpkgs/pull/270254";
+ 
+-  clvm-tools-rs = callPackage ../development/python-modules/clvm-tools-rs { };
++  clvm-tools-rs = throw "clvm-tools-rs has been removed. see https://github.com/NixOS/nixpkgs/pull/270254";
+ 
+   cma = callPackage ../development/python-modules/cma { };
+ 

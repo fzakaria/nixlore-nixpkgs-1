@@ -1,31 +1,118 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] OVMF: mark broken on Darwin
-Date: Sun, 26 Nov 2023 01:32:40 +0000
-Message-ID: <270026.patch.e9c0d46ea334@nixpkgs.nixlore.dev>
-In-Reply-To: <270026@nixpkgs.nixlore.dev>
-References: <270026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] python311Packages.rapidfuzz: 3.4.0 -> 3.5.2
+Date: Sun, 26 Nov 2023 01:49:47 +0000
+Message-ID: <269967.c1826465171@nixpkgs.nixlore.dev>
+In-Reply-To: <269967@nixpkgs.nixlore.dev>
+References: <269967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270026/commits/e9c0d46ea3345fc19c55b0e243a8dd452d25e3ca
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269967#issuecomment-1826465171
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/241925714/nixlog/2
-(cherry picked from commit b0eed3a0ac4c3313fef96c45239521bb73931005)
----
- pkgs/applications/virtualization/OVMF/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 269967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index d46932006f49..ca2c0f890d9a 100644
---- a/pkgs/applications/virtualization/OVMF/default.nix
-+++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -118,5 +118,6 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
-     license = lib.licenses.bsd2;
-     inherit (edk2.meta) platforms;
-     maintainers = with lib.maintainers; [ adamcstephens raitobezarius ];
-+    broken = stdenv.isDarwin;
-   };
- })
+  4 packages marked as broken and skipped:
+
+- python310Packages.paddleocr
+- python310Packages.paddleocr.dist
+- python310Packages.unstructured-inference
+- python310Packages.unstructured-inference.dist
+
+  2 packages failed to build:
+
+- spotdl
+- spotdl.dist
+
+  88 packages built:
+
+- adl
+- anime-downloader
+- anime-downloader.dist
+- apostrophe
+- atomic-operator
+- atomic-operator.dist
+- creds
+- creds.dist
+- emacsPackages.lsp-bridge
+- ibus-engines.uniemoji
+- knowsmore
+- knowsmore.dist
+- ledger-autosync
+- ledger-autosync.dist
+- nitrokey-app2
+- nitrokey-app2.dist
+- paperless-ngx
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+- puddletag
+- puddletag.dist
+- pynitrokey
+- pynitrokey.dist
+- python310Packages.autofaiss
+- python310Packages.autofaiss.dist
+- python310Packages.cleo
+- python310Packages.cleo.dist
+- python310Packages.fire
+- python310Packages.fire.dist
+- python310Packages.fuzzywuzzy
+- python310Packages.fuzzywuzzy.dist
+- python310Packages.jarowinkler
+- python310Packages.jarowinkler.dist
+- python310Packages.jiwer
+- python310Packages.jiwer.dist
+- python310Packages.levenshtein
+- python310Packages.levenshtein.dist
+- python310Packages.nkdfu
+- python310Packages.nkdfu.dist
+- python310Packages.pdf2docx
+- python310Packages.pdf2docx.dist
+- python310Packages.rapidfuzz
+- python310Packages.rapidfuzz.dist
+- python310Packages.syncedlyrics
+- python310Packages.syncedlyrics.dist
+- python310Packages.thefuzz
+- python310Packages.thefuzz.dist
+- python310Packages.trytond
+- python310Packages.trytond.dist
+- python310Packages.videocr
+- python310Packages.videocr.dist
+- python311Packages.autofaiss
+- python311Packages.autofaiss.dist
+- python311Packages.cleo
+- python311Packages.cleo.dist
+- python311Packages.fire
+- python311Packages.fire.dist
+- python311Packages.fuzzywuzzy
+- python311Packages.fuzzywuzzy.dist
+- python311Packages.jarowinkler
+- python311Packages.jarowinkler.dist
+- python311Packages.jiwer
+- python311Packages.jiwer.dist
+- python311Packages.levenshtein
+- python311Packages.levenshtein.dist
+- python311Packages.nkdfu
+- python311Packages.nkdfu.dist
+- python311Packages.pdf2docx
+- python311Packages.pdf2docx.dist
+- python311Packages.rapidfuzz
+- python311Packages.rapidfuzz.dist
+- python311Packages.syncedlyrics
+- python311Packages.syncedlyrics.dist
+- python311Packages.thefuzz
+- python311Packages.thefuzz.dist
+- trytond (python311Packages.trytond)
+- trytond.dist (python311Packages.trytond.dist)
+- python311Packages.videocr
+- python311Packages.videocr.dist
+- rapidfuzz-cpp
+- sublime-music
+- sublime-music.dist
+- ulauncher
+- ulauncher.dist

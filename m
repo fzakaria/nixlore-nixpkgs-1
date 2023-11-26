@@ -1,15 +1,20 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm2pgsql:_1.9.2_=E2=86=92_1.10.0?=
-Date: Sun, 26 Nov 2023 17:32:26 +0000
-Message-ID: <270173.c1826842783@nixpkgs.nixlore.dev>
-In-Reply-To: <270173@nixpkgs.nixlore.dev>
-References: <270173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] xearth: improve meta.license
+Date: Sun, 26 Nov 2023 17:32:32 +0000
+Message-ID: <270204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270173#issuecomment-1826842783
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270204
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream ci is using `make install` as well - https://github.com/osm2pgsql-dev/osm2pgsql/blob/fbdfef855fdcec4983f8063d40250c3896ad673f/.github/workflows/test-install.yml#L76 . It looks like `make install` is the way to go.
+Bot-based backport to `release-23.11`, triggered by a label in #270113.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270204
+base-commit: 2c9d9c8a7541cf5408c6cfc6817b5021cdc54ed2

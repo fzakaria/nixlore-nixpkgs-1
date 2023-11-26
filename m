@@ -1,27 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] kamailio: 5.7.2 -> 5.7.3, refactor expression
-Date: Sun, 26 Nov 2023 11:03:44 +0000
-Message-ID: <269455.rc1405377004@nixpkgs.nixlore.dev>
-In-Reply-To: <269455.patch.3b8d3c6c6179@nixpkgs.nixlore.dev>
-References: <269455@nixpkgs.nixlore.dev> <269455.patch.3b8d3c6c6179@nixpkgs.nixlore.dev>
+Date: Sun, 26 Nov 2023 11:04:53 +0000
+Message-ID: <269455.r1749323577@nixpkgs.nixlore.dev>
+In-Reply-To: <269455@nixpkgs.nixlore.dev>
+References: <269455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269455#discussion_r1405377004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269455#pullrequestreview-1749323577
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sip/kamailio/default.nix b/pkgs/servers/sip/kamailio/default.nix
-> @@ -1,76 +1,117 @@
-> [...]
->      which
-> +    bison
-> +    flex
->    ];
->  
-> -  configurePhase = ''
-> +  configurePhase = let
-> +    modules = [
-
-How about using a parameter `modules` and set this list as default value ?
+LGTM overall, just added a minor comment.

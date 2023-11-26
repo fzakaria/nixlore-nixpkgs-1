@@ -1,43 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.aiolifx-themes: remoive stale postPatch section
-Date: Sun, 26 Nov 2023 15:58:35 +0000
-Message-ID: <270178.patch.fcbd335763a9@nixpkgs.nixlore.dev>
-In-Reply-To: <270178@nixpkgs.nixlore.dev>
-References: <270178@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gradience_0.4.1_=E2=86=92_0.8.0-beta1?=
+Date: Sun, 26 Nov 2023 15:58:59 +0000
+Message-ID: <270074.c1826820993@nixpkgs.nixlore.dev>
+In-Reply-To: <270074@nixpkgs.nixlore.dev>
+References: <270074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270178/commits/fcbd335763a98bfff039a691c20992827217ed18
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270074#issuecomment-1826820993
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiolifx-themes/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+Hi, for now I have it available here if u need it: `nix run github:surfaceflinger/flake#gradience`
 
-diff --git a/pkgs/development/python-modules/aiolifx-themes/default.nix b/pkgs/development/python-modules/aiolifx-themes/default.nix
-index 395918c916e7..aeac811c8f5a 100644
---- a/pkgs/development/python-modules/aiolifx-themes/default.nix
-+++ b/pkgs/development/python-modules/aiolifx-themes/default.nix
-@@ -13,7 +13,7 @@
- buildPythonPackage rec {
-   pname = "aiolifx-themes";
-   version = "0.4.10";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-@@ -31,11 +31,6 @@ buildPythonPackage rec {
-       --replace "typer = " "# unused: typer = "
-   '';
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace 'aiolifx = "^0.8.6"' 'aiolifx = "*"'
--  '';
--
-   nativeBuildInputs = [
-     poetry-core
-   ];
+I had to patch out shell theme switching because it didn't work with my GNOME. `gsettings list-schemas` for some reason doesn't list schemas related to my extensions - idk why. "Patch" is here: https://github.com/GradienceTeam/Gradience/blob/main/gradience/backend/theming/shell.py
+I also made [the package](https://github.com/surfaceflinger/flake/blob/master/packages/gradience/default.nix) a bit simpler in comparison to [what's in nixpkgs](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/misc/gradience/default.nix#L78)
+
+Also, as of today, current main branch of Gradience still doesn't theme latest GTK4/Libadwaita/adw-gtk3 properly. So if you just want to change Adwaita accent color, put eg. this into ur `.config/gtk-{3.0,4.0}/gtk.css`
+
+```
+@define-color accent_color #e8cbe0;
+@define-color accent_bg_color #a86487;
+```

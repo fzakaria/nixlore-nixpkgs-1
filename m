@@ -1,19 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyme: 1.5.2 -> 1.6.0, add version test
-Date: Sun, 26 Nov 2023 18:12:31 +0000
-Message-ID: <270001.r1749383863@nixpkgs.nixlore.dev>
-In-Reply-To: <270001@nixpkgs.nixlore.dev>
-References: <270001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stargazer: 1.0.5 -> 1.1.0
+Date: Sun, 26 Nov 2023 18:14:00 +0000
+Message-ID: <269766.c1826858623@nixpkgs.nixlore.dev>
+In-Reply-To: <269766@nixpkgs.nixlore.dev>
+References: <269766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270001#pullrequestreview-1749383863
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269766#issuecomment-1826858623
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Runs fine, just a nit
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+How would I go about getting this update back ported to 23.11/23.05?

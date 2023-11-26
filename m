@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kamailio: 5.7.2 -> 5.7.3, refactor expression
-Date: Sun, 26 Nov 2023 13:23:50 +0000
-Message-ID: <269455.rc1405399286@nixpkgs.nixlore.dev>
-In-Reply-To: <269455.rc1405377004@nixpkgs.nixlore.dev>
-References: <269455@nixpkgs.nixlore.dev> <269455.rc1405377004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix_workspace: make reproducible
+Date: Sun, 26 Nov 2023 13:38:27 +0000
+Message-ID: <269440.merged.1701005907@nixpkgs.nixlore.dev>
+In-Reply-To: <269440@nixpkgs.nixlore.dev>
+References: <269440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269455#discussion_r1405399286
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269440
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sip/kamailio/default.nix b/pkgs/servers/sip/kamailio/default.nix
-> @@ -1,76 +1,117 @@
-> [...]
->      which
-> +    bison
-> +    flex
->    ];
->  
-> -  configurePhase = ''
-> +  configurePhase = let
-> +    modules = [
-
-Even greater !
+Merged into master as 46aafa963c5fdce1b282bab961f74736b934a8a6.

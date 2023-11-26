@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_1: init at 2.1.13
-Date: Sun, 26 Nov 2023 11:47:42 +0000
-Message-ID: <269452.c1826761721@nixpkgs.nixlore.dev>
-In-Reply-To: <269452@nixpkgs.nixlore.dev>
-References: <269452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Remove more GraalVM references
+Date: Sun, 26 Nov 2023 11:57:58 +0000
+Message-ID: <269479.r1749330994@nixpkgs.nixlore.dev>
+In-Reply-To: <269479@nixpkgs.nixlore.dev>
+References: <269479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269452#issuecomment-1826761721
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269479#pullrequestreview-1749330994
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

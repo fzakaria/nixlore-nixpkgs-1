@@ -1,42 +1,58 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] roc-toolkit: 0.2.5 -> 0.3.0
-Date: Sun, 26 Nov 2023 11:24:07 +0000
-Message-ID: <270112.patch.154eddc6f3eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pipewire: 0.3.85 -> 1.0.0
+Date: Sun, 26 Nov 2023 11:24:08 +0000
+Message-ID: <270112.patch.3d0f4478b361@nixpkgs.nixlore.dev>
 In-Reply-To: <270112@nixpkgs.nixlore.dev>
 References: <270112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270112/commits/154eddc6f3eb40d0fc902acad8b96ead0c726257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270112/commits/3d0f4478b3612ad6d8f3ccd51d23d0153f3a5423
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/roc-streaming/roc-toolkit/compare/v0.2.5...v0.3.0
-(cherry picked from commit f3ee548e96fae8919ab8ca0944e08fa64f6314d3)
+(cherry picked from commit 32c52236b2d84280395e2115191ed8411a93a049)
 ---
- pkgs/development/libraries/audio/roc-toolkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/pipewire/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/audio/roc-toolkit/default.nix b/pkgs/development/libraries/audio/roc-toolkit/default.nix
-index c2cdd5285aa3..cbb580413c2b 100644
---- a/pkgs/development/libraries/audio/roc-toolkit/default.nix
-+++ b/pkgs/development/libraries/audio/roc-toolkit/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index b1c987342da8..5d0ffee503b8 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -81,7 +81,7 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "roc-toolkit";
--  version = "0.2.5";
-+  version = "0.3.0";
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "0.3.85";
++    version = "1.0.0";
  
-   outputs = [ "out" "dev" ];
+     outputs = [
+       "out"
+@@ -97,7 +97,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-V7I+HXC9558RaHfpWQbo4aOjpMzPqgWHoPyg9OUq6/g=";
++      sha256 = "sha256-mfnMluxJAxDbB6JlIM6HJ0zg7e1q3ia3uFbht6zeHCk=";
+     };
  
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     owner = "roc-streaming";
-     repo = "roc-toolkit";
-     rev = "v${version}";
--    hash = "sha256-vosw4H3YTTCXdDOnQQYRNZgufPo1BxUtfg6jutArzTI=";
-+    hash = "sha256-tC0rjb3eDtEciUk0NmVye+N//Y/RFsi5d3kFS031y8I=";
-   };
+     patches = [
+@@ -189,6 +189,7 @@ let
+       "-Dsdl2=disabled" # required only to build examples, causes dependency loop
+       "-Drlimits-install=false" # installs to /etc, we won't use this anyway
+       "-Dcompress-offload=enabled"
++      "-Dman=enabled"
+     ];
  
-   nativeBuildInputs = [
+     # Fontconfig error: Cannot load default config file
+@@ -197,7 +198,7 @@ let
+     doCheck = true;
+ 
+     postUnpack = ''
+-      patchShebangs source/doc/input-filter.sh
++      patchShebangs source/doc/*.py
+       patchShebangs source/doc/input-filter-h.sh
+     '';
+ 

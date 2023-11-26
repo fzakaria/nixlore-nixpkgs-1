@@ -1,85 +1,27 @@
-From: "tcurdt" <tcurdt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: caddy tls internal not working
-Date: Sun, 26 Nov 2023 23:22:12 +0000
-Message-ID: <270297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Remove GTK2 from a typical plasma installation
+Date: Sun, 26 Nov 2023 23:27:15 +0000
+Message-ID: <270266.rc1405507879@nixpkgs.nixlore.dev>
+In-Reply-To: <270266.rc1405500621@nixpkgs.nixlore.dev>
+References: <270266@nixpkgs.nixlore.dev> <270266.rc1405500621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270297
-X-GitHub-Login: tcurdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270266#discussion_r1405507879
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/applications/audio/calf/default.nix b/pkgs/applications/audio/calf/default.nix
+> @@ -16,8 +16,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -    cairo expat fftwSinglePrec fluidsynth glib gtk2 libjack2 ladspaH
+> -    libglade lv2
+> +    expat fftwSinglePrec fluidsynth glib libjack2 ladspaH lv2
+> +  ];
+> +
+> +  configureFlags = [
+> +    # depends on gtk2
+> +    "--without-gui"
 
-
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-1.
-```
-{ config, pkgs, ... }:
-{
-  services.caddy = {
-    enable = true;
-    virtualHosts."example.org" = {
-      extraConfig = ''
-        respond "Hello, world!"
-        tls internal
-      '';
-    };
-  };
-}
-```
-2.
-
-```
-curl -k -i -H "Host: example.org" https://localhost
-curl: (35) OpenSSL/3.0.12: error:0A000438:SSL routines::tlsv1 alert internal error
-```
-
-### Expected behavior
-
-The command  `curl -k -i -H "Host: example.org" https://localhost` should return "Hello, world!".
-
-
-### Screenshots
-
-```
-journalctl -u caddy
-Nov 26 23:49:42 debian12arm systemd[1]: /nix/store/g5pvwdqa0ccyck8w8gvx60kzgr51zxc1-system-units/caddy.service.d/overrides.conf:22: Unknown key name 'RestartSecs' in section 'Service', ignoring.
-Nov 26 23:49:43 debian12arm systemd[1]: Starting Caddy...
-Nov 26 23:49:43 debian12arm caddy[18756]: {"level":"info","ts":1701038983.2202404,"msg":"using provided configuration","config_file":"/etc/caddy/caddy_config","config_adapter":"caddyfile"}
-Nov 26 23:49:43 debian12arm caddy[18756]: {"level":"info","ts":1701038983.2356768,"msg":"warning: \"certutil\" is not available, install \"certutil\" with \"apt install libnss3-tools\" or \"yum install nss-tools\">
-Nov 26 23:49:43 debian12arm caddy[18756]: {"level":"info","ts":1701038983.2357092,"msg":"define JAVA_HOME environment variable to use the Java trust"}
-Nov 26 23:49:43 debian12arm caddy[18756]: {"level":"error","ts":1701038983.2357378,"logger":"pki.ca.local","msg":"failed to install root certificate","error":"install is not supported on this system","certificate_>
-Nov 26 23:49:43 debian12arm systemd[1]: Started Caddy.
-```
-
-### Notify maintainers
-
-cc @fpletz @flokli @andir @Mic92 ?
-
-### Metadata
-
-```console
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.1.63, NixOS, 24.05 (Uakari), 24.05.20231124.5a09cb4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.1`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-### Priorities
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/270297
+It [does not look like GTK 3 is supported](https://github.com/calf-studio-gear/calf/blob/c41d8c0d033d886df3de8d419edfd1c2a942170f/configure.ac#L102-L105) by calf. [Last time](https://github.com/NixOS/nixpkgs/pull/159875#issuecomment-1038384634) I checked, the LV2 plug-in ecosystem was pretty averse to GTK 3 migration because it cannot run alongside GTK 2 so all plug-ins would need to be ported at the same time.

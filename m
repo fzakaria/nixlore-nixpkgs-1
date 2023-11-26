@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: /lib/libexec -> /libexec
-Date: Sun, 26 Nov 2023 15:52:10 +0000
-Message-ID: <270058.rc1405424189@nixpkgs.nixlore.dev>
-In-Reply-To: <270058.patch.54c8998ba18d@nixpkgs.nixlore.dev>
-References: <270058@nixpkgs.nixlore.dev> <270058.patch.54c8998ba18d@nixpkgs.nixlore.dev>
+Date: Sun, 26 Nov 2023 15:53:00 +0000
+Message-ID: <270058.rc1405424308@nixpkgs.nixlore.dev>
+In-Reply-To: <270058.rc1405424189@nixpkgs.nixlore.dev>
+References: <270058@nixpkgs.nixlore.dev> <270058.rc1405424189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270058#discussion_r1405424189
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270058#discussion_r1405424308
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          XDG_DATA_DIRS = [ "/share" ];
 > -        LIBEXEC_PATH = [ "/lib/libexec" ];
 
-If this does not exist, and hasn't been causing issues, can we just drop it?
+It is needed for some Plasma stuff to work properly, notably drkonqi.

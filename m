@@ -1,47 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/acme: default to lets encrypt production URL instead of null, mention lets encrypt staging URI
-Date: Sun, 26 Nov 2023 18:48:11 +0000
-Message-ID: <270221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/acme: default to lets encrypt production URL instead of null, mention lets encrypt staging URI
+Date: Sun, 26 Nov 2023 18:48:12 +0000
+Message-ID: <270221.patch.6e294f40db99@nixpkgs.nixlore.dev>
+In-Reply-To: <270221@nixpkgs.nixlore.dev>
+References: <270221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270221/commits/6e294f40db992635e4aa566789ac3560ed1f9b1a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270221
-base-commit: d0e46f286c04a7bc995477a7ec3f396b4662e1b0
+ nixos/modules/security/acme/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+index 7cc302969fb6..33dbdf8b8bda 100644
+--- a/nixos/modules/security/acme/default.nix
++++ b/nixos/modules/security/acme/default.nix
+@@ -545,12 +545,14 @@ let
+       };
+ 
+       server = mkOption {
+-        type = types.nullOr types.str;
+-        inherit (defaultAndText "server" null) default defaultText;
++        type = types.str;
++        inherit (defaultAndText "server" "https://acme-v02.api.letsencrypt.org/directory") default defaultText;
++        example = "https://acme-staging-v02.api.letsencrypt.org/directory";
+         description = lib.mdDoc ''
+-          ACME Directory Resource URI. Defaults to Let's Encrypt's
+-          production endpoint,
+-          <https://acme-v02.api.letsencrypt.org/directory>, if unset.
++          ACME Directory Resource URI.
++          Defaults to Let's Encrypt's production endpoint.
++          For testing Let's Encrypt's [staging endpoint](https://letsencrypt.org/docs/staging-environment/)
++          should be used to avoid the rather tight rate limit on the production endpoint.
+         '';
+       };
+ 

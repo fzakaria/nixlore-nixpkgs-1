@@ -1,51 +1,51 @@
-From: "Soupstraw" <Soupstraw@users.noreply.github.com>
+From: =?utf-8?q?Joosep_J=C3=A4=C3=A4ger?= <joosep.jaager@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodiPackages.steam-launcher: fix paths in the scripts
-Date: Sun, 26 Nov 2023 21:51:59 +0000
-Message-ID: <270280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fixed 'which' not found error in kodi steam-launcher
+Date: Sun, 26 Nov 2023 21:52:00 +0000
+Message-ID: <270280.patch.e1ee11557dca@nixpkgs.nixlore.dev>
+In-Reply-To: <270280@nixpkgs.nixlore.dev>
+References: <270280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270280/commits/e1ee11557dcacb1e66032748cb1b0feb60d48d1a
 X-GitHub-Login: Soupstraw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes paths inside some of the scripts in `kodiPackages.steam-launcher` to make the plugin able to launch. Also bumps the revision of the plugin to include some fixes which make the plugin compatible with newer versions of Kodi.
-
-I tested the plugin on my Kodi setup and now it launches Steam successfully.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270280
-base-commit: 64b86e474114f7c6135fbb58fd4753595a0b1510
+ .../video/kodi/addons/steam-launcher/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/video/kodi/addons/steam-launcher/default.nix b/pkgs/applications/video/kodi/addons/steam-launcher/default.nix
+index c4a695b8f813..ef6b866e7e33 100644
+--- a/pkgs/applications/video/kodi/addons/steam-launcher/default.nix
++++ b/pkgs/applications/video/kodi/addons/steam-launcher/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildKodiAddon, fetchFromGitHub, steam }:
++{ lib, buildKodiAddon, fetchFromGitHub, steam, which, xdotool, dos2unix, wmctrl }:
+ buildKodiAddon {
+   pname = "steam-launcher";
+   namespace = "script.steam.launcher";
+@@ -7,11 +7,19 @@ buildKodiAddon {
+   src = fetchFromGitHub rec {
+     owner = "teeedubb";
+     repo = owner + "-xbmc-repo";
+-    rev = "8260bf9b464846a1f1965da495d2f2b7ceb81d55";
+-    sha256 = "1fj3ry5s44nf1jzxk4bmnpa4b9p23nrpmpj2a4i6xf94h7jl7p5k";
++    rev = "d5cea4b590b0ff08ac169b757946b7cb5145b983";
++    sha256 = "sha256-arBMMOoHQuHRcJ7eXD1jvA45Svei7c0srcBZkdAzqY0=";
+   };
+ 
+-  propagatedBuildInputs = [ steam ];
++  propagatedBuildInputs = [ steam which xdotool ];
++
++  postInstall = ''
++    substituteInPlace $out/share/kodi/addons/script.steam.launcher/resources/main.py \
++      --replace "\"which\"" "\"${which}/bin/which\"" \
++      --replace "\"xdotool\"" "\"${xdotool}/bin/xdotool\"" \
++      --replace "\"wmctrl\"" "\"${wmctrl}/bin/wmctrl\""
++    ${dos2unix}/bin/dos2unix $out/share/kodi/addons/script.steam.launcher/resources/scripts/steam-launcher.sh
++  '';
+ 
+   meta = with lib; {
+     homepage = "https://forum.kodi.tv/showthread.php?tid=157499";

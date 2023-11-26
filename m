@@ -1,396 +1,223 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tup: decompose setup hook into more functions
-Date: Sun, 26 Nov 2023 15:34:09 +0000
-Message-ID: <270166.patch.010fa7181217@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] eris-go: 20231119 -> 20231219
+Date: Sun, 26 Nov 2023 15:34:10 +0000
+Message-ID: <270166.patch.a6673d8c9832@nixpkgs.nixlore.dev>
 In-Reply-To: <270166@nixpkgs.nixlore.dev>
 References: <270166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270166/commits/010fa7181217b61e6c80c4c4b8fd8f1538b0193f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270166/commits/a6673d8c98327a2bc264c1e830b95cca3c1574a7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to call the body of the configure and build
-phases without calling or changing the order of other hooks.
 ---
- pkgs/by-name/tu/tup/fusermount-setuid.patch   | 31 +++++++
- pkgs/by-name/tu/tup/package.nix               | 81 +++++++++++++++++++
- pkgs/by-name/tu/tup/setup-hook.sh             | 47 +++++++++++
- .../tools/build-managers/tup/default.nix      | 81 -------------------
- .../tup/fusermount-setuid.patch               | 31 -------
- .../tools/build-managers/tup/setup-hook.sh    | 44 ----------
+ .../network-filesystems/eris-server.nix       | 56 +++++++++++--------
+ pkgs/by-name/er/eris-go/package.nix           | 41 ++++++++++++++
+ pkgs/servers/eris-go/default.nix              | 29 ----------
  pkgs/top-level/all-packages.nix               |  2 -
- 7 files changed, 159 insertions(+), 158 deletions(-)
- create mode 100644 pkgs/by-name/tu/tup/fusermount-setuid.patch
- create mode 100644 pkgs/by-name/tu/tup/package.nix
- create mode 100644 pkgs/by-name/tu/tup/setup-hook.sh
- delete mode 100644 pkgs/development/tools/build-managers/tup/default.nix
- delete mode 100644 pkgs/development/tools/build-managers/tup/fusermount-setuid.patch
- delete mode 100644 pkgs/development/tools/build-managers/tup/setup-hook.sh
+ 4 files changed, 75 insertions(+), 53 deletions(-)
+ create mode 100644 pkgs/by-name/er/eris-go/package.nix
+ delete mode 100644 pkgs/servers/eris-go/default.nix
 
-diff --git a/pkgs/by-name/tu/tup/fusermount-setuid.patch b/pkgs/by-name/tu/tup/fusermount-setuid.patch
+diff --git a/nixos/modules/services/network-filesystems/eris-server.nix b/nixos/modules/services/network-filesystems/eris-server.nix
+index 66eccfac408c..104676a52c61 100644
+--- a/nixos/modules/services/network-filesystems/eris-server.nix
++++ b/nixos/modules/services/network-filesystems/eris-server.nix
+@@ -3,6 +3,7 @@
+ let
+   cfg = config.services.eris-server;
+   stateDirectoryPath = "\${STATE_DIRECTORY}";
++  nullOrStr = with lib.types; nullOr str;
+ in {
+ 
+   options.services.eris-server = {
+@@ -26,7 +27,7 @@ in {
+     };
+ 
+     listenCoap = lib.mkOption {
+-      type = lib.types.str;
++      type = nullOrStr;
+       default = ":5683";
+       example = "[::1]:5683";
+       description = ''
+@@ -39,8 +40,8 @@ in {
+     };
+ 
+     listenHttp = lib.mkOption {
+-      type = lib.types.str;
+-      default = "";
++      type = nullOrStr;
++      default = null;
+       example = "[::1]:8080";
+       description = "Server HTTP listen address. Do not listen by default.";
+     };
+@@ -58,8 +59,8 @@ in {
+     };
+ 
+     mountpoint = lib.mkOption {
+-      type = lib.types.str;
+-      default = "";
++      type = nullOrStr;
++      default = null;
+       example = "/eris";
+       description = ''
+         Mountpoint for FUSE namespace that exposes "urn:eris:…" files.
+@@ -69,33 +70,44 @@ in {
+   };
+ 
+   config = lib.mkIf cfg.enable {
++    assertions = [{
++      assertion = lib.strings.versionAtLeast cfg.package.version "20231219";
++      message =
++        "Version of `config.services.eris-server.package` is incompatible with this module";
++    }];
++
+     systemd.services.eris-server = let
+-      cmd =
+-        "${cfg.package}/bin/eris-go server --coap '${cfg.listenCoap}' --http '${cfg.listenHttp}' ${
+-          lib.optionalString cfg.decode "--decode "
+-        }${
+-          lib.optionalString (cfg.mountpoint != "")
+-          ''--mountpoint "${cfg.mountpoint}" ''
+-        }${lib.strings.escapeShellArgs cfg.backends}";
++      cmd = "${cfg.package}/bin/eris-go server"
++        + (lib.optionalString (cfg.listenCoap != null)
++          " --coap '${cfg.listenCoap}'")
++        + (lib.optionalString (cfg.listenHttp != null)
++          " --http '${cfg.listenHttp}'")
++        + (lib.optionalString cfg.decode " --decode")
++        + (lib.optionalString (cfg.mountpoint != null)
++          " --mountpoint '${cfg.mountpoint}'");
+     in {
+       description = "ERIS block server";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      script = lib.mkIf (cfg.mountpoint != "") ''
++      environment.ERIS_STORE_URL = toString cfg.backends;
++      script = lib.mkIf (cfg.mountpoint != null) ''
+         export PATH=${config.security.wrapperDir}:$PATH
+         ${cmd}
+       '';
+       serviceConfig = let
+-        umounter = lib.mkIf (cfg.mountpoint != "")
++        umounter = lib.mkIf (cfg.mountpoint != null)
+           "-${config.security.wrapperDir}/fusermount -uz ${cfg.mountpoint}";
+-      in {
+-        ExecStartPre = umounter;
+-        ExecStart = lib.mkIf (cfg.mountpoint == "") cmd;
+-        ExecStopPost = umounter;
+-        Restart = "always";
+-        RestartSec = 20;
+-        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+-      };
++      in if (cfg.mountpoint == null) then {
++        ExecStart = cmd;
++      } else
++        {
++          ExecStartPre = umounter;
++          ExecStopPost = umounter;
++        } // {
++          Restart = "always";
++          RestartSec = 20;
++          AmbientCapabilities = "CAP_NET_BIND_SERVICE";
++        };
+     };
+   };
+ 
+diff --git a/pkgs/by-name/er/eris-go/package.nix b/pkgs/by-name/er/eris-go/package.nix
 new file mode 100644
-index 000000000000..34b77ab8659a
+index 000000000000..50a37c008ffd
 --- /dev/null
-+++ b/pkgs/by-name/tu/tup/fusermount-setuid.patch
-@@ -0,0 +1,31 @@
-+# Tup needs a setuid fusermount which may be outside $PATH.
++++ b/pkgs/by-name/er/eris-go/package.nix
+@@ -0,0 +1,41 @@
++{ lib, stdenv, buildGoModule, fetchFromGitea, mandoc, tup, nixosTests }:
 +
-+diff --git a/src/tup/server/fuse_server.c b/src/tup/server/fuse_server.c
-+index d4ab648d..2dc9294b 100644
-+--- a/src/tup/server/fuse_server.c
-++++ b/src/tup/server/fuse_server.c
-+@@ -105,16 +105,21 @@ static void *fuse_thread(void *arg)
-+ #if defined(__linux__)
-+ static int os_unmount(void)
-+ {
-+-	int rc;
-+ #ifdef FUSE3
-+-	rc = system("fusermount3 -u -z " TUP_MNT);
-++#define FUSERMOUNT "fusermount3"
-+ #else
-+-	rc = system("fusermount -u -z " TUP_MNT);
-++#define FUSERMOUNT "fusermount"
-+ #endif
-++	int rc;
-++	const char *cmd = (access("/run/wrappers/bin/" FUSERMOUNT, X_OK) == 0)
-++		? "/run/wrappers/bin/" FUSERMOUNT " -u -z " TUP_MNT
-++		: FUSERMOUNT " -u -z " TUP_MNT;
-++	rc = system(cmd);
-+ 	if(rc == -1) {
-+ 		perror("system");
-+ 	}
-+ 	return rc;
-++#undef FUSERMOUNT
-+ }
-+ #elif defined(__APPLE__)
-+ static int os_unmount(void)
-diff --git a/pkgs/by-name/tu/tup/package.nix b/pkgs/by-name/tu/tup/package.nix
-new file mode 100644
-index 000000000000..902508129cb2
---- /dev/null
-+++ b/pkgs/by-name/tu/tup/package.nix
-@@ -0,0 +1,81 @@
-+{ lib, stdenv, fetchFromGitHub, fuse3, macfuse-stubs, pkg-config, sqlite, pcre }:
++buildGoModule rec {
++  pname = "eris-go";
++  version = "20231219";
++  outputs = [ "out" "man" ];
 +
-+let
-+  fuse = if stdenv.isDarwin then macfuse-stubs else fuse3;
-+in stdenv.mkDerivation rec {
-+  pname = "tup";
-+  version = "0.7.11";
-+  outputs = [ "bin" "man" "out" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "gittup";
-+    repo = "tup";
-+    rev = "v${version}";
-+    hash = "sha256-Q2Y5ErcfhLChi9Wezn8+7eNXYX2UXW1fBOqEclmgzOo=";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "eris";
++    repo = "eris-go";
++    rev = version;
++    hash = "sha256-eXLfBkJgG51ZjR1qXRE2BgTrIpQsPW5SKeMlGd3J1NE=";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ fuse pcre sqlite ];
++  vendorHash = "sha256-pA/fz7JpDwdTRFfLDY0M6p9TeBOK68byhy/0Cw53p4M=";
 +
-+  patches = [ ./fusermount-setuid.patch ];
++  nativeBuildInputs = [ mandoc tup ];
 +
-+  configurePhase = ''
-+    substituteInPlace  src/tup/link.sh --replace '`git describe' '`echo ${version}'
-+
-+    for f in Tupfile Tuprules.tup src/tup/server/Tupfile build.sh; do
-+      substituteInPlace "$f" \
-+        --replace "pkg-config"  "${stdenv.cc.targetPrefix}pkg-config" \
-+        --replace "pcre-config" "${stdenv.cc.targetPrefix}pkg-config libpcre"
-+    done
-+
-+    cat << EOF > tup.config
-+    CONFIG_CC=${stdenv.cc.targetPrefix}cc
-+    CONFIG_AR=${stdenv.cc.targetPrefix}ar
-+    CONFIG_TUP_USE_SYSTEM_SQLITE=y
-+    EOF
-+  '';
-+
-+  # Regular tup builds require fusermount to have suid, which nix cannot
-+  # currently provide in a build environment, so we bootstrap and use 'tup
-+  # generate' instead
-+  buildPhase = ''
-+    runHook preBuild
-+    ./build.sh
-+    ./build/tup init
-+    ./build/tup generate script.sh
-+    ./script.sh
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D tup -t $bin/bin/
-+    install -D tup.1 -t $man/share/man/man1/
-+    runHook postInstall
-+  '';
-+
-+  setupHook = ./setup-hook.sh;
-+
-+  meta = with lib; {
-+    description = "A fast, file-based build system";
-+    longDescription = ''
-+      Tup is a file-based build system for Linux, OSX, and Windows. It inputs a list
-+      of file changes and a directed acyclic graph (DAG), then processes the DAG to
-+      execute the appropriate commands required to update dependent files. Updates are
-+      performed with very little overhead since tup implements powerful build
-+      algorithms to avoid doing unnecessary work. This means you can stay focused on
-+      your project rather than on your build system.
-+    '';
-+    homepage = "https://gittup.org/tup/";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ ehmry ];
-+    platforms = platforms.unix;
-+
-+    # TODO: Remove once nixpkgs uses newer SDKs that supports '*at' functions.
-+    # Probably MacOS SDK 10.13 or later. Check the current version in
-+    # ../../../../os-specific/darwin/apple-sdk/default.nix
-+    #
-+    # https://github.com/gittup/tup/commit/3697c74
-+    broken = stdenv.isDarwin;
-+  };
-+}
-diff --git a/pkgs/by-name/tu/tup/setup-hook.sh b/pkgs/by-name/tu/tup/setup-hook.sh
-new file mode 100644
-index 000000000000..a9fbf35c32f8
---- /dev/null
-+++ b/pkgs/by-name/tu/tup/setup-hook.sh
-@@ -0,0 +1,47 @@
-+#!/bin/sh
-+
-+tupConfigure() {
-+    echo -n CONFIG_TUP_ARCH= >> tup.config
-+    case "$system" in
-+    "i686-*")      echo i386 >> tup.config;;
-+    "x86_64-*")    echo x86_64 >> tup.config;;
-+    "powerpc-*")   echo powerpc >> tup.config;;
-+    "powerpc64-*") echo powerpc64 >> tup.config;;
-+    "ia64-*")      echo ia64 >> tup.config;;
-+    "alpha-*")     echo alpha >> tup.config;;
-+    "sparc-*")     echo sparc >> tup.config;;
-+    "aarch64-*")   echo arm64 >> tup.config;;
-+    "arm*")        echo arm >> tup.config;;
-+    esac
-+
-+    echo "${tupConfig-}" >> tup.config
-+
-+    tup init
-+    tup generate --verbose tupBuild.sh
-+}
-+
-+tupConfigurePhase() {
-+    runHook preConfigure
++  postConfigure = ''
++    rm -f *.md
 +    tupConfigure
-+    runHook postConfigure
++  '';
++  postBuild = "tupBuild";
++  postInstall = ''
++    install -D *.1.man -t $man/share/man/man1
++  '';
++
++  skipNetworkTests = true;
++
++  passthru.tests = { inherit (nixosTests) eris-server; };
++
++  meta = src.meta // {
++    description = "Implementation of ERIS for Go";
++    homepage = "https://codeberg.org/eris/eris-go";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ ehmry ];
++    broken = stdenv.isDarwin;
++    mainProgram = "eris-go";
++  };
 +}
-+
-+if [ -z "${dontUseTupConfigure-}" -a -z "${configurePhase-}" ]; then
-+    configurePhase=tupConfigurePhase
-+fi
-+
-+tupBuild() {
-+    pushd .
-+    ./tupBuild.sh
-+    popd
-+}
-+
-+tupBuildPhase() {
-+    runHook preBuild
-+    tupBuild
-+    runHook postBuild
-+}
-+
-+if [ -z "${dontUseTupBuild-}" -a -z "${buildPhase-}" ]; then
-+    buildPhase=tupBuildPhase
-+fi
-diff --git a/pkgs/development/tools/build-managers/tup/default.nix b/pkgs/development/tools/build-managers/tup/default.nix
+diff --git a/pkgs/servers/eris-go/default.nix b/pkgs/servers/eris-go/default.nix
 deleted file mode 100644
-index 902508129cb2..000000000000
---- a/pkgs/development/tools/build-managers/tup/default.nix
+index a215a59d547a..000000000000
+--- a/pkgs/servers/eris-go/default.nix
 +++ /dev/null
-@@ -1,81 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, fuse3, macfuse-stubs, pkg-config, sqlite, pcre }:
+@@ -1,29 +0,0 @@
+-{ lib, stdenv, buildGoModule, fetchFromGitea, nixosTests }:
 -
--let
--  fuse = if stdenv.isDarwin then macfuse-stubs else fuse3;
--in stdenv.mkDerivation rec {
--  pname = "tup";
--  version = "0.7.11";
--  outputs = [ "bin" "man" "out" ];
+-buildGoModule rec {
+-  pname = "eris-go";
+-  version = "20230914";
 -
--  src = fetchFromGitHub {
--    owner = "gittup";
--    repo = "tup";
--    rev = "v${version}";
--    hash = "sha256-Q2Y5ErcfhLChi9Wezn8+7eNXYX2UXW1fBOqEclmgzOo=";
+-  src = fetchFromGitea {
+-    domain = "codeberg.org";
+-    owner = "eris";
+-    repo = "eris-go";
+-    rev = version;
+-    hash = "sha256-7aEsCQ+bZ//6Z+XXAEHgsAd61L+QgRl77+UtHr/BM1g=";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ fuse pcre sqlite ];
+-  vendorHash = "sha256-Z6rirsiiBzH0herQAkxZp1Xr++489qNoiD4fqoLt9/A=";
 -
--  patches = [ ./fusermount-setuid.patch ];
+-  skipNetworkTests = true;
 -
--  configurePhase = ''
--    substituteInPlace  src/tup/link.sh --replace '`git describe' '`echo ${version}'
+-  passthru.tests = { inherit (nixosTests) eris-server; };
 -
--    for f in Tupfile Tuprules.tup src/tup/server/Tupfile build.sh; do
--      substituteInPlace "$f" \
--        --replace "pkg-config"  "${stdenv.cc.targetPrefix}pkg-config" \
--        --replace "pcre-config" "${stdenv.cc.targetPrefix}pkg-config libpcre"
--    done
--
--    cat << EOF > tup.config
--    CONFIG_CC=${stdenv.cc.targetPrefix}cc
--    CONFIG_AR=${stdenv.cc.targetPrefix}ar
--    CONFIG_TUP_USE_SYSTEM_SQLITE=y
--    EOF
--  '';
--
--  # Regular tup builds require fusermount to have suid, which nix cannot
--  # currently provide in a build environment, so we bootstrap and use 'tup
--  # generate' instead
--  buildPhase = ''
--    runHook preBuild
--    ./build.sh
--    ./build/tup init
--    ./build/tup generate script.sh
--    ./script.sh
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--    install -D tup -t $bin/bin/
--    install -D tup.1 -t $man/share/man/man1/
--    runHook postInstall
--  '';
--
--  setupHook = ./setup-hook.sh;
--
--  meta = with lib; {
--    description = "A fast, file-based build system";
--    longDescription = ''
--      Tup is a file-based build system for Linux, OSX, and Windows. It inputs a list
--      of file changes and a directed acyclic graph (DAG), then processes the DAG to
--      execute the appropriate commands required to update dependent files. Updates are
--      performed with very little overhead since tup implements powerful build
--      algorithms to avoid doing unnecessary work. This means you can stay focused on
--      your project rather than on your build system.
--    '';
--    homepage = "https://gittup.org/tup/";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ ehmry ];
--    platforms = platforms.unix;
--
--    # TODO: Remove once nixpkgs uses newer SDKs that supports '*at' functions.
--    # Probably MacOS SDK 10.13 or later. Check the current version in
--    # ../../../../os-specific/darwin/apple-sdk/default.nix
--    #
--    # https://github.com/gittup/tup/commit/3697c74
+-  meta = src.meta // {
+-    description = "Implementation of ERIS for Go";
+-    homepage = "https://codeberg.org/eris/eris-go";
+-    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ ehmry ];
 -    broken = stdenv.isDarwin;
+-    mainProgram = "eris-go";
 -  };
 -}
-diff --git a/pkgs/development/tools/build-managers/tup/fusermount-setuid.patch b/pkgs/development/tools/build-managers/tup/fusermount-setuid.patch
-deleted file mode 100644
-index 34b77ab8659a..000000000000
---- a/pkgs/development/tools/build-managers/tup/fusermount-setuid.patch
-+++ /dev/null
-@@ -1,31 +0,0 @@
--# Tup needs a setuid fusermount which may be outside $PATH.
--
--diff --git a/src/tup/server/fuse_server.c b/src/tup/server/fuse_server.c
--index d4ab648d..2dc9294b 100644
----- a/src/tup/server/fuse_server.c
--+++ b/src/tup/server/fuse_server.c
--@@ -105,16 +105,21 @@ static void *fuse_thread(void *arg)
-- #if defined(__linux__)
-- static int os_unmount(void)
-- {
---	int rc;
-- #ifdef FUSE3
---	rc = system("fusermount3 -u -z " TUP_MNT);
--+#define FUSERMOUNT "fusermount3"
-- #else
---	rc = system("fusermount -u -z " TUP_MNT);
--+#define FUSERMOUNT "fusermount"
-- #endif
--+	int rc;
--+	const char *cmd = (access("/run/wrappers/bin/" FUSERMOUNT, X_OK) == 0)
--+		? "/run/wrappers/bin/" FUSERMOUNT " -u -z " TUP_MNT
--+		: FUSERMOUNT " -u -z " TUP_MNT;
--+	rc = system(cmd);
-- 	if(rc == -1) {
-- 		perror("system");
-- 	}
-- 	return rc;
--+#undef FUSERMOUNT
-- }
-- #elif defined(__APPLE__)
-- static int os_unmount(void)
-diff --git a/pkgs/development/tools/build-managers/tup/setup-hook.sh b/pkgs/development/tools/build-managers/tup/setup-hook.sh
-deleted file mode 100644
-index 6116e207ac43..000000000000
---- a/pkgs/development/tools/build-managers/tup/setup-hook.sh
-+++ /dev/null
-@@ -1,44 +0,0 @@
--#!/bin/sh
--
--tupConfigurePhase() {
--    runHook preConfigure
--
--    echo -n CONFIG_TUP_ARCH= >> tup.config
--    case "$system" in
--    "i686-*")      echo i386 >> tup.config;;
--    "x86_64-*")    echo x86_64 >> tup.config;;
--    "powerpc-*")   echo powerpc >> tup.config;;
--    "powerpc64-*") echo powerpc64 >> tup.config;;
--    "ia64-*")      echo ia64 >> tup.config;;
--    "alpha-*")     echo alpha >> tup.config;;
--    "sparc-*")     echo sparc >> tup.config;;
--    "aarch64-*")   echo arm64 >> tup.config;;
--    "arm*")        echo arm >> tup.config;;
--    esac
--
--    echo "${tupConfig-}" >> tup.config
--
--    tup init
--    tup generate --verbose tupBuild.sh
--
--    runHook postConfigure
--}
--
--if [ -z "${dontUseTupConfigure-}" -a -z "${configurePhase-}" ]; then
--    configurePhase=tupConfigurePhase
--fi
--
--
--tupBuildPhase() {
--    runHook preBuild
--
--    pushd .
--    ./tupBuild.sh
--    popd
--
--    runHook postBuild
--}
--
--if [ -z "${dontUseTupBuild-}" -a -z "${buildPhase-}" ]; then
--    buildPhase=tupBuildPhase
--fi
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4a5a6f9df840..f9524af16286 100644
+index f9524af16286..bd17af8f31ef 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -41258,8 +41258,6 @@ with pkgs;
+@@ -8026,8 +8026,6 @@ with pkgs;
  
-   tp-auto-kbbl = callPackage ../tools/system/tp-auto-kbbl { };
+   endlessh-go = callPackage ../servers/endlessh-go { };
  
--  tup = callPackage ../development/tools/build-managers/tup { };
+-  eris-go = callPackage ../servers/eris-go { };
 -
-   turtle-build = callPackage ../development/tools/build-managers/turtle-build { };
+   ericw-tools = callPackage ../applications/misc/ericw-tools { };
  
-   tusk = callPackage ../applications/office/tusk { };
+   cryfs = callPackage ../tools/filesystems/cryfs { };

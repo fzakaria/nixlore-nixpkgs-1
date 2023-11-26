@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wyndon" <wyndon@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] [Backport staging-23.11] gst_all_1.*,python3Packages.gst-python: 1.22.6 -> 1.22.7
-Date: Sun, 26 Nov 2023 05:17:27 +0000
-Message-ID: <270047@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] zeromq: fix paths in pkg-config file
+Date: Sun, 26 Nov 2023 05:17:28 +0000
+Message-ID: <270047.patch.fc2bb91fb13c@nixpkgs.nixlore.dev>
+In-Reply-To: <270047@nixpkgs.nixlore.dev>
+References: <270047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270047/commits/fc2bb91fb13cb4a35e450a52c0a9cb2b52a209e0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-23.11`, triggered by a label in #269902.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 283960913a1eff83bfa8ad578cf4754f94bf4227)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270047
-base-commit: 2564af380be6686e2b076b6680e15618abf23611
+ pkgs/development/libraries/zeromq/4.x.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
+index 6a0e173db3a9..2a4119e0fe22 100644
+--- a/pkgs/development/libraries/zeromq/4.x.nix
++++ b/pkgs/development/libraries/zeromq/4.x.nix
+@@ -26,6 +26,12 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = lib.optional enableDrafts "-DENABLE_DRAFTS=ON";
+ 
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace '$'{prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
++      --replace '$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
++  '';
++
+   meta = with lib; {
+     branch = "4";
+     homepage = "http://www.zeromq.org";

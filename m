@@ -1,302 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-setuptools: 68.2.0.1 -> 68.2.0.2
-Date: Sun, 26 Nov 2023 10:50:42 +0000
-Message-ID: <270076.c1826750106@nixpkgs.nixlore.dev>
-In-Reply-To: <270076@nixpkgs.nixlore.dev>
-References: <270076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qgis: 3.34.0 -> 3.34.1
+Date: Sun, 26 Nov 2023 11:04:27 +0000
+Message-ID: <270106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270076#issuecomment-1826750106
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270106
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 270076` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  14 packages marked as broken and skipped:
+Update QGIS to latest patch version.
 
-- cwltool
-- cwltool.dist
-- python310Packages.cwl-upgrader
-- python310Packages.cwl-upgrader.dist
-- python310Packages.cwl-utils
-- python310Packages.cwl-utils.dist
-- python310Packages.schema-salad
-- python310Packages.schema-salad.dist
-- python311Packages.cwl-upgrader
-- python311Packages.cwl-upgrader.dist
-- python311Packages.cwl-utils
-- python311Packages.cwl-utils.dist
-- python311Packages.schema-salad
-- python311Packages.schema-salad.dist
+List of changes: https://github.com/qgis/QGIS/compare/final-3_34_0...final-3_34_1
 
-  4 packages failed to build:
+## Things done
 
-- python310Packages.djangorestframework-stubs
-- python310Packages.djangorestframework-stubs.dist
-- python311Packages.djangorestframework-stubs
-- python311Packages.djangorestframework-stubs.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  260 packages built:
+### Priorities
 
-- activitywatch
-- aw-watcher-afk
-- aw-watcher-afk.dist
-- beautysh (python311Packages.beautysh)
-- beautysh.dist (python311Packages.beautysh.dist)
-- bitwarden-menu
-- bitwarden-menu.dist
-- buku
-- buku.dist
-- checkov
-- checkov.dist
-- cmake-format
-- cmake-format.dist
-- coconut (python311Packages.coconut)
-- coconut.dist (python311Packages.coconut.dist)
-- conan
-- conan.dist
-- cve-bin-tool
-- cve-bin-tool.dist
-- cyclonedx-python
-- cyclonedx-python.dist
-- etesync-dav
-- etesync-dav.dist
-- flitter
-- isort (python311Packages.isort)
-- isort.dist (python311Packages.isort.dist)
-- keepmenu
-- keepmenu.dist
-- mypy (python311Packages.mypy)
-- mypy.dist (python311Packages.mypy.dist)
-- nbqa
-- nbqa.dist
-- pip-audit
-- pip-audit.dist
-- pokete
-- prospector
-- prospector.dist
-- pylint (python311Packages.pylint)
-- pylint.dist (python311Packages.pylint.dist)
-- python310Packages.algebraic-data-types
-- python310Packages.algebraic-data-types.dist
-- python310Packages.avro-python3
-- python310Packages.avro-python3.dist
-- python310Packages.beautysh
-- python310Packages.beautysh.dist
-- python310Packages.betterproto
-- python310Packages.betterproto.dist
-- python310Packages.brotli-asgi
-- python310Packages.brotli-asgi.dist
-- python310Packages.coconut
-- python310Packages.coconut.dist
-- python310Packages.cyclonedx-python-lib
-- python310Packages.cyclonedx-python-lib.dist
-- python310Packages.diff-cover
-- python310Packages.diff-cover.dist
-- python310Packages.django-stubs
-- python310Packages.django-stubs.dist
-- python310Packages.dragonfly
-- python310Packages.dragonfly.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.flake8-import-order
-- python310Packages.flake8-import-order.dist
-- python310Packages.isort
-- python310Packages.isort.dist
-- python310Packages.jupytext
-- python310Packages.jupytext.dist
-- python310Packages.lxml-stubs
-- python310Packages.lxml-stubs.dist
-- python310Packages.mdformat-beautysh
-- python310Packages.mdformat-beautysh.dist
-- python310Packages.mkdocs-jupyter
-- python310Packages.mkdocs-jupyter.dist
-- python310Packages.mypy
-- python310Packages.mypy-boto3-builder
-- python310Packages.mypy-boto3-builder.dist
-- python310Packages.mypy.dist
-- python310Packages.pipdeptree
-- python310Packages.pipdeptree.dist
-- python310Packages.pylama
-- python310Packages.pylama.dist
-- python310Packages.pylint
-- python310Packages.pylint-celery
-- python310Packages.pylint-celery.dist
-- python310Packages.pylint-django
-- python310Packages.pylint-django.dist
-- python310Packages.pylint-flask
-- python310Packages.pylint-flask.dist
-- python310Packages.pylint-plugin-utils
-- python310Packages.pylint-plugin-utils.dist
-- python310Packages.pylint.dist
-- python310Packages.pyls-flake8
-- python310Packages.pyls-flake8.dist
-- python310Packages.pyls-isort
-- python310Packages.pyls-isort.dist
-- python310Packages.pyls-memestra
-- python310Packages.pyls-memestra.dist
-- python310Packages.pyls-spyder
-- python310Packages.pyls-spyder.dist
-- python310Packages.pylsp-mypy
-- python310Packages.pylsp-mypy.dist
-- python310Packages.pylsp-rope
-- python310Packages.pylsp-rope.dist
-- python310Packages.pyngo
-- python310Packages.pyngo.dist
-- python310Packages.pynput
-- python310Packages.pynput.dist
-- python310Packages.pytest-isort
-- python310Packages.pytest-isort.dist
-- python310Packages.pytest-mypy
-- python310Packages.pytest-mypy-plugins
-- python310Packages.pytest-mypy-plugins.dist
-- python310Packages.pytest-mypy.dist
-- python310Packages.pytest-pylint
-- python310Packages.pytest-pylint.dist
-- python310Packages.python-lsp-black
-- python310Packages.python-lsp-black.dist
-- python310Packages.python-lsp-ruff
-- python310Packages.python-lsp-ruff.dist
-- python310Packages.python-lsp-server
-- python310Packages.python-lsp-server.dist
-- python310Packages.requirements-parser
-- python310Packages.requirements-parser.dist
-- python310Packages.setuptools-lint
-- python310Packages.setuptools-lint.dist
-- python310Packages.spacy
-- python310Packages.spacy-lookups-data
-- python310Packages.spacy-lookups-data.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.spyder
-- python310Packages.spyder.dist
-- python310Packages.tabcmd
-- python310Packages.tabcmd.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.types-setuptools
-- python310Packages.types-setuptools.dist
-- python310Packages.unstructured-api-tools
-- python310Packages.unstructured-api-tools.dist
-- python310Packages.voluptuous-stubs
-- python310Packages.voluptuous-stubs.dist
-- python310Packages.weasel
-- python310Packages.weasel.dist
-- python310Packages.zimports
-- python310Packages.zimports.dist
-- python311Packages.algebraic-data-types
-- python311Packages.algebraic-data-types.dist
-- python311Packages.avro-python3
-- python311Packages.avro-python3.dist
-- python311Packages.betterproto
-- python311Packages.betterproto.dist
-- python311Packages.brotli-asgi
-- python311Packages.brotli-asgi.dist
-- python311Packages.cyclonedx-python-lib
-- python311Packages.cyclonedx-python-lib.dist
-- python311Packages.diff-cover
-- python311Packages.diff-cover.dist
-- python311Packages.django-stubs
-- python311Packages.django-stubs.dist
-- python311Packages.dragonfly
-- python311Packages.dragonfly.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.flake8-import-order
-- python311Packages.flake8-import-order.dist
-- python311Packages.jupytext
-- python311Packages.jupytext.dist
-- python311Packages.lxml-stubs
-- python311Packages.lxml-stubs.dist
-- python311Packages.mdformat-beautysh
-- python311Packages.mdformat-beautysh.dist
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
-- python311Packages.mypy-boto3-builder
-- python311Packages.mypy-boto3-builder.dist
-- python311Packages.pipdeptree
-- python311Packages.pipdeptree.dist
-- python311Packages.pylama
-- python311Packages.pylama.dist
-- python311Packages.pylint-celery
-- python311Packages.pylint-celery.dist
-- python311Packages.pylint-django
-- python311Packages.pylint-django.dist
-- python311Packages.pylint-flask
-- python311Packages.pylint-flask.dist
-- python311Packages.pylint-plugin-utils
-- python311Packages.pylint-plugin-utils.dist
-- python311Packages.pyls-flake8
-- python311Packages.pyls-flake8.dist
-- python311Packages.pyls-isort
-- python311Packages.pyls-isort.dist
-- python311Packages.pyls-memestra
-- python311Packages.pyls-memestra.dist
-- python311Packages.pyls-spyder
-- python311Packages.pyls-spyder.dist
-- python311Packages.pylsp-mypy
-- python311Packages.pylsp-mypy.dist
-- python311Packages.pylsp-rope
-- python311Packages.pylsp-rope.dist
-- python311Packages.pyngo
-- python311Packages.pyngo.dist
-- python311Packages.pynput
-- python311Packages.pynput.dist
-- python311Packages.pytest-isort
-- python311Packages.pytest-isort.dist
-- python311Packages.pytest-mypy
-- python311Packages.pytest-mypy-plugins
-- python311Packages.pytest-mypy-plugins.dist
-- python311Packages.pytest-mypy.dist
-- python311Packages.pytest-pylint
-- python311Packages.pytest-pylint.dist
-- python311Packages.python-lsp-black
-- python311Packages.python-lsp-black.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.python-lsp-server
-- python311Packages.python-lsp-server.dist
-- python311Packages.requirements-parser
-- python311Packages.requirements-parser.dist
-- python311Packages.setuptools-lint
-- python311Packages.setuptools-lint.dist
-- python311Packages.spacy
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- spyder (python311Packages.spyder)
-- spyder.dist (python311Packages.spyder.dist)
-- python311Packages.tabcmd
-- python311Packages.tabcmd.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.types-setuptools
-- python311Packages.types-setuptools.dist
-- python311Packages.unstructured-api-tools
-- python311Packages.unstructured-api-tools.dist
-- python311Packages.voluptuous-stubs
-- python311Packages.voluptuous-stubs.dist
-- python311Packages.weasel
-- python311Packages.weasel.dist
-- refurb
-- refurb.dist
-- remarkable-mouse
-- remarkable-mouse.dist
-- sqlfluff
-- sqlfluff.dist
-- streamdeck-ui
-- streamdeck-ui.dist
-- thonny
-- thonny.dist
-- todoman
-- todoman.dist
-- vimPlugins.vim-isort
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270106
+base-commit: 173b74db07f26344f3517716edd4bff6987b512d

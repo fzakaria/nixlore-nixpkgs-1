@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numix-icon-theme-square: 23.10.09 -> 23.11.11
-Date: Sun, 26 Nov 2023 06:20:03 +0000
-Message-ID: <270053.patch.81575636e195@nixpkgs.nixlore.dev>
-In-Reply-To: <270053@nixpkgs.nixlore.dev>
-References: <270053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] kicad: 7.0.7 -> 7.0.9
+Date: Sun, 26 Nov 2023 06:38:58 +0000
+Message-ID: <270054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270053/commits/81575636e1954377124abc5e826bc6b61a722ec7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270054
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/numix-icon-theme-square/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #258205.
 
-diff --git a/pkgs/data/icons/numix-icon-theme-square/default.nix b/pkgs/data/icons/numix-icon-theme-square/default.nix
-index 0868f1c159b5..1652415295ac 100644
---- a/pkgs/data/icons/numix-icon-theme-square/default.nix
-+++ b/pkgs/data/icons/numix-icon-theme-square/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "numix-icon-theme-square";
--  version = "23.10.09";
-+  version = "23.11.11";
- 
-   src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-NAvgrD0ckAC0vpF7BkEVWGmsuoWeMuSOdp2c9wEzv4s=";
-+    sha256 = "sha256-yu9ufr1l21l6v8bRXLJcVkpBD0fDIlgePbStTLH+CDc=";
-   };
- 
-   nativeBuildInputs = [ gtk3 ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270054
+base-commit: d572fb05455ec85f5cf2fa069784be09f97de941

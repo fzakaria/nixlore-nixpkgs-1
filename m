@@ -1,26 +1,24 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm2pgsql:_1.9.2_=E2=86=92_1.10.0?=
-Date: Sun, 26 Nov 2023 17:42:04 +0000
-Message-ID: <270173.c1826844779@nixpkgs.nixlore.dev>
-In-Reply-To: <270173@nixpkgs.nixlore.dev>
-References: <270173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.11] dnf5: 5.1.7 -> 5.1.8, re-enable tests, add man pages
+Date: Sun, 26 Nov 2023 17:43:00 +0000
+Message-ID: <270148.r1749382033@nixpkgs.nixlore.dev>
+In-Reply-To: <270148@nixpkgs.nixlore.dev>
+References: <270148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270173#issuecomment-1826844779
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270148#pullrequestreview-1749382033
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I added `opencv` to `buildInputs` I get this
+Approved.
 
-```
--- Found opencv and potrace library. Building osm2pgsql-gen.
-```
+Result of `nixpkgs-review pr 270148` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-and 
+  2 packages built:
 
-```
-make install-gen install
-```
-works. Great thanks @sikmir
+- dnf5
+- dnf5.man
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

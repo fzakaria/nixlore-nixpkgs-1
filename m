@@ -1,21 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Perlless Activation - Tracking Issue
-Date: Sun, 26 Nov 2023 01:48:23 +0000
-Message-ID: <267982.c1826464644@nixpkgs.nixlore.dev>
-In-Reply-To: <267982@nixpkgs.nixlore.dev>
-References: <267982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/sourcehut: refactor according to coding standards
+Date: Sun, 26 Nov 2023 14:36:55 +0000
+Message-ID: <267900.r1749355766@nixpkgs.nixlore.dev>
+In-Reply-To: <267900@nixpkgs.nixlore.dev>
+References: <267900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267982#issuecomment-1826464644
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267900#pullrequestreview-1749355766
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will add:
-
-https://lwn.net/Articles/832959/
-https://github.com/clipos-archive/clipos4_doc
-https://www.youtube.com/watch?v=chNjCRtPKQY&t=1035s
-
-That is, no need for `O_MAYEXEC` or interpreter cooperation… if you don't have interpreters!
+Ping me after 24h to merge.

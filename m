@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilv: 0.24.20 -> 0.24.22
-Date: Sun, 26 Nov 2023 03:06:42 +0000
-Message-ID: <263921.merged.1700968002@nixpkgs.nixlore.dev>
-In-Reply-To: <263921@nixpkgs.nixlore.dev>
-References: <263921@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/pulseaudio:_don't_create_config_file_or_e?= =?utf-8?q?nable_avahi_when_pulse=E2=80=A6?=
+Date: Sun, 26 Nov 2023 11:25:07 +0000
+Message-ID: <263661.c1826757370@nixpkgs.nixlore.dev>
+In-Reply-To: <263661@nixpkgs.nixlore.dev>
+References: <263661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263921
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263661#issuecomment-1826757370
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2976a0984e075c88e9d4a9801e93a4b3c6b4a2b7.
+I don't really know much about the Pulseaudio side of things, you want @lovek323.

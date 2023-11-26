@@ -1,17 +1,15 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pot: 2.6.6 -> 2.7.0
-Date: Sun, 26 Nov 2023 16:55:47 +0000
-Message-ID: <268484.r1749376195@nixpkgs.nixlore.dev>
-In-Reply-To: <268484@nixpkgs.nixlore.dev>
-References: <268484@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_inkscape:_1.3_=E2=86=92_1.3.1?=
+Date: Sun, 26 Nov 2023 17:10:59 +0000
+Message-ID: <268483.merged.1701018659@nixpkgs.nixlore.dev>
+In-Reply-To: <268483@nixpkgs.nixlore.dev>
+References: <268483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268484#pullrequestreview-1749376195
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268483
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I think it's better to use squash so it'll be one commit
+Merged into master as 8f7dd88eebb230680d2af0d90c3ba837bc111159.

@@ -1,53 +1,63 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] stepmania: 5.1.0-b2 -> 5.1.0-b2-unstable-2022-11-14, cleanup
-Date: Sun, 26 Nov 2023 21:15:26 +0000
-Message-ID: <270262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] stepmania: use diff-friendly formatting
+Date: Sun, 26 Nov 2023 21:15:27 +0000
+Message-ID: <270262.patch.d7890eda288c@nixpkgs.nixlore.dev>
+In-Reply-To: <270262@nixpkgs.nixlore.dev>
+References: <270262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270262/commits/d7890eda288c53bb68fa4b0ace3763405c0fbc90
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The last tag was created in 2018, and there has been quite a few changes since then. However, the main reason behind the version bump is to upgrade the ffmpeg dependency, using the patch from https://github.com/stepmania/stepmania/pull/2247
-
-Installed the desktop item with icons, which should fix #88030.
-
-Did some general cleanup, and added myself as maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270262
-base-commit: 5631ea37394bb38556cbb2b4142cd28ba49ff2d9
+ pkgs/games/stepmania/default.nix | 30 +++++++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/games/stepmania/default.nix b/pkgs/games/stepmania/default.nix
+index 65b9bfff189e..3ac9e6595738 100644
+--- a/pkgs/games/stepmania/default.nix
++++ b/pkgs/games/stepmania/default.nix
+@@ -1,6 +1,18 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, nasm
+-, gtk2, glib, ffmpeg_4, alsa-lib, libmad, libogg, libvorbis
+-, glew, libpulseaudio, udev
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, nasm
++, alsa-lib
++, ffmpeg_4
++, glew
++, glib
++, gtk2
++, libmad
++, libogg
++, libpulseaudio
++, libvorbis
++, udev
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -25,8 +37,16 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake nasm ];
+ 
+   buildInputs = [
+-    gtk2 glib ffmpeg_4 alsa-lib libmad libogg libvorbis
+-    glew libpulseaudio udev
++    alsa-lib
++    ffmpeg_4
++    glew
++    glib
++    gtk2
++    libmad
++    libogg
++    libpulseaudio
++    libvorbis
++    udev
+   ];
+ 
+   cmakeFlags = [

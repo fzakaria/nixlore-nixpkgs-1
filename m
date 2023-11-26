@@ -1,15 +1,21 @@
-From: "sdier" <sdier@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update moto and dependency py-partiql-parser to latest versions
-Date: Sun, 26 Nov 2023 15:36:21 +0000
-Message-ID: <269922.c1826815389@nixpkgs.nixlore.dev>
-In-Reply-To: <269922@nixpkgs.nixlore.dev>
-References: <269922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init programs.gns3
+Date: Sun, 26 Nov 2023 15:38:35 +0000
+Message-ID: <270005.rc1405421995@nixpkgs.nixlore.dev>
+In-Reply-To: <270005.rc1405256460@nixpkgs.nixlore.dev>
+References: <270005@nixpkgs.nixlore.dev> <270005.rc1405256460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269922#issuecomment-1826815389
-X-GitHub-Login: sdier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270005#discussion_r1405421995
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I've tried to remove the tests that seem flaky while leaving parallel execution enabled.  I also discovered environment variables that some of the tests expect, I suspect some side-effect from a previous test makes them pass when not run in parallel.  This ran on a M1 for an hour and didn't fail.  I can open a bug with upstream on the tests disabled here, if this looks good to you, @mweinelt
+> diff --git a/nixos/modules/programs/gns3.nix b/nixos/modules/programs/gns3.nix
+> @@ -0,0 +1,110 @@
+> +{ pkgs, config, lib, ... }:
+> +
+> +with lib;
+
+Done in the last [rebase](https://github.com/NixOS/nixpkgs/compare/ea492c6e07d5d0444982949791ea4f58cf65f071..27f62184229e9e6c505d49e5ee95ef562477598a)

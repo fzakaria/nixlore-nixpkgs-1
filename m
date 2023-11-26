@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gevent: 22.10.2 -> 23.9.1
-Date: Sun, 26 Nov 2023 12:04:43 +0000
-Message-ID: <270019.c1826765601@nixpkgs.nixlore.dev>
-In-Reply-To: <270019@nixpkgs.nixlore.dev>
-References: <270019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging] perl: 5.38.0 -> 5.38.2, 5.36.1 -> 5.36.3, perl-cross: 1.5 -> 84db4c71
+Date: Sun, 26 Nov 2023 12:10:31 +0000
+Message-ID: <269996.c1826766821@nixpkgs.nixlore.dev>
+In-Reply-To: <269996@nixpkgs.nixlore.dev>
+References: <269996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270019#issuecomment-1826765601
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269996#issuecomment-1826766821
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is this targeting staging-next instead of staging?
-
-My thinking was to get feedback on breakage it produces quickly, as we might want to try and get this into 23.11, this being a 9.8 CVE.
-
-We could instead ask for a hydra job for it, but hydra's pretty busy right now.
+Yeah, for 5.38.1 I was working with the source and sha256 as announced in http://nntp.perl.org/group/perl.perl5.porters/267354 - I know of `5.38.1a` but there's no follow-up announcement yet.

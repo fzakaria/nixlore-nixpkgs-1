@@ -1,21 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.attrsets.matchAttrs: Avoid some list allocations when walking structure
-Date: Sun, 26 Nov 2023 22:30:29 +0000
-Message-ID: <269552.r1749430990@nixpkgs.nixlore.dev>
-In-Reply-To: <269552@nixpkgs.nixlore.dev>
-References: <269552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-calculator: add itself to wrapper path
+Date: Sun, 26 Nov 2023 22:31:11 +0000
+Message-ID: <269258.c1826916228@nixpkgs.nixlore.dev>
+In-Reply-To: <269258@nixpkgs.nixlore.dev>
+References: <269258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269552#pullrequestreview-1749430990
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269258#issuecomment-1826916228
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> So I'm not sure whether this is strictly necessary, or if you're experiencing some other issue?
 
-While the docs can still be improved with more examples, let's consider this future work :)
+Yup, I do. Calculator search provider just doesn't work, and spews errors!)
 
-Edit: Let's wait for CI to finish though
+```
+Nov 27 02:41:17 eris .gnome-calculat[553224]: search-provider.vala:117: Failed to spawn Calculator: Failed to execute child process “gnome-calculator” (No such file or directory)
+Nov 27 02:41:17 eris .gnome-shell-wr[100772]: Received error from D-Bus search provider org.gnome.Calculator.desktop: Gio.DBusError: GDBus.Error:org.freedesktop.DBus.Error.Spawn.Failed: Failed to execute child process “gnome-calculator” (No such file or directory)
+```
 
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+What exactly adds it to your path? Mine is being launched in pretty much empty environment.

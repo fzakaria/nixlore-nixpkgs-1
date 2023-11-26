@@ -1,20 +1,27 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libplacebo: 5.264.1 -> 6.338.1
-Date: Sun, 26 Nov 2023 11:03:12 +0000
-Message-ID: <269415.c1826752824@nixpkgs.nixlore.dev>
-In-Reply-To: <269415@nixpkgs.nixlore.dev>
-References: <269415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kamailio: 5.7.2 -> 5.7.3, refactor expression
+Date: Sun, 26 Nov 2023 11:03:44 +0000
+Message-ID: <269455.rc1405377004@nixpkgs.nixlore.dev>
+In-Reply-To: <269455.patch.3b8d3c6c6179@nixpkgs.nixlore.dev>
+References: <269455@nixpkgs.nixlore.dev> <269455.patch.3b8d3c6c6179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269415#issuecomment-1826752824
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269455#discussion_r1405377004
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 269415` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 10 packages marked as broken and skipped:
-> 148 packages failed to build:
-> 82 packages built:
+> diff --git a/pkgs/servers/sip/kamailio/default.nix b/pkgs/servers/sip/kamailio/default.nix
+> @@ -1,76 +1,117 @@
+> [...]
+>      which
+> +    bison
+> +    flex
+>    ];
+>  
+> -  configurePhase = ''
+> +  configurePhase = let
+> +    modules = [
 
-ffmpeg isn't building with this new version of libplacebo, this is what is causing all these failed builds. See https://trac.ffmpeg.org/ticket/10644.
+How about using a parameter `modules` and set this list as default value ?

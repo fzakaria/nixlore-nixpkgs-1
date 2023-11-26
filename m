@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trash-cli: 0.23.9.23 -> 0.23.11.10
-Date: Sun, 26 Nov 2023 00:18:45 +0000
-Message-ID: <269961.c1826450229@nixpkgs.nixlore.dev>
-In-Reply-To: <269961@nixpkgs.nixlore.dev>
-References: <269961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_*: fix old llvm and lldb builds on Darwin
+Date: Sun, 26 Nov 2023 00:19:00 +0000
+Message-ID: <270007.r1749247915@nixpkgs.nixlore.dev>
+In-Reply-To: <270007@nixpkgs.nixlore.dev>
+References: <270007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269961#issuecomment-1826450229
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270007#pullrequestreview-1749247915
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build trash-cli
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

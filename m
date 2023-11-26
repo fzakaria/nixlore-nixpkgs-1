@@ -1,49 +1,94 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.govee-led-wez: init at 0.0.15, home-assistant.custom-components.govee-lan: init at unstable-2023-06-10
-Date: Sun, 26 Nov 2023 21:44:23 +0000
-Message-ID: <270272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.govee-led-wez: init at 0.0.15
+Date: Sun, 26 Nov 2023 21:44:24 +0000
+Message-ID: <270272.patch.a478af89f188@nixpkgs.nixlore.dev>
+In-Reply-To: <270272@nixpkgs.nixlore.dev>
+References: <270272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270272/commits/a478af89f1882760486f6f85d9a7cf19790d10d9
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tested with a govee led strip. Works as upstream described it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270272
-base-commit: 6a6d3373898c5fbd3ab8626e965f8b80cc932bb4
+ .../python-modules/govee-led-wez/default.nix  | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/govee-led-wez/default.nix
+
+diff --git a/pkgs/development/python-modules/govee-led-wez/default.nix b/pkgs/development/python-modules/govee-led-wez/default.nix
+new file mode 100644
+index 000000000000..727be405b216
+--- /dev/null
++++ b/pkgs/development/python-modules/govee-led-wez/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, aiohttp
++, bleak
++, bleak-retry-connector
++, buildPythonPackage
++, certifi
++, fetchFromGitHub
++, hatchling
++, pytest-asyncio
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage {
++  pname = "govee-led-wez";
++  version = "0.0.15";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "wez";
++    repo = "govee-py";
++    # https://github.com/wez/govee-py/issues/2
++    rev = "931273e3689838613d63bc1bcc65ee744fa999f4";
++    hash = "sha256-VMH7sot9e2SYMyBNutyW6oCCjp2N+EKukxn1Dla3AlY=";
++  };
++
++  nativeBuildInputs = [
++    hatchling
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    bleak
++    bleak-retry-connector
++    certifi
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "govee_led_wez"
++  ];
++
++  meta = with lib; {
++    description = "Control Govee Lights from Python";
++    homepage = "https://github.com/wez/govee-py";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c629d45e57ff..b4be1b02436c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4741,6 +4741,8 @@ self: super: with self; {
+ 
+   govee-ble = callPackage ../development/python-modules/govee-ble { };
+ 
++  govee-led-wez = callPackage ../development/python-modules/govee-led-wez { };
++
+   goveelights = callPackage ../development/python-modules/goveelights { };
+ 
+   gpapi = callPackage ../development/python-modules/gpapi { };

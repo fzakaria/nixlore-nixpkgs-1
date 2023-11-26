@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] netbird-ui: fix broken systray icon path (resolves build failure)
-Date: Sun, 26 Nov 2023 19:32:56 +0000
-Message-ID: <270169.merged.1701027176@nixpkgs.nixlore.dev>
-In-Reply-To: <270169@nixpkgs.nixlore.dev>
-References: <270169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 1.20.5-1 -> 1.21.1-0
+Date: Sun, 26 Nov 2023 19:33:04 +0000
+Message-ID: <270195.r1749404872@nixpkgs.nixlore.dev>
+In-Reply-To: <270195@nixpkgs.nixlore.dev>
+References: <270195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270169
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270195#pullrequestreview-1749404872
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 835eab9a7bcaf4365fc96f5d1a756784aea0f5d1.
+Approved.
+
+just updated. looks good
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>

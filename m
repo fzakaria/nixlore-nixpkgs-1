@@ -1,51 +1,74 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.python-lsp-ruff: 1.6.0 -> 2.0.0
-Date: Sun, 26 Nov 2023 17:28:54 +0000
-Message-ID: <270201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.python-lsp-ruff: 1.6.0 -> 2.0.0
+Date: Sun, 26 Nov 2023 17:28:55 +0000
+Message-ID: <270201.patch.43326297e35e@nixpkgs.nixlore.dev>
+In-Reply-To: <270201@nixpkgs.nixlore.dev>
+References: <270201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270201/commits/43326297e35e601c591928174c233a0a1c99bb4e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/python-lsp/python-lsp-ruff/releases/tag/v2.0.0
-
-cc @linsui
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270201
-base-commit: a238591fe9a041c90512e3808875d797325c7459
+ .../python-modules/python-lsp-ruff/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-lsp-ruff/default.nix b/pkgs/development/python-modules/python-lsp-ruff/default.nix
+index eae9047c9f9d..01d9e4eb49d1 100644
+--- a/pkgs/development/python-modules/python-lsp-ruff/default.nix
++++ b/pkgs/development/python-modules/python-lsp-ruff/default.nix
+@@ -3,37 +3,45 @@
+ , buildPythonPackage
+ , fetchPypi
+ , ruff
++, cattrs
+ , lsprotocol
+ , python-lsp-server
+ , tomli
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-lsp-ruff";
+-  version = "1.6.0";
+-  format = "pyproject";
+-  disabled = pythonOlder "3.7";
++  version = "2.0.0";
++  pyproject = true;
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "python-lsp-ruff";
+-    sha256 = "sha256-vf3ZNZyen1W29qk4ST1sus5VTcys9F3067NlUr406bg=";
++    sha256 = "sha256-lCTBFKTb1djrRQcX4Eg/G2Fs+VrqTvJ/XVnUPVM/5nE=";
+   };
+ 
+   postPatch = ''
+     # ruff binary is used directly, the ruff python package is not needed
+     sed -i '/"ruff>=/d' pyproject.toml
+     sed -i 's|sys.executable, "-m", "ruff"|"${ruff}/bin/ruff"|' pylsp_ruff/plugin.py
++    sed -i -e '/sys.executable/,+2c"${ruff}/bin/ruff",' -e 's|assert "ruff" in call_args|assert "${ruff}/bin/ruff" in call_args|' tests/test_ruff_lint.py
++    # Nix builds everything in /build/ but ruff somehow doesn't run on files in /build/ and outputs empty results.
++    sed -i -e "s|workspace.root_path|'/tmp/'|g" tests/*.py
+   '';
+ 
+   propagatedBuildInputs = [
++    cattrs
+     lsprotocol
+     python-lsp-server
+   ] ++ lib.optionals (pythonOlder "3.11") [
+     tomli
+   ];
+ 
+-  doCheck = true;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/python-lsp/python-lsp-ruff";

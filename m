@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.python-hosts: 1.0.4 -> 1.0.5
-Date: Sun, 26 Nov 2023 14:01:30 +0000
-Message-ID: <270145.patch.297b2f617d7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.python-hosts: add changelog to meta
+Date: Sun, 26 Nov 2023 14:01:31 +0000
+Message-ID: <270145.patch.fcaba88b2b1c@nixpkgs.nixlore.dev>
 In-Reply-To: <270145@nixpkgs.nixlore.dev>
 References: <270145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270145/commits/297b2f617d7ea4d03cc1b9431c06e6d1e31371b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270145/commits/fcaba88b2b1cfaf42ce59633898c014d6ede710b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-hosts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-hosts/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/python-hosts/default.nix b/pkgs/development/python-modules/python-hosts/default.nix
-index e3c1b155c90b..efcad1bd325f 100644
+index efcad1bd325f..a9870a74beb8 100644
 --- a/pkgs/development/python-modules/python-hosts/default.nix
 +++ b/pkgs/development/python-modules/python-hosts/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "python-hosts";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-y7d7CuGuKYEUCjFHvWb+iDI6oDeVsTzBNPSySzxu1Zk=";
-+    hash = "sha256-xabbGnvzXNiE0koQVq9dmEib5Cv7kg1JjpZAyb7IZM0=";
+@@ -26,6 +26,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "A library for managing a hosts file. It enables adding and removing entries, or importing them from a file or URL";
+     homepage = "https://github.com/jonhadfield/python-hosts";
++    changelog = "https://github.com/jonhadfield/python-hosts/blob/${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ psyanticy ];
    };
- 
-   # win_inet_pton is required for windows support

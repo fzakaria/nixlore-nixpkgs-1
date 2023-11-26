@@ -1,58 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "dnaq" <dnaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitea: add hmacKey support
-Date: Sun, 26 Nov 2023 21:10:58 +0000
-Message-ID: <270260.patch.1ebb7d7bba29@nixpkgs.nixlore.dev>
-In-Reply-To: <270260@nixpkgs.nixlore.dev>
-References: <270260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifi8: init at 8.0.7
+Date: Sun, 26 Nov 2023 21:11:00 +0000
+Message-ID: <270261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270260/commits/1ebb7d7bba2953a4223956cfb5f068b0095f84a7
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270261
+X-GitHub-Login: dnaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitea.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+## Description of changes
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index be528a298991..9eb990504e01 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -239,6 +239,13 @@ in
-         description = lib.mdDoc "Path to the git repositories.";
-       };
- 
-+      camoHmacKeyFile = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        example = "/var/lib/secrets/gitea/camoHmacKey";
-+        description = lib.mdDoc "Path to a file containing the camo HMAC key.";
-+      };
-+
-       mailerPasswordFile = mkOption {
-         type = types.nullOr types.str;
-         default = null;
-@@ -434,6 +441,10 @@ in
-         LFS_JWT_SECRET = "#lfsjwtsecret#";
-       };
- 
-+      camo = mkIf (cfg.camoHmacKeyFile != null) {
-+        HMAC_KEY = "#hmackey#";
-+      };
-+
-       session = {
-         COOKIE_NAME = lib.mkDefault "session";
-       };
-@@ -575,6 +586,10 @@ in
-               ${replaceSecretBin} '#lfsjwtsecret#' '${lfsJwtSecret}' '${runConfig}'
-             ''}
- 
-+            ${lib.optionalString (cfg.camoHmacKeyFile != null) ''
-+              ${replaceSecretBin} '#hmackey#' '${cfg.camoHmacKeyFile}' '${runConfig}'
-+            ''}
-+
-             ${lib.optionalString (cfg.mailerPasswordFile != null) ''
-               ${replaceSecretBin} '#mailerpass#' '${cfg.mailerPasswordFile}' '${runConfig}'
-             ''}
+The unifi controller was renamed the Unifi Network Server recently, and version 8.0.7 was released on the 20th of November.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+@globyn @patryk27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270261
+base-commit: 5631ea37394bb38556cbb2b4142cd28ba49ff2d9

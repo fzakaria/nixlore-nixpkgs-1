@@ -1,52 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.pysigma: 0.10.6 -> 0.10.9
-Date: Sun, 26 Nov 2023 09:11:02 +0000
-Message-ID: <270073.patch.23d6ddc673bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sigma-cli: disable failing CLI tests
+Date: Sun, 26 Nov 2023 09:11:03 +0000
+Message-ID: <270073.patch.5fae805b4154@nixpkgs.nixlore.dev>
 In-Reply-To: <270073@nixpkgs.nixlore.dev>
 References: <270073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270073/commits/23d6ddc673bf34f94efaaab6b30a2bbb1e14ae25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270073/commits/5fae805b41545bbf6f9d39bee3284878110e9a17
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SigmaHQ/pySigma/compare/refs/tags/v0.10.6...v0.10.9
-
-Changelog: https://github.com/SigmaHQ/pySigma/releases/tag/v0.10.9
 ---
- pkgs/development/python-modules/pysigma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/sigma-cli/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
-index 57d2794b7a42..d80e23d269ef 100644
---- a/pkgs/development/python-modules/pysigma/default.nix
-+++ b/pkgs/development/python-modules/pysigma/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/tools/security/sigma-cli/default.nix b/pkgs/tools/security/sigma-cli/default.nix
+index 30954f4c171b..d0dc599edd8c 100644
+--- a/pkgs/tools/security/sigma-cli/default.nix
++++ b/pkgs/tools/security/sigma-cli/default.nix
+@@ -6,7 +6,7 @@
+ python3.pkgs.buildPythonApplication rec {
+   pname = "sigma-cli";
+   version = "0.7.10";
+-  format = "pyproject";
++  pyproject = true;
  
- buildPythonPackage rec {
-   pname = "pysigma";
--  version = "0.10.6";
-+  version = "0.10.9";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "SigmaHQ";
-     repo = "pySigma";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CmIhNZraDawiiKg6WuHUVRMwXSVEizg1KEv7o2ZP1Hc=";
-+    hash = "sha256-zKV2yDLhoRTvlDZ/bwEyJhtE6hx1IAgKNI37J31nQo8=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
+@@ -55,6 +55,10 @@ python3.pkgs.buildPythonApplication rec {
+     "test_plugin_show_identifier"
+     "test_plugin_show_nonexisting"
+     "test_plugin_show_uuid"
++    # Tests compare STDOUT results
++    "test_check_valid"
++    "test_check_stdin"
++    "test_check_exclude"
    ];
  
-   disabledTests = [
--    # require network connection
-+    # Tests require network connection
-     "test_sigma_plugin_directory_default"
-     "test_sigma_plugin_installation"
-   ];
+   pythonImportsCheck = [

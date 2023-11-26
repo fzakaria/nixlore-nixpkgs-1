@@ -1,19 +1,31 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-calculator: add itself to wrapper path
-Date: Sun, 26 Nov 2023 22:32:38 +0000
-Message-ID: <269258.c1826916558@nixpkgs.nixlore.dev>
-In-Reply-To: <269258@nixpkgs.nixlore.dev>
-References: <269258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] deltachat-desktop: 1.41.1 -> 1.41.4
+Date: Sun, 26 Nov 2023 22:40:51 +0000
+Message-ID: <269245.c1826925270@nixpkgs.nixlore.dev>
+In-Reply-To: <269245@nixpkgs.nixlore.dev>
+References: <269245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269258#issuecomment-1826916558
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269245#issuecomment-1826925270
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, it is weird that the search provider would be in `XDG_DATA_DIRS` but not the program itself on `PATH`. What shell do you use, do you perhaps have some custom init/profile script?
-> 
-> I guess the late binding is not necessary so patch like this might be okay.
+Result of `nixpkgs-review pr 269245` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am using home-manager, https://github.com/cab404/home/blob/master/modules/gnome/system.nix, https://github.com/cab404/home/blob/master/modules/gnome/home.nix
+  1 package failed to build:
+
+- kdeltachat
+
+  9 packages built:
+
+- deltachat-cursed
+- deltachat-cursed.dist
+- deltachat-desktop
+- deltachat-repl
+- libdeltachat
+- python310Packages.deltachat
+- python310Packages.deltachat.dist
+- python311Packages.deltachat
+- python311Packages.deltachat.dist

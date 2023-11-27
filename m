@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qt6: 6.6.0 -> 6.6.1
-Date: Mon, 27 Nov 2023 23:30:35 +0000
-Message-ID: <270439.c1828801309@nixpkgs.nixlore.dev>
-In-Reply-To: <270439@nixpkgs.nixlore.dev>
-References: <270439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.4.3 -> 0.5.0
+Date: Mon, 27 Nov 2023 23:31:14 +0000
+Message-ID: <270478.c1828801975@nixpkgs.nixlore.dev>
+In-Reply-To: <270478@nixpkgs.nixlore.dev>
+References: <270478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270439#issuecomment-1828801309
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270478#issuecomment-1828801975
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> giving this a review run on aarch64 and x86_64 and some testing, arm one will take ages, don't know if you care to wait for that before merging
+Result of `nixpkgs-review pr 270478` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ofborg already finished the build for qt6.full on both platforms on the previous push. Just need to check whether it builds on Darwin.
+  1 package built:
+
+- cargo-dist

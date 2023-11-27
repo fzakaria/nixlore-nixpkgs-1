@@ -1,15 +1,316 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6.qtbase: derive plugin load path from PATH
-Date: Mon, 27 Nov 2023 15:31:38 +0000
-Message-ID: <270036.c1828061761@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 15:35:38 +0000
+Message-ID: <270036.c1828069219@nixpkgs.nixlore.dev>
 In-Reply-To: <270036@nixpkgs.nixlore.dev>
 References: <270036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270036#issuecomment-1828061761
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270036#issuecomment-1828069219
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qt 6.6.1 just released, this PR would be merged together with the update.
+Result of `nixpkgs-review pr 270036` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  54 packages marked as broken and skipped:
+
+- citra-canary
+- citra-nightly
+- colmapWithCuda
+- gpu-burn
+- gromacsCudaMpi
+- gromacsCudaMpi.dev
+- gromacsCudaMpi.man
+- gwe
+- librealsenseWithCuda
+- librealsenseWithCuda.dev
+- nvtop
+- nvtop-nvidia
+- obs-studio-plugins.input-overlay
+- python310Packages.lightgbm
+- python310Packages.lightgbm.dist
+- python310Packages.numbaWithCuda
+- python310Packages.numbaWithCuda.dist
+- python310Packages.pycuda
+- python310Packages.pycuda.dist
+- python310Packages.pynvml
+- python310Packages.pynvml.dist
+- python310Packages.pyrealsense2WithCuda
+- python310Packages.pyrealsense2WithCuda.dev
+- python310Packages.shap
+- python310Packages.shap.dist
+- python310Packages.theanoWithCuda
+- python310Packages.theanoWithCuda.dist
+- python311Packages.lightgbm
+- python311Packages.lightgbm.dist
+- python311Packages.numbaWithCuda
+- python311Packages.numbaWithCuda.dist
+- python311Packages.pycuda
+- python311Packages.pycuda.dist
+- python311Packages.pynvml
+- python311Packages.pynvml.dist
+- python311Packages.pyrealsense2WithCuda
+- python311Packages.pyrealsense2WithCuda.dev
+- python311Packages.shap
+- python311Packages.shap.dist
+- python311Packages.theanoWithCuda
+- python311Packages.theanoWithCuda.dist
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+- rocmPackages.mivisionx-opencl
+- rocmPackages_5.mivisionx
+- rocmPackages_5.mivisionx-cpu
+- rocmPackages_5.mivisionx-hip
+- rocmPackages_5.mivisionx-opencl
+- translatelocally
+- truecrack-cuda
+- xgboostWithCuda
+- xpraWithNvenc
+- xpraWithNvenc.dist
+
+  43 packages failed to build:
+
+- anki
+- anki.dist
+- anki.doc
+- anki.man
+- calibre
+- comic-mandown
+- comic-mandown.dist
+- discord-screenaudio
+- goldendict-ng
+- jami
+- mnemosyne
+- mnemosyne.dist
+- normcap
+- normcap.dist
+- obs-studio-plugins.obs-replay-source
+- onedrivegui
+- onedrivegui.dist
+- python310Packages.pyqt6-webengine
+- python310Packages.pyqt6-webengine.dev
+- python310Packages.pyqt6-webengine.dist
+- python311Packages.pyqt6-webengine
+- python311Packages.pyqt6-webengine.dev
+- python311Packages.pyqt6-webengine.dist
+- python311Packages.pyside6
+- qlog
+- qt6.qtwebengine (qt6Packages.qtwebengine)
+- qt6.qtwebengine.dev (qt6Packages.qtwebengine.dev)
+- qt6.qtwebview (qt6Packages.qtwebview)
+- qt6.qtwebview.dev (qt6Packages.qtwebview.dev)
+- qtcreator
+- qutebrowser
+- qutebrowser.dist
+- retext
+- retext.dist
+- retool
+- retool.dist
+- smb3-foundry
+- stellarium
+- streamdeck-ui
+- streamdeck-ui.dist
+- syncplay
+- unbook
+- zeal-qt6
+
+  195 packages built:
+
+- abracadabra
+- adwaita-qt6
+- adwaita-qt6.dev
+- albert
+- alice-tools-qt6
+- ao (libfive ,python311Packages.libfive)
+- ausweisapp
+- aw-qt
+- aw-qt.dist
+- bambootracker-qt6
+- beamerpresenter (beamerpresenter-mupdf)
+- beamerpresenter-poppler
+- bloom
+- copyq
+- cutemaze
+- dolphin-emu
+- dsview
+- duckstation
+- fcitx5-chinese-addons
+- fcitx5-configtool
+- fcitx5-skk-qt
+- fcitx5-unikey
+- fcitx5-with-addons
+- feather
+- focuswriter
+- forge
+- gammaray
+- gpxsee-qt6
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio
+- hydrus
+- hydrus.doc
+- ipe
+- kdsingleapplication
+- kemai
+- khoj
+- khoj.dist
+- ladybird
+- libre-graph-api-cpp-qt-client
+- libremines
+- libsForQt5.fcitx5-qt (plasma5Packages.fcitx5-qt)
+- maestral-gui
+- maestral-gui.dist
+- mediaelch-qt6
+- miniaudicle
+- mozillavpn
+- nanovna-saver
+- nanovna-saver.dist
+- notes
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vkcapture
+- olive-editor
+- organicmaps
+- ostinato
+- owncloud-client
+- passes
+- pgmodeler
+- pineapple-pictures
+- pokefinder
+- prismlauncher
+- prismlauncher-unwrapped
+- punes-qt6
+- python310Packages.echo
+- python310Packages.echo.dist
+- python310Packages.glueviz
+- python310Packages.glueviz.dist
+- python310Packages.libfive
+- python310Packages.pvextractor
+- python310Packages.pvextractor.dist
+- python310Packages.pyqt6
+- python310Packages.pyqt6-charts
+- python310Packages.pyqt6-charts.dist
+- python310Packages.pyqt6.dev
+- python310Packages.pyqt6.dist
+- python310Packages.pyside6
+- python310Packages.shiboken6
+- python311Packages.echo
+- python311Packages.echo.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.pyqt6
+- python311Packages.pyqt6-charts
+- python311Packages.pyqt6-charts.dist
+- python311Packages.pyqt6.dev
+- python311Packages.pyqt6.dist
+- python311Packages.shiboken6
+- qalculate-qt
+- qbittorrent
+- qbittorrent-nox
+- qgnomeplatform-qt6
+- qmmp
+- qownnotes
+- qpwgraph
+- qt6.qt3d (qt6Packages.qt3d)
+- qt6.qt3d.dev (qt6Packages.qt3d.dev)
+- qt6.qt5compat (qt6Packages.qt5compat)
+- qt6.qt5compat.dev (qt6Packages.qt5compat.dev)
+- qt6.qtbase (qt6Packages.qtbase)
+- qt6.qtbase.dev (qt6Packages.qtbase.dev)
+- qt6.qtcharts (qt6Packages.qtcharts)
+- qt6.qtcharts.dev (qt6Packages.qtcharts.dev)
+- qt6.qtconnectivity (qt6Packages.qtconnectivity)
+- qt6.qtconnectivity.dev (qt6Packages.qtconnectivity.dev)
+- qt6.qtdatavis3d (qt6Packages.qtdatavis3d)
+- qt6.qtdatavis3d.dev (qt6Packages.qtdatavis3d.dev)
+- qt6.qtdeclarative (qt6Packages.qtdeclarative)
+- qt6.qtdeclarative.dev (qt6Packages.qtdeclarative.dev)
+- qt6.qtdoc (qt6Packages.qtdoc)
+- qt6.qtgraphs (qt6Packages.qtgraphs)
+- qt6.qtgraphs.dev (qt6Packages.qtgraphs.dev)
+- qt6.qtgrpc (qt6Packages.qtgrpc)
+- qt6.qtgrpc.dev (qt6Packages.qtgrpc.dev)
+- qt6.qthttpserver (qt6Packages.qthttpserver)
+- qt6.qthttpserver.dev (qt6Packages.qthttpserver.dev)
+- qt6.qtimageformats (qt6Packages.qtimageformats)
+- qt6.qtimageformats.dev (qt6Packages.qtimageformats.dev)
+- qt6.qtlanguageserver (qt6Packages.qtlanguageserver)
+- qt6.qtlanguageserver.dev (qt6Packages.qtlanguageserver.dev)
+- qt6.qtlocation (qt6Packages.qtlocation)
+- qt6.qtlocation.dev (qt6Packages.qtlocation.dev)
+- qt6.qtlottie (qt6Packages.qtlottie)
+- qt6.qtlottie.dev (qt6Packages.qtlottie.dev)
+- qt6.qtmqtt (qt6Packages.qtmqtt)
+- qt6.qtmqtt.dev (qt6Packages.qtmqtt.dev)
+- qt6.qtmultimedia (qt6Packages.qtmultimedia)
+- qt6.qtmultimedia.dev (qt6Packages.qtmultimedia.dev)
+- qt6.qtnetworkauth (qt6Packages.qtnetworkauth)
+- qt6.qtnetworkauth.dev (qt6Packages.qtnetworkauth.dev)
+- qt6.qtpositioning (qt6Packages.qtpositioning)
+- qt6.qtpositioning.dev (qt6Packages.qtpositioning.dev)
+- qt6.qtquick3d (qt6Packages.qtquick3d)
+- qt6.qtquick3d.dev (qt6Packages.qtquick3d.dev)
+- qt6.qtquick3dphysics (qt6Packages.qtquick3dphysics)
+- qt6.qtquick3dphysics.dev (qt6Packages.qtquick3dphysics.dev)
+- qt6.qtquickeffectmaker (qt6Packages.qtquickeffectmaker)
+- qt6.qtquickeffectmaker.dev (qt6Packages.qtquickeffectmaker.dev)
+- qt6.qtquicktimeline (qt6Packages.qtquicktimeline)
+- qt6.qtquicktimeline.dev (qt6Packages.qtquicktimeline.dev)
+- qt6.qtremoteobjects (qt6Packages.qtremoteobjects)
+- qt6.qtremoteobjects.dev (qt6Packages.qtremoteobjects.dev)
+- qt6.qtscxml (qt6Packages.qtscxml)
+- qt6.qtscxml.dev (qt6Packages.qtscxml.dev)
+- qt6.qtsensors (qt6Packages.qtsensors)
+- qt6.qtsensors.dev (qt6Packages.qtsensors.dev)
+- qt6.qtserialbus (qt6Packages.qtserialbus)
+- qt6.qtserialbus.dev (qt6Packages.qtserialbus.dev)
+- qt6.qtserialport (qt6Packages.qtserialport)
+- qt6.qtserialport.dev (qt6Packages.qtserialport.dev)
+- qt6.qtshadertools (qt6Packages.qtshadertools)
+- qt6.qtshadertools.dev (qt6Packages.qtshadertools.dev)
+- qt6.qtspeech (qt6Packages.qtspeech)
+- qt6.qtspeech.dev (qt6Packages.qtspeech.dev)
+- qt6.qtsvg (qt6Packages.qtsvg)
+- qt6.qtsvg.dev (qt6Packages.qtsvg.dev)
+- qt6.qttools (qt6Packages.qttools)
+- qt6.qttools.dev (qt6Packages.qttools.dev)
+- qt6.qttranslations (qt6Packages.qttranslations)
+- qt6.qtvirtualkeyboard (qt6Packages.qtvirtualkeyboard)
+- qt6.qtvirtualkeyboard.dev (qt6Packages.qtvirtualkeyboard.dev)
+- qt6.qtwayland (qt6Packages.qtwayland)
+- qt6.qtwayland.dev (qt6Packages.qtwayland.dev)
+- qt6.qtwebchannel (qt6Packages.qtwebchannel)
+- qt6.qtwebchannel.dev (qt6Packages.qtwebchannel.dev)
+- qt6.qtwebsockets (qt6Packages.qtwebsockets)
+- qt6.qtwebsockets.dev (qt6Packages.qtwebsockets.dev)
+- qt6Packages.poppler
+- qt6Packages.poppler.dev
+- qt6Packages.qscintilla
+- qt6Packages.qt6ct
+- qt6Packages.qt6gtk2
+- qt6Packages.qtkeychain
+- qt6Packages.qtpbfimageplugin
+- qt6Packages.qtstyleplugin-kvantum
+- qt6Packages.quazip
+- qt6Packages.quazip.dev
+- qucs-s
+- rpcs3
+- telegram-desktop
+- texstudio
+- texworks
+- waycheck
+- wireshark (wireshark-qt)
+- wireshark.dev (wireshark-qt.dev)
+- xdg-desktop-portal-hyprland
+- zint
+- zint.dev

@@ -1,44 +1,35 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] qt6.qtsvg: drop outdated patches
-Date: Mon, 27 Nov 2023 15:56:00 +0000
-Message-ID: <270439.patch.4b8fb7d6da71@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] qt6.qtwayland: drop outdated patches
+Date: Mon, 27 Nov 2023 15:56:01 +0000
+Message-ID: <270439.patch.b30aa72d5757@nixpkgs.nixlore.dev>
 In-Reply-To: <270439@nixpkgs.nixlore.dev>
 References: <270439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270439/commits/4b8fb7d6da71196f0e5d450fbf38ae9f5685d4e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270439/commits/b30aa72d57572f44e960856af3bafe854fddb13a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/modules/qtsvg.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/development/libraries/qt-6/modules/qtwayland.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtsvg.nix b/pkgs/development/libraries/qt-6/modules/qtsvg.nix
-index 699b35b27042..d81634d9ef1b 100644
---- a/pkgs/development/libraries/qt-6/modules/qtsvg.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtsvg.nix
-@@ -5,7 +5,6 @@
- , libmng
- , zlib
- , pkg-config
--, fetchpatch2
- }:
- 
- qtModule {
-@@ -13,13 +12,4 @@ qtModule {
-   propagatedBuildInputs = [ qtbase ];
-   buildInputs = [ libwebp jasper libmng zlib ];
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
+index e07790edad6e..de13977304e2 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwayland.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
+@@ -13,12 +13,6 @@ qtModule {
+   buildInputs = [ wayland libdrm ];
    nativeBuildInputs = [ pkg-config ];
--  patches = [
--    # Fix nullptr dereference with invalid SVG
--    # https://bugreports.qt.io/projects/QTBUG/issues/QTBUG-117944
--    (fetchpatch2 {
--      name = "QTBUG-117944.patch";
--      url = "https://code.qt.io/cgit/qt/qtsvg.git/patch/?id=edc8ca7f";
--      hash = "sha256-kBQYlQqPb0QkRhatQyaGdxE1Y5zHd6/ZEd5zn0gRVoM=";
+   patches = [
+-    # Fix a freezing bug with fcitx5.
+-    # https://codereview.qt-project.org/c/qt/qtwayland/+/517601
+-    (fetchpatch {
+-      url = "https://code.qt.io/cgit/qt/qtwayland.git/patch/?id=6fe83f6076423068b652fa4fcb0b5adbd297f2a8";
+-      hash = "sha256-TlZozKezpYm90B9qFP9qv76asRdIt+5bq9E3GcmFiDc=";
 -    })
--  ];
- }
+     # Fix potential crash issues when some submenus are expanded
+     # https://codereview.qt-project.org/c/qt/qtwayland/+/519344/
+     (fetchpatch {

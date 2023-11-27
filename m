@@ -1,15 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doge: move to pkgs/by-name & 3.5.0 -> 3.6.0 & add patch adding a small doge
-Date: Mon, 27 Nov 2023 14:21:57 +0000
-Message-ID: <267244.c1827930164@nixpkgs.nixlore.dev>
-In-Reply-To: <267244@nixpkgs.nixlore.dev>
-References: <267244@nixpkgs.nixlore.dev>
+Subject: Re: emacs: `withPackages` doesn't work with Doom Emacs
+Date: Mon, 27 Nov 2023 14:41:18 +0000
+Message-ID: <267548.c1827967412@nixpkgs.nixlore.dev>
+In-Reply-To: <267548@nixpkgs.nixlore.dev>
+References: <267548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267244#issuecomment-1827930164
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267548#issuecomment-1827967412
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-makes sense
+I am interested in this issue.  However, I am not familiar with Doom.  Is there a way to run `doom install` in a test environment without changing my daily emacs config?

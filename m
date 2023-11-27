@@ -1,40 +1,29 @@
-From: "Manuel Frischknecht" <manuel.frischknecht@gmail.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-doc: broken
-Date: Mon, 27 Nov 2023 20:35:10 +0000
-Message-ID: <270484.patch.50a553c63540@nixpkgs.nixlore.dev>
-In-Reply-To: <270484@nixpkgs.nixlore.dev>
-References: <270484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] preserves-tools: init at 4.992.2
+Date: Mon, 27 Nov 2023 20:35:50 +0000
+Message-ID: <270150.rc1406714405@nixpkgs.nixlore.dev>
+In-Reply-To: <270150.patch.475fa8df9cad@nixpkgs.nixlore.dev>
+References: <270150@nixpkgs.nixlore.dev> <270150.patch.475fa8df9cad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270484/commits/50a553c635402e2578a89dec09a596bdd5978f81
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270150#discussion_r1406714405
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-doc` contains a unit test that breaks on current Nixpkgs builds.
-As I'm not sure what the test is supposed to check for exactly
-and whether the breakage might have been caused by a recent update
-of `nix` (the project depends on `nix-expr`), I propose simply marking
-it as such for now.
+> diff --git a/pkgs/by-name/pr/preserves-tools/package.nix b/pkgs/by-name/pr/preserves-tools/package.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    sha256 = "sha256-1IX6jTAH6qWE8X7YtIka5Z4y70obiVotOXzRnu+Z6a0=";
+> +  };
+> +
+> +  cargoHash = "sha256-D/ZCKRqZtPoCJ9t+5+q1Zm79z3K6Rew4eyuyDiGVGUs=";
+> +
+> +  meta = {
+> +    description =
+> +      "Command-line utilities for working with Preserves documents.";
 
-I also opened a corresponding GitHub issue upstream:
-https://github.com/lf-/nix-doc/issues/24
----
- pkgs/tools/package-management/nix-doc/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/tools/package-management/nix-doc/default.nix b/pkgs/tools/package-management/nix-doc/default.nix
-index b5cc15704c32..427e354a77b8 100644
---- a/pkgs/tools/package-management/nix-doc/default.nix
-+++ b/pkgs/tools/package-management/nix-doc/default.nix
-@@ -39,5 +39,9 @@ rustPlatform.buildRustPackage rec {
-     maintainers = [ maintainers.lf- ];
-     platforms = platforms.unix;
-     mainProgram = "nix-doc";
-+
-+    # `nix-doc` currently contains a broken unit test, which causes the check phase to fail.
-+    # https://github.com/lf-/nix-doc/issues/24
-+    broken = true;
-   };
- }
+```suggestion
+    description = "Command-line utilities for working with Preserves documents";
+```

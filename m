@@ -1,77 +1,77 @@
 From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] obs-studio-plugins.advanced-scene-switcher: refactor
-Date: Mon, 27 Nov 2023 16:56:48 +0000
-Message-ID: <270447.patch.5c937e245657@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] obs-studio-plugins.advanced-scene-switcher: 1.23.1 -> 1.24.0
+Date: Mon, 27 Nov 2023 16:56:49 +0000
+Message-ID: <270447.patch.56bdc24fadfe@nixpkgs.nixlore.dev>
 In-Reply-To: <270447@nixpkgs.nixlore.dev>
 References: <270447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270447/commits/5c937e2456578e74c9c7421c895a8326c42bb1f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270447/commits/56bdc24fadfe0ec24e6384eeb8d306ae0a93ccf4
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../advanced-scene-switcher/default.nix       | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+ .../plugins/advanced-scene-switcher/default.nix       | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-index 2790cf19f58e..4cafb231700e 100644
+index 4cafb231700e..aee37b4b06d1 100644
 --- a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
 +++ b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-@@ -1,10 +1,12 @@
--{ alsa-lib
--, asio
-+{ lib
-+, fetchFromGitHub
-+
- , cmake
-+, ninja
-+
-+, alsa-lib
-+, asio
+@@ -7,26 +7,29 @@
+ , alsa-lib
+ , asio
  , curl
--, fetchFromGitHub
--, lib
--, libremidi
++, nlohmann_json
  , obs-studio
  , opencv
  , procps
-@@ -12,6 +14,8 @@
+ , qtbase
  , stdenv
++, tesseract
  , websocketpp
  , xorg
-+
-+, libremidi
+ 
++, httplib
+ , libremidi
  }:
  
  stdenv.mkDerivation rec {
-@@ -25,7 +29,10 @@ stdenv.mkDerivation rec {
-     hash = "sha256-rpZ/vR9QbWgr8n6LDv6iTRsKXSIDGy0IpPu1Uatb0zw=";
+   pname = "advanced-scene-switcher";
+-  version = "1.23.1";
++  version = "1.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "WarmUpTill";
+     repo = "SceneSwitcher";
+     rev = version;
+-    hash = "sha256-rpZ/vR9QbWgr8n6LDv6iTRsKXSIDGy0IpPu1Uatb0zw=";
++    hash = "sha256-Xnf8Vz6I5EfiiVoG0JRd0f0IJHw1IVkTLL4Th/hWYrc=";
    };
  
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
+   nativeBuildInputs = [
+@@ -39,10 +42,12 @@ stdenv.mkDerivation rec {
+     asio
+     curl
+     libremidi
++    nlohmann_json
+     obs-studio
+     opencv
+     procps
+     qtbase
++    tesseract
+     websocketpp
+     xorg.libXScrnSaver
+   ];
+@@ -50,7 +55,9 @@ stdenv.mkDerivation rec {
+   dontWrapQtApps = true;
  
-   buildInputs = [
-     alsa-lib
-@@ -53,11 +60,11 @@ stdenv.mkDerivation rec {
-     mv $out/data $out/share/obs
+   postUnpack = ''
++    cp -r ${httplib.src}/* $sourceRoot/deps/cpp-httplib
+     cp -r ${libremidi.src}/* $sourceRoot/deps/libremidi
++    chmod -R +w $sourceRoot/deps/cpp-httplib
+     chmod -R +w $sourceRoot/deps/libremidi
    '';
  
--  meta = {
-+  meta = with lib; {
-     description = "An automated scene switcher for OBS Studio";
-     homepage = "https://github.com/WarmUpTill/SceneSwitcher";
--    maintainers = with lib.maintainers; [ paveloom ];
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ paveloom ];
-   };
- }

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-testinfra: 9.0.0 -> 10.0.0
-Date: Mon, 27 Nov 2023 18:49:21 +0000
-Message-ID: <269496.c1828424605@nixpkgs.nixlore.dev>
-In-Reply-To: <269496@nixpkgs.nixlore.dev>
-References: <269496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] highlight: 4.7 -> 4.10
+Date: Mon, 27 Nov 2023 19:46:21 +0000
+Message-ID: <269281.merged.1701114381@nixpkgs.nixlore.dev>
+In-Reply-To: <269281@nixpkgs.nixlore.dev>
+References: <269281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269496#issuecomment-1828424605
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269281
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2995
+Merged into master as c7f0188326bee8883702bbd71a81c6ee4cbc28f7.

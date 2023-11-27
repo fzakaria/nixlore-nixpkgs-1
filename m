@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.awswrangler: 3.4.0 -> 3.4.2
-Date: Mon, 27 Nov 2023 22:03:07 +0000
-Message-ID: <270498.patch.e061cb0d71fe@nixpkgs.nixlore.dev>
-In-Reply-To: <270498@nixpkgs.nixlore.dev>
-References: <270498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 27 Nov 2023 22:03:20 +0000
+Message-ID: <270429.rc1406812797@nixpkgs.nixlore.dev>
+In-Reply-To: <270429.patch.e126469d4775@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev> <270429.patch.e126469d4775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270498/commits/e061cb0d71fe858f1c04d9c64ce4db53bed94084
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#discussion_r1406812797
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awswrangler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+> @@ -1,21 +1,36 @@
+> [...]
+> +        src = fetchgit {
+> +          url = "https://git.ffmpeg.org/ffmpeg.git";
+> +          rev = "n6.0.1";
+> +          hash = "sha256-CalWjjjJpXs0qGlF4zqJps1k8OhCFkwjq8pHnjt6k30=";
+> +        };
+> +      };
+> +    };
+> +  };
 
-diff --git a/pkgs/development/python-modules/awswrangler/default.nix b/pkgs/development/python-modules/awswrangler/default.nix
-index e8680180571e..11dc67a61f63 100644
---- a/pkgs/development/python-modules/awswrangler/default.nix
-+++ b/pkgs/development/python-modules/awswrangler/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "awswrangler";
--  version = "3.4.0";
-+  version = "3.4.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "aws";
-     repo = "aws-sdk-pandas";
-     rev = "refs/tags/${version}";
--    hash = "sha256-RjZWK7XfyRYu7vNaxPd0/F5nBN/JH01ZwZXloMS0g68=";
-+    hash = "sha256-fvqtSDd5lResArquOdhcLYqpDo5yFWaknQlq3pODbX8=";
-   };
- 
-   nativeBuildInputs = [
+Why is this necessary?

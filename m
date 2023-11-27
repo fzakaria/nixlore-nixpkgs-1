@@ -1,22 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdfonts: 3.0.2 -> 3.1.1
-Date: Mon, 27 Nov 2023 17:36:00 +0000
-Message-ID: <268984.c1828312189@nixpkgs.nixlore.dev>
-In-Reply-To: <268984@nixpkgs.nixlore.dev>
-References: <268984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.27.6 -> 1.27.7
+Date: Mon, 27 Nov 2023 19:42:01 +0000
+Message-ID: <269007.r1751231207@nixpkgs.nixlore.dev>
+In-Reply-To: <269007@nixpkgs.nixlore.dev>
+References: <269007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268984#issuecomment-1828312189
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269007#pullrequestreview-1751231207
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-huh, the ofborg eval doesn't see the change...
-It builds fine localy on x86_64-linux.
-
-@ofborg build nerdfonts
-
-Breaking change, no backport before 23.11 release. Backport requires release notes
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

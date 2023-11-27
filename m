@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] slack: 4.34.121 -> 4.35.126
-Date: Mon, 27 Nov 2023 17:33:39 +0000
-Message-ID: <270451.merged.1701106419@nixpkgs.nixlore.dev>
-In-Reply-To: <270451@nixpkgs.nixlore.dev>
-References: <270451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python311Packages.botocore: 1.31.57 -> 1.32.7
+Date: Mon, 27 Nov 2023 17:34:29 +0000
+Message-ID: <270402.c1828309897@nixpkgs.nixlore.dev>
+In-Reply-To: <270402@nixpkgs.nixlore.dev>
+References: <270402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270451
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270402#issuecomment-1828309897
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as d9bc7aeba7f1547284d244cd75593a870c393a8e.
+Rebased against staging (too many rebuilds)

@@ -1,33 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/attrsets: add `genAttrs'`
-Date: Mon, 27 Nov 2023 17:33:26 +0000
-Message-ID: <270127.rc1406512249@nixpkgs.nixlore.dev>
-In-Reply-To: <270127.rc1406501347@nixpkgs.nixlore.dev>
-References: <270127@nixpkgs.nixlore.dev> <270127.rc1406501347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] slack: 4.34.121 -> 4.35.126
+Date: Mon, 27 Nov 2023 17:33:39 +0000
+Message-ID: <270451.merged.1701106419@nixpkgs.nixlore.dev>
+In-Reply-To: <270451@nixpkgs.nixlore.dev>
+References: <270451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270127#discussion_r1406512249
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270451
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -651,6 +651,20 @@ rec {
-> [...]
-> +
-> +    Example:
-> +       genAttrs' [ {a = 2; b.c = "a" } {a = 1; b.c = "b"} ]
-> +          (i: i.b.c) (i: i.a)
-> +       => { a = 2; b = 1; }
-> +
-> +    Type:
-> +      genAttrs' :: [ a ] -> (a -> String) -> (a -> Any) -> AttrSet
-
-Whatever `genAttrs'` ends up being, its documentation should refer to the other functions that are similar, and the other functions should refer back.
-Some functions I'd think of
-- `genAttrs`
-- `concatMapAttrs`
-- `listToAttrs`
-
-There's probably a more related function I'm not thinking of.
+Merged into release-23.11 as d9bc7aeba7f1547284d244cd75593a870c393a8e.

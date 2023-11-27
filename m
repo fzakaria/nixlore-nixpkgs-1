@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.34.121 -> 4.35.126
-Date: Mon, 27 Nov 2023 17:14:24 +0000
-Message-ID: <270440.c1828278030@nixpkgs.nixlore.dev>
-In-Reply-To: <270440@nixpkgs.nixlore.dev>
-References: <270440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeTextFile: allow passing in anything
+Date: Mon, 27 Nov 2023 17:15:57 +0000
+Message-ID: <270273.c1828280567@nixpkgs.nixlore.dev>
+In-Reply-To: <270273@nixpkgs.nixlore.dev>
+References: <270273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270440#issuecomment-1828278030
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270273#issuecomment-1828280567
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #270451
+This would make both the interface and implementation harder to change in the future, while you can already achieve the supposed goal using `overrideAttrs` at the call site.

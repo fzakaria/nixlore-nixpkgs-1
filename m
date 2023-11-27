@@ -1,16 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.{shiboken6,pyside6}: 6.5.2 -> 6.6.0
-Date: Mon, 27 Nov 2023 14:01:21 +0000
-Message-ID: <265987.c1827890329@nixpkgs.nixlore.dev>
-In-Reply-To: <265987@nixpkgs.nixlore.dev>
-References: <265987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/x2goserver: Support sudo-rs
+Date: Mon, 27 Nov 2023 18:24:02 +0000
+Message-ID: <265730.rc1406576212@nixpkgs.nixlore.dev>
+In-Reply-To: <265730.rc1405473444@nixpkgs.nixlore.dev>
+References: <265730@nixpkgs.nixlore.dev> <265730.rc1405473444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265987#issuecomment-1827890329
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265730#discussion_r1406576212
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #270421
+> diff --git a/nixos/modules/services/networking/x2goserver.nix b/nixos/modules/services/networking/x2goserver.nix
+> @@ -160,5 +160,8 @@ in {
+>      security.sudo.extraConfig = ''
+>        Defaults  env_keep+=QT_GRAPHICSSYSTEM
+>      '';
+> +    security.sudo-rs.extraConfig = ''
+> +      Defaults  env_keep+=QT_GRAPHICSSYSTEM
+
+AFAIK, all versions of `sudo-rs` that ever went into `nixpkgs` (so 0.1.0 onwards) had support, yes.
+
+(If you were thinking of the issue I opened, that was for things like `Defaults:user_blah env_keep+=FOO` which are scoped to a specific user or group.)

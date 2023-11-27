@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] q: 0.13.5 -> 0.15.1
-Date: Mon, 27 Nov 2023 20:14:50 +0000
-Message-ID: <267011.merged.1701116090@nixpkgs.nixlore.dev>
-In-Reply-To: <267011@nixpkgs.nixlore.dev>
-References: <267011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport_11: remove
+Date: Mon, 27 Nov 2023 21:23:49 +0000
+Message-ID: <267049.c1828639674@nixpkgs.nixlore.dev>
+In-Reply-To: <267049@nixpkgs.nixlore.dev>
+References: <267049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267011
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267049#issuecomment-1828639674
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c634b7731194040660b4e42cad85d2c70bfa1dd.
+> This does need an entry to `aliases.nix` though.
+
+Thanks, added

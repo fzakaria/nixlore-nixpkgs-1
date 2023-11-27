@@ -1,26 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.34.121 -> 4.35.126
-Date: Mon, 27 Nov 2023 16:29:38 +0000
-Message-ID: <270440.c1828180820@nixpkgs.nixlore.dev>
-In-Reply-To: <270440@nixpkgs.nixlore.dev>
-References: <270440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 27 Nov 2023 16:36:18 +0000
+Message-ID: <270429.c1828193650@nixpkgs.nixlore.dev>
+In-Reply-To: <270429@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270440#issuecomment-1828180820
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#issuecomment-1828193650
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amaxine Oh yeah, I think it's just a side effect. Comparing the logs before and after this change, I notice:
-
-```diff
-+[11/27/23, 17:02:03:365] info: Boots up new service worker version 
- {
-   "scriptUrl": "https://app.slack.com/service-worker.js",
-   "scope": "https://app.slack.com/",
-   "renderProcessId": 4,
--  "versionId": 3
-+  "versionId": 4
- }
-```
+@ofborg build jellyfin-ffmpeg

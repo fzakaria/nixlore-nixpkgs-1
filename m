@@ -1,17 +1,16 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking Issue] Remaining OpenSSL 1.1 dependents
-Date: Mon, 27 Nov 2023 02:43:44 +0000
-Message-ID: <269713.c1827041121@nixpkgs.nixlore.dev>
-In-Reply-To: <269713@nixpkgs.nixlore.dev>
-References: <269713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: derive plugin load path from PATH
+Date: Mon, 27 Nov 2023 02:50:51 +0000
+Message-ID: <270036.c1827045230@nixpkgs.nixlore.dev>
+In-Reply-To: <270036@nixpkgs.nixlore.dev>
+References: <270036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269713#issuecomment-1827041121
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270036#issuecomment-1827045230
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Besides bip being unmaintained in nixpkgs, it's also dead upstream, no commits in nearly 2 years, and the openssl situation was raised a while ago w no response <https://projects.duckcorp.org/issues/780>
-
-And in nixpkgs it seems that we are just adding patch after patch just to keep it alive.
+Noticed two different qt6 qtdeclaratives building while giving this a review run. Don't think caused by this PR.
+![image](https://github.com/NixOS/nixpkgs/assets/782440/d196b29a-e05d-414f-8da6-5e7ff96f90b1)

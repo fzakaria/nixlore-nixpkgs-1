@@ -1,44 +1,41 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Cinnamon updates 2023-11-27
-Date: Mon, 27 Nov 2023 14:18:53 +0000
-Message-ID: <270424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] cinnamon.mint-artwork: 1.7.6 -> 1.7.7
+Date: Mon, 27 Nov 2023 14:18:54 +0000
+Message-ID: <270424.patch.9e6fbe3bfd7f@nixpkgs.nixlore.dev>
+In-Reply-To: <270424@nixpkgs.nixlore.dev>
+References: <270424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270424/commits/9e6fbe3bfd7fb46f5a3a0f86f65ebc40895d5190
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Since branch-off has happened, it should be fine to land some of the updates early.
-
-Patch version bumps only for now (note that not all commits here are picked from https://github.com/NixOS/nixpkgs/pull/268515)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See debian/changelog for what is changed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270424
-base-commit: 494d8bcc83c99f1c5668cfd5f042b11a0d753749
+ pkgs/desktops/cinnamon/mint-artwork/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/cinnamon/mint-artwork/default.nix b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+index 11db728d4ae6..4025bb570fb8 100644
+--- a/pkgs/desktops/cinnamon/mint-artwork/default.nix
++++ b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+@@ -7,14 +7,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mint-artwork";
+-  version = "1.7.6";
++  version = "1.7.7";
+ 
+   src = fetchurl {
+     urls = [
+       "http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
+-      "https://web.archive.org/web/20231010134817/http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
++      "https://web.archive.org/web/20231123132622/http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
+     ];
+-    hash = "sha256-u1hD0q67bKYKv/xMqqgxA6660v03xjVL4X7zxnNwGf8=";
++    hash = "sha256-FwhZmquT+tByqBIhsoLQOtqsbkp+v4eWIoFenVlgCGc=";
+   };
+ 
+   nativeBuildInputs = [

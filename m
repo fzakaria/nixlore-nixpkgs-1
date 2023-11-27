@@ -1,71 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgrok: 1.4.0 -> 1.4.1
-Date: Mon, 27 Nov 2023 14:41:35 +0000
-Message-ID: <270428.patch.9c9a2be29527@nixpkgs.nixlore.dev>
-In-Reply-To: <270428@nixpkgs.nixlore.dev>
-References: <270428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 27 Nov 2023 14:41:39 +0000
+Message-ID: <270429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270428/commits/9c9a2be295279d28c5de3d79cf4f030475de8c96
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dbeda3f17fcc95e403a935af3c65f346b1907175)
----
- pkgs/development/node-packages/node-packages.nix    | 2 +-
- pkgs/tools/networking/pgrok/build-deps/package.json | 2 +-
- pkgs/tools/networking/pgrok/default.nix             | 6 +++---
- 3 files changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 8041c85ff10a..e4f141dee408 100644
---- a/pkgs/development/node-packages/node-packages.nix
-+++ b/pkgs/development/node-packages/node-packages.nix
-@@ -89575,7 +89575,7 @@ in
-   "pgrok-build-deps-../../tools/networking/pgrok/build-deps" = nodeEnv.buildNodePackage {
-     name = "pgrokd";
-     packageName = "pgrokd";
--    version = "1.4.0";
-+    version = "1.4.1";
-     src = ../../tools/networking/pgrok/build-deps;
-     dependencies = [
-       sources."@aashutoshrathi/word-wrap-1.2.6"
-diff --git a/pkgs/tools/networking/pgrok/build-deps/package.json b/pkgs/tools/networking/pgrok/build-deps/package.json
-index 3ace3f15e44c..b40bf794c6de 100644
---- a/pkgs/tools/networking/pgrok/build-deps/package.json
-+++ b/pkgs/tools/networking/pgrok/build-deps/package.json
-@@ -5,7 +5,7 @@
-     "build": "tsc && vite build --outDir=dist --emptyOutDir",
-     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
-   },
--  "version": "1.4.0",
-+  "version": "1.4.1",
-   "dependencies": {
-     "axios": "~1.4.0",
-     "react": "~18.2.0",
-diff --git a/pkgs/tools/networking/pgrok/default.nix b/pkgs/tools/networking/pgrok/default.nix
-index 21a62ba8ccd6..ab1c6d9f0a61 100644
---- a/pkgs/tools/networking/pgrok/default.nix
-+++ b/pkgs/tools/networking/pgrok/default.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "pgrok";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "pgrok";
-     repo = "pgrok";
-     rev = "v${version}";
--    hash = "sha256-2k3XLXmf1Xnx4HvS7sD/aq+78Z4I7uY4djV958n5TX4=";
-+    hash = "sha256-P36rpFi5J+dF6FrVaPhqupG00h4kwr0qumt4ehL/7vU=";
-   };
- 
--  vendorHash = "sha256-M0xVHRh9NKPxmUEmx1dDQUZc8aXcdAfHisQAnt72RdY=";
-+  vendorHash = "sha256-X5FjzliIJdfJnNaUXBjv1uq5tyjMVjBbnLCBH/P0LFM=";
- 
-   outputs = [ "out" "server" ];
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270429
+base-commit: 3c5a7fc2a729f67fd1340cbe9c64b1c08cfd14f6

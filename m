@@ -1,43 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.bimmer-connected: 0.14.3 -> 0.14.4
-Date: Mon, 27 Nov 2023 07:30:15 +0000
-Message-ID: <270365.patch.9b6086e32855@nixpkgs.nixlore.dev>
-In-Reply-To: <270365@nixpkgs.nixlore.dev>
-References: <270365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-mgmt-containerregistry: 10.2.0 -> 10.3.0
+Date: Mon, 27 Nov 2023 07:30:55 +0000
+Message-ID: <270363.c1827268290@nixpkgs.nixlore.dev>
+In-Reply-To: <270363@nixpkgs.nixlore.dev>
+References: <270363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270365/commits/9b6086e3285572f5f32b00e4364d3cb6e2219cf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270363#issuecomment-1827268290
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bimmerconnected/bimmer_connected/compare/refs/tags/0.14.3...0.14.4
+Result of `nixpkgs-review pr 270363` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/bimmerconnected/bimmer_connected/releases/tag/0.14.4
----
- pkgs/development/python-modules/bimmer-connected/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  6 packages built:
 
-diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
-index af622dfd7624..c200a3e914b8 100644
---- a/pkgs/development/python-modules/bimmer-connected/default.nix
-+++ b/pkgs/development/python-modules/bimmer-connected/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "bimmer-connected";
--  version = "0.14.3";
-+  version = "0.14.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "bimmerconnected";
-     repo = "bimmer_connected";
-     rev = "refs/tags/${version}";
--    hash = "sha256-I/MKjdEu69uis5f/Xuk4H6ynC71IQmfASLr07PdEBXE=";
-+    hash = "sha256-B5OdGLU/97/BTVj7kUi2F9Adn+DcZqE9TsIaG265iyg=";
-   };
- 
-   nativeBuildInputs = [
+- azure-cli
+- azure-cli.dist
+- python310Packages.azure-mgmt-containerregistry
+- python310Packages.azure-mgmt-containerregistry.dist
+- python311Packages.azure-mgmt-containerregistry
+- python311Packages.azure-mgmt-containerregistry.dist

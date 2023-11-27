@@ -1,56 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] betterbird: 115.4.2-bb17 -> 115.6.0-bb21
-Date: Mon, 27 Nov 2023 23:51:38 +0000
-Message-ID: <270520.patch.410543a974cb@nixpkgs.nixlore.dev>
-In-Reply-To: <270520@nixpkgs.nixlore.dev>
-References: <270520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ripgrep: fix cross compilation
+Date: Mon, 27 Nov 2023 23:52:14 +0000
+Message-ID: <270521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270520/commits/410543a974cbdefe8f6f5d572f1999f7430bd112
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270521
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/betterbird/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/mailreaders/betterbird/default.nix b/pkgs/applications/networking/mailreaders/betterbird/default.nix
-index 7febb62a0f39..3e9ebbceed75 100644
---- a/pkgs/applications/networking/mailreaders/betterbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/betterbird/default.nix
-@@ -12,13 +12,13 @@
- let
-   thunderbird-unwrapped = thunderbirdPackages.thunderbird-115;
- 
--  version = "115.4.2";
-+  version = "115.6.0";
-   majVer = lib.versions.major version;
- 
-   betterbird-patches = fetchFromGitHub {
-     owner = "Betterbird";
-     repo = "thunderbird-patches";
--    rev = "${version}-bb17";
-+    rev = "${version}-bb21-correct-series-take2";
-     postFetch = ''
-       echo "Retrieving external patches"
- 
-@@ -36,7 +36,7 @@ let
-       . ./external.sh
-       rm external.sh
-     '';
--    hash = "sha256-hfM1VzYD0TsjZik0MLXBAkD5ecyvbg7jn2pKdrzMEfo=";
-+    hash = "sha256-YERSRyLfFTexvAYmP9qG6joQkK5fSIvU4pNLhCyIbOY=";
-   };
- in ((buildMozillaMach {
-   pname = "betterbird";
-@@ -49,7 +49,7 @@ in ((buildMozillaMach {
-   src = fetchurl {
-     # https://download.cdn.mozilla.net/pub/thunderbird/releases/
-     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--    hash = "sha256-PAjj7FvIA7uB0yngkL4KYKZoYU1CF2qQTF5+sG2VLtI=";
-+    hash = "sha256-Oxz5drDQ9IJVpgP4/+jiQ5Ds1b0oX8TRD+SOG6JRN0Q=";
-   };
- 
-   extraPostPatch = thunderbird-unwrapped.extraPostPatch or "" + /* bash */ ''
+fixes `nix build '.#pkgsCross.aarch64-multiplatform.ripgrep'`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270521
+base-commit: c76b72caa421e31d998e4a05387ebd3b40454327

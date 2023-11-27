@@ -1,42 +1,27 @@
-From: "tu-maurice" <valentin.gehrke@zom.bi>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.hdbscan: fix build
-Date: Mon, 27 Nov 2023 22:27:46 +0000
-Message-ID: <270506.patch.776fcd150447@nixpkgs.nixlore.dev>
-In-Reply-To: <270506@nixpkgs.nixlore.dev>
-References: <270506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 27 Nov 2023 22:30:12 +0000
+Message-ID: <270429.rc1406841350@nixpkgs.nixlore.dev>
+In-Reply-To: <270429.rc1406812797@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev> <270429.rc1406812797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270506/commits/776fcd150447298c676d686271bb6c06ae6d3646
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#discussion_r1406841350
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch is already upstream in the current packaged version.
----
- pkgs/development/python-modules/hdbscan/default.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+> diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+> @@ -1,21 +1,36 @@
+> [...]
+> +        src = fetchgit {
+> +          url = "https://git.ffmpeg.org/ffmpeg.git";
+> +          rev = "n6.0.1";
+> +          hash = "sha256-CalWjjjJpXs0qGlF4zqJps1k8OhCFkwjq8pHnjt6k30=";
+> +        };
+> +      };
+> +    };
+> +  };
 
-diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
-index 89f01e29d46d..50218663c43b 100644
---- a/pkgs/development/python-modules/hdbscan/default.nix
-+++ b/pkgs/development/python-modules/hdbscan/default.nix
-@@ -20,18 +20,6 @@ buildPythonPackage rec {
-     inherit pname version;
-     hash = "sha256-V/q8Xw5F9I0kB7NccxGSq8iWN2QR/n5LuDb/oD04+Q0=";
-   };
--  patches = [
--    # should be included in next release
--    (fetchpatch {
--      name = "joblib-1.2.0-compat.patch";
--      url = "https://github.com/scikit-learn-contrib/hdbscan/commit/d829c639923f6866e1917e46ddbde45b513913f3.patch";
--      excludes = [
--        "docs/basic_hdbscan.rst"
--        "docs/how_hdbscan_works.rst"
--      ];
--      hash = "sha256-t0D4OsHEcMwmBZM8Mk1N0uAKi6ra+TOzEks9/efsvWI=";
--    })
--  ];
- 
-   pythonRemoveDeps = [ "cython" ];
-   nativeBuildInputs = [ pythonRelaxDepsHook cython ];
+No, I mean the section I selected; overriding openal. This should not be necessary. Openal will use ffmpeg-headless (6.1) but I don't see why that should cause any issues.

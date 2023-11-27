@@ -1,15 +1,26 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgrok: 1.4.0 -> 1.4.1
-Date: Mon, 27 Nov 2023 14:40:57 +0000
-Message-ID: <270300.merged.1701096057@nixpkgs.nixlore.dev>
-In-Reply-To: <270300@nixpkgs.nixlore.dev>
-References: <270300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] python311Packages.clarifai: 9.7.1 -> 9.10.4; python311Packages.clarifai-grpc: 9.10.0 -> 9.10.5
+Date: Mon, 27 Nov 2023 14:41:22 +0000
+Message-ID: <270317.c1827967528@nixpkgs.nixlore.dev>
+In-Reply-To: <270317@nixpkgs.nixlore.dev>
+References: <270317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270317#issuecomment-1827967528
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb509d96c13f0420c7897acfe48c12a88eef0034.
+Result of `nixpkgs-review pr 270317` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python310Packages.clarifai
+- python310Packages.clarifai-grpc
+- python310Packages.clarifai-grpc.dist
+- python310Packages.clarifai.dist
+- python311Packages.clarifai
+- python311Packages.clarifai-grpc
+- python311Packages.clarifai-grpc.dist
+- python311Packages.clarifai.dist

@@ -1,27 +1,29 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
-Date: Mon, 27 Nov 2023 21:46:26 +0000
-Message-ID: <270429.rc1406784771@nixpkgs.nixlore.dev>
-In-Reply-To: <270429.patch.e126469d4775@nixpkgs.nixlore.dev>
-References: <270429@nixpkgs.nixlore.dev> <270429.patch.e126469d4775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] workflows/check-by-name: Limited and exponential retries
+Date: Mon, 27 Nov 2023 21:51:10 +0000
+Message-ID: <270496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#discussion_r1406784771
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270496
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-> @@ -1,21 +1,32 @@
-> [...]
-> -  nv-codec-headers-11 = nv-codec-headers-12;
-> -}).overrideAttrs (old: rec {
-> +(ffmpeg_6-full
-> +.override { # As upstream will not update to 6.1, they will wait until ffmpeg 7 come out
-> +  openal = openal.override {
-> +    pipewire = pipewire.override {
-> +      ffmpeg = ffmpeg.overrideAttrs {
-> +        version = "6.0.1";
+## Description of changes
 
-This override happens "after" the source url in `src` is constructed using the original version,  that's probably why you're getting a hash failure. You either want to override the entire `src` as well, or use `import  ../ffmpeg/generic.nix { version = "6.0.1"; hash = "..."; }`.
+We've had a recent PR CI mass failure event, ultimately caused by the mergeability check GitHub API not returning a result, which could be related to a [recent GitHub incident](https://www.githubstatus.com/incidents/66vhjmd266r9).
+
+But due to the `pkgs/by-name` check workflow not backing off appropriately between retries, it pummeled the API, resulting in exceeding the API rate limit:
+
+https://github.com/NixOS/nixpkgs/actions/runs/6986875738/job/19012809808
+
+This commit improves that for the future by implementing a retry strategy limited to three retries, with exponential backoff. This means that the failure of one PR shouldn't affect others (they all use the same GITHUB_TOKEN with a shared rate limit).
+
+## Things done
+- [x] Tested that the workflow still runs and doesn't have a syntax error: https://github.com/tweag/nixpkgs/pull/78
+- [x] Tested that the added code path works locally
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270496
+base-commit: b342acf2af6f53fa2144353e3c609b8adac827c5

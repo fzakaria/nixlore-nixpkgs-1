@@ -1,32 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ouroboros: init at 0.20.1
-Date: Mon, 27 Nov 2023 13:37:08 +0000
-Message-ID: <267080.rc1406169355@nixpkgs.nixlore.dev>
-In-Reply-To: <267080.patch.76652adb6d52@nixpkgs.nixlore.dev>
-References: <267080@nixpkgs.nixlore.dev> <267080.patch.76652adb6d52@nixpkgs.nixlore.dev>
+Subject: Re: emacs: `withPackages` doesn't work with Doom Emacs
+Date: Mon, 27 Nov 2023 13:43:38 +0000
+Message-ID: <267548.c1827859308@nixpkgs.nixlore.dev>
+In-Reply-To: <267548@nixpkgs.nixlore.dev>
+References: <267548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267080#discussion_r1406169355
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267548#issuecomment-1827859308
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ouroboros/default.nix b/pkgs/applications/networking/ouroboros/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    fuse
-> +    libgcrypt
-> +    openssl
-> +    protobuf
-> +    systemd
-> +  ];
-> +  strictDeps = true;
-> +  cmakeFlags = [ "-DSYSTEMD_UNITDIR=${placeholder "out"}/etc/systemd/system" ];
+>   (load "/nix/store/4sbqs4ksaf7kcv0nh96s0qwkig4zxzcq-emacs-with-packages-29.1/share/emacs/site-lisp/site-start"))
 
-```suggestion
-  cmakeFlags = [
-    "-DSYSTEMD_UNITDIR=${placeholder "out"}/etc/systemd/system"
-    "-DPROTOBUF_PROTOC_C_EXECUTABLE=${lib.getExe' buildPackages.protobufc "protoc-c"}"
-  ];
-```
+@azahi Is it a typo?  It should be `(load "nix/store/hash-emacs-version/share/emacs/site-lisp/site-start")` and it is on my machine.

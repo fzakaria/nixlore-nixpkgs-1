@@ -1,35 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osl: fix build on darwin
-Date: Mon, 27 Nov 2023 00:03:45 +0000
-Message-ID: <270302.patch.3fae5832add6@nixpkgs.nixlore.dev>
-In-Reply-To: <270302@nixpkgs.nixlore.dev>
-References: <270302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] armagetronad: 0.2.9.1.0 -> 0.2.9.1.1 + refactor
+Date: Mon, 27 Nov 2023 00:03:59 +0000
+Message-ID: <270303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270302/commits/3fae5832add68c4b37f5eaaa0a8189a855fe24e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270303
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 12b56aea48c519b4147a991ad4fedbf263d5a6b8)
----
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #263675.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0cee0aeb055a..a9a00d77dc74 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11765,7 +11765,10 @@ with pkgs;
-   osl = libsForQt5.callPackage ../development/compilers/osl {
-     boost = boost179;
-     libclang = llvmPackages_15.libclang;
--    clang = clang_15;
-+    clang =
-+      if stdenv.cc.libcxx != null
-+      then (overrideLibcxx llvmPackages_15.stdenv).cc
-+      else clang_15;
-     llvm = llvm_15;
-   };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270303
+base-commit: 20fd38001f3a2763f3682ef4e8fe0a925728b3f9

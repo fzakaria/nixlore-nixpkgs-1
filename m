@@ -1,24 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs: 2.2.0 -> 2.2.1; zfsUnstable: 2.2.1-unstable-2023-10-21 -> 2.2.1
-Date: Sun, 26 Nov 2023 23:15:16 +0000
-Message-ID: <269097.c1826933680@nixpkgs.nixlore.dev>
-In-Reply-To: <269097@nixpkgs.nixlore.dev>
-References: <269097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pygls: 1.1.2 -> 1.2.0
+Date: Mon, 27 Nov 2023 00:13:22 +0000
+Message-ID: <269230.c1826952254@nixpkgs.nixlore.dev>
+In-Reply-To: <269230@nixpkgs.nixlore.dev>
+References: <269230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269097#issuecomment-1826933680
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269230#issuecomment-1826952254
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+Result of `nixpkgs-review pr 269230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-269097-to-release-23.11 origin/release-23.11
-cd .worktree/backport-269097-to-release-23.11
-git switch --create backport-269097-to-release-23.11
-git cherry-pick -x 365cc96597f674e9c1c70eb08fc84f0d2f9b25b3 55b737831baa6080203ec490a8bfe5f9df420ae0
-```
+  17 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- cmake-language-server
+- cmake-language-server.dist
+- python310Packages.jedi-language-server
+- python310Packages.jedi-language-server.dist
+- python310Packages.pygls
+- python310Packages.pygls.dist
+- python311Packages.jedi-language-server
+- python311Packages.jedi-language-server.dist
+- python311Packages.pygls
+- python311Packages.pygls.dist
+- ruff-lsp
+- ruff-lsp.dist
+- vimPlugins.YouCompleteMe
+- vscode-extensions.ms-python.python
+- ycmd

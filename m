@@ -1,15 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
-Date: Mon, 27 Nov 2023 17:12:53 +0000
-Message-ID: <270429.c1828275657@nixpkgs.nixlore.dev>
-In-Reply-To: <270429@nixpkgs.nixlore.dev>
-References: <270429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.34.121 -> 4.35.126
+Date: Mon, 27 Nov 2023 17:13:52 +0000
+Message-ID: <270440.merged.1701105232@nixpkgs.nixlore.dev>
+In-Reply-To: <270440@nixpkgs.nixlore.dev>
+References: <270440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#issuecomment-1828275657
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270440
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, for some reason the x86_64-linux build isn't recognizing the hash that I set in the override.
+Merged into master as 46e11ae73d8b8afaa10afe62b143ffb16775b263.

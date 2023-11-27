@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] bind: 9.18.19 -> 9.18.20
-Date: Mon, 27 Nov 2023 02:54:02 +0000
-Message-ID: <270331.patch.8f2ec8ab2bf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] gomplate: 3.11.5 -> 3.11.6
+Date: Mon, 27 Nov 2023 02:54:03 +0000
+Message-ID: <270331.patch.1298459eda39@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/8f2ec8ab2bf87b487cf51aae7664132deceda692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/1298459eda3936dfc698d5461dc3011fc1ee8a66
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/dns/bind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/gomplate/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 7c67e87b5446..f6b497df1e12 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/development/tools/gomplate/default.nix b/pkgs/development/tools/gomplate/default.nix
+index 7a5df1067e0e..307b568c833f 100644
+--- a/pkgs/development/tools/gomplate/default.nix
++++ b/pkgs/development/tools/gomplate/default.nix
+@@ -12,16 +12,16 @@
+ # buildGoModule rec {
+ buildGo120Module rec {
+   pname = "gomplate";
+-  version = "3.11.5";
++  version = "3.11.6";
  
- stdenv.mkDerivation rec {
-   pname = "bind";
--  version = "9.18.19";
-+  version = "9.18.20";
- 
-   src = fetchurl {
-     url = "https://downloads.isc.org/isc/bind9/${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-EV4JwFQ5vrreHScu2gj6iOs7YBKe3vaQWIyHpNJ2Esw=";
-+    hash = "sha256-S4kev1jT8qesPdJoKZD1KKNEjqocmS3cXBQbhYepjsU=";
+   src = fetchFromGitHub {
+     owner = "hairyhenderson";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-cBSOfjU7A6B7+5zQLGtGLx9kORsjH/IzGgkjwjjTcYY=";
++    hash = "sha256-IXNI+VkmW7k+Hkx2gv8OCpfAe4qJ3sH9KT/mO8y3JcU=";
    };
  
-   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
+-  vendorHash = "sha256-thsa15CDD7+gCSPSU4xDbovETREeuL4gV6TjdcImj9w=";
++  vendorHash = "sha256-DAtgebWwGBYioKTvW2qtzy+GPxYE2SuXIYpex6M85Vc=";
+ 
+   postPatch = ''
+     # some tests require network access

@@ -1,15 +1,15 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] invidtui: init at 0.3.6
-Date: Mon, 27 Nov 2023 19:44:23 +0000
-Message-ID: <270410.c1828493943@nixpkgs.nixlore.dev>
-In-Reply-To: <270410@nixpkgs.nixlore.dev>
-References: <270410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Extensions.blackfire: 1.91.0 -> 1.92.0
+Date: Mon, 27 Nov 2023 19:45:59 +0000
+Message-ID: <270327.merged.1701114359@nixpkgs.nixlore.dev>
+In-Reply-To: <270327@nixpkgs.nixlore.dev>
+References: <270327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270410#issuecomment-1828493943
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270327
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message for adding the package should be the same as the PR title
+Merged into master as 3f329a373138936641e7b3c33c32066db72e431a.

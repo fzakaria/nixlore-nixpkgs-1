@@ -1,34 +1,20 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: nexus-mods-app
-Date: Mon, 27 Nov 2023 06:45:37 +0000
-Message-ID: <270358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] setzer: 61 -> 62
+Date: Mon, 27 Nov 2023 06:54:19 +0000
+Message-ID: <270359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270358
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270359
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-23.11`, triggered by a label in #269437.
 
-From the [project](https://github.com/Nexus-Mods/NexusMods.App):
-
-> a mod installer, creator and manager for all your popular games
-
-**Metadata**
-
-* homepage URL: https://github.com/Nexus-Mods/NexusMods.App
-* source URL: https://github.com/Nexus-Mods/NexusMods.App
-* license: gpl3
-* platforms: linux (the [FAQ](https://github.com/Nexus-Mods/NexusMods.App/tree/8dab9fa4546a1db4ba703f007d376fa1fcb651ad#faq) says tests run on OSX, but I can't find the build instructions)
-
-**Priorities**
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/270358
+GitHub: https://github.com/NixOS/nixpkgs/pull/270359
+base-commit: 070b5cf9f70bc7ef2dfd739a1f7d6c563fe64bd1

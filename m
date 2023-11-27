@@ -1,51 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python311Packages.cryptography: 41.0.3 -> 41.0.5, python311Packages.cryptography-vectors: 41.0.3 -> 41.0.5
-Date: Mon, 27 Nov 2023 17:20:41 +0000
-Message-ID: <270452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.cryptography: 41.0.3 -> 41.0.5
+Date: Mon, 27 Nov 2023 17:20:42 +0000
+Message-ID: <270452.patch.308b0c8ce674@nixpkgs.nixlore.dev>
+In-Reply-To: <270452@nixpkgs.nixlore.dev>
+References: <270452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270452/commits/308b0c8ce674dc11ae65ffc9fecce2af785b8ac8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: Fixes https://github.com/advisories/GHSA-jfhm-5ghh-2f97
-
-## Description of changes
-
-Fixes https://github.com/advisories/GHSA-jfhm-5ghh-2f97
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Changelog: https://github.com/pyca/cryptography/blob/41.0.5/CHANGELOG.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270452
-base-commit: 3ebf92edfa22341dab755a2c580f1dc5009a1f82
+ pkgs/development/python-modules/cryptography/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index aa762e315c13..c7be5ba04eab 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -29,20 +29,21 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "cryptography";
+-  version = "41.0.3"; # Also update the hash in vectors.nix
+-  format = "pyproject";
++  version = "41.0.5"; # Also update the hash in vectors.nix
++  pyproject = true;
++
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-bRknQRE+9eMNidy1uVbvThV48wRwhwG4tz044+FGHzQ=";
++    hash = "sha256-OSy4i1lyRxdxcuAtpremPe7/GTf6b+w7v5AuvXXZfsc=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     sourceRoot = "${pname}-${version}/${cargoRoot}";
+     name = "${pname}-${version}";
+-    hash = "sha256-LQu7waympGUs+CZun2yDQd2gUUAgyisKBG5mddrfSo0=";
++    hash = "sha256-ABCK144//RUJ3AksFHEgqC+kHvoHl1ifpVuqMTkGNH8=";
+   };
+ 
+   postPatch = ''

@@ -1,46 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/76] python311Packages.pydantic: disable strict docs building
-Date: Mon, 27 Nov 2023 18:27:05 +0000
-Message-ID: <270457.patch.44a624300401@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/76] python311Packages.pysml: propagate aiohttp
+Date: Mon, 27 Nov 2023 18:27:06 +0000
+Message-ID: <270457.patch.6d1a4a5f5d85@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/44a624300401b2757ac330eab32cf571003e14b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/6d1a4a5f5d85f3c970eeea81dfb12faffb949135
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The docs build being strict, makes it fail on warnings:
-
-WARNING -  Material emoji logic has been officially moved into mkdocs-material
-version 9.4. Please use Material's 'material.extensions.emoji.to_svg'
-instead of 'materialx.emoji.to_svg' in your 'mkdocs.yml' file.
+Checking runtime dependencies for pysml-0.1.1-py3-none-any.whl
+  - aiohttp not installed
 ---
- pkgs/development/python-modules/pydantic/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pysml/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-index 4384e51db22b..84de5894f501 100644
---- a/pkgs/development/python-modules/pydantic/default.nix
-+++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -6,7 +6,6 @@
- , devtools
- , email-validator
- , fetchFromGitHub
--, fetchpatch
- , pytest-mock
- , pytestCheckHook
- , python-dotenv
-@@ -53,6 +52,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pysml/default.nix b/pkgs/development/python-modules/pysml/default.nix
+index 67dae25bdd02..0f16f4503d19 100644
+--- a/pkgs/development/python-modules/pysml/default.nix
++++ b/pkgs/development/python-modules/pysml/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, aiohttp
+ , async-timeout
+ , bitstring
+ , buildPythonPackage
+@@ -27,6 +28,7 @@ buildPythonPackage rec {
+   ];
  
-   postPatch = ''
-     sed -i '/flake8/ d' Makefile
-+
-+    # Disable strict docs build due warnings being treated as errors
-+    substituteInPlace mkdocs.yml \
-+      --replace "strict: true" "strict: false"
-   '';
- 
-   buildInputs = lib.optionals (pythonOlder "3.9") [
+   propagatedBuildInputs = [
++    aiohttp
+     async-timeout
+     bitstring
+     pyserial-asyncio

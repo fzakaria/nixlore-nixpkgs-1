@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] python311Packages.pyvoro: mark as broken and unmaintained, preparing for removal
-Date: Mon, 27 Nov 2023 01:25:59 +0000
-Message-ID: <270041.merged.1701048359@nixpkgs.nixlore.dev>
-In-Reply-To: <270041@nixpkgs.nixlore.dev>
-References: <270041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme-circle: 23.10.09 -> 23.11.11
+Date: Mon, 27 Nov 2023 01:39:13 +0000
+Message-ID: <270051.merged.1701049153@nixpkgs.nixlore.dev>
+In-Reply-To: <270051@nixpkgs.nixlore.dev>
+References: <270051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270041
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270051
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as d218f5e6e375bf04cddb3f7014e9b64eaa5e7e59.
+Merged into master as 7f946d662323f9a47163d2c1d5f1c78fd375f496.

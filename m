@@ -1,522 +1,757 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] qt6: 6.6.0 -> 6.6.1
-Date: Mon, 27 Nov 2023 15:55:57 +0000
-Message-ID: <270439.patch.3e46f20afe16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] qt6.qtbase: refresh patches
+Date: Mon, 27 Nov 2023 15:55:58 +0000
+Message-ID: <270439.patch.53ad6fd1b437@nixpkgs.nixlore.dev>
 In-Reply-To: <270439@nixpkgs.nixlore.dev>
 References: <270439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270439/commits/3e46f20afe1665a1abbb68a0461fa57293f3dda2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270439/commits/53ad6fd1b4377b8cc591fd74a5a4b90ead42d6e3
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/fetch.sh      |   2 +-
- .../libraries/qt-6/modules/qtmqtt.nix         |   4 +-
- pkgs/development/libraries/qt-6/srcs.nix      | 312 +++++++++---------
- 3 files changed, 159 insertions(+), 159 deletions(-)
+ pkgs/development/libraries/qt-6/default.nix   | 16 ++---
+ ...ays-use-libname-instead-of-absolute-.patch |  2 +-
+ ...-qtbase-qmake-fix-mkspecs-for-darwin.patch |  2 +-
+ ...x-includedir-in-generated-pkg-config.patch |  2 +-
+ ...-a-font-face-at-index-0-as-Regular-f.patch | 26 ++++++++
+ ...4-qtbase-fix-locating-tzdir-on-NixOS.patch | 60 -------------------
+ ...-a-font-face-at-index-0-as-Regular-f.patch | 26 --------
+ ...-qt-cmake-always-use-cmake-from-path.patch | 32 ++++++++++
+ .../0006-qtbase-find-tools-in-PATH.patch      | 45 ++++++++++++++
+ ...-qt-cmake-always-use-cmake-from-path.patch | 32 ----------
+ .../0007-qtbase-find-tools-in-PATH.patch      | 45 --------------
+ ...mlimportscanner-the-QML2_IMPORT_PATH.patch | 30 ++++++++++
+ ...se-allow-translations-outside-prefix.patch | 25 ++++++++
+ ...mlimportscanner-the-QML2_IMPORT_PATH.patch | 30 ----------
+ ...se-allow-translations-outside-prefix.patch | 25 --------
+ ...mportscanner-in-macdeployqt-via-envi.patch | 36 +++++++++++
+ ...the-QML-folder-of-this-library-does-.patch | 35 +++++++++++
+ ...mportscanner-in-macdeployqt-via-envi.patch | 36 -----------
+ ...the-QML-folder-of-this-library-does-.patch | 35 -----------
+ ...se-derive-plugin-load-path-from-PATH.patch | 33 ++++++++++
+ 20 files changed, 273 insertions(+), 300 deletions(-)
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0004-qtbase-deal-with-a-font-face-at-index-0-as-Regular-f.patch
+ delete mode 100644 pkgs/development/libraries/qt-6/patches/0004-qtbase-fix-locating-tzdir-on-NixOS.patch
+ delete mode 100644 pkgs/development/libraries/qt-6/patches/0005-qtbase-deal-with-a-font-face-at-index-0-as-Regular-f.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0005-qtbase-qt-cmake-always-use-cmake-from-path.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0006-qtbase-find-tools-in-PATH.patch
+ delete mode 100644 pkgs/development/libraries/qt-6/patches/0006-qtbase-qt-cmake-always-use-cmake-from-path.patch
+ delete mode 100644 pkgs/development/libraries/qt-6/patches/0007-qtbase-find-tools-in-PATH.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0007-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0008-qtbase-allow-translations-outside-prefix.patch
+ delete mode 100644 pkgs/development/libraries/qt-6/patches/0008-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch
+ delete mode 100644 pkgs/development/libraries/qt-6/patches/0009-qtbase-allow-translations-outside-prefix.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0009-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0010-qtbase-check-in-the-QML-folder-of-this-library-does-.patch
+ delete mode 100644 pkgs/development/libraries/qt-6/patches/0010-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch
+ delete mode 100644 pkgs/development/libraries/qt-6/patches/0011-qtbase-check-in-the-QML-folder-of-this-library-does-.patch
+ create mode 100644 pkgs/development/libraries/qt-6/patches/0011-qtbase-derive-plugin-load-path-from-PATH.patch
 
-diff --git a/pkgs/development/libraries/qt-6/fetch.sh b/pkgs/development/libraries/qt-6/fetch.sh
-index 1081cf062417..13ff1bef65a1 100644
---- a/pkgs/development/libraries/qt-6/fetch.sh
-+++ b/pkgs/development/libraries/qt-6/fetch.sh
-@@ -1 +1 @@
--WGET_ARGS=( https://download.qt.io/official_releases/qt/6.6/6.6.0/submodules/ -A '*.tar.xz' )
-+WGET_ARGS=( https://download.qt.io/official_releases/qt/6.6/6.6.1/submodules/ -A '*.tar.xz' )
-diff --git a/pkgs/development/libraries/qt-6/modules/qtmqtt.nix b/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
-index 5608a9a9156c..bd8c0983282b 100644
---- a/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
-@@ -5,12 +5,12 @@
- 
- qtModule rec {
-   pname = "qtmqtt";
--  version = "6.6.0";
-+  version = "6.6.1";
-   src = fetchFromGitHub {
-     owner = "qt";
-     repo = "qtmqtt";
-     rev = "v${version}";
--    hash = "sha256-rFi1w0Z4jLvHvhu0/VOIT0MWmKjy51jSK5M56qLs0gI=";
-+    hash = "sha256-6jQrUT1wLk6rhDIns0ubdUCZ7e/m38Oqvl8c1/sfWxI=";
-   };
-   propagatedBuildInputs = [ qtbase ];
- }
-diff --git a/pkgs/development/libraries/qt-6/srcs.nix b/pkgs/development/libraries/qt-6/srcs.nix
-index 5c7cd6d48b14..61b73c649dfa 100644
---- a/pkgs/development/libraries/qt-6/srcs.nix
-+++ b/pkgs/development/libraries/qt-6/srcs.nix
-@@ -4,315 +4,315 @@
- 
- {
-   qt3d = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qt3d-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0apwq6cqxn1xszhaawrz14yyy9akbmh6i5yys3v74kbz4537ma0d";
--      name = "qt3d-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qt3d-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0a9j8k1561hgsigpf3k5h9p788pab7lb38q7yrl1r9ql9zbsx17k";
-+      name = "qt3d-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qt5compat = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qt5compat-everywhere-src-6.6.0.tar.xz";
--      sha256 = "1jlg3b3jn7m2gih892vcsv36rm430g86rz6bdlk15xr6c6vfv19x";
--      name = "qt5compat-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qt5compat-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1wn13filgwz9lh0jj7w8i9ma53vw4mbxj2c1421j65x4xnv1a78f";
-+      name = "qt5compat-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtactiveqt = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtactiveqt-everywhere-src-6.6.0.tar.xz";
--      sha256 = "17ks2sggvx7p7hmg128w494n06nzyf7r5i04nykhmhqlx71wnm6j";
--      name = "qtactiveqt-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtactiveqt-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1v6g0hg5qfbvbvr9k5sn02l556c5mnnnak0bm1yrgqyw85qg2l4r";
-+      name = "qtactiveqt-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtbase = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtbase-everywhere-src-6.6.0.tar.xz";
--      sha256 = "03lysc6lp17hyjrwvp0znw02bdysrff8rlsb0nlrfn6b58qm7783";
--      name = "qtbase-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtbase-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1xq2kpawq1f9qa3dzjcl1bl6h039807pykcm0znl1zmjfx35n325";
-+      name = "qtbase-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtcharts = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtcharts-everywhere-src-6.6.0.tar.xz";
--      sha256 = "1x9c55j8yscb6q18haspqnnvbc6pcgdv5ljrhj0ijxqcqz6spgp6";
--      name = "qtcharts-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtcharts-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1dii5amdzpm65mq1yz7w1aql95yi0dshm06s62yf3dr68nlwlmhi";
-+      name = "qtcharts-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtconnectivity = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtconnectivity-everywhere-src-6.6.0.tar.xz";
--      sha256 = "04203igj3fnmw1i7k291j3p987qssss3hz58kjdz33n28xic4a8w";
--      name = "qtconnectivity-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtconnectivity-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0i86iqjx8z6qymbmilrmr2d67piinwlr2pkcfj1zjks69538sijv";
-+      name = "qtconnectivity-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtdatavis3d = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtdatavis3d-everywhere-src-6.6.0.tar.xz";
--      sha256 = "17jrs6mh741vfgj8bgkahfzj2xaa7agw9s6q2xcv9s8bkxnryj60";
--      name = "qtdatavis3d-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtdatavis3d-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "18hvlz8l55jzhpp1ph1slj472l65pk3qdhmhib6gybi2iv6kpp5r";
-+      name = "qtdatavis3d-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtdeclarative = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtdeclarative-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0cd3gxyklhscq2zymhmv6j4pzgrl0gpx8yyhgwqg1j0qm6q9nlqv";
--      name = "qtdeclarative-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtdeclarative-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0p4r12v9ih1l9cnbw0am878kjfpr3f6whkamx564cn36iqrxgzvy";
-+      name = "qtdeclarative-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtdoc = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtdoc-everywhere-src-6.6.0.tar.xz";
--      sha256 = "07i6fxczbpma344jgmpcb1y24jlm136y7b698b57ipcvgbc38xnk";
--      name = "qtdoc-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtdoc-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0ndh1if6886m9z9kc2aa02q135ar0rmy4vgln4rkr3lyx4jaajwl";
-+      name = "qtdoc-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtgraphs = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtgraphs-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0zsyw5w15xzmaap0r396jpsz7synq5q2knl75807f6q3i7y4gqan";
--      name = "qtgraphs-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtgraphs-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0xv4alb93rdqzbhhvvhg2miwjyax81pf9n4p5irlcg2xrw1qv5n8";
-+      name = "qtgraphs-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtgrpc = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtgrpc-everywhere-src-6.6.0.tar.xz";
--      sha256 = "14pdqwv0yw8dgr5nr04aw73fwkljwrg3yhkflfndwnf7mmgvkffs";
--      name = "qtgrpc-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtgrpc-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1k7hv2f1s628rfls2klxvd0b2rb304pysbcvvqfrwkkv4ys4akhw";
-+      name = "qtgrpc-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qthttpserver = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qthttpserver-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0r9wwf239r3q7i633lld2mbmn98d7jqna1fgfxakri68x7bixbpm";
--      name = "qthttpserver-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qthttpserver-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0k0jhgxfqq0l3jhrf5qyd38achvvv8x4zvx4jw0jl00m5zsv7zhv";
-+      name = "qthttpserver-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtimageformats = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtimageformats-everywhere-src-6.6.0.tar.xz";
--      sha256 = "11736il80bdcajz01l836z38g1f0k2am9ilmk203gqkn06sjqm71";
--      name = "qtimageformats-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtimageformats-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "13qqj8251l9885mcaafg6plxcza4vd7sdkv2wrdkfbh7a24x0kmc";
-+      name = "qtimageformats-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtlanguageserver = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtlanguageserver-everywhere-src-6.6.0.tar.xz";
--      sha256 = "03j9kbmv80sj84lbz90692ckg7nd60i6mrbg41lkgxibhqck1jdf";
--      name = "qtlanguageserver-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtlanguageserver-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0vrywwjg5d2fx2kpjxmi6cm8vffpf0zg63zi3n9dz2d90db1yxmh";
-+      name = "qtlanguageserver-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtlocation = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtlocation-everywhere-src-6.6.0.tar.xz";
--      sha256 = "1507syiar3dv53km0hl2rf29518arwkk0h2b6fpj5gq8c7kqp5pm";
--      name = "qtlocation-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtlocation-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0acwkwcr5dixhwhd102kmh5yq4y3wk1kddfdb8ychy3jwdi2pgld";
-+      name = "qtlocation-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtlottie = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtlottie-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0kzq739ziyy8xhzdj57q220sdnjcwnwkgb67gcrsdfd40x8v960x";
--      name = "qtlottie-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtlottie-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1j4zl2yz9pybh21wscfr56pahfrn4fnkvxdhkz03d2gpcj9hbjs9";
-+      name = "qtlottie-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtmultimedia = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtmultimedia-everywhere-src-6.6.0.tar.xz";
--      sha256 = "10l7sc8c7gwz47z77acvxz5wba14grwqgfpmnx0qh4gcldn26jxs";
--      name = "qtmultimedia-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtmultimedia-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0jnvc09msjqr2zbyjj7fgilf7zg3sdldbppnj8b9c52pdwly5r3y";
-+      name = "qtmultimedia-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtnetworkauth = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtnetworkauth-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0c48rk35qh4q9drs53jijgnhxk8adllnk63wy4rk7sq0disc1m90";
--      name = "qtnetworkauth-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtnetworkauth-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0j8dq10wq6y02cz4lkqw60nqi600qr9ssb36n74mywr2bfa12gk9";
-+      name = "qtnetworkauth-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtpositioning = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtpositioning-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0fd51wgxcir8b5n6ljcfhagrkv77w6kimjx7mqzd77km7kx20rcd";
--      name = "qtpositioning-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtpositioning-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1f0n721k4w6jiva8hhgpd29im2h5vsd2ypfbk1j53f0j7czwgnix";
-+      name = "qtpositioning-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtquick3d = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtquick3d-everywhere-src-6.6.0.tar.xz";
--      sha256 = "1fkshfd0abnxd5ir8wsf57zms99cg1zhrnn40cmnr7g4jjrkxarp";
--      name = "qtquick3d-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtquick3d-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "08l4rsw7v0xvdmpm80wpxy74798j70r37853hdgipmi34bp0058m";
-+      name = "qtquick3d-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtquick3dphysics = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtquick3dphysics-everywhere-src-6.6.0.tar.xz";
--      sha256 = "00vwzp5qwccjl65dda8s3lyf3dz1pgwhyls15qqgl338dxl5nfbl";
--      name = "qtquick3dphysics-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtquick3dphysics-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0np14lkvc3y0y896m9f754pfi83k5jnmg5i76kgfc7bvipsvbiic";
-+      name = "qtquick3dphysics-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtquickeffectmaker = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtquickeffectmaker-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0zzps7wmjmnbkm37j60xc11jppk4g3nnh7qcn91q68mdqygkgjyp";
--      name = "qtquickeffectmaker-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtquickeffectmaker-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0lr6vms6vrmaki4ssmclsxi8xp3qnysgygqgn83vg727qx9hj65c";
-+      name = "qtquickeffectmaker-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtquicktimeline = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtquicktimeline-everywhere-src-6.6.0.tar.xz";
--      sha256 = "145mkgcacjf9ak1ydfkrqfk6371zkjgjd2v264krkv9aaza537h7";
--      name = "qtquicktimeline-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtquicktimeline-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0s71zycq3l9px8hig8g229ln91h9czhxvvbj6zmmnhkx694gaq1q";
-+      name = "qtquicktimeline-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtremoteobjects = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtremoteobjects-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0szpy60xdmw2spqaczib7mx7k1lnaid8micmy0jh4hmrbgir8496";
--      name = "qtremoteobjects-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtremoteobjects-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "16cmzc3cssfvqhvhc7lphbha00mdb1qykk877shgrh4bzyc5i7mq";
-+      name = "qtremoteobjects-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtscxml = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtscxml-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0hqhi9z9cbnpbc9dx22ci3a08javb1hi9cn46h1ks1lbbpdx1v2p";
--      name = "qtscxml-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtscxml-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "15q8vlhd9yz33bdhm7md426a33px4dg8sa14ckirk4rryixcajw7";
-+      name = "qtscxml-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtsensors = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtsensors-everywhere-src-6.6.0.tar.xz";
--      sha256 = "1624v0wwpdrcbz4x2jdrzb0r7qfh0qcac3k6pfikn45c9rfvxw18";
--      name = "qtsensors-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtsensors-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1lwr6xw4flzcqvb017wl9g8p5yamf0z4zqx2wp4rmhrgbj0yw4xx";
-+      name = "qtsensors-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtserialbus = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtserialbus-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0k5r57fsdyplbcffq9lnl0bp1smsnqh93kpk3rn5r6gaa9qz1k0q";
--      name = "qtserialbus-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtserialbus-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1b7pkvs131vqls4bahqkwgnbrnb8pcrnii47ww2c589h1dimw52w";
-+      name = "qtserialbus-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtserialport = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtserialport-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0ra0v8vc6y2s9y9irh30g1wnyhgd5xlgg6s0k9czyrvsqkqvpz7c";
--      name = "qtserialport-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtserialport-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1n5fsb3ayn1xnf1s5l7f6j1nm2pcdjywy382qr451b5wbhyj7z4n";
-+      name = "qtserialport-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtshadertools = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtshadertools-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0xcqxwvkga11s150jha0b3iwnp4rvkvbfaxy0a0ln52hqmyk541n";
--      name = "qtshadertools-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtshadertools-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1fvkbrw6gy8v2ql6qw1ra08wl6z64w34b9d886794m29ypj8ycq8";
-+      name = "qtshadertools-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtspeech = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtspeech-everywhere-src-6.6.0.tar.xz";
--      sha256 = "174zpr582nfgj19qk7qdyf4l85q0gwsjx3qfv37z0238hbzxp6wn";
--      name = "qtspeech-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtspeech-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "16aqjaf8c64l6qg0kz5hla6q2r7k9lryad7jy8jwyi2ir5921352";
-+      name = "qtspeech-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtsvg = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtsvg-everywhere-src-6.6.0.tar.xz";
--      sha256 = "1pkj7inw76klyld3sy24gcds785lgkjs6zjac9jga0hiypz2bnik";
--      name = "qtsvg-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtsvg-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0a4jw02v50fzbnrqnldz9djzn37rric06lrg2vrkqikas9bfp394";
-+      name = "qtsvg-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qttools = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qttools-everywhere-src-6.6.0.tar.xz";
--      sha256 = "16ds0mclns7656hf4phv13pwhigc15z2ghqx7r2nxfrb2jyfx7sf";
--      name = "qttools-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qttools-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0jliy2pz6czjw0ircd8h37a5prinm1a8dvnawwclxas5fdd10fa9";
-+      name = "qttools-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qttranslations = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qttranslations-everywhere-src-6.6.0.tar.xz";
--      sha256 = "13072ll3kwb9kvw3a6sjcdific12vf81xbp41zmi1f34dwirmn50";
--      name = "qttranslations-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qttranslations-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "127f40wjm1q9clp2dj7vgyvv7nazb5c23akwgsr50wdd4bl051v6";
-+      name = "qttranslations-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtvirtualkeyboard = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtvirtualkeyboard-everywhere-src-6.6.0.tar.xz";
--      sha256 = "0yvpz8mm3g1lj5m3fk95cqw5magfdl4y0y8frsid7gqlym1xp117";
--      name = "qtvirtualkeyboard-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtvirtualkeyboard-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1akvip4h86r5j898w1yx0mnfgc78b1yqfygk8h25z613vqvdwg4r";
-+      name = "qtvirtualkeyboard-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtwayland = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtwayland-everywhere-src-6.6.0.tar.xz";
--      sha256 = "1s5p0gfkw96nx4k2fp5s3v2rj8c05k8jc2kif0rwhl6hhlnxihrh";
--      name = "qtwayland-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtwayland-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "1cb8amr9kmr4gdnyi1mzriv34xf1nx47y91m9v6cczy05mijvk36";
-+      name = "qtwayland-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtwebchannel = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtwebchannel-everywhere-src-6.6.0.tar.xz";
--      sha256 = "077mlg2zqr002z7z6yqzl3jqc05g5ahz2m06az3zjhsqdn7b7p7x";
--      name = "qtwebchannel-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtwebchannel-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0hz5j6gpj4m74j74skj0lrjqmp30ns5s240gr6rrinisaz6qfq7i";
-+      name = "qtwebchannel-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtwebengine = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtwebengine-everywhere-src-6.6.0.tar.xz";
--      sha256 = "105pag9a2q611ixn5bvc45kpylhrdz5wgw6bk6zssmrcbbq9zp6m";
--      name = "qtwebengine-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtwebengine-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "149nwwnarkiiz2vrgydz99agfc0z08lrnm4hr8ln1mjb44la4vks";
-+      name = "qtwebengine-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtwebsockets = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtwebsockets-everywhere-src-6.6.0.tar.xz";
--      sha256 = "03pkgp854pb1rzjixhrbyz4ad174wfikjjisry2c90kf1ifb219f";
--      name = "qtwebsockets-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtwebsockets-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0hq6gg67x84fb6asfgx5jclvv1nqhr4gdr84cl27xn3nk0s18xbq";
-+      name = "qtwebsockets-everywhere-src-6.6.1.tar.xz";
-     };
-   };
-   qtwebview = {
--    version = "6.6.0";
-+    version = "6.6.1";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/6.6/6.6.0/submodules/qtwebview-everywhere-src-6.6.0.tar.xz";
--      sha256 = "14ikfl38ajgcv3611zjls7liscfyazf49y1plxk0pipsbndqv955";
--      name = "qtwebview-everywhere-src-6.6.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/6.6/6.6.1/submodules/qtwebview-everywhere-src-6.6.1.tar.xz";
-+      sha256 = "0v1598ycj1rgphb00r3mwkij8yjw26g0d73w2ijf8fp97fiippnn";
-+      name = "qtwebview-everywhere-src-6.6.1.tar.xz";
-     };
-   };
- }
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index d18678b9f5cd..7c2078c8cc5f 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -51,14 +51,14 @@ let
+           ./patches/0001-qtbase-qmake-always-use-libname-instead-of-absolute-.patch
+           ./patches/0002-qtbase-qmake-fix-mkspecs-for-darwin.patch
+           ./patches/0003-qtbase-qmake-fix-includedir-in-generated-pkg-config.patch
+-          ./patches/0004-qtbase-fix-locating-tzdir-on-NixOS.patch
+-          ./patches/0005-qtbase-deal-with-a-font-face-at-index-0-as-Regular-f.patch
+-          ./patches/0006-qtbase-qt-cmake-always-use-cmake-from-path.patch
+-          ./patches/0007-qtbase-find-tools-in-PATH.patch
+-          ./patches/0008-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch
+-          ./patches/0009-qtbase-allow-translations-outside-prefix.patch
+-          ./patches/0010-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch
+-          ./patches/0011-qtbase-check-in-the-QML-folder-of-this-library-does-.patch
++          ./patches/0004-qtbase-deal-with-a-font-face-at-index-0-as-Regular-f.patch
++          ./patches/0005-qtbase-qt-cmake-always-use-cmake-from-path.patch
++          ./patches/0006-qtbase-find-tools-in-PATH.patch
++          ./patches/0007-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch
++          ./patches/0008-qtbase-allow-translations-outside-prefix.patch
++          ./patches/0009-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch
++          ./patches/0010-qtbase-check-in-the-QML-folder-of-this-library-does-.patch
++          ./patches/0011-qtbase-derive-plugin-load-path-from-PATH.patch
+         ];
+       };
+       env = callPackage ./qt-env.nix { };
+diff --git a/pkgs/development/libraries/qt-6/patches/0001-qtbase-qmake-always-use-libname-instead-of-absolute-.patch b/pkgs/development/libraries/qt-6/patches/0001-qtbase-qmake-always-use-libname-instead-of-absolute-.patch
+index a0ee1e11b068..de35178f7929 100644
+--- a/pkgs/development/libraries/qt-6/patches/0001-qtbase-qmake-always-use-libname-instead-of-absolute-.patch
++++ b/pkgs/development/libraries/qt-6/patches/0001-qtbase-qmake-always-use-libname-instead-of-absolute-.patch
+@@ -1,4 +1,4 @@
+-From afbe4002948e60ee3b27cb9be9e549ae416373f8 Mon Sep 17 00:00:00 2001
++From 90734859d2f9e6b9a1754c3e694ceb1a3c870bce Mon Sep 17 00:00:00 2001
+ From: Nick Cao <nickcao@nichi.co>
+ Date: Thu, 13 Apr 2023 23:42:29 +0800
+ Subject: [PATCH 01/11] qtbase: qmake: always use libname instead of absolute
+diff --git a/pkgs/development/libraries/qt-6/patches/0002-qtbase-qmake-fix-mkspecs-for-darwin.patch b/pkgs/development/libraries/qt-6/patches/0002-qtbase-qmake-fix-mkspecs-for-darwin.patch
+index 8ffe0c936b72..d7b41691370e 100644
+--- a/pkgs/development/libraries/qt-6/patches/0002-qtbase-qmake-fix-mkspecs-for-darwin.patch
++++ b/pkgs/development/libraries/qt-6/patches/0002-qtbase-qmake-fix-mkspecs-for-darwin.patch
+@@ -1,4 +1,4 @@
+-From 8d3f5ee63ed29fe41927b904aa1e2b40f90c8ef4 Mon Sep 17 00:00:00 2001
++From a804a9b1efdab0a71b9947e5c2bf9f6f5e316e0e Mon Sep 17 00:00:00 2001
+ From: Nick Cao <nickcao@nichi.co>
+ Date: Fri, 14 Apr 2023 21:43:04 +0800
+ Subject: [PATCH 02/11] qtbase: qmake: fix mkspecs for darwin
+diff --git a/pkgs/development/libraries/qt-6/patches/0003-qtbase-qmake-fix-includedir-in-generated-pkg-config.patch b/pkgs/development/libraries/qt-6/patches/0003-qtbase-qmake-fix-includedir-in-generated-pkg-config.patch
+index 041960352b1f..53f226254a19 100644
+--- a/pkgs/development/libraries/qt-6/patches/0003-qtbase-qmake-fix-includedir-in-generated-pkg-config.patch
++++ b/pkgs/development/libraries/qt-6/patches/0003-qtbase-qmake-fix-includedir-in-generated-pkg-config.patch
+@@ -1,4 +1,4 @@
+-From 8ce66fca339d9daf6bd132771c2ea582a461f31c Mon Sep 17 00:00:00 2001
++From 6088085d3074316dd74639fc6c1233e5862aff11 Mon Sep 17 00:00:00 2001
+ From: Nick Cao <nickcao@nichi.co>
+ Date: Fri, 14 Apr 2023 09:34:46 +0800
+ Subject: [PATCH 03/11] qtbase: qmake: fix includedir in generated pkg-config
+diff --git a/pkgs/development/libraries/qt-6/patches/0004-qtbase-deal-with-a-font-face-at-index-0-as-Regular-f.patch b/pkgs/development/libraries/qt-6/patches/0004-qtbase-deal-with-a-font-face-at-index-0-as-Regular-f.patch
+new file mode 100644
+index 000000000000..ccd0fb02fcd8
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/patches/0004-qtbase-deal-with-a-font-face-at-index-0-as-Regular-f.patch
+@@ -0,0 +1,26 @@
++From 82e243f326aea40e7f3da935d8166979b11e8063 Mon Sep 17 00:00:00 2001
++From: Nick Cao <nickcao@nichi.co>
++Date: Tue, 21 Mar 2023 15:48:49 +0800
++Subject: [PATCH 04/11] qtbase: deal with a font face at index 0 as Regular for
++ Variable fonts
++
++Reference: https://bugreports.qt.io/browse/QTBUG-111994
++---
++ src/gui/text/unix/qfontconfigdatabase.cpp | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/src/gui/text/unix/qfontconfigdatabase.cpp b/src/gui/text/unix/qfontconfigdatabase.cpp
++index 474644b871f..c7a117fd134 100644
++--- a/src/gui/text/unix/qfontconfigdatabase.cpp
+++++ b/src/gui/text/unix/qfontconfigdatabase.cpp
++@@ -556,6 +556,7 @@ void QFontconfigDatabase::populateFontDatabase()
++             FcObjectSetAdd(os, *p);
++             ++p;
++         }
+++        FcPatternAddBool(pattern, FC_VARIABLE, FcFalse);
++         fonts = FcFontList(nullptr, pattern, os);
++         FcObjectSetDestroy(os);
++         FcPatternDestroy(pattern);
++-- 
++2.42.0
++
+diff --git a/pkgs/development/libraries/qt-6/patches/0004-qtbase-fix-locating-tzdir-on-NixOS.patch b/pkgs/development/libraries/qt-6/patches/0004-qtbase-fix-locating-tzdir-on-NixOS.patch
+deleted file mode 100644
+index 5ccc9346d6d9..000000000000
+--- a/pkgs/development/libraries/qt-6/patches/0004-qtbase-fix-locating-tzdir-on-NixOS.patch
++++ /dev/null
+@@ -1,60 +0,0 @@
+-From b1533ac42718835499ec633ffb3b1bed0d040719 Mon Sep 17 00:00:00 2001
+-From: Nick Cao <nickcao@nichi.co>
+-Date: Fri, 14 Apr 2023 09:35:25 +0800
+-Subject: [PATCH 04/11] qtbase: fix locating tzdir on NixOS
+-
+----
+- src/corelib/time/qtimezoneprivate_tz.cpp | 27 +++++++++++++++---------
+- 1 file changed, 17 insertions(+), 10 deletions(-)
+-
+-diff --git a/src/corelib/time/qtimezoneprivate_tz.cpp b/src/corelib/time/qtimezoneprivate_tz.cpp
+-index e702a5d6b43..2ac88c1cd10 100644
+---- a/src/corelib/time/qtimezoneprivate_tz.cpp
+-+++ b/src/corelib/time/qtimezoneprivate_tz.cpp
+-@@ -56,7 +56,11 @@ static bool isTzFile(const QString &name);
+- // zone1970.tab).
+- static QTzTimeZoneHash loadTzTimeZones()
+- {
+--    QString path = QStringLiteral("/usr/share/zoneinfo/zone.tab");
+-+    // Try TZDIR first, in case we're running on NixOS.
+-+    QString path = QFile::decodeName(qgetenv("TZDIR")) + QStringLiteral("/zone.tab");
+-+    // Fallback to traditional paths in case we are not on NixOS.
+-+    if (!QFile::exists(path))
+-+        path = QStringLiteral("/usr/share/zoneinfo/zone.tab");
+-     if (!QFile::exists(path))
+-         path = QStringLiteral("/usr/lib/zoneinfo/zone.tab");
+- 
+-@@ -773,18 +777,21 @@ QTzTimeZoneCacheEntry QTzTimeZoneCache::findEntry(const QByteArray &ianaId)
+-         if (!tzif.open(QIODevice::ReadOnly))
+-             return ret;
+-     } else {
+--        // Open named tz, try modern path first, if fails try legacy path
+--        tzif.setFileName("/usr/share/zoneinfo/"_L1 + QString::fromLocal8Bit(ianaId));
+-+        // Try TZDIR first, in case we're running on NixOS
+-+        tzif.setFileName(QFile::decodeName(qgetenv("TZDIR")) + QStringLiteral("/") + QString::fromLocal8Bit(ianaId));
+-         if (!tzif.open(QIODevice::ReadOnly)) {
+--            tzif.setFileName("/usr/lib/zoneinfo/"_L1 + QString::fromLocal8Bit(ianaId));
+-+            tzif.setFileName(QLatin1String("/usr/share/zoneinfo/") + QString::fromLocal8Bit(ianaId));
+-             if (!tzif.open(QIODevice::ReadOnly)) {
+--                // ianaId may be a POSIX rule, taken from $TZ or /etc/TZ
+--                auto check = validatePosixRule(ianaId);
+--                if (check.isValid) {
+--                    ret.m_hasDst = check.hasDst;
+--                    ret.m_posixRule = ianaId;
+-+                tzif.setFileName("/usr/lib/zoneinfo/"_L1 + QString::fromLocal8Bit(ianaId));
+-+                if (!tzif.open(QIODevice::ReadOnly)) {
+-+                    // ianaId may be a POSIX rule, taken from $TZ or /etc/TZ
+-+                    auto check = validatePosixRule(ianaId);
+-+                    if (check.isValid) {
+-+                        ret.m_hasDst = check.hasDst;
+-+                        ret.m_posixRule = ianaId;
+-+                    }
+-+                    return ret;
+-                 }
+--                return ret;
+-             }
+-         }
+-     }
+--- 
+-2.42.0
+-
+diff --git a/pkgs/development/libraries/qt-6/patches/0005-qtbase-deal-with-a-font-face-at-index-0-as-Regular-f.patch b/pkgs/development/libraries/qt-6/patches/0005-qtbase-deal-with-a-font-face-at-index-0-as-Regular-f.patch
+deleted file mode 100644
+index 8e04bda13645..000000000000
+--- a/pkgs/development/libraries/qt-6/patches/0005-qtbase-deal-with-a-font-face-at-index-0-as-Regular-f.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-From 880fe5653a86d8091f3f577977f8af93552c48fd Mon Sep 17 00:00:00 2001
+-From: Nick Cao <nickcao@nichi.co>
+-Date: Tue, 21 Mar 2023 15:48:49 +0800
+-Subject: [PATCH 05/11] qtbase: deal with a font face at index 0 as Regular for
+- Variable fonts
+-
+-Reference: https://bugreports.qt.io/browse/QTBUG-111994
+----
+- src/gui/text/unix/qfontconfigdatabase.cpp | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/src/gui/text/unix/qfontconfigdatabase.cpp b/src/gui/text/unix/qfontconfigdatabase.cpp
+-index 474644b871f..c7a117fd134 100644
+---- a/src/gui/text/unix/qfontconfigdatabase.cpp
+-+++ b/src/gui/text/unix/qfontconfigdatabase.cpp
+-@@ -556,6 +556,7 @@ void QFontconfigDatabase::populateFontDatabase()
+-             FcObjectSetAdd(os, *p);
+-             ++p;
+-         }
+-+        FcPatternAddBool(pattern, FC_VARIABLE, FcFalse);
+-         fonts = FcFontList(nullptr, pattern, os);
+-         FcObjectSetDestroy(os);
+-         FcPatternDestroy(pattern);
+--- 
+-2.42.0
+-
+diff --git a/pkgs/development/libraries/qt-6/patches/0005-qtbase-qt-cmake-always-use-cmake-from-path.patch b/pkgs/development/libraries/qt-6/patches/0005-qtbase-qt-cmake-always-use-cmake-from-path.patch
+new file mode 100644
+index 000000000000..ad30ebc71413
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/patches/0005-qtbase-qt-cmake-always-use-cmake-from-path.patch
+@@ -0,0 +1,32 @@
++From b480022b364b262d5ff63738c02318da925f5c79 Mon Sep 17 00:00:00 2001
++From: Nick Cao <nickcao@nichi.co>
++Date: Wed, 12 Apr 2023 10:13:50 +0800
++Subject: [PATCH 05/11] qtbase: qt-cmake: always use cmake from path
++
++The generated qt-cmake scripts embeds the absolute path of cmake used
++during the build of qtbase, bloating the runtime closure of qtbase.
++---
++ bin/qt-cmake.in | 7 +------
++ 1 file changed, 1 insertion(+), 6 deletions(-)
++
++diff --git a/bin/qt-cmake.in b/bin/qt-cmake.in
++index f719257f602..571ffe788fa 100755
++--- a/bin/qt-cmake.in
+++++ b/bin/qt-cmake.in
++@@ -4,12 +4,7 @@
++ script_dir_path=`dirname $0`
++ script_dir_path=`(cd "$script_dir_path"; /bin/pwd)`
++ 
++-# Try to use original cmake, otherwise to make it relocatable, use any cmake found in PATH.
++-original_cmake_path="@CMAKE_COMMAND@"
++-cmake_path=$original_cmake_path
++-if ! test -f "$cmake_path"; then
++-    cmake_path="cmake"
++-fi
+++cmake_path="cmake"
++ 
++ toolchain_path="$script_dir_path/@__GlobalConfig_relative_path_from_bin_dir_to_cmake_config_dir@/qt.toolchain.cmake"
++ 
++-- 
++2.42.0
++
+diff --git a/pkgs/development/libraries/qt-6/patches/0006-qtbase-find-tools-in-PATH.patch b/pkgs/development/libraries/qt-6/patches/0006-qtbase-find-tools-in-PATH.patch
+new file mode 100644
+index 000000000000..1d60684e0700
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/patches/0006-qtbase-find-tools-in-PATH.patch
+@@ -0,0 +1,45 @@
++From a8b9fae710a2bd5e743f5e16364eaa8c38dbd784 Mon Sep 17 00:00:00 2001
++From: rewine <luhongxu@deepin.org>
++Date: Wed, 29 Mar 2023 11:51:33 +0800
++Subject: [PATCH 06/11] qtbase-find-tools-in-PATH
++
++1. find qt's tools in `QTTOOLSPATH` env
++   qt assumes that all components use the same install prefix
++   we can't get the real prefix for qttools when build qtbase
++   we will add /libexec to `QTTOOLSPATH` in qtToolsHook
++   find_path will also search in 'PATH' by default
++   see `CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH`
++
++2. disable tool_dependencies_enabled
++   We can guarantee the build order of qt components in nixpkgs
++   tools in qttools always build before qtdoc
++   qdoc_bin is not a build target now, since we find it in `QTTOOLSPATH`
++---
++ cmake/QtDocsHelpers.cmake | 11 ++++++++---
++ 1 file changed, 8 insertions(+), 3 deletions(-)
++
++diff --git a/cmake/QtDocsHelpers.cmake b/cmake/QtDocsHelpers.cmake
++index 48ed5a324bf..91d8d41fb1f 100644
++--- a/cmake/QtDocsHelpers.cmake
+++++ b/cmake/QtDocsHelpers.cmake
++@@ -47,9 +47,14 @@ function(qt_internal_add_docs)
++         set(doc_tools_libexec "${QT_BUILD_INTERNALS_RELOCATABLE_INSTALL_PREFIX}/${INSTALL_LIBEXECDIR}")
++     endif()
++ 
++-    set(qdoc_bin "${doc_tools_bin}/qdoc${CMAKE_EXECUTABLE_SUFFIX}")
++-    set(qtattributionsscanner_bin "${doc_tools_libexec}/qtattributionsscanner${CMAKE_EXECUTABLE_SUFFIX}")
++-    set(qhelpgenerator_bin "${doc_tools_libexec}/qhelpgenerator${CMAKE_EXECUTABLE_SUFFIX}")
+++    set(tool_dependencies_enabled FALSE)
+++
+++    find_path(qdoc_path name qdoc PATHS ENV QTTOOLSPATH)
+++    find_path(qtattributionsscanner_path name qtattributionsscanner PATHS ENV QTTOOLSPATH)
+++    find_path(qhelpgenerator_path name qhelpgenerator PATHS ENV QTTOOLSPATH)
+++    set(qdoc_bin "${qdoc_path}/qdoc${CMAKE_EXECUTABLE_SUFFIX}")
+++    set(qtattributionsscanner_bin "${qtattributionsscanner_path}/qtattributionsscanner${CMAKE_EXECUTABLE_SUFFIX}")
+++    set(qhelpgenerator_bin "${qhelpgenerator_path}/qhelpgenerator${CMAKE_EXECUTABLE_SUFFIX}")
++ 
++     get_target_property(target_type ${target} TYPE)
++     if (NOT target_type STREQUAL "INTERFACE_LIBRARY")
++-- 
++2.42.0
++
+diff --git a/pkgs/development/libraries/qt-6/patches/0006-qtbase-qt-cmake-always-use-cmake-from-path.patch b/pkgs/development/libraries/qt-6/patches/0006-qtbase-qt-cmake-always-use-cmake-from-path.patch
+deleted file mode 100644
+index bab52a38c00c..000000000000
+--- a/pkgs/development/libraries/qt-6/patches/0006-qtbase-qt-cmake-always-use-cmake-from-path.patch
++++ /dev/null
+@@ -1,32 +0,0 @@
+-From 7f573f00fb850a08017d9f1e3c73b4d7efeb84f2 Mon Sep 17 00:00:00 2001
+-From: Nick Cao <nickcao@nichi.co>
+-Date: Wed, 12 Apr 2023 10:13:50 +0800
+-Subject: [PATCH 06/11] qtbase: qt-cmake: always use cmake from path
+-
+-The generated qt-cmake scripts embeds the absolute path of cmake used
+-during the build of qtbase, bloating the runtime closure of qtbase.
+----
+- bin/qt-cmake.in | 7 +------
+- 1 file changed, 1 insertion(+), 6 deletions(-)
+-
+-diff --git a/bin/qt-cmake.in b/bin/qt-cmake.in
+-index f719257f602..571ffe788fa 100755
+---- a/bin/qt-cmake.in
+-+++ b/bin/qt-cmake.in
+-@@ -4,12 +4,7 @@
+- script_dir_path=`dirname $0`
+- script_dir_path=`(cd "$script_dir_path"; /bin/pwd)`
+- 
+--# Try to use original cmake, otherwise to make it relocatable, use any cmake found in PATH.
+--original_cmake_path="@CMAKE_COMMAND@"
+--cmake_path=$original_cmake_path
+--if ! test -f "$cmake_path"; then
+--    cmake_path="cmake"
+--fi
+-+cmake_path="cmake"
+- 
+- toolchain_path="$script_dir_path/@__GlobalConfig_relative_path_from_bin_dir_to_cmake_config_dir@/qt.toolchain.cmake"
+- 
+--- 
+-2.42.0
+-
+diff --git a/pkgs/development/libraries/qt-6/patches/0007-qtbase-find-tools-in-PATH.patch b/pkgs/development/libraries/qt-6/patches/0007-qtbase-find-tools-in-PATH.patch
+deleted file mode 100644
+index fc2f55c9b4ae..000000000000
+--- a/pkgs/development/libraries/qt-6/patches/0007-qtbase-find-tools-in-PATH.patch
++++ /dev/null
+@@ -1,45 +0,0 @@
+-From 95b6bc2a414d381fdeab0899a3b02499c43695e7 Mon Sep 17 00:00:00 2001
+-From: rewine <luhongxu@deepin.org>
+-Date: Wed, 29 Mar 2023 11:51:33 +0800
+-Subject: [PATCH 07/11] qtbase-find-tools-in-PATH
+-
+-1. find qt's tools in `QTTOOLSPATH` env
+-   qt assumes that all components use the same install prefix
+-   we can't get the real prefix for qttools when build qtbase
+-   we will add /libexec to `QTTOOLSPATH` in qtToolsHook
+-   find_path will also search in 'PATH' by default
+-   see `CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH`
+-
+-2. disable tool_dependencies_enabled
+-   We can guarantee the build order of qt components in nixpkgs
+-   tools in qttools always build before qtdoc
+-   qdoc_bin is not a build target now, since we find it in `QTTOOLSPATH`
+----
+- cmake/QtDocsHelpers.cmake | 11 ++++++++---
+- 1 file changed, 8 insertions(+), 3 deletions(-)
+-
+-diff --git a/cmake/QtDocsHelpers.cmake b/cmake/QtDocsHelpers.cmake
+-index 48ed5a324bf..91d8d41fb1f 100644
+---- a/cmake/QtDocsHelpers.cmake
+-+++ b/cmake/QtDocsHelpers.cmake
+-@@ -47,9 +47,14 @@ function(qt_internal_add_docs)
+-         set(doc_tools_libexec "${QT_BUILD_INTERNALS_RELOCATABLE_INSTALL_PREFIX}/${INSTALL_LIBEXECDIR}")
+-     endif()
+- 
+--    set(qdoc_bin "${doc_tools_bin}/qdoc${CMAKE_EXECUTABLE_SUFFIX}")
+--    set(qtattributionsscanner_bin "${doc_tools_libexec}/qtattributionsscanner${CMAKE_EXECUTABLE_SUFFIX}")
+--    set(qhelpgenerator_bin "${doc_tools_libexec}/qhelpgenerator${CMAKE_EXECUTABLE_SUFFIX}")
+-+    set(tool_dependencies_enabled FALSE)
+-+
+-+    find_path(qdoc_path name qdoc PATHS ENV QTTOOLSPATH)
+-+    find_path(qtattributionsscanner_path name qtattributionsscanner PATHS ENV QTTOOLSPATH)
+-+    find_path(qhelpgenerator_path name qhelpgenerator PATHS ENV QTTOOLSPATH)
+-+    set(qdoc_bin "${qdoc_path}/qdoc${CMAKE_EXECUTABLE_SUFFIX}")
+-+    set(qtattributionsscanner_bin "${qtattributionsscanner_path}/qtattributionsscanner${CMAKE_EXECUTABLE_SUFFIX}")
+-+    set(qhelpgenerator_bin "${qhelpgenerator_path}/qhelpgenerator${CMAKE_EXECUTABLE_SUFFIX}")
+- 
+-     get_target_property(target_type ${target} TYPE)
+-     if (NOT target_type STREQUAL "INTERFACE_LIBRARY")
+--- 
+-2.42.0
+-
+diff --git a/pkgs/development/libraries/qt-6/patches/0007-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch b/pkgs/development/libraries/qt-6/patches/0007-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch
+new file mode 100644
+index 000000000000..7bf2193bc208
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/patches/0007-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch
+@@ -0,0 +1,30 @@
++From d7a9a3b0ecdbb1b5829f25954d763d767f1c8794 Mon Sep 17 00:00:00 2001
++From: Nick Cao <nickcao@nichi.co>
++Date: Tue, 10 Oct 2023 10:12:56 -0400
++Subject: [PATCH 07/11] qtbase: pass to qmlimportscanner the QML2_IMPORT_PATH
++
++---
++ src/tools/macdeployqt/shared/shared.cpp | 7 +++++++
++ 1 file changed, 7 insertions(+)
++
++diff --git a/src/tools/macdeployqt/shared/shared.cpp b/src/tools/macdeployqt/shared/shared.cpp
++index 2ae4f998944..ba10ae02bcd 100644
++--- a/src/tools/macdeployqt/shared/shared.cpp
+++++ b/src/tools/macdeployqt/shared/shared.cpp
++@@ -1297,6 +1297,13 @@ bool deployQmlImports(const QString &appBundlePath, DeploymentInfo deploymentInf
++     argumentList.append( "-importPath");
++     argumentList.append(qmlImportsPath);
++ 
+++    // In a modularized installation of qt as we have in Nix, instead, we will
+++    // read the paths from the environment, as they are spread in multiple
+++    // locations and normally set in the environment like this
+++    auto envQmlImportPaths = ::qgetenv("QML2_IMPORT_PATH").split(':');
+++    for (const QString &importPath : envQmlImportPaths)
+++        argumentList << "-importPath" << importPath;
+++
++     // run qmlimportscanner
++     QProcess qmlImportScanner;
++     qmlImportScanner.start(qmlImportScannerPath, argumentList);
++-- 
++2.42.0
++
+diff --git a/pkgs/development/libraries/qt-6/patches/0008-qtbase-allow-translations-outside-prefix.patch b/pkgs/development/libraries/qt-6/patches/0008-qtbase-allow-translations-outside-prefix.patch
+new file mode 100644
+index 000000000000..40812599bb99
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/patches/0008-qtbase-allow-translations-outside-prefix.patch
+@@ -0,0 +1,25 @@
++From 79da6bb6ff075e8cf972be8a462630f1ec86bf0a Mon Sep 17 00:00:00 2001
++From: Nick Cao <nickcao@nichi.co>
++Date: Tue, 10 Oct 2023 10:14:40 -0400
++Subject: [PATCH 08/11] qtbase: allow translations outside prefix
++
++---
++ cmake/QtBuild.cmake | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/cmake/QtBuild.cmake b/cmake/QtBuild.cmake
++index 1dc576d27af..4348eb97c37 100644
++--- a/cmake/QtBuild.cmake
+++++ b/cmake/QtBuild.cmake
++@@ -30,7 +30,7 @@ function(qt_configure_process_path name default docstring)
++             set(rel_path ".")
++         elseif(rel_path MATCHES "^\.\./")
++             # INSTALL_SYSCONFDIR is allowed to be outside the prefix.
++-            if(NOT name STREQUAL "INSTALL_SYSCONFDIR")
+++            if(NOT (name STREQUAL "INSTALL_SYSCONFDIR" OR name STREQUAL "INSTALL_TRANSLATIONSDIR"))
++                 message(FATAL_ERROR
++                     "Path component '${name}' is outside computed install prefix: ${rel_path} ")
++                 return()
++-- 
++2.42.0
++
+diff --git a/pkgs/development/libraries/qt-6/patches/0008-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch b/pkgs/development/libraries/qt-6/patches/0008-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch
+deleted file mode 100644
+index d1139e0aecd1..000000000000
+--- a/pkgs/development/libraries/qt-6/patches/0008-qtbase-pass-to-qmlimportscanner-the-QML2_IMPORT_PATH.patch
++++ /dev/null
+@@ -1,30 +0,0 @@
+-From a5cbfb30fc53b3290578af4a87fe4c0463df4247 Mon Sep 17 00:00:00 2001
+-From: Nick Cao <nickcao@nichi.co>
+-Date: Tue, 10 Oct 2023 10:12:56 -0400
+-Subject: [PATCH 08/11] qtbase: pass to qmlimportscanner the QML2_IMPORT_PATH
+-
+----
+- src/tools/macdeployqt/shared/shared.cpp | 7 +++++++
+- 1 file changed, 7 insertions(+)
+-
+-diff --git a/src/tools/macdeployqt/shared/shared.cpp b/src/tools/macdeployqt/shared/shared.cpp
+-index f637416cf22..77749506ccb 100644
+---- a/src/tools/macdeployqt/shared/shared.cpp
+-+++ b/src/tools/macdeployqt/shared/shared.cpp
+-@@ -1293,6 +1293,13 @@ bool deployQmlImports(const QString &appBundlePath, DeploymentInfo deploymentInf
+-     argumentList.append( "-importPath");
+-     argumentList.append(qmlImportsPath);
+- 
+-+    // In a modularized installation of qt as we have in Nix, instead, we will
+-+    // read the paths from the environment, as they are spread in multiple
+-+    // locations and normally set in the environment like this
+-+    auto envQmlImportPaths = ::qgetenv("QML2_IMPORT_PATH").split(':');
+-+    for (const QString &importPath : envQmlImportPaths)
+-+        argumentList << "-importPath" << importPath;
+-+
+-     // run qmlimportscanner
+-     QProcess qmlImportScanner;
+-     qmlImportScanner.start(qmlImportScannerPath, argumentList);
+--- 
+-2.42.0
+-
+diff --git a/pkgs/development/libraries/qt-6/patches/0009-qtbase-allow-translations-outside-prefix.patch b/pkgs/development/libraries/qt-6/patches/0009-qtbase-allow-translations-outside-prefix.patch
+deleted file mode 100644
+index ee2e35f813fa..000000000000
+--- a/pkgs/development/libraries/qt-6/patches/0009-qtbase-allow-translations-outside-prefix.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-From 28220453d157c0825669145c94ab86e9603265fa Mon Sep 17 00:00:00 2001
+-From: Nick Cao <nickcao@nichi.co>
+-Date: Tue, 10 Oct 2023 10:14:40 -0400
+-Subject: [PATCH 09/11] qtbase: allow translations outside prefix
+-
+----
+- cmake/QtBuild.cmake | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/cmake/QtBuild.cmake b/cmake/QtBuild.cmake
+-index 1dc576d27af..4348eb97c37 100644
+---- a/cmake/QtBuild.cmake
+-+++ b/cmake/QtBuild.cmake
+-@@ -30,7 +30,7 @@ function(qt_configure_process_path name default docstring)
+-             set(rel_path ".")
+-         elseif(rel_path MATCHES "^\.\./")
+-             # INSTALL_SYSCONFDIR is allowed to be outside the prefix.
+--            if(NOT name STREQUAL "INSTALL_SYSCONFDIR")
+-+            if(NOT (name STREQUAL "INSTALL_SYSCONFDIR" OR name STREQUAL "INSTALL_TRANSLATIONSDIR"))
+-                 message(FATAL_ERROR
+-                     "Path component '${name}' is outside computed install prefix: ${rel_path} ")
+-                 return()
+--- 
+-2.42.0
+-
+diff --git a/pkgs/development/libraries/qt-6/patches/0009-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch b/pkgs/development/libraries/qt-6/patches/0009-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch
+new file mode 100644
+index 000000000000..fb17a539f053
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/patches/0009-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch
+@@ -0,0 +1,36 @@
++From d503be89320f0b89b80acb19769971e855be6ae1 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Juan=20Pedro=20Bol=C3=ADvar=20Puente?= <raskolnikov@gnu.org>
++Date: Wed, 9 Aug 2023 16:16:21 +0200
++Subject: [PATCH 09/11] qtbase: find qmlimportscanner in macdeployqt via
++ environment
++
++The qmlimportscanner tool is provided by qtdeclarative. Because of the
++modularized installation in Nix, it can not be found via the usual
++mechanisms.  Also, hard-coding it like we do for Qt5 would also not
++work, as it would require making qtbase depend on qtdeclarative.
++
++Here we add an option to provide its location via the environment.
++While this means macdeployqt does not work out of the box, it provides
++a workaround for users.
++---
++ src/tools/macdeployqt/shared/shared.cpp | 4 ++++
++ 1 file changed, 4 insertions(+)
++
++diff --git a/src/tools/macdeployqt/shared/shared.cpp b/src/tools/macdeployqt/shared/shared.cpp
++index ba10ae02bcd..320095a972d 100644
++--- a/src/tools/macdeployqt/shared/shared.cpp
+++++ b/src/tools/macdeployqt/shared/shared.cpp
++@@ -1277,6 +1277,10 @@ bool deployQmlImports(const QString &appBundlePath, DeploymentInfo deploymentInf
++     if (!QFile::exists(qmlImportScannerPath))
++         qmlImportScannerPath = QCoreApplication::applicationDirPath() + "/qmlimportscanner";
++ 
+++    // Fallback: Pass qml import scanner via environment variable
+++    if (!QFile::exists(qmlImportScannerPath))
+++        qmlImportScannerPath = ::qgetenv("NIX_QMLIMPORTSCANNER");
+++
++     // Verify that we found a qmlimportscanner binary
++     if (!QFile::exists(qmlImportScannerPath)) {
++         LogError() << "qmlimportscanner not found at" << qmlImportScannerPath;
++-- 
++2.42.0
++
+diff --git a/pkgs/development/libraries/qt-6/patches/0010-qtbase-check-in-the-QML-folder-of-this-library-does-.patch b/pkgs/development/libraries/qt-6/patches/0010-qtbase-check-in-the-QML-folder-of-this-library-does-.patch
+new file mode 100644
+index 000000000000..ed749cb238a5
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/patches/0010-qtbase-check-in-the-QML-folder-of-this-library-does-.patch
+@@ -0,0 +1,35 @@
++From c00e310092d9aeb48adf21dd22f1ee4dbdbf5ebb Mon Sep 17 00:00:00 2001
++From: Nick Cao <nickcao@nichi.co>
++Date: Tue, 10 Oct 2023 10:17:00 -0400
++Subject: [PATCH 10/11] qtbase: check in the QML folder of this library does
++ actually exist
++
++In a modularized installation, this folder will be the location where
++`qtbase` itself is installed, but `qtbase` does not have any QML
++code, and `qmlimportscanner` will complain that it does not exist.
++---
++ src/tools/macdeployqt/shared/shared.cpp | 7 +++++--
++ 1 file changed, 5 insertions(+), 2 deletions(-)
++
++diff --git a/src/tools/macdeployqt/shared/shared.cpp b/src/tools/macdeployqt/shared/shared.cpp
++index 320095a972d..87ba0d4e24b 100644
++--- a/src/tools/macdeployqt/shared/shared.cpp
+++++ b/src/tools/macdeployqt/shared/shared.cpp
++@@ -1297,9 +1297,12 @@ bool deployQmlImports(const QString &appBundlePath, DeploymentInfo deploymentInf
++     }
++     for (const QString &importPath : qmlImportPaths)
++         argumentList << "-importPath" << importPath;
+++
++     QString qmlImportsPath = QLibraryInfo::path(QLibraryInfo::QmlImportsPath);
++-    argumentList.append( "-importPath");
++-    argumentList.append(qmlImportsPath);
+++    if (QFile::exists(qmlImportsPath)) {
+++        argumentList.append( "-importPath");
+++        argumentList.append(qmlImportsPath);
+++    }
++ 
++     // In a modularized installation of qt as we have in Nix, instead, we will
++     // read the paths from the environment, as they are spread in multiple
++-- 
++2.42.0
++
+diff --git a/pkgs/development/libraries/qt-6/patches/0010-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch b/pkgs/development/libraries/qt-6/patches/0010-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch
+deleted file mode 100644
+index fbb74a055d4a..000000000000
+--- a/pkgs/development/libraries/qt-6/patches/0010-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch
++++ /dev/null
+@@ -1,36 +0,0 @@
+-From bbd9cf61b686f68d5e5eb78fb0b96a74a8921cef Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?Juan=20Pedro=20Bol=C3=ADvar=20Puente?= <raskolnikov@gnu.org>
+-Date: Wed, 9 Aug 2023 16:16:21 +0200
+-Subject: [PATCH 10/11] qtbase: find qmlimportscanner in macdeployqt via
+- environment
+-
+-The qmlimportscanner tool is provided by qtdeclarative. Because of the
+-modularized installation in Nix, it can not be found via the usual
+-mechanisms.  Also, hard-coding it like we do for Qt5 would also not
+-work, as it would require making qtbase depend on qtdeclarative.
+-
+-Here we add an option to provide its location via the environment.
+-While this means macdeployqt does not work out of the box, it provides
+-a workaround for users.
+----
+- src/tools/macdeployqt/shared/shared.cpp | 4 ++++
+- 1 file changed, 4 insertions(+)
+-
+-diff --git a/src/tools/macdeployqt/shared/shared.cpp b/src/tools/macdeployqt/shared/shared.cpp
+-index 77749506ccb..48979195f40 100644
+---- a/src/tools/macdeployqt/shared/shared.cpp
+-+++ b/src/tools/macdeployqt/shared/shared.cpp
+-@@ -1273,6 +1273,10 @@ bool deployQmlImports(const QString &appBundlePath, DeploymentInfo deploymentInf
+-     if (!QFile::exists(qmlImportScannerPath))
+-         qmlImportScannerPath = QCoreApplication::applicationDirPath() + "/qmlimportscanner";
+- 
+-+    // Fallback: Pass qml import scanner via environment variable
+-+    if (!QFile::exists(qmlImportScannerPath))
+-+        qmlImportScannerPath = ::qgetenv("NIX_QMLIMPORTSCANNER");
+-+
+-     // Verify that we found a qmlimportscanner binary
+-     if (!QFile::exists(qmlImportScannerPath)) {
+-         LogError() << "qmlimportscanner not found at" << qmlImportScannerPath;
+--- 
+-2.42.0
+-
+diff --git a/pkgs/development/libraries/qt-6/patches/0011-qtbase-check-in-the-QML-folder-of-this-library-does-.patch b/pkgs/development/libraries/qt-6/patches/0011-qtbase-check-in-the-QML-folder-of-this-library-does-.patch
+deleted file mode 100644
+index ab3354d62b8c..000000000000
+--- a/pkgs/development/libraries/qt-6/patches/0011-qtbase-check-in-the-QML-folder-of-this-library-does-.patch
++++ /dev/null
+@@ -1,35 +0,0 @@
+-From 617d27ee91aaa59c59c4f3a2cca7bab8167d9f5f Mon Sep 17 00:00:00 2001
+-From: Nick Cao <nickcao@nichi.co>
+-Date: Tue, 10 Oct 2023 10:17:00 -0400
+-Subject: [PATCH 11/11] qtbase: check in the QML folder of this library does
+- actually exist
+-
+-In a modularized installation, this folder will be the location where
+-`qtbase` itself is installed, but `qtbase` does not have any QML
+-code, and `qmlimportscanner` will complain that it does not exist.
+----
+- src/tools/macdeployqt/shared/shared.cpp | 7 +++++--
+- 1 file changed, 5 insertions(+), 2 deletions(-)
+-
+-diff --git a/src/tools/macdeployqt/shared/shared.cpp b/src/tools/macdeployqt/shared/shared.cpp
+-index 48979195f40..8415680ecda 100644
+---- a/src/tools/macdeployqt/shared/shared.cpp
+-+++ b/src/tools/macdeployqt/shared/shared.cpp
+-@@ -1293,9 +1293,12 @@ bool deployQmlImports(const QString &appBundlePath, DeploymentInfo deploymentInf
+-     }
+-     for (const QString &importPath : qmlImportPaths)
+-         argumentList << "-importPath" << importPath;
+-+
+-     QString qmlImportsPath = QLibraryInfo::path(QLibraryInfo::QmlImportsPath);
+--    argumentList.append( "-importPath");
+--    argumentList.append(qmlImportsPath);
+-+    if (QFile::exists(qmlImportsPath)) {
+-+        argumentList.append( "-importPath");
+-+        argumentList.append(qmlImportsPath);
+-+    }
+- 
+-     // In a modularized installation of qt as we have in Nix, instead, we will
+-     // read the paths from the environment, as they are spread in multiple
+--- 
+-2.42.0
+-
+diff --git a/pkgs/development/libraries/qt-6/patches/0011-qtbase-derive-plugin-load-path-from-PATH.patch b/pkgs/development/libraries/qt-6/patches/0011-qtbase-derive-plugin-load-path-from-PATH.patch
+new file mode 100644
+index 000000000000..22530f453536
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/patches/0011-qtbase-derive-plugin-load-path-from-PATH.patch
+@@ -0,0 +1,33 @@
++From f0c4d3860b75cb064d066045907622d536044096 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Milan=20P=C3=A4ssler?= <me@pbb.lc>
++Date: Sun, 10 May 2020 12:47:28 +0200
++Subject: [PATCH 11/11] qtbase: derive plugin load path from PATH
++
++---
++ src/corelib/kernel/qcoreapplication.cpp | 10 ++++++++++
++ 1 file changed, 10 insertions(+)
++
++diff --git a/src/corelib/kernel/qcoreapplication.cpp b/src/corelib/kernel/qcoreapplication.cpp
++index a80efbb5622..8cf9e85da43 100644
++--- a/src/corelib/kernel/qcoreapplication.cpp
+++++ b/src/corelib/kernel/qcoreapplication.cpp
++@@ -2991,6 +2991,16 @@ QStringList QCoreApplication::libraryPathsLocked()
++         QStringList *app_libpaths = new QStringList;
++         coreappdata()->app_libpaths.reset(app_libpaths);
++ 
+++        // Add library paths derived from PATH
+++        const QStringList paths = QFile::decodeName(qgetenv("PATH")).split(QStringLiteral(":"));
+++        const QString plugindir = QStringLiteral("../" NIXPKGS_QT_PLUGIN_PREFIX);
+++        for (const QString &path: paths) {
+++            if (!path.isEmpty()) {
+++                app_libpaths->append(QDir::cleanPath(path + QDir::separator() + plugindir));
+++            }
+++        }
+++
+++
++         auto setPathsFromEnv = [&](QString libPathEnv) {
++             if (!libPathEnv.isEmpty()) {
++                 QStringList paths = libPathEnv.split(QDir::listSeparator(), Qt::SkipEmptyParts);
++-- 
++2.42.0
++

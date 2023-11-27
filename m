@@ -1,34 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/76] wyoming-piper: relax wyoming constraint
-Date: Mon, 27 Nov 2023 18:26:59 +0000
-Message-ID: <270457.patch.f7d4f722251b@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/76] python311Packages.python-osc: fix build, enable tests
+Date: Mon, 27 Nov 2023 18:27:00 +0000
+Message-ID: <270457.patch.7836088c6794@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/f7d4f722251b79ceb6bb2b841e1435bcec45f2e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/7836088c67949bf864dfe65db2aed1c1f20ba203
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/wyoming/piper.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/python-osc/default.nix     | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/audio/wyoming/piper.nix b/pkgs/tools/audio/wyoming/piper.nix
-index f53f684f6fac..32d21bfa4eaf 100644
---- a/pkgs/tools/audio/wyoming/piper.nix
-+++ b/pkgs/tools/audio/wyoming/piper.nix
-@@ -27,6 +27,11 @@ python3Packages.buildPythonApplication rec {
+diff --git a/pkgs/development/python-modules/python-osc/default.nix b/pkgs/development/python-modules/python-osc/default.nix
+index 500e6beb0b0e..681dff306b8d 100644
+--- a/pkgs/development/python-modules/python-osc/default.nix
++++ b/pkgs/development/python-modules/python-osc/default.nix
+@@ -1,18 +1,35 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++
++# build-system
++, setuptools
++
++# tests
++, pytestCheckHook
+ }:
  
-   nativeBuildInputs = with python3Packages; [
-     setuptools
-+    pythonRelaxDepsHook
+ buildPythonPackage rec {
+   pname = "python-osc";
+   version = "1.8.3";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-pc4bpWyNgt9Ryz8pRrXdM6cFInkazEuFZOYtKyCtnKo=";
+   };
+ 
+-  pythonImportsCheck = [ "pythonosc" ];
++  nativeBuildInputs = [
++    setuptools
 +  ];
 +
-+  pythonRelaxDeps = [
-+    "wyoming"
-   ];
++  pythonImportsCheck = [
++    "pythonosc"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
  
-   propagatedBuildInputs = with python3Packages; [
+   meta = with lib; {
+     description = "Open Sound Control server and client in pure python";

@@ -1,76 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pomerium: 0.23.0 -> 0.24.0
-Date: Mon, 27 Nov 2023 12:03:17 +0000
-Message-ID: <270404.patch.82b61410d875@nixpkgs.nixlore.dev>
-In-Reply-To: <270404@nixpkgs.nixlore.dev>
-References: <270404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfsam-basic: 5.0.3 -> 5.2.0
+Date: Mon, 27 Nov 2023 12:18:56 +0000
+Message-ID: <270405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270404/commits/82b61410d875b766b3ea3384093e7a216d073989
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270405
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/pomerium/default.nix  | 6 +++---
- pkgs/servers/http/pomerium/package.json | 8 ++++----
- pkgs/servers/http/pomerium/yarn-hash    | 2 +-
- 3 files changed, 8 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/http/pomerium/default.nix b/pkgs/servers/http/pomerium/default.nix
-index 29167c79f847..7221011d2c38 100644
---- a/pkgs/servers/http/pomerium/default.nix
-+++ b/pkgs/servers/http/pomerium/default.nix
-@@ -14,15 +14,15 @@ let
- in
- buildGoModule rec {
-   pname = "pomerium";
--  version = "0.23.0";
-+  version = "0.24.0";
-   src = fetchFromGitHub {
-     owner = "pomerium";
-     repo = "pomerium";
-     rev = "v${version}";
--    hash = "sha256-3q/dizGTuwg0GsyBklx9jPIfarDhAxIzXz7x8zFK0Ic=";
-+    hash = "sha256-MVyLHrVWpLVkvypMOZ7LvQJTGvawqb0/8fd2GbqC9Wk=";
-   };
- 
--  vendorHash = "sha256-fJg1fcnLQII5sybuamZBE5CHSOEg+zlee4Pvzt8yyA0=";
-+  vendorHash = "sha256-j/6bssSkZu6KXtaNsYPJhqoepn3SDcoJwz4Dn6dYEME=";
- 
-   ui = mkYarnPackage {
-     inherit version;
-diff --git a/pkgs/servers/http/pomerium/package.json b/pkgs/servers/http/pomerium/package.json
-index c19dd62fc5ff..4f81e118d85a 100644
---- a/pkgs/servers/http/pomerium/package.json
-+++ b/pkgs/servers/http/pomerium/package.json
-@@ -25,9 +25,9 @@
-     "@babel/core": "^7.0.0",
-     "@emotion/react": "^11.7.1",
-     "@emotion/styled": "^11.11.0",
--    "@fontsource/dm-mono": "^4.5.2",
--    "@fontsource/dm-sans": "^5.0.3",
--    "@mui/icons-material": "^5.3.1",
-+    "@fontsource/dm-mono": "^5.0.14",
-+    "@fontsource/dm-sans": "^5.0.13",
-+    "@mui/icons-material": "^5.14.9",
-     "@mui/material": "^5.4.0",
-     "luxon": "^2.5.2",
-     "markdown-to-jsx": "^7.2.1",
-@@ -48,7 +48,7 @@
-     "eslint-config-prettier": "^8.3.0",
-     "eslint-plugin-react": "^7.28.0",
-     "prettier": "^2.4.1",
--    "ts-node": "^10.4.0",
-+    "ts-node": "^10.9.1",
-     "typescript": "^5.1.3"
-   },
-   "prettier": {
-diff --git a/pkgs/servers/http/pomerium/yarn-hash b/pkgs/servers/http/pomerium/yarn-hash
-index 77b9664cec92..71760c6384c7 100644
---- a/pkgs/servers/http/pomerium/yarn-hash
-+++ b/pkgs/servers/http/pomerium/yarn-hash
-@@ -1 +1 @@
--0l9byvq09wjz66020nnzanfg2fhhg7bsvpi9rmip0zymgc1dc2z8
-+1cjwkdvg9rfp55674gns44xwi32ws8z57sa4ffb0zzgdgy2yx2zm
+Resolves https://github.com/NixOS/nixpkgs/pull/222992
+Additional manual change (bumping JDK) was needed.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270405
+base-commit: 2ba415365bf96897c882c0a5d34289702c3e36d0

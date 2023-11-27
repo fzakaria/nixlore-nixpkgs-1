@@ -1,39 +1,57 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] setzer: 61 -> 62
-Date: Mon, 27 Nov 2023 02:54:26 +0000
-Message-ID: <270331.patch.770c9bb52e41@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] treewide: use lib.warnIf instead of improvised alternatives
+Date: Mon, 27 Nov 2023 02:54:27 +0000
+Message-ID: <270331.patch.4bae1b322269@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/770c9bb52e41e2e508de9d0f38fc5a364d8616c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/4bae1b3222690f59b6ed582fafe3a0f871add39d
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cvfosammmm/Setzer/compare/v61...v62
 ---
- pkgs/applications/editors/setzer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/atlassian/confluence.nix | 8 +-------
+ pkgs/servers/atlassian/crowd.nix      | 8 +-------
+ 2 files changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/editors/setzer/default.nix b/pkgs/applications/editors/setzer/default.nix
-index 8da51bd97a62..bd69a865be0e 100644
---- a/pkgs/applications/editors/setzer/default.nix
-+++ b/pkgs/applications/editors/setzer/default.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
+index b6af64e984e7..b7196709b422 100644
+--- a/pkgs/servers/atlassian/confluence.nix
++++ b/pkgs/servers/atlassian/confluence.nix
+@@ -6,13 +6,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "setzer";
--  version = "61";
-+  version = "62";
+ assert withMysql -> (mysql_jdbc != null);
  
-   src = fetchFromGitHub {
-     owner = "cvfosammmm";
-     repo = "Setzer";
-     rev = "v${version}";
--    hash = "sha256-7qkQelB0Y+DBihhaYVVQjK66pk8p2Sjhno87bW554SY=";
-+    hash = "sha256-CynYWzFnsr5FoNwBlK4k8c+EE22NP0OrpEFrSiEtxUU=";
-   };
+-let
+-  optionalWarning = cond: msg:
+-    if cond then lib.warn msg
+-    else lib.id;
+-in
+-
+-optionalWarning (crowdProperties != null) "Using `crowdProperties` is deprecated!"
++lib.warnIf (crowdProperties != null) "Using `crowdProperties` is deprecated!"
+ (stdenvNoCC.mkDerivation rec {
+   pname = "atlassian-confluence";
+   version = "7.19.14";
+diff --git a/pkgs/servers/atlassian/crowd.nix b/pkgs/servers/atlassian/crowd.nix
+index 4544ea56ff21..6c87e3c07115 100644
+--- a/pkgs/servers/atlassian/crowd.nix
++++ b/pkgs/servers/atlassian/crowd.nix
+@@ -1,13 +1,7 @@
+ { lib, stdenv, fetchurl, home ? "/var/lib/crowd"
+ , port ? 8092, proxyUrl ? null, openidPassword ? "WILL_NEVER_BE_SET" }:
  
-   format = "other";
+-let
+-  optionalWarning = cond: msg:
+-    if cond then lib.warn msg
+-    else lib.id;
+-in
+-
+-optionalWarning (openidPassword != "WILL_NEVER_BE_SET") "Using `crowdProperties` is deprecated!"
++lib.warnIf (openidPassword != "WILL_NEVER_BE_SET") "Using `crowdProperties` is deprecated!"
+ (stdenv.mkDerivation rec {
+   pname = "atlassian-crowd";
+   version = "5.0.1";

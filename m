@@ -1,19 +1,27 @@
-From: "nonetrix" <nonetrix@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add rpath to libGLESv2.so from libANGLE
-Date: Mon, 27 Nov 2023 21:22:19 +0000
-Message-ID: <269345.c1828637215@nixpkgs.nixlore.dev>
-In-Reply-To: <269345@nixpkgs.nixlore.dev>
-References: <269345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
+Date: Mon, 27 Nov 2023 21:30:38 +0000
+Message-ID: <269551.rc1406770078@nixpkgs.nixlore.dev>
+In-Reply-To: <269551.patch.bf6f0d3cf4e1@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev> <269551.patch.bf6f0d3cf4e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269345#issuecomment-1828637215
-X-GitHub-Login: nonetrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1406770078
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm on nixos-unstable and for me, beeper, element and slack (all electron apps) are still not rendering correctly. I guess their packages have to be updated? 🤔
-> 
-> I know for at least Element it should be fixed now. Can you try deleting `~/.config/*/GPUCache` to see if it's just a manifestation of #244742?
+> diff --git a/nixos/modules/config/ldso.nix b/nixos/modules/config/ldso.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +      (mkIf pkgs.stdenv.isx86_64 (if isNull config.environment.ldso32 then [
+> +        "r /${libDir32}/${ldsoBasename32} - - - - -"
+> +      ] else [
+> +        "d /${libDir32} 0755 root root - -"
+> +        "L+ /${libDir32}/${ldsoBasename32} - - - - ${config.environment.ldso32}"
+> +      ]))
+> +    ];
+> +  };
 
-Didn't fix it in my case
+This is hard to read. Is there a reason why this isn't a ternary with some `optionals`?

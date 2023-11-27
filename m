@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudfoundry-cli: 8.7.4 -> 8.7.5
-Date: Mon, 27 Nov 2023 20:11:10 +0000
-Message-ID: <269162.merged.1701115870@nixpkgs.nixlore.dev>
-In-Reply-To: <269162@nixpkgs.nixlore.dev>
-References: <269162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebsockets: 4.3.2 -> 4.3.3
+Date: Mon, 27 Nov 2023 20:11:28 +0000
+Message-ID: <269111.merged.1701115888@nixpkgs.nixlore.dev>
+In-Reply-To: <269111@nixpkgs.nixlore.dev>
+References: <269111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269111
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49746225dcd9ec88b5f19586456213cb90524745.
+Merged into master as 79dd3f2ac59559a2cae682177e291c80f015c524.

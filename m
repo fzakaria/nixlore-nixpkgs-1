@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: add missing pyqrcode to otp component
-Date: Mon, 27 Nov 2023 17:14:08 +0000
-Message-ID: <270271.c1828277599@nixpkgs.nixlore.dev>
-In-Reply-To: <270271@nixpkgs.nixlore.dev>
-References: <270271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] slack: 4.34.121 -> 4.35.126
+Date: Mon, 27 Nov 2023 17:14:22 +0000
+Message-ID: <270451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270271#issuecomment-1828277599
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270451
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably add all packages used outside of components to `propagatedBuildInputs`.
+Bot-based backport to `release-23.11`, triggered by a label in #270440.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270451
+base-commit: 76c42dcda8948f0ac026b0dc8e925e4c3ceb55a9

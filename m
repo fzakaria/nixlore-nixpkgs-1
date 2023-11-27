@@ -1,64 +1,19 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "hartman8227" <hartman8227@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.clarifai-grpc: 9.10.0 -> 9.10.5
-Date: Mon, 27 Nov 2023 01:25:24 +0000
-Message-ID: <270317.patch.e873281367be@nixpkgs.nixlore.dev>
-In-Reply-To: <270317@nixpkgs.nixlore.dev>
-References: <270317@nixpkgs.nixlore.dev>
+Subject: Re: Package request: icloud-for-linux
+Date: Mon, 27 Nov 2023 01:25:26 +0000
+Message-ID: <270060.c1826991247@nixpkgs.nixlore.dev>
+In-Reply-To: <270060@nixpkgs.nixlore.dev>
+References: <270060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270317/commits/e873281367bebaedefabb315bfa53ed015019d34
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270060#issuecomment-1826991247
+X-GitHub-Login: hartman8227
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Clarifai/clarifai-python-grpc/compare/9.10.0...9.10.5
+Sorry if I've misrepresented what it is, but that is the effect. How it does this is beyond my current knowledge of computers. I drive trucks for a living.
 
-Changelog: https://github.com/Clarifai/clarifai-python-grpc/releases/tag/9.10.5
-(cherry picked from commit 219f5595b9ce61e86fec22703172f016dc26d831)
----
- .../python-modules/clarifai-grpc/default.nix  | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+If it's not possible to package this for nixos, any ideas on how I might get it running as is? Snapd also seems not to be currently available for Nixos. At least I haven't been able to find it yet. 
 
-diff --git a/pkgs/development/python-modules/clarifai-grpc/default.nix b/pkgs/development/python-modules/clarifai-grpc/default.nix
-index e6bff88f4321..4aa60582bfc4 100644
---- a/pkgs/development/python-modules/clarifai-grpc/default.nix
-+++ b/pkgs/development/python-modules/clarifai-grpc/default.nix
-@@ -1,7 +1,8 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , pythonOlder
-+, setuptools
- , googleapis-common-protos
- , grpcio
- , protobuf
-@@ -10,16 +11,22 @@
- 
- buildPythonPackage rec {
-   pname = "clarifai-grpc";
--  version = "9.10.0";
--  format = "setuptools";
-+  version = "9.10.5";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-8jx2OP1VcQtGmen58r1k/w7srjSJC/53sNxFrRm7IXs=";
-+  src = fetchFromGitHub {
-+    owner = "Clarifai";
-+    repo = "clarifai-python-grpc";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-lTvxafPdWET0p6dRnaTiOd8oPOjcRFZ45AtXkObNSBQ=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     googleapis-common-protos
-     grpcio
+Or should I give up running this on my laptop and do a workaround from my Ubuntu based NextCloud server?

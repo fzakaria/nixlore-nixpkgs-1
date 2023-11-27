@@ -1,15 +1,27 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
-Date: Mon, 27 Nov 2023 14:52:11 +0000
-Message-ID: <270429.c1827987666@nixpkgs.nixlore.dev>
-In-Reply-To: <270429@nixpkgs.nixlore.dev>
-References: <270429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: init at 0.1.4
+Date: Mon, 27 Nov 2023 14:52:35 +0000
+Message-ID: <270121.rc1406281546@nixpkgs.nixlore.dev>
+In-Reply-To: <270121.rc1405516799@nixpkgs.nixlore.dev>
+References: <270121@nixpkgs.nixlore.dev> <270121.rc1405516799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#issuecomment-1827987666
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270121#discussion_r1406281546
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why pipewire failed to build?
+> diff --git a/pkgs/by-name/sp/spacedrive/package.nix b/pkgs/by-name/sp/spacedrive/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +appimageTools.wrapType2 {
+> +  inherit name pname version src;
+> +
+> +  extraPkgs = pkgs:
+> +    (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ [ pkgs.libthai ];
+> +
+> +  extraInstallCommands = ''
+> +    # Installs .desktop files
+
+fun fact: `name` defaults to `${pname}-${version}`

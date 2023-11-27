@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bbenne10" <bbenne10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php81Extensions.apcu: 5.1.22 -> 5.1.23
-Date: Mon, 27 Nov 2023 01:19:09 +0000
-Message-ID: <270314.patch.ea4836f69ae2@nixpkgs.nixlore.dev>
-In-Reply-To: <270314@nixpkgs.nixlore.dev>
-References: <270314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-direnv: 2.4.0 -> 2.5.1
+Date: Mon, 27 Nov 2023 01:20:06 +0000
+Message-ID: <270305.r1749482713@nixpkgs.nixlore.dev>
+In-Reply-To: <270305@nixpkgs.nixlore.dev>
+References: <270305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270314/commits/ea4836f69ae2b8ba1b1980aa7f9584e9f30a234b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270305#pullrequestreview-1749482713
+X-GitHub-Login: bbenne10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/apcu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/php-packages/apcu/default.nix b/pkgs/development/php-packages/apcu/default.nix
-index ffb3ef3771bc..737ef933a8f4 100644
---- a/pkgs/development/php-packages/apcu/default.nix
-+++ b/pkgs/development/php-packages/apcu/default.nix
-@@ -1,7 +1,7 @@
- { buildPecl, lib, pcre2, fetchFromGitHub, php, fetchpatch }:
- 
- let
--  version = "5.1.22";
-+  version = "5.1.23";
- in buildPecl {
-   inherit version;
-   pname = "apcu";
-@@ -10,7 +10,7 @@ in buildPecl {
-     owner = "krakjoe";
-     repo = "apcu";
-     rev = "v${version}";
--    sha256 = "sha256-L4a+/kWT95a1Km+FzFNiAaBw8enU6k4ZiCFRErjj9o8=";
-+    sha256 = "sha256-UDKLLCCnYJj/lCD8ZkkDf2WYZMoIbcP75+0/IXo4vdQ=";
-   };
- 
-   patches = lib.optionals (lib.versionAtLeast php.version "8.3") [
+Reviewed-by: bbenne10 <bbenne10@users.noreply.github.com>

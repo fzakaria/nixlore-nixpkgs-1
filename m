@@ -1,128 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/76] python311Packages.mkdos-material: 9.3.1 -> 9.4.14
-Date: Mon, 27 Nov 2023 18:26:47 +0000
-Message-ID: <270457.patch.0098e30f3718@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/76] python311Packages.sqlalchemy: drop egg_info build tag
+Date: Mon, 27 Nov 2023 18:26:48 +0000
+Message-ID: <270457.patch.3e27df97a7c8@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/0098e30f3718301702d168b628fff36b6db0f760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/3e27df97a7c88c8508e8896c70baafa0ac1b1af2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/squidfunk/mkdocs-material/blob/9.4.14/CHANGELOG
-
-Fixes the build, which was failing due to missing runtime dependencies.
+This fixes the dist-info version, which is now at 2.0.21 instead of
+2.0.21.dev0.
 ---
- .../mkdocs-material/default.nix               | 46 ++++++++++++++++---
- 1 file changed, 40 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/mkdocs-material/default.nix b/pkgs/development/python-modules/mkdocs-material/default.nix
-index 59c433145b02..e8df6bbc8253 100644
---- a/pkgs/development/python-modules/mkdocs-material/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-material/default.nix
-@@ -1,54 +1,86 @@
- { lib
--, callPackage
- , buildPythonPackage
- , fetchFromGitHub
--, colorama
-+
-+# build-system
- , hatch-requirements-txt
- , hatch-nodejs-version
- , hatchling
-+, trove-classifiers
-+
-+# dependencies
-+, babel
-+, colorama
- , jinja2
- , markdown
- , mkdocs
- , mkdocs-material-extensions
-+, paginate
- , pygments
- , pymdown-extensions
- , pythonOlder
- , regex
- , requests
-+
-+# optional-dependencies
-+, mkdocs-minify-plugin
-+, mkdocs-redirects
-+, mkdocs-git-revision-date-localized-plugin
-+, pillow
-+, cairosvg
- }:
- 
- buildPythonPackage rec {
-   pname = "mkdocs-material";
--  version = "9.3.1";
--  format = "pyproject";
-+  version = "9.4.14";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "squidfunk";
--    repo = pname;
-+    repo = "mkdocs-material";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2Z1U71agXxkYp1OFYd/xInAfN5SVI9FQf39b8DkX10o=";
-+    hash = "sha256-oP0DeSRgoLx6boEOa3if5BitGXmJ11DoUVZK16Sjlwg=";
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index 95e357cabda9..5c000e9c7c80 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -52,6 +52,10 @@ buildPythonPackage rec {
+     hash = "sha256-ldBn+pdZfqnBKdYkOcG47ScH/hBgeJBeIvn1hCIBw/A=";
    };
  
-   nativeBuildInputs = [
-     hatch-requirements-txt
-     hatch-nodejs-version
-     hatchling
-+    trove-classifiers
-   ];
- 
-   propagatedBuildInputs = [
-+    babel
-     colorama
-     jinja2
-     markdown
-     mkdocs
-     mkdocs-material-extensions
-+    paginate
-     pygments
-     pymdown-extensions
-     regex
-     requests
-   ];
- 
-+  passthru.optional-dependencies = {
-+    recommended = [
-+      mkdocs-minify-plugin
-+      mkdocs-redirects
-+      # TODO: mkdocs-rss-plugin
-+    ];
-+    git = [
-+      # TODO: gmkdocs-git-committers-plugin
-+      mkdocs-git-revision-date-localized-plugin
-+    ];
-+    imaging = [
-+      cairosvg
-+      pillow
-+    ];
-+  };
++  postPatch = ''
++    sed -i '/tag_build = dev/d' setup.cfg
++  '';
 +
-   # No tests for python
-   doCheck = false;
- 
-@@ -57,7 +89,9 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/squidfunk/mkdocs-material/blob/${src.rev}/CHANGELOG";
-     description = "Material for mkdocs";
-+    downloadPage = "https://github.com/squidfunk/mkdocs-material";
-     homepage = "https://squidfunk.github.io/mkdocs-material/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dandellion ];
+   nativeBuildInputs =[
+     setuptools
+   ] ++ lib.optionals (!isPyPy) [

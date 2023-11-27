@@ -1,61 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.recurring-ical-events: 2.1.0 -> 2.1.1
-Date: Mon, 27 Nov 2023 00:34:46 +0000
-Message-ID: <270309.patch.37d23f6b9303@nixpkgs.nixlore.dev>
-In-Reply-To: <270309@nixpkgs.nixlore.dev>
-References: <270309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-23.11] deltachat-desktop: 1.41.4 -> 1.42.1
+Date: Mon, 27 Nov 2023 00:36:26 +0000
+Message-ID: <270310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270309/commits/37d23f6b9303fd43d85e445733d958d1c70db2d2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270310
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/niccokunzmann/python-recurring-ical-events/compare/v2.1.0...v2.1.1
+Bot-based backport to `release-23.11`, triggered by a label in #269801.
 
-Changelog: https://github.com/niccokunzmann/python-recurring-ical-events/blob/v2.1.1/README.rst#changelog
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- .../recurring-ical-events/default.nix              | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/recurring-ical-events/default.nix b/pkgs/development/python-modules/recurring-ical-events/default.nix
-index b6c20812d9cc..3ddc6bb4ccc9 100644
---- a/pkgs/development/python-modules/recurring-ical-events/default.nix
-+++ b/pkgs/development/python-modules/recurring-ical-events/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildPythonPackage
-+, pythonOlder
- , fetchFromGitHub
-+, setuptools
- , icalendar
- , pytz
- , python-dateutil
-@@ -13,17 +15,23 @@
- 
- buildPythonPackage rec {
-   pname = "recurring-ical-events";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
--  format = "setuptools";
-+  disabled = pythonOlder "3.7";
-+
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "niccokunzmann";
-     repo = "python-recurring-ical-events";
-     rev = "v${version}";
--    hash = "sha256-HNImooD6+hsMIfJX8LuHw1YyFIQNbY7dAjqdupPbhEE=";
-+    hash = "sha256-I5D4CAk0C60H2hMBV62gOaIRA+wYF2ORKxHfWustQz0=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     icalendar
-     pytz
+GitHub: https://github.com/NixOS/nixpkgs/pull/270310
+base-commit: 20fd38001f3a2763f3682ef4e8fe0a925728b3f9

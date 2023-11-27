@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Mon, 27 Nov 2023 20:34:42 +0000
-Message-ID: <269551.rc1406713335@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 20:38:01 +0000
+Message-ID: <269551.rc1406716414@nixpkgs.nixlore.dev>
 In-Reply-To: <269551.rc1406679726@nixpkgs.nixlore.dev>
 References: <269551@nixpkgs.nixlore.dev> <269551.rc1406679726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1406713335
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1406716414
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    system.activationScripts = mkMerge [
 
-Bit of a tangent but couldn't we turn such services into a generic pattern as a generic replacement for activationScripts?  
-You'd turn every activation script into its own service and the generic service starting thingy makes it work automatically without an interpreted script in the loop.
+I'm probably an idiot. I forgot `tmpfiles.d` has `r`. By emitting `r` rules when disabled and `L+` rules when enabled, it might just be good enough.

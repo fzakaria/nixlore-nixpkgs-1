@@ -1,94 +1,66 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.jsonschema-path: init at 0.3.2
-Date: Mon, 27 Nov 2023 03:52:27 +0000
-Message-ID: <270338.patch.5cf48ba409fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.openapi-spec-validator: 0.6.0 -> 0.7.1
+Date: Mon, 27 Nov 2023 03:52:28 +0000
+Message-ID: <270338.patch.a922d0fcc221@nixpkgs.nixlore.dev>
 In-Reply-To: <270338@nixpkgs.nixlore.dev>
 References: <270338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270338/commits/5cf48ba409fead187c110e5e04d50422381c8286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270338/commits/a922d0fcc221e262d7008240ec27f77700cd9cb1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../jsonschema-path/default.nix               | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/jsonschema-path/default.nix
+Diff: https://github.com/python-openapi/openapi-spec-validator/compare/refs/tags/0.6.0...0.7.1
 
-diff --git a/pkgs/development/python-modules/jsonschema-path/default.nix b/pkgs/development/python-modules/jsonschema-path/default.nix
-new file mode 100644
-index 000000000000..598b0fdf3e83
---- /dev/null
-+++ b/pkgs/development/python-modules/jsonschema-path/default.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, poetry-core
-+, pathable
-+, pyyaml
-+, referencing
-+, pytestCheckHook
-+, responses
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "jsonschema-path";
-+  version = "0.3.2";
-+
-+  disabled = pythonOlder "3.8";
-+
+Changelog: https://github.com/python-openapi/openapi-spec-validator/releases/tag/0.7.0
+           https://github.com/python-openapi/openapi-spec-validator/releases/tag/0.7.1
+---
+ .../openapi-spec-validator/default.nix               | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openapi-spec-validator/default.nix b/pkgs/development/python-modules/openapi-spec-validator/default.nix
+index 847a9fdcbddf..fc4789000ed8 100644
+--- a/pkgs/development/python-modules/openapi-spec-validator/default.nix
++++ b/pkgs/development/python-modules/openapi-spec-validator/default.nix
+@@ -9,7 +9,7 @@
+ # propagates
+ , importlib-resources
+ , jsonschema
+-, jsonschema-spec
++, jsonschema-path
+ , lazy-object-proxy
+ , openapi-schema-validator
+ 
+@@ -19,17 +19,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "openapi-spec-validator";
+-  version = "0.6.0";
+-  format = "pyproject";
++  version = "0.7.1";
 +  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "p1c2u";
-+    repo = "jsonschema-path";
-+    rev = version;
-+    hash = "sha256-HC0yfACKFIQEQoIa8/FUKyV8YS8TQ0BY7i3n9xCdKz8=";
-+  };
-+
-+  postPatch = ''
-+    sed -i '/--cov/d' pyproject.toml
-+  '';
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    pathable
-+    pyyaml
-+    referencing
-+  ];
-+
-+  pythonImportsCheck = [ "jsonschema_path" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    responses
-+  ];
-+
-+  meta = {
-+    description = "JSONSchema Spec with object-oriented paths";
-+    homepage = "https://github.com/p1c2u/jsonschema-path";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 147892d6d8af..070089df579d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5779,6 +5779,8 @@ self: super: with self; {
  
-   jsonschema = callPackage ../development/python-modules/jsonschema { };
+   disabled = pythonOlder "3.8";
  
-+  jsonschema-path = callPackage ../development/python-modules/jsonschema-path { };
-+
-   jsonschema-spec = callPackage ../development/python-modules/jsonschema-spec { };
+   # no tests via pypi sdist
+   src = fetchFromGitHub {
+-    owner = "p1c2u";
++    owner = "python-openapi";
+     repo = "openapi-spec-validator";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-sGr4dH6Twyi4OeCAXZiboN75dYZ6wJ0pWMzV9zOfee0=";
++    hash = "sha256-X0ePdHQeBSWjsCFQgCoNloQZRhKbvPBE43aavBppvmg=";
+   };
  
-   jsonschema-specifications = callPackage ../development/python-modules/jsonschema-specifications { };
+   postPatch = ''
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     jsonschema
+-    jsonschema-spec
++    jsonschema-path
+     lazy-object-proxy
+     openapi-schema-validator
+   ] ++ lib.optionals (pythonOlder "3.9") [

@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] devcontainer-cli: init at 0.53.0, nodePackages.node-pty: init at 1.0.0
-Date: Mon, 27 Nov 2023 15:06:44 +0000
-Message-ID: <267525.c1828015202@nixpkgs.nixlore.dev>
-In-Reply-To: <267525@nixpkgs.nixlore.dev>
-References: <267525@nixpkgs.nixlore.dev>
+Subject: Re: emacs: `withPackages` doesn't work with Doom Emacs
+Date: Mon, 27 Nov 2023 15:25:41 +0000
+Message-ID: <267548.c1828050446@nixpkgs.nixlore.dev>
+In-Reply-To: <267548@nixpkgs.nixlore.dev>
+References: <267548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267525#issuecomment-1828015202
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267548#issuecomment-1828050446
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Is there a way to run doom install in a test environment without changing my daily emacs config?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2994
+```sh
+$ cd $(mktemp -d)
+$ export HOME=$PWD
+```
+
+Also just fyi, this https://github.com/nix-community/nix-doom-emacs is a project that attempts to solve the doom installation declaratively.

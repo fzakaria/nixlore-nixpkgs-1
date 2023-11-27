@@ -1,51 +1,118 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dangerzone: init at 0.5.0
-Date: Mon, 27 Nov 2023 03:25:03 +0000
-Message-ID: <270336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dangerzone: init at 0.5.0
+Date: Mon, 27 Nov 2023 03:25:04 +0000
+Message-ID: <270336.patch.0ef0481ffa2b@nixpkgs.nixlore.dev>
+In-Reply-To: <270336@nixpkgs.nixlore.dev>
+References: <270336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270336/commits/0ef0481ffa2b76a79d0efe3b73ed92b5fa94a558
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds dangerzone, a tool to convert dangerous PDFs to safe ones.
-
-Homepage: https://dangerzone.rocks/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270336
-base-commit: f43ae9ce53ae527d619ade458985d97a54079059
+ pkgs/by-name/da/dangerzone/package.nix        | 59 +++++++++++++++++++
+ .../da/dangerzone/patch-resource-path.patch   | 26 ++++++++
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/da/dangerzone/package.nix
+ create mode 100644 pkgs/by-name/da/dangerzone/patch-resource-path.patch
+
+diff --git a/pkgs/by-name/da/dangerzone/package.nix b/pkgs/by-name/da/dangerzone/package.nix
+new file mode 100644
+index 000000000000..acdce0b0b01a
+--- /dev/null
++++ b/pkgs/by-name/da/dangerzone/package.nix
+@@ -0,0 +1,59 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "dangerzone";
++  version = "0.5.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "freedomofpress";
++    repo = "dangerzone";
++    rev = "v${version}";
++    hash = "sha256-t1KgdK5RsMu08cIEijJ5aag1dYMwlAXBQffo9SfS/Ss=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    python3.pkgs.poetry-core
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    appdirs
++    click
++    colorama
++    markdown
++    packaging
++    pyside6
++    pyxdg
++    requests
++  ];
++
++  patches = [
++    # patch resource path to look in $out instead of the python library path
++    ./patch-resource-path.patch
++  ];
++
++  resourcePath = "${placeholder "out"}/share";
++
++  postPatch = ''
++    substituteAllInPlace dangerzone/util.py
++  '';
++
++  postInstall = ''
++    cp -r $src/share $out/
++  '';
++
++  pythonImportsCheck = [ "dangerzone" ];
++
++  meta = {
++    description = "Take potentially dangerous PDFs, office documents, or images and convert them to safe PDFs";
++    homepage = "https://github.com/freedomofpress/dangerzone";
++    changelog = "https://github.com/freedomofpress/dangerzone/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ eclairevoyant ];
++    mainProgram = "dangerzone";
++  };
++}
+diff --git a/pkgs/by-name/da/dangerzone/patch-resource-path.patch b/pkgs/by-name/da/dangerzone/patch-resource-path.patch
+new file mode 100644
+index 000000000000..25475b8b60bf
+--- /dev/null
++++ b/pkgs/by-name/da/dangerzone/patch-resource-path.patch
+@@ -0,0 +1,26 @@
++From bc3dc0b63f7e4f029f8fce25891d2ce9724dfd80 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?=C3=A9clairevoyant?=
++ <848000+eclairevoyant@users.noreply.github.com>
++Date: Sun, 26 Nov 2023 21:58:38 -0500
++Subject: [PATCH] patch resource path
++
++---
++ dangerzone/util.py | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/dangerzone/util.py b/dangerzone/util.py
++index e19a174..cc37128 100644
++--- a/dangerzone/util.py
+++++ b/dangerzone/util.py
++@@ -37,7 +37,7 @@ def get_resource_path(filename: str) -> str:
++             app_path = bin_path.parent.parent
++             prefix = app_path.joinpath("Resources", "share")
++         elif platform.system() == "Linux":
++-            prefix = pathlib.Path(sys.prefix).joinpath("share", "dangerzone")
+++            prefix = pathlib.Path("@resourcePath@")
++         elif platform.system() == "Windows":
++             exe_path = pathlib.Path(sys.executable)
++             dz_install_path = exe_path.parent
++-- 
++2.42.0
++

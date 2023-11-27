@@ -1,44 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.bx-py-utils: 80 -> 88
-Date: Mon, 27 Nov 2023 01:46:34 +0000
-Message-ID: <270320.patch.a12f232582e5@nixpkgs.nixlore.dev>
-In-Reply-To: <270320@nixpkgs.nixlore.dev>
-References: <270320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.approvaltests: 10.0.0 -> 10.1.0
+Date: Mon, 27 Nov 2023 01:47:00 +0000
+Message-ID: <270313.c1827005681@nixpkgs.nixlore.dev>
+In-Reply-To: <270313@nixpkgs.nixlore.dev>
+References: <270313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270320/commits/a12f232582e5da06e0ab597db5f09df9be79799f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270313#issuecomment-1827005681
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/boxine/bx_py_utils/compare/refs/tags/v80...v88
----
- pkgs/development/python-modules/bx-py-utils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 270313` at 162c41e8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/bx-py-utils/default.nix b/pkgs/development/python-modules/bx-py-utils/default.nix
-index 6dd705585f3d..55d1c971cf21 100644
---- a/pkgs/development/python-modules/bx-py-utils/default.nix
-+++ b/pkgs/development/python-modules/bx-py-utils/default.nix
-@@ -14,17 +14,17 @@
- 
- buildPythonPackage rec {
-   pname = "bx-py-utils";
--  version = "80";
-+  version = "88";
- 
-   disabled = pythonOlder "3.9";
- 
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "boxine";
-     repo = "bx_py_utils";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ih0tqT+3fTTgncXz4bneo4OGT0jVhybdADTy1de5VqI=";
-+    hash = "sha256-Ds7Ljgp6OdbFkEWl1E0X03o0oJ/Nk8U3pO/ztK42DbY=";
-   };
- 
-   postPatch = ''
+  8 packages built successfully:
+
+- python310Packages.approval-utilities
+- python310Packages.approvaltests
+- python310Packages.robotframework-selenium2library
+- python310Packages.robotframework-seleniumlibrary
+- python311Packages.approval-utilities
+- python311Packages.approvaltests
+- python311Packages.robotframework-selenium2library
+- python311Packages.robotframework-seleniumlibrary
+
+--------
+
+Result of `nixpkgs-review pr 270313` at 162c41e8 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python310Packages.robotframework-selenium2library
+- python310Packages.robotframework-seleniumlibrary <https://gist.github.com/natsukium/61d6203acb9c9e49c7218cc04f7fc05b>
+- python311Packages.robotframework-selenium2library
+- python311Packages.robotframework-seleniumlibrary <https://gist.github.com/natsukium/d88b2a3fd3869a08391a3557bdac9bf5>
+
+  4 packages built successfully:
+
+- python310Packages.approval-utilities
+- python310Packages.approvaltests
+- python311Packages.approval-utilities
+- python311Packages.approvaltests

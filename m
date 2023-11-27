@@ -1,43 +1,20 @@
-From: "arthsmn" <arth.sh@proton.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newsraft: 0.21 -> 0.22
+Subject: [PATCH 0/1] [Backport release-23.11] ocamlPackages.caqti*: improve meta.license
 Date: Mon, 27 Nov 2023 09:45:36 +0000
-Message-ID: <270385.patch.fa07281c0b78@nixpkgs.nixlore.dev>
-In-Reply-To: <270385@nixpkgs.nixlore.dev>
-References: <270385@nixpkgs.nixlore.dev>
+Message-ID: <270386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270385/commits/fa07281c0b78c42ffc396a505a8dcfbc7fefcc5e
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270386
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix the repository name, as the release notes apply
+Bot-based backport to `release-23.11`, triggered by a label in #270352.
 
-update hash
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/ne/newsraft/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ne/newsraft/package.nix b/pkgs/by-name/ne/newsraft/package.nix
-index b18fcb43191b..0555f1f4b9b6 100644
---- a/pkgs/by-name/ne/newsraft/package.nix
-+++ b/pkgs/by-name/ne/newsraft/package.nix
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "newsraft";
--  version = "0.21";
-+  version = "0.22";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
--    owner = "grisha";
-+    owner = "newsraft";
-     repo = "newsraft";
-     rev = "newsraft-${version}";
--    hash = "sha256-vnLlozzPIk3F2U2ZvOClHnpmkXx4fc0pM1X4hFXM2Pg=";
-+    hash = "sha256-QjIADDk1PSZP89+G7B1Bpu3oTEAykD4RJYghZnMJKho=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/270386
+base-commit: 260cc445472a4607744a62d870f5816f3af0392b

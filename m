@@ -1,24 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "relief-melone" <relief-melone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: add mainProgram
-Date: Mon, 27 Nov 2023 12:58:26 +0000
-Message-ID: <270366.c1827786915@nixpkgs.nixlore.dev>
-In-Reply-To: <270366@nixpkgs.nixlore.dev>
-References: <270366@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild fails for multiple packages
+Date: Mon, 27 Nov 2023 13:01:58 +0000
+Message-ID: <270374.c1827792586@nixpkgs.nixlore.dev>
+In-Reply-To: <270374@nixpkgs.nixlore.dev>
+References: <270374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270366#issuecomment-1827786915
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270374#issuecomment-1827792586
+X-GitHub-Login: relief-melone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+Maybe one addition. I am also able to build my system again If I rollback the generation of nixpkgs to an older version. Here is the output of
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-270366-to-release-23.11 origin/release-23.11
-cd .worktree/backport-270366-to-release-23.11
-git switch --create backport-270366-to-release-23.11
-git cherry-pick -x 41974d5ed904a364dcf2f6251b1a25bb5aaa77c1
+> sudo nix-channel --list-generations (in my generation that was last working)
+
 ```
+  31   2023-11-05 20:45:04   
+  32   2023-11-14 14:27:02   
+  33   2023-11-21 20:57:05   (current)
+  34   2023-11-26 16:42:25   
+  35   2023-11-27 08:49:55   
+```
+
+Generation 34 is already showing the issues. So my guess is that a commit between the 21st and 26th saw that changes that cause my problems.

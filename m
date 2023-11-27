@@ -1,140 +1,38 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] qmenumodel: init at 0.9.1
-Date: Mon, 27 Nov 2023 02:53:42 +0000
-Message-ID: <270331.patch.9218434c94ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] qmenumodel: 0.9.1 -> 0.9.2
+Date: Mon, 27 Nov 2023 02:53:43 +0000
+Message-ID: <270331.patch.8838eb98b55f@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/9218434c94ff5d5d23607e00428c94a475681801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/8838eb98b55f27fdf1470ed43ba8ae7feee89b4d
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qmenumodel/default.nix          | 99 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +
- 2 files changed, 103 insertions(+)
- create mode 100644 pkgs/development/libraries/qmenumodel/default.nix
+ pkgs/development/libraries/qmenumodel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/qmenumodel/default.nix b/pkgs/development/libraries/qmenumodel/default.nix
-new file mode 100644
-index 000000000000..101fb1eeaaae
---- /dev/null
+index 101fb1eeaaae..a8d11529808f 100644
+--- a/pkgs/development/libraries/qmenumodel/default.nix
 +++ b/pkgs/development/libraries/qmenumodel/default.nix
-@@ -0,0 +1,99 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, gitUpdater
-+, testers
-+, cmake
-+, cmake-extras
-+, dbus
-+, dbus-test-runner
-+, glib
-+, pkg-config
-+, python3
-+, qtbase
-+, qtdeclarative
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "qmenumodel";
-+  version = "0.9.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "AyatanaIndicators";
-+    repo = "qmenumodel";
-+    rev = finalAttrs.version;
-+    hash = "sha256-cKolDRMamLWV8ASFLp1k0xslNAqVRCuM3/xvvBG98RI=";
-+  };
-+
-+  outputs = [ "out" "dev" ];
-+
-+  postPatch = ''
-+    substituteInPlace libqmenumodel/src/qmenumodel.pc.in \
-+      --replace "\''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@" "\''${prefix}/lib" \
-+      --replace "\''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@" "\''${prefix}/include"
-+
-+    substituteInPlace libqmenumodel/QMenuModel/CMakeLists.txt \
-+      --replace "\''${CMAKE_INSTALL_LIBDIR}/qt5/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}"
-+  '' + lib.optionalString finalAttrs.doCheck ''
-+    patchShebangs tests/{client,script}/*.py
-+  '';
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    cmake-extras
-+    glib
-+    qtbase
-+    qtdeclarative
-+  ];
-+
-+  nativeCheckInputs = [
-+    dbus
-+    dbus-test-runner
-+    (python3.withPackages (ps: with ps; [
-+      dbus-python
-+      pygobject3
-+    ]))
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  cmakeFlags = [
-+    "-DENABLE_TESTS=${lib.boolToString finalAttrs.doCheck}"
-+  ];
-+
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  # Tests have been flaky sometimes, hoping that not running in parallel helps
-+  enableParallelChecking = false;
-+
-+  preCheck = ''
-+    # Tests all need some Qt stuff
-+    export QT_PLUGIN_PATH=${lib.getBin qtbase}/${qtbase.qtPluginPrefix}
-+  '';
-+
-+  passthru = {
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    updateScript = gitUpdater { };
-+  };
-+
-+  meta = with lib; {
-+    description = "Qt5 renderer for Ayatana Indicators";
-+    longDescription = ''
-+      QMenuModel - a Qt/QML binding for GMenuModel
-+      (see http://developer.gnome.org/gio/unstable/GMenuModel.html)
-+    '';
-+    homepage = "https://github.com/AyatanaIndicators/qmenumodel";
-+    license = licenses.lgpl3Only;
-+    maintainers = teams.lomiri.members;
-+    platforms = platforms.linux;
-+    pkgConfigModules = [
-+      "qmenumodel"
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d405fcd2740..2bf9d0bb0ce2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24801,6 +24801,10 @@ with pkgs;
+@@ -16,13 +16,13 @@
  
-   qdjango = libsForQt5.callPackage ../development/libraries/qdjango { };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qmenumodel";
+-  version = "0.9.1";
++  version = "0.9.2";
  
-+  qmenumodel = libsForQt5.callPackage ../development/libraries/qmenumodel {
-+    inherit (lomiri) cmake-extras;
-+  };
-+
-   qoi = callPackage ../development/libraries/qoi { };
+   src = fetchFromGitHub {
+     owner = "AyatanaIndicators";
+     repo = "qmenumodel";
+     rev = finalAttrs.version;
+-    hash = "sha256-cKolDRMamLWV8ASFLp1k0xslNAqVRCuM3/xvvBG98RI=";
++    hash = "sha256-zbKAfq9R5fD2IqVYOAhy903QX1TDom9m6Ib2qpkFMak=";
+   };
  
-   qolibri = libsForQt5.callPackage ../applications/misc/qolibri { };
+   outputs = [ "out" "dev" ];

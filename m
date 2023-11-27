@@ -1,27 +1,15 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keyring-pass: init at 0.9.2
-Date: Mon, 27 Nov 2023 14:10:50 +0000
-Message-ID: <269409.rc1406219554@nixpkgs.nixlore.dev>
-In-Reply-To: <269409.rc1405566329@nixpkgs.nixlore.dev>
-References: <269409@nixpkgs.nixlore.dev> <269409.rc1405566329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
+Date: Mon, 27 Nov 2023 14:33:18 +0000
+Message-ID: <269551.c1827952890@nixpkgs.nixlore.dev>
+In-Reply-To: <269551@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269409#discussion_r1406219554
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1827952890
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keyring-pass/default.nix b/pkgs/development/python-modules/keyring-pass/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +, poetry-core
-> +, pythonOlder
-> +}:
-> +let
-> +  pname = "keyring-pass";
-> +  version = "0.8.1";
-> +  module_name = builtins.replaceStrings [ "-" ] [ "_" ] pname;
-> +in
-
-isn't `rec` kind of hard to follow antipattern?
+I rewrote it to use activation scripts (modeled after the one for `/usr/bin/env`) instead of `tmpfiles.d` rules, and also made the activation scripts shared between `stub-ld` and `nix-ld` through an intermediate option. So there's now also an option users can use to put any file they like in that location. The 32bit stub is also now still installed even when `nix-ld` is enabled, and the 32bit message doesn't suggest `nix-ld`, as it can't help for such executables.

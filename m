@@ -1,12 +1,12 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chromium: add rpath to libGLESv2.so from libANGLE
-Date: Mon, 27 Nov 2023 12:57:42 +0000
-Message-ID: <269345.c1827785728@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 12:57:43 +0000
+Message-ID: <269345.c1827785755@nixpkgs.nixlore.dev>
 In-Reply-To: <269345@nixpkgs.nixlore.dev>
 References: <269345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269345#issuecomment-1827785728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269345#issuecomment-1827785755
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

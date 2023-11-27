@@ -1,49 +1,92 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: some clean up
-Date: Mon, 27 Nov 2023 18:10:52 +0000
-Message-ID: <270456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] home-assistant: migrate to pythonRelaxDepsHook
+Date: Mon, 27 Nov 2023 18:10:53 +0000
+Message-ID: <270456.patch.cbbbee5ce3f3@nixpkgs.nixlore.dev>
+In-Reply-To: <270456@nixpkgs.nixlore.dev>
+References: <270456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270456/commits/cbbbee5ce3f3deb416c7a495f627233eb8235a1c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes: #270271
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Mutating the resulting wheel, which has a more stable format, is the
+better solution, than the homegrown sed expression we used up until now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270456
-base-commit: 491af1f1cc28df11dfbff049da4134c37d58aee9
+ pkgs/servers/home-assistant/default.nix | 50 ++++++++++++-------------
+ 1 file changed, 23 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 1c5f52588e46..4b0b4ee83b66 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -352,10 +352,32 @@ in python.pkgs.buildPythonApplication rec {
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [
++    pythonRelaxDepsHook
+     setuptools
+     wheel
+   ];
+ 
++  pythonRelaxDeps = [
++    "aiohttp"
++    "attrs"
++    "awesomeversion"
++    "bcrypt"
++    "ciso8601"
++    "cryptography"
++    "home-assistant-bluetooth"
++    "httpx"
++    "ifaddr"
++    "orjson"
++    "pip"
++    "PyJWT"
++    "pyOpenSSL"
++    "PyYAML"
++    "requests"
++    "typing-extensions"
++    "voluptuous-serialize"
++    "yarl"
++  ];
++
+   # copy tests early, so patches apply as they would to the git repo
+   prePatch = ''
+     cp --no-preserve=mode --recursive ${gitSrc}/tests ./
+@@ -374,33 +396,7 @@ in python.pkgs.buildPythonApplication rec {
+     })
+   ];
+ 
+-  postPatch = let
+-    relaxedConstraints = [
+-      "aiohttp"
+-      "attrs"
+-      "awesomeversion"
+-      "bcrypt"
+-      "ciso8601"
+-      "cryptography"
+-      "home-assistant-bluetooth"
+-      "httpx"
+-      "ifaddr"
+-      "orjson"
+-      "pip"
+-      "PyJWT"
+-      "pyOpenSSL"
+-      "PyYAML"
+-      "requests"
+-      "typing-extensions"
+-      "voluptuous-serialize"
+-      "yarl"
+-    ];
+-  in ''
+-    sed -r -i \
+-      ${lib.concatStringsSep "\n" (map (package:
+-        ''-e 's/${package}[<>=]+.*/${package}",/g' \''
+-      ) relaxedConstraints)}
+-      pyproject.toml
++  postPatch = ''
+     substituteInPlace tests/test_config.py --replace '"/usr"' '"/build/media"'
+ 
+     sed -i 's/setuptools[~=]/setuptools>/' pyproject.toml

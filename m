@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peg: 0.1.18 -> 0.1.19
-Date: Mon, 27 Nov 2023 19:52:38 +0000
-Message-ID: <269116.merged.1701114758@nixpkgs.nixlore.dev>
-In-Reply-To: <269116@nixpkgs.nixlore.dev>
-References: <269116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
+Date: Mon, 27 Nov 2023 19:56:52 +0000
+Message-ID: <269551.rc1406679726@nixpkgs.nixlore.dev>
+In-Reply-To: <269551.patch.bf6f0d3cf4e1@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev> <269551.patch.bf6f0d3cf4e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269116
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1406679726
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c285f35e4fa593266c358a8dae0258f5ca48010.
+> diff --git a/nixos/modules/config/ldso.nix b/nixos/modules/config/ldso.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  config = {
+> +    assertions = [
+> +      { assertion = isNull config.environment.ldso32 || pkgs.stdenv.isx86_64;
+> +        message = "Option environment.ldso32 currently only works on x86_64.";
+> +      }
+> +    ];
+> +
+> +    system.activationScripts = mkMerge [
+
+@nikstur is currently working on removing activationScripts wherever possible (https://github.com/NixOS/nixpkgs/issues/267982). We probably shouldn't introduce any new ones.

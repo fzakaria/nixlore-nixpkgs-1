@@ -1,22 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mtzanidakis" <mtzanidakis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-tqdm: init at 4.66.0.5
-Date: Mon, 27 Nov 2023 15:47:32 +0000
-Message-ID: <270435.c1828093633@nixpkgs.nixlore.dev>
-In-Reply-To: <270435@nixpkgs.nixlore.dev>
-References: <270435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cups-brother-hl1210w: fix ppd symlink path
+Date: Mon, 27 Nov 2023 15:49:33 +0000
+Message-ID: <270437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270435#issuecomment-1828093633
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270437
+X-GitHub-Login: mtzanidakis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 270435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  4 packages built:
+Move the symlink of the PPD file to the CUPS model directory.
 
-- python310Packages.types-tqdm
-- python310Packages.types-tqdm.dist
-- python311Packages.types-tqdm
-- python311Packages.types-tqdm.dist
+Fixes #269142.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270437
+base-commit: c948d8fc4e2b57d38fcfd6610d7ea0c4f2a26677

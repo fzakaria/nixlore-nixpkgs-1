@@ -1,15 +1,17 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
-Date: Mon, 27 Nov 2023 14:45:52 +0000
-Message-ID: <270429.c1827975637@nixpkgs.nixlore.dev>
-In-Reply-To: <270429@nixpkgs.nixlore.dev>
-References: <270429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisgd: 0.3.7 -> 0.4.0
+Date: Mon, 27 Nov 2023 14:46:35 +0000
+Message-ID: <270291.r1750613038@nixpkgs.nixlore.dev>
+In-Reply-To: <270291@nixpkgs.nixlore.dev>
+References: <270291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#issuecomment-1827975637
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270291#pullrequestreview-1750613038
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build jellyfin-ffmpeg
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

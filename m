@@ -1,64 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/76] python311Packages.cryptography: 41.0.3 -> 41.0.7
-Date: Mon, 27 Nov 2023 18:26:57 +0000
-Message-ID: <270457.patch.6e7748737438@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/76] home-assistant: relax lru-dict constraint, clean up
+Date: Mon, 27 Nov 2023 18:26:58 +0000
+Message-ID: <270457.patch.4faa96d30d6d@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/6e77487374385f8b7090cd8bf2a227fcb49ac277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/4faa96d30d6d5df5640fbacb5f1d583ffe0223d7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pyca/cryptography/blob/41.0.7/CHANGELOG.rst
-
-Fixes: CVE-2023-49083
 ---
- pkgs/development/python-modules/cryptography/default.nix | 8 ++++----
- pkgs/development/python-modules/cryptography/vectors.nix | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 21 ++++-----------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index aa762e315c13..be482855878f 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -29,20 +29,20 @@ let
- in
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "41.0.3"; # Also update the hash in vectors.nix
-+  version = "41.0.7"; # Also update the hash in vectors.nix
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 7f6fca8a090b..021c9d89d367 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -332,7 +332,7 @@ in python.pkgs.buildPythonApplication rec {
    format = "pyproject";
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-bRknQRE+9eMNidy1uVbvThV48wRwhwG4tz044+FGHzQ=";
-+    hash = "sha256-E/k86b6oAWwlOzSvxr1qdZk+XEBnLtVAWpyDLw1KALw=";
-   };
+   # check REQUIRED_PYTHON_VER in homeassistant/const.py
+-  disabled = python.pythonOlder "3.10";
++  disabled = python.pythonOlder "3.11";
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     sourceRoot = "${pname}-${version}/${cargoRoot}";
-     name = "${pname}-${version}";
--    hash = "sha256-LQu7waympGUs+CZun2yDQd2gUUAgyisKBG5mddrfSo0=";
-+    hash = "sha256-VeZhKisCPDRvmSjGNwCgJJeVj65BZ0Ge+yvXbZw86Rw=";
-   };
+   # don't try and fail to strip 6600+ python files, it takes minutes!
+   dontStrip = true;
+@@ -354,28 +354,13 @@ in python.pkgs.buildPythonApplication rec {
+   nativeBuildInputs = with python.pkgs; [
+     pythonRelaxDepsHook
+     setuptools
+-    wheel
+   ];
  
-   postPatch = ''
-diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
-index ff8bfa05ed51..753a73abe93a 100644
---- a/pkgs/development/python-modules/cryptography/vectors.nix
-+++ b/pkgs/development/python-modules/cryptography/vectors.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "cryptography_vectors";
-     inherit version;
--    hash = "sha256-gN4EUsSzT1b1UY6B69dba5BfVyiq7VIdQuQfTryKQ/s=";
-+    hash = "sha256-ezb5drbljMGAExDhyTxYTGU503Haf4U47dj8Rj3IDVs=";
-   };
+   pythonRelaxDeps = [
+-    "aiohttp"
+-    "attrs"
+-    "awesomeversion"
+-    "bcrypt"
+     "ciso8601"
+     "cryptography"
+-    "home-assistant-bluetooth"
+-    "httpx"
+-    "ifaddr"
++    "lru-dict"
+     "orjson"
+-    "pip"
+-    "PyJWT"
+-    "pyOpenSSL"
+-    "PyYAML"
+-    "requests"
+-    "typing-extensions"
+-    "voluptuous-serialize"
+-    "yarl"
+   ];
  
-   nativeBuildInputs = [
+   # copy tests early, so patches apply as they would to the git repo
+@@ -481,6 +466,8 @@ in python.pkgs.buildPythonApplication rec {
+     "--deselect tests/test_config.py::test_merge"
+     # AssertionError: assert 'WARNING' not in '2023-11-10 ...nt abc[L]>\n'"
+     "--deselect=tests/helpers/test_script.py::test_multiple_runs_repeat_choose"
++    # SystemError: PyThreadState_SetAsyncExc failed
++    "--deselect=tests/helpers/test_template.py::test_template_timeout"
+     # tests are located in tests/
+     "tests"
+   ];

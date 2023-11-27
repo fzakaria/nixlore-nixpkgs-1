@@ -1,17 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81Extensions.blackfire: 1.91.0 -> 1.92.0
-Date: Mon, 27 Nov 2023 08:29:26 +0000
-Message-ID: <270327.r1749880776@nixpkgs.nixlore.dev>
-In-Reply-To: <270327@nixpkgs.nixlore.dev>
-References: <270327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.(has|)attrByPath: Don't needlessly allocate lists in loop
+Date: Mon, 27 Nov 2023 08:33:43 +0000
+Message-ID: <270133.merged.1701074023@nixpkgs.nixlore.dev>
+In-Reply-To: <270133@nixpkgs.nixlore.dev>
+References: <270133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270327#pullrequestreview-1749880776
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270133
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Merged into master as bbb4adee2f9bb15d85ea0670db12f85ba85c94d3.

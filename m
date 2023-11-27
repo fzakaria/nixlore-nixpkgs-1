@@ -1,45 +1,17 @@
-From: "figsoda" <figsoda@pm.me>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gql: 0.8.0 -> 0.9.0
-Date: Mon, 27 Nov 2023 22:11:32 +0000
-Message-ID: <270501.patch.f84656d4251a@nixpkgs.nixlore.dev>
-In-Reply-To: <270501@nixpkgs.nixlore.dev>
-References: <270501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlander: drop
+Date: Mon, 27 Nov 2023 22:13:32 +0000
+Message-ID: <270480.r1751490382@nixpkgs.nixlore.dev>
+In-Reply-To: <270480@nixpkgs.nixlore.dev>
+References: <270480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270501/commits/f84656d4251a3456ee6c95130a0123e4928d273d
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270480#pullrequestreview-1751490382
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AmrDeveloper/GQL/compare/0.8.0...0.9.0
+Approved.
 
-Changelog: https://github.com/AmrDeveloper/GQL/releases/tag/0.9.0
----
- pkgs/applications/version-management/gql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/gql/default.nix b/pkgs/applications/version-management/gql/default.nix
-index 60a093e1c80b..02a90ab2ec7c 100644
---- a/pkgs/applications/version-management/gql/default.nix
-+++ b/pkgs/applications/version-management/gql/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gql";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "AmrDeveloper";
-     repo = "GQL";
-     rev = version;
--    hash = "sha256-+f/OMU8fwwnlm8zTyE5XyIzfFwIB917tH9jaqSW8Skg=";
-+    hash = "sha256-A9gjCuWIRdNQhMjdRIH0B5cXGZAPQxK+qYSNI5WGZec=";
-   };
- 
--  cargoHash = "sha256-A3o9OE8VO7z04WmbZL2rvlZRN/ZHOIGklKZQgiFSfxE=";
-+  cargoHash = "sha256-aA7YPUKlBhfIBvT4D6zgZ8+lKNNazsVwGJC5VETAzOY=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Reviewed-by: name-snrl <name-snrl@users.noreply.github.com>

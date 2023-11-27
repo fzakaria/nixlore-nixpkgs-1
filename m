@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neocmakelsp: 0.6.8 -> 0.6.11
-Date: Mon, 27 Nov 2023 20:01:55 +0000
-Message-ID: <269572.merged.1701115315@nixpkgs.nixlore.dev>
-In-Reply-To: <269572@nixpkgs.nixlore.dev>
-References: <269572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages: bump the default 11 -> 12
+Date: Mon, 27 Nov 2023 20:06:18 +0000
+Message-ID: <269639.c1828509216@nixpkgs.nixlore.dev>
+In-Reply-To: <269639@nixpkgs.nixlore.dev>
+References: <269639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269572
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269639#issuecomment-1828509216
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d46bc7866ac921278ead4f8690d83d31f5a1c00.
+TensorRT still works as of commit c32e6209f3d96e839bbdc7e97d7108ac455ac4bd.  Python 3.10 is still the latest version that TensorRT supports.  (If I try to use `python311`, the TensorRT derivation fails to build because there is no corresponding wheel file in the TensorRT tarball.)

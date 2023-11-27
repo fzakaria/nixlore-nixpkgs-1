@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remnote: 1.12.64 -> 1.13.0
-Date: Mon, 27 Nov 2023 17:18:17 +0000
-Message-ID: <269642.c1828284194@nixpkgs.nixlore.dev>
-In-Reply-To: <269642@nixpkgs.nixlore.dev>
-References: <269642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 1.3.0 -> 1.4.0
+Date: Mon, 27 Nov 2023 17:54:48 +0000
+Message-ID: <269634.merged.1701107688@nixpkgs.nixlore.dev>
+In-Reply-To: <269634@nixpkgs.nixlore.dev>
+References: <269634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269642#issuecomment-1828284194
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269634
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, please rebase on top of master instead of merging master into your feature branch.
+Merged into master as 491af1f1cc28df11dfbff049da4134c37d58aee9.

@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.backports-entry-points-selectable: 1.2.0 -> 1.3.0
-Date: Mon, 27 Nov 2023 23:16:42 +0000
-Message-ID: <270513.patch.3a2540577635@nixpkgs.nixlore.dev>
-In-Reply-To: <270513@nixpkgs.nixlore.dev>
-References: <270513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 27 Nov 2023 23:20:05 +0000
+Message-ID: <270429.r1751597400@nixpkgs.nixlore.dev>
+In-Reply-To: <270429@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270513/commits/3a2540577635aae31315cf9d07ca5c0868a9cff7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#pullrequestreview-1751597400
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../backports-entry-points-selectable/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
-index 669f997f6e86..ea57e4887bff 100644
---- a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
-+++ b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "backports-entry-points-selectable";
--  version = "1.2.0";
-+  version = "1.3.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "backports.entry_points_selectable";
-     inherit version;
--    hash = "sha256-Rwb1kXllfKfB0yWlQ+4TcPj0YzH0MrysYvqyQv3wr6U=";
-+    hash = "sha256-F6i0SucA+6VIaG3SdN3JHAYDcVZc1jgGwgodM5EXRuY=";
-   };
- 
-   nativeBuildInputs = [
+Using [6ea3a51](https://github.com/NixOS/nixpkgs/pull/270429/commits/6ea3a511ef86e08c99f2fff69d8915b491ce1a5c) I can build `jellyfin-ffmpeg`, Jellyfin transcodes.
+
+I can not speak to any potential impact of changing `nv-codec-headers-11` to `nv-codec-headers-12` in general.
+
+Reviewed-by: justinas <justinas@users.noreply.github.com>

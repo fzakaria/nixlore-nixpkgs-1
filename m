@@ -1,46 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] treewide: /lib/libexec -> /libexec
-Date: Mon, 27 Nov 2023 02:54:43 +0000
-Message-ID: <270331.patch.54c8998ba18d@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] postgresql12JitPackages.pgrouting: 3.5.1 -> 3.6.0
+Date: Mon, 27 Nov 2023 02:54:44 +0000
+Message-ID: <270331.patch.f3530d0ddb6f@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/54c8998ba18d253786b1fd56a712c92693151b4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/f3530d0ddb6fc100f318e80906a79747ade52800
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/lib/libexec doesn't exist.
 ---
- nixos/modules/i18n/input-method/ibus.nix | 2 +-
- nixos/modules/programs/environment.nix   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pgrouting.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
-index 2a35afad2ac7..a81ce828b13d 100644
---- a/nixos/modules/i18n/input-method/ibus.nix
-+++ b/nixos/modules/i18n/input-method/ibus.nix
-@@ -47,7 +47,7 @@ in
-       panel = mkOption {
-         type = with types; nullOr path;
-         default = null;
--        example = literalExpression ''"''${pkgs.plasma5Packages.plasma-desktop}/lib/libexec/kimpanel-ibus-panel"'';
-+        example = literalExpression ''"''${pkgs.plasma5Packages.plasma-desktop}/libexec/kimpanel-ibus-panel"'';
-         description = lib.mdDoc "Replace the IBus panel with another panel.";
-       };
-     };
-diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
-index 6cf9257d035a..8ac723f42f61 100644
---- a/nixos/modules/programs/environment.nix
-+++ b/nixos/modules/programs/environment.nix
-@@ -45,7 +45,7 @@ in
-         GTK_PATH = [ "/lib/gtk-2.0" "/lib/gtk-3.0" "/lib/gtk-4.0" ];
-         XDG_CONFIG_DIRS = [ "/etc/xdg" ];
-         XDG_DATA_DIRS = [ "/share" ];
--        LIBEXEC_PATH = [ "/lib/libexec" ];
-+        LIBEXEC_PATH = [ "/libexec" ];
-       };
+diff --git a/pkgs/servers/sql/postgresql/ext/pgrouting.nix b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
+index 51cef6b3f490..42f8fcdb3758 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgrouting.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
+@@ -2,7 +2,7 @@
  
-     environment.pathsToLink = [ "/lib/gtk-2.0" "/lib/gtk-3.0" "/lib/gtk-4.0" ];
+ stdenv.mkDerivation rec {
+   pname = "pgrouting";
+-  version = "3.5.1";
++  version = "3.6.0";
+ 
+   nativeBuildInputs = [ cmake perl ];
+   buildInputs = [ postgresql boost ];
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     owner  = "pgRouting";
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "sha256-X7ZXGPUkhPDBB2QpUGfqDTgOairkYZF78Ol0XEAmxD8=";
++    sha256 = "sha256-FOHIQzL8tmSWllCTzQkuGOiqk47S+HTB8aEpAC30YNk=";
+   };
+ 
+   installPhase = ''

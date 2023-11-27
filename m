@@ -1,61 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python311Packages.recurring-ical-events: 2.1.0 -> 2.1.1
-Date: Mon, 27 Nov 2023 02:55:13 +0000
-Message-ID: <270331.patch.37d23f6b9303@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] php81Extensions.apcu: 5.1.22 -> 5.1.23
+Date: Mon, 27 Nov 2023 02:55:14 +0000
+Message-ID: <270331.patch.ea4836f69ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/37d23f6b9303fd43d85e445733d958d1c70db2d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/ea4836f69ae2b8ba1b1980aa7f9584e9f30a234b
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/niccokunzmann/python-recurring-ical-events/compare/v2.1.0...v2.1.1
-
-Changelog: https://github.com/niccokunzmann/python-recurring-ical-events/blob/v2.1.1/README.rst#changelog
 ---
- .../recurring-ical-events/default.nix              | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/php-packages/apcu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/recurring-ical-events/default.nix b/pkgs/development/python-modules/recurring-ical-events/default.nix
-index b6c20812d9cc..3ddc6bb4ccc9 100644
---- a/pkgs/development/python-modules/recurring-ical-events/default.nix
-+++ b/pkgs/development/python-modules/recurring-ical-events/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildPythonPackage
-+, pythonOlder
- , fetchFromGitHub
-+, setuptools
- , icalendar
- , pytz
- , python-dateutil
-@@ -13,17 +15,23 @@
+diff --git a/pkgs/development/php-packages/apcu/default.nix b/pkgs/development/php-packages/apcu/default.nix
+index ffb3ef3771bc..737ef933a8f4 100644
+--- a/pkgs/development/php-packages/apcu/default.nix
++++ b/pkgs/development/php-packages/apcu/default.nix
+@@ -1,7 +1,7 @@
+ { buildPecl, lib, pcre2, fetchFromGitHub, php, fetchpatch }:
  
- buildPythonPackage rec {
-   pname = "recurring-ical-events";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
--  format = "setuptools";
-+  disabled = pythonOlder "3.7";
-+
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "niccokunzmann";
-     repo = "python-recurring-ical-events";
+ let
+-  version = "5.1.22";
++  version = "5.1.23";
+ in buildPecl {
+   inherit version;
+   pname = "apcu";
+@@ -10,7 +10,7 @@ in buildPecl {
+     owner = "krakjoe";
+     repo = "apcu";
      rev = "v${version}";
--    hash = "sha256-HNImooD6+hsMIfJX8LuHw1YyFIQNbY7dAjqdupPbhEE=";
-+    hash = "sha256-I5D4CAk0C60H2hMBV62gOaIRA+wYF2ORKxHfWustQz0=";
+-    sha256 = "sha256-L4a+/kWT95a1Km+FzFNiAaBw8enU6k4ZiCFRErjj9o8=";
++    sha256 = "sha256-UDKLLCCnYJj/lCD8ZkkDf2WYZMoIbcP75+0/IXo4vdQ=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     icalendar
-     pytz
+   patches = lib.optionals (lib.versionAtLeast php.version "8.3") [

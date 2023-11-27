@@ -1,19 +1,20 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emote: don't depend on dev outputs
-Date: Mon, 27 Nov 2023 04:14:14 +0000
-Message-ID: <270268.r1749579967@nixpkgs.nixlore.dev>
-In-Reply-To: <270268@nixpkgs.nixlore.dev>
-References: <270268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] preload: init at 0.6.4
+Date: Mon, 27 Nov 2023 04:14:53 +0000
+Message-ID: <270342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270268#pullrequestreview-1749579967
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270342
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #260902.
 
-lgtm
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: emilytrau <emilytrau@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270342
+base-commit: d4e995928f8d3b17ce37f40e9c6407b5be00e0b4

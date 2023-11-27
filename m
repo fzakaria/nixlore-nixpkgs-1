@@ -1,15 +1,17 @@
-From: "svenihoney" <svenihoney@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 6.2.3105.58 -> 6.4.3160.42
-Date: Mon, 27 Nov 2023 07:49:54 +0000
-Message-ID: <267621.c1827288821@nixpkgs.nixlore.dev>
-In-Reply-To: <267621@nixpkgs.nixlore.dev>
-References: <267621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aaaaxy: 1.4.72 -> 1.4.101
+Date: Mon, 27 Nov 2023 07:50:25 +0000
+Message-ID: <267556.c1827289455@nixpkgs.nixlore.dev>
+In-Reply-To: <267556@nixpkgs.nixlore.dev>
+References: <267556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267621#issuecomment-1827288821
-X-GitHub-Login: svenihoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267556#issuecomment-1827289455
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meanwhile 6.4.3160.44-1 is the most up-to-date version. Where is the problem to merge this?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1257

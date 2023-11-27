@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Auto update/trunk ng
-Date: Mon, 27 Nov 2023 14:19:19 +0000
-Message-ID: <269650.merged.1701094759@nixpkgs.nixlore.dev>
-In-Reply-To: <269650@nixpkgs.nixlore.dev>
-References: <269650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awscli2: 2.13.33 -> 2.13.38
+Date: Mon, 27 Nov 2023 14:35:44 +0000
+Message-ID: <269947.rc1406257029@nixpkgs.nixlore.dev>
+In-Reply-To: <269947.rc1405311882@nixpkgs.nixlore.dev>
+References: <269947@nixpkgs.nixlore.dev> <269947.rc1405311882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269650
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269947#discussion_r1406257029
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1a4dc76fb85610173b79918afe8be03719b9184.
+> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+> @@ -138,7 +138,7 @@ with py.pkgs; buildPythonApplication rec {
+>  
+>    meta = with lib; {
+>      description = "Unified tool to manage your AWS services";
+> -    homepage = "https://docs.aws.amazon.com/cli/latest/userguide/";
+> +    homepage = "http://aws.amazon.com/cli/";
+
+Oops, fixed. Thanks for the review!

@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nix-output-monitor: 2.0.0.7 -> 2.1.1
-Date: Mon, 27 Nov 2023 12:42:02 +0000
-Message-ID: <270408.merged.1701088922@nixpkgs.nixlore.dev>
-In-Reply-To: <270408@nixpkgs.nixlore.dev>
-References: <270408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] mupdf: 1.23.5 -> 1.23.6
+Date: Mon, 27 Nov 2023 12:43:47 +0000
+Message-ID: <270154.r1750345617@nixpkgs.nixlore.dev>
+In-Reply-To: <270154@nixpkgs.nixlore.dev>
+References: <270154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270408
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270154#pullrequestreview-1750345617
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as fa1c8834c9fe613fe3f84d6c524bb1779e50cd6e.
+Approved.
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>

@@ -1,50 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] navidrome: 0.50.0 -> 0.50.1
-Date: Mon, 27 Nov 2023 02:54:30 +0000
-Message-ID: <270331.patch.335893e573cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] dippi: 4.0.2 -> 4.0.6
+Date: Mon, 27 Nov 2023 02:54:31 +0000
+Message-ID: <270331.patch.9151e53703dc@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/335893e573cf9fda889eb1803d78cb3e65fca79b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/9151e53703dc9b62e85c011887071d9d391bac36
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/misc/navidrome/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/graphics/dippi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-index 70e93501e12c..8c3b00857b4c 100644
---- a/pkgs/servers/misc/navidrome/default.nix
-+++ b/pkgs/servers/misc/navidrome/default.nix
-@@ -17,23 +17,23 @@
+diff --git a/pkgs/tools/graphics/dippi/default.nix b/pkgs/tools/graphics/dippi/default.nix
+index 9e3cc25327f8..1a094c2750e2 100644
+--- a/pkgs/tools/graphics/dippi/default.nix
++++ b/pkgs/tools/graphics/dippi/default.nix
+@@ -17,13 +17,13 @@
  
- buildGoModule rec {
-   pname = "navidrome";
--  version = "0.50.0";
-+  version = "0.50.1";
+ stdenv.mkDerivation rec {
+   pname = "dippi";
+-  version = "4.0.2";
++  version = "4.0.6";
  
    src = fetchFromGitHub {
-     owner = "navidrome";
-     repo = "navidrome";
-     rev = "v${version}";
--    hash = "sha256-NcAyr0X4a4dG9KAUW5oV2hR/uT0o1pZx7z2LRMm8RDY=";
-+    hash = "sha256-mbjc5fznJZmZrY1Rd+57ABN55Hyzg1XqZR/qwtesRIg=";
-   };
- 
--  vendorHash = "sha256-aAJjDFnacY6A0fdODSJiFkeA8Gb9VCirUB3RcKatx0w=";
-+  vendorHash = "sha256-PKj2zJhGR1yETLZ4as35cuwil3vfyFKfkKF/32YdAt8=";
- 
-   npmRoot = "ui";
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
-     sourceRoot = "${src.name}/ui";
--    hash = "sha256-hOLGReiC/mgVefpJ0NDM86FbJ/PbLu91JuJoJZ7NwT0=";
-+    hash = "sha256-7wMMBJE3zSm+eCIaLBjt+Q0OWh3u0XpS0XHnaH17Xsc=";
+     owner = "cassidyjames";
+     repo = "dippi";
+     rev = version;
+-    hash = "sha256-OYeSPh3m3udmGbIKoithCdsqWSAFnRhnAtQ0nTzFxzs=";
++    hash = "sha256-oZy8WfaAPABZRm8dm4zpI4v9RwT46F6WL6Wj767FcZg=";
    };
  
    nativeBuildInputs = [

@@ -1,37 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/76] python311Packages.idna: 3.4 -> 3.6
-Date: Mon, 27 Nov 2023 18:27:43 +0000
-Message-ID: <270457.patch.cfd186e9579b@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/76] python311Packages.certifi: 2023.07.22 -> 2023.11.17
+Date: Mon, 27 Nov 2023 18:27:44 +0000
+Message-ID: <270457.patch.8a09a3af3379@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/cfd186e9579be770322297505f126139ee6e2e66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/8a09a3af3379b158c34490848d4eec468f5b6ac0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/idna/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/certifi/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/idna/default.nix b/pkgs/development/python-modules/idna/default.nix
-index a21125c2379e..77aeb4483dc3 100644
---- a/pkgs/development/python-modules/idna/default.nix
-+++ b/pkgs/development/python-modules/idna/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
+index 8a2fd3bb88cf..c6eaa72d2df1 100644
+--- a/pkgs/development/python-modules/certifi/default.nix
++++ b/pkgs/development/python-modules/certifi/default.nix
+@@ -3,12 +3,14 @@
+ , cacert
+ , pythonOlder
+ , fetchFromGitHub
++, setuptools
+ , pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "idna";
--  version = "3.4";
-+  version = "3.6";
-   format = "pyproject";
+   pname = "certifi";
+-  version = "2023.07.22";
++  version = "2023.11.17";
++  pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gU9Sjo3q19MpgzuRxfqofWC/cYJM0Sp1MLVSYGPQLLQ=";
-+    hash = "sha256-ns270IOwZ5iuHoaty/6KsUec+GTk7jD+TkagA9Ekkco=";
+   disabled = pythonOlder "3.6";
+ 
+@@ -16,7 +18,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = "python-certifi";
+     rev = version;
+-    hash = "sha256-V3bptJDNMGXlCMg6GHj792IrjfsG9+F/UpQKxeM0QOc=";
++    hash = "sha256-H3zsFJjWt2+tT7yqQOOZZwSL5y0AtfDz6Fqxwpm4Wl8=";
    };
  
-   nativeBuildInputs = [
+   patches = [
+@@ -30,6 +32,10 @@ buildPythonPackage rec {
+     ln -snvf "${cacert}/etc/ssl/certs/ca-bundle.crt" "certifi/cacert.pem"
+   '';
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedNativeBuildInputs = [
+     # propagate cacerts setup-hook to set up `NIX_SSL_CERT_FILE`
+     cacert

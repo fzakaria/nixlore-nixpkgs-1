@@ -1,45 +1,25 @@
-From: "figsoda" <figsoda@pm.me>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jql: 7.0.6 -> 7.0.7
-Date: Mon, 27 Nov 2023 22:16:32 +0000
-Message-ID: <270502.patch.81b063bee896@nixpkgs.nixlore.dev>
-In-Reply-To: <270502@nixpkgs.nixlore.dev>
-References: <270502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 27 Nov 2023 22:16:46 +0000
+Message-ID: <270429.rc1406826201@nixpkgs.nixlore.dev>
+In-Reply-To: <270429.patch.628c6e0be7e2@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev> <270429.patch.628c6e0be7e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270502/commits/81b063bee896d05495d2b461a1ffc4e90d901051
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#discussion_r1406826201
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yamafaktory/jql/compare/jql-v7.0.6...jql-v7.0.7
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -334,7 +334,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    src = fetchgit {
+>      url = "https://git.ffmpeg.org/ffmpeg.git";
+>      rev = "n${finalAttrs.version}";
+> -    inherit sha256;
+> +    inherit hash;
 
-Changelog: https://github.com/yamafaktory/jql/releases/tag/jql-v7.0.7
----
- pkgs/development/tools/jql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I think the issue with hashes is here. The problem is the same as I [originally suggested](https://github.com/NixOS/nixpkgs/pull/270429#pullrequestreview-1751434986), but it applies to `hash` rather than the rev (which correctly uses `finalAttrs`)..
 
-diff --git a/pkgs/development/tools/jql/default.nix b/pkgs/development/tools/jql/default.nix
-index 3d7226fbb149..45edbfa2da56 100644
---- a/pkgs/development/tools/jql/default.nix
-+++ b/pkgs/development/tools/jql/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jql";
--  version = "7.0.6";
-+  version = "7.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "yamafaktory";
-     repo = pname;
-     rev = "jql-v${version}";
--    hash = "sha256-gRRYUn5XQp6QHhI6+ZjXqLq7wfUZ8PiUgQSXBMu8uns=";
-+    hash = "sha256-qqHErXJpW+G3nvZb8tRCB9ne+vt/5+bVArDa2purgEw=";
-   };
- 
--  cargoHash = "sha256-Fv7CWCuV6LUXqDSCxE4JLdUdKyDUSBX/KybfM6VfRss=";
-+  cargoHash = "sha256-Qmxob7YczhzFGRlB6dV58OXXhwhGXfrtBiCk+dm9iFE=";
- 
-   meta = with lib; {
-     description = "A JSON Query Language CLI tool built with Rust";
+You should be able to fix either by overriding `src` together with version, or using the `import ../../ffmpeg/generic.nix { ... }` pattern.

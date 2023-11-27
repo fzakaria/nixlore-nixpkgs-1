@@ -1,81 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/76] python311Packages.pyarr: fix build
-Date: Mon, 27 Nov 2023 18:27:33 +0000
-Message-ID: <270457.patch.bec3fab3e24d@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/76] python311Packages.plyfile: 1.0.2 -> 1.0.2
+Date: Mon, 27 Nov 2023 18:27:34 +0000
+Message-ID: <270457.patch.742defd501cd@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/bec3fab3e24d9ca96c9020085f4aa4fd1098a6db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/742defd501cd1939b132c6c60908f0c0ee8f1e7d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/dranjan/python-plyfile/compare/refs/tags/v1.0.2...v1.0.2
 ---
- .../python-modules/pyarr/default.nix          | 39 ++++++++++++++++---
- 1 file changed, 33 insertions(+), 6 deletions(-)
+ .../python-modules/plyfile/default.nix        | 36 +++++++++++++++----
+ 1 file changed, 30 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyarr/default.nix b/pkgs/development/python-modules/pyarr/default.nix
-index 2da0b65e5bed..9ffcaffba838 100644
---- a/pkgs/development/python-modules/pyarr/default.nix
-+++ b/pkgs/development/python-modules/pyarr/default.nix
-@@ -1,25 +1,52 @@
- { lib
--, fetchPypi
+diff --git a/pkgs/development/python-modules/plyfile/default.nix b/pkgs/development/python-modules/plyfile/default.nix
+index 20495ba0dd01..2eff69c4ad8d 100644
+--- a/pkgs/development/python-modules/plyfile/default.nix
++++ b/pkgs/development/python-modules/plyfile/default.nix
+@@ -1,16 +1,40 @@
+-{ lib, fetchPypi, buildPythonPackage, numpy
++{ lib
 +, fetchFromGitHub
- , buildPythonPackage
--, types-requests
-+, fetchpatch
++, buildPythonPackage
 +
 +# build-system
-+, poetry-core
++, pdm-pep517
 +
 +# dependencies
-+, overrides
- , requests
-+, types-requests
++, numpy
++
++# tests
++, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "pyarr";
-   version = "5.2.0";
+   pname = "plyfile";
+-  version = "1.0.1";
++  version = "1.0.2";
 +  pyproject = true;
  
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-jlcc9Kj1MYSsnvJkKZXXWWJVDx3KIuojjbGtl8kDUpw=";
+-    sha256 = "sha256-TOrt8e2Ss6Jrdm/IxWzaG5sjkOwpmxbe3i5f1FCXJho=";
 +  src = fetchFromGitHub {
-+    owner = "totaldebug";
-+    repo = "pyarr";
++    owner = "dranjan";
++    repo = "python-plyfile";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-yvlDnAjmwDNdU1SWHGVrmoD3WHwrNt7hXoNNPo1hm1w=";
++    hash = "sha256-HlyqljfjuaZoG5f2cfDQj+7KS0en7pW2PPEnpvH8U+E=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      # fix build hook specification
-+      url = "https://github.com/totaldebug/pyarr/commit/e0aaf53fdb3ab2f60c27c1ec74ce361eca5278d6.patch";
-+      hash = "sha256-vD7to465/tviY25D+FUjsg6mJ+N8ZP6qJbWCw9hx/84=";
-+    })
-+  ];
-+
+-  propagatedBuildInputs = [ numpy ];
 +  nativeBuildInputs = [
-+    poetry-core
++    pdm-pep517
 +  ];
 +
-   propagatedBuildInputs = [
-+    overrides
-     requests
-     types-requests
-   ];
- 
--  pythonImportsCheck = [ "pyarr" ];
-+  pythonImportsCheck = [
-+    "pyarr"
++  propagatedBuildInputs = [
++    numpy
 +  ];
 +
-+  doCheck = false; # requires running *arr instances
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
  
    meta = with lib; {
-     description = "Python client for Servarr API's (Sonarr, Radarr, Readarr, Lidarr)";
+     description = "NumPy-based text/binary PLY file reader/writer for Python";

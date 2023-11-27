@@ -1,49 +1,44 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] qt6.qtbase: derive plugin load path from PATH
-Date: Mon, 27 Nov 2023 15:55:59 +0000
-Message-ID: <270439.patch.da086000735e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] qt6.qtsvg: drop outdated patches
+Date: Mon, 27 Nov 2023 15:56:00 +0000
+Message-ID: <270439.patch.4b8fb7d6da71@nixpkgs.nixlore.dev>
 In-Reply-To: <270439@nixpkgs.nixlore.dev>
 References: <270439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270439/commits/da086000735e4987c922f949c48b11a494ceb251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270439/commits/4b8fb7d6da71196f0e5d450fbf38ae9f5685d4e8
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/modules/qtbase.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/qt-6/modules/qtsvg.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-index c0a20503e64c..edf29ab8d36f 100644
---- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-@@ -11,11 +11,9 @@
- , lndir
- , perl
+diff --git a/pkgs/development/libraries/qt-6/modules/qtsvg.nix b/pkgs/development/libraries/qt-6/modules/qtsvg.nix
+index 699b35b27042..d81634d9ef1b 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtsvg.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtsvg.nix
+@@ -5,7 +5,6 @@
+ , libmng
+ , zlib
  , pkg-config
--, python3
- , which
- , cmake
- , ninja
--, ccache
- , xmlstarlet
- , libproxy
- , xorg
-@@ -236,11 +234,13 @@ stdenv.mkDerivation rec {
-     "-DQT_FEATURE_cxx17_filesystem=OFF"
-   ] ++ lib.optional (qttranslations != null) "-DINSTALL_TRANSLATIONSDIR=${qttranslations}/translations";
+-, fetchpatch2
+ }:
  
--  NIX_LDFLAGS = toString (lib.optionals stdenv.isDarwin [
-+  env.NIX_LDFLAGS = toString (lib.optionals stdenv.isDarwin [
-     # Undefined symbols for architecture arm64: "___gss_c_nt_hostbased_service_oid_desc"
-     "-framework GSS"
-   ]);
- 
-+  env.NIX_CFLAGS_COMPILE = "-DNIXPKGS_QT_PLUGIN_PREFIX=\"${qtPluginPrefix}\"";
-+
-   outputs = [ "out" "dev" ];
- 
-   moveToDev = false;
+ qtModule {
+@@ -13,13 +12,4 @@ qtModule {
+   propagatedBuildInputs = [ qtbase ];
+   buildInputs = [ libwebp jasper libmng zlib ];
+   nativeBuildInputs = [ pkg-config ];
+-  patches = [
+-    # Fix nullptr dereference with invalid SVG
+-    # https://bugreports.qt.io/projects/QTBUG/issues/QTBUG-117944
+-    (fetchpatch2 {
+-      name = "QTBUG-117944.patch";
+-      url = "https://code.qt.io/cgit/qt/qtsvg.git/patch/?id=edc8ca7f";
+-      hash = "sha256-kBQYlQqPb0QkRhatQyaGdxE1Y5zHd6/ZEd5zn0gRVoM=";
+-    })
+-  ];
+ }

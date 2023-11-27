@@ -1,61 +1,95 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/76] python311Packages.cachetools: 5.3.0 -> 5.3.2
-Date: Mon, 27 Nov 2023 18:26:50 +0000
-Message-ID: <270457.patch.1d6f4cd498dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/76] python311Packages.httpbin: fix build, refactor
+Date: Mon, 27 Nov 2023 18:26:51 +0000
+Message-ID: <270457.patch.f67ef4372c0a@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/1d6f4cd498dda41ceb72394bd1c130c55c97620d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/f67ef4372c0ab59b1d026bd69d558cf9b4e7f6c8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tkem/cachetools/blob/v5.3.2/CHANGELOG.rst
+Checking runtime dependencies for httpbin-0.10.1-py2.py3-none-any.whl
+  - greenlet not installed
 ---
- .../python-modules/cachetools/default.nix       | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ .../python-modules/httpbin/default.nix        | 45 +++++++++++++------
+ 1 file changed, 31 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cachetools/default.nix b/pkgs/development/python-modules/cachetools/default.nix
-index 14682f23001f..8a2f5397d6e1 100644
---- a/pkgs/development/python-modules/cachetools/default.nix
-+++ b/pkgs/development/python-modules/cachetools/default.nix
-@@ -1,14 +1,19 @@
+diff --git a/pkgs/development/python-modules/httpbin/default.nix b/pkgs/development/python-modules/httpbin/default.nix
+index cc15e00748c0..48de08ee3b4c 100644
+--- a/pkgs/development/python-modules/httpbin/default.nix
++++ b/pkgs/development/python-modules/httpbin/default.nix
+@@ -1,18 +1,26 @@
  { lib
+-, brotlicffi
  , buildPythonPackage
- , fetchFromGitHub
--, pytestCheckHook
- , pythonOlder
+-, decorator
+ , fetchPypi
+-, flask
+-, flask-limiter
++, pythonRelaxDepsHook
 +
 +# build-system
 +, setuptools
++
++# dependencies
++, brotlicffi
++, decorator
+ , flasgger
+-, itsdangerous
+-, markupsafe
+-, raven
++, flask
++, greenlet
+ , six
+-, pytestCheckHook
+-, setuptools
+ , werkzeug
++
++# optional-dependencies
++, gunicorn
++, gevent
 +
 +# tests
 +, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "cachetools";
--  version = "5.3.0";
--  format = "setuptools";
-+  version = "5.3.2";
-+  pyproject = true;
+@@ -27,20 +35,29 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.7";
- 
-@@ -16,9 +21,13 @@ buildPythonPackage rec {
-     owner = "tkem";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7MbP3jz17lGwjAeWo8QmS5v1vGqIQmYLbKVcK/q89Z4=";
-+    hash = "sha256-CmyAW9uV63OV/zZsWwZkXOWbHfHAJdYFGJsRhpqQ1f4=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
+   nativeBuildInputs = [
+     setuptools
++    pythonRelaxDepsHook
 +  ];
 +
++  pythonRelaxDeps = [
++    "greenlet"
+   ];
+ 
+   propagatedBuildInputs = [
+     brotlicffi
+     decorator
+     flask
+-    flask-limiter
+     flasgger
+-    itsdangerous
+-    markupsafe
+-    raven
++    greenlet
+     six
+     werkzeug
+-  ] ++ raven.optional-dependencies.flask;
++  ];
++
++  passthru.optional-dependencies = {
++    mainapp = [
++      gunicorn
++      gevent
++    ];
++  };
+ 
    nativeCheckInputs = [
      pytestCheckHook
-   ];

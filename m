@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: add missing pyqrcode to otp component
-Date: Mon, 27 Nov 2023 16:15:58 +0000
-Message-ID: <270271.c1828157087@nixpkgs.nixlore.dev>
-In-Reply-To: <270271@nixpkgs.nixlore.dev>
-References: <270271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.34.121 -> 4.35.126
+Date: Mon, 27 Nov 2023 16:19:14 +0000
+Message-ID: <270440.c1828162808@nixpkgs.nixlore.dev>
+In-Reply-To: <270440@nixpkgs.nixlore.dev>
+References: <270440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270271#issuecomment-1828157087
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270440#issuecomment-1828162808
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/blob/2023.11.2/homeassistant/auth/mfa_modules/totp.py#L22
-
-I think we need to understand how and where that gets used.
-
-Edit: Clearly installed at runtime, when used. Annoying. They will not accept a PR for this, so please don't try.
+I believe this is also a case of https://github.com/NixOS/nixpkgs/issues/244742. Updating seems to fix it though, so no need for a workaround

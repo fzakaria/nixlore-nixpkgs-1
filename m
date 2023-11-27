@@ -1,27 +1,27 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anyrun: init at 0-unstable-2023-12-01
-Date: Mon, 27 Nov 2023 07:08:20 +0000
-Message-ID: <270197.rc1405707234@nixpkgs.nixlore.dev>
-In-Reply-To: <270197.patch.6f9d07551c58@nixpkgs.nixlore.dev>
-References: <270197@nixpkgs.nixlore.dev> <270197.patch.6f9d07551c58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] KGeoTag: init at 1.4.0
+Date: Mon, 27 Nov 2023 07:13:52 +0000
+Message-ID: <270198.rc1405728794@nixpkgs.nixlore.dev>
+In-Reply-To: <270198.patch.485684d5d81b@nixpkgs.nixlore.dev>
+References: <270198@nixpkgs.nixlore.dev> <270198.patch.485684d5d81b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270197#discussion_r1405707234
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270198#discussion_r1405728794
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anyrun/package.nix b/pkgs/by-name/an/anyrun/package.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/by-name/kg/kgeotag/package.nix b/pkgs/by-name/kg/kgeotag/package.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +    )
-> +  '';
 > +
-> +  meta = {
-> +    description = "A wayland-native, highly customizable runner";
-> +    homepage = "https://github.com/kirottu/anyrun";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ eclairevoyant ];
+> +  buildInputs = [ libsForQt5.libkexiv2 libsForQt5.marble ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://kgeotag.kde.org/";
+> +    description = "A stand-alone photo geotagging program";
+> +    changelog = "https://invent.kde.org/graphics/kgeotag/-/blob/master/CHANGELOG.rst";
+> +    license = licenses.gpl3;
 
-might as well add me here :p
+The license should be either gpl3Only or gpl3Plus unstead of gpl3. That is because gpl3 is deprecated.

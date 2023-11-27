@@ -1,27 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "akgrant43" <akgrant43@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Wayland] Fcitx5 module should NOT set *_IM_MODULE env variables (likely same thing for IBus)
-Date: Mon, 27 Nov 2023 15:01:29 +0000
-Message-ID: <270432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.0.2 -> 1.0.6
+Date: Mon, 27 Nov 2023 15:03:26 +0000
+Message-ID: <270369.c1828008860@nixpkgs.nixlore.dev>
+In-Reply-To: <270369@nixpkgs.nixlore.dev>
+References: <270369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270432
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270369#issuecomment-1828008860
+X-GitHub-Login: akgrant43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Upon login, Fcitx5 presents a popup notification telling me to unset `QT_IM_MODULE` and `GTK_IM_MODULE`. This is specifically in the Plasma 6 (alpha) Wayland session. The environment variables appear to be set in the Fcitx5 NixOS module.
-
-### Notify maintainers
-
-@NickCao @linsui
-
-also @jian-lin for ibus. I'm not sure if the other IMEs are supposed to work on Wayland at all.
-
-### Metadata
-
-(nixos-unstable with Plasma 6 alpha from nix-community/kde2nix)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/270432
+Thanks, @qbit  & @NickCao !

@@ -1,20 +1,46 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.1.14 -> 3.1.15
-Date: Mon, 27 Nov 2023 13:23:37 +0000
-Message-ID: <270398.c1827826800@nixpkgs.nixlore.dev>
-In-Reply-To: <270398@nixpkgs.nixlore.dev>
-References: <270398@nixpkgs.nixlore.dev>
+Subject: zig.hook causes AccessDenied in development shells
+Date: Mon, 27 Nov 2023 13:25:04 +0000
+Message-ID: <270415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270398#issuecomment-1827826800
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270415
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 270398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+In a development shell created with `mkShell` that takes build inputs from a derivation that uses `zig.hook`, using Zig commands such as `zig build` and `zig translate-c` fails with `error: AccessDenied`. 
 
-  2 packages built:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Write a derivation that uses `zig.hook`
+2. Create a shell that includes said derivation in `inputsFrom`
+3. Enter the shell and run any Zig command
 
-- checkov
-- checkov.dist
+### Expected behavior
+Zig project builds with no issue.
+
+### Additional context
+The issue seems to be coming from the hook itself as using `zig` instead of `zig.hook` works fine. Adding `zig` alongside `zig.hook` does not help.
+
+### Notify maintainers
+
+@AndersonTorres @figsoda
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.2-cachyos, NixOS, 24.05 (Uakari), 24.05.20231124.0bd59c5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270415

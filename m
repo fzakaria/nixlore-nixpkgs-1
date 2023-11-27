@@ -1,15 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify window can't be resized/interacted with
-Date: Mon, 27 Nov 2023 19:52:34 +0000
-Message-ID: <269790.c1828499764@nixpkgs.nixlore.dev>
-In-Reply-To: <269790@nixpkgs.nixlore.dev>
-References: <269790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monkeysAudio: 10.26 -> 10.28
+Date: Mon, 27 Nov 2023 19:59:07 +0000
+Message-ID: <270023.merged.1701115147@nixpkgs.nixlore.dev>
+In-Reply-To: <270023@nixpkgs.nixlore.dev>
+References: <270023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269790#issuecomment-1828499764
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270023
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 It's a pretty vanilla setup; see [`configuration.nix`](https://gitlab.com/engmark/root/-/blob/6813b57c33ea8e6d70a14cb890fbccbd02e35bb6/configuration.nix).
+Merged into master as 0cb9ef9aceeb1c9ee7dca9ea9cc8e2013ae6920d.

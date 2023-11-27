@@ -1,52 +1,102 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.amazon-ion: 0.10.0 -> 0.11.2
-Date: Mon, 27 Nov 2023 09:19:13 +0000
-Message-ID: <270380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.amazon-ion: 0.10.0 -> 0.11.2
+Date: Mon, 27 Nov 2023 09:19:14 +0000
+Message-ID: <270380.patch.a5eac6f91ac7@nixpkgs.nixlore.dev>
+In-Reply-To: <270380@nixpkgs.nixlore.dev>
+References: <270380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270380/commits/a5eac6f91ac778a47d078e9707f75333d82f9865
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/amzn/ion-python/compare/refs/tags/v0.10.0...v0.11.2
+Diff: amazon-ion/ion-python@refs/tags/v0.10.0...v0.11.2
 
 Changelog: https://github.com/amazon-ion/ion-python/releases/tag/v0.11.2
-
-## Description of changes
-Fix build (https://hydra.nixos.org/build/241207251)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270380
-base-commit: 30e89e4fcdfb4a0e6261cb9a46affd4bfb186862
+ .../python-modules/amazon-ion/default.nix     | 29 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/amazon-ion/default.nix b/pkgs/development/python-modules/amazon-ion/default.nix
+index 0a2479dd38f4..e69de9cfea33 100644
+--- a/pkgs/development/python-modules/amazon-ion/default.nix
++++ b/pkgs/development/python-modules/amazon-ion/default.nix
+@@ -1,26 +1,29 @@
+ { lib
+ , buildPythonPackage
++, docopt
+ , fetchFromGitHub
+ , jsonconversion
+-, six
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
++, six
++, tabulate
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "amazon-ion";
+-  version = "0.10.0";
+-  format = "setuptools";
++  version = "0.11.2";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  # test vectors require git submodule
+   src = fetchFromGitHub {
+-    owner = "amzn";
++    owner = "amazon-ion";
+     repo = "ion-python";
+     rev = "refs/tags/v${version}";
++    # Test vectors require git submodule
+     fetchSubmodules = true;
+-    hash = "sha256-pCm3jd/dVqO/uIvT5N/w5yoUWU6ni62Pl2A862e+qSk=";
++    hash = "sha256-0/+bX02qTbOydWDxex4OWL7woP7dW1yJZBmDZAivE7U=";
+   };
+ 
+   postPatch = ''
+@@ -28,13 +31,19 @@ buildPythonPackage rec {
+       --replace "'pytest-runner'," ""
+   '';
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     jsonconversion
+     six
+   ];
+ 
+   nativeCheckInputs = [
++    docopt
+     pytestCheckHook
++    tabulate
+   ];
+ 
+   disabledTests = [
+@@ -42,13 +51,19 @@ buildPythonPackage rec {
+     "test_roundtrips"
+   ];
+ 
++  disabledTestPaths = [
++    # Exclude benchmarks
++    "tests/test_benchmark_cli.py"
++  ];
++
+   pythonImportsCheck = [
+     "amazon.ion"
+   ];
+ 
+   meta = with lib; {
+     description = "Python implementation of Amazon Ion";
+-    homepage = "https://github.com/amzn/ion-python";
++    homepage = "https://github.com/amazon-ion/ion-python";
++    changelog = "https://github.com/amazon-ion/ion-python/releases/tag/v${version}";
+     sourceProvenance = with sourceTypes; [
+       fromSource
+       binaryNativeCode

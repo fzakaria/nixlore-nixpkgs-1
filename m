@@ -1,52 +1,97 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moonlander: drop
-Date: Mon, 27 Nov 2023 20:30:24 +0000
-Message-ID: <270480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moonlander: drop
+Date: Mon, 27 Nov 2023 20:30:25 +0000
+Message-ID: <270480.patch.da55691ab7e0@nixpkgs.nixlore.dev>
+In-Reply-To: <270480@nixpkgs.nixlore.dev>
+References: <270480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270480/commits/da55691ab7e0189da1eeb3184beb679aaac1e40a
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The package is broken and no longer maintained upstream.
-This PR is recreation of a botched #270135.
-Resolves #269934
-ZHF: #265948
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270480
-base-commit: 01b2dc10362045404a732fb35e15bcdfc042d0d6
+ .../browsers/moonlander/default.nix           | 44 -------------------
+ pkgs/top-level/aliases.nix                    |  2 +-
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/moonlander/default.nix
+
+diff --git a/pkgs/applications/networking/browsers/moonlander/default.nix b/pkgs/applications/networking/browsers/moonlander/default.nix
+deleted file mode 100644
+index 94bbbadecc91..000000000000
+--- a/pkgs/applications/networking/browsers/moonlander/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromSourcehut
+-, rustPlatform
+-, atk
+-, cairo
+-, gdk-pixbuf
+-, glib
+-, gtk3
+-, pango
+-, pkg-config
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "moonlander";
+-  version = "unstable-2021-05-23";
+-
+-  src = fetchFromSourcehut {
+-    owner = "~admicos";
+-    repo = "moonlander";
+-    rev = "abfb9cd421092b73609a32d0a04d110294a48f5e";
+-    hash = "sha256-kpaJRZPPVj8QTFfOx7nq3wN2jmyYASou7cgf+XY2RVU=";
+-  };
+-
+-  cargoHash = "sha256-DL/EtZomrZlOFjUgNm6qnrB1MpXApkYKGubi+dB8aho=";
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [
+-    atk
+-    cairo
+-    gdk-pixbuf
+-    glib
+-    gtk3
+-    pango
+-  ];
+-
+-  meta = with lib; {
+-    description = "Just another \"fancy\" Gemini client";
+-    homepage = "https://sr.ht/~admicos/moonlander/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ azahi ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 7126b6037d4e..166d00a264dd 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -589,7 +589,7 @@ mapAliases ({
+   monero = monero-cli; # Added 2021-11-28
+   mongodb-4_0 = throw "mongodb-4_0 has been removed, it's end of life since April 2022"; # Added 2023-01-05
+   mongodb-4_2 = throw "mongodb-4_2 has been removed, it's end of life since April 2023"; # Added 2023-06-06
+-
++  moonlander = throw "'moonlander' has been removed due to it being broken and unmaintained"; # Added 2023-11-26
+   moz-phab = mozphab; # Added 2022-08-09
+   mozart-binary = throw "'mozart-binary' has been renamed to/replaced by 'mozart2-binary'"; # Converted to throw 2023-09-10
+   mozart = throw "'mozart' has been renamed to/replaced by 'mozart2-binary'"; # Converted to throw 2023-09-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eb7c260611a5..559980f00f37 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33808,8 +33808,6 @@ with pkgs;
+ 
+   moolticute = libsForQt5.callPackage ../applications/misc/moolticute { };
+ 
+-  moonlander = callPackage ../applications/networking/browsers/moonlander { };
+-
+   moonlight-embedded = callPackage ../applications/misc/moonlight-embedded { };
+ 
+   moonlight-qt = libsForQt5.callPackage ../applications/misc/moonlight-qt {

@@ -1,26 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] [DO NOT MERGE] Temporary Plasma 6 integration branch
-Date: Mon, 27 Nov 2023 00:10:18 +0000
-Message-ID: <266868.c1826950855@nixpkgs.nixlore.dev>
-In-Reply-To: <266868@nixpkgs.nixlore.dev>
-References: <266868@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 00:53:44 +0000
+Message-ID: <266868.rc1405525850@nixpkgs.nixlore.dev>
+In-Reply-To: <266868.patch.342b6a741c59@nixpkgs.nixlore.dev>
+References: <266868@nixpkgs.nixlore.dev> <266868.patch.342b6a741c59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#issuecomment-1826950855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#discussion_r1405525850
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sigh, libadwaita doesn't like this
+> diff --git a/pkgs/development/libraries/appstream/default.nix b/pkgs/development/libraries/appstream/default.nix
+> @@ -69,6 +70,7 @@ stdenv.mkDerivation rec {
+>      itstool
+>      vala
+>      gperf
+> +    systemd
+
+This should go to buildInputs 
 
 ```
-FAILED: src/libadwaita-1.so.0 
-gcc  -o src/libadwaita-1.so.0 src/libadwaita-1.so.0.p/meson-generated_.._adw-enums.c.o src/libadwaita-1.so.0.p/meson-generated_.._adw-enums-private.c.o src/libadwaita-1.so.0.p/meson-generated_.._adw-marshalers.c.o src/libadwaita-1.so.0.p/meson-generated_.._adw-resources.c.o src/libadwaita-1.so.0.p/meson-generated_.._stylesheet_adwaita-stylesheet-resources.c.o src/libadwaita-1.so.0.p/meson-generated_.._adw-public-types.c.o src/libadwaita-1.so.0.p/adw-about-window.c.o src/libadwaita-1.so.0.p/adw-action-row.c.o src/libadwaita-1.so.0.p/adw-animation.c.o src/libadwaita-1.so.0.p/adw-animation-target.c.o src/libadwaita-1.so.0.p/adw-animation-util.c.o src/libadwaita-1.so.0.p/adw-application.c.o src/libadwaita-1.so.0.p/adw-application-window.c.o src/libadwaita-1.so.0.p/adw-avatar.c.o src/libadwaita-1.so.0.p/adw-banner.c.o src/libadwaita-1.so.0.p/adw-bin.c.o src/libadwaita-1.so.0.p/adw-breakpoint.c.o src/libadwaita-1.so.0.p/adw-breakpoint-bin.c.o src/libadwaita-1.so.0.p/adw-button-content.c.o src/libadwaita-1.so.0.p/adw-carousel.c.o src/libadwaita-1.so.0.p/adw-carousel-indicator-dots.c.o src/libadwaita-1.so.0.p/adw-carousel-indicator-lines.c.o src/libadwaita-1.so.0.p/adw-clamp.c.o src/libadwaita-1.so.0.p/adw-clamp-layout.c.o src/libadwaita-1.so.0.p/adw-clamp-scrollable.c.o src/libadwaita-1.so.0.p/adw-combo-row.c.o src/libadwaita-1.so.0.p/adw-easing.c.o src/libadwaita-1.so.0.p/adw-entry-row.c.o src/libadwaita-1.so.0.p/adw-enum-list-model.c.o src/libadwaita-1.so.0.p/adw-expander-row.c.o src/libadwaita-1.so.0.p/adw-flap.c.o src/libadwaita-1.so.0.p/adw-fold-threshold-policy.c.o src/libadwaita-1.so.0.p/adw-header-bar.c.o src/libadwaita-1.so.0.p/adw-leaflet.c.o src/libadwaita-1.so.0.p/adw-length-unit.c.o src/libadwaita-1.so.0.p/adw-main.c.o src/libadwaita-1.so.0.p/adw-message-dialog.c.o src/libadwaita-1.so.0.p/adw-navigation-direction.c.o src/libadwaita-1.so.0.p/adw-navigation-split-view.c.o src/libadwaita-1.so.0.p/adw-navigation-view.c.o src/libadwaita-1.so.0.p/adw-overlay-split-view.c.o src/libadwaita-1.so.0.p/adw-password-entry-row.c.o src/libadwaita-1.so.0.p/adw-preferences-group.c.o src/libadwaita-1.so.0.p/adw-preferences-page.c.o src/libadwaita-1.so.0.p/adw-preferences-row.c.o src/libadwaita-1.so.0.p/adw-preferences-window.c.o src/libadwaita-1.so.0.p/adw-spin-row.c.o src/libadwaita-1.so.0.p/adw-split-button.c.o src/libadwaita-1.so.0.p/adw-spring-animation.c.o src/libadwaita-1.so.0.p/adw-spring-params.c.o src/libadwaita-1.so.0.p/adw-squeezer.c.o src/libadwaita-1.so.0.p/adw-style-manager.c.o src/libadwaita-1.so.0.p/adw-status-page.c.o src/libadwaita-1.so.0.p/adw-swipe-tracker.c.o src/libadwaita-1.so.0.p/adw-swipeable.c.o src/libadwaita-1.so.0.p/adw-switch-row.c.o src/libadwaita-1.so.0.p/adw-tab-bar.c.o src/libadwaita-1.so.0.p/adw-tab-button.c.o src/libadwaita-1.so.0.p/adw-tab-overview.c.o src/libadwaita-1.so.0.p/adw-tab-view.c.o src/libadwaita-1.so.0.p/adw-timed-animation.c.o src/libadwaita-1.so.0.p/adw-toast.c.o src/libadwaita-1.so.0.p/adw-toast-overlay.c.o src/libadwaita-1.so.0.p/adw-toolbar-view.c.o src/libadwaita-1.so.0.p/adw-version.c.o src/libadwaita-1.so.0.p/adw-view-stack.c.o src/libadwaita-1.so.0.p/adw-view-switcher.c.o src/libadwaita-1.so.0.p/adw-view-switcher-bar.c.o src/libadwaita-1.so.0.p/adw-view-switcher-title.c.o src/libadwaita-1.so.0.p/adw-window.c.o src/libadwaita-1.so.0.p/adw-window-title.c.o src/libadwaita-1.so.0.p/adw-back-button.c.o src/libadwaita-1.so.0.p/adw-bidi.c.o src/libadwaita-1.so.0.p/adw-fading-label.c.o src/libadwaita-1.so.0.p/adw-gizmo.c.o src/libadwaita-1.so.0.p/adw-gtkbuilder-utils.c.o src/libadwaita-1.so.0.p/adw-indicator-bin.c.o src/libadwaita-1.so.0.p/adw-inspector-page.c.o src/libadwaita-1.so.0.p/adw-settings.c.o src/libadwaita-1.so.0.p/adw-settings-impl.c.o src/libadwaita-1.so.0.p/adw-settings-impl-gsettings.c.o src/libadwaita-1.so.0.p/adw-settings-impl-legacy.c.o src/libadwaita-1.so.0.p/adw-shadow-helper.c.o src/libadwaita-1.so.0.p/adw-tab.c.o src/libadwaita-1.so.0.p/adw-tab-box.c.o src/libadwaita-1.so.0.p/adw-tab-grid.c.o src/libadwaita-1.so.0.p/adw-tab-thumbnail.c.o src/libadwaita-1.so.0.p/adw-toast-widget.c.o src/libadwaita-1.so.0.p/adw-view-switcher-button.c.o src/libadwaita-1.so.0.p/adw-widget-utils.c.o src/libadwaita-1.so.0.p/adw-settings-impl-portal.c.o -Wl,--as-needed -Wl,--no-undefined -shared -fPIC -Wl,--start-group -Wl,-soname,libadwaita-1.so.0 -Wl,--version-script,/build/source/libadwaita.syms /nix/store/5qxy21wbd1n391y8wrf2djyjkiz1bs16-glib-2.78.1/lib/libglib-2.0.so /nix/store/51hks3w250wwfq5y9j80nf6lw6zxkr8a-fribidi-1.0.13/lib/libfribidi.so /nix/store/5qxy21wbd1n391y8wrf2djyjkiz1bs16-glib-2.78.1/lib/libgio-2.0.so /nix/store/5qxy21wbd1n391y8wrf2djyjkiz1bs16-glib-2.78.1/lib/libgobject-2.0.so /nix/store/5gdc4xw769fg44f7wp6yxhrhc3n99frh-gtk4-4.12.3/lib/libgtk-4.so /nix/store/wrgbpgq3gn2z38ba3mzx2iz67d87mll3-pango-1.51.0/lib/libpangocairo-1.0.so /nix/store/wrgbpgq3gn2z38ba3mzx2iz67d87mll3-pango-1.51.0/lib/libpango-1.0.so /nix/store/wwlvdg9lfaxrfwn68wx42gycxxc06a5g-harfbuzz-7.3.0/lib/libharfbuzz.so /nix/store/97iq7h7hap878b2xc5dqfcp89nmnawcb-gdk-pixbuf-2.42.10/lib/libgdk_pixbuf-2.0.so /nix/store/b6b71vq4ahf6habxzk8ajkizq0f3hiln-cairo-1.18.0/lib/libcairo-gobject.so /nix/store/b6b71vq4ahf6habxzk8ajkizq0f3hiln-cairo-1.18.0/lib/libcairo.so /nix/store/csvfhrzkcg9ifj1dyrkxb5fnqdzmm53f-graphene-1.10.8/lib/libgraphene-1.0.so /nix/store/zrimfl2g40q5s3rz74b3gmlccx26xda9-appstream-1.0.0/lib/libappstream.so -lm -Wl,--end-group
-/nix/store/1fn92b0783crypjcxvdv6ycmvi27by0j-binutils-2.40/bin/ld: src/libadwaita-1.so.0.p/adw-about-window.c.o: in function `adw_about_window_new_from_appdata':
-adw-about-window.c:(.text+0x3edc): undefined reference to `as_component_get_releases'
-/nix/store/1fn92b0783crypjcxvdv6ycmvi27by0j-binutils-2.40/bin/ld: adw-about-window.c:(.text+0x3f65): undefined reference to `as_component_get_developer_name'
-collect2: error: ld returned 1 exit status
-ninja: build stopped: subcommand failed.
-error: builder for '/nix/store/h5kwvqxjkgim4yvy2wcaipxyxz3lmbvg-libadwaita-1.4.0.drv' failed with exit code 1;
+libadwaita> /nix/store/1fn92b0783crypjcxvdv6ycmvi27by0j-binutils-2.40/bin/ld: warning: libsystemd.so.0, needed by /nix/store/zrimfl2g40q5s3rz74b3gmlccx26xda9-appstream-1.0.0/lib/libappstream.so.5, not found (try using -rpath or -rpath-link)
 ```

@@ -1,17 +1,16 @@
-From: "jcdickinson" <jcdickinson@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch
-Date: Sun, 26 Nov 2023 22:08:03 +0000
-Message-ID: <266260.c1826910794@nixpkgs.nixlore.dev>
-In-Reply-To: <266260@nixpkgs.nixlore.dev>
-References: <266260@nixpkgs.nixlore.dev>
+Subject: Re: Anyone working towards a Plasma 6 alpha overlay/flake?
+Date: Mon, 27 Nov 2023 14:50:09 +0000
+Message-ID: <266465.c1827983848@nixpkgs.nixlore.dev>
+In-Reply-To: <266465@nixpkgs.nixlore.dev>
+References: <266465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266260#issuecomment-1826910794
-X-GitHub-Login: jcdickinson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266465#issuecomment-1827983848
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mesa_git` (as well as the cachyos kernel) seems to be working: https://github.com/chaotic-cx/nyx
-
-I also needed to switch to `nixpkgs-unstable`, else my driver (AMD) fails to load due to a glibc mismatch.
+Looks like development has moved over to https://github.com/nix-community/kde2nix
+Lots of stuff is still broken but I'm quite impressed at how much is working already. Almost all of my (admittedly quite modest) set of things I use daily appear to be fine.

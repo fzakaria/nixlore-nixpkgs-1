@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam-honeycreds: init at 1.9
-Date: Mon, 27 Nov 2023 15:06:41 +0000
-Message-ID: <266350.c1828015093@nixpkgs.nixlore.dev>
-In-Reply-To: <266350@nixpkgs.nixlore.dev>
-References: <266350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syntax: init at 0.1.27
+Date: Mon, 27 Nov 2023 15:06:42 +0000
+Message-ID: <266473.c1828015126@nixpkgs.nixlore.dev>
+In-Reply-To: <266473@nixpkgs.nixlore.dev>
+References: <266473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266350#issuecomment-1828015093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266473#issuecomment-1828015126
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

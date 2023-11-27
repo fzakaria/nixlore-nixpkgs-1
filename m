@@ -1,13 +1,13 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Mon, 27 Nov 2023 20:13:06 +0000
-Message-ID: <269551.rc1406692397@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 20:30:28 +0000
+Message-ID: <269551.rc1406709595@nixpkgs.nixlore.dev>
 In-Reply-To: <269551.rc1406679726@nixpkgs.nixlore.dev>
 References: <269551@nixpkgs.nixlore.dev> <269551.rc1406679726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1406692397
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1406709595
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    system.activationScripts = mkMerge [
 
-What would you recommend using instead? We need to clean up after ourselves here, and tmpfiles doesn't do that.
+See what we did with the suid wrappers here: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/wrappers/default.nix#L278C9-L278C9
+
+You probably don't have to run this service so early though. `wantedBy = [ "multi-user.target" ];` is probably fine.

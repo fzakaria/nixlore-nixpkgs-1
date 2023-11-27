@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] neocmakelsp: 0.6.8 -> 0.6.11
-Date: Mon, 27 Nov 2023 02:54:32 +0000
-Message-ID: <270331.patch.59be21868836@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] olm: 3.2.15 -> 3.2.16
+Date: Mon, 27 Nov 2023 02:54:33 +0000
+Message-ID: <270331.patch.c1afc17f9548@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/59be218688362f19214e0c143446693c38e258c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/c1afc17f954817fbc483ddb387cdd33d69529a78
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/language-servers/neocmakelsp/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/olm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/language-servers/neocmakelsp/default.nix b/pkgs/development/tools/language-servers/neocmakelsp/default.nix
-index ab33801962c2..3cee6dd3b708 100644
---- a/pkgs/development/tools/language-servers/neocmakelsp/default.nix
-+++ b/pkgs/development/tools/language-servers/neocmakelsp/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/libraries/olm/default.nix b/pkgs/development/libraries/olm/default.nix
+index f8c3193b8355..bb7553c2eb3e 100644
+--- a/pkgs/development/libraries/olm/default.nix
++++ b/pkgs/development/libraries/olm/default.nix
+@@ -2,14 +2,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "neocmakelsp";
--  version = "0.6.8";
-+  version = "0.6.11";
+ stdenv.mkDerivation rec {
+   pname = "olm";
+-  version = "3.2.15";
++  version = "3.2.16";
  
-   src = fetchFromGitHub {
-     owner = "Decodetalkers";
-     repo = "neocmakelsp";
-     rev = "v${version}";
--    hash = "sha256-l6jhdTPtt+OPZOzsRJ4F9VVFaLYhaoUUjqtiP40ADPE=";
-+    hash = "sha256-ZLZGPigZSrW2C909Kc8t0U3+5sWRGkhT820fl+k37x4=";
+   src = fetchFromGitLab {
+     domain = "gitlab.matrix.org";
+     owner = "matrix-org";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-1mT0mcwssqe+DN502ExkcC/q3w9uBmlTil2gVJsMvvc=";
++    sha256 = "sha256-JX20mpuLO+UoNc8iQlXEHAbH9sfblkBbM1gE27Ve0ac=";
    };
  
--  cargoHash = "sha256-LgkcVlUCILRmYd+INLe4FiexR+Exmc/tPIYQ+hUypMc=";
-+  cargoHash = "sha256-dONoaLX2nlnJIjnRPSgQ5oHWqWw632nSpoWUOiU0w58=";
- 
-   meta = with lib; {
-     description = "A cmake lsp based on tower-lsp and treesitter";
+   nativeBuildInputs = [ cmake ];

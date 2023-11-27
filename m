@@ -1,85 +1,110 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/76] python311Packages.aioresponses: 0.7.4 -> 0.7.6
-Date: Mon, 27 Nov 2023 18:27:41 +0000
-Message-ID: <270457.patch.27dbdc889f8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/76] python311Packages.httpcore: 0.18.0 -> 1.0.2
+Date: Mon, 27 Nov 2023 18:27:42 +0000
+Message-ID: <270457.patch.d9a801ab0942@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/27dbdc889f8f011ec2b18804ee3c0c0034a7ee1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/d9a801ab094251ec832947d58537448318dd81e8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/encode/httpcore/blob/1.0.2/CHANGELOG.md
 ---
- .../python-modules/aioresponses/default.nix   | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ .../python-modules/httpcore/default.nix       | 34 +++++++------------
+ 1 file changed, 13 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioresponses/default.nix b/pkgs/development/python-modules/aioresponses/default.nix
-index 85cac7f96710..a6a976ee5181 100644
---- a/pkgs/development/python-modules/aioresponses/default.nix
-+++ b/pkgs/development/python-modules/aioresponses/default.nix
-@@ -1,33 +1,43 @@
- { lib
--, aiohttp
- , buildPythonPackage
--, ddt
- , fetchPypi
--, pbr
--, pytestCheckHook
+diff --git a/pkgs/development/python-modules/httpcore/default.nix b/pkgs/development/python-modules/httpcore/default.nix
+index 91cd904e3afe..d9fd192b7bd1 100644
+--- a/pkgs/development/python-modules/httpcore/default.nix
++++ b/pkgs/development/python-modules/httpcore/default.nix
+@@ -13,8 +13,8 @@
+ , pytest-trio
+ , pytestCheckHook
  , pythonOlder
-+
-+# build-system
-+, pbr
- , setuptools
-+
-+# dependencies
-+, aiohttp
-+
-+# tests
-+, ddt
-+, pytestCheckHook
- }:
+-, sniffio
+ , socksio
++, trio
+ # for passthru.tests
+ , httpx
+ , httpx-socks
+@@ -22,16 +22,16 @@
  
  buildPythonPackage rec {
-   pname = "aioresponses";
--  version = "0.7.4";
--  format = "setuptools";
-+  version = "0.7.6";
-+  pyproject = true;
+   pname = "httpcore";
+-  version = "0.18.0";
++  version = "1.0.2";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.5";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-m4wQizY1TARjO60Op1K1XZVqdgL+PjI0uTn8RK+W8dg=";
-+    hash = "sha256-95XZ29otYXdIQOfjL1Nm9FdS0a3Bt0yTYq/QFylsfuE=";
+   src = fetchFromGitHub {
+     owner = "encode";
+-    repo = pname;
++    repo = "httpcore";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-UEpERsB7jZlMqRtyHxLYBisfDbTGaAiTtsgU1WUpvtA=";
++    hash = "sha256-gjAScRBzAuNiTSxspX6vzwTAdBIwVQbaSLEUFV1QP+E=";
    };
  
    nativeBuildInputs = [
-     pbr
-+    setuptools
+@@ -40,19 +40,23 @@ buildPythonPackage rec {
    ];
  
    propagatedBuildInputs = [
-     aiohttp
--    setuptools
-+  ];
-+
-+  pythonImportsCheck = [
-+    "aioresponses"
+-    anyio
+     certifi
+     h11
+-    sniffio
    ];
+ 
+   passthru.optional-dependencies = {
++    asyncio = [
++      anyio
++    ];
+     http2 = [
+       h2
+     ];
+     socks = [
+       socksio
+     ];
++    trio = [
++      trio
++    ];
+   };
  
    nativeCheckInputs = [
-@@ -41,10 +51,6 @@ buildPythonPackage rec {
-     "test_pass_through_with_origin_params"
-   ];
- 
--  pythonImportsCheck = [
--    "aioresponses"
--  ];
+@@ -61,19 +65,7 @@ buildPythonPackage rec {
+     pytest-httpbin
+     pytest-trio
+     pytestCheckHook
+-  ] ++ passthru.optional-dependencies.http2
+-    ++ passthru.optional-dependencies.socks;
 -
-   meta = {
-     description = "A helper to mock/fake web requests in python aiohttp package";
-     homepage = "https://github.com/pnuckowski/aioresponses";
+-  disabledTests = [
+-    # https://github.com/encode/httpcore/discussions/813
+-    "test_connection_pool_timeout_during_request"
+-    "test_connection_pool_timeout_during_response"
+-    "test_h11_timeout_during_request"
+-    "test_h11_timeout_during_response"
+-    "test_h2_timeout_during_handshake"
+-    "test_h2_timeout_during_request"
+-    "test_h2_timeout_during_response"
+-  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [
+     "httpcore"
+@@ -86,7 +78,7 @@ buildPythonPackage rec {
+   };
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/encode/httpcore/releases/tag/${version}";
++    changelog = "https://github.com/encode/httpcore/blob/${version}/CHANGELOG.md";
+     description = "A minimal low-level HTTP client";
+     homepage = "https://github.com/encode/httpcore";
+     license = licenses.bsd3;

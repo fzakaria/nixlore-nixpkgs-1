@@ -1,19 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mininet: 2.3.0 -> 2.3.1b4, make `mn` start again
-Date: Mon, 27 Nov 2023 09:22:52 +0000
-Message-ID: <270344.r1749982862@nixpkgs.nixlore.dev>
-In-Reply-To: <270344@nixpkgs.nixlore.dev>
-References: <270344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] resources: init at 1.2.1
+Date: Mon, 27 Nov 2023 09:23:16 +0000
+Message-ID: <270250.rc1405868745@nixpkgs.nixlore.dev>
+In-Reply-To: <270250.patch.183f87466de7@nixpkgs.nixlore.dev>
+References: <270250@nixpkgs.nixlore.dev> <270250.patch.183f87466de7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270344#pullrequestreview-1749982862
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270250#discussion_r1405868745
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10746,6 +10746,12 @@
+> [...]
+>      }];
+>    };
+> +  lukas-heiligenbrunner = {
+> +    email = "lukas.heiligenbrunner@gmail.com";
+> +    github = "lukas-heiligenbrunner";
+> +    githubId = 30468956;
+> +    name = "Lukas Heiligenbrunner";
+> +  };
 
-thanks for updating it
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+This part needs to go into a separate commit with the message `maintainers: add lukas-heiligenbrunner`

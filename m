@@ -1,46 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: propagate pyotp and pyqrcode
-Date: Mon, 27 Nov 2023 18:10:54 +0000
-Message-ID: <270456.patch.742ea5dcc81e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: prune test configuration
+Date: Mon, 27 Nov 2023 18:10:55 +0000
+Message-ID: <270456.patch.c150877925aa@nixpkgs.nixlore.dev>
 In-Reply-To: <270456@nixpkgs.nixlore.dev>
 References: <270456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270456/commits/742ea5dcc81eed1c24ef1c50cbebab75376562a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270456/commits/c150877925aacf41aa51d28bc82693ad2da1b541
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These dependencies are not documented, but rather installed at runtime
-as needed.
+The qwikswitch dependency is not required anymore for this test.
 
-Propagate them to fix the OTP use case, where QR Codes need to be
-generated, to e.g. scan them to your phone.
+Also prune some tests, that are not failing any more.
 ---
- pkgs/servers/home-assistant/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
 diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 4b0b4ee83b66..21c503c8874d 100644
+index 21c503c8874d..7f6fca8a090b 100644
 --- a/pkgs/servers/home-assistant/default.nix
 +++ b/pkgs/servers/home-assistant/default.nix
-@@ -432,6 +432,9 @@ in python.pkgs.buildPythonApplication rec {
-     voluptuous
-     voluptuous-serialize
-     yarl
-+    # REQUIREMENTS in homeassistant/auth/mfa_modules/totp.py and homeassistant/auth/mfa_modules/notify.py
-+    pyotp
-+    pyqrcode
-     # Implicit dependency via homeassistant/requirements.py
-     setuptools
+@@ -467,8 +467,6 @@ in python.pkgs.buildPythonApplication rec {
+     # some components are needed even if tests in tests/components are disabled
+     "default_config"
+     "hue"
+-    # for tests/test_config.py::test_merge_id_schema
+-    "qwikswitch"
    ];
-@@ -458,8 +461,6 @@ in python.pkgs.buildPythonApplication rec {
-     respx
-     syrupy
-     tomli
--    # required through tests/auth/mfa_modules/test_otp.py
--    pyotp
-     # Sneakily imported in tests/conftest.py
-     paho-mqtt
-   ] ++ lib.concatMap (component: getPackages component python.pkgs) [
+ 
+   pytestFlagsArray = [
+@@ -481,12 +479,6 @@ in python.pkgs.buildPythonApplication rec {
+     "--showlocals"
+     # AssertionError: assert 1 == 0
+     "--deselect tests/test_config.py::test_merge"
+-    # AssertionError: assert 2 == 1
+-    "--deselect=tests/helpers/test_translation.py::test_caching"
+-    # AssertionError: assert None == RegistryEntry
+-    "--deselect=tests/helpers/test_entity_registry.py::test_get_or_create_updates_data"
+-    # AssertionError: assert 2 == 1
+-    "--deselect=tests/helpers/test_entity_values.py::test_override_single_value"
+     # AssertionError: assert 'WARNING' not in '2023-11-10 ...nt abc[L]>\n'"
+     "--deselect=tests/helpers/test_script.py::test_multiple_runs_repeat_choose"
+     # tests are located in tests/

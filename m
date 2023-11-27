@@ -1,12 +1,12 @@
 From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: fix passthru adapter
-Date: Mon, 27 Nov 2023 11:58:47 +0000
-Message-ID: <264887.rc1406056848@nixpkgs.nixlore.dev>
-In-Reply-To: <264887.rc1404699452@nixpkgs.nixlore.dev>
-References: <264887@nixpkgs.nixlore.dev> <264887.rc1404699452@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 12:22:02 +0000
+Message-ID: <264887.rc1406083224@nixpkgs.nixlore.dev>
+In-Reply-To: <264887.rc1404699447@nixpkgs.nixlore.dev>
+References: <264887@nixpkgs.nixlore.dev> <264887.rc1404699447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264887#discussion_r1406056848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264887#discussion_r1406083224
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,5 +21,9 @@ Content-Transfer-Encoding: 8bit
 > +      wrapProgram $out/bin/codelldb \
 > +        --set-default LLDB_DEBUGSERVER_PATH "${lldb.out}/bin/lldb-server"
 > +      ln -s ${lldb.lib} $out/lldb
+> +      ln -s $out/lib/libcodelldb.so $out/bin/libcodelldb.so
 
-Actually, I don't think the vscode extension calls `codelldb` with the `--liblldb` flag.
+I've added a comment explaining why `codelldb` won't work as a standalone if `libcodelldb` isn't symlinked to `bin`.
+
+I've tried various other things (like prefixing `LD_LIBRARY_PATH`, passing in a flag), but none seem to work.
+Do you have any ideas?

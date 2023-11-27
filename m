@@ -1,66 +1,25 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.bonsai: 1.5.1 -> 1.5.2
-Date: Mon, 27 Nov 2023 01:41:26 +0000
-Message-ID: <270319.patch.5a232a0a70eb@nixpkgs.nixlore.dev>
-In-Reply-To: <270319@nixpkgs.nixlore.dev>
-References: <270319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.markdown: 3.4.4 -> 3.5.1
+Date: Mon, 27 Nov 2023 01:45:11 +0000
+Message-ID: <270311.rc1405541147@nixpkgs.nixlore.dev>
+In-Reply-To: <270311.patch.1b60bfc14657@nixpkgs.nixlore.dev>
+References: <270311@nixpkgs.nixlore.dev> <270311.patch.1b60bfc14657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270319/commits/5a232a0a70eb6c9bbf1af332c6505bbe9356801e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270311#discussion_r1405541147
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/noirello/bonsai/compare/v1.5.1...v1.5.2
+> diff --git a/pkgs/development/python-modules/markdown/default.nix b/pkgs/development/python-modules/markdown/default.nix
+> @@ -38,7 +36,7 @@ buildPythonPackage rec {
+>    pythonImportsCheck = [ "markdown" ];
+>  
+>    meta = with lib; {
+> -    changelog = "https://github.com/Python-Markdown/markdown/blob/${src.rev}/docs/change_log/index.md";
+> +    changelog = "https://github.com/Python-Markdown/markdown/blob/3.5.1/docs/changelog.md";
 
-Changelog: https://github.com/noirello/bonsai/blob/v1.5.2/CHANGELOG.rst
----
- pkgs/development/python-modules/bonsai/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bonsai/default.nix b/pkgs/development/python-modules/bonsai/default.nix
-index 3e9f553d9ef6..43c88c1c73a5 100644
---- a/pkgs/development/python-modules/bonsai/default.nix
-+++ b/pkgs/development/python-modules/bonsai/default.nix
-@@ -5,7 +5,6 @@
- , setuptools
- , cyrus_sasl
- , openldap
--, typing-extensions
- , gevent
- , tornado
- , trio
-@@ -14,17 +13,17 @@
- 
- buildPythonPackage rec {
-   pname = "bonsai";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "noirello";
-     repo = "bonsai";
-     rev = "v${version}";
--    hash = "sha256-UR/Ds5famD8kuDa6IIIyEv45eJuAcoygXef8XE+5Cxk=";
-+    hash = "sha256-h/PbwQ69fDcmUCazMtxXP1iE0fE1on+WoK+wYgQ9jLs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -36,10 +35,6 @@ buildPythonPackage rec {
-     openldap
-   ];
- 
--  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
--    typing-extensions
--  ];
--
-   passthru.optional-dependencies = {
-     gevent = [ gevent ];
-     tornado = [ tornado ];
+```suggestion
+    changelog = "https://github.com/Python-Markdown/markdown/blob/${src.rev}/docs/changelog.md";
+```

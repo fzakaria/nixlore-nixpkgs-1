@@ -1,29 +1,19 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Mon, 27 Nov 2023 21:09:41 +0000
-Message-ID: <269551.rc1406748355@nixpkgs.nixlore.dev>
-In-Reply-To: <269551.rc1406679726@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev> <269551.rc1406679726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: add rpath to libGLESv2.so from libANGLE
+Date: Mon, 27 Nov 2023 21:22:19 +0000
+Message-ID: <269345.c1828637215@nixpkgs.nixlore.dev>
+In-Reply-To: <269345@nixpkgs.nixlore.dev>
+References: <269345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1406748355
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269345#issuecomment-1828637215
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/ldso.nix b/nixos/modules/config/ldso.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  config = {
-> +    assertions = [
-> +      { assertion = isNull config.environment.ldso32 || pkgs.stdenv.isx86_64;
-> +        message = "Option environment.ldso32 currently only works on x86_64.";
-> +      }
-> +    ];
-> +
-> +    system.activationScripts = mkMerge [
+> > I'm on nixos-unstable and for me, beeper, element and slack (all electron apps) are still not rendering correctly. I guess their packages have to be updated? 🤔
+> 
+> I know for at least Element it should be fixed now. Can you try deleting `~/.config/*/GPUCache` to see if it's just a manifestation of #244742?
 
-`r` rules log errors on non-empty directories, so we're stuck choosing between leaving empty `/lib` and `/lib64` lying around if disabled, throwing spurious errors if disabled, or making a oneshot service to manage the links.
-
-Between those, I think it's probably best to leave the empty dirs around.
+Didn't fix it in my case

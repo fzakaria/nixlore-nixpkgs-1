@@ -1,31 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenlayer: init at 0.5.0
-Date: Mon, 27 Nov 2023 09:26:25 +0000
-Message-ID: <267696.c1827453808@nixpkgs.nixlore.dev>
-In-Reply-To: <267696@nixpkgs.nixlore.dev>
-References: <267696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gromacs: add the plumed patches
+Date: Mon, 27 Nov 2023 13:23:05 +0000
+Message-ID: <267703.c1827825983@nixpkgs.nixlore.dev>
+In-Reply-To: <267703@nixpkgs.nixlore.dev>
+References: <267703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267696#issuecomment-1827453808
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267703#issuecomment-1827825983
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the following error when I try to build it:
-```
-error: builder for '/nix/store/8zvg4b5rpkpkgp06i5fhgdfps7fv40q1-eigenlayer-cli-0.4.3-go-modules.drv' failed with exit code 1;
-       last 10 log lines:
-       >        github.com/NethermindEth/eigenlayer/internal/docker/mocks: no required module provides package github.com/NethermindEth/eigenlayer/internal/docker/mocks; to add it:
-       >   go get github.com/NethermindEth/eigenlayer/internal/docker/mocks
-       > go: github.com/NethermindEth/eigenlayer/pkg/daemon tested by
-       >         github.com/NethermindEth/eigenlayer/pkg/daemon.test imports
-       >    github.com/NethermindEth/eigenlayer/pkg/daemon/mocks: no required module provides package github.com/NethermindEth/eigenlayer/pkg/daemon/mocks; to add it:
-       >     go get github.com/NethermindEth/eigenlayer/pkg/daemon/mocks
-       > go: github.com/NethermindEth/eigenlayer/pkg/monitoring tested by
-       >  github.com/NethermindEth/eigenlayer/pkg/monitoring.test imports
-       >        github.com/NethermindEth/eigenlayer/pkg/monitoring/mocks: no required module provides package github.com/NethermindEth/eigenlayer/pkg/monitoring/mocks; to add it:
-       >     go get github.com/NethermindEth/eigenlayer/pkg/monitoring/mocks
-       For full logs, run 'nix log /nix/store/8zvg4b5rpkpkgp06i5fhgdfps7fv40q1-eigenlayer-cli-0.4.3-go-modules.drv'.
-error: 1 dependencies of derivation '/nix/store/f28lcjzxksmy7xgg6isf9cpn6cs01rfc-eigenlayer-cli-0.4.3.drv' failed to build
-```
+Since there is no clear best possible choice, would you agree to merge this and then learn from experience? Feel free to ping me again if it becomes annoying to deal with.

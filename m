@@ -1,19 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.4.3 -> 0.5.0
-Date: Mon, 27 Nov 2023 23:31:14 +0000
-Message-ID: <270478.c1828801975@nixpkgs.nixlore.dev>
-In-Reply-To: <270478@nixpkgs.nixlore.dev>
-References: <270478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: some clean up
+Date: Mon, 27 Nov 2023 23:31:53 +0000
+Message-ID: <270456.merged.1701127913@nixpkgs.nixlore.dev>
+In-Reply-To: <270456@nixpkgs.nixlore.dev>
+References: <270456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270478#issuecomment-1828801975
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270456
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 270478` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cargo-dist
+Merged into master as c76b72caa421e31d998e4a05387ebd3b40454327.

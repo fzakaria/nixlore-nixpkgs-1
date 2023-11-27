@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.recurring-ical-events: 2.1.0 -> 2.1.1
-Date: Mon, 27 Nov 2023 14:44:58 +0000
-Message-ID: <270309.merged.1701096298@nixpkgs.nixlore.dev>
-In-Reply-To: <270309@nixpkgs.nixlore.dev>
-References: <270309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 27 Nov 2023 14:45:52 +0000
+Message-ID: <270429.c1827975637@nixpkgs.nixlore.dev>
+In-Reply-To: <270429@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270309
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#issuecomment-1827975637
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7de2228315573e29140ad27658ff7407e2e40afd.
+@ofborg build jellyfin-ffmpeg

@@ -1,70 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/76] python311Packages.auth0-python: 4.6.0 -> 4.6.1
-Date: Mon, 27 Nov 2023 18:27:13 +0000
-Message-ID: <270457.patch.94ea3aab25a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/76] airlift: drop dependency on argparse
+Date: Mon, 27 Nov 2023 18:27:14 +0000
+Message-ID: <270457.patch.76ca04dc3924@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/94ea3aab25a245c5c38230092bf024afda27f1d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/76ca04dc3924e63a43fbba1504d983007140d0ff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/auth0/auth0-python/blob/4.6.1/CHANGELOG.md
+The top-level argparse packages a C++ argparser, it is meaningless to
+include it here. Also argparse became part of the stdlib in Python 3.2,
+which was released way back in February 2011.
 ---
- .../python-modules/auth0-python/default.nix         | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/by-name/ai/airlift/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/auth0-python/default.nix b/pkgs/development/python-modules/auth0-python/default.nix
-index 3b0cc0eb8030..35a78b58505d 100644
---- a/pkgs/development/python-modules/auth0-python/default.nix
-+++ b/pkgs/development/python-modules/auth0-python/default.nix
-@@ -3,19 +3,22 @@
- , aioresponses
- , buildPythonPackage
- , callee
-+, cryptography
- , fetchFromGitHub
- , mock
- , poetry-core
- , poetry-dynamic-versioning
- , pyjwt
-+, pyopenssl
- , pytestCheckHook
- , pythonOlder
- , requests
-+, urllib3
- }:
- 
- buildPythonPackage rec {
-   pname = "auth0-python";
--  version = "4.6.0";
-+  version = "4.6.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +27,7 @@ buildPythonPackage rec {
-     owner = "auth0";
-     repo = "auth0-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-KNhuonqFt+KrRYctQ426FcnzxISp5sBRs28hFL/Du0Q=";
-+    hash = "sha256-weXEwrOP+TKVwhqCeFVqUw4x+q2Wplr0QWVUzpbNPSc=";
+diff --git a/pkgs/by-name/ai/airlift/package.nix b/pkgs/by-name/ai/airlift/package.nix
+index 81ac5acc2efa..9ab35cc2a462 100644
+--- a/pkgs/by-name/ai/airlift/package.nix
++++ b/pkgs/by-name/ai/airlift/package.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , python3
+ , fetchPypi
+-, argparse
+ , kubernetes-helm
+ , kind
+ , docker
+@@ -17,16 +16,22 @@ python3.pkgs.buildPythonApplication rec {
+     inherit pname version;
+     hash = "sha256-1LE3fpfX4NExJdUdSjt4BXvxQTLJ8zrRkGHkxo/6Pb8=";
    };
- 
-   nativeBuildInputs = [
-@@ -33,8 +36,12 @@ buildPythonPackage rec {
++
++  postPatch = ''
++    sed -i '/argparse/d' pyproject.toml
++  '';
++
++   nativeBuildInputs = [
++    python3.pkgs.poetry-core
++  ];
++
+   buildInputs = [
+     kubernetes-helm
+     kind
+     docker
    ];
- 
-   propagatedBuildInputs = [
--    requests
-+    aiohttp
-+    cryptography
-     pyjwt
-+    pyopenssl
-+    requests
-+    urllib3
-   ] ++ pyjwt.optional-dependencies.crypto;
- 
-   nativeCheckInputs = [
+-  nativeBuildInputs = [
+-    python3.pkgs.poetry-core
+-  ];
++
+   propagatedBuildInputs = with python3.pkgs; [
+-    argparse
+     halo
+     pyyaml
+     hiyapyco

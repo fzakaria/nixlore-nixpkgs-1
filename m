@@ -1,15 +1,16 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.VST:_2.12_=E2=86=92_2.13?=
-Date: Mon, 27 Nov 2023 02:57:48 +0000
-Message-ID: <268659.merged.1701053868@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 02:58:19 +0000
+Message-ID: <268659.c1827049613@nixpkgs.nixlore.dev>
 In-Reply-To: <268659@nixpkgs.nixlore.dev>
 References: <268659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268659
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268659#issuecomment-1827049613
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ec2d68238e57cd69edcb93e5b104abde10cca03.
+Successfully created backport PR for `release-23.11`:
+- #270332

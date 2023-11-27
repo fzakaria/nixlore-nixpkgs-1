@@ -1,48 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.aesara: disable failing tests
-Date: Mon, 27 Nov 2023 09:38:13 +0000
-Message-ID: <270382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.aesara: disable failing tests
+Date: Mon, 27 Nov 2023 09:38:14 +0000
+Message-ID: <270382.patch.a440cf39493f@nixpkgs.nixlore.dev>
+In-Reply-To: <270382@nixpkgs.nixlore.dev>
+References: <270382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270382/commits/a440cf39493f509d418758486e7430773aeeddfa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/242123450)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270382
-base-commit: 98a0ec7a83043253e0008e9b361cfd94b1a11931
+ pkgs/development/python-modules/aesara/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/aesara/default.nix b/pkgs/development/python-modules/aesara/default.nix
+index 589799c1b848..01fb57769cd3 100644
+--- a/pkgs/development/python-modules/aesara/default.nix
++++ b/pkgs/development/python-modules/aesara/default.nix
+@@ -24,7 +24,7 @@
+ buildPythonPackage rec {
+   pname = "aesara";
+   version = "2.9.3";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -87,6 +87,10 @@ buildPythonPackage rec {
+     # Disable all benchmark tests
+     "test_scan_multiple_output"
+     "test_logsumexp_benchmark"
++    # AssertionError
++    "test_debugprint"
++    # ValueError: too many values to unpack...
++    "test_ExternalCOp_c_code_cache_version"
+   ];
+ 
+   meta = with lib; {

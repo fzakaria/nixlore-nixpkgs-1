@@ -1,16 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Anyone working towards a Plasma 6 alpha overlay/flake?
-Date: Mon, 27 Nov 2023 14:50:09 +0000
-Message-ID: <266465.c1827983848@nixpkgs.nixlore.dev>
-In-Reply-To: <266465@nixpkgs.nixlore.dev>
-References: <266465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam-honeycreds: init at 1.9
+Date: Mon, 27 Nov 2023 15:06:41 +0000
+Message-ID: <266350.c1828015093@nixpkgs.nixlore.dev>
+In-Reply-To: <266350@nixpkgs.nixlore.dev>
+References: <266350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266465#issuecomment-1827983848
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266350#issuecomment-1828015093
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like development has moved over to https://github.com/nix-community/kde2nix
-Lots of stuff is still broken but I'm quite impressed at how much is working already. Almost all of my (admittedly quite modest) set of things I use daily appear to be fine.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2994

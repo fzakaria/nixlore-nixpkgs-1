@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diebahn: 1.5.0 -> 2.1.0
-Date: Mon, 27 Nov 2023 06:55:11 +0000
-Message-ID: <270248.merged.1701068111@nixpkgs.nixlore.dev>
-In-Reply-To: <270248@nixpkgs.nixlore.dev>
-References: <270248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] diebahn: 1.5.0 -> 2.1.0
+Date: Mon, 27 Nov 2023 06:55:40 +0000
+Message-ID: <270360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270248
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270360
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a9ae18d56bea105bc57a562de3a3bc894d72c0e.
+Bot-based backport to `release-23.11`, triggered by a label in #270248.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270360
+base-commit: 070b5cf9f70bc7ef2dfd739a1f7d6c563fe64bd1

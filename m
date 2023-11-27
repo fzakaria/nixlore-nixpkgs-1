@@ -1,31 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php81Extensions.meminfo: unstable-2022-03-25 -> 1.1.1
-Date: Mon, 27 Nov 2023 03:57:00 +0000
-Message-ID: <270340.patch.b43a416fe04d@nixpkgs.nixlore.dev>
-In-Reply-To: <270340@nixpkgs.nixlore.dev>
-References: <270340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/dolibarr: add package option
+Date: Mon, 27 Nov 2023 04:11:25 +0000
+Message-ID: <270341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270340/commits/b43a416fe04de16dfb52e8ca8e4ee8f02dc0ada4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270341
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/meminfo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #264661.
 
-diff --git a/pkgs/development/php-packages/meminfo/default.nix b/pkgs/development/php-packages/meminfo/default.nix
-index d170243be20c..96e5e4e48492 100644
---- a/pkgs/development/php-packages/meminfo/default.nix
-+++ b/pkgs/development/php-packages/meminfo/default.nix
-@@ -1,7 +1,7 @@
- { buildPecl, lib, fetchFromGitHub }:
- 
- buildPecl rec {
--  version = "unstable-2022-03-25";
-+  version = "1.1.1";
-   pname = "meminfo";
- 
-   src = fetchFromGitHub {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270341
+base-commit: d4e995928f8d3b17ce37f40e9c6407b5be00e0b4

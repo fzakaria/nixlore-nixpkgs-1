@@ -1,30 +1,15 @@
-From: "Colin" <colin@uninsane.org>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchFromGitLab: passthru owner and repo
-Date: Mon, 27 Nov 2023 10:19:27 +0000
-Message-ID: <270393.patch.3a55403cf4cf@nixpkgs.nixlore.dev>
-In-Reply-To: <270393@nixpkgs.nixlore.dev>
-References: <270393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Extensions.xdebug: 3.3.0alpha3 -> 3.2.2
+Date: Mon, 27 Nov 2023 10:20:35 +0000
+Message-ID: <270392.closed.1701080435@nixpkgs.nixlore.dev>
+In-Reply-To: <270392@nixpkgs.nixlore.dev>
+References: <270392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270393/commits/3a55403cf4cf7d5237b184b02a6a3051c6ae700d
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270392
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this makes the output more consistent with `fetchFromGitHub`.
----
- pkgs/build-support/fetchgitlab/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
-index 146845e06a71..2ccb81335cc2 100644
---- a/pkgs/build-support/fetchgitlab/default.nix
-+++ b/pkgs/build-support/fetchgitlab/default.nix
-@@ -30,5 +30,5 @@ let
-   }) // passthruAttrs // { inherit name; };
- in
- 
--fetcher fetcherArgs // { meta.homepage = "${protocol}://${domain}/${slug}/"; inherit rev; }
-+fetcher fetcherArgs // { meta.homepage = "${protocol}://${domain}/${slug}/"; inherit rev owner repo; }
- )
+Closed without merging.

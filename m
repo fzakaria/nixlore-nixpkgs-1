@@ -1,43 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/76] pysentation: relax click and rich constraints
-Date: Mon, 27 Nov 2023 18:27:11 +0000
-Message-ID: <270457.patch.7cdccee525da@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/76] python311Packages.aiormq: 6.7.7 -> 6.7.6
+Date: Mon, 27 Nov 2023 18:27:12 +0000
+Message-ID: <270457.patch.e7a5b4b693bd@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/7cdccee525da1e12812c3534b6a44bb06d6a2a96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/e7a5b4b693bdd4a2ede946aa80dc791b564d56dd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checking runtime dependencies for pysentation-1.0.0-py3-none-any.whl
-  - rich==13.4.1 not satisifeid by version 13.5.2
-  - click==8.1.3 not satisifeid by version 8.1.7
+https://github.com/mosquito/aiormq/releases/tag/6.7.6
 ---
- pkgs/applications/misc/pysentation/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiormq/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/pysentation/default.nix b/pkgs/applications/misc/pysentation/default.nix
-index c02fec3c0166..1a84c06c94ff 100644
---- a/pkgs/applications/misc/pysentation/default.nix
-+++ b/pkgs/applications/misc/pysentation/default.nix
-@@ -15,9 +15,14 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-TwHDXWgGWuQVgatBDc1iympnb6dy4xYThLR5MouEZHA=";
+diff --git a/pkgs/development/python-modules/aiormq/default.nix b/pkgs/development/python-modules/aiormq/default.nix
+index 3a5b809c13fe..14c0d0f7b513 100644
+--- a/pkgs/development/python-modules/aiormq/default.nix
++++ b/pkgs/development/python-modules/aiormq/default.nix
+@@ -6,9 +6,7 @@
+ , pytestCheckHook
+ , pamqp
+ , yarl
+-, setuptools
+ , poetry-core
+-, aiomisc
+ }:
+ 
+ buildPythonPackage rec {
+@@ -20,13 +18,13 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
+     owner = "mosquito";
+-    repo = pname;
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-X5Uy1DGxvsyEFR1UgVYqxOX6mESLnNzQl7sVkvzjcw4=";
++    repo = "aiormq";
++    # https://github.com/mosquito/aiormq/issues/189
++    rev = "72c44f55313fc14e2a760a45a09831237b64c48d";
++    hash = "sha256-IIlna8aQY6bIA7OZHthfvMFFWnf3DDRBP1uiFCD7+Do=";
    };
  
--  nativeBuildInputs = [
--    python3.pkgs.setuptools
--    python3.pkgs.wheel
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "click"
-+    "rich"
+   nativeBuildInputs = [
+-    setuptools
+     poetry-core
    ];
  
-   propagatedBuildInputs = with python3.pkgs; [

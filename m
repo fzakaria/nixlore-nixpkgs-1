@@ -1,15 +1,15 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gnomeExtensions.pop-shell_unstable-2023-04-?= =?utf-8?q?27_=E2=86=92_unstable-2023-11-10?=
-Date: Mon, 27 Nov 2023 08:33:09 +0000
-Message-ID: <269687.c1827360319@nixpkgs.nixlore.dev>
-In-Reply-To: <269687@nixpkgs.nixlore.dev>
-References: <269687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Systemd package rewrite
+Date: Mon, 27 Nov 2023 08:41:40 +0000
+Message-ID: <269620.c1827373237@nixpkgs.nixlore.dev>
+In-Reply-To: <269620@nixpkgs.nixlore.dev>
+References: <269620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269687#issuecomment-1827360319
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269620#issuecomment-1827373237
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for alle the involved to fix it so fast
+Please re-open a new PR targeting staging and tag @NixOS/systemd for review.

@@ -1,45 +1,194 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] rclone: 1.64.2 -> 1.65.0
-Date: Mon, 27 Nov 2023 02:54:59 +0000
-Message-ID: <270331.patch.f22c33dbfee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] lib.attrsets.matchAttrs: Avoid some list allocations when walking structure
+Date: Mon, 27 Nov 2023 02:55:00 +0000
+Message-ID: <270331.patch.013a0a1357c4@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/f22c33dbfee86f96ded1329cc3ce11fa76f31545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/013a0a1357c446d0a46b4bbd8f68512fd9223257
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rclone/rclone/compare/v1.64.2...v1.65.0
+Benchmarks (`nix-instantiate ./. -A python3`):
 
-Changelog: https://github.com/rclone/rclone/blob/v1.65.0/docs/content/changelog.md
+- Before:
+``` json
+{
+  "cpuTime": 0.29049500823020935,
+  "envs": {
+    "bytes": 4484216,
+    "elements": 221443,
+    "number": 169542
+  },
+  "gc": {
+    "heapSize": 402915328,
+    "totalBytes": 53086800
+  },
+  "list": {
+    "bytes": 749424,
+    "concats": 4242,
+    "elements": 93678
+  },
+  "nrAvoided": 253991,
+  "nrFunctionCalls": 149848,
+  "nrLookups": 49612,
+  "nrOpUpdateValuesCopied": 1587837,
+  "nrOpUpdates": 10104,
+  "nrPrimOpCalls": 130356,
+  "nrThunks": 358981,
+  "sets": {
+    "bytes": 30423600,
+    "elements": 1859999,
+    "number": 41476
+  },
+  "sizes": {
+    "Attr": 16,
+    "Bindings": 16,
+    "Env": 16,
+    "Value": 24
+  },
+  "symbols": {
+    "bytes": 236145,
+    "number": 24453
+  },
+  "values": {
+    "bytes": 10502520,
+    "number": 437605
+  }
+}
+```
+
+- After:
+``` json
+{
+  "cpuTime": 0.2946169972419739,
+  "envs": {
+    "bytes": 3315224,
+    "elements": 172735,
+    "number": 120834
+  },
+  "gc": {
+    "heapSize": 402915328,
+    "totalBytes": 48718432
+  },
+  "list": {
+    "bytes": 347568,
+    "concats": 4242,
+    "elements": 43446
+  },
+  "nrAvoided": 173252,
+  "nrFunctionCalls": 101140,
+  "nrLookups": 73595,
+  "nrOpUpdateValuesCopied": 1587837,
+  "nrOpUpdates": 10104,
+  "nrPrimOpCalls": 83067,
+  "nrThunks": 304216,
+  "sets": {
+    "bytes": 29704096,
+    "elements": 1831673,
+    "number": 24833
+  },
+  "sizes": {
+    "Attr": 16,
+    "Bindings": 16,
+    "Env": 16,
+    "Value": 24
+  },
+  "symbols": {
+    "bytes": 236145,
+    "number": 24453
+  },
+  "values": {
+    "bytes": 8961552,
+    "number": 373398
+  }
+}
+```
 ---
- pkgs/applications/networking/sync/rclone/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ lib/attrsets.nix   | 29 ++++++++++++++++++++---------
+ lib/tests/misc.nix | 20 ++++++++++++++++++++
+ 2 files changed, 40 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
-index 26343f6a76ef..5d055d59e27a 100644
---- a/pkgs/applications/networking/sync/rclone/default.nix
-+++ b/pkgs/applications/networking/sync/rclone/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index bf6c90bf1be6..14ce9c257731 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -883,7 +883,10 @@ rec {
+     recursiveUpdateUntil (path: lhs: rhs: !(isAttrs lhs && isAttrs rhs)) lhs rhs;
  
- buildGoModule rec {
-   pname = "rclone";
--  version = "1.64.2";
-+  version = "1.65.0";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-gOFOcqCgFAiTc6W3v8Z917hGCzxluswqnuOoUht73GA=";
-+    hash = "sha256-hlkX8JrBz/hFwQj0xCZfuBt2t3CP3Xa1JkNDH0zomxg=";
+-  /* Returns true if the pattern is contained in the set. False otherwise.
++  /*
++    Recurse into every attribute set of the first argument and check that:
++    - Each attribute path also exists in the second argument.
++    - If the attribute's value is not a nested attribute set, it must have the same value in the right argument.
+ 
+      Example:
+        matchAttrs { cpu = {}; } { cpu = { bits = 64; }; }
+@@ -895,16 +898,24 @@ rec {
+   matchAttrs =
+     # Attribute set structure to match
+     pattern:
+-    # Attribute set to find patterns in
++    # Attribute set to check
+     attrs:
+     assert isAttrs pattern;
+-    all id (attrValues (zipAttrsWithNames (attrNames pattern) (n: values:
+-      let pat = head values; val = elemAt values 1; in
+-      if length values == 1 then false
+-      else if isAttrs pat then isAttrs val && matchAttrs pat val
+-      else pat == val
+-    ) [pattern attrs]));
+-
++    all
++    ( # Compare equality between `pattern` & `attrs`.
++      attr:
++      # Missing attr, not equal.
++      attrs ? ${attr} && (
++        let
++          lhs = pattern.${attr};
++          rhs = attrs.${attr};
++        in
++        # If attrset check recursively
++        if isAttrs lhs then isAttrs rhs && matchAttrs lhs rhs
++        else lhs == rhs
++      )
++    )
++    (attrNames pattern);
+ 
+   /* Override only the attributes that are already present in the old set
+     useful for deep-overriding.
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 06cb5e763e2c..57c1be4a2073 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -831,6 +831,26 @@ runTests {
+     };
    };
  
--  vendorHash = "sha256-eYIGVCTvUfGbsIMFthEfD0r6aeA7Ly9xJ8PJ6hR2SjA=";
-+  vendorHash = "sha256-qKRIT2HqNDpEtZBNHZMXp4Yhh5fCkQSTPU5MQ7FmCHI=";
- 
-   subPackages = [ "." ];
- 
++  testMatchAttrsMatchingExact = {
++    expr = matchAttrs { cpu = { bits = 64; }; } { cpu = { bits = 64; }; };
++    expected = true;
++  };
++
++  testMatchAttrsMismatch = {
++    expr = matchAttrs { cpu = { bits = 128; }; } { cpu = { bits = 64; }; };
++    expected = false;
++  };
++
++  testMatchAttrsMatchingImplicit = {
++    expr = matchAttrs { cpu = { }; } { cpu = { bits = 64; }; };
++    expected = true;
++  };
++
++  testMatchAttrsMissingAttrs = {
++    expr = matchAttrs { cpu = {}; } { };
++    expected = false;
++  };
++
+   testOverrideExistingEmpty = {
+     expr = overrideExisting {} { a = 1; };
+     expected = {};

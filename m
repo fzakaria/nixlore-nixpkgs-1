@@ -1,35 +1,36 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] qt6.qtwayland: drop outdated patches
-Date: Mon, 27 Nov 2023 15:56:01 +0000
-Message-ID: <270439.patch.b30aa72d5757@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] qt6.qtbase: fix build on older macOS
+Date: Mon, 27 Nov 2023 15:56:02 +0000
+Message-ID: <270439.patch.64c132c42759@nixpkgs.nixlore.dev>
 In-Reply-To: <270439@nixpkgs.nixlore.dev>
 References: <270439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270439/commits/b30aa72d57572f44e960856af3bafe854fddb13a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270439/commits/64c132c42759d4bf3722e8e24905f86f02180567
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/modules/qtwayland.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/development/libraries/qt-6/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-index e07790edad6e..de13977304e2 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-@@ -13,12 +13,6 @@ qtModule {
-   buildInputs = [ wayland libdrm ];
-   nativeBuildInputs = [ pkg-config ];
-   patches = [
--    # Fix a freezing bug with fcitx5.
--    # https://codereview.qt-project.org/c/qt/qtwayland/+/517601
--    (fetchpatch {
--      url = "https://code.qt.io/cgit/qt/qtwayland.git/patch/?id=6fe83f6076423068b652fa4fcb0b5adbd297f2a8";
--      hash = "sha256-TlZozKezpYm90B9qFP9qv76asRdIt+5bq9E3GcmFiDc=";
--    })
-     # Fix potential crash issues when some submenus are expanded
-     # https://codereview.qt-project.org/c/qt/qtwayland/+/519344/
-     (fetchpatch {
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 7c2078c8cc5f..6c71f4b42a55 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -59,6 +59,13 @@ let
+           ./patches/0009-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch
+           ./patches/0010-qtbase-check-in-the-QML-folder-of-this-library-does-.patch
+           ./patches/0011-qtbase-derive-plugin-load-path-from-PATH.patch
++          # Revert "macOS: Silence warning about supporting secure state restoration"
++          # fix build with macOS sdk < 12.0
++          (fetchpatch2 {
++            url = "https://github.com/qt/qtbase/commit/fc1549c01445bb9c99d3ba6de8fa9da230614e72.patch";
++            revert = true;
++            hash = "sha256-cjB2sC4cvZn0UEc+sm6ZpjyC78ssqB1Kb5nlZQ15M4A=";
++          })
+         ];
+       };
+       env = callPackage ./qt-env.nix { };

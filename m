@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] deltachat-desktop: 1.41.4 -> 1.42.1
-Date: Mon, 27 Nov 2023 00:35:53 +0000
-Message-ID: <269801.merged.1701045353@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 00:36:27 +0000
+Message-ID: <269801.c1826963810@nixpkgs.nixlore.dev>
 In-Reply-To: <269801@nixpkgs.nixlore.dev>
 References: <269801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269801
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269801#issuecomment-1826963810
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5171694860f185961daff3b1b413dabcab421300.
+Successfully created backport PR for `release-23.11`:
+- #270310

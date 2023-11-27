@@ -1,75 +1,77 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/76] python311Packages.yarl: 1.9.2 -> 1.9.3
-Date: Mon, 27 Nov 2023 18:27:35 +0000
-Message-ID: <270457.patch.74cba6582cda@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/76] python311Packages.time-machine: 2.12.0 -> 2.13.0
+Date: Mon, 27 Nov 2023 18:27:36 +0000
+Message-ID: <270457.patch.7619851be4fe@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/74cba6582cdaaa3c263bb2f4796af188212002de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/7619851be4fe15e0ff6e3d453a6204b31937f7c8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aio-libs/yarl/blob/v1.9.3/CHANGES.rst
----
- .../python-modules/yarl/default.nix           | 25 +++++++++----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+Diff: https://github.com/adamchainz/time-machine/compare/2.12.0...2.13.0
 
-diff --git a/pkgs/development/python-modules/yarl/default.nix b/pkgs/development/python-modules/yarl/default.nix
-index c4d8dac9995c..1eb611570ab6 100644
---- a/pkgs/development/python-modules/yarl/default.nix
-+++ b/pkgs/development/python-modules/yarl/default.nix
-@@ -1,9 +1,10 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, fetchpatch
--, pythonAtLeast
+Changelog: https://github.com/adamchainz/time-machine/blob/2.13.0/CHANGELOG.rst
+---
+ .../python-modules/time-machine/default.nix      | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/time-machine/default.nix b/pkgs/development/python-modules/time-machine/default.nix
+index 799570ada1b8..6ce2e7194c8c 100644
+--- a/pkgs/development/python-modules/time-machine/default.nix
++++ b/pkgs/development/python-modules/time-machine/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , pythonAtLeast
  , pythonOlder
-+, cython_3
-+, expandvars
 +, setuptools
- , idna
- , multidict
- , typing-extensions
-@@ -12,29 +13,27 @@
+ , backports-zoneinfo
+ , python-dateutil
+ , pytestCheckHook
+@@ -10,18 +11,22 @@
  
  buildPythonPackage rec {
-   pname = "yarl";
--  version = "1.9.2";
-+  version = "1.9.3";
- 
-   disabled = pythonOlder "3.7";
- 
+   pname = "time-machine";
+-  version = "2.12.0";
 -  format = "setuptools";
++  version = "2.13.0";
 +  pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-BKudS59YfAbYAcKr/pMXt3zfmWxlqQ1ehOzEUBCCNXE=";
-+    hash = "sha256-ShSQe1l+xVdA9j5S1/7g6e4J1bnVek85mnQjJo5Fe1c=";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "adamchainz";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-vBww78/3vC3IA4Nh9Ne+rBo/CO9FggjP+TUUV2/ih9c=";
++    hash = "sha256-SjenPLLr4JoWK5HAokwgW+bw3mfAZiuDb1N7Za5wtrw=";
    };
  
--  patches = [
--    # https://github.com/aio-libs/yarl/issues/876
--    (fetchpatch {
--      url = "https://github.com/aio-libs/yarl/commit/0a94c6e4948e00fff072c0cf367afbf4ac36f906.patch";
--      hash = "sha256-bqT46OLZLkBef8FQ1L95ITD70mC3+WIkr3+h2ekKrvE=";
--    })
--  ];
--
-   postPatch = ''
-     sed -i '/^addopts/d' setup.cfg
-   '';
- 
 +  nativeBuildInputs = [
-+    cython_3
-+    expandvars
 +    setuptools
 +  ];
 +
    propagatedBuildInputs = [
-     idna
-     multidict
+     python-dateutil
+   ] ++ lib.optionals (pythonOlder "3.9") [
+@@ -33,6 +38,8 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = lib.optionals (pythonAtLeast "3.9") [
++    # https://github.com/adamchainz/time-machine/issues/405
++    "test_destination_string_naive"
+     # Assertion Errors related to Africa/Addis_Ababa
+     "test_destination_datetime_tzinfo_zoneinfo_nested"
+     "test_destination_datetime_tzinfo_zoneinfo_no_orig_tz"
+@@ -45,6 +52,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/adamchainz/time-machine/blob/${src.rev}/CHANGELOG.rst";
+     description = "Travel through time in your tests";
+     homepage = "https://github.com/adamchainz/time-machine";
+     license = licenses.mit;

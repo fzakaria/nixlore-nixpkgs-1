@@ -1,47 +1,79 @@
-From: "Soupstraw" <Soupstraw@users.noreply.github.com>
+From: =?utf-8?q?Joosep_J=C3=A4=C3=A4ger?= <joosep.jaager@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodiPackages.libretro-mupen64plus-nx: init
-Date: Mon, 27 Nov 2023 19:02:24 +0000
-Message-ID: <270466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add mupen64plus kodi plugin
+Date: Mon, 27 Nov 2023 19:02:25 +0000
+Message-ID: <270466.patch.e715f26e30e7@nixpkgs.nixlore.dev>
+In-Reply-To: <270466@nixpkgs.nixlore.dev>
+References: <270466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270466/commits/e715f26e30e7ea71d1e1926fca3cbe930ea58e39
 X-GitHub-Login: Soupstraw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270466
-base-commit: 491af1f1cc28df11dfbff049da4134c37d58aee9
+ .../libretro-mupen64plus-nx/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  4 ++-
+ 2 files changed, 34 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/video/kodi/addons/libretro-mupen64plus-nx/default.nix
+
+diff --git a/pkgs/applications/video/kodi/addons/libretro-mupen64plus-nx/default.nix b/pkgs/applications/video/kodi/addons/libretro-mupen64plus-nx/default.nix
+new file mode 100644
+index 000000000000..b2b3a895b456
+--- /dev/null
++++ b/pkgs/applications/video/kodi/addons/libretro-mupen64plus-nx/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildKodiBinaryAddon, fetchFromGitHub, libretro, mupen64plus }:
++
++buildKodiBinaryAddon rec {
++  pname = "kodi-libretro-mupen64plus-nx";
++  namespace = "game.libretro.mupen64plus-nx";
++  version = "2.5.0.41";
++
++  src = fetchFromGitHub {
++    owner = "kodi-game";
++    repo = "game.libretro.mupen64plus-nx";
++    rev = "${version}-Nexus";
++    sha256 = "sha256-LKTf2i6nsQVJ/Id3jstxIiIQxGobiWhfSwjBgQ+zRnQ=";
++  };
++
++  extraCMakeFlags = [
++    "-DMUPEN64PLUS-NX_LIB=${mupen64plus}/lib/retroarch/cores/mupen64plus_next_libretro.so"
++  ];
++
++  extraBuildInputs = [ mupen64plus ];
++  propagatedBuildInputs = [
++    libretro
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/kodi-game/game.libretro.mupen64plus-nx";
++    description = "Mupen64plus GameClient for Kodi";
++    platforms = platforms.all;
++    license = licenses.gpl2Only;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index 4fa6c3064558..ef463ccead3a 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ let
+-  inherit (libretro) fuse genesis-plus-gx mgba nestopia snes9x twenty-fortyeight;
++  inherit (libretro) fuse genesis-plus-gx mgba nestopia snes9x twenty-fortyeight mupen64plus;
+ in
+ 
+ let self = rec {
+@@ -72,6 +72,8 @@ let self = rec {
+ 
+   libretro-nestopia = callPackage ../applications/video/kodi/addons/libretro-nestopia { inherit nestopia; };
+ 
++  libretro-mupen64plus-nx = callPackage ../applications/video/kodi/addons/libretro-mupen64plus-nx { inherit mupen64plus; };
++
+   libretro-snes9x = callPackage ../applications/video/kodi/addons/libretro-snes9x { inherit snes9x; };
+ 
+   jellyfin = callPackage ../applications/video/kodi/addons/jellyfin { };

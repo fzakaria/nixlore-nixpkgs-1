@@ -1,19 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remnote: 1.12.64 -> 1.13.0
-Date: Mon, 27 Nov 2023 07:03:36 +0000
-Message-ID: <269642.c1827232509@nixpkgs.nixlore.dev>
-In-Reply-To: <269642@nixpkgs.nixlore.dev>
-References: <269642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.getOptionalAttrs: init
+Date: Mon, 27 Nov 2023 07:03:48 +0000
+Message-ID: <269586.rc1405695037@nixpkgs.nixlore.dev>
+In-Reply-To: <269586.patch.37b853dc21e0@nixpkgs.nixlore.dev>
+References: <269586@nixpkgs.nixlore.dev> <269586.patch.37b853dc21e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269642#issuecomment-1827232509
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269586#discussion_r1405695037
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269642` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -278,6 +278,23 @@ rec {
+> [...]
+> +    instead of throwing the "attribute is missing" error.
+> +
+> +    Example:
+> +      getExistingAttrs [ "a" "b" "d" ] { a = 1; b = 2; c = 3; }
+> +      => { a = 1; b = 2; }
+> +
+> +    Type:
+> +      getAttrs :: [String] -> AttrSet -> AttrSet
 
-  1 package failed to build:
-
-- remnote
+It appears to have reverted to the original text

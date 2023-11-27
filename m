@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] cinnamon.mint-l-icons: 1.6.5 -> 1.6.6
-Date: Mon, 27 Nov 2023 14:18:58 +0000
-Message-ID: <270424.patch.f598dcdc955c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] cinnamon.mint-l-theme: 1.9.5 -> 1.9.6
+Date: Mon, 27 Nov 2023 14:18:59 +0000
+Message-ID: <270424.patch.b83da2587c72@nixpkgs.nixlore.dev>
 In-Reply-To: <270424@nixpkgs.nixlore.dev>
 References: <270424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270424/commits/f598dcdc955c51f4af5ba0759dc4ae5449924705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270424/commits/b83da2587c72e2c0344426707c09d0130c053730
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/mint-l-icons/compare/1.6.5...1.6.6
+https://github.com/linuxmint/mint-l-theme/compare/078219f4f947245b3b7bf271c7311f67bf744bfb...1444bacf3ff470db05b663b9c5c3a3419decba60
 ---
- pkgs/desktops/cinnamon/mint-l-icons/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/cinnamon/mint-l-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/mint-l-icons/default.nix b/pkgs/desktops/cinnamon/mint-l-icons/default.nix
-index 8abf7a138734..7361ddb7fde4 100644
---- a/pkgs/desktops/cinnamon/mint-l-icons/default.nix
-+++ b/pkgs/desktops/cinnamon/mint-l-icons/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/desktops/cinnamon/mint-l-theme/default.nix b/pkgs/desktops/cinnamon/mint-l-theme/default.nix
+index cc86b1af4187..7d5b84dd8ca0 100644
+--- a/pkgs/desktops/cinnamon/mint-l-theme/default.nix
++++ b/pkgs/desktops/cinnamon/mint-l-theme/default.nix
+@@ -8,14 +8,14 @@
  
  stdenvNoCC.mkDerivation rec {
-   pname = "mint-l-icons";
--  version = "1.6.5";
-+  version = "1.6.6";
+   pname = "mint-l-theme";
+-  version = "1.9.5";
++  version = "1.9.6";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
      repo = pname;
-     rev = version;
--    hash = "sha256-x6rM4e8o3uoMPE+0NpZ7BgUZOCkj0XZEtepeNXsmyfU=";
-+    hash = "sha256-3bLMuygijkDZ6sIqDzh6Ypwlmz+hpKgdITqrz7Jg3zY=";
+     # They don't really do tags, this is just a named commit.
+-    rev = "078219f4f947245b3b7bf271c7311f67bf744bfb";
+-    hash = "sha256-GK1bwKeyYTXZUNnOdOnqu2C0ZwJHheRVRYL2SLwOnd0=";
++    rev = "1444bacf3ff470db05b663b9c5c3a3419decba60";
++    hash = "sha256-n+5PMfNUNJrVSvCXiFdiRQrq6A6WPINcT110J8OV6FQ=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [

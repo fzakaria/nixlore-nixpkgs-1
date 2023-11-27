@@ -1,49 +1,183 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro: fix meta.license attribute
-Date: Mon, 27 Nov 2023 13:06:10 +0000
-Message-ID: <270411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro: fix meta.license attribute
+Date: Mon, 27 Nov 2023 13:06:11 +0000
+Message-ID: <270411.patch.9e9485e1aba8@nixpkgs.nixlore.dev>
+In-Reply-To: <270411@nixpkgs.nixlore.dev>
+References: <270411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270411/commits/9e9485e1aba82058c7ad7e8924739a4efb0d8383
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 See issue #269788.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270411
-base-commit: 169abfc188f862858ede086337298f9eb87bfee6
+ .../emulators/retroarch/cores.nix             | 48 ++++++++++++-------
+ 1 file changed, 32 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+index d84ae907b179..185187a9e3b0 100644
+--- a/pkgs/applications/emulators/retroarch/cores.nix
++++ b/pkgs/applications/emulators/retroarch/cores.nix
+@@ -390,7 +390,8 @@ in
+     preBuild = "cd svn-current/trunk";
+     meta = {
+       description = "Port of Final Burn Alpha ~2012 to libretro";
+-      license = "Non-commercial";
++      # Non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -400,7 +401,8 @@ in
+     preBuild = "cd src/burner/libretro";
+     meta = {
+       description = "Port of FBNeo to libretro";
+-      license = "Non-commercial";
++      # Non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -430,7 +432,8 @@ in
+     makefile = "Makefile";
+     meta = {
+       description = "FMSX libretro port";
+-      license = "Non-commercial";
++      # Non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -463,7 +466,8 @@ in
+     core = "genesis-plus-gx";
+     meta = {
+       description = "Enhanced Genesis Plus libretro port";
+-      license = "Non-commercial";
++      # Non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -524,7 +528,8 @@ in
+     makeFlags = lib.optional (!stdenv.hostPlatform.isx86) "IS_X86=0";
+     meta = {
+       description = "Port of MAME ~2000 to libretro, compatible with MAME 0.37b5 sets";
+-      license = "MAME";
++      # MAME license, non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -533,7 +538,8 @@ in
+     makefile = "Makefile";
+     meta = {
+       description = "Port of MAME ~2003 to libretro, compatible with MAME 0.78 sets";
+-      license = "MAME";
++      # MAME license, non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -542,7 +548,8 @@ in
+     makefile = "Makefile";
+     meta = {
+       description = "Port of MAME ~2003+ to libretro, compatible with MAME 0.78 sets";
+-      license = "MAME";
++      # MAME license, non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -552,7 +559,8 @@ in
+     makeFlags = lib.optionals stdenv.hostPlatform.isAarch64 [ "PTR64=1" "ARM_ENABLED=1" "X86_SH2DRC=0" "FORCE_DRC_C_BACKEND=1" ];
+     meta = {
+       description = "Port of MAME ~2010 to libretro, compatible with MAME 0.139 sets";
+-      license = "MAME";
++      # MAME license, non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -566,7 +574,8 @@ in
+     enableParallelBuilding = false;
+     meta = {
+       description = "Port of MAME ~2015 to libretro, compatible with MAME 0.160 sets";
+-      license = "MAME";
++      # MAME license, non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -708,7 +717,8 @@ in
+     makeFlags = [ "CC_PREFIX=${stdenv.cc.targetPrefix}" ];
+     meta = {
+       description = "Opera is a port of 4DO/libfreedo to libretro";
+-      license = "Non-commercial";
++      # Non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -782,7 +792,8 @@ in
+     dontConfigure = true;
+     meta = {
+       description = "Fast MegaDrive/MegaCD/32X emulator";
+-      license = "MAME";
++      # Non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -901,7 +912,8 @@ in
+     preBuild = "cd libretro";
+     meta = {
+       description = "Port of SNES9x git to libretro";
+-      license = "Non-commercial";
++      # Non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -910,7 +922,8 @@ in
+     makefile = "Makefile";
+     meta = {
+       description = "Optimized port/rewrite of SNES9x 1.39 to Libretro";
+-      license = "Non-commercial";
++      # Non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -919,7 +932,8 @@ in
+     makefile = "Makefile";
+     meta = {
+       description = "Optimized port/rewrite of SNES9x 1.43 to Libretro";
+-      license = "Non-commercial";
++      # Non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -930,7 +944,8 @@ in
+     makeFlags = [ "USE_BLARGG_APU=1" ];
+     meta = {
+       description = "Optimized port/rewrite of SNES9x 1.43 to Libretro, with Blargg's APU";
+-      license = "Non-commercial";
++      # Non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 
+@@ -938,7 +953,8 @@ in
+     core = "snes9x2010";
+     meta = {
+       description = "Optimized port/rewrite of SNES9x 1.52+ to Libretro";
+-      license = "Non-commercial";
++      # Non-commercial clause
++      license = lib.licenses.unfreeRedistributable;
+     };
+   };
+ 

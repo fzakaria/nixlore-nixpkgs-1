@@ -1,35 +1,17 @@
-From: "Michael Koeppl" <michael@koeppl.dev>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add rettetdemdativ
-Date: Mon, 27 Nov 2023 13:03:28 +0000
-Message-ID: <270410.patch.e34503483274@nixpkgs.nixlore.dev>
-In-Reply-To: <270410@nixpkgs.nixlore.dev>
-References: <270410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goredo: 2.4.0 -> 2.5.0
+Date: Mon, 27 Nov 2023 13:04:44 +0000
+Message-ID: <270409.c1827796883@nixpkgs.nixlore.dev>
+In-Reply-To: <270409@nixpkgs.nixlore.dev>
+References: <270409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270410/commits/e345034832745b66e74a080d0b27ab9413b5750a
-X-GitHub-Login: rettetdemdativ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270409#issuecomment-1827796883
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 141a79b38442..bac9408e255b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15232,6 +15232,12 @@
-     githubId = 3302;
-     name = "Renzo Carbonara";
-   };
-+  rettetdemdativ = {
-+    email = "michael@koeppl.dev";
-+    github = "rettetdemdativ";
-+    githubId = 5265630;
-+    name = "Michael Köppl";
-+  };
-   revol-xut = {
-     email = "revol-xut@protonmail.com";
-     name = "Tassilo Tanneberger";
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2992

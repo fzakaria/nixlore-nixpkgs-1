@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olm: 3.2.15 -> 3.2.16
-Date: Mon, 27 Nov 2023 19:51:44 +0000
-Message-ID: <269606.merged.1701114704@nixpkgs.nixlore.dev>
-In-Reply-To: <269606@nixpkgs.nixlore.dev>
-References: <269606@nixpkgs.nixlore.dev>
+Subject: Re: Spotify window can't be resized/interacted with
+Date: Mon, 27 Nov 2023 19:52:34 +0000
+Message-ID: <269790.c1828499764@nixpkgs.nixlore.dev>
+In-Reply-To: <269790@nixpkgs.nixlore.dev>
+References: <269790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269606
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269790#issuecomment-1828499764
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa56ae6bf11d46acee5cf1273ce33f9210aa1e88.
+@Ma27 It's a pretty vanilla setup; see [`configuration.nix`](https://gitlab.com/engmark/root/-/blob/6813b57c33ea8e6d70a14cb890fbccbd02e35bb6/configuration.nix).

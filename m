@@ -1,45 +1,15 @@
-From: "figsoda" <figsoda@pm.me>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-dist: 0.4.3 -> 0.5.0
-Date: Mon, 27 Nov 2023 20:23:06 +0000
-Message-ID: <270478.patch.ec383f5377c7@nixpkgs.nixlore.dev>
-In-Reply-To: <270478@nixpkgs.nixlore.dev>
-References: <270478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 27 Nov 2023 20:23:22 +0000
+Message-ID: <270429.c1828533199@nixpkgs.nixlore.dev>
+In-Reply-To: <270429@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270478/commits/ec383f5377c76a1f3cac0edceb3ee0a7bda775df
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#issuecomment-1828533199
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/axodotdev/cargo-dist/compare/v0.4.3...v0.5.0
-
-Changelog: https://github.com/axodotdev/cargo-dist/blob/v0.5.0/CHANGELOG.md
----
- pkgs/development/tools/rust/cargo-dist/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-dist/default.nix b/pkgs/development/tools/rust/cargo-dist/default.nix
-index 89d5b1547c8e..b365ae528b59 100644
---- a/pkgs/development/tools/rust/cargo-dist/default.nix
-+++ b/pkgs/development/tools/rust/cargo-dist/default.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-dist";
--  version = "0.4.3";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "axodotdev";
-     repo = "cargo-dist";
-     rev = "v${version}";
--    hash = "sha256-QN+fO8aH4z0gtbDhS3BLKpiWMFoYP1JjPehWHUjR9z4=";
-+    hash = "sha256-Km/vaEOna+RvckNawIQTSp+FW49P5jx9euKeMaLuOsw=";
-   };
- 
--  cargoHash = "sha256-tNRZx5i5noahhoxJ15rBSnPxqoJ4MlBRjcuUYmrNDVg=";
-+  cargoHash = "sha256-ccVflBHwEAuG0Y9Mmit1X6FLsM4bbt8Kd7fB6zBwKMc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+@ofborg build jellyfin-ffmpeg

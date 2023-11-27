@@ -1,79 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/76] python311Packages.testtools: 2.6.0 -> 2.7.1
-Date: Mon, 27 Nov 2023 18:27:52 +0000
-Message-ID: <270457.patch.5dfdbe9b12e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/76] python312Packages.curio: fix build
+Date: Mon, 27 Nov 2023 18:27:53 +0000
+Message-ID: <270457.patch.d5177bd85d1e@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/5dfdbe9b12e8d6e9a8870843c3a82de738501a58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/d5177bd85d1eadd3de65ff98e8178eda03f796ea
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream has no released version with Python 3.12 supported yet, but a
+patch was already merged, which works fine.
 ---
- .../python-modules/testtools/default.nix      | 37 ++++++++++++-------
- 1 file changed, 24 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/curio/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/testtools/default.nix b/pkgs/development/python-modules/testtools/default.nix
-index c4f74d377d5f..ffc007af7acf 100644
---- a/pkgs/development/python-modules/testtools/default.nix
-+++ b/pkgs/development/python-modules/testtools/default.nix
-@@ -1,32 +1,43 @@
+diff --git a/pkgs/development/python-modules/curio/default.nix b/pkgs/development/python-modules/curio/default.nix
+index 501cdd442ab9..0c006b281e2d 100644
+--- a/pkgs/development/python-modules/curio/default.nix
++++ b/pkgs/development/python-modules/curio/default.nix
+@@ -1,6 +1,7 @@
  { lib
  , buildPythonPackage
  , fetchPypi
-+, pythonAtLeast
- , pythonRelaxDepsHook
--, pbr
--, python-mimeparse
--, extras
--, traceback2
--, testscenarios
-+
-+# build-system
-+, hatchling
-+, hatch-vcs
-+
-+# dependencies
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "testtools";
--  version = "2.6.0";
-+  version = "2.7.1";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-KLZeFMDy0+y7+19VydzeXk+qgKwWo3qCOQmh/jy8swo=";
-+    sha256 = "sha256-323pYBDinuIfY3oUfqvzDVCyXjhB3R1o+T7onOd+Nmw=";
++, fetchpatch
+ , isPy3k
+ , pytestCheckHook
+ , sphinx
+@@ -18,6 +19,15 @@ buildPythonPackage rec {
+     hash = "sha256-VipYbbICFrp9K+gmPeuesHnlYEj5uJBtEdX0WqgcUkc=";
    };
  
--  propagatedBuildInputs = [ pbr python-mimeparse extras ];
--  buildInputs = [ traceback2 ];
--  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+  nativeBuildInputs = [
-+    hatchling
-+    hatch-vcs
-+    pythonRelaxDepsHook
++  patches = [
++    (fetchpatch {
++      # Add support for Python 3.12
++      # https://github.com/dabeaz/curio/pull/363
++      url = "https://github.com/dabeaz/curio/commit/a5590bb04de3f1f201fd1fd0ce9cfe5825db80ac.patch";
++      hash = "sha256-dwatxLOPAWLQSyNqJvkx6Cbl327tX9OpZXM5aaDX58I=";
++    })
 +  ];
 +
-+  pythonRemoveDeps = [
-+    "fixtures"
-+  ];
-+
-+  propagatedBuildInputs = lib.optionals (pythonAtLeast "3.12") [
-+    setuptools
-+  ];
- 
-   # testscenarios has a circular dependency on testtools
-   doCheck = false;
--  nativeCheckInputs = [ testscenarios ];
--
--  pythonRemoveDeps = [ "fixtures" ];
- 
-   meta = {
-     description = "A set of extensions to the Python standard library's unit testing framework";
+   nativeCheckInputs = [
+     pytestCheckHook
+     sphinx

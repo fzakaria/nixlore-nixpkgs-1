@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lucky-commit: 2.2.1 -> 2.2.2
-Date: Mon, 27 Nov 2023 14:48:24 +0000
-Message-ID: <270356.merged.1701096504@nixpkgs.nixlore.dev>
-In-Reply-To: <270356@nixpkgs.nixlore.dev>
-References: <270356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-lsp-ruff: 1.6.0 -> 2.0.0
+Date: Mon, 27 Nov 2023 14:49:10 +0000
+Message-ID: <270201.c1827982026@nixpkgs.nixlore.dev>
+In-Reply-To: <270201@nixpkgs.nixlore.dev>
+References: <270201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270356
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270201#issuecomment-1827982026
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abbdeee7274f1c61255648722856f877dc9f1e8c.
+Result of `nixpkgs-review pr 270201` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.python-lsp-ruff
+- python310Packages.python-lsp-ruff.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist

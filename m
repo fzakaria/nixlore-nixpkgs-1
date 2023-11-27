@@ -1,23 +1,39 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {CONTRIBUTING,PULL_REQUEST_TEMPLATE}.md: update NixOS release
-Date: Mon, 27 Nov 2023 22:35:34 +0000
-Message-ID: <270196.rc1406851098@nixpkgs.nixlore.dev>
-In-Reply-To: <270196.rc1405435348@nixpkgs.nixlore.dev>
-References: <270196@nixpkgs.nixlore.dev> <270196.rc1405435348@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_vscode-extensions.ms-dotnettools.csharp:_1.25.x?= =?utf-8?q?_=E2=86=92_2.x?=
+Date: Mon, 27 Nov 2023 22:35:59 +0000
+Message-ID: <270507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270196#discussion_r1406851098
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270507
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -24,7 +24,7 @@ For new packages please briefly describe the package or provide a link to its ho
->    - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
->  - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
->  - [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-> -- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-> +- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.11 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md))
+- Package name: vscode extension ms-dotnettools.csharp
+- Latest released version: 2.12.4
 
-added 23.05 and also updated CONTRIBUTING.md as suggested in https://github.com/NixOS/release-wiki/pull/77
+- Current version on the unstable channel: 1.25.4
+- Current version on the stable/release channel: 1.25.4
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@jraygauthier
+
+I noticed that ms-dotnettools.csdevkit ( https://github.com/NixOS/nixpkgs/issues/270423 ) uses ms-dotnettools.csharp 2.x which has replaced OmniSharp with Roslyn... which probably means major changes to the packaging of this extension unfortunately :disappointed:
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+**Priorities**
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270507

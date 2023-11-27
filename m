@@ -1,17 +1,27 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Systemd package rewrite
-Date: Mon, 27 Nov 2023 12:01:14 +0000
-Message-ID: <269620.c1827698550@nixpkgs.nixlore.dev>
-In-Reply-To: <269620@nixpkgs.nixlore.dev>
-References: <269620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyregion: 2.1.1 -> 2.2.0; fix darwin build
+Date: Mon, 27 Nov 2023 12:05:09 +0000
+Message-ID: <270042.rc1406063411@nixpkgs.nixlore.dev>
+In-Reply-To: <270042.rc1405850366@nixpkgs.nixlore.dev>
+References: <270042@nixpkgs.nixlore.dev> <270042.rc1405850366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269620#issuecomment-1827698550
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270042#discussion_r1406063411
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The current code is not good.
+> diff --git a/pkgs/development/python-modules/pyregion/default.nix b/pkgs/development/python-modules/pyregion/default.nix
+> @@ -3,73 +3,73 @@
+> [...]
+> -  postPatch = ''
+> -    substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
+> -  '';
+> -
+> -  # Tests must be run in the build directory
+>    preCheck = ''
+> -    pushd build/lib.*
+> +    pushd "$(mktemp -d)"
 
-Interesting description of change. please also add somewhat motivation to the next pr. I was waiting with even really looking at the code for a at least one sentence why description.
+it can't run in the source directory so it still needs the preCheck to cd to somewhere.

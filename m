@@ -1,46 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] recyclarr: 6.0.1 -> 6.0.2
-Date: Mon, 27 Nov 2023 02:53:50 +0000
-Message-ID: <270331.patch.0b5abe8d41f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] kubeone: 1.7.0 -> 1.7.1
+Date: Mon, 27 Nov 2023 02:53:51 +0000
+Message-ID: <270331.patch.91899b1109f1@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/0b5abe8d41f66a71ac2b56fe035caf96150a281c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/91899b1109f176e0edc8979ce453447aa1c66f67
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/video/recyclarr/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/cluster/kubeone/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/video/recyclarr/default.nix b/pkgs/tools/video/recyclarr/default.nix
-index c360d191064d..6db69039205c 100644
---- a/pkgs/tools/video/recyclarr/default.nix
-+++ b/pkgs/tools/video/recyclarr/default.nix
-@@ -26,10 +26,10 @@ let
-     or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+diff --git a/pkgs/applications/networking/cluster/kubeone/default.nix b/pkgs/applications/networking/cluster/kubeone/default.nix
+index 36fcf3dd2398..102776de5283 100644
+--- a/pkgs/applications/networking/cluster/kubeone/default.nix
++++ b/pkgs/applications/networking/cluster/kubeone/default.nix
+@@ -8,16 +8,16 @@
  
-   hash = {
--    x64-linux_hash = "sha256-4xBT4IuonAQPSPKedecNd6YjoOh6pe3nCXMXpNBWP1g=";
--    arm64-linux_hash = "sha256-4s/W1Xz0M1L6xm79AJy836OhNmW0Z4YoRsc7Qd5EwaM=";
--    x64-osx_hash = "sha256-IQgKbZrINt6K3ezS+XjUEYoDIYtngvo++RTpCk+SeSc=";
--    arm64-osx_hash = "sha256-9vHzGAH+fbn+x3lm3/UuNfd0Fv8s2MPPGSe5VnaASeg=";
-+    x64-linux_hash = "sha256-Skf3wY52B6KnWS8YurAL0b5Sdkvp4YYn3IvHrAKyvK8=";
-+    arm64-linux_hash = "sha256-66OCz13eLyAfEC3kYUniqq+QhsHoZNBJieXmmsLG5eM=";
-+    x64-osx_hash = "sha256-6cNpfcjwgfxZRlBnZQrZLMPaXDHEXSbS3Z/qcx1Z3HA=";
-+    arm64-osx_hash = "sha256-OkM+LgqXOHzyzEWH6D3czH86Sncym9FpfTFaacp2aN0=";
-   }."${arch}-${os}_hash";
+ buildGoModule rec {
+   pname = "kubeone";
+-  version = "1.7.0";
++  version = "1.7.1";
  
-   libPath = {
-@@ -40,7 +40,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "recyclarr";
--  version = "6.0.1";
-+  version = "6.0.2";
+   src = fetchFromGitHub {
+     owner = "kubermatic";
+     repo = "kubeone";
+     rev = "v${version}";
+-    hash = "sha256-izUjiRQAdTpdk86s1lQwLfpHy4eJo3mGAgTwWfGkNAQ=";
++    hash = "sha256-rqZieQdUsqrSfbq/h2mWNBygAILDFVOwb2RHvj2nRUc=";
+   };
  
-   src = fetchurl {
-     url = "https://github.com/recyclarr/recyclarr/releases/download/v${version}/recyclarr-${os}-${arch}.tar.xz";
+-  vendorHash = "sha256-AFyvTv1uVeq2KtRG6VToTBnX+8tHorDZPSturJhsrG4=";
++  vendorHash = "sha256-1LZafkn8FM79aXWMXOiMXPGprC7K75Ol4ERP1B/3vfE=";
+ 
+   ldflags = [
+     "-s"

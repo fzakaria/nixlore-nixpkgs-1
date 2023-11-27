@@ -1,27 +1,18 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacedrive: init at 0.1.4
-Date: Mon, 27 Nov 2023 15:10:52 +0000
-Message-ID: <270121.rc1406309800@nixpkgs.nixlore.dev>
-In-Reply-To: <270121.rc1405516799@nixpkgs.nixlore.dev>
-References: <270121@nixpkgs.nixlore.dev> <270121.rc1405516799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pangomm: fix build for v 2.42.2
+Date: Mon, 27 Nov 2023 15:13:35 +0000
+Message-ID: <270433.c1828028809@nixpkgs.nixlore.dev>
+In-Reply-To: <270433@nixpkgs.nixlore.dev>
+References: <270433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270121#discussion_r1406309800
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270433#issuecomment-1828028809
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spacedrive/package.nix b/pkgs/by-name/sp/spacedrive/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +appimageTools.wrapType2 {
-> +  inherit name pname version src;
-> +
-> +  extraPkgs = pkgs:
-> +    (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ [ pkgs.libthai ];
-> +
-> +  extraInstallCommands = ''
-> +    # Installs .desktop files
+@lovek323 @raskin
 
-Appimage tools should really be updated so that they are more similar to other nix tools 😅
+FYI: Since my personal machines only run Linux (NixOS), I'm not able to test this patch for darwin myself.
+Also, I'm not familiar with the build of `pangomm` at all, so if you know of a better way to pull this patch in from somewhere else, I'm glad for any pointers to that effect :)

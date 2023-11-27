@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] p2pool: 3.8 -> 3.9
-Date: Mon, 27 Nov 2023 02:54:58 +0000
-Message-ID: <270331.patch.f90b0fc86d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] rclone: 1.64.2 -> 1.65.0
+Date: Mon, 27 Nov 2023 02:54:59 +0000
+Message-ID: <270331.patch.f22c33dbfee8@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/f90b0fc86d0653ad490c78ecf168733a7bfc2b09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/f22c33dbfee86f96ded1329cc3ce11fa76f31545
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/p2pool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/rclone/rclone/compare/v1.64.2...v1.65.0
 
-diff --git a/pkgs/applications/misc/p2pool/default.nix b/pkgs/applications/misc/p2pool/default.nix
-index a7b9041a34e2..f19092599009 100644
---- a/pkgs/applications/misc/p2pool/default.nix
-+++ b/pkgs/applications/misc/p2pool/default.nix
-@@ -19,13 +19,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "p2pool";
--  version = "3.8";
-+  version = "3.9";
+Changelog: https://github.com/rclone/rclone/blob/v1.65.0/docs/content/changelog.md
+---
+ pkgs/applications/networking/sync/rclone/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+index 26343f6a76ef..5d055d59e27a 100644
+--- a/pkgs/applications/networking/sync/rclone/default.nix
++++ b/pkgs/applications/networking/sync/rclone/default.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "rclone";
+-  version = "1.64.2";
++  version = "1.65.0";
  
    src = fetchFromGitHub {
-     owner = "SChernykh";
-     repo = "p2pool";
+     owner = pname;
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-e/QXwRVtgl9+BaKbkeztCPfXORhef1HaKBPzKvVPVpM=";
-+    sha256 = "sha256-3CzQVK/1kLL50UdlTsDvHVfx9ZY8B3M0qzcIlonII6k=";
-     fetchSubmodules = true;
+-    hash = "sha256-gOFOcqCgFAiTc6W3v8Z917hGCzxluswqnuOoUht73GA=";
++    hash = "sha256-hlkX8JrBz/hFwQj0xCZfuBt2t3CP3Xa1JkNDH0zomxg=";
    };
+ 
+-  vendorHash = "sha256-eYIGVCTvUfGbsIMFthEfD0r6aeA7Ly9xJ8PJ6hR2SjA=";
++  vendorHash = "sha256-qKRIT2HqNDpEtZBNHZMXp4Yhh5fCkQSTPU5MQ7FmCHI=";
+ 
+   subPackages = [ "." ];
  

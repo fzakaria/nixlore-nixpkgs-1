@@ -1,20 +1,21 @@
-From: "Emaleth" <Emaleth@users.noreply.github.com>
+From: "cody4k" <cody4k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trenchbroom
-Date: Mon, 27 Nov 2023 17:20:41 +0000
-Message-ID: <268274.c1828288075@nixpkgs.nixlore.dev>
-In-Reply-To: <268274@nixpkgs.nixlore.dev>
-References: <268274@nixpkgs.nixlore.dev>
+Subject: Re: DRBD sbin/drbdadm: No such file or directory
+Date: Mon, 27 Nov 2023 19:21:27 +0000
+Message-ID: <268172.c1828469509@nixpkgs.nixlore.dev>
+In-Reply-To: <268172@nixpkgs.nixlore.dev>
+References: <268172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268274#issuecomment-1828288075
-X-GitHub-Login: Emaleth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268172#issuecomment-1828469509
+X-GitHub-Login: cody4k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you running Wayland by any chance? I just hit this. Switching to X11 fixed it:
-> ```
-> QT_QPA_PLATFORM=xcb trenchbroom
-> ```
+Adding this to my configuration.nix fixes this issue:
+`systemd.services.drbd.serviceConfig = lib.mkForce {`
+`  ExecStart = "${pkgs.drbd}/bin/drbdadm up all";`
+`  ExecStop = "${pkgs.drbd}/bin/drbdadm down all";`
+`};`
 
-Yes, this seems to be exactly the issue. Thanks!
+All this does is replace "sbin" with "bin" in the systemd unit file.

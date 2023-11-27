@@ -1,50 +1,75 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pysyncthru: 0.7.10 -> 0.8.0
-Date: Mon, 27 Nov 2023 19:16:11 +0000
-Message-ID: <270469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pysyncthru: 0.7.10 -> 0.8.0
+Date: Mon, 27 Nov 2023 19:16:12 +0000
+Message-ID: <270469.patch.ca3463f32574@nixpkgs.nixlore.dev>
+In-Reply-To: <270469@nixpkgs.nixlore.dev>
+References: <270469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270469/commits/ca3463f32574bec9e3fd884a881f8ae521a38418
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/nielstron/pysyncthru/compare/release-0.7.10...0.8.0
 
 Changelog: https://github.com/nielstron/pysyncthru/releases/tag/0.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270469
-base-commit: 491af1f1cc28df11dfbff049da4134c37d58aee9
+ .../python-modules/pysyncthru/default.nix     | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysyncthru/default.nix b/pkgs/development/python-modules/pysyncthru/default.nix
+index d5761bebee7f..568152605c77 100644
+--- a/pkgs/development/python-modules/pysyncthru/default.nix
++++ b/pkgs/development/python-modules/pysyncthru/default.nix
+@@ -1,33 +1,40 @@
+ { lib
+-, isPy27
+ , buildPythonPackage
++, pythonOlder
+ , fetchFromGitHub
++, setuptools
+ , aiohttp
+ , demjson3
+-, python
++, unittestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pysyncthru";
+-  version = "0.7.10";
++  version = "0.8.0";
+ 
+-  disabled = isPy27;
++  disabled = pythonOlder "3.7";
++
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "nielstron";
+     repo = "pysyncthru";
+-    rev = "release-${version}";
+-    sha256 = "1c29w2ldrnq0vxr9cfa2pjhwdvrpw393c84khgg2y56jrkbidq53";
++    rev = "refs/tags/${version}";
++    hash = "sha256-Zije1WzfgIU9pT0H7T/Mx+5gEBCsRgMLkfsa/KB0YtI=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     aiohttp
+     demjson3
+   ];
+ 
+-  checkPhase = ''
+-    ${python.interpreter} -m unittest
+-  '';
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "pysyncthru" ];
+ 

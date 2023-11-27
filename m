@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsraft: 0.21 -> 0.22
-Date: Mon, 27 Nov 2023 13:07:56 +0000
-Message-ID: <270385.c1827802051@nixpkgs.nixlore.dev>
-In-Reply-To: <270385@nixpkgs.nixlore.dev>
-References: <270385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.authcaptureproxy: 1.2.1 -> 1.3.0
+Date: Mon, 27 Nov 2023 13:12:52 +0000
+Message-ID: <270368.merged.1701090772@nixpkgs.nixlore.dev>
+In-Reply-To: <270368@nixpkgs.nixlore.dev>
+References: <270368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270385#issuecomment-1827802051
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270368
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 270385` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- newsraft
+Merged into master as 26b7d2567edc82d4e65708a5a5e8c01fd370ff26.

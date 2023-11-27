@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] [DO NOT MERGE] Temporary Plasma 6 integration branch
-Date: Mon, 27 Nov 2023 10:42:56 +0000
-Message-ID: <266868.rc1405967290@nixpkgs.nixlore.dev>
-In-Reply-To: <266868.patch.40a2dd421513@nixpkgs.nixlore.dev>
-References: <266868@nixpkgs.nixlore.dev> <266868.patch.40a2dd421513@nixpkgs.nixlore.dev>
+Date: Mon, 27 Nov 2023 10:48:15 +0000
+Message-ID: <266868.rc1405973403@nixpkgs.nixlore.dev>
+In-Reply-To: <266868.rc1405967290@nixpkgs.nixlore.dev>
+References: <266868@nixpkgs.nixlore.dev> <266868.rc1405967290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#discussion_r1405967290
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#discussion_r1405973403
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://gitlab.com/accounts-sso/signond/-/merge_requests/36.diff";
 
-We should be careful when merging it in this state, if people push more things onto the PR the hash will be invalidated.
+I'll just draft this again since it's not really in a mergeable state with all the unstable updates anyway.

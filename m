@@ -1,54 +1,36 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] micro: 2.0.12 -> 2.0.13
-Date: Mon, 27 Nov 2023 02:53:46 +0000
-Message-ID: <270331.patch.50c613d92667@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] gnuplot: 5.4.9 -> 5.4.10
+Date: Mon, 27 Nov 2023 02:53:47 +0000
+Message-ID: <270331.patch.81a45239fa61@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/50c613d926675d1b4aaff04c4d18a102f573e449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/81a45239fa616ad5a610b4c89514ee3ed315538a
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zyedidia/micro/compare/v2.0.12...v2.0.13
-
-Also make desktop entry non-executable
 ---
- pkgs/applications/editors/micro/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/graphics/gnuplot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/micro/default.nix b/pkgs/applications/editors/micro/default.nix
-index 964c81a6c424..31ac4567b61f 100644
---- a/pkgs/applications/editors/micro/default.nix
-+++ b/pkgs/applications/editors/micro/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
+index f76919b0bc55..158d6037660e 100644
+--- a/pkgs/tools/graphics/gnuplot/default.nix
++++ b/pkgs/tools/graphics/gnuplot/default.nix
+@@ -21,11 +21,11 @@ let
+ in
+ (if withQt then mkDerivation else stdenv.mkDerivation) rec {
+   pname = "gnuplot";
+-  version = "5.4.9";
++  version = "5.4.10";
  
- buildGoModule rec {
-   pname = "micro";
--  version = "2.0.12";
-+  version = "2.0.13";
- 
-   src = fetchFromGitHub {
-     owner = "zyedidia";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-L8yJE3rjNcx+1gawQ8urZcFfoQdO20E67mJQjWaVwVo=";
-+    hash = "sha256-fe+7RkUwCveBk14bYzg5uLGOqTVVJsrqixBQhCS79hY=";
+   src = fetchurl {
+     url = "mirror://sourceforge/gnuplot/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-oyigIfU9wFRZvmBmAg6acejqtiVdM4HiJpYSDUZcapc=";
++    sha256 = "sha256-l12MHMLEHHztxOMjr/A12Xf+ual/ApbdKopm0Zelsnw=";
    };
  
--  vendorHash = "sha256-h00s+xqepj+odKAgf54s35xMnnj3gtx5LWDOYFx5GY0=";
-+  vendorHash = "sha256-ePhObvm3m/nT+7IyT0W6K+y+9UNkfd2kYjle2ffAd9Y=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -30,7 +30,7 @@ buildGoModule rec {
- 
-   postInstall = ''
-     installManPage assets/packaging/micro.1
--    install -Dt $out/share/applications assets/packaging/micro.desktop
-+    install -Dm444 -t $out/share/applications assets/packaging/micro.desktop
-     install -Dm644 assets/micro-logo-mark.svg $out/share/icons/hicolor/scalable/apps/micro.svg
-   '';
- 
+   nativeBuildInputs = [ makeWrapper pkg-config texinfo ] ++ lib.optional withQt qttools;

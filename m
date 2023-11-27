@@ -1,30 +1,15 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpaperd: add meta.mainProgram
-Date: Mon, 27 Nov 2023 12:28:22 +0000
-Message-ID: <270406.patch.a9cc794814ba@nixpkgs.nixlore.dev>
-In-Reply-To: <270406@nixpkgs.nixlore.dev>
-References: <270406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mtv-dl: init at 0.23.25
+Date: Mon, 27 Nov 2023 12:28:57 +0000
+Message-ID: <270215.r1750312567@nixpkgs.nixlore.dev>
+In-Reply-To: <270215@nixpkgs.nixlore.dev>
+References: <270215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270406/commits/a9cc794814bad77d92498511f200f605805a1bbf
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270215#pullrequestreview-1750312567
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/wpaperd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/wayland/wpaperd/default.nix b/pkgs/tools/wayland/wpaperd/default.nix
-index 76a9bd5e24dd..034f7953aedc 100644
---- a/pkgs/tools/wayland/wpaperd/default.nix
-+++ b/pkgs/tools/wayland/wpaperd/default.nix
-@@ -41,6 +41,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/danyspin97/wpaperd";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-+    mainProgram = "wpaperd";
-     maintainers = with maintainers; [ DPDmancul ];
-   };
- }
+Changes requested.

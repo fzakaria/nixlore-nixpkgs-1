@@ -1,27 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "MrScriptX" <MrScriptX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.getOptionalAttrs: init
-Date: Mon, 27 Nov 2023 07:03:48 +0000
-Message-ID: <269586.rc1405695037@nixpkgs.nixlore.dev>
-In-Reply-To: <269586.patch.37b853dc21e0@nixpkgs.nixlore.dev>
-References: <269586@nixpkgs.nixlore.dev> <269586.patch.37b853dc21e0@nixpkgs.nixlore.dev>
+Subject: Re: Kernel panic on kernel 6.1.63 NixOS version 23.05
+Date: Mon, 27 Nov 2023 07:54:31 +0000
+Message-ID: <269603.c1827308880@nixpkgs.nixlore.dev>
+In-Reply-To: <269603@nixpkgs.nixlore.dev>
+References: <269603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269586#discussion_r1405695037
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269603#issuecomment-1827308880
+X-GitHub-Login: MrScriptX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -278,6 +278,23 @@ rec {
-> [...]
-> +    instead of throwing the "attribute is missing" error.
-> +
-> +    Example:
-> +      getExistingAttrs [ "a" "b" "d" ] { a = 1; b = 2; c = 3; }
-> +      => { a = 1; b = 2; }
-> +
-> +    Type:
-> +      getAttrs :: [String] -> AttrSet -> AttrSet
-
-It appears to have reverted to the original text
+After some digging around, authentication issues have nothing to do with the kernel issue. I'm confident the kernel panic is a specific bug to 6.1.63 kernel update. I'll open new issue regarding sudo and su authentication process.

@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Systemd package rewrite
-Date: Mon, 27 Nov 2023 11:32:36 +0000
-Message-ID: <269620.c1827656653@nixpkgs.nixlore.dev>
-In-Reply-To: <269620@nixpkgs.nixlore.dev>
-References: <269620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hidapi: fix darwin build
+Date: Mon, 27 Nov 2023 11:44:31 +0000
+Message-ID: <269955.r1750246298@nixpkgs.nixlore.dev>
+In-Reply-To: <269955@nixpkgs.nixlore.dev>
+References: <269955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269620#issuecomment-1827656653
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269955#pullrequestreview-1750246298
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> how can we expect this change to be acceptable from the systemd maintainer community in nixpkgs?
+Approved.
 
-The current code is not good.
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>

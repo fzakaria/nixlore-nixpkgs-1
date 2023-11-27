@@ -1,71 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python311Packages.img2pdf: 0.5.0 -> 0.5.1
-Date: Mon, 27 Nov 2023 02:54:53 +0000
-Message-ID: <270331.patch.3d2902dd2e41@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] git-cola: 4.4.0 -> 4.4.1
+Date: Mon, 27 Nov 2023 02:54:54 +0000
+Message-ID: <270331.patch.06d2663fe70b@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/3d2902dd2e41dfa518c3e05fdbbb34b8d8be5d9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/06d2663fe70bfbe9dde98e690d2a75f3ee305d6c
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://gitlab.mister-muffin.de/josch/img2pdf/src/tag/0.5.1/CHANGES.rst
 ---
- .../python-modules/img2pdf/default-icc-profile.patch  | 11 +++++++----
- pkgs/development/python-modules/img2pdf/default.nix   |  4 ++--
- 2 files changed, 9 insertions(+), 6 deletions(-)
+ pkgs/applications/version-management/git-cola/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/img2pdf/default-icc-profile.patch b/pkgs/development/python-modules/img2pdf/default-icc-profile.patch
-index 139eafd63ced..28d334a71e6b 100644
---- a/pkgs/development/python-modules/img2pdf/default-icc-profile.patch
-+++ b/pkgs/development/python-modules/img2pdf/default-icc-profile.patch
-@@ -1,8 +1,8 @@
- diff --git a/src/img2pdf.py b/src/img2pdf.py
--index 036232b..d2e7829 100755
-+index f89670b..01ec4d3 100755
- --- a/src/img2pdf.py
- +++ b/src/img2pdf.py
--@@ -3815,14 +3815,7 @@ def gui():
-+@@ -3841,17 +3841,7 @@ def validate_icc(fname):
-  
-  
-  def get_default_icc_profile():
-@@ -11,8 +11,11 @@ index 036232b..d2e7829 100755
- -        "/usr/share/color/icc/OpenICC/sRGB.icc",
- -        "/usr/share/color/icc/colord/sRGB.icc",
- -    ]:
---        if os.path.exists(profile):
---            return profile
-+-        if not os.path.exists(profile):
-+-            continue
-+-        if not file_is_icc(profile):
-+-            continue
-+-        return profile
- -    return "/usr/share/color/icc/sRGB.icc"
- +    return "@srgbProfile@"
-  
-diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
-index a94681ada0f1..3bfbb03fc675 100644
---- a/pkgs/development/python-modules/img2pdf/default.nix
-+++ b/pkgs/development/python-modules/img2pdf/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/applications/version-management/git-cola/default.nix b/pkgs/applications/version-management/git-cola/default.nix
+index 9965d7366a3b..56a89f7eec81 100644
+--- a/pkgs/applications/version-management/git-cola/default.nix
++++ b/pkgs/applications/version-management/git-cola/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "img2pdf";
--  version = "0.5.0";
-+  version = "0.5.1";
-   disabled = isPy27;
+ python3Packages.buildPythonApplication rec {
+   pname = "git-cola";
+-  version = "4.4.0";
++  version = "4.4.1";
  
-   pyproject = true;
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "josch";
-     repo = "img2pdf";
-     rev = version;
--    hash = "sha256-k0GqBTS8PvYDmjzyLCSdQB7oBakrEQYJcQykDNrzgcA=";
-+    hash = "sha256-mrNTc37GrHTc7NW0sYI1FlAOlnvXum02867enqHsAEQ=";
+   src = fetchFromGitHub {
+     owner = "git-cola";
+     repo = "git-cola";
+     rev = "v${version}";
+-    hash = "sha256-LNzsG6I4InygpfbzTikJ1gxTFkVrkDV1eS0CJwKT26A=";
++    hash = "sha256-PtV2mzxOfZ88THiFD4K+qtOi41GeLF1GcdiFFhUR8Ak=";
    };
  
-   patches = [
+   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;

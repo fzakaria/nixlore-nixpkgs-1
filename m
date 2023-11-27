@@ -1,15 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] voms: 2.1.0-rc2-unstable-2022-06-14 -> 2.1.0
-Date: Mon, 27 Nov 2023 15:57:30 +0000
-Message-ID: <270400.c1828120422@nixpkgs.nixlore.dev>
-In-Reply-To: <270400@nixpkgs.nixlore.dev>
-References: <270400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-tqdm: init at 4.66.0.5
+Date: Mon, 27 Nov 2023 15:58:04 +0000
+Message-ID: <270435.c1828121844@nixpkgs.nixlore.dev>
+In-Reply-To: <270435@nixpkgs.nixlore.dev>
+References: <270435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270400#issuecomment-1828120422
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270435#issuecomment-1828121844
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per https://github.com/italiangrid/voms/issues/123#issuecomment-1828085534, let's wait for the next upstream pre-release.
+Result of `nixpkgs-review pr 270435` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.types-tqdm
+- python310Packages.types-tqdm.dist
+- python311Packages.types-tqdm
+- python311Packages.types-tqdm.dist

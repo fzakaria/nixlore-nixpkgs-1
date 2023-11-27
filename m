@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lucky-commit: 2.2.1 -> 2.2.2
-Date: Mon, 27 Nov 2023 06:27:20 +0000
-Message-ID: <270356.patch.7ca3c3816c35@nixpkgs.nixlore.dev>
-In-Reply-To: <270356@nixpkgs.nixlore.dev>
-References: <270356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.64.2 -> 1.65.0
+Date: Mon, 27 Nov 2023 06:27:51 +0000
+Message-ID: <270277.merged.1701066471@nixpkgs.nixlore.dev>
+In-Reply-To: <270277@nixpkgs.nixlore.dev>
+References: <270277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270356/commits/7ca3c3816c358cb77b1cd51954e8b497a57a1b04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270277
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/lucky-commit/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/lucky-commit/default.nix b/pkgs/applications/version-management/lucky-commit/default.nix
-index a484aa6c3290..4e8db1fef606 100644
---- a/pkgs/applications/version-management/lucky-commit/default.nix
-+++ b/pkgs/applications/version-management/lucky-commit/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lucky-commit";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "not-an-aardvark";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-0RSNlzmwat89ewQrjdGxLcXo01d+UaPZlteaxZCBRyE=";
-+    sha256 = "sha256-DrgZBzcJmqSP7iCHZyy623iRZYfTE/z/zzx7I+BAOBo=";
-   };
- 
--  cargoSha256 = "sha256-8r/EGIiN+HTtChgLTdOS+Y7AdmjswqD4BZtYlL5UiEo=";
-+  cargoHash = "sha256-5P0CiLCf86Jul4EaIDqHGkp4XNifLKnWJZXtrLkpLMY=";
- 
-   buildInputs = lib.optional withOpenCL (if stdenv.isDarwin then OpenCL else ocl-icd);
- 
+Merged into master as d54e7189734b0aca447ee8e509ac0be8a1bbd4af.

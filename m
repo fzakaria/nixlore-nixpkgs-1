@@ -1,77 +1,144 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/76] python311Packages.time-machine: 2.12.0 -> 2.13.0
-Date: Mon, 27 Nov 2023 18:27:36 +0000
-Message-ID: <270457.patch.7619851be4fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/76] python311Packages.aiohttp: 3.8.6 -> 3.9.0
+Date: Mon, 27 Nov 2023 18:27:37 +0000
+Message-ID: <270457.patch.ee0766bd4613@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/7619851be4fe15e0ff6e3d453a6204b31937f7c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/ee0766bd461382dee5fba50088a6f795c3466d48
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adamchainz/time-machine/compare/2.12.0...2.13.0
-
-Changelog: https://github.com/adamchainz/time-machine/blob/2.13.0/CHANGELOG.rst
+Changelog: https://github.com/aio-libs/aiohttp/blob/v3.9.0/CHANGES.rst
 ---
- .../python-modules/time-machine/default.nix      | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ .../python-modules/aiohttp/default.nix        | 41 ++++++-------------
+ 1 file changed, 12 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/python-modules/time-machine/default.nix b/pkgs/development/python-modules/time-machine/default.nix
-index 799570ada1b8..6ce2e7194c8c 100644
---- a/pkgs/development/python-modules/time-machine/default.nix
-+++ b/pkgs/development/python-modules/time-machine/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , pythonAtLeast
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index ebbcf6ea82a4..98d487e96d48 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -2,14 +2,11 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
  , pythonOlder
-+, setuptools
- , backports-zoneinfo
- , python-dateutil
+ # build_requires
+ , setuptools
+-, wheel
+ # install_requires
+ , attrs
+-, charset-normalizer
+ , multidict
+ , async-timeout
+ , yarl
+@@ -17,70 +14,55 @@
+ , aiosignal
+ , aiodns
+ , brotli
+-, faust-cchardet
+-, typing-extensions
+ # tests_require
+-, async-generator
+-, freezegun
+ , gunicorn
+ , pytest-mock
  , pytestCheckHook
-@@ -10,18 +11,22 @@
++, python-on-whales
+ , re-assert
++, time-machine
+ , trustme
+ }:
  
  buildPythonPackage rec {
-   pname = "time-machine";
--  version = "2.12.0";
--  format = "setuptools";
-+  version = "2.13.0";
+   pname = "aiohttp";
+-  version = "3.8.6";
+-  format = "pyproject";
++  version = "3.9.0";
 +  pyproject = true;
  
--  disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.6";
 +  disabled = pythonOlder "3.8";
  
-   src = fetchFromGitHub {
-     owner = "adamchainz";
-     repo = pname;
-     rev = version;
--    hash = "sha256-vBww78/3vC3IA4Nh9Ne+rBo/CO9FggjP+TUUV2/ih9c=";
-+    hash = "sha256-SjenPLLr4JoWK5HAokwgW+bw3mfAZiuDb1N7Za5wtrw=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-sM8qRQG/+TMKilJItM6VGFHkFb3M6dwVjnbP1V4VCFw=";
++    hash = "sha256-CfIyktKRNQJeGej/Twpo3weP5O4BO8oBBbLoA5id6S0=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
+-  patches = [
+-    (fetchpatch {
+-      # https://github.com/aio-libs/aiohttp/pull/7260
+-      # Merged upstream, should be dropped once updated to 3.9.0
+-      url = "https://github.com/aio-libs/aiohttp/commit/7dcc235cafe0c4521bbbf92f76aecc82fee33e8b.patch";
+-      hash = "sha256-ZzhlE50bmA+e2XX2RH1FuWQHZIAa6Dk/hZjxPoX5t4g=";
+-    })
+-  ];
+-
+   postPatch = ''
+     sed -i '/--cov/d' setup.cfg
+   '';
+ 
+   nativeBuildInputs = [
+     setuptools
+-    wheel
+   ];
+ 
    propagatedBuildInputs = [
-     python-dateutil
-   ] ++ lib.optionals (pythonOlder "3.9") [
-@@ -33,6 +38,8 @@ buildPythonPackage rec {
+     attrs
+-    charset-normalizer
+     multidict
+     async-timeout
+     yarl
+-    typing-extensions
+     frozenlist
+     aiosignal
+     aiodns
+     brotli
+-    faust-cchardet
    ];
  
-   disabledTests = lib.optionals (pythonAtLeast "3.9") [
-+    # https://github.com/adamchainz/time-machine/issues/405
-+    "test_destination_string_naive"
-     # Assertion Errors related to Africa/Addis_Ababa
-     "test_destination_datetime_tzinfo_zoneinfo_nested"
-     "test_destination_datetime_tzinfo_zoneinfo_no_orig_tz"
-@@ -45,6 +52,7 @@ buildPythonPackage rec {
+   # NOTE: pytest-xdist cannot be added because it is flaky. See https://github.com/NixOS/nixpkgs/issues/230597 for more info.
+   nativeCheckInputs = [
+-    async-generator
+-    freezegun
+     gunicorn
+     pytest-mock
+     pytestCheckHook
++    python-on-whales
+     re-assert
++    time-machine
+   ] ++ lib.optionals (!(stdenv.isDarwin && stdenv.isAarch64)) [
+     # Optional test dependency. Depends indirectly on pyopenssl, which is
+     # broken on aarch64-darwin.
+@@ -100,6 +82,8 @@ buildPythonPackage rec {
+     "test_static_file_if_none_match"
+     "test_static_file_if_match"
+     "test_static_file_if_modified_since_past_date"
++    # don't run benchmarks
++    "test_import_time"
+   ] ++ lib.optionals stdenv.is32bit [
+     "test_cookiejar"
+   ] ++ lib.optionals stdenv.isDarwin [
+@@ -108,15 +92,14 @@ buildPythonPackage rec {
    ];
  
-   meta = with lib; {
-+    changelog = "https://github.com/adamchainz/time-machine/blob/${src.rev}/CHANGELOG.rst";
-     description = "Travel through time in your tests";
-     homepage = "https://github.com/adamchainz/time-machine";
-     license = licenses.mit;
+   disabledTestPaths = [
+-    "test_proxy_functional.py" # FIXME package proxy.py
++    "tests/test_proxy_functional.py" # FIXME package proxy.py
+   ];
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+   # aiohttp in current folder shadows installed version
+-  # Probably because we run `python -m pytest` instead of `pytest` in the hook.
+   preCheck = ''
+-    cd tests
++    rm -r aiohttp
+   '' + lib.optionalString stdenv.isDarwin ''
+     # Work around "OSError: AF_UNIX path too long"
+     export TMPDIR="/tmp"

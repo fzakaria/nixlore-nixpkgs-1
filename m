@@ -1,15 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RoccoRakete" <RoccoRakete@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: pkgs.path
-Date: Mon, 27 Nov 2023 18:28:18 +0000
-Message-ID: <270292.c1828391132@nixpkgs.nixlore.dev>
-In-Reply-To: <270292@nixpkgs.nixlore.dev>
-References: <270292@nixpkgs.nixlore.dev>
+Subject: Package request: libadwaita-without-adwaita
+Date: Mon, 27 Nov 2023 18:34:11 +0000
+Message-ID: <270458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270292#issuecomment-1828391132
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270458
+X-GitHub-Login: RoccoRakete
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth https://github.com/NixOS/nix/issues/9428
+**This enables adwaita applications to use GTK3 theming.**
+
+**Metadata**
+
+* homepage URL: https://gnome.pages.gitlab.gnome.org/libadwaita/
+* source URL: https://aur.archlinux.org/packages/libadwaita-without-adwaita-git
+* license: LGPL 
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270458

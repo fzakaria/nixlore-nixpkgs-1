@@ -1,35 +1,70 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] kapacitor: fix aarch64-darwin build
-Date: Mon, 27 Nov 2023 02:55:10 +0000
-Message-ID: <270331.patch.63b5de1e5384@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] pgrok: 1.4.0 -> 1.4.1
+Date: Mon, 27 Nov 2023 02:55:11 +0000
+Message-ID: <270331.patch.dbeda3f17fcc@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/63b5de1e53849969ae404ce3502dd60ca7f53ef5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/dbeda3f17fcc95e403a935af3c65f346b1907175
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/kapacitor/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/node-packages/node-packages.nix    | 2 +-
+ pkgs/tools/networking/pgrok/build-deps/package.json | 2 +-
+ pkgs/tools/networking/pgrok/default.nix             | 6 +++---
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/kapacitor/default.nix b/pkgs/servers/monitoring/kapacitor/default.nix
-index 663407f712f9..fe1cf89fd2b4 100644
---- a/pkgs/servers/monitoring/kapacitor/default.nix
-+++ b/pkgs/servers/monitoring/kapacitor/default.nix
-@@ -92,6 +92,12 @@ buildGoModule rec {
-     rm server/server_test.go
-   '';
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index 867c94fbb13e..294e59cd239d 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -89224,7 +89224,7 @@ in
+   "pgrok-build-deps-../../tools/networking/pgrok/build-deps" = nodeEnv.buildNodePackage {
+     name = "pgrokd";
+     packageName = "pgrokd";
+-    version = "1.4.0";
++    version = "1.4.1";
+     src = ../../tools/networking/pgrok/build-deps;
+     dependencies = [
+       sources."@aashutoshrathi/word-wrap-1.2.6"
+diff --git a/pkgs/tools/networking/pgrok/build-deps/package.json b/pkgs/tools/networking/pgrok/build-deps/package.json
+index 3ace3f15e44c..b40bf794c6de 100644
+--- a/pkgs/tools/networking/pgrok/build-deps/package.json
++++ b/pkgs/tools/networking/pgrok/build-deps/package.json
+@@ -5,7 +5,7 @@
+     "build": "tsc && vite build --outDir=dist --emptyOutDir",
+     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
+   },
+-  "version": "1.4.0",
++  "version": "1.4.1",
+   "dependencies": {
+     "axios": "~1.4.0",
+     "react": "~18.2.0",
+diff --git a/pkgs/tools/networking/pgrok/default.nix b/pkgs/tools/networking/pgrok/default.nix
+index 21a62ba8ccd6..ab1c6d9f0a61 100644
+--- a/pkgs/tools/networking/pgrok/default.nix
++++ b/pkgs/tools/networking/pgrok/default.nix
+@@ -5,16 +5,16 @@
+ }:
+ buildGoModule rec {
+   pname = "pgrok";
+-  version = "1.4.0";
++  version = "1.4.1";
  
-+  # Tests start http servers which need to bind to local addresses,
-+  # but that fails in the Darwin sandbox by default unless this option is turned on
-+  # Error is: panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
-+  # See also https://github.com/NixOS/nix/pull/1646
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = with lib; {
-     description = "Open source framework for processing, monitoring, and alerting on time series data";
-     homepage = "https://influxdata.com/time-series-platform/kapacitor/";
+   src = fetchFromGitHub {
+     owner = "pgrok";
+     repo = "pgrok";
+     rev = "v${version}";
+-    hash = "sha256-2k3XLXmf1Xnx4HvS7sD/aq+78Z4I7uY4djV958n5TX4=";
++    hash = "sha256-P36rpFi5J+dF6FrVaPhqupG00h4kwr0qumt4ehL/7vU=";
+   };
+ 
+-  vendorHash = "sha256-M0xVHRh9NKPxmUEmx1dDQUZc8aXcdAfHisQAnt72RdY=";
++  vendorHash = "sha256-X5FjzliIJdfJnNaUXBjv1uq5tyjMVjBbnLCBH/P0LFM=";
+ 
+   outputs = [ "out" "server" ];
+ 

@@ -1,23 +1,27 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: proposal: nixos-stable branch
-Date: Mon, 27 Nov 2023 23:00:56 +0000
-Message-ID: <266149.c1828769482@nixpkgs.nixlore.dev>
-In-Reply-To: <266149@nixpkgs.nixlore.dev>
-References: <266149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syntax: init at 0.1.27
+Date: Mon, 27 Nov 2023 23:21:09 +0000
+Message-ID: <266473.rc1406887186@nixpkgs.nixlore.dev>
+In-Reply-To: <266473.patch.2bf9847a020f@nixpkgs.nixlore.dev>
+References: <266473@nixpkgs.nixlore.dev> <266473.patch.2bf9847a020f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266149#issuecomment-1828769482
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266473#discussion_r1406887186
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some alternative ideas to avoid accidentally using an old stable branch past its maintenance period:
+> diff --git a/pkgs/by-name/sy/syntax/package.nix b/pkgs/by-name/sy/syntax/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    homepage = "https://github.com/DmitrySoshnikov/syntax";
+> +    description = "Syntactic analysis toolkit, language-agnostic parser generator";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ h7x4 ];
+> +    mainProgram = "syntax-cli";
+> +  };
+> +}
+> +
 
-* final commit marking it past support after the branch is EoL which adds a trace/warning during evaluation?
-* * would need an optout mechanism
-* warning in nixos activation script if date is too far in the future?
-
-I think a rolling stable release branch could be useful although I don't know if my usecase is the same as @lizelive's. I run unstable but have a nixpkgs-stable input specifically for a few critical packages like firefox where stable often gets security updates faster than unstable as that branch can be stalled due to brokenness, and having it roll would make sense there.
-
-Trying to avoid people accidentally remaining on an old version seems like a good goal but I don't expect a rolling release branch is the best solution for most users.
+one new line to much

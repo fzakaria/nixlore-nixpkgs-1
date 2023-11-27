@@ -1,15 +1,28 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Systemd package rewrite
-Date: Mon, 27 Nov 2023 18:19:18 +0000
-Message-ID: <269620.c1828378502@nixpkgs.nixlore.dev>
-In-Reply-To: <269620@nixpkgs.nixlore.dev>
-References: <269620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.getOptionalAttrs: init
+Date: Mon, 27 Nov 2023 18:26:11 +0000
+Message-ID: <269586.c1828388034@nixpkgs.nixlore.dev>
+In-Reply-To: <269586@nixpkgs.nixlore.dev>
+References: <269586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269620#issuecomment-1828378502
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269586#issuecomment-1828388034
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also v255 changes many of the meson options to features so we would have needed to change much of this PR yet again. IMHO there is no reason to switch to the lib.meson* functions before v255, see https://github.com/NixOS/nixpkgs/pull/265951
+I don't think we need to try to reuse names of `builtins`, which due to their nature cannot ever be renamed and as such sometimes have kind of bad names.
+
+In particular `intersectAttrs` feels like it should be a symmetric operation, something like `(a -> a -> a) -> Attrs -> Attrs -> Attrs`, where the `(a -> a -> a)` is called when there's a shared attribute.
+
+A list-based function is even less symmetrical, so I think this name fits even less.
+
+Here's some alternate ideas:
+- `getAttrNames`
+- `selectAttrs`
+- `selectAttrNames`
+- `filterAttrsByNames`
+- `limitAttrs`
+- `getExistingAttrs` (current PR)
+- `intersectAttrs` (@roberth's proposal)

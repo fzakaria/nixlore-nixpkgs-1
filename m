@@ -1,72 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/76] python311Packages.sphinx-prompt: relax dependency constraints
-Date: Mon, 27 Nov 2023 18:26:53 +0000
-Message-ID: <270457.patch.c476a7ba13a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/76] python311Packages.readchar: fix version, use pep517 builder
+Date: Mon, 27 Nov 2023 18:26:54 +0000
+Message-ID: <270457.patch.3951ecfe1e91@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/c476a7ba13a68776fee7c48c8210093b50d11a24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/3951ecfe1e9101ce78af48fd88553cf61bc6edf1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checking runtime dependencies for sphinx_prompt-1.6.0-py3-none-any.whl
-  - sphinx==7.0.0 not satisifeid by version 7.2.6
-  - docutils==0.19 not satisifeid by version 0.20.1
-  - pygments==2.15.1 not satisifeid by version 2.16.1
+Checking runtime dependencies for inquirer-3.1.3-py3-none-any.whl
+  - readchar>=3.0.6 not satisifeid by version 4.0.5.dev0
 ---
- .../python-modules/sphinx-prompt/default.nix  | 27 ++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/readchar/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-prompt/default.nix b/pkgs/development/python-modules/sphinx-prompt/default.nix
-index 776752d74c45..473413459041 100644
---- a/pkgs/development/python-modules/sphinx-prompt/default.nix
-+++ b/pkgs/development/python-modules/sphinx-prompt/default.nix
-@@ -1,9 +1,19 @@
- { lib
+diff --git a/pkgs/development/python-modules/readchar/default.nix b/pkgs/development/python-modules/readchar/default.nix
+index 8517bb34654f..aab318a38178 100644
+--- a/pkgs/development/python-modules/readchar/default.nix
++++ b/pkgs/development/python-modules/readchar/default.nix
+@@ -2,6 +2,9 @@
  , buildPythonPackage
  , fetchFromGitHub
-+, pythonRelaxDepsHook
-+
+ 
 +# build-system
- , poetry-core
- , poetry-dynamic-versioning
++, setuptools
 +
-+# dependencies
-+, docutils
-+, pygments
- , sphinx
-+
-+# tests
-+, pytestCheckHook
- }:
- 
+ # tests
+ , pytestCheckHook
+ , pexpect
+@@ -10,7 +13,7 @@
  buildPythonPackage rec {
-@@ -26,9 +36,24 @@ buildPythonPackage rec {
-   nativeBuildInputs = [
-     poetry-core
-     poetry-dynamic-versioning
-+    pythonRelaxDepsHook
+   pname = "readchar";
+   version = "4.0.5";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   # Don't use wheels on PyPI
+   src = fetchFromGitHub {
+@@ -22,13 +25,18 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.cfg \
+-      --replace "--cov=readchar" ""
++      --replace "--cov=readchar" "" \
++      --replace "attr: readchar.__version__" "${version}"
+     # run Linux tests on Darwin as well
+     # see https://github.com/magmax/python-readchar/pull/99 for why this is not upstreamed
+     substituteInPlace tests/linux/conftest.py \
+       --replace 'sys.platform.startswith("linux")' 'sys.platform.startswith(("darwin", "linux"))'
+   '';
+ 
++  nativeBuildInputs = [
++    setuptools
 +  ];
 +
-+  pythonRelaxDeps = [
-+    "docutils"
-+    "pygments"
-+    "Sphinx"
-+  ];
-+
-+  propagatedBuildInputs = [
-+    docutils
-+    pygments
-+    sphinx
-   ];
+   pythonImportsCheck = [ "readchar" ];
  
--  propagatedBuildInputs = [ sphinx ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     description = "A sphinx extension for creating unselectable prompt";
+   nativeCheckInputs = [

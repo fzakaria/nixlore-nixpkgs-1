@@ -1,36 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] xlockmore: 5.73 -> 5.74
-Date: Mon, 27 Nov 2023 02:53:57 +0000
-Message-ID: <270331.patch.742948c5e5d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] pagefind: 1.0.3 -> 1.0.4
+Date: Mon, 27 Nov 2023 02:53:58 +0000
+Message-ID: <270331.patch.df50c25a910a@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/742948c5e5d04a47fe4fb0d15ce064e8e5e3a254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/df50c25a910ae846cc8c33384736b859c165ea0b
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/cloudcannon/pagefind/compare/refs/tags/v1.0.3...v1.0.4
 ---
- pkgs/misc/screensavers/xlockmore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/pagefind/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/misc/screensavers/xlockmore/default.nix b/pkgs/misc/screensavers/xlockmore/default.nix
-index a2bf191dd36a..e82c390d56d1 100644
---- a/pkgs/misc/screensavers/xlockmore/default.nix
-+++ b/pkgs/misc/screensavers/xlockmore/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/applications/misc/pagefind/default.nix b/pkgs/applications/misc/pagefind/default.nix
+index 1b7505dc3651..06f62da1ffb6 100644
+--- a/pkgs/applications/misc/pagefind/default.nix
++++ b/pkgs/applications/misc/pagefind/default.nix
+@@ -24,21 +24,21 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "xlockmore";
--  version = "5.73";
-+  version = "5.74";
+ rustPlatform.buildRustPackage rec {
+   pname = "pagefind";
+-  version = "1.0.3";
++  version = "1.0.4";
  
-   src = fetchurl {
-     url = "http://sillycycle.com/xlock/xlockmore-${version}.tar.xz";
--    sha256 = "sha256-MOH85e5L/r99fXRq9Gf5awvIUh/NC1C4Vh/VtW3rh10=";
-+    sha256 = "sha256-SIre4GeovkMaWG4NR+9tfdhrMXaLSPBO5JLy8REWUYQ=";
-     curlOpts = "--user-agent 'Mozilla/5.0'";
+   src = fetchFromGitHub {
+     owner = "cloudcannon";
+     repo = "pagefind";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-vQbLaZug3gySMIbMdNqU7XcL4GZ7XqZ3ZkwdDBC5T9o=";
++    hash = "sha256-IN+l5Wq89tjppE0xCcvczQSkJc1CLymEFeieJhvQQ54=";
    };
  
+-  cargoHash = "sha256-ubuzO/67HguWPqd3y/IapO07L2pg2Q4vo1yTpEthdoU=";
++  cargoHash = "sha256-T7DBuqfpqaEmu9iItnFYsJVnEFxG1r9uXEkfqJp1mD8=";
+ 
+   env.npmDeps_web_js = fetchNpmDeps {
+     name = "npm-deps-web-js";
+     src = "${src}/pagefind_web_js";
+-    hash = "sha256-pGE4lUFZ4dA++8kBklcMBoaN/1Z92dfOzQKhukbuEyc=";
++    hash = "sha256-1gdVBCxxLEGFihIxoSSgxw/tMyVgwe7HFG/JjEfYVnQ=";
+   };
+   env.npmDeps_ui_default = fetchNpmDeps {
+     name = "npm-deps-ui-default";

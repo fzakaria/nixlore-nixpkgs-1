@@ -1,31 +1,37 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] magma: respect the global isStatic
-Date: Mon, 27 Nov 2023 02:54:12 +0000
-Message-ID: <270331.patch.1e33c8819f40@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] zinit: 3.12.0 -> 3.12.1
+Date: Mon, 27 Nov 2023 02:54:13 +0000
+Message-ID: <270331.patch.ae2f8408d209@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/1e33c8819f402536bc765a6246fe8b5dfae0afb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/ae2f8408d2091117c90cbcdb12426b230ffc7bbe
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/magma/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/shells/zsh/zinit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
-index 7052b684da93..1aaab46e1d1d 100644
---- a/pkgs/development/libraries/science/math/magma/generic.nix
-+++ b/pkgs/development/libraries/science/math/magma/generic.nix
-@@ -23,7 +23,7 @@
-   # At least one back-end has to be enabled,
-   # and we can't default to CUDA since it's unfree
- , rocmSupport ? !cudaSupport
--, static ? false
-+, static ? stdenv.hostPlatform.isStatic
- , stdenv
- , symlinkJoin
- }:
+diff --git a/pkgs/shells/zsh/zinit/default.nix b/pkgs/shells/zsh/zinit/default.nix
+index 6b949b90fda2..7b41d8505c21 100644
+--- a/pkgs/shells/zsh/zinit/default.nix
++++ b/pkgs/shells/zsh/zinit/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "zinit";
+-  version = "3.12.0";
++  version = "3.12.1";
+   src = fetchFromGitHub {
+     owner = "zdharma-continuum";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-AiYK1pRFD4CGvBcQg9QwgFjc5Z564TVlWW0MzxoxdWU=";
++    hash = "sha256-REd997dop9gAosG4QkEKIc3jYIRLeB3MYBPiYMlDGUs=";
+   };
+   # adapted from https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=zsh-zplugin-git
+   dontBuild = true;

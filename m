@@ -1,20 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "hexclover" <hexclover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: filter more options when listening has quic
-Date: Mon, 27 Nov 2023 06:24:49 +0000
-Message-ID: <270270.c1827192573@nixpkgs.nixlore.dev>
-In-Reply-To: <270270@nixpkgs.nixlore.dev>
-References: <270270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mininet: 2.3.0 -> 2.3.1b4, make `mn` start again
+Date: Mon, 27 Nov 2023 06:26:53 +0000
+Message-ID: <270344.rc1405671406@nixpkgs.nixlore.dev>
+In-Reply-To: <270344.rc1405645060@nixpkgs.nixlore.dev>
+References: <270344@nixpkgs.nixlore.dev> <270344.rc1405645060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270270#issuecomment-1827192573
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270344#discussion_r1405671406
+X-GitHub-Login: hexclover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This block is only used for unsupported options:
- - ssl
- - http2
- - proxy_protocol
-Information from source code:
-http://hg.nginx.org/nginx/file/tip/src/http/ngx_http_core_module.c#l4308
+> diff --git a/pkgs/tools/virtualization/mininet/default.nix b/pkgs/tools/virtualization/mininet/default.nix
+> @@ -9,15 +9,15 @@ let
+> [...]
+>    outputs = [ "out" "py" ];
+>  
+>    src = fetchFromGitHub {
+>      owner = "mininet";
+>      repo = "mininet";
+>      rev = version;
+> -    sha256 = "sha256-bCppmeB+zQMKTptnzhsXtl72XJXU3USo7cQgP1Z6SrY=";
+> +    sha256 = "sha256-Z7Vbfu0EJ4+rCpckXrt3hgxeB9N2nnyPIXgPBnpV4uw=";
+
+Done!

@@ -1,19 +1,465 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyregion: 2.1.1 -> 2.2.0; fix darwin build
-Date: Mon, 27 Nov 2023 09:12:24 +0000
-Message-ID: <270042.r1749958345@nixpkgs.nixlore.dev>
-In-Reply-To: <270042@nixpkgs.nixlore.dev>
-References: <270042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: fix samba-tool
+Date: Mon, 27 Nov 2023 09:49:44 +0000
+Message-ID: <269643.c1827492484@nixpkgs.nixlore.dev>
+In-Reply-To: <269643@nixpkgs.nixlore.dev>
+References: <269643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270042#pullrequestreview-1749958345
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269643#issuecomment-1827492484
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 269643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This looks good to me. I'm just curious about the `preCheck` block (see my comment bellow). But it the tests pass, this is fine with me.
+  15 packages marked as broken and skipped:
 
-Reviewed-by: smaret <smaret@users.noreply.github.com>
+- gnomeExtensions.easyScreenCast
+- libvmi
+- mailnagWithPlugins
+- mailnagWithPlugins.dist
+- obs-studio-plugins.obs-hyperion
+- python310Packages.dm-sonnet
+- python310Packages.dm-sonnet.dist
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-datasets.dist
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- rubyPackages_2_7.ruby-libvirt
+- xmonad_log_applet
+
+  2 packages failed to build:
+
+- obs-studio-plugins.obs-replay-source
+- valent
+
+  422 packages built:
+
+- MIDIVisualizer
+- adapta-gtk-theme
+- almanah
+- anilibria-winmaclinux
+- appvm
+- arcanPackages.all-wrapped
+- arcanPackages.arcan
+- arcanPackages.arcan-wrapped
+- arcanPackages.cat9-wrapped
+- arcanPackages.durden-wrapped
+- ffmpeg-full (arcanPackages.ffmpeg ,ffmpeg_6-full)
+- ffmpeg-full.bin (arcanPackages.ffmpeg.bin ,ffmpeg_6-full.bin)
+- ffmpeg-full.data (arcanPackages.ffmpeg.data ,ffmpeg_6-full.data)
+- ffmpeg-full.dev (arcanPackages.ffmpeg.dev ,ffmpeg_6-full.dev)
+- ffmpeg-full.doc (arcanPackages.ffmpeg.doc ,ffmpeg_6-full.doc)
+- ffmpeg-full.lib (arcanPackages.ffmpeg.lib ,ffmpeg_6-full.lib)
+- ffmpeg-full.man (arcanPackages.ffmpeg.man ,ffmpeg_6-full.man)
+- arcanPackages.pipeworld-wrapped
+- arcanPackages.prio-wrapped
+- arcanPackages.xarcan
+- audiobookshelf
+- autofs5
+- booster
+- bottles
+- bubblemail
+- bubblemail.dist
+- budgie.budgie-control-center
+- budgie.budgie-control-center.debug
+- calls
+- calls.devdoc
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man (ceph-dev.man)
+- chatty
+- check_zfs
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-control-center
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.nemo
+- cinnamon.nemo-fileroller
+- cinnamon.nemo-python
+- cinnamon.nemo-with-extensions
+- cinnamon.nemo.dev
+- clementine
+- collectd
+- corrscope
+- corrscope.dist
+- deepin.deepin-music
+- deepin.deepin-voice-note
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- docker-machine-kvm
+- docker-machine-kvm2
+- eaglemode
+- easysnap
+- emulationstation
+- endeavour
+- enum4linux
+- enum4linux-ng
+- enum4linux-ng.dist
+- escrotum
+- escrotum.dist
+- escrotum.man
+- evolution
+- evolution-data-server (gnome.evolution-data-server)
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev (gnome.evolution-data-server.dev)
+- evolution-ews
+- evolutionWithPlugins
+- exactaudiocopy
+- far2l
+- ffcast
+- ffmpeg_4-full
+- ffmpeg_4-full.bin
+- ffmpeg_4-full.data
+- ffmpeg_4-full.dev
+- ffmpeg_4-full.doc
+- ffmpeg_4-full.lib
+- ffmpeg_4-full.man
+- ffmpeg_5-full
+- ffmpeg_5-full.bin
+- ffmpeg_5-full.data
+- ffmpeg_5-full.dev
+- ffmpeg_5-full.doc
+- ffmpeg_5-full.lib
+- ffmpeg_5-full.man
+- folks
+- folks.dev
+- folks.devdoc
+- freeipa
+- gfbgraph
+- gfbgraph.dev
+- gfbgraph.devdoc
+- gnome-browser-connector
+- gnome-online-accounts
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-recipes
+- gnome.cheese
+- gnome.cheese.devdoc
+- gnome.cheese.man
+- gnome.geary
+- gnome.gnome-applets
+- gnome.gnome-boxes
+- gnome.gnome-calendar
+- gnome.gnome-contacts
+- gnome.gnome-control-center
+- gnome.gnome-control-center.debug
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-music
+- gnome.gnome-notes
+- gnome.gnome-online-miners
+- gnome.gnome-panel
+- gnome.gnome-panel-with-modules
+- gnome.gnome-panel.dev
+- gnome.gnome-panel.man
+- gnome.gnome-session
+- gnome.gnome-session.debug
+- gnome.gnome-session.sessions
+- gnome.gnome-shell
+- gnome.gnome-shell.debug
+- gnome.gnome-shell.devdoc
+- gnome.gnome-terminal
+- gnome.gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnome.totem
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gnomeExtensions.system-monitor
+- grilo-plugins
+- guestfs-tools
+- gvfs
+- gvfs.debug
+- handbrake
+- haruna
+- haskellPackages.libvirt-hs
+- haskellPackages.libvirt-hs.doc
+- heroic
+- imagination
+- jellyfin
+- jellyfin-ffmpeg
+- jellyfin-ffmpeg.bin
+- jellyfin-ffmpeg.data
+- jellyfin-ffmpeg.dev
+- jellyfin-ffmpeg.doc
+- jellyfin-ffmpeg.lib
+- jellyfin-ffmpeg.man
+- kaffeine
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.a4ksubtitles
+- kodiPackages.archive_tool
+- kodiPackages.iagl
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.invidious
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.libretro
+- kodiPackages.libretro-2048
+- kodiPackages.libretro-fuse
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-nestopia
+- kodiPackages.libretro-snes9x
+- kodiPackages.netflix
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-rar
+- kodiPackages.vfs-sftp
+- kodiPackages.visualization-fishbmc
+- kodiPackages.visualization-goom
+- kodiPackages.visualization-matrix
+- kodiPackages.visualization-pictureit
+- kodiPackages.visualization-projectm
+- kodiPackages.visualization-shadertoy
+- kodiPackages.visualization-spectrum
+- kodiPackages.visualization-starburst
+- kodiPackages.visualization-waveform
+- kphotoalbum
+- libgdata
+- libgdata.dev
+- libgdata.installedTests
+- libguestfs
+- librenms
+- libsForQt5.elisa (plasma5Packages.elisa)
+- libsForQt5.elisa.dev (plasma5Packages.elisa.dev)
+- libsForQt5.kdenetwork-filesharing (plasma5Packages.kdenetwork-filesharing)
+- libsForQt5.kdenlive (plasma5Packages.kdenlive)
+- libsForQt5.kio-extras (plasma5Packages.kio-extras)
+- libsForQt5.phonon-backend-vlc (plasma5Packages.phonon-backend-vlc)
+- soundkonverter (libsForQt5.soundkonverter)
+- libvirt
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- libvlc
+- libzapojit
+- libzapojit.dev
+- liquidsoap
+- lutris
+- lutris-free
+- manim
+- manim.dist
+- megaglest
+- mgmt
+- minikube
+- minishift
+- minitube
+- mojave-gtk-theme
+- mpd
+- mpd.doc
+- mpd.man
+- multipass
+- nixops_unstable
+- nixops_unstable.dist
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-rgb-levels-filter
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vertical-canvas
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.waveform
+- obs-studio-plugins.wlrobs
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- partition-manager
+- peek
+- perl536Packages.SysVirt
+- perl536Packages.SysVirt.devdoc
+- perl538Packages.SysVirt
+- perl538Packages.SysVirt.devdoc
+- phosh
+- phosh-mobile-settings
+- php81Extensions.smbclient
+- php82Extensions.smbclient
+- php83Extensions.smbclient
+- pipelight
+- planify
+- playonlinux
+- printrun
+- printrun.dist
+- pympress
+- pympress.dist
+- python310Packages.aigpy
+- python310Packages.aigpy.dist
+- python310Packages.auditok
+- python310Packages.auditok.dist
+- python310Packages.gradio
+- python310Packages.gradio-client
+- python310Packages.gradio-client.dist
+- python310Packages.gradio.dist
+- python310Packages.guestfs
+- python310Packages.guestfs.dist
+- python310Packages.libvirt
+- python310Packages.libvirt.dist
+- python310Packages.moderngl-window
+- python310Packages.moderngl-window.dist
+- python310Packages.py-libzfs
+- python310Packages.py-libzfs.dist
+- python310Packages.pydub
+- python310Packages.pydub.dist
+- python310Packages.pyglet
+- python310Packages.pyglet.dist
+- python310Packages.pyrender
+- python310Packages.pyrender.dist
+- python310Packages.pysmbc
+- python310Packages.pysmbc.dist
+- python310Packages.python-vlc
+- python310Packages.python-vlc.dist
+- python310Packages.pytmx
+- python310Packages.pytmx.dist
+- python310Packages.shazamio
+- python310Packages.shazamio.dist
+- python311Packages.aigpy
+- python311Packages.aigpy.dist
+- python311Packages.auditok
+- python311Packages.auditok.dist
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio.dist
+- python311Packages.guestfs
+- python311Packages.guestfs.dist
+- python311Packages.libvirt
+- python311Packages.libvirt.dist
+- python311Packages.moderngl-window
+- python311Packages.moderngl-window.dist
+- python311Packages.py-libzfs
+- python311Packages.py-libzfs.dist
+- python311Packages.pydub
+- python311Packages.pydub.dist
+- python311Packages.pyglet
+- python311Packages.pyglet.dist
+- python311Packages.pyrender
+- python311Packages.pyrender.dist
+- python311Packages.pysmbc
+- python311Packages.pysmbc.dist
+- python311Packages.python-vlc
+- python311Packages.python-vlc.dist
+- python311Packages.pytmx
+- python311Packages.pytmx.dist
+- python311Packages.shazamio
+- python311Packages.shazamio.dist
+- q4wine
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- rabbitvcs
+- rabbitvcs.cli
+- rabbitvcs.dist
+- reaper
+- restream
+- rofi-screenshot
+- rubyPackages.ruby-libvirt (rubyPackages_3_1.ruby-libvirt)
+- rubyPackages_3_2.ruby-libvirt
+- rubyPackages_3_3.ruby-libvirt
+- samba (samba4)
+- samba.dev (samba4.dev)
+- samba.man (samba4.man)
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)
+- sanoid
+- shaq
+- shaq.dist
+- smbnetfs
+- sssd
+- strawberry
+- system-config-printer
+- termscp
+- tidal-dl
+- tidal-dl.dist
+- tone
+- vagrant
+- video-trimmer
+- vimix-gtk-themes
+- virt-manager
+- virt-manager-qt
+- virt-manager.dist
+- virt-top
+- virt-viewer
+- vkd3d
+- vkd3d-proton
+- vlc
+- vokoscreen
+- whitesur-gtk-theme
+- wine (winePackages.full ,winePackages.stableFull)
+- wine-staging (winePackages.stagingFull)
+- wine-wayland (winePackages.waylandFull)
+- wine64 (wine64Packages.full ,wine64Packages.stableFull)
+- wine64Packages.stagingFull
+- wine64Packages.unstableFull
+- wine64Packages.waylandFull
+- winePackages.unstableFull
+- wineWow64Packages.full (wineWow64Packages.stableFull)
+- wineWow64Packages.stagingFull
+- wineWow64Packages.unstableFull
+- wineWow64Packages.waylandFull
+- wineWowPackages.full (wineWowPackages.stableFull)
+- wineWowPackages.stagingFull
+- wineWowPackages.unstableFull
+- wineWowPackages.waylandFull
+- wtwitch
+- zfs (zfsStable ,zfsUnstable)
+- zfs.dev (zfsStable.dev ,zfsUnstable.dev)
+- zfstools
+- zpool-auto-expand-partitions
+- zxfer
+
+It seems [valent](https://hydra.nixos.org/build/241877965) and [obs-studio-plugins.obs-replay-source](https://hydra.nixos.org/build/241867169) fail on master as well. LGTM, thanks!

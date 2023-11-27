@@ -1,15 +1,24 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doge: move to pkgs/by-name & 3.5.0 -> 3.6.0 & add patch adding a small doge
-Date: Mon, 27 Nov 2023 13:16:43 +0000
-Message-ID: <267244.c1827815723@nixpkgs.nixlore.dev>
-In-Reply-To: <267244@nixpkgs.nixlore.dev>
-References: <267244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ouroboros: init at 0.20.1
+Date: Mon, 27 Nov 2023 13:36:50 +0000
+Message-ID: <267080.rc1406169006@nixpkgs.nixlore.dev>
+In-Reply-To: <267080.patch.76652adb6d52@nixpkgs.nixlore.dev>
+References: <267080@nixpkgs.nixlore.dev> <267080.patch.76652adb6d52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267244#issuecomment-1827815723
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267080#discussion_r1406169006
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on my last pr, i was asked to do the moving to pkgs/by-name in a separate commit
+> diff --git a/pkgs/applications/networking/ouroboros/default.nix b/pkgs/applications/networking/ouroboros/default.nix
+> @@ -0,0 +1,48 @@
+> +{ stdenv
+> +, lib
+> +, cmake
+
+```suggestion
+, buildPackages
+, cmake
+```

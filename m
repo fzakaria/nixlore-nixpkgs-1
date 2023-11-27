@@ -1,27 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] zfs: default disable zfs_dmu_offset_next_sync to avoid data corruption
-Date: Mon, 27 Nov 2023 17:55:41 +0000
-Message-ID: <270445.rc1406543480@nixpkgs.nixlore.dev>
-In-Reply-To: <270445.rc1406509158@nixpkgs.nixlore.dev>
-References: <270445@nixpkgs.nixlore.dev> <270445.rc1406509158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] xearth: improve meta.license
+Date: Mon, 27 Nov 2023 18:00:27 +0000
+Message-ID: <270204.merged.1701108027@nixpkgs.nixlore.dev>
+In-Reply-To: <270204@nixpkgs.nixlore.dev>
+References: <270204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270445#discussion_r1406543480
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270204
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
-> @@ -24,5 +24,14 @@ callPackage ./generic.nix args {
-> [...]
-> +  ];
-> +
-> +  tests = [
-> +    nixosTests.zfs.installer
-> +    nixosTests.zfs.stable
-> +  ];
-> +
-> +  hash = "sha256-2Q/Nhp3YKgMCLPNRNBq5r9U4GeuYlWMWAsjsQy3vFW4=";
-
-Fixed.
+Merged into release-23.11 as dca5cd94d9f2b9959edc3cd868d59f31941580a8.

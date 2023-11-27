@@ -1,116 +1,132 @@
 From: "arthsmn" <arth.sh@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] ffmpeg: sort external libraries
-Date: Mon, 27 Nov 2023 14:41:41 +0000
-Message-ID: <270429.patch.982adbd24e4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] ffmpeg: 6.0 -> 6.1
+Date: Mon, 27 Nov 2023 14:41:42 +0000
+Message-ID: <270429.patch.3e9b649a3203@nixpkgs.nixlore.dev>
 In-Reply-To: <270429@nixpkgs.nixlore.dev>
 References: <270429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429/commits/982adbd24e4dc5ac741835b40acb6af094416810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429/commits/3e9b649a3203691744d6a8ff5b8a2b159ecc1eb5
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+add libaribcaption
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ pkgs/development/libraries/ffmpeg/4.nix       |  2 +-
+ pkgs/development/libraries/ffmpeg/5.nix       |  2 +-
+ pkgs/development/libraries/ffmpeg/6.nix       |  4 ++--
+ pkgs/development/libraries/ffmpeg/generic.nix | 16 ++++++++--------
+ 4 files changed, 12 insertions(+), 12 deletions(-)
 
+diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
+index 8dc42dea247d..e57c0fcff5bc 100644
+--- a/pkgs/development/libraries/ffmpeg/4.nix
++++ b/pkgs/development/libraries/ffmpeg/4.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix {
+   version = "4.4.4";
+-  sha256 = "sha256-Q8bkuF/1uJfqttJJoObnnLX3BEduv+qxsvOrVhMvRjA=";
++  hash = "sha256-Q8bkuF/1uJfqttJJoObnnLX3BEduv+qxsvOrVhMvRjA=";
+   extraPatches = [
+     {
+       name = "libsvtav1-1.5.0-compat-compressed_ten_bit_format.patch";
+diff --git a/pkgs/development/libraries/ffmpeg/5.nix b/pkgs/development/libraries/ffmpeg/5.nix
+index a3ff054f1e60..68edb0fd37e4 100644
+--- a/pkgs/development/libraries/ffmpeg/5.nix
++++ b/pkgs/development/libraries/ffmpeg/5.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix {
+   version = "5.1.3";
+-  sha256 = "sha256-twfJvANLQGO7TiyHPMPqApfHLFUlOGZTTIIGEnjyvuE=";
++  hash = "sha256-twfJvANLQGO7TiyHPMPqApfHLFUlOGZTTIIGEnjyvuE=";
+   extraPatches = [
+     {
+       name = "libsvtav1-1.5.0-compat-compressed_ten_bit_format.patch";
+diff --git a/pkgs/development/libraries/ffmpeg/6.nix b/pkgs/development/libraries/ffmpeg/6.nix
+index 37bdf5b060f7..62d3919c0646 100644
+--- a/pkgs/development/libraries/ffmpeg/6.nix
++++ b/pkgs/development/libraries/ffmpeg/6.nix
+@@ -1,4 +1,4 @@
+ import ./generic.nix {
+-  version = "6.0";
+-  sha256 = "sha256-RVbgsafIbeUUNXmUbDQ03ZN42oaUo0njqROo7KOQgv0=";
++  version = "6.1";
++  hash = "sha256-NzhD2D16bCVCyCXo0TRwZYp3Ta5eFSfoQPa+iRkeNZg=";
+ }
 diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index e713ca1413fb..4c25e30456da 100644
+index 4c25e30456da..efd5d6602cab 100644
 --- a/pkgs/development/libraries/ffmpeg/generic.nix
 +++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -179,8 +179,8 @@
-  */
- , alsa-lib
- , bzip2
--, clang
- , celt
-+, clang
- , dav1d
- , fdk_aac
- , fontconfig
-@@ -188,27 +188,31 @@
- , frei0r
- , fribidi
- , game-music-emu
-+, glslang
- , gnutls
- , gsm
--, libjack2
-+, intel-media-sdk
+@@ -1,4 +1,4 @@
+-{ version, sha256, extraPatches ? [] }:
++{ version, hash, extraPatches ? [] }:
+ 
+ { lib, stdenv, buildPackages, removeReferencesTo, addOpenGLRunpath, pkg-config, perl, texinfo, yasm
+ 
+@@ -27,6 +27,7 @@
+   # Feature flags
+ , withAlsa ? withHeadlessDeps && stdenv.isLinux # Alsa in/output supporT
+ , withAom ? withFullDeps # AV1 reference encoder
++, withAribcaption ? withFullDeps && lib.versionAtLeast version "6.1" # ARIB STD-B24 Caption Decoder/Renderer
+ , withAss ? withHeadlessDeps && stdenv.hostPlatform == stdenv.buildPlatform # (Advanced) SubStation Alpha subtitle rendering
+ , withBluray ? withFullDeps # BluRay reading
+ , withBs2b ? withFullDeps # bs2b DSP library
+@@ -195,6 +196,7 @@
  , ladspaH
  , lame
--, libass
  , libaom
-+, libass
++, libaribcaption
+ , libass
  , libbluray
  , libbs2b
- , libcaca
- , libdc1394
--, libraw1394
- , libdrm
-+, libGL
-+, libGLU
- , libiconv
--, intel-media-sdk
-+, libjack2
- , libmodplug
- , libmysofa
- , libogg
- , libopenmpt
- , libopus
- , libplacebo
-+, libpulseaudio
-+, libraw1394
- , librsvg
- , libssh
- , libtensorflow
-@@ -223,41 +227,37 @@
- , libwebp
- , libX11
- , libxcb
--, libXv
- , libXext
+@@ -231,7 +233,7 @@
  , libxml2
--, xz
-+, libXv
+ , libXv
  , nv-codec-headers
- , nv-codec-headers-11
--, openal
+-, nv-codec-headers-11
++, nv-codec-headers-12
  , ocl-icd # OpenCL ICD
-+, openal
+ , openal
  , opencl-headers  # OpenCL headers
- , opencore-amr
--, libGL
--, libGLU
- , openh264
- , openjpeg
--, libpulseaudio
- , rav1e
--, svt-av1
- , rtmpdump
- , samba
- , SDL2
- , soxr
- , speex
- , srt
-+, svt-av1
- , vid-stab
- , vo-amrwbenc
-+, vulkan-headers
-+, vulkan-loader
- , x264
- , x265
- , xavs
- , xvidcore
-+, xz
- , zeromq4
- , zimg
- , zlib
--, vulkan-headers
--, vulkan-loader
--, glslang
- /*
-  *  Darwin frameworks
-  */
+@@ -334,7 +336,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchgit {
+     url = "https://git.ffmpeg.org/ffmpeg.git";
+     rev = "n${finalAttrs.version}";
+-    inherit sha256;
++    inherit hash;
+   };
+ 
+   postPatch = ''
+@@ -344,10 +346,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace /usr/local/lib/frei0r-1 ${frei0r}/lib/frei0r-1
+     substituteInPlace doc/filters.texi \
+       --replace /usr/local/lib/frei0r-1 ${frei0r}/lib/frei0r-1
+-  '' + lib.optionalString withVulkan ''
+-    # FIXME: horrible hack, remove for next release
+-    substituteInPlace libavutil/hwcontext_vulkan.c \
+-      --replace VK_EXT_VIDEO_DECODE VK_KHR_VIDEO_DECODE
+   '';
+ 
+   patches = map (patch: fetchpatch patch) (extraPatches
+@@ -441,6 +439,7 @@ stdenv.mkDerivation (finalAttrs: {
+      *  External libraries
+      */
+     (enableFeature withAlsa "alsa")
++    (optionalString withAribcaption "--enable-libaribcaption")
+     (enableFeature withBzlib "bzlib")
+     (enableFeature withCelt "libcelt")
+     (enableFeature withCuda "cuda")
+@@ -553,9 +552,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # TODO This was always in buildInputs before, why?
+   buildInputs = optionals withFullDeps [ libdc1394 ]
+   ++ optionals (withFullDeps && !stdenv.isDarwin) [ libraw1394 ] # TODO where does this belong to
+-  ++ optionals (withNvdec || withNvenc) [ (if (lib.versionAtLeast version "6") then nv-codec-headers-11 else nv-codec-headers) ]
++  ++ optionals (withNvdec || withNvenc) [ (if (lib.versionAtLeast version "6") then nv-codec-headers-12 else nv-codec-headers) ]
+   ++ optionals withAlsa [ alsa-lib ]
+   ++ optionals withAom [ libaom ]
++  ++ optionals withAribcaption [ libaribcaption ]
+   ++ optionals withAss [ libass ]
+   ++ optionals withBluray [ libbluray ]
+   ++ optionals withBs2b [ libbs2b ]

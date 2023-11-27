@@ -1,57 +1,48 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mastodon; Releasenotes and (possibly) better error messages for `streamingProcesses`
-Date: Mon, 27 Nov 2023 23:52:40 +0000
-Message-ID: <270522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mastodon: clarify the need to set streamingProcesses
+Date: Mon, 27 Nov 2023 23:52:41 +0000
+Message-ID: <270522.patch.cbf69c83d3b2@nixpkgs.nixlore.dev>
+In-Reply-To: <270522@nixpkgs.nixlore.dev>
+References: <270522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270522/commits/cbf69c83d3b2bdc5eca341aa9e44e0406794af81
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-/cc @erictapen We briefly discussed this in chat.
-Explicitly declaring `services.mastodon.streamingProcesses` is now necessary, but wasn't in the module shipped with 23.05. This PR contains 2 things:
-
-- commit number one: That breaking change IMHO should be mentioned in the release notes, this adds the corresponding info.
-- commit number two, this is a currently still broken proposal I'd like to get feedback on:
-  IMHO the current error message when forgetting to declare the new necessary option is rather obscure and not immediately obvious, you at least need to resort to `--show-trace` to discover what's actually going on or explicitly look up that option.
-  I manually modified `nixos/tests/web-apps/mastodon/standard.nix` by undeclaring the option in there, this is how the error looks like right now:
-    ```
-    $ nix-build . -A pkgs.mastodon.passthru.tests.mastodon.standard 
-  error: The option `nodes.server.services.mastodon.streamingProcesses' is used but not defined.
-  (use '--show-trace' to show detailed location information)
-  ```
-  My idea is to cover this case with assertions that can provide a better error message. Unfortunately, I currently still struggle with typing:
-  ```
-  $ nix-build . -A pkgs.mastodon.passthru.tests.mastodon.standard
-  error: cannot compare null with an integer
-  (use '--show-trace' to show detailed location information)
-  ```
-  Before investing more time into the assertions thing, I'd like to gather feedback whether we actually want something like that. Otherwise, I am totally fine with just merging the release notes commit.
-
-## Things done
-
-- Built and visually inspected manual on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Explicitly declaring that option is now necessary, but wasn't in the module shipped with 23.05.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270522
-base-commit: 4b03a58b87584367ea61d37382000494b40d4ace
+ nixos/doc/manual/release-notes/rl-2311.section.md | 4 +++-
+ nixos/modules/services/web-apps/mastodon.nix      | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index fb663b7894d8..e5c66232533c 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -71,7 +71,9 @@ Make sure to also check the many updates in the [Nixpkgs library](#sec-release-2
+ - `services.mastodon` doesn't support providing a TCP port to its `streaming`
+   component anymore, as upstream implemented parallelization by running
+   multiple instances instead of running multiple processes in one instance.
+-  Please create a PR if you are interested in this feature.
++  Please create a PR if you are interested in this feature.\
++  Due to this, the desired number of such instances
++  {option}`services.mastodon.streamingProcesses` now needs to be declared explicitly.
+ 
+ - The `services.hostapd` module was rewritten to support `passwordFile` like
+   options, WPA3-SAE, and management of multiple interfaces. This breaks
+diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+index 8686506b1c28..7b00ce35eb1a 100644
+--- a/nixos/modules/services/web-apps/mastodon.nix
++++ b/nixos/modules/services/web-apps/mastodon.nix
+@@ -229,7 +229,7 @@ in {
+       streamingProcesses = lib.mkOption {
+         description = lib.mdDoc ''
+           Number of processes used by the mastodon-streaming service.
+-          Recommended is the amount of your CPU cores minus one.
++          Please define this explicitly, recommended is the amount of your CPU cores minus one.
+         '';
+         type = lib.types.ints.positive;
+         example = 3;

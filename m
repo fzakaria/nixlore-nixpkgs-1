@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] mmlgui: unstable-2023-09-20 -> unstable-2023-11-16
-Date: Mon, 27 Nov 2023 14:35:41 +0000
-Message-ID: <270274.merged.1701095741@nixpkgs.nixlore.dev>
-In-Reply-To: <270274@nixpkgs.nixlore.dev>
-References: <270274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.bradlc.vscode-tailwindcss: 0.9.9 -> 0.11.30
+Date: Mon, 27 Nov 2023 14:36:09 +0000
+Message-ID: <270283.r1750588988@nixpkgs.nixlore.dev>
+In-Reply-To: <270283@nixpkgs.nixlore.dev>
+References: <270283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270283#pullrequestreview-1750588988
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 0e6503a05b397ccc819c6f9dc4a158d9341a18a3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

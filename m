@@ -1,25 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacedrive: init at 0.1.4
-Date: Mon, 27 Nov 2023 14:53:43 +0000
-Message-ID: <270121.r1750629718@nixpkgs.nixlore.dev>
-In-Reply-To: <270121@nixpkgs.nixlore.dev>
-References: <270121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.0.2 -> 1.0.6
+Date: Mon, 27 Nov 2023 14:55:26 +0000
+Message-ID: <270369.merged.1701096926@nixpkgs.nixlore.dev>
+In-Reply-To: <270369@nixpkgs.nixlore.dev>
+References: <270369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270121#pullrequestreview-1750629718
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270369
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 270121` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- spacedrive
-
-LGTM, ping me for merge if heisfer doesn't respond :)
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Merged into master as e6064c92f26848734a90ec351667f3347d266f90.

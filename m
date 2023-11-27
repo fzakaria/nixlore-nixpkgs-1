@@ -1,35 +1,80 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/76] python311Packages.sqlalchemy: drop egg_info build tag
-Date: Mon, 27 Nov 2023 18:26:48 +0000
-Message-ID: <270457.patch.3e27df97a7c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/76] python311Packages.packaging: refactor and adopt
+Date: Mon, 27 Nov 2023 18:26:49 +0000
+Message-ID: <270457.patch.9268ad3c966a@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/3e27df97a7c88c8508e8896c70baafa0ac1b1af2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/9268ad3c966a2ccc4d8a845f45ee7aad3151a669
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the dist-info version, which is now at 2.0.21 instead of
-2.0.21.dev0.
+Since this package is now used in a widely used hook, I'm adopting this
+package on behalf of the Python team.
 ---
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-modules/packaging/default.nix      | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 95e357cabda9..5c000e9c7c80 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -52,6 +52,10 @@ buildPythonPackage rec {
-     hash = "sha256-ldBn+pdZfqnBKdYkOcG47ScH/hBgeJBeIvn1hCIBw/A=";
-   };
- 
-+  postPatch = ''
-+    sed -i '/tag_build = dev/d' setup.cfg
-+  '';
+diff --git a/pkgs/development/python-modules/packaging/default.nix b/pkgs/development/python-modules/packaging/default.nix
+index f5526e85ea49..123c1230fc87 100644
+--- a/pkgs/development/python-modules/packaging/default.nix
++++ b/pkgs/development/python-modules/packaging/default.nix
+@@ -1,17 +1,21 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonOlder
 +
-   nativeBuildInputs =[
-     setuptools
-   ] ++ lib.optionals (!isPyPy) [
++# build-system
+ , flit-core
++
++# tests
+ , pretend
+ , pytestCheckHook
+-, pythonOlder
+ }:
+ 
+ let
+   packaging = buildPythonPackage rec {
+     pname = "packaging";
+     version = "23.2";
+-    format = "pyproject";
++    pyproject = true;
+ 
+     disabled = pythonOlder "3.7";
+ 
+@@ -29,18 +33,27 @@ let
+       pretend
+     ];
+ 
++    pythonImportsCheck = [
++      "packaging"
++      "packaging.metadata"
++      "packaging.requirements"
++      "packaging.specifiers"
++      "packaging.tags"
++      "packaging.version"
++    ];
++
+     # Prevent circular dependency with pytest
+     doCheck = false;
+ 
+-    pythonImportsCheck = [ "packaging" ];
+-
+     passthru.tests = packaging.overridePythonAttrs (_: { doCheck = true; });
+ 
+     meta = with lib; {
++      changelog = "https://github.com/pypa/packaging/blob/${version}/CHANGELOG.rst";
+       description = "Core utilities for Python packages";
+-      homepage = "https://github.com/pypa/packaging";
++      downloadPage = "https://github.com/pypa/packaging";
++      homepage = "https://packaging.pypa.io/";
+       license = with licenses; [ bsd2 asl20 ];
+-      maintainers = with maintainers; [ bennofs ];
++      maintainers = teams.python.members ++ (with maintainers; [ bennofs ]);
+     };
+   };
+ in

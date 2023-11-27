@@ -1,19 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remnote: 1.12.64 -> 1.13.0
-Date: Mon, 27 Nov 2023 08:56:44 +0000
-Message-ID: <269642.c1827396244@nixpkgs.nixlore.dev>
-In-Reply-To: <269642@nixpkgs.nixlore.dev>
-References: <269642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.astropy-healpix: upstream patch to fix darwin build
+Date: Mon, 27 Nov 2023 09:03:47 +0000
+Message-ID: <270027.r1749943738@nixpkgs.nixlore.dev>
+In-Reply-To: <270027@nixpkgs.nixlore.dev>
+References: <270027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269642#issuecomment-1827396244
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270027#pullrequestreview-1749943738
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269642` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+This looks good to me. Thanks a lot for your contribution.
 
-- remnote
+Reviewed-by: smaret <smaret@users.noreply.github.com>

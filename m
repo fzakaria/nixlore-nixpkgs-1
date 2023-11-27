@@ -1,41 +1,58 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] cinnamon.mint-artwork: 1.7.6 -> 1.7.7
-Date: Mon, 27 Nov 2023 14:18:54 +0000
-Message-ID: <270424.patch.9e6fbe3bfd7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] cinnamon.xreader: 3.8.2 -> 3.8.3
+Date: Mon, 27 Nov 2023 14:18:55 +0000
+Message-ID: <270424.patch.31519d989e09@nixpkgs.nixlore.dev>
 In-Reply-To: <270424@nixpkgs.nixlore.dev>
 References: <270424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270424/commits/9e6fbe3bfd7fb46f5a3a0f86f65ebc40895d5190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270424/commits/31519d989e09945dbb29db2d64e4b48f52096ec3
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See debian/changelog for what is changed.
+https://github.com/linuxmint/xreader/compare/3.8.2...3.8.3
 ---
- pkgs/desktops/cinnamon/mint-artwork/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/cinnamon/xreader/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/mint-artwork/default.nix b/pkgs/desktops/cinnamon/mint-artwork/default.nix
-index 11db728d4ae6..4025bb570fb8 100644
---- a/pkgs/desktops/cinnamon/mint-artwork/default.nix
-+++ b/pkgs/desktops/cinnamon/mint-artwork/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/desktops/cinnamon/xreader/default.nix b/pkgs/desktops/cinnamon/xreader/default.nix
+index 1da859b3cd17..c1ef0ca15c14 100644
+--- a/pkgs/desktops/cinnamon/xreader/default.nix
++++ b/pkgs/desktops/cinnamon/xreader/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, fetchpatch
+ , glib
+ , gobject-introspection
+ , intltool
+@@ -27,24 +26,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "mint-artwork";
--  version = "1.7.6";
-+  version = "1.7.7";
+   pname = "xreader";
+-  version = "3.8.2";
++  version = "3.8.3";
  
-   src = fetchurl {
-     urls = [
-       "http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
--      "https://web.archive.org/web/20231010134817/http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
-+      "https://web.archive.org/web/20231123132622/http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
-     ];
--    hash = "sha256-u1hD0q67bKYKv/xMqqgxA6660v03xjVL4X7zxnNwGf8=";
-+    hash = "sha256-FwhZmquT+tByqBIhsoLQOtqsbkp+v4eWIoFenVlgCGc=";
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-2zqlfoN4L+V237cQ3PVh49YaZfNKGiLqh2JIiGJE340=";
++    sha256 = "sha256-fLnpBJJzrsQSyN+Ok1u/+CwHzBg+bzFR2Jwkc5mpMPA=";
    };
  
+-  patches = [
+-    # Fix build with meson 1.2, can be dropped on next bump
+-    # https://github.com/linuxmint/xreader/issues/612
+-    (fetchpatch {
+-      url = "https://github.com/linuxmint/xreader/commit/06b18a884c8cf3257ea1f053a82784da078999ed.patch";
+-      sha256 = "sha256-+LXEW3OkfhkIcbxtvfQYjdaC18O8imOx22t91ad/XZw=";
+-    })
+-  ];
+-
    nativeBuildInputs = [
+     shared-mime-info
+     wrapGAppsHook

@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keyring-pass: init at 0.9.2
-Date: Mon, 27 Nov 2023 14:42:07 +0000
-Message-ID: <269409.rc1406266258@nixpkgs.nixlore.dev>
-In-Reply-To: <269409.rc1405566329@nixpkgs.nixlore.dev>
-References: <269409@nixpkgs.nixlore.dev> <269409.rc1405566329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: add rpath to libGLESv2.so from libANGLE
+Date: Mon, 27 Nov 2023 15:00:37 +0000
+Message-ID: <269345.c1828003540@nixpkgs.nixlore.dev>
+In-Reply-To: <269345@nixpkgs.nixlore.dev>
+References: <269345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269409#discussion_r1406266258
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269345#issuecomment-1828003540
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keyring-pass/default.nix b/pkgs/development/python-modules/keyring-pass/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +, poetry-core
-> +, pythonOlder
-> +}:
-> +let
-> +  pname = "keyring-pass";
-> +  version = "0.8.1";
-> +  module_name = builtins.replaceStrings [ "-" ] [ "_" ] pname;
-> +in
-
-For Python packages there is no alternative yet.
+@NANASHI0X74 got to the folders of those apps in .config and delete any folder called "GPUCache"

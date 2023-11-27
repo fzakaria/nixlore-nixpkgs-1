@@ -1,21 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] perl: 5.38.0 -> 5.38.2, 5.36.1 -> 5.36.3, perl-cross: 1.5 -> 84db4c71
-Date: Mon, 27 Nov 2023 23:08:46 +0000
-Message-ID: <269996.c1828777012@nixpkgs.nixlore.dev>
-In-Reply-To: <269996@nixpkgs.nixlore.dev>
-References: <269996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update moto and dependency py-partiql-parser to latest versions
+Date: Mon, 27 Nov 2023 23:16:31 +0000
+Message-ID: <269922.r1751594059@nixpkgs.nixlore.dev>
+In-Reply-To: <269922@nixpkgs.nixlore.dev>
+References: <269922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269996#issuecomment-1828777012
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269922#pullrequestreview-1751594059
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to issues with these releases upstream, a new set of releases is planned:
+Approved.
 
-5.38.2, 5.36.3, 5.34.3
-
-https://www.nntp.perl.org/group/perl.perl5.porters/2023/11/msg267372.html
-
-Let's wait for those before we continue
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

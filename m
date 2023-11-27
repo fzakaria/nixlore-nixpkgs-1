@@ -1,70 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/76] python311Packages.miauth: fix build
-Date: Mon, 27 Nov 2023 18:26:55 +0000
-Message-ID: <270457.patch.896680369e89@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/76] python311Packages.typing-extensions: 4.7.1 -> 4.8.0
+Date: Mon, 27 Nov 2023 18:26:56 +0000
+Message-ID: <270457.patch.ef74042664db@nixpkgs.nixlore.dev>
 In-Reply-To: <270457@nixpkgs.nixlore.dev>
 References: <270457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/896680369e890fef9cb424fb15898f861b16f032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457/commits/ef74042664db5cbffddeb8ff16a9762b95b214ef
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relaxes the dependency on cryptography. Disables the check phase.
+https://github.com/python/typing_extensions/blob/4.8.0/CHANGELOG.md
 ---
- .../python-modules/miauth/default.nix         | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ .../python-modules/typing-extensions/default.nix         | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/miauth/default.nix b/pkgs/development/python-modules/miauth/default.nix
-index 380fe8e23e1f..a48690ab0b07 100644
---- a/pkgs/development/python-modules/miauth/default.nix
-+++ b/pkgs/development/python-modules/miauth/default.nix
-@@ -1,14 +1,21 @@
- { lib
+diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
+index 72302723c855..6a908dfd8e54 100644
+--- a/pkgs/development/python-modules/typing-extensions/default.nix
++++ b/pkgs/development/python-modules/typing-extensions/default.nix
+@@ -2,21 +2,20 @@
  , buildPythonPackage
- , fetchFromGitHub
-+, pythonOlder
-+, pythonRelaxDepsHook
-+
-+# build-system
- , setuptools
--, wheel
-+
-+# dependencies
- , bluepy
--, pythonOlder
- , cryptography
-+
-+# tests
-+, pytestCheckHook
+ , fetchPypi
+ , flit-core
+-, python
+ , pythonOlder
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "miauth";
-   version = "0.9.1";
-   pyproject = true;
-@@ -26,7 +33,11 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "typing-extensions";
+-  version = "4.7.1";
+-  format = "pyproject";
++  version = "4.8.0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     pname = "typing_extensions";
+     inherit version;
+-    hash = "sha256-t13cJk8LpWFdt7ohfa65lwGtKVNTxF+elZYzN87u/7I=";
++    hash = "sha256-345DOenLdzV1WMvbzsozwwNxTPhh0e7xXhBwBVrot+8=";
+   };
  
    nativeBuildInputs = [
-     setuptools
--    wheel
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "cryptography"
-   ];
- 
-   propagatedBuildInputs = [
-@@ -38,6 +49,8 @@ buildPythonPackage rec {
-     "miauth"
-   ];
- 
-+  doCheck = false; # no tests
-+
-   meta = with lib; {
-     description = "Authenticate and interact with Xiaomi devices over BLE";
-     homepage = "https://github.com/dnandha/miauth";

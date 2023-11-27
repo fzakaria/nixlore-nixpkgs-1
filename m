@@ -1,49 +1,40 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "Nathan Viets" <nathan.g.viets@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nng: 1.6.0-prerelease -> 1.6.0
-Date: Mon, 27 Nov 2023 05:43:47 +0000
-Message-ID: <270351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nng: 1.6.0-prerelease -> 1.6.0
+Date: Mon, 27 Nov 2023 05:43:48 +0000
+Message-ID: <270351.patch.fb613a967e6d@nixpkgs.nixlore.dev>
+In-Reply-To: <270351@nixpkgs.nixlore.dev>
+References: <270351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270351/commits/fb613a967e6d4df081feb49cc3b65e962b463382
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updating nng to 1.6.0. [Release notes](https://github.com/nanomsg/nng/releases/tag/v1.6.0)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Co-authored-by: kirillrdy <kirillrdy@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270351
-base-commit: 855ec34c8c582b996fea69cd8edfb4702c27a82a
+ pkgs/development/libraries/nng/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/nng/default.nix b/pkgs/development/libraries/nng/default.nix
+index cb5aa49ec612..4df09d278f6d 100644
+--- a/pkgs/development/libraries/nng/default.nix
++++ b/pkgs/development/libraries/nng/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nng";
+-  version = "1.6.0-prerelease";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nanomsg";
+     repo = "nng";
+-    rev = "a54820ff0e1b74554c7f649e8386ee8c4ecd98f5";
+-    sha256 = "sha256-4Vj8nf3c45Y8LJ79YUOrNAAGMmfygdPtAJrs+JuFiUM=";
++    rev = "v${version}";
++    hash = "sha256-Kq8QxPU6SiTk0Ev2IJoktSPjVOlAS4/e1PQvw2+e8UA=";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja ]

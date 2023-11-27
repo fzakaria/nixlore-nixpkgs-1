@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] gomplate: 3.11.5 -> 3.11.6
-Date: Mon, 27 Nov 2023 02:54:03 +0000
-Message-ID: <270331.patch.1298459eda39@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] log4cplus: 2.1.0 -> 2.1.1
+Date: Mon, 27 Nov 2023 02:54:04 +0000
+Message-ID: <270331.patch.3b954b886f12@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/1298459eda3936dfc698d5461dc3011fc1ee8a66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/3b954b886f124d771212205a141da05091d5ed7e
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/gomplate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/log4cplus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/gomplate/default.nix b/pkgs/development/tools/gomplate/default.nix
-index 7a5df1067e0e..307b568c833f 100644
---- a/pkgs/development/tools/gomplate/default.nix
-+++ b/pkgs/development/tools/gomplate/default.nix
-@@ -12,16 +12,16 @@
- # buildGoModule rec {
- buildGo120Module rec {
-   pname = "gomplate";
--  version = "3.11.5";
-+  version = "3.11.6";
+diff --git a/pkgs/development/libraries/log4cplus/default.nix b/pkgs/development/libraries/log4cplus/default.nix
+index 163281ef4890..df5fab1839cd 100644
+--- a/pkgs/development/libraries/log4cplus/default.nix
++++ b/pkgs/development/libraries/log4cplus/default.nix
+@@ -2,11 +2,11 @@
  
-   src = fetchFromGitHub {
-     owner = "hairyhenderson";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cBSOfjU7A6B7+5zQLGtGLx9kORsjH/IzGgkjwjjTcYY=";
-+    hash = "sha256-IXNI+VkmW7k+Hkx2gv8OCpfAe4qJ3sH9KT/mO8y3JcU=";
+ stdenv.mkDerivation rec {
+   pname = "log4cplus";
+-  version = "2.1.0";
++  version = "2.1.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/log4cplus/log4cplus-${version}.tar.bz2";
+-    sha256 = "sha256-oElFrKX7wEh1A8hSvvuc3vvDrj/mFLCKkFMz9t91Q4c=";
++    sha256 = "sha256-ZZfeeCd15OD7qP3K2TjDcJ/YOagITEtu3648xQRuJog=";
    };
  
--  vendorHash = "sha256-thsa15CDD7+gCSPSU4xDbovETREeuL4gV6TjdcImj9w=";
-+  vendorHash = "sha256-DAtgebWwGBYioKTvW2qtzy+GPxYE2SuXIYpex6M85Vc=";
- 
-   postPatch = ''
-     # some tests require network access
+   meta = {

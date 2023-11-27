@@ -1,19 +1,15 @@
-From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: 0.15.12 -> 0.15.13
-Date: Mon, 27 Nov 2023 12:37:29 +0000
-Message-ID: <270407.r1750335279@nixpkgs.nixlore.dev>
-In-Reply-To: <270407@nixpkgs.nixlore.dev>
-References: <270407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-output-monitor: 2.0.0.7 -> 2.1.1
+Date: Mon, 27 Nov 2023 12:39:26 +0000
+Message-ID: <270161.merged.1701088766@nixpkgs.nixlore.dev>
+In-Reply-To: <270161@nixpkgs.nixlore.dev>
+References: <270161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270407#pullrequestreview-1750335279
-X-GitHub-Login: mbbx6spp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270161
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Source version and sha256 update. Simple.
-
-Reviewed-by: mbbx6spp <mbbx6spp@users.noreply.github.com>
+Merged into master as ce89133d426d213006378ceb518cf97ebb445a4d.

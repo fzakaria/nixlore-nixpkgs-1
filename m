@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keyring-pass: init at 0.9.2
-Date: Mon, 27 Nov 2023 02:53:57 +0000
-Message-ID: <269409.rc1405566878@nixpkgs.nixlore.dev>
-In-Reply-To: <269409.patch.6734bc99f7c5@nixpkgs.nixlore.dev>
-References: <269409@nixpkgs.nixlore.dev> <269409.patch.6734bc99f7c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 119.0.2151.44 -> 119.0.2151.72
+Date: Mon, 27 Nov 2023 02:54:16 +0000
+Message-ID: <269463.c1827047236@nixpkgs.nixlore.dev>
+In-Reply-To: <269463@nixpkgs.nixlore.dev>
+References: <269463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269409#discussion_r1405566878
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269463#issuecomment-1827047236
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keyring-pass/default.nix b/pkgs/development/python-modules/keyring-pass/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    pass
-> +  ];
-> +
-> +  doCheck = true;
-> +
-> +  preCheck = ''
-> +    export PASSWORD_STORE_DIR="$TMPDIR/.password-store"
-> +    export GNUPGHOME="$TMPDIR/.gnupg"
-
-```suggestion
-    export HOME=$TMPDIR
-```
+done in https://github.com/NixOS/nixpkgs/pull/270331

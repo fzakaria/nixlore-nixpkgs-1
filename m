@@ -1,21 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: `withPackages` doesn't work with Doom Emacs
-Date: Mon, 27 Nov 2023 20:15:38 +0000
-Message-ID: <267548.c1828516490@nixpkgs.nixlore.dev>
-In-Reply-To: <267548@nixpkgs.nixlore.dev>
-References: <267548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doxygen_gui: 1.9.7 -> 1.9.8
+Date: Mon, 27 Nov 2023 20:23:00 +0000
+Message-ID: <267398.merged.1701116580@nixpkgs.nixlore.dev>
+In-Reply-To: <267398@nixpkgs.nixlore.dev>
+References: <267398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267548#issuecomment-1828516490
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267398
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @azahi Is it a typo?
-
-No, it's not. This is how I got this derivation:
-
-```nix
-pkgs.emacs29.pkgs.withPackages (p: with p; [emacsql mu4e vterm])
-```
+Merged into staging as ccaea1928f71f20b2e547d7e24e761f71a5683ec.

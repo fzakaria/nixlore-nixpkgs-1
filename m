@@ -1,39 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kontact: add all the plugins to the wrapper
-Date: Mon, 27 Nov 2023 13:17:28 +0000
-Message-ID: <270414.patch.b662f3b6a711@nixpkgs.nixlore.dev>
-In-Reply-To: <270414@nixpkgs.nixlore.dev>
-References: <270414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-mgmt-recoveryservicesbackup: 6.0.0 -> 7.0.0
+Date: Mon, 27 Nov 2023 13:17:59 +0000
+Message-ID: <270364.merged.1701091079@nixpkgs.nixlore.dev>
+In-Reply-To: <270364@nixpkgs.nixlore.dev>
+References: <270364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270414/commits/b662f3b6a711aecd3ef0fd99c1e879123aa7ebf1
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270364
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kontact.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/kde/kontact.nix b/pkgs/applications/kde/kontact.nix
-index b8ccd9415efb..2218e19c231a 100644
---- a/pkgs/applications/kde/kontact.nix
-+++ b/pkgs/applications/kde/kontact.nix
-@@ -4,7 +4,8 @@
-   qtwebengine,
-   kcmutils, kcrash, kdbusaddons, kparts, kwindowsystem,
-   akonadi, grantleetheme, kontactinterface, kpimtextedit,
--  mailcommon, libkdepim, pimcommon
-+  mailcommon, libkdepim, pimcommon,
-+  akregator, kaddressbook, kmail, knotes, korganizer, zanshin
- }:
- 
- mkDerivation {
-@@ -21,5 +22,6 @@ mkDerivation {
-     kcmutils kcrash kdbusaddons kparts kwindowsystem
-     akonadi grantleetheme kontactinterface kpimtextedit
-     mailcommon libkdepim pimcommon
-+    akregator kaddressbook kmail knotes korganizer zanshin
-   ];
- }
+Merged into master as 7b6f8e25b03e085c183b675c65eeae74ebc56cd4.

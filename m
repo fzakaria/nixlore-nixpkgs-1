@@ -1,50 +1,61 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfsam-basic: 5.0.3 -> 5.2.0
-Date: Mon, 27 Nov 2023 12:18:56 +0000
-Message-ID: <270405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfsam-basic: 5.0.3 -> 5.2.0
+Date: Mon, 27 Nov 2023 12:18:57 +0000
+Message-ID: <270405.patch.f937c5e7572f@nixpkgs.nixlore.dev>
+In-Reply-To: <270405@nixpkgs.nixlore.dev>
+References: <270405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270405/commits/f937c5e7572f70a798cc96f20dc8496e44c426e9
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Resolves https://github.com/NixOS/nixpkgs/pull/222992
-Additional manual change (bumping JDK) was needed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270405
-base-commit: 2ba415365bf96897c882c0a5d34289702c3e36d0
+ pkgs/applications/misc/pdfsam-basic/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                 | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/pdfsam-basic/default.nix b/pkgs/applications/misc/pdfsam-basic/default.nix
+index 917476023cf7..e5d831513f06 100644
+--- a/pkgs/applications/misc/pdfsam-basic/default.nix
++++ b/pkgs/applications/misc/pdfsam-basic/default.nix
+@@ -1,12 +1,12 @@
+-{ lib, stdenv, makeDesktopItem, fetchurl, jdk19, wrapGAppsHook, glib }:
++{ lib, stdenv, makeDesktopItem, fetchurl, jdk21, wrapGAppsHook, glib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pdfsam-basic";
+-  version = "5.0.3";
++  version = "5.2.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/torakiki/pdfsam/releases/download/v${version}/pdfsam_${version}-1_amd64.deb";
+-    hash = "sha256-NST5d5dzO26ifKStbgD7qNbumUMQhfUFNE472LR1z5k=";
++    hash = "sha256-Q1387Su6bmBkXvcrTgWtYZb9z/pKHiOTfUkUNHN8ItY=";
+   };
+ 
+   unpackPhase = ''
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ glib ];
+ 
+   preFixup = ''
+-    gappsWrapperArgs+=(--set JAVA_HOME "${jdk19}" --set PDFSAM_JAVA_PATH "${jdk19}")
++    gappsWrapperArgs+=(--set JAVA_HOME "${jdk21}" --set PDFSAM_JAVA_PATH "${jdk21}")
+   '';
+ 
+   installPhase = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aaa387ad7ea6..d0bf8b28cf15 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34309,7 +34309,7 @@ with pkgs;
+   pdfdiff = callPackage ../applications/misc/pdfdiff { };
+ 
+   pdfsam-basic = callPackage ../applications/misc/pdfsam-basic {
+-    jdk19 = openjdk19.override { enableJavaFX = true; };
++    jdk21 = openjdk21.override { enableJavaFX = true; };
+   };
+ 
+   mupdf = callPackage ../applications/misc/mupdf { };

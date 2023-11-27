@@ -1,15 +1,16 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "olafklingt" <olafklingt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gradience_0.4.1_=E2=86=92_0.8.0-beta1?=
-Date: Mon, 27 Nov 2023 20:40:31 +0000
-Message-ID: <270074.c1828566220@nixpkgs.nixlore.dev>
-In-Reply-To: <270074@nixpkgs.nixlore.dev>
-References: <270074@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: pkgs.path
+Date: Mon, 27 Nov 2023 20:40:40 +0000
+Message-ID: <270292.c1828566474@nixpkgs.nixlore.dev>
+In-Reply-To: <270292@nixpkgs.nixlore.dev>
+References: <270292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270074#issuecomment-1828566220
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270292#issuecomment-1828566474
+X-GitHub-Login: olafklingt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@surfaceflinger thank you for taking your time to create a convenient flake. Since I'm on the early version of 23.11-beta/24.05-pre, I think I'll wait for the official release of 23.11, after which I'll experiment with your repo.
+My question is primarily where it should be documented.
+If path should not be used what is the better alternative to path functionality? And is it documented?

@@ -1,94 +1,36 @@
-From: "Mats" <mats@mats.sh>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] samba: fix samba-tool
-Date: Mon, 27 Nov 2023 02:54:35 +0000
-Message-ID: <270331.patch.9b5cfd41d86b@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] fldigi: 4.2.00 -> 4.2.03
+Date: Mon, 27 Nov 2023 02:54:36 +0000
+Message-ID: <270331.patch.41434a07ffa4@nixpkgs.nixlore.dev>
 In-Reply-To: <270331@nixpkgs.nixlore.dev>
 References: <270331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/9b5cfd41d86b1bbc8c9b7406760154b4832ebb76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270331/commits/41434a07ffa4ecf14b35205bdc97aa7873972b8d
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit addresses the following issues:
-- samba-tool requiring python built with libxcrypt-legacy
-- adding the missing markdown python package
-- fixing the shebang patching so disallowedReferences passes
 ---
- pkgs/servers/samba/4.x.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/applications/radio/fldigi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 4dfa8657224d..37e98de2591b 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -27,6 +27,7 @@
- , tdb
- , tevent
- , libxcrypt
-+, libxcrypt-legacy
- , cmocka
- , rpcsvc-proto
- , bash
-@@ -49,6 +50,15 @@
+diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
+index f0882935029d..9c1192333c28 100644
+--- a/pkgs/applications/radio/fldigi/default.nix
++++ b/pkgs/applications/radio/fldigi/default.nix
+@@ -18,11 +18,11 @@
  
- with lib;
- 
-+let
-+  # samba-tool requires libxcrypt-legacy algorithms
-+  python = python3Packages.python.override {
-+    libxcrypt = libxcrypt-legacy;
-+  };
-+  wrapPython = python3Packages.wrapPython.override {
-+    inherit python;
-+  };
-+in
  stdenv.mkDerivation rec {
-   pname = "samba";
-   version = "4.19.2";
-@@ -69,7 +79,7 @@ stdenv.mkDerivation rec {
-   ];
+   pname = "fldigi";
+-  version = "4.2.00";
++  version = "4.2.03";
  
-   nativeBuildInputs = [
--    python3Packages.python
-+    python
-     wafHook
-     pkg-config
-     bison
-@@ -93,8 +103,8 @@ stdenv.mkDerivation rec {
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-F09C6R3mEgYVhS7/MqEBFzfqGKbyrAem5/+QDlwI+9k=";
++    hash = "sha256-tcJYpIeFgoC+jXIdvc1ix+/6v9oPccfxgQbL0wIIKaY=";
+   };
  
-   buildInputs = [
-     bash
--    python3Packages.wrapPython
--    python3Packages.python
-+    wrapPython
-+    python
-     readline
-     popt
-     dbus
-@@ -165,7 +175,7 @@ stdenv.mkDerivation rec {
-   # module, which works correctly in all cases.
-   PYTHON_CONFIG = "/invalid";
- 
--  pythonPath = [ python3Packages.dnspython tdb ];
-+  pythonPath = [ python3Packages.dnspython python3Packages.markdown tdb ];
- 
-   preBuild = ''
-     export MAKEFLAGS="-j $NIX_BUILD_CORES"
-@@ -208,12 +218,12 @@ stdenv.mkDerivation rec {
-     # Samba does its own shebang patching, but uses build Python
-     find $out/bin -type f -executable | while read file; do
-       isScript "$file" || continue
--      sed -i 's^${lib.getBin buildPackages.python3Packages.python}/bin^${lib.getBin python3Packages.python}/bin^' "$file"
-+      sed -i 's^${lib.getBin buildPackages.python3Packages.python}^${lib.getBin python}^' "$file"
-     done
-   '';
- 
-   disallowedReferences =
--    lib.optionals (buildPackages.python3Packages.python != python3Packages.python)
-+    lib.optionals (buildPackages.python3Packages.python != python)
-       [ buildPackages.python3Packages.python ];
- 
-   passthru = {
+   nativeBuildInputs = [ pkg-config ];

@@ -1,17 +1,41 @@
-From: "OleMussmann" <OleMussmann@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq window turns blank after launch
-Date: Mon, 27 Nov 2023 08:44:40 +0000
-Message-ID: <264531.c1827378530@nixpkgs.nixlore.dev>
-In-Reply-To: <264531@nixpkgs.nixlore.dev>
-References: <264531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polyml: enable tests
+Date: Mon, 27 Nov 2023 15:47:16 +0000
+Message-ID: <264385.rc1406369088@nixpkgs.nixlore.dev>
+In-Reply-To: <264385.rc1376446896@nixpkgs.nixlore.dev>
+References: <264385@nixpkgs.nixlore.dev> <264385.rc1376446896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264531#issuecomment-1827378530
-X-GitHub-Login: OleMussmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264385#discussion_r1406369088
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Try (with flakes) `nix run github:IogaMaster/nixpkgs/logseq#logseq`
+> diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
+> @@ -24,12 +31,9 @@ stdenv.mkDerivation rec {
+> [...]
+> -    owner = "polyml";
+> -    repo = "polyml";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-72wm8dt+Id59A5058mVE5P9TkXW5/LZRthZoxUustVA=";
+> -  };
+> +  doCheck = true;
+> +
+> +  checkPhase = "make check";
 
-Brief update: by now I upgraded to 23.11 and the built-in logseq does not even open a window. The above flake, however, still works.
+I've been getting that from time to time as well, try
+
+```suggestion
+  checkTarget = "check";
+```
+
+If this doesn't work, then
+
+```suggestion
+  checkPhase = ''
+    runHook preCheck
+    make check
+    runHook postCheck
+  '';
+```

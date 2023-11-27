@@ -1,17 +1,27 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gum: 0.11.0 -> 0.12.0
-Date: Mon, 27 Nov 2023 22:04:44 +0000
-Message-ID: <270499.r1751474967@nixpkgs.nixlore.dev>
-In-Reply-To: <270499@nixpkgs.nixlore.dev>
-References: <270499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 27 Nov 2023 22:05:01 +0000
+Message-ID: <270429.rc1406814435@nixpkgs.nixlore.dev>
+In-Reply-To: <270429.rc1406812797@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev> <270429.rc1406812797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270499#pullrequestreview-1751474967
-X-GitHub-Login: maaslalani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#discussion_r1406814435
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+> @@ -1,21 +1,36 @@
+> [...]
+> +        src = fetchgit {
+> +          url = "https://git.ffmpeg.org/ffmpeg.git";
+> +          rev = "n6.0.1";
+> +          hash = "sha256-CalWjjjJpXs0qGlF4zqJps1k8OhCFkwjq8pHnjt6k30=";
+> +        };
+> +      };
+> +    };
+> +  };
 
-Reviewed-by: maaslalani <maaslalani@users.noreply.github.com>
+This openal library requires pipewire, which tries to build itself from upstream ffmpeg, which is on a newer version, the 6.1.

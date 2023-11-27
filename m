@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aiortm: 0.8.5 -> 0.8.6
-Date: Mon, 27 Nov 2023 17:09:38 +0000
-Message-ID: <270450.patch.b068064ff1a8@nixpkgs.nixlore.dev>
-In-Reply-To: <270450@nixpkgs.nixlore.dev>
-References: <270450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 27 Nov 2023 17:12:53 +0000
+Message-ID: <270429.c1828275657@nixpkgs.nixlore.dev>
+In-Reply-To: <270429@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270450/commits/b068064ff1a80d25305315c6b09e9a150e16af40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#issuecomment-1828275657
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiortm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiortm/default.nix b/pkgs/development/python-modules/aiortm/default.nix
-index 204fedd129c2..b04e55251dea 100644
---- a/pkgs/development/python-modules/aiortm/default.nix
-+++ b/pkgs/development/python-modules/aiortm/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiortm";
--  version = "0.8.5";
-+  version = "0.8.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aiortm";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-qFjMNU/sUFtCzBNG7vauz2p1BSr9ra81kyUtaz5vSTg=";
-+    hash = "sha256-bchfFtggmKXjAVTeFFy+3YXF3PCfAcFPC5fanw3l/RE=";
-   };
- 
-   postPatch = ''
+So, for some reason the x86_64-linux build isn't recognizing the hash that I set in the override.

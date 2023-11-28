@@ -1,17 +1,35 @@
-From: "blinry" <blinry@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klog-time-tracker: init at 6.2
-Date: Tue, 28 Nov 2023 08:03:18 +0000
-Message-ID: <270583.c1829293024@nixpkgs.nixlore.dev>
-In-Reply-To: <270583@nixpkgs.nixlore.dev>
-References: <270583@nixpkgs.nixlore.dev>
+Subject: NixOS Gnupg Agent Service is un-usable when remotely logged in from via XRDP
+Date: Tue, 28 Nov 2023 08:11:56 +0000
+Message-ID: <270584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270583#issuecomment-1829293024
-X-GitHub-Login: blinry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270584
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I'm uncertain of whether `pname` should be "klog" (matches upstream) or "klog-time-tracker" (avoids naming conflicts with another package of the same name.
+Recently I tried xrdping into my computer that had:
 
-And the same question for the by-name path.
+```
+    programs.gnupg.agent = {
+      enable = true;
+      enableSSHSupport = true;
+    };
+```
+
+Running.
+
+However I was not able to do a `git pull` or anything that would involve the ssh-agent.
+
+I tried all sorts of workarounds, none worked. (From environment variable overrides to disabling the agent at runtime, or using various incantations involving `ssh-add`... etc).
+
+The only thing that worked was to disable the agent entirely while I was xrdping into the system and do a nixos rebuild switch.
+
+I think there needs to be some work done here to make sure that when the gnupg agent is running, any X program used to enter the pin should also appear automatically on the correct X display - assuming the X display could exist virtually via XRDP session.
+
+I'm not too familiar with the systems involved, but this was a usability concern.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270584

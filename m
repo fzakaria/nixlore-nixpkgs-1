@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal: enable gstreamer-good support
-Date: Tue, 28 Nov 2023 09:54:10 +0000
-Message-ID: <261305.merged.1701165250@nixpkgs.nixlore.dev>
-In-Reply-To: <261305@nixpkgs.nixlore.dev>
-References: <261305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: fix cross-compilation
+Date: Tue, 28 Nov 2023 13:06:30 +0000
+Message-ID: <261215.c1829805416@nixpkgs.nixlore.dev>
+In-Reply-To: <261215@nixpkgs.nixlore.dev>
+References: <261215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261305
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261215#issuecomment-1829805416
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a0030bfafd5c961cc148944450eefcbd1d3eeb2.
+Updated the patch to the simpler version mentioned by @squalus.

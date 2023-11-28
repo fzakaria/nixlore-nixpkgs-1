@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.26.2 -> 1.26.3
-Date: Tue, 28 Nov 2023 10:34:01 +0000
-Message-ID: <270512.merged.1701167641@nixpkgs.nixlore.dev>
-In-Reply-To: <270512@nixpkgs.nixlore.dev>
-References: <270512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: 5.4.12.5 -> 5.4.13.4
+Date: Tue, 28 Nov 2023 10:35:01 +0000
+Message-ID: <270526.merged.1701167701@nixpkgs.nixlore.dev>
+In-Reply-To: <270526@nixpkgs.nixlore.dev>
+References: <270526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270526
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92eed75244e6b8d1e1ae54e40e92afc976170a5b.
+Merged into master as 185f3fddd7cde22808b0b54d369a279390c59001.

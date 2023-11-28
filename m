@@ -1,30 +1,27 @@
-From: "Bram Duvigneau" <bram@bramd.nl>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/brltty: Set isSystemUser for the brltty user
-Date: Tue, 28 Nov 2023 21:56:35 +0000
-Message-ID: <270737.patch.c2d1cd852fac@nixpkgs.nixlore.dev>
-In-Reply-To: <270737@nixpkgs.nixlore.dev>
-References: <270737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: add "Organizing packages with callPackage" chapter
+Date: Tue, 28 Nov 2023 21:59:36 +0000
+Message-ID: <270696.rc1408471659@nixpkgs.nixlore.dev>
+In-Reply-To: <270696.rc1408416257@nixpkgs.nixlore.dev>
+References: <270696@nixpkgs.nixlore.dev> <270696.rc1408416257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270737/commits/c2d1cd852fac14f9d05f86e5abeecaf32f8a78ad
-X-GitHub-Login: bramd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270696#discussion_r1408471659
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/brltty.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/doc/using/organizing.chapter.md b/doc/using/organizing.chapter.md
+> @@ -0,0 +1,76 @@
+> [...]
+> +  my-cool-program = pkgs.callPackage ./my-cool-program.nix { inherit my-cool-library; };
+> +}
+> +```
+> +
+> +This quickly becomes frustrating, so Nixpkgs provides a tool to extend `callPackage` with custom packages, [`lib.mkScope`](#function-library-lib.customisation.makeScope). We can rewrite the previous example with `mkScope` like this, replacing `pkgs.callPackage` with `self.callPackage`:
+> +
+> +```nix
+> +lib.mkScope pkgs.newScope (self: {
 
-diff --git a/nixos/modules/services/hardware/brltty.nix b/nixos/modules/services/hardware/brltty.nix
-index 3133804f485f..f96760e92c57 100644
---- a/nixos/modules/services/hardware/brltty.nix
-+++ b/nixos/modules/services/hardware/brltty.nix
-@@ -34,6 +34,7 @@ in {
-     users.users.brltty = {
-       description = "BRLTTY daemon user";
-       group = "brltty";
-+      isSystemUser = true;
-     };
-     users.groups = {
-       brltty = { };
+Added a little note, although my understanding is incomplete. Let me know if it looks good.

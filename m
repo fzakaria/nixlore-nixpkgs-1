@@ -1,68 +1,65 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] mpv: use rcodesign instead of darwin.codesign
-Date: Tue, 28 Nov 2023 16:41:32 +0000
-Message-ID: <270691.patch.7e96adf643f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] mpv: split dev output via patching
+Date: Tue, 28 Nov 2023 16:41:33 +0000
+Message-ID: <270691.patch.a88842e1079d@nixpkgs.nixlore.dev>
 In-Reply-To: <270691@nixpkgs.nixlore.dev>
 References: <270691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691/commits/7e96adf643f17b7a08d6febdf12b4be484305b82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691/commits/a88842e1079dfe6bde414894a35278f9b102be97
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Randy Eckenrode <randy@largeandhighquality.com>
+Co-authored-by: Sandro Jäckel <sandro.jaeckel@gmail.com>
 ---
- pkgs/applications/video/mpv/darwin-sigtool-no-deep.patch | 2 +-
- pkgs/applications/video/mpv/default.nix                  | 4 ++--
- pkgs/top-level/all-packages.nix                          | 1 -
- 3 files changed, 3 insertions(+), 4 deletions(-)
+ pkgs/applications/video/mpv/default.nix | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/darwin-sigtool-no-deep.patch b/pkgs/applications/video/mpv/darwin-sigtool-no-deep.patch
-index 35ca32653a36..74ab97db4e54 100644
---- a/pkgs/applications/video/mpv/darwin-sigtool-no-deep.patch
-+++ b/pkgs/applications/video/mpv/darwin-sigtool-no-deep.patch
-@@ -7,7 +7,7 @@ index 98699e478b..d02ecf610e 100755
-  
-  def sign_bundle(binary_name):
- -    sh('codesign --force --deep -s - ' + bundle_path(binary_name))
--+    sh('codesign --force -s - ' + bundle_path(binary_name))
-++    sh('rcodesign sign ' + bundle_path(binary_name))
-  
-  def bundle_version():
-      if os.path.exists('VERSION'):
 diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 88c13cf1c105..02c3aa2ad17a 100644
+index 02c3aa2ad17a..88c54380346e 100644
 --- a/pkgs/applications/video/mpv/default.nix
 +++ b/pkgs/applications/video/mpv/default.nix
-@@ -20,7 +20,7 @@
- , libuchardet
- , libiconv
- , xcbuild
--, sigtool
-+, rcodesign
+@@ -102,7 +102,7 @@ in stdenv'.mkDerivation (finalAttrs: {
+   pname = "mpv";
+   version = "0.37.0";
  
- , waylandSupport ? stdenv.isLinux
-   , wayland
-@@ -156,7 +156,7 @@ in stdenv'.mkDerivation (finalAttrs: {
-     ninja
-     pkg-config
-   ]
--  ++ lib.optionals stdenv.isDarwin [ xcbuild.xcrun sigtool ]
-+  ++ lib.optionals stdenv.isDarwin [ xcbuild.xcrun rcodesign ]
-   ++ lib.optionals swiftSupport [ swift ]
-   ++ lib.optionals waylandSupport [ wayland-scanner ];
+-  outputs = [ "out" "doc" "man" ];
++  outputs = [ "out" "dev" "doc" "man" ];
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d723c44520da..bf71f07f15a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33765,7 +33765,6 @@ with pkgs;
-   mpv-unwrapped = darwin.apple_sdk_11_0.callPackage ../applications/video/mpv {
-     stdenv = if stdenv.isDarwin then swiftPackages.stdenv else stdenv;
-     inherit lua;
--    inherit (darwin) sigtool; # otherwise it breaks splicing...
+   src = fetchFromGitHub {
+     owner = "mpv-player";
+@@ -111,18 +111,27 @@ in stdenv'.mkDerivation (finalAttrs: {
+     hash = "sha256-izAz9Iiam7tJAWIQkmn2cKOfoaog8oPKq4sOUtp1nvU=";
    };
  
-   shaka-packager = callPackage ../applications/video/shaka-packager { };
+-  env.NIX_LDFLAGS = lib.optionalString x11Support "-lX11 -lXext ";
+-
+   patches = [ ./darwin-sigtool-no-deep.patch ];
+ 
+-  # A trick to patchShebang everything except mpv_identify.sh
+-  postPatch = ''
++  postPatch = lib.concatStringsSep "\n" [
++    # Don't reference compile time dependencies or create a build outputs cycle
++    # between out and dev
++    ''
++    substituteInPlace meson.build \
++      --replace-fail "conf_data.set_quoted('CONFIGURATION', configuration)" \
++                     "conf_data.set_quoted('CONFIGURATION', '<ommited>')"
++    ''
++    # A trick to patchShebang everything except mpv_identify.sh
++    ''
+     pushd TOOLS
+     mv mpv_identify.sh mpv_identify
+     patchShebangs *.py *.sh
+     mv mpv_identify mpv_identify.sh
+     popd
+-  '';
++    ''
++  ];
++
++  env.NIX_LDFLAGS = lib.optionalString x11Support "-lX11 -lXext ";
+ 
+   # Ensure we reference 'lib' (not 'out') of Swift.
+   preConfigure = lib.optionalString swiftSupport ''

@@ -1,36 +1,45 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] qt6.qtbase: fix build on older macOS
-Date: Tue, 28 Nov 2023 15:57:57 +0000
-Message-ID: <270679.patch.64c132c42759@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] tui-journal: 0.4.0 -> 0.5.0
+Date: Tue, 28 Nov 2023 15:57:58 +0000
+Message-ID: <270679.patch.03554146c75f@nixpkgs.nixlore.dev>
 In-Reply-To: <270679@nixpkgs.nixlore.dev>
 References: <270679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/64c132c42759d4bf3722e8e24905f86f02180567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/03554146c75f770ebdaf882d7a0c2556e6d86bd0
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Diff: https://github.com/AmmarAbouZor/tui-journal/compare/v0.4.0...v0.5.0
 
-diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-index 7c2078c8cc5f..6c71f4b42a55 100644
---- a/pkgs/development/libraries/qt-6/default.nix
-+++ b/pkgs/development/libraries/qt-6/default.nix
-@@ -59,6 +59,13 @@ let
-           ./patches/0009-qtbase-find-qmlimportscanner-in-macdeployqt-via-envi.patch
-           ./patches/0010-qtbase-check-in-the-QML-folder-of-this-library-does-.patch
-           ./patches/0011-qtbase-derive-plugin-load-path-from-PATH.patch
-+          # Revert "macOS: Silence warning about supporting secure state restoration"
-+          # fix build with macOS sdk < 12.0
-+          (fetchpatch2 {
-+            url = "https://github.com/qt/qtbase/commit/fc1549c01445bb9c99d3ba6de8fa9da230614e72.patch";
-+            revert = true;
-+            hash = "sha256-cjB2sC4cvZn0UEc+sm6ZpjyC78ssqB1Kb5nlZQ15M4A=";
-+          })
-         ];
-       };
-       env = callPackage ./qt-env.nix { };
+Changelog: https://github.com/AmmarAbouZor/tui-journal/blob/v0.5.0/CHANGELOG.ron
+---
+ pkgs/applications/misc/tui-journal/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/tui-journal/default.nix b/pkgs/applications/misc/tui-journal/default.nix
+index 54f6e70db03b..f257f3890976 100644
+--- a/pkgs/applications/misc/tui-journal/default.nix
++++ b/pkgs/applications/misc/tui-journal/default.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tui-journal";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "AmmarAbouZor";
+     repo = "tui-journal";
+     rev = "v${version}";
+-    hash = "sha256-LYOWU3ven9g3NCB9HAWFk3oCBFcWAXU5R4T4EIF14q0=";
++    hash = "sha256-uZR09KNj/a1jmouU6Cjnxxkqc8urfZCYDQWhMon6n9E=";
+   };
+ 
+-  cargoHash = "sha256-MnQ5Y+mQIBh+MMIgL09clkPnOYIwFhNeLSvfEt9Lvsg=";
++  cargoHash = "sha256-gmoFN/Jw6mZuSbdD/E7qcnkZKDVujRVgpM9Uvc76z3s=";
+ 
+   nativeBuildInputs = [
+     pkg-config

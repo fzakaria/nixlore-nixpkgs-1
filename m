@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soft-serve: 0.7.2 -> 0.7.3
-Date: Tue, 28 Nov 2023 14:31:08 +0000
-Message-ID: <270597.merged.1701181868@nixpkgs.nixlore.dev>
-In-Reply-To: <270597@nixpkgs.nixlore.dev>
-References: <270597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] sftpgo: 2.5.4 -> 2.5.5
+Date: Tue, 28 Nov 2023 14:31:15 +0000
+Message-ID: <270652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270597
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270652
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bc4f7f57350a85a3edb9c915c01b0391aabea84.
+Bot-based backport to `release-23.11`, triggered by a label in #266801.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270652
+base-commit: c130043cf7e2a8394e6e077861e4f44319ce0298

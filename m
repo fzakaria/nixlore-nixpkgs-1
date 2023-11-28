@@ -1,36 +1,38 @@
 From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] haskellPackages.csound-expression-opcodes: unbreak
-Date: Tue, 28 Nov 2023 18:08:05 +0000
-Message-ID: <270705.patch.80c649c662a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] haskellPackages.csound-expression-typed: unbreak
+Date: Tue, 28 Nov 2023 18:08:06 +0000
+Message-ID: <270705.patch.98426afa7231@nixpkgs.nixlore.dev>
 In-Reply-To: <270705@nixpkgs.nixlore.dev>
 References: <270705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270705/commits/80c649c662a2010689a241737269bac06815fcd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270705/commits/98426afa72315eff6c46dc998a764e8d56e3694b
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7a121ac82b01..b610cf1ab77f 100644
+index b610cf1ab77f..c67f33c89114 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -943,6 +943,13 @@ self: super: {
-       editedCabalFile = null;
-     }) super.csound-expression;
+@@ -924,6 +924,15 @@ self: super: {
+     '';
+   }) super.structured-haskell-mode;
  
-+  csound-expression-opcodes =
-+    assert super.csound-expression-opcodes.version == "0.0.5.1";
++  # Compilation on recent GHC is fixed on git, but not yet on hackage
++  # https://github.com/spell-music/csound-expression/pull/68
++  csound-expression-typed =
++    assert super.csound-expression-typed.version == "0.2.7";
 +    overrideCabal (drv: {
-+      src = csound_src_git + "/csound-expression-opcodes";
++      src = csound_src_git + "/csound-expression-typed";
 +      editedCabalFile = null;
-+    }) super.csound-expression-opcodes;
++    }) super.csound-expression-typed;
 +
-   # Make elisp files available at a location where people expect it.
-   hindent = (overrideCabal (drv: {
-     # We cannot easily byte-compile these files, unfortunately, because they
+   csound-expression-dynamic =
+     assert super.csound-expression-dynamic.version == "0.3.9";
+     overrideCabal (drv: {

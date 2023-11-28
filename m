@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librewolf-unwrapped: 119.0.1-1 -> 120.0-1
-Date: Tue, 28 Nov 2023 22:19:18 +0000
-Message-ID: <269072.c1830849715@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 22:19:21 +0000
+Message-ID: <269072.merged.1701209961@nixpkgs.nixlore.dev>
 In-Reply-To: <269072@nixpkgs.nixlore.dev>
 References: <269072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269072#issuecomment-1830849715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269072
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test has issues. Also happens regularly on Firefox.
+Merged into master as 5630bd0984b366f001020347d055265481961dc1.

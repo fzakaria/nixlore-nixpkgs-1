@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.appthreat-vulnerability-db: 5.5.3 -> 5.5.4
-Date: Tue, 28 Nov 2023 07:37:38 +0000
-Message-ID: <270464.merged.1701157058@nixpkgs.nixlore.dev>
-In-Reply-To: <270464@nixpkgs.nixlore.dev>
-References: <270464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Tue, 28 Nov 2023 08:05:25 +0000
+Message-ID: <270429.rc1407364926@nixpkgs.nixlore.dev>
+In-Reply-To: <270429.patch.e126469d4775@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev> <270429.patch.e126469d4775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270464
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#discussion_r1407364926
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46c4011ef7f07311b7b5003d52d4df4787f1e399.
+> diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+> @@ -1,21 +1,19 @@
+> [...]
+>  , fetchFromGitHub
+>  , lib
+>  }:
+>  
+> -(ffmpeg_6-full.override {
+> -  nv-codec-headers-11 = nv-codec-headers-12;
+> -}).overrideAttrs (old: rec {
+> +(ffmpeg_6-full
+
+```suggestion
+ffmpeg_6-full
+```

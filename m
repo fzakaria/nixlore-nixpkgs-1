@@ -1,52 +1,45 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] typst-preview: 0.9.1 -> 0.9.2
-Date: Tue, 28 Nov 2023 15:57:51 +0000
-Message-ID: <270679.patch.d3b6b9e08b64@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] cargo-dist: 0.4.3 -> 0.5.0
+Date: Tue, 28 Nov 2023 15:57:52 +0000
+Message-ID: <270679.patch.ec383f5377c7@nixpkgs.nixlore.dev>
 In-Reply-To: <270679@nixpkgs.nixlore.dev>
 References: <270679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/d3b6b9e08b649bc2de6d3caf15c672da89870927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/ec383f5377c76a1f3cac0edceb3ee0a7bda775df
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typst-preview/Cargo.lock  | 2 +-
- pkgs/by-name/ty/typst-preview/package.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/axodotdev/cargo-dist/compare/v0.4.3...v0.5.0
 
-diff --git a/pkgs/by-name/ty/typst-preview/Cargo.lock b/pkgs/by-name/ty/typst-preview/Cargo.lock
-index 81618b1902ea..18193718272d 100644
---- a/pkgs/by-name/ty/typst-preview/Cargo.lock
-+++ b/pkgs/by-name/ty/typst-preview/Cargo.lock
-@@ -3390,7 +3390,7 @@ dependencies = [
+Changelog: https://github.com/axodotdev/cargo-dist/blob/v0.5.0/CHANGELOG.md
+---
+ pkgs/development/tools/rust/cargo-dist/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-dist/default.nix b/pkgs/development/tools/rust/cargo-dist/default.nix
+index 89d5b1547c8e..b365ae528b59 100644
+--- a/pkgs/development/tools/rust/cargo-dist/default.nix
++++ b/pkgs/development/tools/rust/cargo-dist/default.nix
+@@ -13,16 +13,16 @@
  
- [[package]]
- name = "typst-preview"
--version = "0.9.1"
-+version = "0.9.2"
- dependencies = [
-  "anyhow",
-  "chrono",
-diff --git a/pkgs/by-name/ty/typst-preview/package.nix b/pkgs/by-name/ty/typst-preview/package.nix
-index 880e7288ca97..5b0b1d29ac3c 100644
---- a/pkgs/by-name/ty/typst-preview/package.nix
-+++ b/pkgs/by-name/ty/typst-preview/package.nix
-@@ -14,13 +14,13 @@
- let
-   # Keep the vscode "mgt19937.typst-preview" extension in sync when updating
-   # this package at pkgs/applications/editors/vscode/extensions/default.nix
--  version = "0.9.1";
-+  version = "0.9.2";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-dist";
+-  version = "0.4.3";
++  version = "0.5.0";
  
    src = fetchFromGitHub {
-     owner = "Enter-tainer";
-     repo = "typst-preview";
+     owner = "axodotdev";
+     repo = "cargo-dist";
      rev = "v${version}";
--    hash = "sha256-VmUcnmTe5Ngcje0SSpOY13HUIfdxBMg8KwvZ1wupCqc=";
-+    hash = "sha256-P11Nkn9Md5xsB9Z7v9O+CRvP18vPEC0Y973Or7i0y/4=";
+-    hash = "sha256-QN+fO8aH4z0gtbDhS3BLKpiWMFoYP1JjPehWHUjR9z4=";
++    hash = "sha256-Km/vaEOna+RvckNawIQTSp+FW49P5jx9euKeMaLuOsw=";
    };
  
-   frontendSrc = "${src}/addons/frontend";
+-  cargoHash = "sha256-tNRZx5i5noahhoxJ15rBSnPxqoJ4MlBRjcuUYmrNDVg=";
++  cargoHash = "sha256-ccVflBHwEAuG0Y9Mmit1X6FLsM4bbt8Kd7fB6zBwKMc=";
+ 
+   nativeBuildInputs = [
+     pkg-config

@@ -1,39 +1,23 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] nixos/profiles/perlless: add release-note
-Date: Tue, 28 Nov 2023 20:23:12 +0000
-Message-ID: <270727.patch.1f65b34e9997@nixpkgs.nixlore.dev>
-In-Reply-To: <270727@nixpkgs.nixlore.dev>
-References: <270727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Systemd netboot
+Date: Tue, 28 Nov 2023 20:26:02 +0000
+Message-ID: <270611.c1830668862@nixpkgs.nixlore.dev>
+In-Reply-To: <270611@nixpkgs.nixlore.dev>
+References: <270611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727/commits/1f65b34e999760470208af94cd208ea3f9da0c47
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270611#issuecomment-1830668862
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2405.section.md | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> Please take a look at #233707. Part of the boot failure is due to depends not being honored.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 1d557d14c611..0b313326fac8 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -24,6 +24,16 @@ In addition to numerous new and upgraded packages, this release has the followin
- - A new option `system.etc.overlay.enable` was added. If enabled, `/etc` is
-   mounted via an overlayfs instead of being created by a custom perl script.
- 
-+- It is now possible to have a completely perlless system (i.e. a system
-+  without perl). Previously, the NixOS activation depended on two perl scripts
-+  which can now be replaced via an opt-in mechanism. To make your system
-+  perlless, you can use the new perlless profile:
-+  ```
-+  { modulesPath, ... }: {
-+    imports = [ "${modulesPath}/profiles/perlless.nix" ];
-+  }
-+  ```
-+
- ## New Services {#sec-release-24.05-new-services}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+Note that this PR here is about netboot.nix, not qemu-vm.nix.
+
+`x-systemd.requires-mounts-for=` was in my first attempt as well but it seemed optional in the end.
+
+Prepending the overlayfs parameters with `/sysroot` is identical.
+
+In the other PR I am missing ensuring the existence of the upperdir and workdir. overlayfs won't create them by itself but it insists on them being there.

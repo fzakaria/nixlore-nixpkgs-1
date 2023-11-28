@@ -1,17 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg_tileserv: add geospatial team to maintainers
-Date: Tue, 28 Nov 2023 18:36:49 +0000
-Message-ID: <270607.r1753635057@nixpkgs.nixlore.dev>
-In-Reply-To: <270607@nixpkgs.nixlore.dev>
-References: <270607@nixpkgs.nixlore.dev>
+Subject: Package/Module request: sops-nix
+Date: Tue, 28 Nov 2023 18:36:50 +0000
+Message-ID: <270710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270607#pullrequestreview-1753635057
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270710
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+ Atomic secret provisioning for NixOS based on sops
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://github.com/Mic92/sops-nix
+* source URL: https://github.com/Mic92/sops-nix
+* license: mit
+* platforms: linux
+
+**Priorities**
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270710

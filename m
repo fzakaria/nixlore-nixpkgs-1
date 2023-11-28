@@ -1,67 +1,51 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: zsh-fzf-tab
-Date: Tue, 28 Nov 2023 07:52:20 +0000
-Message-ID: <270575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.sfrbox-api: 0.0.6 -> 0.0.8
+Date: Tue, 28 Nov 2023 07:55:00 +0000
+Message-ID: <270576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270575
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270576
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Diff: https://github.com/hacf-fr/sfrbox-api/compare/refs/tags/v0.0.6...v0.0.8
 
-Steps to reproduce the behavior:
-1. build zsh-fzf-tab
+Changelog: https://github.com/hacf-fr/sfrbox-api/releases/tag/v0.0.8
 
-### Build log
-```
-$ nix-build -A zsh-fzf-tab
-...
-make[3]: Leaving directory '/private/tmp/nix-build-zsh-fzf-tab-unstable-2023-06-11.drv-0/source/modules/Src'
-Updated `zsh.mdh'.
-make -f Makemod prefix='/usr/local' exec_prefix='/usr/local' bindir='/usr/local/bin' libdir='/usr/local/lib' MODDIR='/usr/local/lib/zsh/5.3.1-dev-0' infodir='/usr/local/share/info' mandir='/usr/local/share/man' datadir='/usr/local/share' fndir='/usr/local/share/zsh/5.3.1-dev-0/functions' htmldir='/usr/local/share/zsh/htmldoc' runhelpdir='/usr/local/share/zsh/5.3.1-dev-0/help' CC='clang' CPPFLAGS='' DEFS='-DHAVE_CONFIG_H' CFLAGS='-Wall -Wmissing-prototypes -O2' LDFLAGS='-Wl,-x' EXTRA_LDFLAGS='-rdynamic' DLCFLAGS='-fno-common' DLLDFLAGS='-bundle -flat_namespace -undefined suppress' LIBLDFLAGS='' EXELDFLAGS='' LIBS='-ldl -lncursesw -lm  -lc' DL_EXT='so' DLLD='clang' AWK='gawk' ANSI2KNR=': ansi2knr' YODL=': yodl ' YODL2TXT=': yodl2txt' YODL2HTML=': yodl2html' FUNCTIONS_INSTALL='' tzsh='zsh' prep
-make[3]: Entering directory '/private/tmp/nix-build-zsh-fzf-tab-unstable-2023-06-11.drv-0/source/modules/Src'
-make[3]: Leaving directory '/private/tmp/nix-build-zsh-fzf-tab-unstable-2023-06-11.drv-0/source/modules/Src'
-echo 'timestamp for *.mdd files' > ../Src/modules.stamp
-make[2]: Leaving directory '/private/tmp/nix-build-zsh-fzf-tab-unstable-2023-06-11.drv-0/source/modules/Src'
-make[2]: Entering directory '/private/tmp/nix-build-zsh-fzf-tab-unstable-2023-06-11.drv-0/source/modules/Src'
-make[2]: Leaving directory '/private/tmp/nix-build-zsh-fzf-tab-unstable-2023-06-11.drv-0/source/modules/Src'
-make[1]: Leaving directory '/private/tmp/nix-build-zsh-fzf-tab-unstable-2023-06-11.drv-0/source/modules/Src'
-/private/tmp/nix-build-zsh-fzf-tab-unstable-2023-06-11.drv-0/source
-installing
-install: cannot stat 'modules/Src/aloxaf/fzftab.so': No such file or directory
-error: builder for '/nix/store/fyhgc32abzfrzax2fcys9nqs5l8wrk4q-zsh-fzf-tab-unstable-2023-06-11.drv' failed with exit code 1
-```
-Full log here: https://gist.github.com/deejayem/60d391c38073fb2bd1de74375a7889c3
+## Description of changes
 
-### Additional context
+## Things done
 
-Add any other context about the problem here.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-@Vonfry
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 23.1.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(djm): `"home-manager, nixpkgs, unstable"`
- - nixpkgs: `/Users/djm/.nix-defexpr/channels/nixpkgs`
-```
 ### Priorities
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/270575
+GitHub: https://github.com/NixOS/nixpkgs/pull/270576
+base-commit: 46c4011ef7f07311b7b5003d52d4df4787f1e399

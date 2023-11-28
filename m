@@ -1,39 +1,39 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.eigenpy: 3.1.3 -> 3.1.4
-Date: Tue, 28 Nov 2023 16:00:01 +0000
-Message-ID: <270680.patch.dab8d0f31947@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.hpp-fcl: 2.3.7 -> 2.4.0
+Date: Tue, 28 Nov 2023 16:00:02 +0000
+Message-ID: <270680.patch.749429dbdd3e@nixpkgs.nixlore.dev>
 In-Reply-To: <270680@nixpkgs.nixlore.dev>
 References: <270680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270680/commits/dab8d0f31947cb72380f31d071e1e00492664119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270680/commits/749429dbdd3e347a769ef325574a81439f44644e
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/eigenpy/default.nix | 4 ++--
+ pkgs/development/libraries/hpp-fcl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
-index 354f7b01af4e..ad2e3116bfc4 100644
---- a/pkgs/development/python-modules/eigenpy/default.nix
-+++ b/pkgs/development/python-modules/eigenpy/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/libraries/hpp-fcl/default.nix b/pkgs/development/libraries/hpp-fcl/default.nix
+index 53bd7f067b29..98748de393d5 100644
+--- a/pkgs/development/libraries/hpp-fcl/default.nix
++++ b/pkgs/development/libraries/hpp-fcl/default.nix
+@@ -14,14 +14,14 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "eigenpy";
--  version = "3.1.3";
-+  version = "3.1.4";
+   pname = "hpp-fcl";
+-  version = "2.3.7";
++  version = "2.4.0";
  
    src = fetchFromGitHub {
-     owner = "stack-of-tasks";
+     owner = "humanoid-path-planner";
      repo = finalAttrs.pname;
      rev = "v${finalAttrs.version}";
      fetchSubmodules = true;
--    hash = "sha256-8UuJA96pkXXRKDzQTjoz7w8TQrS5+nfLdsT0j9/oqz0=";
-+    hash = "sha256-+1qjyWRE6a9KOopZln/7DyTTAQchAUoqd9HT83+zVuI=";
+-    hash = "sha256-Bytm5uaHYsfMeZ+JKs75003iHNObRBGDpV7Rz9yW7jQ=";
++    hash = "sha256-qeAO1FV28L2nbQ/2mDeLMuWS2+FexQ1ORCtt+ztWHj0=";
    };
  
    strictDeps = true;

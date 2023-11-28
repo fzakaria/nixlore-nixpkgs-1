@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-23.05] firefox-{beta,devedition}-unwrapped: 120.0b9 -> 121.0b3
-Date: Tue, 28 Nov 2023 00:59:11 +0000
-Message-ID: <270530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nss_latest: 3.94 -> 3.95
+Date: Tue, 28 Nov 2023 00:59:12 +0000
+Message-ID: <270530.patch.aed3af179a44@nixpkgs.nixlore.dev>
+In-Reply-To: <270530@nixpkgs.nixlore.dev>
+References: <270530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270530/commits/aed3af179a446c59d716ecb356957de79fbdc540
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #269244.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://github.com/nss-dev/nss/blob/NSS_3_95_RTM/doc/rst/releases/nss_3_95.rst
+(cherry picked from commit 827579aa46eecd5eca03dfaf98d7f965634ef070)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270530
-base-commit: 5b528f99f73c4fad127118a8c1126b5e003b01a9
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index c4d619e77144..9244978061ee 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,6 +5,6 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+ 
+ import ./generic.nix {
+-  version = "3.94";
+-  hash = "sha256-RjrhgO6eXunjrU9ikyZlfiNngMyGVXKpMKFlIKutndg=";
++  version = "3.95";
++  hash = "sha256-RpiI5B6KeABRzgDtzZFOimvTjaiKgs+4SJjdOIY1gio=";
+ }

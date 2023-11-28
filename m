@@ -1,22 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ldfparser: init at 0.21.0
-Date: Tue, 28 Nov 2023 11:54:35 +0000
-Message-ID: <270603.c1829691217@nixpkgs.nixlore.dev>
-In-Reply-To: <270603@nixpkgs.nixlore.dev>
-References: <270603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blahaj: enable mt by default and add static
+Date: Tue, 28 Nov 2023 11:55:13 +0000
+Message-ID: <270608.rc1407645693@nixpkgs.nixlore.dev>
+In-Reply-To: <270608.rc1407635870@nixpkgs.nixlore.dev>
+References: <270608@nixpkgs.nixlore.dev> <270608.rc1407635870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270603#issuecomment-1829691217
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270608#discussion_r1407645693
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 270603` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/blahaj/default.nix b/pkgs/tools/misc/blahaj/default.nix
+> @@ -1,6 +1,9 @@
+>  { lib
+> +, stdenv
+>  , crystal
+>  , fetchFromGitHub
+> +, mt ? true
+> +, static ? stdenv.targetPlatform.isStatic
 
-  4 packages built:
-
-- python310Packages.ldfparser
-- python310Packages.ldfparser.dist
-- python311Packages.ldfparser
-- python311Packages.ldfparser.dist
+as this is done in the project specific makefile, it would have to be done in some other way at least.

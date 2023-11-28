@@ -1,24 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ha-mqtt-discoverable: 0.12.0 -> 0.13.0
-Date: Tue, 28 Nov 2023 14:42:41 +0000
-Message-ID: <270640.c1829985361@nixpkgs.nixlore.dev>
-In-Reply-To: <270640@nixpkgs.nixlore.dev>
-References: <270640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] symbolicator: 23.11.0 -> 23.11.2
+Date: Tue, 28 Nov 2023 14:48:16 +0000
+Message-ID: <270658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270640#issuecomment-1829985361
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270658
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 270640` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #270482.
 
-  6 packages built:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- ha-mqtt-discoverable-cli
-- ha-mqtt-discoverable-cli.dist
-- python310Packages.ha-mqtt-discoverable
-- python310Packages.ha-mqtt-discoverable.dist
-- python311Packages.ha-mqtt-discoverable
-- python311Packages.ha-mqtt-discoverable.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270658
+base-commit: ca0cbf6f94a6989d95b2b38ec103d52255daa12d

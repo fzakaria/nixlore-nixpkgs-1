@@ -1,35 +1,40 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] qt6.qtwayland: drop outdated patches
-Date: Tue, 28 Nov 2023 15:57:45 +0000
-Message-ID: <270679.patch.b30aa72d5757@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python310Packages.aiortm: 0.8.5 -> 0.8.6
+Date: Tue, 28 Nov 2023 15:57:46 +0000
+Message-ID: <270679.patch.b068064ff1a8@nixpkgs.nixlore.dev>
 In-Reply-To: <270679@nixpkgs.nixlore.dev>
 References: <270679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/b30aa72d57572f44e960856af3bafe854fddb13a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/b068064ff1a80d25305315c6b09e9a150e16af40
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/modules/qtwayland.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/development/python-modules/aiortm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-index e07790edad6e..de13977304e2 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-@@ -13,12 +13,6 @@ qtModule {
-   buildInputs = [ wayland libdrm ];
-   nativeBuildInputs = [ pkg-config ];
-   patches = [
--    # Fix a freezing bug with fcitx5.
--    # https://codereview.qt-project.org/c/qt/qtwayland/+/517601
--    (fetchpatch {
--      url = "https://code.qt.io/cgit/qt/qtwayland.git/patch/?id=6fe83f6076423068b652fa4fcb0b5adbd297f2a8";
--      hash = "sha256-TlZozKezpYm90B9qFP9qv76asRdIt+5bq9E3GcmFiDc=";
--    })
-     # Fix potential crash issues when some submenus are expanded
-     # https://codereview.qt-project.org/c/qt/qtwayland/+/519344/
-     (fetchpatch {
+diff --git a/pkgs/development/python-modules/aiortm/default.nix b/pkgs/development/python-modules/aiortm/default.nix
+index 204fedd129c2..b04e55251dea 100644
+--- a/pkgs/development/python-modules/aiortm/default.nix
++++ b/pkgs/development/python-modules/aiortm/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiortm";
+-  version = "0.8.5";
++  version = "0.8.6";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "MartinHjelmare";
+     repo = "aiortm";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-qFjMNU/sUFtCzBNG7vauz2p1BSr9ra81kyUtaz5vSTg=";
++    hash = "sha256-bchfFtggmKXjAVTeFFy+3YXF3PCfAcFPC5fanw3l/RE=";
+   };
+ 
+   postPatch = ''

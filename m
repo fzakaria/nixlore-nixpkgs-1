@@ -1,86 +1,49 @@
-From: "Chuang Zhu" <git@chuang.cz>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komikku: 1.24.2 -> 1.29.0
-Date: Tue, 28 Nov 2023 16:07:25 +0000
-Message-ID: <270683.patch.a4ac179b819d@nixpkgs.nixlore.dev>
-In-Reply-To: <270683@nixpkgs.nixlore.dev>
-References: <270683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] contrast: 0.0.8 -> 0.0.10
+Date: Tue, 28 Nov 2023 16:08:27 +0000
+Message-ID: <270684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270683/commits/a4ac179b819df88ef4fc8b4122c0dc14edf07342
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270684
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #258671
----
- pkgs/applications/graphics/komikku/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/graphics/komikku/default.nix b/pkgs/applications/graphics/komikku/default.nix
-index 8f317bd513ff..fc2437c1c4c5 100644
---- a/pkgs/applications/graphics/komikku/default.nix
-+++ b/pkgs/applications/graphics/komikku/default.nix
-@@ -1,10 +1,10 @@
- { lib
- , fetchFromGitLab
--, fetchpatch
- , desktop-file-utils
- , gettext
- , glib
- , gobject-introspection
-+, blueprint-compiler
- , gtk4
- , libadwaita
- , libnotify
-@@ -19,7 +19,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.24.2";
-+  version = "1.29.0";
- 
-   format = "other";
- 
-@@ -27,7 +27,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     rev = "v${version}";
--    hash = "sha256-c00JRy1K/jYoQYNAMSm6lQkuGQXZv/2liV1F4jpg+C4=";
-+    hash = "sha256-efKYmsDbdDxgOHkv05zwlq88NzW7pYOQOYcJqPeKXkY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,6 +39,7 @@ python3.pkgs.buildPythonApplication rec {
-     glib # for glib-compile-resources
-     desktop-file-utils
-     gobject-introspection
-+    blueprint-compiler
-   ];
- 
-   buildInputs = [
-@@ -50,20 +51,21 @@ python3.pkgs.buildPythonApplication rec {
-   ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
--    pygobject3
-     beautifulsoup4
-     brotli
--    cloudscraper
-+    colorthief
-     dateparser
-     emoji
-     keyring
-     lxml
--    python-magic
-     natsort
-     piexif
-     pillow
-     pure-protobuf
-+    pygobject3
-+    python-magic
-     rarfile
-+    requests
-     unidecode
-   ];
- 
+https://gitlab.gnome.org/World/design/contrast/-/compare/0.0.8...0.0.10
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270684
+base-commit: 7da99477cac9316f2cb7de83c0aabe53308f5325

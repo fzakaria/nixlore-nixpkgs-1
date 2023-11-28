@@ -1,15 +1,19 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] universal-android-debloater: init at 0.6.1
-Date: Tue, 28 Nov 2023 13:50:36 +0000
-Message-ID: <269661.r1752947887@nixpkgs.nixlore.dev>
-In-Reply-To: <269661@nixpkgs.nixlore.dev>
-References: <269661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-unit: init at 2.18.0
+Date: Tue, 28 Nov 2023 14:20:41 +0000
+Message-ID: <269583.c1829938430@nixpkgs.nixlore.dev>
+In-Reply-To: <269583@nixpkgs.nixlore.dev>
+References: <269583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269661#pullrequestreview-1752947887
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269583#issuecomment-1829938430
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a small request. Rest LGTM
+Result of `nixpkgs-review pr 269583` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nix-unit

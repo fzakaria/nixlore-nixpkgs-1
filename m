@@ -1,17 +1,46 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Wayland] Fcitx5 module should NOT set *_IM_MODULE env variables (likely same thing for IBus)
-Date: Tue, 28 Nov 2023 14:58:17 +0000
-Message-ID: <270432.c1830017095@nixpkgs.nixlore.dev>
-In-Reply-To: <270432@nixpkgs.nixlore.dev>
-References: <270432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-rapidjson: 1.11 -> 1.13
+Date: Tue, 28 Nov 2023 15:03:18 +0000
+Message-ID: <270470.c1830027198@nixpkgs.nixlore.dev>
+In-Reply-To: <270470@nixpkgs.nixlore.dev>
+References: <270470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270432#issuecomment-1830017095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270470#issuecomment-1830027198
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's why I pointed out the startup script from the plasma module.
+Result of `nixpkgs-review pr 270470` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I mean it's not a must (or even should, IMO) that you unset `QT_IM_MODULE` and `GTK_IM_MODULE` for the wayland session. The input method story is very complicated, with different applications/compositors/input methods supporting different protocols of varying compatibility and functionality. Setting these variables by default in most cases, won't worsen the situation. You may read https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland for some background.
+  28 packages built:
+
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.cirq-rigetti.dist
+- python310Packages.cirq.dist
+- python310Packages.clarifai
+- python310Packages.clarifai.dist
+- python310Packages.pyquil
+- python310Packages.pyquil.dist
+- python310Packages.python-rapidjson
+- python310Packages.python-rapidjson.dist
+- python310Packages.rpcq
+- python310Packages.rpcq.dist
+- python310Packages.tritonclient
+- python310Packages.tritonclient.dist
+- python311Packages.cirq
+- python311Packages.cirq-rigetti
+- python311Packages.cirq-rigetti.dist
+- python311Packages.cirq.dist
+- python311Packages.clarifai
+- python311Packages.clarifai.dist
+- python311Packages.pyquil
+- python311Packages.pyquil.dist
+- python311Packages.python-rapidjson
+- python311Packages.python-rapidjson.dist
+- python311Packages.rpcq
+- python311Packages.rpcq.dist
+- python311Packages.tritonclient
+- python311Packages.tritonclient.dist

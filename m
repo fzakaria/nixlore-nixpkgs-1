@@ -1,15 +1,24 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sftpgo: 2.5.4 -> 2.5.5
-Date: Tue, 28 Nov 2023 14:30:16 +0000
-Message-ID: <266801.c1829955844@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 14:31:02 +0000
+Message-ID: <266801.c1829957294@nixpkgs.nixlore.dev>
 In-Reply-To: <266801@nixpkgs.nixlore.dev>
 References: <266801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266801#issuecomment-1829955844
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266801#issuecomment-1829957294
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding backport labels for this bugfix release.
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-266801-to-release-23.05 origin/release-23.05
+cd .worktree/backport-266801-to-release-23.05
+git switch --create backport-266801-to-release-23.05
+git cherry-pick -x 4ad5678a8e92b6d993f03a39070ab463084ba5d7
+```

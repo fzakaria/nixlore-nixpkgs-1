@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Tue, 28 Nov 2023 10:12:33 +0000
-Message-ID: <269551.rc1407523785@nixpkgs.nixlore.dev>
-In-Reply-To: <269551.rc1406803344@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev> <269551.rc1406803344@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 10:12:37 +0000
+Message-ID: <269551.rc1407523890@nixpkgs.nixlore.dev>
+In-Reply-To: <269551.rc1406770078@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev> <269551.rc1406770078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1407523785
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1407523890
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/config/ldso.nix b/nixos/modules/config/ldso.nix
 > @@ -0,0 +1,61 @@
 > [...]
-> +  ldsoBasename = last (splitString "/" pkgs.stdenv.cc.bintools.dynamicLinker);
-> +
-> +  pkgs32 = pkgs.pkgsi686Linux;
-> +  libDir32 = pkgs32.stdenv.hostPlatform.libDir;
-> +  ldsoBasename32 = last (splitString "/" pkgs32.stdenv.cc.bintools.dynamicLinker);
-> +in {
-> +  options = {
-> +    environment.ldso = mkOption {
+> +      (mkIf pkgs.stdenv.isx86_64 (if isNull config.environment.ldso32 then [
+> +        "r /${libDir32}/${ldsoBasename32} - - - - -"
+> +      ] else [
+> +        "d /${libDir32} 0755 root root - -"
+> +        "L+ /${libDir32}/${ldsoBasename32} - - - - ${config.environment.ldso32}"
+> +      ]))
+> +    ];
+> +  };
 
-I hadn't considered that scenario; having both lds enabled for different arches.
-
-I had assumed nix-ld worked multiarch.
+I'd rather make it easy for the user at the expense of the module's readability than the other way around. This exact model of a nullable path option is already used for, e.g. `/usr/bin/env`, and seems intuitive enough.

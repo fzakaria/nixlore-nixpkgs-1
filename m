@@ -1,24 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bee1850" <bee1850@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blahaj: enable mt by default and add static
-Date: Tue, 28 Nov 2023 11:46:34 +0000
-Message-ID: <270608.rc1407635870@nixpkgs.nixlore.dev>
-In-Reply-To: <270608.patch.ede013b98242@nixpkgs.nixlore.dev>
-References: <270608@nixpkgs.nixlore.dev> <270608.patch.ede013b98242@nixpkgs.nixlore.dev>
+Subject: Re: pgadmin4 service fails to start in and out of declarative container
+Date: Tue, 28 Nov 2023 11:49:53 +0000
+Message-ID: <270624.c1829683424@nixpkgs.nixlore.dev>
+In-Reply-To: <270624@nixpkgs.nixlore.dev>
+References: <270624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270608#discussion_r1407635870
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270624#issuecomment-1829683424
+X-GitHub-Login: bee1850
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/blahaj/default.nix b/pkgs/tools/misc/blahaj/default.nix
-> @@ -1,6 +1,9 @@
->  { lib
-> +, stdenv
->  , crystal
->  , fetchFromGitHub
-> +, mt ? true
-> +, static ? stdenv.targetPlatform.isStatic
+@thoughtpolice
+@danbst
+@gador
+@SuperSandro2000 
 
-Is it needed to add this to all crystal packages? I think it should be done in crystal builder.
+Retagging because I cannot see the pings in the issue and thus am not sure if you really got notified.

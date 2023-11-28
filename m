@@ -1,17 +1,27 @@
-From: "whitequark" <whitequark@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdcc: 4.2.0 -> 4.4.0
-Date: Tue, 28 Nov 2023 10:00:34 +0000
-Message-ID: <265651.c1829481355@nixpkgs.nixlore.dev>
-In-Reply-To: <265651@nixpkgs.nixlore.dev>
-References: <265651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/invidious: cleanup, allow for easy scaling and load balancing, add http3-ytproxy
+Date: Tue, 28 Nov 2023 12:46:24 +0000
+Message-ID: <265857.rc1407704724@nixpkgs.nixlore.dev>
+In-Reply-To: <265857.rc1384707869@nixpkgs.nixlore.dev>
+References: <265857@nixpkgs.nixlore.dev> <265857.rc1384707869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265651#issuecomment-1829481355
-X-GitHub-Login: whitequark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265857#discussion_r1407704724
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Once [whitequark/libfx2#13](https://github.com/whitequark/libfx2/pull/13) is merged, I can bump that.
+> diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+> @@ -94,14 +123,22 @@ let
+> [...]
+> +      {
+> +        assertion = cfg.database.host != null -> cfg.database.passwordFile != null;
+> +        message = "If database host isn't null, database password needs to be set";
+> +      }
+> +      {
+> +        assertion = cfg.serviceScale >= 1;
+> +        message = "Service can't be scaled below one instance";
+> +      }
 
-FYI, that PR isn't currently in a state I'm happy with wrt `-MF` changes (which I consider an upstream bug in sdcc), so it won't get merged in its current state.
+🤔 maybe just set it to somethign cartoonishly large like 1024 but we are trading one downside for another. Either is fine I guess.

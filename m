@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.bismuth: Fix generated JS
-Date: Tue, 28 Nov 2023 14:34:53 +0000
-Message-ID: <269995.c1829966676@nixpkgs.nixlore.dev>
-In-Reply-To: <269995@nixpkgs.nixlore.dev>
-References: <269995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-unit: init at 2.18.0
+Date: Tue, 28 Nov 2023 14:40:24 +0000
+Message-ID: <269583.c1829981179@nixpkgs.nixlore.dev>
+In-Reply-To: <269583@nixpkgs.nixlore.dev>
+References: <269583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269995#issuecomment-1829966676
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269583#issuecomment-1829981179
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3001
+Changed PR to point to tag v2.18.0.

@@ -1,55 +1,50 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_coqPackages.{hydra-battles,gaia-hydras}:_0.6_?= =?utf-8?q?=E2=86=92_0.9?=
-Date: Tue, 28 Nov 2023 04:44:50 +0000
-Message-ID: <270560.patch.56c2b1447afb@nixpkgs.nixlore.dev>
-In-Reply-To: <270560@nixpkgs.nixlore.dev>
-References: <270560@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_pythonPackages.nbxmpp:_4.5.0_=E2=86=92_4.5.3;_gajim?= =?utf-8?q?:_1.8.3_=E2=86=92_1.8.4?=
+Date: Tue, 28 Nov 2023 05:21:12 +0000
+Message-ID: <270561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270560/commits/56c2b1447afb40b3a1c90e66a6d954354738255d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270561
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/gaia-hydras/default.nix   | 3 ++-
- pkgs/development/coq-modules/hydra-battles/default.nix | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/coq-modules/gaia-hydras/default.nix b/pkgs/development/coq-modules/gaia-hydras/default.nix
-index 4f9e7a12e048..1e16adddf495 100644
---- a/pkgs/development/coq-modules/gaia-hydras/default.nix
-+++ b/pkgs/development/coq-modules/gaia-hydras/default.nix
-@@ -7,11 +7,12 @@ mkCoqDerivation rec {
- 
-   release."0.5".sha256 = "121pcbn6v59l0c165ha9n00whbddpy11npx2y9cn7g879sfk2nqk";
-   release."0.6".sha256 = "1dri4sisa7mhclf8w4kw7ixs5zxm8xyjr034r1377p96rdk3jj0j";
-+  release."0.9".sha256 = "sha256-wlK+154owQD/03FB669KCjyQlL2YOXLCi0KLSo0DOwc=";
-   releaseRev = (v: "v${v}");
- 
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch [coq.coq-version mathcomp.version] [
--    { cases = [ (range "8.14" "8.16") (isGe "1.12.0") ]; out = "0.6"; }
-+    { cases = [ (range "8.13" "8.16") (isGe "1.12.0") ]; out = "0.9"; }
-     { cases = [ (range "8.13" "8.14") (isGe "1.12.0") ]; out = "0.5"; }
-   ] null;
- 
-diff --git a/pkgs/development/coq-modules/hydra-battles/default.nix b/pkgs/development/coq-modules/hydra-battles/default.nix
-index 06798c5fcc29..4a6823dcf420 100644
---- a/pkgs/development/coq-modules/hydra-battles/default.nix
-+++ b/pkgs/development/coq-modules/hydra-battles/default.nix
-@@ -7,11 +7,12 @@
-   release."0.4".sha256 = "1f7pc4w3kir4c9p0fjx5l77401bx12y72nmqxrqs3qqd3iynvqlp";
-   release."0.5".sha256 = "121pcbn6v59l0c165ha9n00whbddpy11npx2y9cn7g879sfk2nqk";
-   release."0.6".sha256 = "1dri4sisa7mhclf8w4kw7ixs5zxm8xyjr034r1377p96rdk3jj0j";
-+  release."0.9".sha256 = "sha256-wlK+154owQD/03FB669KCjyQlL2YOXLCi0KLSo0DOwc=";
-   releaseRev = (v: "v${v}");
- 
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch coq.coq-version [
--    { case = range "8.13" "8.16"; out = "0.6"; }
-+    { case = range "8.13" "8.16"; out = "0.9"; }
-     { case = range "8.11" "8.12"; out = "0.4"; }
-   ] null;
- 
+https://dev.gajim.org/gajim/python-nbxmpp/-/blob/4.5.3/ChangeLog?ref_type=tags
+https://gajim.org/post/2023-11-26-gajim-1.8.4-released/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270561
+base-commit: 97e9d370d71f7ef267f527b06f4098d8e5b3eb86

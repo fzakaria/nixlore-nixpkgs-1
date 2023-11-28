@@ -1,114 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python311Packages.allure-pytest: remove tests parts
-Date: Tue, 28 Nov 2023 15:57:17 +0000
-Message-ID: <270679.patch.545c49e7d0a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] fractal: enable gstreamer-good support
+Date: Tue, 28 Nov 2023 15:57:18 +0000
+Message-ID: <270679.patch.aeb5204b5c66@nixpkgs.nixlore.dev>
 In-Reply-To: <270679@nixpkgs.nixlore.dev>
 References: <270679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/545c49e7d0a00ae95215cd3144c52bb0ba8a8e68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/aeb5204b5c66ed60bdfda0fe01669bd1bebaa87a
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are no longer shipped with PyPI releases, they are no
-part of the meta package
----
- .../python-modules/allure-pytest/default.nix  | 57 ++++---------------
- 1 file changed, 12 insertions(+), 45 deletions(-)
+gstreamer-good was in the old `fractal` 4.x package, seems to have been
+overlooked in the upgrade to fractal 5. providing this enables fractal to
+play inline video -- else the following output is observed for messages
+containing video:
 
-diff --git a/pkgs/development/python-modules/allure-pytest/default.nix b/pkgs/development/python-modules/allure-pytest/default.nix
-index cdfbf4c142c5..ba86e0723a5d 100644
---- a/pkgs/development/python-modules/allure-pytest/default.nix
-+++ b/pkgs/development/python-modules/allure-pytest/default.nix
-@@ -1,24 +1,16 @@
- { lib
--, fetchPypi
--, buildPythonPackage
--, six
--, pythonOlder
- , allure-python-commons
-+, buildPythonPackage
-+, fetchPypi
- , pytest
--, pytestCheckHook
--, pytest-check
--, pytest-flakes
--, pytest-lazy-fixture
--, pytest-rerunfailures
--, pytest-xdist
--, pyhamcrest
--, mock
-+, pythonOlder
- , setuptools-scm
- }:
+```
+ERROR fractal::components::video_player::imp: Error playing video: Error from element /GstPlayBin:playbin/GstURIDecodeBin:uridecodebin0: Your GStreamer installation is missing a plug-in.
+Your GStreamer installation is missing a plug-in.
+../gst/playback/gsturidecodebin.c(1049): no_more_pads_full (): /GstPlayBin:playbin/GstURIDecodeBin:uridecodebin0:
+no suitable plugins found:
+../gst/playback/gstdecodebin2.c(4704): gst_decode_bin_expose (): /GstPlayBin:playbin/GstURIDecodeBin:uridecodebin0/GstDecodeBin:decodebin0:
+no suitable plugins found:
+Missing decoder: Quicktime (video/quicktime, variant=(string)iso)
+```
+---
+ .../networking/instant-messengers/fractal/default.nix            | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+index d0723653e159..fd96316a0943 100644
+--- a/pkgs/applications/networking/instant-messengers/fractal/default.nix
++++ b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+@@ -72,6 +72,7 @@ stdenv.mkDerivation rec {
+     gstreamer
+     gst-plugins-base
+     gst-plugins-bad
++    gst-plugins-good
+   ]);
  
- buildPythonPackage rec {
-   pname = "allure-pytest";
-   version = "2.13.2";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -27,52 +19,27 @@ buildPythonPackage rec {
-     hash = "sha256-IiQxWejsgc4rUlS0ATgCGYghsbQvEY9p1KKJOWYHx7M=";
-   };
- 
--  buildInputs = [
--    pytest
--  ];
--
-   nativeBuildInputs = [
-     setuptools-scm
-   ];
- 
--  pythonImportsCheck = [ "allure_pytest" ];
-+  buildInputs = [
-+    pytest
-+  ];
- 
-   propagatedBuildInputs = [
-     allure-python-commons
--    six
--  ];
--
--  nativeCheckInputs = [
--    pyhamcrest
--    mock
--    pytestCheckHook
--    pytest-check
--    pytest-flakes
--    pytest-lazy-fixture
--    pytest-rerunfailures
--    pytest-xdist
-   ];
- 
--  pytestFlagsArray = [
--    "--basetemp"
--    "$(mktemp -d)"
--    "--alluredir"
--    "$(mktemp -d allure-results.XXXXXXX)"
--    "-W"
--    "ignore::pytest.PytestExperimentalApiWarning"
--    "-p"
--    "pytester"
--  ];
-+  # Tests were moved to the meta package
-+  doCheck = false;
- 
--  # we are skipping some of the integration tests for now
--  disabledTests = [
--    "test_pytest_check"
--    "test_pytest_check_example"
--    "test_select_by_testcase_id_test"
-+  pythonImportsCheck = [
-+    "allure_pytest"
-   ];
- 
-   meta = with lib; {
--    description = "Allure pytest integration. It's developed as pytest plugin and distributed via pypi";
-+    description = "Allure integrations for Python test frameworks";
-     homepage = "https://github.com/allure-framework/allure-python";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ evanjs ];
+   passthru = {

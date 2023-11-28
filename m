@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package set standardization
-Date: Tue, 28 Nov 2023 21:15:39 +0000
-Message-ID: <295031.c1988792811@nixpkgs.nixlore.dev>
-In-Reply-To: <295031@nixpkgs.nixlore.dev>
-References: <295031@nixpkgs.nixlore.dev>
+Subject: Re: passthru.updateScript standardization
+Date: Tue, 28 Nov 2023 21:15:40 +0000
+Message-ID: <295028.c1988792209@nixpkgs.nixlore.dev>
+In-Reply-To: <295028@nixpkgs.nixlore.dev>
+References: <295028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295031#issuecomment-1988792811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295028#issuecomment-1988792209
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

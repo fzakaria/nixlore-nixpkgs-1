@@ -1,45 +1,110 @@
 From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/slskd: allow omitting username from yaml config
-Date: Tue, 28 Nov 2023 14:07:29 +0000
-Message-ID: <270646.patch.fe086b47c67e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/slskd: don't enable nginx if `nginx.enable` is `false`
+Date: Tue, 28 Nov 2023 14:07:30 +0000
+Message-ID: <270646.patch.ea084e5739a6@nixpkgs.nixlore.dev>
 In-Reply-To: <270646@nixpkgs.nixlore.dev>
 References: <270646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270646/commits/fe086b47c67e221503d6a948555011f1583bac01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270646/commits/ea084e5739a68436cc240aeca5c10b92de1e3138
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-some users may prefer to specify this in the env file, as per
-<https://github.com/slskd/slskd/blob/master/docs/config.md#username-and-password>
+this module exposes a `services.slskd.nginx.enable` option for nginx
+integration, however that option was never being read and nginx was
+incorrectly enabled even when set to `false`.
 ---
- nixos/modules/services/web-apps/slskd.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/slskd.nix | 66 +++++++++++------------
+ 1 file changed, 30 insertions(+), 36 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/slskd.nix b/nixos/modules/services/web-apps/slskd.nix
-index 33353a59440c..eb9d68f23fc0 100644
+index eb9d68f23fc0..a68038cb7715 100644
 --- a/nixos/modules/services/web-apps/slskd.nix
 +++ b/nixos/modules/services/web-apps/slskd.nix
-@@ -41,7 +41,8 @@ in {
-       type = path;
-       description = ''
-         Path to a file containing secrets.
--        It must at least contain the variable `SLSKD_SLSK_PASSWORD`
-+        It must at least contain the variable `SLSKD_SLSK_PASSWORD`,
-+        and if `services.slskd.settings.soulseek.username == null` then `SLSKD_SLSK_USERNAME` too.
-       '';
+@@ -1,4 +1,4 @@
+-{ lib, pkgs, config, ... }:
++{ lib, pkgs, config, options, ... }:
+ 
+ let
+   settingsFormat = pkgs.formats.yaml {};
+@@ -10,31 +10,20 @@ in {
+ 
+     package = mkPackageOptionMD pkgs "slskd" { };
+ 
+-    nginx = mkOption {
+-      description = lib.mdDoc "options for nginx";
+-      example = {
+-        enable = true;
+-        domain = "example.com";
+-        contextPath = "/slskd";
+-      };
+-      type = submodule ({name, config, ...}: {
+-        options = {
+-          enable = mkEnableOption "enable nginx as a reverse proxy";
+-
+-          domainName = mkOption {
+-            type = str;
+-            description = "Domain you want to use";
+-          };
+-          contextPath = mkOption {
+-            type = types.path;
+-            default = "/";
+-            description = lib.mdDoc ''
+-              The context path, i.e., the last part of the slskd
+-              URL. Typically '/' or '/slskd'. Default '/'
+-            '';
+-          };
+-        };
+-      });
++    nginx.enable = mkEnableOption "enable nginx as a reverse proxy";
++    nginx.domainName = mkOption {
++      type = str;
++      description = "Domain you want to use";
++      example = "example.com";
++    };
++    nginx.contextPath = mkOption {
++      type = types.path;
++      default = "/";
++      description = lib.mdDoc ''
++        The context path, i.e., the last part of the slskd
++        URL. Typically '/' or '/slskd'. Default '/'
++      '';
++      example = "/slskd";
      };
  
-@@ -67,8 +68,9 @@ in {
+     environmentFile = mkOption {
+@@ -143,17 +132,22 @@ in {
+     };
  
-           soulseek = {
-             username = mkOption {
--              type = str;
-+              type = types.nullOr str;
-               description = "Username on the Soulseek Network";
-+              default = null;
-             };
-             listen_port = mkOption {
-               type = port;
+     # Reverse proxy configuration
+-    services.nginx.enable = true;
+-    services.nginx.virtualHosts."${cfg.nginx.domainName}" = {
+-      forceSSL = true;
+-      enableACME = true;
+-      locations = {
+-        "${cfg.nginx.contextPath}" = {
+-          proxyPass = "http://localhost:${toString cfg.settings.web.port}";
+-          proxyWebsockets = true;
++    services.nginx = lib.warnIf
++      (options.services.slskd.nginx.domainName.isDefined && options.services.slskd.nginx.enable.highestPrio == (lib.mkOptionDefault { }).priority)
++      "`services.slskd.nginx` has non-default settings, but `enable` is unassigned. Did you forget to set `services.slskd.nginx.enable = true`?"
++      (lib.mkIf cfg.nginx.enable {
++        enable = true;
++        virtualHosts."${cfg.nginx.domainName}" = {
++          forceSSL = true;
++          enableACME = true;
++          locations = {
++            "${cfg.nginx.contextPath}" = {
++              proxyPass = "http://localhost:${toString cfg.settings.web.port}";
++              proxyWebsockets = true;
++            };
++          };
+         };
+-      };
+-    };
++      });
+ 
+     # Hide state & logs
+     systemd.tmpfiles.rules = [

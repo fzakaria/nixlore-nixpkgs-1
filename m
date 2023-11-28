@@ -1,24 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetry: 1.7.0 -> 1.7.1
-Date: Tue, 28 Nov 2023 17:46:42 +0000
-Message-ID: <269799.c1830378220@nixpkgs.nixlore.dev>
-In-Reply-To: <269799@nixpkgs.nixlore.dev>
-References: <269799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] python311Packages.pydantic: 1.10.12 -> 2.3.0
+Date: Tue, 28 Nov 2023 18:59:24 +0000
+Message-ID: <269633.c1830493218@nixpkgs.nixlore.dev>
+In-Reply-To: <269633@nixpkgs.nixlore.dev>
+References: <269633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269799#issuecomment-1830378220
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269633#issuecomment-1830493218
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269799` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- poetry
-- poetry.dist
-- poetryPlugins.poetry-audit-plugin
-- poetryPlugins.poetry-audit-plugin.dist
-- poetryPlugins.poetry-plugin-up
-- poetryPlugins.poetry-plugin-up.dist
+Looked at home-assistant and frigate, and it gets messy fast. I can upgrade frigate to 0.13.0rc6, but for home-assistant I don't think we can fix things without breaking something else.

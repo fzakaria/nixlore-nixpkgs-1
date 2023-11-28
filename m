@@ -1,51 +1,40 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "Aldwin Vlasblom" <aldwin@avaq.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/vdirsyncer: fix config.statusPath option
-Date: Tue, 28 Nov 2023 18:04:31 +0000
-Message-ID: <270704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vdirsyncer: fix config.statusPath option
+Date: Tue, 28 Nov 2023 18:04:32 +0000
+Message-ID: <270704.patch.8efe6a71cb0d@nixpkgs.nixlore.dev>
+In-Reply-To: <270704@nixpkgs.nixlore.dev>
+References: <270704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270704/commits/8efe6a71cb0de07361290b7c53936478095f03b8
 X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The `services.vdirsyncer.jobs.<name>.config.statusPath` option was making the appropriate changes to the systemd service options, but not to the vdirsyncer config file.
-
-There is a work around, which is to set `services.vdirsyncer.jobs.&lt;name&gt;.config.**general.status_path**` *as well as* `...config.statusPath`. These changes should remove the need for the work-around.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+The `services.vdirsyncer.jobs.<name>.config.statusPath` option was
+making the appropriate changes to the systemd service options, but not
+to the vdirsyncer config file.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270704
-base-commit: a2de752222b11760dca5f5b69c87ada39ec2ba82
+ nixos/modules/services/networking/vdirsyncer.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/vdirsyncer.nix b/nixos/modules/services/networking/vdirsyncer.nix
+index f9b880c763e3..1f8a7b1ea841 100644
+--- a/nixos/modules/services/networking/vdirsyncer.nix
++++ b/nixos/modules/services/networking/vdirsyncer.nix
+@@ -20,9 +20,11 @@ let
+     else
+       pkgs.writeText "vdirsyncer-${name}.conf" (toIniJson (
+         {
+-          general = cfg'.config.general // (lib.optionalAttrs (cfg'.config.statusPath == null) {
+-            status_path = "/var/lib/vdirsyncer/${name}";
+-          });
++          general = cfg'.config.general // {
++            status_path = if cfg'.config.statusPath == null
++                          then "/var/lib/vdirsyncer/${name}"
++                          else cfg'.config.statusPath;
++          };
+         } // (
+           mapAttrs' (name: nameValuePair "pair ${name}") cfg'.config.pairs
+         ) // (

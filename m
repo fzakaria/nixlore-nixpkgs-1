@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright: 1.38.0 -> 1.40.0
-Date: Tue, 28 Nov 2023 15:40:20 +0000
-Message-ID: <269658.rc1407978500@nixpkgs.nixlore.dev>
-In-Reply-To: <269658.patch.207d3c40815c@nixpkgs.nixlore.dev>
-References: <269658@nixpkgs.nixlore.dev> <269658.patch.207d3c40815c@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postgresql_14.pkgs.timescaledb_toolkit
+Date: Tue, 28 Nov 2023 15:40:32 +0000
+Message-ID: <269710.c1830116367@nixpkgs.nixlore.dev>
+In-Reply-To: <269710@nixpkgs.nixlore.dev>
+References: <269710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269658#discussion_r1407978500
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269710#issuecomment-1830116367
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-> @@ -46,10 +46,13 @@ buildPythonPackage rec {
-> [...]
-> -      --replace "greenlet==2.0.1" "greenlet>=2.0.1" \
-> -      --replace "pyee==8.1.0" "pyee>=8.1.0" \
-> -      --replace "setuptools-scm==7.0.5" "setuptools-scm>=7.0.5" \
-> -      --replace "wheel==0.38.1" "wheel>=0.37.1"
-> +      --replace "greenlet==3.0.1" "greenlet>=3.0.1" \
-> +      --replace "pyee==11.0.1" "pyee>=11.0.1" \
-> +      --replace "setuptools-scm==8.0.4" "setuptools-scm" \
-> +      --replace "wheel==0.41.2" "wheel"
-
-Use `pythonRelaxDepsHook` instead.
+Bisected this to 9ed7bfe46bf193e55a6fd8ae89dfe54b4dca2c18 (at least for Postgres 15)

@@ -1,49 +1,83 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spdk: fix python installation prefix
-Date: Tue, 28 Nov 2023 10:33:17 +0000
-Message-ID: <270604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spdk: fix python installation prefix
+Date: Tue, 28 Nov 2023 10:33:18 +0000
+Message-ID: <270604.patch.14e5465261c4@nixpkgs.nixlore.dev>
+In-Reply-To: <270604@nixpkgs.nixlore.dev>
+References: <270604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270604/commits/14e5465261c47a62254b1c21a47af552d5d524ee
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 without this change, we cannot import spdk
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270604
-base-commit: 3a0030bfafd5c961cc148944450eefcbd1d3eeb2
+ .../0001-fix-setuptools-installation.patch    | 29 +++++++++++++++++++
+ pkgs/development/libraries/spdk/default.nix   |  7 ++++-
+ 2 files changed, 35 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/spdk/0001-fix-setuptools-installation.patch
+
+diff --git a/pkgs/development/libraries/spdk/0001-fix-setuptools-installation.patch b/pkgs/development/libraries/spdk/0001-fix-setuptools-installation.patch
+new file mode 100644
+index 000000000000..3c3fb50fc152
+--- /dev/null
++++ b/pkgs/development/libraries/spdk/0001-fix-setuptools-installation.patch
+@@ -0,0 +1,29 @@
++From 3f718fc1873c9c138684ea019e9bd42c9b24506c Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
++Date: Tue, 28 Nov 2023 11:28:11 +0100
++Subject: [PATCH] fix setuptools installation
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
++
++Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
++---
++ python/Makefile | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/python/Makefile b/python/Makefile
++index f835daa..b41995a 100644
++--- a/python/Makefile
+++++ b/python/Makefile
++@@ -12,7 +12,7 @@ setup_cmd += --root $(DESTDIR)
++ endif
++ 
++ ifneq ($(CONFIG_PYDIR),)
++-setup_cmd += --install-purelib $(CONFIG_PYDIR)
+++setup_cmd += --root / --prefix $(CONFIG_PYDIR)
++ purelibdir := $(CONFIG_PYDIR)
++ else
++ purelibdir := $(shell python3 -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")
++-- 
++2.42.0
++
+diff --git a/pkgs/development/libraries/spdk/default.nix b/pkgs/development/libraries/spdk/default.nix
+index c7b83db53489..c62f54b14091 100644
+--- a/pkgs/development/libraries/spdk/default.nix
++++ b/pkgs/development/libraries/spdk/default.nix
+@@ -57,6 +57,7 @@ stdenv.mkDerivation rec {
+   patches = [
+     # https://review.spdk.io/gerrit/c/spdk/spdk/+/20394
+     ./setuptools.patch
++    ./0001-fix-setuptools-installation.patch
+   ];
+ 
+   postPatch = ''
+@@ -67,9 +68,13 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "--with-dpdk=${dpdk}"
+-    "--pydir=${placeholder "out"}/${python3.sitePackages}"
++    "--pydir=${placeholder "out"}"
+   ];
+ 
++  postCheck = ''
++    python3 -m spdk
++  '';
++
+   env.NIX_CFLAGS_COMPILE = "-mssse3"; # Necessary to compile.
+   # otherwise does not find strncpy when compiling
+   env.NIX_LDFLAGS = "-lbsd";

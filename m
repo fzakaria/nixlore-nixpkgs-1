@@ -1,51 +1,48 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] sonic-server: fix build with clang 16
-Date: Tue, 28 Nov 2023 15:57:28 +0000
-Message-ID: <270679.patch.98245cb2f16a@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] awscli2: 2.13.33 -> 2.13.38
+Date: Tue, 28 Nov 2023 15:57:29 +0000
+Message-ID: <270679.patch.0f983f2bdfe9@nixpkgs.nixlore.dev>
 In-Reply-To: <270679@nixpkgs.nixlore.dev>
 References: <270679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/98245cb2f16ad7df0d252200900fff66d12b3063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/0f983f2bdfe9286de21feb4de76b6f6960accdc9
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/valeriansaliou/sonic/pull/316
+https://github.com/aws/aws-cli/compare/2.13.33...2.13.38
 ---
- pkgs/servers/search/sonic-server/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/tools/admin/awscli2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/search/sonic-server/default.nix b/pkgs/servers/search/sonic-server/default.nix
-index f98e4fbfe232..ff8ef63ef0e9 100644
---- a/pkgs/servers/search/sonic-server/default.nix
-+++ b/pkgs/servers/search/sonic-server/default.nix
-@@ -1,6 +1,8 @@
- { lib
-+, stdenv
- , rustPlatform
- , fetchFromGitHub
-+, fetchpatch
- , nix-update-script
- , nixosTests
- , testers
-@@ -18,7 +20,17 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-V97K4KS46DXje4qKA11O9NEm0s13aTUnM+XW8lGc6fo=";
+diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+index 5582f63ffc0c..d96baa4318e9 100644
+--- a/pkgs/tools/admin/awscli2/default.nix
++++ b/pkgs/tools/admin/awscli2/default.nix
+@@ -36,21 +36,21 @@ let
+ in
+ with py.pkgs; buildPythonApplication rec {
+   pname = "awscli2";
+-  version = "2.13.33"; # N.B: if you change this, check if overrides are still up-to-date
++  version = "2.13.38"; # N.B: if you change this, check if overrides are still up-to-date
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "aws-cli";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-5ANfMa7b72z5E1EH9+dJ9avLDBnSEFGqvDOFFzLbZcM=";
++    hash = "sha256-BsdvmF2ZoiO5uTkrd1G0cgP3/nAPR+nDMO2Se4Tt990=";
    };
  
--  cargoHash = "sha256-vWAFWoscV0swwrBQoa3glKXMRgdGYa+QrPprlVCP1QM=";
-+  cargoPatches = [
-+    # Update rocksdb to 0.21 to fix compilation issues against clang 16, see:
-+    # https://github.com/valeriansaliou/sonic/issues/315
-+    # https://github.com/valeriansaliou/sonic/pull/316
-+    (fetchpatch {
-+      url = "https://github.com/valeriansaliou/sonic/commit/81d5f1efec21ef8b911ed3303fcbe9ca6335f562.patch";
-+      hash = "sha256-nOvHThTc2L3UQRVusUsD/OzbSkhSleZc6n0WyZducHM=";
-+    })
-+  ];
-+
-+  cargoHash = "sha256-k+gPCkf8DCnuv/aLXcQwjmsDUu/eqSEqKXlUyj8bRq8=";
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace 'cryptography>=3.3.2,<40.0.2' 'cryptography>=3.3.2' \
+       --replace 'flit_core>=3.7.1,<3.8.1' 'flit_core>=3.7.1' \
+-      --replace 'awscrt>=0.16.4,<=0.19.6' 'awscrt>=0.16.4' \
++      --replace 'awscrt>=0.16.4,<=0.19.12' 'awscrt>=0.16.4' \
+       --replace 'docutils>=0.10,<0.20' 'docutils>=0.10' \
+       --replace 'prompt-toolkit>=3.0.24,<3.0.39' 'prompt-toolkit>=3.0.24'
  
-   # Found argument '--test-threads' which wasn't expected, or isn't valid in this context
-   doCheck = false;

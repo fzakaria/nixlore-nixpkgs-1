@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Wayland] Fcitx5 module should NOT set *_IM_MODULE env variables (likely same thing for IBus)
-Date: Tue, 28 Nov 2023 16:11:50 +0000
-Message-ID: <270432.c1830173703@nixpkgs.nixlore.dev>
-In-Reply-To: <270432@nixpkgs.nixlore.dev>
-References: <270432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.05] python3Packages.gevent: add patch for CVE-2023-41419
+Date: Tue, 28 Nov 2023 16:13:29 +0000
+Message-ID: <270159.r1753316256@nixpkgs.nixlore.dev>
+In-Reply-To: <270159@nixpkgs.nixlore.dev>
+References: <270159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270432#issuecomment-1830173703
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270159#pullrequestreview-1753316256
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, I see. Maybe they could be set with `mkDefault` so users or other modules can easily override them?
+Approved.
 
-Reasonable, but empty string and unset do have different meaning regarding these variables. So I think a blanket option to unset then entirely is more desirable.
+`nix-build -A python3Packages.gevent.passthru.tests` passes.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

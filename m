@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_hivex:_1.3.21_=E2=86=92_1.3.23?=
-Date: Tue, 28 Nov 2023 05:44:06 +0000
-Message-ID: <268891.merged.1701150246@nixpkgs.nixlore.dev>
-In-Reply-To: <268891@nixpkgs.nixlore.dev>
-References: <268891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: init at 1.0.0-rc3
+Date: Tue, 28 Nov 2023 08:24:27 +0000
+Message-ID: <268665.c1829321348@nixpkgs.nixlore.dev>
+In-Reply-To: <268665@nixpkgs.nixlore.dev>
+References: <268665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268891
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268665#issuecomment-1829321348
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fef199b2a79e66fd8fcb7f4b9730e641492a586.
+should we add multiple variations of frankenphp for each php major version?

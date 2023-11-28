@@ -1,49 +1,36 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] qt6.qtbase: derive plugin load path from PATH
-Date: Tue, 28 Nov 2023 15:57:41 +0000
-Message-ID: <270679.patch.da086000735e@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] xfce.xfce4-whiskermenu-plugin: 2.8.1 -> 2.8.2
+Date: Tue, 28 Nov 2023 15:57:42 +0000
+Message-ID: <270679.patch.b29fef333197@nixpkgs.nixlore.dev>
 In-Reply-To: <270679@nixpkgs.nixlore.dev>
 References: <270679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/da086000735e4987c922f949c48b11a494ceb251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/b29fef333197f8d22997d901cd61ebb074d1bc7d
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.xfce.org/panel-plugins/xfce4-whiskermenu-plugin/-/compare/v2.8.1...v2.8.2
 ---
- pkgs/development/libraries/qt-6/modules/qtbase.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../xfce/panel-plugins/xfce4-whiskermenu-plugin/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-index c0a20503e64c..edf29ab8d36f 100644
---- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-@@ -11,11 +11,9 @@
- , lndir
- , perl
- , pkg-config
--, python3
- , which
- , cmake
- , ninja
--, ccache
- , xmlstarlet
- , libproxy
- , xorg
-@@ -236,11 +234,13 @@ stdenv.mkDerivation rec {
-     "-DQT_FEATURE_cxx17_filesystem=OFF"
-   ] ++ lib.optional (qttranslations != null) "-DINSTALL_TRANSLATIONSDIR=${qttranslations}/translations";
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin/default.nix
+index f63453250b3d..2edb805f7fd4 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin/default.nix
+@@ -17,10 +17,10 @@
+ mkXfceDerivation {
+   category = "panel-plugins";
+   pname = "xfce4-whiskermenu-plugin";
+-  version = "2.8.1";
++  version = "2.8.2";
+   rev-prefix = "v";
+   odd-unstable = false;
+-  sha256 = "sha256-cKEybD/eTHdS1LXSS1r6QTBnfDiX7nYwnmGKTaagbrs=";
++  sha256 = "sha256-v1YvmdL1AUyzJjbU9/yIYAAuQfbVlJCcdagM5yhKMuU=";
  
--  NIX_LDFLAGS = toString (lib.optionals stdenv.isDarwin [
-+  env.NIX_LDFLAGS = toString (lib.optionals stdenv.isDarwin [
-     # Undefined symbols for architecture arm64: "___gss_c_nt_hostbased_service_oid_desc"
-     "-framework GSS"
-   ]);
- 
-+  env.NIX_CFLAGS_COMPILE = "-DNIXPKGS_QT_PLUGIN_PREFIX=\"${qtPluginPrefix}\"";
-+
-   outputs = [ "out" "dev" ];
- 
-   moveToDev = false;
+   nativeBuildInputs = [
+     cmake

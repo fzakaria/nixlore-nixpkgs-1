@@ -1,19 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-native: update darwin hashes; fix build
-Date: Tue, 28 Nov 2023 22:04:56 +0000
-Message-ID: <270594.c1830833803@nixpkgs.nixlore.dev>
-In-Reply-To: <270594@nixpkgs.nixlore.dev>
-References: <270594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: add "Organizing packages with callPackage" chapter
+Date: Tue, 28 Nov 2023 22:05:31 +0000
+Message-ID: <270696.rc1408476715@nixpkgs.nixlore.dev>
+In-Reply-To: <270696.patch.9edc010c01b9@nixpkgs.nixlore.dev>
+References: <270696@nixpkgs.nixlore.dev> <270696.patch.9edc010c01b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270594#issuecomment-1830833803
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270696#discussion_r1408476715
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, thanks for the fix, I apologize for the issues caused since I should have looked into the diff before merging.
-> 
-> I haven't been using kotlin lately, would you be interested in adding yourself as a maintainer of this package? (You would be notified on automatic updates)
+> diff --git a/doc/using/organizing.chapter.md b/doc/using/organizing.chapter.md
+> @@ -0,0 +1,96 @@
+> +# Organizing packages with callPackage {#chap-organizing}
 
-no worries. i don't use kotlin either. i've just been fixing broken packages for the upcoming release. #265948
+```suggestion
+# Organizing packages with `callPackage` {#chap-organizing}
+```

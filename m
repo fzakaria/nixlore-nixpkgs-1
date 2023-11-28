@@ -1,49 +1,39 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] nixos/profiles/perlless: add manual section
-Date: Tue, 28 Nov 2023 20:23:11 +0000
-Message-ID: <270727.patch.3df9c5ef3e7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] nixos/profiles/perlless: add release-note
+Date: Tue, 28 Nov 2023 20:23:12 +0000
+Message-ID: <270727.patch.1f65b34e9997@nixpkgs.nixlore.dev>
 In-Reply-To: <270727@nixpkgs.nixlore.dev>
 References: <270727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727/commits/3df9c5ef3e7a50aa43916bb69a6a42fd3354ecf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727/commits/1f65b34e999760470208af94cd208ea3f9da0c47
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/configuration/profiles.chapter.md    |  1 +
- .../manual/configuration/profiles/perlless.section.md | 11 +++++++++++
- 2 files changed, 12 insertions(+)
- create mode 100644 nixos/doc/manual/configuration/profiles/perlless.section.md
+ nixos/doc/manual/release-notes/rl-2405.section.md | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/nixos/doc/manual/configuration/profiles.chapter.md b/nixos/doc/manual/configuration/profiles.chapter.md
-index 9f1f48f742ac..9f6c11b0d59d 100644
---- a/nixos/doc/manual/configuration/profiles.chapter.md
-+++ b/nixos/doc/manual/configuration/profiles.chapter.md
-@@ -29,6 +29,7 @@ profiles/graphical.section.md
- profiles/hardened.section.md
- profiles/headless.section.md
- profiles/installation-device.section.md
-+profiles/perlless.section.md
- profiles/minimal.section.md
- profiles/qemu-guest.section.md
- ```
-diff --git a/nixos/doc/manual/configuration/profiles/perlless.section.md b/nixos/doc/manual/configuration/profiles/perlless.section.md
-new file mode 100644
-index 000000000000..bf055971cfc4
---- /dev/null
-+++ b/nixos/doc/manual/configuration/profiles/perlless.section.md
-@@ -0,0 +1,11 @@
-+# Perlless {#sec-perlless}
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 1d557d14c611..0b313326fac8 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -24,6 +24,16 @@ In addition to numerous new and upgraded packages, this release has the followin
+ - A new option `system.etc.overlay.enable` was added. If enabled, `/etc` is
+   mounted via an overlayfs instead of being created by a custom perl script.
+ 
++- It is now possible to have a completely perlless system (i.e. a system
++  without perl). Previously, the NixOS activation depended on two perl scripts
++  which can now be replaced via an opt-in mechanism. To make your system
++  perlless, you can use the new perlless profile:
++  ```
++  { modulesPath, ... }: {
++    imports = [ "${modulesPath}/profiles/perlless.nix" ];
++  }
++  ```
 +
-+::: {.warning}
-+If you enable this profile, you will NOT be able to switch to a new
-+configuration and thus you will not be able to rebuild your system with
-+nixos-rebuild!
-+:::
-+
-+Render your system completely perlless (i.e. without the perl interpreter). This
-+includes a mechanism so that your build fails if it contains a Nix store path
-+that references the string "perl".
+ ## New Services {#sec-release-24.05-new-services}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->

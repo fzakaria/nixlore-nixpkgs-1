@@ -1,21 +1,19 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ostrolucky" <ostrolucky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Perlless Activation
-Date: Tue, 28 Nov 2023 20:50:29 +0000
-Message-ID: <270727.rc1408405151@nixpkgs.nixlore.dev>
-In-Reply-To: <270727.rc1408403935@nixpkgs.nixlore.dev>
-References: <270727@nixpkgs.nixlore.dev> <270727.rc1408403935@nixpkgs.nixlore.dev>
+Subject: Re: virtualisation.containers.enable=true && virtualisation.podman.enable=false causes network connectivity fail in containers run by root
+Date: Tue, 28 Nov 2023 20:56:04 +0000
+Message-ID: <270711.c1830721799@nixpkgs.nixlore.dev>
+In-Reply-To: <270711@nixpkgs.nixlore.dev>
+References: <270711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1408405151
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270711#issuecomment-1830721799
+X-GitHub-Login: ostrolucky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/profiles/perlless.section.md b/nixos/doc/manual/configuration/profiles/perlless.section.md
-> @@ -0,0 +1,5 @@
-> +# Perlless {#sec-perlless}
-> +
-> +Render your system completely perlles (i.e. without the perl interpreter). This
+After some more digging, `podman` under userspace is implicitly using `--network=slirp4netns` instead of under root, where it uses `--network=bridge`. With the former, it creates tap0 interface and doesn't go through real net stat, which bypasses the VPN. Latter goes through net stat, so through VPN and that's where is the problem.
 
-No why are you doing this to me?
+This can be solved by either of these:
+- Run root container with --network=slirp4netns
+- Exclude VPN on podman network namespace. hide.me client vpn supports this via -s argument

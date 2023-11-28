@@ -1,27 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright: 1.38.0 -> 1.40.0
-Date: Tue, 28 Nov 2023 16:38:41 +0000
-Message-ID: <269658.rc1408065346@nixpkgs.nixlore.dev>
-In-Reply-To: <269658.rc1407978500@nixpkgs.nixlore.dev>
-References: <269658@nixpkgs.nixlore.dev> <269658.rc1407978500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prusa-slicer: 2.6.1 -> 2.7.0
+Date: Tue, 28 Nov 2023 16:48:59 +0000
+Message-ID: <269758.c1830282447@nixpkgs.nixlore.dev>
+In-Reply-To: <269758@nixpkgs.nixlore.dev>
+References: <269758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269658#discussion_r1408065346
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269758#issuecomment-1830282447
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-> @@ -46,10 +46,13 @@ buildPythonPackage rec {
-> [...]
-> -      --replace "greenlet==2.0.1" "greenlet>=2.0.1" \
-> -      --replace "pyee==8.1.0" "pyee>=8.1.0" \
-> -      --replace "setuptools-scm==7.0.5" "setuptools-scm>=7.0.5" \
-> -      --replace "wheel==0.38.1" "wheel>=0.37.1"
-> +      --replace "greenlet==3.0.1" "greenlet>=3.0.1" \
-> +      --replace "pyee==11.0.1" "pyee>=11.0.1" \
-> +      --replace "setuptools-scm==8.0.4" "setuptools-scm" \
-> +      --replace "wheel==0.41.2" "wheel"
+I'm waiting for a resolution on the license: https://github.com/NixOS/nixpkgs/pull/269758#discussion_r1405184680
 
-I did switch to PEP517, see my latest push. Just still patching via substituteInPlace, not pythonRelaxDepsHook.
+Then I'm going to merge this unless anyone objects

@@ -1,78 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb-connector-c: switch links over to github
-Date: Tue, 28 Nov 2023 07:11:56 +0000
-Message-ID: <270569.patch.5de4edd389e6@nixpkgs.nixlore.dev>
-In-Reply-To: <270569@nixpkgs.nixlore.dev>
-References: <270569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zncModules.palaver: 2020-07-18 -> 1.2.2
+Date: Tue, 28 Nov 2023 07:18:16 +0000
+Message-ID: <270570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270569/commits/5de4edd389e6536aeb754d4342914b7cbaca444a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270570
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-github links have slightly fresher versions.
----
- pkgs/servers/sql/mariadb/connector-c/3_1.nix     | 2 +-
- pkgs/servers/sql/mariadb/connector-c/3_2.nix     | 2 +-
- pkgs/servers/sql/mariadb/connector-c/3_3.nix     | 2 +-
- pkgs/servers/sql/mariadb/connector-c/default.nix | 8 +++++---
- 4 files changed, 8 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/sql/mariadb/connector-c/3_1.nix b/pkgs/servers/sql/mariadb/connector-c/3_1.nix
-index f5de11c7cc11..a51fc1d104b1 100644
---- a/pkgs/servers/sql/mariadb/connector-c/3_1.nix
-+++ b/pkgs/servers/sql/mariadb/connector-c/3_1.nix
-@@ -2,5 +2,5 @@
- 
- callPackage ./. (args // {
-   version = "3.1.21";
--  hash = "sha256-PovyQvomT8+vGWS39/QjLauiGkSiuqKQpTrSXdyVyow=";
-+  hash = "sha256-guN3Rcsb/EV4rxPE3yhJRSsT1+z44zUetg7ZBA4WjIc=";
- })
-diff --git a/pkgs/servers/sql/mariadb/connector-c/3_2.nix b/pkgs/servers/sql/mariadb/connector-c/3_2.nix
-index d9ef5d8966fe..6619e261650c 100644
---- a/pkgs/servers/sql/mariadb/connector-c/3_2.nix
-+++ b/pkgs/servers/sql/mariadb/connector-c/3_2.nix
-@@ -2,5 +2,5 @@
- 
- callPackage ./. (args // {
-   version = "3.2.7";
--  hash = "sha256-nXGWJI5ml8Ccc+Fz/psoIEX1XsnXrnQ8HrrQi56lbdo=";
-+  hash = "sha256-F7s9fcbJiz6lsWrvlTpY+ZET8MPwlyWPKJZOvHEwBvo=";
- })
-diff --git a/pkgs/servers/sql/mariadb/connector-c/3_3.nix b/pkgs/servers/sql/mariadb/connector-c/3_3.nix
-index ec70d9998283..9f750fe8108b 100644
---- a/pkgs/servers/sql/mariadb/connector-c/3_3.nix
-+++ b/pkgs/servers/sql/mariadb/connector-c/3_3.nix
-@@ -2,5 +2,5 @@
- 
- callPackage ./. (args // {
-   version = "3.3.5";
--  hash = "sha256-ynLrJvbbK++nfkj/lm9xvNPLRLM72Lu4ELZebQEcHlw=";
-+  hash = "sha256-RLHx8PyfbfIDr6X6ky5/w0XsGMFd+v5PgmQHvYOaf+k=";
- })
-diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
-index 7a175620c7cb..be4af113c1d9 100644
---- a/pkgs/servers/sql/mariadb/connector-c/default.nix
-+++ b/pkgs/servers/sql/mariadb/connector-c/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, cmake
-+{ lib, stdenv, fetchFromGitHub, cmake
- , curl, openssl, zlib, zstd
- , libiconv
- , version, hash, ...
-@@ -13,8 +13,10 @@ in stdenv.mkDerivation {
-   pname = "mariadb-connector-c";
-   inherit version;
- 
--  src = fetchurl {
--    url = "https://downloads.mariadb.com/Connectors/c/connector-c-${version}/mariadb-connector-c-${version}-src.tar.gz";
-+  src = fetchFromGitHub {
-+    owner = "mariadb-corporation";
-+    repo = "mariadb-connector-c";
-+    rev = "v${version}";
-     inherit hash;
-   };
- 
+Update to the latest tagged release.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270570
+base-commit: 6f2353290950fb6c17f5fed70742090761f65a80

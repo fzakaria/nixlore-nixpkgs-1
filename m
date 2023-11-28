@@ -1,22 +1,17 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "hulr" <hulr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: yazi
-Date: Tue, 28 Nov 2023 19:09:59 +0000
-Message-ID: <270714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] python3Packages.pytest-testinfra: 9.0.0 -> 10.0.0
+Date: Tue, 28 Nov 2023 19:11:06 +0000
+Message-ID: <270596.r1753700635@nixpkgs.nixlore.dev>
+In-Reply-To: <270596@nixpkgs.nixlore.dev>
+References: <270596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270714
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270596#pullrequestreview-1753700635
+X-GitHub-Login: hulr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Already implemented to nix pkgs before with "(yazi: init at 0.1.3 #250697)"
-
-(https://github.com/NixOS/nixpkgs/pull/250697)
-
-Problem: Not included in nixpkgs anymore?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/270714
+Reviewed-by: hulr <hulr@users.noreply.github.com>

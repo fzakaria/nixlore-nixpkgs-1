@@ -1,40 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python310Packages.aiortm: 0.8.5 -> 0.8.6
-Date: Tue, 28 Nov 2023 15:57:46 +0000
-Message-ID: <270679.patch.b068064ff1a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] nixos/tests/systemd-timesyncd: tmpfiles.rules -> tmpfiles.settings
+Date: Tue, 28 Nov 2023 15:57:47 +0000
+Message-ID: <270679.patch.5257a52c8bd6@nixpkgs.nixlore.dev>
 In-Reply-To: <270679@nixpkgs.nixlore.dev>
 References: <270679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/b068064ff1a80d25305315c6b09e9a150e16af40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/5257a52c8bd67827a6b3eec6574a50159068f7e6
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This also fixes some warning systemd-tmpfiles was issuing before.
 ---
- pkgs/development/python-modules/aiortm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/systemd-timesyncd.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiortm/default.nix b/pkgs/development/python-modules/aiortm/default.nix
-index 204fedd129c2..b04e55251dea 100644
---- a/pkgs/development/python-modules/aiortm/default.nix
-+++ b/pkgs/development/python-modules/aiortm/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiortm";
--  version = "0.8.5";
-+  version = "0.8.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aiortm";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-qFjMNU/sUFtCzBNG7vauz2p1BSr9ra81kyUtaz5vSTg=";
-+    hash = "sha256-bchfFtggmKXjAVTeFFy+3YXF3PCfAcFPC5fanw3l/RE=";
+diff --git a/nixos/tests/systemd-timesyncd.nix b/nixos/tests/systemd-timesyncd.nix
+index f38d06be1516..02f49f49b8a5 100644
+--- a/nixos/tests/systemd-timesyncd.nix
++++ b/nixos/tests/systemd-timesyncd.nix
+@@ -15,13 +15,14 @@ in {
+       # create the path that should be migrated by our activation script when
+       # upgrading to a newer nixos version
+       system.stateVersion = "19.03";
+-      systemd.tmpfiles.rules = [
+-        "r /var/lib/systemd/timesync -"
+-        "d /var/lib/systemd -"
+-        "d /var/lib/private/systemd/timesync -"
+-        "L /var/lib/systemd/timesync - - - - /var/lib/private/systemd/timesync"
+-        "d /var/lib/private/systemd/timesync - systemd-timesync systemd-timesync -"
+-      ];
++      systemd.tmpfiles.settings.systemd-timesyncd-test = {
++        "/var/lib/systemd/timesync".R = { };
++        "/var/lib/systemd/timesync".L.argument = "/var/lib/private/systemd/timesync";
++        "/var/lib/private/systemd/timesync".d = {
++          user = "systemd-timesync";
++          group = "systemd-timesync";
++        };
++      };
+     });
    };
  
-   postPatch = ''

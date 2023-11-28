@@ -1,13 +1,13 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] playwright: 1.38.0 -> 1.40.0
-Date: Tue, 28 Nov 2023 16:35:26 +0000
-Message-ID: <269658.rc1408060945@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 16:37:10 +0000
+Message-ID: <269658.rc1408063342@nixpkgs.nixlore.dev>
 In-Reply-To: <269658.rc1407978500@nixpkgs.nixlore.dev>
 References: <269658@nixpkgs.nixlore.dev> <269658.rc1407978500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269658#discussion_r1408060945
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269658#discussion_r1408063342
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      --replace "setuptools-scm==8.0.4" "setuptools-scm" \
 > +      --replace "wheel==0.41.2" "wheel"
 
-Please correct me if I am wrong, but I believe that I could do so only for greenlet and pyee as pythonRelaxDepsHook only affects the built wheels Requires-Dist, but setup.py defines the other two in setup_requires.
+Yes, this only works for runtime dependencies, which are specified in the `Require-Dist metadata fields.
 
-And it gets worse with pyproject = true, as upstream [abuses build-system.requires](https://github.com/microsoft/playwright-python/blob/85df32c24e4d887f65fa0f1421d3d90c716fd90a/pyproject.toml#L2) there which is also unaffected by pythonRelaxDepsHook. I am patching this out in the latest iteration. Fixing this upstream would probably be ideal but I don't feel like finding out whether signing microsofts CLA linked in Contributing.md is required for such a change ;)
+Migrating to PEP517 builds is something that needs to happen at some point down the road, so I'd rather we do it now than later.

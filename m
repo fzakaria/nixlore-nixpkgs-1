@@ -1,38 +1,114 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] scc: 3.1.0 -> 3.2.0
-Date: Tue, 28 Nov 2023 15:57:16 +0000
-Message-ID: <270679.patch.5edcca372c50@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python311Packages.allure-pytest: remove tests parts
+Date: Tue, 28 Nov 2023 15:57:17 +0000
+Message-ID: <270679.patch.545c49e7d0a0@nixpkgs.nixlore.dev>
 In-Reply-To: <270679@nixpkgs.nixlore.dev>
 References: <270679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/5edcca372c506ac21029f070de42ff8d9dab9ff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/545c49e7d0a00ae95215cd3144c52bb0ba8a8e68
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tests are no longer shipped with PyPI releases, they are no
+part of the meta package
 ---
- pkgs/development/tools/misc/scc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/allure-pytest/default.nix  | 57 ++++---------------
+ 1 file changed, 12 insertions(+), 45 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/scc/default.nix b/pkgs/development/tools/misc/scc/default.nix
-index aef335756f87..63ef5ed345a7 100644
---- a/pkgs/development/tools/misc/scc/default.nix
-+++ b/pkgs/development/tools/misc/scc/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/allure-pytest/default.nix b/pkgs/development/python-modules/allure-pytest/default.nix
+index cdfbf4c142c5..ba86e0723a5d 100644
+--- a/pkgs/development/python-modules/allure-pytest/default.nix
++++ b/pkgs/development/python-modules/allure-pytest/default.nix
+@@ -1,24 +1,16 @@
+ { lib
+-, fetchPypi
+-, buildPythonPackage
+-, six
+-, pythonOlder
+ , allure-python-commons
++, buildPythonPackage
++, fetchPypi
+ , pytest
+-, pytestCheckHook
+-, pytest-check
+-, pytest-flakes
+-, pytest-lazy-fixture
+-, pytest-rerunfailures
+-, pytest-xdist
+-, pyhamcrest
+-, mock
++, pythonOlder
+ , setuptools-scm
+ }:
  
- buildGoModule rec {
-   pname = "scc";
--  version = "3.1.0";
-+  version = "3.2.0";
+ buildPythonPackage rec {
+   pname = "allure-pytest";
+   version = "2.13.2";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "boyter";
-     repo = "scc";
-     rev = "v${version}";
--    sha256 = "sha256-QViB9lS/znrFb7GoV0RUf1SwS7veTKlmFozWKM1zc+Y=";
-+    hash = "sha256-ZQIOV7TznaIrgSUgc5Pyc4sz2d5MFO+RgczQq3gZevk=";
+   disabled = pythonOlder "3.7";
+ 
+@@ -27,52 +19,27 @@ buildPythonPackage rec {
+     hash = "sha256-IiQxWejsgc4rUlS0ATgCGYghsbQvEY9p1KKJOWYHx7M=";
    };
  
-   vendorHash = null;
+-  buildInputs = [
+-    pytest
+-  ];
+-
+   nativeBuildInputs = [
+     setuptools-scm
+   ];
+ 
+-  pythonImportsCheck = [ "allure_pytest" ];
++  buildInputs = [
++    pytest
++  ];
+ 
+   propagatedBuildInputs = [
+     allure-python-commons
+-    six
+-  ];
+-
+-  nativeCheckInputs = [
+-    pyhamcrest
+-    mock
+-    pytestCheckHook
+-    pytest-check
+-    pytest-flakes
+-    pytest-lazy-fixture
+-    pytest-rerunfailures
+-    pytest-xdist
+   ];
+ 
+-  pytestFlagsArray = [
+-    "--basetemp"
+-    "$(mktemp -d)"
+-    "--alluredir"
+-    "$(mktemp -d allure-results.XXXXXXX)"
+-    "-W"
+-    "ignore::pytest.PytestExperimentalApiWarning"
+-    "-p"
+-    "pytester"
+-  ];
++  # Tests were moved to the meta package
++  doCheck = false;
+ 
+-  # we are skipping some of the integration tests for now
+-  disabledTests = [
+-    "test_pytest_check"
+-    "test_pytest_check_example"
+-    "test_select_by_testcase_id_test"
++  pythonImportsCheck = [
++    "allure_pytest"
+   ];
+ 
+   meta = with lib; {
+-    description = "Allure pytest integration. It's developed as pytest plugin and distributed via pypi";
++    description = "Allure integrations for Python test frameworks";
+     homepage = "https://github.com/allure-framework/allure-python";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ evanjs ];

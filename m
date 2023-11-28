@@ -1,49 +1,79 @@
-From: "bramd" <bramd@users.noreply.github.com>
+From: "Bram Duvigneau" <bram@bramd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update BRLTTY to 6.6
-Date: Tue, 28 Nov 2023 21:56:33 +0000
-Message-ID: <270737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] brltty: 6.3 -> 6.6
+Date: Tue, 28 Nov 2023 21:56:34 +0000
+Message-ID: <270737.patch.9b904a92a25a@nixpkgs.nixlore.dev>
+In-Reply-To: <270737@nixpkgs.nixlore.dev>
+References: <270737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270737/commits/9b904a92a25aa86982e7f456c8d2ef6471c48015
 X-GitHub-Login: bramd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update BRLTTY from 6.3 to 6.6. Also see the [changelog](https://brltty.app/doc/ChangeLog.txt).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270737
-base-commit: b5869682246c587aa19ab0c9f4141217f7940f98
+ pkgs/tools/misc/brltty/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/misc/brltty/default.nix b/pkgs/tools/misc/brltty/default.nix
+index f9b3ec3f73ac..7b677aff70ac 100644
+--- a/pkgs/tools/misc/brltty/default.nix
++++ b/pkgs/tools/misc/brltty/default.nix
+@@ -6,14 +6,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "brltty";
+-  version = "6.3";
++  version = "6.6";
+ 
+   src = fetchurl {
+     url = "https://brltty.app/archive/${pname}-${version}.tar.gz";
+-    sha256 = "14psxwlvgyi2fj1zh8rfykyjcjaya8xa7yg574bxd8y8n49n8hvb";
++    sha256 = "E+j2mb8UTuGx6PkAOt03hQkvf1XvEHxJEuPBT2zMpPw=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config python3.pkgs.cython tcl ];
++  nativeBuildInputs = [ pkg-config python3.pkgs.cython python3.pkgs.setuptools tcl ];
+   buildInputs = [ bluez ]
+     ++ lib.optional alsaSupport alsa-lib
+     ++ lib.optional systemdSupport systemd;
+@@ -37,10 +37,12 @@ stdenv.mkDerivation rec {
+     "SYSTEMD_UNITS_DIRECTORY=$(out)/lib/systemd/system"
+     "SYSTEMD_USERS_DIRECTORY=$(out)/lib/sysusers.d"
+     "SYSTEMD_FILES_DIRECTORY=$(out)/lib/tmpfiles.d"
+-    "UDEV_LIBRARY_DIRECTORY=$(out)/lib/udev"
++    "UDEV_PARENT_LOCATION=$(out)/lib"
++    "INSTALL_COMMANDS_DIRECTORY=$(out)/libexec/brltty"
+     "UDEV_RULES_TYPE=all"
+     "POLKIT_POLICY_DIR=$(out)/share/polkit-1/actions"
+     "POLKIT_RULE_DIR=$(out)/share/polkit-1/rules.d"
++    "TCL_DIR=$(out)/lib"
+   ];
+   configureFlags = [
+     "--with-writable-directory=/run/brltty"
+@@ -69,7 +71,6 @@ stdenv.mkDerivation rec {
+     (
+       cd $out/lib
+       substituteInPlace systemd/system/brltty@.service \
+-        --replace '/usr/lib' "$out/lib" \
+         --replace '/sbin/modprobe' '${kmod}/bin/modprobe'
+       # Ensure the systemd-wrapper script uses the correct path to the brltty binary
+       sed "/^Environment=\"BRLTTY_EXECUTABLE_ARGUMENTS.*/a Environment=\"BRLTTY_EXECUTABLE_PATH=$out/bin/brltty\"" -i systemd/system/brltty@.service
+@@ -77,11 +78,14 @@ stdenv.mkDerivation rec {
+         --replace '/usr/bin/true' '${coreutils}/bin/true'
+       substituteInPlace udev/rules.d/90-brltty-uinput.rules \
+         --replace '/usr/bin/setfacl' '${acl}/bin/setfacl'
+-      substituteInPlace tmpfiles.d/brltty.conf \
++      substituteInPlace udev/rules.d/90-brltty-hid.rules \
++        --replace '/usr/bin/setfacl' '${acl}/bin/setfacl'
++       substituteInPlace tmpfiles.d/brltty.conf \
+         --replace "$out/etc" '/etc'
+ 
+       # Remove unused commands from udev rules
+-      sed '/initctl/d' -i udev/rules.d/90-brltty-device.rules
++      sed '/initctl/d' -i udev/rules.d/90-brltty-usb-generic.rules
++      sed '/initctl/d' -i udev/rules.d/90-brltty-usb-customized.rules
+       # Remove pulse-access group from systemd unit and sysusers
+       substituteInPlace systemd/system/brltty@.service \
+         --replace 'SupplementaryGroups=pulse-access' '# SupplementaryGroups=pulse-access'

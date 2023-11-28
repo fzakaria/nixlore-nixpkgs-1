@@ -1,39 +1,19 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpdcron: fix build by correcting a C function conflict in nokogiri
-Date: Tue, 28 Nov 2023 19:56:29 +0000
-Message-ID: <270725.c1830625892@nixpkgs.nixlore.dev>
-In-Reply-To: <270725@nixpkgs.nixlore.dev>
-References: <270725@nixpkgs.nixlore.dev>
+Subject: Re: Bottles: Can't switch from "Library" to "Bottles" tab because `ca.desrt.dconf` dbus service is missing
+Date: Tue, 28 Nov 2023 19:56:36 +0000
+Message-ID: <270565.c1830626033@nixpkgs.nixlore.dev>
+In-Reply-To: <270565@nixpkgs.nixlore.dev>
+References: <270565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270725#issuecomment-1830625892
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270565#issuecomment-1830626033
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil : I saw your post [on patching ruby gems in a gemset](https://discourse.nixos.org/t/patching-ruby-gems-of-a-nixpkgs-bundler-app-in-an-overlay/5456) and hoped you'd know an easy way I can look at the directory structure of `bundlerEnv` while it is in progress.
+> Ideally from a user experience standpoint `guess if you need an option and which one` kinda sucks. It would be better if dependant options could automatically be enabled or if wrappers could pop-up warnings prior to the program running that a dependency/option wasn't configured.
 
-The change as it is posted here doesn't work: The build complains that it doesn't know the file that is supposed to be patched. I have generated the patch by backporting the commit linked above to v. 1.10.3, but I have also checked that the structure inside the actual gem from rubygems.org ([here](https://rubygems.org/downloads/nokogiri-1.10.3.gem)) matches that of the Git repository.
+I 100% agree that there needs to be a way to communicate extra information from the package maintainer to the end user. However I don't think this can be done programmatically as you have to also cater for non-NixOS usage of nix packages. In this case on non-NixOS there is no option to be set, rather the user has to make sure that dconf is installed on their host OS. Also it's not always easy to check programmatically whether an option exists / is set etc. 
 
-Do you have an idea how I can quickly determine what's going wrong? The log output is sadly not much help:
-
-```
-building '/nix/store/s63xkjqpvzba1rc9b3fc8sjixqlirq3n-ruby3.1.4-nokogiri-1.10.3.drv'...
-unpacking sources
-patching sources
-applying patch /nix/store/b1s98vdv1sf70dfgikji9jw9d3ipfi36-fix-canonicalize-conflict-with-glibc.patch
-can't find file to patch at input line 5
-Perhaps you used the wrong -p or --strip option?
-The text leading up to this was:
---------------------------
-|diff --git a/ext/nokogiri/xml_document.c b/ext/nokogiri/xml_document.c
-|index 1d2119c8..c1c87713 100644
-|--- a/ext/nokogiri/xml_document.c
-|+++ b/ext/nokogiri/xml_document.c
---------------------------
-File to patch:
-Skip this patch? [y]
-Skipping patch.
-2 out of 2 hunks ignored
-```
+The only universal solution I can think of is an Arch style wiki, where each nix package gets it's own entry which contains extra information about the settings / other packages needed etc. in order for the package to work as intended. What do you think?

@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timg: 1.5.2 -> 1.5.3
-Date: Tue, 28 Nov 2023 22:17:51 +0000
-Message-ID: <270665.r1754052894@nixpkgs.nixlore.dev>
-In-Reply-To: <270665@nixpkgs.nixlore.dev>
-References: <270665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-23.11] dnf5: 5.1.7 -> 5.1.8, re-enable tests, add man pages, fix hash
+Date: Tue, 28 Nov 2023 22:18:57 +0000
+Message-ID: <270734.r1754054212@nixpkgs.nixlore.dev>
+In-Reply-To: <270734@nixpkgs.nixlore.dev>
+References: <270734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270665#pullrequestreview-1754052894
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270734#pullrequestreview-1754054212
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

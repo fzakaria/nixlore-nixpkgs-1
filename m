@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] playwright: 1.38.0 -> 1.40.0
-Date: Tue, 28 Nov 2023 16:37:10 +0000
-Message-ID: <269658.rc1408063342@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 16:38:41 +0000
+Message-ID: <269658.rc1408065346@nixpkgs.nixlore.dev>
 In-Reply-To: <269658.rc1407978500@nixpkgs.nixlore.dev>
 References: <269658@nixpkgs.nixlore.dev> <269658.rc1407978500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269658#discussion_r1408063342
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269658#discussion_r1408065346
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace "setuptools-scm==8.0.4" "setuptools-scm" \
 > +      --replace "wheel==0.41.2" "wheel"
 
-Yes, this only works for runtime dependencies, which are specified in the `Require-Dist metadata fields.
-
-Migrating to PEP517 builds is something that needs to happen at some point down the road, so I'd rather we do it now than later.
+I did switch to PEP517, see my latest push. Just still patching via substituteInPlace, not pythonRelaxDepsHook.

@@ -1,27 +1,23 @@
-From: "nbsp" <nbsp@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mus: change upstream src; migrate to by-name
-Date: Tue, 28 Nov 2023 21:38:40 +0000
-Message-ID: <270735.rc1408450223@nixpkgs.nixlore.dev>
-In-Reply-To: <270735.rc1408446168@nixpkgs.nixlore.dev>
-References: <270735@nixpkgs.nixlore.dev> <270735.rc1408446168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Tue, 28 Nov 2023 21:39:02 +0000
+Message-ID: <270727.rc1408450552@nixpkgs.nixlore.dev>
+In-Reply-To: <270727.rc1408416741@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev> <270727.rc1408416741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270735#discussion_r1408450223
-X-GitHub-Login: nbsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1408450552
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -12740,6 +12740,13 @@
-> [...]
->    };
-> +  nbsp = {
-> +    email = "aoife@enby.space";
-> +    matrix = "@nbsp:enby.space";
-> +    github = "enbyspace";
-> +    githubId = 57151943;
-> +    name = "aoife cassidy";
-> +  };
+> diff --git a/nixos/modules/profiles/perlless.nix b/nixos/modules/profiles/perlless.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, ... }:
+> +
+> +{
+> +
+> +  # Disable switching to a new configuration. This is not a necessary
 
-sfr is me. i changed my username.
+Yes exactly

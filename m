@@ -1,31 +1,26 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package/Module request: sops-nix
-Date: Tue, 28 Nov 2023 18:36:50 +0000
-Message-ID: <270710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t-rex: add geospatial team to maintainers
+Date: Tue, 28 Nov 2023 18:36:56 +0000
+Message-ID: <270617.rc1408229168@nixpkgs.nixlore.dev>
+In-Reply-To: <270617.rc1408219094@nixpkgs.nixlore.dev>
+References: <270617@nixpkgs.nixlore.dev> <270617.rc1408219094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270710
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270617#discussion_r1408229168
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
- Atomic secret provisioning for NixOS based on sops
+> diff --git a/pkgs/servers/geospatial/t-rex/default.nix b/pkgs/servers/geospatial/t-rex/default.nix
+> @@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
+>      homepage = "https://t-rex.tileserver.ch/";
+>      changelog = "https://github.com/t-rex-tileserver/t-rex/blob/v${version}/CHANGELOG.md";
+>      license = licenses.mit;
+> -    maintainers = with maintainers; [ sikmir ];
+> +    maintainers = teams.geospatial.members;
+>      mainProgram = "t_rex";
+>      platforms = platforms.unix;
+>      broken = true;  # https://github.com/t-rex-tileserver/t-rex/issues/302
 
-**Metadata**
-
-* homepage URL: https://github.com/Mic92/sops-nix
-* source URL: https://github.com/Mic92/sops-nix
-* license: mit
-* platforms: linux
-
-**Priorities**
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/270710
+Yes, I agree. Do you want to do it in this PR or in a new one ?

@@ -1,72 +1,49 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmlstarlet: add autoreconfHook, fix cross compilation
-Date: Tue, 28 Nov 2023 04:32:04 +0000
-Message-ID: <270559.patch.0461296c62ba@nixpkgs.nixlore.dev>
-In-Reply-To: <270559@nixpkgs.nixlore.dev>
-References: <270559@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_coqPackages.gaia:_1.15_=E2=86=92_1.17?=
+Date: Tue, 28 Nov 2023 04:44:48 +0000
+Message-ID: <270560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270559/commits/0461296c62baf3a029b09c2ac39b2977acb24ad6
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270560
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/xml/xmlstarlet/default.nix | 31 +++++++++++++---------
- 1 file changed, 18 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/text/xml/xmlstarlet/default.nix b/pkgs/tools/text/xml/xmlstarlet/default.nix
-index 99c97452fe58..111e95c9508d 100644
---- a/pkgs/tools/text/xml/xmlstarlet/default.nix
-+++ b/pkgs/tools/text/xml/xmlstarlet/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchurl, pkg-config, libxml2, libxslt }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, autoreconfHook
-+, pkg-config
-+, libxml2
-+, libxslt
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "xmlstarlet";
-@@ -9,7 +16,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1jp737nvfcf6wyb54fla868yrr39kcbijijmjpyk4lrpyg23in0m";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
-   buildInputs = [ libxml2 libxslt ];
- 
-   patches = [
-@@ -17,18 +24,16 @@ stdenv.mkDerivation rec {
-     ./fix-incompatible-function-pointer.patch
-   ];
- 
--  preConfigure =
--    ''
--      export LIBXSLT_PREFIX=${libxslt.dev}
--      export LIBXML_PREFIX=${libxml2.dev}
--      export LIBXSLT_LIBS=$(pkg-config --libs libxslt libexslt)
--      export LIBXML_LIBS=$(pkg-config --libs libxml-2.0)
--    '';
-+  preConfigure = ''
-+    export LIBXSLT_PREFIX=${libxslt.dev}
-+    export LIBXML_PREFIX=${libxml2.dev}
-+    export LIBXSLT_LIBS=$($PKG_CONFIG --libs libxslt libexslt)
-+    export LIBXML_LIBS=$($PKG_CONFIG --libs libxml-2.0)
-+  '';
- 
--  postInstall =
--    ''
--      ln -s xml $out/bin/xmlstarlet
--    '';
-+  postInstall = ''
-+    ln -s xml $out/bin/xmlstarlet
-+  '';
- 
-   meta = {
-     description = "A command line tool for manipulating and querying XML data";
+Support for recent versions of Coq.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270560
+base-commit: 9fef199b2a79e66fd8fcb7f4b9730e641492a586

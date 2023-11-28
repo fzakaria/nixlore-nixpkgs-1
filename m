@@ -1,45 +1,30 @@
-From: "figsoda" <figsoda@pm.me>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tarpaulin: 0.27.1 -> 0.27.2
-Date: Tue, 28 Nov 2023 15:41:17 +0000
-Message-ID: <270672.patch.29175e613e20@nixpkgs.nixlore.dev>
-In-Reply-To: <270672@nixpkgs.nixlore.dev>
-References: <270672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caido: init at 0.29.2
+Date: Tue, 28 Nov 2023 15:41:46 +0000
+Message-ID: <270664.rc1407980629@nixpkgs.nixlore.dev>
+In-Reply-To: <270664.patch.98cddee95bf2@nixpkgs.nixlore.dev>
+References: <270664@nixpkgs.nixlore.dev> <270664.patch.98cddee95bf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270672/commits/29175e613e20bea94ffba87a310fd5ecfa492980
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270664#discussion_r1407980629
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/xd009642/tarpaulin/compare/0.27.1...0.27.2
+> diff --git a/pkgs/by-name/ca/caido/package.nix b/pkgs/by-name/ca/caido/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  pname = "caido";
+> +  version = "0.29.2";
+> +  name = "caido-desktop-linux-v${version}-e0f8102b";
+> +  nameExecutable = pname;
+> +  src = fetchurl {
+> +    url = "https://storage.googleapis.com/caido-releases/v${version}/${name}.AppImage";
+> +    name = "caido-${version}.AppImage";
+> +    sha256 = "sha256-4PgQK52LAX1zacmoUK0muIhrvFDF7anQ6sx35I+ErVs=";
 
-Changelog: https://github.com/xd009642/tarpaulin/blob/0.27.2/CHANGELOG.md
----
- pkgs/development/tools/analysis/cargo-tarpaulin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-index 8b74bb1d3994..0a36253630a3 100644
---- a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-+++ b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tarpaulin";
--  version = "0.27.1";
-+  version = "0.27.2";
- 
-   src = fetchFromGitHub {
-     owner = "xd009642";
-     repo = "tarpaulin";
-     rev = version;
--    hash = "sha256-Mr1thOGqpLcMUBbmD6YzU9WlyOvlPHSqyiU/wtb4edo=";
-+    hash = "sha256-NvpWWk/Rr1Hnekc8vrjmOXknRe9sUFQFwPi0obGfXEA=";
-   };
- 
--  cargoHash = "sha256-UrDyAS/SIrXWsYucmjj6URjqjjWB40wxLF0rXHmB2Tw=";
-+  cargoHash = "sha256-KuYh1td9O9rSnxtPSYX5zp4A71IQkUJDVR0VaIZOh7g=";
- 
-   nativeBuildInputs = [
-     pkg-config
+```suggestion
+    hash = "sha256-4PgQK52LAX1zacmoUK0muIhrvFDF7anQ6sx35I+ErVs=";
+```
+Use hash instead of sha256.

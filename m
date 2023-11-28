@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "romatthe" <romatthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steam: include ncurses6 in steam-fhs
-Date: Tue, 28 Nov 2023 05:01:17 +0000
-Message-ID: <270517.r1752021971@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 05:23:26 +0000
+Message-ID: <270517.c1829127433@nixpkgs.nixlore.dev>
 In-Reply-To: <270517@nixpkgs.nixlore.dev>
 References: <270517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270517#pullrequestreview-1752021971
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270517#issuecomment-1829127433
+X-GitHub-Login: romatthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This could be https://github.com/NixOS/nixpkgs/issues/89769 again - surfacing due to https://github.com/NixOS/nixpkgs/pull/263201 being merged recently.
-
-I noticed that the ncurses attr in nixpkgs is already ncurses 6 so this PR might not fix anything.
+Unfortunately I can't confirm if this is a recent regression or not, since I started playing the native version of CK3 again only a couple of days ago. I can only confirm that including ncurses6 in `extraPkgs` worked as a workaround.

@@ -1,55 +1,31 @@
-From: "apeschar" <apeschar@users.noreply.github.com>
+From: "Albert Peschar" <albert@peschar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: check for specialisation on target host
-Date: Tue, 28 Nov 2023 10:15:56 +0000
-Message-ID: <270600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild: check for specialisation on target host
+Date: Tue, 28 Nov 2023 10:15:57 +0000
+Message-ID: <270600.patch.7938a3aac079@nixpkgs.nixlore.dev>
+In-Reply-To: <270600@nixpkgs.nixlore.dev>
+References: <270600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270600/commits/7938a3aac079bcbfd8e5f1da1bc67076f72b0d1b
 X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When using `--build-host` and `--target-host` the system derivation is not built on the local host. That causes the check for the existence of the selected specialisation to fail.
-
-~~~
-error: specialisation not found: anything
-~~~
-
-This PR adjusts the file existence check to run on the target host where the file is actually needed.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270600
-base-commit: d03ae62edd9402b6ee0471cb1543e1e19585025e
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index 1868f6b2af1b..59ccb0b80450 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -788,7 +788,7 @@ if [[ "$action" = switch || "$action" = boot || "$action" = test || "$action" =
+     else
+         cmd+=("$pathToConfig/specialisation/$specialisation/bin/switch-to-configuration")
+ 
+-        if [[ ! -f "${cmd[-1]}" ]]; then
++        if ! targetHostCmd test -f "${cmd[-1]}"; then
+             log "error: specialisation not found: $specialisation"
+             exit 1
+         fi

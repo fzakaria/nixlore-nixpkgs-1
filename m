@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nextcloud-notify_push: 0.6.3 -> 0.6.5
-Date: Tue, 28 Nov 2023 15:07:10 +0000
-Message-ID: <269605.merged.1701184030@nixpkgs.nixlore.dev>
-In-Reply-To: <269605@nixpkgs.nixlore.dev>
-References: <269605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: 1.38.0 -> 1.40.0
+Date: Tue, 28 Nov 2023 15:14:34 +0000
+Message-ID: <269658.c1830049290@nixpkgs.nixlore.dev>
+In-Reply-To: <269658@nixpkgs.nixlore.dev>
+References: <269658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269605
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269658#issuecomment-1830049290
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as c9407db9a76531319e97fa50d35e9a02a6d47721.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3002

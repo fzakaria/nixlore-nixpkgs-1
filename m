@@ -1,33 +1,17 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: passthru.updateScript standardization
-Date: Tue, 28 Nov 2023 15:08:24 +0000
-Message-ID: <295028@nixpkgs.nixlore.dev>
+Subject: Re: Package set standardization
+Date: Tue, 28 Nov 2023 21:15:39 +0000
+Message-ID: <295031.c1988792811@nixpkgs.nixlore.dev>
+In-Reply-To: <295031@nixpkgs.nixlore.dev>
+References: <295031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295028
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295031#issuecomment-1988792811
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Issue description**
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Automatic package update scripts are rather fragmented. We have several ways of updating packages:
-- `passthru.updateScript` is the most universal at the moment
-- [nix-update](https://github.com/Mic92/nix-update/) is used by @r-ryantm, also calls `passthru.updateScript`. supports automatically updating certain `src` derivations
-- maintainers/scripts/update.nix calls `passthru.updateScript`, but is underdocumented
-- ad-hoc update scripts
-
-**Questions**
-
-- How do we handle multiple packages that need to be updated together (i.e package sets)?
-
-**Goal**
-
-Allow updating any auto-updatable package from a standard mechanism.
-
-List of packages with non-standard update scripts:
-- [sourcehut](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/version-management/sourcehut/update.sh)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/295028
+https://discourse.nixos.org/t/2023-11-28-nixpkgs-architecture-team-meeting-46/36171/1

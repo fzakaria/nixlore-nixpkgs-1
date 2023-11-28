@@ -1,49 +1,64 @@
-From: "nbsp" <nbsp@users.noreply.github.com>
+From: "aoife cassidy" <aoife@enby.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mus: change upstream src; migrate to by-name
-Date: Tue, 28 Nov 2023 21:31:07 +0000
-Message-ID: <270735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: sfr -> nbsp
+Date: Tue, 28 Nov 2023 21:31:08 +0000
+Message-ID: <270735.patch.2a3d97bcb083@nixpkgs.nixlore.dev>
+In-Reply-To: <270735@nixpkgs.nixlore.dev>
+References: <270735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270735/commits/2a3d97bcb08324c14a06c0861e05673a16690015
 X-GitHub-Login: nbsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-also changed my maintainer name from `sfr` to `nbsp`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270735
-base-commit: ad1d3762bb1e2c68a8232da6a43e2998f1daa69f
+ maintainers/maintainer-list.nix         | 14 +++++++-------
+ pkgs/applications/audio/mus/default.nix |  2 +-
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 141a79b38442..56685b5e3ba5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12740,6 +12740,13 @@
+     githubId = 1386642;
+     name = "Noah Brenowitz";
+   };
++  nbsp = {
++    email = "aoife@enby.space";
++    matrix = "@nbsp:enby.space";
++    github = "enbyspace";
++    githubId = 57151943;
++    name = "aoife cassidy";
++  };
+   ncfavier = {
+     email = "n@monade.li";
+     matrix = "@ncfavier:matrix.org";
+@@ -16354,13 +16361,6 @@
+       fingerprint = "7246 B6E1 ABB9 9A48 4395  FD11 DC26 B921 A9E9 DBDE";
+     }];
+   };
+-  sfr = {
+-    email = "sol@solfisher.com";
+-    matrix = "@sfr:enby.space";
+-    github = "solfisher";
+-    githubId = 57151943;
+-    name = "Sol Fisher Romanoff";
+-  };
+   sfrijters = {
+     email = "sfrijters@gmail.com";
+     github = "SFrijters";
+diff --git a/pkgs/applications/audio/mus/default.nix b/pkgs/applications/audio/mus/default.nix
+index 1235486ab554..bfd92760a1c3 100644
+--- a/pkgs/applications/audio/mus/default.nix
++++ b/pkgs/applications/audio/mus/default.nix
+@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
+     description = "a pretty good mpd client";
+     homepage = "https://sr.ht/~sfr/mus";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ sfr ];
++    maintainers = with maintainers; [ nbsp ];
+     mainProgram = "mus";
+   };
+ }

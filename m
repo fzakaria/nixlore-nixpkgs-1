@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Tue, 28 Nov 2023 09:56:49 +0000
-Message-ID: <269551.rc1407503055@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 10:06:01 +0000
+Message-ID: <269551.rc1407515336@nixpkgs.nixlore.dev>
 In-Reply-To: <269551.rc1406803344@nixpkgs.nixlore.dev>
 References: <269551@nixpkgs.nixlore.dev> <269551.rc1406803344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1407503055
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1407515336
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,22 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +  options = {
 > +    environment.ldso = mkOption {
 
-> . I could make `stub-ld` a package, but then the message would be set in very much the wrong place, imo.
+> Why? As mentioned, all it'd take to disable in my design would be
+> 
+> ```
+> config.environment.ldso.enable = false; # disable
+> ```
 
-I can see where you're coming from but, OTOH it's also a binary artifact built from some source code. That's a package to me, just like nix-ld.
-
-> Also, users would need to set 2 options to disable `stub-ld` instead of one (one for the main arch and one for 32bit).
-
-Why? As mentioned, all it'd take to disable in my design would be
-
-```
-config.environment.ldso.enable = false; # disable
-```
-
-Additionally, overriding a package is also simplified because you only need to set one option.
-
-> I also need to consider backward compatibility for `nix-ld` users, so that pretty much brings us back to the current implementation.
-
-Indeed looking at the nix-ld module, it does a bit more than setting the package.
-
-I still find it simpler to have this option this way such that you don't have to do the `environment.stub-ld.install = false;` dance in every ldso module.
+How would this work, though? keep in mind that `nix-ld` only replaces the elf loader for the main arch, and we still need to use the stub for 32bit even when `nix-ld` is installed.

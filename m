@@ -1,40 +1,58 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timg: 1.5.2 -> 1.5.3
-Date: Tue, 28 Nov 2023 15:16:14 +0000
-Message-ID: <270665.patch.1e1bd362e50c@nixpkgs.nixlore.dev>
-In-Reply-To: <270665@nixpkgs.nixlore.dev>
-References: <270665@nixpkgs.nixlore.dev>
+Subject: Split `lib` files and documentation by components: core, `systems`, module system
+Date: Tue, 28 Nov 2023 15:18:34 +0000
+Message-ID: <270666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270665/commits/1e1bd362e50cd3d8729a170b084340701bcdd550
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270666
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-https://github.com/hzeller/timg/releases/tag/v1.5.3
----
- pkgs/tools/graphics/timg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Issue
 
-diff --git a/pkgs/tools/graphics/timg/default.nix b/pkgs/tools/graphics/timg/default.nix
-index 43a2ae16ed34..2379e3c8188e 100644
---- a/pkgs/tools/graphics/timg/default.nix
-+++ b/pkgs/tools/graphics/timg/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "timg";
--  version = "1.5.2";
-+  version = "1.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "hzeller";
-     repo = "timg";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-e2Uy1jvS0+gdhto4Sgz6YlqEqXJ7KGUAA6iuixfvvJg=";
-+    hash = "sha256-u52ipc3I57ldKXjmXqFuIXIYIrs5c9TSvgs1HfIu44U=";
-   };
- 
-   buildInputs = [
+It's unclear which things belong together in `lib`, and which groups of people maintain what.
+Documentation is of varying quality and structure.
+
+### Proposal
+
+Move files such that the following directories contain the following sublibraries:
+
+- `lib/core/`: `attrsets`, `lists`, `strings`, etc.
+- `lib/module-system/` `options`, `modules`, `types`
+- `lib/systems/`: `systems`
+
+Maybe `generators` is also organizationally separate?
+
+### Notify maintainers
+
+Based on CODEOWNERS (which would be simplified by this proposal)
+
+/lib                        @infinisil
+/lib/systems                @alyssais @ericson2314 @amjoseph-nixpkgs
+/lib/generators.nix         @infinisil @Profpatsch
+/lib/cli.nix                @infinisil @Profpatsch
+/lib/debug.nix              @infinisil @Profpatsch
+/lib/asserts.nix            @infinisil @Profpatsch
+/lib/path.*                 @infinisil @fricklerhandwerk
+/lib/fileset                @infinisil
+/doc/functions/fileset.section.md @infinisil
+
+Can't believe I haven't ever added myself to the module system code owners.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270666

@@ -1,42 +1,31 @@
-From: "Diego B. Fernandez" <2291571+diegobfernandez@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] watchexec: 1.22.2 -> 1.23.0
-Date: Tue, 28 Nov 2023 15:56:51 +0000
-Message-ID: <270679.patch.6ba3ff14bc6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] nixos/x2goserver: Work with both Miller's sudo and sudo-rs
+Date: Tue, 28 Nov 2023 15:56:52 +0000
+Message-ID: <270679.patch.6f28ce985605@nixpkgs.nixlore.dev>
 In-Reply-To: <270679@nixpkgs.nixlore.dev>
 References: <270679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/6ba3ff14bc6af961a01d70155ed1cdd352c58f22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/6f28ce985605031e0d772fe7f4f4710bb92c07ad
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/watchexec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/x2goserver.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
-index a4d87973a242..2f470e4814ef 100644
---- a/pkgs/tools/misc/watchexec/default.nix
-+++ b/pkgs/tools/misc/watchexec/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "watchexec";
--  version = "1.22.2";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-dO1vIzjsBrrMQ0H3Yv4X5rYPlCrWSlPbFmyooaODPeo=";
-+    sha256 = "sha256-Lm0UWx4f57lo6rnolQp3x03tLYBsPgMx50RP3sKufek=";
+diff --git a/nixos/modules/services/networking/x2goserver.nix b/nixos/modules/services/networking/x2goserver.nix
+index 1242229a0b60..f1eba9fafc1c 100644
+--- a/nixos/modules/services/networking/x2goserver.nix
++++ b/nixos/modules/services/networking/x2goserver.nix
+@@ -160,5 +160,8 @@ in {
+     security.sudo.extraConfig = ''
+       Defaults  env_keep+=QT_GRAPHICSSYSTEM
+     '';
++    security.sudo-rs.extraConfig = ''
++      Defaults  env_keep+=QT_GRAPHICSSYSTEM
++    '';
    };
- 
--  cargoHash = "sha256-6bLY9m6g7hSlYI3KrLS3fN4ATRkkbtq3Wf5xqS1G30s=";
-+  cargoHash = "sha256-kkmELD9886/NRuYfAT9OTRa9CUNazdG4E9/D3djgk5E=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+ }

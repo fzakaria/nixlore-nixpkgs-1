@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Perlless Activation
-Date: Tue, 28 Nov 2023 22:53:49 +0000
-Message-ID: <270727.rc1408513479@nixpkgs.nixlore.dev>
-In-Reply-To: <270727.patch.60f529fc8277@nixpkgs.nixlore.dev>
-References: <270727@nixpkgs.nixlore.dev> <270727.patch.60f529fc8277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pubnub: 7.3.1 -> 7.3.2
+Date: Tue, 28 Nov 2023 22:55:23 +0000
+Message-ID: <270729.r1754095478@nixpkgs.nixlore.dev>
+In-Reply-To: <270729@nixpkgs.nixlore.dev>
+References: <270729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1408513479
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270729#pullrequestreview-1754095478
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/build-composefs-dump.py b/nixos/modules/system/etc/build-composefs-dump.py
-> @@ -0,0 +1,198 @@
-> [...]
-> +from typing import Any
-> +
-> +Attrs = dict[str, Any]
-> +
-> +
-> +class FileType(Enum):
-> +    directory = "4"
-> +    file = "10"
+Approved.
 
-We don't have some doc we can link to learn more about the details of this script?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

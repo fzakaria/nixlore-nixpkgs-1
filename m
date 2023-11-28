@@ -1,17 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qt6: 6.6.0 -> 6.6.1
-Date: Tue, 28 Nov 2023 02:45:28 +0000
-Message-ID: <270439.r1751774405@nixpkgs.nixlore.dev>
-In-Reply-To: <270439@nixpkgs.nixlore.dev>
-References: <270439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
+Date: Tue, 28 Nov 2023 02:48:35 +0000
+Message-ID: <270537.r1751776539@nixpkgs.nixlore.dev>
+In-Reply-To: <270537@nixpkgs.nixlore.dev>
+References: <270537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270439#pullrequestreview-1751774405
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#pullrequestreview-1751776539
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Can you split out the documentation updates into a separate PR?
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+Regarding `packagesFromDirectory`, I'd rather make this be unified with `pkgs/by-name` than a separate convention. The 2-letter prefix of `pkgs/by-name` should definitely be optional, and the ability to use files or directories only could also be optional.

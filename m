@@ -1,32 +1,30 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] build-support/release: deprecate phases
-Date: Tue, 28 Nov 2023 15:57:06 +0000
-Message-ID: <270679.patch.f20a95a86a9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] aws-sam-cli: add anthonyroussel to maintainers
+Date: Tue, 28 Nov 2023 15:57:07 +0000
+Message-ID: <270679.patch.896439cdcbb2@nixpkgs.nixlore.dev>
 In-Reply-To: <270679@nixpkgs.nixlore.dev>
 References: <270679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/f20a95a86a9c03be71445ae1788f68b8c8139c16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/896439cdcbb27d3e51287b51956d64edf88ee9f8
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/release/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/aws-sam-cli/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/release/default.nix b/pkgs/build-support/release/default.nix
-index d09f6c8568be..1cc6a5812f1f 100644
---- a/pkgs/build-support/release/default.nix
-+++ b/pkgs/build-support/release/default.nix
-@@ -88,7 +88,8 @@ rec {
-       preferLocalBuild = true;
-       _hydraAggregate = true;
- 
--      phases = [ "unpackPhase" "patchPhase" "installPhase" ];
-+      dontConfigure = true;
-+      dontBuild = true;
- 
-       patchPhase = lib.optionalString isNixOS ''
-         touch .update-on-nixos-rebuild
+diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
+index 311e44051d62..e8368a3ca76a 100644
+--- a/pkgs/development/tools/aws-sam-cli/default.nix
++++ b/pkgs/development/tools/aws-sam-cli/default.nix
+@@ -62,6 +62,6 @@ python3.pkgs.buildPythonApplication rec {
+     homepage = "https://github.com/awslabs/aws-sam-cli";
+     changelog = "https://github.com/aws/aws-sam-cli/releases/tag/v${version}";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ lo1tuma ];
++    maintainers = with maintainers; [ lo1tuma anthonyroussel ];
+   };
+ }

@@ -1,31 +1,19 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] mpv: remove env.NIX_LDFLAGS setting
-Date: Tue, 28 Nov 2023 16:41:34 +0000
-Message-ID: <270691.patch.390daad68ad8@nixpkgs.nixlore.dev>
-In-Reply-To: <270691@nixpkgs.nixlore.dev>
-References: <270691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.53.6 -> 0.53.8
+Date: Tue, 28 Nov 2023 16:43:26 +0000
+Message-ID: <270688.c1830273465@nixpkgs.nixlore.dev>
+In-Reply-To: <270688@nixpkgs.nixlore.dev>
+References: <270688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691/commits/390daad68ad8a469b8350c75ff14815d0d061dc7
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270688#issuecomment-1830273465
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Result of `nixpkgs-review pr 270688` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 88c54380346e..01a875d667b7 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -131,8 +131,6 @@ in stdenv'.mkDerivation (finalAttrs: {
-     ''
-   ];
- 
--  env.NIX_LDFLAGS = lib.optionalString x11Support "-lX11 -lXext ";
--
-   # Ensure we reference 'lib' (not 'out') of Swift.
-   preConfigure = lib.optionalString swiftSupport ''
-     export SWIFT_LIB_DYNAMIC="${lib.getLib swift.swift}/lib/swift/macosx"
+  1 package built:
+
+- terragrunt

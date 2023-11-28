@@ -1,42 +1,57 @@
-From: "Finn Behrens" <me@kloenk.de>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blahaj: enable mt by default and add static
-Date: Tue, 28 Nov 2023 10:55:31 +0000
-Message-ID: <270608.patch.ede013b98242@nixpkgs.nixlore.dev>
-In-Reply-To: <270608@nixpkgs.nixlore.dev>
-References: <270608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pg_featureserv: add geospatial team to maintainers
+Date: Tue, 28 Nov 2023 11:00:14 +0000
+Message-ID: <270609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270608/commits/ede013b9824228aa9d3bb121b9294bbd2e0bd374
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270609
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/blahaj/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/blahaj/default.nix b/pkgs/tools/misc/blahaj/default.nix
-index c0e591515cdf..a37d37bf4184 100644
---- a/pkgs/tools/misc/blahaj/default.nix
-+++ b/pkgs/tools/misc/blahaj/default.nix
-@@ -1,6 +1,10 @@
- { lib
-+, stdenv
- , crystal
- , fetchFromGitHub
-+  # https://crystal-lang.org/2019/09/06/parallelism-in-crystal/
-+, multithreading ? true
-+, static ? stdenv.hostPlatform.isStatic
- }:
- 
- crystal.buildCrystalPackage rec {
-@@ -14,6 +18,8 @@ crystal.buildCrystalPackage rec {
-     hash = "sha256-CmMF9jDKUo+c8dYc2UEHKdBDE4dgwExcRS5sSUsUJik=";
-   };
- 
-+  buildTargets = [ "${if static then "static" else "build"}${if multithreading then "_mt" else ""}" ];
-+
-   meta = with lib; {
-     description = "Gay sharks at your local terminal - lolcat-like CLI tool";
-     homepage = "https://blahaj.queer.software";
+Add Geospatial team to the list of package maintainers.
+
+The goal of Geospatial team is to improve collaboration and visibility across
+all geospatial packages.
+
+If you read this and you are interested in joining the team, you are very
+welcome to do that. Just submit PR with your name in the list of [Geospatial
+team members](https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-
+list.nix#L324). Thank you.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270609
+base-commit: 4b9f31c1048a54acc1cbeb902a925e2709cd26c7

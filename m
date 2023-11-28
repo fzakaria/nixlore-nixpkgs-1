@@ -1,46 +1,24 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dns-root-data: update B.root-servers.net addresses
-Date: Tue, 28 Nov 2023 14:42:21 +0000
-Message-ID: <270657.patch.e30be98231b2@nixpkgs.nixlore.dev>
-In-Reply-To: <270657@nixpkgs.nixlore.dev>
-References: <270657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ha-mqtt-discoverable: 0.12.0 -> 0.13.0
+Date: Tue, 28 Nov 2023 14:42:41 +0000
+Message-ID: <270640.c1829985361@nixpkgs.nixlore.dev>
+In-Reply-To: <270640@nixpkgs.nixlore.dev>
+References: <270640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270657/commits/e30be98231b26fd9277532d53803646716ed2d78
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270640#issuecomment-1829985361
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-resolver/-/merge_requests/1478
----
- pkgs/data/misc/dns-root-data/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 270640` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/misc/dns-root-data/default.nix b/pkgs/data/misc/dns-root-data/default.nix
-index abf945e9df55..1c6121473c74 100644
---- a/pkgs/data/misc/dns-root-data/default.nix
-+++ b/pkgs/data/misc/dns-root-data/default.nix
-@@ -6,11 +6,11 @@ let
-     # Original source https://www.internic.net/domain/named.root
-     # occasionally suffers from pointless hash changes,
-     # and having stable sources for older versions has advantages, too.
--    urls = map (prefix: prefix + "cc5e14a264912/etc/root.hints") [
-+    urls = map (prefix: prefix + "d9c96ae96f066a85d7/etc/root.hints") [
-       "https://gitlab.nic.cz/knot/knot-resolver/raw/"
-       "https://raw.githubusercontent.com/CZ-NIC/knot-resolver/"
-     ];
--    sha256 = "0vdrff4l8s8grif52dnh091s8qydhh88k25zqd9rj66sf1qwcwxl";
-+    hash = "sha256-4lG/uPnNHBNIZ/XIeDM1w3iukrpeW0JIjTnGSwkJ8U4=";
-   };
- 
-   rootKey = ./root.key;
-@@ -20,7 +20,7 @@ in
- 
- stdenv.mkDerivation {
-   pname = "dns-root-data";
--  version = "2019-01-11";
-+  version = "2023-11-27";
- 
-   buildCommand = ''
-     mkdir $out
+  6 packages built:
+
+- ha-mqtt-discoverable-cli
+- ha-mqtt-discoverable-cli.dist
+- python310Packages.ha-mqtt-discoverable
+- python310Packages.ha-mqtt-discoverable.dist
+- python311Packages.ha-mqtt-discoverable
+- python311Packages.ha-mqtt-discoverable.dist

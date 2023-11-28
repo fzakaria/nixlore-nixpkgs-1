@@ -1,51 +1,28 @@
-From: "HungryJoe" <HungryJoe@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: tectonic
-Date: Tue, 28 Nov 2023 19:29:54 +0000
-Message-ID: <270718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hybridreverb2: 2.1.2 -> 2.1.2-unstable-2021-12-19
+Date: Tue, 28 Nov 2023 19:32:59 +0000
+Message-ID: <270612.r1753735228@nixpkgs.nixlore.dev>
+In-Reply-To: <270612@nixpkgs.nixlore.dev>
+References: <270612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270718
-X-GitHub-Login: HungryJoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270612#pullrequestreview-1753735228
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Approved.
 
-Steps to reproduce the behavior:
-1. `nix shell nixpkgs#tectonic` on x86_64-darwin
+Thanks a lot!
 
-### Build log
-https://gist.github.com/HungryJoe/c12df677b81b73b26f33ca9afffaa617
+Result of `nixpkgs-review pr 270612` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Notify maintainers
+  4 packages built:
 
- @lluchs @doronbehar
+- hybridreverb2
+- jconvolver
+- jconvolver.bin
+- jconvolver.doc
 
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 22.6.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixpkgs"`
- - channels(user): `"nixpkgs-23.05-darwin-23.05-darwin"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-
-**Please note** that the above `macOS` version contradicts the rest of my system, which claims I'm on `macOS 13.6.1`.
-
-### Priorities
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/270718
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>

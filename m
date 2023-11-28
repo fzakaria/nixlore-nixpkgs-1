@@ -1,43 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripgrep: 14.0.1 -> 14.0.2
-Date: Tue, 28 Nov 2023 03:32:11 +0000
-Message-ID: <270551.patch.e274d5a6c23e@nixpkgs.nixlore.dev>
-In-Reply-To: <270551@nixpkgs.nixlore.dev>
-References: <270551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anyrun: init at 0-unstable-2023-12-01
+Date: Tue, 28 Nov 2023 03:34:57 +0000
+Message-ID: <270197.rc1407041940@nixpkgs.nixlore.dev>
+In-Reply-To: <270197.rc1405705153@nixpkgs.nixlore.dev>
+References: <270197@nixpkgs.nixlore.dev> <270197.rc1405705153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270551/commits/e274d5a6c23e8e9fab5f24a1cc71d6994e74f4b2
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270197#discussion_r1407041940
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/BurntSushi/ripgrep/compare/14.0.1...14.0.2
----
- pkgs/tools/text/ripgrep/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/an/anyrun/package.nix b/pkgs/by-name/an/anyrun/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    pango
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    darwin.apple_sdk.frameworks.Security
+> +  ] ++ lib.optionals stdenv.isLinux [
+> +    wayland
+> +  ];
+> +
+> +  preFixup = ''
 
-diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
-index 9e1512342ab9..c7809209414c 100644
---- a/pkgs/tools/text/ripgrep/default.nix
-+++ b/pkgs/tools/text/ripgrep/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ripgrep";
--  version = "14.0.1";
-+  version = "14.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "BurntSushi";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-yVRjOwifxjxuvuwF2d7QCNb7PaT3ELoGP34T2RE1ZVY=";
-+    hash = "sha256-r0o2hT5t4x7fmVVxE3x+vHQnEzY9E4nvLyZ4DDNCY9o=";
-   };
- 
--  cargoSha256 = "sha256-c4rJYZkAa8vqw3/ccOjGMoyzqq7CVDAMOme9/ORmx9M=";
-+  cargoHash = "sha256-J7vEeHSCQ4xbKMUOQ/lCcnnwmnKaz7neOvrY1pAVtXg=";
- 
-   nativeBuildInputs = [ installShellFiles ]
-     ++ lib.optional withPCRE2 pkg-config;
+It seems that building without plugins breaks the program, unfortunately

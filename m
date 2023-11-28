@@ -1,27 +1,29 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Perlless Activation
-Date: Tue, 28 Nov 2023 21:39:56 +0000
-Message-ID: <270727.rc1408451241@nixpkgs.nixlore.dev>
-In-Reply-To: <270727.rc1408419388@nixpkgs.nixlore.dev>
-References: <270727@nixpkgs.nixlore.dev> <270727.rc1408419388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mus: change upstream src; migrate to by-name
+Date: Tue, 28 Nov 2023 21:42:15 +0000
+Message-ID: <270735.rc1408453207@nixpkgs.nixlore.dev>
+In-Reply-To: <270735.rc1408446168@nixpkgs.nixlore.dev>
+References: <270735@nixpkgs.nixlore.dev> <270735.rc1408446168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1408451241
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270735#discussion_r1408453207
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/etc-overlay.section.md b/nixos/doc/manual/development/etc-overlay.section.md
-> @@ -0,0 +1,28 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -12740,6 +12740,13 @@
 > [...]
-> +
-> +```nix
-> +system.etc.overlay.mutable = false;
-> +```
-> +
-> +The overlay is atomically replaced during system switch. However, files that
-> +have been modified will NOT be overwritten. This is the biggest change compare
-> +to the perl-based system.
+>    };
+> +  nbsp = {
+> +    email = "aoife@enby.space";
+> +    matrix = "@nbsp:enby.space";
+> +    github = "enbyspace";
+> +    githubId = 57151943;
+> +    name = "aoife cassidy";
+> +  };
 
-Yes. I'll add that example to the docs.
+@otavio Please note `githubId` has not changed: https://caius.github.io/github_id/#enbyspace. I can also personally attest this to be a simple name change as claimed.
+
+@enbyspace was never `@sfr` on github, they were @solfisher.

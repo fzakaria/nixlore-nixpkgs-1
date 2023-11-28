@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.35.25-beta -> 0.36.0
-Date: Tue, 28 Nov 2023 09:24:56 +0000
-Message-ID: <269098.c1829416852@nixpkgs.nixlore.dev>
-In-Reply-To: <269098@nixpkgs.nixlore.dev>
-References: <269098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-testinfra: 9.0.0 -> 10.0.0
+Date: Tue, 28 Nov 2023 09:36:06 +0000
+Message-ID: <269496.r1752442518@nixpkgs.nixlore.dev>
+In-Reply-To: <269496@nixpkgs.nixlore.dev>
+References: <269496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269098#issuecomment-1829416852
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269496#pullrequestreview-1752442518
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/adding-an-overlay-on-something-else-than-nixpkgs/36151/1
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,41 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qovery-cli: 0.74.3 -> 0.74.4
-Date: Tue, 28 Nov 2023 22:49:35 +0000
-Message-ID: <270750.patch.b5514083094a@nixpkgs.nixlore.dev>
-In-Reply-To: <270750@nixpkgs.nixlore.dev>
-References: <270750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonic-server: fix build with clang 12+
+Date: Tue, 28 Nov 2023 22:49:42 +0000
+Message-ID: <270634.rc1408510753@nixpkgs.nixlore.dev>
+In-Reply-To: <270634.patch.8347558cbad5@nixpkgs.nixlore.dev>
+References: <270634@nixpkgs.nixlore.dev> <270634.patch.8347558cbad5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270750/commits/b5514083094a1f532fc654edb1190ad6cf81f587
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270634#discussion_r1408510753
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Qovery/qovery-cli/compare/refs/tags/v0.74.3...v0.74.4
+> diff --git a/pkgs/servers/search/sonic-server/default.nix b/pkgs/servers/search/sonic-server/default.nix
+> @@ -30,6 +30,11 @@ rustPlatform.buildRustPackage rec {
+>      })
+>    ];
+>  
+> +  # Work around https://github.com/NixOS/nixpkgs/issues/166205.
+> +  env = lib.optionalAttrs stdenv.cc.isClang {
+> +    NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
+> +  };
 
-Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v0.74.4
----
- pkgs/tools/admin/qovery-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+stdenv.cc.isClang can be true while stdenv.cc.libxx is null so i've been using `(stdenv.cc.libcxx != null)` as the check.
+```console
+nix-repl> builtins.currentSystem
+"x86_64-linux"
+nix-repl> clang16Stdenv.cc.libcxx
+null
+nix-repl> clang16Stdenv.cc.isClang
+true
+```
 
-diff --git a/pkgs/tools/admin/qovery-cli/default.nix b/pkgs/tools/admin/qovery-cli/default.nix
-index 0c87e74dbafe..67f863198d09 100644
---- a/pkgs/tools/admin/qovery-cli/default.nix
-+++ b/pkgs/tools/admin/qovery-cli/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "qovery-cli";
--  version = "0.74.3";
-+  version = "0.74.4";
- 
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = "qovery-cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2FgNH8EVIi4ifkURp2Znh8cPpgsW3m9rJGa7bJr86ZI=";
-+    hash = "sha256-QWXb4JBT/MgAsUyn4zaeSaauUDjV1b9mb7JYaoS2oqg=";
-   };
- 
-   vendorHash = "sha256-ilEG1relXYEFPR++oq35qcvnIcXkP4HRAjqxYr3U3XM=";
+also `NIX_LDFLAGS` will link `-lc++abi` into everything it builds, there seem to be various things getting built by cargo in this package so this could be undesirable.

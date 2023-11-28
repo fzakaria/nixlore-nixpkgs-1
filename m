@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Tue, 28 Nov 2023 21:15:31 +0000
-Message-ID: <269551.c1830759553@nixpkgs.nixlore.dev>
-In-Reply-To: <269551@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Ensure all jobset attributes evaluate, and check that in CT
+Date: Tue, 28 Nov 2023 21:15:33 +0000
+Message-ID: <269356.c1830759597@nixpkgs.nixlore.dev>
+In-Reply-To: <269356@nixpkgs.nixlore.dev>
+References: <269356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1830759553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356#issuecomment-1830759597
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] xfce.xfce4-whiskermenu-plugin: 2.8.1 -> 2.8.2
-Date: Tue, 28 Nov 2023 12:35:24 +0000
-Message-ID: <270629.merged.1701174924@nixpkgs.nixlore.dev>
-In-Reply-To: <270629@nixpkgs.nixlore.dev>
-References: <270629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] geph: add cacert to provide certificates during fetches
+Date: Tue, 28 Nov 2023 12:35:33 +0000
+Message-ID: <270630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270629
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270630
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 411915218e1cc8dfbcee7f176f8dc5fb1ed72e78.
+Bot-based backport to `release-23.11`, triggered by a label in #269099.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270630
+base-commit: 411915218e1cc8dfbcee7f176f8dc5fb1ed72e78

@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] prometheus-restic-exporter: init at 1.4.0
-Date: Tue, 28 Nov 2023 16:02:23 +0000
-Message-ID: <270475.rc1408012133@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 16:02:39 +0000
+Message-ID: <270475.rc1408012618@nixpkgs.nixlore.dev>
 In-Reply-To: <270475.patch.d1f031cbbdca@nixpkgs.nixlore.dev>
 References: <270475@nixpkgs.nixlore.dev> <270475.patch.d1f031cbbdca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270475#discussion_r1408012133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270475#discussion_r1408012618
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,114 @@
 > [...]
 > +      description = lib.mdDoc ''
-> +        repository to monitor.
+> +        Read the repository password from a file.
 > +      '';
-> +      example = "sftp:backup@192.168.1.100:/backups/example";
+> +      example = "/etc/nixos/restic-password";
 > +    };
 > +
-> +    passwordFile = mkOption {
-> +      type = types.str;
+> +    environmentFile = mkOption {
+> +      type = with types; nullOr str;
 
 ```suggestion
-      type = types.path;
+      type = with types; nullOr path;
 ```

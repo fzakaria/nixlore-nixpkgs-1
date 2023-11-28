@@ -1,195 +1,51 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alephone: 1.6.2 -> 1.7
-Date: Tue, 28 Nov 2023 15:41:07 +0000
-Message-ID: <270671.patch.8a964fa955c6@nixpkgs.nixlore.dev>
-In-Reply-To: <270671@nixpkgs.nixlore.dev>
-References: <270671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-tarpaulin: 0.27.1 -> 0.27.2
+Date: Tue, 28 Nov 2023 15:41:16 +0000
+Message-ID: <270672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270671/commits/8a964fa955c65b8577df0734eabc43334452bbbd
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270672
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alephone/package.nix | 151 ++++++++++++++++-----------
- 1 file changed, 92 insertions(+), 59 deletions(-)
+Diff: https://github.com/xd009642/tarpaulin/compare/0.27.1...0.27.2
 
-diff --git a/pkgs/by-name/al/alephone/package.nix b/pkgs/by-name/al/alephone/package.nix
-index 1bf732e446bf..44349b7621e5 100644
---- a/pkgs/by-name/al/alephone/package.nix
-+++ b/pkgs/by-name/al/alephone/package.nix
-@@ -1,72 +1,104 @@
--{ lib, stdenv, fetchurl, alsa-lib, boost, curl, ffmpeg_4, icoutils, libGLU
--, libmad, libogg, libpng, libsndfile, libvorbis, lua, miniupnpc, pkg-config
--, SDL2, SDL2_image, SDL2_net, SDL2_ttf, speex, zziplib, zlib, makeWrapper
--, makeDesktopItem, unzip, alephone }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, alsa-lib
-+, boost
-+, curl
-+, ffmpeg_4
-+, icoutils
-+, libGLU
-+, libmad
-+, libogg
-+, libpng
-+, libsndfile
-+, libvorbis
-+, lua
-+, makeDesktopItem
-+, makeWrapper
-+, miniupnpc
-+, openal
-+, pkg-config
-+, SDL2
-+, SDL2_image
-+, SDL2_net
-+, SDL2_ttf
-+, speex
-+, unzip
-+, zlib
-+, zziplib
-+, alephone
-+}:
- 
--let
--  self = stdenv.mkDerivation rec {
--    outputs = [ "out" "icons" ];
--    pname = "alephone";
--    version = "1.6.2";
-+stdenv.mkDerivation (finalAttrs: {
-+  outputs = [ "out" "icons" ];
-+  pname = "alephone";
-+  version = "1.7";
- 
--    src = fetchurl {
--      url = let date = "20230529";
-+  src = fetchurl {
-+    url =
-+      let date = "20231125";
-       in "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-${date}/AlephOne-${date}.tar.bz2";
--      sha256 = "sha256-UqhZvOMOxU4W0eLRRTQvGXaqTpWD5KIdXULClHW7Iyc=";
--    };
-+    sha256 = "sha256-qRHmtkzPi6PKeAzoMPdSbboiilG+L2fCXvXXu3vIchs=";
-+  };
- 
--    nativeBuildInputs = [ pkg-config icoutils ];
-+  nativeBuildInputs = [ pkg-config icoutils ];
- 
--    buildInputs = [
--      alsa-lib
--      boost
--      curl
--      ffmpeg_4
--      libGLU
--      libmad
--      libsndfile
--      libogg
--      libpng
--      libvorbis
--      lua
--      miniupnpc
--      SDL2
--      SDL2_image
--      SDL2_net
--      SDL2_ttf
--      speex
--      zziplib
--      zlib
--    ];
-+  buildInputs = [
-+    alsa-lib
-+    boost
-+    curl
-+    ffmpeg_4
-+    libGLU
-+    libmad
-+    libogg
-+    libpng
-+    libsndfile
-+    libvorbis
-+    lua
-+    miniupnpc
-+    openal
-+    SDL2
-+    SDL2_image
-+    SDL2_net
-+    SDL2_ttf
-+    speex
-+    zlib
-+    zziplib
-+  ];
- 
--    configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ];
--    makeFlags = [ "AR:=$(AR)" ];
-+  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ];
-+  makeFlags = [ "AR:=$(AR)" ];
- 
--    enableParallelBuilding = true;
-+  enableParallelBuilding = true;
- 
--    postInstall = ''
--      mkdir $icons
--      icotool -x -i 5 -o $icons Resources/Windows/*.ico
--      pushd $icons
--      for x in *_5_48x48x32.png; do
--        mv $x ''${x%_5_48x48x32.png}.png
--      done
--      popd
--    '';
-+  postInstall = ''
-+    mkdir $icons
-+    icotool -x -i 5 -o $icons Resources/Windows/*.ico
-+    pushd $icons
-+    for x in *_5_48x48x32.png; do
-+      mv $x ''${x%_5_48x48x32.png}.png
-+    done
-+    popd
-+  '';
- 
--    meta = with lib; {
--      description =
--        "Aleph One is the open source continuation of Bungie’s Marathon 2 game engine";
--      homepage = "https://alephone.lhowon.org/";
--      license = with licenses; [ gpl3 ];
--      maintainers = with maintainers; [ ehmry ];
--      platforms = platforms.linux;
--    };
-+  meta = {
-+    description =
-+      "Aleph One is the open source continuation of Bungie’s Marathon 2 game engine";
-+    homepage = "https://alephone.lhowon.org/";
-+    license = [ lib.licenses.gpl3 ];
-+    maintainers = with lib.maintainers; [ ehmry ];
-+    platforms = lib.platforms.linux;
-   };
- 
--in self // {
--  makeWrapper = { pname, desktopName, version, zip, meta
--    , icon ? alephone.icons + "/alephone.png", ... }@extraArgs:
-+  passthru.makeWrapper =
-+    { pname
-+    , desktopName
-+    , version
-+    , zip
-+    , meta
-+    , icon ? alephone.icons + "/alephone.png"
-+    , ...
-+    }@extraArgs:
-     stdenv.mkDerivation ({
-       inherit pname version;
- 
-@@ -96,7 +128,8 @@ in self // {
-     } // extraArgs // {
-       meta = alephone.meta // {
-         license = lib.licenses.free;
-+        mainProgram = pname;
-         hydraPlatforms = [ ];
-       } // meta;
-     });
--}
-+})
+Changelog: https://github.com/xd009642/tarpaulin/blob/0.27.2/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270672
+base-commit: 3f28473e6e22123700468090c69cb2ac5d088c23

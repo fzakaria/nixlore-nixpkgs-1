@@ -1,25 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
-Date: Tue, 28 Nov 2023 08:05:35 +0000
-Message-ID: <270429.rc1407365068@nixpkgs.nixlore.dev>
-In-Reply-To: <270429.patch.e126469d4775@nixpkgs.nixlore.dev>
-References: <270429@nixpkgs.nixlore.dev> <270429.patch.e126469d4775@nixpkgs.nixlore.dev>
+Subject: Re: TexText: does not work with Inkscape
+Date: Tue, 28 Nov 2023 08:15:50 +0000
+Message-ID: <270509.c1829309788@nixpkgs.nixlore.dev>
+In-Reply-To: <270509@nixpkgs.nixlore.dev>
+References: <270509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#discussion_r1407365068
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270509#issuecomment-1829309788
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-> @@ -40,4 +38,4 @@
->      license = licenses.gpl3;
->      maintainers = with maintainers; [ justinas ];
->    };
-> -})
-> +}))
-
-```suggestion
-})
-```
+hmm, it opens pretty much instantly for me on current nixos-unstable (5a09cb4b393d58f9ed0d9ca1555016a8543c2ac8). Do you see any error messages in the terminal where you opened Inkscape?

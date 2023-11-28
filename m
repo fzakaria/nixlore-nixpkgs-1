@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update moto and dependency py-partiql-parser to latest versions
-Date: Mon, 27 Nov 2023 23:28:09 +0000
-Message-ID: <269922.c1828798807@nixpkgs.nixlore.dev>
-In-Reply-To: <269922@nixpkgs.nixlore.dev>
-References: <269922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/systemd-timesyncd: tmpfiles.rules -> tmpfiles.settings
+Date: Tue, 28 Nov 2023 00:48:21 +0000
+Message-ID: <270000.merged.1701132501@nixpkgs.nixlore.dev>
+In-Reply-To: <270000@nixpkgs.nixlore.dev>
+References: <270000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269922#issuecomment-1828798807
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270000
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #270516
+Merged into master as 6a70cde59e7be09dc19c3c402b356c03adfef634.

@@ -1,42 +1,49 @@
-From: "lgoette" <git@lasse-goette.de>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pulseaudio: set permission of pulse home directory
-Date: Tue, 28 Nov 2023 15:52:27 +0000
-Message-ID: <270677.patch.d14a788127e6@nixpkgs.nixlore.dev>
-In-Reply-To: <270677@nixpkgs.nixlore.dev>
-References: <270677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] screenly-cli: init at 0.2.3
+Date: Tue, 28 Nov 2023 15:53:57 +0000
+Message-ID: <270678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270677/commits/d14a788127e6587425bc61ff7aa81560ec67a81f
-X-GitHub-Login: lgoette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270678
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #114399
----
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
- nixos/modules/config/pulseaudio.nix               | 1 +
- 2 files changed, 3 insertions(+)
+## Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 6c697b580838..f25999f607d9 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -35,3 +35,5 @@ In addition to numerous new and upgraded packages, this release has the followin
-   non-child processes. This means you will not be able to attach gdb to an
-   existing process, but will need to start that process from gdb (so it is a
-   child). Or you can set `boot.kernel.sysctl."kernel.yama.ptrace_scope"` to 0.
-+
-+- The `hardware.pulseaudio` module now sets permission of pulse user home directory to 755 when running in "systemWide" mode. It fixes [issue 114399](https://github.com/NixOS/nixpkgs/issues/114399).
-diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
-index 80ff6c1aabf7..b10edeb75604 100644
---- a/nixos/modules/config/pulseaudio.nix
-+++ b/nixos/modules/config/pulseaudio.nix
-@@ -305,6 +305,7 @@ in {
-         extraGroups = [ "audio" ];
-         description = "PulseAudio system service user";
-         home = stateDir;
-+        homeMode = "755";
-         createHome = true;
-         isSystemUser = true;
-       };
+Adds the screenly-cli package at 0.2.3. Also adds @vpetersson as a maintainer of the package, who is one of the founders of Screenly and will co-maintain the package. I put this together for him as it's their first, and will help them until they're capable on their own!
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270678
+base-commit: 44b6679edff3c6b4780e429473c24b97c882e3fd

@@ -1,46 +1,79 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "octodi" <octodi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caido: init at 0.29.2
-Date: Tue, 28 Nov 2023 15:13:23 +0000
-Message-ID: <270664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caido: init at 0.29.2
+Date: Tue, 28 Nov 2023 15:13:24 +0000
+Message-ID: <270664.patch.98cddee95bf2@nixpkgs.nixlore.dev>
+In-Reply-To: <270664@nixpkgs.nixlore.dev>
+References: <270664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270664/commits/98cddee95bf2ae2bb25623d3859379dfea155059
 X-GitHub-Login: octodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Removed OZONE flags as it not an electron app
 
-Added caido a [A lightweight web security auditing toolkit.](https://caido.io/)
+Added changelog
 
-https://github.com/caido/caido
+Added WEBKIT_DISABLE_COMPOSITING_MODE env variable
 
-Related to https://github.com/NixOS/nixpkgs/issues/81418
+Added mainProgram and sourceProvenance
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: Fabian Affolter <mail@fabian-affolter.ch>
+Co-Authored-By: Arthur <150680976+arthsmn@users.noreply.github.com>
+Co-Authored-By: Peder Bergebakken Sundt <pbsds@hotmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270664
-base-commit: 6e62521155cd3b4cdf6b49ecacf63db2a0cacc73
+ pkgs/by-name/ca/caido/package.nix | 43 +++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/ca/caido/package.nix
+
+diff --git a/pkgs/by-name/ca/caido/package.nix b/pkgs/by-name/ca/caido/package.nix
+new file mode 100644
+index 000000000000..f7da4eaef797
+--- /dev/null
++++ b/pkgs/by-name/ca/caido/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, fetchurl
++, appimageTools
++, makeWrapper
++}:
++
++let
++  pname = "caido";
++  version = "0.29.2";
++  src = fetchurl {
++    url = "https://storage.googleapis.com/caido-releases/v${version}/caido-desktop-linux-v${version}-e0f8102b.AppImage";
++    hash = "sha256-4PgQK52LAX1zacmoUK0muIhrvFDF7anQ6sx35I+ErVs=";
++  };
++  appimageContents = appimageTools.extractType2 { inherit pname src version; };
++
++in appimageTools.wrapType2 {
++  inherit pname src version;
++
++  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ [ pkgs.libthai ];
++
++  extraInstallCommands = ''
++    mv $out/bin/${pname}-${version} $out/bin/${pname}
++    install -m 444 -D ${appimageContents}/caido.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/caido.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++    install -m 444 -D ${appimageContents}/caido.png \
++      $out/share/icons/hicolor/512x512/apps/caido.png
++    source "${makeWrapper}/nix-support/setup-hook"
++    wrapProgram $out/bin/${pname} \
++      --set WEBKIT_DISABLE_COMPOSITING_MODE 1
++  '';
++
++  meta = with lib; {
++    description = "A lightweight web security auditing toolkit";
++    homepage = "https://caido.io/";
++    changelog = "https://github.com/caido/caido/releases/tag/v${version}";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ octodi ];
++    mainProgram = "caido";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    platforms = [ "x86_64-linux" ];
++  };
++}

@@ -1,17 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.gentools: switch to pyproject; fix build
-Date: Tue, 28 Nov 2023 09:13:49 +0000
-Message-ID: <270590.c1829397699@nixpkgs.nixlore.dev>
-In-Reply-To: <270590@nixpkgs.nixlore.dev>
-References: <270590@nixpkgs.nixlore.dev>
+Subject: Allow disabling binary packages via config flag
+Date: Tue, 28 Nov 2023 09:24:20 +0000
+Message-ID: <270593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270590#issuecomment-1829397699
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270593
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Change looks good to me.
+## Issue description
 
-thanks for the additional cleanups!
+When reviewing core changes using the likes of `nixpkgs-review`, I must wait through the download of a bunch of binary packages that I don't want to have to care about.
+
+We should have an option that makes eval of binary packages error out like unfree or broken packages. Disabled by default of course.
+
+nixpkgs-review could implement that on their own by filtering the paths based on meta attributes but I think a solution in Nixpkgs would be simpler.
+
+cc @risicle
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270593

@@ -1,39 +1,41 @@
-From: "K900" <me@0upti.me>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] kontact: add all the plugins to the wrapper
-Date: Tue, 28 Nov 2023 15:57:21 +0000
-Message-ID: <270679.patch.b662f3b6a711@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] cinnamon.mint-artwork: 1.7.6 -> 1.7.7
+Date: Tue, 28 Nov 2023 15:57:22 +0000
+Message-ID: <270679.patch.9e6fbe3bfd7f@nixpkgs.nixlore.dev>
 In-Reply-To: <270679@nixpkgs.nixlore.dev>
 References: <270679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/b662f3b6a711aecd3ef0fd99c1e879123aa7ebf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/9e6fbe3bfd7fb46f5a3a0f86f65ebc40895d5190
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See debian/changelog for what is changed.
 ---
- pkgs/applications/kde/kontact.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/desktops/cinnamon/mint-artwork/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/kde/kontact.nix b/pkgs/applications/kde/kontact.nix
-index b8ccd9415efb..2218e19c231a 100644
---- a/pkgs/applications/kde/kontact.nix
-+++ b/pkgs/applications/kde/kontact.nix
-@@ -4,7 +4,8 @@
-   qtwebengine,
-   kcmutils, kcrash, kdbusaddons, kparts, kwindowsystem,
-   akonadi, grantleetheme, kontactinterface, kpimtextedit,
--  mailcommon, libkdepim, pimcommon
-+  mailcommon, libkdepim, pimcommon,
-+  akregator, kaddressbook, kmail, knotes, korganizer, zanshin
- }:
+diff --git a/pkgs/desktops/cinnamon/mint-artwork/default.nix b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+index 11db728d4ae6..4025bb570fb8 100644
+--- a/pkgs/desktops/cinnamon/mint-artwork/default.nix
++++ b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+@@ -7,14 +7,14 @@
  
- mkDerivation {
-@@ -21,5 +22,6 @@ mkDerivation {
-     kcmutils kcrash kdbusaddons kparts kwindowsystem
-     akonadi grantleetheme kontactinterface kpimtextedit
-     mailcommon libkdepim pimcommon
-+    akregator kaddressbook kmail knotes korganizer zanshin
-   ];
- }
+ stdenv.mkDerivation rec {
+   pname = "mint-artwork";
+-  version = "1.7.6";
++  version = "1.7.7";
+ 
+   src = fetchurl {
+     urls = [
+       "http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
+-      "https://web.archive.org/web/20231010134817/http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
++      "https://web.archive.org/web/20231123132622/http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
+     ];
+-    hash = "sha256-u1hD0q67bKYKv/xMqqgxA6660v03xjVL4X7zxnNwGf8=";
++    hash = "sha256-FwhZmquT+tByqBIhsoLQOtqsbkp+v4eWIoFenVlgCGc=";
+   };
+ 
+   nativeBuildInputs = [

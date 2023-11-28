@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add "Organizing packages with callPackage" chapter
-Date: Tue, 28 Nov 2023 22:22:43 +0000
-Message-ID: <270696.rc1408490564@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 22:24:23 +0000
+Message-ID: <270696.rc1408492326@nixpkgs.nixlore.dev>
 In-Reply-To: <270696.patch.9edc010c01b9@nixpkgs.nixlore.dev>
 References: <270696@nixpkgs.nixlore.dev> <270696.patch.9edc010c01b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270696#discussion_r1408490564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270696#discussion_r1408492326
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/using/organizing.chapter.md b/doc/using/organizing.chapter.md
 > @@ -0,0 +1,96 @@
-> +# Organizing packages with callPackage {#chap-organizing}
+> [...]
+> +::: {.note}
+> +`pkgs.newScope` is used to construct the new scope's `callPackage` function. When `pkgs.newScope` is called with a set of extra arguments for `callPackage` to use, it returns a new [`callPackage` function](#sec-callpackage). `pkgs.newScope` is defined roughly like this:
 > +
-> +You can use [`stdenv.mkDerivation`](#sec-using-stdenv) to build packages, but it quickly becomes cumbersome when managing more than a small handful of packages. Nixpkgs provides a number of tools to help build and manage large sets of packages which depend on each other or on the Nixpkgs package set.
+> +```nix
+> +newScope = extra: lib.callPackageWith (pkgs // extra)
+> +```
 > +
-> +## callPackage {#sec-callpackage}
+> +The [`lib.extends`](#function-library-lib.fixedPoints.extends) fixed-point function is used to pass the newly constructed scope (`self`) to `newScope` while making the `callPackage` function produced by `newScope` available in `self` when the scope is being constructed.
 
-The first section here should be on `callPackageWith`, because that shows how the scope of `callPackage` comes into being.
+This seems to be an implementation detail of the library function, and confused me as of why this is important to know here if we're supposed to get informed on what's there to deal with packages.
+
+ ```suggestion
+```

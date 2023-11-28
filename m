@@ -1,20 +1,39 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ykis-0-0" <ykis-0-0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: set 29 as default version and remove 28
-Date: Tue, 28 Nov 2023 06:10:11 +0000
-Message-ID: <270558.c1829180874@nixpkgs.nixlore.dev>
-In-Reply-To: <270558@nixpkgs.nixlore.dev>
-References: <270558@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_xpra_4.4.6_=E2=86=92_5.0.3?=
+Date: Tue, 28 Nov 2023 06:43:50 +0000
+Message-ID: <270566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270558#issuecomment-1829180874
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270566
+X-GitHub-Login: ykis-0-0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About build failure on x86_64-linux:
-- AUCTeX 13.2 can[1] be built using Emacs 29.  However, bumping to that version causes a new build error.  Help is welcome since I am not familiar with AUCTeX.  Note that it is `pkgs.auctex`, not `pkgs.emacs.pkgs.auctex`.  I am not sure if it is necessary to have two separate auctex packages.
-- `emacspeak` can be built using Emacs 29 since 57.0.  See https://github.com/NixOS/nixpkgs/pull/270555.
-- `anki-editor-view`, `fixed-page-mode`, `flycheck-cfn` and `ox-leanpub` fail to build because of wrong hash of `src`.  These are not caused by this PR.
+- Package name: `xpra`
+- Latest released version: `5.0.3`
 
-[1]: https://git.savannah.gnu.org/cgit/auctex.git/commit/?id=19a2607b423f0a0eeb7530e3123cb3b70ccacd6f
+- Current version on the unstable channel: `4.4.6`
+- Current version on the stable/release channel: `4.4.4`
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@offlinehacker
+@numinit
+@mvnetbiz
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+**Priorities**
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270566

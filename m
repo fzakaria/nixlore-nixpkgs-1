@@ -1,27 +1,23 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: add "Organizing packages with callPackage" chapter
-Date: Tue, 28 Nov 2023 21:02:14 +0000
-Message-ID: <270696.rc1408416257@nixpkgs.nixlore.dev>
-In-Reply-To: <270696.patch.9edc010c01b9@nixpkgs.nixlore.dev>
-References: <270696@nixpkgs.nixlore.dev> <270696.patch.9edc010c01b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Tue, 28 Nov 2023 21:02:48 +0000
+Message-ID: <270727.rc1408416741@nixpkgs.nixlore.dev>
+In-Reply-To: <270727.patch.8710a27bc6dc@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev> <270727.patch.8710a27bc6dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270696#discussion_r1408416257
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1408416741
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/using/organizing.chapter.md b/doc/using/organizing.chapter.md
-> @@ -0,0 +1,76 @@
-> [...]
-> +  my-cool-program = pkgs.callPackage ./my-cool-program.nix { inherit my-cool-library; };
-> +}
-> +```
+> diff --git a/nixos/modules/profiles/perlless.nix b/nixos/modules/profiles/perlless.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, ... }:
 > +
-> +This quickly becomes frustrating, so Nixpkgs provides a tool to extend `callPackage` with custom packages, [`lib.mkScope`](#function-library-lib.customisation.makeScope). We can rewrite the previous example with `mkScope` like this, replacing `pkgs.callPackage` with `self.callPackage`:
+> +{
 > +
-> +```nix
-> +lib.mkScope pkgs.newScope (self: {
+> +  # Disable switching to a new configuration. This is not a necessary
 
-It would also be worthwhile to say something about `pkgs.newScope`.
+Does this mean `nixos-rebuild switch` will not work?

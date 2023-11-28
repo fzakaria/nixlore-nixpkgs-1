@@ -1,15 +1,23 @@
-From: "simonzkl" <simonzkl@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-direnv should not bundle nix
-Date: Tue, 28 Nov 2023 22:21:59 +0000
-Message-ID: <270741.c1830852495@nixpkgs.nixlore.dev>
-In-Reply-To: <270741@nixpkgs.nixlore.dev>
-References: <270741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: add "Organizing packages with callPackage" chapter
+Date: Tue, 28 Nov 2023 22:22:43 +0000
+Message-ID: <270696.rc1408490564@nixpkgs.nixlore.dev>
+In-Reply-To: <270696.patch.9edc010c01b9@nixpkgs.nixlore.dev>
+References: <270696@nixpkgs.nixlore.dev> <270696.patch.9edc010c01b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270741#issuecomment-1830852495
-X-GitHub-Login: simonzkl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270696#discussion_r1408490564
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess you could go with the reproducability angle that `nix-direnv` should always be bundled with the known-working version of `nix`. But I would argue that it's far worse to have your system managed by two (widely) different versions of nix.
+> diff --git a/doc/using/organizing.chapter.md b/doc/using/organizing.chapter.md
+> @@ -0,0 +1,96 @@
+> +# Organizing packages with callPackage {#chap-organizing}
+> +
+> +You can use [`stdenv.mkDerivation`](#sec-using-stdenv) to build packages, but it quickly becomes cumbersome when managing more than a small handful of packages. Nixpkgs provides a number of tools to help build and manage large sets of packages which depend on each other or on the Nixpkgs package set.
+> +
+> +## callPackage {#sec-callpackage}
+
+The first section here should be on `callPackageWith`, because that shows how the scope of `callPackage` comes into being.

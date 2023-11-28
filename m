@@ -1,50 +1,45 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/slskd: option fixes
-Date: Tue, 28 Nov 2023 14:07:28 +0000
-Message-ID: <270646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/slskd: allow omitting username from yaml config
+Date: Tue, 28 Nov 2023 14:07:29 +0000
+Message-ID: <270646.patch.fe086b47c67e@nixpkgs.nixlore.dev>
+In-Reply-To: <270646@nixpkgs.nixlore.dev>
+References: <270646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270646/commits/fe086b47c67e221503d6a948555011f1583bac01
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- allow omitting `services.slskd.settings.soulseek.username`: if the user chooses to omit the username here, slskd will read it from `SLSKD_SLSK_USERNAME` via `enviromentFile`.
-- fix that `services.slskd.nginx.enable = false` was incorrectly enabling nginx.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+some users may prefer to specify this in the env file, as per
+<https://github.com/slskd/slskd/blob/master/docs/config.md#username-and-password>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270646
-base-commit: 8b4fc300088c831db9e09ee3e999f98745b17031
+ nixos/modules/services/web-apps/slskd.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/slskd.nix b/nixos/modules/services/web-apps/slskd.nix
+index 33353a59440c..eb9d68f23fc0 100644
+--- a/nixos/modules/services/web-apps/slskd.nix
++++ b/nixos/modules/services/web-apps/slskd.nix
+@@ -41,7 +41,8 @@ in {
+       type = path;
+       description = ''
+         Path to a file containing secrets.
+-        It must at least contain the variable `SLSKD_SLSK_PASSWORD`
++        It must at least contain the variable `SLSKD_SLSK_PASSWORD`,
++        and if `services.slskd.settings.soulseek.username == null` then `SLSKD_SLSK_USERNAME` too.
+       '';
+     };
+ 
+@@ -67,8 +68,9 @@ in {
+ 
+           soulseek = {
+             username = mkOption {
+-              type = str;
++              type = types.nullOr str;
+               description = "Username on the Soulseek Network";
++              default = null;
+             };
+             listen_port = mkOption {
+               type = port;

@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus-restic-exporter: init at 1.4.0
-Date: Tue, 28 Nov 2023 16:59:16 +0000
-Message-ID: <270475.r1753287369@nixpkgs.nixlore.dev>
-In-Reply-To: <270475@nixpkgs.nixlore.dev>
-References: <270475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
+Date: Tue, 28 Nov 2023 17:06:41 +0000
+Message-ID: <270537.c1830312522@nixpkgs.nixlore.dev>
+In-Reply-To: <270537@nixpkgs.nixlore.dev>
+References: <270537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270475#pullrequestreview-1753287369
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#issuecomment-1830312522
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here are some suggestions :grin:
+Split the documentation updates into #270696.

@@ -1,42 +1,36 @@
-From: "lxsameer" <lxsameer@users.noreply.github.com>
+From: "Sameer Rahmani" <lxsameer@gnu.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm: Stop using the native llvm-tblgen when buildPlatform can execute hostPlatform
-Date: Tue, 28 Nov 2023 13:39:16 +0000
-Message-ID: <270638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm: Stop using the native llvm-tblgen when buildPlatform can execute hostPlatform
+Date: Tue, 28 Nov 2023 13:39:17 +0000
+Message-ID: <270638.patch.3e98eb5e2aaf@nixpkgs.nixlore.dev>
+In-Reply-To: <270638@nixpkgs.nixlore.dev>
+References: <270638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270638/commits/3e98eb5e2aaf33a3d8a4d506ed299f3d8474397d
 X-GitHub-Login: lxsameer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, we changed the llvm-tblgen to the native llvm-tblgen and marked the build as cross compilation if the host and build platform weren't the same. But in some cases that the build platform can execute the host platform binaries, it will cause a relink of binaries that can lead to a failure. For example, when we're targeting Musl from a glibc build platform.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I've tried this patch on when cross compiling to musl with stdenv set to musl and useLLvm.
-
+Previously, we change the llvm-tblgen to the native llvm-tblgen and mark
+the build as cross compilation if the host and build platform weren't the same.
+But some cases that the build platform can execute the host platform binaries,
+it will cause a relink of binaries that can lead to a failure. For example
+when we're targeting Musl from a glibc build platform.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270638
-base-commit: 3d515defdb7dd0ffac5f54039c0874cc0d086f0b
+ pkgs/development/compilers/llvm/16/llvm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/16/llvm/default.nix b/pkgs/development/compilers/llvm/16/llvm/default.nix
+index 9994076bbdab..0908fc16c2c0 100644
+--- a/pkgs/development/compilers/llvm/16/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/16/llvm/default.nix
+@@ -330,7 +330,7 @@ in
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+     (

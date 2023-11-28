@@ -1,19 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-unit: init at 2.18.0
-Date: Tue, 28 Nov 2023 14:20:41 +0000
-Message-ID: <269583.c1829938430@nixpkgs.nixlore.dev>
-In-Reply-To: <269583@nixpkgs.nixlore.dev>
-References: <269583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.bismuth: Fix generated JS
+Date: Tue, 28 Nov 2023 14:34:53 +0000
+Message-ID: <269995.c1829966676@nixpkgs.nixlore.dev>
+In-Reply-To: <269995@nixpkgs.nixlore.dev>
+References: <269995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269583#issuecomment-1829938430
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269995#issuecomment-1829966676
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269583` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- nix-unit
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3001

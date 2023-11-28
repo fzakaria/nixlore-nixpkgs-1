@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Systemd netboot
-Date: Tue, 28 Nov 2023 14:36:06 +0000
-Message-ID: <270611.r1753059192@nixpkgs.nixlore.dev>
-In-Reply-To: <270611@nixpkgs.nixlore.dev>
-References: <270611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.1.15 -> 3.1.18
+Date: Tue, 28 Nov 2023 14:41:41 +0000
+Message-ID: <270643.c1829983552@nixpkgs.nixlore.dev>
+In-Reply-To: <270643@nixpkgs.nixlore.dev>
+References: <270643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270611#pullrequestreview-1753059192
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270643#issuecomment-1829983552
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please take a look at https://github.com/NixOS/nixpkgs/pull/233707. Part of the boot failure is due to depends not being honored.
+Result of `nixpkgs-review pr 270643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- checkov
+- checkov.dist

@@ -1,27 +1,25 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Tue, 28 Nov 2023 10:12:37 +0000
-Message-ID: <269551.rc1407523890@nixpkgs.nixlore.dev>
-In-Reply-To: <269551.rc1406770078@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev> <269551.rc1406770078@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 10:44:51 +0000
+Message-ID: <269551.rc1407565442@nixpkgs.nixlore.dev>
+In-Reply-To: <269551.patch.94a3c1758268@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev> <269551.patch.94a3c1758268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1407523890
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1407565442
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/ldso.nix b/nixos/modules/config/ldso.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +      (mkIf pkgs.stdenv.isx86_64 (if isNull config.environment.ldso32 then [
-> +        "r /${libDir32}/${ldsoBasename32} - - - - -"
-> +      ] else [
-> +        "d /${libDir32} 0755 root root - -"
-> +        "L+ /${libDir32}/${ldsoBasename32} - - - - ${config.environment.ldso32}"
-> +      ]))
-> +    ];
-> +  };
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -89,6 +89,10 @@ rec {
+>          # is why we use the more obscure "bfd" and not "binutils" for this
+>          # choice.
+>          else                                     "bfd";
+> +      # The standard lib directory name on *other* implementations of this system, not nixpkgs'
+> +      libDir = if final.isLinux && (final.isx86_64 || final.isMips64 || final.isPower64)
+> +               then "lib64"
+> +               else "lib";
 
-I'd rather make it easy for the user at the expense of the module's readability than the other way around. This exact model of a nullable path option is already used for, e.g. `/usr/bin/env`, and seems intuitive enough.
+@roberth is this fine to have in lib?

@@ -1,45 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Jeremy" <jtbx@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] jql: 7.0.6 -> 7.0.7
-Date: Tue, 28 Nov 2023 15:58:04 +0000
-Message-ID: <270679.patch.81b063bee896@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] soju: 0.6.2 -> 0.7.0
+Date: Tue, 28 Nov 2023 15:58:05 +0000
+Message-ID: <270679.patch.dfae7c080586@nixpkgs.nixlore.dev>
 In-Reply-To: <270679@nixpkgs.nixlore.dev>
 References: <270679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/81b063bee896d05495d2b461a1ffc4e90d901051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270679/commits/dfae7c0805861efba0afbd2f2d48324358e07ad4
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yamafaktory/jql/compare/jql-v7.0.6...jql-v7.0.7
-
-Changelog: https://github.com/yamafaktory/jql/releases/tag/jql-v7.0.7
 ---
- pkgs/development/tools/jql/default.nix | 6 +++---
+ pkgs/applications/networking/soju/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/jql/default.nix b/pkgs/development/tools/jql/default.nix
-index 3d7226fbb149..45edbfa2da56 100644
---- a/pkgs/development/tools/jql/default.nix
-+++ b/pkgs/development/tools/jql/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/applications/networking/soju/default.nix b/pkgs/applications/networking/soju/default.nix
+index d4e6d7a393f2..f8d6e3044314 100644
+--- a/pkgs/applications/networking/soju/default.nix
++++ b/pkgs/applications/networking/soju/default.nix
+@@ -7,16 +7,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "jql";
--  version = "7.0.6";
-+  version = "7.0.7";
+ buildGoModule rec {
+   pname = "soju";
+-  version = "0.6.2";
++  version = "0.7.0";
  
-   src = fetchFromGitHub {
-     owner = "yamafaktory";
-     repo = pname;
-     rev = "jql-v${version}";
--    hash = "sha256-gRRYUn5XQp6QHhI6+ZjXqLq7wfUZ8PiUgQSXBMu8uns=";
-+    hash = "sha256-qqHErXJpW+G3nvZb8tRCB9ne+vt/5+bVArDa2purgEw=";
+   src = fetchFromSourcehut {
+     owner = "~emersion";
+     repo = "soju";
+     rev = "v${version}";
+-    hash = "sha256-Icz6oIXLnLe75zuB8Q862I1ado5GpGZBJezrH7F7EJs=";
++    hash = "sha256-nzaYa4h+UZcP6jqFHxVjgQ/F3q9aOeOPgVKFWBy6Fag=";
    };
  
--  cargoHash = "sha256-Fv7CWCuV6LUXqDSCxE4JLdUdKyDUSBX/KybfM6VfRss=";
-+  cargoHash = "sha256-Qmxob7YczhzFGRlB6dV58OXXhwhGXfrtBiCk+dm9iFE=";
+-  vendorHash = "sha256-iT/QMm6RM6kvw69Az+aLTtBuaCX7ELAiYlj5wXAtBd4=";
++  vendorHash = "sha256-JLght6bOrtc/VP3tfQboASa68VL2GGBTdK02DOC5EQk=";
  
-   meta = with lib; {
-     description = "A JSON Query Language CLI tool built with Rust";
+   nativeBuildInputs = [
+     installShellFiles

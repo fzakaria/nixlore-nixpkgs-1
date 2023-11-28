@@ -1,51 +1,64 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-23.11] dnf5: 5.1.7 -> 5.1.8, re-enable tests, add man pages, fix hash
-Date: Tue, 28 Nov 2023 21:29:30 +0000
-Message-ID: <270734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dnf5: 5.1.7 -> 5.1.8
+Date: Tue, 28 Nov 2023 21:29:31 +0000
+Message-ID: <270734.patch.8eac21272a37@nixpkgs.nixlore.dev>
+In-Reply-To: <270734@nixpkgs.nixlore.dev>
+References: <270734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270734/commits/8eac21272a37ead3b210e513fdbc342e8fee3a6b
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Adding `libyaml`, as the following output was observed:
 
-Backporting PRs https://github.com/NixOS/nixpkgs/pull/269512 and https://github.com/NixOS/nixpkgs/pull/270669
+dnf5> -- Checking for module 'modulemd-2.0>=2.11.2'
+dnf5> --   Found modulemd-2.0, version 2.15.0
+dnf5> Package yaml-0.1 was not found in the pkg-config search path.
+dnf5> Perhaps you should add the directory containing `yaml-0.1.pc'
+dnf5> to the PKG_CONFIG_PATH environment variable
+dnf5> Package 'yaml-0.1', required by 'modulemd-2.0', not found
 
-Supersedes https://github.com/NixOS/nixpkgs/pull/270148
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+(cherry picked from commit 0890159e5c99068cc54c235a169f7a85ea8bf2d5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270734
-base-commit: 9afc2703f6ac3fa8640a3e4484a12862e0876773
+ pkgs/tools/package-management/dnf5/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/dnf5/default.nix b/pkgs/tools/package-management/dnf5/default.nix
+index 97c9ba29b6a7..d33bc6b5100c 100644
+--- a/pkgs/tools/package-management/dnf5/default.nix
++++ b/pkgs/tools/package-management/dnf5/default.nix
+@@ -14,6 +14,7 @@
+ , libsmartcols
+ , libsolv
+ , libxml2
++, libyaml
+ , pcre2
+ , rpm
+ , sdbus-cpp
+@@ -25,13 +26,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dnf5";
+-  version = "5.1.7";
++  version = "5.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "rpm-software-management";
+     repo = "dnf5";
+     rev = finalAttrs.version;
+-    hash = "sha256-SXgl4YFWl1A3N2/IkDftvBl6Rwhnymxe8AqqaekGHTc=";
++    hash = "sha256-4ht2KraWKL774QPfZz1OgAuFtPVsMis9WiDS+QFP8JY=";
+   };
+ 
+   nativeBuildInputs = [ cmake createrepo_c gettext help2man pkg-config ];
+@@ -44,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libsmartcols
+     libsolv
+     libxml2
++    libyaml
+     pcre2.dev
+     rpm
+     sdbus-cpp

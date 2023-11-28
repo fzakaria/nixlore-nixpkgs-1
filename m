@@ -1,46 +1,50 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] darwin.linux-builder: Disable evaluation
-Date: Tue, 28 Nov 2023 16:47:31 +0000
-Message-ID: <270693.patch.42d2ec6b04ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/system.disableInstallerTools: Do define options without effect
+Date: Tue, 28 Nov 2023 16:47:32 +0000
+Message-ID: <270693.patch.61609b59eead@nixpkgs.nixlore.dev>
 In-Reply-To: <270693@nixpkgs.nixlore.dev>
 References: <270693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270693/commits/42d2ec6b04eda050b0d8c7c537b8e13b71be623d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270693/commits/61609b59eeadd08716feef795f74cf980bf401d1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A remote builder does not need to evaluate anything, so let's trim
-it down to (eventually) save some space, and make the purpose of
-the builder clear.
+These won't cause anything to appear in toplevel.
 
-Users should evaluate on the host instead.
-
-(cherry picked from commit 66b29137978dcca809ffdfba8d9d7d7f7f6a114b)
+(cherry picked from commit 64b587e3e22dc078cd4c73d2d8f5331d8321ae65)
 ---
- nixos/modules/profiles/macos-builder.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ nixos/modules/installer/tools/tools.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
-index d48afed18f7e..5454b29f2eb9 100644
---- a/nixos/modules/profiles/macos-builder.nix
-+++ b/nixos/modules/profiles/macos-builder.nix
-@@ -103,6 +103,16 @@ in
-     # server that QEMU provides (normally 10.0.2.3)
-     networking.nameservers = [ "8.8.8.8" ];
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index 15e10128ac9a..9ccc76a82c95 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -130,7 +130,7 @@ in
+     '';
+   };
  
-+    # The linux builder is a lightweight VM for remote building; not evaluation.
-+    nix.channel.enable = false;
-+    # remote builder uses `nix-daemon` (ssh-ng:) or `nix-store --serve` (ssh:)
-+    # --force: do not complain when missing
-+    # TODO: install a store-only nix
-+    #       https://github.com/NixOS/rfcs/blob/master/rfcs/0134-nix-store-layer.md#detailed-design
-+    environment.extraSetup = ''
-+      rm --force $out/bin/{nix-instantiate,nix-build,nix-shell,nix-prefetch*,nix}
-+    '';
+-  config = lib.mkIf (config.nix.enable && !config.system.disableInstallerTools) {
++  config = lib.mkMerge [ (lib.mkIf (config.nix.enable && !config.system.disableInstallerTools) {
+ 
+     system.nixos-generate-config.configuration = mkDefault ''
+       # Edit this configuration file to define what should be installed on
+@@ -257,10 +257,13 @@ in
+ 
+     documentation.man.man-db.skipPackages = [ nixos-version ];
+ 
++  })
 +
-     nix.settings = {
-       auto-optimise-store = true;
++  # These may be used in auxiliary scripts (ie not part of toplevel), so they are defined unconditionally.
++  ({
+     system.build = {
+       inherit nixos-install nixos-generate-config nixos-option nixos-rebuild nixos-enter;
+     };
+-
+-  };
++  })];
  
+ }

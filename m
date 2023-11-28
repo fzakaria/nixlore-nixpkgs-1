@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] requestly: 1.5.12 -> 1.5.13
-Date: Tue, 28 Nov 2023 20:56:51 +0000
-Message-ID: <270732.patch.5fcbd30b8bda@nixpkgs.nixlore.dev>
-In-Reply-To: <270732@nixpkgs.nixlore.dev>
-References: <270732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdcron: fix build by correcting a C function conflict in nokogiri
+Date: Tue, 28 Nov 2023 20:58:38 +0000
+Message-ID: <270725.c1830735223@nixpkgs.nixlore.dev>
+In-Reply-To: <270725@nixpkgs.nixlore.dev>
+References: <270725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270732/commits/5fcbd30b8bda90fef3bddbbdd93d60cf28e5a5c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270725#issuecomment-1830735223
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/requestly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/requestly/default.nix b/pkgs/tools/networking/requestly/default.nix
-index 3a4128c0806d..b23336e6d0e9 100644
---- a/pkgs/tools/networking/requestly/default.nix
-+++ b/pkgs/tools/networking/requestly/default.nix
-@@ -5,11 +5,11 @@
- 
- let
-   pname = "requestly";
--  version = "1.5.12";
-+  version = "1.5.13";
- 
-   src = fetchurl {
-     url = "https://github.com/requestly/requestly-desktop-app/releases/download/v${version}/Requestly-${version}.AppImage";
--    hash = "sha256-HM3+j9E67J1bAklnDtSN5/rOK9Wn7N7h+qlPKR/E8Ns=";
-+    hash = "sha256-DSOZBVBjIYO8BG3o7AUsH7h2KvSPlp9Lj9d3OwvBhfQ=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+Actually, I figured out how I can achieve this by following the steps [here](https://releases.nixos.org/nix/nix-0.16/build/565033/download/1/manual/index.html#id494024), but in my test, `patch` happily applies the file. I'm not sure what the difference during the Nix build is, so I'm even more stumped now.
+```
+[user@nixos:/tmp/build/source]$ patch -p1 < /home/[...]/nixpkgs/pkgs/tools/audio/mpdcron/fix-canonicalize-conflict-with-glibc.patch
+patching file ext/nokogiri/xml_document.c
+```

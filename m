@@ -1,31 +1,23 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: add "Organizing packages with callPackage" chapter
-Date: Tue, 28 Nov 2023 22:28:44 +0000
-Message-ID: <270696.rc1408495764@nixpkgs.nixlore.dev>
-In-Reply-To: <270696.patch.a772f1b8c153@nixpkgs.nixlore.dev>
-References: <270696@nixpkgs.nixlore.dev> <270696.patch.a772f1b8c153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Tue, 28 Nov 2023 22:31:09 +0000
+Message-ID: <270727.rc1408497561@nixpkgs.nixlore.dev>
+In-Reply-To: <270727.rc1408416741@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev> <270727.rc1408416741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270696#discussion_r1408495764
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1408497561
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -149,7 +149,17 @@ rec {
-> [...]
->    */
-> -  callPackageWith = autoArgs: fn: args:
-> +  callPackageWith =
-> +    # Extra arguments that should be passed to all packages.
-> +    # This is usually set to `pkgs` itself so that package names can be used as
-> +    # function arguments.
-> +    autoArgs:
-> +    # A function that produces a package, or a path to a file containing such a function.
+> diff --git a/nixos/modules/profiles/perlless.nix b/nixos/modules/profiles/perlless.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, ... }:
+> +
+> +{
+> +
+> +  # Disable switching to a new configuration. This is not a necessary
 
-```suggestion
-    # A function that takes an attribute set, or a path to a file containing such a function.
-```
-
-Packages are entirely irrelevant here.
+We already have an appliance profile. That's why I added the comment above the code. It's not a necessary limitation of the perlless profile but just a current one because switch-to-configuration has not been rewritten yet.

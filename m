@@ -1,15 +1,24 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pinocchio: 2.6.20 -> 2.6.21
-Date: Tue, 28 Nov 2023 16:00:29 +0000
-Message-ID: <270649.closed.1701187229@nixpkgs.nixlore.dev>
-In-Reply-To: <270649@nixpkgs.nixlore.dev>
-References: <270649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rl-2311: Link to blog post on the file set library
+Date: Tue, 28 Nov 2023 16:01:49 +0000
+Message-ID: <270628.c1830155264@nixpkgs.nixlore.dev>
+In-Reply-To: <270628@nixpkgs.nixlore.dev>
+References: <270628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270649
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270628#issuecomment-1830155264
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-270628-to-release-23.11 origin/release-23.11
+cd .worktree/backport-270628-to-release-23.11
+git switch --create backport-270628-to-release-23.11
+git cherry-pick -x ec54fee3b5c9d4ec0f635f6b63689742fc8b4bcc
+```

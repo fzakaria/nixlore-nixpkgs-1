@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-tqdm: init at 4.66.0.5
-Date: Tue, 28 Nov 2023 14:20:53 +0000
-Message-ID: <270435.merged.1701181253@nixpkgs.nixlore.dev>
-In-Reply-To: <270435@nixpkgs.nixlore.dev>
-References: <270435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/clamav: ensure freshclam starts first
+Date: Tue, 28 Nov 2023 14:21:31 +0000
+Message-ID: <270290.merged.1701181291@nixpkgs.nixlore.dev>
+In-Reply-To: <270290@nixpkgs.nixlore.dev>
+References: <270290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270435
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270290
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdba516867b8522af43eeabde1ba3bfb494d9007.
+Merged into master as d97d2fb271e4d9d0f86cf704c6d9fb3aa851d80d.

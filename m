@@ -1,46 +1,55 @@
-From: "Colin" <colin@uninsane.org>
+From: "apeschar" <apeschar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fractal: enable gstreamer-good support
-Date: Tue, 28 Nov 2023 10:09:48 +0000
-Message-ID: <270599.patch.200c0e5e4b8c@nixpkgs.nixlore.dev>
-In-Reply-To: <270599@nixpkgs.nixlore.dev>
-References: <270599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: check for specialisation on target host
+Date: Tue, 28 Nov 2023 10:15:56 +0000
+Message-ID: <270600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270599/commits/200c0e5e4b8ced0a75086fbcaf68ac721c811ad9
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270600
+X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gstreamer-good was in the old `fractal` 4.x package, seems to have been
-overlooked in the upgrade to fractal 5. providing this enables fractal to
-play inline video -- else the following output is observed for messages
-containing video:
+## Description of changes
 
-```
-ERROR fractal::components::video_player::imp: Error playing video: Error from element /GstPlayBin:playbin/GstURIDecodeBin:uridecodebin0: Your GStreamer installation is missing a plug-in.
-Your GStreamer installation is missing a plug-in.
-../gst/playback/gsturidecodebin.c(1049): no_more_pads_full (): /GstPlayBin:playbin/GstURIDecodeBin:uridecodebin0:
-no suitable plugins found:
-../gst/playback/gstdecodebin2.c(4704): gst_decode_bin_expose (): /GstPlayBin:playbin/GstURIDecodeBin:uridecodebin0/GstDecodeBin:decodebin0:
-no suitable plugins found:
-Missing decoder: Quicktime (video/quicktime, variant=(string)iso)
-```
+When using `--build-host` and `--target-host` the system derivation is not built on the local host. That causes the check for the existence of the selected specialisation to fail.
 
-(cherry picked from commit aeb5204b5c66ed60bdfda0fe01669bd1bebaa87a)
+~~~
+error: specialisation not found: anything
+~~~
+
+This PR adjusts the file existence check to run on the target host where the file is actually needed.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- .../networking/instant-messengers/fractal/default.nix            | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-index d0723653e159..fd96316a0943 100644
---- a/pkgs/applications/networking/instant-messengers/fractal/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-@@ -72,6 +72,7 @@ stdenv.mkDerivation rec {
-     gstreamer
-     gst-plugins-base
-     gst-plugins-bad
-+    gst-plugins-good
-   ]);
- 
-   passthru = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/270600
+base-commit: d03ae62edd9402b6ee0471cb1543e1e19585025e

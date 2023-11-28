@@ -1,26 +1,27 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_xpra_4.4.6_=E2=86=92_5.0.3?=
-Date: Tue, 28 Nov 2023 21:00:15 +0000
-Message-ID: <270566.c1830737443@nixpkgs.nixlore.dev>
-In-Reply-To: <270566@nixpkgs.nixlore.dev>
-References: <270566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: add "Organizing packages with callPackage" chapter
+Date: Tue, 28 Nov 2023 21:01:22 +0000
+Message-ID: <270696.rc1408415449@nixpkgs.nixlore.dev>
+In-Reply-To: <270696.patch.9edc010c01b9@nixpkgs.nixlore.dev>
+References: <270696@nixpkgs.nixlore.dev> <270696.patch.9edc010c01b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270566#issuecomment-1830737443
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270696#discussion_r1408415449
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got a branch that would close this issue and update xpra to 5.0.3, the UI currently works as expected and a connection over SSH is possible however I've encountered an issue running `xpra start` and `xpra shadow`. The error output is similar to what can be found in some other python applications.
+> diff --git a/doc/using/organizing.chapter.md b/doc/using/organizing.chapter.md
+> @@ -0,0 +1,76 @@
+> [...]
+> +# The `rec` keyword is generally discouraged; read on for more.
+> +rec {
+> +  my-cool-library = pkgs.callPackage ./my-cool-library.nix { };
+> +  my-cool-program = pkgs.callPackage ./my-cool-program.nix { inherit my-cool-library; };
+> +}
+> +```
+> +
+> +This quickly becomes frustrating, so Nixpkgs provides a tool to extend `callPackage` with custom packages, [`lib.mkScope`](#function-library-lib.customisation.makeScope). We can rewrite the previous example with `mkScope` like this, replacing `pkgs.callPackage` with `self.callPackage`:
 
-```
-using systemd-run to wrap 'seamless' xpra server subcommand
-Running scope as unit: run-r239b2f65c1ec4d0c83c6e85763601465.scope
-  File "/nix/store/jvmlmr8ibpg48q28yw4fwv7dax3wj22h-xpra-5.0.3/bin/xpra", line 1
-    ELF
-SyntaxError: source code cannot contain null bytes
-```
-
-
-I'll look into patching this and see if I can push this further.
+It would be nice to define what a scope is here.

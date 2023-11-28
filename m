@@ -1,50 +1,57 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox: move page size patch to buildMozillaMach
-Date: Tue, 28 Nov 2023 22:26:23 +0000
-Message-ID: <270744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: move page size patch to buildMozillaMach
+Date: Tue, 28 Nov 2023 22:26:24 +0000
+Message-ID: <270744.patch.3219a1f4499a@nixpkgs.nixlore.dev>
+In-Reply-To: <270744@nixpkgs.nixlore.dev>
+References: <270744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270744/commits/3219a1f4499a87ea40f2132deddd0ca7e7709007
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Moved patch for page size issues to buildMozillaMach, so that it can do it's magic for librewolf etc.
-Currently this should be 0 rebuild, because librewolf is still on 119.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270744
-base-commit: 5630bd0984b366f001020347d055265481961dc1
+ pkgs/applications/networking/browsers/firefox/common.nix | 9 +++++++++
+ .../networking/browsers/firefox/packages.nix             | 7 -------
+ 2 files changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index ffe1786be32e..4396d7e85d41 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -236,6 +236,15 @@ buildStdenv.mkDerivation {
+   ++ lib.optional (lib.versionAtLeast version "111") ./env_var_for_system_dir-ff111.patch
+   ++ lib.optional (lib.versionAtLeast version "96" && lib.versionOlder version "121") ./no-buildconfig-ffx96.patch
+   ++ lib.optional (lib.versionAtLeast version "121") ./no-buildconfig-ffx121.patch
++  ++ lib.optionals (lib.versionAtLeast version "120" && lib.versionOlder version "120.0.1") [
++    (fetchpatch {
++      # Do not crash on systems without an expected statically assumed page size.
++      # https://phabricator.services.mozilla.com/D194458
++      name = "mozbz1866025.patch";
++      url = "https://hg.mozilla.org/mozilla-central/raw-rev/42c80086da4468f407648f2f57a7222aab2e9951";
++      hash = "sha256-cWOyvjIPUU1tavPRqg61xJ53XE4EJTdsFzadfVxyTyM=";
++    })
++  ]
+   ++ extraPatches;
+ 
+   postPatch = ''
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 63368119ffed..3978bc19b40e 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -10,13 +10,6 @@
+     };
+ 
+     extraPatches = [
+-      (fetchpatch {
+-        # Do not crash on systems without an expected statically assumed page size.
+-        # https://phabricator.services.mozilla.com/D194458
+-        name = "mozbz1866025.patch";
+-        url = "https://hg.mozilla.org/mozilla-central/raw-rev/42c80086da4468f407648f2f57a7222aab2e9951";
+-        hash = "sha256-cWOyvjIPUU1tavPRqg61xJ53XE4EJTdsFzadfVxyTyM=";
+-      })
+     ];
+ 
+     meta = {

@@ -1,15 +1,15 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cutter: fix build; switch from qt5 to qt6
-Date: Mon, 27 Nov 2023 23:42:43 +0000
-Message-ID: <268874.c1828813249@nixpkgs.nixlore.dev>
-In-Reply-To: <268874@nixpkgs.nixlore.dev>
-References: <268874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: loosen systemd address family restrictions
+Date: Tue, 28 Nov 2023 01:06:29 +0000
+Message-ID: <268634.merged.1701133589@nixpkgs.nixlore.dev>
+In-Reply-To: <268634@nixpkgs.nixlore.dev>
+References: <268634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268874#issuecomment-1828813249
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268634
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes i'll just rebase this pr on master since it needs the pyside6 commit anyway (idk how ofborg works so it may or may not be necessary)
+Merged into master as 3dba8d6fdb26485fb15c11ae52274c53de308347.

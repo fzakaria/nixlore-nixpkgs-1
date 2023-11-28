@@ -1,36 +1,46 @@
-From: "linsui" <linsui@inbox.lv>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fractal: 4.4.2 -> 5
-Date: Tue, 28 Nov 2023 10:09:47 +0000
-Message-ID: <270599.patch.a549a407cd48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fractal: enable gstreamer-good support
+Date: Tue, 28 Nov 2023 10:09:48 +0000
+Message-ID: <270599.patch.200c0e5e4b8c@nixpkgs.nixlore.dev>
 In-Reply-To: <270599@nixpkgs.nixlore.dev>
 References: <270599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270599/commits/a549a407cd48cdf1d139e396e8726bcf2cf7364f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270599/commits/200c0e5e4b8ced0a75086fbcaf68ac721c811ad9
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aa9baf42061019f285f964a58e93087f465f3908)
+gstreamer-good was in the old `fractal` 4.x package, seems to have been
+overlooked in the upgrade to fractal 5. providing this enables fractal to
+play inline video -- else the following output is observed for messages
+containing video:
+
+```
+ERROR fractal::components::video_player::imp: Error playing video: Error from element /GstPlayBin:playbin/GstURIDecodeBin:uridecodebin0: Your GStreamer installation is missing a plug-in.
+Your GStreamer installation is missing a plug-in.
+../gst/playback/gsturidecodebin.c(1049): no_more_pads_full (): /GstPlayBin:playbin/GstURIDecodeBin:uridecodebin0:
+no suitable plugins found:
+../gst/playback/gstdecodebin2.c(4704): gst_decode_bin_expose (): /GstPlayBin:playbin/GstURIDecodeBin:uridecodebin0/GstDecodeBin:decodebin0:
+no suitable plugins found:
+Missing decoder: Quicktime (video/quicktime, variant=(string)iso)
+```
+
+(cherry picked from commit aeb5204b5c66ed60bdfda0fe01669bd1bebaa87a)
 ---
- .../fractal-next/Cargo.lock                   | 5773 --------------
- .../fractal-next/default.nix                  |   86 -
- .../instant-messengers/fractal/Cargo.lock     | 7024 ++++++++++++-----
- .../instant-messengers/fractal/default.nix    |   84 +-
- pkgs/top-level/aliases.nix                    |    1 +
- pkgs/top-level/all-packages.nix               |    4 -
- 6 files changed, 5249 insertions(+), 7723 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/fractal-next/Cargo.lock
- delete mode 100644 pkgs/applications/networking/instant-messengers/fractal-next/default.nix
+ .../networking/instant-messengers/fractal/default.nix            | 1 +
+ 1 file changed, 1 insertion(+)
 
-[nixlore: this patch is 367482 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/Cargo.lock b/pkgs/applications/networking/instant-messengers/fractal-next/Cargo.lock
-diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-diff --git a/pkgs/applications/networking/instant-messengers/fractal/Cargo.lock b/pkgs/applications/networking/instant-messengers/fractal/Cargo.lock
 diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/a549a407cd48cdf1d139e396e8726bcf2cf7364f.patch
+index d0723653e159..fd96316a0943 100644
+--- a/pkgs/applications/networking/instant-messengers/fractal/default.nix
++++ b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+@@ -72,6 +72,7 @@ stdenv.mkDerivation rec {
+     gstreamer
+     gst-plugins-base
+     gst-plugins-bad
++    gst-plugins-good
+   ]);
+ 
+   passthru = {

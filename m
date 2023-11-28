@@ -1,32 +1,20 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rl-2311: Link to blog post on the file set library
-Date: Tue, 28 Nov 2023 12:20:30 +0000
-Message-ID: <270628.patch.ec54fee3b5c9@nixpkgs.nixlore.dev>
-In-Reply-To: <270628@nixpkgs.nixlore.dev>
-References: <270628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] xfce.xfce4-whiskermenu-plugin: 2.8.1 -> 2.8.2
+Date: Tue, 28 Nov 2023 12:24:43 +0000
+Message-ID: <270629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270628/commits/ec54fee3b5c9d4ec0f635f6b63689742fc8b4bcc
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270629
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2311.section.md | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #270438.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index d7058ab33604..e8292087dc82 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -663,7 +663,8 @@ The module update takes care of the new config syntax and the data itself (user
-   designed to be easy and safe to use.
- 
-   This aims to be a replacement for `lib.sources`-based filtering.
--  To learn more about it, see [the tutorial](https://nix.dev/tutorials/file-sets).
-+  To learn more about it, see [the blog post](https://www.tweag.io/blog/2023-11-28-file-sets/)
-+  or [the tutorial](https://nix.dev/tutorials/file-sets).
- 
- - [`lib.gvariant`](https://nixos.org/manual/nixpkgs/unstable#sec-functions-library-gvariant):
-   A partial and basic implementation of GVariant formatted strings.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270629
+base-commit: 4b7192cbd3e9297a0391e4e290c432b24d9a13d7

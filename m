@@ -1,33 +1,42 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "lgoette" <git@lasse-goette.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rl-2311: Link to blog post on the file set library
+Subject: [PATCH 1/1] nixos/pulseaudio: set permission of pulse home directory
 Date: Tue, 28 Nov 2023 15:52:27 +0000
-Message-ID: <270676.patch.356f49951ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <270676@nixpkgs.nixlore.dev>
-References: <270676@nixpkgs.nixlore.dev>
+Message-ID: <270677.patch.d14a788127e6@nixpkgs.nixlore.dev>
+In-Reply-To: <270677@nixpkgs.nixlore.dev>
+References: <270677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270676/commits/356f49951ecd4dd18efe37df2f52115394fb831c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270677/commits/d14a788127e6587425bc61ff7aa81560ec67a81f
+X-GitHub-Login: lgoette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ec54fee3b5c9d4ec0f635f6b63689742fc8b4bcc)
+Closes #114399
 ---
- nixos/doc/manual/release-notes/rl-2311.section.md | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ nixos/modules/config/pulseaudio.nix               | 1 +
+ 2 files changed, 3 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 715ae997af43..a609d1bd1ec0 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -644,7 +644,8 @@ The module update takes care of the new config syntax and the data itself (user
-   designed to be easy and safe to use.
- 
-   This aims to be a replacement for `lib.sources`-based filtering.
--  To learn more about it, see [the tutorial](https://nix.dev/tutorials/file-sets).
-+  To learn more about it, see [the blog post](https://www.tweag.io/blog/2023-11-28-file-sets/)
-+  or [the tutorial](https://nix.dev/tutorials/file-sets).
- 
- - [`lib.gvariant`](https://nixos.org/manual/nixpkgs/unstable#sec-functions-library-gvariant):
-   A partial and basic implementation of GVariant formatted strings.
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 6c697b580838..f25999f607d9 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -35,3 +35,5 @@ In addition to numerous new and upgraded packages, this release has the followin
+   non-child processes. This means you will not be able to attach gdb to an
+   existing process, but will need to start that process from gdb (so it is a
+   child). Or you can set `boot.kernel.sysctl."kernel.yama.ptrace_scope"` to 0.
++
++- The `hardware.pulseaudio` module now sets permission of pulse user home directory to 755 when running in "systemWide" mode. It fixes [issue 114399](https://github.com/NixOS/nixpkgs/issues/114399).
+diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
+index 80ff6c1aabf7..b10edeb75604 100644
+--- a/nixos/modules/config/pulseaudio.nix
++++ b/nixos/modules/config/pulseaudio.nix
+@@ -305,6 +305,7 @@ in {
+         extraGroups = [ "audio" ];
+         description = "PulseAudio system service user";
+         home = stateDir;
++        homeMode = "755";
+         createHome = true;
+         isSystemUser = true;
+       };

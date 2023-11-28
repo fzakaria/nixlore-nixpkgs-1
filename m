@@ -1,46 +1,44 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-mutants: 23.11.1 -> 23.11.2
+Subject: [PATCH 1/1] fw: 2.18.0 -> 2.19.0
 Date: Tue, 28 Nov 2023 14:42:02 +0000
-Message-ID: <270655.patch.8fd810c1104d@nixpkgs.nixlore.dev>
-In-Reply-To: <270655@nixpkgs.nixlore.dev>
-References: <270655@nixpkgs.nixlore.dev>
+Message-ID: <270656.patch.b155f583e42a@nixpkgs.nixlore.dev>
+In-Reply-To: <270656@nixpkgs.nixlore.dev>
+References: <270656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270655/commits/8fd810c1104d2128fb37bccc893048918ba41a8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270656/commits/b155f583e42abf3261bd75189ad82ec43887787b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sourcefrog/cargo-mutants/compare/v23.11.1...v23.11.2
-
-Changelog: https://github.com/sourcefrog/cargo-mutants/releases/tag/v23.11.2
-(cherry picked from commit 20c316dd239a05f7e76ee702842b91d7bbe54b3b)
+Diff: https://github.com/brocode/fw/compare/v2.18.0...v2.19.0
+(cherry picked from commit a7f14dd928b21b3d5cb84b9893fc8ba1a456e5f0)
 ---
- pkgs/development/tools/rust/cargo-mutants/default.nix | 6 +++---
+ pkgs/tools/misc/fw/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-mutants/default.nix b/pkgs/development/tools/rust/cargo-mutants/default.nix
-index a3d97ff44398..b4b9429997f9 100644
---- a/pkgs/development/tools/rust/cargo-mutants/default.nix
-+++ b/pkgs/development/tools/rust/cargo-mutants/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/tools/misc/fw/default.nix b/pkgs/tools/misc/fw/default.nix
+index dc000a11295a..7452c1c806c3 100644
+--- a/pkgs/tools/misc/fw/default.nix
++++ b/pkgs/tools/misc/fw/default.nix
+@@ -11,16 +11,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-mutants";
--  version = "23.11.1";
-+  version = "23.11.2";
+   pname = "fw";
+-  version = "2.18.0";
++  version = "2.19.0";
  
    src = fetchFromGitHub {
-     owner = "sourcefrog";
-     repo = "cargo-mutants";
+     owner = "brocode";
+     repo = "fw";
      rev = "v${version}";
--    hash = "sha256-UZ4agGxJfkqERrl354RjQb6x+FDMbrrXCjZBp6Gzu/c=";
-+    hash = "sha256-Rx/3U/wSV4OivUzVyjS+sHiPqCHdaoornngvfn59Bbc=";
+-    hash = "sha256-8PcIaSXmk6/p5N6L2/nLrFS6JUZRRJsN2mKQYtevS6s=";
++    hash = "sha256-6+sB/jGkVrpeqfgFdmUdU1/gOapD6fXFG5E3Rsu9rC0=";
    };
  
--  cargoHash = "sha256-0zezsxZPCt0jtV/4RrSQ6rriWvuwzztHFEUONvW1ZOs=";
-+  cargoHash = "sha256-8PnxjZIOZ8DPso4Qd29mfiIPpfe3Erjnu5xXHf1eoGk=";
+-  cargoHash = "sha256-l6mRjVk3qNAxfNqcKGo2dceD2Xb+hk+xMvdh/U1jZXw=";
++  cargoHash = "sha256-0/CtJyWr2TbEUOlHLqgPIKwInForcT9x5agw7O/6TYU=";
  
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.SystemConfiguration
+   nativeBuildInputs = [
+     pkg-config

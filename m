@@ -1,25 +1,40 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
-Date: Tue, 28 Nov 2023 16:18:56 +0000
-Message-ID: <270429.rc1408036410@nixpkgs.nixlore.dev>
-In-Reply-To: <270429.rc1408000137@nixpkgs.nixlore.dev>
-References: <270429@nixpkgs.nixlore.dev> <270429.rc1408000137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prometheus-restic-exporter: init at 1.4.0
+Date: Tue, 28 Nov 2023 16:20:23 +0000
+Message-ID: <270475.rc1408038489@nixpkgs.nixlore.dev>
+In-Reply-To: <270475.patch.d1f031cbbdca@nixpkgs.nixlore.dev>
+References: <270475@nixpkgs.nixlore.dev> <270475.patch.d1f031cbbdca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#discussion_r1408036410
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270475#discussion_r1408038489
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -344,10 +344,6 @@ stdenv.mkDerivation (finalAttrs: {
->        --replace /usr/local/lib/frei0r-1 ${frei0r}/lib/frei0r-1
->      substituteInPlace doc/filters.texi \
->        --replace /usr/local/lib/frei0r-1 ${frei0r}/lib/frei0r-1
-> -  '' + lib.optionalString withVulkan ''
-> -    # FIXME: horrible hack, remove for next release
-> -    substituteInPlace libavutil/hwcontext_vulkan.c \
-> -      --replace VK_EXT_VIDEO_DECODE VK_KHR_VIDEO_DECODE
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/restic.nix b/nixos/modules/services/monitoring/prometheus/exporters/restic.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +        )
+> +        cfg.rcloneOptions) // optionalAttrs (cfg.rcloneConfigFile != null) {
+> +        RCLONE_CONFIG = cfg.rcloneConfigFile;
+> +      } // optionalAttrs (cfg.rcloneConfig != null) (mapAttrs'
+> +        (name: value:
+> +          nameValuePair (rcloneAttrToConf name) (toRcloneVal value)
+> +        )
+> +        cfg.rcloneConfig);
 
-VK should be platform independent.
+Ref comment about `rcloneOptions` and `rcloneConfig` types
+
+```suggestion
+        RCLONE_CONFIG = mkIf (cfg.rcloneConfigFile != null) cfg.rcloneConfigFile;
+      }
+      //
+      (mapAttrs' (name: value:
+        nameValuePair (rcloneAttrToOpt name) (toRcloneVal value)
+      ) cfg.rcloneOptions)
+      // 
+      (mapAttrs' (name: value:
+        nameValuePair (rcloneAttrToConf name) (toRcloneVal value)
+      ) cfg.rcloneConfig);
+```

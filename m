@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Tue, 28 Nov 2023 13:52:02 +0000
-Message-ID: <269551.c1829889052@nixpkgs.nixlore.dev>
-In-Reply-To: <269551@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] safeeyes: use the installed share files
+Date: Tue, 28 Nov 2023 13:53:33 +0000
+Message-ID: <269445.c1829891889@nixpkgs.nixlore.dev>
+In-Reply-To: <269445@nixpkgs.nixlore.dev>
+References: <269445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1829889052
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269445#issuecomment-1829891889
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you disable it in `nixos/modules/profiles/minimal.nix`?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3000

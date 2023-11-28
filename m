@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Split `lib` files and documentation by components: core, `systems`, module system
+Subject: Re: [PATCH 0/1] dnf5: tag was moved, fix hash
 Date: Tue, 28 Nov 2023 21:15:32 +0000
-Message-ID: <270666.c1830759575@nixpkgs.nixlore.dev>
-In-Reply-To: <270666@nixpkgs.nixlore.dev>
-References: <270666@nixpkgs.nixlore.dev>
+Message-ID: <270669.r1753962676@nixpkgs.nixlore.dev>
+In-Reply-To: <270669@nixpkgs.nixlore.dev>
+References: <270669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270666#issuecomment-1830759575
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270669#pullrequestreview-1753962676
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/2023-11-28-nixpkgs-architecture-team-meeting-46/36171/1
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

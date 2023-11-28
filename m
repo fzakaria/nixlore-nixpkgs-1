@@ -1,63 +1,57 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hybridreverb2: 2.1.2 -> 2.1.2-unstable-2021-12-19
-Date: Tue, 28 Nov 2023 11:09:33 +0000
-Message-ID: <270612.patch.802455861887@nixpkgs.nixlore.dev>
-In-Reply-To: <270612@nixpkgs.nixlore.dev>
-References: <270612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mapcache: add geospatial team to maintainers
+Date: Tue, 28 Nov 2023 11:09:39 +0000
+Message-ID: <270613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270612/commits/8024558618877b3068f8557f14368cb74483e3da
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270613
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use latest development snapshot. The main improvement is the use of
-default `gcc` instead of `gcc-8`. Without the change `hybridreverb2`
-will stop linking against modern dependencies once `nixpkgs` upgrades
-default `gcc`.
----
- pkgs/applications/audio/hybridreverb2/default.nix | 7 ++++---
- pkgs/top-level/all-packages.nix                   | 4 +---
- 2 files changed, 5 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/audio/hybridreverb2/default.nix b/pkgs/applications/audio/hybridreverb2/default.nix
-index 707deeb1a013..8cd7cc50f748 100644
---- a/pkgs/applications/audio/hybridreverb2/default.nix
-+++ b/pkgs/applications/audio/hybridreverb2/default.nix
-@@ -22,7 +22,8 @@
- 
- let
-   pname = "HybridReverb2";
--  version = "2.1.2";
-+  version = "2.1.2-unstable-2021-12-19";
-+  rev = "2fc44c419f90133b3fcde71820212b5f281a0ad2";
-   owner = "jpcima";
-   DBversion = "1.0.0";
- in
-@@ -40,8 +41,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "16r20plz1w068bgbkrydv01a991ygjybdya3ah7bhp3m5xafjwqb";
-+    rev = rev;
-+    hash = "sha256-+uwTKHQ3nIWKbBCPtf/axvyW6MU0gemVtd2ZqqiT/w0=";
-     fetchSubmodules = true;
-   };
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d00c6eec6ddc..f6755504ad7b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9293,9 +9293,7 @@ with pkgs;
- 
-   hw-probe = perlPackages.callPackage ../tools/system/hw-probe { };
- 
--  hybridreverb2 = callPackage ../applications/audio/hybridreverb2 {
--    stdenv = gcc8Stdenv;
--  };
-+  hybridreverb2 = callPackage ../applications/audio/hybridreverb2 { };
- 
-   hylafaxplus = callPackage ../servers/hylafaxplus {
-     # libtiff >= 4.6 dropped many executables needed by hylafaxplus
+Add Geospatial team to the list of package maintainers.
+
+The goal of Geospatial team is to improve collaboration and visibility across
+all geospatial packages.
+
+If you read this and you are interested in joining the team, you are very
+welcome to do that. Just submit PR with your name in the list of [Geospatial
+team members](https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-
+list.nix#L324). Thank you.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270613
+base-commit: 4b9f31c1048a54acc1cbeb902a925e2709cd26c7

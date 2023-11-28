@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: add withLogTrace option
-Date: Mon, 27 Nov 2023 22:19:04 +0000
-Message-ID: <262952.merged.1701123544@nixpkgs.nixlore.dev>
-In-Reply-To: <262952@nixpkgs.nixlore.dev>
-References: <262952@nixpkgs.nixlore.dev>
+Subject: Re: build-fhsenv-bubblewrap includes /usr/lib and /usr/lib32 in LD_LIBRARY_PATH
+Date: Tue, 28 Nov 2023 01:07:42 +0000
+Message-ID: <262775.c1828899262@nixpkgs.nixlore.dev>
+In-Reply-To: <262775@nixpkgs.nixlore.dev>
+References: <262775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262952
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262775#issuecomment-1828899262
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 927a9655a267b2b92ece7363efc4f74bf7b2612d.
+Closing as #263201 was merged.

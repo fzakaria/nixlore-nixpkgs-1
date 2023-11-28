@@ -1,38 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lamarios" <lamarios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] More pkg config modules
-Date: Tue, 28 Nov 2023 00:41:53 +0000
-Message-ID: <261323.c1828877142@nixpkgs.nixlore.dev>
-In-Reply-To: <261323@nixpkgs.nixlore.dev>
-References: <261323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] auto-epp: init at 1.2.1
+Date: Tue, 28 Nov 2023 04:13:56 +0000
+Message-ID: <261378.c1829043022@nixpkgs.nixlore.dev>
+In-Reply-To: <261378@nixpkgs.nixlore.dev>
+References: <261378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261323#issuecomment-1828877142
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261378#issuecomment-1829043022
+X-GitHub-Login: lamarios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a76390f69cbc559d7e10f42850d4d318a361f357 removed all other tests from `python311.tests`.
+> Result of `nixpkgs-review pr 261378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 2 packages blacklisted:
+> 
+>     * nixos-install-tools
+> 
+>     * tests.nixos-functions.nixos-test
+> 
+> 
+> 1 package built:
+> 
+>     * auto-epp
+> 
+> 
+> I also built the manual with `nix build github:nixos/nixpkgs/refs/pull/261378/head#htmlDocs.nixosManual`. Couple of nits, yet to test building the module.
+
+After committing the suggestions, there's an issue with build manual:
+```
+    3| let
+       >             4|   cfg = config.services.auto-epp;
+       >              |         ^
+       >             5|   format = pkgs.formats.ini {};
+       > Cacheable portion of option doc build failed.
+       > Usually this means that an option attribute that ends up in documentation (eg `default` or `description`) depends on the restricted module arguments `config` or `pkgs`.
 
 ```
-nix-repl> python311.tests
-{ pkg-config = «derivation /nix/store/b6zsmvd4g09s15xd9s4yhrw8j3ydr3r5-check-meta-pkg-config-modules-for-python3-3.11.4.drv»; }
-```
 
-before
-
-```
-nix-repl> python311.tests 
-{ condaExamplePackage = «derivation /nix/store/nnnwbnkf4fccg8ksllsix6lpkzv54lmg-import-requests.drv»;
-  cpython-gdb = «derivation /nix/store/m8i9wjdwclk110f83vq20xjrcmjnjkg8-python-gdb.drv»;
-  nix-pythonprefix-mypy = «derivation /nix/store/06zp6dq15hr94x62rxzi5bik9mshqqgz-python3-3.11.4-site-prefix-mypy-test.drv»;
-  nixenv = «derivation /nix/store/8jjpmvbfz11cyb51zmnqzlwa03q0plks-python3-3.11.4-tests-nixenv.drv»;
-  nixenv-venv = «derivation /nix/store/y1g9iw19mf51dxbnf8i8hwa51izp4cix-python3-3.11.4-tests-nixenv-venv.drv»;
-  nixenv-virtualenv = «derivation /nix/store/fwmjilkjf63qicch8kl357h7r2mh5x15-python3-3.11.4-tests-nixenv-virtualenv.drv»;
-  override = { ... }; overrideDerivation = «lambda @ /home/hexa/git/nixos/bisect/lib/customisation.nix:89:32»;
-  plain = «derivation /nix/store/n24ja6cyk6sslkvx1fzpsghi1zbilzfg-python3-3.11.4-tests-plain.drv»;
-  plain-venv = «derivation /nix/store/x7mlj9liay7bp2azvsk52lv2ri9wggbx-python3-3.11.4-tests-plain-venv.drv»;
-  test-packageOverrides = «derivation /nix/store/hcp6ikhyfp6d655im167d0z79znqp6h5-python3-3.11.4-env.drv»;
-  test-pythonPackagesExtensions = «derivation /nix/store/9spzwgdb7ad7r0h548m4pmqd90g4djcx-python3.11-setuptools-68.0.0.drv»;
-  tkinter = «derivation /nix/store/gxq749s60h6jw6wr1wipvrq1xrmp4adz-python3-3.11.4-tkinter-test.drv»; }
-```
+Looks like we can't use config.xxx in the docs. Should we hardcode the url to point to the github repo instead ?

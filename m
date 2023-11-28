@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright: 1.38.0 -> 1.40.0
-Date: Tue, 28 Nov 2023 17:15:29 +0000
-Message-ID: <269658.rc1408115015@nixpkgs.nixlore.dev>
-In-Reply-To: <269658.rc1407978500@nixpkgs.nixlore.dev>
-References: <269658@nixpkgs.nixlore.dev> <269658.rc1407978500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: 0.7.4 -> 0.8.2
+Date: Tue, 28 Nov 2023 17:15:54 +0000
+Message-ID: <269962.merged.1701191754@nixpkgs.nixlore.dev>
+In-Reply-To: <269962@nixpkgs.nixlore.dev>
+References: <269962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269658#discussion_r1408115015
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269962
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-> @@ -46,10 +46,13 @@ buildPythonPackage rec {
-> [...]
-> -      --replace "greenlet==2.0.1" "greenlet>=2.0.1" \
-> -      --replace "pyee==8.1.0" "pyee>=8.1.0" \
-> -      --replace "setuptools-scm==7.0.5" "setuptools-scm>=7.0.5" \
-> -      --replace "wheel==0.38.1" "wheel>=0.37.1"
-> +      --replace "greenlet==3.0.1" "greenlet>=3.0.1" \
-> +      --replace "pyee==11.0.1" "pyee>=11.0.1" \
-> +      --replace "setuptools-scm==8.0.4" "setuptools-scm" \
-> +      --replace "wheel==0.41.2" "wheel"
-
-Fine with me.
+Merged into master as bd9c192fc0715fce7b28d33c41f854c5219c2de8.

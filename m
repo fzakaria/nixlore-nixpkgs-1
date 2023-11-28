@@ -1,15 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2311: Link to blog post on the file set library
-Date: Tue, 28 Nov 2023 15:51:53 +0000
-Message-ID: <270628.merged.1701186713@nixpkgs.nixlore.dev>
-In-Reply-To: <270628@nixpkgs.nixlore.dev>
-References: <270628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] rl-2311: Link to blog post on the file set library
+Date: Tue, 28 Nov 2023 15:52:26 +0000
+Message-ID: <270676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270628
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270676
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a93e94d76b2877033a147b58f1c7a66866bd6d60.
+Bot-based backport to `release-23.11`, triggered by a label in #270628.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270676
+base-commit: 41213c07bb6c23231972dfa0a050258d44a0ee7f

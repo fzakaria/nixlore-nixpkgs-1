@@ -1,38 +1,57 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "simonzkl" <simonzkl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: add "Organizing packages with callPackage" chapter
-Date: Tue, 28 Nov 2023 22:14:35 +0000
-Message-ID: <270696.rc1408484166@nixpkgs.nixlore.dev>
-In-Reply-To: <270696.patch.9edc010c01b9@nixpkgs.nixlore.dev>
-References: <270696@nixpkgs.nixlore.dev> <270696.patch.9edc010c01b9@nixpkgs.nixlore.dev>
+Subject: nix-direnv should not bundle nix
+Date: Tue, 28 Nov 2023 22:15:09 +0000
+Message-ID: <270741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270696#discussion_r1408484166
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270741
+X-GitHub-Login: simonzkl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/using/organizing.chapter.md b/doc/using/organizing.chapter.md
-> @@ -0,0 +1,96 @@
-> [...]
-> +    url = "http://example.org/libfoo-1.2.3.tar.bz2";
-> +    hash = "sha256-tWxU/LANbQE32my+9AXyt3nCT7NBVfJ45CX757EMT3Q=";
-> +  };
-> +  nativeBuildInputs = [zlib];
-> +}
-> +```
-> +
-> +Then `pkgs.callPackage ./foo.nix { }` is equivalent to `import ./foo.nix { inherit (pkgs) stdenv fetchurl zlib; }`. The second argument to `callPackage` can be used to override arguments or to specify extra arguments that aren't in Nixpkgs.
+### Describe the bug
 
-Unfortunately the GitHub UI is broken and I can't select regions that contain a code block... Imagine the above sample adapted accordingly.
+The `nix-direnv` derivation wraps `direnvrc` by prepending the file with `NIX_BIN_PREFIX=${pkgs.nix}`.
 
-I think this is a nice and powerful way of explaining what `callPackage` does. But it is, as far as I can tell, completely agnostic to packages.
+As a result:
+- On non-NixOS system it's impossible to use nix-direnv with the system version of nix. This is very surprising and I spent an hour trying to figure out why the hell it's using some ancient version of nix.
+- In NixOS it ignores `config.nix.package` and uses the default `pkgs.nix`.
 
-```suggestion
-Then `attrs.callPackage ./foo.nix { }` is equivalent to `import ./foo.nix { inherit (attrs) foo bar baz; }`.
-The second argument to `callPackage` can be used to override arguments or to specify extra arguments that aren't in `attrs`.
+In my opinion nix-direnv should work like this:
+- By default it should use the system version of nix. Yes, technically `nix` is a dependency of `nix-direnv`, but you literally can't install `nixpkgs.nix-direnv` without nix, so I don't think this is a big deal.
+  - Alternatively, it could first attempt to find a system nix, and then fallback to the bundled one.
+- On NixOS, we could set `nix-direnv.package = pkgs.nix-direnv.override { nix = config.nix.package; }`
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install nix-direnv
+2. Add `set -x; use flake` to `.envrc`
+3. Run `direnv allow` and check the trace output
+
+### Expected behavior
+nix-direnv should use the system version of nix.
+
+### Notify maintainers
+
+@mic92 @bbenne10 @Gerg-L @zowoq
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.6.0, macOS 13.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/9lriws7wmqqbz1x1hnv4nanbmmqhkfq8-source`
 ```
+### Priorities
 
-I suggest consistently documenting it as such. When I read this and reflect on how all of this Nix stuff was for me back when I started out, I vividly remember how every piece of information being super specific to all these Nixpkgs idioms made it extremely confusing. It took on the order of a year or more (and I talked to many who experienced the same) to realise what is just a tool and what is domain-specific.
+Add a :+1: [reaction] to [issues you find important].
 
-@nobbz wrote an introductory [article on `callPackage`](https://summer.nixos.org/blog/callpackage-a-tool-for-the-lazy/) last year (my name is in there, but I only reviewed the hell out of it), which is still *somewhat* Nixpkgs specific and therefore should eventually end up as an official tutorial. But in reference documentation, IMHO, we should describe what it is and how it works, and that's all. And maybe somewhere in some overview say that `callPackage` is used for this or that (which the line following this comment does).
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270741

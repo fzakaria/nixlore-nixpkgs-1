@@ -1,49 +1,66 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cffconvert: init at 2.0.0
-Date: Tue, 28 Nov 2023 14:41:46 +0000
-Message-ID: <270654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cffconvert: init at 2.0.0
+Date: Tue, 28 Nov 2023 14:41:47 +0000
+Message-ID: <270654.patch.d1f171150037@nixpkgs.nixlore.dev>
+In-Reply-To: <270654@nixpkgs.nixlore.dev>
+References: <270654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270654/commits/d1f171150037bb1f953cc79e9f9230d10e079882
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This package allows validating and converting [citation file format](https://citation-file-format.github.io/), which is used by [GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files), [Zotero](https://twitter.com/zotero/status/1420515377390530560) and others to make it easier to cite software in research papers.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270654
-base-commit: d1ac70972df850b0155430b204e57a5fbb2782de
+ pkgs/by-name/cf/cffconvert/package.nix | 41 ++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/cf/cffconvert/package.nix
+
+diff --git a/pkgs/by-name/cf/cffconvert/package.nix b/pkgs/by-name/cf/cffconvert/package.nix
+new file mode 100644
+index 000000000000..12777b42f902
+--- /dev/null
++++ b/pkgs/by-name/cf/cffconvert/package.nix
+@@ -0,0 +1,41 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "cffconvert";
++  version = "2.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "citation-file-format";
++    repo = "cffconvert";
++    rev = version;
++    hash = "sha256-DpnJRqveHsq3HgC0fXtZuL6SYO5nhJRaOTbaSwmEoVU=";
++  };
++
++  nativeBuildInputs = [
++    python3.pkgs.setuptools
++    python3.pkgs.wheel
++  ];
++
++  propagatedBuildInputs = [
++    python3.pkgs.click
++    python3.pkgs.requests
++    python3.pkgs.ruamel-yaml
++    python3.pkgs.pykwalify
++    python3.pkgs.jsonschema
++  ];
++
++  pythonImportsCheck = [ "cffconvert" ];
++
++  meta = with lib; {
++    description = "Command line program to validate and convert CITATION.cff files";
++    homepage = "https://github.com/citation-file-format/cffconvert";
++    changelog = "https://github.com/citation-file-format/cffconvert/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ wentasah ];
++    mainProgram = "cffconvert";
++  };
++}

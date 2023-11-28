@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HungryJoe" <HungryJoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geoserver: 2.24.0 -> 2.24.1
-Date: Tue, 28 Nov 2023 19:26:52 +0000
-Message-ID: <270717.patch.71ace4623c80@nixpkgs.nixlore.dev>
-In-Reply-To: <270717@nixpkgs.nixlore.dev>
-References: <270717@nixpkgs.nixlore.dev>
+Subject: Build failure: tectonic
+Date: Tue, 28 Nov 2023 19:29:54 +0000
+Message-ID: <270718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270717/commits/71ace4623c80e0542b50c04ca7d7c7da3c1ad397
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270718
+X-GitHub-Login: HungryJoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/geospatial/geoserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/servers/geospatial/geoserver/default.nix b/pkgs/servers/geospatial/geoserver/default.nix
-index c0a8bfbdf77e..8b2db14048ae 100644
---- a/pkgs/servers/geospatial/geoserver/default.nix
-+++ b/pkgs/servers/geospatial/geoserver/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "geoserver";
--  version = "2.24.0";
-+  version = "2.24.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/geoserver/GeoServer/${version}/geoserver-${version}-bin.zip";
--    sha256 = "sha256-xX1rAONMh5XSWGPXkVMemAvG34DDNmu2018HsTvY7G0=";
-+    sha256 = "sha256-3GdpM5BIH6+NME+/Zig0c7pYFWuWZywT6goD9JT6gZI=";
-   };
- 
-   patches = [
+Steps to reproduce the behavior:
+1. `nix shell nixpkgs#tectonic` on x86_64-darwin
+
+### Build log
+https://gist.github.com/HungryJoe/c12df677b81b73b26f33ca9afffaa617
+
+### Notify maintainers
+
+ @lluchs @doronbehar
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 22.6.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixpkgs"`
+ - channels(user): `"nixpkgs-23.05-darwin-23.05-darwin"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+**Please note** that the above `macOS` version contradicts the rest of my system, which claims I'm on `macOS 13.6.1`.
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270718

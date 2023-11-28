@@ -1,28 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] playwright: 1.38.0 -> 1.40.0
-Date: Tue, 28 Nov 2023 15:40:03 +0000
-Message-ID: <269658.rc1407978034@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 15:40:20 +0000
+Message-ID: <269658.rc1407978500@nixpkgs.nixlore.dev>
 In-Reply-To: <269658.patch.207d3c40815c@nixpkgs.nixlore.dev>
 References: <269658@nixpkgs.nixlore.dev> <269658.patch.207d3c40815c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269658#discussion_r1407978034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269658#discussion_r1407978500
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-> @@ -16,15 +16,15 @@ in
->  buildPythonPackage rec {
->    pname = "playwright";
->    # run ./pkgs/development/python-modules/playwright/update.sh to update
-> -  version = "1.38.0";
-> +  version = "1.40.0";
->    format = "setuptools";
+> @@ -46,10 +46,13 @@ buildPythonPackage rec {
+> [...]
+> -      --replace "greenlet==2.0.1" "greenlet>=2.0.1" \
+> -      --replace "pyee==8.1.0" "pyee>=8.1.0" \
+> -      --replace "setuptools-scm==7.0.5" "setuptools-scm>=7.0.5" \
+> -      --replace "wheel==0.38.1" "wheel>=0.37.1"
+> +      --replace "greenlet==3.0.1" "greenlet>=3.0.1" \
+> +      --replace "pyee==11.0.1" "pyee>=11.0.1" \
+> +      --replace "setuptools-scm==8.0.4" "setuptools-scm" \
+> +      --replace "wheel==0.41.2" "wheel"
 
-```suggestion
-  pyproject = true;
-```
-
-and add `setuptools` into `nativeBuildInputs` instead. Enables the PEP517 build process, as opposed to running `python setup.py install`, which is deprecated.
+Use `pythonRelaxDepsHook` instead.

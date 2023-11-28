@@ -1,25 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "penalty1083" <penalty1083@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Tue, 28 Nov 2023 10:44:51 +0000
-Message-ID: <269551.rc1407565442@nixpkgs.nixlore.dev>
-In-Reply-To: <269551.patch.94a3c1758268@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev> <269551.patch.94a3c1758268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geph: add cacert to provide certificates during fetches
+Date: Tue, 28 Nov 2023 12:24:53 +0000
+Message-ID: <269099.c1829739075@nixpkgs.nixlore.dev>
+In-Reply-To: <269099@nixpkgs.nixlore.dev>
+References: <269099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1407565442
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269099#issuecomment-1829739075
+X-GitHub-Login: penalty1083
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -89,6 +89,10 @@ rec {
->          # is why we use the more obscure "bfd" and not "binutils" for this
->          # choice.
->          else                                     "bfd";
-> +      # The standard lib directory name on *other* implementations of this system, not nixpkgs'
-> +      libDir = if final.isLinux && (final.isx86_64 || final.isMips64 || final.isPower64)
-> +               then "lib64"
-> +               else "lib";
-
-@roberth is this fine to have in lib?
+@lilyinstarlight Could you please merge this? Thanks!

@@ -1,17 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] auto-epp: init at 1.2.1
-Date: Tue, 28 Nov 2023 09:54:01 +0000
-Message-ID: <261378.c1829468514@nixpkgs.nixlore.dev>
-In-Reply-To: <261378@nixpkgs.nixlore.dev>
-References: <261378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: enable gstreamer-good support
+Date: Tue, 28 Nov 2023 09:54:10 +0000
+Message-ID: <261305.merged.1701165250@nixpkgs.nixlore.dev>
+In-Reply-To: <261305@nixpkgs.nixlore.dev>
+References: <261305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261378#issuecomment-1829468514
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261305
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we hardcode the url to point to the github repo instead ?
-
-Yes, I think that would be good. Most module docs point to the projects main branch, so maybe `https://github.com/jothi-prasath/auto-epp/blob/master/sample-auto-epp.conf`?
+Merged into master as 3a0030bfafd5c961cc148944450eefcbd1d3eeb2.

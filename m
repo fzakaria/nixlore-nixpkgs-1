@@ -1,20 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Systemd package rewrite
-Date: Tue, 28 Nov 2023 02:08:34 +0000
-Message-ID: <269620.c1828946865@nixpkgs.nixlore.dev>
-In-Reply-To: <269620@nixpkgs.nixlore.dev>
-References: <269620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Avoid some list allocations in check-meta when checking licenses
+Date: Tue, 28 Nov 2023 02:09:02 +0000
+Message-ID: <269782.c1828947245@nixpkgs.nixlore.dev>
+In-Reply-To: <269782@nixpkgs.nixlore.dev>
+References: <269782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269620#issuecomment-1828946865
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269782#issuecomment-1828947245
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Interesting description of change.
+> could singleton lists be special cased in the interpreter to improve performance?
 
-1. This thread is already dead, I am not interested on defending my egregious error of ignoring the review;
-2. I will have plenty of room to discuss the ugliness of this code in a next iteration;
-3. The next iteration will wait a little more, [since new code was committed](https://github.com/NixOS/nixpkgs/pull/262952);
-4. New systemd will be released soon, so I will wait a little bit more (above the a little more above).
+They are already.

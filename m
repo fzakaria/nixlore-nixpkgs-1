@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/x2goserver: Support sudo-rs
-Date: Tue, 28 Nov 2023 00:38:06 +0000
-Message-ID: <270528.merged.1701131886@nixpkgs.nixlore.dev>
-In-Reply-To: <270528@nixpkgs.nixlore.dev>
-References: <270528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: Set SidebandSocketPath to a user-writable path in `/run`
+Date: Tue, 28 Nov 2023 00:50:42 +0000
+Message-ID: <270465.c1828885880@nixpkgs.nixlore.dev>
+In-Reply-To: <270465@nixpkgs.nixlore.dev>
+References: <270465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270528
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270465#issuecomment-1828885880
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 31b865a5a36fcbba0a4268242a3246072bdfbcb0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1259

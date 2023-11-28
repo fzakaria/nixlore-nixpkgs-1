@@ -1,27 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/invidious: cleanup, allow for easy scaling and load balancing, add http3-ytproxy
-Date: Tue, 28 Nov 2023 13:23:16 +0000
-Message-ID: <265857.rc1407751296@nixpkgs.nixlore.dev>
-In-Reply-To: <265857.rc1407722285@nixpkgs.nixlore.dev>
-References: <265857@nixpkgs.nixlore.dev> <265857.rc1407722285@nixpkgs.nixlore.dev>
+Date: Tue, 28 Nov 2023 13:33:24 +0000
+Message-ID: <265857.rc1407770499@nixpkgs.nixlore.dev>
+In-Reply-To: <265857.rc1384707869@nixpkgs.nixlore.dev>
+References: <265857@nixpkgs.nixlore.dev> <265857.rc1384707869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265857#discussion_r1407751296
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265857#discussion_r1407770499
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/invidious.nix b/nixos/tests/invidious.nix
-> @@ -5,48 +5,72 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+> diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+> @@ -94,14 +123,22 @@ let
 > [...]
-> -      enable = true;
-> +  nodes = {
-> +    postgres-tcp = { config, pkgs, ... }: {
-> +      services.postgresql = {
-> +        enable = true;
-> +        initialScript = pkgs.writeText "init-postgres-with-password" ''
-> +          CREATE USER invidious WITH PASSWORD 'correct horse battery staple';
-> +          CREATE DATABASE invidious WITH OWNER invidious;
+> +      {
+> +        assertion = cfg.database.host != null -> cfg.database.passwordFile != null;
+> +        message = "If database host isn't null, database password needs to be set";
+> +      }
+> +      {
+> +        assertion = cfg.serviceScale >= 1;
+> +        message = "Service can't be scaled below one instance";
+> +      }
 
-This is an... Explicit TCP/IP test?
+Well scaling down to zero is basically the same as setting `enable = false`. Except that we're still (optionally) provisioning a local PostgreSQL database and generating an invalid nginx configuration. I don't know what this would be useful for to be honest.

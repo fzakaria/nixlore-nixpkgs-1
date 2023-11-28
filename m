@@ -1,15 +1,15 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: postgresql_14.pkgs.timescaledb_toolkit
-Date: Tue, 28 Nov 2023 15:40:32 +0000
-Message-ID: <269710.c1830116367@nixpkgs.nixlore.dev>
-In-Reply-To: <269710@nixpkgs.nixlore.dev>
-References: <269710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 22.0.5 -> 23.0.0
+Date: Tue, 28 Nov 2023 15:43:56 +0000
+Message-ID: <269703.merged.1701186236@nixpkgs.nixlore.dev>
+In-Reply-To: <269703@nixpkgs.nixlore.dev>
+References: <269703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269710#issuecomment-1830116367
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269703
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisected this to 9ed7bfe46bf193e55a6fd8ae89dfe54b4dca2c18 (at least for Postgres 15)
+Merged into master as f3c85aa0dfb8dc11acb96b1a8cb12a04d61797c9.

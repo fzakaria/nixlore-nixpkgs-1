@@ -1,27 +1,23 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: add "Organizing packages with callPackage" chapter
-Date: Tue, 28 Nov 2023 21:59:36 +0000
-Message-ID: <270696.rc1408471659@nixpkgs.nixlore.dev>
-In-Reply-To: <270696.rc1408416257@nixpkgs.nixlore.dev>
-References: <270696@nixpkgs.nixlore.dev> <270696.rc1408416257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Tue, 28 Nov 2023 22:00:33 +0000
+Message-ID: <270727.rc1408472418@nixpkgs.nixlore.dev>
+In-Reply-To: <270727.rc1408416741@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev> <270727.rc1408416741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270696#discussion_r1408471659
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1408472418
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/using/organizing.chapter.md b/doc/using/organizing.chapter.md
-> @@ -0,0 +1,76 @@
-> [...]
-> +  my-cool-program = pkgs.callPackage ./my-cool-program.nix { inherit my-cool-library; };
-> +}
-> +```
+> diff --git a/nixos/modules/profiles/perlless.nix b/nixos/modules/profiles/perlless.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, ... }:
 > +
-> +This quickly becomes frustrating, so Nixpkgs provides a tool to extend `callPackage` with custom packages, [`lib.mkScope`](#function-library-lib.customisation.makeScope). We can rewrite the previous example with `mkScope` like this, replacing `pkgs.callPackage` with `self.callPackage`:
+> +{
 > +
-> +```nix
-> +lib.mkScope pkgs.newScope (self: {
+> +  # Disable switching to a new configuration. This is not a necessary
 
-Added a little note, although my understanding is incomplete. Let me know if it looks good.
+I see, might be worth emphasizing it or noting it in another place as this is pretty much breaks how must people use their computer.

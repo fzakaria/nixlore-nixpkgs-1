@@ -1,49 +1,53 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gif_load: init at unstable-2019-01-06
-Date: Tue, 28 Nov 2023 15:49:02 +0000
-Message-ID: <270673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gif_load: init at unstable-2019-01-06
+Date: Tue, 28 Nov 2023 15:49:03 +0000
+Message-ID: <270673.patch.c386912d00ce@nixpkgs.nixlore.dev>
+In-Reply-To: <270673@nixpkgs.nixlore.dev>
+References: <270673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270673/commits/c386912d00ce49931fa50a11f2e7215cc224d3c4
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [gif_load](https://github.com/hidefromkgb/gif_load) to Nixpkgs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270673
-base-commit: f3c85aa0dfb8dc11acb96b1a8cb12a04d61797c9
+ pkgs/by-name/gi/gif_load/package.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/gi/gif_load/package.nix
+
+diff --git a/pkgs/by-name/gi/gif_load/package.nix b/pkgs/by-name/gi/gif_load/package.nix
+new file mode 100644
+index 000000000000..36bb6fdaf1c8
+--- /dev/null
++++ b/pkgs/by-name/gi/gif_load/package.nix
+@@ -0,0 +1,28 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gif_load";
++  version = "unstable-2019-01-06";
++
++  src = fetchFromGitHub {
++    owner = "hidefromkgb";
++    repo = "gif_load";
++    rev = "74b674de2704bc1b20fc3bf482a5ee3e774b67c5";
++    hash = "sha256-MpfwXLqQhnv1XTu84ei5NjNnSZfbKAx3tOCfTJce7tI=";
++  };
++
++  installPhase = ''
++    mkdir -p $out/include/${finalAttrs.pname}
++    cp gif_load.h $out/include/${finalAttrs.pname}
++  '';
++
++  meta = with lib; {
++    description = "A slim, fast and header-only GIF loader written in C";
++    homepage = "https://github.com/hidefromkgb/gif_load.git";
++    maintainers = with maintainers; [ matthewcroughan ];
++    platforms = platforms.all;
++  };
++})

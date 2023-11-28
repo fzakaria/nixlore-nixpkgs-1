@@ -1,22 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibutils: fix cross compilation
-Date: Tue, 28 Nov 2023 14:16:06 +0000
-Message-ID: <270556.rc1407832515@nixpkgs.nixlore.dev>
-In-Reply-To: <270556.rc1407498227@nixpkgs.nixlore.dev>
-References: <270556@nixpkgs.nixlore.dev> <270556.rc1407498227@nixpkgs.nixlore.dev>
+Subject: Re: Bottles: Can't switch from "Library" to "Bottles" tab because `ca.desrt.dconf` dbus service is missing
+Date: Tue, 28 Nov 2023 14:18:29 +0000
+Message-ID: <270565.c1829934472@nixpkgs.nixlore.dev>
+In-Reply-To: <270565@nixpkgs.nixlore.dev>
+References: <270565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270556#discussion_r1407832515
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270565#issuecomment-1829934472
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bibutils/default.nix b/pkgs/tools/misc/bibutils/default.nix
-> @@ -18,13 +18,20 @@ stdenv.mkDerivation rec {
->        --replace '-Wl,-soname,$(SONAME)' ""
->    '';
->  
-> +  configurePlatforms = [ ];
+@chewblacka thanks for chiming in, your suggestion of `programs.dconf.enable = true;` did help the program operate.  I'll leave this up to the maintainers to close this off. 
 
-It defaults to `[ "build" "host" ]`, which adds the `--build=<platform>` and `--host=<platform>` flags when cross compiling, however these flags are not recognized by the configure script of bibutils.
+Ideally from a user experience standpoint `guess if you need an option and which one` kinda sucks.  It would be better if dependant options could automatically be enabled or if wrappers could pop-up warnings prior to the program running that a dependency/option wasn't configured.

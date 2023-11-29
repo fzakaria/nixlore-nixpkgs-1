@@ -1,27 +1,55 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] screenly-cli: init at 0.2.3
-Date: Wed, 29 Nov 2023 16:46:50 +0000
-Message-ID: <270678.rc1409589512@nixpkgs.nixlore.dev>
-In-Reply-To: <270678.rc1409578886@nixpkgs.nixlore.dev>
-References: <270678@nixpkgs.nixlore.dev> <270678.rc1409578886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash: don't install loadables dir for static build
+Date: Wed, 29 Nov 2023 16:48:11 +0000
+Message-ID: <270975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270678#discussion_r1409589512
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270975
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/screenly-cli/package.nix b/pkgs/by-name/sc/screenly-cli/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +  cargoPatches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/Screenly/cli/commit/898bd2e5e3a9653e3c3dde17e951469885734c40.patch";
-> +      hash = "sha256-Cqc1PHRhgS3zK19bSqpU2v+R3jSlOY6oaLJXpUy6+50=";
-> +      includes = [ "Cargo.lock" ];
-> +    })
-> +  ];
+The dynamic build ships a bunch of sample loadable builtins and installs them to `$out/lib/bash`. When building statically with musl, the target fails as it cannot produce any of the dynamically linked loadable builtins.
 
-Just pushed a fix that introduces a comment. I rebased to keep the history neat on merge.
+Although the failure is not fatal, it also introduces an impurity due to the heavy parallelization: _sometimes_ the files `loadables.h` and `Makefile.sample` end up in `$out/lib/bash` depending on how fast the compilation of the loadable builtins fails. Try the following to reproduce the issue:
+```
+nix build --rebuild --cores 48 nixpkgs#pkgsStatic.bash
+```
+This commit skips building and installing the loadable builtins altogether if building statically.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270975
+base-commit: f5eed8de6a723c61ed1c40a967632bcf78f935b2

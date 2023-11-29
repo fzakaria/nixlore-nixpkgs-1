@@ -1,13 +1,13 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "jankaifer" <jankaifer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add package keymapp
-Date: Wed, 29 Nov 2023 19:25:25 +0000
-Message-ID: <268299.rc1409768978@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 20:02:00 +0000
+Message-ID: <268299.rc1409805430@nixpkgs.nixlore.dev>
 In-Reply-To: <268299.rc1398267330@nixpkgs.nixlore.dev>
 References: <268299@nixpkgs.nixlore.dev> <268299.rc1398267330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268299#discussion_r1409768978
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268299#discussion_r1409805430
+X-GitHub-Login: jankaifer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [
 > +    autoPatchelfHook
 
-selecting the firmware now works fine for me with the `wrapGAppsHook` change
+So is the double-wrap still a problem or not?
+If this works I'd just ship it as is.

@@ -1,27 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenlayer: init at 0.5.0
-Date: Wed, 29 Nov 2023 01:43:33 +0000
-Message-ID: <267696.c1831057739@nixpkgs.nixlore.dev>
-In-Reply-To: <267696@nixpkgs.nixlore.dev>
-References: <267696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mkosi: 18 -> 19
+Date: Wed, 29 Nov 2023 06:56:27 +0000
+Message-ID: <267707.merged.1701240987@nixpkgs.nixlore.dev>
+In-Reply-To: <267707@nixpkgs.nixlore.dev>
+References: <267707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267696#issuecomment-1831057739
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267707
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: undefined variable 'selfuryon'
-
-       at /home/alea/.cache/nixpkgs-review/pr-267696-3/nixpkgs/pkgs/by-name/ei/eigenlayer-cli/package.nix:45:39:
-
-           44|     license = licenses.bsl11;
-           45|     maintainers = with maintainers; [ selfuryon ];
-             |                                       ^
-           46|   };
-https://github.com/NixOS/nixpkgs/pull/267696 failed to build: Failed to list packages: nix-env failed with exit code 1
-```
-
-You need to push a separate commit adding yourself to the maintainer list.
+Merged into master as a45b9ccbbfad7e04ec00959cba55b722acbae3fb.

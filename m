@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: skip tests for now
-Date: Wed, 29 Nov 2023 12:46:34 +0000
-Message-ID: <270925.merged.1701261994@nixpkgs.nixlore.dev>
-In-Reply-To: <270925@nixpkgs.nixlore.dev>
-References: <270925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] zellij: 0.39.0 -> 0.39.1
+Date: Wed, 29 Nov 2023 12:54:16 +0000
+Message-ID: <270912.merged.1701262456@nixpkgs.nixlore.dev>
+In-Reply-To: <270912@nixpkgs.nixlore.dev>
+References: <270912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270925
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270912
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 9c24b00b6319c4c45341212285214f9b663ad75b.
+Merged into release-23.05 as 7a2d81e1f1fc2f9139bdf5e10f711282f4dbeb98.

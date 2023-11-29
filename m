@@ -1,41 +1,41 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mpvScripts.buildLua: Strip `mpv-` from `pname` when inferring `scriptName`
-Date: Wed, 29 Nov 2023 11:10:44 +0000
-Message-ID: <270916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mpvScripts.buildLua: Strip `pname` when inferring `scriptName`
+Date: Wed, 29 Nov 2023 11:10:45 +0000
+Message-ID: <270916.patch.4db7046b7f8a@nixpkgs.nixlore.dev>
+In-Reply-To: <270916@nixpkgs.nixlore.dev>
+References: <270916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270916/commits/4db7046b7f8accc66c81ec9f454cb8695532a31f
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Under `mpvScripts`:
-- `buildLua`: strip `mpv-` and `mpv_` from `pname` when inferring a script's name;
-- simplify `mpv-playlistmanager`, `quality-menu` and `thumbfast` as a result.
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270916
-base-commit: eab72db9b0cac0265d0dc4ac79f5511887ab1495
+ pkgs/applications/video/mpv/scripts/buildLua.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
+index 4c1e1957c097..c7f510253f94 100644
+--- a/pkgs/applications/video/mpv/scripts/buildLua.nix
++++ b/pkgs/applications/video/mpv/scripts/buildLua.nix
+@@ -20,11 +20,17 @@ lib.makeOverridable (args: stdenvNoCC.mkDerivation (extendedBy
+   , extraScripts ? []
+   , ... }@args:
+   let
++    strippedName = with builtins;
++      let groups = match "mpv[-_](.*)" pname; in
++      if groups != null
++      then head groups
++      else pname
++    ;
+     # either passthru.scriptName, inferred from scriptPath, or from pname
+     scriptName = (args.passthru or {}).scriptName or (
+       if args ? scriptPath
+       then fileName args.scriptPath
+-      else "${pname}.lua"
++      else "${strippedName}.lua"
+     );
+     scriptPath = args.scriptPath or "./${scriptName}";
+   in {

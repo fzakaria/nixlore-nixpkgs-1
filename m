@@ -1,23 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libplacebo: 5.264.1 -> 6.338.1
-Date: Wed, 29 Nov 2023 19:34:56 +0000
-Message-ID: <269415.rc1409778579@nixpkgs.nixlore.dev>
-In-Reply-To: <269415.rc1409338545@nixpkgs.nixlore.dev>
-References: <269415@nixpkgs.nixlore.dev> <269415.rc1409338545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
+Date: Wed, 29 Nov 2023 20:48:22 +0000
+Message-ID: <269444.rc1409847388@nixpkgs.nixlore.dev>
+In-Reply-To: <269444.rc1409678783@nixpkgs.nixlore.dev>
+References: <269444@nixpkgs.nixlore.dev> <269444.rc1409678783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269415#discussion_r1409778579
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#discussion_r1409847388
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libplacebo/generic.nix b/pkgs/development/libraries/libplacebo/generic.nix
-> @@ -44,7 +47,7 @@ stdenv.mkDerivation rec {
->      xorg.libX11
->      libunwind
->      libdovi
-> -  ];
-> +  ] ++ lib.optionals (lib.versionAtLeast version "6.338") [ xxHash ];
+> diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
+> @@ -1,79 +1,73 @@
+> [...]
+>    qtWrapperArgs = [
+> -    "--prefix FREI0R_PATH : ${frei0r}/lib/frei0r-1"
+> -    "--prefix LADSPA_PATH : ${ladspaPlugins}/lib/ladspa"
+> -    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ jack1 SDL2 ]}"
+> +    "--set FREI0R_PATH ${frei0r}/lib/frei0r-1"
+> +    "--set LADSPA_PATH ${ladspaPlugins}/lib/ladspa"
+> +    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [jack1 SDL2]}"
+>      "--prefix PATH : ${mlt}/bin"
 
-Yep
+ok it works, maybe i just ran the wrong version or forgot to rebuild

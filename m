@@ -1,47 +1,57 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "Maxime Brunet" <max@brnt.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argocd-vault-plugin: fix version output
-Date: Wed, 29 Nov 2023 17:22:23 +0000
-Message-ID: <270985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argocd-vault-plugin: fix version output
+Date: Wed, 29 Nov 2023 17:22:24 +0000
+Message-ID: <270985.patch.f582ed985baa@nixpkgs.nixlore.dev>
+In-Reply-To: <270985@nixpkgs.nixlore.dev>
+References: <270985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270985/commits/f582ed985baa49c970a0b823567263cc08e6007c
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270985
-base-commit: 4fef1f7abf7fe20e567fa6b4d98e6e9424dcafbb
+ .../security/argocd-vault-plugin/default.nix  | 21 ++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/security/argocd-vault-plugin/default.nix b/pkgs/tools/security/argocd-vault-plugin/default.nix
+index bd6e4c15fa27..934be7d09942 100644
+--- a/pkgs/tools/security/argocd-vault-plugin/default.nix
++++ b/pkgs/tools/security/argocd-vault-plugin/default.nix
+@@ -1,4 +1,9 @@
+-{ buildGoModule, fetchFromGitHub, lib }:
++{ buildGoModule
++, fetchFromGitHub
++, lib
++, testers
++, argocd-vault-plugin
++}:
+ 
+ buildGoModule rec {
+   pname = "argocd-vault-plugin";
+@@ -13,9 +18,23 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-0PrGrcS8Gx0cVImGrlmXlycFgWCTLjg2ISi0OhYoPpw=";
+ 
++  ldflags = [
++    "-X=github.com/argoproj-labs/argocd-vault-plugin/version.Version=v${version}"
++    "-X=github.com/argoproj-labs/argocd-vault-plugin/version.BuildDate=1970-01-01T00:00:00Z"
++    "-X=github.com/argoproj-labs/argocd-vault-plugin/version.CommitSHA=unknown"
++  ];
++
+   # integration tests require filesystem and network access for credentials
+   doCheck = false;
+ 
++  doInstallCheck = true;
++
++  passthru.tests.version = testers.testVersion {
++    package = argocd-vault-plugin;
++    command = "argocd-vault-plugin version";
++    version = "argocd-vault-plugin v${version} (unknown) BuildDate: 1970-01-01T00:00:00Z";
++  };
++
+   meta = with lib; {
+     homepage = "https://argocd-vault-plugin.readthedocs.io";
+     changelog = "https://github.com/argoproj-labs/argocd-vault-plugin/releases/tag/v${version}";

@@ -1,37 +1,77 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.60.118 -> 1.60.125
-Date: Wed, 29 Nov 2023 19:03:47 +0000
-Message-ID: <271006.patch.0295c486fa85@nixpkgs.nixlore.dev>
-In-Reply-To: <271006@nixpkgs.nixlore.dev>
-References: <271006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchutils: add man pages
+Date: Wed, 29 Nov 2023 19:04:21 +0000
+Message-ID: <270939.c1832527431@nixpkgs.nixlore.dev>
+In-Reply-To: <270939@nixpkgs.nixlore.dev>
+References: <270939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271006/commits/0295c486fa854220ee2bc019bb03e389483ea941
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270939#issuecomment-1832527431
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-60-125/518691
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 270939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index d51f3816ef75..9f192ec4f16d 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -92,11 +92,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.60.118";
-+  version = "1.60.125";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-Lo9F7z8gJJRId7LBfVTj18C65swDr8C7Mt1gNmXoSoY=";
-+    hash = "sha256-ZctJBLEpaOzRK8BppMK7aT0kx00e7zXO+y8U38CCxKo=";
-   };
- 
-   dontConfigure = true;
+  39 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_4_19.tbs
+- linuxKernel.packages.linux_4_19_hardened.tbs
+- linuxKernel.packages.linux_5_10.tbs
+- linuxKernel.packages.linux_5_10_hardened.tbs
+- linuxKernel.packages.linux_5_15.tbs
+- linuxKernel.packages.linux_5_15_hardened.tbs
+- linuxKernel.packages.linux_5_4.tbs
+- linuxKernel.packages.linux_5_4_hardened.tbs
+- linuxKernel.packages.linux_6_1.tbs
+- linuxKernel.packages.linux_6_1_hardened.tbs
+- linuxKernel.packages.linux_6_5.tbs
+- linuxKernel.packages.linux_6_5_hardened.tbs
+- linuxKernel.packages.linux_6_6.tbs
+- linuxKernel.packages.linux_hardened.tbs
+- linuxKernel.packages.linux_latest_libre.tbs
+- linuxKernel.packages.linux_libre.tbs
+- linuxKernel.packages.linux_lqx.tbs
+- linuxKernel.packages.linux_testing_bcachefs.tbs
+- linuxKernel.packages.linux_xanmod.tbs
+- linuxKernel.packages.linux_xanmod_latest.tbs
+- linuxKernel.packages.linux_xanmod_stable.tbs
+- linuxKernel.packages.linux_zen.tbs
+- linuxPackages-libre.tbs
+- linuxPackages.tbs
+- linuxPackages_4_19_hardened.tbs
+- linuxPackages_5_10_hardened.tbs
+- linuxPackages_5_15_hardened.tbs
+- linuxPackages_5_4_hardened.tbs
+- linuxPackages_6_1_hardened.tbs
+- linuxPackages_6_5_hardened.tbs
+- linuxPackages_hardened.tbs
+- linuxPackages_latest-libre.tbs
+- linuxPackages_latest.tbs
+- linuxPackages_lqx.tbs
+- linuxPackages_testing_bcachefs.tbs
+- linuxPackages_xanmod.tbs
+- linuxPackages_xanmod_latest.tbs
+- linuxPackages_xanmod_stable.tbs
+- linuxPackages_zen.tbs
+
+  6 packages failed to build:
+
+- patroni
+- patroni.dist
+- python310Packages.ydiff
+- python310Packages.ydiff.dist
+- ydiff (python311Packages.ydiff)
+- ydiff.dist (python311Packages.ydiff.dist)
+
+  8 packages built:
+
+- patchutils
+- patchutils.man
+- patchutils_0_3_3
+- patchutils_0_3_3.man
+- patchutils_0_4_2
+- patchutils_0_4_2.man
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.haskell.cabalSdist.localHasNoDirectReference

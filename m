@@ -1,15 +1,19 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.11] fractal: 4.4.2 -> 5
-Date: Wed, 29 Nov 2023 13:46:46 +0000
-Message-ID: <270599.merged.1701265606@nixpkgs.nixlore.dev>
-In-Reply-To: <270599@nixpkgs.nixlore.dev>
-References: <270599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] python311Packages.astropy-healpix: upstream patch to fix darwin build
+Date: Wed, 29 Nov 2023 13:49:31 +0000
+Message-ID: <270883.r1755316250@nixpkgs.nixlore.dev>
+In-Reply-To: <270883@nixpkgs.nixlore.dev>
+References: <270883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270599
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270883#pullrequestreview-1755316250
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as b5433ba9bb109670c907bbf5239368f902f03235.
+Approved.
+
+This looks good to me.
+
+Reviewed-by: smaret <smaret@users.noreply.github.com>

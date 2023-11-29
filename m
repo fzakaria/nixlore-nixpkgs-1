@@ -1,39 +1,39 @@
 From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] oelint-adv: 3.26.2 -> 3.26.4
-Date: Wed, 29 Nov 2023 07:28:33 +0000
-Message-ID: <270845.patch.be45d3ba653e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.oelint-parser: 2.11.4 -> 2.11.6
+Date: Wed, 29 Nov 2023 07:28:34 +0000
+Message-ID: <270845.patch.58f620871095@nixpkgs.nixlore.dev>
 In-Reply-To: <270845@nixpkgs.nixlore.dev>
 References: <270845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270845/commits/be45d3ba653efcf06b2acbaa2747186e36eb5784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270845/commits/58f620871095ee214e5d1dc30349be5dee9b7f49
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 684c68ead644b314d88d46c2c93506d551975fbe)
+(cherry picked from commit 09e9a8afab2d081b2dfac5694a03029a5042364c)
 ---
- pkgs/by-name/oe/oelint-adv/package.nix | 4 ++--
+ pkgs/development/python-modules/oelint-parser/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
-index 6aa02d62fe2b..2f92fbb9c1f0 100644
---- a/pkgs/by-name/oe/oelint-adv/package.nix
-+++ b/pkgs/by-name/oe/oelint-adv/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
+index 64abf9f96f10..37d6dd8b54e8 100644
+--- a/pkgs/development/python-modules/oelint-parser/default.nix
++++ b/pkgs/development/python-modules/oelint-parser/default.nix
+@@ -8,13 +8,13 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "oelint-adv";
--  version = "3.26.2";
-+  version = "3.26.4";
+ buildPythonPackage rec {
+   pname = "oelint-parser";
+-  version = "2.11.4";
++  version = "2.11.6";
    format = "setuptools";
  
    src = fetchPypi {
      inherit version;
-     pname = "oelint_adv";
--    hash = "sha256-tR4CB4i91XHoyFtZH1LsDxVI791v0LCtvCd28Ahlxlc=";
-+    hash = "sha256-Gb4BQl/CJDpvzvwBDFWYUGvMQBbZZSMCDQh4xbOzp6Y=";
+     pname = "oelint_parser";
+-    hash = "sha256-r8qpD7UDh8ZfsdwVuv0ipihPEX3263t929mMYf143iA=";
++    hash = "sha256-CTZxxKZPrAvuWGhwD7qAPG10rry0H71QSRXbGT0J3J0=";
    };
  
-   propagatedBuildInputs = with python3.pkgs; [
+   buildInputs = [ pip ];

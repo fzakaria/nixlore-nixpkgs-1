@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Eval fixes from release-attrpaths-superset.nix optimization
-Date: Wed, 29 Nov 2023 11:29:36 +0000
-Message-ID: <270859.merged.1701257376@nixpkgs.nixlore.dev>
-In-Reply-To: <270859@nixpkgs.nixlore.dev>
-References: <270859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] zellij: 0.39.0 -> 0.39.1
+Date: Wed, 29 Nov 2023 11:30:30 +0000
+Message-ID: <270912.c1831719263@nixpkgs.nixlore.dev>
+In-Reply-To: <270912@nixpkgs.nixlore.dev>
+References: <270912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270859
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270912#issuecomment-1831719263
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9957dcdd864ed5012ae7d5a2ca2c94c06753f7d.
+Result of `nixpkgs-review pr 270912` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zellij

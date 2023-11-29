@@ -1,28 +1,32 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: auto-update
-Date: Wed, 29 Nov 2023 11:51:16 +0000
-Message-ID: <270924.patch.a9e16bc6f50e@nixpkgs.nixlore.dev>
-In-Reply-To: <270924@nixpkgs.nixlore.dev>
-References: <270924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dvc-studio-client: 0.15.0 -> 0.17.0
+Date: Wed, 29 Nov 2023 11:59:08 +0000
+Message-ID: <270923.c1831759710@nixpkgs.nixlore.dev>
+In-Reply-To: <270923@nixpkgs.nixlore.dev>
+References: <270923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270924/commits/a9e16bc6f50e9123c34dc1742582a27fd339803f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270923#issuecomment-1831759710
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 72d6cf87aef85b02d8db5982491fb995c22e9684)
----
- .../desktops/gnome/extensions/collisions.json |   8 +
- .../gnome/extensions/extensionRenames.nix     |   6 +-
- .../desktops/gnome/extensions/extensions.json | 178 +++++++++++-------
- 3 files changed, 124 insertions(+), 68 deletions(-)
+Result of `nixpkgs-review pr 270923` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[nixlore: this patch is 315724 bytes, so its hunks are left out. The file headers below are complete.]
+  14 packages built:
 
-diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
-diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/a9e16bc6f50e9123c34dc1742582a27fd339803f.patch
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- python310Packages.dvc
+- python310Packages.dvc-studio-client
+- python310Packages.dvc-studio-client.dist
+- python310Packages.dvc.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python311Packages.dvc-studio-client
+- python311Packages.dvc-studio-client.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist

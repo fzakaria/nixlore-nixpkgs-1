@@ -1,26 +1,28 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Wed, 29 Nov 2023 13:59:44 +0000
-Message-ID: <269551.c1831949028@nixpkgs.nixlore.dev>
-In-Reply-To: <269551@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libplacebo: 5.264.1 -> 6.338.1
+Date: Wed, 29 Nov 2023 14:10:13 +0000
+Message-ID: <269415.rc1409338545@nixpkgs.nixlore.dev>
+In-Reply-To: <269415.r1755362988@nixpkgs.nixlore.dev>
+References: <269415@nixpkgs.nixlore.dev> <269415.r1755362988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1831949028
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269415#discussion_r1409338545
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding `/bin/bash`:
-- The error message in this situation is already much clearer:
-```
-$ echo '#!/bin/bash' > foo
-$ chmod u+x foo
-$ ./foo
-zsh: ./foo: bad interpreter: /bin/bash: no such file or directory
-```
-(EDIT: err, `bash`'s error message *is* significantly worse than `zsh`'s here. `fish` is great, though.)
-- Shebangs are a much more accessible and well-known part of the linux userspace environment, so users are far more likely to understand the problem enough to start solving it just from that error message. They `ls /bin` and realize it really isn't there. That prompts further questions and googling, and they get answers about how nixos is different here.
-- It isn't just bash. It's a plethora of different interpreters that you'd need to supply endpoints for (`python`, `python3`, `ruby`, `node`, etc), just to show an error message. An error message that's far less necessary because of the above points.
-- Interpreters being installed in different locations is already a cross-distro issue, even without considering nixos. Some distros put `foo` in `/bin`, others in `/usr/bin`. The widely accepted solution of using `/usr/bin/env` in your shebangs *does* work on nixos, so this isn't so much of a nixos-specific problem.
+> diff --git a/pkgs/development/libraries/libplacebo/generic.nix b/pkgs/development/libraries/libplacebo/generic.nix
+> @@ -44,7 +47,7 @@ stdenv.mkDerivation rec {
+>      xorg.libX11
+>      libunwind
+>      libdovi
+> -  ];
+> +  ] ++ lib.optionals (lib.versionAtLeast version "6.338") [ xxHash ];
+
+This approach defies the "genericity" of the whole thing, because it is prone to more and more similar "patches" according to version.
+I say this by experience - scons was an amalgamation of three different versions, required testing the version five times and was essentially unreadable.
+
+https://github.com/NixOS/nixpkgs/pull/264057
+
+Since the older version is being kept mostly because a small number of packages were not updated , I suggest to just create a new whole file, keeping the older one.

@@ -1,19 +1,29 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caido: init at 0.29.2
-Date: Wed, 29 Nov 2023 22:43:25 +0000
-Message-ID: <270664.r1756348064@nixpkgs.nixlore.dev>
-In-Reply-To: <270664@nixpkgs.nixlore.dev>
-References: <270664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pywalfox-native: init at 2.7.4
+Date: Wed, 29 Nov 2023 22:46:06 +0000
+Message-ID: <271023.rc1409953279@nixpkgs.nixlore.dev>
+In-Reply-To: <271023.rc1409925000@nixpkgs.nixlore.dev>
+References: <271023@nixpkgs.nixlore.dev> <271023.rc1409925000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270664#pullrequestreview-1756348064
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271023#discussion_r1409953279
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pywalfox/default.nix b/pkgs/development/python-modules/pywalfox/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, buildPythonPackage, fetchPypi }:
+> +
+> +buildPythonPackage rec {
 
-Using it through xwayland should work just fine. As wayland support seems to be missing upstream this package is just fine.
+> A possible solution might be to name the package `pywalfox-native` maybe? But we can leave it at `pywalfox` as well I guess.
 
-Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
+worth noting that nixpkgs packags kinda have two different places where packages are given name.
+
+one os `pname`, package name attribute in derivation, this is what tools like nix-env show when you install pacakges
+
+second name is name of attribute in nixpkgs that reefers to the package, eg nix-env -iA nixpkgs.packagename
+
+I propose to change both to `pywalfox-native`

@@ -1,80 +1,107 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caido: init at 0.29.2
-Date: Wed, 29 Nov 2023 06:49:33 +0000
-Message-ID: <270664.c1831313536@nixpkgs.nixlore.dev>
-In-Reply-To: <270664@nixpkgs.nixlore.dev>
-References: <270664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] resholve: 0.9.0 -> 0.9.1
+Date: Wed, 29 Nov 2023 06:53:33 +0000
+Message-ID: <270841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270664#issuecomment-1831313536
-X-GitHub-Login: octodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270841
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know if this is due to your packaging or the program itself, but on plasma5 wayland when I open the binary it stays like this: ![Screenshot_20231128_151303](https://private-user-images.githubusercontent.com/150680976/286359861-35d1a840-604a-4301-8c5c-8a7801920720.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTEiLCJleHAiOjE3MDEyNDA3MjUsIm5iZiI6MTcwMTI0MDQyNSwicGF0aCI6Ii8xNTA2ODA5NzYvMjg2MzU5ODYxLTM1ZDFhODQwLTYwNGEtNDMwMS04YzVjLThhNzgwMTkyMDcyMC5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBSVdOSllBWDRDU1ZFSDUzQSUyRjIwMjMxMTI5JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDIzMTEyOVQwNjQ3MDVaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT02ZDNhYWIyYjE2Y2ViZTYzMTYwYzRiMDY0NWM1MzFlMTllYTcxNGI0NzEwOWViNTY4OTgwNTk5MTIyZjFhNzgzJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZhY3Rvcl9pZD0wJmtleV9pZD0wJnJlcG9faWQ9MCJ9.L-uGqKxz_ztpwMfQbSxhnUFjMpXIO4yMVPJ6dpe4JTw) It gives me these errors on the terminal:
-> 
-> ```
-> Gtk-Message: 15:12:50.426: Failed to load module "colorreload-gtk-module"
-> Gtk-Message: 15:12:50.427: Failed to load module "window-decorations-gtk-module"
-> Could not determine the accessibility bus address
-> Gtk-Message: 15:12:50.516: Failed to load module "colorreload-gtk-module"
-> Gtk-Message: 15:12:50.516: Failed to load module "window-decorations-gtk-module"
-> Cannot get default EGL display: EGL_BAD_PARAMETER
-> Cannot create EGL sharing context: invalid display (last error: EGL_SUCCESS)
-> 
-> (WebKitWebProcess:225599): Gdk-ERROR **: 15:12:50.562: The program 'WebKitWebProcess' received an X Window System error.
-> This probably reflects a bug in the program.
-> The error was '167'.
->   (Details: serial 178 error_code 167 request_code 150 (unknown) minor_code 21)
->   (Note to programmers: normally, X errors are reported asynchronously;
->    that is, you will receive the error a while after causing it.
->    To debug your program, run it with the GDK_SYNCHRONIZE environment
->    variable to change this behavior. You can then get a meaningful
->    backtrace from your debugger if you break on the gdk_x_error() function.)
-> ```
-> 
-> Also I noticed that even though you're setting the platform-hint to auto the app opens on a xwayland window.
+## Description of changes
 
-- But it worked for me, try reopening once
-![Screenshot from 2023-11-29 12-16-35](https://github.com/NixOS/nixpkgs/assets/127038896/4cfcdbca-a063-4b91-9441-f9b48861c621)
+Bugfix release: https://github.com/abathur/resholve/blob/master/CHANGELOG.md#v091-nov-28-2023
 
-OR try this config
-```nix
-{ lib
-, fetchurl
-, appimageTools
-}:
+Also ~syncing some minor nix/doc changes from the resholve repo.
 
-let
-  pname = "caido";
-  version = "0.29.2";
-  src = fetchurl {
-    url = "https://storage.googleapis.com/caido-releases/v${version}/caido-desktop-linux-v${version}-e0f8102b.AppImage";
-    hash = "sha256-4PgQK52LAX1zacmoUK0muIhrvFDF7anQ6sx35I+ErVs=";
-  };
-  appimageContents = appimageTools.extractType2 { inherit pname src version; };
+Result of `nixpkgs-review pr 270841` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-in appimageTools.wrapType2 {
-  inherit pname src version;
+  25 packages built:
 
-  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ [ pkgs.libthai ];
+- aaxtomp3
+- arch-install-scripts
+- bash-preexec
+- bashup-events32
+- bashup-events44
+- bats
+- dgoss
+- git-ftp
+- ix
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- locate-dominating-file
+- mons
+- msmtp
+- packcc
+- pdf2odt
+- pdfmm
+- s0ix-selftest-tool
+- shunit2
+- wgnord
+- wsl-vpnkit
+- yadm
+- zxfer
 
-  extraInstallCommands = ''
-    mv $out/bin/${pname}-${version} $out/bin/${pname}
-    install -m 444 -D ${appimageContents}/caido.desktop -t $out/share/applications
-    substituteInPlace $out/share/applications/caido.desktop \
-      --replace 'Exec=AppRun' 'Exec=${pname}'
-    install -m 444 -D ${appimageContents}/caido.png \
-      $out/share/icons/hicolor/512x512/apps/caido.png
-  '';
+Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  meta = with lib; {
-    description = "A lightweight web security auditing toolkit.";
-    homepage = "https://caido.io/";
-    license = licenses.unfree;
-    maintainers = with maintainers; [ octodi ];
-    platforms = [ "x86_64-linux" ];
-  };
-}
-```
+  4 packages marked as broken and skipped:
+
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+
+  14 packages built:
+
+- aaxtomp3
+- bash-preexec
+- bashup-events32
+- bashup-events44
+- bats
+- git-ftp
+- ix
+- locate-dominating-file
+- mons
+- msmtp
+- packcc
+- pdf2odt
+- shunit2
+- yadm
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270841
+base-commit: 1f3f017817aef4105e0944c65660a89e5e0a8e7b

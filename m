@@ -1,41 +1,31 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mpvScripts.buildLua: Strip `pname` when inferring `scriptName`
-Date: Wed, 29 Nov 2023 11:10:45 +0000
-Message-ID: <270916.patch.4db7046b7f8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mpvScripts.mpv-playlistmanager: Simplify after `buildLua` change
+Date: Wed, 29 Nov 2023 11:10:46 +0000
+Message-ID: <270916.patch.6b2a19c707ee@nixpkgs.nixlore.dev>
 In-Reply-To: <270916@nixpkgs.nixlore.dev>
 References: <270916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270916/commits/4db7046b7f8accc66c81ec9f454cb8695532a31f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270916/commits/6b2a19c707ee8c575616a605c355de4d1f781b22
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/scripts/buildLua.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
-index 4c1e1957c097..c7f510253f94 100644
---- a/pkgs/applications/video/mpv/scripts/buildLua.nix
-+++ b/pkgs/applications/video/mpv/scripts/buildLua.nix
-@@ -20,11 +20,17 @@ lib.makeOverridable (args: stdenvNoCC.mkDerivation (extendedBy
-   , extraScripts ? []
-   , ... }@args:
-   let
-+    strippedName = with builtins;
-+      let groups = match "mpv[-_](.*)" pname; in
-+      if groups != null
-+      then head groups
-+      else pname
-+    ;
-     # either passthru.scriptName, inferred from scriptPath, or from pname
-     scriptName = (args.passthru or {}).scriptName or (
-       if args ? scriptPath
-       then fileName args.scriptPath
--      else "${pname}.lua"
-+      else "${strippedName}.lua"
-     );
-     scriptPath = args.scriptPath or "./${scriptName}";
-   in {
+diff --git a/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix b/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
+index 8ec05a3cf691..c164bae1495d 100644
+--- a/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
++++ b/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
+@@ -17,8 +17,6 @@ buildLua rec {
+       'youtube_dl_executable = "${lib.getBin yt-dlp}/bin/yt-dlp"',
+   '';
+ 
+-  scriptPath = "playlistmanager.lua";
+-
+   meta = with lib; {
+     description = "Mpv lua script to create and manage playlists";
+     homepage = "https://github.com/jonniek/mpv-playlistmanager";

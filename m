@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiolifx-themes: 0.4.10 -> 0.4.11
-Date: Wed, 29 Nov 2023 01:43:58 +0000
-Message-ID: <270645.merged.1701222238@nixpkgs.nixlore.dev>
-In-Reply-To: <270645@nixpkgs.nixlore.dev>
-References: <270645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] felix-fm: 2.10.1 -> 2.10.2
+Date: Wed, 29 Nov 2023 01:45:39 +0000
+Message-ID: <270661.r1754239333@nixpkgs.nixlore.dev>
+In-Reply-To: <270661@nixpkgs.nixlore.dev>
+References: <270661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270645
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270661#pullrequestreview-1754239333
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32d235daa928ec3d31ec3f601486d38b580e809d.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>

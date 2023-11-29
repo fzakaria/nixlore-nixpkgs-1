@@ -1,15 +1,20 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.39.1 -> 0.39.2
-Date: Wed, 29 Nov 2023 15:49:13 +0000
-Message-ID: <270911.merged.1701272953@nixpkgs.nixlore.dev>
-In-Reply-To: <270911@nixpkgs.nixlore.dev>
-References: <270911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] zellij: 0.39.1 -> 0.39.2
+Date: Wed, 29 Nov 2023 15:49:46 +0000
+Message-ID: <270963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270911
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270963
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8247d172814af6d405432c8f38dd291d6b350158.
+Bot-based backport to `release-23.05`, triggered by a label in #270911.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270963
+base-commit: 67be70a859530f6f7c358568eaa6ab0d84b36b01

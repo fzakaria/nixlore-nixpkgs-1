@@ -1,19 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.22 -> 0.2.23
-Date: Wed, 29 Nov 2023 07:25:30 +0000
-Message-ID: <270777.c1831351235@nixpkgs.nixlore.dev>
-In-Reply-To: <270777@nixpkgs.nixlore.dev>
-References: <270777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] cargo-modules: 0.11.0 -> 0.11.2
+Date: Wed, 29 Nov 2023 07:25:36 +0000
+Message-ID: <270842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270777#issuecomment-1831351235
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270842
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 270777` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #270779.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- cargo-show-asm
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270842
+base-commit: c2fc886d844d38af0831a648bf34545dcd6f5c81

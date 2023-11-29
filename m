@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.optimum: 1.14.0 -> 1.14.1
-Date: Wed, 29 Nov 2023 23:17:41 +0000
-Message-ID: <271055.patch.c7eca14f84da@nixpkgs.nixlore.dev>
-In-Reply-To: <271055@nixpkgs.nixlore.dev>
-References: <271055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pinocchio: 2.6.20 -> 2.6.21
+Date: Wed, 29 Nov 2023 23:18:26 +0000
+Message-ID: <270680.rc1409980718@nixpkgs.nixlore.dev>
+In-Reply-To: <270680.rc1409970749@nixpkgs.nixlore.dev>
+References: <270680@nixpkgs.nixlore.dev> <270680.rc1409970749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271055/commits/c7eca14f84da53d15d25cb1019c0a5cb5a706efc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270680#discussion_r1409980718
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/optimum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/pinocchio/default.nix b/pkgs/development/libraries/pinocchio/default.nix
+> @@ -13,14 +13,14 @@
+> [...]
+>      repo = finalAttrs.pname;
+>      rev = "v${finalAttrs.version}";
+>      fetchSubmodules = true;
+> -    hash = "sha256-Pu/trCpqdue7sQKDbLhyxTfgj/+xRiVcG7Luz6ZQXtM=";
+> +    hash = "sha256-IaWAXzdzhU/wov+9ChzUeCp9SFNFV2/vGToXC35dkb8=";
+>    };
+>  
+>    # error: use of undeclared identifier '__sincos'
 
-diff --git a/pkgs/development/python-modules/optimum/default.nix b/pkgs/development/python-modules/optimum/default.nix
-index 3b38fcc2c864..57b8b3d8475a 100644
---- a/pkgs/development/python-modules/optimum/default.nix
-+++ b/pkgs/development/python-modules/optimum/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "optimum";
--  version = "1.14.0";
-+  version = "1.14.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = "optimum";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-fCLMDbWfEAG7pTFKWv67fpr6lNTxRTCBkppgDZR51eY=";
-+    hash = "sha256-aHolI+vM3sA83elsqxY5yaiZGB+I0okjSdRmjTRaxJI=";
-   };
- 
-   propagatedBuildInputs = [
+Yes, removing it fixes the package on x86_64-darwin. Since ofborg already passes on other Hydra platforms, I'll push a fix and merge this PR (if no one comes before me).

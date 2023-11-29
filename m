@@ -1,15 +1,27 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gscan2pdf
-Date: Wed, 29 Nov 2023 06:55:25 +0000
-Message-ID: <268406.closed.1701240925@nixpkgs.nixlore.dev>
-In-Reply-To: <268406@nixpkgs.nixlore.dev>
-References: <268406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smlfut: init at 1.1.0
+Date: Wed, 29 Nov 2023 07:05:56 +0000
+Message-ID: <268106.rc1408835915@nixpkgs.nixlore.dev>
+In-Reply-To: <268106.rc1408820940@nixpkgs.nixlore.dev>
+References: <268106@nixpkgs.nixlore.dev> <268106.rc1408820940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268406
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268106#discussion_r1408835915
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/sm/smlfut/package.nix b/pkgs/by-name/sm/smlfut/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  };
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  nativeBuildInputs = [ mlton ];
+> +
+> +  # Set as an environment variable in all the phase scripts.
+> +  MLCOMP = "mlton";
+
+Done.

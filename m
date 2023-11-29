@@ -1,12 +1,12 @@
 From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] timg: 1.5.2 -> 1.5.3
-Date: Wed, 29 Nov 2023 22:19:29 +0000
-Message-ID: <271041.r1756314638@nixpkgs.nixlore.dev>
-In-Reply-To: <271041@nixpkgs.nixlore.dev>
-References: <271041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] uhdm, surelog -> 1.80; yosys-synlig: -> 2023-11-28
+Date: Wed, 29 Nov 2023 22:19:59 +0000
+Message-ID: <271043.r1756315217@nixpkgs.nixlore.dev>
+In-Reply-To: <271043@nixpkgs.nixlore.dev>
+References: <271043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271041#pullrequestreview-1756314638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271043#pullrequestreview-1756315217
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

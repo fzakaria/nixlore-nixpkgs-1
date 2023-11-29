@@ -1,10 +1,12 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "MinerSebas" <scherthan_sebastian@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plasma5: Dont add samba a second time to `environment.systemPackages`
-Date: Wed, 29 Nov 2023 15:18:37 +0000
-Message-ID: <270958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plasma5: Dont add samba a second time to `environment.systemPackages`
+Date: Wed, 29 Nov 2023 15:18:38 +0000
+Message-ID: <270958.patch.95a5f1411645@nixpkgs.nixlore.dev>
+In-Reply-To: <270958@nixpkgs.nixlore.dev>
+References: <270958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270958/commits/95a5f1411645416240a59b75a04ee70997fc6bcc
 X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,39 +27,20 @@ system-path> warning: collision between `/nix/store/rw5fzn10lb21xk3myc0d4m49j69d
 ...
 ```
 (The original samba will still stay in the closure as `kdenetwork-filesharing` depends on it.)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270958
-base-commit: 52c81e882bfa4ec344da2e716d8f52912f46b87b
+ nixos/modules/services/x11/desktop-managers/plasma5.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index a177299bb32b..3a77c0f46a73 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -295,7 +295,7 @@ in
+         ++ lib.optional config.powerManagement.enable powerdevil
+         ++ lib.optional config.services.colord.enable pkgs.colord-kde
+         ++ lib.optional config.services.hardware.bolt.enable pkgs.plasma5Packages.plasma-thunderbolt
+-        ++ lib.optionals config.services.samba.enable [ kdenetwork-filesharing pkgs.samba ]
++        ++ lib.optional config.services.samba.enable kdenetwork-filesharing
+         ++ lib.optional config.services.xserver.wacom.enable pkgs.wacomtablet
+         ++ lib.optional config.services.flatpak.enable flatpak-kcm;
+ 

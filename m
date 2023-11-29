@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "nepet" <nepet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] python310Packages.oelint-parser: 2.11.4 -> 2.11.6, oelint-adv: 3.26.2 -> 3.26.4
-Date: Wed, 29 Nov 2023 11:48:42 +0000
-Message-ID: <270845.r1755075936@nixpkgs.nixlore.dev>
-In-Reply-To: <270845@nixpkgs.nixlore.dev>
-References: <270845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: 23.08.1 -> 23.11
+Date: Wed, 29 Nov 2023 11:48:48 +0000
+Message-ID: <270897.c1831745104@nixpkgs.nixlore.dev>
+In-Reply-To: <270897@nixpkgs.nixlore.dev>
+References: <270897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270845#pullrequestreview-1755075936
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270897#issuecomment-1831745104
+X-GitHub-Login: nepet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Reverted the whitespace changes.

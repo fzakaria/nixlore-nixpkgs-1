@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentofu: 1.6.0-alpha5 -> 1.6.0-beta1
-Date: Wed, 29 Nov 2023 21:54:59 +0000
-Message-ID: <270982.merged.1701294899@nixpkgs.nixlore.dev>
-In-Reply-To: <270982@nixpkgs.nixlore.dev>
-References: <270982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pywalfox-native: init at 2.7.4
+Date: Wed, 29 Nov 2023 21:56:47 +0000
+Message-ID: <271023.c1832764128@nixpkgs.nixlore.dev>
+In-Reply-To: <271023@nixpkgs.nixlore.dev>
+References: <271023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270982
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271023#issuecomment-1832764128
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22be93bcd72e40c6604afff99117d3e3842e0c2c.
+> @tsandrini greetings ! could you please squash at least last two commits, or even all three. This is done so that all commits evaluate, (helps with automatic bisecting )
+
+Hi! Thanks for the review! I completely missed the SRI format so I was looking into how it works and such, thanks for the patience! I've squashed and rebased the commits into one as expected :)

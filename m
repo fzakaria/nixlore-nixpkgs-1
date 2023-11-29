@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql12JitPackages.pgroonga: 3.0.8 -> 3.1.5
-Date: Wed, 29 Nov 2023 10:07:24 +0000
-Message-ID: <270894.patch.2b5ffc92631f@nixpkgs.nixlore.dev>
-In-Reply-To: <270894@nixpkgs.nixlore.dev>
-References: <270894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] python311Packages.hdbscan: fix build
+Date: Wed, 29 Nov 2023 10:08:07 +0000
+Message-ID: <270895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270894/commits/2b5ffc92631f74ecadc85cef7b2664824ceb5e81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270895
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgroonga.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #270506.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgroonga.nix b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-index 535a16abad18..bb0f33490b7e 100644
---- a/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgroonga";
--  version = "3.0.8";
-+  version = "3.1.5";
- 
-   src = fetchurl {
-     url = "https://packages.groonga.org/source/${pname}/${pname}-${version}.tar.gz";
--    hash = "sha256-2/dInLG8isiSJHJgNyxgbUwMd/mtcUJxcTvSnVpBZ9M=";
-+    hash = "sha256-ddJe+3l11O5vXfSzIT03AF6ekVmGQPVos54dSpjQnpI=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270895
+base-commit: 2ad9b5d4f67bc0f07780b4fc80c11938fc2938b3

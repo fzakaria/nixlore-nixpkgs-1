@@ -1,15 +1,16 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/esphome: fix bwrap
-Date: Wed, 29 Nov 2023 18:40:49 +0000
-Message-ID: <270519.merged.1701283249@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 18:41:23 +0000
+Message-ID: <270519.c1832495831@nixpkgs.nixlore.dev>
 In-Reply-To: <270519@nixpkgs.nixlore.dev>
 References: <270519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270519
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270519#issuecomment-1832495831
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b80ad550a85df9ba473255d78277f6f2356fbdd1.
+Successfully created backport PR for `release-23.11`:
+- #271003

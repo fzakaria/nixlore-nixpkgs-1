@@ -1,27 +1,17 @@
-From: "rettetdemdativ" <rettetdemdativ@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] invidtui: init at 0.3.6
-Date: Wed, 29 Nov 2023 12:23:16 +0000
-Message-ID: <270410.rc1409205329@nixpkgs.nixlore.dev>
-In-Reply-To: <270410.rc1408275709@nixpkgs.nixlore.dev>
-References: <270410@nixpkgs.nixlore.dev> <270410.rc1408275709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Wed, 29 Nov 2023 12:38:48 +0000
+Message-ID: <270429.c1831819782@nixpkgs.nixlore.dev>
+In-Reply-To: <270429@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270410#discussion_r1409205329
-X-GitHub-Login: rettetdemdativ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#issuecomment-1831819782
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/invidtui/package.nix b/pkgs/by-name/in/invidtui/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    repo = pname;
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-zUr0zrIJPpqhHvL7PFFN7cgcgBXV+WHO/eRes7+HzxM=";
-> +  };
-> +
-> +  vendorHash = "sha256-cKvY3/3N3SESBVol7Af3M3mJaPwxLzd/rKN8P+qh7sY=";
-> +
-> +  doCheck = false;
+> Please add `libaribcaption` to ffmpeg 6.1 (`--enable-libaribcaption`). ARIB subtitles are only used on some countries' TV, so it's fine to only enable it in ffmpeg-full.
 
-You're right. I initially disabled checks and simply forgot that I could re-enable them. I enabled them now.
+Done.

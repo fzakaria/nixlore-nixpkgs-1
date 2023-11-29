@@ -1,15 +1,20 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readline63: fix clang build
-Date: Wed, 29 Nov 2023 07:37:15 +0000
-Message-ID: <270814.merged.1701243435@nixpkgs.nixlore.dev>
-In-Reply-To: <270814@nixpkgs.nixlore.dev>
-References: <270814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] readline63: fix clang build
+Date: Wed, 29 Nov 2023 07:37:49 +0000
+Message-ID: <270848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270814
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270848
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb9abdb1db6b2ac88dbf305b317f3b6a27836c5d.
+Bot-based backport to `release-23.11`, triggered by a label in #270814.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270848
+base-commit: c2fc886d844d38af0831a648bf34545dcd6f5c81

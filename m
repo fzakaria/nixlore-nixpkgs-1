@@ -1,23 +1,15 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: 0.9.0 -> 0.9.1
-Date: Wed, 29 Nov 2023 09:15:41 +0000
-Message-ID: <270841.rc1408980321@nixpkgs.nixlore.dev>
-In-Reply-To: <270841.patch.4d2f0e88bd00@nixpkgs.nixlore.dev>
-References: <270841@nixpkgs.nixlore.dev> <270841.patch.4d2f0e88bd00@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] mininet: 2.3.0 -> 2.3.1b4, make `mn` start again
+Date: Wed, 29 Nov 2023 09:16:52 +0000
+Message-ID: <270843.merged.1701249412@nixpkgs.nixlore.dev>
+In-Reply-To: <270843@nixpkgs.nixlore.dev>
+References: <270843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270841#discussion_r1408980321
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270843
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/resholve/README.md b/pkgs/development/misc/resholve/README.md
-> @@ -203,7 +204,7 @@ more copies of their specification/behavior than I like, and continuing to
->  add more at this early date will only ensure that I spend more time updating
->  docs and less time filling in feature gaps.
->  
-> -Full documentation may be greatly accelerated if someone can help me sort out
-> +Full documentation may be greatly accellerated if someone can help me sort out
-
-This change actually introduced a typo
+Merged into release-23.11 as c4b3e88a351a11dd1e3bc3840326307c39d33df7.

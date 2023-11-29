@@ -1,20 +1,24 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vulkan-cts: 1.3.7.0 -> 1.3.7.2
-Date: Wed, 29 Nov 2023 16:03:45 +0000
-Message-ID: <270906.rc1409514617@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 16:04:38 +0000
+Message-ID: <270906.rc1409515763@nixpkgs.nixlore.dev>
 In-Reply-To: <270906.patch.778c8225bafe@nixpkgs.nixlore.dev>
 References: <270906@nixpkgs.nixlore.dev> <270906.patch.778c8225bafe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270906#discussion_r1409514617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270906#discussion_r1409515763
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/graphics/vulkan-cts/default.nix b/pkgs/tools/graphics/vulkan-cts/default.nix
-> @@ -1,6 +1,8 @@
->  { lib, stdenv
-> +, callPackage
+> @@ -104,6 +107,10 @@ stdenv.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    passthru.updateScript = ./update.sh;
+> +  passthru.tests.run = runCommand "vulkan-cts-lavapipe-run" { nativeBuildInputs = [ finalAttrs.finalPackage ]; } ''
 
-Unused input.
+```suggestion
+  passthru.tests.lavapipe = runCommand "vulkan-cts-tests-lavapipe" { nativeBuildInputs = [ finalAttrs.finalPackage ]; } ''
+```

@@ -1,19 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.39.1 -> 0.39.2
-Date: Wed, 29 Nov 2023 11:26:02 +0000
-Message-ID: <270911.c1831713192@nixpkgs.nixlore.dev>
-In-Reply-To: <270911@nixpkgs.nixlore.dev>
-References: <270911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gnome.gpaste: Fix typelib path modification
+Date: Wed, 29 Nov 2023 11:28:17 +0000
+Message-ID: <270919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270911#issuecomment-1831713192
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270919
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 270911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #270418.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- zellij
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270919
+base-commit: 9ee72f9096a3bfabe3be0e39cf0eab98a68cadb9

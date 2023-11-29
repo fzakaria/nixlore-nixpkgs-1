@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] invidtui: init at 0.3.6
-Date: Wed, 29 Nov 2023 23:37:18 +0000
-Message-ID: <270410.r1756397988@nixpkgs.nixlore.dev>
-In-Reply-To: <270410@nixpkgs.nixlore.dev>
-References: <270410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpaper: 0.4.0 -> 0.5.0
+Date: Wed, 29 Nov 2023 23:43:08 +0000
+Message-ID: <270177.merged.1701301388@nixpkgs.nixlore.dev>
+In-Reply-To: <270177@nixpkgs.nixlore.dev>
+References: <270177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270410#pullrequestreview-1756397988
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270177
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 2d8a338d243140017192d18f9f64cc822ce8795b.

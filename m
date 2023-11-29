@@ -1,20 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Perlless Activation
-Date: Wed, 29 Nov 2023 20:28:45 +0000
-Message-ID: <270727.c1832653238@nixpkgs.nixlore.dev>
-In-Reply-To: <270727@nixpkgs.nixlore.dev>
-References: <270727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.1.18 -> 3.1.19
+Date: Wed, 29 Nov 2023 20:31:44 +0000
+Message-ID: <271022.c1832657024@nixpkgs.nixlore.dev>
+In-Reply-To: <271022@nixpkgs.nixlore.dev>
+References: <271022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#issuecomment-1832653238
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271022#issuecomment-1832657024
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly relevant info, because you're working on switch-to-configuration, is the following issue.
+Result of `nixpkgs-review pr 271022` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Currently the responsibilities of the script are a little ambiguous, and changing it is prone to break deployment tools that aren't `nixos-rebuild`, including `nixos-rebuild` of the previous generation. I'm proposing to document the responsibilities here, and provide a new script that has a more complete behavior.
-- https://github.com/NixOS/nixpkgs/issues/266290
+  2 packages built:
 
-(just fyi, no action needed here)
+- checkov
+- checkov.dist

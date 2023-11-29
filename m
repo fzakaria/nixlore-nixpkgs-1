@@ -1,59 +1,68 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mpvScripts.buildLua: Handle explicitly-recursive attrsets
-Date: Wed, 29 Nov 2023 15:45:05 +0000
-Message-ID: <270962.patch.ce2dcc6dcb6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mpvScripts.uosc: refactor with `buildLua`
+Date: Wed, 29 Nov 2023 15:45:06 +0000
+Message-ID: <270962.patch.492f662817bf@nixpkgs.nixlore.dev>
 In-Reply-To: <270962@nixpkgs.nixlore.dev>
 References: <270962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270962/commits/ce2dcc6dcb6bdbb6c1be5799ac14aa4874a8739c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270962/commits/492f662817bfd1191b409fb7ee09cf6af847361b
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No rebuild needed, so this did not change existing uses of `buildLua`.
 ---
- .../applications/video/mpv/scripts/buildLua.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/applications/video/mpv/scripts/default.nix |  2 +-
+ pkgs/applications/video/mpv/scripts/uosc.nix    | 17 +++++------------
+ 2 files changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
-index 728cb1c41556..4c1e1957c097 100644
---- a/pkgs/applications/video/mpv/scripts/buildLua.nix
-+++ b/pkgs/applications/video/mpv/scripts/buildLua.nix
-@@ -6,8 +6,16 @@ let
-   escapedList = with lib; concatMapStringsSep " " (s: "'${escape [ "'" ] s}'");
-   fileName = pathStr: lib.last (lib.splitString "/" pathStr);
-   scriptsDir = "$out/share/mpv/scripts";
-+
-+  # similar to `lib.extends`, but with inverted precedence and recursive update
-+  extendedBy = args: orig: self:
-+    let super = args self;
-+    in lib.recursiveUpdate (orig super) super
-+  ;
- in
--lib.makeOverridable (
-+
-+lib.makeOverridable (args: stdenvNoCC.mkDerivation (extendedBy
-+  (if lib.isFunction args then args else (_: args)) (
-   { pname
-   , extraScripts ? []
-   , ... }@args:
-@@ -19,8 +27,7 @@ lib.makeOverridable (
-       else "${pname}.lua"
-     );
-     scriptPath = args.scriptPath or "./${scriptName}";
--  in
--  stdenvNoCC.mkDerivation (lib.attrsets.recursiveUpdate {
-+  in {
-     dontBuild = true;
-     preferLocalBuild = true;
+diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
+index fb75464ab98e..4083c52b3d90 100644
+--- a/pkgs/applications/video/mpv/scripts/default.nix
++++ b/pkgs/applications/video/mpv/scripts/default.nix
+@@ -22,7 +22,7 @@ in lib.recurseIntoAttrs
+     sponsorblock = callPackage ./sponsorblock.nix { };
+     thumbfast = callPackage ./thumbfast.nix { inherit buildLua; };
+     thumbnail = callPackage ./thumbnail.nix { inherit buildLua; };
+-    uosc = callPackage ./uosc.nix { };
++    uosc = callPackage ./uosc.nix { inherit buildLua; };
+     visualizer = callPackage ./visualizer.nix { };
+     vr-reversal = callPackage ./vr-reversal.nix { };
+     webtorrent-mpv-hook = callPackage ./webtorrent-mpv-hook.nix { };
+diff --git a/pkgs/applications/video/mpv/scripts/uosc.nix b/pkgs/applications/video/mpv/scripts/uosc.nix
+index b88cd2c5b968..311b31549ca7 100644
+--- a/pkgs/applications/video/mpv/scripts/uosc.nix
++++ b/pkgs/applications/video/mpv/scripts/uosc.nix
+@@ -1,6 +1,6 @@
+-{ stdenvNoCC, lib, fetchFromGitHub, makeFontsConf }:
++{ buildLua, lib, fetchFromGitHub, makeFontsConf }:
  
-@@ -50,5 +57,5 @@ lib.makeOverridable (
+-stdenvNoCC.mkDerivation (finalAttrs: {
++buildLua (finalAttrs: {
+   pname = "uosc";
+   version = "4.7.0";
  
-     passthru = { inherit scriptName; };
-     meta.platforms = lib.platforms.all;
--  } args)
--)
-+  })
-+))
+@@ -16,19 +16,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       --replace "mp.find_config_file('scripts')" "\"$out/share/mpv/scripts\""
+   '';
+ 
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/mpv/
+-    cp -r scripts $out/share/mpv
++  scriptPath = "scripts/uosc.lua";
++  postInstall = ''
++    cp -r scripts/uosc_shared $out/share/mpv/
+     cp -r fonts $out/share
+-
+-    runHook postInstall
+   '';
+ 
+-  passthru.scriptName = "uosc.lua";
+   # the script uses custom "texture" fonts as the background for ui elements.
+   # In order for mpv to find them, we need to adjust the fontconfig search path.
+   passthru.extraWrapperArgs = [

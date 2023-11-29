@@ -1,49 +1,81 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lact: 0.4.4 -> 0.5.0
-Date: Wed, 29 Nov 2023 03:48:09 +0000
-Message-ID: <270802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lact: 0.4.4 -> 0.5.0
+Date: Wed, 29 Nov 2023 03:48:10 +0000
+Message-ID: <270802.patch.0b48bf4232aa@nixpkgs.nixlore.dev>
+In-Reply-To: <270802@nixpkgs.nixlore.dev>
+References: <270802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270802/commits/0b48bf4232aa46b9717715d0b043038b84c11350
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/ilya-zlobintsev/LACT/compare/v0.4.4...v0.5.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270802
-base-commit: 81bfe2a94d1ce4209465e97c40b808b9bb55b4fd
+ pkgs/tools/system/lact/default.nix   | 10 ++++++----
+ pkgs/tools/system/lact/pci-ids.patch | 10 ----------
+ 2 files changed, 6 insertions(+), 14 deletions(-)
+ delete mode 100644 pkgs/tools/system/lact/pci-ids.patch
+
+diff --git a/pkgs/tools/system/lact/default.nix b/pkgs/tools/system/lact/default.nix
+index 234e58832fca..16ce41007ea7 100644
+--- a/pkgs/tools/system/lact/default.nix
++++ b/pkgs/tools/system/lact/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
++, blueprint-compiler
+ , pkg-config
+ , wrapGAppsHook
+ , gdk-pixbuf
+@@ -13,18 +14,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lact";
+-  version = "0.4.4";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ilya-zlobintsev";
+     repo = "LACT";
+     rev = "v${version}";
+-    hash = "sha256-5tFXwx76KudojKnynCB+cnHcClB/JJD+9ugwxHG5xy4=";
++    hash = "sha256-B3YAlEKELbHGIQ8AIvortYZsHY6wsuaFxm9lC9Uh+Zg=";
+   };
+ 
+-  cargoHash = "sha256-QnJmczOep9XtPoNolrO2DSj+g6qLLowd4rgWQilnV+U=";
++  cargoHash = "sha256-MbE6OrYJGPoQPQggxa9dssx8Nc6/5w53V58E1yLLeq0=";
+ 
+   nativeBuildInputs = [
++    blueprint-compiler
+     pkg-config
+     wrapGAppsHook
+   ];
+@@ -53,7 +55,7 @@ rustPlatform.buildRustPackage rec {
+ 
+     pushd $cargoDepsCopy/pciid-parser
+     oldHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
+-    sed 's|@hwdata@|${hwdata}|g' < ${./pci-ids.patch} | patch -p1
++    substituteInPlace src/lib.rs --subst-var-by hwdata ${hwdata}
+     substituteInPlace .cargo-checksum.json \
+       --replace $oldHash $(sha256sum src/lib.rs | cut -d " " -f 1)
+     popd
+diff --git a/pkgs/tools/system/lact/pci-ids.patch b/pkgs/tools/system/lact/pci-ids.patch
+deleted file mode 100644
+index e861ade68ace..000000000000
+--- a/pkgs/tools/system/lact/pci-ids.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+---- a/src/lib.rs
+-+++ b/src/lib.rs
+-@@ -18,7 +18,7 @@ use std::{
+- };
+- use tracing::trace;
+- 
+--const DB_PATHS: &[&str] = &["/usr/share/hwdata/pci.ids", "/usr/share/misc/pci.ids"];
+-+const DB_PATHS: &[&str] = &["@hwdata@/share/hwdata/pci.ids"];
+- #[cfg(feature = "online")]
+- const URL: &str = "https://pci-ids.ucw.cz/v2.2/pci.ids";

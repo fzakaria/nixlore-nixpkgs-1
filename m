@@ -1,17 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smlfut: init at 1.1.0
-Date: Wed, 29 Nov 2023 07:59:34 +0000
-Message-ID: <268106.r1754645769@nixpkgs.nixlore.dev>
-In-Reply-To: <268106@nixpkgs.nixlore.dev>
-References: <268106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulloak: init at 0.5.4
+Date: Wed, 29 Nov 2023 08:31:26 +0000
+Message-ID: <268113.r1754698493@nixpkgs.nixlore.dev>
+In-Reply-To: <268113@nixpkgs.nixlore.dev>
+References: <268113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268106#pullrequestreview-1754645769
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268113#pullrequestreview-1754698493
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: emilytrau <emilytrau@users.noreply.github.com>
+Could you add `meta.mainProgram` ?

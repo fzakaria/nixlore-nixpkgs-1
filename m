@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] linux-pam: fix cross-compilation from darwin
-Date: Wed, 29 Nov 2023 22:59:57 +0000
-Message-ID: <271049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-pam: fix cross-compilation from darwin
+Date: Wed, 29 Nov 2023 22:59:58 +0000
+Message-ID: <271049.patch.a75fb602da5c@nixpkgs.nixlore.dev>
+In-Reply-To: <271049@nixpkgs.nixlore.dev>
+References: <271049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271049/commits/a75fb602da5ca5cf7c33e1a086acc0c467c93d78
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #269724.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4eed370ae9177d43f2e67c8c23993584882044d1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271049
-base-commit: a99e2284d3408627b84c71621bab14b8d6fe891b
+ pkgs/os-specific/linux/pam/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index a35f40be5955..10864df2597b 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -26,6 +26,12 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
++  # Case-insensitivity workaround for https://github.com/linux-pam/linux-pam/issues/569
++  postPatch = if stdenv.buildPlatform.isDarwin && stdenv.buildPlatform != stdenv.hostPlatform then ''
++    rm CHANGELOG
++    touch ChangeLog
++  '' else null;
++
+   outputs = [ "out" "doc" "man" /* "modules" */ ];
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];

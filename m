@@ -1,53 +1,64 @@
-From: "evan-goode" <evan-goode@users.noreply.github.com>
+From: "Evan Goode" <mail@evangoo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] processing: 4.2 -> 4.3
-Date: Wed, 29 Nov 2023 06:07:18 +0000
-Message-ID: <270828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] processing: 4.2 -> 4.3
+Date: Wed, 29 Nov 2023 06:07:19 +0000
+Message-ID: <270828.patch.deb242d58cea@nixpkgs.nixlore.dev>
+In-Reply-To: <270828@nixpkgs.nixlore.dev>
+References: <270828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270828/commits/deb242d58cea194bc6fec78f8b1981a87309cfed
 X-GitHub-Login: evan-goode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelogs:
-
-- https://github.com/benfry/processing4/releases/tag/processing-1293-4.3
-
-No significant packaging changes other than the addition of the `processing.desktop` XDG desktop entry which handles the `pde://` URL scheme.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270828
-base-commit: 85306ef2470ba705c97ce72741d56e42d0264015
+ pkgs/applications/graphics/processing/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/graphics/processing/default.nix b/pkgs/applications/graphics/processing/default.nix
+index b8d2adc909f2..54d6723f7427 100644
+--- a/pkgs/applications/graphics/processing/default.nix
++++ b/pkgs/applications/graphics/processing/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, fetchurl, ant, unzip, makeWrapper, jdk, javaPackages, rsync, ffmpeg, batik, gsettings-desktop-schemas, xorg, wrapGAppsHook }:
+ let
+-  buildNumber = "1292";
++  buildNumber = "1293";
+   vaqua = fetchurl {
+     name = "VAqua9.jar";
+     url = "https://violetlib.org/release/vaqua/9/VAqua9.jar";
+@@ -43,13 +43,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "processing";
+-  version = "4.2";
++  version = "4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "processing";
+     repo = "processing4";
+     rev = "processing-${buildNumber}-${version}";
+-    sha256 = "sha256-wdluhrtliLN4T2dcmwvUWZhOARC3Lst7+hWWwZjafmU=";
++    sha256 = "sha256-SzQemZ6iZ9o89/doV8YMv7DmyPSDyckJl3oyxJyfrm0=";
+   };
+ 
+   nativeBuildInputs = [ ant unzip makeWrapper wrapGAppsHook ];
+@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
+ 
+   buildPhase = ''
+     echo "tarring jdk"
+-    tar --checkpoint=10000 -czf build/linux/jdk-17.0.6-${arch}.tgz ${jdk}
++    tar --checkpoint=10000 -czf build/linux/jdk-17.0.8-${arch}.tgz ${jdk}
+     cp ${ant}/lib/ant/lib/{ant.jar,ant-launcher.jar} app/lib/
+     mkdir -p core/library
+     ln -s ${javaPackages.jogl_2_4_0}/share/java/* core/library/
+@@ -82,6 +82,8 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     mkdir -p $out/share/
++    mkdir -p $out/share/applications/
++    cp -dp build/linux/${pname}.desktop $out/share/applications/
+     cp -dpr build/linux/work $out/share/${pname}
+     rmdir $out/share/${pname}/java
+     ln -s ${jdk} $out/share/${pname}/java

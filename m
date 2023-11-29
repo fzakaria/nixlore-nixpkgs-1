@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] gifski: fix version
-Date: Wed, 29 Nov 2023 08:17:26 +0000
-Message-ID: <270855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gifski: fix version
+Date: Wed, 29 Nov 2023 08:17:27 +0000
+Message-ID: <270855.patch.664a52500b2b@nixpkgs.nixlore.dev>
+In-Reply-To: <270855@nixpkgs.nixlore.dev>
+References: <270855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270855/commits/664a52500b2b42249d98de0e7762a16e6f76f05a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #270819.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 419a57cc60fd609991fce5faad7ccbe4c5517c1b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270855
-base-commit: d19465175451d49abe46e5483cdb67147ed07998
+ pkgs/tools/graphics/gifski/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/gifski/default.nix b/pkgs/tools/graphics/gifski/default.nix
+index 295760905442..312388a9742f 100644
+--- a/pkgs/tools/graphics/gifski/default.nix
++++ b/pkgs/tools/graphics/gifski/default.nix
+@@ -7,12 +7,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gifski";
+-  version = "1.31.1";
++  version = "1.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageOptim";
+     repo = "gifski";
+-    rev = version;
++    # rev = version;
++    rev = "1.31.1"; # upstream tagged incorrectly
+     hash = "sha256-JzQReCX1AfFhbVbSPOIAKAVvNoddrWFHaJ1AxlsIPA0=";
+   };
+ 

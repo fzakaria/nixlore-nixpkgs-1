@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.27.1 -> 0.27.2
-Date: Wed, 29 Nov 2023 05:06:35 +0000
-Message-ID: <270672.merged.1701234395@nixpkgs.nixlore.dev>
-In-Reply-To: <270672@nixpkgs.nixlore.dev>
-References: <270672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gifski: 1.13.0 -> 1.31.1
+Date: Wed, 29 Nov 2023 05:06:40 +0000
+Message-ID: <270816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270672
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270816
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f85a5a0ffa44301296985130b642c6c3444e9cb9.
+Bot-based backport to `release-23.11`, triggered by a label in #270780.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270816
+base-commit: ab2ab0eff78647e7dedf734e5969c8862411b1c2

@@ -1,17 +1,17 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
-Date: Wed, 29 Nov 2023 17:50:32 +0000
-Message-ID: <269444.c1832423279@nixpkgs.nixlore.dev>
-In-Reply-To: <269444@nixpkgs.nixlore.dev>
-References: <269444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
+Date: Wed, 29 Nov 2023 17:55:38 +0000
+Message-ID: <269551.c1832431548@nixpkgs.nixlore.dev>
+In-Reply-To: <269551@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#issuecomment-1832423279
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1832431548
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @eclairevoyant @woffs can you try again with this new commit? it seems that adding glib to mlt fixes this problem, at the very least it seems to work on my machine just fine
+@ofborg test stub-ld
 
-FAME!! :+1:
+Am I missing a step in the code that should make ofborg automatically run this test? Or is this the expected thing to do?

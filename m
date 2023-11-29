@@ -1,49 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/tests/nextcloud: fix with-declarative-redis-and-secrets test
-Date: Wed, 29 Nov 2023 06:11:02 +0000
-Message-ID: <270831.patch.ab6600b8906b@nixpkgs.nixlore.dev>
-In-Reply-To: <270831@nixpkgs.nixlore.dev>
-References: <270831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-23.11] nextcloud27: 27.1.3 -> 27.1.4; nextcloud26: 26.0.8 -> 26.0.9
+Date: Wed, 29 Nov 2023 06:11:14 +0000
+Message-ID: <270832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270831/commits/ab6600b8906b359b6f39b426551a8265fce56468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270832
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 79e3ab84dd10e448b06f2af7a5b322c03932a9d9)
----
- .../nextcloud/with-declarative-redis-and-secrets.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #269527.
 
-diff --git a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-index 915fa58ab145..833e402172b4 100644
---- a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-+++ b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-@@ -41,10 +41,13 @@ in {
-         };
-         secretFile = "/etc/nextcloud-secrets.json";
- 
--        extraOptions.redis = {
--          dbindex = 0;
--          timeout = 1.5;
--          # password handled via secretfile below
-+        extraOptions = {
-+          allow_local_remote_servers = true;
-+          redis = {
-+            dbindex = 0;
-+            timeout = 1.5;
-+            # password handled via secretfile below
-+          };
-         };
-         configureRedis = true;
-       };
-@@ -62,6 +65,7 @@ in {
- 
-       services.postgresql = {
-         enable = true;
-+        package = pkgs.postgresql_14;
-       };
-       systemd.services.postgresql.postStart = pkgs.lib.mkAfter ''
-         password=$(cat ${passFile})
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270832
+base-commit: 9e557c313861b907ed3f14fe3d97aa3feb242739

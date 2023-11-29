@@ -1,31 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ell: 0.59 -> 0.61
-Date: Wed, 29 Nov 2023 08:31:50 +0000
-Message-ID: <270858.c1831438596@nixpkgs.nixlore.dev>
-In-Reply-To: <270858@nixpkgs.nixlore.dev>
-References: <270858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Wed, 29 Nov 2023 08:31:52 +0000
+Message-ID: <270727.rc1408923611@nixpkgs.nixlore.dev>
+In-Reply-To: <270727.rc1408912284@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev> <270727.rc1408912284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270858#issuecomment-1831438596
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1408923611
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it exposed `iwd`'s incomplete header inclusion (or similar):
+> diff --git a/nixos/modules/system/etc/build-composefs-dump.py b/nixos/modules/system/etc/build-composefs-dump.py
+> @@ -0,0 +1,198 @@
+> [...]
+> +        return " ".join(line_list)
+> +
+> +
+> +def eprint(s: Any) -> None:
+> +    print(s, file=sys.stderr)
+> +
+> +
+> +def leading_directories(path: str) -> list[str]:
 
-```
-error: builder for '/nix/store/31yjgscir510w00a129l5kj10g4dgh4m-iwd-2.8.drv' failed with exit code 2;
-       last 10 log lines:
-       > src/ip-pool.c:337:34: error: invalid use of undefined type 'const struct ifaddrmsg'
-       >   337 |                 rec.ifindex = ifa->ifa_index;
-       >       |                                  ^~
-       > src/ip-pool.c: In function 'ip_pool_init':
-       > src/ip-pool.c:366:39: error: 'RTNLGRP_IPV4_IFADDR' undeclared (first use in this function)
-       >   366 |         if (!l_netlink_register(rtnl, RTNLGRP_IPV4_IFADDR,
-       >       |                                       ^~~~~~~~~~~~~~~~~~~
-       > make[1]: *** [Makefile:2538: src/ip-pool.o] Error 1 shuffle=3868977690
-       > make[1]: *** Waiting for unfinished jobs....
-       > make: *** [Makefile:1710: all] Error 2 shuffle=3868977690
-       For full logs, run 'nix log /nix/store/31yjgscir510w00a129l5kj10g4dgh4m-iwd-2.8.drv'.
-```
+Ok. Maybe not quite the same but I think pathlib could make things more clearer and requires less doc comments to understand the code.

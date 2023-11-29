@@ -1,71 +1,127 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "n-hass" <n-hass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rclip: init at 1.7.6
-Date: Wed, 29 Nov 2023 04:02:53 +0000
-Message-ID: <270808.patch.d17443fb12c5@nixpkgs.nixlore.dev>
-In-Reply-To: <270808@nixpkgs.nixlore.dev>
-References: <270808@nixpkgs.nixlore.dev>
+Subject: ModemManager.service does not start automatically by enabling the service
+Date: Wed, 29 Nov 2023 04:10:18 +0000
+Message-ID: <270809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270808/commits/d17443fb12c5ea78ba1938325a9b1629684a3af6
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270809
+X-GitHub-Login: n-hass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rclip/package.nix | 46 +++++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/rc/rclip/package.nix
+### Describe the bug
+Given the following configuration, ModemManager.service fails to start on boot.
+```
+{ config, pkgs, lib, ... }:
 
-diff --git a/pkgs/by-name/rc/rclip/package.nix b/pkgs/by-name/rc/rclip/package.nix
-new file mode 100644
-index 000000000000..072c4ccafa05
---- /dev/null
-+++ b/pkgs/by-name/rc/rclip/package.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, python3Packages
-+, fetchFromGitHub
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "rclip";
-+  version = "1.7.6";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "yurijmikhalevich";
-+    repo = "rclip";
-+    rev = "v${version}";
-+    hash = "sha256-lWaWq+dcAa/2pONka4xRpixqDuL6iYDF46vCyCmVWwE=";
-+  };
-+
-+  nativeBuildInputs = with python3Packages; [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    open-clip-torch
-+    pillow
-+    requests
-+    torch
-+    torchvision
-+    tqdm
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "rclip" ];
-+
-+  disabledTestPaths = [
-+    # requires network
-+    "tests/e2e/test_rclip.py"
-+  ];
-+
-+  meta = with lib; {
-+    description = "AI-Powered Command-Line Photo Search Tool";
-+    homepage = "https://github.com/yurijmikhalevich/rclip";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ iynaix ];
-+    mainProgram = "rclip";
-+  };
-+}
+{
+  environment.systemPackages = with pkgs; [
+    vim
+    xterm
+    raspberrypifw
+    usbutils
+    ppp
+    python311
+    gpio-utils
+    libgpiod
+    networkmanager
+
+    modemmanager
+    mobile-broadband-provider-info
+    usb-modeswitch
+    usb-modeswitch-data
+  ];
+
+  time.timeZone = "Australia/Adelaide";
+
+  ### Networking Configuration ###
+  networking.hostName = "nixos-dev";
+  systemd.services.ModemManager = {
+    enable = lib.mkForce true;
+  };
+  networking.networkmanager = {
+    enable = true;
+
+    ensureProfiles.profiles = {
+      Cellular = {
+        connection = {
+          id = "Cellular";
+          uuid = "c57dc1eb-5145-4d09-b0cf-281bb039936a";
+          type = "gsm";
+          interface-name = "cdc-wdm0";
+        };
+        gsm = {
+          apn = "telstra.internet";
+
+          # username and password are not needed for the Telstra network.
+          #username = "";
+          #password = "";
+        };
+        ipv4 = {
+          method = "auto";
+        };
+        ipv6 = {
+          addr-gen-mode = "default";
+          method = "auto";
+        };
+      };
+    };
+  };
+
+  services.xserver = {
+    enable = false;
+    displayManager.gdm.enable = false;
+    desktopManager.gnome.enable = false;
+  };
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  system.stateVersion = "23.11";
+}
+```
+However, a potential workaround exists by specifying ModemManager as being wantedBy `network.target`, as well as its default `multi-user.target`:
+```
+systemd.services.ModemManager = {
+    enable = lib.mkForce true;
+    wantedBy = [ "multi-user.target" "network.target" ];
+  };
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. List modemmanager as a system package
+2. Observe modemmanager.service does not start
+3. Observe no change when attempting to force start it by specifying `systemd.services.ModemManager.enable = true` or `lib.mkForce true`
+
+### Expected behavior
+ModemManager.service should start automatically if its specified as a system package.
+
+### Notify maintainers
+
+(Had to look through git log, sorry if you are not an active maintainers)
+- @amaxine 
+- @jtojnar 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.6.2, NixOS, 23.11 (Tapir), 23.11.20231128.31b865a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11-small, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270809

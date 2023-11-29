@@ -1,21 +1,29 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Wed, 29 Nov 2023 09:55:56 +0000
-Message-ID: <269551.c1831570289@nixpkgs.nixlore.dev>
-In-Reply-To: <269551@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
+Date: Wed, 29 Nov 2023 09:57:45 +0000
+Message-ID: <269444.rc1409036874@nixpkgs.nixlore.dev>
+In-Reply-To: <269444.rc1408512270@nixpkgs.nixlore.dev>
+References: <269444@nixpkgs.nixlore.dev> <269444.rc1408512270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1831570289
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#discussion_r1409036874
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently writing a nixos test for this, and in addition to checking that the links are added and removed correctly, I also want the test to actually run an FHS binary and check that the message is printed to stderr. I'm not sure what FHS binary I should use in the test, though.
+> diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
+> @@ -62,18 +57,18 @@ mkDerivation rec {
+> [...]
+> +  patches = [
+> +    # remove when updating to 23.11
+> +    ./dont-shadow-final-properties.patch
+> +  ];
+> +
+>    qtWrapperArgs = [
+>      "--prefix FREI0R_PATH : ${frei0r}/lib/frei0r-1"
+>      "--prefix LADSPA_PATH : ${ladspaPlugins}/lib/ladspa"
 
-I want something small, simple, dynamically linked, and available via a highly stable permalink for x86_64, i686, and aarch64 architectures. I have been using [releases of rustic](https://github.com/rustic-rs/rustic/releases/tag/v0.6.1) for local testing, but if I'm going to hardcode them into a nixos test, I'd like to look harder for something better.
+thanks for pointing this out, I didn't notice it while testing. frei0r video effects all seem to be present, but ladspa audio filters are indeed missing.
 
-Anyone have a suggestion? Is there a compiled version of gnu hello out there at a stable download location? Is there a way to produce an FHS binary with nixpkgs I don't know about?
-
-Another option might be to use the `src` of a binary package already in nixpkgs to get one.
+i tried switching LADSPA_PATH to `--set` (from `--prefix`) since other video editing software in nixpkgs seems to use that instead, but sadly without results

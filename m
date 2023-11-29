@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 119.0.2151.44 -> 119.0.2151.72
-Date: Wed, 29 Nov 2023 06:21:49 +0000
-Message-ID: <270479.c1831289997@nixpkgs.nixlore.dev>
-In-Reply-To: <270479@nixpkgs.nixlore.dev>
-References: <270479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] python311Packages.pyregion: 2.1.1 -> 2.2.0; fix darwin build
+Date: Wed, 29 Nov 2023 06:26:47 +0000
+Message-ID: <270511.c1831293916@nixpkgs.nixlore.dev>
+In-Reply-To: <270511@nixpkgs.nixlore.dev>
+References: <270511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270479#issuecomment-1831289997
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270511#issuecomment-1831293916
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+#265948

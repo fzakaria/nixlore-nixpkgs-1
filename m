@@ -1,17 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] get-google-fonts: init at unstable-2020-06-30
-Date: Wed, 29 Nov 2023 14:26:56 +0000
-Message-ID: <270265.r1755405918@nixpkgs.nixlore.dev>
-In-Reply-To: <270265@nixpkgs.nixlore.dev>
-References: <270265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Wed, 29 Nov 2023 14:30:41 +0000
+Message-ID: <270429.rc1409370944@nixpkgs.nixlore.dev>
+In-Reply-To: <270429.rc1409282122@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev> <270429.rc1409282122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270265#pullrequestreview-1755405918
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#discussion_r1409370944
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -470,6 +468,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      (enableFeature withMysofa "libmysofa")
+>      (enableFeature withOpus "libopus")
+>      (optionalString (versionAtLeast version "5.0" && withLibplacebo) "--enable-libplacebo")
+> +    (optionalString (versionAtLeast version "6.1" && withLibaribcaption) "--enable-libaribcaption")
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Can you elaborate?

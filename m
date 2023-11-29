@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgrouting: 3.6.0 -> 3.6.1
-Date: Wed, 29 Nov 2023 19:27:14 +0000
-Message-ID: <270936.merged.1701286034@nixpkgs.nixlore.dev>
-In-Reply-To: <270936@nixpkgs.nixlore.dev>
-References: <270936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] seabios: 1.16.2 -> 1.16.3 (plus misc updates)
+Date: Wed, 29 Nov 2023 19:29:20 +0000
+Message-ID: <271008.c1832570267@nixpkgs.nixlore.dev>
+In-Reply-To: <271008@nixpkgs.nixlore.dev>
+References: <271008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270936
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271008#issuecomment-1832570267
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 518c354714eb0e981a01bd6894229cbd33d62c8b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3012

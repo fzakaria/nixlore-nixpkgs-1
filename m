@@ -1,106 +1,83 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.django-auditlog: init at 2.2.2
-Date: Wed, 29 Nov 2023 20:33:15 +0000
-Message-ID: <271025.patch.496167b6324e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.gotenberg-client: init at 0.3.0
+Date: Wed, 29 Nov 2023 20:33:16 +0000
+Message-ID: <271025.patch.e44b3f0c85d3@nixpkgs.nixlore.dev>
 In-Reply-To: <271025@nixpkgs.nixlore.dev>
 References: <271025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271025/commits/496167b6324e1b482290adff1157451a7afda1a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271025/commits/e44b3f0c85d3e09d2a6a161fadf75351bf76c7e3
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-auditlog/default.nix               | 67 +++++++++++++++++++
+ .../gotenberg-client/default.nix              | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-auditlog/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gotenberg-client/default.nix
 
-diff --git a/pkgs/development/python-modules/django-auditlog/default.nix b/pkgs/development/python-modules/django-auditlog/default.nix
+diff --git a/pkgs/development/python-modules/gotenberg-client/default.nix b/pkgs/development/python-modules/gotenberg-client/default.nix
 new file mode 100644
-index 000000000000..fa52f1b3d59c
+index 000000000000..751d0b742787
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-auditlog/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/gotenberg-client/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, setuptools
-+, setuptools-scm
-+, django
-+, python-dateutil
-+, freezegun
-+, psycopg2
-+, postgresql
-+, postgresqlTestHook
-+, python
++, pythonOlder
++, hatchling
++, httpx
++, typing-extensions
 +}:
-+
 +buildPythonPackage rec {
-+  pname = "django-auditlog";
-+  version = "2.2.2";
++  pname = "gotenberg-client";
++  version = "0.3.0";
 +  pyproject = true;
 +
++  disabled = pythonOlder "3.8";
++
 +  src = fetchFromGitHub {
-+    owner = "jazzband";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-QHSGqtpkOgltAg+RlG/Ik3DfEjtSWt45sqlD+Zw4Bh0=";
++    owner = "stumpylog";
++    repo = "gotenberg-client";
++    rev = "refs/tags/${version}";
++    hash = "sha256-xgkpVvklZrew+XOoqFKcbuDsTVfDda67R6YIxR3kzS8=";
 +  };
 +
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
 +  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
++    hatchling
 +  ];
 +
 +  propagatedBuildInputs = [
-+    django
-+    python-dateutil
++    httpx
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    typing-extensions
++  ] ++ httpx.optional-dependencies.http2;
++
++  pythonImportsCheck = [
++    "gotenberg_client"
 +  ];
-+
-+  nativeCheckInputs = [
-+    freezegun
-+    psycopg2
-+    postgresql
-+    postgresqlTestHook
-+  ];
-+
-+  postgresqlTestUserOptions = "LOGIN SUPERUSER";
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    TEST_DB_USER=$PGUSER \
-+    TEST_DB_HOST=$PGHOST \
-+    ${python.interpreter} runtests.py
-+
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [ "auditlog" ];
 +
 +  meta = with lib; {
-+    changelog = "https://github.com/jazzband/django-auditlog/blob/v${version}/CHANGELOG.md";
-+    description = "A Django app that keeps a log of changes made to an object";
-+    downloadPage = "https://github.com/jazzband/django-auditlog";
-+    license = licenses.mit;
++    description = "A Python client for interfacing with the Gotenberg API";
++    homepage = "https://github.com/stumpylog/gotenberg-client";
++    changelog = "https://github.com/stumpylog/gotenberg-client/blob/${version}/CHANGELOG.md";
++    license = licenses.mpl20;
 +    maintainers = with maintainers; [ leona ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3ab0f26e4204..83711deeaae2 100644
+index 83711deeaae2..7658997fbc96 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2922,6 +2922,8 @@ self: super: with self; {
+@@ -4686,6 +4686,8 @@ self: super: with self; {
  
-   django-appconf = callPackage ../development/python-modules/django-appconf { };
+   googletrans = callPackage ../development/python-modules/googletrans { };
  
-+  django-auditlog = callPackage ../development/python-modules/django-auditlog { };
++  gotenberg-client = callPackage ../development/python-modules/gotenberg-client { };
 +
-   django-auth-ldap = callPackage ../development/python-modules/django-auth-ldap { };
+   gorilla = callPackage ../development/python-modules/gorilla { };
  
-   django-autocomplete-light = callPackage ../development/python-modules/django-autocomplete-light { };
+   govee-ble = callPackage ../development/python-modules/govee-ble { };

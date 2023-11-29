@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] pgadmin4: add patches for CVE-2023-5002
-Date: Wed, 29 Nov 2023 21:45:40 +0000
-Message-ID: <269943.merged.1701294340@nixpkgs.nixlore.dev>
-In-Reply-To: <269943@nixpkgs.nixlore.dev>
-References: <269943@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_r2modman_3.1.44_=E2=86=92_3.1.45?=
+Date: Wed, 29 Nov 2023 22:47:09 +0000
+Message-ID: <270018.c1832821116@nixpkgs.nixlore.dev>
+In-Reply-To: <270018@nixpkgs.nixlore.dev>
+References: <270018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269943
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270018#issuecomment-1832821116
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as fe54fa6849d720ccb1b80650594198acb58b01de.
+This can be marked as solved

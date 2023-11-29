@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.pysnmplib: 5.0.21 -> 5.0.23
-Date: Wed, 29 Nov 2023 14:46:18 +0000
-Message-ID: <270888.r1755451718@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 14:46:23 +0000
+Message-ID: <270888.merged.1701269183@nixpkgs.nixlore.dev>
 In-Reply-To: <270888@nixpkgs.nixlore.dev>
 References: <270888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270888#pullrequestreview-1755451718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270888
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as eea5da70f91ad962aab36ceb1081713b72590066.

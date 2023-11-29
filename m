@@ -1,51 +1,133 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] incus: statically compile client and expose output
-Date: Wed, 29 Nov 2023 13:56:44 +0000
-Message-ID: <270943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] incus: statically compile client and expose output
+Date: Wed, 29 Nov 2023 13:56:45 +0000
+Message-ID: <270943.patch.04b50cdd39fd@nixpkgs.nixlore.dev>
+In-Reply-To: <270943@nixpkgs.nixlore.dev>
+References: <270943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270943/commits/04b50cdd39fdd4abc6524992696a1a736733600c
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The incus client can and does run on other platforms than linux, as it communicates through an API to incusd. Upstream doesn't statically compile this by default, but does offer downloadable binaries for platforms such as Darwin. I've verified with the upstream author that there is no need for the client to be dynamically linked.
-
-I'm open to feedback on how this is currently implemented. Right now the `incus-unwrapped.out` output on non-Linux is effectively empty. Other ideas I had included changing the default output to `incus-unwrapped.client` or creating a separate `incus-client` package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270943
-base-commit: 6785ff8d580a05b0ca97c42691e3231785c849f2
+ pkgs/by-name/in/incus-unwrapped/package.nix | 18 +++++++++++++---
+ pkgs/by-name/in/incus/package.nix           | 24 +++++++++++++++++----
+ 2 files changed, 35 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/in/incus-unwrapped/package.nix b/pkgs/by-name/in/incus-unwrapped/package.nix
+index 925a485a0723..baa57b254682 100644
+--- a/pkgs/by-name/in/incus-unwrapped/package.nix
++++ b/pkgs/by-name/in/incus-unwrapped/package.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , buildGoModule
+ , fetchFromGitHub
+ , fetchpatch
+@@ -19,6 +20,8 @@ buildGoModule rec {
+   pname = "incus-unwrapped";
+   version = "0.4.0";
+ 
++  outputs = [ "out" "client" ];
++
+   src = fetchFromGitHub {
+     owner = "lxc";
+     repo = "incus";
+@@ -41,11 +44,14 @@ buildGoModule rec {
+       --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
+   '';
+ 
+-  excludedPackages = [
++  excludedPackages = if stdenv.isLinux then [
+     "cmd/incus-agent"
+     "cmd/incus-migrate"
+     "cmd/lxd-to-incus"
+     "test/mini-oidc"
++  ] else [
++    # non-linux only supports the client, installed in postBuild
++    ".*"
+   ];
+ 
+   nativeBuildInputs = [
+@@ -53,7 +59,7 @@ buildGoModule rec {
+     pkg-config
+   ];
+ 
+-  buildInputs = [
++  buildInputs = lib.optionals stdenv.isLinux [
+     lxc
+     acl
+     libcap
+@@ -69,7 +75,9 @@ buildGoModule rec {
+   CGO_LDFLAGS_ALLOW = "(-Wl,-wrap,pthread_create)|(-Wl,-z,now)";
+ 
+   postBuild = ''
+-    make incus-agent incus-migrate
++    ${lib.optionalString stdenv.isLinux "make incus-agent incus-migrate"}
++
++    CGO_ENABLED=0 go install ./cmd/incus
+   '';
+ 
+   preCheck =
+@@ -92,6 +100,10 @@ buildGoModule rec {
+     installShellCompletion --cmd incus \
+       --fish <($out/bin/incus completion fish) \
+       --zsh <($out/bin/incus completion zsh)
++
++    mkdir -p $client/bin
++    mv $out/bin/incus $client/bin/
++    mv $out/share $client/
+   '';
+ 
+ 
+diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
+index e02876407a7b..9fde8824f24d 100644
+--- a/pkgs/by-name/in/incus/package.nix
++++ b/pkgs/by-name/in/incus/package.nix
+@@ -95,23 +95,39 @@ let
+     { name = "OVMF_VARS.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
+     { name = "OVMF_VARS.ms.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
+   ];
++
++  client = symlinkJoin {
++    name = "incus-client-${incus-unwrapped.version}";
++
++    paths = [ incus-unwrapped.client ];
++
++    nativeBuildInputs = [ makeWrapper ];
++
++    postBuild = ''
++      wrapProgram $out/bin/incus --prefix PATH : ${lib.makeBinPath clientBinPath}
++    '';
++
++    inherit (incus-unwrapped) meta version;
++    pname = "incus-client";
++  };
+ in
+ symlinkJoin {
+   name = "incus-${incus-unwrapped.version}";
+ 
+-  paths = [ incus-unwrapped ];
++  paths = [ incus-unwrapped client  ];
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   postBuild = ''
+     wrapProgram $out/bin/incusd --prefix PATH : ${lib.escapeShellArg binPath}:${qemu_kvm}/libexec:$out/bin --set INCUS_OVMF_PATH ${ovmf}
+-
+-    wrapProgram $out/bin/incus --prefix PATH : ${lib.makeBinPath clientBinPath}
+   '';
+ 
+   passthru = {
+     inherit (incus-unwrapped) tests;
+   };
+ 
+-  inherit (incus-unwrapped) meta pname version;
++  inherit (incus-unwrapped) pname version;
++  meta = incus-unwrapped.meta // { platforms = lib.platforms.linux; };
++
++  inherit client;
+ }

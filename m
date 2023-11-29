@@ -1,31 +1,20 @@
-From: "Manuel Mendez" <github@i.m.mmlb.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update mmlb email
-Date: Wed, 29 Nov 2023 17:37:14 +0000
-Message-ID: <270987.patch.38e57839ef65@nixpkgs.nixlore.dev>
-In-Reply-To: <270987@nixpkgs.nixlore.dev>
-References: <270987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] homebank: 5.7.1 -> 5.7.2
+Date: Wed, 29 Nov 2023 17:41:35 +0000
+Message-ID: <270988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270987/commits/38e57839ef6590f512dda9af917423c435a19bb0
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270988
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #268706.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 205541b186b1..03d8b3c47f60 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12158,7 +12158,7 @@
-     name = "Martin Milata";
-   };
-   mmlb = {
--    email = "manny@peekaboo.mmlb.icu";
-+    email = "i@m.mmlb.dev";
-     github = "mmlb";
-     githubId = 708570;
-     name = "Manuel Mendez";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270988
+base-commit: d3aefc17daf0b3c7e76cb050b180602e2003b6cd

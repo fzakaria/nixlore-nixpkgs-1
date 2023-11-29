@@ -1,24 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin, jellyfin-web: 10.8.12 -> 10.8.13
-Date: Wed, 29 Nov 2023 18:20:44 +0000
-Message-ID: <270945.c1832467447@nixpkgs.nixlore.dev>
-In-Reply-To: <270945@nixpkgs.nixlore.dev>
-References: <270945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] jellyfin, jellyfin-web: 10.8.12 -> 10.8.13
+Date: Wed, 29 Nov 2023 18:20:59 +0000
+Message-ID: <270995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270945#issuecomment-1832467447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270995
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-23.11`, triggered by a label in #270945.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-270945-to-release-23.05 origin/release-23.05
-cd .worktree/backport-270945-to-release-23.05
-git switch --create backport-270945-to-release-23.05
-git cherry-pick -x 2d4a8ed6c4636a272997a0b9258cc9d53e931036 d60046d367b0a99b2372750e53f1bd6881e33bf7
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270995
+base-commit: 8ffd80a37bb881a17b5121dc993ee3c00029a894

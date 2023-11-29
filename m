@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.oelint-parser: 2.11.4 -> 2.11.6, oelint-adv: 3.26.2 -> 3.26.4
-Date: Wed, 29 Nov 2023 07:28:01 +0000
-Message-ID: <270753.merged.1701242881@nixpkgs.nixlore.dev>
-In-Reply-To: <270753@nixpkgs.nixlore.dev>
-References: <270753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] python310Packages.oelint-parser: 2.11.4 -> 2.11.6, oelint-adv: 3.26.2 -> 3.26.4
+Date: Wed, 29 Nov 2023 07:28:32 +0000
+Message-ID: <270845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270753
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270845
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c118fb2bb06934a878f538f094f6bcd338bfb22e.
+Bot-based backport to `release-23.11`, triggered by a label in #270753.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270845
+base-commit: c2fc886d844d38af0831a648bf34545dcd6f5c81

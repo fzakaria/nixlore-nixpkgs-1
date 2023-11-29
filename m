@@ -1,74 +1,115 @@
-From: "Yann Hamdaoui" <yann.hamdaoui@tweag.io>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add basic documentation on cuda_compat
-Date: Wed, 29 Nov 2023 18:31:34 +0000
-Message-ID: <270999.patch.26dd975482dc@nixpkgs.nixlore.dev>
-In-Reply-To: <270999@nixpkgs.nixlore.dev>
-References: <270999@nixpkgs.nixlore.dev>
+Subject: Different `stdenv.hostPlatform.rust.rustcTarget` with and without NixOS system
+Date: Wed, 29 Nov 2023 18:32:38 +0000
+Message-ID: <271000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270999/commits/26dd975482dc86a0fe115c999edc82427c0d43d2
-X-GitHub-Login: yannham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271000
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/README.md | 48 +++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+### Describe the bug
+For some reason I get different values for `stdenv.hostPlatform.rust.rustcTarget` on armv7l-linux and riscv64-linux when evaluated with and without NixOS system
 
-diff --git a/pkgs/development/cuda-modules/README.md b/pkgs/development/cuda-modules/README.md
-index 7b6024bc9ea9..76732c5ddfb3 100644
---- a/pkgs/development/cuda-modules/README.md
-+++ b/pkgs/development/cuda-modules/README.md
-@@ -47,3 +47,51 @@ scope. These are typically required for the creation of the finalized
- - `saxpy`: Example CMake project that uses CUDA.
- - `setup-hooks`: Nixpkgs setup hooks for CUDA.
- - `tensorrt`: NVIDIA TensorRT library.
-+
-+## Distinguished packages
-+
-+### Cuda compatibility
-+
-+[Cuda Compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/),
-+available as `cudaPackages.cuda_compat`, is a component which makes it possible
-+to run applications built against a newer CUDA toolkit (for example CUDA 12) on
-+a machine with an older CUDA driver (for example CUDA 11), which isn't possible
-+out of the box. At the time of writing, Cuda Compatibility is only available on
-+the Nvidia Jetson architecture, but Nvidia might release support for more
-+architectures in the future.
-+
-+As Cuda Compatibility strictly increases the range of supported applications, we
-+try our best to enable it by default on supported platforms.
-+
-+#### Functioning
-+
-+`cuda_compat` simply provides a new `libcuda.so` (and associated variants) that
-+needs to be used in place of the default CUDA driver's `libcuda.so`. However,
-+the other shared libraries of the default driver must still be accessible:
-+`cuda_compat` isn't a complete drop-in replacement for the driver (and that's
-+the point, otherwise, it would just be a newer driver).
-+
-+Nvidia's recommendation is to set `LD_LIBRARY_PATH` to points to `cuda_compat`'s
-+driver. This is fine for a manual, one-shot usage, but in general setting
-+`LD_LIBRARY_PATH` is a red flag. This is global state which short-circuits most
-+of other dynamic libraries resolution mechanisms and can break things in
-+non-obvious ways, especially with other Nix-built software.
-+
-+#### Cuda compat with Nix
-+
-+Since `cuda_compat` is a known derivation, the easy way to do this in Nix would
-+be to add `cuda_compat` as a dependency of CUDA libraries and applications and
-+let Nix does its magic by filling the `DT_RUNPATH` fields. However,
-+`cuda_compat` itself depends on `libnvrm_mem` and `libnvrm_gpu` which are loaded
-+dynamically at runtime from `/run/opengl-driver`. This doesn't please the Nix
-+sandbox when building, which can't find those (a second minor issue is that
-+`addOpenGLRunpathHook` prepends the `/run/opengl-driver` path, so that would
-+still take precedence).
-+
-+The current solution is to do something similar to `addOpenGLRunpathHook`: the
-+`addCudaCompatRunpathHook` prepends to the path to `cuda_compat`'s `libcuda.so`
-+to the `DT_RUNPATH` of whichever package includes the hook as a dependency, and
-+we include the hook by default for packages in `cudaPackages` (by adding it as a
-+inputs in `genericManifestBuilder`). We also make sure it's included after
-+`addOpenGLRunpathHook`, so that it appears _before_ in the `DT_RUNPATH` and
-+takes precedence.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use this flake
+```nix
+{
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/8cfef6986adfb599ba379ae53c9f5631ecd2fd9c";
+
+  outputs = inputs: {
+    nixpkgs-armv7l = import inputs.nixpkgs { system = "armv7l-linux"; };
+    nixosConfigurations.armv7l = inputs.nixpkgs.lib.nixosSystem {
+      system = "armv7l-linux";
+      modules = [];
+    };
+
+    nixpkgs-riscv64 = import inputs.nixpkgs { system = "riscv64-linux"; };
+    nixosConfigurations.riscv64 = inputs.nixpkgs.lib.nixosSystem {
+      system = "riscv64-linux";
+      modules = [];
+    };
+  };
+}
+```
+3. run `nix eval .#nixpkgs-armv7l.stdenv.hostPlatform.rust.rustcTarget`
+4. run `nix eval .#nixosConfigurations.armv7l.pkgs.stdenv.hostPlatform.rust.rustcTarget`
+
+### Expected behavior
+Values are equal
+
+### Screenshots
+```console
+$ nix eval .#nixpkgs-armv7l.stdenv.hostPlatform.rust.rustcTarget
+"armv7-unknown-linux-gnueabihf"
+
+$ nix eval .#nixosConfigurations.armv7l.pkgs.stdenv.hostPlatform.rust.rustcTarget
+"arm-unknown-linux-gnueabihf"
+
+$ nix eval .#nixpkgs-armv7l.rustc.drvPath
+"/nix/store/rsibgbzd1krm6z9mwfcf42kfvpasrp4j-rustc-1.73.0.drv"
+
+$ nix eval .#nixosConfigurations.armv7l.pkgs.rustc.drvPath
+"/nix/store/6rjldz56ly67mn971jx63fy03cw1d4b9-rustc-1.73.0.drv"
+
+$ nix eval .#nixpkgs-riscv64.stdenv.hostPlatform.rust.rustcTarget
+"riscv64gc-unknown-linux-gnu"
+
+$ nix eval .#nixosConfigurations.riscv64.pkgs.stdenv.hostPlatform.rust.rustcTarget
+"riscv64-unknown-linux-gnu"
+
+$ nix eval .#nixpkgs-riscv64.rustc.drvPath
+"/nix/store/0bzfi1lr3q5awnqwafmc5391ngxgqkx4-rustc-1.73.0.drv"
+
+$ nix eval .#nixosConfigurations.riscv64.pkgs.rustc.drvPath
+error:
+       … while calling the 'derivationStrict' builtin
+
+         at /builtin/derivation.nix:9:12: (source not available)
+
+       … while evaluating derivation 'rustc-1.73.0'
+         whose name attribute is located at /nix/store/mdl8yp9lzzzjla69qm42sk96p15vym7d-source/pkgs/stdenv/generic/make-derivation.nix:348:7
+
+       … while evaluating attribute 'configureFlags' of derivation 'rustc-1.73.0'
+
+         at /nix/store/mdl8yp9lzzzjla69qm42sk96p15vym7d-source/pkgs/stdenv/generic/make-derivation.nix:406:7:
+
+          405|       # This parameter is sometimes a string, sometimes null, and sometimes a list, yuck
+          406|       configureFlags =
+             |       ^
+          407|         configureFlags
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: missing bootstrap url for platform riscv64-unknown-linux-gnu
+```
+### Additional context
+git bisect (https://github.com/NixOS/nixpkgs/pull/268168#issuecomment-1837092158) is pointing to https://github.com/NixOS/nixpkgs/pull/268168
+
+### Notify maintainers
+
+@alyssais (probably qualified person)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.1.63, NixOS, 24.05 (Uakari), 24.05.20231122.19cbff5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/etc/nix/channels/nixpkgs`
+```
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271000

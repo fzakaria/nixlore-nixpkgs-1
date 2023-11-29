@@ -1,36 +1,32 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.importlab: fix darwin support
-Date: Wed, 29 Nov 2023 05:55:45 +0000
-Message-ID: <270826.patch.21ef6dd691f5@nixpkgs.nixlore.dev>
-In-Reply-To: <270826@nixpkgs.nixlore.dev>
-References: <270826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readline63: fix clang build
+Date: Wed, 29 Nov 2023 06:01:50 +0000
+Message-ID: <270814.r1754508536@nixpkgs.nixlore.dev>
+In-Reply-To: <270814@nixpkgs.nixlore.dev>
+References: <270814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270826/commits/21ef6dd691f58af0a583eeced805a0ddcb5e00a4
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270814#pullrequestreview-1754508536
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/importlab/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/importlab/default.nix b/pkgs/development/python-modules/importlab/default.nix
-index 9937ff89d334..8fd01ca7008e 100644
---- a/pkgs/development/python-modules/importlab/default.nix
-+++ b/pkgs/development/python-modules/importlab/default.nix
-@@ -21,10 +21,12 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = [ "tests/test_parsepy.py" ];
- 
-+  # Test fails on darwin filesystem
-+  disabledTests = [ "testIsDir" ];
-+
-   pythonImportsCheck = [ "importlab" ];
- 
-   meta = with lib; {
--    broken = stdenv.isDarwin;
-     description = "A library that automatically infers dependencies for Python files";
-     homepage = "https://github.com/google/importlab";
-     license = licenses.mit;
+Result of `nixpkgs-review pr 270814` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- readline63
+- readline63.dev
+- readline63.doc
+- readline63.info
+- readline63.man
+
+<hr>
+
+no derivation change for x64 linux so no builds needed:
+Result of `nixpkgs-review pr 270814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

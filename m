@@ -1,46 +1,42 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] iwd: backport fix for ell-0.61 (add rtnetlink.h inclusion)
-Date: Wed, 29 Nov 2023 08:22:41 +0000
-Message-ID: <270858.patch.2cbeea38868c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ell: 0.59 -> 0.61
+Date: Wed, 29 Nov 2023 08:22:42 +0000
+Message-ID: <270858.patch.06b7a68926ff@nixpkgs.nixlore.dev>
 In-Reply-To: <270858@nixpkgs.nixlore.dev>
 References: <270858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270858/commits/2cbeea38868c5e2c2e6bb545ff99f1a3752d4f27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270858/commits/06b7a68926ffa3849f6cbc88b0d7958b1a5d2cff
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes:
+- https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.60
+- https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.61
 ---
- pkgs/os-specific/linux/iwd/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/os-specific/linux/ell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index 1b983bb90e1e..58fac6d99cdc 100644
---- a/pkgs/os-specific/linux/iwd/default.nix
-+++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchgit
-+, fetchpatch
- , autoreconfHook
- , pkg-config
- , ell
-@@ -20,6 +21,16 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-i+2R8smgLXooApj0Z5e03FybhYgw1X/kIsJkrDzW8y4=";
+diff --git a/pkgs/os-specific/linux/ell/default.nix b/pkgs/os-specific/linux/ell/default.nix
+index 789a59f751f5..4cbf950cdce4 100644
+--- a/pkgs/os-specific/linux/ell/default.nix
++++ b/pkgs/os-specific/linux/ell/default.nix
+@@ -9,14 +9,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ell";
+-  version = "0.59";
++  version = "0.61";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/libs/ell/ell.git";
+     rev = version;
+-    hash = "sha256-uJcGYT+JSdz/XTyJb/VUyedmSKJW/4BbTM3fw3ebtIc=";
++    hash = "sha256-spoZRT/gBCk/e/pn1AujCpCPdEM7hn/ImRyQq4hwctI=";
    };
  
-+  patches = [
-+    # ell-0.61 compatibility:
-+    # TODO: remove with update to 2.10
-+    (fetchpatch {
-+      name = "rtnetlink-headers.patch";
-+      url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git/patch/?id=653122498aaf660d3bf9263bf95aa6544ef154c6";
-+      hash = "sha256-z+TSWwJkSZm9IbKnJUHwcGannhgeiCiPurh/0a8TwKA=";
-+    })
-+  ];
-+
-   outputs = [ "out" "man" "doc" ]
-     ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) "test";
- 
+   nativeBuildInputs = [

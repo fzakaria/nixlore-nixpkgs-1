@@ -1,15 +1,15 @@
 From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nextcloud27: 27.1.3 -> 27.1.4; nextcloud26: 26.0.8 -> 26.0.9
-Date: Wed, 29 Nov 2023 06:10:23 +0000
-Message-ID: <269527.merged.1701238223@nixpkgs.nixlore.dev>
-In-Reply-To: <269527@nixpkgs.nixlore.dev>
-References: <269527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-secrets: 7.2 -> 8.0
+Date: Wed, 29 Nov 2023 06:10:41 +0000
+Message-ID: <269386.merged.1701238241@nixpkgs.nixlore.dev>
+In-Reply-To: <269386@nixpkgs.nixlore.dev>
+References: <269386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269386
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec05aa0a802cc5ea71b5bd1b4b63eb7b97fa403d.
+Merged into master as d60e7a9dd5e8a496bac8877c33e60ea279a5a578.

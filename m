@@ -1,58 +1,36 @@
 From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/vdirsyncer: only use ProtectHome=yes with DynamicUser=yes
-Date: Wed, 29 Nov 2023 20:25:26 +0000
-Message-ID: <271024.patch.bc72dc08f2e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/vdirsyncer: set services.radicale.settings.auth.type
+Date: Wed, 29 Nov 2023 20:25:27 +0000
+Message-ID: <271024.patch.a9289ca41911@nixpkgs.nixlore.dev>
 In-Reply-To: <271024@nixpkgs.nixlore.dev>
 References: <271024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271024/commits/bc72dc08f2e8cb846c56955a69c025d7b97a0c7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271024/commits/a9289ca4191147c9bf6581225a6e13a5b9bd7753
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If a user is given it seems likely that their home directory is accessed.
+see #391531
 ---
- nixos/modules/services/networking/vdirsyncer.nix | 2 +-
- nixos/tests/vdirsyncer.nix                       | 7 -------
- 2 files changed, 1 insertion(+), 8 deletions(-)
+ nixos/tests/vdirsyncer.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/vdirsyncer.nix b/nixos/modules/services/networking/vdirsyncer.nix
-index 692ce12c7a6c..325c7e60a11d 100644
---- a/nixos/modules/services/networking/vdirsyncer.nix
-+++ b/nixos/modules/services/networking/vdirsyncer.nix
-@@ -45,6 +45,7 @@ let
-       }
-       // (optionalAttrs (cfg'.user == null) {
-         DynamicUser = true;
-+        ProtectHome = true;
-       })
-       // (optionalAttrs (cfg'.additionalGroups != [ ]) {
-         SupplementaryGroups = cfg'.additionalGroups;
-@@ -63,7 +64,6 @@ let
-       PrivateTmp = true;
-       NoNewPrivileges = true;
-       ProtectSystem = "strict";
--      ProtectHome = true;
-       ProtectKernelTunables = true;
-       ProtectKernelModules = true;
-       ProtectControlGroups = true;
 diff --git a/nixos/tests/vdirsyncer.nix b/nixos/tests/vdirsyncer.nix
-index bd7b8316eff3..2376a6d689a1 100644
+index 2376a6d689a1..1267967dac97 100644
 --- a/nixos/tests/vdirsyncer.nix
 +++ b/nixos/tests/vdirsyncer.nix
-@@ -217,13 +217,6 @@ import ./make-test-python.nix (
-           };
-         };
+@@ -153,7 +153,11 @@ import ./make-test-python.nix (
  
--        # ProtectHome is the default, but we must access our storage
--        # in ~.
--        systemd.services = {
--          "vdirsyncer@alice".serviceConfig.ProtectHome = lib.mkForce false;
--          "vdirsyncer@bob".serviceConfig.ProtectHome = lib.mkForce false;
--        };
--
-         users.users = {
-           alice.isNormalUser = true;
-           bob.isNormalUser = true;
+     nodes = {
+       machine = {
+-        services.radicale.enable = true;
++        services.radicale = {
++          enable = true;
++          settings.auth.type = "none";
++        };
++
+         services.xandikos = {
+           enable = true;
+           extraOptions = [ "--autocreate" ];

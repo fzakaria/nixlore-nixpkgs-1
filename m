@@ -1,28 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix dovecot for aarch64-darwin
-Date: Wed, 29 Nov 2023 01:30:10 +0000
-Message-ID: <270754.rc1408607271@nixpkgs.nixlore.dev>
-In-Reply-To: <270754.patch.ac7c74553912@nixpkgs.nixlore.dev>
-References: <270754@nixpkgs.nixlore.dev> <270754.patch.ac7c74553912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] screenly-cli: init at 0.2.3
+Date: Wed, 29 Nov 2023 01:32:48 +0000
+Message-ID: <270678.rc1408608661@nixpkgs.nixlore.dev>
+In-Reply-To: <270678.patch.9c4dd01dea63@nixpkgs.nixlore.dev>
+References: <270678@nixpkgs.nixlore.dev> <270678.patch.9c4dd01dea63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270754#discussion_r1408607271
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270678#discussion_r1408608661
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-> @@ -66,6 +66,9 @@ stdenv.mkDerivation rec {
->        url = "https://salsa.debian.org/debian/dovecot/-/raw/debian/1%252.3.19.1+dfsg1-2/debian/patches/Support-openssl-3.0.patch";
->        hash = "sha256-PbBB1jIY3jIC8Js1NY93zkV0gISGUq7Nc67Ul5tN7sw=";
->      })
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    # fix timespec calls
-> +    ./timespec.patch
+> diff --git a/pkgs/by-name/sc/screenly-cli/package.nix b/pkgs/by-name/sc/screenly-cli/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    owner = "screenly";
+> +    repo = "cli";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-rQK1EYb1xYtcxq0Oj4eY9PCFMoaYinr42W8NkG36ps0=";
+> +  };
+> +
+> +  cargoPatches = [
+> +    ./add-cargo-lock.patch
 
-this upstream commit fixes the issue.
-https://github.com/dovecot/core/pull/211
-
-https://github.com/dovecot/core/commit/0a6198c690c063f05934b4981793e1ddb7ca24b3
-https://github.com/dovecot/core/commit/3294f9074a1c6f2b64f956a21dea3b8b51b33aaf
+Can we use `fetchpatch` with https://github.com/Screenly/cli/commit/898bd2e5e3a9653e3c3dde17e951469885734c40?

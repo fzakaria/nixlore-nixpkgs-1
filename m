@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.11]_coqPackages.VST:_2.12_?= =?utf-8?q?=E2=86=92_2.13?=
-Date: Wed, 29 Nov 2023 10:07:05 +0000
-Message-ID: <270332.merged.1701252425@nixpkgs.nixlore.dev>
-In-Reply-To: <270332@nixpkgs.nixlore.dev>
-References: <270332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hdbscan: fix build
+Date: Wed, 29 Nov 2023 10:07:24 +0000
+Message-ID: <270506.c1831588824@nixpkgs.nixlore.dev>
+In-Reply-To: <270506@nixpkgs.nixlore.dev>
+References: <270506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270332
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270506#issuecomment-1831588824
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 2ad9b5d4f67bc0f07780b4fc80c11938fc2938b3.
+fixes https://hydra.nixos.org/build/241374083,  `nixpkgs-review` succeds. LGTM, thanks!

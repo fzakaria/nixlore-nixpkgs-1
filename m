@@ -1,30 +1,175 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Perlless Activation
-Date: Wed, 29 Nov 2023 20:22:59 +0000
-Message-ID: <270727.rc1409824831@nixpkgs.nixlore.dev>
-In-Reply-To: <270727.rc1409819183@nixpkgs.nixlore.dev>
-References: <270727@nixpkgs.nixlore.dev> <270727.rc1409819183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.debugprint-nvim: init at 2023-11-28
+Date: Wed, 29 Nov 2023 20:24:00 +0000
+Message-ID: <270968.c1832647109@nixpkgs.nixlore.dev>
+In-Reply-To: <270968@nixpkgs.nixlore.dev>
+References: <270968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1409824831
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270968#issuecomment-1832647109
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-> @@ -889,10 +889,6 @@ sub filter_units {
->  
->  close($list_active_users) || die("Unable to close the file handle to loginctl");
->  
-> -# Set the new tmpfiles
-> -print STDERR "setting up tmpfiles\n";
-> -system("$new_systemd/bin/systemd-tmpfiles", "--create", "--remove", "--exclude-prefix=/dev") == 0 or $res = 3;
-> -
+Result of `nixpkgs-review pr 270968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(off-topic, because we can't change all services overnight:)
-I do think services should just add an `ExecStart` that runs as root and takes care of directory setup, if they can't use the systemd `StateDirectory` etc. It's more self-contained and robust that way.
+  1 package marked as broken and skipped:
 
-Unfortunately `ExecStart` is unpleasant to work with. I think we should either
-- have https://github.com/NixOS/nixpkgs/pull/154154
-- or remove `systemd.services.<name>.script`.
+- lua54Packages.sqlite
+
+  153 packages built:
+
+- lua51Packages.sqlite
+- luaPackages.sqlite (lua52Packages.sqlite)
+- lua53Packages.sqlite
+- luajitPackages.sqlite
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.alpha-nvim
+- vimPlugins.aurora
+- vimPlugins.autosave-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufferline-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.codeium-vim
+- vimPlugins.committia-vim
+- vimPlugins.compiler-explorer-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.copilot-lua
+- vimPlugins.crates-nvim
+- vimPlugins.debugprint-nvim
+- vimPlugins.denops-vim
+- vimPlugins.diffview-nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.editorconfig-vim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.embark-vim
+- vimPlugins.executor-nvim
+- vimPlugins.feline-nvim
+- vimPlugins.fidget-nvim
+- vimPlugins.flatten-nvim
+- vimPlugins.formatter-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.go-nvim
+- vimPlugins.harpoon
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.image-nvim
+- vimPlugins.inc-rename-nvim
+- vimPlugins.kommentary
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lightline-bufferline
+- vimPlugins.lir-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.mkdnflow-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.neotest-elixir
+- vimPlugins.neotest-go
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-phpunit
+- vimPlugins.neovim-fuzzy
+- vimPlugins.nginx-vim
+- vimPlugins.no-neck-pain-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.nui-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-coverage
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-hlslens
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lilypond-suite
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.angular
+- vimPlugins.nvim-treesitter-parsers.css
+- vimPlugins.nvim-treesitter-parsers.dtd
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.facility
+- vimPlugins.nvim-treesitter-parsers.foam
+- vimPlugins.nvim-treesitter-parsers.slang
+- vimPlugins.nvim-treesitter-parsers.ssh_config
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-treesitter-parsers.xml
+- vimPlugins.nvim-ts-context-commentstring
+- vimPlugins.nvim-ufo
+- vimPlugins.nvim-web-devicons
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.orgmode
+- vimPlugins.overseer-nvim
+- vimPlugins.oxocarbon-nvim
+- vimPlugins.playground
+- vimPlugins.plenary-nvim
+- vimPlugins.promise-async
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+- vimPlugins.snap
+- vimPlugins.ssr
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-file-browser-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-ui-select-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.text-case-nvim
+- vimPlugins.toggleterm-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.typst-vim
+- vimPlugins.unison
+- vimPlugins.vim-codefmt
+- vimPlugins.vim-dadbod-ui
+- vimPlugins.vim-lsp
+- vimPlugins.vim-matchup
+- vimPlugins.vim-ocaml
+- vimPlugins.vim-pandoc-syntax
+- vimPlugins.vim-pluto
+- vimPlugins.vim-ps1
+- vimPlugins.vim-snippets
+- vimPlugins.vim-wayland-clipboard
+- vimPlugins.vimspector
+- vimPlugins.vimtex

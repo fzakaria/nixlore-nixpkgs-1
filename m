@@ -1,38 +1,25 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gifski: fix version
-Date: Wed, 29 Nov 2023 05:10:41 +0000
-Message-ID: <270819.patch.419a57cc60fd@nixpkgs.nixlore.dev>
-In-Reply-To: <270819@nixpkgs.nixlore.dev>
-References: <270819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gifski: 1.13.0 -> 1.31.1
+Date: Wed, 29 Nov 2023 05:11:00 +0000
+Message-ID: <270780.rc1408749698@nixpkgs.nixlore.dev>
+In-Reply-To: <270780.rc1408746475@nixpkgs.nixlore.dev>
+References: <270780@nixpkgs.nixlore.dev> <270780.rc1408746475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270819/commits/419a57cc60fd609991fce5faad7ccbe4c5517c1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270780#discussion_r1408749698
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/gifski/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/graphics/gifski/default.nix b/pkgs/tools/graphics/gifski/default.nix
+> @@ -7,13 +7,13 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "gifski";
+> -  version = "1.13.0";
+> +  version = "1.31.1";
 
-diff --git a/pkgs/tools/graphics/gifski/default.nix b/pkgs/tools/graphics/gifski/default.nix
-index 295760905442..312388a9742f 100644
---- a/pkgs/tools/graphics/gifski/default.nix
-+++ b/pkgs/tools/graphics/gifski/default.nix
-@@ -7,12 +7,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gifski";
--  version = "1.31.1";
-+  version = "1.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "ImageOptim";
-     repo = "gifski";
--    rev = version;
-+    # rev = version;
-+    rev = "1.31.1"; # upstream tagged incorrectly
-     hash = "sha256-JzQReCX1AfFhbVbSPOIAKAVvNoddrWFHaJ1AxlsIPA0=";
-   };
- 
+> btw, I think upstream tagged it incorrectly, it should be `1.13.1` [ImageOptim/gifski@`1.31.1`/Cargo.toml#L13](https://github.com/ImageOptim/gifski/blob/1.31.1/Cargo.toml?rgh-link-date=2023-11-29T05%3A05%3A51Z#L13)
+
+Nice catch! #270819

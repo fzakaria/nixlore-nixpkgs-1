@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gifski: fix version
-Date: Wed, 29 Nov 2023 08:16:50 +0000
-Message-ID: <270819.merged.1701245810@nixpkgs.nixlore.dev>
-In-Reply-To: <270819@nixpkgs.nixlore.dev>
-References: <270819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gifski: fix version
+Date: Wed, 29 Nov 2023 08:17:26 +0000
+Message-ID: <270855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270819
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270855
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef9a4d3b7723caf762286f383c417a1e5523350b.
+Bot-based backport to `release-23.11`, triggered by a label in #270819.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270855
+base-commit: d19465175451d49abe46e5483cdb67147ed07998

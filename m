@@ -1,48 +1,58 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "fbettag" <fbettag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-absorb: 0.6.10 -> 0.6.11
-Date: Wed, 29 Nov 2023 02:46:57 +0000
-Message-ID: <270789.patch.e8d0a493f59a@nixpkgs.nixlore.dev>
-In-Reply-To: <270789@nixpkgs.nixlore.dev>
-References: <270789@nixpkgs.nixlore.dev>
+Subject: gitlab is missing GitLab agent server (KAS)
+Date: Wed, 29 Nov 2023 02:48:51 +0000
+Message-ID: <270790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270789/commits/e8d0a493f59af19f1254fcaccf1ea02a979fc812
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270790
+X-GitHub-Login: fbettag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tummychow/git-absorb/compare/refs/tags/0.6.10...0.6.11
----
- .../version-management/git-absorb/default.nix             | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Describe the bug
+Gitlab should by default ship with KAS and have KAS enabled also by default.
+https://docs.gitlab.com/ee/administration/clusters/kas.html
 
-diff --git a/pkgs/applications/version-management/git-absorb/default.nix b/pkgs/applications/version-management/git-absorb/default.nix
-index b0d00c912a78..b45df5d9a0f6 100644
---- a/pkgs/applications/version-management/git-absorb/default.nix
-+++ b/pkgs/applications/version-management/git-absorb/default.nix
-@@ -2,20 +2,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-absorb";
--  version = "0.6.10";
-+  version = "0.6.11";
- 
-   src = fetchFromGitHub {
-     owner = "tummychow";
--    repo = pname;
-+    repo = "git-absorb";
-     rev = "refs/tags/${version}";
--    hash = "sha256-lFaiv9bgzu6XVcQuLXWoWsKl0cylfrF5rC0i3qj+zU0=";
-+    hash = "sha256-SYBJKnzv2oktWubgm/j6wEeoLSBjGqQVXQf9LOaq+NU=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
--  cargoHash = "sha256-hksSyVdsGe/Ha3F5orL4W/k2nzFCuMqQjBgsT1jiWLw=";
-+  cargoHash = "sha256-i2ntM7NTi+hiB7DxEEV+3SXV8sVVWcNanif/wUZ9XvI=";
- 
-   postInstall = ''
-     installManPage Documentation/git-absorb.1
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install gitlab as documented https://nixos.wiki/wiki/Gitlab
+2. Create a repo
+3. Try to add a kubernetes cluster to a repo
+
+### Expected behavior
+It should bring up the registration wizard.
+
+### Additional context
+After enabling gitlab_kas through the configuration, i can see the "connect a cluster" wizard, but the GRPC connection is unavailable. I've tried every documented way, but there is neither the gitlab-kas executable shipping nor does it start a listener on tcp or unix sockets.
+
+### Notify maintainers
+@globin
+@krav
+@talyz
+@yayayayaka
+@yuka
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.61, NixOS, 23.05 (Stoat), 23.05.4974.d2e4de209881`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.6`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/270790

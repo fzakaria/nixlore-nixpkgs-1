@@ -1,19 +1,15 @@
-From: "star-szr" <star-szr@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddev: 1.22.4 -> 1.22.5
-Date: Wed, 29 Nov 2023 18:51:41 +0000
-Message-ID: <270769.r1755990050@nixpkgs.nixlore.dev>
-In-Reply-To: <270769@nixpkgs.nixlore.dev>
-References: <270769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/esphome: fix bwrap
+Date: Wed, 29 Nov 2023 18:55:37 +0000
+Message-ID: <271003.merged.1701284137@nixpkgs.nixlore.dev>
+In-Reply-To: <271003@nixpkgs.nixlore.dev>
+References: <271003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270769#pullrequestreview-1755990050
-X-GitHub-Login: star-szr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271003
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on x86_64-darwin, works well. Thanks!
-
-Reviewed-by: star-szr <star-szr@users.noreply.github.com>
+Merged into release-23.11 as 2d53a8e17d0b3eb1084b2965accde9ca8150e834.

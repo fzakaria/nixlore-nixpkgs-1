@@ -1,27 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pinocchio: 2.6.20 -> 2.6.21
-Date: Wed, 29 Nov 2023 23:02:43 +0000
-Message-ID: <270680.rc1409970749@nixpkgs.nixlore.dev>
-In-Reply-To: <270680.patch.abbd12a26eac@nixpkgs.nixlore.dev>
-References: <270680@nixpkgs.nixlore.dev> <270680.patch.abbd12a26eac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: fix build on x86_64-darwin
+Date: Wed, 29 Nov 2023 23:05:39 +0000
+Message-ID: <270783.r1756372928@nixpkgs.nixlore.dev>
+In-Reply-To: <270783@nixpkgs.nixlore.dev>
+References: <270783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270680#discussion_r1409970749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270783#pullrequestreview-1756372928
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pinocchio/default.nix b/pkgs/development/libraries/pinocchio/default.nix
-> @@ -13,14 +13,14 @@
-> [...]
->      repo = finalAttrs.pname;
->      rev = "v${finalAttrs.version}";
->      fetchSubmodules = true;
-> -    hash = "sha256-Pu/trCpqdue7sQKDbLhyxTfgj/+xRiVcG7Luz6ZQXtM=";
-> +    hash = "sha256-IaWAXzdzhU/wov+9ChzUeCp9SFNFV2/vGToXC35dkb8=";
->    };
->  
->    # error: use of undeclared identifier '__sincos'
+Approved.
 
-Looks like `postPatch` here no longer applies?
+Reviewed-by: wegank <wegank@users.noreply.github.com>

@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcotp: 2.0.2 -> 2.1.0
-Date: Wed, 29 Nov 2023 21:54:26 +0000
-Message-ID: <271038.patch.3702d0740e0a@nixpkgs.nixlore.dev>
-In-Reply-To: <271038@nixpkgs.nixlore.dev>
-References: <271038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: 23.08.1 -> 23.11
+Date: Wed, 29 Nov 2023 21:54:36 +0000
+Message-ID: <270897.c1832761324@nixpkgs.nixlore.dev>
+In-Reply-To: <270897@nixpkgs.nixlore.dev>
+References: <270897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271038/commits/3702d0740e0a9978216396adaaf86126f8e2b6ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270897#issuecomment-1832761324
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcotp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The [CI for x86_64 is failing](https://logs.ofborg.org/?key=nixos/nixpkgs.270897&attempt_id=731b108b-0c34-46df-ae67-1ae72aeb0d41) because of:
 
-diff --git a/pkgs/development/libraries/libcotp/default.nix b/pkgs/development/libraries/libcotp/default.nix
-index dae73136c7d5..829ab2b9aedf 100644
---- a/pkgs/development/libraries/libcotp/default.nix
-+++ b/pkgs/development/libraries/libcotp/default.nix
-@@ -2,13 +2,13 @@
+```
+cc ccan/ccan/fdpass/fdpass.c
+ccan/ccan/fdpass/fdpass.c:16:8: error: variable length array folded to constant array as an extension [-Werror,-Wgnu-folding-constant]
+                char buf[CMSG_SPACE(sizeof(fd))];
+                     ^
+ccan/ccan/fdpass/fdpass.c:53:8: error: variable length array folded to constant array as an extension [-Werror,-Wgnu-folding-constant]
+                char buf[CMSG_SPACE(sizeof(fd))];
+```
+
+1. Can you please fix the issue by applying the following patch?
+
+``` patch
+diff --git a/pkgs/applications/blockchains/clightning/default.nix b/pkgs/applications/blockchains/clightning/default.nix
+index c1f06de0f1cb..d4fa4c68fe26 100644
+--- a/pkgs/applications/blockchains/clightning/default.nix
++++ b/pkgs/applications/blockchains/clightning/default.nix
+@@ -57,6 +57,11 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "libcotp";
--  version = "2.0.2";
-+  version = "2.1.0";
+   enableParallelBuilding = true;
  
-   src = fetchFromGitHub {
-     owner = "paolostivanin";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-QvDYdplPhivG4a2otT4MuSY546a2Dw/amWly5aheabQ=";
-+    sha256 = "sha256-5zyQSoz5d/HYrIaj0ChtZYK79bBNlYDsFMSDuzcVhY0=";
-   };
- 
-   postPatch = lib.optionalString stdenv.cc.isClang ''
++  # workaround for build issue, happens only x86_64-darwin, not aarch64-darwin
++  # ccan/ccan/fdpass/fdpass.c:16:8: error: variable length array folded to constant array as an extension [-Werror,-Wgnu-folding-constant]
++  #                 char buf[CMSG_SPACE(sizeof(fd))];
++  env.NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) "-Wno-error=gnu-folding-constant";
++
+   meta = with lib; {
+     description = "A Bitcoin Lightning Network implementation in C";
+     longDescription = ''
+```
+
+2. Can you please report the issue upstream?
+
+I tried aarch64_darwin locally and this one went fine, so no changes needed there.

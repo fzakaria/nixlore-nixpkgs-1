@@ -1,24 +1,33 @@
-From: "dreisss" <dreisss@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: unocss-language-server
-Date: Wed, 29 Nov 2023 18:15:55 +0000
-Message-ID: <270993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin, jellyfin-web: 10.8.12 -> 10.8.13
+Date: Wed, 29 Nov 2023 18:18:29 +0000
+Message-ID: <270945.r1755933257@nixpkgs.nixlore.dev>
+In-Reply-To: <270945@nixpkgs.nixlore.dev>
+References: <270945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270993
-X-GitHub-Login: dreisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270945#pullrequestreview-1755933257
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Unocss framework language server.
+nixpkgs-review passes, NixOS test passes. Thanks!
 
-**Metadata**
+I've put the `backport release-23.05` tag, but it won't apply cleanly because we forgot to backport the 10.8.12 update.
 
-* source URL: https://github.com/xna00/unocss-language-server
-* license: mit
-* platforms: all
+@JulienMalka do you mind backporting manually #268603 as well as this one to 23.05?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/270993
+
+Result of `nixpkgs-review pr 270945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- jellyfin
+- jellyfin-media-player
+- jellyfin-web
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>

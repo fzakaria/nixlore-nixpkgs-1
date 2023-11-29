@@ -1,23 +1,17 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: 0.9.0 -> 0.9.1
-Date: Wed, 29 Nov 2023 14:25:11 +0000
-Message-ID: <270841.rc1409362963@nixpkgs.nixlore.dev>
-In-Reply-To: <270841.rc1408980321@nixpkgs.nixlore.dev>
-References: <270841@nixpkgs.nixlore.dev> <270841.rc1408980321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svd2rust: 0.31.0 -> 0.31.1
+Date: Wed, 29 Nov 2023 14:25:56 +0000
+Message-ID: <270798.r1755403626@nixpkgs.nixlore.dev>
+In-Reply-To: <270798@nixpkgs.nixlore.dev>
+References: <270798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270841#discussion_r1409362963
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270798#pullrequestreview-1755403626
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/resholve/README.md b/pkgs/development/misc/resholve/README.md
-> @@ -203,7 +204,7 @@ more copies of their specification/behavior than I like, and continuing to
->  add more at this early date will only ensure that I spend more time updating
->  docs and less time filling in feature gaps.
->  
-> -Full documentation may be greatly accelerated if someone can help me sort out
-> +Full documentation may be greatly accellerated if someone can help me sort out
+Approved.
 
-Good catch. Fixed in force-push.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

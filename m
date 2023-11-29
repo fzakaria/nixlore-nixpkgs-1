@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] python311Packages.pyregion: 2.1.1 -> 2.2.0; fix darwin build
-Date: Wed, 29 Nov 2023 06:26:47 +0000
-Message-ID: <270511.c1831293916@nixpkgs.nixlore.dev>
-In-Reply-To: <270511@nixpkgs.nixlore.dev>
-References: <270511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simdutf: init at 4.0.5
+Date: Wed, 29 Nov 2023 06:45:41 +0000
+Message-ID: <270395.r1754552251@nixpkgs.nixlore.dev>
+In-Reply-To: <270395@nixpkgs.nixlore.dev>
+References: <270395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270511#issuecomment-1831293916
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270395#pullrequestreview-1754552251
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#265948
+Approved.
+
+Reviewed-by: emilytrau <emilytrau@users.noreply.github.com>

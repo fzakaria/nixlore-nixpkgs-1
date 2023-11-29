@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bx-py-utils: 80 -> 88
-Date: Wed, 29 Nov 2023 20:22:59 +0000
-Message-ID: <270320.merged.1701289379@nixpkgs.nixlore.dev>
-In-Reply-To: <270320@nixpkgs.nixlore.dev>
-References: <270320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslang: fix build on riscv
+Date: Wed, 29 Nov 2023 21:02:40 +0000
+Message-ID: <270542.c1832695617@nixpkgs.nixlore.dev>
+In-Reply-To: <270542@nixpkgs.nixlore.dev>
+References: <270542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270320
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270542#issuecomment-1832695617
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6da35c1c32645a86423608f34b4b922c95faff5e.
+Confirmed that it actually works on gcc13.

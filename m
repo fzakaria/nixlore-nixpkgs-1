@@ -1,19 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] jellyfin: 10.8.11 -> 10.8.12
-Date: Wed, 29 Nov 2023 22:59:34 +0000
-Message-ID: <271002.c1832835032@nixpkgs.nixlore.dev>
-In-Reply-To: <271002@nixpkgs.nixlore.dev>
-References: <271002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] linux-pam: fix cross-compilation from darwin
+Date: Wed, 29 Nov 2023 22:59:57 +0000
+Message-ID: <271049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271002#issuecomment-1832835032
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271049
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271002` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #269724.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- jellyfin
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271049
+base-commit: a99e2284d3408627b84c71621bab14b8d6fe891b

@@ -1,29 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mscerts: 2023.8.23 -> 2023.11.29
+Subject: [PATCH 00/10] [Backport release-23.11] Linux kernels 2023-11-29
 Date: Wed, 29 Nov 2023 11:08:56 +0000
-Message-ID: <270881.c1831687928@nixpkgs.nixlore.dev>
-In-Reply-To: <270881@nixpkgs.nixlore.dev>
-References: <270881@nixpkgs.nixlore.dev>
+Message-ID: <270914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270881#issuecomment-1831687928
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270914
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 270881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #270904.
 
-  4 packages marked as broken and skipped:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python310Packages.signify
-- python310Packages.signify.dist
-- python311Packages.signify
-- python311Packages.signify.dist
-
-  4 packages built:
-
-- python310Packages.mscerts
-- python310Packages.mscerts.dist
-- python311Packages.mscerts
-- python311Packages.mscerts.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270914
+base-commit: 915154c352d9210048889293cce706857a84d83d

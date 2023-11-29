@@ -1,21 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtypec: init at 0.6.1
-Date: Wed, 29 Nov 2023 00:46:49 +0000
-Message-ID: <270763.c1831015646@nixpkgs.nixlore.dev>
-In-Reply-To: <270763@nixpkgs.nixlore.dev>
-References: <270763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-fzf-tab: Fix build on darwin
+Date: Wed, 29 Nov 2023 00:47:44 +0000
+Message-ID: <270631.rc1408585829@nixpkgs.nixlore.dev>
+In-Reply-To: <270631.patch.c7e471f35d7d@nixpkgs.nixlore.dev>
+References: <270631@nixpkgs.nixlore.dev> <270631.patch.c7e471f35d7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270763#issuecomment-1831015646
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270631#discussion_r1408585829
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Am I doing the right thing to build a cmake subdir that's not included in the parent project?
+> diff --git a/pkgs/shells/zsh/zsh-fzf-tab/default.nix b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
+> @@ -33,6 +33,7 @@ in stdenv.mkDerivation rec {
+>       cp -r lib ${INSTALL_PATH}/lib
+>       install -D fzf-tab.zsh ${INSTALL_PATH}/fzf-tab.zsh
+>       install -D fzf-tab.plugin.zsh ${INSTALL_PATH}/fzf-tab.plugin.zsh
+> +  '' + lib.optionalString (!stdenv.isDarwin) ''
 
-The current best practice seems to be cd into the subdirectory in preConfigure.
-
-> Any suggestions on what to do about the utils binaries
-
-There should be some cmake options controlling the rpath handling behavior, if that fails, patchelf is also fine.
+shouldn't there be a corresponding .dylib built ?

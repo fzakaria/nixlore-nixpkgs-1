@@ -1,17 +1,23 @@
-From: "Nexushunter" <Nexushunter@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flutter local development issues
-Date: Wed, 29 Nov 2023 22:39:17 +0000
-Message-ID: <271042.c1832812586@nixpkgs.nixlore.dev>
-In-Reply-To: <271042@nixpkgs.nixlore.dev>
-References: <271042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update pulseaudio module
+Date: Wed, 29 Nov 2023 22:40:49 +0000
+Message-ID: <270677.r1756333608@nixpkgs.nixlore.dev>
+In-Reply-To: <270677@nixpkgs.nixlore.dev>
+References: <270677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271042#issuecomment-1832812586
-X-GitHub-Login: Nexushunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270677#pullrequestreview-1756333608
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was unaware of that. I'm relatively new to NixOs and am used to doing direct installs of most things.
+Changes requested.
 
-Does that mean if I were to use the wrapped variant I can remove much of the additional manually installed dependencies?
+Reword the commit message:
+
+```
+nixos/pulseaudio: set permission of pulse home directory
+
+Closes #114399
+```

@@ -1,19 +1,27 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] screenly-cli: init at 0.2.3
-Date: Wed, 29 Nov 2023 16:48:14 +0000
-Message-ID: <270678.r1755766305@nixpkgs.nixlore.dev>
-In-Reply-To: <270678@nixpkgs.nixlore.dev>
-References: <270678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] 23.11 release notes: editing updates
+Date: Wed, 29 Nov 2023 16:48:26 +0000
+Message-ID: <270967.rc1409591530@nixpkgs.nixlore.dev>
+In-Reply-To: <270967.rc1409586484@nixpkgs.nixlore.dev>
+References: <270967@nixpkgs.nixlore.dev> <270967.rc1409586484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270678#pullrequestreview-1755766305
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270967#discussion_r1409591530
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -699,46 +1330,104 @@ The module update takes care of the new config syntax and the data itself (user
+> [...]
+> +  where it makes sense. Use `lib.getExe' pkg "some-command"` to avoid the
+> +  warning and/or select a different executable.
+> +
+> +### Nixpkgs Internals {#sec-release-23.11-nixpkgs-internals}
+> +
+> +- The use of `sourceRoot = "source";`, `sourceRoot = "source/subdir";`, and
+> +  similar lines in package derivations using the default `unpackPhase` is
+> +  deprecated as it requires `unpackPhase` to always produce a directory named
 
-Looks good, will merge when CI is green
-
-Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>
+Could you propose a better fitting title?

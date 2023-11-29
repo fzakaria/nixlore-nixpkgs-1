@@ -1,17 +1,35 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rasterio: add patches to build with GDAL 3.8.0
-Date: Wed, 29 Nov 2023 19:48:19 +0000
-Message-ID: <270966.r1756095847@nixpkgs.nixlore.dev>
-In-Reply-To: <270966@nixpkgs.nixlore.dev>
-References: <270966@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_alttab-scroll-workaround_4_=E2=86=92_6?=
+Date: Wed, 29 Nov 2023 19:49:10 +0000
+Message-ID: <271019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270966#pullrequestreview-1756095847
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271019
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: `gnomeExtensions.alttab-scroll-workaround`
+- Latest released version: 6
+- Current version on the unstable channel: 4
+- Current version on the stable/release channel: 4
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+**Notify maintainers**
+
+@piegames
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+**Priorities**
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271019

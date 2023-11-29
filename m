@@ -1,38 +1,20 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bilibili: update meta info
-Date: Wed, 29 Nov 2023 06:09:31 +0000
-Message-ID: <270830.patch.27e8db2bcfd3@nixpkgs.nixlore.dev>
-In-Reply-To: <270830@nixpkgs.nixlore.dev>
-References: <270830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-23.05] nextcloud27: 27.1.3 -> 27.1.4; nextcloud26: 26.0.8 -> 26.0.9
+Date: Wed, 29 Nov 2023 06:10:57 +0000
+Message-ID: <270831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270830/commits/27e8db2bcfd32a9bcc24a68347cd493a4b3f4e7d
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270831
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. mark sourceProvenance as `binaryNativeCode`
-2. only work on "x86_64-linux" platform, upstream supports arm but it still is not in nixpkgs
-3. Add unfree license, this is a proprietary software belonging to `bilibili.com`, [upstream](https://github.com/msojocs/bilibili-linux) ported to linux via anti-obfuscation
----
- pkgs/applications/video/bilibili/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #269527.
 
-diff --git a/pkgs/applications/video/bilibili/default.nix b/pkgs/applications/video/bilibili/default.nix
-index 7a103bc045b5..f7a9bd836745 100644
---- a/pkgs/applications/video/bilibili/default.nix
-+++ b/pkgs/applications/video/bilibili/default.nix
-@@ -41,9 +41,10 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Electron-based bilibili desktop client";
-     homepage = "https://github.com/msojocs/bilibili-linux";
--    license = licenses.mit;
-+    license = with licenses; [ unfree mit ];
-     maintainers = with maintainers; [ jedsek kashw2 ];
--    platforms = platforms.unix;
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     mainProgram = "bilibili";
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270831
+base-commit: e922e146779e250fae512da343cfb798c758509d

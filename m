@@ -1,19 +1,20 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ell: 0.59 -> 0.61
-Date: Wed, 29 Nov 2023 13:29:13 +0000
-Message-ID: <270858.r1755268852@nixpkgs.nixlore.dev>
-In-Reply-To: <270858@nixpkgs.nixlore.dev>
-References: <270858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] biome: 1.3.3 -> 1.4.0
+Date: Wed, 29 Nov 2023 13:32:30 +0000
+Message-ID: <270937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270858#pullrequestreview-1755268852
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270937
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #270485.
 
-Ta, changes look good to me, let's just wait for ofborg.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270937
+base-commit: 50aa30a13c4ab5e7ba282da460a3e3d44e9d0eb3

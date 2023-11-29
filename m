@@ -1,127 +1,51 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] paperless-ngx: 1.17.4 -> 2.0.1
+Subject: [PATCH 0/1] python311Packages.prometheus-client: 0.17.1 -> 0.19.0
 Date: Wed, 29 Nov 2023 20:33:18 +0000
-Message-ID: <271025.patch.7115d8a728d4@nixpkgs.nixlore.dev>
-In-Reply-To: <271025@nixpkgs.nixlore.dev>
-References: <271025@nixpkgs.nixlore.dev>
+Message-ID: <271026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271025/commits/7115d8a728d44b4121c6b56be0d71072d135a3a4
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271026
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../office/paperless-ngx/default.nix          | 36 +++++++------------
- 1 file changed, 13 insertions(+), 23 deletions(-)
+Diff: https://github.com/prometheus/client_python/compare/refs/tags/v0.17.1...v0.19.0
 
-diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-index c5c291511ebb..31816fc203fa 100644
---- a/pkgs/applications/office/paperless-ngx/default.nix
-+++ b/pkgs/applications/office/paperless-ngx/default.nix
-@@ -20,21 +20,16 @@
- }:
- 
- let
--  version = "1.17.4";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Kl8AUfHfEiEy40qeDI8x2rxdXcj01mpitw7T/96ibQQ=";
-+    hash = "sha256-qSX+r99y7a/eITfaC/UYqSgcxx/xYOqJ4tY/iuvoeNA=";
-   };
- 
--  # Use specific package versions required by paperless-ngx
--  python = python3.override {
--    packageOverrides = self: super: {
--      django = super.django_4;
--    };
--  };
-+  python = python3;
- 
-   path = lib.makeBinPath [
-     ghostscript
-@@ -52,7 +47,7 @@ let
-     pname = "paperless-ngx-frontend";
-     inherit version src;
- 
--    npmDepsHash = "sha256-5Q9NtIO7k/6AiF9Er10HhmEBFyQOP9CiTkTZglUeChg=";
-+    npmDepsHash = "sha256-uDaZ7j7IDgKy7wCWND2xzR1qHwUtdyjR4eyIAVy01dM=";
- 
-     nativeBuildInputs = [
-       python3
-@@ -92,16 +87,6 @@ python.pkgs.buildPythonApplication rec {
- 
-   inherit version src;
- 
--  patches = [
--    # https://github.com/paperless-ngx/paperless-ngx/pull/4146
--    (fetchpatch {
--      name = "fix-tests-for-python311.patch";
--      url = "https://github.com/paperless-ngx/paperless-ngx/commit/73f6c0a056e3859061339e295f57213fd4239b2d.patch";
--      hash = "sha256-sZcRug5T4cw5ppKpGYrrfz9RxtYxnkeNOlXcMgdWT0E=";
--    })
--  ];
--
--
-   nativeBuildInputs = [
-     gettext
-   ];
-@@ -131,18 +116,24 @@ python.pkgs.buildPythonApplication rec {
-     constantly
-     cryptography
-     dateparser
-+    django-auditlog
-     django-celery-results
--    django-cors-headers
-     django-compression-middleware
-+    django-cors-headers
-     django-extensions
-     django-filter
-     django-guardian
-+    django-multiselectfield
-     django
-     djangorestframework-guardian2
-     djangorestframework
-+    drf-writable-nested
-     filelock
-+    flower
-+    gotenberg-client
-     gunicorn
-     h11
-+    h2
-     hiredis
-     httptools
-     httpx
-@@ -178,8 +169,8 @@ python.pkgs.buildPythonApplication rec {
-     python-dateutil
-     python-dotenv
-     python-ipware
--    python-gnupg
-     python-magic
-+    python-gnupg
-     pytz
-     pyyaml
-     pyzbar
-@@ -190,8 +181,8 @@ python.pkgs.buildPythonApplication rec {
-     requests
-     scikit-learn
-     scipy
--    service-identity
-     setproctitle
-+    service-identity
-     sniffio
-     sqlparse
-     threadpoolctl
-@@ -255,7 +246,6 @@ python.pkgs.buildPythonApplication rec {
-     daphne
-     factory-boy
-     imagehash
--    pdfminer-six
-     pytest-django
-     pytest-env
-     pytest-httpx
+Changelog: https://github.com/prometheus/client_python/releases/tag/v0.19.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271026
+base-commit: 3340c8e3aad5ddd6e21e838bfba9749b494eef6a

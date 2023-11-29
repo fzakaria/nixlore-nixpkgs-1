@@ -1,15 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] Release NixOS 23.11
-Date: Wed, 29 Nov 2023 18:26:19 +0000
-Message-ID: <270996.merged.1701282379@nixpkgs.nixlore.dev>
-In-Reply-To: <270996@nixpkgs.nixlore.dev>
-References: <270996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbiton: 2.65.2 -> 2.65.6
+Date: Wed, 29 Nov 2023 18:27:26 +0000
+Message-ID: <270836.r1755948552@nixpkgs.nixlore.dev>
+In-Reply-To: <270836@nixpkgs.nixlore.dev>
+References: <270836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270996
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270836#pullrequestreview-1755948552
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 30e01ee8bd9f7c41d9cc2af860900f26991bd992.
+Approved.
+
+Result of `nixpkgs-review pr 270836` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- orbiton
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

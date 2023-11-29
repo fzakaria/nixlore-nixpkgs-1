@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-cts: 1.3.7.0 -> 1.3.7.2
-Date: Wed, 29 Nov 2023 16:04:52 +0000
-Message-ID: <270906.r1755644424@nixpkgs.nixlore.dev>
-In-Reply-To: <270906@nixpkgs.nixlore.dev>
-References: <270906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legba: 0.6.0 -> 0.6.1
+Date: Wed, 29 Nov 2023 16:08:33 +0000
+Message-ID: <270772.c1832209603@nixpkgs.nixlore.dev>
+In-Reply-To: <270772@nixpkgs.nixlore.dev>
+References: <270772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270906#pullrequestreview-1755644424
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270772#issuecomment-1832209603
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some nitpicks, overall LGTM.
+Thanks for the help. I should of course have included that (:

@@ -1,50 +1,81 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "Sean Link" <sean.link@lightdeckdx.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] srt: Add mingw32 build support
-Date: Wed, 29 Nov 2023 20:57:01 +0000
-Message-ID: <271031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] srt: Add mingw32 build support
+Date: Wed, 29 Nov 2023 20:57:02 +0000
+Message-ID: <271031.patch.cd467f92e5e2@nixpkgs.nixlore.dev>
+In-Reply-To: <271031@nixpkgs.nixlore.dev>
+References: <271031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271031/commits/cd467f92e5e2d50e6285c898c141a3b33118ea6b
 X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-get mingw support for qt6.
-
-## Description of changes
-Added mingw support for srt package
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271031
-base-commit: 3934dbde4f4a0e266825348bc4ad1bdd00a8d6a3
+ pkgs/development/libraries/srt/default.nix    | 23 +++++++++++++++----
+ .../srt/no-msvc-compat-headers.patch          | 10 ++++++++
+ 2 files changed, 28 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/libraries/srt/no-msvc-compat-headers.patch
+
+diff --git a/pkgs/development/libraries/srt/default.nix b/pkgs/development/libraries/srt/default.nix
+index 73bf5c25ae54..d25aab35da22 100644
+--- a/pkgs/development/libraries/srt/default.nix
++++ b/pkgs/development/libraries/srt/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, openssl
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, openssl
++, windows
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -14,7 +19,15 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ openssl ];
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.hostPlatform.isMinGW [
++    windows.mingw_w64_pthreads
++  ];
++
++  patches = lib.optionals stdenv.hostPlatform.isMinGW [
++    ./no-msvc-compat-headers.patch
++  ];
+ 
+   cmakeFlags = [
+     # the cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR correctly
+@@ -29,9 +42,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Secure, Reliable, Transport";
+-    homepage    = "https://github.com/Haivision/srt";
+-    license     = licenses.mpl20;
++    homepage = "https://github.com/Haivision/srt";
++    license = licenses.mpl20;
+     maintainers = with maintainers; [ nh2 ];
+-    platforms   = platforms.all;
++    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/srt/no-msvc-compat-headers.patch b/pkgs/development/libraries/srt/no-msvc-compat-headers.patch
+new file mode 100644
+index 000000000000..ffededc7d54e
+--- /dev/null
++++ b/pkgs/development/libraries/srt/no-msvc-compat-headers.patch
+@@ -0,0 +1,10 @@
++--- srt-1.3.2/common/filelist_win32.maf.orig	2018-06-15 21:44:11.000000000 +0200
+++++ srt-1.3.2/common/filelist_win32.maf	2018-09-25 20:26:36.903688700 +0200
++@@ -4,7 +4,6 @@
++ #
++ # These are included by platform_sys.h header contained in ../srtcore/filelist.maf
++ #
++-win/unistd.h
++ 
++ SOURCES
++ win_time.cpp

@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] 23.11 release notes: editing updates
-Date: Wed, 29 Nov 2023 17:09:11 +0000
-Message-ID: <270967.r1755809462@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 17:10:40 +0000
+Message-ID: <270967.merged.1701277840@nixpkgs.nixlore.dev>
 In-Reply-To: <270967@nixpkgs.nixlore.dev>
 References: <270967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270967#pullrequestreview-1755809462
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270967
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Merged into master as b460856efa7e4b2f7297c98c778658a766237286.

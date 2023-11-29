@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python311Packages.zigpy: 0.58.1 -> 0.60.0
-Date: Wed, 29 Nov 2023 10:16:25 +0000
-Message-ID: <270898.patch.2edbd8ce32e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python311Packages.zigpy-deconz: 0.21.1 -> 0.22.0
+Date: Wed, 29 Nov 2023 10:16:26 +0000
+Message-ID: <270898.patch.7ae30d6022a4@nixpkgs.nixlore.dev>
 In-Reply-To: <270898@nixpkgs.nixlore.dev>
 References: <270898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270898/commits/2edbd8ce32e6901496bf8493596b92fa30595f2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270898/commits/7ae30d6022a4678cb2f805aa200ec90d3fc36535
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zigpy/compare/refs/tags/0.58.1...0.60.0
+Diff: https://github.com/zigpy/zigpy-deconz/compare/refs/tags/0.21.1...0.22.0
 
-Changelog: https://github.com/zigpy/zigpy/releases/tag/0.60.0
+Changelog: https://github.com/zigpy/zigpy-deconz/releases/tag/0.22.0
 ---
- pkgs/development/python-modules/zigpy/default.nix | 4 ++--
+ pkgs/development/python-modules/zigpy-deconz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 1f6560377ea7..c8e0a9ff66f7 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/zigpy-deconz/default.nix b/pkgs/development/python-modules/zigpy-deconz/default.nix
+index a0bc46b09a02..eb9956b688a2 100644
+--- a/pkgs/development/python-modules/zigpy-deconz/default.nix
++++ b/pkgs/development/python-modules/zigpy-deconz/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.58.1";
-+  version = "0.60.0";
-   format = "pyproject";
+   pname = "zigpy-deconz";
+-  version = "0.21.1";
++  version = "0.22.0";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = "zigpy";
+     repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-i2P9QyhT/UQ8Xu0IfQ2OzAxIiMF4H04Jkz3/6e2FCpY=";
-+    hash = "sha256-1i92YyOIoWSMDHgfnXiXQuvDnmEPlSHwoSLmmsoTkDU=";
+-    hash = "sha256-YRJMIpC6Zk5sQjGyzdEbQEeYgFJzIbxe4BReayceu10=";
++    hash = "sha256-pdWWI+yZh0uf2TzVbyJFIrxM2zfmaPG/PGZWaNNrZ6M=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [

@@ -1,17 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: remove explicit tmpfiles invocation
-Date: Wed, 29 Nov 2023 11:00:01 +0000
-Message-ID: <269983.c1831673341@nixpkgs.nixlore.dev>
-In-Reply-To: <269983@nixpkgs.nixlore.dev>
-References: <269983@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postgresql_14.pkgs.timescaledb_toolkit
+Date: Wed, 29 Nov 2023 11:03:39 +0000
+Message-ID: <269710.c1831679027@nixpkgs.nixlore.dev>
+In-Reply-To: <269710@nixpkgs.nixlore.dev>
+References: <269710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269983#issuecomment-1831673341
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269710#issuecomment-1831679027
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any services with `Requires=systemd-tmpfiles-setup.service` and `After=systemd-tmpfiles-setup.service` will be stopped. A) Will they be started again when switch-to-configuration starts things? B) Will the interruption of their execution be a problem?
-
-This is the reason we need this though. More concretely, for the perlless activation, tmpfiles needs to run after sysusers (which it naturally is ordered after) to create files with the correct owners.
+Thanks for finding the culprit @yrd I tried to somehow pin the llvmPackages version in the build of the package but couldn't figure out how. Eventually I tried upgrading the package to the latest version and got that working, so hopefully that can get merged and this can be solved :)

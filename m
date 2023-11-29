@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gpgme: 1.22.0 -> 1.23.0
-Date: Mon, 27 Nov 2023 15:25:16 +0000
-Message-ID: <263869.closed.1701098716@nixpkgs.nixlore.dev>
-In-Reply-To: <263869@nixpkgs.nixlore.dev>
-References: <263869@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: felix 2.9.0
+Date: Wed, 29 Nov 2023 01:24:54 +0000
+Message-ID: <263626.c1831044486@nixpkgs.nixlore.dev>
+In-Reply-To: <263626@nixpkgs.nixlore.dev>
+References: <263626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263869
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263626#issuecomment-1831044486
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looks like it was resolved in #265956. Please reopen if you are still having issues :)

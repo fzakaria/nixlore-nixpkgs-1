@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grantletheme: fix loading in kmail/kontact
-Date: Wed, 29 Nov 2023 08:11:22 +0000
-Message-ID: <268893.c1831409443@nixpkgs.nixlore.dev>
-In-Reply-To: <268893@nixpkgs.nixlore.dev>
-References: <268893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_28: init at 1.28.3
+Date: Wed, 29 Nov 2023 08:39:08 +0000
+Message-ID: <269023.c1831448940@nixpkgs.nixlore.dev>
+In-Reply-To: <269023@nixpkgs.nixlore.dev>
+References: <269023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268893#issuecomment-1831409443
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269023#issuecomment-1831448940
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3005
+CC @emilytrau

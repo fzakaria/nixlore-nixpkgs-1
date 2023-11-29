@@ -1,15 +1,24 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: postgresql_14.pkgs.timescaledb_toolkit
-Date: Wed, 29 Nov 2023 11:03:39 +0000
-Message-ID: <269710.c1831679027@nixpkgs.nixlore.dev>
-In-Reply-To: <269710@nixpkgs.nixlore.dev>
-References: <269710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlog: make it build on mac
+Date: Wed, 29 Nov 2023 12:02:44 +0000
+Message-ID: <269770.rc1409183560@nixpkgs.nixlore.dev>
+In-Reply-To: <269770.rc1408134677@nixpkgs.nixlore.dev>
+References: <269770@nixpkgs.nixlore.dev> <269770.rc1408134677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269710#issuecomment-1831679027
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269770#discussion_r1409183560
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for finding the culprit @yrd I tried to somehow pin the llvmPackages version in the build of the package but couldn't figure out how. Eventually I tried upgrading the package to the latest version and got that working, so hopefully that can get merged and this can be solved :)
+> diff --git a/pkgs/applications/radio/qlog/default.nix b/pkgs/applications/radio/qlog/default.nix
+> @@ -35,7 +40,9 @@ stdenv.mkDerivation rec {
+>      qtwebchannel
+>      hamlib
+>      qtkeychain
+> -  ];
+> +  ] ++ (lib.optionals stdenv.isDarwin [
+> +    cups
+
+perhaps. do you know a cli to visualize a store dependency graph? with that i could check

@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: remove explicit tmpfiles invocation
-Date: Wed, 29 Nov 2023 06:10:41 +0000
-Message-ID: <269983.c1831281051@nixpkgs.nixlore.dev>
-In-Reply-To: <269983@nixpkgs.nixlore.dev>
-References: <269983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khal: no longer broken on Darwin
+Date: Wed, 29 Nov 2023 06:13:08 +0000
+Message-ID: <269607.merged.1701238388@nixpkgs.nixlore.dev>
+In-Reply-To: <269607@nixpkgs.nixlore.dev>
+References: <269607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269983#issuecomment-1831281051
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269607
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `nixosTests.acme` and now it's blocking both nixos-unstable* channels:
-https://hydra.nixos.org/eval/1802345#tabs-now-fail
+Merged into master as bfff54baed8f8bb071888809dd51c178bea01ce2.

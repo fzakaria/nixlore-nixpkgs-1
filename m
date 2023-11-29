@@ -1,27 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
-Date: Tue, 28 Nov 2023 22:52:01 +0000
-Message-ID: <269444.rc1408512270@nixpkgs.nixlore.dev>
-In-Reply-To: <269444.patch.66f8bb337ade@nixpkgs.nixlore.dev>
-References: <269444@nixpkgs.nixlore.dev> <269444.patch.66f8bb337ade@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linien: init at 1.0.0
+Date: Wed, 29 Nov 2023 01:58:14 +0000
+Message-ID: <269358.rc1408621618@nixpkgs.nixlore.dev>
+In-Reply-To: <269358.rc1403200533@nixpkgs.nixlore.dev>
+References: <269358@nixpkgs.nixlore.dev> <269358.rc1403200533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#discussion_r1408512270
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#discussion_r1408621618
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-> @@ -62,18 +57,18 @@ mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/linien-common/default.nix b/pkgs/development/python-modules/linien-common/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +  patches = [
-> +    # remove when updating to 23.11
-> +    ./dont-shadow-final-properties.patch
+> +
+> +  propagatedBuildInputs = [
+> +    importlib-metadata
+> +    numpy
+> +    rpyc
+> +    scipy
 > +  ];
 > +
->    qtWrapperArgs = [
->      "--prefix FREI0R_PATH : ${frei0r}/lib/frei0r-1"
->      "--prefix LADSPA_PATH : ${ladspaPlugins}/lib/ladspa"
 
-Was this actually tested? all of the previous PRs have the missing plugin regression mentioned in https://github.com/NixOS/nixpkgs/pull/201905#discussion_r1320980705 which doesn't seem to have been addressed here.
+@natsukium

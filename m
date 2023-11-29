@@ -1,17 +1,27 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-fzf-tab: Fix build on darwin
-Date: Wed, 29 Nov 2023 08:28:18 +0000
-Message-ID: <270631.c1831433518@nixpkgs.nixlore.dev>
-In-Reply-To: <270631@nixpkgs.nixlore.dev>
-References: <270631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Wed, 29 Nov 2023 08:29:06 +0000
+Message-ID: <270727.rc1408920284@nixpkgs.nixlore.dev>
+In-Reply-To: <270727.patch.60f529fc8277@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev> <270727.patch.60f529fc8277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270631#issuecomment-1831433518
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1408920284
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As I understand it, the dynamic lib is an optional performance optimisation, and fzf-tab works fine without out (https://github.com/Aloxaf/fzf-tab/#binary-module). (And I have confirmed by testing that it does work without it).
+> diff --git a/nixos/modules/system/etc/build-composefs-dump.py b/nixos/modules/system/etc/build-composefs-dump.py
+> @@ -0,0 +1,198 @@
+> [...]
+> +                    )
+> +            paths[target] = composefs_path
+> +            add_leading_directories(target, attrs, paths)
+> +
+> +    composefs_dump = ["/ 4096 40755 1 0 0 0 0.0 - - -"]  # Root directory
+> +    for key in sorted(paths):
+> +        composefs_path = paths[key]
+> +        eprint(composefs_path.path)
 
-Right, fzf-tab can work without a dynamic lib (pure shell script). In that case, you can simple download the script or use home-manager zsh-plugin module to source it. The derivation in nixpkgs is to make fzf-tab working with a dynamic library.
+Is this on purpose or a debugging statement?

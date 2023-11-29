@@ -1,15 +1,20 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] quantum-espresso: 6.6 -> 7.2
-Date: Wed, 29 Nov 2023 09:47:18 +0000
-Message-ID: <270650.c1831556552@nixpkgs.nixlore.dev>
-In-Reply-To: <270650@nixpkgs.nixlore.dev>
-References: <270650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] python311Packages.astropy-healpix: upstream patch to fix darwin build
+Date: Wed, 29 Nov 2023 09:53:51 +0000
+Message-ID: <270883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270650#issuecomment-1831556552
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270883
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the Quantum-Espresso hash and restricted Wannier90 to x86-64-linux.
+Bot-based backport to `release-23.11`, triggered by a label in #270027.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270883
+base-commit: 4cb57ac11f2bb63dfc6ab1c0ca438ef980318092

@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix_2_19: init at 2.19.1, nixVersions.unstable: 2.18 -> 2.19
-Date: Wed, 29 Nov 2023 22:38:27 +0000
-Message-ID: <269439.c1832811762@nixpkgs.nixlore.dev>
-In-Reply-To: <269439@nixpkgs.nixlore.dev>
-References: <269439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
+Date: Wed, 29 Nov 2023 22:39:50 +0000
+Message-ID: <269444.rc1409947652@nixpkgs.nixlore.dev>
+In-Reply-To: <269444.rc1409716096@nixpkgs.nixlore.dev>
+References: <269444@nixpkgs.nixlore.dev> <269444.rc1409716096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269439#issuecomment-1832811762
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#discussion_r1409947652
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`2.19.2` was just released with a fix: https://github.com/NixOS/nix/compare/2.19.1...2.19.2
+> diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
+> @@ -1,79 +1,73 @@
+> [...]
+>      NICE=$(type -P nice)
+> -    sed "s_/usr/bin/nice_''${NICE}_" -i src/jobs/meltjob.cpp src/jobs/ffmpegjob.cpp
+> +    sed "s_nice_''${NICE}_" -i src/jobs/abstractjob.cpp
+>    '';
+>  
+> +  patches = [
+> +    # remove when updating to 23.11
+> +    ./dont-shadow-final-properties.patch
+
+Can it be fetched instead of vendoring it?

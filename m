@@ -1,21 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cutter: fix build; switch from qt5 to qt6
-Date: Wed, 29 Nov 2023 00:31:20 +0000
-Message-ID: <268874.r1754186734@nixpkgs.nixlore.dev>
-In-Reply-To: <268874@nixpkgs.nixlore.dev>
-References: <268874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pods: 1.2.3 -> 2.0.0
+Date: Wed, 29 Nov 2023 01:37:36 +0000
+Message-ID: <268802.c1831053734@nixpkgs.nixlore.dev>
+In-Reply-To: <268802@nixpkgs.nixlore.dev>
+References: <268802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268874#pullrequestreview-1754186734
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268802#issuecomment-1831053734
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks fabulous, I'll merge when ofborg is green
-
-Edit: Ofborg darwin builds timed out due to Qt 6.6.1 rebuild on master, but I've manually verified myself that this builds on aarch64-darwin and x86_64-darwin
-
-Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
+@ofborg build pods

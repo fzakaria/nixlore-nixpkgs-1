@@ -1,15 +1,15 @@
-From: "PhilTaken" <PhilTaken@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdfonts: 3.0.2 -> 3.1.1
-Date: Wed, 29 Nov 2023 22:52:47 +0000
-Message-ID: <270977.closed.1701298367@nixpkgs.nixlore.dev>
-In-Reply-To: <270977@nixpkgs.nixlore.dev>
-References: <270977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pywalfox-native: init at 2.7.4
+Date: Wed, 29 Nov 2023 22:58:08 +0000
+Message-ID: <271023.r1756342465@nixpkgs.nixlore.dev>
+In-Reply-To: <271023@nixpkgs.nixlore.dev>
+References: <271023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270977
-X-GitHub-Login: PhilTaken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271023#pullrequestreview-1756342465
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.

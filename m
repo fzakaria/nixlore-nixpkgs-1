@@ -1,17 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: 23.08.1 -> 23.11
-Date: Wed, 29 Nov 2023 21:36:14 +0000
-Message-ID: <270897.c1832737781@nixpkgs.nixlore.dev>
-In-Reply-To: <270897@nixpkgs.nixlore.dev>
-References: <270897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentofu: 1.6.0-alpha5 -> 1.6.0-beta1
+Date: Wed, 29 Nov 2023 21:37:53 +0000
+Message-ID: <270982.r1756260738@nixpkgs.nixlore.dev>
+In-Reply-To: <270982@nixpkgs.nixlore.dev>
+References: <270982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270897#issuecomment-1832737781
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270982#pullrequestreview-1756260738
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe I should change this in the release notes to make it more clear.
+Approved.
 
-Ah, okay. Only now I am noticing that you did the upstream release. 😄
+Result of `nixpkgs-review pr 270982` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- opentofu
+
+Reviewed-by: gmemstr <gmemstr@users.noreply.github.com>

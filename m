@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jonathan Wilkins" <jonathan@wilkins.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] khal: no longer broken on Darwin
-Date: Wed, 29 Nov 2023 06:14:21 +0000
-Message-ID: <270833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] khal: no longer broken on Darwin
+Date: Wed, 29 Nov 2023 06:14:22 +0000
+Message-ID: <270833.patch.405e6ae2cb0f@nixpkgs.nixlore.dev>
+In-Reply-To: <270833@nixpkgs.nixlore.dev>
+References: <270833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270833/commits/405e6ae2cb0f5f81cb9151508a66103cbe094646
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #269607.
+This builds for me on aarch64 Darwin, unsure about x86_64.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6224235f2b13ff9d8dbb834f4d78c633e7f230b9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270833
-base-commit: f7171e3e312eaea37663ddb7c6a4289adef515ea
+ pkgs/applications/misc/khal/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
+index a8de9a4ddec8..27bf5d1db267 100644
+--- a/pkgs/applications/misc/khal/default.nix
++++ b/pkgs/applications/misc/khal/default.nix
+@@ -86,6 +86,5 @@ python3.pkgs.buildPythonApplication rec {
+     homepage = "http://lostpackets.de/khal/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ gebner ];
+-    broken = stdenv.isDarwin;
+   };
+ }

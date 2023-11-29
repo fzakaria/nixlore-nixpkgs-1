@@ -1,27 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pinocchio: 2.6.20 -> 2.6.21
-Date: Wed, 29 Nov 2023 23:18:26 +0000
-Message-ID: <270680.rc1409980718@nixpkgs.nixlore.dev>
-In-Reply-To: <270680.rc1409970749@nixpkgs.nixlore.dev>
-References: <270680@nixpkgs.nixlore.dev> <270680.rc1409970749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: set 29 as default version and remove 28
+Date: Wed, 29 Nov 2023 23:19:04 +0000
+Message-ID: <270558.rc1409981099@nixpkgs.nixlore.dev>
+In-Reply-To: <270558.patch.96bc94784d55@nixpkgs.nixlore.dev>
+References: <270558@nixpkgs.nixlore.dev> <270558.patch.96bc94784d55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270680#discussion_r1409980718
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270558#discussion_r1409981099
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pinocchio/default.nix b/pkgs/development/libraries/pinocchio/default.nix
-> @@ -13,14 +13,14 @@
-> [...]
->      repo = finalAttrs.pname;
->      rev = "v${finalAttrs.version}";
->      fetchSubmodules = true;
-> -    hash = "sha256-Pu/trCpqdue7sQKDbLhyxTfgj/+xRiVcG7Luz6ZQXtM=";
-> +    hash = "sha256-IaWAXzdzhU/wov+9ChzUeCp9SFNFV2/vGToXC35dkb8=";
->    };
+> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+> @@ -32,20 +32,6 @@ lib.makeScope pkgs.newScope (self:
+>          fetchFromSavannah;
+>      };
 >  
->    # error: use of undeclared identifier '__sincos'
+> -    emacs28 = callPackage (self.sources.emacs28) inheritedArgs;
 
-Yes, removing it fixes the package on x86_64-darwin. Since ofborg already passes on other Hydra platforms, I'll push a fix and merge this PR (if no one comes before me).
+You are not merely setting 29 as default, you are effectively removing 28.
+
+Put this on the description too.

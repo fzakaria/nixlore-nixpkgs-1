@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pueue: 3.3.1 -> 3.3.2
-Date: Wed, 29 Nov 2023 10:56:07 +0000
-Message-ID: <270908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pueue: 3.3.1 -> 3.3.2
+Date: Wed, 29 Nov 2023 10:56:08 +0000
+Message-ID: <270908.patch.8cd8eac1d285@nixpkgs.nixlore.dev>
+In-Reply-To: <270908@nixpkgs.nixlore.dev>
+References: <270908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270908/commits/8cd8eac1d2852f2a31caa77a6c048c2686b3261d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Nukesor/pueue/compare/v3.3.1...v3.3.2
 
 Changelog: https://github.com/Nukesor/pueue/blob/v3.3.2/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270908
-base-commit: e92039b55bcd58469325ded85d4f58dd5a4eaf58
+ pkgs/applications/misc/pueue/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/pueue/default.nix b/pkgs/applications/misc/pueue/default.nix
+index e644f44f5951..ff9e2013be2c 100644
+--- a/pkgs/applications/misc/pueue/default.nix
++++ b/pkgs/applications/misc/pueue/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pueue";
+-  version = "3.3.1";
++  version = "3.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Nukesor";
+     repo = "pueue";
+     rev = "v${version}";
+-    hash = "sha256-EDd8SChQ8Vh2uNSZq5mrWdsLNT0KC4IMA7e3BPk6p04=";
++    hash = "sha256-m819IxJjUjRJvKRUdqwq/iOq6zznbM8/iZsplkAk0F0=";
+   };
+ 
+-  cargoHash = "sha256-H4Oyn2cLyj/RNkiMQMzbHjhs1AJIcmSkZOO83ETByWk=";
++  cargoHash = "sha256-tUuo3vRnWNR5xlt9DbnHtfZqs0mGfMu4sZ7GrT1q6v4=";
+ 
+   nativeBuildInputs = [
+     installShellFiles

@@ -1,31 +1,20 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuba: fix clang build
-Date: Wed, 29 Nov 2023 05:40:54 +0000
-Message-ID: <270823.patch.1c6cc8ed6eb1@nixpkgs.nixlore.dev>
-In-Reply-To: <270823@nixpkgs.nixlore.dev>
-References: <270823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] tuba: 0.4.1 -> 0.5.0
+Date: Wed, 29 Nov 2023 05:42:13 +0000
+Message-ID: <270824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270823/commits/1c6cc8ed6eb14e245966f8b7d5754bd647526c22
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270824
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tuba/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-23.11`, triggered by a label in #269725.
 
-diff --git a/pkgs/applications/misc/tuba/default.nix b/pkgs/applications/misc/tuba/default.nix
-index 03d7c4303d61..b8948f7d809c 100644
---- a/pkgs/applications/misc/tuba/default.nix
-+++ b/pkgs/applications/misc/tuba/default.nix
-@@ -67,6 +67,8 @@ stdenv.mkDerivation rec {
-     gst-plugins-bad
-   ]);
- 
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=int-conversion";
-+
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270824
+base-commit: ff22c38240f7adcf2a789742fe851b8ee80c2c3f

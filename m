@@ -1,95 +1,49 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.matrix-synapse: fix requests certificate validation by using minica instead of openssl
-Date: Wed, 29 Nov 2023 15:58:40 +0000
-Message-ID: <270965.patch.1c5db543bb54@nixpkgs.nixlore.dev>
-In-Reply-To: <270965@nixpkgs.nixlore.dev>
-References: <270965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.rasterio: add patches to build with GDAL 3.8.0
+Date: Wed, 29 Nov 2023 16:02:34 +0000
+Message-ID: <270966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270965/commits/1c5db543bb54a416f421f1437d65642275534b24
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270966
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fd522b612dd1c56daa06f44a3c216ae7a2c2d9fb)
----
- nixos/tests/matrix/synapse.nix | 44 +++++++++++-----------------------
- 1 file changed, 14 insertions(+), 30 deletions(-)
+Add patches required for https://github.com/NixOS/nixpkgs/pull/267990 and code cleanup.
 
-diff --git a/nixos/tests/matrix/synapse.nix b/nixos/tests/matrix/synapse.nix
-index 98b077469192..8c10a575ffbd 100644
---- a/nixos/tests/matrix/synapse.nix
-+++ b/nixos/tests/matrix/synapse.nix
-@@ -1,31 +1,15 @@
- import ../make-test-python.nix ({ pkgs, ... } : let
- 
--
--  runWithOpenSSL = file: cmd: pkgs.runCommand file {
--    buildInputs = [ pkgs.openssl ];
--  } cmd;
--
--
--  ca_key = runWithOpenSSL "ca-key.pem" "openssl genrsa -out $out 2048";
--  ca_pem = runWithOpenSSL "ca.pem" ''
--    openssl req \
--      -x509 -new -nodes -key ${ca_key} \
--      -days 10000 -out $out -subj "/CN=snakeoil-ca"
-+  ca_key = mailerCerts.ca.key;
-+  ca_pem = mailerCerts.ca.cert;
-+
-+  bundle = pkgs.runCommand "bundle" {
-+    nativeBuildInputs = [ pkgs.minica ];
-+  } ''
-+    minica -ca-cert ${ca_pem} -ca-key ${ca_key} \
-+      -domains localhost
-+    install -Dm444 -t $out localhost/{key,cert}.pem
-   '';
--  key = runWithOpenSSL "matrix_key.pem" "openssl genrsa -out $out 2048";
--  csr = runWithOpenSSL "matrix.csr" ''
--    openssl req \
--       -new -key ${key} \
--       -out $out -subj "/CN=localhost" \
--  '';
--  cert = runWithOpenSSL "matrix_cert.pem" ''
--    openssl x509 \
--      -req -in ${csr} \
--      -CA ${ca_pem} -CAkey ${ca_key} \
--      -CAcreateserial -out $out \
--      -days 365
--  '';
--
- 
-   mailerCerts = import ../common/acme/server/snakeoil-certs.nix;
-   mailerDomain = mailerCerts.domain;
-@@ -82,8 +66,8 @@ in {
-             host = "localhost";
-             port = config.services.redis.servers.matrix-synapse.port;
-           };
--          tls_certificate_path = "${cert}";
--          tls_private_key_path = "${key}";
-+          tls_certificate_path = "${bundle}/cert.pem";
-+          tls_private_key_path = "${bundle}/key.pem";
-           registration_shared_secret = registrationSharedSecret;
-           public_baseurl = "https://example.com";
-           email = {
-@@ -203,8 +187,8 @@ in {
-         settings = {
-           inherit listeners;
-           database.name = "sqlite3";
--          tls_certificate_path = "${cert}";
--          tls_private_key_path = "${key}";
-+          tls_certificate_path = "${bundle}/cert.pem";
-+          tls_private_key_path = "${bundle}/key.pem";
-         };
-       };
-     };
-@@ -222,7 +206,7 @@ in {
-         "journalctl -u matrix-synapse.service | grep -q 'Connected to redis'"
-     )
-     serverpostgres.require_unit_state("postgresql.service")
--    serverpostgres.succeed("register_new_matrix_user -u ${testUser} -p ${testPassword} -a -k ${registrationSharedSecret} https://localhost:8448/")
-+    serverpostgres.succeed("REQUESTS_CA_BUNDLE=${ca_pem} register_new_matrix_user -u ${testUser} -p ${testPassword} -a -k ${registrationSharedSecret} https://localhost:8448/")
-     serverpostgres.succeed("obtain-token-and-register-email")
-     serversqlite.wait_for_unit("matrix-synapse.service")
-     serversqlite.wait_until_succeeds(
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270966
+base-commit: a1ecbe2ea96c9ad8ef33a3525bc769b17ca38e60

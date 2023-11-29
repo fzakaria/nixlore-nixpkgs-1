@@ -1,22 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgadmin4 service fails to start in and out of declarative container
-Date: Wed, 29 Nov 2023 07:59:31 +0000
-Message-ID: <270624.c1831393237@nixpkgs.nixlore.dev>
-In-Reply-To: <270624@nixpkgs.nixlore.dev>
-References: <270624@nixpkgs.nixlore.dev>
+Subject: Re: nix-direnv should not bundle nix
+Date: Wed, 29 Nov 2023 07:59:59 +0000
+Message-ID: <270741.c1831393844@nixpkgs.nixlore.dev>
+In-Reply-To: <270741@nixpkgs.nixlore.dev>
+References: <270741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270624#issuecomment-1831393237
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270741#issuecomment-1831393844
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I was able to reproduce the error.
-Unfortunately, you clipped the important part. If you'd look at the output of `journalctl -xeu pgadmin.service` you'd notice a line:
-`Password must be at lest 6 characters. Please try again`
-
-I admit the line is buried in python errors and tracebacks.
-So please try again with a password.
-
-For reference: There is a nixosTest for pgadmin. If all else fails, try to use those settings and see of these work ;-)
+Historically we needed this because we had to pass in a nix version that can work with flakes.
+Now that all reasonable installations should use a new enough version of nix, we could reconsider this choice.
+Whatever we decide on, it should be also made consistent in the home-manager module.

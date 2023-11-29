@@ -1,17 +1,29 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flutter local development issues
-Date: Wed, 29 Nov 2023 23:01:40 +0000
-Message-ID: <271042.c1832837092@nixpkgs.nixlore.dev>
-In-Reply-To: <271042@nixpkgs.nixlore.dev>
-References: <271042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klog-time-tracker: init at 6.2
+Date: Wed, 29 Nov 2023 23:02:04 +0000
+Message-ID: <270583.rc1409970308@nixpkgs.nixlore.dev>
+In-Reply-To: <270583.patch.0a352c677ce5@nixpkgs.nixlore.dev>
+References: <270583@nixpkgs.nixlore.dev> <270583.patch.0a352c677ce5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271042#issuecomment-1832837092
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270583#discussion_r1409970308
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does that mean if I were to use the wrapped variant I can remove much of the additional manually installed dependencies?
+> diff --git a/pkgs/by-name/kl/klog-time-tracker/package.nix b/pkgs/by-name/kl/klog-time-tracker/package.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  vendorHash = "sha256-X5xL/4blWjddJsHwwfLpGjHrfia1sttmmqHjaAIVXVo=";
+> +
+> +  meta = with lib; {
+> +    description = "Command line tool for time tracking in a human-readable, plain-text file format";
+> +    homepage = "https://klog.jotaen.net";
+> +    license = licenses.mit;
+> +    maintainers = [maintainers.blinry];
 
-Yep - `flutter` alone should be all that is needed.
+```suggestion
+    maintainers = [ maintainers.blinry ];
+```

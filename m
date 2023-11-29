@@ -1,19 +1,17 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Wed, 29 Nov 2023 13:35:57 +0000
-Message-ID: <269551.c1831910180@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 13:41:59 +0000
+Message-ID: <269551.c1831920127@nixpkgs.nixlore.dev>
 In-Reply-To: <269551@nixpkgs.nixlore.dev>
 References: <269551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1831910180
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1831920127
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding using `nix-ld` by default, one reason not to is that it doesn't build on as many platforms as one might like for something enabled by default (in particular, it doesn't build on `i686-linux`, but I assume more).
+@tejing: I guess it make sense, thanks for the explanation. I'm curious, what makes it hard to implement on `i686-linux`? Just that the patch is not the same, or their is a fundamental difference?
 
-Also, if an environment variable can get around it... people *will* package things for nixos by just setting the environment variable, rather than actually making it run from the store properly. That may not fly in nixpkgs, but it will be in the wild. I, for one, don't want that to happen.
-
-Nix is something of an "eat your vegetables" ecosystem, and I think it needs to stay that way, in order not to come tumbling down.
+@Atemu  Well it is different in term of technical solution, but not so much in term of problem (people often use a loader/binary at some hardcoded PATH, and get an obscure error in NixOs when using that path). I did mentioned the ideas I had in [this thread](https://discourse.nixos.org/t/add-bin-bash-to-avoid-unnecessary-pain/5673/60?u=tobiasbora), without getting any objection. I'm not saying that it should be addressed in this PR (let's solve one problem at once), but that it would be cool to have at some points to provide a better user experience.

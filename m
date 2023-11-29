@@ -1,23 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srt: Add mingw32 build support
-Date: Wed, 29 Nov 2023 22:32:50 +0000
-Message-ID: <271031.r1756327814@nixpkgs.nixlore.dev>
-In-Reply-To: <271031@nixpkgs.nixlore.dev>
-References: <271031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyopenuv: 2023.08.0 -> 2023.11.0
+Date: Wed, 29 Nov 2023 22:33:02 +0000
+Message-ID: <271044.c1832806124@nixpkgs.nixlore.dev>
+In-Reply-To: <271044@nixpkgs.nixlore.dev>
+References: <271044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271031#pullrequestreview-1756327814
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271044#issuecomment-1832806124
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 271044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What are you doing here?
+  5 packages built:
 
-Reword the commit message (not only the GitHub title) in order to meet the contributing guide.
-
-Suggestion:
-
-`srt: add support for MinGW-w64`
+- home-assistant-component-tests.openuv
+- python310Packages.pyopenuv
+- python310Packages.pyopenuv.dist
+- python311Packages.pyopenuv
+- python311Packages.pyopenuv.dist

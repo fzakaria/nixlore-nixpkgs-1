@@ -1,17 +1,21 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] universal-android-debloater: init at 0.6.1
-Date: Wed, 29 Nov 2023 23:18:11 +0000
-Message-ID: <269661.r1756384515@nixpkgs.nixlore.dev>
-In-Reply-To: <269661@nixpkgs.nixlore.dev>
-References: <269661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] wfview: init at latest
+Date: Wed, 29 Nov 2023 23:26:34 +0000
+Message-ID: <269686.rc1409985846@nixpkgs.nixlore.dev>
+In-Reply-To: <269686.patch.2800d2f67154@nixpkgs.nixlore.dev>
+References: <269686@nixpkgs.nixlore.dev> <269686.patch.2800d2f67154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269661#pullrequestreview-1756384515
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269686#discussion_r1409985846
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/qcustomplot/add-cmake.patch b/pkgs/applications/graphics/qcustomplot/add-cmake.patch
+> @@ -0,0 +1,146 @@
+> +Borrowed with love from Debian: https://salsa.debian.org/science-team/qcustomplot/-/blob/master/debian/patches/01_add_CMake_config_material.patch
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+Why?
+
+And why not to `fetchpatch` this patch instead of vendoring it?

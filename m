@@ -1,70 +1,137 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spooles: fix compiler errors and link properly; fix darwin build
-Date: Wed, 29 Nov 2023 10:28:09 +0000
-Message-ID: <270901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spooles: fix compiler errors and link properly; fix darwin build
+Date: Wed, 29 Nov 2023 10:28:10 +0000
+Message-ID: <270901.patch.771fc21543f3@nixpkgs.nixlore.dev>
+In-Reply-To: <270901@nixpkgs.nixlore.dev>
+References: <270901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270901/commits/771fc21543f317fb0aee4438924be6b1288ff39e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix a few format string errors and use the proper type, 0, not NULL, to specify zero as a function parameter. after the fixes, the  calculix program, which links to libspooles,  runs on darwin (and produces valid output).
-
-testing: ran some of the calculix examples linked off of http://www.dhondt.de/ and verified that the output matches the references output on both x64 linux and x64 darwin
-
-ZHF: #265948
-https://hydra.nixos.org/build/241160456
-
-Result of `nixpkgs-review pr 270901` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- calculix
-- spooles
-
-<hr>
-
-Result of `nixpkgs-review pr 270901` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- calculix
-- spooles
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+fix a few format string errors and use the proper type, 0, not NULL,
+to specify zero as a function parameter.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270901
-base-commit: 22be93bcd72e40c6604afff99117d3e3842e0c2c
+ .../science/math/spooles/allocate.patch       | 38 ++++++++++++++++
+ .../science/math/spooles/default.nix          |  6 ++-
+ .../science/math/spooles/transform.patch      | 43 +++++++++++++++++++
+ 3 files changed, 86 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/science/math/spooles/allocate.patch
+ create mode 100644 pkgs/development/libraries/science/math/spooles/transform.patch
+
+diff --git a/pkgs/development/libraries/science/math/spooles/allocate.patch b/pkgs/development/libraries/science/math/spooles/allocate.patch
+new file mode 100644
+index 000000000000..71f539711e7b
+--- /dev/null
++++ b/pkgs/development/libraries/science/math/spooles/allocate.patch
+@@ -0,0 +1,38 @@
++From cc153b180829c6b561765cbbb9b621d1142ff1cd Mon Sep 17 00:00:00 2001
++From: annalee <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
++Date: Tue, 28 Nov 2023 13:13:44 +0000
++Subject: [PATCH] use proper format specifier for size_t
++
++---
++ Utilities/MM.h | 6 +++---
++ 1 file changed, 3 insertions(+), 3 deletions(-)
++
++diff --git a/Utilities/MM.h b/Utilities/MM.h
++index 11e86c5..301c3ec 100644
++--- a/Utilities/MM.h
+++++ b/Utilities/MM.h
++@@ -33,18 +33,18 @@ if ( (count) > 0 ) { \
++    if ( (ptr = (type *)malloc((unsigned long)((count)*sizeof(type)))) \
++         == NULL ) {\
++       fprintf(stderr, \
++-              "\n ALLOCATE failure : bytes %d, line %d, file %s", \
+++              "\n ALLOCATE failure : bytes %zu, line %d, file %s", \
++               (count)*sizeof(type), __LINE__, __FILE__) ; \
++       exit(-1) ; } \
++    else if ( MEMORY_DEBUG > 0 ) { \
++       fprintf(stderr, \
++-              "\n ALLOCATE : address %p, bytes %d, line %d, file %s", \
+++              "\n ALLOCATE : address %p, bytes %zu, line %d, file %s", \
++               ptr, (count)*sizeof(type), __LINE__, __FILE__) ; } } \
++ else if ( (count) == 0 ) { \
++    ptr = NULL ; } \
++ else { \
++    fprintf(stderr, \
++-           "\n ALLOCATE error : bytes %d, line %d, file %s", \
+++           "\n ALLOCATE error : bytes %zu, line %d, file %s", \
++            (count)*sizeof(type), __LINE__, __FILE__) ; \
++    exit(-1) ; }
++ /*
++-- 
++2.42.0
++
+diff --git a/pkgs/development/libraries/science/math/spooles/default.nix b/pkgs/development/libraries/science/math/spooles/default.nix
+index 6e94d093a2cb..47738008b02d 100644
+--- a/pkgs/development/libraries/science/math/spooles/default.nix
++++ b/pkgs/development/libraries/science/math/spooles/default.nix
+@@ -13,10 +13,14 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./spooles.patch
++    # fix compiler error where NULL is used as a zero parameter
++    ./transform.patch
++    # use proper format specifier for size_t
++    ./allocate.patch
+   ];
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace makefile --replace '-Wl,-soname' '-Wl,-install_name'
++    substituteInPlace makefile --replace "-Wl,-soname," "-Wl,-install_name,$out/lib/"
+   '';
+ 
+   buildPhase = ''
+diff --git a/pkgs/development/libraries/science/math/spooles/transform.patch b/pkgs/development/libraries/science/math/spooles/transform.patch
+new file mode 100644
+index 000000000000..3be3babe9d65
+--- /dev/null
++++ b/pkgs/development/libraries/science/math/spooles/transform.patch
+@@ -0,0 +1,43 @@
++From c5d0574182d76af3bf286dce0bb147ae3f098916 Mon Sep 17 00:00:00 2001
++From: annalee <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
++Date: Tue, 28 Nov 2023 12:57:18 +0000
++Subject: [PATCH] fix compiler error: use zero, not NULL, in calls to IVinit
++
++---
++ ETree/src/transform.c | 6 +++---
++ 1 file changed, 3 insertions(+), 3 deletions(-)
++
++diff --git a/ETree/src/transform.c b/ETree/src/transform.c
++index 1e36981..dbdfc70 100644
++--- a/ETree/src/transform.c
+++++ b/ETree/src/transform.c
++@@ -291,7 +291,7 @@ etree2 = ETree_compress(etree, mapIV) ;
++    remap the nzeros[] vector
++    -------------------------
++ */
++-temp = IVinit(nfront, NULL) ;
+++temp = IVinit(nfront, 0) ;
++ IVcopy(nfront, temp, nzeros) ;
++ IV_setSize(nzerosIV, nnew) ;
++ nzeros = IV_entries(nzerosIV) ;
++@@ -453,7 +453,7 @@ etree2 = ETree_compress(etree, mapIV) ;
++    remap the nzeros[] vector
++    -------------------------
++ */
++-temp = IVinit(nfront, NULL) ;
+++temp = IVinit(nfront, 0) ;
++ IVcopy(nfront, temp, nzeros) ;
++ IV_setSize(nzerosIV, nnew) ;
++ nzeros = IV_entries(nzerosIV) ;
++@@ -614,7 +614,7 @@ etree2 = ETree_compress(etree, mapIV) ;
++    remap the nzeros[] vector
++    -------------------------
++ */
++-temp = IVinit(nfront, NULL) ;
+++temp = IVinit(nfront, 0) ;
++ IVcopy(nfront, temp, nzeros) ;
++ IV_setSize(nzerosIV, nnew) ;
++ nzeros = IV_entries(nzerosIV) ;
++-- 
++2.42.0
++

@@ -1,27 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pywalfox-native: init at 2.7.4
-Date: Wed, 29 Nov 2023 22:10:18 +0000
-Message-ID: <271023.rc1409925000@nixpkgs.nixlore.dev>
-In-Reply-To: <271023@nixpkgs.nixlore.dev>
-References: <271023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] timg: 1.5.2 -> 1.5.3
+Date: Wed, 29 Nov 2023 22:11:13 +0000
+Message-ID: <271041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271023#discussion_r1409925000
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271041
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pywalfox/default.nix b/pkgs/development/python-modules/pywalfox/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, buildPythonPackage, fetchPypi }:
-> +
-> +buildPythonPackage rec {
+Bot-based backport to `release-23.11`, triggered by a label in #270665.
 
-my understanding is pywalfox is an application an not intended to be imported as python library
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-if that's the case, move this out of python-modules into pkgs/by-name
-
-here is some more information https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md
-
-also instead of using `buildPythonPackage`, use `buildPythonApplication`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271041
+base-commit: 255cd3b0375bf4e6e49432baeacc3122a5d15c56

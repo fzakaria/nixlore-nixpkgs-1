@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geoserver: errors during startup
-Date: Tue, 28 Nov 2023 19:55:17 +0000
-Message-ID: <268157.closed.1701201317@nixpkgs.nixlore.dev>
-In-Reply-To: <268157@nixpkgs.nixlore.dev>
-References: <268157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pot: 2.6.6 -> 2.7.0
+Date: Wed, 29 Nov 2023 06:40:46 +0000
+Message-ID: <268484.merged.1701240046@nixpkgs.nixlore.dev>
+In-Reply-To: <268484@nixpkgs.nixlore.dev>
+References: <268484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268157
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268484
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as caa5918890213b7f6aa77dca392b333ac7617f4f.

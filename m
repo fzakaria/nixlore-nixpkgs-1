@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maven: improve buildMavenPackage offline mode
-Date: Wed, 29 Nov 2023 18:50:33 +0000
-Message-ID: <267433.r1755986624@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 18:58:01 +0000
+Message-ID: <267433.merged.1701284281@nixpkgs.nixlore.dev>
 In-Reply-To: <267433@nixpkgs.nixlore.dev>
 References: <267433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267433#pullrequestreview-1755986624
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267433
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as 3ff7fb4d942819a6e642b041209b02ac62aed16c.

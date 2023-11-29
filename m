@@ -1,15 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gscan2pdf: fix build failure, add patches
-Date: Wed, 29 Nov 2023 06:55:24 +0000
-Message-ID: <268836.merged.1701240924@nixpkgs.nixlore.dev>
-In-Reply-To: <268836@nixpkgs.nixlore.dev>
-References: <268836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grantletheme: fix loading in kmail/kontact
+Date: Wed, 29 Nov 2023 08:11:22 +0000
+Message-ID: <268893.c1831409443@nixpkgs.nixlore.dev>
+In-Reply-To: <268893@nixpkgs.nixlore.dev>
+References: <268893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268836
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268893#issuecomment-1831409443
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4204f4fa7422b0124a2995e9b292aa872d6d488b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3005

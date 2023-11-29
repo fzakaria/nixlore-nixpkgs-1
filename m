@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.adax: 0.3.0 -> 0.4.0
-Date: Wed, 29 Nov 2023 14:38:36 +0000
-Message-ID: <270877.merged.1701268716@nixpkgs.nixlore.dev>
-In-Reply-To: <270877@nixpkgs.nixlore.dev>
-References: <270877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdhtml: 0.3.0 -> 0.3.1
+Date: Wed, 29 Nov 2023 14:39:27 +0000
+Message-ID: <270878.r1755435373@nixpkgs.nixlore.dev>
+In-Reply-To: <270878@nixpkgs.nixlore.dev>
+References: <270878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270878#pullrequestreview-1755435373
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b33d908f26933e59a1b015e7bed0a0cf2e236931.
+Approved.
+
+Diff: https://codeberg.org/Tomkoid/mdhtml/compare/0.3.0...0.3.1
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

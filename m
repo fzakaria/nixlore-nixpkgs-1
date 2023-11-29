@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.evohome-async: 0.4.9 -> 0.4.11
-Date: Wed, 29 Nov 2023 09:08:52 +0000
-Message-ID: <270642.merged.1701248932@nixpkgs.nixlore.dev>
-In-Reply-To: <270642@nixpkgs.nixlore.dev>
-References: <270642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ha-mqtt-discoverable: 0.12.0 -> 0.13.0
+Date: Wed, 29 Nov 2023 09:09:02 +0000
+Message-ID: <270640.merged.1701248942@nixpkgs.nixlore.dev>
+In-Reply-To: <270640@nixpkgs.nixlore.dev>
+References: <270640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270640
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b04e49ca829ae5cc76f966cf6eaee98ee449d9f0.
+Merged into master as a97f99d2808b278e7343dbb5448a11391a02106b.

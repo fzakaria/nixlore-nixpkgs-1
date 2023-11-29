@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sqltrie: 0.8.0 -> 0.9.0
-Date: Wed, 29 Nov 2023 14:13:00 +0000
-Message-ID: <270873.merged.1701267180@nixpkgs.nixlore.dev>
-In-Reply-To: <270873@nixpkgs.nixlore.dev>
-References: <270873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runme: 1.7.8 -> 2.0.0
+Date: Wed, 29 Nov 2023 14:13:34 +0000
+Message-ID: <270797.r1755370621@nixpkgs.nixlore.dev>
+In-Reply-To: <270797@nixpkgs.nixlore.dev>
+References: <270797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270873
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270797#pullrequestreview-1755370621
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 920898fa3244a89c9c6a7a03ac7d18ec54e986a7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

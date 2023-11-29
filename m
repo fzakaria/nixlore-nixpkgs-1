@@ -1,15 +1,19 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_28: init at 1.28.3
-Date: Wed, 29 Nov 2023 08:53:39 +0000
-Message-ID: <269023.merged.1701248019@nixpkgs.nixlore.dev>
-In-Reply-To: <269023@nixpkgs.nixlore.dev>
-References: <269023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pastebinit: change upstream to maintained fork, add tests, and manpage
+Date: Wed, 29 Nov 2023 09:44:25 +0000
+Message-ID: <268803.r1754843011@nixpkgs.nixlore.dev>
+In-Reply-To: <268803@nixpkgs.nixlore.dev>
+References: <268803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269023
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268803#pullrequestreview-1754843011
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69efc941ac396747dd8ebdd010deac5d12dfe10e.
+Approved.
+
+LGTM, but needs a conflict fix
+
+Reviewed-by: raboof <raboof@users.noreply.github.com>

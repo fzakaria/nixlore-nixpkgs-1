@@ -1,23 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.zamg: 0.3.1 -> 0.3.3
-Date: Wed, 29 Nov 2023 22:35:41 +0000
-Message-ID: <271045.c1832808889@nixpkgs.nixlore.dev>
-In-Reply-To: <271045@nixpkgs.nixlore.dev>
-References: <271045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update pulseaudio module
+Date: Wed, 29 Nov 2023 22:36:48 +0000
+Message-ID: <270677.rc1409945626@nixpkgs.nixlore.dev>
+In-Reply-To: <270677.patch.d14a788127e6@nixpkgs.nixlore.dev>
+References: <270677@nixpkgs.nixlore.dev> <270677.patch.d14a788127e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271045#issuecomment-1832808889
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270677#discussion_r1409945626
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -29,3 +29,6 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  - Programs written in [Nim](https://nim-lang.org/) are built with libraries selected by lockfiles.
+>    The `nimPackages` and `nim2Packages` sets have been removed.
+>    See https://nixos.org/manual/nixpkgs/unstable#nim for more information.
+> +
+> +- Add `homeMode` option to `hardware.pulseaudio` module to set permission of pulse user home directory to 755 when running in "systemWide" mode;
+> +  Fixes [Issue#114399](https://github.com/NixOS/nixpkgs/issues/114399).
 
-  5 packages built:
-
-- home-assistant-component-tests.zamg
-- python310Packages.zamg
-- python310Packages.zamg.dist
-- python311Packages.zamg
-- python311Packages.zamg.dist
+```suggestion
+- The `hardware.pulseaudio` module now sets permission of pulse user home directory to 755 when running in "systemWide" mode. It fixes [issue 114399](https://github.com/NixOS/nixpkgs/issues/114399).
+```

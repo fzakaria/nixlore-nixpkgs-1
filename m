@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Linux kernels 2023-11-29
-Date: Wed, 29 Nov 2023 11:08:02 +0000
-Message-ID: <270904.merged.1701256082@nixpkgs.nixlore.dev>
-In-Reply-To: <270904@nixpkgs.nixlore.dev>
-References: <270904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.adax: 0.3.0 -> 0.4.0
+Date: Wed, 29 Nov 2023 11:08:35 +0000
+Message-ID: <270877.c1831687359@nixpkgs.nixlore.dev>
+In-Reply-To: <270877@nixpkgs.nixlore.dev>
+References: <270877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270904
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270877#issuecomment-1831687359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 941448ee0755d099f0b4e7cf2d465662c1cf0d1d.
+Result of `nixpkgs-review pr 270877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.adax
+- python310Packages.adax
+- python310Packages.adax.dist
+- python311Packages.adax
+- python311Packages.adax.dist

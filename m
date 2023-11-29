@@ -1,34 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nextcloud27: 27.1.3 -> 27.1.4
-Date: Wed, 29 Nov 2023 06:10:59 +0000
-Message-ID: <270831.patch.448b8628d85c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nextcloud26Packages: regen
+Date: Wed, 29 Nov 2023 06:11:00 +0000
+Message-ID: <270831.patch.892017a20b4b@nixpkgs.nixlore.dev>
 In-Reply-To: <270831@nixpkgs.nixlore.dev>
 References: <270831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270831/commits/448b8628d85c35b354ac2a2cbec1654f8b267578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270831/commits/892017a20b4b068724e64bb6e57ae9d2dcda3a79
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2070d4b56584d6a0c453da6964b6f5c45c54b6fe)
+(cherry picked from commit 8da1d68e33ac99be880f95ba4f24e9d75f7d21f8)
 ---
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/nextcloud/packages/26.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index be3dfa112bde..c65e6b4594f9 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -72,8 +72,8 @@ in {
-   };
- 
-   nextcloud27 = generic {
--    version = "27.1.3";
--    hash = "sha256-HWFJNSReSjdbSsmRwC8yNZK3U5cvhviHY/2A7X0nV5M=";
-+    version = "27.1.4";
-+    hash = "sha256-vsZfIWa4LJMDuvR2weQk9xqhltrQEP/kwMOdA5kNWUw=";
-     packages = nextcloud27Packages;
-   };
- 
+diff --git a/pkgs/servers/nextcloud/packages/26.json b/pkgs/servers/nextcloud/packages/26.json
+index c12400162c3c..a39aee3a2539 100644
+--- a/pkgs/servers/nextcloud/packages/26.json
++++ b/pkgs/servers/nextcloud/packages/26.json
+@@ -220,9 +220,9 @@
+     ]
+   },
+   "spreed": {
+-    "sha256": "06cixw0bbmz20fybdqq192bk11xraaaplqybbxa0xjs3x6pcw1na",
+-    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v16.0.7/spreed-v16.0.7.tar.gz",
+-    "version": "16.0.7",
++    "sha256": "1fm80hqrqan4w1jd896x2j0pav56xd55bcljmpqliyirylayni9x",
++    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v16.0.8/spreed-v16.0.8.tar.gz",
++    "version": "16.0.8",
+     "description": "Chat, video & audio-conferencing using WebRTC\n\n* 💬 **Chat integration!** Nextcloud Talk comes with a simple text chat. Allowing you to share files from your Nextcloud and mentioning other participants.\n* 👥 **Private, group, public and password protected calls!** Just invite somebody, a whole group or send a public link to invite to a call.\n* 💻 **Screen sharing!** Share your screen with participants of your call. You just need to use Firefox version 66 (or newer), latest Edge or Chrome 72 (or newer, also possible using Chrome 49 with this [Chrome extension](https://chrome.google.com/webstore/detail/screensharing-for-nextclo/kepnpjhambipllfmgmbapncekcmabkol)).\n* 🚀 **Integration with other Nextcloud apps** like Files, Contacts and Deck. More to come.\n\nAnd in the works for the [coming versions](https://github.com/nextcloud/spreed/milestones/):\n* ✋ [Federated calls](https://github.com/nextcloud/spreed/issues/21), to call people on other Nextclouds",
+     "homepage": "https://github.com/nextcloud/spreed",
+     "licenses": [

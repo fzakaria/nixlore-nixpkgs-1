@@ -1,24 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyairvisual: 2023.08.0 -> 2023.11.0
-Date: Wed, 29 Nov 2023 22:43:24 +0000
-Message-ID: <271047.c1832817144@nixpkgs.nixlore.dev>
-In-Reply-To: <271047@nixpkgs.nixlore.dev>
-References: <271047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caido: init at 0.29.2
+Date: Wed, 29 Nov 2023 22:43:25 +0000
+Message-ID: <270664.r1756348064@nixpkgs.nixlore.dev>
+In-Reply-To: <270664@nixpkgs.nixlore.dev>
+References: <270664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271047#issuecomment-1832817144
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270664#pullrequestreview-1756348064
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271047` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+Using it through xwayland should work just fine. As wayland support seems to be missing upstream this package is just fine.
 
-- home-assistant-component-tests.airvisual
-- home-assistant-component-tests.airvisual_pro
-- python310Packages.pyairvisual
-- python310Packages.pyairvisual.dist
-- python311Packages.pyairvisual
-- python311Packages.pyairvisual.dist
+Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>

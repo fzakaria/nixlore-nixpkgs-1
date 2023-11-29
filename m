@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] seabios: 1.16.2 -> 1.16.3 (plus misc updates)
-Date: Wed, 29 Nov 2023 19:29:20 +0000
-Message-ID: <271008.c1832570267@nixpkgs.nixlore.dev>
-In-Reply-To: <271008@nixpkgs.nixlore.dev>
-References: <271008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Wed, 29 Nov 2023 19:31:28 +0000
+Message-ID: <270727.rc1409775296@nixpkgs.nixlore.dev>
+In-Reply-To: <270727.rc1408916725@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev> <270727.rc1408916725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271008#issuecomment-1832570267
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1409775296
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/system/etc/build-composefs-dump.py b/nixos/modules/system/etc/build-composefs-dump.py
+> @@ -0,0 +1,198 @@
+> [...]
+> +
+> +class FileType(Enum):
+> +    directory = "4"
+> +    file = "10"
+> +    symlink = "12"
+> +
+> +
+> +class ComposefsPath:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3012
+It used to be a dataclass but since I provide my own constructor and don't use __repr__, the dataclass just doesnt provide anything useful.

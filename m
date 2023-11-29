@@ -1,26 +1,30 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
-Date: Wed, 29 Nov 2023 13:34:17 +0000
-Message-ID: <270429.rc1409290292@nixpkgs.nixlore.dev>
-In-Reply-To: <270429.patch.628c6e0be7e2@nixpkgs.nixlore.dev>
-References: <270429@nixpkgs.nixlore.dev> <270429.patch.628c6e0be7e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keepalived: add openFirewall option
+Date: Wed, 29 Nov 2023 14:00:01 +0000
+Message-ID: <270467.rc1409324376@nixpkgs.nixlore.dev>
+In-Reply-To: <270467.patch.24d9151d1516@nixpkgs.nixlore.dev>
+References: <270467@nixpkgs.nixlore.dev> <270467.patch.24d9151d1516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#discussion_r1409290292
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270467#discussion_r1409324376
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -50,6 +50,7 @@
->  , withIconv ? withHeadlessDeps
->  , withJack ? withFullDeps && !stdenv.isDarwin # Jack audio
->  , withLadspa ? withFullDeps # LADSPA audio filtering
-> +, withLibaribcaption ? withFullDeps # Portable ARIB STD-B24 Caption Decoder/Renderer
+> diff --git a/nixos/modules/services/networking/keepalived/default.nix b/nixos/modules/services/networking/keepalived/default.nix
+> @@ -150,6 +150,14 @@ in
+>          '';
+>        };
+>  
+> +      openFirewall = mkOption {
+> +        type = types.bool;
+> +        default = true;
 
-```suggestion
-, withLibaribcaption ? withFullDeps && versionAtLeast version "6.1" # Portable ARIB STD-B24 Caption Decoder/Renderer
-```
+`openFirewall` should default to `false`.
 
-to avoid adding libaribcaption to buildInputs for ffmpeg 6.0
+> For example, enabling a module should not open firewall ports by default.[^1]
+
+[^1]: https://github.com/NixOS/nixpkgs/blob/1382337b866618a7914d36afbc5014fc66404574/nixos/README.md#new-modules
+
+There are only very few exceptions to this.

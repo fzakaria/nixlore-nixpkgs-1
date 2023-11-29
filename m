@@ -1,76 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] iwd: 2.8 -> 2.10
-Date: Wed, 29 Nov 2023 08:22:43 +0000
-Message-ID: <270858.patch.34cba0daa45a@nixpkgs.nixlore.dev>
-In-Reply-To: <270858@nixpkgs.nixlore.dev>
-References: <270858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Wed, 29 Nov 2023 08:26:02 +0000
+Message-ID: <270727.rc1408916725@nixpkgs.nixlore.dev>
+In-Reply-To: <270727.patch.60f529fc8277@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev> <270727.patch.60f529fc8277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270858/commits/34cba0daa45ad405748aa504511fdda2dbd85460
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1408916725
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/ChangeLog?h=2.9
-- https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/ChangeLog?h=2.10
----
- pkgs/os-specific/linux/iwd/default.nix | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+> diff --git a/nixos/modules/system/etc/build-composefs-dump.py b/nixos/modules/system/etc/build-composefs-dump.py
+> @@ -0,0 +1,198 @@
+> [...]
+> +
+> +class FileType(Enum):
+> +    directory = "4"
+> +    file = "10"
+> +    symlink = "12"
+> +
+> +
+> +class ComposefsPath:
 
-diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index 58fac6d99cdc..072254bc3336 100644
---- a/pkgs/os-specific/linux/iwd/default.nix
-+++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -1,6 +1,5 @@
- { lib, stdenv
- , fetchgit
--, fetchpatch
- , autoreconfHook
- , pkg-config
- , ell
-@@ -9,28 +8,19 @@
- , readline
- , openssl
- , python3Packages
-+, gitUpdater
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "iwd";
--  version = "2.8";
-+  version = "2.10";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
-     rev = version;
--    sha256 = "sha256-i+2R8smgLXooApj0Z5e03FybhYgw1X/kIsJkrDzW8y4=";
-+    hash = "sha256-zePFmcQRFjcH6KToTpBFMQzGY+Eq7jijfn0R/MMKGrw=";
-   };
- 
--  patches = [
--    # ell-0.61 compatibility:
--    # TODO: remove with update to 2.10
--    (fetchpatch {
--      name = "rtnetlink-headers.patch";
--      url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git/patch/?id=653122498aaf660d3bf9263bf95aa6544ef154c6";
--      hash = "sha256-z+TSWwJkSZm9IbKnJUHwcGannhgeiCiPurh/0a8TwKA=";
--    })
--  ];
--
-   outputs = [ "out" "man" "doc" ]
-     ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) "test";
- 
-@@ -98,6 +88,11 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  passthru.updateScript = gitUpdater {
-+    # No nicer place to find latest release.
-+    url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
-     description = "Wireless daemon for Linux";
+Maybe a good candidate for `@dataclass` but feel free to ignore if not appropriate.

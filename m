@@ -1,15 +1,17 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.unite: 72 -> 77
-Date: Wed, 29 Nov 2023 03:16:44 +0000
-Message-ID: <270321.c1831147809@nixpkgs.nixlore.dev>
-In-Reply-To: <270321@nixpkgs.nixlore.dev>
-References: <270321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.emacspeak: 56.0 -> 58.0
+Date: Wed, 29 Nov 2023 03:39:22 +0000
+Message-ID: <270555.c1831166145@nixpkgs.nixlore.dev>
+In-Reply-To: <270555@nixpkgs.nixlore.dev>
+References: <270555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270321#issuecomment-1831147809
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270555#issuecomment-1831166145
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on `GNOME 45.1` `x86_64-linux` works as intended.
+> Why the backport?
+
+I think it is a good idea to backport https://github.com/NixOS/nixpkgs/pull/270558 and this PR is a soft dependency of that one.

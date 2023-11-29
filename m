@@ -1,33 +1,20 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin, jellyfin-web: 10.8.12 -> 10.8.13
-Date: Wed, 29 Nov 2023 18:18:29 +0000
-Message-ID: <270945.r1755933257@nixpkgs.nixlore.dev>
-In-Reply-To: <270945@nixpkgs.nixlore.dev>
-References: <270945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] jellyfin-web: 10.8.11 -> 10.8.12
+Date: Wed, 29 Nov 2023 18:19:53 +0000
+Message-ID: <270994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270945#pullrequestreview-1755933257
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270994
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.05`, triggered by a label in #268603.
 
-nixpkgs-review passes, NixOS test passes. Thanks!
-
-I've put the `backport release-23.05` tag, but it won't apply cleanly because we forgot to backport the 10.8.12 update.
-
-@JulienMalka do you mind backporting manually #268603 as well as this one to 23.05?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Result of `nixpkgs-review pr 270945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- jellyfin
-- jellyfin-media-player
-- jellyfin-web
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/270994
+base-commit: 67be70a859530f6f7c358568eaa6ab0d84b36b01

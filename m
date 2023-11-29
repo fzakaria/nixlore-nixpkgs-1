@@ -1,15 +1,17 @@
-From: "pongo1231" <pongo1231@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pods: 1.2.3 -> 2.0.0
-Date: Wed, 29 Nov 2023 01:48:28 +0000
-Message-ID: <268802.c1831061751@nixpkgs.nixlore.dev>
-In-Reply-To: <268802@nixpkgs.nixlore.dev>
-References: <268802@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Jitsi
+Date: Wed, 29 Nov 2023 05:40:39 +0000
+Message-ID: <268636.c1831256088@nixpkgs.nixlore.dev>
+In-Reply-To: <268636@nixpkgs.nixlore.dev>
+References: <268636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268802#issuecomment-1831061751
-X-GitHub-Login: pongo1231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268636#issuecomment-1831256088
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the commit message to reflect the proper versioning as well, my bad
+I checked the changelog for sd but i couldnt see anything related.
+
+@emilylange do you have suggestions for how to improve the caddyfile ?

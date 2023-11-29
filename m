@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.11] systemd: 254.3 -> 254.6
-Date: Wed, 29 Nov 2023 17:20:18 +0000
-Message-ID: <268917.c1832375357@nixpkgs.nixlore.dev>
-In-Reply-To: <268917@nixpkgs.nixlore.dev>
-References: <268917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebank: 5.7.1 -> 5.7.2
+Date: Wed, 29 Nov 2023 17:41:05 +0000
+Message-ID: <268706.merged.1701279665@nixpkgs.nixlore.dev>
+In-Reply-To: <268706@nixpkgs.nixlore.dev>
+References: <268706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268917#issuecomment-1832375357
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268706
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `mkosi`, as it patches systemd and that fails now.  Maintainers: @malt3, @katexochen
-https://hydra.nixos.org/build/242577615/nixlog/2/tail
+Merged into master as 826ef499511a9431bd5e4c621f12fa890e06bad5.

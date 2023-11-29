@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svg2pdf: 0.9.0 -> 0.9.1
-Date: Wed, 29 Nov 2023 14:52:02 +0000
-Message-ID: <270954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svg2pdf: 0.9.0 -> 0.9.1
+Date: Wed, 29 Nov 2023 14:52:03 +0000
+Message-ID: <270954.patch.4dc3fa27a59e@nixpkgs.nixlore.dev>
+In-Reply-To: <270954@nixpkgs.nixlore.dev>
+References: <270954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270954/commits/4dc3fa27a59e5bda8263d1dd1266dc8824466883
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/typst/svg2pdf/compare/v0.9.0...v0.9.1
 
 Changelog: https://github.com/typst/svg2pdf/releases/tag/v0.9.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270954
-base-commit: 39c7b1cd9490f77a072bd5a13183a53f3975a8c7
+ pkgs/tools/graphics/svg2pdf/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/graphics/svg2pdf/default.nix b/pkgs/tools/graphics/svg2pdf/default.nix
+index d92fa5802d87..24065574ddcc 100644
+--- a/pkgs/tools/graphics/svg2pdf/default.nix
++++ b/pkgs/tools/graphics/svg2pdf/default.nix
+@@ -5,16 +5,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "svg2pdf";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "typst";
+     repo = "svg2pdf";
+     rev = "v${version}";
+-    hash = "sha256-Xy1ID2/M3v9/ZEo8fWEDlJ8+cmgAMdHhs27xDfe8IYQ=";
++    hash = "sha256-mWj9zWxqcJ+5VFYSaeNLxClWdOGd34JboZBwT8E75Ew=";
+   };
+-  cargoHash = "sha256-l3671zvqSM4CY7lOXOur0Q6PBDVf6jXnhZ/8kADWQz4=";
+-  buildFeatures = [ "cli" ];
++
++  cargoHash = "sha256-zP448dFnkoPca/GJA2kT5ht1fVGkWN0XdaKEePJaloQ=";
++
++  cargoBuildFlags = [
++    "-p=svg2pdf-cli"
++  ];
+ 
+   meta = with lib; {
+     description = "Convert SVG files to PDFs";

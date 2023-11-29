@@ -1,80 +1,51 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pre-commit's meta checks missing dependencies
-Date: Wed, 29 Nov 2023 03:58:29 +0000
-Message-ID: <270805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] done: 0.1.7 -> 0.2.0
+Date: Wed, 29 Nov 2023 03:59:06 +0000
+Message-ID: <270806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270805
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270806
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Diff: https://github.com/done-devs/done/compare/v0.1.7...v0.2.0
 
-`nix-shell --pure --run 'pre-commit run --all-files'` fails with this message after moving from the nixos-23.05 channel to nixos-unstable:
-```
-Check hooks apply to the repository......................................Failed
-- hook id: check-hooks-apply
-- exit code: 1
+Changelog: https://github.com/done-devs/done/blob/v0.2.0/CHANGES.md
 
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/nix/store/8icgy8r45srni7mqmh4ykj0m8d46c4z0-pre-commit-3.3.3/lib/python3.11/site-packages/pre_commit/meta_hooks/check_hooks_apply.py", line 7, in <module>
-    from pre_commit import git
-  File "/nix/store/8icgy8r45srni7mqmh4ykj0m8d46c4z0-pre-commit-3.3.3/lib/python3.11/site-packages/pre_commit/git.py", line 9, in <module>
-    from pre_commit.util import CalledProcessError
-  File "/nix/store/8icgy8r45srni7mqmh4ykj0m8d46c4z0-pre-commit-3.3.3/lib/python3.11/site-packages/pre_commit/util.py", line 16, in <module>
-    from pre_commit import parse_shebang
-  File "/nix/store/8icgy8r45srni7mqmh4ykj0m8d46c4z0-pre-commit-3.3.3/lib/python3.11/site-packages/pre_commit/parse_shebang.py", line 7, in <module>
-    from identify.identify import parse_shebang_from_file
-ModuleNotFoundError: No module named 'identify'
+## Description of changes
 
-Check for useless excludes...............................................Failed
-- hook id: check-useless-excludes
-- exit code: 1
+## Things done
 
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/nix/store/8icgy8r45srni7mqmh4ykj0m8d46c4z0-pre-commit-3.3.3/lib/python3.11/site-packages/pre_commit/meta_hooks/check_useless_excludes.py", line 7, in <module>
-    from cfgv import apply_defaults
-ModuleNotFoundError: No module named 'cfgv'
-```
-Looks like missing runtime dependencies, but based on [this](https://github.com/NixOS/nixpkgs/pull/235123) it could possibly be a deeper problem?
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable the `check-hooks-apply` and `check-useless-excludes` pre-commit "meta" hooks
-2. Switch to nixpkgs 5a09cb4b393d58f9ed0d9ca1555016a8543c2ac8
-3. Run `pre-commit run --all-files`
-
-### Expected behavior
-
-This should run successfully, same as before the nixpkgs bump.
-
-### Notify maintainers
-
-@borisbabic
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.63, NixOS, 23.05 (Stoat), 23.05.4969.1216a5ba22a9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.6`
- - channels(root): `"nixos-23.05, nixos-hardware"`
- - channels(username): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ### Priorities
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/270805
+GitHub: https://github.com/NixOS/nixpkgs/pull/270806
+base-commit: a52123cc3c3678fdcad1060b49e59688e91d5fab

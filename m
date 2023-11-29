@@ -1,31 +1,32 @@
-From: "nicoo" <nicoo@mur.at>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mpvScripts.thumbfast: Simplify after `buildLua` change
-Date: Wed, 29 Nov 2023 11:10:48 +0000
-Message-ID: <270916.patch.ffc274f6989a@nixpkgs.nixlore.dev>
-In-Reply-To: <270916@nixpkgs.nixlore.dev>
-References: <270916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pysnmplib: 5.0.21 -> 5.0.23
+Date: Wed, 29 Nov 2023 11:11:54 +0000
+Message-ID: <270888.c1831692264@nixpkgs.nixlore.dev>
+In-Reply-To: <270888@nixpkgs.nixlore.dev>
+References: <270888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270916/commits/ffc274f6989a13bf6a32ec041938f5358c1bd5b8
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270888#issuecomment-1831692264
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/thumbfast.nix | 2 --
- 1 file changed, 2 deletions(-)
+Result of `nixpkgs-review pr 270888` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/mpv/scripts/thumbfast.nix b/pkgs/applications/video/mpv/scripts/thumbfast.nix
-index 4899f556e8b2..3ddb701f6d1d 100644
---- a/pkgs/applications/video/mpv/scripts/thumbfast.nix
-+++ b/pkgs/applications/video/mpv/scripts/thumbfast.nix
-@@ -11,8 +11,6 @@ buildLua {
-     hash = "sha256-5u5WBvWOEydJrnr/vilEgW4+fxkxM6wNjb9Fyyxx/1c=";
-   };
- 
--  scriptPath = "thumbfast.lua";
--
-   passthru.extraWrapperArgs = [
-     "--prefix" "PATH" ":" "${lib.getBin mpv-unwrapped}/bin"
-   ];
+  14 packages built:
+
+- home-assistant-component-tests.brother
+- home-assistant-component-tests.snmp
+- python310Packages.atenpdu
+- python310Packages.atenpdu.dist
+- python310Packages.brother
+- python310Packages.brother.dist
+- python310Packages.pysnmplib
+- python310Packages.pysnmplib.dist
+- python311Packages.atenpdu
+- python311Packages.atenpdu.dist
+- python311Packages.brother
+- python311Packages.brother.dist
+- python311Packages.pysnmplib
+- python311Packages.pysnmplib.dist

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromGitLab: passthru owner and repo
-Date: Wed, 29 Nov 2023 19:22:29 +0000
-Message-ID: <270393.merged.1701285749@nixpkgs.nixlore.dev>
-In-Reply-To: <270393@nixpkgs.nixlore.dev>
-References: <270393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allegro5: 5.2.8.0 -> 5.2.9.0
+Date: Wed, 29 Nov 2023 19:36:23 +0000
+Message-ID: <270089.merged.1701286583@nixpkgs.nixlore.dev>
+In-Reply-To: <270089@nixpkgs.nixlore.dev>
+References: <270089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270393
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270089
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 383cfc350c9c8b5b719810871860472fe4856886.
+Merged into master as e20a925495778494c6f5905fc63737d23ab8b1ba.

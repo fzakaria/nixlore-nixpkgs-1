@@ -1,32 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pyxel
-Date: Wed, 29 Nov 2023 19:37:16 +0000
-Message-ID: <271012@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_pythonPackages.nbxmpp:_4.5.0_=E2=86=92_4.5.3;_g?= =?utf-8?q?ajim:_1.8.3_=E2=86=92_1.8.4?=
+Date: Wed, 29 Nov 2023 19:38:50 +0000
+Message-ID: <270561.merged.1701286730@nixpkgs.nixlore.dev>
+In-Reply-To: <270561@nixpkgs.nixlore.dev>
+References: <270561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271012
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270561
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Pyxel is a retro game engine for Python.
-
-**Metadata**
-
-* homepage URL: https://github.com/kitao/pyxel
-* source URL: https://github.com/kitao/pyxel
-* license: mit
-* platforms: unix, linux, darwin
-
-**Priorities**
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/271012
+Merged into master as 45e56c4c167cf2111c2542ff7e5dbaf00b3672fe.

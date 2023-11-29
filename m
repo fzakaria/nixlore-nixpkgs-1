@@ -1,19 +1,23 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin, jellyfin-web: 10.8.12 -> 10.8.13
-Date: Wed, 29 Nov 2023 14:24:20 +0000
-Message-ID: <270945.r1755399913@nixpkgs.nixlore.dev>
-In-Reply-To: <270945@nixpkgs.nixlore.dev>
-References: <270945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve: 0.9.0 -> 0.9.1
+Date: Wed, 29 Nov 2023 14:25:11 +0000
+Message-ID: <270841.rc1409362963@nixpkgs.nixlore.dev>
+In-Reply-To: <270841.rc1408980321@nixpkgs.nixlore.dev>
+References: <270841@nixpkgs.nixlore.dev> <270841.rc1408980321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270945#pullrequestreview-1755399913
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270841#discussion_r1409362963
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/misc/resholve/README.md b/pkgs/development/misc/resholve/README.md
+> @@ -203,7 +204,7 @@ more copies of their specification/behavior than I like, and continuing to
+>  add more at this early date will only ensure that I spend more time updating
+>  docs and less time filling in feature gaps.
+>  
+> -Full documentation may be greatly accelerated if someone can help me sort out
+> +Full documentation may be greatly accellerated if someone can help me sort out
 
-Deployed to my Jellyfin instance, LGTM
-
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+Good catch. Fixed in force-push.

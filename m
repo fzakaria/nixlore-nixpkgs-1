@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: add freecad-wayland to fix native wayland
-Date: Wed, 29 Nov 2023 11:03:27 +0000
-Message-ID: <270176.c1831678699@nixpkgs.nixlore.dev>
-In-Reply-To: <270176@nixpkgs.nixlore.dev>
-References: <270176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.unite: 72 -> 77
+Date: Wed, 29 Nov 2023 11:10:40 +0000
+Message-ID: <270321.c1831690432@nixpkgs.nixlore.dev>
+In-Reply-To: <270321@nixpkgs.nixlore.dev>
+References: <270321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270176#issuecomment-1831678699
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270321#issuecomment-1831690432
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing has passed on ofborg.
+Please add a link to https://github.com/hardpixel/unite-shell/issues/353 as justification for the manual packaging, so that we may easily check in the future whether this is still necessary or not.

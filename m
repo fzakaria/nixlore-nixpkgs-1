@@ -1,15 +1,16 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-scarlett-gui: unstable-2022-08-11 -> 0.3.2
-Date: Wed, 29 Nov 2023 06:00:17 +0000
-Message-ID: <269923.merged.1701237617@nixpkgs.nixlore.dev>
-In-Reply-To: <269923@nixpkgs.nixlore.dev>
-References: <269923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: remove explicit tmpfiles invocation
+Date: Wed, 29 Nov 2023 06:10:41 +0000
+Message-ID: <269983.c1831281051@nixpkgs.nixlore.dev>
+In-Reply-To: <269983@nixpkgs.nixlore.dev>
+References: <269983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269923
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269983#issuecomment-1831281051
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85306ef2470ba705c97ce72741d56e42d0264015.
+This broke `nixosTests.acme` and now it's blocking both nixos-unstable* channels:
+https://hydra.nixos.org/eval/1802345#tabs-now-fail

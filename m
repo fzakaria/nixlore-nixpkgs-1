@@ -1,13 +1,13 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] 23.11 release notes: editing updates
-Date: Wed, 29 Nov 2023 16:48:26 +0000
-Message-ID: <270967.rc1409591530@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 16:48:36 +0000
+Message-ID: <270967.rc1409591731@nixpkgs.nixlore.dev>
 In-Reply-To: <270967.rc1409586484@nixpkgs.nixlore.dev>
 References: <270967@nixpkgs.nixlore.dev> <270967.rc1409586484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270967#discussion_r1409591530
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270967#discussion_r1409591731
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  similar lines in package derivations using the default `unpackPhase` is
 > +  deprecated as it requires `unpackPhase` to always produce a directory named
 
-Could you propose a better fitting title?
+I didn't move those because I wasn't too sure where to put them. I think the reason they have been marked "internal" it's because they refer to package or service making, instead of the packages and options themselves. Where would they fit?

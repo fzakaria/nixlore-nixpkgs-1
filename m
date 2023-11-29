@@ -1,37 +1,26 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_gajim:_1.8.3_=E2=86=92_1.8.4?=
-Date: Wed, 29 Nov 2023 19:44:05 +0000
-Message-ID: <271015.patch.51e25dd17463@nixpkgs.nixlore.dev>
-In-Reply-To: <271015@nixpkgs.nixlore.dev>
-References: <271015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teeworlds: fix build on Darwin
+Date: Wed, 29 Nov 2023 19:44:23 +0000
+Message-ID: <270905.rc1409787947@nixpkgs.nixlore.dev>
+In-Reply-To: <270905.patch.db5b38723e8a@nixpkgs.nixlore.dev>
+References: <270905@nixpkgs.nixlore.dev> <270905.patch.db5b38723e8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271015/commits/51e25dd17463411dce57b6dd9511134c8241c27b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270905#discussion_r1409787947
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1efe2e5433608937c3709f3c198879d7c620e336)
----
- .../networking/instant-messengers/gajim/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
+> @@ -45,17 +52,16 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [
+>      python3 lua5_3 zlib
+> +    wavpack
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    Cocoa
 
-diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-index 89664fc333f2..458577b8d053 100644
---- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-@@ -21,11 +21,11 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gajim";
--  version = "1.8.3";
-+  version = "1.8.4";
- 
-   src = fetchurl {
-     url = "https://gajim.org/downloads/${lib.versions.majorMinor version}/gajim-${version}.tar.gz";
--    hash = "sha256-yyIs8TT6tNrqycgmYJVHdCQwUX5NlR2IHTW+Q+J9CIQ=";
-+    hash = "sha256-WPzth7HOAbPVJpvN8zSZJGUzsBtACNlwHrHhDPlOScU=";
-   };
- 
-   format = "pyproject";
+If this dependency isn't needed for the server it should be put in the `lib.optionals buildClient` list.
+
+edit: did not read the commit message, looks good

@@ -1,45 +1,39 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/jitsi-meet: fix `cfg.caddy.enable`, nixosTests.jitsi-meet: test `cfg.caddy.enable`
-Date: Wed, 29 Nov 2023 21:57:33 +0000
-Message-ID: <271039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/jitsi-meet: fix `cfg.caddy.enable`
+Date: Wed, 29 Nov 2023 21:57:34 +0000
+Message-ID: <271039.patch.3e5dc7174ede@nixpkgs.nixlore.dev>
+In-Reply-To: <271039@nixpkgs.nixlore.dev>
+References: <271039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271039/commits/3e5dc7174ede2897c5da25bb7863b2df52400a0c
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This fixes the following error:
 
-Fixes #268636 and extends the VM test, which hopefully allows the jitsi maintainers to catch this sooner next time.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-	  ```
-	  /nix/store/09zbirm7mi4q5z1lr8xq95h1f2lhzyvs-vm-test-run-jitsi-meet
-	  ```
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+```
+error: failed processing files:
+        FailedJobs(
+        "static/404.html": Permission denied (os error 13) at path "/build/static/.tmpRMzDXu"
+)
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271039
-base-commit: 22be93bcd72e40c6604afff99117d3e3842e0c2c
+ nixos/modules/services/web-apps/jitsi-meet.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+index c0f9d785eea2..0c0eb66e65b7 100644
+--- a/nixos/modules/services/web-apps/jitsi-meet.nix
++++ b/nixos/modules/services/web-apps/jitsi-meet.nix
+@@ -479,7 +479,7 @@ in
+         extraConfig =
+         let
+           templatedJitsiMeet = pkgs.runCommand "templated-jitsi-meet" { } ''
+-            cp -R ${pkgs.jitsi-meet}/* .
++            cp -R --no-preserve=all ${pkgs.jitsi-meet}/* .
+             for file in *.html **/*.html ; do
+               ${pkgs.sd}/bin/sd '<!--#include virtual="(.*)" -->' '{{ include "$1" }}' $file
+             done

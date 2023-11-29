@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 2.3.10 -> 2.3.11
-Date: Wed, 29 Nov 2023 19:38:20 +0000
-Message-ID: <270463.merged.1701286700@nixpkgs.nixlore.dev>
-In-Reply-To: <270463@nixpkgs.nixlore.dev>
-References: <270463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bx-py-utils: 80 -> 88
+Date: Wed, 29 Nov 2023 20:22:52 +0000
+Message-ID: <270320.c1832645585@nixpkgs.nixlore.dev>
+In-Reply-To: <270320@nixpkgs.nixlore.dev>
+References: <270320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270463
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270320#issuecomment-1832645585
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18483f295bf451494ad2e7bc9cd0fbef3ebe1dfa.
+Result of `nixpkgs-review pr 270320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages built:
+
+- home-assistant-component-tests.abode
+- python310Packages.bx-py-utils
+- python310Packages.bx-py-utils.dist
+- python310Packages.jaraco-abode
+- python310Packages.jaraco-abode.dist
+- python311Packages.bx-py-utils
+- python311Packages.bx-py-utils.dist
+- python311Packages.jaraco-abode
+- python311Packages.jaraco-abode.dist

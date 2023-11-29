@@ -1,64 +1,27 @@
-From: "emilylange" <git@emilylange.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.jitsi-meet: test `cfg.caddy.enable`
-Date: Wed, 29 Nov 2023 21:57:35 +0000
-Message-ID: <271039.patch.a55f535146cc@nixpkgs.nixlore.dev>
-In-Reply-To: <271039@nixpkgs.nixlore.dev>
-References: <271039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: hardcode gsettings schemas
+Date: Wed, 29 Nov 2023 21:58:29 +0000
+Message-ID: <271037.rc1409915163@nixpkgs.nixlore.dev>
+In-Reply-To: <271037.patch.30c1ada151a9@nixpkgs.nixlore.dev>
+References: <271037@nixpkgs.nixlore.dev> <271037.patch.30c1ada151a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271039/commits/a55f535146ccf13ab031a39f9e8298d6ff473960
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271037#discussion_r1409915163
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/jitsi-meet.nix | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gtk/patches/3.0-hardcode-gsettings.patch b/pkgs/development/libraries/gtk/patches/3.0-hardcode-gsettings.patch
+> @@ -0,0 +1,370 @@
+> [...]
+> +   GAction *action;
+> + 
+> +-  settings = g_settings_new ("org.gtk.Demo");
+> ++  {
+> ++    g_autoptr(GSettingsSchemaSource) schema_source;
+> ++    g_autoptr(GSettingsSchema) schema;
+> ++    schema_source = g_settings_schema_source_new_from_directory("@gtk@",
+> ++                                                                g_settings_schema_source_get_default(),
 
-diff --git a/nixos/tests/jitsi-meet.nix b/nixos/tests/jitsi-meet.nix
-index c39cd19e1f0a..fc6654f2c076 100644
---- a/nixos/tests/jitsi-meet.nix
-+++ b/nixos/tests/jitsi-meet.nix
-@@ -24,10 +24,23 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-       security.acme.acceptTerms = true;
-       security.acme.defaults.email = "me@example.org";
-       security.acme.defaults.server = "https://example.com"; # self-signed only
-+
-+      specialisation.caddy = {
-+        inheritParentConfig = true;
-+        configuration = {
-+          services.jitsi-meet = {
-+            caddy.enable = true;
-+            nginx.enable = false;
-+          };
-+          services.caddy.virtualHosts.${config.services.jitsi-meet.hostName}.extraConfig = ''
-+            tls internal
-+          '';
-+        };
-+      };
-     };
-   };
- 
--  testScript = ''
-+  testScript = { nodes, ... }: ''
-     server.wait_for_unit("jitsi-videobridge2.service")
-     server.wait_for_unit("jicofo.service")
-     server.wait_for_unit("nginx.service")
-@@ -41,6 +54,15 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-     )
- 
-     client.wait_for_unit("network.target")
--    assert "<title>Jitsi Meet</title>" in client.succeed("curl -sSfkL http://server/")
-+
-+    def client_curl():
-+        assert "<title>Jitsi Meet</title>" in client.succeed("curl -sSfkL http://server/")
-+
-+    client_curl()
-+
-+    with subtest("Testing backup service"):
-+        server.succeed("${nodes.server.system.build.toplevel}/specialisation/caddy/bin/switch-to-configuration test")
-+        server.wait_for_unit("caddy.service")
-+        client_curl()
-   '';
- })
+Since we are calling `lookup` with `recursive=FALSE`, the `parent` argument is actually pointless and can just be `NULL`.

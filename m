@@ -1,15 +1,16 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keepalived: add openFirewall option
-Date: Wed, 29 Nov 2023 14:09:31 +0000
-Message-ID: <270467.r1755339698@nixpkgs.nixlore.dev>
-In-Reply-To: <270467@nixpkgs.nixlore.dev>
-References: <270467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prometheus-restic-exporter: init at 1.4.0
+Date: Wed, 29 Nov 2023 14:10:08 +0000
+Message-ID: <270475.c1831968801@nixpkgs.nixlore.dev>
+In-Reply-To: <270475@nixpkgs.nixlore.dev>
+References: <270475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270467#pullrequestreview-1755339698
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270475#issuecomment-1831968801
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Test whether the restic Module still works
+@ofborg test restic

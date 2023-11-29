@@ -1,29 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] quantum-espresso: 6.6 -> 7.2
-Date: Wed, 29 Nov 2023 08:56:30 +0000
-Message-ID: <270650.rc1408955441@nixpkgs.nixlore.dev>
-In-Reply-To: <270650.patch.46d88a276cab@nixpkgs.nixlore.dev>
-References: <270650@nixpkgs.nixlore.dev> <270650.patch.46d88a276cab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-public-api: 0.32.0 -> 0.33.1
+Date: Wed, 29 Nov 2023 08:56:41 +0000
+Message-ID: <270860.c1831478004@nixpkgs.nixlore.dev>
+In-Reply-To: <270860@nixpkgs.nixlore.dev>
+References: <270860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270650#discussion_r1408955441
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270860#issuecomment-1831478004
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libmbd/package.nix b/pkgs/by-name/li/libmbd/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    EOF
-> +  '';
-> +
-> +  nativeBuildInputs = [ cmake gfortran ];
-> +
-> +  buildInputs = [ blas lapack scalapack ];
-> +
-> +  propagatedBuildInputs = [mpi];
+Not sure whether we want to backport such things... on one hand there's a bugfix in there, on the other it is not critical (from what I understand): https://github.com/Enselic/cargo-public-api/releases/tag/v0.33.0
 
-```suggestion
-  propagatedBuildInputs = [ mpi ];
-```
+Also, most users might import this from unstable anyways (or am I standing alone here?) :laughing:

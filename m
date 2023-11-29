@@ -1,27 +1,27 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nixos: replace activationScripts 2/x
-Date: Wed, 29 Nov 2023 19:09:20 +0000
-Message-ID: <267983.rc1409751819@nixpkgs.nixlore.dev>
-In-Reply-To: <267983.rc1409616618@nixpkgs.nixlore.dev>
-References: <267983@nixpkgs.nixlore.dev> <267983.rc1409616618@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 19:10:55 +0000
+Message-ID: <267983.rc1409753705@nixpkgs.nixlore.dev>
+In-Reply-To: <267983.rc1409637591@nixpkgs.nixlore.dev>
+References: <267983@nixpkgs.nixlore.dev> <267983.rc1409637591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267983#discussion_r1409751819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267983#discussion_r1409753705
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/ldap.nix b/nixos/modules/config/ldap.nix
-> @@ -258,42 +246,60 @@ in
+> diff --git a/nixos/modules/tasks/trackpoint.nix b/nixos/modules/tasks/trackpoint.nix
+> @@ -80,10 +80,14 @@ with lib;
 > [...]
-> +              cat ${nslcdConfig}
-> +              test -z '${cfg.bind.distinguishedName}' -o ! -f '${cfg.bind.passwordFile}' ||
-> +              printf 'bindpw %s\n' "$(cat '${cfg.bind.passwordFile}')"
-> +              test -z '${cfg.daemon.rootpwmoddn}' -o ! -f '${cfg.daemon.rootpwmodpwFile}' ||
-> +              printf 'rootpwmodpw %s\n' "$(cat '${cfg.daemon.rootpwmodpwFile}')"
-> +            } >"$conf"
-> +            mv -fT "$conf" /run/nslcd/nslcd.conf
-> +          '';
+> +      systemd.services.trackpoint = {
+> +        wantedBy = [ "sysinit.target" ] ;
+> +        before = [ "sysinit.target" ] ;
+> +        unitConfig.DefaultDependencies = false;
+> +        serviceConfig.ExecStart = ''
+> +          ${config.systemd.package}/bin/udevadm trigger --attr-match=name="${cfg.device}
+>          '';
+> +      };
 
-None of these services have tests, so I'm more hestitant to change them to tmpfiles rules. However, if you're interested in doing that I'd be glad to help review!
+If you have a way of verifying this, I'd be glad to review!

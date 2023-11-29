@@ -1,15 +1,15 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] hdrop: init at 0.2.4
-Date: Wed, 29 Nov 2023 11:19:13 +0000
-Message-ID: <267356.c1831703226@nixpkgs.nixlore.dev>
-In-Reply-To: <267356@nixpkgs.nixlore.dev>
-References: <267356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta: Improve performance
+Date: Wed, 29 Nov 2023 11:46:12 +0000
+Message-ID: <267309.merged.1701258372@nixpkgs.nixlore.dev>
+In-Reply-To: <267309@nixpkgs.nixlore.dev>
+References: <267309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356#issuecomment-1831703226
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267309
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, thanks for the answer.
+Merged into master as cb47f7e108c437e384798f4ad8ba4202026fcc3c.

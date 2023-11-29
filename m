@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "octodi" <octodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firewalld: 2.0.1 -> 2.0.2
-Date: Wed, 29 Nov 2023 17:48:00 +0000
-Message-ID: <270989.patch.6dcd331e8b72@nixpkgs.nixlore.dev>
-In-Reply-To: <270989@nixpkgs.nixlore.dev>
-References: <270989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caido: init at 0.29.2
+Date: Wed, 29 Nov 2023 17:49:51 +0000
+Message-ID: <270664.rc1409664954@nixpkgs.nixlore.dev>
+In-Reply-To: <270664.rc1409594662@nixpkgs.nixlore.dev>
+References: <270664@nixpkgs.nixlore.dev> <270664.rc1409594662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270989/commits/6dcd331e8b72aa87ae8ede43d146807a3095133c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270664#discussion_r1409664954
+X-GitHub-Login: octodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/firewalld/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ca/caido/package.nix b/pkgs/by-name/ca/caido/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ [ pkgs.libthai ];
+> +
+> +  extraInstallCommands = ''
+> +    mv $out/bin/${pname}-${version} $out/bin/${pname}
+> +    source "${makeWrapper}/nix-support/setup-hook"
+> +    wrapProgram $out/bin/${pname} \
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
 
-diff --git a/pkgs/applications/networking/firewalld/default.nix b/pkgs/applications/networking/firewalld/default.nix
-index 6b96332a6f90..0af5c0c9caac 100644
---- a/pkgs/applications/networking/firewalld/default.nix
-+++ b/pkgs/applications/networking/firewalld/default.nix
-@@ -31,13 +31,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "firewalld";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "firewalld";
-     repo = "firewalld";
-     rev = "v${version}";
--    sha256 = "sha256-hGMO3uqUlh5h4HYmJiFdfZZw+y1yjprlSadYvix2LIU=";
-+    sha256 = "sha256-nCCIi+UAQqvx+IqQDr6tQj42OHYamvCnKeBJOm6XjZE=";
-   };
- 
-   patches = [
+[Done](https://github.com/NixOS/nixpkgs/pull/270664/commits/2fd5622d83294dd257f65bda4fcbb9460e423c13)

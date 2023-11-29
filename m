@@ -1,83 +1,57 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.gotenberg-client: init at 0.3.0
-Date: Wed, 29 Nov 2023 20:33:16 +0000
-Message-ID: <271025.patch.e44b3f0c85d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.python-ipware: 0.9.0 -> 2.0.0
+Date: Wed, 29 Nov 2023 20:33:17 +0000
+Message-ID: <271025.patch.0835f4bc1f70@nixpkgs.nixlore.dev>
 In-Reply-To: <271025@nixpkgs.nixlore.dev>
 References: <271025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271025/commits/e44b3f0c85d3e09d2a6a161fadf75351bf76c7e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271025/commits/0835f4bc1f709e20c8890114483165e590f85906
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gotenberg-client/default.nix              | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/gotenberg-client/default.nix
+ .../python-modules/python-ipware/default.nix       | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gotenberg-client/default.nix b/pkgs/development/python-modules/gotenberg-client/default.nix
-new file mode 100644
-index 000000000000..751d0b742787
---- /dev/null
-+++ b/pkgs/development/python-modules/gotenberg-client/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, hatchling
-+, httpx
-+, typing-extensions
-+}:
-+buildPythonPackage rec {
-+  pname = "gotenberg-client";
-+  version = "0.3.0";
+diff --git a/pkgs/development/python-modules/python-ipware/default.nix b/pkgs/development/python-modules/python-ipware/default.nix
+index fb652df4a9e0..5564eabdb4f6 100644
+--- a/pkgs/development/python-modules/python-ipware/default.nix
++++ b/pkgs/development/python-modules/python-ipware/default.nix
+@@ -3,11 +3,12 @@
+ , fetchFromGitHub
+ , pythonOlder
+ , unittestCheckHook
++, setuptools
+ }:
+ buildPythonPackage rec {
+   pname = "python-ipware";
+-  version = "0.9.0";
+-  format = "setuptools";
++  version = "2.0.0";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "stumpylog";
-+    repo = "gotenberg-client";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-xgkpVvklZrew+XOoqFKcbuDsTVfDda67R6YIxR3kzS8=";
-+  };
-+
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -15,12 +16,17 @@ buildPythonPackage rec {
+     owner = "un33k";
+     repo = "python-ipware";
+     rev = "v${version}";
+-    hash = "sha256-RK624ktIzoLBD/2mB65zcYZ+o8axDE16bJpB6TwG4h4=";
++    hash = "sha256-j43uAcb1dyKe/SHQLLR+QJS6hKGB5qxjb9NiJaUPj8Y=";
+   };
+ 
 +  nativeBuildInputs = [
-+    hatchling
++    setuptools
 +  ];
 +
-+  propagatedBuildInputs = [
-+    httpx
-+  ] ++ lib.optionals (pythonOlder "3.11") [
-+    typing-extensions
-+  ] ++ httpx.optional-dependencies.http2;
+   pythonImportsCheck = [
+-    "ipware"
++    "python_ipware"
+   ];
 +
-+  pythonImportsCheck = [
-+    "gotenberg_client"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A Python client for interfacing with the Gotenberg API";
-+    homepage = "https://github.com/stumpylog/gotenberg-client";
-+    changelog = "https://github.com/stumpylog/gotenberg-client/blob/${version}/CHANGELOG.md";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ leona ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 83711deeaae2..7658997fbc96 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4686,6 +4686,8 @@ self: super: with self; {
- 
-   googletrans = callPackage ../development/python-modules/googletrans { };
- 
-+  gotenberg-client = callPackage ../development/python-modules/gotenberg-client { };
-+
-   gorilla = callPackage ../development/python-modules/gorilla { };
- 
-   govee-ble = callPackage ../development/python-modules/govee-ble { };
+   nativeCheckInputs = [
+     unittestCheckHook
+   ];

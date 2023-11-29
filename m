@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] timg: 1.5.2 -> 1.5.3
-Date: Wed, 29 Nov 2023 22:11:13 +0000
-Message-ID: <271041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timg: 1.5.2 -> 1.5.3
+Date: Wed, 29 Nov 2023 22:11:14 +0000
+Message-ID: <270665.c1832782552@nixpkgs.nixlore.dev>
+In-Reply-To: <270665@nixpkgs.nixlore.dev>
+References: <270665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270665#issuecomment-1832782552
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #270665.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/271041
-base-commit: 255cd3b0375bf4e6e49432baeacc3122a5d15c56
+Successfully created backport PR for `release-23.11`:
+- #271041

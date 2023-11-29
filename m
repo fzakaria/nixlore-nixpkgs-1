@@ -1,15 +1,16 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdutf: init at 4.0.5
-Date: Wed, 29 Nov 2023 05:50:38 +0000
-Message-ID: <270395.c1831263025@nixpkgs.nixlore.dev>
-In-Reply-To: <270395@nixpkgs.nixlore.dev>
-References: <270395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 119.0.2151.44 -> 119.0.2151.72
+Date: Wed, 29 Nov 2023 06:21:29 +0000
+Message-ID: <270479.c1831289771@nixpkgs.nixlore.dev>
+In-Reply-To: <270479@nixpkgs.nixlore.dev>
+References: <270479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270395#issuecomment-1831263025
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270479#issuecomment-1831289771
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build simdutf
+Successfully created backport PR for `release-23.05`:
+- #270834

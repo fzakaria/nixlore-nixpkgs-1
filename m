@@ -1,58 +1,26 @@
-From: "fbettag" <fbettag@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gitlab is missing GitLab agent server (KAS)
-Date: Wed, 29 Nov 2023 02:48:51 +0000
-Message-ID: <270790@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_jextract_2023-04-14_=E2=86=92_21-jextract+1-2?=
+Date: Wed, 29 Nov 2023 02:50:10 +0000
+Message-ID: <270791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270790
-X-GitHub-Login: fbettag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270791
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Gitlab should by default ship with KAS and have KAS enabled also by default.
-https://docs.gitlab.com/ee/administration/clusters/kas.html
+- Package name: jextract (jextract-unstable)
+- Current version on the unstable channel:  2023-04-14
+- Current version on the stable/release channel: n/a
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install gitlab as documented https://nixos.wiki/wiki/Gitlab
-2. Create a repo
-3. Try to add a kubernetes cluster to a repo
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-### Expected behavior
-It should bring up the registration wizard.
+As of today the current release build is `Build 21-jextract+1-2 (2023/9/25)`  (see https://jdk.java.net/jextract/) It would be nice for the nixpkgs version to be based on JDK 21 (LTS)
 
-### Additional context
-After enabling gitlab_kas through the configuration, i can see the "connect a cluster" wizard, but the GRPC connection is unavailable. I've tried every documented way, but there is neither the gitlab-kas executable shipping nor does it start a listener on tcp or unix sockets.
+I am wiling to contribute but am very new to Nix.
 
-### Notify maintainers
-@globin
-@krav
-@talyz
-@yayayayaka
-@yuka
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.61, NixOS, 23.05 (Stoat), 23.05.4974.d2e4de209881`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.6`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-### Priorities
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+@SharzyL @SpriteOvO
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/270790
+GitHub: https://github.com/NixOS/nixpkgs/issues/270791

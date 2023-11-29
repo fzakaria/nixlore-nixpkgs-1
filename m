@@ -1,31 +1,33 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] dockapps.wmsm-app: fix broken eval
-Date: Wed, 29 Nov 2023 08:46:36 +0000
-Message-ID: <270859.patch.23f800e6ac0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] dockapps.wmsystemtray: fix broken eval
+Date: Wed, 29 Nov 2023 08:46:37 +0000
+Message-ID: <270859.patch.920e6f7eaae6@nixpkgs.nixlore.dev>
 In-Reply-To: <270859@nixpkgs.nixlore.dev>
 References: <270859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270859/commits/23f800e6ac0dd4742ccc7bec65d3455318ba50f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270859/commits/920e6f7eaae67a7e5c325038b8df3050e5198646
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix
-index 6becfce9578b..36b555a81dd4 100644
---- a/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix
-+++ b/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation  (finalAttrs: {
- 
-   inherit (dockapps-sources) version src;
- 
--  sourceRoot = "${src.name}/wmsm.app/wmsm";
-+  sourceRoot = "${finalAttrs.src.name}/wmsm.app/wmsm";
- 
-   buildInputs = [
-     libX11
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix
+index 7f17475d318f..52ba4dacd0c2 100644
+--- a/pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix
++++ b/pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix
+@@ -33,8 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "A system tray for Windowmaker";
+     homepage = "http://wmsystemtray.sourceforge.net";
+-    license = licenses.gpl2Only;
++    license = lib.licenses.gpl2Only;
+     maintainers = [ ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+ })

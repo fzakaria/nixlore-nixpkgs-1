@@ -1,54 +1,50 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: =?utf-8?q?Miguel_Madrid-Menc=C3=ADa?= <miguel.madrid.mencia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ripgrep: 14.0.2 -> 14.0.3
-Date: Wed, 29 Nov 2023 12:11:01 +0000
-Message-ID: <270926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ripgrep: 14.0.2 -> 14.0.3
+Date: Wed, 29 Nov 2023 12:11:02 +0000
+Message-ID: <270926.patch.0f91ab85e61a@nixpkgs.nixlore.dev>
+In-Reply-To: <270926@nixpkgs.nixlore.dev>
+References: <270926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270926/commits/0f91ab85e61a9be95dd2175707550f3f92612160
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/BurntSushi/ripgrep/releases/tag/14.0.3
-
-Bug fixes:
-
-    https://github.com/BurntSushi/ripgrep/issues/2664:
-    Fix --sortr=path. I left a todo!() in the source. Oof.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270926
-base-commit: e11f59e07e219fc17633a02ba29e84e2e1489028
+ pkgs/tools/text/ripgrep/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
+index c7809209414c..3b34058a74ac 100644
+--- a/pkgs/tools/text/ripgrep/default.nix
++++ b/pkgs/tools/text/ripgrep/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ripgrep";
+-  version = "14.0.2";
++  version = "14.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "BurntSushi";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-r0o2hT5t4x7fmVVxE3x+vHQnEzY9E4nvLyZ4DDNCY9o=";
++    hash = "sha256-NBGbiy+1AUIBJFx6kcGPSKo08a+dkNo4rNH2I1pki4U=";
+   };
+ 
+-  cargoHash = "sha256-J7vEeHSCQ4xbKMUOQ/lCcnnwmnKaz7neOvrY1pAVtXg=";
++  cargoHash = "sha256-s6oK0/eL+NAhG3ySUlJBRatUuWXxfRVgAvlJm++0lkg=";
+ 
+   nativeBuildInputs = [ installShellFiles ]
+     ++ lib.optional withPCRE2 pkg-config;
+@@ -51,6 +51,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "A utility that combines the usability of The Silver Searcher with the raw speed of grep";
+     homepage = "https://github.com/BurntSushi/ripgrep";
++    changelog = "https://github.com/BurntSushi/ripgrep/releases/tag/${version}";
+     license = with licenses; [ unlicense /* or */ mit ];
+     maintainers = with maintainers; [ globin ma27 zowoq ];
+     mainProgram = "rg";

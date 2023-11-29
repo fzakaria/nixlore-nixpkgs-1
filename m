@@ -1,36 +1,28 @@
-From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liberasurecode: ignore strict prototypes on clang; fix darwin
-Date: Wed, 29 Nov 2023 04:27:31 +0000
-Message-ID: <270812.patch.015010b70823@nixpkgs.nixlore.dev>
-In-Reply-To: <270812@nixpkgs.nixlore.dev>
-References: <270812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kea: set StateDirectory (fixes #265826)
+Date: Wed, 29 Nov 2023 04:28:03 +0000
+Message-ID: <270811.c1831197858@nixpkgs.nixlore.dev>
+In-Reply-To: <270811@nixpkgs.nixlore.dev>
+References: <270811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270812/commits/015010b7082323b2fd7ce264e8d5544298f9dc19
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270811#issuecomment-1831197858
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0d220827ac37547654418b9e1880e225521ee562)
----
- pkgs/applications/misc/liberasurecode/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Aww.. Should have tested longer. Problem still exists:
 
-diff --git a/pkgs/applications/misc/liberasurecode/default.nix b/pkgs/applications/misc/liberasurecode/default.nix
-index 289423c61220..5910bc3eb532 100644
---- a/pkgs/applications/misc/liberasurecode/default.nix
-+++ b/pkgs/applications/misc/liberasurecode/default.nix
-@@ -29,7 +29,11 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ zlib ];
- 
--  configureFlags = [ "--enable-doxygen" ];
-+  configureFlags = [
-+    "--enable-doxygen"
-+  ] ++ lib.optionals stdenv.cc.isClang [
-+    "CFLAGS=-Wno-error=strict-prototypes"
-+  ];
- 
-   postInstall = ''
-     # remove useless man pages about directories
+```
+Nov 28 20:20:25 xxx kea-dhcp4[xxx]: 2023-11-28 20:20:25.246 INFO  [kea-dhcp4.dhcpsrv/763383.139900198662208] DHCPSRV_MEMFILE_LFC_START starting Lease File Cleanup
+Nov 28 20:20:25 xxx kea-dhcp4[xxx]: 2023-11-28 20:20:25.248 INFO  [kea-dhcp4.dhcpsrv/763383.139900198662208] DHCPSRV_MEMFILE_LFC_EXECUTE executing Lease File Cleanup using: /nix/store/f79ssf41ksw9ddsb9afrll6nl5mcn2c2-kea-2.4.0/sbin/kea-lfc -4 -x /var/lib/kea/dhcp4.leases.2 -i /var/lib/kea/dhcp4.leases.1 -o /var/lib/kea/dhcp4.leases.output -f /var/lib/kea/dhcp4.leases.completed -p /var/lib/kea/dhcp4.leases.pid -c ignored-path
+Nov 28 20:20:25 xxx kea-dhcp4[xxx]: Unable to use interprocess sync lockfile (Read-only file system): /var/run/kea/logger_lockfile
+Nov 28 20:20:25 xxx kea-dhcp4[xxx]: Unable to use interprocess sync lockfile (Read-only file system): /var/run/kea/logger_lockfile
+Nov 28 20:20:25 xxx kea-dhcp4[xxx]: Unable to use interprocess sync lockfile (Read-only file system): /var/run/kea/logger_lockfile
+Nov 28 20:20:25 xxx kea-dhcp4[xxx]: Unable to use interprocess sync lockfile (Read-only file system): /var/run/kea/logger_lockfile
+Nov 28 20:20:25 xxx kea-dhcp4[xxx]: Unable to use interprocess sync lockfile (Read-only file system): /var/run/kea/logger_lockfile
+Nov 28 20:20:25 xxx kea-dhcp4[xxx]: Unable to use interprocess sync lockfile (Read-only file system): /var/run/kea/logger_lockfile
+Nov 28 20:20:25 xxx kea-dhcp4[xxx]: Unable to use interprocess sync lockfile (Read-only file system): /var/run/kea/logger_lockfile
+Nov 28 20:20:25 xxx kea-dhcp4[xxx]: Unable to use interprocess sync lockfile (Read-only file system): /var/run/kea/logger_lockfile
+```

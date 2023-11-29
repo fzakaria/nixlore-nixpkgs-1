@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: hardcode gsettings schemas
-Date: Wed, 29 Nov 2023 21:58:29 +0000
-Message-ID: <271037.rc1409915163@nixpkgs.nixlore.dev>
-In-Reply-To: <271037.patch.30c1ada151a9@nixpkgs.nixlore.dev>
-References: <271037@nixpkgs.nixlore.dev> <271037.patch.30c1ada151a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pywalfox-native: init at 2.7.4
+Date: Wed, 29 Nov 2023 21:58:41 +0000
+Message-ID: <271023.rc1409915323@nixpkgs.nixlore.dev>
+In-Reply-To: <271023.rc1409877274@nixpkgs.nixlore.dev>
+References: <271023@nixpkgs.nixlore.dev> <271023.rc1409877274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271037#discussion_r1409915163
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271023#discussion_r1409915323
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/patches/3.0-hardcode-gsettings.patch b/pkgs/development/libraries/gtk/patches/3.0-hardcode-gsettings.patch
-> @@ -0,0 +1,370 @@
+> diff --git a/pkgs/development/python-modules/pywalfox/default.nix b/pkgs/development/python-modules/pywalfox/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +   GAction *action;
-> + 
-> +-  settings = g_settings_new ("org.gtk.Demo");
-> ++  {
-> ++    g_autoptr(GSettingsSchemaSource) schema_source;
-> ++    g_autoptr(GSettingsSchema) schema;
-> ++    schema_source = g_settings_schema_source_new_from_directory("@gtk@",
-> ++                                                                g_settings_schema_source_get_default(),
+> +
+> +buildPythonPackage rec {
+> +    pname = "pywalfox";
+> +    version = "2.7.4";
+> +
+> +    src = fetchPypi {
+> +      inherit pname version;
+> +      sha256 = "59e73d7e27389574fb801634e03d8471f09bfe062865cad803f68c456680ed66";
 
-Since we are calling `lookup` with `recursive=FALSE`, the `parent` argument is actually pointless and can just be `NULL`.
+Updated with the proper SRI format, thanks for the feedback again! :+1:

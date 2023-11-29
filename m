@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] python311Packages.pyregion: 2.1.1 -> 2.2.0; fix darwin build
-Date: Wed, 29 Nov 2023 09:59:25 +0000
-Message-ID: <270511.c1831575699@nixpkgs.nixlore.dev>
-In-Reply-To: <270511@nixpkgs.nixlore.dev>
-References: <270511@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.11]_coqPackages.VST:_2.12_?= =?utf-8?q?=E2=86=92_2.13?=
+Date: Wed, 29 Nov 2023 10:07:05 +0000
+Message-ID: <270332.merged.1701252425@nixpkgs.nixlore.dev>
+In-Reply-To: <270332@nixpkgs.nixlore.dev>
+References: <270332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270511#issuecomment-1831575699
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270332
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I understand correctly this has a dependency on #270883, right?
-
-they are independent but most consumers use both packages, so to fix all the consumers, both commits are needed.
+Merged into release-23.11 as 2ad9b5d4f67bc0f07780b4fc80c11938fc2938b3.

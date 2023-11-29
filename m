@@ -1,27 +1,55 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
-Date: Wed, 29 Nov 2023 22:39:50 +0000
-Message-ID: <269444.rc1409947652@nixpkgs.nixlore.dev>
-In-Reply-To: <269444.rc1409716096@nixpkgs.nixlore.dev>
-References: <269444@nixpkgs.nixlore.dev> <269444.rc1409716096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capnproto: 1.0.1 -> 1.0.1.1
+Date: Wed, 29 Nov 2023 22:40:50 +0000
+Message-ID: <269364.r1756341180@nixpkgs.nixlore.dev>
+In-Reply-To: <269364@nixpkgs.nixlore.dev>
+References: <269364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#discussion_r1409947652
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269364#pullrequestreview-1756341180
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-> @@ -1,79 +1,73 @@
-> [...]
->      NICE=$(type -P nice)
-> -    sed "s_/usr/bin/nice_''${NICE}_" -i src/jobs/meltjob.cpp src/jobs/ffmpegjob.cpp
-> +    sed "s_nice_''${NICE}_" -i src/jobs/abstractjob.cpp
->    '';
->  
-> +  patches = [
-> +    # remove when updating to 23.11
-> +    ./dont-shadow-final-properties.patch
+Approved.
 
-Can it be fetched instead of vendoring it?
+No new failures.
+
+Result of `nixpkgs-review pr 269364` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- python310Packages.pycapnp
+- python310Packages.pycapnp.dist
+- python311Packages.pycapnp
+- python311Packages.pycapnp.dist
+
+  24 packages built:
+
+- brise
+- capnproto
+- capnproto-java
+- capnproto-rust
+- cargo-rr
+- conmon-rs
+- ekam
+- emacsPackages.rime
+- fcitx5-rime
+- flowgger
+- ibus-engines.rime
+- laminar
+- laminar.doc
+- librime
+- rime-data
+- rr
+- sonic-lineup
+- sonic-visualiser
+- surelog
+- uhdm
+- veilid
+- veilid.dev
+- veilid.lib
+- yosys-synlig
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

@@ -1,8 +1,8 @@
 From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-23.11] python311Packages.astropy-healpix: upstream patch to fix darwin build
-Date: Wed, 29 Nov 2023 10:26:36 +0000
-Message-ID: <270883.closed.1701253596@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 10:26:39 +0000
+Message-ID: <270883.reopened.1701253599@nixpkgs.nixlore.dev>
 In-Reply-To: <270883@nixpkgs.nixlore.dev>
 References: <270883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

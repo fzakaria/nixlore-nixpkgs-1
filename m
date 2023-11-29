@@ -1,49 +1,51 @@
-From: "PhilTaken" <PhilTaken@users.noreply.github.com>
+From: "Philipp Herzog" <philipp.herzog@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nerdfonts: 3.0.2 -> 3.1.1
-Date: Wed, 29 Nov 2023 16:52:45 +0000
-Message-ID: <270977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add philtaken
+Date: Wed, 29 Nov 2023 16:52:46 +0000
+Message-ID: <270977.patch.22c74c6039da@nixpkgs.nixlore.dev>
+In-Reply-To: <270977@nixpkgs.nixlore.dev>
+References: <270977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270977/commits/22c74c6039da2a979888f874d89a0109fd6ea0ac
 X-GitHub-Login: PhilTaken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-As for testing binaries (see checklist above), I have tested that the fonts are installed correctly and work as expected on my system.
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/270977
-base-commit: 9a583c7c83176308383baac414e81bf44581de8f
+ maintainers/maintainer-list.nix | 9 +++++++++
+ maintainers/team-list.nix       | 1 +
+ 2 files changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 205541b186b1..ccad2860e33d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14164,6 +14164,15 @@
+     githubId = 43863;
+     name = "Philip Taron";
+   };
++  philtaken = {
++    email = "philipp.herzog@protonmail.com";
++    github = "PhilTaken";
++    githubId = 13309623;
++    name = "Philipp Herzog";
++    keys = [{
++      fingerprint = "90F5 B605 DB46 D231 7AFD  EEC4 BDCD 0C4E 9F25 2898";
++    }];
++  };
+   phip1611 = {
+     email = "phip1611@gmail.com";
+     github = "phip1611";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index a738d33127da..e24e541f4832 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -299,6 +299,7 @@ with lib.maintainers; {
+       theuni
+       dpausp
+       leona
++      philtaken
+     ];
+     scope = "Team for Flying Circus employees who collectively maintain packages.";
+     shortName = "Flying Circus employees";

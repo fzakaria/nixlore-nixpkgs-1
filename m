@@ -1,17 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pods: 1.2.3 -> 2.0.0
-Date: Wed, 29 Nov 2023 15:11:39 +0000
-Message-ID: <268802.r1755512662@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 15:11:41 +0000
+Message-ID: <268802.merged.1701270701@nixpkgs.nixlore.dev>
 In-Reply-To: <268802@nixpkgs.nixlore.dev>
 References: <268802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268802#pullrequestreview-1755512662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268802
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Merged into master as 6ead1904af204d991a2ed1d092972ae496b2993d.

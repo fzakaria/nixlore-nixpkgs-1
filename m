@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] staging-next-23.11 iteration 1 - 2023-11-25
-Date: Wed, 29 Nov 2023 09:03:35 +0000
-Message-ID: <269828.merged.1701248615@nixpkgs.nixlore.dev>
-In-Reply-To: <269828@nixpkgs.nixlore.dev>
-References: <269828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: 1.38.0 -> 1.40.0
+Date: Wed, 29 Nov 2023 09:15:19 +0000
+Message-ID: <269658.merged.1701249319@nixpkgs.nixlore.dev>
+In-Reply-To: <269658@nixpkgs.nixlore.dev>
+References: <269658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269828
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269658
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 4cc4c0455a1158631382dd9f74b7cf5021e946d0.
+Merged into master as 76f642f87ff9b752ec652efc75234cf2fdc446aa.

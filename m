@@ -1,17 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.tzlocal: 5.0.1 -> 5.2
-Date: Wed, 29 Nov 2023 07:33:26 +0000
-Message-ID: <270335.r1754609313@nixpkgs.nixlore.dev>
-In-Reply-To: <270335@nixpkgs.nixlore.dev>
-References: <270335@nixpkgs.nixlore.dev>
+Subject: Re: Upgrading the kernel wipes sudo and su pam.d files
+Date: Wed, 29 Nov 2023 08:30:40 +0000
+Message-ID: <270373.c1831436935@nixpkgs.nixlore.dev>
+In-Reply-To: <270373@nixpkgs.nixlore.dev>
+References: <270373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270335#pullrequestreview-1754609313
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270373#issuecomment-1831436935
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+https://discourse.nixos.org/t/sudo-fails-without-prompting-for-password/36056/3

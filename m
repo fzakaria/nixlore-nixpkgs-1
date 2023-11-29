@@ -1,29 +1,31 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.pkgs.timescaledb_toolkit: 1.16.0 -> 1.18.0
-Date: Wed, 29 Nov 2023 20:01:41 +0000
-Message-ID: <270909.rc1409805170@nixpkgs.nixlore.dev>
-In-Reply-To: <270909.patch.fc07c6140970@nixpkgs.nixlore.dev>
-References: <270909@nixpkgs.nixlore.dev> <270909.patch.fc07c6140970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Wed, 29 Nov 2023 20:03:31 +0000
+Message-ID: <270727.rc1409806832@nixpkgs.nixlore.dev>
+In-Reply-To: <270727.rc1408517098@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev> <270727.rc1408517098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270909#discussion_r1409805170
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1409806832
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
-> @@ -1,27 +1,27 @@
+> diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
+> @@ -62,6 +62,21 @@ let
 > [...]
->      repo = "timescaledb-toolkit";
->      rev = version;
-> -    sha256 = "sha256-aivGURTsm0dGaFq75qR3wIkXwsbvBiDEg+qLMcqKMj8=";
-> +    sha256 = "sha256-EZ+GV8lf+ciONLifG01Y7KLCuS3dZ2IQ6aizJLNk5Vo=";
->    };
->  
-> -  cargoSha256 = "sha256-AO5nSgQYvTmohXbzjWvDylnBgS2WpKP6wFOnkUx7ksI=";
-> +  cargoSha256 = "sha256-NMZ03eJTRevsVn7yPIpE0T46wVKCLA9sjxP7KBHnEFk=";
+> +    {
+> +      nativeBuildInputs = with pkgs; [ black ruff mypy ];
+> +      buildInputs = [ pkgs.python3 ];
+> +    } ''
+> +    install ${./build-composefs-dump.py} $out
+> +    patchShebangs --host $out
+> +
+> +    black --check --diff $out
 
-```suggestion
-  cargoHash = "sha256-NMZ03eJTRevsVn7yPIpE0T46wVKCLA9sjxP7KBHnEFk=";
-```
+We do something very similar for  systemd-boot-builder.py: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix#L54C3-L63C6
+
+It's a tradeoff I'm willing to make. There is no other way we can enforce linting and formatting.
+
+@Mic92 Ruff's warning scares me :D I have high confidence in black but not yet in ruff formatting.

@@ -1,51 +1,53 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] teeworlds-server: fix unbundling of wavpack dependency
-Date: Wed, 29 Nov 2023 10:53:19 +0000
-Message-ID: <270905.patch.db5b38723e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <270905@nixpkgs.nixlore.dev>
-References: <270905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vulkan-cts: 1.3.7.0 -> 1.3.7.2
+Date: Wed, 29 Nov 2023 10:53:52 +0000
+Message-ID: <270906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270905/commits/db5b38723e8a6981524b304cc11399decfe16dfb
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270906
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/teeworlds/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
-index 7189d5cbef20..eed9853ece9d 100644
---- a/pkgs/games/teeworlds/default.nix
-+++ b/pkgs/games/teeworlds/default.nix
-@@ -33,6 +33,14 @@ stdenv.mkDerivation rec {
-     substituteInPlace 'other/bundle/client/Info.plist.in' \
-       --replace ${"'"}''${TARGET_CLIENT}' 'teeworlds' \
-       --replace ${"'"}''${PROJECT_VERSION}' '${version}'
-+
-+    # Make sure some bundled dependencies are actually unbundled.
-+    # This will fail compilation if one of these dependencies could not
-+    # be found, instead of falling back to the bundled version.
-+    rm -rf 'src/engine/external/wavpack/'
-+    rm -rf 'src/engine/external/zlib/'
-+    # md5, pnglite and json-parser (https://github.com/udp/json-parser)
-+    # don't seem to be packaged in Nixpkgs, so don't unbundle them.
-   '';
- 
-   nativeBuildInputs = [
-@@ -44,12 +52,12 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     python3 lua5_3 zlib
-+    wavpack
-   ] ++ lib.optionals stdenv.isDarwin [
-     Cocoa
-   ] ++ lib.optionals buildClient ([
-     SDL2
-     freetype
--    wavpack
-   ] ++ lib.optionals stdenv.isLinux [
-     libGLU
-     alsa-lib
+Changelog: https://github.com/KhronosGroup/VK-GL-CTS/releases/tag/vulkan-cts-1.3.7.1
+Changelog: https://github.com/KhronosGroup/VK-GL-CTS/releases/tag/vulkan-cts-1.3.7.2
+Builds and works.
+
+Also add an impureTest that runs a test on the GPU.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/270906
+base-commit: 9a583c7c83176308383baac414e81bf44581de8f

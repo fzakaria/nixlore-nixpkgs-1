@@ -1,27 +1,15 @@
 From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] smlfut: init at 1.1.0
-Date: Wed, 29 Nov 2023 07:05:56 +0000
-Message-ID: <268106.rc1408835915@nixpkgs.nixlore.dev>
-In-Reply-To: <268106.rc1408820940@nixpkgs.nixlore.dev>
-References: <268106@nixpkgs.nixlore.dev> <268106.rc1408820940@nixpkgs.nixlore.dev>
+Date: Wed, 29 Nov 2023 07:06:22 +0000
+Message-ID: <268106.c1831328644@nixpkgs.nixlore.dev>
+In-Reply-To: <268106@nixpkgs.nixlore.dev>
+References: <268106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268106#discussion_r1408835915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268106#issuecomment-1831328644
 X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smlfut/package.nix b/pkgs/by-name/sm/smlfut/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  };
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  nativeBuildInputs = [ mlton ];
-> +
-> +  # Set as an environment variable in all the phase scripts.
-> +  MLCOMP = "mlton";
-
-Done.
+Squashed.

@@ -1,17 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos: replace activationScripts 2/x
-Date: Tue, 28 Nov 2023 21:25:33 +0000
-Message-ID: <267983.r1753976804@nixpkgs.nixlore.dev>
-In-Reply-To: <267983@nixpkgs.nixlore.dev>
-References: <267983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: 3.7.3 -> 3.8.0
+Date: Wed, 29 Nov 2023 06:23:56 +0000
+Message-ID: <267990.c1831291681@nixpkgs.nixlore.dev>
+In-Reply-To: <267990@nixpkgs.nixlore.dev>
+References: <267990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267983#pullrequestreview-1753976804
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267990#issuecomment-1831291681
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+Changes are good, I am trying to find some machine which can handle `nixpkgs-review` for this package (unsuccessfully so far).

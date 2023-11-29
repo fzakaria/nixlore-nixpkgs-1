@@ -1,303 +1,235 @@
 From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] loot: 0.22.1 -> 0.22.4
-Date: Wed, 29 Nov 2023 20:43:57 +0000
-Message-ID: <271028.patch.dfcae8cb3c3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] libloot: 0.22.4 -> 0.23.0
+Date: Wed, 29 Nov 2023 20:43:58 +0000
+Message-ID: <271028.patch.dc22d1a161ce@nixpkgs.nixlore.dev>
 In-Reply-To: <271028@nixpkgs.nixlore.dev>
 References: <271028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271028/commits/dfcae8cb3c3d17238d69dda37e6273df37188cf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271028/commits/dc22d1a161ce045d1052b1c5cf643fbcb8157ace
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-minizip-ng: 4.0.1 -> 4.0.5
-spdlog: 1.12.0 -> 1.14.1
-ValveFileVDF: 3ed733cac6d0306e39d228d4a00311adfcc682f6 -> c8adfc29e62cc980b595e965bedfb239087647ff
+esplugin: 5.0.1 -> 6.0.0
+libloadorder: 16.0.0 -> 17.0.1
+loot-condition-interpreter: 4.0.0 -> 4.0.1
+testing-plugins: 1.5.0 -> 1.6.2
 ---
- .../lo/loot/do-not-copy-test-resources.patch  | 38 +++----
- pkgs/by-name/lo/loot/package.nix              | 60 ++++++-----
- .../lo/loot/remove-external-projects.patch    | 99 -------------------
- 3 files changed, 57 insertions(+), 140 deletions(-)
- delete mode 100644 pkgs/by-name/lo/loot/remove-external-projects.patch
+ pkgs/by-name/li/libloot/esplugin/default.nix  | 10 +++----
+ .../li/libloot/libloadorder/default.nix       |  6 ++---
+ .../loot-condition-interpreter/default.nix    |  6 ++---
+ pkgs/by-name/li/libloot/package.nix           |  4 +--
+ .../li/libloot/remove-external-projects.patch | 27 ++++++++++---------
+ pkgs/by-name/li/libloot/testing-plugins.nix   |  4 +--
+ 6 files changed, 29 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/by-name/lo/loot/do-not-copy-test-resources.patch b/pkgs/by-name/lo/loot/do-not-copy-test-resources.patch
-index 2c11f9ddb09e..701626264b4a 100644
---- a/pkgs/by-name/lo/loot/do-not-copy-test-resources.patch
-+++ b/pkgs/by-name/lo/loot/do-not-copy-test-resources.patch
-@@ -1,35 +1,35 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index e67328dd..920a3115 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -635,37 +635,6 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
-+diff --git a/cmake/tests.cmake b/cmake/tests.cmake
-+index 8cecebd4..fced2cc5 100644
-+--- a/cmake/tests.cmake
-++++ b/cmake/tests.cmake
-+@@ -219,37 +219,6 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
-              COMMAND ${QT_DIR}/bin/windeployqt $<TARGET_FILE:loot_gui_tests>
-              COMMENT "Running windeployqt...")
-      endif()
- -else()
- -    set(LOOT_QT_TEST_RESOURCES
---        libicudata.so.56
---        libicudata.so.56.1
---        libicui18n.so.56
---        libicui18n.so.56.1
---        libicuuc.so.56
---        libicuuc.so.56.1
-+-        libicudata.so.73
-+-        libicudata.so.73.2
-+-        libicui18n.so.73
-+-        libicui18n.so.73.2
-+-        libicuuc.so.73
-+-        libicuuc.so.73.2
- -        libQt6Core.so.6
---        libQt6Core.so.6.5.3
-+-        libQt6Core.so.6.7.0
- -        libQt6DBus.so.6
---        libQt6DBus.so.6.5.3
-+-        libQt6DBus.so.6.7.0
- -        libQt6Gui.so.6
---        libQt6Gui.so.6.5.3
-+-        libQt6Gui.so.6.7.0
- -        libQt6Network.so.6
---        libQt6Network.so.6.5.3
-+-        libQt6Network.so.6.7.0
- -        libQt6Test.so.6
---        libQt6Test.so.6.5.3
-+-        libQt6Test.so.6.7.0
- -        libQt6Widgets.so.6
---        libQt6Widgets.so.6.5.3
-+-        libQt6Widgets.so.6.7.0
- -        libQt6XcbQpa.so.6
---        libQt6XcbQpa.so.6.5.3
-+-        libQt6XcbQpa.so.6.7.0
- -        libQt6OpenGL.so.6
---        libQt6OpenGL.so.6.5.3)
-+-        libQt6OpenGL.so.6.7.0)
- -
- -    foreach(TEST_RESOURCE ${LOOT_QT_TEST_RESOURCES})
- -        add_custom_command(TARGET loot_gui_tests POST_BUILD
-diff --git a/pkgs/by-name/lo/loot/package.nix b/pkgs/by-name/lo/loot/package.nix
-index 0e0f91b8cafc..4c8ea2802428 100644
---- a/pkgs/by-name/lo/loot/package.nix
-+++ b/pkgs/by-name/lo/loot/package.nix
-@@ -17,52 +17,61 @@
+diff --git a/pkgs/by-name/li/libloot/esplugin/default.nix b/pkgs/by-name/li/libloot/esplugin/default.nix
+index b9a10456a234..c491869a1f15 100644
+--- a/pkgs/by-name/li/libloot/esplugin/default.nix
++++ b/pkgs/by-name/li/libloot/esplugin/default.nix
+@@ -13,16 +13,16 @@ in
  
- let
+ rustPlatform.buildRustPackage rec {
+   pname = "esplugin";
+-  version = "5.0.1";
++  version = "6.0.0";
  
--  GTest = fetchurl {
--    url = "https://github.com/google/googletest/archive/v1.14.0.tar.gz";
--    hash = "sha256-itWYxzrXluDYKAsILOvYKmMNc+c808cAV5OKZQG7pdc=";
-+  GTest = fetchFromGitHub {
-+    owner = "google";
-+    repo = "googletest";
-+    rev = "v1.14.0";
-+    hash = "sha256-t0RchAHTJbuI5YW4uyBPykTvcjy90JW9AOPNjIhwh6U=";
+   src = fetchFromGitHub {
+     owner = "Ortham";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-e52QAD9gjkdGMhEERzdX7cOls7I+CD9lX6LCwxASN2I=";
++    hash = "sha256-VlzQUNQ9rfv3ivDoV6+2XnoTR0nDwNJo2gxfibq3juw=";
    };
  
-   # TODO use pkgs.minizip-ng (cmakeFlags = [ "-DMINIZIP_NG_LIBRARIES=${minizip-ng}/lib/libminizip-ng.so" ])
-   # /build/source/src/gui/backup.cpp:28:10: fatal error: mz.h: No such file or directory
--  minizip-ng = fetchurl {
--    url = "https://github.com/zlib-ng/minizip-ng/archive/refs/tags/4.0.1.tar.gz";
--    hash = "sha256-Y+R6K026wNpQH0P02nTxGN+z7w3uD/u+iUKCcQAiYPg=";
-+  minizip-ng = fetchFromGitHub {
-+    owner = "zlib-ng";
-+    repo = "minizip-ng";
-+    rev = "4.0.5";
-+    hash = "sha256-f37IcSeMXS1Yp6Q6vxYCRjStdCSMVLJGR7ZPr4gm/VE=";
+-  cargoHash = "sha256-ZKQCN+kl5TYtfgxvbt3dRjgBtfDUqXNc7AKm9CGppO4=";
++  cargoHash = "sha256-6G8N/0CdASfqTiHeoTD5pgUOzUJEmIivirqJewC0KuE=";
+ 
+   nativeBuildInputs = [
+     rust-cbindgen
+@@ -39,9 +39,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   preCheck = ''
+-    # testing-plugins needs to be writable
+-    cp -r ${testing-plugins} testing-plugins
+-    chmod -R u+w testing-plugins
++    ln -s ${testing-plugins} testing-plugins
+   '';
+ 
+   # libloot expects esplugin.hpp not esplugin.h
+diff --git a/pkgs/by-name/li/libloot/libloadorder/default.nix b/pkgs/by-name/li/libloot/libloadorder/default.nix
+index c80270665561..8a43ed1d56f1 100644
+--- a/pkgs/by-name/li/libloot/libloadorder/default.nix
++++ b/pkgs/by-name/li/libloot/libloadorder/default.nix
+@@ -14,16 +14,16 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "libloadorder";
+-  version = "16.0.0";
++  version = "17.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Ortham";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-aqBmcAQodvVpF6lumow5wGqdsaF4ICE0KLU059EjGSQ=";
++    hash = "sha256-m8tDQJJFKxdnXrXZ85qUE6AT0UD94kUCRTbBj4QokWA=";
    };
  
--  testing-plugins = fetchurl {
--    url = "https://github.com/Ortham/testing-plugins/archive/1.4.1.tar.gz";
--    hash = "sha256-V/gklac3ATwbgo1D++h+3LV3aPhcZBbo0X8nPWkmkc8=";
-+  # TODO use pkgs.spdlog
-+  spdlog = fetchFromGitHub {
-+    owner = "gabime";
-+    repo = "spdlog";
-+    rev = "v1.14.1";
-+    hash = "sha256-F7khXbMilbh5b+eKnzcB0fPPWQqUHqAYPWJb83OnUKQ=";
-   };
+-  cargoHash = "sha256-JBhJLFyKiv6H2+gIGNMw9/ATMkX9bNJ8AdkItuuk2P4=";
++  cargoHash = "sha256-/oLrjvQj/KTIJc52hUaZ0wRF+BUZQDiMuw5AxutSXIs=";
  
--  # TODO use pkgs.spdlog
--  spdlog = fetchurl {
--    url = "https://github.com/gabime/spdlog/archive/v1.12.0.tar.gz";
--    hash = "sha256-Tczy0Q9BDB4v6v+Jlmv8SaGrsp728IJGM1sRDgAeCak=";
-+  testing-plugins = fetchFromGitHub {
-+    owner = "Ortham";
-+    repo = "testing-plugins";
-+    rev = "1.4.1";
-+    hash = "sha256-R36jKArrslbGKOSnDyIeckSEgF1hIQmBloSH+Z8ZS9k=";
-   };
+   nativeBuildInputs = [
+     rust-cbindgen
+diff --git a/pkgs/by-name/li/libloot/loot-condition-interpreter/default.nix b/pkgs/by-name/li/libloot/loot-condition-interpreter/default.nix
+index 9ea732979da6..f098039249fd 100644
+--- a/pkgs/by-name/li/libloot/loot-condition-interpreter/default.nix
++++ b/pkgs/by-name/li/libloot/loot-condition-interpreter/default.nix
+@@ -16,16 +16,16 @@ in
  
-+  # ExternalProject tries to re-download tarballs if their hashes do not match.
-+
-   ValveFileVDF = fetchurl {
--    url = "https://github.com/TinyTinni/ValveFileVDF/archive/3ed733cac6d0306e39d228d4a00311adfcc682f6.tar.gz";
--    hash = "sha256-P5OvndpqXuvVM5jlcrd+ucpIjn1CJUPdVxvuCOMdtIE=";
-+    url = "https://github.com/TinyTinni/ValveFileVDF/archive/c8adfc29e62cc980b595e965bedfb239087647ff.tar.gz";
-+    hash = "sha256-SKB4/x42DZwiF8m9LrdmkooCNLc7sr1FjQTGRkRmlVA=";
-   };
- 
- in
- 
- stdenv.mkDerivation rec {
-   pname = "loot";
--  version = "0.22.1";
-+  version = "0.22.4";
+ rustPlatform.buildRustPackage rec {
+   pname = "loot-condition-interpreter";
+-  version = "4.0.0";
++  version = "4.0.1";
  
    src = fetchFromGitHub {
      owner = "loot";
      repo = pname;
      rev = version;
--    hash = "sha256-82KgpLN7KOgxR2qpU4U1z+xg/Ww2nvio63eB3X7evU4=";
-+    hash = "sha256-qtbqYLxpjXYBs5xx0th5fUbrCixztO0ZhhP5u59GEkg=";
-     # CMakeLists.txt gets the version string from HEAD
-     leaveDotGit = true;
+-    hash = "sha256-LmWrRiFDaDk+eRm6yanyogsEmhVqlUbnE51HSbcSfcc=";
++    hash = "sha256-sFdtpf+TaKfAbvK5oplb77uAIRdcLw3XfGYYVZ37XAM=";
    };
  
-   patches = [
-     ./boost-shared.patch
--    ./remove-external-projects.patch
-     ./do-not-copy-test-resources.patch
-   ];
+-  cargoHash = "sha256-ynqtjfmfHQbHhUJLnYYdC7EeL/oXZ7jEnjHUKba5Oxs=";
++  cargoHash = "sha256-h0Lm/jzCzD19JrJYk5yp8XvbhFNO3LKGbS7WPyw0GDk=";
  
-@@ -74,10 +83,6 @@ stdenv.mkDerivation rec {
-   '' + lib.concatMapStrings (tarball: ''
-     ln -s ${tarball} build/external/src/${baseNameOf tarball.url}
-   '') [
--    GTest
--    minizip-ng
--    testing-plugins
--    spdlog
-     ValveFileVDF
-   ];
+   nativeBuildInputs = [
+     rust-cbindgen
+diff --git a/pkgs/by-name/li/libloot/package.nix b/pkgs/by-name/li/libloot/package.nix
+index 028bf16afa6e..933774bdd8d9 100644
+--- a/pkgs/by-name/li/libloot/package.nix
++++ b/pkgs/by-name/li/libloot/package.nix
+@@ -58,13 +58,13 @@ in
  
-@@ -103,8 +108,19 @@ stdenv.mkDerivation rec {
-     "-DLIBLOOT_SHARED_LIBRARY=${libloot}/lib/libloot.so"
-     "-DZLIB_ROOT=${zlib}"
-     "-DZLIB_LIBRARY=${zlib}/lib/libz.so"
-+    "-DFETCHCONTENT_SOURCE_DIR_GTEST=${GTest}"
-+    "-DFETCHCONTENT_SOURCE_DIR_MINIZIP=${minizip-ng}"
-+    "-DFETCHCONTENT_SOURCE_DIR_SPDLOG=${spdlog}"
-+    # testing-plugins must be writable so we copy it and add it to cmakeFlags in preConfigure
-   ];
+ stdenv.mkDerivation rec {
+   pname = "libloot";
+-  version = "0.22.4";
++  version = "0.23.0";
  
-+  preConfigure = ''
-+    tmp=$(mktemp -d)
-+    cp -r ${testing-plugins} "$tmp/testing-plugins"
-+    chmod -R u+w "$tmp/testing-plugins"
-+    cmakeFlags="$cmakeFlags -DFETCHCONTENT_SOURCE_DIR_TESTING-PLUGINS=$tmp/testing-plugins"
-+  '';
-+
-   doCheck = true;
+   src = fetchFromGitHub {
+     owner = "loot";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-ZpF4DKNXmIULD9cXPTfTIGjFuFobpo51blvl9bAxIJg=";
++    hash = "sha256-k+YO/jqtdXgwIg0bPXQ7tKAdaiJORZbyHcQgBX/5KAY=";
+   };
  
-   checkPhase = ''
-diff --git a/pkgs/by-name/lo/loot/remove-external-projects.patch b/pkgs/by-name/lo/loot/remove-external-projects.patch
-deleted file mode 100644
-index 8aa981efd664..000000000000
---- a/pkgs/by-name/lo/loot/remove-external-projects.patch
-+++ /dev/null
-@@ -1,99 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index a98c3213..e7992051 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -68,53 +68,6 @@ ExternalProject_Get_Property(GTest SOURCE_DIR BINARY_DIR)
-- set(GTEST_INCLUDE_DIRS "${SOURCE_DIR}/googletest/include")
-- set(GTEST_LIBRARIES "${BINARY_DIR}/lib/${CMAKE_CFG_INTDIR}/${CMAKE_STATIC_LIBRARY_PREFIX}gtest$<$<CONFIG:Debug>:d>${CMAKE_STATIC_LIBRARY_SUFFIX}")
-- 
---if(NOT DEFINED LIBLOOT_URL)
---    if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
---        set(LIBLOOT_URL "https://github.com/loot/libloot/releases/download/0.22.1/libloot-0.22.1-win64.7z")
---        set(LIBLOOT_HASH "SHA256=7575c369602b96088fdcdf2971372868e270ec8f755ee8f2e996382d4c62fc42")
---    else()
---        set(LIBLOOT_URL "https://github.com/loot/libloot/releases/download/0.22.1/libloot-0.22.1-Linux.tar.xz")
---        set(LIBLOOT_HASH "SHA256=ad1c36bf3d314a9b6493d5a64ecf4969e719a66a9c3a0a9ea3fbd5d127243d9a")
---    endif()
---endif()
---
---ExternalProject_Add(libloot
---    PREFIX "external"
---    URL ${LIBLOOT_URL}
---    URL_HASH ${LIBLOOT_HASH}
---    CONFIGURE_COMMAND ""
---    BUILD_COMMAND ""
+   patches = [ ./remove-external-projects.patch ];
+diff --git a/pkgs/by-name/li/libloot/remove-external-projects.patch b/pkgs/by-name/li/libloot/remove-external-projects.patch
+index f30b93a7e826..29b5c5498077 100644
+--- a/pkgs/by-name/li/libloot/remove-external-projects.patch
++++ b/pkgs/by-name/li/libloot/remove-external-projects.patch
+@@ -1,5 +1,5 @@
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 20cbd403..61a8c23b 100644
++index 3698be1d..da36292e 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+ @@ -3,7 +3,6 @@ if(POLICY CMP0135)
+@@ -10,8 +10,8 @@ index 20cbd403..61a8c23b 100644
+  include(FetchContent)
+  include(CMakePackageConfigHelpers)
+  include(GNUInstallDirs)
+-@@ -75,73 +74,16 @@ if(NOT DEFINED ESPLUGIN_URL)
+-     set(ESPLUGIN_HASH "SHA256=4feb855e1f90046357497b5f0fdebe3e126f84d8dc9bc468e153bcbcb1aa9171")
++@@ -77,76 +76,16 @@ if(NOT DEFINED ESPLUGIN_URL)
++     set(ESPLUGIN_HASH "SHA256=d9deea7581bcd823bcc2ce6903a7c711404b6b80242c47d93f70ec79b9ab59b7")
+  endif()
+  
+ -ExternalProject_Add(esplugin
+@@ -23,7 +23,8 @@ index 20cbd403..61a8c23b 100644
+ -    BUILD_COMMAND cargo build --release --manifest-path ffi/Cargo.toml --target ${RUST_TARGET} &&
+ -        cbindgen ffi/ -o ffi/include/esplugin.hpp
+ -    COMMAND ${CMAKE_COMMAND} -E rm -r "target/${RUST_TARGET}/release/deps" "target/release"
 --    INSTALL_COMMAND "")
---ExternalProject_Get_Property(libloot SOURCE_DIR)
---set(LIBLOOT_INCLUDE_DIRS "${SOURCE_DIR}/include")
---if(CMAKE_SYSTEM_NAME STREQUAL "Windows" AND NOT CMAKE_HOST_SYSTEM_NAME STREQUAL "Windows")
---    set(LIBLOOT_STATIC_LIBRARY "${SOURCE_DIR}/${CMAKE_STATIC_LIBRARY_PREFIX}loot.dll${CMAKE_STATIC_LIBRARY_SUFFIX}")
---else()
---    set(LIBLOOT_STATIC_LIBRARY "${SOURCE_DIR}/${CMAKE_STATIC_LIBRARY_PREFIX}loot${CMAKE_STATIC_LIBRARY_SUFFIX}")
---endif()
---set(LIBLOOT_SHARED_LIBRARY "${SOURCE_DIR}/${CMAKE_SHARED_LIBRARY_PREFIX}loot${CMAKE_SHARED_LIBRARY_SUFFIX}")
---
---if(CMAKE_SYSTEM_NAME STREQUAL "Windows" AND CMAKE_HOST_SYSTEM_NAME STREQUAL "Windows")
---    set(ZLIB_LIB_NAME "zlibstatic$<$<CONFIG:Debug>:d>${CMAKE_STATIC_LIBRARY_SUFFIX}")
---elseif(CMAKE_SYSTEM_NAME STREQUAL "Windows")
---    set(ZLIB_LIB_NAME "${CMAKE_STATIC_LIBRARY_PREFIX}zlibstatic$<$<CONFIG:Debug>:d>${CMAKE_STATIC_LIBRARY_SUFFIX}")
---else()
---    set(ZLIB_LIB_NAME "${CMAKE_STATIC_LIBRARY_PREFIX}z${CMAKE_STATIC_LIBRARY_SUFFIX}")
---endif()
---
---ExternalProject_Add(zlib
---    PREFIX "external"
---    URL "https://github.com/madler/zlib/archive/refs/tags/v1.3.tar.gz"
---    URL_HASH "SHA256=b5b06d60ce49c8ba700e0ba517fa07de80b5d4628a037f4be8ad16955be7a7c0"
---    CMAKE_ARGS
---        -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
---    INSTALL_COMMAND ""
---    BUILD_IN_SOURCE TRUE)
---ExternalProject_Get_Property(zlib SOURCE_DIR BINARY_DIR)
---set(ZLIB_ROOT ${SOURCE_DIR})
---set(ZLIB_LIBRARY
---    "${BINARY_DIR}/${CMAKE_CFG_INTDIR}/${ZLIB_LIB_NAME}")
---
-- ExternalProject_Add(minizip-ng
--     PREFIX "external"
--     URL "https://github.com/zlib-ng/minizip-ng/archive/refs/tags/4.0.1.tar.gz"
--@@ -134,8 +87,7 @@ ExternalProject_Add(minizip-ng
--         -DZLIB_ROOT=${ZLIB_ROOT}
--         -DZLIB_LIBRARY=${ZLIB_LIBRARY}
--         -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
---    INSTALL_COMMAND ""
---    DEPENDS zlib)
--+    INSTALL_COMMAND "")
-- ExternalProject_Get_Property(minizip-ng SOURCE_DIR BINARY_DIR)
-- set(MINIZIP_NG_INCLUDE_DIRS "${SOURCE_DIR}")
-- set(MINIZIP_NG_LIBRARIES
--@@ -150,13 +102,6 @@ ExternalProject_Add(testing-plugins
--     BUILD_COMMAND ""
--     INSTALL_COMMAND "")
-- 
---FetchContent_Declare(
---    tomlplusplus
---    URL "https://github.com/marzer/tomlplusplus/archive/v3.3.0.tar.gz"
---    URL_HASH "SHA256=fc1a5eb410f3c67e90e5ad1264a1386d020067cfb01b633cc8c0441789aa6cf2"
---)
---FetchContent_MakeAvailable(tomlplusplus)
---
-- ExternalProject_Add(spdlog
--     PREFIX "external"
--     URL "https://github.com/gabime/spdlog/archive/v1.12.0.tar.gz"
--@@ -484,14 +429,14 @@ endif()
-- 
-- # Build Qt application.
-- add_executable(LOOT ${LOOT_ALL_SOURCES})
---add_dependencies(LOOT libloot minizip-ng spdlog ValveFileVDF OGDF)
--+add_dependencies(LOOT ValveFileVDF)
-- target_link_libraries(LOOT PRIVATE
--     Qt::Widgets Qt::Network Boost::locale ${MINIZIP_NG_LIBRARIES} ${OGDF_LIBRARIES})
-- 
-- # Build application tests.
-- add_executable(loot_gui_tests ${LOOT_GUI_TESTS_ALL_SOURCES})
-- add_dependencies(loot_gui_tests
---    libloot minizip-ng spdlog ValveFileVDF GTest testing-plugins)
--+    ValveFileVDF GTest testing-plugins)
-- target_link_libraries(loot_gui_tests PRIVATE
--     Qt::Widgets Qt::Network Qt::Test Boost::locale ${MINIZIP_NG_LIBRARIES} ${GTEST_LIBRARIES})
-- 
++-    INSTALL_COMMAND ""
++-    BUILD_BYPRODUCTS "<SOURCE_DIR>/target/${RUST_TARGET}/release/${CMAKE_STATIC_LIBRARY_PREFIX}esplugin_ffi${CMAKE_STATIC_LIBRARY_SUFFIX}")
+ -ExternalProject_Get_Property(esplugin SOURCE_DIR)
+ -set(ESPLUGIN_INCLUDE_DIRS "${SOURCE_DIR}/ffi/include")
+ -set(ESPLUGIN_LIBRARIES "${SOURCE_DIR}/target/${RUST_TARGET}/release/${CMAKE_STATIC_LIBRARY_PREFIX}esplugin_ffi${CMAKE_STATIC_LIBRARY_SUFFIX}")
+@@ -34,8 +35,8 @@ index 20cbd403..61a8c23b 100644
+ -endif()
+ -
+  if(NOT DEFINED LIBLOADORDER_URL)
+-     set(LIBLOADORDER_URL "https://github.com/Ortham/libloadorder/archive/16.0.0.tar.gz")
+-     set(LIBLOADORDER_HASH "SHA256=920d1f1f52b204ef70d726d50c6c7d03ce206b5f28f642aceeb7bad578d0635c")
++     set(LIBLOADORDER_URL "https://github.com/Ortham/libloadorder/archive/refs/tags/17.0.1.tar.gz")
++     set(LIBLOADORDER_HASH "SHA256=36d90eb5cd53cbbf9d04de7ead561d69ea6aadcf3363d425a3c8370dc566c1b6")
+  endif()
+  
+ -ExternalProject_Add(libloadorder
+@@ -47,7 +48,8 @@ index 20cbd403..61a8c23b 100644
+ -    BUILD_COMMAND cargo build --release --manifest-path ffi/Cargo.toml --target ${RUST_TARGET} &&
+ -        cbindgen ffi/ -l c++ -o ffi/include/libloadorder.hpp
+ -    COMMAND ${CMAKE_COMMAND} -E rm -r "target/${RUST_TARGET}/release/deps" "target/release"
+--    INSTALL_COMMAND "")
++-    INSTALL_COMMAND ""
++-    BUILD_BYPRODUCTS "<SOURCE_DIR>/target/${RUST_TARGET}/release/${CMAKE_STATIC_LIBRARY_PREFIX}loadorder_ffi${CMAKE_STATIC_LIBRARY_SUFFIX}")
+ -ExternalProject_Get_Property(libloadorder SOURCE_DIR)
+ -set(LIBLOADORDER_INCLUDE_DIRS "${SOURCE_DIR}/ffi/include")
+ -set(LIBLOADORDER_LIBRARIES "${SOURCE_DIR}/target/${RUST_TARGET}/release/${CMAKE_STATIC_LIBRARY_PREFIX}loadorder_ffi${CMAKE_STATIC_LIBRARY_SUFFIX}")
+@@ -58,8 +60,8 @@ index 20cbd403..61a8c23b 100644
+ -endif()
+ -
+  if(NOT DEFINED LOOT_CONDITION_INTERPRETER_URL)
+-     set(LOOT_CONDITION_INTERPRETER_URL "https://github.com/loot/loot-condition-interpreter/archive/4.0.0.tar.gz")
+-     set(LOOT_CONDITION_INTERPRETER_HASH "SHA256=8ed76a1393bd4a909a39d560444ac9186b795a56929d8b07ff77e4aef1e54adc")
++     set(LOOT_CONDITION_INTERPRETER_URL "https://github.com/loot/loot-condition-interpreter/archive/refs/tags/4.0.1.tar.gz")
++     set(LOOT_CONDITION_INTERPRETER_HASH "SHA256=12bf0b108e4734baa3634e98cd7952a9411352539be3ec270aeee97c1b8db92f")
+  endif()
+  
+ -ExternalProject_Add(loot-condition-interpreter
+@@ -71,7 +73,8 @@ index 20cbd403..61a8c23b 100644
+ -    BUILD_COMMAND cargo build --release --manifest-path ffi/Cargo.toml --target ${RUST_TARGET} &&
+ -        cbindgen ffi/ -o ffi/include/loot_condition_interpreter.h
+ -    COMMAND ${CMAKE_COMMAND} -E rm -r "target/${RUST_TARGET}/release/deps" "target/release"
+--    INSTALL_COMMAND "")
++-    INSTALL_COMMAND ""
++-    BUILD_BYPRODUCTS "<SOURCE_DIR>/target/${RUST_TARGET}/release/${CMAKE_STATIC_LIBRARY_PREFIX}loot_condition_interpreter_ffi${CMAKE_STATIC_LIBRARY_SUFFIX}")
+ -ExternalProject_Get_Property(loot-condition-interpreter SOURCE_DIR)
+ -set(LCI_INCLUDE_DIRS "${SOURCE_DIR}/ffi/include")
+ -set(LCI_LIBRARIES "${SOURCE_DIR}/target/${RUST_TARGET}/release/${CMAKE_STATIC_LIBRARY_PREFIX}loot_condition_interpreter_ffi${CMAKE_STATIC_LIBRARY_SUFFIX}")
+@@ -84,7 +87,7 @@ index 20cbd403..61a8c23b 100644
+  FetchContent_Declare(
+      spdlog
+      URL "https://github.com/gabime/spdlog/archive/v1.14.1.tar.gz"
+-@@ -280,10 +222,6 @@ set(LIBLOOT_ALL_SOURCES
++@@ -285,10 +224,6 @@ set(LIBLOOT_ALL_SOURCES
+  
+  # Build API.
+  add_library(loot ${LIBLOOT_ALL_SOURCES})
+@@ -96,7 +99,7 @@ index 20cbd403..61a8c23b 100644
+      Boost::headers
+      ${ESPLUGIN_LIBRARIES}
+ diff --git a/cmake/tests.cmake b/cmake/tests.cmake
+-index 5241d78b..97ba4872 100644
++index c94c6305..d288d4eb 100644
+ --- a/cmake/tests.cmake
+ +++ b/cmake/tests.cmake
+ @@ -107,10 +107,6 @@ set(LIBLOOT_INTERFACE_TESTS_ALL_SOURCES
+diff --git a/pkgs/by-name/li/libloot/testing-plugins.nix b/pkgs/by-name/li/libloot/testing-plugins.nix
+index ec551809813b..45be5c8921e8 100644
+--- a/pkgs/by-name/li/libloot/testing-plugins.nix
++++ b/pkgs/by-name/li/libloot/testing-plugins.nix
+@@ -3,6 +3,6 @@
+ fetchFromGitHub {
+   owner = "Ortham";
+   repo = "testing-plugins";
+-  rev = "1.5.0";
+-  hash = "sha256-AquicOtXSlAv3Ful3F5wnAxIWwYHh1GEZDE6dC9njVs=";
++  rev = "1.6.2";
++  hash = "sha256-3Aa98EwqpuGA3YlsRF8luWzXVEFO/rs6JXisXdLyIK4=";
+ }

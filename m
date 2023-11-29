@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.95.1 -> 1.96.1
-Date: Wed, 29 Nov 2023 15:58:00 +0000
-Message-ID: <270264.closed.1701273480@nixpkgs.nixlore.dev>
-In-Reply-To: <270264@nixpkgs.nixlore.dev>
-References: <270264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Wed, 29 Nov 2023 16:00:27 +0000
+Message-ID: <270429.rc1409509802@nixpkgs.nixlore.dev>
+In-Reply-To: <270429.patch.628c6e0be7e2@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev> <270429.patch.628c6e0be7e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270264
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#discussion_r1409509802
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -209,6 +210,7 @@
+>  , libopenmpt
+>  , libopus
+>  , libplacebo
+> +, libaribcaption
+
+also sort this

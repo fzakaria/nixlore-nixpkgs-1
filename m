@@ -1,31 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ggPeti" <ggPeti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-rt_latest: remove patch that doesn't apply
-Date: Thu, 30 Nov 2023 14:34:09 +0000
-Message-ID: <271204.patch.af5976fe8ee2@nixpkgs.nixlore.dev>
-In-Reply-To: <271204@nixpkgs.nixlore.dev>
-References: <271204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgfutils: init at 0.25-unstable-2017-11-27
+Date: Thu, 30 Nov 2023 14:34:24 +0000
+Message-ID: <271166.rc1410760312@nixpkgs.nixlore.dev>
+In-Reply-To: <271166.rc1410604099@nixpkgs.nixlore.dev>
+References: <271166@nixpkgs.nixlore.dev> <271166.rc1410604099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271204/commits/af5976fe8ee27cdbb1eb3b5946515b751de91f45
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271166#discussion_r1410760312
+X-GitHub-Login: ggPeti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7cacb030def5af71894297787a4a98e9cf91ae3e)
----
- pkgs/top-level/linux-kernels.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/games/sgfutils/default.nix b/pkgs/games/sgfutils/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +, imagemagick
+> +, makeFontsConf
+> +}:
+> +stdenv.mkDerivation
+> +{
+> +  pname = "sgfutils";
+> +  version = "unstable-2017-11-27";
+> +  buildInputs = [ openssl makeWrapper ] ++ lib.optionals stdenv.isDarwin [ iconv ];
 
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 12ad5a678f21..eb690b23ecef 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -166,7 +166,6 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.export-rt-sched-migrate
--        kernelPatches.dell_xps_regression
-       ];
-     };
- 
+I understand your opinion and I disagree with it. As there is no contributing stipulation that governs where buildInputs is, I consider it resolved.

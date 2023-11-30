@@ -1,17 +1,27 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtypec: init at 0.6.1
-Date: Thu, 30 Nov 2023 01:27:41 +0000
-Message-ID: <270763.c1832959358@nixpkgs.nixlore.dev>
-In-Reply-To: <270763@nixpkgs.nixlore.dev>
-References: <270763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ngx: 1.17.4 -> 2.0.1
+Date: Thu, 30 Nov 2023 01:27:57 +0000
+Message-ID: <271025.rc1410051617@nixpkgs.nixlore.dev>
+In-Reply-To: <271025.patch.0835f4bc1f70@nixpkgs.nixlore.dev>
+References: <271025@nixpkgs.nixlore.dev> <271025.patch.0835f4bc1f70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270763#issuecomment-1832959358
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271025#discussion_r1410051617
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took a naive stab at it, but it complains about references in a new commit. I'm also not sure if it should be `out/lib`, `lib/bin`, or `out/bin`.
+> diff --git a/pkgs/development/python-modules/python-ipware/default.nix b/pkgs/development/python-modules/python-ipware/default.nix
+> @@ -3,24 +3,30 @@
+> [...]
+>  , unittestCheckHook
+> +, setuptools
+>  }:
+>  buildPythonPackage rec {
+>    pname = "python-ipware";
+> -  version = "0.9.0";
+> -  format = "setuptools";
+> +  version = "2.0.0";
 
-`error: cycle detected in build of '/nix/store/12val53iwgjwbq0gmdd5xn1m75gm4cb2-libtypec-0.4.0.drv' in the references of output 'bin' from output 'out'`
+I can't check from here, but are there any dependencies on python-ipware and do they still work after this bump?

@@ -1,15 +1,17 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.escapeRegex: fix with `boost::regex` implementation
-Date: Thu, 30 Nov 2023 23:58:11 +0000
-Message-ID: <271245.c1834924887@nixpkgs.nixlore.dev>
-In-Reply-To: <271245@nixpkgs.nixlore.dev>
-References: <271245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Eval fixes from release-attrpaths-superset.nix optimization (part 2)
+Date: Thu, 30 Nov 2023 23:59:54 +0000
+Message-ID: <271123.r1758725876@nixpkgs.nixlore.dev>
+In-Reply-To: <271123@nixpkgs.nixlore.dev>
+References: <271123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271245#issuecomment-1834924887
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271123#pullrequestreview-1758725876
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But the fix is back-compatible -- why not just roll forward?
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

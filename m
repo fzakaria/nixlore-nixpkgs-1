@@ -1,10 +1,12 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafx2: fixup desktop file
-Date: Thu, 30 Nov 2023 03:07:36 +0000
-Message-ID: <271093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafx2: fixup desktop file
+Date: Thu, 30 Nov 2023 03:07:37 +0000
+Message-ID: <271093.patch.dc23ea8ce1c0@nixpkgs.nixlore.dev>
+In-Reply-To: <271093@nixpkgs.nixlore.dev>
+References: <271093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271093/commits/dc23ea8ce1c07573291974e9798de00165f128ff
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +16,90 @@ Also
 - finalAttrs design pattern
 - man output
 - adoption
-
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/271068
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271093
-base-commit: 0c72d599b5ec0a99b8ceb5d163b02990087a11a0
+ pkgs/applications/graphics/grafx2/default.nix | 48 +++++++++++++++----
+ 1 file changed, 38 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/graphics/grafx2/default.nix b/pkgs/applications/graphics/grafx2/default.nix
+index 26454897ddab..cd2d89d0e99c 100644
+--- a/pkgs/applications/graphics/grafx2/default.nix
++++ b/pkgs/applications/graphics/grafx2/default.nix
+@@ -4,6 +4,7 @@
+ , SDL
+ , SDL_image
+ , SDL_ttf
++, installShellFiles
+ , fontconfig
+ , libpng
+ , libtiff
+@@ -12,17 +13,28 @@
+ , zlib
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  version = "2.8.3091";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "grafx2";
++  version = "2.8.3091";
++
++  outputs = [ "out" "man" ];
+ 
+   src = fetchurl {
++    name = "grafx2-${finalAttrs.version}.tar.gz";
+     url = "https://pulkomandy.tk/projects/GrafX2/downloads/65";
+-    name = "${pname}-${version}.tar.gz";
+     hash = "sha256-KdY7GUhQp/Q7t/ktLPGxI66ZHy2gDAffn2yB5pmcJCM=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  postPatch = ''
++    substituteInPlace misc/unix/grafx2.desktop \
++      --replace "Exec=grafx2" "Exec=grafx2-sdl"
++  '';
++
++  nativeBuildInputs = [
++    installShellFiles
++    pkg-config
++  ];
++
+   buildInputs = [
+     SDL
+     SDL_image
+@@ -34,15 +46,31 @@ stdenv.mkDerivation rec {
+     zlib
+   ];
+ 
++  strictDeps = false; # Why??
++
+   makeFlags = [ "-C src" ];
+   installFlags = [ "-C src" "PREFIX=$(out)" ];
+ 
++  postInstall = ''
++    installManPage misc/unix/grafx2.1
++  '';
++
+   meta = {
+-    description = "Bitmap paint program inspired by the Amiga programs Deluxe Paint and Brilliance";
+-    homepage = "http://pulkomandy.tk/projects/GrafX2";
+-    license = lib.licenses.gpl2;
+-    platforms = [ "x86_64-linux" "i686-linux" ];
+-    maintainers = [];
++    homepage = "http://grafx2.eu/";
++    description = "The ultimate 256-color painting program";
++    longDescription = ''
++      GrafX2 is a bitmap paint program inspired by the Amiga programs ​Deluxe
++      Paint and Brilliance. Specialized in 256-color drawing, it includes a very
++      large number of tools and effects that make it particularly suitable for
++      pixel art, game graphics, and generally any detailed graphics painted with
++      a mouse.
++
++      The program is mostly developed on Haiku, Linux and Windows, but is also
++      portable on many other platforms.
++    '';
++    license = with lib.licenses; [ gpl2Plus ];
+     mainProgram = "grafx2-sdl";
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.unix;
+   };
+-}
++})

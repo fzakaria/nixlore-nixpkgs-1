@@ -1,17 +1,20 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] endlines: init at 1.9.2
-Date: Thu, 30 Nov 2023 12:15:21 +0000
-Message-ID: <271173.r1757309409@nixpkgs.nixlore.dev>
-In-Reply-To: <271173@nixpkgs.nixlore.dev>
-References: <271173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] bazel_5: fix CLang 16 Werror-s on darwin
+Date: Thu, 30 Nov 2023 12:15:44 +0000
+Message-ID: <271176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271173#pullrequestreview-1757309409
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271176
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-23.11`, triggered by a label in #269481.
 
-Thanks for the initial contribution! Some feedback below
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271176
+base-commit: 6b83b42721c0490760b44a9db17a1dbdb99cc764

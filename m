@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql12JitPackages.pgroonga: 3.0.8 -> 3.1.5
-Date: Thu, 30 Nov 2023 00:07:13 +0000
-Message-ID: <270894.merged.1701302833@nixpkgs.nixlore.dev>
-In-Reply-To: <270894@nixpkgs.nixlore.dev>
-References: <270894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pywalfox-native: init at 2.7.4
+Date: Thu, 30 Nov 2023 00:07:49 +0000
+Message-ID: <271023.rc1410008117@nixpkgs.nixlore.dev>
+In-Reply-To: <271023.patch.30fd50aaab13@nixpkgs.nixlore.dev>
+References: <271023@nixpkgs.nixlore.dev> <271023.patch.30fd50aaab13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270894
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271023#discussion_r1410008117
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1fd97321933417f3ce5f77a41012083e07b9219.
+> diff --git a/pkgs/by-name/py/pywalfox-native/package.nix b/pkgs/by-name/py/pywalfox-native/package.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    pythonImportsCheck = [ "pywalfox" ];
+> +
+> +    meta = with lib; {
+> +      homepage = "https://github.com/Frewacom/pywalfox-native";
+> +      description = "Native app used alongside the Pywalfox addon";
+> +      mainProgram = "pywalfox";
+> +      license = licenses.mpl20;
+> +      maintainers = with maintainers; [ tsandrini ];
+
+please add `mainProgram = "pywalfox";`

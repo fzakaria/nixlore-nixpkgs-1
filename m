@@ -1,47 +1,72 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opera: 100.0.4815.47 -> 105.0.4970.21
-Date: Thu, 30 Nov 2023 05:20:38 +0000
-Message-ID: <271109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opera: 100.0.4815.47 -> 105.0.4970.21
+Date: Thu, 30 Nov 2023 05:20:39 +0000
+Message-ID: <271109.patch.04df4aa191a2@nixpkgs.nixlore.dev>
+In-Reply-To: <271109@nixpkgs.nixlore.dev>
+References: <271109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271109/commits/04df4aa191a2242d81e840a558671a769eccb5a6
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271109
-base-commit: 12bfe1a0ac0e77542bc74135d1f03951c9b4ca02
+ .../networking/browsers/opera/default.nix            | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
+index 02e000cf4e65..785c03755c13 100644
+--- a/pkgs/applications/networking/browsers/opera/default.nix
++++ b/pkgs/applications/networking/browsers/opera/default.nix
+@@ -41,7 +41,7 @@
+ , at-spi2-core
+ , autoPatchelfHook
+ , wrapGAppsHook
+-, qt5
++, qt6
+ , proprietaryCodecs ? false
+ , vivaldi-ffmpeg-codecs
+ }:
+@@ -51,11 +51,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "opera";
+-  version = "100.0.4815.47";
++  version = "105.0.4970.21";
+ 
+   src = fetchurl {
+     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
+-    hash = "sha256-746imLXqxzf9zK2QEVRuWkLA6m+HHXBYZFUwTD0HEVc=";
++    hash = "sha256-fgbR7qAWKaZgxMeMo1/le8g1/zSoTl+5iIJeKl1Rc3Y=";
+   };
+ 
+   unpackPhase = "dpkg-deb -x $src .";
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+     dpkg
+     autoPatchelfHook
+     wrapGAppsHook
+-    qt5.wrapQtAppsHook
++    qt6.wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+@@ -103,6 +103,7 @@ stdenv.mkDerivation rec {
+     nss
+     pango
+     stdenv.cc.cc.lib
++    qt6.qtbase
+   ];
+ 
+   runtimeDependencies = [
+@@ -128,6 +129,9 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/bin
+     cp -r usr $out
+     cp -r usr/share $out/share
++
++    # we already using QT6, autopatchelf wants to patch this as well
++    rm $out/usr/lib/x86_64-linux-gnu/opera/libqt5_shim.so
+     ln -s $out/usr/bin/opera $out/bin/opera
+   '';
+ 

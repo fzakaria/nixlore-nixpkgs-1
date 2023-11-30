@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyroscope: init at 1.5.0
-Date: Thu, 30 Nov 2023 08:29:10 +0000
-Message-ID: <271139.c1833310104@nixpkgs.nixlore.dev>
-In-Reply-To: <271139@nixpkgs.nixlore.dev>
-References: <271139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripgrep: 14.0.2 -> 14.0.3
+Date: Thu, 30 Nov 2023 08:30:25 +0000
+Message-ID: <271145.c1833311854@nixpkgs.nixlore.dev>
+In-Reply-To: <271145@nixpkgs.nixlore.dev>
+References: <271145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271139#issuecomment-1833310104
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271145#issuecomment-1833311854
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just adding a link for collaboration: #252205
+Don't know how I missed https://github.com/NixOS/nixpkgs/pull/270926

@@ -1,50 +1,46 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appimage-run: add libthai
-Date: Thu, 30 Nov 2023 11:51:56 +0000
-Message-ID: <271170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appimage-run: add libthai
+Date: Thu, 30 Nov 2023 11:51:57 +0000
+Message-ID: <271170.patch.beae87d564c4@nixpkgs.nixlore.dev>
+In-Reply-To: <271170@nixpkgs.nixlore.dev>
+References: <271170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271170/commits/beae87d564c4d1843a92a3a011ab3d1042b61a52
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-It is on the list: https://github.com/AppImageCommunity/pkg2appimage/blame/3076946d2cc4f4909d7927f9477e3178d5c04d02/excludelist#L123
-Closes #264509.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271170
-base-commit: f62a39f2a03a78f5801f452eaedba883b1f241f2
+ pkgs/build-support/appimage/default.nix | 1 +
+ pkgs/by-name/im/immersed-vr/package.nix | 4 ----
+ 2 files changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
+index 7b9bb239402b..078570ec7aea 100644
+--- a/pkgs/build-support/appimage/default.nix
++++ b/pkgs/build-support/appimage/default.nix
+@@ -173,6 +173,7 @@ rec {
+       libpulseaudio
+       libsamplerate
+       libmikmod
++      libthai
+       libtheora
+       libtiff
+       pixman
+diff --git a/pkgs/by-name/im/immersed-vr/package.nix b/pkgs/by-name/im/immersed-vr/package.nix
+index 0cf8ef3e17ab..70cce2b97630 100644
+--- a/pkgs/by-name/im/immersed-vr/package.nix
++++ b/pkgs/by-name/im/immersed-vr/package.nix
+@@ -16,10 +16,6 @@ appimageTools.wrapType2 rec {
+     mv $out/bin/{${name},${pname}}
+   '';
+ 
+-  extraPkgs = pkgs: with pkgs; [
+-    libthai
+-  ];
+-
+   meta = with lib; {
+     description = "A VR coworking platform";
+     homepage = "https://immersed.com";

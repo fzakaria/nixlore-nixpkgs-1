@@ -1,15 +1,31 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: support NIX_SSL_CERT_FILE as an impureEnvVar
-Date: Thu, 30 Nov 2023 13:07:39 +0000
-Message-ID: <271161.c1833755202@nixpkgs.nixlore.dev>
-In-Reply-To: <271161@nixpkgs.nixlore.dev>
-References: <271161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgfutils: init at 0.25-unstable-2017-11-27
+Date: Thu, 30 Nov 2023 13:08:44 +0000
+Message-ID: <271166.rc1410649964@nixpkgs.nixlore.dev>
+In-Reply-To: <271166.rc1410606336@nixpkgs.nixlore.dev>
+References: <271166@nixpkgs.nixlore.dev> <271166.rc1410606336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271161#issuecomment-1833755202
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271166#discussion_r1410649964
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought we should use the cert in fetchurl instead of using --insecure. See my PR https://github.com/NixOS/nixpkgs/pull/259179.
+> diff --git a/pkgs/games/sgfutils/default.nix b/pkgs/games/sgfutils/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +, makeWrapper
+> +, imagemagick
+> +, makeFontsConf
+> +}:
+> +stdenv.mkDerivation
+> +{
+> +  pname = "sgfutils";
+> +  version = "unstable-2017-11-27";
+
+https://homepages.cwi.nl/~aeb/go/sgfutils/ offers a version 0.25, so there must have been some versioning. Please find out where we are in relation to that release.
+
+> there are 1526 instances of unstable-YYYY-MM-DD versions throughout the repo
+
+Yeah, the conventions on that were clarified recently, and all of those should be fixed at some point.

@@ -1,17 +1,17 @@
-From: "Laurent2916" <Laurent2916@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeberg-pages: 4.6.2 -> 5.0
-Date: Thu, 30 Nov 2023 12:20:40 +0000
-Message-ID: <270141.r1757327126@nixpkgs.nixlore.dev>
-In-Reply-To: <270141@nixpkgs.nixlore.dev>
-References: <270141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/emacs: Remove absolute paths from documentation
+Date: Thu, 30 Nov 2023 12:47:42 +0000
+Message-ID: <270096.r1757393054@nixpkgs.nixlore.dev>
+In-Reply-To: <270096@nixpkgs.nixlore.dev>
+References: <270096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270141#pullrequestreview-1757327126
-X-GitHub-Login: Laurent2916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270096#pullrequestreview-1757393054
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`services.emacs.package` is indeed confusing and removing it is good.
 
-Reviewed-by: Laurent2916 <Laurent2916@users.noreply.github.com>
+However, absolute paths are not confusing.  I would even say their meanings are pretty clear to me.

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "chasecaleb" <chasecaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkdocs-material: 9.3.1 -> 9.4.14
-Date: Thu, 30 Nov 2023 21:25:36 +0000
-Message-ID: <270796.c1834584874@nixpkgs.nixlore.dev>
-In-Reply-To: <270796@nixpkgs.nixlore.dev>
-References: <270796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli2: 2.13.38 -> 2.14.2
+Date: Thu, 30 Nov 2023 21:25:41 +0000
+Message-ID: <270837.c1834584990@nixpkgs.nixlore.dev>
+In-Reply-To: <270837@nixpkgs.nixlore.dev>
+References: <270837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270796#issuecomment-1834584874
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270837#issuecomment-1834584990
+X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already in #270457
+Hydra build is still broken after this PR due to sphinx's tests failing. Could someone look into this, please? https://hydra.nixos.org/job/nixpkgs/trunk/awscli2.x86_64-linux

@@ -1,39 +1,15 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] changedetection-io: 0.45.7.3 -> 0.45.8.1
-Date: Thu, 30 Nov 2023 20:10:00 +0000
-Message-ID: <271272.patch.61f6b9af5e1e@nixpkgs.nixlore.dev>
-In-Reply-To: <271272@nixpkgs.nixlore.dev>
-References: <271272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.postcss-cli: improve meta.license
+Date: Thu, 30 Nov 2023 20:11:04 +0000
+Message-ID: <271242.merged.1701375064@nixpkgs.nixlore.dev>
+In-Reply-To: <271242@nixpkgs.nixlore.dev>
+References: <271242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271272/commits/61f6b9af5e1e651ec147f225d9e2001a5c14c5bc
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271242
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/changedetection-io/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/changedetection-io/default.nix b/pkgs/servers/web-apps/changedetection-io/default.nix
-index 142e83edbfe0..be97cf838e70 100644
---- a/pkgs/servers/web-apps/changedetection-io/default.nix
-+++ b/pkgs/servers/web-apps/changedetection-io/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "changedetection-io";
--  version = "0.45.7.3";
-+  version = "0.45.8.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "dgtlmoon";
-     repo = "changedetection.io";
-     rev = version;
--    hash = "sha256-axj23LEZgSNpwkVtXQ/2QZVbbV+xTpkf57ajYnqTGFA=";
-+    hash = "sha256-DRbqWcbk9fwFp/gSCbAqEv8ZhWsOOnBBXCK8jXT5HdY=";
-   };
- 
-   postPatch = ''
+Merged into master as 073a55f214ad69521307bb8dd29ca354b5b72c64.

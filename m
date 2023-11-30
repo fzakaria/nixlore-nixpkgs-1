@@ -1,44 +1,33 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] gn: apply disable-warnings-if-gcc13
-Date: Thu, 30 Nov 2023 04:14:31 +0000
-Message-ID: <271101.patch.16b4972e6eff@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] btor2tools: pin back to gcc12Stdenv
+Date: Thu, 30 Nov 2023 04:14:32 +0000
+Message-ID: <271101.patch.7c794e19969b@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/16b4972e6efffcc4f8d987d1d30d7547ae35b321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/7c794e19969b5948edd0f7599a80d3ab123c4056
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/gn/generic.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/build-managers/gn/generic.nix b/pkgs/development/tools/build-managers/gn/generic.nix
-index 4214bb822b99..bb72e4bb20b4 100644
---- a/pkgs/development/tools/build-managers/gn/generic.nix
-+++ b/pkgs/development/tools/build-managers/gn/generic.nix
-@@ -1,5 +1,6 @@
- { stdenv, lib, fetchgit, darwin, writeText
- , ninja, python3
-+, disable-warnings-if-gcc13
- , ...
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7f14d16f16f6..d3f2f86e2612 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39766,7 +39766,9 @@ with pkgs;
  
-@@ -17,7 +18,7 @@ let
-     #endif  // OUT_LAST_COMMIT_POSITION_H_
-   '';
+   avy = callPackage ../applications/science/logic/avy { };
  
--in stdenv.mkDerivation {
-+in disable-warnings-if-gcc13 (stdenv.mkDerivation {
-   pname = "gn-unstable";
-   inherit version;
+-  btor2tools = callPackage ../applications/science/logic/btor2tools { };
++  btor2tools = callPackage ../applications/science/logic/btor2tools {
++    stdenv = gcc12Stdenv;
++  };
  
-@@ -57,4 +58,4 @@ in stdenv.mkDerivation {
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ stesie matthewbauer primeos ];
-   };
--}
-+})
+   boolector = callPackage ../applications/science/logic/boolector {
+     stdenv = if stdenv.cc.isClang then overrideLibcxx llvmPackages_14.stdenv else stdenv;

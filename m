@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.zamg: 0.3.1 -> 0.3.3
-Date: Thu, 30 Nov 2023 07:27:28 +0000
-Message-ID: <271045.merged.1701329248@nixpkgs.nixlore.dev>
-In-Reply-To: <271045@nixpkgs.nixlore.dev>
-References: <271045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.clarifai-grpc: 9.10.5 -> 9.10.6
+Date: Thu, 30 Nov 2023 07:27:47 +0000
+Message-ID: <270571.r1756797608@nixpkgs.nixlore.dev>
+In-Reply-To: <270571@nixpkgs.nixlore.dev>
+References: <270571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271045
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270571#pullrequestreview-1756797608
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afc4429dfd310effc70841922618615b33bc2c32.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

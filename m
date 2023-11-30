@@ -1,16 +1,17 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: GDLauncher Carbon
-Date: Wed, 29 Nov 2023 23:13:02 +0000
-Message-ID: <269067.c1832848161@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2023 00:07:55 +0000
+Message-ID: <269067.c1832894020@nixpkgs.nixlore.dev>
 In-Reply-To: <269067@nixpkgs.nixlore.dev>
 References: <269067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269067#issuecomment-1832848161
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269067#issuecomment-1832894020
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source built problems might be because of the required API key as said in this section: https://github.com/gorilla-devs/GDLauncher-Carbon#a-quick-note
-I'm still slowly working on that package but there's very little reference in nixpkgs for packages built with pnpm so I get stuck a lot.
+Yeah unfortunately no one builder yet, but I think there just a few ones you can look at. I assume you already know this but definitely just search pnpm in nixpkgs, I think there's one that vesktop was based off of, that also used pnpm and Rust, like Carbon does.
+
+Hopefully we can get some amount of functionality without an API key, or perhaps we could get our own?

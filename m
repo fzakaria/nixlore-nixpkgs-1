@@ -1,69 +1,84 @@
 From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] rust-out-of-tree-module: init
-Date: Thu, 30 Nov 2023 16:16:05 +0000
-Message-ID: <271222.patch.aad4a047a084@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/tests/kernel-rust: init
+Date: Thu, 30 Nov 2023 16:16:06 +0000
+Message-ID: <271222.patch.7e05e1747c31@nixpkgs.nixlore.dev>
 In-Reply-To: <271222@nixpkgs.nixlore.dev>
 References: <271222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271222/commits/aad4a047a084d8bf63a7e3da3bb23704758dad9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271222/commits/7e05e1747c31080cbfd1847ca0cd36825622b3f8
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding this as an example and test whether the Rust support in the
-Linux kernel works.
 ---
- .../linux/rust-out-of-tree-module/default.nix | 28 +++++++++++++++++++
- pkgs/top-level/linux-kernels.nix              |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/kernel-rust.nix                   | 30 +++++++++++++++++++
+ .../linux/kernel/common-config.nix            |  4 +--
+ 3 files changed, 32 insertions(+), 3 deletions(-)
+ create mode 100644 nixos/tests/kernel-rust.nix
 
-diff --git a/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix b/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 09f33e35fc8d..77d6e48b5811 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -442,6 +442,7 @@ in {
+   kerberos = handleTest ./kerberos/default.nix {};
+   kernel-generic = handleTest ./kernel-generic.nix {};
+   kernel-latest-ath-user-regd = handleTest ./kernel-latest-ath-user-regd.nix {};
++  kernel-rust = runTestOn ["x86_64-linux"] ./kernel-rust.nix;
+   keter = handleTest ./keter.nix {};
+   kexec = handleTest ./kexec.nix {};
+   keycloak = discoverTests (import ./keycloak.nix);
+diff --git a/nixos/tests/kernel-rust.nix b/nixos/tests/kernel-rust.nix
 new file mode 100644
-index 000000000000..bc3b4a375d82
+index 000000000000..1763866bab03
 --- /dev/null
-+++ b/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, fetchFromGitHub, kernel, linuxHeaders, pahole }:
-+kernel.stdenv.mkDerivation {
-+  name = "rust-out-of-tree-module";
-+
-+  src = fetchFromGitHub {
-+    owner = "Rust-for-linux";
-+    repo = "rust-out-of-tree-module";
-+
-+    rev = "7addf9dafba795524f6179a557f7272ecbe1b165";
-+    hash = "sha256-Bj7WonZ499W/FajbxjM7yBkU9iTxTW7CrRbCSzWbsSc=";
++++ b/nixos/tests/kernel-rust.nix
+@@ -0,0 +1,30 @@
++{ pkgs, ... }: {
++  name = "kernel-rust";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ blitz ];
 +  };
 +
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+  makeFlags = kernel.makeFlags ++ [ "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" ];
++  nodes.machine = { config, pkgs, ... }:
++    {
++      boot.kernelPackages = pkgs.linuxPackages_6_6;
 +
-+  installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
-+  installTargets = [ "modules_install" ];
++      boot.extraModulePackages = [
++        config.boot.kernelPackages.rust-out-of-tree-module
++      ];
 +
-+  meta = {
-+    broken = !kernel.withRust;
-+    description = "A basic template for an out-of-tree Linux kernel module written in Rust";
-+    homepage = "https://github.com/Rust-for-Linux/rust-out-of-tree-module";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = [ lib.maintainers.blitz ];
-+    platforms = lib.platforms.linux;
-+  };
++      boot.kernelPatches = [
++        {
++          name = "Rust Support";
++          patch = null;
++          features = {
++            rust = true;
++          };
++        }
++      ];
++    };
 +
++  testScript = ''
++    machine.wait_for_unit("default.target")
++    machine.succeed("modprobe rust_out_of_tree")
++  '';
 +}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 1d4de9803bcf..fd7ba77838ed 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -460,6 +460,8 @@ in {
- 
-     facetimehd = callPackage ../os-specific/linux/facetimehd { };
- 
-+    rust-out-of-tree-module = if lib.versionAtLeast kernel.version "6.5" then callPackage ../os-specific/linux/rust-out-of-tree-module { } else null;
-+
-     tuxedo-keyboard = if lib.versionAtLeast kernel.version "4.14" then callPackage ../os-specific/linux/tuxedo-keyboard { } else null;
- 
-     jool = callPackage ../os-specific/linux/jool { };
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 927b012617b3..9737a522fb14 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -384,9 +384,7 @@ let
+     # of time to appear and this would hold up Linux kernel and Rust toolchain updates.
+     #
+     # Once Rust in the kernel has more users, we can reconsider enabling it by default.
+-    rust = optionalAttrs ((features.rust or false)
+-                          && versionAtLeast version "6.6"
+-                          && stdenv.hostPlatform.system == "x86_64-linux") {
++    rust = optionalAttrs ((features.rust or false) && versionAtLeast version "6.6") {
+       RUST = yes;
+       GCC_PLUGINS = no;
+     };

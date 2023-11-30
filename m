@@ -1,29 +1,15 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aba: 0.7.1 -> 0.8.0
-Date: Thu, 30 Nov 2023 16:17:34 +0000
-Message-ID: <265937.rc1410910401@nixpkgs.nixlore.dev>
-In-Reply-To: <265937.rc1410907153@nixpkgs.nixlore.dev>
-References: <265937@nixpkgs.nixlore.dev> <265937.rc1410907153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 23.1.7 -> 23.3.0, bump patches
+Date: Thu, 30 Nov 2023 16:28:00 +0000
+Message-ID: <265740.c1834110588@nixpkgs.nixlore.dev>
+In-Reply-To: <265740@nixpkgs.nixlore.dev>
+References: <265740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265937#discussion_r1410910401
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265740#issuecomment-1834110588
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ab/aba/package.nix b/pkgs/by-name/ab/aba/package.nix
-> @@ -16,29 +16,27 @@ rustPlatform.buildRustPackage {
-> [...]
->    preBuild = ''
->      justFlagsArray+=(
->        PREFIX=${builtins.placeholder "out"}
->        MANIFEST_OPTS="--frozen --locked --profile=release"
-> -      INSTALL_OPTS=--no-track
-> +      INSTALL_OPTS="--no-track"
->      )
->    '';
-
-~None. Gonna make a force-push with `justFlags` instead.~
-
-Actually, `MANIFEST_OPTS` must be set here because of the spaces in it. Would it be preferable to set the other flags on `justFlags`?
+@colemickens could you add a comment in default.nix describing what the OpenCL patch does? The patch itself isn't very obvious to me. Same for the cache dir patch, since this commit drops the original commit message from the patch file.

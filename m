@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inlyne: 0.3.1 -> 0.3.2
-Date: Thu, 30 Nov 2023 02:13:25 +0000
-Message-ID: <270716.c1832995418@nixpkgs.nixlore.dev>
-In-Reply-To: <270716@nixpkgs.nixlore.dev>
-References: <270716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.24.2 -> 1.29.0
+Date: Thu, 30 Nov 2023 02:14:33 +0000
+Message-ID: <270683.merged.1701310473@nixpkgs.nixlore.dev>
+In-Reply-To: <270683@nixpkgs.nixlore.dev>
+References: <270683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270716#issuecomment-1832995418
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270683
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #271086
+Merged into master as 7c3465365c59d801d484779aaac4835c67f8c9c4.

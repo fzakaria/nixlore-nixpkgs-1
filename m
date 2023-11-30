@@ -1,15 +1,20 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] bisq-desktop: 1.9.12 -> 1.9.14
-Date: Thu, 30 Nov 2023 13:31:25 +0000
-Message-ID: <271094.c1833791484@nixpkgs.nixlore.dev>
-In-Reply-To: <271094@nixpkgs.nixlore.dev>
-References: <271094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] svg2pdf: 0.9.0 -> 0.9.1
+Date: Thu, 30 Nov 2023 13:36:26 +0000
+Message-ID: <271188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271094#issuecomment-1833791484
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271188
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. I tested it with: `nix build https://github.com/NixOS/nixpkgs/archive/backport-270234-to-release-23.11.tar.gz#bisq-desktop`
+Bot-based backport to `release-23.11`, triggered by a label in #270954.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271188
+base-commit: 7c0bc109be096f752b9f58ffb3312e1bb94fc8e5

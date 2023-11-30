@@ -1,31 +1,31 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] pycrypto: disable-warnings-if-gcc13
-Date: Thu, 30 Nov 2023 04:14:20 +0000
-Message-ID: <271101.patch.1e4609542e33@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] efivar: disable-warnings-if-gcc13
+Date: Thu, 30 Nov 2023 04:14:21 +0000
+Message-ID: <271101.patch.d00fbb4eded5@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/1e4609542e33b6bca9e3e0dfd030f1f3db8da2ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/d00fbb4eded5b68b90f81ebafb674c660f2b18fb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 +-
+ pkgs/top-level/all-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 861093d22a3a..8ffa25e0375b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9957,7 +9957,7 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3c843b7d19b1..11352816b709 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7954,7 +7954,7 @@ with pkgs;
  
-   pycron = callPackage ../development/python-modules/pycron { };
+   efibootmgr = callPackage ../tools/system/efibootmgr { };
  
--  pycrypto = callPackage ../development/python-modules/pycrypto { };
-+  pycrypto = pkgs.disable-warnings-if-gcc13 (callPackage ../development/python-modules/pycrypto { });
+-  efivar = callPackage ../tools/system/efivar { };
++  efivar = disable-warnings-if-gcc13 (callPackage ../tools/system/efivar { });
  
-   pycryptodome = callPackage ../development/python-modules/pycryptodome { };
+   eget = callPackage ../tools/misc/eget { };
  

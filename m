@@ -1,43 +1,15 @@
-From: "kilianar" <mail@kilianar.de>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] broot: 1.28.1 -> 1.29.0
-Date: Thu, 30 Nov 2023 13:30:23 +0000
-Message-ID: <271187.patch.ef7ab764f90f@nixpkgs.nixlore.dev>
-In-Reply-To: <271187@nixpkgs.nixlore.dev>
-References: <271187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] bisq-desktop: 1.9.12 -> 1.9.14
+Date: Thu, 30 Nov 2023 13:31:25 +0000
+Message-ID: <271094.c1833791484@nixpkgs.nixlore.dev>
+In-Reply-To: <271094@nixpkgs.nixlore.dev>
+References: <271094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271187/commits/ef7ab764f90f8c335e67aa56f56265aa3f05e70c
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271094#issuecomment-1833791484
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Canop/broot/releases/tag/v1.29.0
----
- pkgs/tools/misc/broot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index 91fc20857b90..afa31e2feaf1 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -17,16 +17,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "1.28.1";
-+  version = "1.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-zq63PfKVcCLudsIBugGQIozG4Ve4vgBwYz0ID5k1J5o=";
-+    hash = "sha256-Wx+hUm0y7w0+IYtaRE5X/5Ra37mMEMEliYFbl7c03Ww=";
-   };
- 
--  cargoHash = "sha256-jjov7kW6iH+Tfi5XBjMFbRk0a4HRYZ7pWm+Aa0hUndM=";
-+  cargoHash = "sha256-7B5Uxr1SsAx+mRpvQPSW7pemxp11WngEIK6vF2cbzh4=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Looks good to me. I tested it with: `nix build https://github.com/NixOS/nixpkgs/archive/backport-270234-to-release-23.11.tar.gz#bisq-desktop`

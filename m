@@ -1,15 +1,17 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: add passthru.updateScript
-Date: Thu, 30 Nov 2023 01:52:31 +0000
-Message-ID: <266464.c1832979192@nixpkgs.nixlore.dev>
-In-Reply-To: <266464@nixpkgs.nixlore.dev>
-References: <266464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `nix`: check fallback paths
+Date: Thu, 30 Nov 2023 08:33:26 +0000
+Message-ID: <266347.c1833315628@nixpkgs.nixlore.dev>
+In-Reply-To: <266347@nixpkgs.nixlore.dev>
+References: <266347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266464#issuecomment-1832979192
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266347#issuecomment-1833315628
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I wonder what to do with this with #270804 being merged without approval and this PR containing a commit adding a passtrhu update-script.
+> roberth dismissed amjoseph-nixpkgs' review 2 weeks ago
+
+:hankey:

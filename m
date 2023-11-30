@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django-import-export: 3.3.1 -> 3.3.3
-Date: Thu, 30 Nov 2023 21:57:26 +0000
-Message-ID: <271291.patch.b1e74538b77c@nixpkgs.nixlore.dev>
-In-Reply-To: <271291@nixpkgs.nixlore.dev>
-References: <271291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] {,ungoogled-}chromium: 119.0.6045.159 -> 119.0.6045.199
+Date: Thu, 30 Nov 2023 22:05:50 +0000
+Message-ID: <271292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271291/commits/b1e74538b77cf206829dcf26db0b8436f70876cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271292
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-import-export/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #271033.
 
-diff --git a/pkgs/development/python-modules/django-import-export/default.nix b/pkgs/development/python-modules/django-import-export/default.nix
-index 5f68c82b1f56..33e74e3c70f8 100644
---- a/pkgs/development/python-modules/django-import-export/default.nix
-+++ b/pkgs/development/python-modules/django-import-export/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-import-export";
--  version = "3.3.1";
-+  version = "3.3.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "django-import-export";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-9eFBFTx+M28tbIKflldvDJW1po5ht/5FBX5ImfHGFuk=";
-+    hash = "sha256-pV8esZBK1ne2Cl0NBejEi2wLu7HbqTnKG16MU/gl4Ig=";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271292
+base-commit: 3d3cce2b4c433fe2916c2902be5b31cc600b7159

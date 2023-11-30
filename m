@@ -1,42 +1,17 @@
-From: "Lena" <126529524+acuteenvy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.38.2 -> 1.38.4
-Date: Thu, 30 Nov 2023 23:36:42 +0000
-Message-ID: <271311.patch.330c1bdbbd2c@nixpkgs.nixlore.dev>
-In-Reply-To: <271311@nixpkgs.nixlore.dev>
-References: <271311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libva: add test for pkg-config definitions
+Date: Thu, 30 Nov 2023 23:36:48 +0000
+Message-ID: <271250.r1758680305@nixpkgs.nixlore.dev>
+In-Reply-To: <271250@nixpkgs.nixlore.dev>
+References: <271250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271311/commits/330c1bdbbd2ca56295508d9baeef2065f5084429
-X-GitHub-Login: acuteenvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271250#pullrequestreview-1758680305
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 27303fb86020..09d266ff9737 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.38.2";
-+  version = "1.38.4";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-DLVeI1pnHpUya8muVUP6VNXiLmlaedOOPPef3tHNOng=";
-+    hash = "sha256-Jve2aKfnWZotgzfzUJ+ez+9sainmQiUg3x8FIWnr6/o=";
-   };
- 
--  cargoHash = "sha256-qTvPpUBinPm3eQ5PLcqdCcZEG5Q6kGyt35mL914K9jk=";
-+  cargoHash = "sha256-pDDi0Xm1o61Ng308MeTVoVp+cYVFt34Kh4sj2idH+9s=";
- 
-   postPatch = ''
-     # upstream uses lld on aarch64-darwin for faster builds
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

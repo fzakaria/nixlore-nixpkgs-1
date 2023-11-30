@@ -1,15 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sml: init at 1.1.9
-Date: Thu, 30 Nov 2023 15:52:47 +0000
-Message-ID: <270685.closed.1701359567@nixpkgs.nixlore.dev>
-In-Reply-To: <270685@nixpkgs.nixlore.dev>
-References: <270685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ngx: 1.17.4 -> 2.0.1
+Date: Thu, 30 Nov 2023 16:31:02 +0000
+Message-ID: <271025.r1757893070@nixpkgs.nixlore.dev>
+In-Reply-To: <271025@nixpkgs.nixlore.dev>
+References: <271025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270685
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271025#pullrequestreview-1757893070
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+[v2.0.1](https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.0.1) has just been released.

@@ -1,34 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python311Packages.playwright: manually add version file
-Date: Thu, 30 Nov 2023 16:40:52 +0000
-Message-ID: <271225.patch.1843618d4861@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python311Packages.jupyterhub: add jupyter team as maintainers
+Date: Thu, 30 Nov 2023 16:40:53 +0000
+Message-ID: <271225.patch.35f4c6b9b17d@nixpkgs.nixlore.dev>
 In-Reply-To: <271225@nixpkgs.nixlore.dev>
 References: <271225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271225/commits/1843618d4861d1e6b36f544fa63a7acd28af3dc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271225/commits/35f4c6b9b17dd649db038171729b715b0064283a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise jupyterhub fails to build with
-
-    ModuleNotFoundError: No module named 'playwright._repo_version'
 ---
- pkgs/development/python-modules/playwright/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/jupyterhub/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-index 004930491a39..575ffeff5a6b 100644
---- a/pkgs/development/python-modules/playwright/default.nix
-+++ b/pkgs/development/python-modules/playwright/default.nix
-@@ -55,6 +55,8 @@ buildPythonPackage rec {
-       --replace 'requires = ["setuptools==68.2.2", "setuptools-scm==8.0.4", "wheel==0.41.2", "auditwheel==5.4.0"]' \
-                 'requires = ["setuptools", "setuptools-scm", "wheel", "auditwheel"]' \
-       --replace 'version_file = "playwright/_repo_version.py"' ""
-+    # FIXME version_file is available in setuptools-scm>=8.0.0
-+    echo "__version__ = version = '${version}'" > playwright/_repo_version.py
- 
-     # Skip trying to download and extract the driver.
-     # This is done manually in postInstall instead.
+diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
+index 626130398121..5f298922cfe6 100644
+--- a/pkgs/development/python-modules/jupyterhub/default.nix
++++ b/pkgs/development/python-modules/jupyterhub/default.nix
+@@ -205,6 +205,7 @@ buildPythonPackage rec {
+     homepage = "https://jupyter.org/";
+     changelog = "https://github.com/jupyterhub/jupyterhub/blob/${version}/docs/source/reference/changelog.md";
+     license = licenses.bsd3;
++    maintainers = teams.jupyter.members;
+     # darwin: E   OSError: dlopen(/nix/store/43zml0mlr17r5jsagxr00xxx91hz9lky-openpam-20170430/lib/libpam.so, 6): image not found
+     broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+   };

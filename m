@@ -1,17 +1,30 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auctex: 12.3 -> 13.2
-Date: Thu, 30 Nov 2023 07:00:47 +0000
-Message-ID: <270810.r1756760677@nixpkgs.nixlore.dev>
-In-Reply-To: <270810@nixpkgs.nixlore.dev>
-References: <270810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkbootimage: init at 2.3-unstable-2022-05-26
+Date: Thu, 30 Nov 2023 07:06:27 +0000
+Message-ID: <270950.rc1410236875@nixpkgs.nixlore.dev>
+In-Reply-To: <270950@nixpkgs.nixlore.dev>
+References: <270950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270810#pullrequestreview-1756760677
-X-GitHub-Login: slotThe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270950#discussion_r1410236875
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/mkbootimage/default.nix b/pkgs/tools/misc/mkbootimage/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +, fetchFromGitHub
+> +, libelf
+> +, pcre
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "mkbootimage";
+> +  version = "2.3dev";
 
-Reviewed-by: slotThe <slotThe@users.noreply.github.com>
+```suggestion
+  version = "2.3-unstable-2022-05-26";
+```
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming

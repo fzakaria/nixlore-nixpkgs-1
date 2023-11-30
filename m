@@ -1,22 +1,44 @@
 From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation: Flutter Flake
-Date: Thu, 30 Nov 2023 13:15:30 +0000
-Message-ID: <267263.c1833766914@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2023 13:17:17 +0000
+Message-ID: <267263.c1833769682@nixpkgs.nixlore.dev>
 In-Reply-To: <267263@nixpkgs.nixlore.dev>
 References: <267263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267263#issuecomment-1833766914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267263#issuecomment-1833769682
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+If it could help someone, here is a config which accepts all the android sdk licenses for flutter : 
+```nix
+pkgs.androidenv.composeAndroidPackages {
+          toolsVersion = "26.1.1";
+          platformToolsVersion = "33.0.3";
+          buildToolsVersions = [ buildToolsVersionForAapt2 ];
+          includeEmulator = false;
+          emulatorVersion = "34.1.9";
+          platformVersions = [ "28" "29" "30" "31" ];
+          includeSources = false;
+          includeSystemImages = false;
+          systemImageTypes = [ "google_apis_playstore" ];
+          abiVersions = [ "armeabi-v7a" "arm64-v8a" ];
+          cmakeVersions = [ "3.10.2" ];
+          includeNDK = true;
+          ndkVersions = [ "22.0.7026061" ];
+          useGoogleAPIs = false;
+          useGoogleTVAddOns = false;
+        extraLicenses = [
+          "android-googletv-license"
+          "android-sdk-arm-dbt-license"
+          "android-sdk-license"
+          "android-sdk-preview-license"
+          "google-gdk-license"
+          "intel-android-extra-license"
+          "intel-android-sysimage-license"
+          "mips-android-sysimage-license"            
+       ];
+        };
 ```
-ll /nix/store/ygxvbchm0q2dilfakgvy6srjvkxma26p-androidsdk/libexec/android-sdk/platforms
-lrwxrwxrwx root root 109 B Thu Jan  1 01:00:01 1970  android-28 ⇒ /nix/store/rh4jnhyyhjfx0crkmziy1fl97d7jfbcs-android-sdk-platforms-28/libexec/android-sdk/platforms/android-28
-lrwxrwxrwx root root 109 B Thu Jan  1 01:00:01 1970  android-29 ⇒ /nix/store/9kz3pnpf8dzk60v70w8gg68j26q6jv72-android-sdk-platforms-29/libexec/android-sdk/platforms/android-29
-lrwxrwxrwx root root 109 B Thu Jan  1 01:00:01 1970  android-30 ⇒ /nix/store/55hzcl7qqyw0qfsgpzbkqa2760s19qks-android-sdk-platforms-30/libexec/android-sdk/platforms/android-30
-lrwxrwxrwx root root 109 B Thu Jan  1 01:00:01 1970  android-31 ⇒ /nix/store/jrx532hp58paijacx1pb0cnii5m87spq-android-sdk-platforms-31/libexec/android-sdk/platforms/android-31
-```
-Strangely, I have much more

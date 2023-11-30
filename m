@@ -1,44 +1,74 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qrtool: 0.8.4 -> 0.8.5
-Date: Thu, 30 Nov 2023 17:21:03 +0000
-Message-ID: <271234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qrtool: 0.8.4 -> 0.8.5
+Date: Thu, 30 Nov 2023 17:21:04 +0000
+Message-ID: <271234.patch.6b20d38e0126@nixpkgs.nixlore.dev>
+In-Reply-To: <271234@nixpkgs.nixlore.dev>
+References: <271234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271234/commits/6b20d38e0126b5fbc95fb34b9d7c9006e415cf2d
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+I added `asciidoctor` to the nativeBuildInputs as I saw warnings that it
+wasn't found as I built the tool.
 
-https://github.com/sorairolake/qrtool/compare/v0.8.4...v0.8.5
+I also stopped using `rec` syntax as the nixpkgs manual recommends
+[against it](https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes).
 
-## Things done
-
-Updated to the [0.8.5 tag](https://github.com/sorairolake/qrtool/tree/v0.8.5). I also added in the man pages and shell completions from the project, as I've just now learned how to do that.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+However, `rustPlatform.buildRustPackage` doesn't allow the use of
+`mkDerivation (finalAttrs: {` form, so it's just a simple `let` binding
+here.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271234
-base-commit: 637577f1bb470621820900dcbc3ceef400d37f65
+ pkgs/by-name/qr/qrtool/package.nix | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
+index 32cf7960825b..182bd1a4ea57 100644
+--- a/pkgs/by-name/qr/qrtool/package.nix
++++ b/pkgs/by-name/qr/qrtool/package.nix
+@@ -2,27 +2,31 @@
+ , stdenv
+ , fetchFromGitHub
+ , rustPlatform
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "qrtool";
+-  version = "0.8.4";
++, asciidoctor
++}: let
++  name = "qrtool";
++  version = "0.8.5";
++in rustPlatform.buildRustPackage {
++  pname = name;
++  inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "sorairolake";
+-    repo = "qrtool";
++    repo = name;
+     rev = "v${version}";
+-    sha256 = "sha256-FoWUGhNfVILpYxmsnSzRIM1+R9/xFxCF7W1sdiHaAiA=";
++    sha256 = "sha256-jrvNZGO1VIDo6Mz3NKda1C7qZUtF9T00CAFK8yoGWjc=";
+   };
+ 
+-  cargoSha256 = "sha256-mtejnHCkN2krgFAneyyBpvbv5PZO3GigM2DJqrbHim4=";
++  cargoSha256 = "sha256-JOnvlabCr3fZsIIRc2qTjf50Ga83zL8Aoo2sqzMBs7g=";
++
++  nativeBuildInputs = [ asciidoctor ];
+ 
+   meta = with lib; {
+     maintainers = with maintainers; [ philiptaron ];
+     description = "An utility for encoding or decoding QR code";
+     license = licenses.asl20;
+-    homepage = "https://sorairolake.github.io/qrtool/book/index.html";
+-    changelog = "https://sorairolake.github.io/qrtool/book/changelog.html";
+-    mainProgram = "qrtool";
++    homepage = "https://sorairolake.github.io/${name}/book/index.html";
++    changelog = "https://sorairolake.github.io/${name}/book/changelog.html";
++    mainProgram = name;
+   };
+ }

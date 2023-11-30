@@ -1,38 +1,67 @@
 From: "RGBCube" <RGBCube@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add RGBCube
-Date: Thu, 30 Nov 2023 20:49:24 +0000
-Message-ID: <271281.patch.889aaed09dd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] material-cursors: init at 2023-11-30
+Date: Thu, 30 Nov 2023 20:49:25 +0000
+Message-ID: <271281.patch.98c619e4174e@nixpkgs.nixlore.dev>
 In-Reply-To: <271281@nixpkgs.nixlore.dev>
 References: <271281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271281/commits/889aaed09dd8691b4fb88792b796fc544dc51f2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271281/commits/98c619e4174eef873a0eabbd4d59ea38de53d3da
 X-GitHub-Login: RGBCube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/ma/material-cursors/package.nix | 42 ++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ma/material-cursors/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1abc5c1d9c2e..b9ebf2d679b2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15292,6 +15292,15 @@
-     githubId = 44014925;
-     name = "Rexx Larsson";
-   };
-+  RGBCube = {
-+    name = "RGBCube";
-+    email = "rgbsphere+nixpkgs@gmail.com";
-+    github = "RGBCube";
-+    githubId = 78925721;
-+    keys = [{
-+      fingerprint = "jPaU3Vpm/GN0tUuDg72n2+bd9dDMWe4bnKM325eP7eI";
-+    }];
+diff --git a/pkgs/by-name/ma/material-cursors/package.nix b/pkgs/by-name/ma/material-cursors/package.nix
+new file mode 100644
+index 000000000000..d3d7c63672cc
+--- /dev/null
++++ b/pkgs/by-name/ma/material-cursors/package.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, inkscape
++, xcursorgen
++}:
++
++stdenvNoCC.mkDerivation {
++  pname   = "material-cursors";
++  version = "unstable-2023-11-30";
++
++  src = fetchFromGitHub {
++    owner = "varlesh";
++    repo = "material-cursors";
++    rev = "2a5f302fefe04678c421473bed636b4d87774b4a";
++    hash = "sha256-uC2qx3jF4d2tGLPnXEpogm0vyC053MvDVVdVXX8AZ60=";
 +  };
-   rgnns = {
-     email = "jglievano@gmail.com";
-     github = "rgnns";
++
++  nativeBuildInputs = [
++    inkscape
++    xcursorgen
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    # Silences the inkscape warning spam.
++    HOME=$(pwd) bash build.sh 2> /dev/null
++
++    runHook postBuild
++  '';
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  meta = {
++    description = "Material cursors for Linux";
++    homepage = "https://github.com/varlesh/material-cursors";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ RGBCube ];
++  };
++}

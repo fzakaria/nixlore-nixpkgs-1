@@ -1,35 +1,31 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] waylandpp: pin back to gcc12Stdenv
-Date: Thu, 30 Nov 2023 04:15:05 +0000
-Message-ID: <271101.patch.e0952b38b3c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] opencollada: disable-warnings-if-gcc13
+Date: Thu, 30 Nov 2023 04:15:06 +0000
+Message-ID: <271101.patch.309092e5d249@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/e0952b38b3c1c5ab026339bd1eb7456704416cc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/309092e5d2493665aadf4361afc7bc6911f56256
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b4053f8a90f6..b79461620289 100644
+index b79461620289..185aa95f6bbf 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25617,9 +25617,10 @@ with pkgs;
+@@ -24364,7 +24364,7 @@ with pkgs;
  
-   wayland-protocols = callPackage ../development/libraries/wayland/protocols.nix { };
+   opencl-clhpp = callPackage ../development/libraries/opencl-clhpp { };
  
--  waylandpp = disable-warnings-if-gcc13 (callPackage ../development/libraries/waylandpp {
-+  waylandpp = callPackage ../development/libraries/waylandpp {
-     graphviz = graphviz-nox;
--  });
-+    stdenv = gcc12Stdenv;
-+  };
+-  opencollada = callPackage ../development/libraries/opencollada { };
++  opencollada = disable-warnings-if-gcc13 (callPackage ../development/libraries/opencollada { });
  
-   wcslib = callPackage ../development/libraries/science/astronomy/wcslib { };
+   opencore-amr = callPackage ../development/libraries/opencore-amr { };
  

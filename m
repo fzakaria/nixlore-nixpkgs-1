@@ -1,75 +1,24 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qrtool: use `rustPlatform.buildRustPackage rec {`
-Date: Thu, 30 Nov 2023 17:21:06 +0000
-Message-ID: <271234.patch.f5100278dfdc@nixpkgs.nixlore.dev>
-In-Reply-To: <271234@nixpkgs.nixlore.dev>
-References: <271234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.html5-parser: 0.4.11 -> 0.4.12
+Date: Thu, 30 Nov 2023 17:23:32 +0000
+Message-ID: <271232.c1834211204@nixpkgs.nixlore.dev>
+In-Reply-To: <271232@nixpkgs.nixlore.dev>
+References: <271232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271234/commits/f5100278dfdce0dfa95f23513e6ff300a832125c
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271232#issuecomment-1834211204
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rather than `let ... in` syntax per feedback from @atalii
----
- pkgs/by-name/qr/qrtool/package.nix | 29 ++++++++++++++---------------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+Result of `nixpkgs-review pr 271232` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
-index 31bc57b89ee3..6c9bd6982fd4 100644
---- a/pkgs/by-name/qr/qrtool/package.nix
-+++ b/pkgs/by-name/qr/qrtool/package.nix
-@@ -4,16 +4,15 @@
- , rustPlatform
- , asciidoctor
- , installShellFiles
--}: let
--  name = "qrtool";
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "qrtool";
-   version = "0.8.5";
--in rustPlatform.buildRustPackage {
--  pname = name;
--  inherit version;
- 
-   src = fetchFromGitHub {
-     owner = "sorairolake";
--    repo = name;
-+    repo = "qrtool";
-     rev = "v${version}";
-     sha256 = "sha256-jrvNZGO1VIDo6Mz3NKda1C7qZUtF9T00CAFK8yoGWjc=";
-   };
-@@ -24,20 +23,20 @@ in rustPlatform.buildRustPackage {
- 
-   postInstall = ''
-     # Built by ./build.rs using `asciidoctor`
--    installManPage ./target/*/release/build/${name}*/out/*.?
-+    installManPage ./target/*/release/build/qrtool*/out/*.?
- 
--    installShellCompletion --cmd ${name} \
--      --bash <($out/bin/${name} --generate-completion bash) \
--      --fish <($out/bin/${name} --generate-completion fish) \
--      --zsh <($out/bin/${name} --generate-completion zsh)
-+    installShellCompletion --cmd qrtool \
-+      --bash <($out/bin/qrtool --generate-completion bash) \
-+      --fish <($out/bin/qrtool --generate-completion fish) \
-+      --zsh <($out/bin/qrtool --generate-completion zsh)
-   '';
- 
-   meta = with lib; {
-     maintainers = with maintainers; [ philiptaron ];
--    description = "An utility for encoding or decoding QR code";
-+    description = "A utility for encoding and decoding QR code images";
-     license = licenses.asl20;
--    homepage = "https://sorairolake.github.io/${name}/book/index.html";
--    changelog = "https://sorairolake.github.io/${name}/book/changelog.html";
--    mainProgram = name;
-+    homepage = "https://sorairolake.github.io/qrtool/book/index.html";
-+    changelog = "https://sorairolake.github.io/qrtool/book/changelog.html";
-+    mainProgram = "qrtool";
-   };
- }
+  6 packages built:
+
+- calibre
+- python310Packages.html5-parser
+- python310Packages.html5-parser.dist
+- python311Packages.html5-parser
+- python311Packages.html5-parser.dist
+- unbook

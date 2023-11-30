@@ -1,29 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {libqalculate, qalculate-gtk, qalculate-qt}: 4.8.1 -> 4.9.0
-Date: Thu, 30 Nov 2023 08:39:11 +0000
-Message-ID: <271142.rc1410329966@nixpkgs.nixlore.dev>
-In-Reply-To: <271142.patch.90a5c36a854f@nixpkgs.nixlore.dev>
-References: <271142@nixpkgs.nixlore.dev> <271142.patch.90a5c36a854f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-23.11]_coqPackages.gaia:_1.15_?= =?utf-8?q?=E2=86=92_1.17?=
+Date: Thu, 30 Nov 2023 08:40:36 +0000
+Message-ID: <271150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271142#discussion_r1410329966
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271150
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
-> @@ -18,13 +18,13 @@
-> [...]
-> +  version = "4.9.0";
->  
->    src = fetchFromGitHub {
->      owner = "qalculate";
->      repo = "libqalculate";
->      rev = "v${finalAttrs.version}";
-> -    sha256 = "sha256-4WqKlwVf4/ixVr98lPFVfNL6EOIfHHfL55xLsYqxkhY=";
-> +    sha256 = "sha256-6W65dg2pZeio3ZVgVLQZrz/eReYcPiYf52zjcaRfE8E=";
+Bot-based backport to `release-23.11`, triggered by a label in #270560.
 
-```suggestion
-    hash = "sha256-6W65dg2pZeio3ZVgVLQZrz/eReYcPiYf52zjcaRfE8E=";
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271150
+base-commit: d31e4e801641afaa5105fcd044d638a2b8ac546f

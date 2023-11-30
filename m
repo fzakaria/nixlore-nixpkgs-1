@@ -1,58 +1,216 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] In-kernel Rust on Linux (Optional)
-Date: Thu, 30 Nov 2023 16:16:02 +0000
-Message-ID: <271222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] linux_6_6: build with rust support
+Date: Thu, 30 Nov 2023 16:16:03 +0000
+Message-ID: <271222.patch.46bb06731e27@nixpkgs.nixlore.dev>
+In-Reply-To: <271222@nixpkgs.nixlore.dev>
+References: <271222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271222/commits/46bb06731e27df03d4b4b6f05e96080d56cb6bf2
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This MR adds optional and experimental Rust support for Linux kernels. It supersedes #234311. With this PR, you can use Rust support in Linux 6.6 and 6.7-rc2 (with the bindgen update mentioned below), if you opt-in to it via kernel features.
-
-I've chosen the opt-in approach for now, because after a kernel or rustc updates, we might need to go hunt for patches and failure to find some should not block either Linux or rustc updates. But with this support, it should be vastly easier for people to experiment with Rust support already.
-
-To make `linux_testing` work, we also need a bindgen update:
-
-- ~~#271407~~
-  - #255631
-
-Because in previous incarnations of Rust support, we had the issue that Rust support was silently broken, I've also added the official out-of-tree Rust module as a test. Now you can test everything end-to-end.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Rebased-by: Julian Stecklina <julian.stecklina@cyberus-technology.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271222
-base-commit: b59979cb8d53dee074ed78b1959b5f9baec14b05
+ .../linux/kernel/common-config.nix            |  3 ++
+ pkgs/os-specific/linux/kernel/generic.nix     | 13 +++++-
+ .../linux/kernel/manual-config.nix            | 43 +++++++++++--------
+ pkgs/os-specific/linux/kernel/patches.nix     | 23 ++++++++++
+ pkgs/top-level/linux-kernels.nix              |  2 +
+ 5 files changed, 64 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 4b38ffc5069c..730bd56b6548 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -1061,6 +1061,9 @@ let
+     } // optionalAttrs (versionAtLeast version "5.4" && stdenv.hostPlatform.system == "x86_64-linux") {
+       CHROMEOS_LAPTOP = module;
+       CHROMEOS_PSTORE = module;
++    } // optionalAttrs (versionAtLeast version "6.3" && stdenv.hostPlatform.system == "x86_64-linux") {
++      RUST = yes;
++      GCC_PLUGINS = no;
+     };
+   };
+ in
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index df67005dd816..7fc90ace2624 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -9,6 +9,9 @@
+ , pahole
+ , lib
+ , stdenv
++, rustc
++, rustPlatform
++, rust-bindgen
+ 
+ , # The kernel source tarball.
+   src
+@@ -117,6 +120,8 @@ let
+         map ({extraConfig ? "", ...}: extraConfig) kernelPatches;
+     in lib.concatStringsSep "\n" ([baseConfigStr] ++ configFromPatches);
+ 
++  withRust = ((configfile.moduleStructuredConfig.settings.RUST or {}).tristate or null) == "y";
++
+   configfile = stdenv.mkDerivation {
+     inherit ignoreConfigErrors autoModules preferBuiltin kernelArch extraMakeFlags;
+     pname = "linux-config";
+@@ -130,7 +135,11 @@ let
+     depsBuildBuild = [ buildPackages.stdenv.cc ];
+     nativeBuildInputs = [ perl gmp libmpc mpfr ]
+       ++ lib.optionals (lib.versionAtLeast version "4.16") [ bison flex ]
+-      ++ lib.optional (lib.versionAtLeast version "5.2") pahole;
++      ++ lib.optional (lib.versionAtLeast version "5.2") pahole
++      ++ lib.optionals withRust [ rust-bindgen rustc ]
++    ;
++
++    RUST_LIB_SRC = lib.optionalString withRust rustPlatform.rustLibSrc;
+ 
+     platformName = stdenv.hostPlatform.linux-kernel.name;
+     # e.g. "defconfig"
+@@ -202,7 +211,7 @@ let
+     inherit kernelPatches randstructSeed extraMakeFlags extraMeta configfile;
+     pos = builtins.unsafeGetAttrPos "version" args;
+ 
+-    config = { CONFIG_MODULES = "y"; CONFIG_FW_LOADER = "m"; };
++    config = { CONFIG_MODULES = "y"; CONFIG_FW_LOADER = "m"; } // lib.optionalAttrs withRust { CONFIG_RUST = "y"; };
+   } // lib.optionalAttrs (modDirVersion != null) { inherit modDirVersion; });
+ 
+   passthru = basicArgs // {
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 2ba31fbc9789..baf0231f13e1 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
+ , libelf, cpio, elfutils, zstd, python3Minimal, zlib, pahole, kmod, ubootTools
+ , fetchpatch
++, rustc, rust-bindgen, rustPlatform
+ }:
+ 
+ let
+@@ -56,15 +57,6 @@ let
+   inherit (lib)
+     hasAttr getAttr optional optionals optionalString optionalAttrs maintainers platforms;
+ 
+-  # Dependencies that are required to build kernel modules
+-  moduleBuildDependencies = [
+-    pahole
+-    perl
+-    libelf
+-    # module makefiles often run uname commands to find out the kernel version
+-    (buildPackages.deterministic-uname.override { inherit modDirVersion; })
+-  ] ++ optional (lib.versionAtLeast version "5.13") zstd;
+-
+   drvAttrs = config_: kernelConf: kernelPatches: configfile:
+     let
+       config = let attrName = attr: "CONFIG_" + attr; in {
+@@ -84,14 +76,27 @@ let
+       } // config_;
+ 
+       isModular = config.isYes "MODULES";
++      withRust = config.isYes "RUST";
+ 
+       buildDTBs = kernelConf.DTB or false;
+ 
++      # Dependencies that are required to build kernel modules
++      moduleBuildDependencies = [
++        pahole
++        perl
++        libelf
++        # module makefiles often run uname commands to find out the kernel version
++        (buildPackages.deterministic-uname.override { inherit modDirVersion; })
++      ]
++      ++ optional (lib.versionAtLeast version "5.13") zstd
++      ++ optionals withRust [ rustc rust-bindgen ]
++      ;
++
+     in (optionalAttrs isModular { outputs = [ "out" "dev" ]; }) // {
+       passthru = rec {
+         inherit version modDirVersion config kernelPatches configfile
+           moduleBuildDependencies stdenv;
+-        inherit isZen isHardened isLibre;
++        inherit isZen isHardened isLibre withRust;
+         isXen = lib.warn "The isXen attribute is deprecated. All Nixpkgs kernels that support it now have Xen enabled." true;
+         baseVersion = lib.head (lib.splitString "-rc" version);
+         kernelOlder = lib.versionOlder baseVersion;
+@@ -100,6 +105,16 @@ let
+ 
+       inherit src;
+ 
++      depsBuildBuild = [ buildPackages.stdenv.cc ];
++      nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr zstd python3Minimal kmod ubootTools ]
++                          ++ optional  (lib.versionOlder version "5.8") libelf
++                          ++ optionals (lib.versionAtLeast version "4.16") [ bison flex ]
++                          ++ optionals (lib.versionAtLeast version "5.2")  [ cpio pahole zlib ]
++                          ++ optional  (lib.versionAtLeast version "5.8")  elfutils
++                          ++ optionals withRust [ rustc rust-bindgen ];
++
++      RUST_LIB_SRC = lib.optionalString withRust rustPlatform.rustLibSrc;
++
+       patches =
+         map (p: p.patch) kernelPatches
+         # Required for deterministic builds along with some postPatch magic.
+@@ -363,14 +378,6 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPat
+ 
+   enableParallelBuilding = true;
+ 
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr zstd python3Minimal kmod ubootTools ]
+-      ++ optional  (lib.versionOlder version "5.8") libelf
+-      ++ optionals (lib.versionAtLeast version "4.16") [ bison flex ]
+-      ++ optionals (lib.versionAtLeast version "5.2")  [ cpio pahole zlib ]
+-      ++ optional  (lib.versionAtLeast version "5.8")  elfutils
+-      ;
+-
+   hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" "pie" ];
+ 
+   # Absolute paths for compilers avoid any PATH-clobbering issues.
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index 5d4ebc214dc7..7c5c5c324714 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -65,4 +65,27 @@
+     name = "export-rt-sched-migrate";
+     patch = ./export-rt-sched-migrate.patch;
+   };
++
++  # The Rust fixes below usually come from the Asahi Linux tree:
++  # https://github.com/AsahiLinux/linux
++  #
++  # Check the asahi-wip branch.
++  rust-1-72-fix =  {
++    name = "rust-1.72-fix";
++    patch = fetchpatch {
++      name = "rust-1.72.patch";
++      url = "https://github.com/AsahiLinux/linux/commit/0a4d8dad3c64d6603c7a439717de1d7974c433f0.diff";
++      hash = "sha256-9WHmJGY20914Hl1IrYQuCbg55x9IUANPB2FvwG5CMcg=";
++    };
++  };
++
++  rust-1-73-fix = {
++    name = "rust-1.73-fix";
++    patch = fetchpatch {
++      name = "rust-1.73.patch";
++      url = "https://github.com/AsahiLinux/linux/commit/4a2b4a49d5a17df37c7bbf11964f05a2e8198165.diff";
++      hash = "sha256-jLVbVAsyigKSwhqZVaW7uXOAxxprdMFSf/ZAQZHph60=";
++    };
++  };
++
+ }
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index efd25b37fa60..1d4de9803bcf 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -182,6 +182,8 @@ in {
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
++        kernelPatches.rust-1-72-fix
++        kernelPatches.rust-1-73-fix
+       ];
+     };
+ 

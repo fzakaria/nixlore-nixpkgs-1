@@ -1,19 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update pythonPackages.qdarkstyle: 3.1 -> 3.2.3
-Date: Thu, 30 Nov 2023 17:34:46 +0000
-Message-ID: <271230.r1758085777@nixpkgs.nixlore.dev>
-In-Reply-To: <271230@nixpkgs.nixlore.dev>
-References: <271230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.coinmetrics-api-client: 2023.11.13.14 -> 2023.11.27.17
+Date: Thu, 30 Nov 2023 17:38:28 +0000
+Message-ID: <271152.rc1411053770@nixpkgs.nixlore.dev>
+In-Reply-To: <271152.patch.445f6c63c026@nixpkgs.nixlore.dev>
+References: <271152@nixpkgs.nixlore.dev> <271152.patch.445f6c63c026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271230#pullrequestreview-1758085777
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271152#discussion_r1411053770
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/coinmetrics-api-client/default.nix b/pkgs/development/python-modules/coinmetrics-api-client/default.nix
+> @@ -64,7 +63,6 @@ buildPythonPackage rec {
+>          pandas
+>        ];
+>      };
+> -    updateScript = nix-update-script { };
 
-LGTM.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Without this, will the package still continue to receive automatic updates?

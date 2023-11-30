@@ -1,15 +1,19 @@
-From: "aquifolly" <aquifolly@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: hl1250
-Date: Thu, 30 Nov 2023 13:17:42 +0000
-Message-ID: <270720.c1833770294@nixpkgs.nixlore.dev>
-In-Reply-To: <270720@nixpkgs.nixlore.dev>
-References: <270720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ngx: 1.17.4 -> 2.0.1
+Date: Thu, 30 Nov 2023 13:34:54 +0000
+Message-ID: <271025.r1757483336@nixpkgs.nixlore.dev>
+In-Reply-To: <271025@nixpkgs.nixlore.dev>
+References: <271025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270720#issuecomment-1833770294
-X-GitHub-Login: aquifolly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271025#pullrequestreview-1757483336
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-already exists in `foomatic-db-ppds`
+Approved.
+
+- [x] `nixosTests.paperless` succeeds on `x86_64-linux`
+
+Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>

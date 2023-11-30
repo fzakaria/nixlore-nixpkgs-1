@@ -1,17 +1,28 @@
-From: "blinry" <blinry@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klog-time-tracker: init at 6.2
-Date: Thu, 30 Nov 2023 20:18:29 +0000
-Message-ID: <270583.c1834484256@nixpkgs.nixlore.dev>
-In-Reply-To: <270583@nixpkgs.nixlore.dev>
-References: <270583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkdocs-material: 9.3.1 -> 9.4.14
+Date: Thu, 30 Nov 2023 20:44:18 +0000
+Message-ID: <270796.c1834534242@nixpkgs.nixlore.dev>
+In-Reply-To: <270796@nixpkgs.nixlore.dev>
+References: <270796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270583#issuecomment-1834484256
-X-GitHub-Login: blinry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270796#issuecomment-1834534242
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your review, @AndersonTorres! :green_heart: Added & squashed the changes!
+It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
+and getting notifications for everything in this pull request. Unfortunately, they
+cannot be automatically unsubscribed from the issue (removing review request does not
+unsubscribe), therefore development cannot continue in this pull request anymore.
 
-Thoughts about the pname duplication, as mentioned [here](https://github.com/NixOS/nixpkgs/pull/270583#issuecomment-1829293024)?
+Please open a new pull request with your changes, link back to this one and ping the
+people actually involved in here over there.
+
+In order to avoid this in the future, there are instructions for how to properly
+rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
+Setting your pull request to draft prior to rebasing is strongly recommended.
+In draft status, you can preview the list of people that are about to be requested
+for review, which allows you to sidestep this issue.
+This is not a bulletproof method though, as OfBorg still does review requests even on draft PRs.

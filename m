@@ -1,47 +1,93 @@
-From: "snpschaaf" <snpschaaf@users.noreply.github.com>
+From: "Philippe Schaaf" <philippe.schaaf@secunet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mkdocs-markdownextradata-plugin: init at 0.2.4
-Date: Thu, 30 Nov 2023 14:11:54 +0000
-Message-ID: <271193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mkdocs-markdownextradata-plugin: init at 0.2.4
+Date: Thu, 30 Nov 2023 14:11:55 +0000
+Message-ID: <271193.patch.e94296f5d628@nixpkgs.nixlore.dev>
+In-Reply-To: <271193@nixpkgs.nixlore.dev>
+References: <271193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271193/commits/e94296f5d6281a1ddf5c96f6a8bc8e12730e36be
 X-GitHub-Login: snpschaaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Signed-off-by: Philippe Schaaf <philippe.schaaf@secunet.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271193
-base-commit: ee6d7106b0839fd2f6d20ee350c8f9e866598c27
+ .../default.nix                               | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  5 +-
+ 2 files changed, 49 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mkdocs-markdownextradata-plugin/default.nix
+
+diff --git a/pkgs/development/python-modules/mkdocs-markdownextradata-plugin/default.nix b/pkgs/development/python-modules/mkdocs-markdownextradata-plugin/default.nix
+new file mode 100644
+index 000000000000..18134fb767f2
+--- /dev/null
++++ b/pkgs/development/python-modules/mkdocs-markdownextradata-plugin/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, mkdocs
++, pytestCheckHook
++, pythonOlder
++, pyyaml
++, click
++}:
++
++buildPythonPackage rec {
++  pname = "mkdocs-markdownextradata-plugin";
++  version = "0.2.4";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "rosscdh";
++    repo = "mkdocs-markdownextradata-plugin";
++    rev = "refs/tags/${version}";
++    hash = "sha256-wXk3xV+7xwN4udGNAKFR4C/q8hJS7k18XJJxxFmUR5A=";
++  };
++
++  propagatedBuildInputs = [
++    mkdocs
++    pyyaml
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    click
++    pyyaml
++  ];
++
++  pythonImportsCheck = [
++    "markdownextradata"
++  ];
++
++  meta = with lib; {
++    description = "A MkDocs plugin that injects the mkdocs.yml extra variables into the markdown template";
++    homepage = "https://github.com/rosscdh/mkdocs-markdownextradata-plugin";
++    license = licenses.mit;
++    maintainers = with maintainers; [ snpschaaf ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 970c05a0f36b..91ce00891625 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6933,12 +6933,13 @@ self: super: with self; {
+   mkdocs-autorefs = callPackage ../development/python-modules/mkdocs-autorefs { };
+   mkdocs-drawio-exporter = callPackage ../development/python-modules/mkdocs-drawio-exporter { };
+   mkdocs-exclude = callPackage ../development/python-modules/mkdocs-exclude { };
+-  mkdocs-jupyter = callPackage ../development/python-modules/mkdocs-jupyter { };
+-  mkdocs-gitlab = callPackage ../development/python-modules/mkdocs-gitlab-plugin { };
+   mkdocs-git-authors-plugin = callPackage ../development/python-modules/mkdocs-git-authors-plugin { };
++  mkdocs-gitlab = callPackage ../development/python-modules/mkdocs-gitlab-plugin { };
+   mkdocs-git-revision-date-localized-plugin = callPackage ../development/python-modules/mkdocs-git-revision-date-localized-plugin { };
++  mkdocs-jupyter = callPackage ../development/python-modules/mkdocs-jupyter { };
+   mkdocs-linkcheck = callPackage ../development/python-modules/mkdocs-linkcheck { };
+   mkdocs-macros = callPackage ../development/python-modules/mkdocs-macros { };
++  mkdocs-markdownextradata-plugin = callPackage ../development/python-modules/mkdocs-markdownextradata-plugin { };
+   mkdocs-material = callPackage ../development/python-modules/mkdocs-material { };
+   mkdocs-material-extensions = callPackage ../development/python-modules/mkdocs-material/mkdocs-material-extensions.nix { };
+   mkdocs-minify = callPackage ../development/python-modules/mkdocs-minify { };

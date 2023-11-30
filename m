@@ -1,15 +1,15 @@
-From: "sigprof" <sigprof@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect license for the `vscode-extensions.devsense.*` packages
-Date: Thu, 30 Nov 2023 05:14:09 +0000
-Message-ID: <271032.c1833120979@nixpkgs.nixlore.dev>
-In-Reply-To: <271032@nixpkgs.nixlore.dev>
-References: <271032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-fzf-tab: Fix build on darwin
+Date: Thu, 30 Nov 2023 05:14:11 +0000
+Message-ID: <270631.c1833121005@nixpkgs.nixlore.dev>
+In-Reply-To: <270631@nixpkgs.nixlore.dev>
+References: <270631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271032#issuecomment-1833120979
-X-GitHub-Login: sigprof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270631#issuecomment-1833121005
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the incorrect license issue is also present in the stable `nixos-23.05` and `nixos-23.11` branches.
+Superseded by #271088.

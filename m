@@ -1,27 +1,29 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep: fix cross compilation
-Date: Thu, 30 Nov 2023 00:45:00 +0000
-Message-ID: <270521.rc1410028160@nixpkgs.nixlore.dev>
-In-Reply-To: <270521.rc1409762122@nixpkgs.nixlore.dev>
-References: <270521@nixpkgs.nixlore.dev> <270521.rc1409762122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teeworlds: fix meta.license
+Date: Thu, 30 Nov 2023 00:53:23 +0000
+Message-ID: <270497.rc1410032436@nixpkgs.nixlore.dev>
+In-Reply-To: <270497.patch.ed48ad7b256b@nixpkgs.nixlore.dev>
+References: <270497@nixpkgs.nixlore.dev> <270497.patch.ed48ad7b256b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270521#discussion_r1410028160
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270497#discussion_r1410032436
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
-> @@ -28,10 +30,10 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -    $out/bin/rg --generate man > rg.1
-> +  preFixup = lib.optionalString enableManpages ''
-> +    ${stdenv.hostPlatform.emulator buildPackages} $out/bin/rg --generate man > rg.1
->      installManPage rg.1
-> -
-> +  '' + ''
->      installShellCompletion --cmd rg \
->        --bash <($out/bin/rg --generate complete-bash) \
+> diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
+> @@ -93,7 +93,18 @@ stdenv.mkDerivation rec {
+>      '';
+>  
+>      homepage = "https://teeworlds.com/";
+> -    license = "BSD-style, see `license.txt'";
+> +    license = with lib.licenses; [
+> +      # See https://github.com/teeworlds/teeworlds/blob/master/license.txt
+> +      zlib # Main license
 
-thanks for catching this. followup PR is here: https://github.com/NixOS/nixpkgs/pull/271072
+```suggestion
+      lib.licenses.zlib # Main license
+```
+
+I guess `zlib` evaluates to `pkgs.zlib`, unfortunately.

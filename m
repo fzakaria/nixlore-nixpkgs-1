@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "RGBCube" <RGBCube@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] conan: add xcrun to nativeCheckInputs on darwin
-Date: Thu, 30 Nov 2023 20:49:45 +0000
-Message-ID: <271274.r1758429838@nixpkgs.nixlore.dev>
-In-Reply-To: <271274@nixpkgs.nixlore.dev>
-References: <271274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gruvbox-plus-icons: init at unstable-2023-11-30
+Date: Thu, 30 Nov 2023 20:49:48 +0000
+Message-ID: <271268.c1834540625@nixpkgs.nixlore.dev>
+In-Reply-To: <271268@nixpkgs.nixlore.dev>
+References: <271268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271274#pullrequestreview-1758429838
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271268#issuecomment-1834540625
+X-GitHub-Login: RGBCube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+rest is at #271281

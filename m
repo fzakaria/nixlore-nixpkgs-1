@@ -1,49 +1,75 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] qrtool: add shell completions and man pages
-Date: Thu, 30 Nov 2023 17:21:05 +0000
-Message-ID: <271234.patch.3da9fa3ad3bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] qrtool: use `rustPlatform.buildRustPackage rec {`
+Date: Thu, 30 Nov 2023 17:21:06 +0000
+Message-ID: <271234.patch.f5100278dfdc@nixpkgs.nixlore.dev>
 In-Reply-To: <271234@nixpkgs.nixlore.dev>
 References: <271234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271234/commits/3da9fa3ad3bdb6b7b3f4917b9bc0d47001de9e12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271234/commits/f5100278dfdce0dfa95f23513e6ff300a832125c
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Rather than `let ... in` syntax per feedback from @atalii
 ---
- pkgs/by-name/qr/qrtool/package.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/by-name/qr/qrtool/package.nix | 29 ++++++++++++++---------------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
-index 182bd1a4ea57..31bc57b89ee3 100644
+index 31bc57b89ee3..6c9bd6982fd4 100644
 --- a/pkgs/by-name/qr/qrtool/package.nix
 +++ b/pkgs/by-name/qr/qrtool/package.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
+@@ -4,16 +4,15 @@
  , rustPlatform
  , asciidoctor
-+, installShellFiles
- }: let
-   name = "qrtool";
+ , installShellFiles
+-}: let
+-  name = "qrtool";
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "qrtool";
    version = "0.8.5";
-@@ -19,7 +20,17 @@ in rustPlatform.buildRustPackage {
+-in rustPlatform.buildRustPackage {
+-  pname = name;
+-  inherit version;
  
-   cargoSha256 = "sha256-JOnvlabCr3fZsIIRc2qTjf50Ga83zL8Aoo2sqzMBs7g=";
+   src = fetchFromGitHub {
+     owner = "sorairolake";
+-    repo = name;
++    repo = "qrtool";
+     rev = "v${version}";
+     sha256 = "sha256-jrvNZGO1VIDo6Mz3NKda1C7qZUtF9T00CAFK8yoGWjc=";
+   };
+@@ -24,20 +23,20 @@ in rustPlatform.buildRustPackage {
  
--  nativeBuildInputs = [ asciidoctor ];
-+  nativeBuildInputs = [ asciidoctor installShellFiles ];
-+
-+  postInstall = ''
-+    # Built by ./build.rs using `asciidoctor`
-+    installManPage ./target/*/release/build/${name}*/out/*.?
-+
-+    installShellCompletion --cmd ${name} \
-+      --bash <($out/bin/${name} --generate-completion bash) \
-+      --fish <($out/bin/${name} --generate-completion fish) \
-+      --zsh <($out/bin/${name} --generate-completion zsh)
-+  '';
+   postInstall = ''
+     # Built by ./build.rs using `asciidoctor`
+-    installManPage ./target/*/release/build/${name}*/out/*.?
++    installManPage ./target/*/release/build/qrtool*/out/*.?
+ 
+-    installShellCompletion --cmd ${name} \
+-      --bash <($out/bin/${name} --generate-completion bash) \
+-      --fish <($out/bin/${name} --generate-completion fish) \
+-      --zsh <($out/bin/${name} --generate-completion zsh)
++    installShellCompletion --cmd qrtool \
++      --bash <($out/bin/qrtool --generate-completion bash) \
++      --fish <($out/bin/qrtool --generate-completion fish) \
++      --zsh <($out/bin/qrtool --generate-completion zsh)
+   '';
  
    meta = with lib; {
      maintainers = with maintainers; [ philiptaron ];
+-    description = "An utility for encoding or decoding QR code";
++    description = "A utility for encoding and decoding QR code images";
+     license = licenses.asl20;
+-    homepage = "https://sorairolake.github.io/${name}/book/index.html";
+-    changelog = "https://sorairolake.github.io/${name}/book/changelog.html";
+-    mainProgram = name;
++    homepage = "https://sorairolake.github.io/qrtool/book/index.html";
++    changelog = "https://sorairolake.github.io/qrtool/book/changelog.html";
++    mainProgram = "qrtool";
+   };
+ }

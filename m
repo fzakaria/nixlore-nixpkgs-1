@@ -1,84 +1,47 @@
 From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tests/kernel-rust: init
-Date: Thu, 30 Nov 2023 16:16:06 +0000
-Message-ID: <271222.patch.7e05e1747c31@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] doc: explain how to enable Rust support in the Linux kernel
+Date: Thu, 30 Nov 2023 16:16:07 +0000
+Message-ID: <271222.patch.cf728994676c@nixpkgs.nixlore.dev>
 In-Reply-To: <271222@nixpkgs.nixlore.dev>
 References: <271222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271222/commits/7e05e1747c31080cbfd1847ca0cd36825622b3f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271222/commits/cf728994676cc73601416b4d80042f6385924edd
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/kernel-rust.nix                   | 30 +++++++++++++++++++
- .../linux/kernel/common-config.nix            |  4 +--
- 3 files changed, 32 insertions(+), 3 deletions(-)
- create mode 100644 nixos/tests/kernel-rust.nix
+ .../configuration/linux-kernel.chapter.md      | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 09f33e35fc8d..77d6e48b5811 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -442,6 +442,7 @@ in {
-   kerberos = handleTest ./kerberos/default.nix {};
-   kernel-generic = handleTest ./kernel-generic.nix {};
-   kernel-latest-ath-user-regd = handleTest ./kernel-latest-ath-user-regd.nix {};
-+  kernel-rust = runTestOn ["x86_64-linux"] ./kernel-rust.nix;
-   keter = handleTest ./keter.nix {};
-   kexec = handleTest ./kexec.nix {};
-   keycloak = discoverTests (import ./keycloak.nix);
-diff --git a/nixos/tests/kernel-rust.nix b/nixos/tests/kernel-rust.nix
-new file mode 100644
-index 000000000000..1763866bab03
---- /dev/null
-+++ b/nixos/tests/kernel-rust.nix
-@@ -0,0 +1,30 @@
-+{ pkgs, ... }: {
-+  name = "kernel-rust";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ blitz ];
-+  };
+diff --git a/nixos/doc/manual/configuration/linux-kernel.chapter.md b/nixos/doc/manual/configuration/linux-kernel.chapter.md
+index 9d1b2bc2f9b8..7dedd36b6ce0 100644
+--- a/nixos/doc/manual/configuration/linux-kernel.chapter.md
++++ b/nixos/doc/manual/configuration/linux-kernel.chapter.md
+@@ -92,6 +92,24 @@ To use your custom kernel package in your NixOS configuration, set
+ boot.kernelPackages = pkgs.linuxPackagesFor yourCustomKernel;
+ ```
+ 
++## Rust
 +
-+  nodes.machine = { config, pkgs, ... }:
-+    {
-+      boot.kernelPackages = pkgs.linuxPackages_6_6;
++The Linux kernel does not have Rust language support enabled by
++default. For kernels newer than 6.6, experimental Rust support can be
++enabled. In a NixOS configuration, set:
 +
-+      boot.extraModulePackages = [
-+        config.boot.kernelPackages.rust-out-of-tree-module
-+      ];
-+
-+      boot.kernelPatches = [
-+        {
-+          name = "Rust Support";
-+          patch = null;
-+          features = {
-+            rust = true;
-+          };
-+        }
-+      ];
++```nix
++boot.kernelPatches = [
++  {
++    name = "Rust Support";
++    patch = null;
++    features = {
++      rust = true;
 +    };
++  }
++];
++```
 +
-+  testScript = ''
-+    machine.wait_for_unit("default.target")
-+    machine.succeed("modprobe rust_out_of_tree")
-+  '';
-+}
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 927b012617b3..9737a522fb14 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -384,9 +384,7 @@ let
-     # of time to appear and this would hold up Linux kernel and Rust toolchain updates.
-     #
-     # Once Rust in the kernel has more users, we can reconsider enabling it by default.
--    rust = optionalAttrs ((features.rust or false)
--                          && versionAtLeast version "6.6"
--                          && stdenv.hostPlatform.system == "x86_64-linux") {
-+    rust = optionalAttrs ((features.rust or false) && versionAtLeast version "6.6") {
-       RUST = yes;
-       GCC_PLUGINS = no;
-     };
+ ## Developing kernel modules {#sec-linux-config-developing-modules}
+ 
+ This section was moved to the [Nixpkgs manual](https://nixos.org/nixpkgs/manual#sec-linux-kernel-developing-modules).

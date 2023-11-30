@@ -1,69 +1,52 @@
 From: "tarc" <tarc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: conan
-Date: Thu, 30 Nov 2023 05:39:08 +0000
-Message-ID: <271115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conan: add xcrun to nativeCheckInputs on darwin
+Date: Thu, 30 Nov 2023 05:39:47 +0000
+Message-ID: <271116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271116
 X-GitHub-Login: tarc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build *conan* on *nix-darwin*
+Add  `xcbuild.xcrun` dependency to `nativeCheckInputs` of the *conan* package to fix a building failure on *Darwin*.
 
-```console
-nix build "nixpkgs#conan"
-```
+Fixes #271115
 
-### Build log
+## Things done
 
-```console
-       > FAILED conans/test/integration/toolchains/meson/test_mesontoolchain.py::test_deactivate_nowrap - Exception:
-       > FAILED conans/test/integration/toolchains/meson/test_mesontoolchain.py::test_env_vars_from_build_require - Exception:
 
-[user@system:~]$ nix log /nix/store/yc5pjzfyibnvipxhmphj1wamxf8g8w23-conan-2.0.14.drv
-...
-E           /nix/store/0ly5lpwanagc5qpmnqrw8aqxb4ivw7kf-bash-5.2-p15/bin/sh: line 1: xcrun: command not found
-...
-E           /nix/store/0ly5lpwanagc5qpmnqrw8aqxb4ivw7kf-bash-5.2-p15/bin/sh: line 1: xcrun: command not found
-```
-
-### Additional context
-
-It's broken since the version update:
-
-> 14caf2eb45eebce6a8b6289882546bea6beba321
-> conan: 2.0.5 -> 2.0.14
-
-### Notify maintainers
-
-@HaoZeke
-@agagniere
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix shell nixpkgs#nix-info --command "nix-info" -m
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.6.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/etc/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix run ".#nixpkgs-review" rev HEAD`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ### Priorities
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/271115
+GitHub: https://github.com/NixOS/nixpkgs/pull/271116
+base-commit: f920fac837d501baf7e042f83550aceebb1f846f

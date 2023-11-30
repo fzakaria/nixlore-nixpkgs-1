@@ -1,15 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Demine0" <Demine0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kew: 1.5.2 -> 1.8.1
-Date: Thu, 30 Nov 2023 15:53:23 +0000
-Message-ID: <269001.r1757793107@nixpkgs.nixlore.dev>
-In-Reply-To: <269001@nixpkgs.nixlore.dev>
-References: <269001@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2023 16:19:12 +0000
+Message-ID: <269001.rc1410912578@nixpkgs.nixlore.dev>
+In-Reply-To: <269001.rc1410873614@nixpkgs.nixlore.dev>
+References: <269001@nixpkgs.nixlore.dev> <269001.rc1410873614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269001#pullrequestreview-1757793107
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269001#discussion_r1410912578
+X-GitHub-Login: Demine0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
+> @@ -1,28 +1,32 @@
+> [...]
+>      rev = "v${version}";
+> -    hash = "sha256-Om7v8eTlYxXQYf1MG+L0I5ICQ2LS7onouhPGosuK8NM=";
+> +    hash = "sha256-WdWeC9Bx7gI55pDtpORVAeld8QWo6BMzxQ/bliSAFII=";
+>    };
+>  
+>    nativeBuildInputs = [ pkg-config ];
+> -  buildInputs = [ ffmpeg freeimage fftwFloat chafa glib ];
+> +  buildInputs = [ ffmpeg freeimage libvorbis opusfile.dev libopus.dev fftwFloat chafa glib ];
+
+Resolved*

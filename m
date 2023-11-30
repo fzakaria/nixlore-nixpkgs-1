@@ -1,58 +1,36 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] coreutils: 9.3 -> 9.4 (#264215)
-Date: Thu, 30 Nov 2023 19:02:15 +0000
-Message-ID: <271255.patch.c2c20bb22a0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Packages.numpy: remove reference to build Python
+Date: Thu, 30 Nov 2023 19:02:16 +0000
+Message-ID: <271255.patch.4104fe93c076@nixpkgs.nixlore.dev>
 In-Reply-To: <271255@nixpkgs.nixlore.dev>
 References: <271255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271255/commits/c2c20bb22a0d45b486ce31f93e2f6098d86628bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271255/commits/4104fe93c076af4f208362b7c9cd1b9a9f9386e1
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Artturi <Artturin@artturin.com>
+The full path of the build Python intepreter gets stored in
+numpy/__config__.py and thus the built wheel. Leaving the reference is
+annoying for regular builds but fatal for cross builds.
 ---
- pkgs/tools/misc/coreutils/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/numpy/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index beee4241c541..c1279a69ccf7 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -32,11 +32,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "coreutils" + (optionalString (!minimal) "-full");
--  version = "9.3";
-+  version = "9.4";
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index 82ceee47d066..0d26c6ffd4c4 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -83,6 +83,10 @@ in buildPythonPackage rec {
+     rm numpy/core/tests/test_cython.py
  
-   src = fetchurl {
-     url = "mirror://gnu/coreutils/coreutils-${version}.tar.xz";
--    hash = "sha256-rbz8/omSNbceh2jc8HzVMlILf1T5qAZIQ/jRmakEu6o=";
-+    hash = "sha256-6mE6TPRGEjJukXIBu7zfvTAd4h/8O1m25cB+BAsnXlI=";
-   };
+     patchShebangs numpy/_build_utils/*.py
++
++    # remove needless reference to full Python path stored in built wheel
++    substituteInPlace numpy/meson.build \
++      --replace 'py.full_path()' "'python'"
+   '';
  
-   postPatch = ''
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
- 
-     # Some target platforms, especially when building inside a container have
-     # issues with the inotify test.
--    sed '2i echo Skipping tail inotify dir recreate test && exit 77' -i ./tests/tail-2/inotify-dir-recreate.sh
-+    sed '2i echo Skipping tail inotify dir recreate test && exit 77' -i ./tests/tail/inotify-dir-recreate.sh
- 
-     # sandbox does not allow setgid
-     sed '2i echo Skipping chmod setgid test && exit 77' -i ./tests/chmod/setgid.sh
-@@ -77,10 +77,8 @@ stdenv.mkDerivation rec {
-       echo "int main() { return 77; }" > gnulib-tests/test-getlogin.c
-     ''
-   ])) + (optionalString stdenv.isAarch64 ''
--    sed '2i print "Skipping tail assert test"; exit 77' -i ./tests/tail-2/assert.sh
--
-     # Sometimes fails: https://github.com/NixOS/nixpkgs/pull/143097#issuecomment-954462584
--    sed '2i echo Skipping cut huge range test && exit 77' -i ./tests/misc/cut-huge-range.sh
-+    sed '2i echo Skipping cut huge range test && exit 77' -i ./tests/cut/cut-huge-range.sh
-   '');
- 
-   outputs = [ "out" "info" ];
+   nativeBuildInputs = [

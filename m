@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gruvbox-plus-icon-pack: init at unstable-2023-11-07
-Date: Wed, 29 Nov 2023 20:47:25 +0000
-Message-ID: <266188.c1832676616@nixpkgs.nixlore.dev>
-In-Reply-To: <266188@nixpkgs.nixlore.dev>
-References: <266188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: add passthru.updateScript
+Date: Thu, 30 Nov 2023 01:52:31 +0000
+Message-ID: <266464.c1832979192@nixpkgs.nixlore.dev>
+In-Reply-To: <266464@nixpkgs.nixlore.dev>
+References: <266464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266188#issuecomment-1832676616
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266464#issuecomment-1832979192
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make a separate commit for adding the user to the maintainer list.
+So, I wonder what to do with this with #270804 being merged without approval and this PR containing a commit adding a passtrhu update-script.

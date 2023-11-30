@@ -1,43 +1,34 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libreoffice: backport fix for expired test certs
-Date: Thu, 30 Nov 2023 19:48:35 +0000
-Message-ID: <271264.patch.47d644ff2412@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "libreoffice: skip tests for now"
+Date: Thu, 30 Nov 2023 19:48:36 +0000
+Message-ID: <271264.patch.abfa927ff8fc@nixpkgs.nixlore.dev>
 In-Reply-To: <271264@nixpkgs.nixlore.dev>
 References: <271264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271264/commits/47d644ff2412835134a317e69662a7b8cbe12bd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271264/commits/abfa927ff8fcd3cd113e3783085d11e4253ec115
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f52f3f8be6eafa0c579255dea9b76f185d45e057)
+This reverts commit 5f4ce4b64d6c072ad4cd0f47162531ff29cfe4c4.
+It should all work now.
 ---
- pkgs/applications/office/libreoffice/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/office/libreoffice/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index 3f2885816a4b..a44d5bd8853a 100644
+index a44d5bd8853a..e49f4be07b2f 100644
 --- a/pkgs/applications/office/libreoffice/default.nix
 +++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchurl
-+, fetchpatch
- , lib
- , substituteAll
- , pam
-@@ -218,6 +219,12 @@ in stdenv.mkDerivation (finalAttrs: {
-     # runtime closure. This behavior was introduced by upstream in commit
-     # cbfac11330882c7d0a817b6c37a08b2ace2b66f4
-     ./0001-Strip-away-BUILDCONFIG.patch
-+
-+    # Backport fix for tests broken by expired test certificates.
-+    (fetchpatch {
-+      url = "https://cgit.freedesktop.org/libreoffice/core/patch/?id=ececb678b8362e3be8e02768ddd5e4197d87dc2a";
-+      hash = "sha256-TUfKlwNxUTOJ95VLqwVD+ez1xhu7bW6xZlgIaCyIiNg=";
-+    })
-   ];
+@@ -400,8 +400,7 @@ in stdenv.mkDerivation (finalAttrs: {
  
-   # libreoffice tries to reference the BUILDCONFIG (e.g. PKG_CONFIG_PATH)
+   buildTargets = [ "build-nocheck" ];
+ 
+-  # FIXME: https://github.com/NixOS/nixpkgs/pull/269828#issuecomment-1829260859
+-  doCheck = variant == "fresh";
++  doCheck = true;
+ 
+   # It installs only things to $out/lib/libreoffice
+   postInstall = ''

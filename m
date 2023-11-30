@@ -1,30 +1,20 @@
-From: "seth" <getchoo@tuta.io>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cartridges: add meta.mainProgram
-Date: Thu, 30 Nov 2023 07:26:11 +0000
-Message-ID: <271129.patch.d3febf16ed54@nixpkgs.nixlore.dev>
-In-Reply-To: <271129@nixpkgs.nixlore.dev>
-References: <271129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] python310Packages.clarifai-grpc: 9.10.5 -> 9.10.6
+Date: Thu, 30 Nov 2023 07:28:38 +0000
+Message-ID: <271130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271129/commits/d3febf16ed54c87505999f321b288c6701a60832
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271130
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cartridges/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-23.11`, triggered by a label in #270571.
 
-diff --git a/pkgs/applications/misc/cartridges/default.nix b/pkgs/applications/misc/cartridges/default.nix
-index a052d16b84f5..a6ffb29aa486 100644
---- a/pkgs/applications/misc/cartridges/default.nix
-+++ b/pkgs/applications/misc/cartridges/default.nix
-@@ -56,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   meta = with lib; {
-+    mainProgram = "cartridges";
-     description = "A GTK4 + Libadwaita game launcher";
-     longDescription = ''
-       A simple game launcher for all of your games.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271130
+base-commit: 0f2e12b5da32031adeea7b1c0102f125cca2d82b

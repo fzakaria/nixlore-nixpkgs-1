@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pywalfox-native: init at 2.7.4
-Date: Thu, 30 Nov 2023 01:34:09 +0000
-Message-ID: <271023.r1756487831@nixpkgs.nixlore.dev>
-In-Reply-To: <271023@nixpkgs.nixlore.dev>
-References: <271023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update pulseaudio module
+Date: Thu, 30 Nov 2023 01:35:29 +0000
+Message-ID: <270677.r1756488730@nixpkgs.nixlore.dev>
+In-Reply-To: <270677@nixpkgs.nixlore.dev>
+References: <270677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271023#pullrequestreview-1756487831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270677#pullrequestreview-1756488730
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

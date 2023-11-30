@@ -1,24 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pylint: 2.17.5 -> 3.0.1, python311Packages.astroid: 2.15.6 -> 3.0.1, nbqa: 1.7.0 -> 1.7.1
-Date: Thu, 30 Nov 2023 21:34:09 +0000
-Message-ID: <269847.rc1411286305@nixpkgs.nixlore.dev>
-In-Reply-To: <269847.rc1411245665@nixpkgs.nixlore.dev>
-References: <269847@nixpkgs.nixlore.dev> <269847.rc1411245665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ejabberd: ensure erlang cookie is made
+Date: Thu, 30 Nov 2023 22:12:55 +0000
+Message-ID: <269908.c1834644570@nixpkgs.nixlore.dev>
+In-Reply-To: <269908@nixpkgs.nixlore.dev>
+References: <269908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269847#discussion_r1411286305
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269908#issuecomment-1834644570
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
-> @@ -16,16 +16,16 @@
->  
->  buildPythonPackage rec {
->    pname = "astroid";
-> -  version = "2.15.6"; # Check whether the version is compatible with pylint
-> -  format = "pyproject";
-> +  version = "3.0.1"; # Check whether the version is compatible with pylint
-
-Yes, the comment is highly relevant.
+I was able to reproduce it on master 50% of the time with `stress`, not once with this PR. Did 10 runs

@@ -1,73 +1,31 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "v-kat" <v-kat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] nixos/unbound: Fix deprecation warnings
+Subject: =?utf-8?q?Update_request:_wasm-bindgen-cli_0.2.88_=E2=86=92_0.2.89?=
 Date: Thu, 30 Nov 2023 19:00:56 +0000
-Message-ID: <271255.patch.61f957f87617@nixpkgs.nixlore.dev>
-In-Reply-To: <271255@nixpkgs.nixlore.dev>
-References: <271255@nixpkgs.nixlore.dev>
+Message-ID: <271256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271255/commits/61f957f87617d6a7c14a815346fc2a91b4ed0ce6
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271256
+X-GitHub-Login: v-kat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/unbound.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Package name: wasm-bindgen-cli
 
-diff --git a/nixos/tests/unbound.nix b/nixos/tests/unbound.nix
-index f6732390b434..39a01259edeb 100644
---- a/nixos/tests/unbound.nix
-+++ b/nixos/tests/unbound.nix
-@@ -106,8 +106,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
-               {
-                 name = ".";
-                 forward-addr = [
--                  (lib.head nodes.authoritative.config.networking.interfaces.eth1.ipv6.addresses).address
--                  (lib.head nodes.authoritative.config.networking.interfaces.eth1.ipv4.addresses).address
-+                  (lib.head nodes.authoritative.networking.interfaces.eth1.ipv6.addresses).address
-+                  (lib.head nodes.authoritative.networking.interfaces.eth1.ipv4.addresses).address
-                 ];
-               }
-             ];
-@@ -168,8 +168,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
-           "unbound-extra1.conf".text = ''
-             forward-zone:
-             name: "example.local."
--            forward-addr: ${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv6.addresses).address}
--            forward-addr: ${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv4.addresses).address}
-+            forward-addr: ${(lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address}
-+            forward-addr: ${(lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address}
-           '';
-           "unbound-extra2.conf".text = ''
-             auth-zone:
-@@ -187,8 +187,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
-       client = { lib, nodes, ... }: {
-         imports = [ common ];
-         networking.nameservers = [
--          (lib.head nodes.resolver.config.networking.interfaces.eth1.ipv6.addresses).address
--          (lib.head nodes.resolver.config.networking.interfaces.eth1.ipv4.addresses).address
-+          (lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address
-+          (lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address
-         ];
-         networking.interfaces.eth1.ipv4.addresses = [
-           { address = "192.168.0.10"; prefixLength = 24; }
-@@ -276,7 +276,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
-       resolver.wait_for_unit("multi-user.target")
- 
-       with subtest("client should be able to query the resolver"):
--          test(client, ["${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv6.addresses).address}", "${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv4.addresses).address}"], doh=True)
-+          test(client, ["${(lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address}", "${(lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address}"], doh=True)
- 
-       # discard the client we do not need anymore
-       client.shutdown()
-@@ -298,7 +298,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
-           ).strip()
- 
-           # Thank you black! Can't really break this line into a readable version.
--          expected = "example.local. IN forward ${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv6.addresses).address} ${(lib.head nodes.resolver.config.networking.interfaces.eth1.ipv4.addresses).address}"
-+          expected = "example.local. IN forward ${(lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address} ${(lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address}"
-           assert out == expected, f"Expected `{expected}` but got `{out}` instead."
-           local_resolver.fail("sudo -u unauthorizeduser -- unbound-control list_forwards")
- 
+Latest released version: 0.2.89
+
+Current version on the unstable channel: 0.2.88
+
+Current version on the stable/release channel: 0.2.84
+
+ Checked the nixpkgs pull requests
+Notify maintainers
+@nitsky and @Rizary
+
+https://github.com/rustwasm/wasm-bindgen/releases/tag/0.2.89
+and https://github.com/rustwasm/wasm-bindgen/issues/3685 led to 0.2.88 getting yanked on cargo
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271256

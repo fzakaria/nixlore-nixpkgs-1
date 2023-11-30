@@ -1,48 +1,76 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] pkgs/top-level/release-outpaths.nix: add includeBroken parameter
-Date: Thu, 30 Nov 2023 04:13:47 +0000
-Message-ID: <271101.patch.bb13050e84e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] pkgs/top-level/release.nix: add attrNamesOnly option
+Date: Thu, 30 Nov 2023 04:13:48 +0000
+Message-ID: <271101.patch.24ee0c157eef@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/bb13050e84e9a937d0fee17f46f9952013721651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/24ee0c157eefba8a70c80c9a6c378714555ed971
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-outpaths.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/top-level/release.nix | 32 +++++++++++++++++++++++++++-----
+ 1 file changed, 27 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/release-outpaths.nix b/pkgs/top-level/release-outpaths.nix
-index 359070ccae5d..3a9cf15247a2 100644
---- a/pkgs/top-level/release-outpaths.nix
-+++ b/pkgs/top-level/release-outpaths.nix
-@@ -6,6 +6,7 @@
- #   https://raw.githubusercontent.com/NixOS/ofborg/74f38efa7ef6f0e8e71ec3bfc675ae4fb57d7491/ofborg/src/outpaths.nix
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 9b5c60141520..f2b38b4a8964 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -37,9 +37,23 @@
+       "openssl-1.1.1w"
+     ];
+   }; }
++
++  # This flag, if set to true, will inhibit the use of `mapTestOn`
++  # and `release-lib.packagePlatforms`.  Generally, it causes the
++  # resulting tree of attributes to *not* have a ".${system}"
++  # suffixed upon every job name like Hydra expects.
++  #
++  # This flag exists mainly for use by
++  # pkgs/top-level/release-attrnames-superset.nix; see that file for
++  # full details.  The exact behavior of this flag may change; it
++  # should be considered an internal implementation detail of
++  # pkgs/top-level/.
++  #
++, attrNamesOnly ? false
+ }:
  
- { checkMeta
-+, includeBroken ? true  # set this to false to exclude meta.broken packages from the output
- , path ? ./../..
+-with import ./release-lib.nix { inherit supportedSystems scrubJobs nixpkgsArgs; };
++let release-lib = import ./release-lib.nix { inherit supportedSystems scrubJobs nixpkgsArgs; }; in
++with release-lib;
  
- # used by pkgs/top-level/release-attrnames-superset.nix
-@@ -34,7 +35,7 @@ let
-       nixpkgsArgs = {
-         config = {
-           allowAliases = false;
--          allowBroken = true;
-+          allowBroken = includeBroken;
-           allowUnfree = true;
-           allowInsecurePredicate = x: true;
-           checkMeta = checkMeta;
-@@ -49,6 +50,8 @@ let
-             in
-             if builtins.elem reason fatalErrors
-             then abort errormsg
-+            else if !includeBroken && builtins.elem reason [ "broken" ]
-+            then throw "broken"
-             else true;
+ let
  
-           inHydra = true;
+@@ -239,9 +253,9 @@ let
+   # 'nonPackageAttrs' and jobs pulled in from 'pkgs'.
+   # Conflicts usually cause silent job drops like in
+   #   https://github.com/NixOS/nixpkgs/pull/182058
+-  jobs = lib.attrsets.unionOfDisjoint
+-    nonPackageJobs
+-    (mapTestOn ((packagePlatforms pkgs) // {
++  jobs = let
++    packagePlatforms = if attrNamesOnly then lib.id else release-lib.packagePlatforms;
++    packageJobs = {
+       haskell.compiler = packagePlatforms pkgs.haskell.compiler;
+       haskellPackages = packagePlatforms pkgs.haskellPackages;
+       # Build selected packages (HLS) for multiple Haskell compilers to rebuild
+@@ -275,6 +289,14 @@ let
+       darwin = packagePlatforms pkgs.darwin // {
+         xcode = {};
+       };
+-    } ));
++    };
++    mapTestOn-packages =
++      if attrNamesOnly
++      then pkgs // packageJobs
++      else mapTestOn ((packagePlatforms pkgs) // packageJobs);
++  in
++    lib.attrsets.unionOfDisjoint
++      nonPackageJobs
++      mapTestOn-packages;
+ 
+ in jobs

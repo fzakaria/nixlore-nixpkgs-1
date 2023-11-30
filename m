@@ -1,17 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: 3.7.3 -> 3.8.1
-Date: Thu, 30 Nov 2023 18:00:19 +0000
-Message-ID: <271240.c1834287296@nixpkgs.nixlore.dev>
-In-Reply-To: <271240@nixpkgs.nixlore.dev>
-References: <271240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.postcss-cli: improve meta.license
+Date: Thu, 30 Nov 2023 18:01:53 +0000
+Message-ID: <271242.r1758144981@nixpkgs.nixlore.dev>
+In-Reply-To: <271242@nixpkgs.nixlore.dev>
+References: <271242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271240#issuecomment-1834287296
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271242#pullrequestreview-1758144981
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Testing now.
+Approved.
 
-Thank you very much. I am running nixpkgs-review now.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

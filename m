@@ -1,47 +1,20 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] doc: explain how to enable Rust support in the Linux kernel
-Date: Thu, 30 Nov 2023 16:16:07 +0000
-Message-ID: <271222.patch.cf728994676c@nixpkgs.nixlore.dev>
-In-Reply-To: <271222@nixpkgs.nixlore.dev>
-References: <271222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-23.11] [staging] perl: 5.38.0 -> 5.38.2, 5.36.1 -> 5.36.3, perl-cross: 1.5 -> 84db4c71
+Date: Thu, 30 Nov 2023 16:21:26 +0000
+Message-ID: <271223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271222/commits/cf728994676cc73601416b4d80042f6385924edd
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271223
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration/linux-kernel.chapter.md      | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+Bot-based backport to `staging-23.11`, triggered by a label in #269996.
 
-diff --git a/nixos/doc/manual/configuration/linux-kernel.chapter.md b/nixos/doc/manual/configuration/linux-kernel.chapter.md
-index 9d1b2bc2f9b8..7dedd36b6ce0 100644
---- a/nixos/doc/manual/configuration/linux-kernel.chapter.md
-+++ b/nixos/doc/manual/configuration/linux-kernel.chapter.md
-@@ -92,6 +92,24 @@ To use your custom kernel package in your NixOS configuration, set
- boot.kernelPackages = pkgs.linuxPackagesFor yourCustomKernel;
- ```
- 
-+## Rust
-+
-+The Linux kernel does not have Rust language support enabled by
-+default. For kernels newer than 6.6, experimental Rust support can be
-+enabled. In a NixOS configuration, set:
-+
-+```nix
-+boot.kernelPatches = [
-+  {
-+    name = "Rust Support";
-+    patch = null;
-+    features = {
-+      rust = true;
-+    };
-+  }
-+];
-+```
-+
- ## Developing kernel modules {#sec-linux-config-developing-modules}
- 
- This section was moved to the [Nixpkgs manual](https://nixos.org/nixpkgs/manual#sec-linux-kernel-developing-modules).
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271223
+base-commit: b269d99159971608c3a16bbe5c294c8b561db1ed

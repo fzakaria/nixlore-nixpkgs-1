@@ -1,30 +1,22 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockroachdb-bin: add cockroach symlink
-Date: Thu, 30 Nov 2023 15:12:29 +0000
-Message-ID: <270381.rc1410821197@nixpkgs.nixlore.dev>
-In-Reply-To: <270381.rc1410511103@nixpkgs.nixlore.dev>
-References: <270381@nixpkgs.nixlore.dev> <270381.rc1410511103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Thu, 30 Nov 2023 15:31:06 +0000
+Message-ID: <270429.rc1410847615@nixpkgs.nixlore.dev>
+In-Reply-To: <270429.patch.628c6e0be7e2@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev> <270429.patch.628c6e0be7e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270381#discussion_r1410821197
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#discussion_r1410847615
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/cockroachdb/cockroachdb-bin.nix b/pkgs/servers/sql/cockroachdb/cockroachdb-bin.nix
-> @@ -32,6 +32,10 @@ buildFHSEnv {
->  
->    runScript = "${src}/cockroach";
->  
-> +  extraInstallCommands = ''
-> +    cp -P $out/bin/cockroachdb $out/bin/cockroach
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -195,6 +196,7 @@
+>  , ladspaH
+>  , lame
+>  , libaom
+> +, libaribcaption
 
-I also thought since `cockroachdb` already is a symlink that `cp` whould make more sense here
-
-```
-$ ls -l result/bin/
-total 8
-lrwxrwxrwx 1 root root 68  1. Jan 1970  cockroach -> /nix/store/cc5wh2wnh36fi6yh5impcffn67jgq3qk-cockroachdb-23.1.7-bwrap
-lrwxrwxrwx 1 root root 68  1. Jan 1970  cockroachdb -> /nix/store/cc5wh2wnh36fi6yh5impcffn67jgq3qk-cockroachdb-23.1.7-bwrap
-```
+Much easier to read the diff now :)

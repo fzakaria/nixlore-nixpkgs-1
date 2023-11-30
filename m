@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.dtrace: fix build
-Date: Thu, 30 Nov 2023 04:04:00 +0000
-Message-ID: <271079.c1833073005@nixpkgs.nixlore.dev>
-In-Reply-To: <271079@nixpkgs.nixlore.dev>
-References: <271079@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] [DONTMERGE] stabilization branch for gcc13 upgrade
+Date: Thu, 30 Nov 2023 04:13:39 +0000
+Message-ID: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271079#issuecomment-1833073005
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know, I haven't tested the binary, as I don't really want to disable SIP on my machine. Thanks for the info.
+**DO NOT MERGE THIS PR**
+
+This PR is the following three PRs, rebased onto `release-23.11`.  Once 23.11 hits ZHF I will know that any failures building this branch are due to gcc13, and will go through them manually one by one to fix them.  Then I will rebase back to `staging`.
+
+- https://github.com/NixOS/nixpkgs/pull/269356
+- https://github.com/NixOS/nixpkgs/pull/269403
+- https://github.com/NixOS/nixpkgs/pull/268097
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271101
+base-commit: a12e4b04bc9ad4ea46ef6e5f8be03a47294a5d1c

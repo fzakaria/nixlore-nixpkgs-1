@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pw-viz
-Date: Thu, 30 Nov 2023 15:55:08 +0000
-Message-ID: <268450.c1834048853@nixpkgs.nixlore.dev>
-In-Reply-To: <268450@nixpkgs.nixlore.dev>
-References: <268450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.qcodes: 0.41.1 -> 0.42.0, python311Packages.qcodes-loop: remove
+Date: Thu, 30 Nov 2023 16:26:00 +0000
+Message-ID: <268260.merged.1701361560@nixpkgs.nixlore.dev>
+In-Reply-To: <268260@nixpkgs.nixlore.dev>
+References: <268260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268450#issuecomment-1834048853
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268260
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone bisect this?
+Merged into master as 44b6679edff3c6b4780e429473c24b97c882e3fd.

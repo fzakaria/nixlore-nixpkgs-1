@@ -1,37 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cssbeautifier: 1.14.9 -> 1.14.11
-Date: Thu, 30 Nov 2023 12:51:12 +0000
-Message-ID: <271180.patch.bfdc9aedd598@nixpkgs.nixlore.dev>
-In-Reply-To: <271180@nixpkgs.nixlore.dev>
-References: <271180@nixpkgs.nixlore.dev>
+Subject: Error flushing series: dropping series payload:
+Date: Thu, 30 Nov 2023 12:54:31 +0000
+Message-ID: <271181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271180/commits/bfdc9aedd598c85ab25b5529968cc2faca167b0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271181
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cssbeautifier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/cssbeautifier/default.nix b/pkgs/development/python-modules/cssbeautifier/default.nix
-index 390c459242ae..3144c5114fc2 100644
---- a/pkgs/development/python-modules/cssbeautifier/default.nix
-+++ b/pkgs/development/python-modules/cssbeautifier/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "cssbeautifier";
--  version = "1.14.9";
-+  version = "1.14.11";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LaQyRy9oFw64VK/5exaiRyH1CQ7javLjEZlZConn9x8=";
-+    hash = "sha256-QFRMK2K7y2TKpefzegLflWVOXOG8rK2sTKHz3InDFRM=";
-   };
- 
-   nativeBuildInputs = [
+I've got a bunch of errors and datadog support gives up because `nixos` is not supported (come on, you are super expensive and can't check out 2 lines of code, it's not like packaging a program fully changes its functioning...).
+Basically the hosts dont report anything to datadog:
+```
+aggregator/aggregator.go:497 in updateSerieTelemetry) | Error flushing series: dropping series payload: not implemented
+aggregator/aggregator.go:497 in updateSerieTelemetry) | Error flushing series: dropping series payload: not implemented
+serializer/serializer.go:410 in sendMetadata) | Sent metadata payload, size (raw/compressed): 1069/1069 bytes.
+aggregator/aggregator.go:497 in updateSerieTelemetry) | Error flushing series: dropping series payload: not implemented
+aggregator/aggregator.go:497 in updateSerieTelemetry) | Error flushing series: dropping series payload: not implemented
+aggregator/aggregator.go:497 in updateSerieTelemetry) | Error flushing series: dropping series payload: not implemented
+```
+I am using unstable so datadog-agent https://github.com/NixOS/nixpkgs/pull/268064 with the module.
+
+If I have to fix bugs in the datadog client, I prefer to switch to a cheaper opensource alternative like https://github.com/hyperdxio/hyperdx.
+so just posting this in case someone has an idea. Else bye bye datadog.
+
+### Notify maintainers
+
+cc @thoughtpolice @domenkozar @rvl @viraptor
+
+### Metadata
+
+nixos-unstable, with this version of datadog https://github.com/NixOS/nixpkgs/pull/268064
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271181

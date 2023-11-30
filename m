@@ -1,49 +1,61 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stratisd: 3.6.2 -> 3.6.3
-Date: Thu, 30 Nov 2023 22:31:00 +0000
-Message-ID: <271300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stratisd: 3.6.2 -> 3.6.3
+Date: Thu, 30 Nov 2023 22:31:01 +0000
+Message-ID: <271300.patch.a2ce5478ae4e@nixpkgs.nixlore.dev>
+In-Reply-To: <271300@nixpkgs.nixlore.dev>
+References: <271300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271300/commits/a2ce5478ae4ea99eccc5a3d9f119244bb6f5047b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/stratis-storage/stratisd/compare/stratisd-v3.6.2...stratisd-v3.6.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271300
-base-commit: 822dbc1b05b5fac62a9c751c040ade96379fe44f
+ pkgs/tools/filesystems/stratisd/Cargo.lock  | 3 ++-
+ pkgs/tools/filesystems/stratisd/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/stratisd/Cargo.lock b/pkgs/tools/filesystems/stratisd/Cargo.lock
+index d3554b3ce19f..1406bc0aea3f 100644
+--- a/pkgs/tools/filesystems/stratisd/Cargo.lock
++++ b/pkgs/tools/filesystems/stratisd/Cargo.lock
+@@ -1269,7 +1269,7 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
+ 
+ [[package]]
+ name = "stratisd"
+-version = "3.6.2"
++version = "3.6.3"
+ dependencies = [
+  "assert_cmd",
+  "assert_matches",
+@@ -1305,6 +1305,7 @@ dependencies = [
+  "rand",
+  "regex",
+  "retry",
++ "semver",
+  "serde",
+  "serde_derive",
+  "serde_json",
+diff --git a/pkgs/tools/filesystems/stratisd/default.nix b/pkgs/tools/filesystems/stratisd/default.nix
+index bd8d4e89dd01..cd6ee0884637 100644
+--- a/pkgs/tools/filesystems/stratisd/default.nix
++++ b/pkgs/tools/filesystems/stratisd/default.nix
+@@ -27,13 +27,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "stratisd";
+-  version = "3.6.2";
++  version = "3.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "stratis-storage";
+     repo = pname;
+     rev = "refs/tags/stratisd-v${version}";
+-    hash = "sha256-R6Bb6ep5T8ePmxwDTxQyeXcSpp2S1C2zqwxmX2Wt1L8=";
++    hash = "sha256-Wu3SkuHyMCBape+pMymQntXRtdMIlF5wz75kKxaZlms=";
+   };
+ 
+   cargoDeps = rustPlatform.importCargoLock {

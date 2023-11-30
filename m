@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.11]_gcc6:_don=E2=80=99t_li?= =?utf-8?q?nk_libstdc++_to_CoreFoundation?=
-Date: Thu, 30 Nov 2023 23:02:35 +0000
-Message-ID: <271153.merged.1701385355@nixpkgs.nixlore.dev>
-In-Reply-To: <271153@nixpkgs.nixlore.dev>
-References: <271153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] racket,racket-minimal: 8.11 -> 8.11.1
+Date: Thu, 30 Nov 2023 23:02:58 +0000
+Message-ID: <271131.merged.1701385378@nixpkgs.nixlore.dev>
+In-Reply-To: <271131@nixpkgs.nixlore.dev>
+References: <271131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271153
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271131
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 9dfad39edee58a9aef669e9e7f75cc67f2482554.
+Merged into master as fff948c388b3f036e3806f288305c068366e9975.

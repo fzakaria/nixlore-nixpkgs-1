@@ -1,30 +1,114 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libgcrypt: set enableParallelChecking=true
-Date: Thu, 30 Nov 2023 23:51:11 +0000
-Message-ID: <271316.patch.c75b720939a0@nixpkgs.nixlore.dev>
-In-Reply-To: <271316@nixpkgs.nixlore.dev>
-References: <271316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fpdf2: init at 2.7.6
+Date: Thu, 30 Nov 2023 23:52:14 +0000
+Message-ID: <271076.c1834890840@nixpkgs.nixlore.dev>
+In-Reply-To: <271076@nixpkgs.nixlore.dev>
+References: <271076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271316/commits/c75b720939a02e4d0c8fa4e381bfec2f6c81dea9
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271076#issuecomment-1834890840
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgcrypt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> Here's a version I made which builds from source
+> 
+> ```nix
+> { lib
+> , buildPythonPackage
+> , fetchFromGitHub
+> 
+> , defusedxml
+> , pillow
+> , fonttools
+> 
+> , pytestCheckHook
+> , pytest-cov
+> , qrcode
+> , camelot
+> , uharfbuzz
+> , qpdf
+> }:
+> 
+> buildPythonPackage rec {
+>   pname = "fpdf2";
+>   version = "2.7.6";
+>   pyproject = true;
+> 
+>   src = fetchFromGitHub {
+>     owner = "py-pdf";
+>     repo = "fpdf2";
+>     rev = version;
+>     hash = "sha256-wiCKmS+GlrYV2/6TEdXUbmWIMWU4hyzswFJZR9EOWxc=";
+>   };
+> 
+>   postPatch = ''
+>     substituteInPlace setup.cfg \
+>       --replace "--cov=fpdf --cov-report=xml" ""
+>   '';
+> 
+>   propagatedBuildInputs = [
+>     defusedxml
+>     pillow
+>     fonttools
+>   ];
+> 
+>   nativeCheckInputs = [
+>     pytestCheckHook
+>     qrcode
+>     camelot
+>     uharfbuzz
+>     qpdf # not actually needed, but helps with debugging hash mismatches
+>   ];
+> 
+>   disabledTestPaths = [
+>     "test/table/test_table_extraction.py" # tabula-py not packaged yet
+>     "test/signing/test_sign.py" # endesive not packaged yet
+>   ];
+> 
+>   disabledTests = [
+>     "test_png_url" # tries to download file
+>     "test_page_background" # tries to download file
+>     "test_share_images_cache" # uses timing functions
+>     # tests with hash mismatches
+>     "test_encrypt_font"
+>     "test_add_font_otf"
+>     "test_charmap_first_999_chars"
+>     "test_fallback_font_with_overriden_get_fallback_font"
+>   ];
+> 
+>   meta = {
+>     homepage = "https://github.com/py-pdf/fpdf2";
+>     description = "Simple PDF generation for Python";
+>     license = lib.licenses.lgpl3;
+>     maintainers = with lib.maintainers; [ jfvillablanca ];
+>   };
+> }
+> ```
+> 
+> even if you don't use this, you'll see that we also have `pillow` as a dependency. (`defusedxml` is a dependency of `pillow`, but I put it here anyway, because I like listing everything upstream specifies)
+> 
+> (also, `qpdf` is not a python package)
+> 
+> Personally, I'd go with the build from source, because it checks >1000 tests. (there are some which are failing because the pdfs are not exactly the same)
 
-diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
-index 4b2b800835bf..3605d48a2fd1 100644
---- a/pkgs/development/libraries/libgcrypt/default.nix
-+++ b/pkgs/development/libraries/libgcrypt/default.nix
-@@ -68,6 +68,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   doCheck = true;
-+  enableParallelChecking = true;
- 
-   passthru.tests = {
-     inherit gnupg libotr rsyslog;
+That's informative! Thanks!
+Would you mind if I use your version
+
+I was actually having trouble with running the tests and I am reluctant with using `doCheck = false;`. And I keep having build trouble with something about PEP 517 when the checks were enabled 
+
+When I used this expression for my use case, it was fine but it is suboptimal for `nixpkgs`
+
+## I have a few questions:
+
+- Is this for disabling filesystem tests?
+```nix
+  postPatch = ''
+    substituteInPlace setup.cfg \
+      --replace "--cov=fpdf --cov-report=xml" ""
+  '';
+```
+
+- is `disabledTestPaths` for disabling whole test files and/or directories with test files and is `disabledTests` for specific test functions only?
+- and did you manually check each test to determine which tests are pure?

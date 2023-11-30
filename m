@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-sitter-grammars.tree-sitter-norg-meta: init
-Date: Thu, 30 Nov 2023 12:50:11 +0000
-Message-ID: <270304.merged.1701348611@nixpkgs.nixlore.dev>
-In-Reply-To: <270304@nixpkgs.nixlore.dev>
-References: <270304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: 4.1.3 -> 4.2.0
+Date: Thu, 30 Nov 2023 12:51:12 +0000
+Message-ID: <270371.c1833729417@nixpkgs.nixlore.dev>
+In-Reply-To: <270371@nixpkgs.nixlore.dev>
+References: <270371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270304
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270371#issuecomment-1833729417
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c808d957d052cd7898062364ddc6201a7c218950.
+Updated to latest stable.
+
+I can't add you to the reviewers @superherointj but feel free to review anyway.

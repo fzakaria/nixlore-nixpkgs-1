@@ -1,43 +1,49 @@
-From: "alyaeanyx" <alyaeanyx@mailbox.org>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qalculate-{gtk, qt}: add meta.mainProgram
-Date: Thu, 30 Nov 2023 08:24:44 +0000
-Message-ID: <271142.patch.08cdc6a005fd@nixpkgs.nixlore.dev>
-In-Reply-To: <271142@nixpkgs.nixlore.dev>
-References: <271142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frankenphp: 1.0.0-rc3 -> 1.0.0-rc4
+Date: Thu, 30 Nov 2023 08:25:36 +0000
+Message-ID: <271143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271142/commits/08cdc6a005fd3e6936f862d4d29cedb212d9daa2
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271143
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/qalculate-gtk/default.nix | 1 +
- pkgs/applications/science/math/qalculate-qt/default.nix  | 1 +
- 2 files changed, 2 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
-index 09b470141550..0c859fd95bea 100644
---- a/pkgs/applications/science/math/qalculate-gtk/default.nix
-+++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
-@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "http://qalculate.github.io";
-     maintainers = with maintainers; [ gebner doronbehar alyaeanyx ];
-     license = licenses.gpl2Plus;
-+    mainProgram = "qalculate-gtk";
-     platforms = platforms.all;
-   };
- })
-diff --git a/pkgs/applications/science/math/qalculate-qt/default.nix b/pkgs/applications/science/math/qalculate-qt/default.nix
-index 93abb0dda36d..9932c7c2dcd9 100644
---- a/pkgs/applications/science/math/qalculate-qt/default.nix
-+++ b/pkgs/applications/science/math/qalculate-qt/default.nix
-@@ -31,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "http://qalculate.github.io";
-     maintainers = with maintainers; [ _4825764518 ];
-     license = licenses.gpl2Plus;
-+    mainProgram = "qalculate-qt";
-     platforms = platforms.unix;
-   };
- })
+This PR updates FrankenPHP to its latest release candidate: https://github.com/dunglas/frankenphp/releases/tag/v1.0.0-rc.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271143
+base-commit: 0f305eab0108b17fbfa561484026295115b45c1c

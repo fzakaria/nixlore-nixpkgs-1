@@ -1,31 +1,33 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] dockapps.wmsm-app: fix broken eval
-Date: Thu, 30 Nov 2023 04:14:15 +0000
-Message-ID: <271101.patch.c6b5da7d21c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] dockapps.wmsystemtray: fix broken eval
+Date: Thu, 30 Nov 2023 04:14:16 +0000
+Message-ID: <271101.patch.57d0de8b1c72@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/c6b5da7d21c159c63301c16ba2d4ae96911a3d84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/57d0de8b1c729be7dcef3a648fa69adc4fec4279
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix
-index 6becfce9578b..36b555a81dd4 100644
---- a/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix
-+++ b/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation  (finalAttrs: {
- 
-   inherit (dockapps-sources) version src;
- 
--  sourceRoot = "${src.name}/wmsm.app/wmsm";
-+  sourceRoot = "${finalAttrs.src.name}/wmsm.app/wmsm";
- 
-   buildInputs = [
-     libX11
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix
+index 7f17475d318f..52ba4dacd0c2 100644
+--- a/pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix
++++ b/pkgs/by-name/wi/windowmaker/dockapps/wmsystemtray.nix
+@@ -33,8 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "A system tray for Windowmaker";
+     homepage = "http://wmsystemtray.sourceforge.net";
+-    license = licenses.gpl2Only;
++    license = lib.licenses.gpl2Only;
+     maintainers = [ ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+ })

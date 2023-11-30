@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] brave: 1.60.118 -> 1.60.125
-Date: Thu, 30 Nov 2023 05:21:43 +0000
-Message-ID: <271112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brave: 1.60.118 -> 1.60.125
+Date: Thu, 30 Nov 2023 05:21:44 +0000
+Message-ID: <271112.patch.ffa6a5bcd8dc@nixpkgs.nixlore.dev>
+In-Reply-To: <271112@nixpkgs.nixlore.dev>
+References: <271112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271112/commits/ffa6a5bcd8dc133afd92a9555f304c991ce0d80f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #271006.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://community.brave.com/t/release-channel-1-60-125/518691
+(cherry picked from commit 0295c486fa854220ee2bc019bb03e389483ea941)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271112
-base-commit: db86472fa1da9844af7fab7c87ac1827b914d36a
+ pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index d51f3816ef75..9f192ec4f16d 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -92,11 +92,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "brave";
+-  version = "1.60.118";
++  version = "1.60.125";
+ 
+   src = fetchurl {
+     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
+-    sha256 = "sha256-Lo9F7z8gJJRId7LBfVTj18C65swDr8C7Mt1gNmXoSoY=";
++    hash = "sha256-ZctJBLEpaOzRK8BppMK7aT0kx00e7zXO+y8U38CCxKo=";
+   };
+ 
+   dontConfigure = true;

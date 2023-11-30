@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] postgresqlPackages.timescaledb: 2.12.2 -> 2.13.0
-Date: Thu, 30 Nov 2023 11:27:26 +0000
-Message-ID: <271102.merged.1701343646@nixpkgs.nixlore.dev>
-In-Reply-To: <271102@nixpkgs.nixlore.dev>
-References: <271102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgfutils: init at 0.25-unstable-2017-11-27
+Date: Thu, 30 Nov 2023 11:34:35 +0000
+Message-ID: <271166.rc1410544553@nixpkgs.nixlore.dev>
+In-Reply-To: <271166@nixpkgs.nixlore.dev>
+References: <271166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271102
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271166#discussion_r1410544553
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 6b83b42721c0490760b44a9db17a1dbdb99cc764.
+> diff --git a/pkgs/games/sgfutils/default.nix b/pkgs/games/sgfutils/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      sgfcheck sgfdb sgfdbinfo sgfcharset sgfcmp sgfx \
+> +      ngf2sgf nip2sgf nk2sgf gib2sgf sgftopng ugi2sgf \
+> +      $out/bin
+> +  '';
+> +  postFixup = ''
+> +    wrapProgram $out/bin/sgftopng \
+> +      --set PATH ${lib.makeBinPath [ imagemagick ]} \
+> +      --set-default FONTCONFIG_FILE ${ makeFontsConf { fontDirectories = []; } }
+
+Wouldn't it be better to patch the source file to specify the full path of `convert` instead of wrapping?

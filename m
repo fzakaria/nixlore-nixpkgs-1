@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overskride: init at 0.5.6
-Date: Thu, 30 Nov 2023 19:26:48 +0000
-Message-ID: <269055.r1758288061@nixpkgs.nixlore.dev>
-In-Reply-To: <269055@nixpkgs.nixlore.dev>
-References: <269055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libvirtd: add support for nss modules
+Date: Thu, 30 Nov 2023 19:48:13 +0000
+Message-ID: <268887.r1758324682@nixpkgs.nixlore.dev>
+In-Reply-To: <268887@nixpkgs.nixlore.dev>
+References: <268887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269055#pullrequestreview-1758288061
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268887#pullrequestreview-1758324682
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

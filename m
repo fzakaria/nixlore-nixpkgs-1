@@ -1,52 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.sigstore-rekor-types: init 0.0.11
-Date: Thu, 30 Nov 2023 22:12:25 +0000
-Message-ID: <271295.patch.8bbf41185ebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.sigstore-protobuf-specs: init at 0.2.2
+Date: Thu, 30 Nov 2023 22:12:26 +0000
+Message-ID: <271295.patch.c7475ce01c63@nixpkgs.nixlore.dev>
 In-Reply-To: <271295@nixpkgs.nixlore.dev>
 References: <271295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271295/commits/8bbf41185ebb55d72c2600f695a215af0801e5ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271295/commits/c7475ce01c634f884993e51fc34ee409b8008aa7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python models for Rekor's API types
+Library for serializing and deserializing Sigstore messages
 
-https://github.com/trailofbits/sigstore-rekor-types
+https://pypi.org/project/sigstore-protobuf-specs/
 ---
- .../sigstore-rekor-types/default.nix          | 41 +++++++++++++++++++
+ .../sigstore-protobuf-specs/default.nix       | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/sigstore-rekor-types/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
 
-diff --git a/pkgs/development/python-modules/sigstore-rekor-types/default.nix b/pkgs/development/python-modules/sigstore-rekor-types/default.nix
+diff --git a/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
 new file mode 100644
-index 000000000000..a58595ed19a9
+index 000000000000..be58c8b5f4cd
 --- /dev/null
-+++ b/pkgs/development/python-modules/sigstore-rekor-types/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, pythonOlder
-+, pydantic
 +, flit-core
-+, fetchFromGitHub
++, fetchPypi
 +, buildPythonPackage
++, betterproto
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sigstore-rekor-types";
-+  version = "0.0.11";
++  pname = "sigstore-protobuf-specs";
++  version = "0.2.2";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
-+  src = fetchFromGitHub {
-+    owner = "trailofbits";
-+    repo = "sigstore-rekor-types";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-oOFdRiDp9USc3A+aaPExprEO2i/RERNahiyi2kVpkns=";
++  src = fetchPypi {
++    pname = "sigstore_protobuf_specs";
++    inherit version;
++    hash = "sha256-wFwedHioCvDH3qnMLRHwR4JuTAKVc9VkE394jhE3c5E=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -54,30 +53,33 @@ index 000000000000..a58595ed19a9
 +  ];
 +
 +  propagatedBuildInputs = [
-+    pydantic
-+  ] ++ pydantic.optional-dependencies.email;
++    betterproto
++  ];
 +
 +  # Module has no tests
 +  doCheck = false;
 +
++  pythonImportsCheck = [
++    "sigstore_protobuf_specs"
++  ];
++
 +  meta = with lib; {
-+    description = "Python models for Rekor's API types";
-+    homepage = "https://github.com/trailofbits/sigstore-rekor-types";
-+    changelog = "https://github.com/trailofbits/sigstore-rekor-types/releases/tag/v${version}";
++    description = "Library for serializing and deserializing Sigstore messages";
++    homepage = "https://pypi.org/project/sigstore-protobuf-specs/";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d28185ab184c..1ce8bbf9c54f 100644
+index 1ce8bbf9c54f..4c6a2cf178e0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -12911,6 +12911,8 @@ self: super: with self; {
  
    sigrok = callPackage ../development/python-modules/sigrok { };
  
-+  sigstore-rekor-types = callPackage ../development/python-modules/sigstore-rekor-types { };
++  sigstore-protobuf-specs = callPackage ../development/python-modules/sigstore-protobuf-specs { };
 +
-   sigtools = callPackage ../development/python-modules/sigtools { };
+   sigstore-rekor-types = callPackage ../development/python-modules/sigstore-rekor-types { };
  
-   simanneal = callPackage ../development/python-modules/simanneal { };
+   sigtools = callPackage ../development/python-modules/sigtools { };

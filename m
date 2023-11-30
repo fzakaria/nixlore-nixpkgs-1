@@ -1,19 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/terminfo: ignore broken packages in all-terminfo test
-Date: Thu, 30 Nov 2023 19:56:50 +0000
-Message-ID: <271160.r1758337071@nixpkgs.nixlore.dev>
-In-Reply-To: <271160@nixpkgs.nixlore.dev>
-References: <271160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] endlines: init at 1.9.2
+Date: Thu, 30 Nov 2023 19:59:18 +0000
+Message-ID: <271173.rc1411198723@nixpkgs.nixlore.dev>
+In-Reply-To: <271173.patch.8f7b83c569e5@nixpkgs.nixlore.dev>
+References: <271173@nixpkgs.nixlore.dev> <271173.patch.8f7b83c569e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271160#pullrequestreview-1758337071
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271173#discussion_r1411198723
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/en/endlines/package.nix b/pkgs/by-name/en/endlines/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    src = fetchFromGitHub {
+> +      owner = "mdolidon";
+> +      repo = "endlines";
+> +      rev = finalAttrs.version;
+> +      hash = "sha256-M0IyY/WXR8qv9/qx5G0pG3EKqMoZAP3fJTZ6sSSMMyQ=";
+> +    };
+> +
+> +    prePatch = ''
 
-LGTM, just needs a squash
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+```suggestion
+    postPatch = ''
+```

@@ -1,93 +1,40 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] pkgs/test/release/release-attrpaths-superset.nix: init
-Date: Thu, 30 Nov 2023 04:13:52 +0000
-Message-ID: <271101.patch.0cd4fa241313@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] lib/tests/release.nix: run release-attrpaths-superset.nix
+Date: Thu, 30 Nov 2023 04:13:53 +0000
+Message-ID: <271101.patch.cac084fea734@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/0cd4fa241313ebf1127a0c5ed89cb0d214f2535e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/cac084fea73491b6e0ea4eece1897e43192f39a5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test checks that what release-attrpaths-superset.nix calculates
-is in fact a superset of the attributes which are calculated by the
-much-slower ofborg method.
-
-To run the test, invoke this command:
-
-  nix-build pkgs/test/release/release-attrpaths-superset.nix -A failures
-
-The result should be the empty list [].
+This verifies that release-attrpaths-superset.nix does not encounter
+infinite recursion or non-tryEval-able failures.
 ---
- .../release/release-attrpaths-superset.nix    | 59 +++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/test/release/release-attrpaths-superset.nix
+ lib/tests/release.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/test/release/release-attrpaths-superset.nix b/pkgs/test/release/release-attrpaths-superset.nix
-new file mode 100644
-index 000000000000..58a8f961d9b5
---- /dev/null
-+++ b/pkgs/test/release/release-attrpaths-superset.nix
-@@ -0,0 +1,59 @@
-+{ lib ? import ../../../lib
-+, pkgs ? import ../../.. { }
-+}:
-+let
+diff --git a/lib/tests/release.nix b/lib/tests/release.nix
+index 843180490bb2..29fc6aa6a4e8 100644
+--- a/lib/tests/release.nix
++++ b/lib/tests/release.nix
+@@ -60,6 +60,15 @@ let
+       echo "Running lib/tests/systems.nix"
+       [[ $(nix-instantiate --eval --strict lib/tests/systems.nix | tee /dev/stderr) == '[ ]' ]];
+ 
++      cp -r ${../../pkgs} pkgs
++      cp -r ${../../default.nix} default.nix
++      cp -r ${../../nixos} nixos
++      cp -r ${../../maintainers} maintainers
++      cp -r ${../../.version} .version
++      cp -r ${../../doc} doc
++      echo "Running pkgs/top-level/release-attrpaths-superset.nix"
++      nix-instantiate --eval --strict --json pkgs/top-level/release-attrpaths-superset.nix -A names > /dev/null
 +
-+  nixpkgs-source = lib.cleanSource ../../..;
-+
-+  attrpaths-calculated-the-ofborg-way-drv =
-+    pkgs.runCommand "attrpaths-calculated-the-ofborg-way.txt" {} ''
-+      cp -r ${nixpkgs-source} nixpkgs
-+      mkdir fake-store
-+      ${pkgs.nix}/bin/nix-env --store ./fake-store \
-+        -qaP \
-+        --no-name \
-+        --arg checkMeta false \
-+        --argstr path $(pwd)/nixpkgs \
-+        -f nixpkgs/pkgs/top-level/release-outpaths.nix \
-+      | sed 's/\.[^.]*$//' \
-+      | sort \
-+      | uniq \
-+      > $out
-+    '';
-+
-+  # yes, IFD
-+  attrpaths-calculated-the-ofborg-way =
-+    lib.splitString "\n"
-+      (builtins.readFile
-+        (import attrpaths-calculated-the-ofborg-way-drv)
-+      );
-+
-+  attrpaths-calculated-the-fast-way =
-+    (import ../../../pkgs/top-level/release-attrpaths-superset.nix { })
-+      .names;
-+
-+  attrset-with-every-ofborg-way-attr-set-to-true =
-+    builtins.listToAttrs
-+      (map (path: lib.nameValuePair path true)
-+        attrpaths-calculated-the-ofborg-way);
-+
-+  attrset-with-every-fast-way-attr-set-to-false =
-+    builtins.listToAttrs
-+      (map (path: lib.nameValuePair path false)
-+        attrpaths-calculated-the-fast-way);
-+
-+  attrset-should-have-no-true-attrvalues =
-+    attrset-with-every-ofborg-way-attr-set-to-true
-+    // attrset-with-every-fast-way-attr-set-to-false;
-+
-+  failures =
-+    lib.filter
-+      (v: v != null)
-+      (lib.mapAttrsToList
-+        (k: v: if v == true then k else null)
-+        attrset-should-have-no-true-attrvalues);
-+
-+in {
-+  # should be []
-+  inherit failures;
-+}
+       mkdir $out
+       echo success > $out/${nix.version}
+     '';

@@ -1,17 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whois: add implicit.patch to fix builds with clang 16
-Date: Thu, 30 Nov 2023 16:48:25 +0000
-Message-ID: <269978.r1757931600@nixpkgs.nixlore.dev>
-In-Reply-To: <269978@nixpkgs.nixlore.dev>
-References: <269978@nixpkgs.nixlore.dev>
+Subject: Re: Packages with meta.license as string are always considered as free
+Date: Thu, 30 Nov 2023 17:48:39 +0000
+Message-ID: <269788.c1834269462@nixpkgs.nixlore.dev>
+In-Reply-To: <269788@nixpkgs.nixlore.dev>
+References: <269788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269978#pullrequestreview-1757931600
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269788#issuecomment-1834269462
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Thank you.
+`teensy-udev-rules`, `ocamlPackages.caqti`, `ocamlPackages.caqti-async`, `ocamlPackages.caqti-driver-mariadb`, `ocamlPackages.caqti-driver-postgresql`, `ocamlPackages.caqti-dynload`, `ocamlPackages.caqti-lwt`, `ocamlPackages.caqti-driver-sqlite3` and `ocamlPackages.caqti-type-calendar` can also be marked as done.

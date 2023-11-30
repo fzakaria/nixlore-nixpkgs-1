@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-solanum: 4.0.0 -> 5.0.0
-Date: Thu, 30 Nov 2023 02:06:26 +0000
-Message-ID: <270944.merged.1701309986@nixpkgs.nixlore.dev>
-In-Reply-To: <270944@nixpkgs.nixlore.dev>
-References: <270944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace: 0.28.3 -> 0.28.4
+Date: Thu, 30 Nov 2023 02:07:09 +0000
+Message-ID: <271010.merged.1701310029@nixpkgs.nixlore.dev>
+In-Reply-To: <271010@nixpkgs.nixlore.dev>
+References: <271010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271010
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c46a52bfc96f83549ccacdc51bd7be3321b7df4.
+Merged into master as b9b33469439175fab8a05e9c04e425e6b7985fb8.

@@ -1,19 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ngx: 1.17.4 -> 2.0.1
-Date: Thu, 30 Nov 2023 17:05:03 +0000
-Message-ID: <271025.r1757965095@nixpkgs.nixlore.dev>
-In-Reply-To: <271025@nixpkgs.nixlore.dev>
-References: <271025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] include-what-you-use: Fix the cmake flags for standalone build according to the official docs
+Date: Thu, 30 Nov 2023 17:05:46 +0000
+Message-ID: <270674.merged.1701363946@nixpkgs.nixlore.dev>
+In-Reply-To: <270674@nixpkgs.nixlore.dev>
+References: <270674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271025#pullrequestreview-1757965095
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270674
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, will wait for ofborg to complete then merge, barring any objections in the meantime.
-
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+Merged into master as c4b427e1555e1c6e40c71492c70650f2892f802f.

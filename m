@@ -1,21 +1,20 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gradle: 8.4 -> 8.5
-Date: Thu, 30 Nov 2023 10:42:10 +0000
-Message-ID: <271141.c1833508249@nixpkgs.nixlore.dev>
-In-Reply-To: <271141@nixpkgs.nixlore.dev>
-References: <271141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] pkgsStatic.stdenv: fix custom CMake LINKER_LANGUAGE
+Date: Thu, 30 Nov 2023 10:47:17 +0000
+Message-ID: <271163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271141#issuecomment-1833508249
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271163
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think that Gradle's default Java version should be changed to suit other derivations.
+Bot-based backport to `release-23.11`, triggered by a label in #269429.
 
-Mindustry takes the argument `jdk`: https://github.com/NixOS/nixpkgs/blob/4552f3aa254e5c50406ca59c2c04483ef8539161/pkgs/games/mindustry/default.nix#L7
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-And seems to use it to run Mindustry: https://github.com/NixOS/nixpkgs/blob/4552f3aa254e5c50406ca59c2c04483ef8539161/pkgs/games/mindustry/default.nix#L198
-
-So in the outermost `let` you could introduce `gradle = gradle.override { java = jdk; };` so that Gradle uses the same JDK as the rest of the derivation.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271163
+base-commit: d31e4e801641afaa5105fcd044d638a2b8ac546f

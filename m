@@ -1,66 +1,81 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libbgcode: init at 2023-11-16
-Date: Thu, 30 Nov 2023 13:13:41 +0000
-Message-ID: <271184.patch.d965d84502f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] prusa-slicer: 2.6.1 -> 2.7.0
+Date: Thu, 30 Nov 2023 13:13:42 +0000
+Message-ID: <271184.patch.a0145e7fa8e5@nixpkgs.nixlore.dev>
 In-Reply-To: <271184@nixpkgs.nixlore.dev>
 References: <271184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271184/commits/d965d84502f910d8f8f94b15ebf373621d4a57bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271184/commits/a0145e7fa8e5c207d17b4fae872c2fc5d26e1c05
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33b855390864c109120a3f525c31a88f5f67c8cc)
+(cherry picked from commit a9c11e323a474597c18f4fcef66919c3f54a1e3e)
 ---
- pkgs/by-name/li/libbgcode/package.nix | 40 +++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/li/libbgcode/package.nix
+ .../misc/prusa-slicer/default.nix             | 30 +++++++++----------
+ 1 file changed, 14 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/li/libbgcode/package.nix b/pkgs/by-name/li/libbgcode/package.nix
-new file mode 100644
-index 000000000000..e4dd6099bc9d
---- /dev/null
-+++ b/pkgs/by-name/li/libbgcode/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, pkg-config
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+index 0c9907764f22..8114f2ecb416 100644
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
++++ b/pkgs/applications/misc/prusa-slicer/default.nix
+@@ -32,6 +32,9 @@
+ , tbb_2021_8
+ , wxGTK32
+ , xorg
++, libbgcode
 +, heatshrink
-+, zlib
-+, boost
 +, catch2
-+}:
-+stdenv.mkDerivation {
-+  pname = "libbgcode";
-+  version = "2023-11-16";
+ , fetchpatch
+ , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
+ , wxGTK-override ? null
+@@ -68,7 +71,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prusa-slicer";
+-  version = "2.6.1";
++  version = "2.7.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "prusa3d";
-+    repo = "libbgcode";
-+    rev = "bc390aab4427589a6402b4c7f65cf4d0a8f987ec";
-+    hash = "sha256-TZShYeDAh+fNdmTr1Xqctji9f0vEGpNZv1ba/IY5EoY=";
++    repo = "PrusaSlicer";
++    hash = "sha256-S0z2v6knkQ+xlABB1zedEGtlxA/65X/vxLh304StfbE=";
++    rev = "version_${finalAttrs.version}";
 +  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -102,6 +112,9 @@ stdenv.mkDerivation (finalAttrs: {
+     tbb_2021_8
+     wxGTK-override'
+     xorg.libX11
++    libbgcode
 +    heatshrink
-+    zlib
-+    boost
 +    catch2
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/prusa3d/libbgcode";
-+    description = "Prusa Block & Binary G-code reader / writer / converter";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ lach ];
-+  };
-+}
+   ] ++ lib.optionals withSystemd [
+     systemd
+   ];
+@@ -143,21 +156,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace "#ifdef __APPLE__" "#if 0"
+   '';
+ 
+-  patches = [
+-    # wxWidgets: CheckResizerFlags assert fix
+-    (fetchpatch {
+-      url = "https://github.com/prusa3d/PrusaSlicer/commit/24a5ebd65c9d25a0fd69a3716d079fd1b00eb15c.patch";
+-      hash = "sha256-MNGtaI7THu6HEl9dMwcO1hkrCtIkscoNh4ulA2cKtZA=";
+-    })
+-  ];
+-
+-  src = fetchFromGitHub {
+-    owner = "prusa3d";
+-    repo = "PrusaSlicer";
+-    hash = "sha256-t5lnBL7SZVfyR680ZK29YXgE3pag+uVv4+BGJZq40/A=";
+-    rev = "version_${finalAttrs.version}";
+-  };
+-
+   cmakeFlags = [
+     "-DSLIC3R_STATIC=0"
+     "-DSLIC3R_FHS=1"

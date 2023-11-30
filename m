@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages with meta.license as string are always considered as free
-Date: Thu, 30 Nov 2023 16:18:19 +0000
-Message-ID: <269788.c1834092299@nixpkgs.nixlore.dev>
-In-Reply-To: <269788@nixpkgs.nixlore.dev>
-References: <269788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging] perl: 5.38.0 -> 5.38.2, 5.36.1 -> 5.36.3, perl-cross: 1.5 -> 84db4c71
+Date: Thu, 30 Nov 2023 16:20:40 +0000
+Message-ID: <269996.merged.1701361240@nixpkgs.nixlore.dev>
+In-Reply-To: <269996@nixpkgs.nixlore.dev>
+References: <269996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269788#issuecomment-1834092299
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269996
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone please tick off `teeworlds` and `teeworlds-server` and possibly some others that have been fixed since?
+Merged into staging as c1778d5d16fc2004b2cecfc714bd75c2bc758234.

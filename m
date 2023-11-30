@@ -1,65 +1,31 @@
-From: "Sophie Tauchert" <sophie@999eagle.moe>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-vibe: init at unstable 2022-12-29
-Date: Thu, 30 Nov 2023 20:59:59 +0000
-Message-ID: <271283.patch.fac1c2e8d141@nixpkgs.nixlore.dev>
-In-Reply-To: <271283@nixpkgs.nixlore.dev>
-References: <271283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bip: 0.8.9 -> 0.9.3
+Date: Thu, 30 Nov 2023 21:01:05 +0000
+Message-ID: <271248.rc1411256983@nixpkgs.nixlore.dev>
+In-Reply-To: <271248.patch.3938d5b1de4c@nixpkgs.nixlore.dev>
+References: <271248@nixpkgs.nixlore.dev> <271248.patch.3938d5b1de4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271283/commits/fac1c2e8d141d015f3c2a1319a40917f99a3bd7b
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271248#discussion_r1411256983
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-vibe/package.nix | 40 ++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/ca/cargo-vibe/package.nix
+> diff --git a/pkgs/applications/networking/irc/bip/default.nix b/pkgs/applications/networking/irc/bip/default.nix
+> @@ -1,44 +1,32 @@
+> [...]
+> -  # fetch sources from debian, because the creator's website provides
+> -  # the files only via https but with an untrusted certificate.
+>    src = fetchurl {
+> -    url = "mirror://debian/pool/main/b/bip/bip_${version}.orig.tar.gz";
+> -    sha256 = "0q942g9lyd8pjvqimv547n6vik5759r9npw3ws3bdj4ixxqhz59w";
+> +    # Note that the number behind download is not predictable
+> +    url = "https://projects.duckcorp.org/attachments/download/146/bip-0.9.3.tar.gz";
+> +    sha256 = "K+6AC8mg0aLQsCgiDoFBM5w2XrR+V2tfWnI8ByeRmOI=";
 
-diff --git a/pkgs/by-name/ca/cargo-vibe/package.nix b/pkgs/by-name/ca/cargo-vibe/package.nix
-new file mode 100644
-index 000000000000..f884dd817c1d
---- /dev/null
-+++ b/pkgs/by-name/ca/cargo-vibe/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, rustPlatform
-+, fetchFromGitHub
-+, pkg-config
-+, dbus
-+, udev
-+, openssl
-+, darwin
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "cargo-vibe";
-+  version = "unstable-2022-12-29";
-+
-+  src = fetchFromGitHub {
-+    owner = "Shadlock0133";
-+    repo = pname;
-+    rev = "a54d87b080ff7d8b3207f83f8f434b226572f0fe";
-+    hash = "sha256-0IwxbMcRH+6WgrzpcU5zfRuKs80XY0mDBjDE9DBnOFk=";
-+  };
-+  cargoHash = "sha256-mvFp1yPHl+2K2K44G3KAmvPYsalN25kkE3V/2eq2iqs=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    dbus
-+    openssl
-+  ]
-+  ++ lib.optional stdenv.isLinux udev
-+  ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ AppKit IOKit CoreBluetooth ]);
-+
-+  meta = with lib; {
-+    description = "Cargo x Buttplug.io";
-+    homepage = "https://github.com/shadlock0133/cargo-vibe";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ _999eagle ];
-+  };
-+}
+```suggestion
+    hash = "K+6AC8mg0aLQsCgiDoFBM5w2XrR+V2tfWnI8ByeRmOI=";
+```
+
+you will also need to use SRI hash representation

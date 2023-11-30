@@ -1,31 +1,34 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] osrm-backend: disable-warnings-if-gcc13
-Date: Thu, 30 Nov 2023 04:14:51 +0000
-Message-ID: <271101.patch.3c863433437c@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] proj: disable-warnings-if-gcc13
+Date: Thu, 30 Nov 2023 04:14:52 +0000
+Message-ID: <271101.patch.2fe7b43073d1@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/3c863433437c5bbccd34704db12c666296f5eb3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/2fe7b43073d1c2d703707bfb25cbd5f91e2852de
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6885567960a0..b20164c2279d 100644
+index b20164c2279d..e8709ff6ab80 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26873,7 +26873,7 @@ with pkgs;
+@@ -24617,9 +24617,9 @@ with pkgs;
  
-   openxr-loader = callPackage ../development/libraries/openxr-loader { };
+   primesieve = callPackage ../applications/science/math/primesieve { };
  
--  osrm-backend = callPackage ../servers/osrm-backend { };
-+  osrm-backend = disable-warnings-if-gcc13 (callPackage ../servers/osrm-backend { });
+-  proj = callPackage ../development/libraries/proj {
++  proj = disable-warnings-if-gcc13 (callPackage ../development/libraries/proj {
+     stdenv = if stdenv.cc.isClang then overrideLibcxx llvmPackages_13.stdenv else stdenv;
+-  };
++  });
  
-   oven-media-engine = callPackage ../servers/misc/oven-media-engine { };
+   proj_7 = callPackage ../development/libraries/proj/7.nix { };
  

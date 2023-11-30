@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiorecollect: 2023.09.0 -> 2023.11.0
-Date: Thu, 30 Nov 2023 22:16:14 +0000
-Message-ID: <270940.merged.1701382574@nixpkgs.nixlore.dev>
-In-Reply-To: <270940@nixpkgs.nixlore.dev>
-References: <270940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.canmatrix: 0.9.5 -> 1.0
+Date: Thu, 30 Nov 2023 22:20:09 +0000
+Message-ID: <270563.merged.1701382809@nixpkgs.nixlore.dev>
+In-Reply-To: <270563@nixpkgs.nixlore.dev>
+References: <270563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270563
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1c2d0d9e31de9262aabe041e60ab2345a43413e.
+Merged into master as 822dbc1b05b5fac62a9c751c040ade96379fe44f.

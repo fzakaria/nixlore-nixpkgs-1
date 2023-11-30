@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite2: fix cross-compilation
-Date: Thu, 30 Nov 2023 21:25:02 +0000
-Message-ID: <271004.c1834584065@nixpkgs.nixlore.dev>
-In-Reply-To: <271004@nixpkgs.nixlore.dev>
-References: <271004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ngx: 1.17.4 -> 2.0.1
+Date: Thu, 30 Nov 2023 21:25:04 +0000
+Message-ID: <271025.merged.1701379504@nixpkgs.nixlore.dev>
+In-Reply-To: <271025@nixpkgs.nixlore.dev>
+References: <271025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271004#issuecomment-1834584065
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271025
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`graphite2` is a dependency of approximately all the GUI stuff, so the target branch needs to be `staging`
+Merged into master as 2651420294877c36d703545e305297dd2898d9f3.

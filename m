@@ -1,49 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python311Packages.auditwheel: 5.1.2 -> 5.4.0
-Date: Thu, 30 Nov 2023 16:40:51 +0000
-Message-ID: <271225.patch.d183d6c20b18@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python311Packages.playwright: manually add version file
+Date: Thu, 30 Nov 2023 16:40:52 +0000
+Message-ID: <271225.patch.1843618d4861@nixpkgs.nixlore.dev>
 In-Reply-To: <271225@nixpkgs.nixlore.dev>
 References: <271225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271225/commits/d183d6c20b18035c555d6508ec93c8386b8e1875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271225/commits/1843618d4861d1e6b36f544fa63a7acd28af3dc6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pypa/auditwheel/blob/5.4.0/CHANGELOG.md
----
- pkgs/development/python-modules/auditwheel/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Otherwise jupyterhub fails to build with
 
-diff --git a/pkgs/development/python-modules/auditwheel/default.nix b/pkgs/development/python-modules/auditwheel/default.nix
-index 2ad8427ca2f8..836bbaf1cd0f 100644
---- a/pkgs/development/python-modules/auditwheel/default.nix
-+++ b/pkgs/development/python-modules/auditwheel/default.nix
-@@ -16,14 +16,14 @@
+    ModuleNotFoundError: No module named 'playwright._repo_version'
+---
+ pkgs/development/python-modules/playwright/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
+index 004930491a39..575ffeff5a6b 100644
+--- a/pkgs/development/python-modules/playwright/default.nix
++++ b/pkgs/development/python-modules/playwright/default.nix
+@@ -55,6 +55,8 @@ buildPythonPackage rec {
+       --replace 'requires = ["setuptools==68.2.2", "setuptools-scm==8.0.4", "wheel==0.41.2", "auditwheel==5.4.0"]' \
+                 'requires = ["setuptools", "setuptools-scm", "wheel", "auditwheel"]' \
+       --replace 'version_file = "playwright/_repo_version.py"' ""
++    # FIXME version_file is available in setuptools-scm>=8.0.0
++    echo "__version__ = version = '${version}'" > playwright/_repo_version.py
  
- buildPythonPackage rec {
-   pname = "auditwheel";
--  version = "5.1.2";
-+  version = "5.4.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-PuWDABSTHqhK9c0GXGN7ZhTvoD2biL2Pv8kk5+0B1ro=";
-+    hash = "sha256-qvgVOreinMmaZjziSYgE2vGIfqG3oyMboNP+5oo8zxk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -56,6 +56,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/pypa/auditwheel/blob/${version}/CHANGELOG.md";
-     description = "Auditing and relabeling cross-distribution Linux wheels";
-     homepage = "https://github.com/pypa/auditwheel";
-     license = with licenses; [
+     # Skip trying to download and extract the driver.
+     # This is done manually in postInstall instead.

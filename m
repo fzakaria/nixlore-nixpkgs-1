@@ -1,17 +1,17 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dmodman: init at 0.2.3
-Date: Wed, 29 Nov 2023 23:56:43 +0000
-Message-ID: <266887.r1756415037@nixpkgs.nixlore.dev>
-In-Reply-To: <266887@nixpkgs.nixlore.dev>
-References: <266887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] [DO NOT MERGE] Temporary Plasma 6 integration branch
+Date: Thu, 30 Nov 2023 09:01:09 +0000
+Message-ID: <266868.c1833353500@nixpkgs.nixlore.dev>
+In-Reply-To: <266868@nixpkgs.nixlore.dev>
+References: <266868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266887#pullrequestreview-1756415037
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#issuecomment-1833353500
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for taking this on. I understand that getting it building is the first step, but please note that we will need at least the frameworks to still exist in their qt5 versions and be installed with their qt6 counterparts as well as having corresponding module support in order to run software not yet ported to qt6/plasma6. 
 
-Reviewed-by: Lurkki14 <Lurkki14@users.noreply.github.com>
+I created a "Plasma 6" project so we can get an overview of the work and this way you don't have to do it all yourself! ;-)

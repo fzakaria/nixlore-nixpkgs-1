@@ -1,31 +1,15 @@
-From: "v-kat" <v-kat@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_wasm-bindgen-cli_0.2.88_=E2=86=92_0.2.89?=
-Date: Thu, 30 Nov 2023 19:00:56 +0000
-Message-ID: <271256@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_019/100]_Merge_pull_request_#267162_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python311Package=E2=80=A6?=
+Date: Thu, 30 Nov 2023 19:00:57 +0000
+Message-ID: <271255.patch.0103ccd100c5@nixpkgs.nixlore.dev>
+In-Reply-To: <271255@nixpkgs.nixlore.dev>
+References: <271255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271256
-X-GitHub-Login: v-kat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271255/commits/0103ccd100c585c8d36de25322cc6c6f25477296
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package name: wasm-bindgen-cli
-
-Latest released version: 0.2.89
-
-Current version on the unstable channel: 0.2.88
-
-Current version on the stable/release channel: 0.2.84
-
- Checked the nixpkgs pull requests
-Notify maintainers
-@nitsky and @Rizary
-
-https://github.com/rustwasm/wasm-bindgen/releases/tag/0.2.89
-and https://github.com/rustwasm/wasm-bindgen/issues/3685 led to 0.2.88 getting yanked on cargo
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/271256
+[nixlore: commit 0103ccd100c585c8d36de25322cc6c6f25477296 is a merge and has no patch of its own.]

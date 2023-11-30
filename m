@@ -1,52 +1,36 @@
-From: "Lena" <126529524+acuteenvy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlrc: 1.7.1 -> 1.8.0
-Date: Thu, 30 Nov 2023 20:11:13 +0000
-Message-ID: <271273.patch.44c2bd88f4ab@nixpkgs.nixlore.dev>
-In-Reply-To: <271273@nixpkgs.nixlore.dev>
-References: <271273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.78 -> 9.2.79
+Date: Thu, 30 Nov 2023 20:12:22 +0000
+Message-ID: <271269.c1834475408@nixpkgs.nixlore.dev>
+In-Reply-To: <271269@nixpkgs.nixlore.dev>
+References: <271269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271273/commits/44c2bd88f4abf9950f208cb5098c61d88b70f77b
-X-GitHub-Login: acuteenvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271269#issuecomment-1834475408
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tl/tlrc/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 271269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/tl/tlrc/package.nix b/pkgs/by-name/tl/tlrc/package.nix
-index e74ea6e558af..29c7eed2f480 100644
---- a/pkgs/by-name/tl/tlrc/package.nix
-+++ b/pkgs/by-name/tl/tlrc/package.nix
-@@ -6,24 +6,24 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tlrc";
--  version = "1.7.1";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "tldr-pages";
-     repo = "tlrc";
-     rev = "v${version}";
--    hash = "sha256-Jdie9ESSbRV07SHjITfQPwDKTedHMbY01FdEMlNOr50=";
-+    hash = "sha256-wHAPlBNVhIytquEAUdrbxE4m0njVRPxxlYlwjqG9Zlw=";
-   };
- 
--  cargoHash = "sha256-2OXyPtgdRGIIc7jIES9zhRpFiaodcEnaK88k+rUVSJo=";
-+  cargoHash = "sha256-BymyjSVNwS3HPNnZcaAu1xUssV2iXmECtpKXPdZpM3g=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-   postInstall = ''
-     installManPage tldr.1
- 
--    installShellCompletion \
--      --name tldr --bash $releaseDir/build/tlrc-*/out/tldr.bash \
-+    installShellCompletion --name tldr \
-+      --bash $releaseDir/build/tlrc-*/out/tldr.bash \
-       --zsh $releaseDir/build/tlrc-*/out/_tldr \
-       --fish $releaseDir/build/tlrc-*/out/tldr.fish
-   '';
+  18 packages built:
+
+- python310Packages.archinfo
+- python310Packages.archinfo.dist
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist

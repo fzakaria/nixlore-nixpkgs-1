@@ -1,15 +1,17 @@
-From: "mgdelacroix" <mgdelacroix@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mattermost: 8.1.4 -> 8.1.7
-Date: Thu, 30 Nov 2023 16:26:59 +0000
-Message-ID: <269691.c1834108937@nixpkgs.nixlore.dev>
-In-Reply-To: <269691@nixpkgs.nixlore.dev>
-References: <269691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whois: add implicit.patch to fix builds with clang 16
+Date: Thu, 30 Nov 2023 16:48:25 +0000
+Message-ID: <269978.r1757931600@nixpkgs.nixlore.dev>
+In-Reply-To: <269978@nixpkgs.nixlore.dev>
+References: <269978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269691#issuecomment-1834108937
-X-GitHub-Login: mgdelacroix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269978#pullrequestreview-1757931600
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for the re-review ask @numinit, I was updating the PR to solve the conflicts and bumped the version to `v8.1.7`, which was released yesterday
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

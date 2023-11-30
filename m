@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.optimum: 1.14.0 -> 1.14.1
-Date: Thu, 30 Nov 2023 07:24:42 +0000
-Message-ID: <271055.c1833236208@nixpkgs.nixlore.dev>
-In-Reply-To: <271055@nixpkgs.nixlore.dev>
-References: <271055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyairvisual: 2023.08.0 -> 2023.11.0
+Date: Thu, 30 Nov 2023 07:26:14 +0000
+Message-ID: <271047.merged.1701329174@nixpkgs.nixlore.dev>
+In-Reply-To: <271047@nixpkgs.nixlore.dev>
+References: <271047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271055#issuecomment-1833236208
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271047
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #271128
+Merged into master as 1841cac47434fbdc34c609bb7ac6c17d5e363888.

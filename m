@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stnert" <stnert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moreutils: 0.67 -> 0.68
-Date: Thu, 30 Nov 2023 23:03:57 +0000
-Message-ID: <271148.r1758639720@nixpkgs.nixlore.dev>
-In-Reply-To: <271148@nixpkgs.nixlore.dev>
-References: <271148@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_opensnitch/opensnitch-ui=E2=86=92_1.6.4?=
+Date: Thu, 30 Nov 2023 23:05:13 +0000
+Message-ID: <271303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271148#pullrequestreview-1758639720
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271303
+X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: opensitch
+- Latest released version: 1.6.4
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+- Current version on the unstable channel: 1.5.2
+- Current version on the stable/release channel: 1.5.2
+
+- [ ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@onny
+
+-----
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271303

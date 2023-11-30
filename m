@@ -1,19 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: 3.7.3 -> 3.8.0
-Date: Thu, 30 Nov 2023 18:27:10 +0000
-Message-ID: <267990.c1834324218@nixpkgs.nixlore.dev>
-In-Reply-To: <267990@nixpkgs.nixlore.dev>
-References: <267990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.47.2 -> 2.48.0
+Date: Thu, 30 Nov 2023 19:51:16 +0000
+Message-ID: <267877.merged.1701373876@nixpkgs.nixlore.dev>
+In-Reply-To: <267877@nixpkgs.nixlore.dev>
+References: <267877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267990#issuecomment-1834324218
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267877
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This PR is now replaced by #271240
-> 
-> There was no need to make a new PR, you could have force-pushed.
-
-I can't force push with my current permissions and it is not good practice to change other people's PRs (I had a few conversations about that with other nixpkgs commiters and most people see it as a bad thing). I think, in this case, when we move to other version, it is better to open new PR .
+Merged into master as 690ff59d951b4c1168084651f1d09a0313b95a3c.

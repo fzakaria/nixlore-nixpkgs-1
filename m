@@ -1,26 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.sigstore-rekor-types: init 0.0.11, python311Packages.sigstore-protobuf-specs: init at 0.2.2
-Date: Thu, 30 Nov 2023 22:20:01 +0000
-Message-ID: <271295.c1834651819@nixpkgs.nixlore.dev>
-In-Reply-To: <271295@nixpkgs.nixlore.dev>
-References: <271295@nixpkgs.nixlore.dev>
+Subject: Package request: KasmVNC
+Date: Thu, 30 Nov 2023 22:20:06 +0000
+Message-ID: <271298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271295#issuecomment-1834651819
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271298
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271295` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  8 packages built:
+[KasmVNC](https://github.com/kasmtech/KasmVNC) is a web based VNC Server and client. It doesn't use the RFB protocol.
 
-- python310Packages.sigstore-protobuf-specs
-- python310Packages.sigstore-protobuf-specs.dist
-- python310Packages.sigstore-rekor-types
-- python310Packages.sigstore-rekor-types.dist
-- python311Packages.sigstore-protobuf-specs
-- python311Packages.sigstore-protobuf-specs.dist
-- python311Packages.sigstore-rekor-types
-- python311Packages.sigstore-rekor-types.dist
+**Metadata**
+
+* homepage URL: https://github.com/kasmtech/KasmVNC
+* source URL: https://github.com/kasmtech/KasmVNC
+* license: gpl2+
+* platforms: linux
+
+**Priorities**
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271298

@@ -1,17 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dns-root-data: update B.root-servers.net addresses
-Date: Thu, 30 Nov 2023 19:37:01 +0000
-Message-ID: <270657.r1758307293@nixpkgs.nixlore.dev>
-In-Reply-To: <270657@nixpkgs.nixlore.dev>
-References: <270657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: set 29 as default version and remove 28
+Date: Thu, 30 Nov 2023 19:54:58 +0000
+Message-ID: <270558.c1834453132@nixpkgs.nixlore.dev>
+In-Reply-To: <270558@nixpkgs.nixlore.dev>
+References: <270558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270657#pullrequestreview-1758307293
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270558#issuecomment-1834453132
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+My suggestion would  be split  this in two commits, one changing the default and other removing the oldies.
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Better granularity for future bisections *and* reversions.

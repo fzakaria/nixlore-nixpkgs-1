@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: `withPackages` doesn't work with Doom Emacs
-Date: Thu, 30 Nov 2023 22:09:14 +0000
-Message-ID: <267548.c1834640421@nixpkgs.nixlore.dev>
-In-Reply-To: <267548@nixpkgs.nixlore.dev>
-References: <267548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam: 1.5.2 -> 1.5.3
+Date: Thu, 30 Nov 2023 23:58:04 +0000
+Message-ID: <267447.r1758722516@nixpkgs.nixlore.dev>
+In-Reply-To: <267447@nixpkgs.nixlore.dev>
+References: <267447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267548#issuecomment-1834640421
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267447#pullrequestreview-1758722516
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, double wrapping is a serious issue in general around Nixpkgs.
+Approved.
+
+LGTM but I run a `pam`less system so I will let somebody else do the merge.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

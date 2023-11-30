@@ -1,33 +1,30 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] bees: pin back to gcc12Stdenv
-Date: Thu, 30 Nov 2023 04:15:01 +0000
-Message-ID: <271101.patch.ae673049a404@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] llvmPackages_13: pin back to gcc12Stdenv
+Date: Thu, 30 Nov 2023 04:15:02 +0000
+Message-ID: <271101.patch.e13dc3cdff26@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/ae673049a40484f9aba719270e0a08d8be4f6b53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/e13dc3cdff260216f02a6ae77151648c7a2c5a9a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f5f09bc98417..5b17f46e5e96 100644
+index 5b17f46e5e96..fbd7e66cccf6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -40210,7 +40210,9 @@ with pkgs;
+@@ -16733,6 +16733,7 @@ with pkgs;
+     buildLlvmTools = buildPackages.llvmPackages_13.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_13.libraries or llvmPackages_13.libraries;
+     targetLlvm = targetPackages.llvmPackages_13.llvm or llvmPackages_13.llvm;
++    stdenv = if stdenv.cc.cc.isGNU or false then gcc12Stdenv else stdenv; # does not build with gcc13
+   }));
  
-   beep = callPackage ../misc/beep { };
- 
--  bees = callPackage ../tools/filesystems/bees { };
-+  bees = callPackage ../tools/filesystems/bees {
-+    stdenv = gcc12Stdenv;
-+  };
- 
-   blahaj = callPackage ../tools/misc/blahaj { };
- 
+   llvmPackages_14 = recurseIntoAttrs (callPackage ../development/compilers/llvm/14 ({

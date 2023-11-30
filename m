@@ -1,38 +1,58 @@
 From: "Zacchary Dempsey-Plante" <zacc@ztdp.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add zedseven
-Date: Thu, 30 Nov 2023 12:04:01 +0000
-Message-ID: <271173.patch.9d25b89a2a13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] endlines: init at 1.9.2
+Date: Thu, 30 Nov 2023 12:04:02 +0000
+Message-ID: <271173.patch.8f7b83c569e5@nixpkgs.nixlore.dev>
 In-Reply-To: <271173@nixpkgs.nixlore.dev>
 References: <271173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271173/commits/9d25b89a2a137aa8e5d84faaec5e24791a08bcaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271173/commits/8f7b83c569e5834722ae1d613ac747a4fb5b582b
 X-GitHub-Login: zedseven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/en/endlines/package.nix | 33 ++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/en/endlines/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 01cba620df17..5172340166c8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20183,6 +20183,15 @@
-     githubId = 1557253;
-     name = "Lennart Eichhorn";
-   };
-+  zedseven = {
-+    name = "Zacchary Dempsey-Plante";
-+    email = "zacc@ztdp.ca";
-+    github = "zedseven";
-+    githubId = 25164338;
-+    keys = [{
-+      fingerprint = "065A 0A98 FE61 E1C1 41B0  AFE7 64FA BC62 F457 2875";
-+    }];
+diff --git a/pkgs/by-name/en/endlines/package.nix b/pkgs/by-name/en/endlines/package.nix
+new file mode 100644
+index 000000000000..b03a0d733535
+--- /dev/null
++++ b/pkgs/by-name/en/endlines/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "endlines";
++  version = "1.9.2";
++
++  src = fetchFromGitHub {
++    owner = "mdolidon";
++    repo = "endlines";
++    rev = finalAttrs.version;
++    hash = "sha256-M0IyY/WXR8qv9/qx5G0pG3EKqMoZAP3fJTZ6sSSMMyQ=";
 +  };
-   zendo = {
-     name = "zendo";
-     email = "linzway@qq.com";
++
++  postPatch = ''
++    substituteInPlace Makefile --replace "/usr/local" "$out"
++  '';
++
++  preInstall = ''
++    mkdir -p $out/bin
++  '';
++
++  meta = {
++    homepage = "https://github.com/mdolidon/endlines";
++    description = "Easy conversion between new-line conventions";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ zedseven ];
++    mainProgram = "endlines";
++    platforms = lib.platforms.unix;
++  };
++})

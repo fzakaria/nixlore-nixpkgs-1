@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] cp-p: init
-Date: Thu, 30 Nov 2023 20:28:22 +0000
-Message-ID: <269005.c1834510363@nixpkgs.nixlore.dev>
-In-Reply-To: <269005@nixpkgs.nixlore.dev>
-References: <269005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdfonts: 3.0.2 -> 3.1.1
+Date: Thu, 30 Nov 2023 21:15:46 +0000
+Message-ID: <268984.merged.1701378946@nixpkgs.nixlore.dev>
+In-Reply-To: <268984@nixpkgs.nixlore.dev>
+References: <268984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269005#issuecomment-1834510363
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268984
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest reviewing https://docs.github.com/en/get-started/using-git/about-git-rebase#rebasing-commits-against-a-point-in-time for a primer on git-rebase
+Merged into master as 214bbb3fdf8f2422d0f615c0f00441741e7bc0da.

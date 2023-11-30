@@ -1,31 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin.dtrace: fix build
-Date: Thu, 30 Nov 2023 01:31:16 +0000
-Message-ID: <271079.patch.5b65599fac38@nixpkgs.nixlore.dev>
-In-Reply-To: <271079@nixpkgs.nixlore.dev>
-References: <271079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] stargazer: 1.0.5 -> 1.1.0
+Date: Thu, 30 Nov 2023 01:35:28 +0000
+Message-ID: <271080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271079/commits/5b65599fac3892715219e446674bee86af4eb056
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271080
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../os-specific/darwin/apple-source-releases/dtrace/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-23.05`, triggered by a label in #269766.
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/dtrace/default.nix b/pkgs/os-specific/darwin/apple-source-releases/dtrace/default.nix
-index afff7897488e..ab888e97c032 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/dtrace/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/dtrace/default.nix
-@@ -21,6 +21,8 @@ appleDerivation {
-       --replace /usr/bin/ld ${stdenv.cc.bintools.bintools}/bin/ld \
-       --replace /usr/lib/dtrace/dt_cpp.h $out/include/dt_cpp.h \
-       --replace /usr/lib/dtrace $out/lib/dtrace
-+    substituteInPlace libdtrace/dt_proc_apple.c \
-+      --replace "extern dt_proc_rdwatch" "extern int dt_proc_rdwatch"
-     substituteInPlace libproc/libproc.c \
-       --replace "#include <sandbox/rootless.h>" ""
-   '';
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271080
+base-commit: 5c8c95d7d6c382999eaa6b11127134261ac5d845

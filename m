@@ -1,57 +1,44 @@
-From: =?utf-8?q?Martin_Povi=C5=A1er?= <povik@protonmail.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yosys: make building with Python binding the default
-Date: Thu, 30 Nov 2023 17:17:04 +0000
-Message-ID: <271233.patch.509ba0840ba9@nixpkgs.nixlore.dev>
-In-Reply-To: <271233@nixpkgs.nixlore.dev>
-References: <271233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] qrtool: 0.8.4 -> 0.8.5
+Date: Thu, 30 Nov 2023 17:21:03 +0000
+Message-ID: <271234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271233/commits/509ba0840ba9bd3148ebcb06ecc7ce04b52b9797
-X-GitHub-Login: povik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271234
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/yosys/default.nix | 2 +-
- pkgs/top-level/all-packages.nix              | 1 -
- pkgs/top-level/python-packages.nix           | 1 -
- 3 files changed, 1 insertion(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index e68a9b56da82..833c0db468a7 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -19,7 +19,7 @@
- , yosys-bluespec
- , yosys-ghdl
- , yosys-symbiflow
--, enablePython ? false # enable python binding
-+, enablePython ? true # enable python binding
- }:
- 
- # NOTE: as of late 2020, yosys has switched to an automation robot that
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7571b8c1a928..aaaa3fa90315 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17424,7 +17424,6 @@ with pkgs;
-   yasm = callPackage ../development/compilers/yasm { };
- 
-   yosys = callPackage ../development/compilers/yosys { };
--  yosysWithPython = callPackage ../development/compilers/yosys { enablePython = true; };
-   yosys-bluespec = callPackage ../development/compilers/yosys/plugins/bluespec.nix { };
-   yosys-ghdl = callPackage ../development/compilers/yosys/plugins/ghdl.nix { };
-   yosys-synlig = callPackage ../development/compilers/yosys/plugins/synlig.nix { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1c4c3ce30d5..f6376d9aac69 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16023,7 +16023,6 @@ self: super: with self; {
- 
-   yosys = toPythonModule (pkgs.yosys.override {
-     python3 = python;
--    enablePython = true;
-   });
- 
-   youless-api = callPackage ../development/python-modules/youless-api { };
+https://github.com/sorairolake/qrtool/compare/v0.8.4...v0.8.5
+
+## Things done
+
+Updated to the [0.8.5 tag](https://github.com/sorairolake/qrtool/tree/v0.8.5). I also added in the man pages and shell completions from the project, as I've just now learned how to do that.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271234
+base-commit: 637577f1bb470621820900dcbc3ceef400d37f65

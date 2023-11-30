@@ -1,47 +1,35 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "s1341" <github@shmarya.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nexus: 3.52.0-01 -> 3.62.0-01
-Date: Thu, 30 Nov 2023 06:16:04 +0000
-Message-ID: <271120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nexus: 3.52.0-01 -> 3.62.0-01
+Date: Thu, 30 Nov 2023 06:16:05 +0000
+Message-ID: <271120.patch.05f799126027@nixpkgs.nixlore.dev>
+In-Reply-To: <271120@nixpkgs.nixlore.dev>
+References: <271120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271120/commits/05f7991260271d0fa61fd9837144fc3b4b50b274
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update nexus. On the way, move from binary based derivation to a source-building derivation. This should allow for more flexibility in the future, including allowing plugins to be built.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Update nexus. On the way, move from binary based derivation to a
+source-building derivation. This should allow for more flexibility in
+the future, including allowing plugins to be built.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271120
-base-commit: 9b58faad99f8418baea31a6a1293c7f9c21b1d86
+ .../repository-managers/nexus/default.nix     |  113 +-
+ .../repository-managers/nexus/nexus-bin.patch |   48 -
+ .../nexus/nexus-vm-opts.patch                 |   14 -
+ .../tools/repository-managers/nexus/yarn.lock | 9299 +++++++++++++++++
+ 4 files changed, 9391 insertions(+), 83 deletions(-)
+ delete mode 100644 pkgs/development/tools/repository-managers/nexus/nexus-bin.patch
+ delete mode 100644 pkgs/development/tools/repository-managers/nexus/nexus-vm-opts.patch
+ create mode 100644 pkgs/development/tools/repository-managers/nexus/yarn.lock
+
+[nixlore: this patch is 453110 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/tools/repository-managers/nexus/default.nix b/pkgs/development/tools/repository-managers/nexus/default.nix
+diff --git a/pkgs/development/tools/repository-managers/nexus/nexus-bin.patch b/pkgs/development/tools/repository-managers/nexus/nexus-bin.patch
+diff --git a/pkgs/development/tools/repository-managers/nexus/nexus-vm-opts.patch b/pkgs/development/tools/repository-managers/nexus/nexus-vm-opts.patch
+diff --git a/pkgs/development/tools/repository-managers/nexus/yarn.lock b/pkgs/development/tools/repository-managers/nexus/yarn.lock
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/05f7991260271d0fa61fd9837144fc3b4b50b274.patch

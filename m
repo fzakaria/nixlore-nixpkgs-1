@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ngx: 1.17.4 -> 2.0.1
-Date: Thu, 30 Nov 2023 17:35:36 +0000
-Message-ID: <271025.c1834249858@nixpkgs.nixlore.dev>
-In-Reply-To: <271025@nixpkgs.nixlore.dev>
-References: <271025@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia Driver fails to build
+Date: Thu, 30 Nov 2023 18:15:20 +0000
+Message-ID: <271035.c1834308187@nixpkgs.nixlore.dev>
+In-Reply-To: <271035@nixpkgs.nixlore.dev>
+References: <271035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271025#issuecomment-1834249858
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271035#issuecomment-1834308187
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+My last guess is that the libva pkgconfig is messed up in some way, try building `nix build nixpkgs#pkgsi686Linux.libva^dev -L` and then checking the content of `./result-dev/lib/pkgconfig/libva.pc`

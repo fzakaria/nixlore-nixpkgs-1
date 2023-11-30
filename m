@@ -1,45 +1,50 @@
-From: "Misaka13514" <Misaka13514@gmail.com>
+From: "AshleyYakeley" <AshleyYakeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuclei: 3.0.4 -> 3.1.0
-Date: Thu, 30 Nov 2023 23:45:59 +0000
-Message-ID: <271314.patch.7c64bf4da746@nixpkgs.nixlore.dev>
-In-Reply-To: <271314@nixpkgs.nixlore.dev>
-References: <271314@nixpkgs.nixlore.dev>
+Subject: Cannot add MATE System Monitor applet (mate-multiload-applet) to panel
+Date: Thu, 30 Nov 2023 23:49:23 +0000
+Message-ID: <271315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271314/commits/7c64bf4da746376df49628ec9653f6e8048842c1
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271315
+X-GitHub-Login: AshleyYakeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/nuclei/compare/v3.0.4...v3.1.0
+In MATE, attempting to add the System Monitor applet (mate-multiload-applet) to a panel causes a "quit unexpectedly" message.
 
-Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v3.1.0
+### Steps To Reproduce
+1. Install MATE
+2. Right-click on a panel, select "Add to Panel..."
+3. Select "System Monitor"
+4. Click "Add"
+
+Result: Message pops up, "System Monitor has quit unexpectedly"
+Expected: System Monitor to be added to panel
+
+### Workaround
+If I run the applet executable directly in a console window, then I can successfully add the applet to a panel.
+```
+/nix/store/cmc25fcm6f49bwq54mgc09c193wwki27-mate-applets-1.26.1/libexec/mate-multiload-applet
+```
+
+### Notify maintainers
+
+@bobby285271 
+@johannesloetzsch 
+@romildo
+
+### Metadata
+```console
+[chalice:~]$ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.63, NixOS, 23.11 (Tapir), 23.11.20231128.7c4c205`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - channels(ashley): `""`
+ - nixpkgs: `not found`
+```
+
 ---
- pkgs/tools/security/nuclei/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/nuclei/default.nix b/pkgs/tools/security/nuclei/default.nix
-index ca34c7af28e5..013b18a36d2b 100644
---- a/pkgs/tools/security/nuclei/default.nix
-+++ b/pkgs/tools/security/nuclei/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "nuclei";
--  version = "3.0.4";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-S8YU25JA1yBdbDQpy9kxl3I/4PkMN9BrueCiXrZXAEI=";
-+    hash = "sha256-Bx/ryoftrhDExugtvviRU4f4pIlerV2ehJWAJUGizvs=";
-   };
- 
--  vendorHash = "sha256-4i6jLRe9yDxC6FPOpFrwaLWjg16HR9PqkHNamlwT3PA=";
-+  vendorHash = "sha256-r5m9yvdy7Bnh9QvcrAwwO6od2C7JCcxwFx4p+W8qlMY=";
- 
-   subPackages = [
-     "cmd/nuclei/"
+GitHub: https://github.com/NixOS/nixpkgs/issues/271315

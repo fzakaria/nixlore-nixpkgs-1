@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.confight: 1.3.1 -> 1.3.2
-Date: Thu, 30 Nov 2023 09:43:24 +0000
-Message-ID: <271156.patch.91bcad880953@nixpkgs.nixlore.dev>
-In-Reply-To: <271156@nixpkgs.nixlore.dev>
-References: <271156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] libLAS: apply upstream patch to fix compile error
+Date: Thu, 30 Nov 2023 09:43:26 +0000
+Message-ID: <271108.c1833416689@nixpkgs.nixlore.dev>
+In-Reply-To: <271108@nixpkgs.nixlore.dev>
+References: <271108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271156/commits/91bcad880953dc0b67027ff1d722fe58df98ef85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271108#issuecomment-1833416689
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/confight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 271108` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/confight/default.nix b/pkgs/development/python-modules/confight/default.nix
-index 1c4b11d46d65..d55b7a9c89cb 100644
---- a/pkgs/development/python-modules/confight/default.nix
-+++ b/pkgs/development/python-modules/confight/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "confight";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fJr7f9Y/zEpCedWYd04AMuhkOFqZLJOw4sDiz8SDQ/Y=";
-+    hash = "sha256-iv3I3e5dGr12TTSm5W/i1qrRCrKkrP8ZCChlcrENcxw=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- libLAS
+
+<hr>
+
+Result of `nixpkgs-review pr 271108` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- libLAS

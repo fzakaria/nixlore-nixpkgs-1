@@ -1,22 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hybridreverb2: 2.1.2 -> 2.1.2-unstable-2021-12-19
-Date: Thu, 30 Nov 2023 08:10:30 +0000
-Message-ID: <270612.c1833286262@nixpkgs.nixlore.dev>
-In-Reply-To: <270612@nixpkgs.nixlore.dev>
-References: <270612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pastebinit: change upstream to maintained fork, add tests, and manpage
+Date: Thu, 30 Nov 2023 08:23:50 +0000
+Message-ID: <270974.merged.1701332630@nixpkgs.nixlore.dev>
+In-Reply-To: <270974@nixpkgs.nixlore.dev>
+References: <270974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270612#issuecomment-1833286262
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270974
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 270612` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- hybridreverb2
-- jconvolver
-- jconvolver.bin
-- jconvolver.doc
+Merged into master as 0f305eab0108b17fbfa561484026295115b45c1c.

@@ -1,31 +1,39 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] steam.runtime-wrapped: use throw, not abort
-Date: Thu, 30 Nov 2023 04:14:13 +0000
-Message-ID: <271101.patch.85879557875a@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] tests.nixops: fix broken eval
+Date: Thu, 30 Nov 2023 04:14:14 +0000
+Message-ID: <271101.patch.14d9aac2eea0@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/85879557875ac232613bfde8710618f515029aae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/14d9aac2eea0a8c1bf0e8cb8ea4bb9de36592a0d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/steam/runtime-wrapped.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/nixops/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/steam/runtime-wrapped.nix b/pkgs/games/steam/runtime-wrapped.nix
-index 3b6cfcd6ee12..648e012d3fe5 100644
---- a/pkgs/games/steam/runtime-wrapped.nix
-+++ b/pkgs/games/steam/runtime-wrapped.nix
-@@ -21,7 +21,7 @@ let
+diff --git a/nixos/tests/nixops/default.nix b/nixos/tests/nixops/default.nix
+index b8f747b2a19f..f7a26f2461c4 100644
+--- a/nixos/tests/nixops/default.nix
++++ b/nixos/tests/nixops/default.nix
+@@ -1,4 +1,6 @@
+-{ pkgs, ... }:
++{ pkgs
++, testers
++, ... }:
+ let
+   inherit (pkgs) lib;
  
-   gnuArch = if steamArch == "amd64" then "x86_64-linux-gnu"
-             else if steamArch == "i386" then "i386-linux-gnu"
--            else abort "Unsupported architecture";
-+            else throw "Unsupported architecture";
+@@ -19,7 +21,7 @@ let
+     passthru.override = args': testsForPackage (args // args');
+   };
  
-   libs = [ "lib/${gnuArch}" "lib" "usr/lib/${gnuArch}" "usr/lib" ];
-   bins = [ "bin" "usr/bin" ];
+-  testLegacyNetwork = { nixopsPkg, ... }: pkgs.nixosTest ({
++  testLegacyNetwork = { nixopsPkg, ... }: testers.nixosTest ({
+     name = "nixops-legacy-network";
+     nodes = {
+       deployer = { config, lib, nodes, pkgs, ... }: {

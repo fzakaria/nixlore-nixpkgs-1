@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pastel: add meta.mainProgram
-Date: Thu, 30 Nov 2023 00:30:30 +0000
-Message-ID: <270970.merged.1701304230@nixpkgs.nixlore.dev>
-In-Reply-To: <270970@nixpkgs.nixlore.dev>
-References: <270970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pywalfox-native: init at 2.7.4
+Date: Thu, 30 Nov 2023 00:31:13 +0000
+Message-ID: <271023.rc1410020955@nixpkgs.nixlore.dev>
+In-Reply-To: <271023.rc1410008117@nixpkgs.nixlore.dev>
+References: <271023@nixpkgs.nixlore.dev> <271023.rc1410008117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270970
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271023#discussion_r1410020955
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d54199b5819e784cbb797076cb81543259be9c2e.
+> diff --git a/pkgs/by-name/py/pywalfox-native/package.nix b/pkgs/by-name/py/pywalfox-native/package.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    pythonImportsCheck = [ "pywalfox" ];
+> +
+> +    meta = with lib; {
+> +      homepage = "https://github.com/Frewacom/pywalfox-native";
+> +      description = "Native app used alongside the Pywalfox addon";
+> +      mainProgram = "pywalfox";
+> +      license = licenses.mpl20;
+> +      maintainers = with maintainers; [ tsandrini ];
+
+ah, sorry mistake is on my part, i didn't see mainProgram :-)

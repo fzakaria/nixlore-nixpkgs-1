@@ -1,27 +1,17 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] srt: Add mingw32 build support
-Date: Thu, 30 Nov 2023 19:57:57 +0000
-Message-ID: <271031.rc1411197414@nixpkgs.nixlore.dev>
-In-Reply-To: <271031.rc1410107687@nixpkgs.nixlore.dev>
-References: <271031@nixpkgs.nixlore.dev> <271031.rc1410107687@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2023 19:58:24 +0000
+Message-ID: <271031.r1758339402@nixpkgs.nixlore.dev>
+In-Reply-To: <271031@nixpkgs.nixlore.dev>
+References: <271031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271031#discussion_r1411197414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271031#pullrequestreview-1758339402
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/srt/default.nix b/pkgs/development/libraries/srt/default.nix
-> @@ -14,7 +19,15 @@ stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [ openssl ];
-> +  buildInputs = [
-> +    openssl
-> +  ] ++ lib.optionals stdenv.hostPlatform.isMinGW [
-> +    windows.mingw_w64_pthreads
-> +  ];
-> +
-> +  patches = lib.optionals stdenv.hostPlatform.isMinGW [
+Approved.
 
-If anything, it also should be upstreamed.
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

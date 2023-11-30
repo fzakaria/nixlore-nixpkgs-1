@@ -1,48 +1,193 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] auditwheel: move to python3Packages, 5.1.2 -> 5.4.0
-Date: Thu, 30 Nov 2023 16:40:48 +0000
-Message-ID: <271225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] auditwheel: move to python3Packages
+Date: Thu, 30 Nov 2023 16:40:49 +0000
+Message-ID: <271225.patch.5e93ac23677b@nixpkgs.nixlore.dev>
+In-Reply-To: <271225@nixpkgs.nixlore.dev>
+References: <271225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271225/commits/5e93ac23677bc29ab45a332bf146a7c25607b523
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Otherwise `python310.pkgs.playwright` fails to build because it uses auditwheel for Python 3.11.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Otherwise python310.pkgs.playwright fails to build because it uses
+auditwheel for Python 3.11.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271225
-base-commit: 771152fa7aead37a79b918dbe6269910eb7a87d4
+ .../python-modules/auditwheel/default.nix     | 69 +++++++++++++++++++
+ .../package-management/auditwheel/default.nix | 59 ----------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 4 files changed, 74 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/development/python-modules/auditwheel/default.nix
+ delete mode 100644 pkgs/tools/package-management/auditwheel/default.nix
+
+diff --git a/pkgs/development/python-modules/auditwheel/default.nix b/pkgs/development/python-modules/auditwheel/default.nix
+new file mode 100644
+index 000000000000..e5aff0c3e7c9
+--- /dev/null
++++ b/pkgs/development/python-modules/auditwheel/default.nix
+@@ -0,0 +1,69 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchPypi
++, setuptools-scm
++, pyelftools
++, importlib-metadata
++, pretend
++, pytestCheckHook
++# non-python dependencies
++, bzip2
++, patchelf
++, gnutar
++, unzip
++}:
++
++buildPythonPackage rec {
++  pname = "auditwheel";
++  version = "5.1.2";
++  pyproject = true;
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-PuWDABSTHqhK9c0GXGN7ZhTvoD2biL2Pv8kk5+0B1ro=";
++  };
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    pyelftools
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
++  ];
++
++  nativeCheckInputs = [
++    pretend
++    pytestCheckHook
++  ];
++
++  # Integration tests require docker and networking
++  disabledTestPaths = [
++    "tests/integration"
++  ];
++
++  # Ensure that there are no undeclared deps
++  postCheck = ''
++    PATH= PYTHONPATH= $out/bin/auditwheel --version > /dev/null
++  '';
++
++  makeWrapperArgs = [
++    "--prefix" "PATH" ":" (lib.makeBinPath [ bzip2 gnutar patchelf unzip ])
++  ];
++
++  meta = with lib; {
++    description = "Auditing and relabeling cross-distribution Linux wheels";
++    homepage = "https://github.com/pypa/auditwheel";
++    license = with licenses; [
++      mit  # auditwheel and nibabel
++      bsd2  # from https://github.com/matthew-brett/delocate
++      bsd3  # from https://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-projects/pax-utils/lddtree.py
++    ];
++    maintainers = with maintainers; [ davhau ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/package-management/auditwheel/default.nix b/pkgs/tools/package-management/auditwheel/default.nix
+deleted file mode 100644
+index 6ea176ab1ca4..000000000000
+--- a/pkgs/tools/package-management/auditwheel/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{ lib
+-, bzip2
+-, patchelf
+-, python3
+-, fetchPypi
+-, gnutar
+-, unzip
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "auditwheel";
+-  version = "5.1.2";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-PuWDABSTHqhK9c0GXGN7ZhTvoD2biL2Pv8kk5+0B1ro=";
+-  };
+-
+-  nativeBuildInputs = with python3.pkgs; [
+-    pbr
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    pyelftools
+-    setuptools
+-  ];
+-
+-  nativeCheckInputs = with python3.pkgs; [
+-    pretend
+-    pytestCheckHook
+-  ];
+-
+-  # Integration tests require docker and networking
+-  disabledTestPaths = [
+-    "tests/integration"
+-  ];
+-
+-  # Ensure that there are no undeclared deps
+-  postCheck = ''
+-    PATH= PYTHONPATH= $out/bin/auditwheel --version > /dev/null
+-  '';
+-
+-  makeWrapperArgs = [
+-    "--prefix" "PATH" ":" (lib.makeBinPath [ bzip2 gnutar patchelf unzip ])
+-  ];
+-
+-  meta = with lib; {
+-    description = "Auditing and relabeling cross-distribution Linux wheels";
+-    homepage = "https://github.com/pypa/auditwheel";
+-    license = with licenses; [
+-      mit  # auditwheel and nibabel
+-      bsd2  # from https://github.com/matthew-brett/delocate
+-      bsd3  # from https://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-projects/pax-utils/lddtree.py
+-    ];
+-    maintainers = with maintainers; [ davhau ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7325b6a4ff4a..27954a699255 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1705,7 +1705,7 @@ with pkgs;
+ 
+   audiobookshelf = callPackage ../servers/audiobookshelf { };
+ 
+-  auditwheel = callPackage ../tools/package-management/auditwheel { };
++  auditwheel = with python3Packages; toPythonApplication auditwheel;
+ 
+   amidst = callPackage ../tools/games/minecraft/amidst { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 71803baf74ff..71231ece4d35 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -886,6 +886,10 @@ self: super: with self; {
+ 
+   auditok = callPackage ../development/python-modules/auditok { };
+ 
++  auditwheel = callPackage ../development/python-modules/auditwheel {
++    inherit (pkgs) bzip2 gnutar patchelf unzip;
++  };
++
+   augeas = callPackage ../development/python-modules/augeas {
+     inherit (pkgs) augeas;
+   };

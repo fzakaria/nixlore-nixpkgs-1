@@ -1,17 +1,15 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "dreisss" <dreisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/vdirsyncer: init
-Date: Thu, 30 Nov 2023 15:02:06 +0000
-Message-ID: <271024.c1833953115@nixpkgs.nixlore.dev>
-In-Reply-To: <271024@nixpkgs.nixlore.dev>
-References: <271024@nixpkgs.nixlore.dev>
+Subject: Re: Package request: astro-lsp
+Date: Thu, 30 Nov 2023 15:03:44 +0000
+Message-ID: <270992.c1833956079@nixpkgs.nixlore.dev>
+In-Reply-To: <270992@nixpkgs.nixlore.dev>
+References: <270992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271024#issuecomment-1833953115
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270992#issuecomment-1833956079
+X-GitHub-Login: dreisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually, maybe just get that one merged first and then this one 🤔
-
-That's what I thought as well.
+Oh, now I looked here in the repo and found it, but when I look on the nixos packages page I can't find it and I can't install it either

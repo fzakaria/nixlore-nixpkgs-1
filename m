@@ -1,36 +1,31 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] envoy: disable-warnings-if-gcc13
-Date: Thu, 30 Nov 2023 04:15:03 +0000
-Message-ID: <271101.patch.cf252c9a6ecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.ecos: disable-warnings-if-gcc13
+Date: Thu, 30 Nov 2023 04:15:04 +0000
+Message-ID: <271101.patch.1bd25bcc7364@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/cf252c9a6eccf25f2858466ce8bb40ee2180e1a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/1bd25bcc7364ad85f485e3f1f36e5ef7dbccd231
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fbd7e66cccf6..b4053f8a90f6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26401,11 +26401,11 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cd10be238eb6..7f85eaae393e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3449,7 +3449,7 @@ self: super: with self; {
  
-   engelsystem = callPackage ../servers/web-apps/engelsystem { php = php81; };
+   ecoaliface = callPackage ../development/python-modules/ecoaliface { };
  
--  envoy = callPackage ../servers/http/envoy {
-+  envoy = disable-warnings-if-gcc13 (callPackage ../servers/http/envoy {
-     go = go_1_20;
-     jdk = openjdk11_headless;
-     gn = gn1924;
--  };
-+  });
+-  ecos = callPackage ../development/python-modules/ecos { };
++  ecos = pkgs.disable-warnings-if-gcc13 (callPackage ../development/python-modules/ecos { });
  
-   ergochat = callPackage ../servers/irc/ergochat { };
+   ecpy = callPackage ../development/python-modules/ecpy { };
  

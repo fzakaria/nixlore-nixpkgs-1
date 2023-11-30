@@ -1,15 +1,58 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] Merge staging-next into staging
-Date: Thu, 30 Nov 2023 19:02:09 +0000
-Message-ID: <271255.patch.029b2256e2be@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] gnutls: 3.8.1 -> 3.8.2
+Date: Thu, 30 Nov 2023 19:02:10 +0000
+Message-ID: <271255.patch.2707f6791a51@nixpkgs.nixlore.dev>
 In-Reply-To: <271255@nixpkgs.nixlore.dev>
 References: <271255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271255/commits/029b2256e2be45e9f694d3b9b53db3b5077e059e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271255/commits/2707f6791a51fa4e20fa1ae7a8202d884b8d2369
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 029b2256e2be45e9f694d3b9b53db3b5077e059e is a merge and has no patch of its own.]
+Changes: https://lists.gnupg.org/pipermail/gnutls-help/2023-November/004837.html
+---
+ pkgs/development/libraries/gnutls/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+index 5f4a295e3b09..bbbdf19a1909 100644
+--- a/pkgs/development/libraries/gnutls/default.nix
++++ b/pkgs/development/libraries/gnutls/default.nix
+@@ -1,6 +1,6 @@
+ { config, lib, stdenv, fetchurl, zlib, lzo, libtasn1, nettle, pkg-config, lzip
+ , perl, gmp, autoconf, automake, libidn2, libiconv
+-, fetchpatch, texinfo
++, texinfo
+ , unbound, dns-root-data, gettext, util-linux
+ , cxxBindings ? !stdenv.hostPlatform.isStatic # tries to link libstdc++.so
+ , tpmSupport ? false, trousers, which, nettools, libunistring
+@@ -35,11 +35,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnutls";
+-  version = "3.8.1";
++  version = "3.8.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor version}/gnutls-${version}.tar.xz";
+-    hash = "sha256-uoueFa4gq6iPRGYZePW1hjSUMW/n5yLt6dBp/mKUgpw=";
++    hash = "sha256-52XlAW/6m53SQ+NjoEYNV3B0RE7iSRJn2y6WycKt73c=";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+@@ -48,12 +48,6 @@ stdenv.mkDerivation rec {
+   outputDoc  = "devdoc";
+ 
+   patches = [
+-    (fetchpatch { #TODO: when updating drop this patch and texinfo
+-      name = "GNUTLS_NO_EXTENSIONS.patch";
+-      url = "https://gitlab.com/gnutls/gnutls/-/commit/abfa8634db940115a11a07596ce53c8f9c4f87d2.diff";
+-      hash = "sha256-3M5WdNoVx9gUwTUPgu/sXmsaNg+j5d6liXs0UZz8fGU=";
+-    })
+-
+     ./nix-ssl-cert-file.patch
+   ];
+ 

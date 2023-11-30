@@ -1,48 +1,45 @@
 From: "Jennifer Graul" <jennifer.graul@wobcom.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pythonPackages.wtforms-bootstrap5: init at 0.3.0
-Date: Thu, 30 Nov 2023 12:33:34 +0000
-Message-ID: <271179.patch.35a2c0c3e4ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pythonPackages.imia: init at 0.5.3
+Date: Thu, 30 Nov 2023 12:33:35 +0000
+Message-ID: <271179.patch.66b2bad64215@nixpkgs.nixlore.dev>
 In-Reply-To: <271179@nixpkgs.nixlore.dev>
 References: <271179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271179/commits/35a2c0c3e4add18af673bbaf40c6e01d5c7f5733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271179/commits/66b2bad64215f7232d6db041b4c1f2bf7fc0158f
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wtforms-bootstrap5/default.nix            | 42 +++++++++++++++++++
+ .../python-modules/imia/default.nix           | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/wtforms-bootstrap5/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/imia/default.nix
 
-diff --git a/pkgs/development/python-modules/wtforms-bootstrap5/default.nix b/pkgs/development/python-modules/wtforms-bootstrap5/default.nix
+diff --git a/pkgs/development/python-modules/imia/default.nix b/pkgs/development/python-modules/imia/default.nix
 new file mode 100644
-index 000000000000..0150dcb2d72a
+index 000000000000..b5b855c92d74
 --- /dev/null
-+++ b/pkgs/development/python-modules/wtforms-bootstrap5/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/imia/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, wtforms
++, fetchPypi
 +, poetry-core
-+, pytestCheckHook
-+, lxml
++, starlette
++, fastapi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "wtforms-bootstrap5";
-+  version = "0.3.0";
++  pname = "imia";
++  version = "0.5.3";
 +  format = "pyproject";
 +
-+  src = fetchFromGitHub {
-+    owner = "LaunchPlatform";
-+    repo = "wtforms-bootstrap5";
-+    rev = version;
-+    hash = "sha256-TJJ3KOeC9JXnxK0YpnfeBNq1KHwaAZ4+t9CXbc+85Ro=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-4CzevO7xgo8Hb1JHe/eGEtq/KCrJM0hV/7SRV2wmux8=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -50,32 +47,32 @@ index 000000000000..0150dcb2d72a
 +  ];
 +
 +  propagatedBuildInputs = [
-+    wtforms
++    starlette
++    fastapi
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    lxml
-+  ];
++  # running the real tests would require sqlalchemy 1.4 and starsessions 1.x
++  doCheck = false;
++  pythonImportsCheck = [ "imia" ];
 +
 +  meta = with lib; {
-+    description = "Simple library for rendering WTForms in HTML as Bootstrap 5 form controls";
-+    homepage = "https://github.com/LaunchPlatform/wtforms-bootstrap5";
-+    changelog = "https://github.com/LaunchPlatform/wtforms-bootstrap5/releases/tag/${version}";
++    description = "An authentication library for Starlette and FastAPI";
++    changelog = "https://github.com/alex-oleshkevich/imia/releases/tag/v${version}";
++    homepage = "https://github.com/alex-oleshkevich/imia";
 +    license = licenses.mit;
 +    maintainers = teams.wdz.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d894fe00ea44..64492fe45114 100644
+index 64492fe45114..f0350d2bd049 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15999,6 +15999,8 @@ self: super: with self; {
+@@ -5417,6 +5417,8 @@ self: super: with self; {
  
-   wtforms = callPackage ../development/python-modules/wtforms { };
+   imgtool = callPackage ../development/python-modules/imgtool { };
  
-+  wtforms-bootstrap5 = callPackage ../development/python-modules/wtforms-bootstrap5 { };
++  imia = callPackage ../development/python-modules/imia { };
 +
-   wtf-peewee = callPackage ../development/python-modules/wtf-peewee { };
+   iminuit = callPackage ../development/python-modules/iminuit { };
  
-   wurlitzer = callPackage ../development/python-modules/wurlitzer { };
+   immutabledict = callPackage ../development/python-modules/immutabledict { };

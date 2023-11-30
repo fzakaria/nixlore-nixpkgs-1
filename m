@@ -1,65 +1,47 @@
-From: "emilylange" <git@emilylange.de>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.jitsi-meet: test `cfg.caddy.enable`
-Date: Thu, 30 Nov 2023 06:14:14 +0000
-Message-ID: <271119.patch.d60221929abf@nixpkgs.nixlore.dev>
-In-Reply-To: <271119@nixpkgs.nixlore.dev>
-References: <271119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nexus: 3.52.0-01 -> 3.62.0-01
+Date: Thu, 30 Nov 2023 06:16:04 +0000
+Message-ID: <271120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271119/commits/d60221929abf9d1794e2bf95f0f8e5f63e2194bc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271120
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a55f535146ccf13ab031a39f9e8298d6ff473960)
----
- nixos/tests/jitsi-meet.nix | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+Update nexus. On the way, move from binary based derivation to a source-building derivation. This should allow for more flexibility in the future, including allowing plugins to be built.
 
-diff --git a/nixos/tests/jitsi-meet.nix b/nixos/tests/jitsi-meet.nix
-index c39cd19e1f0a..fc6654f2c076 100644
---- a/nixos/tests/jitsi-meet.nix
-+++ b/nixos/tests/jitsi-meet.nix
-@@ -24,10 +24,23 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-       security.acme.acceptTerms = true;
-       security.acme.defaults.email = "me@example.org";
-       security.acme.defaults.server = "https://example.com"; # self-signed only
-+
-+      specialisation.caddy = {
-+        inheritParentConfig = true;
-+        configuration = {
-+          services.jitsi-meet = {
-+            caddy.enable = true;
-+            nginx.enable = false;
-+          };
-+          services.caddy.virtualHosts.${config.services.jitsi-meet.hostName}.extraConfig = ''
-+            tls internal
-+          '';
-+        };
-+      };
-     };
-   };
- 
--  testScript = ''
-+  testScript = { nodes, ... }: ''
-     server.wait_for_unit("jitsi-videobridge2.service")
-     server.wait_for_unit("jicofo.service")
-     server.wait_for_unit("nginx.service")
-@@ -41,6 +54,15 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-     )
- 
-     client.wait_for_unit("network.target")
--    assert "<title>Jitsi Meet</title>" in client.succeed("curl -sSfkL http://server/")
-+
-+    def client_curl():
-+        assert "<title>Jitsi Meet</title>" in client.succeed("curl -sSfkL http://server/")
-+
-+    client_curl()
-+
-+    with subtest("Testing backup service"):
-+        server.succeed("${nodes.server.system.build.toplevel}/specialisation/caddy/bin/switch-to-configuration test")
-+        server.wait_for_unit("caddy.service")
-+        client_curl()
-   '';
- })
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271120
+base-commit: 9b58faad99f8418baea31a6a1293c7f9c21b1d86

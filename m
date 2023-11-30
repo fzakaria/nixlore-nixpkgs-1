@@ -1,114 +1,42 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.fpdf2: init at 2.7.6
-Date: Thu, 30 Nov 2023 23:52:14 +0000
-Message-ID: <271076.c1834890840@nixpkgs.nixlore.dev>
-In-Reply-To: <271076@nixpkgs.nixlore.dev>
-References: <271076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] {,ungoogled-}chromium: 119.0.6045.159 -> 119.0.6045.199
+Date: Thu, 30 Nov 2023 23:52:16 +0000
+Message-ID: <271317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271076#issuecomment-1834890840
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271317
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here's a version I made which builds from source
-> 
-> ```nix
-> { lib
-> , buildPythonPackage
-> , fetchFromGitHub
-> 
-> , defusedxml
-> , pillow
-> , fonttools
-> 
-> , pytestCheckHook
-> , pytest-cov
-> , qrcode
-> , camelot
-> , uharfbuzz
-> , qpdf
-> }:
-> 
-> buildPythonPackage rec {
->   pname = "fpdf2";
->   version = "2.7.6";
->   pyproject = true;
-> 
->   src = fetchFromGitHub {
->     owner = "py-pdf";
->     repo = "fpdf2";
->     rev = version;
->     hash = "sha256-wiCKmS+GlrYV2/6TEdXUbmWIMWU4hyzswFJZR9EOWxc=";
->   };
-> 
->   postPatch = ''
->     substituteInPlace setup.cfg \
->       --replace "--cov=fpdf --cov-report=xml" ""
->   '';
-> 
->   propagatedBuildInputs = [
->     defusedxml
->     pillow
->     fonttools
->   ];
-> 
->   nativeCheckInputs = [
->     pytestCheckHook
->     qrcode
->     camelot
->     uharfbuzz
->     qpdf # not actually needed, but helps with debugging hash mismatches
->   ];
-> 
->   disabledTestPaths = [
->     "test/table/test_table_extraction.py" # tabula-py not packaged yet
->     "test/signing/test_sign.py" # endesive not packaged yet
->   ];
-> 
->   disabledTests = [
->     "test_png_url" # tries to download file
->     "test_page_background" # tries to download file
->     "test_share_images_cache" # uses timing functions
->     # tests with hash mismatches
->     "test_encrypt_font"
->     "test_add_font_otf"
->     "test_charmap_first_999_chars"
->     "test_fallback_font_with_overriden_get_fallback_font"
->   ];
-> 
->   meta = {
->     homepage = "https://github.com/py-pdf/fpdf2";
->     description = "Simple PDF generation for Python";
->     license = lib.licenses.lgpl3;
->     maintainers = with lib.maintainers; [ jfvillablanca ];
->   };
-> }
-> ```
-> 
-> even if you don't use this, you'll see that we also have `pillow` as a dependency. (`defusedxml` is a dependency of `pillow`, but I put it here anyway, because I like listing everything upstream specifies)
-> 
-> (also, `qpdf` is not a python package)
-> 
-> Personally, I'd go with the build from source, because it checks >1000 tests. (there are some which are failing because the pdfs are not exactly the same)
+## Description of changes
 
-That's informative! Thanks!
-Would you mind if I use your version
+Partial backport of #271033
 
-I was actually having trouble with running the tests and I am reluctant with using `doCheck = false;`. And I keep having build trouble with something about PEP 517 when the checks were enabled 
+## Things done
 
-When I used this expression for my use case, it was fine but it is suboptimal for `nixpkgs`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-## I have a few questions:
-
-- Is this for disabling filesystem tests?
-```nix
-  postPatch = ''
-    substituteInPlace setup.cfg \
-      --replace "--cov=fpdf --cov-report=xml" ""
-  '';
-```
-
-- is `disabledTestPaths` for disabling whole test files and/or directories with test files and is `disabledTests` for specific test functions only?
-- and did you manually check each test to determine which tests are pure?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271317
+base-commit: d2332963662edffacfddfad59ff4f709dde80ffe

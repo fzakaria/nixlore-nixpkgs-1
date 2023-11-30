@@ -1,52 +1,42 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <elodef42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uiua: 0.3.1 -> 0.4.1
-Date: Thu, 30 Nov 2023 19:33:00 +0000
-Message-ID: <271261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uiua: 0.3.1 -> 0.4.1
+Date: Thu, 30 Nov 2023 19:33:01 +0000
+Message-ID: <271261.patch.28aec3516602@nixpkgs.nixlore.dev>
+In-Reply-To: <271261@nixpkgs.nixlore.dev>
+References: <271261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271261/commits/28aec35166022d8ecde7d210912179ab226e2397
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update `uiua` and the `uiua-vscode` extension.
-
-Changelog:
-- https://github.com/uiua-lang/uiua/releases/tag/0.4.0
-- https://github.com/uiua-lang/uiua/releases/tag/0.4.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271261
-base-commit: 3036c691bbcfa6b952edf1a26d8293ab83e72c6f
+ pkgs/by-name/ui/uiua/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+index ec8ee6a63ced..3f2aa9fb7ecb 100644
+--- a/pkgs/by-name/ui/uiua/package.nix
++++ b/pkgs/by-name/ui/uiua/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "uiua";
+-  version = "0.3.1";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "uiua-lang";
+     repo = "uiua";
+     rev = version;
+-    hash = "sha256-UINjoleubgYV7qsjQyOz+8PXCmLBrXxknIc1OKuPPMU=";
++    hash = "sha256-a5KSB2i7xg1b6aaNhdlU171wZ1REmFUtnsCWsKIHFGE=";
+   };
+ 
+-  cargoHash = "sha256-wSa70jBHNPdyf1NHj+jHr8VwGXNw8p/bJRHc8PUE7BU=";
++  cargoHash = "sha256-5ogQI2J9JxoUKCqDrLCsop/3WSwtKqL+CG1ASN/BUSc=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.isDarwin [
+     rustPlatform.bindgenHook

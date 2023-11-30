@@ -1,52 +1,51 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libva: add test for pkg-config definitions
-Date: Thu, 30 Nov 2023 18:29:07 +0000
-Message-ID: <271250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libva: convert to finalAttrs
+Date: Thu, 30 Nov 2023 18:29:08 +0000
+Message-ID: <271250.patch.d64556c99005@nixpkgs.nixlore.dev>
+In-Reply-To: <271250@nixpkgs.nixlore.dev>
+References: <271250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271250/commits/d64556c9900596ae2131cd81c748befbee3fcca2
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Found myself needing to manually check the pkg-config definition of `libva`.
-This adds `testMetaPkgConfig` for those definitions.
-
-Only changes in `meta` and `passthru`, so this should not require any rebuilding.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271250
-base-commit: 3934dbde4f4a0e266825348bc4ad1bdd00a8d6a3
+ pkgs/development/libraries/libva/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
+index 43fe69af2b0e..ed41adeaf703 100644
+--- a/pkgs/development/libraries/libva/default.nix
++++ b/pkgs/development/libraries/libva/default.nix
+@@ -11,14 +11,14 @@
+ , vlc
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libva" + lib.optionalString minimal "-minimal";
+   version = "2.20.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "intel";
+     repo   = "libva";
+-    rev    = version;
++    rev    = finalAttrs.version;
+     sha256 = "sha256-ENAsytjqvS8xHZyZLPih3bzBgQ1f/j+s3dWZs1GTWHs=";
+   };
+ 
+@@ -52,9 +52,9 @@ stdenv.mkDerivation rec {
+       driver-specific acceleration backends for each supported hardware vendor.
+     '';
+     homepage = "https://01.org/linuxmedia/vaapi";
+-    changelog = "https://raw.githubusercontent.com/intel/libva/${version}/NEWS";
++    changelog = "https://raw.githubusercontent.com/intel/libva/${finalAttrs.version}/NEWS";
+     license = licenses.mit;
+     maintainers = with maintainers; [ SuperSandro2000 ];
+     platforms = platforms.unix;
+   };
+-}
++})

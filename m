@@ -1,27 +1,15 @@
-From: "rake5k" <rake5k@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spectrwm: unstable-2023-05-07 -> 3.5.1
-Date: Thu, 30 Nov 2023 05:39:15 +0000
-Message-ID: <270187.rc1410180002@nixpkgs.nixlore.dev>
-In-Reply-To: <270187.rc1410107534@nixpkgs.nixlore.dev>
-References: <270187@nixpkgs.nixlore.dev> <270187.rc1410107534@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2023 05:44:46 +0000
+Message-ID: <270187.c1833144496@nixpkgs.nixlore.dev>
+In-Reply-To: <270187@nixpkgs.nixlore.dev>
+References: <270187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270187#discussion_r1410180002
-X-GitHub-Login: rake5k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270187#issuecomment-1833144496
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/spectrwm/default.nix b/pkgs/applications/window-managers/spectrwm/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "conformal";
->      repo = "spectrwm";
-> -    rev = "06e3733175969c307a6fd47240a7a37b29d60513";
-> -    sha256 = "QcEwFg9QTi+cCl2JghKOzEZ19LP/ZFMbZJAMJ0BLH9M=";
-> +    rev = "SPECTRWM_3_5_1";
-> +    sha256 = "Nlzo35OsNqFbR6nl3nnGXDWmwc8JlP4tyDuIGtKTnIY=";
-
-Thank you for your improvement suggestions @wegank!
+@ofborg build spectrwm spectrwm.passthru.tests

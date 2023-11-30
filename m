@@ -1,13 +1,13 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/switch-to-configuration: add sysinit-reactivation.target
-Date: Thu, 30 Nov 2023 09:25:34 +0000
-Message-ID: <271067.rc1410388921@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2023 09:29:19 +0000
+Message-ID: <271067.rc1410393814@nixpkgs.nixlore.dev>
 In-Reply-To: <271067.rc1410374739@nixpkgs.nixlore.dev>
 References: <271067@nixpkgs.nixlore.dev> <271067.rc1410374739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271067#discussion_r1410388921
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271067#discussion_r1410393814
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +print STDERR "restarting sysinit-reactivation.target\n";
 > +system("$new_systemd/bin/systemctl", "restart", "sysinit-reactivation.target") == 0 or $res = 4;
 
-So all this does is replace the `system-tmpfiles` call with a target activation that results in a service that calls `systemd-tmpfiles` being restarted? Why bother?
+This gives us better visibility when monitoring a service I would say. One can export service state as metrics and also export logs.

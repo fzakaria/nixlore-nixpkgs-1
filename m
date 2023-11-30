@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gruvbox-plus-icons: init at unstable-2023-11-30
-Date: Thu, 30 Nov 2023 20:21:55 +0000
-Message-ID: <271268.r1758367955@nixpkgs.nixlore.dev>
-In-Reply-To: <271268@nixpkgs.nixlore.dev>
-References: <271268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: 3.7.3 -> 3.8.1
+Date: Thu, 30 Nov 2023 20:22:03 +0000
+Message-ID: <271240.merged.1701375723@nixpkgs.nixlore.dev>
+In-Reply-To: <271240@nixpkgs.nixlore.dev>
+References: <271240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271268#pullrequestreview-1758367955
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271240
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for the contribution! Some feedback below
+Merged into master as 60508802527176bd2489b25c4fd963bc36db71e3.

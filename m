@@ -1,44 +1,22 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "dudozermaks" <dudozermaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation: Flutter Flake
-Date: Thu, 30 Nov 2023 13:17:17 +0000
-Message-ID: <267263.c1833769682@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2023 13:21:32 +0000
+Message-ID: <267263.c1833776336@nixpkgs.nixlore.dev>
 In-Reply-To: <267263@nixpkgs.nixlore.dev>
 References: <267263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267263#issuecomment-1833769682
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267263#issuecomment-1833776336
+X-GitHub-Login: dudozermaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it could help someone, here is a config which accepts all the android sdk licenses for flutter : 
-```nix
-pkgs.androidenv.composeAndroidPackages {
-          toolsVersion = "26.1.1";
-          platformToolsVersion = "33.0.3";
-          buildToolsVersions = [ buildToolsVersionForAapt2 ];
-          includeEmulator = false;
-          emulatorVersion = "34.1.9";
-          platformVersions = [ "28" "29" "30" "31" ];
-          includeSources = false;
-          includeSystemImages = false;
-          systemImageTypes = [ "google_apis_playstore" ];
-          abiVersions = [ "armeabi-v7a" "arm64-v8a" ];
-          cmakeVersions = [ "3.10.2" ];
-          includeNDK = true;
-          ndkVersions = [ "22.0.7026061" ];
-          useGoogleAPIs = false;
-          useGoogleTVAddOns = false;
-        extraLicenses = [
-          "android-googletv-license"
-          "android-sdk-arm-dbt-license"
-          "android-sdk-license"
-          "android-sdk-preview-license"
-          "google-gdk-license"
-          "intel-android-extra-license"
-          "intel-android-sysimage-license"
-          "mips-android-sysimage-license"            
-       ];
-        };
-```
+@hatch01 I could not reproduce your error.
+Steps:
+`gh repo clone https://github.com/hatch01/nix-flutter-tests`
+`nix develop`
+`flutter build apk`
+try to do them yourself, maybe this will help. but I have no clue why this is happening.
+
+The trouble here is, that for some reason you have no android-33 in your android-sdk folder. Flutter needs it in order to build apk. But in `flake.nix` specified exactly that version of android platforms...

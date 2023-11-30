@@ -1,44 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] postgresqlPackages.timescaledb: 2.12.2 -> 2.13.0
-Date: Thu, 30 Nov 2023 04:34:29 +0000
-Message-ID: <271102.patch.53e4d47072a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] postgresql12Packages.timescaledb: mark broken
+Date: Thu, 30 Nov 2023 04:34:30 +0000
+Message-ID: <271102.patch.5ea10a41d73c@nixpkgs.nixlore.dev>
 In-Reply-To: <271102@nixpkgs.nixlore.dev>
 References: <271102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271102/commits/53e4d47072a8c439242a4ab3bf3587b3b41c67cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271102/commits/5ea10a41d73c495648a6e53509ee9f11c0f97675
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/timescale/timescaledb/compare/2.12.2...2.13.0
-
-Changelog: https://github.com/timescale/timescaledb/blob/2.13.0/CHANGELOG.md
-(cherry picked from commit 60f8cd13cc02b2d700fea5989575f08ee5225f64)
+(cherry picked from commit 358670d6ae680c4b5552681b051ca7f8444ea1f1)
 ---
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index a567db948121..307171adeb39 100644
+index 307171adeb39..dac2e77c0cf2 100644
 --- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
 +++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
--  version = "2.12.2";
-+  version = "2.13.0";
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ postgresql openssl libkrb5 ];
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner = "timescale";
-     repo = "timescaledb";
-     rev = version;
--    hash = "sha256-bZHgkcCmkheTupVLOBZ5UsgIVyy7aIJoge+ot2SmMFg=";
-+    hash = "sha256-ZF3VNiTfuxCMVMRv9fqBssXuikxKbwza6ib7IuXYjgA=";
+@@ -39,6 +39,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ marsam ];
+     platforms = postgresql.meta.platforms;
+     license = with licenses; if enableUnfree then tsl else asl20;
+-    broken = versionOlder postgresql.version "12";
++    broken = versionOlder postgresql.version "13";
    };
- 
-   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
+ }

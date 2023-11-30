@@ -1,39 +1,31 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] tests.nixops: fix broken eval
-Date: Thu, 30 Nov 2023 04:14:14 +0000
-Message-ID: <271101.patch.14d9aac2eea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] dockapps.wmsm-app: fix broken eval
+Date: Thu, 30 Nov 2023 04:14:15 +0000
+Message-ID: <271101.patch.c6b5da7d21c1@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/14d9aac2eea0a8c1bf0e8cb8ea4bb9de36592a0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/c6b5da7d21c159c63301c16ba2d4ae96911a3d84
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/nixops/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/nixops/default.nix b/nixos/tests/nixops/default.nix
-index b8f747b2a19f..f7a26f2461c4 100644
---- a/nixos/tests/nixops/default.nix
-+++ b/nixos/tests/nixops/default.nix
-@@ -1,4 +1,6 @@
--{ pkgs, ... }:
-+{ pkgs
-+, testers
-+, ... }:
- let
-   inherit (pkgs) lib;
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix
+index 6becfce9578b..36b555a81dd4 100644
+--- a/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix
++++ b/pkgs/by-name/wi/windowmaker/dockapps/wmsm-app.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation  (finalAttrs: {
  
-@@ -19,7 +21,7 @@ let
-     passthru.override = args': testsForPackage (args // args');
-   };
+   inherit (dockapps-sources) version src;
  
--  testLegacyNetwork = { nixopsPkg, ... }: pkgs.nixosTest ({
-+  testLegacyNetwork = { nixopsPkg, ... }: testers.nixosTest ({
-     name = "nixops-legacy-network";
-     nodes = {
-       deployer = { config, lib, nodes, pkgs, ... }: {
+-  sourceRoot = "${src.name}/wmsm.app/wmsm";
++  sourceRoot = "${finalAttrs.src.name}/wmsm.app/wmsm";
+ 
+   buildInputs = [
+     libX11

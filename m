@@ -1,32 +1,20 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rzip: fix clang build
-Date: Thu, 30 Nov 2023 02:32:38 +0000
-Message-ID: <271091.patch.31f6156e76c3@nixpkgs.nixlore.dev>
-In-Reply-To: <271091@nixpkgs.nixlore.dev>
-References: <271091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] buddy: fix clang build
+Date: Thu, 30 Nov 2023 02:33:01 +0000
+Message-ID: <271092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271091/commits/31f6156e76c318fa5f693616fcd05637874f2296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271092
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 45f4341f16cee78b9cf6dd292a57bb40052fd9f7)
----
- pkgs/tools/compression/rzip/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-23.11`, triggered by a label in #270784.
 
-diff --git a/pkgs/tools/compression/rzip/default.nix b/pkgs/tools/compression/rzip/default.nix
-index 24f59d25a91f..3d744dfa35fd 100644
---- a/pkgs/tools/compression/rzip/default.nix
-+++ b/pkgs/tools/compression/rzip/default.nix
-@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-int";
-+
-   meta = with lib; {
-     homepage = "https://rzip.samba.org/";
-     description = "Compression program";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271092
+base-commit: f08bdf010f5bbb0ce9860fed3646fe0f2823886a

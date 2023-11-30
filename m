@@ -1,24 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pywalfox-native: init at 2.7.4
-Date: Thu, 30 Nov 2023 00:37:56 +0000
-Message-ID: <271023.r1756446863@nixpkgs.nixlore.dev>
-In-Reply-To: <271023@nixpkgs.nixlore.dev>
-References: <271023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] jellyfin, jellyfin-web: 10.8.12 -> 10.8.13
+Date: Thu, 30 Nov 2023 00:59:33 +0000
+Message-ID: <270995.merged.1701305973@nixpkgs.nixlore.dev>
+In-Reply-To: <270995@nixpkgs.nixlore.dev>
+References: <270995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271023#pullrequestreview-1756446863
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270995
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 271023` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- pywalfox-native
-- pywalfox-native.dist
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into release-23.11 as 840dbbe1ea3e32aeaf5bad98d9f17220fde0829e.

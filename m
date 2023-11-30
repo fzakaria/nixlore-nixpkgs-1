@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] libavif: 1.0.1 -> 1.0.2
-Date: Thu, 30 Nov 2023 19:01:50 +0000
-Message-ID: <271255.patch.48096e8e5c5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] libksba: 1.6.4 -> 1.6.5
+Date: Thu, 30 Nov 2023 19:01:51 +0000
+Message-ID: <271255.patch.d9edfa75a975@nixpkgs.nixlore.dev>
 In-Reply-To: <271255@nixpkgs.nixlore.dev>
 References: <271255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271255/commits/48096e8e5c5a543ab51d78064e03f2b0ef2c233b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271255/commits/d9edfa75a975ef2aa712da501e62f9ef2621af8a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libavif/default.nix | 4 ++--
+ pkgs/development/libraries/libksba/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libavif/default.nix b/pkgs/development/libraries/libavif/default.nix
-index 27aaef546433..02e069a35290 100644
---- a/pkgs/development/libraries/libavif/default.nix
-+++ b/pkgs/development/libraries/libavif/default.nix
-@@ -19,13 +19,13 @@ in
+diff --git a/pkgs/development/libraries/libksba/default.nix b/pkgs/development/libraries/libksba/default.nix
+index 9b1716ecc6df..8f22ede81669 100644
+--- a/pkgs/development/libraries/libksba/default.nix
++++ b/pkgs/development/libraries/libksba/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "libavif";
--  version = "1.0.1";
-+  version = "1.0.2";
+   pname = "libksba";
+-  version = "1.6.4";
++  version = "1.6.5";
  
-   src = fetchFromGitHub {
-     owner = "AOMediaCodec";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-3zNhKl8REWsRlblXIFD7zn7qvrc/pa4wHZI0oEc3pKE=";
-+    sha256 = "sha256-Ku0UgVBba1tHBzHjx5yf9hRAtbmXf2n4gEdAaGr3qTY=";
+   src = fetchurl {
+     url = "mirror://gnupg/libksba/libksba-${version}.tar.bz2";
+-    hash = "sha256-u7Q/AyuRZNhseB/+QiE6g79PL+6RRV7fpGVFIbiwO2s=";
++    hash = "sha256-pWRijFdMmSh5mHU/mNdQur2RpOnbRR9GrRQEZu8qbRY=";
    };
  
-   # reco: encode libaom slowest but best, decode dav1d fastest
+   outputs = [ "out" "dev" "info" ];

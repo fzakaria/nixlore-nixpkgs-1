@@ -1,87 +1,58 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moreutils: 0.67 -> 0.68
-Date: Thu, 30 Nov 2023 09:59:10 +0000
-Message-ID: <271148.c1833441007@nixpkgs.nixlore.dev>
-In-Reply-To: <271148@nixpkgs.nixlore.dev>
-References: <271148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-wrapper: Resolve mktemp and rm path before resetting $PATH
+Date: Thu, 30 Nov 2023 10:14:00 +0000
+Message-ID: <271159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271148#issuecomment-1833441007
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271159
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271148` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  4 packages failed to build:
+Without this, mktemp (and rm) from the host environment is picked up. This may result in mktemp behaving differently (on darwin) or mktemp / rm not being found at all.
+I ran into this trying to use a clang toolchain on Linux (inside of [`rules_nixpkgs`](https://github.com/tweag/rules_nixpkgs)).
 
-- php82Packages.php-parallel-lint
-- php83Packages.php-parallel-lint
-- phpdocumentor
-- robo
+Please also refer to the discussion in #258607:
 
-  62 packages built:
+> [...] Perhaps it's easier to just resolve `mktemp` before the `PATH` is reset and then still invoke it later, since [there is some more code in-between](https://github.com/NixOS/nixpkgs/blob/59998678277cf465e749a144cf707021285bdf82/pkgs/build-support/cc-wrapper/cc-wrapper.sh#L239-L249).
 
-- adminer
-- bitwarden
-- bookstack
-- discourse
-- discourseAllPlugins
-- hollywood
-- librenms
-- loupe
-- moreutils
-- openvscode-server
-- pdepend
-- phel
-- php81Packages.box
-- php81Packages.castor
-- php81Packages.composer
-- php81Packages.grumphp
-- php81Packages.php-parallel-lint
-- php81Packages.phpstan
-- php81Packages.psalm
-- php81Packages.psysh
-- php82Packages.box
-- php82Packages.castor
-- php82Packages.composer
-- php82Packages.grumphp
-- php82Packages.phpstan
-- php82Packages.psalm
-- php82Packages.psysh
-- php83Packages.box
-- php83Packages.castor
-- php83Packages.composer
-- php83Packages.grumphp
-- php83Packages.phpstan
-- php83Packages.psalm
-- php83Packages.psysh
-- phpactor
-- phpunit
-- pixelfed
-- platformsh
-- qv2ray
-- snipe-it
-- v2ray
-- v2ray-geoip
-- v2raya
-- vimPlugins.phpactor
-- vscode-extensions.azdavis.millet
-- vscode-extensions.b4dm4n.vscode-nixpkgs-fmt
-- vscode-extensions.betterthantomorrow.calva
-- vscode-extensions.eugleo.magic-racket
-- vscode-extensions.foxundermoon.shell-format
-- vscode-extensions.jebbs.plantuml
-- vscode-extensions.kamadorueda.alejandra
-- vscode-extensions.kddejong.vscode-cfn-lint
-- vscode-extensions.mgt19937.typst-preview
-- vscode-extensions.ms-toolsai.jupyter
-- vscode-extensions.nvarner.typst-lsp
-- vscode-extensions.rust-lang.rust-analyzer
-- vscode-extensions.timonwong.shellcheck
-- vscode-extensions.valentjn.vscode-ltex
-- vscode-extensions.zxh404.vscode-proto3
-- xray
-- zammad
-- zstxtns-utils
+I noticed that any change in the wrapper requires massive rebuilds.
+This change is correct to the best of my understanding.
+Please feel free to point out any possible improvements!
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271159
+base-commit: 52a13b8125c47617e47902351e6d6d47e675c3a7

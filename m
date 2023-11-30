@@ -1,38 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox-devedition-unwrapped: 121.0b4 -> 121.0b5
-Date: Thu, 30 Nov 2023 18:16:07 +0000
-Message-ID: <271244.patch.b7e03b1c5023@nixpkgs.nixlore.dev>
-In-Reply-To: <271244@nixpkgs.nixlore.dev>
-References: <271244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgfutils: init at 0.25-unstable-2017-11-27
+Date: Thu, 30 Nov 2023 18:17:53 +0000
+Message-ID: <271166.rc1411097285@nixpkgs.nixlore.dev>
+In-Reply-To: <271166.rc1410544553@nixpkgs.nixlore.dev>
+References: <271166@nixpkgs.nixlore.dev> <271166.rc1410544553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271244/commits/b7e03b1c50235179fc64fec1c82089d922b69737
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271166#discussion_r1411097285
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/sgfutils/default.nix b/pkgs/games/sgfutils/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      sgfcheck sgfdb sgfdbinfo sgfcharset sgfcmp sgfx \
+> +      ngf2sgf nip2sgf nk2sgf gib2sgf sgftopng ugi2sgf \
+> +      $out/bin
+> +  '';
+> +  postFixup = ''
+> +    wrapProgram $out/bin/sgftopng \
+> +      --set PATH ${lib.makeBinPath [ imagemagick ]} \
+> +      --set-default FONTCONFIG_FILE ${ makeFontsConf { fontDirectories = []; } }
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 415db459cdf1..f43eaab9fa00 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -62,13 +62,13 @@
- 
-   firefox-devedition = buildMozillaMach rec {
-     pname = "firefox-devedition";
--    version = "121.0b4";
-+    version = "121.0b5";
-     applicationName = "Mozilla Firefox Developer Edition";
-     requireSigning = false;
-     branding = "browser/branding/aurora";
-     src = fetchurl {
-       url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "11234fda39c80a217a715884524e12febf5f920a680b0828d3619ec6ae97fe6e377c36ac86353f1aadb0569e4f04e4105714c29b447eb80ea9bad18bdd664e75";
-+      sha512 = "cf23b18abece88f4cee418892791a8a4076ccc14cfe0f1d58f9284ec72f109e44a5397a88b4350f963a3e02e53dd91d7b777c36debd9a3621081499519659f6e";
-     };
- 
-     meta = {
+I suppose so, I just think that's generally preferable over the env leakage and messed up argv[0] caused by wrappers, which can both cause issues in other packages down the line. The Qt wrapper has bitten me just a few days ago by Konsole's (or something else?) setting QT_PLUGIN_PATH which caused me to miss some dependencies of something I was packaging because they were already in the inherited environment, and I only caught it because I tested the package on my Mac afterwards.
+
+Though tbf in reality both are unlikely to cause a big problem here other than an ugly name in the help output (if even) and the process list.

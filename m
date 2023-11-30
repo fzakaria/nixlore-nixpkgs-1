@@ -1,31 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srt: Add mingw32 build support
-Date: Thu, 30 Nov 2023 03:15:25 +0000
-Message-ID: <271031.rc1410107687@nixpkgs.nixlore.dev>
-In-Reply-To: <271031.patch.cd467f92e5e2@nixpkgs.nixlore.dev>
-References: <271031@nixpkgs.nixlore.dev> <271031.patch.cd467f92e5e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb: 2.12.2 -> 2.13.0
+Date: Thu, 30 Nov 2023 04:33:58 +0000
+Message-ID: <270910.merged.1701318838@nixpkgs.nixlore.dev>
+In-Reply-To: <270910@nixpkgs.nixlore.dev>
+References: <270910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271031#discussion_r1410107687
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270910
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/srt/default.nix b/pkgs/development/libraries/srt/default.nix
-> @@ -14,7 +19,15 @@ stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [ openssl ];
-> +  buildInputs = [
-> +    openssl
-> +  ] ++ lib.optionals stdenv.hostPlatform.isMinGW [
-> +    windows.mingw_w64_pthreads
-> +  ];
-> +
-> +  patches = lib.optionals stdenv.hostPlatform.isMinGW [
-
-Can this patch be included unconditionally?
-
-```suggestion
-  patches = [
-```
+Merged into master as 9d5b3caa27dcc666ee5724692b0185b885086bf7.

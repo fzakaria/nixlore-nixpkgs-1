@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] vscode-extensions.bmewburn.vscode-intelephense-client: 1.9.5 -> 1.10.1
-Date: Thu, 30 Nov 2023 21:13:20 +0000
-Message-ID: <271286.merged.1701378800@nixpkgs.nixlore.dev>
-In-Reply-To: <271286@nixpkgs.nixlore.dev>
-References: <271286@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect license for `vscode-extensions.bmewburn.vscode-intelephense-client`
+Date: Thu, 30 Nov 2023 21:14:19 +0000
+Message-ID: <271126.c1834569938@nixpkgs.nixlore.dev>
+In-Reply-To: <271126@nixpkgs.nixlore.dev>
+References: <271126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271126#issuecomment-1834569938
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 3a7d467be880f4ea6d49bec73db881aa4e477216.
+Fixed in master and release-23.11.

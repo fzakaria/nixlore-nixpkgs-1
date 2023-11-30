@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages with meta.license as string are always considered as free
-Date: Thu, 30 Nov 2023 18:00:38 +0000
-Message-ID: <269788.c1834287769@nixpkgs.nixlore.dev>
-In-Reply-To: <269788@nixpkgs.nixlore.dev>
-References: <269788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.cvxopt: use LP64 blas on darwin; fix build
+Date: Thu, 30 Nov 2023 18:43:23 +0000
+Message-ID: <270016.r1758222492@nixpkgs.nixlore.dev>
+In-Reply-To: <270016@nixpkgs.nixlore.dev>
+References: <270016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269788#issuecomment-1834287769
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270016#pullrequestreview-1758222492
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you. `teensy-udev-rules`, `ocamlPackages.caqti`, `ocamlPackages.caqti-async`, `ocamlPackages.caqti-driver-mariadb`, `ocamlPackages.caqti-driver-postgresql`, `ocamlPackages.caqti-dynload`, `ocamlPackages.caqti-lwt`, `ocamlPackages.caqti-driver-sqlite3` and `ocamlPackages.caqti-type-calendar` can also be marked as done.
+Approved.
 
-Marked as done. (Thanks!)
+Diff LGTM, don't have a mac to test on
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

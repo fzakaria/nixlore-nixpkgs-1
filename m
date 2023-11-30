@@ -1,16 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salesforce-cli: init at 2.17.14
-Date: Thu, 30 Nov 2023 14:00:05 +0000
-Message-ID: <271133.c1833836957@nixpkgs.nixlore.dev>
-In-Reply-To: <271133@nixpkgs.nixlore.dev>
-References: <271133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradle: 8.4 -> 8.5
+Date: Thu, 30 Nov 2023 14:04:03 +0000
+Message-ID: <271141.c1833843468@nixpkgs.nixlore.dev>
+In-Reply-To: <271141@nixpkgs.nixlore.dev>
+References: <271141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271133#issuecomment-1833836957
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271141#issuecomment-1833843468
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to package it using `buildNpmPackage` instead?
-See #229475.
+Requested review from mindustry maintainers due to the change to that package.

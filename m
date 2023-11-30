@@ -1,60 +1,69 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "tarc" <tarc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_why3:_1.6.0_=E2=86=92_1.7.0?=
-Date: Thu, 30 Nov 2023 05:33:40 +0000
-Message-ID: <271114.patch.ef6c49fa50dc@nixpkgs.nixlore.dev>
-In-Reply-To: <271114@nixpkgs.nixlore.dev>
-References: <271114@nixpkgs.nixlore.dev>
+Subject: Build failure: conan
+Date: Thu, 30 Nov 2023 05:39:08 +0000
+Message-ID: <271115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271114/commits/ef6c49fa50dc30c544afd952170efb295f33c6f5
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271115
+X-GitHub-Login: tarc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/why3/default.nix | 11 ++++++++---
- pkgs/top-level/all-packages.nix                  |  4 +++-
- 2 files changed, 11 insertions(+), 4 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
-index df8be359d123..f0567fdda3b6 100644
---- a/pkgs/applications/science/logic/why3/default.nix
-+++ b/pkgs/applications/science/logic/why3/default.nix
-@@ -1,13 +1,18 @@
- { callPackage, fetchurl, lib, stdenv
--, ocamlPackages, coqPackages, rubber, hevea, emacs }:
-+, ocamlPackages, coqPackages, rubber, hevea, emacs
-+, version ? "1.7.0"
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "why3";
--  version = "1.6.0";
-+  inherit version;
- 
-   src = fetchurl {
-     url = "https://why3.gitlabpages.inria.fr/releases/${pname}-${version}.tar.gz";
--    hash = "sha256-hFvM6kHScaCtcHCc6Vezl9CR7BFbiKPoTEh7kj0ZJxw=";
-+    hash = {
-+      "1.7.0" = "sha256-rygrjzuJVukOvpuXTG/yeoEP98ZFkLQHObgc3My1PVY=";
-+      "1.6.0" = "sha256-hFvM6kHScaCtcHCc6Vezl9CR7BFbiKPoTEh7kj0ZJxw=";
-+    }."${version}";
-   };
- 
-   strictDeps = true;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7325b6a4ff4a..eb3ab13a926e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19167,7 +19167,9 @@ with pkgs;
- 
-   fprettify = callPackage ../development/tools/fprettify { };
- 
--  framac = callPackage ../development/tools/analysis/frama-c { };
-+  framac = callPackage ../development/tools/analysis/frama-c {
-+    why3 = pkgs.why3.override { version = "1.6.0"; };
-+  };
- 
-   frame = callPackage ../development/libraries/frame { };
- 
+Steps to reproduce the behavior:
+1. build *conan* on *nix-darwin*
+
+```console
+nix build "nixpkgs#conan"
+```
+
+### Build log
+
+```console
+       > FAILED conans/test/integration/toolchains/meson/test_mesontoolchain.py::test_deactivate_nowrap - Exception:
+       > FAILED conans/test/integration/toolchains/meson/test_mesontoolchain.py::test_env_vars_from_build_require - Exception:
+
+[user@system:~]$ nix log /nix/store/yc5pjzfyibnvipxhmphj1wamxf8g8w23-conan-2.0.14.drv
+...
+E           /nix/store/0ly5lpwanagc5qpmnqrw8aqxb4ivw7kf-bash-5.2-p15/bin/sh: line 1: xcrun: command not found
+...
+E           /nix/store/0ly5lpwanagc5qpmnqrw8aqxb4ivw7kf-bash-5.2-p15/bin/sh: line 1: xcrun: command not found
+```
+
+### Additional context
+
+It's broken since the version update:
+
+> 14caf2eb45eebce6a8b6289882546bea6beba321
+> conan: 2.0.5 -> 2.0.14
+
+### Notify maintainers
+
+@HaoZeke
+@agagniere
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix shell nixpkgs#nix-info --command "nix-info" -m
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/etc/nixpkgs`
+```
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271115

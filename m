@@ -1,138 +1,103 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.securesystemslib: init at 0.30.0
-Date: Thu, 30 Nov 2023 22:11:31 +0000
-Message-ID: <271294.patch.1e281d221295@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.tuf: init at 3.1.0
+Date: Thu, 30 Nov 2023 22:11:32 +0000
+Message-ID: <271294.patch.373336400cb7@nixpkgs.nixlore.dev>
 In-Reply-To: <271294@nixpkgs.nixlore.dev>
 References: <271294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271294/commits/1e281d2212956910097636dff355c3b6a2477271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271294/commits/373336400cb7a91ba217b37efe5750b9d370ff32
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cryptographic and general-purpose routines
+Python reference implementation of The Update Framework (TUF)
 
-https://github.com/secure-systems-lab/securesystemslib
+https://github.com/theupdateframework/python-tuf
 ---
- .../securesystemslib/default.nix              | 96 +++++++++++++++++++
+ .../python-modules/tuf/default.nix            | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 98 insertions(+)
- create mode 100644 pkgs/development/python-modules/securesystemslib/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tuf/default.nix
 
-diff --git a/pkgs/development/python-modules/securesystemslib/default.nix b/pkgs/development/python-modules/securesystemslib/default.nix
+diff --git a/pkgs/development/python-modules/tuf/default.nix b/pkgs/development/python-modules/tuf/default.nix
 new file mode 100644
-index 000000000000..4a0ce694866b
+index 000000000000..b6965a7f42e2
 --- /dev/null
-+++ b/pkgs/development/python-modules/securesystemslib/default.nix
-@@ -0,0 +1,96 @@
++++ b/pkgs/development/python-modules/tuf/default.nix
+@@ -0,0 +1,61 @@
 +{ lib
-+, asn1crypto
-+, azure-identity
-+, azure-keyvault-keys
-+, boto3
-+, botocore
 +, buildPythonPackage
-+, cryptography
 +, ed25519
 +, fetchFromGitHub
-+, google-cloud-kms
 +, hatchling
-+, pynacl
-+, pyspx
 +, pytestCheckHook
 +, pythonOlder
++, requests
++, securesystemslib
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "securesystemslib";
-+  version = "0.30.0";
++  pname = "tuf";
++  version = "3.1.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "secure-systems-lab";
-+    repo = "securesystemslib";
++    owner = "theupdateframework";
++    repo = "python-tuf";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-Jqw65VTMLA/X7VQGxN0BlTzF/lxBYirDKBf+xI9cfhg=";
++    hash = "sha256-IGF/8RdX7Oxl6gdqPGN1w/6q4zaei+MnYXBZepB4KUA=";
 +  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "hatchling==" "hatchling>="
++  '';
 +
 +  nativeBuildInputs = [
 +    hatchling
 +  ];
 +
-+  passthru.optional-dependencies = {
-+    PySPX = [
-+      pyspx
-+    ];
-+    awskms = [
-+      boto3
-+      botocore
-+      cryptography
-+    ];
-+    azurekms = [
-+      azure-identity
-+      azure-keyvault-keys
-+      cryptography
-+    ];
-+    crypto = [
-+      cryptography
-+    ];
-+    gcpkms = [
-+      cryptography
-+      google-cloud-kms
-+    ];
-+    hsm = [
-+      asn1crypto
-+      cryptography
-+    #   pykcs11
-+    ];
-+    pynacl = [
-+      pynacl
-+    ];
-+    # Circular dependency
-+    # sigstore = [
-+    #   sigstore
-+    # ];
-+  };
++  propagatedBuildInputs = [
++    requests
++    securesystemslib
++  ] ++ securesystemslib.optional-dependencies.pynacl
++  ++ securesystemslib.optional-dependencies.crypto;
 +
 +  nativeCheckInputs = [
 +    ed25519
 +    pytestCheckHook
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++  ];
 +
 +  pythonImportsCheck = [
-+    "securesystemslib"
++    "tuf"
 +  ];
 +
-+  disabledTestPaths = [
-+    # pykcs11 is not available
-+    "tests/test_hsm_signer.py"
-+    # Ignore vendorized tests
-+    "securesystemslib/_vendor/"
-+  ];
++  preCheck = ''
++    cd tests
++  '';
 +
 +  meta = with lib; {
-+    description = "Cryptographic and general-purpose routines";
-+    homepage = "https://github.com/secure-systems-lab/securesystemslib";
-+    changelog = "https://github.com/secure-systems-lab/securesystemslib/blob/${version}/CHANGELOG.md";
-+    license = licenses.mit;
++    description = "Python reference implementation of The Update Framework (TUF)";
++    homepage = "https://github.com/theupdateframework/python-tuf";
++    changelog = "https://github.com/theupdateframework/python-tuf/blob/v${version}/docs/CHANGELOG.md";
++    license = with licenses; [ asl20 mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2eb45e6c7780..a822afe36f27 100644
+index a822afe36f27..ad94a450060a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12741,6 +12741,8 @@ self: super: with self; {
+@@ -14327,6 +14327,8 @@ self: super: with self; {
  
-   secure = callPackage ../development/python-modules/secure { };
+   tubes = callPackage ../development/python-modules/tubes { };
  
-+  securesystemslib = callPackage ../development/python-modules/securesystemslib { };
++  tuf = callPackage ../development/python-modules/tuf { };
 +
-   securetar = callPackage ../development/python-modules/securetar { };
+   tunigo = callPackage ../development/python-modules/tunigo { };
  
-   sectools = callPackage ../development/python-modules/sectools { };
+   tubeup = callPackage ../development/python-modules/tubeup { };

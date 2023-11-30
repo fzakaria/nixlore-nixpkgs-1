@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libffi: backport fix for implicit function declarations in libffi
-Date: Thu, 30 Nov 2023 06:10:58 +0000
-Message-ID: <269511.merged.1701324658@nixpkgs.nixlore.dev>
-In-Reply-To: <269511@nixpkgs.nixlore.dev>
-References: <269511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linien: init at 1.0.0
+Date: Thu, 30 Nov 2023 06:12:05 +0000
+Message-ID: <269358.c1833166684@nixpkgs.nixlore.dev>
+In-Reply-To: <269358@nixpkgs.nixlore.dev>
+References: <269358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269511
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#issuecomment-1833166684
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4cd0c3f7ca00ea613f52045789c223d9d9477e1c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1268

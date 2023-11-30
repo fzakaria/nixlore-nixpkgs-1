@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/screen: clean up module
-Date: Tue, 28 Nov 2023 11:42:33 +0000
-Message-ID: <262133.rc1407631448@nixpkgs.nixlore.dev>
-In-Reply-To: <262133.rc1398261112@nixpkgs.nixlore.dev>
-References: <262133@nixpkgs.nixlore.dev> <262133.rc1398261112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: 7.0.3 -> 7.1
+Date: Thu, 30 Nov 2023 11:23:49 +0000
+Message-ID: <262276.c1833572747@nixpkgs.nixlore.dev>
+In-Reply-To: <262276@nixpkgs.nixlore.dev>
+References: <262276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262133#discussion_r1407631448
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262276#issuecomment-1833572747
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/screen.nix b/nixos/modules/programs/screen.nix
-> @@ -1,33 +1,42 @@
-> [...]
->  
-> -      screenrc = mkOption {
-> -        default = "";
-> -        description = lib.mdDoc ''
-> -          The contents of /etc/screenrc file.
-> +      screenrc = lib.mkOption {
-> +        type = with lib.types; nullOr lines;
-> +        default = null;
-
-The default? Or the type? It seems the default can be removed, but I think it's better to explicitly type null instead of empty string when no config file is supposed to be produced.
+ℹ️ Testing the proposed changes here with [ffmpeg 6.1](https://ffmpeg.org/download.html#release_6.1)

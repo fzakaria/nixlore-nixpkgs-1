@@ -1,40 +1,30 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] bazel: pin back to gcc12Stdenv
-Date: Thu, 30 Nov 2023 04:14:33 +0000
-Message-ID: <271101.patch.0c6510c5fae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] binaryen: use gcc12Stdenv
+Date: Thu, 30 Nov 2023 04:14:34 +0000
+Message-ID: <271101.patch.db9b7daeb25d@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/0c6510c5fae11ce6dfd0085efb3094d9c7474e6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/db9b7daeb25d7bbd906a09e3d0250accbc418e05
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d3f2f86e2612..caf43f1a4dd0 100644
+index caf43f1a4dd0..5b6c81681dfc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18579,7 +18579,7 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices Foundation;
-     buildJdk = jdk11_headless;
-     runJdk = jdk11_headless;
--    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
-+    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else gcc12Stdenv;
-     bazel_self = bazel_5;
-   };
+@@ -15587,6 +15587,7 @@ with pkgs;
+   bigloo = callPackage ../development/compilers/bigloo { };
  
-@@ -18590,7 +18590,7 @@ with pkgs;
-     runJdk = jdk11_headless;
-     stdenv = if stdenv.isDarwin then
-       darwin.apple_sdk_11_0.stdenv else
--      if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
-+      if stdenv.cc.isClang then llvmPackages.stdenv else gcc12Stdenv;
-     bazel_self = bazel_6;
+   binaryen = callPackage ../development/compilers/binaryen {
++    stdenv = gcc12Stdenv;
+     nodejs = nodejs-slim;
+     inherit (python3Packages) filecheck;
    };
- 

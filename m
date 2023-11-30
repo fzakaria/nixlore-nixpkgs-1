@@ -1,20 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] linux-rt_latest: remove patch that doesn't apply
-Date: Thu, 30 Nov 2023 14:34:08 +0000
-Message-ID: <271204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-rt_latest: remove patch that doesn't apply
+Date: Thu, 30 Nov 2023 14:34:09 +0000
+Message-ID: <271204.patch.af5976fe8ee2@nixpkgs.nixlore.dev>
+In-Reply-To: <271204@nixpkgs.nixlore.dev>
+References: <271204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271204/commits/af5976fe8ee27cdbb1eb3b5946515b751de91f45
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #270214.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7cacb030def5af71894297787a4a98e9cf91ae3e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271204
-base-commit: ddb095909c09df447fc37432356f803b3921def2
+ pkgs/top-level/linux-kernels.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 12ad5a678f21..eb690b23ecef 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -166,7 +166,6 @@ in {
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+         kernelPatches.export-rt-sched-migrate
+-        kernelPatches.dell_xps_regression
+       ];
+     };
+ 

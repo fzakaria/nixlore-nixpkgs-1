@@ -1,55 +1,143 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] butt: 0.1.39 -> 0.1.40
-Date: Thu, 30 Nov 2023 15:06:16 +0000
-Message-ID: <271211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] butt: 0.1.39 -> 0.1.40
+Date: Thu, 30 Nov 2023 15:06:17 +0000
+Message-ID: <271211.patch.69b6e4df0ac1@nixpkgs.nixlore.dev>
+In-Reply-To: <271211@nixpkgs.nixlore.dev>
+References: <271211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271211/commits/69b6e4df0ac1c348a8d8baf599ecd0f54f71817e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://danielnoethen.de/butt/Changelog.html
-
-> - Support higher bitrates for AAC, Vorbis and Opus
-> - Add support for Plexamp on Linux
-> - Add Dutch language support (thanks to Timothy)
-> - Fix an issue with audio device names that contain special characters
-> - Fix possible buffer underflow when the connection to a shoutcast server fails
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271211
-base-commit: 50bb5d33388e561225b7bdd12f8ee5109cb25b29
+ pkgs/applications/audio/butt/default.nix | 47 -----------------------
+ pkgs/by-name/bu/butt/package.nix         | 49 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 49 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/applications/audio/butt/default.nix
+ create mode 100644 pkgs/by-name/bu/butt/package.nix
+
+diff --git a/pkgs/applications/audio/butt/default.nix b/pkgs/applications/audio/butt/default.nix
+deleted file mode 100644
+index 01e35f9450e7..000000000000
+--- a/pkgs/applications/audio/butt/default.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, fltk13, portaudio, lame, libvorbis, libogg
+-, flac, libopus, libsamplerate, fdk_aac, dbus, openssl, curl }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "butt";
+-  version = "0.1.39";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-dh6NceHiqpN6PVwKIo2jV3qCO17P6E6QHdZGRVyd6/g=";
+-  };
+-
+-  postPatch = ''
+-    # remove advertising
+-    substituteInPlace src/FLTK/flgui.cpp \
+-      --replace 'idata_radio_co_badge, 124, 61, 4,' 'nullptr, 0, 0, 0,'
+-  '';
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [
+-    fltk13
+-    portaudio
+-    lame
+-    libvorbis
+-    libogg
+-    flac
+-    libopus
+-    libsamplerate
+-    fdk_aac
+-    dbus
+-    openssl
+-    curl
+-  ];
+-
+-  postInstall = ''
+-    cp -r usr/share $out/
+-  '';
+-
+-  meta = {
+-    description =
+-      "butt (broadcast using this tool) is an easy to use, multi OS streaming tool";
+-    homepage = "https://danielnoethen.de/butt/";
+-    license = lib.licenses.gpl2;
+-    maintainers = with lib.maintainers; [ ehmry ];
+-  };
+-}
+diff --git a/pkgs/by-name/bu/butt/package.nix b/pkgs/by-name/bu/butt/package.nix
+new file mode 100644
+index 000000000000..6f2e7729797c
+--- /dev/null
++++ b/pkgs/by-name/bu/butt/package.nix
+@@ -0,0 +1,49 @@
++{ lib, stdenv, fetchurl, pkg-config, fltk13, portaudio, lame, libvorbis, libogg
++, flac, libopus, libsamplerate, fdk_aac, dbus, openssl, curl }:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "butt";
++  version = "0.1.40";
++
++  src = fetchurl {
++    url = "https://danielnoethen.de/butt/release/${finalAttrs.version}/butt-${finalAttrs.version}.tar.gz";
++    hash = "sha256-wag177UIQ6YpBkJ5XQlxYtTdBFFNO5q+BLD/CiUkGoA=";
++  };
++
++  postPatch = ''
++    # remove advertising
++    substituteInPlace src/FLTK/flgui.cpp \
++      --replace 'idata_radio_co_badge, 124, 61, 4,' 'nullptr, 0, 0, 0,'
++  '';
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    fltk13
++    portaudio
++    lame
++    libvorbis
++    libogg
++    flac
++    libopus
++    libsamplerate
++    fdk_aac
++    dbus
++    openssl
++    curl
++  ];
++
++  postInstall = ''
++    cp -r usr/share $out/
++  '';
++
++  meta = {
++    changelog = "https://danielnoethen.de/butt/Changelog.html";
++    description =
++      "butt (broadcast using this tool) is an easy to use, multi OS streaming tool";
++    homepage = "https://danielnoethen.de/butt/";
++    license = lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [ ehmry ];
++    mainProgram = "butt";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3193ba6e52b8..cac2e8165bbd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3595,8 +3595,6 @@ with pkgs;
+ 
+   bunyan-rs = callPackage ../development/tools/bunyan-rs { };
+ 
+-  butt = callPackage ../applications/audio/butt { };
+-
+   calcure = callPackage ../applications/misc/calcure { };
+ 
+   callaudiod = callPackage ../applications/audio/callaudiod { };

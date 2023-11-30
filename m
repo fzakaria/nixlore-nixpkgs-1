@@ -1,36 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.78 -> 9.2.79
-Date: Thu, 30 Nov 2023 20:12:22 +0000
-Message-ID: <271269.c1834475408@nixpkgs.nixlore.dev>
-In-Reply-To: <271269@nixpkgs.nixlore.dev>
-References: <271269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gruvbox-plus-icons: init at unstable-2023-11-30
+Date: Thu, 30 Nov 2023 20:14:03 +0000
+Message-ID: <271268.rc1411212576@nixpkgs.nixlore.dev>
+In-Reply-To: <271268.r1758367955@nixpkgs.nixlore.dev>
+References: <271268@nixpkgs.nixlore.dev> <271268.r1758367955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271269#issuecomment-1834475408
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271268#discussion_r1411212576
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29389,6 +29389,8 @@ with pkgs;
+>      inherit (plasma5Packages) breeze-icons;
+>    };
+>  
+> +  gruvbox-plus-icons = callPackage ../data/icons/gruvbox-plus-icons { };
 
-  18 packages built:
-
-- python310Packages.archinfo
-- python310Packages.archinfo.dist
-- python311Packages.ailment
-- python311Packages.ailment.dist
-- python311Packages.angr
-- python311Packages.angr.dist
-- python311Packages.angrcli
-- python311Packages.angrcli.dist
-- python311Packages.angrop
-- python311Packages.angrop.dist
-- python311Packages.archinfo
-- python311Packages.archinfo.dist
-- python311Packages.claripy
-- python311Packages.claripy.dist
-- python311Packages.cle
-- python311Packages.cle.dist
-- python311Packages.pyvex
-- python311Packages.pyvex.dist
+move to `pkgs/by-name` and remove the changes in this file

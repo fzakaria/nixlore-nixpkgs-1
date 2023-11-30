@@ -1,19 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace `mkPackageOptionMD` with `mkPackageOption`
-Date: Thu, 30 Nov 2023 22:36:16 +0000
-Message-ID: <271247.r1758605637@nixpkgs.nixlore.dev>
-In-Reply-To: <271247@nixpkgs.nixlore.dev>
-References: <271247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] bazel_5: fix CLang 16 Werror-s on darwin
+Date: Thu, 30 Nov 2023 22:44:00 +0000
+Message-ID: <271176.merged.1701384240@nixpkgs.nixlore.dev>
+In-Reply-To: <271176@nixpkgs.nixlore.dev>
+References: <271176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271247#pullrequestreview-1758605637
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271176
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks reasonable to me, but I'm not familiar with the context, so please wait for other reviews as well.
-
-Reviewed-by: bendlas <bendlas@users.noreply.github.com>
+Merged into release-23.11 as e0e1d3bc0832df9712ccbbba6a004323904144b4.

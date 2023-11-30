@@ -1,31 +1,38 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] amdgpu-pro: make error message actionable
-Date: Thu, 30 Nov 2023 04:14:17 +0000
-Message-ID: <271101.patch.d13ee137396d@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] disable-warnings-if-gcc13: init
+Date: Thu, 30 Nov 2023 04:14:18 +0000
+Message-ID: <271101.patch.8eda2c75498e@nixpkgs.nixlore.dev>
 In-Reply-To: <271101@nixpkgs.nixlore.dev>
 References: <271101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/d13ee137396ddd0ffd34375a046d76a338b4b822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271101/commits/8eda2c75498e0461a7a6b53676eeb96d1bc6d868
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/amdgpu-pro/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/amdgpu-pro/default.nix b/pkgs/os-specific/linux/amdgpu-pro/default.nix
-index 241145a24843..96339c1d164f 100644
---- a/pkgs/os-specific/linux/amdgpu-pro/default.nix
-+++ b/pkgs/os-specific/linux/amdgpu-pro/default.nix
-@@ -27,7 +27,7 @@ let
-       "i386-linux-gnu"
-     else if stdenv.hostPlatform.system == "x86_64-linux" then
-       "x86_64-linux-gnu"
--    else throw "amdgpu-pro is Linux only. Sorry.";
-+    else throw "amdgpu-pro is Linux only. Sorry ${stdenv.hostPlatform.system}.";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 60c6b6d5a250..e9880e6609a0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15860,6 +15860,15 @@ with pkgs;
+   gccFun = callPackage ../development/compilers/gcc;
+   gcc-unwrapped = gcc.cc;
  
- in stdenv.mkDerivation rec {
- 
++  disable-warnings-if-gcc13 = pkg:
++    if (pkg.stdenv.cc.cc.isGNU or false && lib.versionAtLeast pkg.stdenv.cc.cc.version "13.0")
++    then pkg.overrideAttrs(previousAttrs: previousAttrs // {
++      env = previousAttrs.env or {} // {
++        NIX_CFLAGS_COMPILE = (previousAttrs.env.NIX_CFLAGS_COMPILE or "") + " -w";
++      };
++    })
++    else pkg;
++
+   wrapNonDeterministicGcc = stdenv: ccWrapper:
+     if ccWrapper.isGNU then ccWrapper.overrideAttrs(old: {
+       env = old.env // {

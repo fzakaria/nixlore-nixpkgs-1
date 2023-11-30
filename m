@@ -1,24 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgfutils: init at 0.25-unstable-2017-11-27
-Date: Thu, 30 Nov 2023 12:15:47 +0000
-Message-ID: <271166.rc1410588160@nixpkgs.nixlore.dev>
-In-Reply-To: <271166@nixpkgs.nixlore.dev>
-References: <271166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] bazel_4: fix CLang 16 Werror-s on darwin
+Date: Thu, 30 Nov 2023 12:16:41 +0000
+Message-ID: <271177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271166#discussion_r1410588160
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271177
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -38335,6 +38335,8 @@ with pkgs;
->  
->    sfrotz = callPackage ../games/sfrotz { };
->  
-> +  sgfutils = callPackage ../games/sgfutils { };
+Bot-based backport to `release-23.11`, triggered by a label in #269484.
 
-Move this package into `pkgs/by-name/sg/sgfutils/package.nix` instead and drop the change to this file.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271177
+base-commit: 6b83b42721c0490760b44a9db17a1dbdb99cc764

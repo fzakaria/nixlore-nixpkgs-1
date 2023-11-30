@@ -1,62 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "sigprof" <sigprof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.keyrings-google-artifactregistry-auth: 1.1.1 -> 1.1.2
-Date: Thu, 30 Nov 2023 06:55:50 +0000
-Message-ID: <271125.patch.a231bbc4e0b5@nixpkgs.nixlore.dev>
-In-Reply-To: <271125@nixpkgs.nixlore.dev>
-References: <271125@nixpkgs.nixlore.dev>
+Subject: Incorrect license for `vscode-extensions.bmewburn.vscode-intelephense-client`
+Date: Thu, 30 Nov 2023 07:00:29 +0000
+Message-ID: <271126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271125/commits/a231bbc4e0b5d04b859d803ea79b17b2679396fc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271126
+X-GitHub-Login: sigprof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/GoogleCloudPlatform/artifact-registry-python-tools/blob/main/HISTORY.md
-(cherry picked from commit 50188c47ae98c9f2c5c25642fcc9b40fd559a7a2)
----
- .../default.nix                                      | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+### Describe the bug
+The [`vscode-extensions.bmewburn.vscode-intelephense-client`](https://github.com/NixOS/nixpkgs/blob/9b58faad99f8418baea31a6a1293c7f9c21b1d86/pkgs/applications/editors/vscode/extensions/default.nix#L590-L603) package specifies the MIT license in the metadata; however, the extension also bundles the language server, which is proprietary.
 
-diff --git a/pkgs/development/python-modules/keyrings-google-artifactregistry-auth/default.nix b/pkgs/development/python-modules/keyrings-google-artifactregistry-auth/default.nix
-index 82938b33f27a..b9204cbdabe7 100644
---- a/pkgs/development/python-modules/keyrings-google-artifactregistry-auth/default.nix
-+++ b/pkgs/development/python-modules/keyrings-google-artifactregistry-auth/default.nix
-@@ -4,6 +4,7 @@
- , google-auth
- , keyring
- , pluggy
-+, pythonOlder
- , requests
- , setuptools-scm
- , toml
-@@ -11,11 +12,15 @@
- 
- buildPythonPackage rec {
-   pname = "keyrings.google-artifactregistry-auth";
--  version = "1.1.1";
-+  version = "1.1.2";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vrA3+/awws4R2BAxn9wYDKuIZdqioWsQnDr3MYL/5E0=";
-+    hash = "sha256-vWq7cnQNLf60pcA8OxBcb326FpyqKd7jlZaU8fAsd94=";
-   };
- 
-   buildInputs = [
-@@ -34,8 +39,11 @@ buildPythonPackage rec {
-     "keyrings.gauth"
-   ];
- 
-+  # upstream has no tests
-+  doCheck = false;
- 
-   meta = with lib; {
-+    changelog = "https://github.com/GoogleCloudPlatform/artifact-registry-python-tools/blob/main/HISTORY.md";
-     description = "Python package which allows you to configure keyring to interact with Python repositories stored in Artifact Registry";
-     homepage = "https://pypi.org/project/keyrings.google-artifactregistry-auth";
-     license = licenses.asl20;
+### Steps To Reproduce
+Inspect the metadata of the `vscode-extensions.bmewburn.vscode-intelephense-client` package — it has `license = lib.licenses.mit`, but the [`downloadPage`](https://marketplace.visualstudio.com/items?itemName=bmewburn.vscode-intelephense-client) points to a [proprietary license](https://marketplace.visualstudio.com/items/bmewburn.vscode-intelephense-client/license) (actually it's a combination of the MIT license for the client application, and a proprietary license for the server application, but the server application is bundled with the extension, so the whole combination is unfree).
+
+The proprietary part is under `node_modules/intelephsense`.
+
+### Expected behavior
+The package needs to be appropriately marked as unfree, because it contains proprietary components.
+
+### Additional context
+The problem is also present in stable branches (at least `nixos-23.05` and `nixos-23.11`).
+
+### Notify maintainers
+
+@drupol
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.63, NixOS, 23.05 (Stoat), 23.05.20231127.5b528f9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.6`
+ - nixpkgs: `/etc/nix/channels/nixpkgs`
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271126

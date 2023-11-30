@@ -1,15 +1,17 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goModule: allow passing in NIX_GIT_SSL_CAINFO
-Date: Thu, 30 Nov 2023 10:25:05 +0000
-Message-ID: <266643.c1833482336@nixpkgs.nixlore.dev>
-In-Reply-To: <266643@nixpkgs.nixlore.dev>
-References: <266643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] [DO NOT MERGE] Temporary Plasma 6 integration branch
+Date: Thu, 30 Nov 2023 19:20:16 +0000
+Message-ID: <266868.c1834407705@nixpkgs.nixlore.dev>
+In-Reply-To: <266868@nixpkgs.nixlore.dev>
+References: <266868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266643#issuecomment-1833482336
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#issuecomment-1834407705
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think https://github.com/NixOS/nixpkgs/pull/271161 is a better way to solve this problem, then we can use the standard envvar instead of inventing a new one just for git fetching.
+> I haven't really tried to get Qt6 apps on Plasma 5 working well
+
+At least for non-KDE apps, I've found that just installing breeze-qt6 into `environment.systemPackages` mostly works.

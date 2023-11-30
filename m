@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.cryptography: 41.0.3 -> 41.0.5, python311Packages.cryptography-vectors: 41.0.3 -> 41.0.5
-Date: Thu, 30 Nov 2023 07:48:14 +0000
-Message-ID: <270452.c1833260643@nixpkgs.nixlore.dev>
-In-Reply-To: <270452@nixpkgs.nixlore.dev>
-References: <270452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockroachdb-bin: add cockroach symlink
+Date: Thu, 30 Nov 2023 07:58:41 +0000
+Message-ID: <270381.c1833272152@nixpkgs.nixlore.dev>
+In-Reply-To: <270381@nixpkgs.nixlore.dev>
+References: <270381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270452#issuecomment-1833260643
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270381#issuecomment-1833272152
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.cryptography python311Packages.cryptography-vectors python311Packages.fido2
+> The cockroachdb documentation and our nixos module both assume the main executable to be cockroach.
+
+Thats a very good catch. Thanks.

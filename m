@@ -1,15 +1,15 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqalculate: 4.8.1 -> 4.9.0
-Date: Thu, 30 Nov 2023 08:25:33 +0000
-Message-ID: <270633.closed.1701332733@nixpkgs.nixlore.dev>
-In-Reply-To: <270633@nixpkgs.nixlore.dev>
-References: <270633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openobserve: init at 0.7.2
+Date: Thu, 30 Nov 2023 08:25:57 +0000
+Message-ID: <270730.c1833305793@nixpkgs.nixlore.dev>
+In-Reply-To: <270730@nixpkgs.nixlore.dev>
+References: <270730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270633
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270730#issuecomment-1833305793
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+There was a problem with the lockfile that was reported and merged upstream. This is currently waiting for the next release before updating.

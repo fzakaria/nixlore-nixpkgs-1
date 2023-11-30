@@ -1,59 +1,183 @@
-From: "figsoda" <figsoda@pm.me>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inlyne: 0.3.1 -> 0.3.2
-Date: Thu, 30 Nov 2023 02:13:25 +0000
-Message-ID: <271086.patch.6a4d5693c49e@nixpkgs.nixlore.dev>
-In-Reply-To: <271086@nixpkgs.nixlore.dev>
-References: <271086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] appimageTools.wrapAppImage: remove version from `pname`
+Date: Thu, 30 Nov 2023 02:16:20 +0000
+Message-ID: <271071.c1832997389@nixpkgs.nixlore.dev>
+In-Reply-To: <271071@nixpkgs.nixlore.dev>
+References: <271071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271086/commits/6a4d5693c49eb051a63066d3d98c25760e2be756
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#issuecomment-1832997389
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/trimental/inlyne/compare/v0.3.1...v0.3.2
+Result of `nixpkgs-review pr 271071` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/trimental/inlyne/releases/tag/v0.3.2
-(cherry picked from commit 083d4ff4c3d66a0859727f6a4a92ec45715e15f3)
----
- pkgs/applications/misc/inlyne/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+  1 package blacklisted:
 
-diff --git a/pkgs/applications/misc/inlyne/default.nix b/pkgs/applications/misc/inlyne/default.nix
-index 5cecae9db664..01ce66abc7fb 100644
---- a/pkgs/applications/misc/inlyne/default.nix
-+++ b/pkgs/applications/misc/inlyne/default.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "inlyne";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "trimental";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-B+H3G4jVysqrzWIP+1hktSGnycZLizxhmBCO/lYIr0I=";
-+    hash = "sha256-DSi6iS1ySdvGf6FxZpsDOAFpAKx/APcZjxA3Qy0gQBU=";
-   };
- 
--  cargoHash = "sha256-LFL2DVKu/UM7effikZN/IhSD6DrlwO+CF+S60PXULa0=";
-+  cargoHash = "sha256-UzegSJGAOBUDN8WluN7fLWS7NfHhm9YY0Zuq6DCIqHo=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -41,6 +41,12 @@ rustPlatform.buildRustPackage rec {
-     darwin.apple_sdk_11_0.frameworks.AppKit
-   ];
- 
-+  checkFlags = lib.optionals stdenv.isDarwin [
-+    # time out on darwin
-+    "--skip=interpreter::tests::centered_image_with_size_align_and_link"
-+    "--skip=watcher::tests::the_gauntlet"
-+  ];
-+
-   postInstall = ''
-     installShellCompletion --cmd inlyne \
-       --bash <($out/bin/inlyne --gen-completions bash) \
+- appimage-run-tests
+
+  86 packages failed to build:
+
+- Sylk
+- altair
+- androidStudioPackages.beta
+- anytype
+- arduino-ci
+- arduino-cli
+- bazecor
+- beekeeper-studio
+- beeper
+- betterdiscord-installer
+- bloomrpc
+- bootstrap-studio
+- buttercup-desktop
+- caprine-bin
+- chrysalis
+- cider
+- ciscoPacketTracer7
+- codux
+- cozy-drive
+- crypto-org-wallet
+- davinci-resolve
+- devdocs-desktop
+- electron-mail
+- electronplayer
+- firefly-desktop
+- flexoptix-app
+- fluent-reader
+- framesh
+- fspy
+- hifile
+- houdini
+- immersed-vr
+- irccloud
+- jbrowse
+- jetbrains-toolbox
+- joplin-desktop
+- keet
+- lbry
+- ledger-live-desktop
+- lens
+- losslesscut-bin
+- lunar-client
+- lunatask
+- marktext
+- mathpix-snipping-tool
+- mobilecoin-wallet
+- mockoon
+- molotov
+- motrix
+- museeks
+- mycrypto
+- neo4j-desktop
+- notable
+- notesnook
+- notion-app-enhanced
+- nuclear
+- onlyoffice-bin_7_5
+- openlens
+- osu-lazer-bin
+- p3x-onenote
+- plexamp
+- polypane
+- protonup-qt
+- pureref
+- quartus-prime-lite
+- radicle-upstream
+- raven-reader
+- remnote
+- requestly
+- session-desktop
+- simplex-chat-desktop
+- sonixd
+- station
+- timeular
+- trezor-suite
+- tusk
+- upscayl
+- via
+- vial
+- vscode-fhs
+- vscodium-fhs
+- wootility
+- ytmdesktop
+- zecwallet-lite
+- zettlr
+- zulip
+
+  72 packages built:
+
+- android-studio
+- androidStudioPackages.canary
+- androidStudioPackages.dev
+- appimage-run
+- arduino
+- arduino-core
+- beyond-identity
+- bitscope.chart
+- bitscope.console
+- bitscope.display
+- bitscope.dso
+- bitscope.logic
+- bitscope.meter
+- bitscope.proto
+- bitscope.server
+- bottles
+- conda
+- dropbox
+- dropbox-cli
+- dropbox-cli.nautilusExtension
+- esphome
+- esphome.dist
+- expressvpn
+- game-rs
+- hamsket
+- heroic
+- hover
+- insync
+- itch
+- kingstvis
+- kodiPackages.steam-launcher
+- ldtk
+- left4gore-bin
+- lightworks
+- lutris
+- lutris-free
+- mate.caja-dropbox
+- mendeley
+- minigalaxy
+- minigalaxy.dist
+- nextflow
+- pdfstudio2021
+- pdfstudio2022
+- pdfstudio2023
+- pdfstudioviewer
+- platformio
+- playonlinux
+- plex
+- protontricks
+- protontricks.dist
+- rambox
+- saleae-logic-2
+- shticker-book-unwritten
+- sidequest
+- space-station-14-launcher
+- sparrow
+- ssb-patchwork
+- steam
+- steam-rom-manager
+- steam-run
+- steam-small
+- steam-tui
+- steamPackages.steam-fhsenv-without-steam
+- steamPackages.steamcmd
+- teensyduino
+- todoist-electron
+- typora
+- unityhub
+- unvanquished
+- vmware-workstation
+- xivlauncher
+- xlights

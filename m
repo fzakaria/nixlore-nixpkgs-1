@@ -1,37 +1,19 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages.postcss-cli: improve meta.license
-Date: Thu, 30 Nov 2023 17:53:36 +0000
-Message-ID: <271242.patch.3038f7fddad2@nixpkgs.nixlore.dev>
-In-Reply-To: <271242@nixpkgs.nixlore.dev>
-References: <271242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conan: add xcrun to nativeCheckInputs on darwin
+Date: Thu, 30 Nov 2023 17:56:48 +0000
+Message-ID: <271116.c1834281627@nixpkgs.nixlore.dev>
+In-Reply-To: <271116@nixpkgs.nixlore.dev>
+References: <271116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271242/commits/3038f7fddad26732b33e6f837a77ce56701fa4aa
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271116#issuecomment-1834281627
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace stringy license with attrset.
+> I just updated the commit messages. @bjornfor
+> 
+> Sorry for the lack of explanation in the initial version. Do you think it is OK now?
 
-See issue #269788.
----
- pkgs/development/node-packages/overrides.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-index 26b1d43c256e..7da12f5b7b64 100644
---- a/pkgs/development/node-packages/overrides.nix
-+++ b/pkgs/development/node-packages/overrides.nix
-@@ -244,7 +244,10 @@ final: prev: {
-         inherit (final) postcss-cli;
-       };
-     };
--    meta = oldAttrs.meta // { maintainers = with lib.maintainers; [ Luflosi ]; };
-+    meta = oldAttrs.meta // {
-+      maintainers = with lib.maintainers; [ Luflosi ];
-+      license = lib.licenses.mit;
-+    };
-   });
- 
-   # To update prisma, please first update prisma-engines to the latest
+Yes, I noticed and approved. Thanks! (Just waiting for CI, then merge.)

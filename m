@@ -1,20 +1,26 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: set 29 as default version and remove 28
-Date: Thu, 30 Nov 2023 19:04:23 +0000
-Message-ID: <270558.c1834386366@nixpkgs.nixlore.dev>
-In-Reply-To: <270558@nixpkgs.nixlore.dev>
-References: <270558@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_mpvScripts.mpv-webm:_unstable-2023-02-23_?= =?utf-8?q?=E2=86=92_2023-11-18?=
+Date: Thu, 30 Nov 2023 19:23:11 +0000
+Message-ID: <270920.rc1411164568@nixpkgs.nixlore.dev>
+In-Reply-To: <270920.patch.f171058dcc57@nixpkgs.nixlore.dev>
+References: <270920@nixpkgs.nixlore.dev> <270920.patch.f171058dcc57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270558#issuecomment-1834386366
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270920#discussion_r1411164568
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The backport label is removed for now.
+> diff --git a/pkgs/applications/video/mpv/scripts/mpv-webm.nix b/pkgs/applications/video/mpv/scripts/mpv-webm.nix
+> @@ -1,30 +1,27 @@
+>  { lib
+> -, stdenvNoCC
+> +, buildLua
+>  , fetchFromGitHub
+>  , luaPackages
 
-I still slightly prefer removing 28 right now because
-- this is the convention
-- this reduces maintenance burden
-- the benefit of keeping 28 for some time is unclear and lacks of support from data
+```suggestion
+, luaPackages
+, nix-update-script
+```

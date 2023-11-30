@@ -1,26 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python311Packages.qcodes: 0.41.1 -> 0.42.0, python311Packages.qcodes-loop: remove
-Date: Thu, 30 Nov 2023 09:03:15 +0000
-Message-ID: <268260.c1833356504@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2023 10:17:05 +0000
+Message-ID: <268260.c1833469801@nixpkgs.nixlore.dev>
 In-Reply-To: <268260@nixpkgs.nixlore.dev>
 References: <268260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268260#issuecomment-1833356504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268260#issuecomment-1833469801
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 268260` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python310Packages.qcodes
-- python310Packages.qcodes-contrib-drivers
-- python310Packages.qcodes-contrib-drivers.dist
-- python310Packages.qcodes.dist
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-contrib-drivers.dist
-- python311Packages.qcodes.dist
+@ofborg build python311Packages.qcodes python310Packages.qcodes

@@ -1,19 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] [DO NOT MERGE] Temporary Plasma 6 integration branch
-Date: Thu, 30 Nov 2023 09:52:13 +0000
-Message-ID: <266868.c1833430282@nixpkgs.nixlore.dev>
+Date: Thu, 30 Nov 2023 09:58:14 +0000
+Message-ID: <266868.c1833439519@nixpkgs.nixlore.dev>
 In-Reply-To: <266868@nixpkgs.nixlore.dev>
 References: <266868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#issuecomment-1833430282
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#issuecomment-1833439519
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, but are they are co-installable they way they are being built now? And the way I see it, we still need module support for running pure plasma 5, pure plasma 6, plasma 5 desktop with support for plasma6 applications and a plasma6 desktop with support for plasma5 applications.
-
-The last 2 are probably going to be the most commonly used configurations depending on how quickly plasma6 stabilizes.
-
-Do you have a plan/roadmap for the implementation? And thanks again for taking this on - it’s a fairly large amount of work.
+They are mostly co-installable, but we also should really not be installing most of them into the same profile - we should be adding missing bits to the wrappers instead if necessary, so file level conflicts aren't really a problem. I haven't really tried to get Qt6 apps on Plasma 5 working well, but Qt5 apps on Plasma 6 already work just fine (with Plasma 6 themes built for both Qt5 and Qt6).

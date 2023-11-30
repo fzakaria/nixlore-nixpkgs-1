@@ -1,28 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/terminfo: ignore broken packages in all-terminfo test
-Date: Thu, 30 Nov 2023 19:18:03 +0000
-Message-ID: <271160.rc1411159836@nixpkgs.nixlore.dev>
-In-Reply-To: <271160@nixpkgs.nixlore.dev>
-References: <271160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moreutils: 0.67 -> 0.68
+Date: Thu, 30 Nov 2023 19:19:44 +0000
+Message-ID: <271148.c1834407078@nixpkgs.nixlore.dev>
+In-Reply-To: <271148@nixpkgs.nixlore.dev>
+References: <271148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271160#discussion_r1411159836
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271148#issuecomment-1834407078
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/terminfo.nix b/nixos/modules/config/terminfo.nix
-> @@ -45,7 +44,8 @@ with lib;
->        tmux
->        wezterm
->        yaft
-> -    ]));
-> +    ] ++
-> +    lib.optional ("aarch64-linux" != pkgs.system) contour));
+> @trofi should the last commit message updated to match contribution guidelines ?
 
-```suggestion
-    lib.optional (!contour.meta.broken) contour));
-```
+I think it deneds on how one decided to merge the PR on GitHub: via squash or just via merge. I saw both ways being used.
 
-Generally i prefer to stick with a single source of truth
+Squashed the commit.

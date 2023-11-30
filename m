@@ -1,15 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cutter: use python 3.10
-Date: Thu, 30 Nov 2023 03:26:30 +0000
-Message-ID: <263951.closed.1701314790@nixpkgs.nixlore.dev>
-In-Reply-To: <263951@nixpkgs.nixlore.dev>
-References: <263951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: Append Python to PATH rather than prepend
+Date: Thu, 30 Nov 2023 23:24:49 +0000
+Message-ID: <263667.c1834717459@nixpkgs.nixlore.dev>
+In-Reply-To: <263667@nixpkgs.nixlore.dev>
+References: <263667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263951
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263667#issuecomment-1834717459
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3022

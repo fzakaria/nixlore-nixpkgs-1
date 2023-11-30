@@ -1,41 +1,31 @@
-From: "Isidor Zeuner" <nix@quidecco.pl>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.csound-expression-opcodes: unbreak
-Date: Thu, 30 Nov 2023 08:42:11 +0000
-Message-ID: <271151.patch.d79742b6ce52@nixpkgs.nixlore.dev>
-In-Reply-To: <271151@nixpkgs.nixlore.dev>
-References: <271151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradle: 8.4 -> 8.5
+Date: Thu, 30 Nov 2023 08:43:57 +0000
+Message-ID: <271141.rc1410335488@nixpkgs.nixlore.dev>
+In-Reply-To: <271141.patch.01b431eb55e6@nixpkgs.nixlore.dev>
+References: <271141@nixpkgs.nixlore.dev> <271141.patch.01b431eb55e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271151/commits/d79742b6ce52440f8d2c022890e227716d1c3b4f
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271141#discussion_r1410335488
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -128,10 +128,10 @@ rec {
+> [...]
+>  
+>    gradle_8 = gen {
+> -    version = "8.4";
+> +    version = "8.5";
+>      nativeVersion = "0.22-milestone-25";
+> -    sha256 = "1bkjxw7i0lm17pdyyvka4xpl6z0cdj0izagphync6839i2pg66iy";
+> -    defaultJava = jdk17;
+> +    sha256 = "09hhlka9vc4xr8xa68d8qcvyhsaaicrmh210x0wif23a0s3ng4lx";
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 61c2e51b7939..981079416817 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -930,6 +930,18 @@ self: super: {
-     doCheck = false; # https://github.com/chrisdone/hindent/issues/299
-   }) super.hindent);
- 
-+  csound-expression-opcodes =
-+    assert super.csound-expression-opcodes.version == "0.0.5.1";
-+    overrideCabal (drv: {
-+      src = (pkgs.fetchFromGitHub {
-+        owner = "spell-music";
-+        repo = "csound-expression";
-+        rev = "345df2c91c9831dd895f58951990165598504814";
-+        hash = "sha256-6qPiKsZwZpqB2kmckKDKyQPTcWPIaVwi+EYs74tRod0=";
-+      }) + "/csound-expression-opcodes";
-+      editedCabalFile = null;
-+    }) super.csound-expression-opcodes;
-+
-   # https://github.com/basvandijk/concurrent-extra/issues/12
-   concurrent-extra = dontCheck super.concurrent-extra;
- 
+```suggestion
+    hash = "09hhlka9vc4xr8xa68d8qcvyhsaaicrmh210x0wif23a0s3ng4lx";
+```
+
+you will also need to change hash to SRI representation, and update param to `gen` function and inherit inside `gen`

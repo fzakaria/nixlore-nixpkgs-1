@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.11] firefox-beta-unwrapped: 121.0b4 -> 121.0b5
-Date: Thu, 30 Nov 2023 19:10:56 +0000
-Message-ID: <271259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-beta-unwrapped: 121.0b4 -> 121.0b5
+Date: Thu, 30 Nov 2023 19:10:57 +0000
+Message-ID: <271244.c1834394893@nixpkgs.nixlore.dev>
+In-Reply-To: <271244@nixpkgs.nixlore.dev>
+References: <271244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271244#issuecomment-1834394893
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #271244.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/271259
-base-commit: 1d450276166762338e6da4a865356bd05c526d97
+Successfully created backport PR for `release-23.11`:
+- #271259

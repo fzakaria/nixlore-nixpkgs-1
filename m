@@ -1,17 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fanficfare: 4.25.0 -> 4.29.0
-Date: Thu, 30 Nov 2023 15:00:16 +0000
-Message-ID: <270422.r1757682150@nixpkgs.nixlore.dev>
-In-Reply-To: <270422@nixpkgs.nixlore.dev>
-References: <270422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockroachdb-bin: add cockroach symlink
+Date: Thu, 30 Nov 2023 15:09:27 +0000
+Message-ID: <270381.rc1410817010@nixpkgs.nixlore.dev>
+In-Reply-To: <270381.rc1410511103@nixpkgs.nixlore.dev>
+References: <270381@nixpkgs.nixlore.dev> <270381.rc1410511103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270422#pullrequestreview-1757682150
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270381#discussion_r1410817010
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/sql/cockroachdb/cockroachdb-bin.nix b/pkgs/servers/sql/cockroachdb/cockroachdb-bin.nix
+> @@ -32,6 +32,10 @@ buildFHSEnv {
+>  
+>    runScript = "${src}/cockroach";
+>  
+> +  extraInstallCommands = ''
+> +    cp -P $out/bin/cockroachdb $out/bin/cockroach
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+It's already a symlink itself... Is that good?

@@ -1,49 +1,47 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mindustry: match gradle and package JDK
-Date: Thu, 30 Nov 2023 08:22:50 +0000
-Message-ID: <271141.patch.05527318bee7@nixpkgs.nixlore.dev>
-In-Reply-To: <271141@nixpkgs.nixlore.dev>
-References: <271141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] {libqalculate, qalculate-gtk, qalculate-qt}: 4.8.1 -> 4.9.0
+Date: Thu, 30 Nov 2023 08:24:41 +0000
+Message-ID: <271142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271141/commits/05527318bee719ea9380df9baf7ae92ff618befd
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271142
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/mindustry/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-index 2bf239579e4a..d901fba57af7 100644
---- a/pkgs/games/mindustry/default.nix
-+++ b/pkgs/games/mindustry/default.nix
-@@ -40,6 +40,8 @@ let
-   version = "146";
-   buildVersion = makeBuildVersion version;
- 
-+  gradleWithJdk = gradle.override { java = jdk; };
-+
-   selectedGlew = if enableWayland then glew-egl else glew;
- 
-   Mindustry = fetchFromGitHub {
-@@ -114,7 +116,7 @@ let
-     inherit version unpackPhase patches;
-     postPatch = cleanupMindustrySrc;
- 
--    nativeBuildInputs = [ gradle perl ];
-+    nativeBuildInputs = [ gradleWithJdk perl ];
-     # Here we download dependencies for both the server and the client so
-     # we only have to specify one hash for 'deps'. Deps can be garbage
-     # collected after the build, so this is not really an issue.
-@@ -149,7 +151,7 @@ stdenv.mkDerivation rec {
-   ];
-   nativeBuildInputs = [
-     pkg-config
--    gradle
-+    gradleWithJdk
-     makeWrapper
-     jdk
-   ] ++ lib.optionals enableClient [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271142
+base-commit: 0f305eab0108b17fbfa561484026295115b45c1c

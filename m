@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buddy: fix clang build
-Date: Thu, 30 Nov 2023 02:33:02 +0000
-Message-ID: <270784.c1833010336@nixpkgs.nixlore.dev>
-In-Reply-To: <270784@nixpkgs.nixlore.dev>
-References: <270784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcotp: 2.0.2 -> 2.1.0
+Date: Thu, 30 Nov 2023 02:50:54 +0000
+Message-ID: <271038.c1833023935@nixpkgs.nixlore.dev>
+In-Reply-To: <271038@nixpkgs.nixlore.dev>
+References: <271038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270784#issuecomment-1833010336
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271038#issuecomment-1833023935
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #271092
+Result of `nixpkgs-review pr 271038` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- libcotp

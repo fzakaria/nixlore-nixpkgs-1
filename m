@@ -1,27 +1,26 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia Driver fails to build
-Date: Thu, 30 Nov 2023 22:31:23 +0000
-Message-ID: <271035.c1834663864@nixpkgs.nixlore.dev>
-In-Reply-To: <271035@nixpkgs.nixlore.dev>
-References: <271035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hybridreverb2: 2.1.2 -> 2.1.2-unstable-2021-12-19
+Date: Thu, 30 Nov 2023 23:52:23 +0000
+Message-ID: <270612.r1758711281@nixpkgs.nixlore.dev>
+In-Reply-To: <270612@nixpkgs.nixlore.dev>
+References: <270612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271035#issuecomment-1834663864
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270612#pullrequestreview-1758711281
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> that file comes back empty
+Approved.
 
-Then that is likely the source of your problems, since the pkg-config is missing meson can't find the libva library and probably tried to build its own version, hence the cmake error.
+Built on:
+- [x] `x86_64-linux`
+- [ ] `powerpc64le-linux`
+- [x] `aarch64-linux` (cross from `x86_64-linux`)
 
-I *believe* you can use the [verify/repair commands](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-store-repair) to get the correct files downloaded:
+Also built with
 
-```console
-nix store verify /nix/store/2i998dg8s8ab1y08ivi4rhgrrq9q1ijn-libva-2.20.0-dev
-# sudo required because nix-daemon can't do repairs?
-sudo nix store repair /nix/store/2i998dg8s8ab1y08ivi4rhgrrq9q1ijn-libva-2.20.0-dev
-```
+- https://github.com/NixOS/nixpkgs/pull/268097
 
-EDIT: consider running a verification on your store anyway: `nix store verify --all`
+Reviewed-by: ghost <ghost@users.noreply.github.com>

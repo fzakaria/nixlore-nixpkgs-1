@@ -1,49 +1,27 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "ggPeti" <ggPeti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Resizing Rio window crashes GNOME
-Date: Thu, 30 Nov 2023 15:24:34 +0000
-Message-ID: <271214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgfutils: init at 0.25-unstable-2017-11-27
+Date: Thu, 30 Nov 2023 15:25:51 +0000
+Message-ID: <271166.rc1410840074@nixpkgs.nixlore.dev>
+In-Reply-To: <271166.rc1410606336@nixpkgs.nixlore.dev>
+References: <271166@nixpkgs.nixlore.dev> <271166.rc1410606336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271214
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271166#discussion_r1410840074
+X-GitHub-Login: ggPeti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Resizing Rio window crashes GNOME.
+> diff --git a/pkgs/games/sgfutils/default.nix b/pkgs/games/sgfutils/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +, makeWrapper
+> +, imagemagick
+> +, makeFontsConf
+> +}:
+> +stdenv.mkDerivation
+> +{
+> +  pname = "sgfutils";
+> +  version = "unstable-2017-11-27";
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open Rio
-2. Resizing the window
-3. GNOME crashes
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@otavio @oluceps @NixOS/gnome
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-### Priorities
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/271214
+Ok, added 0.25 as the github revision only contains some extra files compared to the tarball, no differences in existing ones.

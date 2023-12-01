@@ -1,17 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: 3.7.3 -> 3.8.0
-Date: Thu, 30 Nov 2023 19:55:44 +0000
-Message-ID: <267990.c1834454012@nixpkgs.nixlore.dev>
-In-Reply-To: <267990@nixpkgs.nixlore.dev>
-References: <267990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwacom: disable tests if isPower
+Date: Fri, 01 Dec 2023 02:41:04 +0000
+Message-ID: <268031.merged.1701398464@nixpkgs.nixlore.dev>
+In-Reply-To: <268031@nixpkgs.nixlore.dev>
+References: <268031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267990#issuecomment-1834454012
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268031
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There was no need to make a new PR, you could have force-pushed.
-
-It's also fine from my perspective - Ivan knows the subject much better than I.
+Merged into master as 3af3e96de8788e91803f963ade54258f50141fdc.

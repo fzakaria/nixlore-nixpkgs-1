@@ -1,35 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.empy: 3.3.4 -> 4.0
-Date: Fri, 01 Dec 2023 05:51:01 +0000
-Message-ID: <271371.patch.04d95042f3d6@nixpkgs.nixlore.dev>
-In-Reply-To: <271371@nixpkgs.nixlore.dev>
-References: <271371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: 0.3.1 -> 0.4.1
+Date: Fri, 01 Dec 2023 06:00:11 +0000
+Message-ID: <271261.rc1411647572@nixpkgs.nixlore.dev>
+In-Reply-To: <271261.rc1411255192@nixpkgs.nixlore.dev>
+References: <271261@nixpkgs.nixlore.dev> <271261.rc1411255192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271371/commits/04d95042f3d66a4d07d839cb7703511d9a944b02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271261#discussion_r1411647572
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/empy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -3555,8 +3555,8 @@ let
+>          mktplcRef = {
+>            name = "uiua-vscode";
+>            publisher = "uiua-lang";
+> -          version = "0.0.24";
+> -          sha256 = "sha256-/MLeBsnUdzcDB4nUrugEF05HKqC30G9muYKvmlnLM7U=";
+> +          version = "0.0.25";
+> +          sha256 = "sha256-qM+CLV8jWYkJWXZyELnR1H9pSWFifAOGqH+LgHr7nNA=";
 
-diff --git a/pkgs/development/python-modules/empy/default.nix b/pkgs/development/python-modules/empy/default.nix
-index 544506efb0d4..22f2830a447e 100644
---- a/pkgs/development/python-modules/empy/default.nix
-+++ b/pkgs/development/python-modules/empy/default.nix
-@@ -2,10 +2,10 @@
- 
- buildPythonPackage rec {
-   pname = "empy";
--  version = "3.3.4";
-+  version = "4.0";
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c6xJeFtgFHnfTqGKfHm8EwSop8NMArlHLPEgauiPAbM=";
-+    sha256 = "sha256-JNmmKyN+G1+c7Lqw6Ta/9zVAJS0R6sb95/62OxSHuOM=";
-   };
-   pythonImportsCheck = [ "em" ];
-   meta = with lib; {
+vscode extensions only support `sha256` and not `hash`

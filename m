@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_wasm-bindgen-cli_0.2.88_=E2=86=92_0.2.89?=
-Date: Fri, 01 Dec 2023 15:46:37 +0000
-Message-ID: <271256.closed.1701445597@nixpkgs.nixlore.dev>
-In-Reply-To: <271256@nixpkgs.nixlore.dev>
-References: <271256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "gruvbox-plus-icons: init at unstable-2023-11-30"
+Date: Fri, 01 Dec 2023 15:55:09 +0000
+Message-ID: <271455.c1836349365@nixpkgs.nixlore.dev>
+In-Reply-To: <271455@nixpkgs.nixlore.dev>
+References: <271455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271256
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271455#issuecomment-1836349365
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+#266188 has nasty propagatedBuildInputs and a larger closure?
+
+And the commits aren't properly split...

@@ -1,17 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eigenlayer: init at 0.5.0
-Date: Fri, 01 Dec 2023 15:05:29 +0000
-Message-ID: <267696.r1760000216@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 15:59:46 +0000
+Message-ID: <267696.c1836356446@nixpkgs.nixlore.dev>
 In-Reply-To: <267696@nixpkgs.nixlore.dev>
 References: <267696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267696#pullrequestreview-1760000216
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267696#issuecomment-1836356446
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1274

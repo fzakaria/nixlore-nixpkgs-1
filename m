@@ -1,78 +1,33 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] http-parser: Build on windows
-Date: Fri, 01 Dec 2023 06:53:18 +0000
-Message-ID: <271377.patch.966e7af193c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] libgit2: Fix build on Windows
+Date: Fri, 01 Dec 2023 06:53:19 +0000
+Message-ID: <271377.patch.2ba280859c96@nixpkgs.nixlore.dev>
 In-Reply-To: <271377@nixpkgs.nixlore.dev>
 References: <271377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/966e7af193c8c5c0c3df1a9e0b0deab8b7bc0585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/2ba280859c9612236fb7cb6f37d726d3009d6fc5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It actually does without modification, but what it installs isn't quite
-right. This fixes that.
-
-Specifying `uname` is in general more robust for cross, and specifying
-those other variables always (when we just need to for Windows) helps
-keep cross/native more similar for maintainability's sake.
-
-The package is no longer maintained, so there isn't really anything to
-upstream here.
 ---
- .../libraries/http-parser/default.nix         | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libgit2/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/http-parser/default.nix b/pkgs/development/libraries/http-parser/default.nix
-index 327121dc6b1b..a499f6bf207b 100644
---- a/pkgs/development/libraries/http-parser/default.nix
-+++ b/pkgs/development/libraries/http-parser/default.nix
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   env.NIX_CFLAGS_COMPILE = "-Wno-error";
-+
-   patches = [
-     ./build-shared.patch
-   ] ++ lib.optionals stdenv.isAarch32 [
-@@ -21,18 +22,36 @@ stdenv.mkDerivation rec {
-       sha256 = "sha256-rZZMJeow3V1fTnjadRaRa+xTq3pdhZn/eJ4xjxEDoU4=";
-     })
-   ];
--  makeFlags = [ "DESTDIR=" "PREFIX=$(out)" ];
-+
-+  makeFlags = [
-+    "DESTDIR="
-+    "PREFIX=$(out)"
-+    "SOEXT=${lib.strings.removePrefix "." stdenv.hostPlatform.extensions.sharedLibrary}"
-+    "BINEXT=${stdenv.hostPlatform.extensions.executable}"
-+    "Platform=${lib.toLower stdenv.hostPlatform.uname.system}"
+diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+index 085c4c79bdc9..d21dbcb7ac0a 100644
+--- a/pkgs/development/libraries/libgit2/default.nix
++++ b/pkgs/development/libraries/libgit2/default.nix
+@@ -33,6 +33,10 @@ stdenv.mkDerivation rec {
+     "-DUSE_HTTP_PARSER=system"
+     "-DUSE_SSH=ON"
+     "-DBUILD_SHARED_LIBS=${if staticBuild then "OFF" else "ON"}"
 +  ] ++ lib.optionals stdenv.hostPlatform.isWindows [
-+    "SONAME=$(SOLIBNAME).$(SOMAJOR).$(SOMINOR).$(SOEXT)"
-+    "LIBNAME=$(SOLIBNAME).$(SOMAJOR).$(SOMINOR).$(SOREV).$(SOEXT)"
-+    "LDFLAGS=-Wl,--out-implib=$(LIBNAME).a"
-+  ];
-+
-   buildFlags = [ "library" ];
-+
-   doCheck = true;
-   checkTarget = "test";
++    "-DDLLTOOL=${stdenv.cc.bintools.targetPrefix}dlltool"
++    # For ws2_32, refered to by a `*.pc` file
++    "-DCMAKE_LIBRARY_PATH=${stdenv.cc.libc}/lib"
+   ];
  
-   enableParallelBuilding = true;
- 
-+  postInstall = lib.optionalString stdenv.hostPlatform.isWindows ''
-+    install -D *.dll.a $out/lib
-+    ln -sf libhttp_parser.${version}.dll.a $out/lib/libhttp_parser.dll.a
-+  '';
-+
-   meta = with lib; {
-     description = "An HTTP message parser written in C";
-     homepage = "https://github.com/nodejs/http-parser";
-     maintainers = with maintainers; [ matthewbauer ];
-     license = licenses.mit;
--    platforms = platforms.unix;
-+    platforms = platforms.all;
-   };
- }
+   nativeBuildInputs = [ cmake python3 pkg-config ];

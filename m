@@ -1,54 +1,52 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] docs: improve source highlighting
-Date: Fri, 01 Dec 2023 17:51:00 +0000
-Message-ID: <271495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos-render-docs: don't drop code languages anymore
+Date: Fri, 01 Dec 2023 17:51:01 +0000
+Message-ID: <271495.patch.229e6eb8edb3@nixpkgs.nixlore.dev>
+In-Reply-To: <271495@nixpkgs.nixlore.dev>
+References: <271495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271495/commits/229e6eb8edb304a8b0e8dec70eaf8a6e9f990020
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-since it came up once again in https://github.com/nix-community/home-manager/pull/4673 and highlighting has bugged us for a while anyway, here's a little update on source highlighting in the nixos/nixpkgs manuals.
-
-- update highlightjs from v9 to v11. perhaps we should use the regular package instead of a special distribution too, @NixOS/documentation-team?
-- add support for the `shell` "language" to highlight shell sessions. this was missing previously and most of them were rendered like bash scripts instead
-- wrap code blocks in `<pre>`` instead of just `<pre>` because newer hljs works a lot better like that (and it's semantically more accurate)
-- don't drop languages during html export and rely only on hljs auto-detection. home-manager was bit by this, and the nixos/nixpkgs manuals also improve a lot.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+this was needed because the nixos/nixpkgs manuals, for some
+reason, *did* drop the languages. we no longer have to render exactly as
+the docbook toolchain did, so we can finally fix this bug.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271495
-base-commit: 53bf3e82556740f250df603a407c0fde34bc4cae
+ .../tools/nix/nixos-render-docs/src/nixos_render_docs/html.py | 4 ++--
+ .../nix/nixos-render-docs/src/nixos_render_docs/options.py    | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py
+index ffe64cde4d34..c6d8d317f6bf 100644
+--- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py
++++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py
+@@ -97,8 +97,8 @@ class HTMLRenderer(Renderer):
+     def strong_close(self, token: Token, tokens: Sequence[Token], i: int) -> str:
+         return "</strong></span>"
+     def fence(self, token: Token, tokens: Sequence[Token], i: int) -> str:
+-        # TODO use token.info. docbook doesn't so we can't yet.
+-        return f'<pre class="programlisting">\n{escape(token.content)}</pre>'
++        info = f" {escape(token.info, True)}" if token.info != "" else ""
++        return f'<pre class="programlisting{info}">\n{escape(token.content)}</pre>'
+     def blockquote_open(self, token: Token, tokens: Sequence[Token], i: int) -> str:
+         return '<div class="blockquote"><blockquote class="blockquote">'
+     def blockquote_close(self, token: Token, tokens: Sequence[Token], i: int) -> str:
+diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py
+index d0229e074c54..c5fa9acb9afc 100644
+--- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py
++++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py
+@@ -496,8 +496,8 @@ class OptionsHTMLRenderer(OptionDocsRestrictions, HTMLRenderer):
+         token.meta['compact'] = False
+         return super().bullet_list_open(token, tokens, i)
+     def fence(self, token: Token, tokens: Sequence[Token], i: int) -> str:
+-        # TODO use token.info. docbook doesn't so we can't yet.
+-        return f'<pre class="programlisting">{html.escape(token.content)}</pre>'
++        info = f" {html.escape(token.info, True)}" if token.info != "" else ""
++        return f'<pre class="programlisting{info}">{html.escape(token.content)}</pre>'
+ 
+ class HTMLConverter(BaseConverter[OptionsHTMLRenderer]):
+     __option_block_separator__ = ""

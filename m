@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages with meta.license as string are always considered as free
-Date: Fri, 01 Dec 2023 22:19:36 +0000
-Message-ID: <269788.c1836856141@nixpkgs.nixlore.dev>
-In-Reply-To: <269788@nixpkgs.nixlore.dev>
-References: <269788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hare: refactor `harePackages` into `hareThirdParty`
+Date: Fri, 01 Dec 2023 22:26:57 +0000
+Message-ID: <269946.c1836863057@nixpkgs.nixlore.dev>
+In-Reply-To: <269946@nixpkgs.nixlore.dev>
+References: <269946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269788#issuecomment-1836856141
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269946#issuecomment-1836863057
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Even in old code?
-
-Yes. You cannot yield any lib.warn in the paths that ofborg checks. If the code is technically unused within nixpkgs from the things ofborg checks and may only be triggered by out of tree things, then it is fine.
+As long as the package set name makes sense to the Hare community I'm good with mostly anything. Feel free to rename set the in #268982 @starzation :)

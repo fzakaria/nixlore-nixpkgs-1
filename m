@@ -1,15 +1,20 @@
-From: "sontek" <sontek@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] snowmachine: 1.0.1 -> 2.0.1
-Date: Fri, 01 Dec 2023 03:21:11 +0000
-Message-ID: <271347.c1835392742@nixpkgs.nixlore.dev>
-In-Reply-To: <271347@nixpkgs.nixlore.dev>
-References: <271347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trigger-control: unstable-2023-06-18 -> 1.5.1
+Date: Fri, 01 Dec 2023 03:21:12 +0000
+Message-ID: <271340.rc1411557251@nixpkgs.nixlore.dev>
+In-Reply-To: <271340.patch.be94fe030857@nixpkgs.nixlore.dev>
+References: <271340@nixpkgs.nixlore.dev> <271340.patch.be94fe030857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271347#issuecomment-1835392742
-X-GitHub-Login: sontek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271340#discussion_r1411557251
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gerg-L ok, I made most of those changes.   I'm not sure what all is necessary to migrate it to the new location.   Do I just move it to `pkgs/by-name/sn/snowmachine`?
+> diff --git a/pkgs/by-name/tr/trigger-control/package.nix b/pkgs/by-name/tr/trigger-control/package.nix
+> @@ -66,4 +70,4 @@ stdenv.mkDerivation rec {
+>      maintainers = with maintainers; [ azuwis ];
+>      platforms = platforms.all;
+
+`mainProgram = "trigger-control";`

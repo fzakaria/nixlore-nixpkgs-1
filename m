@@ -1,38 +1,46 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "itsvic-dev" <itsvic-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkcs11helper: 1.29.0 -> 1.30.0
-Date: Fri, 01 Dec 2023 16:52:38 +0000
-Message-ID: <271482.patch.f69a2325c77f@nixpkgs.nixlore.dev>
-In-Reply-To: <271482@nixpkgs.nixlore.dev>
-References: <271482@nixpkgs.nixlore.dev>
+Subject: 32-bit Source games do not launch properly
+Date: Fri, 01 Dec 2023 16:52:52 +0000
+Message-ID: <271483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271482/commits/f69a2325c77f184f2ac9855d1ee02926ec1a4355
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271483
+X-GitHub-Login: itsvic-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pkcs11helper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[Team Fortress 2](https://store.steampowered.com/app/440/Team_Fortress_2/) (downloaded via Steam) does not run in NixOS 23.11. It ran fine under NixOS 23.05.
 
-diff --git a/pkgs/development/libraries/pkcs11helper/default.nix b/pkgs/development/libraries/pkcs11helper/default.nix
-index 660313092202..3723a6806ad9 100644
---- a/pkgs/development/libraries/pkcs11helper/default.nix
-+++ b/pkgs/development/libraries/pkcs11helper/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pkcs11-helper";
--  version = "1.29.0";
-+  version = "1.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenSC";
-     repo = "pkcs11-helper";
-     rev = "${pname}-${version}";
--    sha256 = "sha256-HPaPmsCJ81NaS7mgRGbR7KFG6AM3s6HXdWKdfREhcLc=";
-+    hash = "sha256-FP3y/YHsPPqey4QfxIiC4QjruuK1K2Bg+2QL2gXDT+k=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+### Additional context
+```console
+/bin/sh\0-c\0/home/vic/.local/share/Steam/ubuntu12_32/reaper SteamLaunch AppId=440 -- /home/vic/.local/share/Steam/ubuntu12_32/steam-launch-wrapper -- '/home/vic/.local/share/Steam/steamapps/common/Team Fortress 2/hl2.sh' -game tf -steam\0
+chdir "/home/vic/.local/share/Steam/steamapps/common/Team Fortress 2"
+ERROR: ld.so: object '/home/vic/.local/share/Steam/ubuntu12_32/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
+ERROR: ld.so: object '/home/vic/.local/share/Steam/ubuntu12_64/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS64): ignored.
+ERROR: ld.so: object '/home/vic/.local/share/Steam/ubuntu12_32/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
+ERROR: ld.so: object '/home/vic/.local/share/Steam/ubuntu12_32/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
+pid 13955 != 13954, skipping destruction (fork without exec?)
+ERROR: ld.so: object '/home/vic/.local/share/Steam/ubuntu12_32/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
+ERROR: ld.so: object '/home/vic/.local/share/Steam/ubuntu12_64/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS64): ignored.
+src/tcmalloc.cc:278] Attempt to free invalid pointer 0x9e37af0 
+/home/vic/.local/share/Steam/steamapps/common/Team Fortress 2/hl2.sh: line 72: 13957 Aborted                 (core dumped) ${GAME_DEBUGGER} "${GAMEROOT}"/${GAMEEXE} "$@"
+```
+### Notify maintainers
+
+@mkg20001
+
+### Metadata
+```console
+vic@e6nix ~ % nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.64, NixOS, 23.11 (Tapir), 23.11.928.50aa30a13c4a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271483

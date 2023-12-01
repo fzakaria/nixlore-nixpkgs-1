@@ -1,19 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mattermost: 8.1.4 -> 8.1.7
-Date: Fri, 01 Dec 2023 02:52:27 +0000
-Message-ID: <269691.r1758916869@nixpkgs.nixlore.dev>
-In-Reply-To: <269691@nixpkgs.nixlore.dev>
-References: <269691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hare: refactor `harePackages` into `hareThirdParty`
+Date: Fri, 01 Dec 2023 03:16:34 +0000
+Message-ID: <269946.merged.1701400594@nixpkgs.nixlore.dev>
+In-Reply-To: <269946@nixpkgs.nixlore.dev>
+References: <269946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269691#pullrequestreview-1758916869
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269946
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-No worries
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+Merged into master as d2f294579562f230bbb8c24b076b4841f18e9924.

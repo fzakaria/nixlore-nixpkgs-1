@@ -1,27 +1,22 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] treewide: depend on `shutdown.target` if `DefaultDependencies=no` in almost every case
-Date: Fri, 01 Dec 2023 00:31:30 +0000
-Message-ID: <271326.rc1411458671@nixpkgs.nixlore.dev>
-In-Reply-To: <271326.patch.54064109fb09@nixpkgs.nixlore.dev>
-References: <271326@nixpkgs.nixlore.dev> <271326.patch.54064109fb09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yosys: add option to build with Python binding
+Date: Fri, 01 Dec 2023 00:33:19 +0000
+Message-ID: <271233.rc1411460267@nixpkgs.nixlore.dev>
+In-Reply-To: <271233.patch.509ba0840ba9@nixpkgs.nixlore.dev>
+References: <271233@nixpkgs.nixlore.dev> <271233.patch.509ba0840ba9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271326#discussion_r1411458671
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271233#discussion_r1411460267
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -1408,9 +1408,11 @@ in
-> [...]
->      systemd.services.domainname = lib.mkIf (cfg.domain != null) {
->        wantedBy = [ "sysinit.target" ];
-> -      before = [ "sysinit.target" ];
-> +      before = [ "sysinit.target" "shutdown.target" ];
-> +      conflicts = [ "shutdown.target" ];
->        unitConfig.DefaultDependencies = false;
->        serviceConfig.ExecStart = ''${pkgs.nettools}/bin/domainname "${cfg.domain}"'';
-> +      serviceConfig.Type = "oneshot";
+> diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+> @@ -18,6 +19,7 @@
+>  , yosys-bluespec
+>  , yosys-ghdl
+>  , yosys-symbiflow
+> +, enablePython ? false # enable python binding
 
-While we're at it, we should probably also add RemainAfterExit
+Users of tools like `sby` will already need Python anyway; I think it's also enabled in the `nextpnr` build. We can probably go ahead and enable this safely, I think?

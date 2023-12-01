@@ -1,26 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkcs11helper: 1.29.0 -> 1.30.0
-Date: Fri, 01 Dec 2023 20:27:46 +0000
-Message-ID: <271482.r1760523431@nixpkgs.nixlore.dev>
-In-Reply-To: <271482@nixpkgs.nixlore.dev>
-References: <271482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-23.05] forgejo: mark as insecure
+Date: Fri, 01 Dec 2023 20:28:01 +0000
+Message-ID: <271199.r1760523750@nixpkgs.nixlore.dev>
+In-Reply-To: <271199@nixpkgs.nixlore.dev>
+References: <271199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271482#pullrequestreview-1760523431
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271199#pullrequestreview-1760523750
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 271482` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This feels reasonable to me, we do not have a lot of other choices anyway.
 
-  2 packages built:
+We probably should do the same for Gitea.
 
-- gnupg-pkcs11-scd
-- pkcs11helper
-
-https://github.com/OpenSC/pkcs11-helper/releases/tag/pkcs11-helper-1.30.0
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

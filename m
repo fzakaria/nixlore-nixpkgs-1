@@ -1,53 +1,47 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/README.md: base32 hash -> SRI formatted hash encoded with base64
-Date: Fri, 01 Dec 2023 16:24:26 +0000
-Message-ID: <271477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/README.md: base32 hash -> SRI formatted hash encoded with base64
+Date: Fri, 01 Dec 2023 16:24:27 +0000
+Message-ID: <271477.patch.9c929210d1dc@nixpkgs.nixlore.dev>
+In-Reply-To: <271477@nixpkgs.nixlore.dev>
+References: <271477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271477/commits/9c929210d1dc0e3c5325a56055934cf6a1a868b8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated the references to base32 hash to SRI formatted hash encoded with base64. the wording is taken from `nix-hash --help`.
+testing: copy pasted `nix-hash --type sha256 --to-sri HASH` replaced
+hash with a sha256 hash and verified correct sri formated hash
+generated.
 
-testing: copy pasted `nix-hash --type sha256 --to-sri HASH` replaced hash with a sha256 hash and verified correct sri formated hash generated.
-
-verified `nix-prefetch-github` returns sri formated hashes encoded with base64.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+verified `nix-prefetch-github` returns sri formated hashes encoded with
+base64.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271477
-base-commit: 4052ea54b7761120c99fd144b0671f5615283dcf
+ pkgs/README.md | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/README.md b/pkgs/README.md
+index 31a590e43d8d..13e8bf2f9499 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -451,15 +451,15 @@ Preferred source hash type is sha256. There are several ways to get it.
+ 
+ 3. Upstream provided hash: use it when upstream provides `sha256` or `sha512` (when upstream provides `md5`, don't use it, compute `sha256` instead).
+ 
+-    A little nuance is that `nix-prefetch-*` tools produce hash encoded with `base32`, but upstream usually provides hexadecimal (`base16`) encoding. Fetchers understand both formats. Nixpkgs does not standardize on any one format.
++    A little nuance is that `nix-prefetch-*` tools produce an SRI formated hash encoded with `base64`, but upstream usually provides hexadecimal (`base16`) encoding. Fetchers understand both formats. Nixpkgs does not standardize on any one format.
+ 
+     You can convert between formats with nix-hash, for example:
+ 
+     ```ShellSession
+-    $ nix-hash --type sha256 --to-base32 HASH
++    $ nix-hash --type sha256 --to-sri HASH
+     ```
+ 
+-4. Extracting hash from local source tarball can be done with `sha256sum`. Use `nix-prefetch-url file:///path/to/tarball` if you want base32 hash.
++4. Extracting hash from local source tarball can be done with `sha256sum`. Use `nix-prefetch-url file:///path/to/tarball` if you want an SRI hash with base64 encoding.
+ 
+ 5. Fake hash: set the hash to one of
+ 

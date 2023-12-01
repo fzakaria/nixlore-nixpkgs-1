@@ -1,20 +1,47 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] libwacom: disable tests if isPower
-Date: Fri, 01 Dec 2023 02:41:34 +0000
-Message-ID: <271346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwacom: disable tests if isPower
+Date: Fri, 01 Dec 2023 02:41:35 +0000
+Message-ID: <271346.patch.dd013c1ab680@nixpkgs.nixlore.dev>
+In-Reply-To: <271346@nixpkgs.nixlore.dev>
+References: <271346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271346/commits/dd013c1ab680251aa2db6162f701090da9e1e151
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #268031.
+One of the tests times out on PowerPC.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+```
+libwacom-powerpc64le-linux>
+libwacom-powerpc64le-linux> Ok:                 5
+libwacom-powerpc64le-linux> Expected Fail:      0
+libwacom-powerpc64le-linux> Fail:               0
+libwacom-powerpc64le-linux> Unexpected Pass:    0
+libwacom-powerpc64le-linux> Skipped:            1
+libwacom-powerpc64le-linux> Timeout:            1
+``
 
+(cherry picked from commit 2e79a3228e264e89f4546dba59052fa5749ad528)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271346
-base-commit: 5de0b32be6e85dc1a9404c75131316e4ffbc634c
+ pkgs/development/libraries/libwacom/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
+index 254769349b15..2fbb29347d42 100644
+--- a/pkgs/development/libraries/libwacom/default.nix
++++ b/pkgs/development/libraries/libwacom/default.nix
+@@ -41,7 +41,10 @@ stdenv.mkDerivation rec {
+     libgudev
+   ];
+ 
+-  doCheck = stdenv.hostPlatform == stdenv.buildPlatform && lib.meta.availableOn stdenv.hostPlatform valgrind;
++  doCheck = stdenv.hostPlatform == stdenv.buildPlatform
++            && lib.meta.availableOn stdenv.hostPlatform valgrind
++            && !stdenv.hostPlatform.isPower  # one test times out
++  ;
+ 
+   mesonFlags = [
+     "-Dtests=${if doCheck then "enabled" else "disabled"}"

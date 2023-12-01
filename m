@@ -1,15 +1,20 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qrtool: 0.8.4 -> 0.8.5
-Date: Fri, 01 Dec 2023 10:17:41 +0000
-Message-ID: <271234.merged.1701425861@nixpkgs.nixlore.dev>
-In-Reply-To: <271234@nixpkgs.nixlore.dev>
-References: <271234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] rio: 0.0.27 -> 0.0.28
+Date: Fri, 01 Dec 2023 10:17:42 +0000
+Message-ID: <271398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271234
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271398
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 791dbd64f818332a746ff66c926bc728215843d8.
+Bot-based backport to `release-23.11`, triggered by a label in #271246.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271398
+base-commit: 7ecfb2092f634eccc0a062ae5019fc19fd2fe6e6

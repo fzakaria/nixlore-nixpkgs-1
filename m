@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] remove cov-core, nose-cov and fix their dependencies
-Date: Fri, 01 Dec 2023 22:20:55 +0000
-Message-ID: <267495.r1760645777@nixpkgs.nixlore.dev>
-In-Reply-To: <267495@nixpkgs.nixlore.dev>
-References: <267495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala: look for files in `targetOffset`
+Date: Fri, 01 Dec 2023 22:36:34 +0000
+Message-ID: <267550.merged.1701470194@nixpkgs.nixlore.dev>
+In-Reply-To: <267550@nixpkgs.nixlore.dev>
+References: <267550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267495#pullrequestreview-1760645777
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267550
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into staging as fefe628e56915d6e489c23e85c9692cb89931f65.

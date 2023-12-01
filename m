@@ -1,48 +1,36 @@
-From: "Dominique Martinet" <asmadeus@codewreck.org>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ankisyncd: mark module as deprecated
-Date: Fri, 01 Dec 2023 12:25:12 +0000
-Message-ID: <271437.patch.8a2c07ba4051@nixpkgs.nixlore.dev>
-In-Reply-To: <271437@nixpkgs.nixlore.dev>
-References: <271437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passwdqc: init at 2.0.3
+Date: Fri, 01 Dec 2023 12:25:41 +0000
+Message-ID: <271271.c1836036814@nixpkgs.nixlore.dev>
+In-Reply-To: <271271@nixpkgs.nixlore.dev>
+References: <271271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271437/commits/8a2c07ba4051260104a9d4163b517d695a42b229
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271271#issuecomment-1836036814
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2405.section.md | 1 +
- nixos/modules/services/misc/ankisyncd.nix         | 6 ++++++
- 2 files changed, 7 insertions(+)
+Result of `nixpkgs-review pr 271271` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 749ebc5cb13b..f99b20094942 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -17,6 +17,7 @@ In addition to numerous new and upgraded packages, this release has the followin
- - [maubot](https://github.com/maubot/maubot), a plugin-based Matrix bot framework. Available as [services.maubot](#opt-services.maubot.enable).
- 
- - [Anki Sync Server](https://docs.ankiweb.net/sync-server.html), the official sync server built into recent versions of Anki. Available as [services.anki-sync-server](#opt-services.anki-sync-server.enable).
-+The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been marked deprecated and will be dropped after 24.05 due to lack of maintenance of the anki-sync-server softwares.
- 
- ## Backward Incompatibilities {#sec-release-24.05-incompatibilities}
- 
-diff --git a/nixos/modules/services/misc/ankisyncd.nix b/nixos/modules/services/misc/ankisyncd.nix
-index e4de46e19a8f..f5acfbb0ee96 100644
---- a/nixos/modules/services/misc/ankisyncd.nix
-+++ b/nixos/modules/services/misc/ankisyncd.nix
-@@ -46,6 +46,12 @@ in
-     };
- 
-     config = mkIf cfg.enable {
-+      warnings = [
-+        ''
-+        `services.ankisyncd` has been replaced by `services.anki-sync-server` and will be removed after
-+        24.05 because anki-sync-server(-rs and python) are not maintained.
-+        ''
-+      ];
-       networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
- 
-       systemd.services.ankisyncd = {
+  2 packages failed to build:
+
+- passwdqc
+- passwdqc.man
+```
+error: builder for '/nix/store/a93d6ijc9gn1h3mhjqam5i1cdrshzpqd-passwdqc-2.0.3.drv' failed with exit code 2;
+       last 10 log lines:
+       >             CYGWIN=true \
+       >             all_wrapped;; \
+       > *)      make all_wrapped;; \
+       > esac
+       > make[1]: Entering directory '/private/tmp/nix-build-passwdqc-2.0.3.drv-0/source'
+       > gcc  -DPACKAGE=\\\"passwdqc\\\" -Wall -W -O2 -fPIC -c pam_passwdqc.c
+       > /nix/store/x1xxsh1gp6y389hyl40a0i74dkxiprl7-bash-5.2-p15/bin/bash: line 1: gcc: command not found
+       > make[1]: *** [Makefile:203: pam_passwdqc.o] Error 127
+       > make[1]: Leaving directory '/private/tmp/nix-build-passwdqc-2.0.3.drv-0/source'
+       > make: *** [Makefile:129: all] Error 2
+       For full logs, run 'nix log /nix/store/a93d6ijc9gn1h3mhjqam5i1cdrshzpqd-passwdqc-2.0.3.drv'.
+error: 1 dependencies of derivation '/nix/store/cw554rj02bshgr55ydik9hnlh892hckr-review-shell.drv' failed to build
+```

@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doge: move to pkgs/by-name & 3.5.0 -> 3.6.0 & add patch adding a small doge
-Date: Fri, 01 Dec 2023 16:53:44 +0000
-Message-ID: <267244.r1760220690@nixpkgs.nixlore.dev>
-In-Reply-To: <267244@nixpkgs.nixlore.dev>
-References: <267244@nixpkgs.nixlore.dev>
+Subject: Re: prismlauncher: LWJGL fails to locate libGL.so
+Date: Fri, 01 Dec 2023 16:59:46 +0000
+Message-ID: <267463.c1836464005@nixpkgs.nixlore.dev>
+In-Reply-To: <267463@nixpkgs.nixlore.dev>
+References: <267463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267244#pullrequestreview-1760220690
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267463#issuecomment-1836464005
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Now I'm wondering whether there is a way to skip having to redetect java every now and then..
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+It sounds like an option or patch to autodetect on start would be useful as the default for prismlauncher in nixpkgs if this sort of issue will come up for everyone using it.

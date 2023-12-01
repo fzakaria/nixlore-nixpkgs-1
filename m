@@ -1,27 +1,39 @@
-From: "ufUNnxagpM" <ufUNnxagpM@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] majima: init at 0.4.0
-Date: Fri, 01 Dec 2023 05:59:29 +0000
-Message-ID: <269405.rc1411647065@nixpkgs.nixlore.dev>
-In-Reply-To: <269405.rc1411215609@nixpkgs.nixlore.dev>
-References: <269405@nixpkgs.nixlore.dev> <269405.rc1411215609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hdbscan: Fix build
+Date: Fri, 01 Dec 2023 07:22:56 +0000
+Message-ID: <269435.r1759173880@nixpkgs.nixlore.dev>
+In-Reply-To: <269435@nixpkgs.nixlore.dev>
+References: <269435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269405#discussion_r1411647065
-X-GitHub-Login: ufUNnxagpM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269435#pullrequestreview-1759173880
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/majima/default.nix b/pkgs/tools/security/majima/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "majima";
-> +  version = "0.4.0";
-> +
-> +  src = fetchFromGitLab {
-> +    owner = "gumball-overall";
-> +    repo = pname;
-> +    rev = "4ffe01b9b4a92b401ee1c76c5cefe1ba0f0812de";
+Approved.
 
-Fixed in the latest push
+#270506 already removed the patch. the other changes look good. tho, shouldn't there be a merge conflict?
+
+Result of `nixpkgs-review pr 269435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.hdbscan
+- python310Packages.hdbscan.dist
+- python311Packages.hdbscan
+- python311Packages.hdbscan.dist
+
+<hr>
+
+Result of `nixpkgs-review pr 269435` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.hdbscan
+- python310Packages.hdbscan.dist
+- python311Packages.hdbscan
+- python311Packages.hdbscan.dist
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

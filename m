@@ -1,27 +1,28 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep: fix shell completions when cross compiling
-Date: Fri, 01 Dec 2023 00:54:54 +0000
-Message-ID: <271072.rc1411475690@nixpkgs.nixlore.dev>
-In-Reply-To: <271072.rc1411443130@nixpkgs.nixlore.dev>
-References: <271072@nixpkgs.nixlore.dev> <271072.rc1411443130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace `mkPackageOptionMD` with `mkPackageOption`
+Date: Fri, 01 Dec 2023 00:58:03 +0000
+Message-ID: <271247.rc1411477373@nixpkgs.nixlore.dev>
+In-Reply-To: <271247.r1758818349@nixpkgs.nixlore.dev>
+References: <271247@nixpkgs.nixlore.dev> <271247.r1758818349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271072#discussion_r1411475690
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271247#discussion_r1411477373
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
-> @@ -7,10 +7,12 @@
-> [...]
->  , pcre2
-> -, enableManpages ? stdenv.hostPlatform.emulatorAvailable buildPackages
->  }:
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -31,6 +31,10 @@ In addition to numerous new and upgraded packages, this release has the followin
+>    The `nimPackages` and `nim2Packages` sets have been removed.
+>    See https://nixos.org/manual/nixpkgs/unstable#nim for more information.
 >  
-> -rustPlatform.buildRustPackage rec {
-> +let
-> +  canRunRg = stdenv.hostPlatform.emulatorAvailable buildPackages;
-> +  rg = "${stdenv.hostPlatform.emulator buildPackages} $out/bin/rg";
+> +- `lib.options.mkPackageOptionMD` is now deprecated. It is an alias of
+> +  `lib.options.mkPackageOption`, and any invocations should be changed
+> +  to use it's non `MD` equivalent.
+> +
 
-my reasoning is that it's not easy to be sure that `rg`'s generated manual (and shell completions, etc) will be the same for all targets. presumably upstream now generates the manual/completions instead of shipping it in the source like they used to _because_ it depends on compile-time configuration (e.g. whether or not it's built with PCRE2) -- which could differ between this derivation and the `buildPackages.ripgrep` derivation.
+I don't think it makes sense to deprecate something without a warning. I'd rather not have anything in the release notes for now.
+
+```suggestion
+```

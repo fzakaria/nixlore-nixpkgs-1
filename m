@@ -1,17 +1,37 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jextract: 2023-04-14 -> 2023-11-27 (JDK 21)
-Date: Fri, 01 Dec 2023 17:02:46 +0000
-Message-ID: <271127.c1836468282@nixpkgs.nixlore.dev>
-In-Reply-To: <271127@nixpkgs.nixlore.dev>
-References: <271127@nixpkgs.nixlore.dev>
+Subject: Re: squeezelite service cannot connect to Pulseaudio
+Date: Fri, 01 Dec 2023 17:06:03 +0000
+Message-ID: <271442.c1836473059@nixpkgs.nixlore.dev>
+In-Reply-To: <271442@nixpkgs.nixlore.dev>
+References: <271442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271127#issuecomment-1836468282
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271442#issuecomment-1836473059
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the help @SharzyL. I accepted your suggestion, but I'm thinking I should probably squash my branch before marking the commit as "Ready for review". Is there anything else I should do?
+Thank you both very much for your helpful replies.
 
-(I'm going to do a little bit of testing on darwin-aarch64 with a Panama project I am starting)
+I am new to NixOS, so please excuse my ignorance about these matters.
+I actually want to run squeezelite as a user service, since this is for my personal machine - I hadn't realised that Pulseaudio had to be run systemd-wide if one used the NixOS system module.
+
+I thus added this to my home-manager configuration instead, and it all works fine:
+```
+  systemd.user.startServices = true;
+  systemd.user.services.squeezelite =
+    let name = "myplayer";
+        server = "myserver";
+    in {
+      Unit.Description = "squeezelite player";
+      Unit.After = [ "network-online.target" "sound.target" ];
+      Install.WantedBy = [ "default.target" ];
+      Service = {
+        ExecStart = "${pkgs.squeezelite-pulse}/bin/squeezelite-pulse -n ${name} -s ${server} -d all=info";
+      };
+    };
+
+```
+
+Thanks again, and sorry for the noise!

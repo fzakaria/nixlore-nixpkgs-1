@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libserdes: link with libc++ libc++abi; fix darwin build
-Date: Fri, 01 Dec 2023 05:28:34 +0000
-Message-ID: <270605.c1835487565@nixpkgs.nixlore.dev>
-In-Reply-To: <270605@nixpkgs.nixlore.dev>
-References: <270605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 2.10.5 -> 2.10.6
+Date: Fri, 01 Dec 2023 05:30:49 +0000
+Message-ID: <271009.merged.1701408649@nixpkgs.nixlore.dev>
+In-Reply-To: <271009@nixpkgs.nixlore.dev>
+References: <271009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270605#issuecomment-1835487565
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271009
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+Merged into master as 6b70236b4f99253d85446833d92451bd1c95bb55.

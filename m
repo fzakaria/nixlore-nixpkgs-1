@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/65] default-gcc-version: 12 -> 13 if !isDarwin && !isAarch64
-Date: Thu, 30 Nov 2023 23:29:31 +0000
-Message-ID: <268097.c1834731598@nixpkgs.nixlore.dev>
-In-Reply-To: <268097@nixpkgs.nixlore.dev>
-References: <268097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [24.05] linux_testing_bcachefs: fully deprecate in favor of 'linux_testing'
+Date: Fri, 01 Dec 2023 00:03:31 +0000
+Message-ID: <268394.c1834954026@nixpkgs.nixlore.dev>
+In-Reply-To: <268394@nixpkgs.nixlore.dev>
+References: <268394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097#issuecomment-1834731598
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268394#issuecomment-1834954026
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Including the ``bcachefs-tools`` update here because bcachefs kernel build (old custom kernel) seems to be broken on master.

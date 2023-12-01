@@ -1,48 +1,89 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [23.11] gdtoolkit, sca2d: fix lark override
-Date: Fri, 01 Dec 2023 22:56:40 +0000
-Message-ID: <271544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gdtoolkit: fix lark override
+Date: Fri, 01 Dec 2023 22:56:41 +0000
+Message-ID: <271544.patch.4c8155471da6@nixpkgs.nixlore.dev>
+In-Reply-To: <271544@nixpkgs.nixlore.dev>
+References: <271544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271544/commits/4c8155471da63b0e71b17bc0ca538cb025d4b75c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-cherry-picked from #270335
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+(cherry picked from commit 5ead10de97d965374651bb81feb808c050b88d57)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271544
-base-commit: 8530eb7228a4eeedd91c23a77774b00ba3c0c2c1
+ pkgs/development/tools/gdtoolkit/default.nix | 41 +++++++++++---------
+ 1 file changed, 23 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/tools/gdtoolkit/default.nix b/pkgs/development/tools/gdtoolkit/default.nix
+index 479b0b2c3636..ea5e5ec8de9a 100644
+--- a/pkgs/development/tools/gdtoolkit/default.nix
++++ b/pkgs/development/tools/gdtoolkit/default.nix
+@@ -1,23 +1,28 @@
+ { lib
+-, python3Packages
++, python3
+ , fetchFromGitHub
+ , godot3-server
+ }:
+ 
+-let lark080 = python3Packages.lark.overrideAttrs (old: rec {
+-  # gdtoolkit needs exactly this lark version
+-  version = "0.8.0";
+-  src = fetchFromGitHub {
+-    owner = "lark-parser";
+-    repo = "lark";
+-    rev = version;
+-    hash = "sha256-KN9buVlH8hJ8t0ZP5yefeYM5vH5Gg7a7TEDGKJYpozs=";
+-    fetchSubmodules = true;
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      lark = super.lark.overridePythonAttrs (old: rec {
++        # gdtoolkit needs exactly this lark version
++        version = "0.8.0";
++        src = fetchFromGitHub {
++          owner = "lark-parser";
++          repo = "lark";
++          rev = version;
++          hash = "sha256-KN9buVlH8hJ8t0ZP5yefeYM5vH5Gg7a7TEDGKJYpozs=";
++          fetchSubmodules = true;
++        };
++        patches = [ ];
++      });
++    };
+   };
+-});
+-
+ in
+-python3Packages.buildPythonApplication rec {
++python.pkgs.buildPythonApplication rec {
+   pname = "gdtoolkit";
+   version = "3.3.1";
+ 
+@@ -29,18 +34,18 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "13nnpwy550jf5qnm9ixpxl1bwfnhhbiys8vqfd25g3aim4bm3gnn";
+   };
+ 
+-  disabled = python3Packages.pythonOlder "3.7";
++  disabled = python.pythonOlder "3.7";
+ 
+-  propagatedBuildInputs = [ lark080
+-  ] ++ (with python3Packages; [
++  propagatedBuildInputs = with python.pkgs; [
+     docopt
++    lark
+     pyyaml
+     setuptools
+-  ]);
++  ];
+ 
+   doCheck = true;
+ 
+-  nativeCheckInputs = with python3Packages; [
++  nativeCheckInputs = with python.pkgs; [
+     pytestCheckHook
+     hypothesis
+     godot3-server

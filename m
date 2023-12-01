@@ -1,84 +1,161 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.html2image: init at 2.0.4.3
-Date: Fri, 01 Dec 2023 22:41:57 +0000
-Message-ID: <271539.patch.e3339debd3f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.openai: 0.28.1 -> 1.3.7
+Date: Fri, 01 Dec 2023 22:41:58 +0000
+Message-ID: <271539.patch.2020872099aa@nixpkgs.nixlore.dev>
 In-Reply-To: <271539@nixpkgs.nixlore.dev>
 References: <271539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271539/commits/e3339debd3f47b19956c88d5df5b231f7d028c54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271539/commits/2020872099aaaa204381db747e0f9d5d0ba782bc
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+openai: cleanup
 ---
- .../python-modules/html2image/default.nix     | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/html2image/default.nix
+ .../python-modules/openai/default.nix         | 74 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  4 -
+ 2 files changed, 33 insertions(+), 45 deletions(-)
 
-diff --git a/pkgs/development/python-modules/html2image/default.nix b/pkgs/development/python-modules/html2image/default.nix
-new file mode 100644
-index 000000000000..2b99f6bffeee
---- /dev/null
-+++ b/pkgs/development/python-modules/html2image/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, requests
-+, websocket-client
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "html2image";
-+  version = "2.0.4.3";
+diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+index 89a02ae69f15..3c13e035bf02 100644
+--- a/pkgs/development/python-modules/openai/default.nix
++++ b/pkgs/development/python-modules/openai/default.nix
+@@ -1,30 +1,32 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, aiohttp
+-, matplotlib
++, pythonOlder
++, hatchling
++# propagated
++, httpx
++, pydantic
++, typing-extensions
++, anyio
++, distro
++, sniffio
++, tqdm
++# optional
+ , numpy
+-, openpyxl
+ , pandas
+ , pandas-stubs
+-, plotly
++# tests
++, pytestCheckHook
+ , pytest-asyncio
+ , pytest-mock
+-, pytestCheckHook
+-, pythonOlder
+-, requests
+-, scikit-learn
+-, tenacity
+-, tqdm
+-, typing-extensions
+-, wandb
+-, withOptionalDependencies ? false
++, respx
++, dirty-equals
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "openai";
+-  version = "0.28.1";
+-  format = "setuptools";
++  version = "1.3.7";
 +  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "vgalin";
-+    repo = "html2image";
-+    rev = version;
-+    hash = "sha256-BDl2Kibp1WOAOYNlXa2aaEgQTitk+OZu72OgytciZYI=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+    --replace poetry.masonry.api poetry.core.masonry.api \
-+    --replace "poetry>=" "poetry-core>="
-+  '';
-+
+ 
+   disabled = pythonOlder "3.7.1";
+ 
+@@ -32,35 +34,30 @@ buildPythonPackage rec {
+     owner = "openai";
+     repo = "openai-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-liJyeGxnYIC/jUQKdeATHpVJb/12KGbeM94Y2YQphfY=";
++    hash = "sha256-Pa53s3U5vby1Fq14WMCJnSR6KA3xkVHmBexkNoX/0sk=";
+   };
+ 
 +  nativeBuildInputs = [
-+    poetry-core
++    hatchling
 +  ];
 +
-+  propagatedBuildInputs = [
-+    requests
-+    websocket-client
+   propagatedBuildInputs = [
+-    aiohttp
+-    requests
++    httpx
++    pydantic
++    anyio
++    distro
++    sniffio
+     tqdm
+   ] ++ lib.optionals (pythonOlder "3.8") [
+     typing-extensions
+-  ] ++ lib.optionals withOptionalDependencies (builtins.attrValues {
+-    inherit (passthru.optional-dependencies) embeddings wandb;
+-  });
 +  ];
-+
-+  pythonImportsCheck = [ "html2image" ];
-+
-+  meta = with lib; {
-+    description = "A package acting as a wrapper around the headless mode of existing web browsers to generate images from URLs and from HTML+CSS strings or files";
-+    homepage = "https://github.com/vgalin/html2image";
-+    changelog = "https://github.com/vgalin/html2image/releases/tag/${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ happysalada ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4f319267cecf..ba558ce7a1b5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5122,6 +5122,8 @@ self: super: with self; {
  
-   hstspreload = callPackage ../development/python-modules/hstspreload { };
+   passthru.optional-dependencies = {
+     datalib = [
+       numpy
+-      openpyxl
+       pandas
+       pandas-stubs
+     ];
+-    embeddings = [
+-      matplotlib
+-      plotly
+-      scikit-learn
+-      tenacity
+-    ] ++ passthru.optional-dependencies.datalib;
+-    wandb = [
+-      wandb
+-    ] ++ passthru.optional-dependencies.datalib;
+   };
  
-+  html2image = callPackage ../development/python-modules/html2image { };
-+
-   html2text = callPackage ../development/python-modules/html2text { };
+   pythonImportsCheck = [
+@@ -71,21 +68,16 @@ buildPythonPackage rec {
+     pytestCheckHook
+     pytest-asyncio
+     pytest-mock
+-  ];
+-
+-  pytestFlagsArray = [
+-    "openai/tests"
++    respx
++    dirty-equals
+   ];
  
-   html5lib = callPackage ../development/python-modules/html5lib { };
+   OPENAI_API_KEY = "sk-foo";
+ 
+   disabledTestPaths = [
+-    # Requires a real API key
+-    "openai/tests/test_endpoints.py"
+-    "openai/tests/asyncio/test_endpoints.py"
+-    # openai: command not found
+-    "openai/tests/test_file_cli.py"
+-    "openai/tests/test_long_examples_validator.py"
++    # makes network requests
++    "tests/test_client.py"
++    "tests/api_resources"
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5404a77beab0..6d5e0f10ed52 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19687,10 +19687,6 @@ with pkgs;
+ 
+   openai = with python3Packages; toPythonApplication openai;
+ 
+-  openai-full = with python3Packages; toPythonApplication (openai.override {
+-   withOptionalDependencies = true;
+-  });
+-
+   openai-whisper = with python3.pkgs; toPythonApplication openai-whisper;
+ 
+   openai-whisper-cpp = darwin.apple_sdk_11_0.callPackage ../tools/audio/openai-whisper-cpp {

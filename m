@@ -1,27 +1,48 @@
-From: "jmastr" <jmastr@users.noreply.github.com>
+From: "kallistoteles" <kallistoteles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ycmd: unstable-2022-08-15 -> unstable-2023-11-06
-Date: Fri, 01 Dec 2023 06:32:05 +0000
-Message-ID: <271169.rc1411667674@nixpkgs.nixlore.dev>
-In-Reply-To: <271169.rc1411217984@nixpkgs.nixlore.dev>
-References: <271169@nixpkgs.nixlore.dev> <271169.rc1411217984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/thinkfan: restart on failure
+Date: Fri, 01 Dec 2023 06:34:27 +0000
+Message-ID: <271376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271169#discussion_r1411667674
-X-GitHub-Login: jmastr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271376
+X-GitHub-Login: kallistoteles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/ycmd/default.nix b/pkgs/development/tools/misc/ycmd/default.nix
-> @@ -9,15 +9,15 @@
-> [...]
->    # required for third_party directory creation
->    src = fetchFromGitHub {
->      owner = "ycm-core";
->      repo = "ycmd";
-> -    rev = "323d4b60f077bd07945f25a60c4584843ca851fb";
-> -    sha256 = "sha256-5IpXMQc3QIkKJkUrOPSRzciLvL1nhQw6wlP+pVnIucE=";
-> +    rev = "0607eed2bc211f88f82657b7781f4fe66579855b";
-> +    sha256 = "sha256-SzEcMQ4lX7NL2/g9tuhA6CaZ8pX/DGs7Fla/gr+RcOU=";
+## Description of changes
+The thinkfan service failed from time to time on my T440s, so I added the restart option to the serivce.
 
-@AndersonTorres done
+## Things done
+
+- Built on platform(s)
+  - [ x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271376
+base-commit: ec04772e7516b6d58d98b491e68b329b7558b14d

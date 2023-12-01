@@ -1,58 +1,17 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pyspread: use fixed-point arguments
-Date: Fri, 01 Dec 2023 08:49:12 +0000
-Message-ID: <271387.patch.db639b411544@nixpkgs.nixlore.dev>
-In-Reply-To: <271387@nixpkgs.nixlore.dev>
-References: <271387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.38.2 -> 1.38.4
+Date: Fri, 01 Dec 2023 08:52:27 +0000
+Message-ID: <271311.c1835708645@nixpkgs.nixlore.dev>
+In-Reply-To: <271311@nixpkgs.nixlore.dev>
+References: <271311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271387/commits/db639b411544c73badd81f2c838548b9c492e2f4
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271311#issuecomment-1835708645
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyspread/package.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+Thanks. Seems to be broken on darwin x86_64 though or maybe a flakey build?
 
-diff --git a/pkgs/by-name/py/pyspread/package.nix b/pkgs/by-name/py/pyspread/package.nix
-index 1eef51e14bae..3e19974c4fe4 100644
---- a/pkgs/by-name/py/pyspread/package.nix
-+++ b/pkgs/by-name/py/pyspread/package.nix
-@@ -8,21 +8,20 @@
- }:
- 
- let
--  # get rid of rec
--  pname = "pyspread";
--  version = "2.4";
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-MZlR2Rap5oMRfCmswg9W//FYFkSEki7eyMNhLoGZgJM=";
--  };
-   inherit (libsForQt5)
-     qtsvg
-     wrapQtAppsHook
-     ;
- in
--python3.pkgs.buildPythonApplication {
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-   format = "setuptools";
--  inherit pname version src;
-+  pname = "pyspread";
-+  version = "2.4";
-+  src = fetchPypi {
-+    pname = "pyspread";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-MZlR2Rap5oMRfCmswg9W//FYFkSEki7eyMNhLoGZgJM=";
-+  };
- 
-   nativeBuildInputs = [
-     copyDesktopItems
-@@ -86,4 +85,4 @@ python3.pkgs.buildPythonApplication {
-     mainProgram = "pyspread";
-     maintainers = [ ];
-   };
--}
-+})
+@ofborg build deno

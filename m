@@ -1,15 +1,20 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchtorrent, fetchipfs: default to unfree
-Date: Fri, 01 Dec 2023 02:39:08 +0000
-Message-ID: <271210.c1835362092@nixpkgs.nixlore.dev>
-In-Reply-To: <271210@nixpkgs.nixlore.dev>
-References: <271210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] libwacom: disable tests if isPower
+Date: Fri, 01 Dec 2023 02:41:34 +0000
+Message-ID: <271346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271210#issuecomment-1835362092
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271346
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disagree with this. Bittorrent is a protocol for sending files in a content addressed manner over the internet, it has no relationship to licenses, free or unfree. If you're going to do this, then please also mark other fetchers like IPFS as unfree too. Read some of the discussions that took place in https://github.com/NixOS/nixpkgs/pull/212930#issuecomment-1436013726.
+Bot-based backport to `release-23.11`, triggered by a label in #268031.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271346
+base-commit: 5de0b32be6e85dc1a9404c75131316e4ffbc634c

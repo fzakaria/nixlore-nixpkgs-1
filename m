@@ -1,19 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg always throws segmentation fault at conversion
-Date: Fri, 01 Dec 2023 08:56:13 +0000
-Message-ID: <271313.c1835713496@nixpkgs.nixlore.dev>
-In-Reply-To: <271313@nixpkgs.nixlore.dev>
-References: <271313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] act: 0.2.54 -> 0.2.55
+Date: Fri, 01 Dec 2023 09:04:38 +0000
+Message-ID: <271388.c1835725064@nixpkgs.nixlore.dev>
+In-Reply-To: <271388@nixpkgs.nixlore.dev>
+References: <271388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271313#issuecomment-1835713496
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271388#issuecomment-1835725064
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this with 8fe28ecb250fcd75ff53ebd46a04f4ca952896f0. Which revision of Nixpkgs are you on?
+Result of `nixpkgs-review pr 271388` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also, what's the source file here? Which codecs and container?
+  1 package built:
 
-Try `nix run github:nixos/nixpkgs/8fe28ecb250fcd75ff53ebd46a04f4ca952896f0#ffmpeg -- -i input.mp4 output.mp3`.
+- act

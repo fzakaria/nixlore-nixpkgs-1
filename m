@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/76] python3.pkgs.pythonRuntimeDepsCheckHook: init
-Date: Fri, 01 Dec 2023 16:41:32 +0000
-Message-ID: <270457.r1760067847@nixpkgs.nixlore.dev>
-In-Reply-To: <270457@nixpkgs.nixlore.dev>
-References: <270457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keepalived: add openFirewall option
+Date: Fri, 01 Dec 2023 16:56:37 +0000
+Message-ID: <270467.r1760225514@nixpkgs.nixlore.dev>
+In-Reply-To: <270467@nixpkgs.nixlore.dev>
+References: <270467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270457#pullrequestreview-1760067847
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270467#pullrequestreview-1760225514
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Oh wait, could you please also add `ip46tables -D` variants of those rules to `networking.firewall.extraStopCommands`?
+
+Sorry and thanks!

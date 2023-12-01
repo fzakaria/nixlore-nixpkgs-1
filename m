@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpunit: 10.5.0 -> 10.5.1
-Date: Fri, 01 Dec 2023 19:10:14 +0000
-Message-ID: <271490.rc1412479949@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 19:11:40 +0000
+Message-ID: <271490.rc1412481004@nixpkgs.nixlore.dev>
 In-Reply-To: <271490.rc1412476417@nixpkgs.nixlore.dev>
 References: <271490@nixpkgs.nixlore.dev> <271490.rc1412476417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271490#discussion_r1412479949
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271490#discussion_r1412481004
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  phpunit = callPackage ../development/tools/misc/phpunit { };
 
-That's on purpose, I moved to "by-name" package convention.
+Ah, I see. Great. LGTM then :)

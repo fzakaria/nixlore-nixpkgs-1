@@ -1,17 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: convert cc-wrapper.sh to cc-wrapper.nix
-Date: Fri, 01 Dec 2023 02:21:50 +0000
-Message-ID: <266838.c1835318437@nixpkgs.nixlore.dev>
-In-Reply-To: <266838@nixpkgs.nixlore.dev>
-References: <266838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/roundcube: Ignore newline at end of password file
+Date: Fri, 01 Dec 2023 04:49:59 +0000
+Message-ID: <266746.r1758999707@nixpkgs.nixlore.dev>
+In-Reply-To: <266746@nixpkgs.nixlore.dev>
+References: <266746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266838#issuecomment-1835318437
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266746#pullrequestreview-1758999707
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build stdenv
+Approved.
 
-^ mainly for darwin
+Thanks!
+
+Reviewed-by: emilytrau <emilytrau@users.noreply.github.com>

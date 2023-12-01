@@ -1,15 +1,20 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docs: improve source highlighting
-Date: Fri, 01 Dec 2023 23:00:42 +0000
-Message-ID: <271495.c1836889748@nixpkgs.nixlore.dev>
-In-Reply-To: <271495@nixpkgs.nixlore.dev>
-References: <271495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] spooles: fix compiler errors and link properly; fix darwin build
+Date: Fri, 01 Dec 2023 23:03:02 +0000
+Message-ID: <271545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271495#issuecomment-1836889748
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271545
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please add exceptions to the editorconfig check? It will produce noise if we merge it as is.
+Bot-based backport to `release-23.11`, triggered by a label in #270901.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271545
+base-commit: 8530eb7228a4eeedd91c23a77774b00ba3c0c2c1

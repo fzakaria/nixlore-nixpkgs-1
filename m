@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.tzlocal: 5.0.1 -> 5.2
-Date: Fri, 01 Dec 2023 22:51:24 +0000
-Message-ID: <270335.merged.1701471084@nixpkgs.nixlore.dev>
-In-Reply-To: <270335@nixpkgs.nixlore.dev>
-References: <270335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.05] python3Packages.gevent: add patch for CVE-2023-41419
+Date: Fri, 01 Dec 2023 23:07:55 +0000
+Message-ID: <270159.merged.1701472075@nixpkgs.nixlore.dev>
+In-Reply-To: <270159@nixpkgs.nixlore.dev>
+References: <270159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270335
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270159
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73b5e1f09d1f7367983fdc20cf0de0a75eb5ee53.
+Merged into staging-23.05 as 8f33d1b757d9d86a49f67c60a9ea5affb09a01f7.

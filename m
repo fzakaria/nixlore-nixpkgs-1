@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.cryptography: 41.0.3 -> 41.0.5, python311Packages.cryptography-vectors: 41.0.3 -> 41.0.5
-Date: Fri, 01 Dec 2023 06:24:19 +0000
-Message-ID: <270452.merged.1701411859@nixpkgs.nixlore.dev>
-In-Reply-To: <270452@nixpkgs.nixlore.dev>
-References: <270452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: 4.1.3 -> 4.2.0
+Date: Fri, 01 Dec 2023 07:07:52 +0000
+Message-ID: <270371.c1835577904@nixpkgs.nixlore.dev>
+In-Reply-To: <270371@nixpkgs.nixlore.dev>
+References: <270371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270452
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270371#issuecomment-1835577904
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5d463e2bea5a15e3a3549118219fd313d64131f8.
+Been testing this locally for a bit now and it works, since it's a stable release I'll land this now

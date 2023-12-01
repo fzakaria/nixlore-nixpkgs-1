@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Lukas-Heiligenbrunner" <Lukas-Heiligenbrunner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] resources: init at 1.2.1
-Date: Fri, 01 Dec 2023 18:46:20 +0000
-Message-ID: <270250.rc1412460269@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 18:53:23 +0000
+Message-ID: <270250.rc1412466483@nixpkgs.nixlore.dev>
 In-Reply-To: <270250.rc1410802644@nixpkgs.nixlore.dev>
 References: <270250@nixpkgs.nixlore.dev> <270250.rc1410802644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270250#discussion_r1412460269
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270250#discussion_r1412466483
+X-GitHub-Login: Lukas-Heiligenbrunner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    inherit (finalAttrs) src;
 > +    name = "${finalAttrs.pname}-${finalAttrs.version}";
 
-Please don't use this.
-
-`name = "${finalAttrs.pname}...` is nice for DRY but creates a binding that goes too far.
-
-See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21
+Ok, thanks, but in the referenced issue it is only mentioned that it is bad practice to use pname for the git repo name of the application which is understandable. 
+If I am correct the name attribute in the fetchCargoTarball function is just the name of the fetched tarball, right? 
+Why does this name matter that much at all?

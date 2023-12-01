@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/roundcube: Ignore newline at end of password file
-Date: Fri, 01 Dec 2023 04:50:05 +0000
-Message-ID: <266746.merged.1701406205@nixpkgs.nixlore.dev>
-In-Reply-To: <266746@nixpkgs.nixlore.dev>
-References: <266746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] [DO NOT MERGE] Temporary Plasma 6 integration branch
+Date: Fri, 01 Dec 2023 13:30:23 +0000
+Message-ID: <266868.c1836122677@nixpkgs.nixlore.dev>
+In-Reply-To: <266868@nixpkgs.nixlore.dev>
+References: <266868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266746
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#issuecomment-1836122677
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7edd128431ad6d22d21c7976def9f4df0a955fd5.
+Split off everything that can be merged as-is into https://github.com/NixOS/nixpkgs/pull/271444, with the hopes of merging as-is.

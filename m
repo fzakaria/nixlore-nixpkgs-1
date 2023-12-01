@@ -1,42 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.1.19 -> 3.1.20
-Date: Fri, 01 Dec 2023 07:51:37 +0000
-Message-ID: <271384.patch.a6115c06ef62@nixpkgs.nixlore.dev>
-In-Reply-To: <271384@nixpkgs.nixlore.dev>
-References: <271384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.magick: fix libMagickWand-7.Q16HDRI path on darwin
+Date: Fri, 01 Dec 2023 07:52:30 +0000
+Message-ID: <271137.merged.1701417150@nixpkgs.nixlore.dev>
+In-Reply-To: <271137@nixpkgs.nixlore.dev>
+References: <271137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271384/commits/a6115c06ef627b9c937e12eba9b8fe44e35b6312
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271137
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.1.19...3.1.20
-
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.1.20
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 3ab4e48320f0..f7bbe7a4650b 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.1.19";
-+  version = "3.1.20";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     rev = "refs/tags/${version}";
--    hash = "sha256-/rjPFGfVKYR/N4BGjw+T25ZihfEuTMXdE/6fCKizCfQ=";
-+    hash = "sha256-begNKHGFTxlDIG3+PNG+/zCw59dU8gvJcjrVsfaPPaE=";
-   };
- 
-   patches = [
+Merged into master as 625f9cfbe46a137f1b27536c2126c5ad8fe89756.

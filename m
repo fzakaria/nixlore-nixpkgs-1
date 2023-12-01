@@ -1,15 +1,27 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broot: Clipboard feature not enabled at compilation
-Date: Fri, 01 Dec 2023 12:21:42 +0000
-Message-ID: <264515.c1836031812@nixpkgs.nixlore.dev>
-In-Reply-To: <264515@nixpkgs.nixlore.dev>
-References: <264515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] menulibre: init at 2.2.3
+Date: Fri, 01 Dec 2023 22:49:59 +0000
+Message-ID: <264513.rc1412638535@nixpkgs.nixlore.dev>
+In-Reply-To: <264513.patch.0fb4434d0e90@nixpkgs.nixlore.dev>
+References: <264513@nixpkgs.nixlore.dev> <264513.patch.0fb4434d0e90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264515#issuecomment-1836031812
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264513#discussion_r1412638535
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/by-name/me/menulibre/package.nix b/pkgs/by-name/me/menulibre/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    gtk3
+> +    intltool
+> +    gobject-introspection
+> +    wrapGAppsHook
+> +  ];
+> +
+> +  postPatch = ''
+> +    sed -i "/__menulibre_data_directory__/s@(data_dir)@'$out/share/menulibre'@" setup.py
+
+Does it work?

@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdrangel: 7.17.0 -> 7.17.1
-Date: Fri, 01 Dec 2023 22:38:46 +0000
-Message-ID: <271538.patch.7dd6eadd8e7d@nixpkgs.nixlore.dev>
-In-Reply-To: <271538@nixpkgs.nixlore.dev>
-References: <271538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docs: improve source highlighting
+Date: Fri, 01 Dec 2023 22:41:41 +0000
+Message-ID: <271495.c1836875436@nixpkgs.nixlore.dev>
+In-Reply-To: <271495@nixpkgs.nixlore.dev>
+References: <271495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271538/commits/7dd6eadd8e7df96a6a17f93165a67a3b68a62c9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271495#issuecomment-1836875436
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/sdrangel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> What options do we have for a "regular" package?
 
-diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-index 1a986b6b0d18..fc1e6425c1c4 100644
---- a/pkgs/applications/radio/sdrangel/default.nix
-+++ b/pkgs/applications/radio/sdrangel/default.nix
-@@ -52,13 +52,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdrangel";
--  version = "7.17.0";
-+  version = "7.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "f4exb";
-     repo = "sdrangel";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-v2ESMFAbsYbZVVIHlGCU01QPDorUZyLiUEhexr6zF5o=";
-+    hash = "sha256-TMYFKt4nkNKZdlxszbVM55RMidBBD2HTaYc1OqW9/ck=";
-   };
- 
-   nativeBuildInputs = [
+we don't currently have a package for highlight.js available, only this specialized vendored version. it might be nice to package the full distribution of highlight.js and integrate that into nrd directly rather than bolting it on and just crossing claws that whatever highlighter the caller of nrd is using will accept the code nrd generates. definitely future work though, that one :)

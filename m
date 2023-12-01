@@ -1,42 +1,26 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "starzation" <starzation@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haredo: init at 1.0.5
-Date: Fri, 01 Dec 2023 10:10:57 +0000
-Message-ID: <269767.rc1411885866@nixpkgs.nixlore.dev>
-In-Reply-To: <269767.rc1411481602@nixpkgs.nixlore.dev>
-References: <269767@nixpkgs.nixlore.dev> <269767.rc1411481602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hare: refactor `harePackages` into `hareThirdParty`
+Date: Fri, 01 Dec 2023 10:11:52 +0000
+Message-ID: <269946.c1835822554@nixpkgs.nixlore.dev>
+In-Reply-To: <269946@nixpkgs.nixlore.dev>
+References: <269946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1411885866
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269946#issuecomment-1835822554
+X-GitHub-Login: starzation
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/haredo/setup-hook.sh b/pkgs/by-name/ha/haredo/setup-hook.sh
-> @@ -0,0 +1,59 @@
-> [...]
-> +                checkTargets=("${dofile%".do"}")
-> +                break
-> +            }
-> +        done
-> +    fi
-> +
-> +    if [[ -z "${checkTargets:-}" ]]; then
-> +        printf -- 'no check targets found for haredo\n'
+Well, that makesens renaming `harePackages` into `hareThirdParty` to help confuse.
 
-I've based this on [`just`'s hook](https://github.com/NixOS/nixpkgs/blob/3771eeacc933d214af98474db7c4dcf15607ead5/pkgs/development/tools/just/setup-hook.sh#L21). Albeit their warning message is different:
+However, the other language packages such as `python` and `nodejs` are naming this way and has no issues with `nodePackages` naming.
 
-> echo "no test target found in just, doing nothing"
+Also, it should be name `hareLibraries`, `hareExetended` or something else because in there website they call it this way[1], `hareThirdParty` is can be also confuse with [hare-third-party-support](https://harelang.org/platforms#third-party-support) and [third-party-tool](https://harelang.org/tools/)
 
-But I can see your point that this is an error. It occurs when:
+**Edit:** Look they also call libraries with `third-party`[2], Maybe you can ignore my comment
 
-1. the user enables the hook's `checkPhase` --- `useHaredoCheck = true;` and did not pass a custom `checkPhase`;
-2. no `haredoCheckTargets` was provided nor the hook was able to found a `check.do` or `test.do` file.
+[1] - https://harelang.org/extended/
+[2] - https://harelang.org/distributions/
 
-So, the user wanted to run the tests, but there's no way of doing so.
-
-By treating this like an error, is there anything to add besides an `exit 1` after the `printf`? Perhaps redirecting its output to `stderr` like so:
-
-```bash
-printf -- 'no check targets found for haredo\n' 1>&2
-```
+@onemoresuza @pbsds (Sorry for ping if it anoy you)

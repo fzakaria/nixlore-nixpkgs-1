@@ -1,12 +1,12 @@
 From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Fri, 01 Dec 2023 17:50:57 +0000
-Message-ID: <269551.rc1412414066@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 17:58:53 +0000
+Message-ID: <269551.rc1412420886@nixpkgs.nixlore.dev>
 In-Reply-To: <269551.rc1412396433@nixpkgs.nixlore.dev>
 References: <269551@nixpkgs.nixlore.dev> <269551.rc1412396433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412414066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412420886
 X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +               then "lib64"
 > +               else "lib";
 
-Given that this is a nixos module, it's certainly Linux anyway if this code is coming into play. What's done on non-linux doesn't really matter to `ldso.nix`.
+Certainly on linux systems, this should be set to the traditionally-used `lib<qual>` string mentioned in the FHS spec: https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch03s10.html

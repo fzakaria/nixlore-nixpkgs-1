@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mattermost: 8.1.4 -> 8.1.7
-Date: Fri, 01 Dec 2023 09:22:25 +0000
-Message-ID: <269691.merged.1701422545@nixpkgs.nixlore.dev>
-In-Reply-To: <269691@nixpkgs.nixlore.dev>
-References: <269691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.extendDerivation': init to fix overriding issues caused by lib.extendDerivation
+Date: Fri, 01 Dec 2023 09:37:12 +0000
+Message-ID: <269785.c1835771357@nixpkgs.nixlore.dev>
+In-Reply-To: <269785@nixpkgs.nixlore.dev>
+References: <269785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269691
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269785#issuecomment-1835771357
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d39261dc25406cd529d23ebf178ec98d7e67b5e.
+Just split the application part into #271391 and #271213, and only focus on the definition and testing of `lib.extendDerivation'` in this PR. Hope this helps.

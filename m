@@ -1,49 +1,54 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] komga: 1.6.4 -> 1.8.3
-Date: Fri, 01 Dec 2023 23:51:09 +0000
-Message-ID: <271555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] komga: 1.6.4 -> 1.8.3
+Date: Fri, 01 Dec 2023 23:51:10 +0000
+Message-ID: <271555.patch.7e8be1c6ae1c@nixpkgs.nixlore.dev>
+In-Reply-To: <271555@nixpkgs.nixlore.dev>
+References: <271555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271555/commits/7e8be1c6ae1ce32d23baea8bcfcf4fe654fbb967
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 See https://github.com/gotson/komga/blob/1.8.3/CHANGELOG.md#183-2023-11-30
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271555
-base-commit: ea2ee49a5af251ae6e3a15f545e3879cc7ac41f1
+ pkgs/servers/komga/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/komga/default.nix b/pkgs/servers/komga/default.nix
+index f29a9b5f701e..e35f552a347d 100644
+--- a/pkgs/servers/komga/default.nix
++++ b/pkgs/servers/komga/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "komga";
+-  version = "1.6.4";
++  version = "1.8.3";
+ 
+   src = fetchurl {
+-    url = "https://github.com/gotson/${pname}/releases/download/v${version}/${pname}-${version}.jar";
+-    sha256 = "sha256-tqrC3l2njYGRVIdvt86JVKTCVaAK7GPoYacx3hFRggg=";
++    url = "https://github.com/gotson/${pname}/releases/download/${version}/${pname}-${version}.jar";
++    sha256 = "sha256-kZzyDzFDVrzjScpvCFw5xXk3uCYW01sP7y28YDADVHc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -27,12 +27,12 @@ stdenvNoCC.mkDerivation rec {
+     komga = nixosTests.komga;
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Free and open source comics/mangas server";
+     homepage = "https://komga.org/";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     platforms = jdk17_headless.meta.platforms;
+-    maintainers = with maintainers; [ govanify ];
++    maintainers = with lib.maintainers; [ govanify ];
+     mainProgram = "komga";
+   };
+ 

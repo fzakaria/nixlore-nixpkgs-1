@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] java-service-wrapper: build with latest jdk
-Date: Fri, 01 Dec 2023 11:07:37 +0000
-Message-ID: <266110.merged.1701428857@nixpkgs.nixlore.dev>
-In-Reply-To: <266110@nixpkgs.nixlore.dev>
-References: <266110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] cosmic-edit: unstable-2023-11-02 -> unstable-2023-11-29
+Date: Fri, 01 Dec 2023 14:16:30 +0000
+Message-ID: <266271.closed.1701440190@nixpkgs.nixlore.dev>
+In-Reply-To: <266271@nixpkgs.nixlore.dev>
+References: <266271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266110
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266271
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1308c646c71e5d3ba65f515da2adb23d3f7d6aa1.
+Closed without merging.

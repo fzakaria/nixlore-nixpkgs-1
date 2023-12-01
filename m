@@ -1,269 +1,47 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] zfs: 2.2.1 -> 2.2.2, zfs_2_1: 2.1.13 -> 2.1.14
-Date: Fri, 01 Dec 2023 15:16:20 +0000
-Message-ID: <271366.r1760019527@nixpkgs.nixlore.dev>
-In-Reply-To: <271366@nixpkgs.nixlore.dev>
-References: <271366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdal: 2.5.6 -> 2.6.1
+Date: Fri, 01 Dec 2023 15:17:03 +0000
+Message-ID: <271463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271366#pullrequestreview-1760019527
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271463
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Result of `nixpkgs-review pr 271366` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Things done
 
-  3 packages marked as broken and skipped:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- linuxKernel.packages.linux_6_6.zfs_2_1
-- linuxKernel.packages.linux_latest_libre.zfs_2_1
-- linuxKernel.packages.linux_zen.zfs_2_1
+### Priorities
 
-  5 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- linuxKernel.packages.linux_testing_bcachefs.zfs (linuxKernel.packages.linux_testing_bcachefs.zfsUnstable)
-- linuxKernel.packages.linux_testing_bcachefs.zfs_2_1
-
-  105 packages built:
-
-- appvm
-- booster
-- ceph
-- ceph-client
-- ceph-csi
-- ceph.dev
-- ceph.doc
-- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
-- ceph.man
-- check_zfs
-- collectd
-- docker-machine-kvm
-- docker-machine-kvm2
-- easysnap
-- gnome.gnome-boxes
-- guestfs-tools
-- libguestfs
-- libguestfs-with-appliance
-- librenms
-- libvirt
-- libvirt-glib
-- libvirt-glib.dev
-- libvirt-glib.devdoc
-- linuxKernel.packages.linux_4_19.zfs (linuxKernel.packages.linux_4_19.zfsUnstable)
-- linuxKernel.packages.linux_4_19.zfs_2_1
-- linuxKernel.packages.linux_4_19_hardened.zfs (linuxKernel.packages.linux_4_19_hardened.zfsUnstable)
-- linuxKernel.packages.linux_4_19_hardened.zfs_2_1
-- linuxKernel.packages.linux_5_10.zfs (linuxKernel.packages.linux_5_10.zfsUnstable)
-- linuxKernel.packages.linux_5_10.zfs_2_1
-- linuxKernel.packages.linux_5_10_hardened.zfs (linuxKernel.packages.linux_5_10_hardened.zfsUnstable)
-- linuxKernel.packages.linux_5_10_hardened.zfs_2_1
-- linuxKernel.packages.linux_5_15.zfs (linuxKernel.packages.linux_5_15.zfsUnstable)
-- linuxKernel.packages.linux_5_15.zfs_2_1
-- linuxKernel.packages.linux_5_15_hardened.zfs (linuxKernel.packages.linux_5_15_hardened.zfsUnstable)
-- linuxKernel.packages.linux_5_15_hardened.zfs_2_1
-- linuxKernel.packages.linux_5_4.zfs (linuxKernel.packages.linux_5_4.zfsUnstable)
-- linuxKernel.packages.linux_5_4.zfs_2_1
-- linuxKernel.packages.linux_5_4_hardened.zfs (linuxKernel.packages.linux_5_4_hardened.zfsUnstable)
-- linuxKernel.packages.linux_5_4_hardened.zfs_2_1
-- linuxKernel.packages.linux_6_1.zfs (linuxKernel.packages.linux_6_1.zfsUnstable)
-- linuxKernel.packages.linux_6_1.zfs_2_1
-- linuxKernel.packages.linux_hardened.zfs (linuxKernel.packages.linux_6_1_hardened.zfs ,linuxKernel.packages.linux_hardened.zfsUnstable)
-- linuxKernel.packages.linux_hardened.zfs_2_1 (linuxKernel.packages.linux_6_1_hardened.zfs_2_1)
-- linuxKernel.packages.linux_6_5.zfs (linuxKernel.packages.linux_6_5.zfsUnstable)
-- linuxKernel.packages.linux_6_5.zfs_2_1
-- linuxKernel.packages.linux_6_5_hardened.zfs (linuxKernel.packages.linux_6_5_hardened.zfsUnstable)
-- linuxKernel.packages.linux_6_5_hardened.zfs_2_1
-- linuxKernel.packages.linux_6_6.zfs (linuxKernel.packages.linux_6_6.zfsUnstable)
-- linuxKernel.packages.linux_latest_libre.zfs (linuxKernel.packages.linux_latest_libre.zfsUnstable)
-- linuxKernel.packages.linux_libre.zfs (linuxKernel.packages.linux_libre.zfsUnstable)
-- linuxKernel.packages.linux_libre.zfs_2_1
-- linuxKernel.packages.linux_lqx.zfs (linuxKernel.packages.linux_lqx.zfsUnstable)
-- linuxKernel.packages.linux_lqx.zfs_2_1
-- linuxKernel.packages.linux_xanmod.zfs (linuxKernel.packages.linux_xanmod.zfsUnstable)
-- linuxKernel.packages.linux_xanmod.zfs_2_1
-- linuxKernel.packages.linux_xanmod_latest.zfs (linuxKernel.packages.linux_xanmod_latest.zfsUnstable ,linuxKernel.packages.linux_xanmod_stable.zfs ,linuxKernel.packages.linux_xanmod_stable.zfsUnstable)
-- linuxKernel.packages.linux_xanmod_latest.zfs_2_1 (linuxKernel.packages.linux_xanmod_stable.zfs_2_1)
-- linuxKernel.packages.linux_zen.zfs (linuxKernel.packages.linux_zen.zfsUnstable)
-- mgmt
-- minikube
-- minishift
-- multipass
-- nixops_unstable
-- nixops_unstable.dist
-- ocamlPackages.ocaml_libvirt
-- partition-manager
-- perl536Packages.SysVirt
-- perl536Packages.SysVirt.devdoc
-- perl538Packages.SysVirt
-- perl538Packages.SysVirt.devdoc
-- python310Packages.guestfs
-- python310Packages.guestfs.dist
-- python310Packages.libvirt
-- python310Packages.libvirt.dist
-- python310Packages.py-libzfs
-- python310Packages.py-libzfs.dist
-- python311Packages.guestfs
-- python311Packages.guestfs.dist
-- python311Packages.libvirt
-- python311Packages.libvirt.dist
-- python311Packages.py-libzfs
-- python311Packages.py-libzfs.dist
-- qemu_full
-- qemu_full.debug
-- qemu_full.ga
-- rubyPackages.ruby-libvirt
-- rubyPackages_3_2.ruby-libvirt
-- rubyPackages_3_3.ruby-libvirt
-- samba4Full
-- samba4Full.dev
-- samba4Full.man
-- sanoid
-- vagrant
-- virt-manager
-- virt-manager-qt
-- virt-manager.dist
-- virt-top
-- virt-viewer
-- zfs (zfsUnstable)
-- zfs.dev (zfsUnstable.dev)
-- zfs_2_1
-- zfs_2_1.dev
-- zfstools
-- zpool-auto-expand-partitions
-- zxfer
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Result of `nixpkgs-review pr 271366` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  30 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_6_5.zfs
-- linuxKernel.packages.linux_6_5.zfsUnstable
-- linuxKernel.packages.linux_6_5.zfs_2_1
-- linuxKernel.packages.linux_6_5_hardened.zfs
-- linuxKernel.packages.linux_6_5_hardened.zfsUnstable
-- linuxKernel.packages.linux_6_5_hardened.zfs_2_1
-- linuxKernel.packages.linux_6_6.zfs
-- linuxKernel.packages.linux_6_6.zfsUnstable
-- linuxKernel.packages.linux_6_6.zfs_2_1
-- linuxKernel.packages.linux_latest_libre.zfs
-- linuxKernel.packages.linux_latest_libre.zfsUnstable
-- linuxKernel.packages.linux_latest_libre.zfs_2_1
-- linuxKernel.packages.linux_lqx.zfs
-- linuxKernel.packages.linux_lqx.zfsUnstable
-- linuxKernel.packages.linux_lqx.zfs_2_1
-- linuxKernel.packages.linux_testing_bcachefs.zfs
-- linuxKernel.packages.linux_testing_bcachefs.zfsUnstable
-- linuxKernel.packages.linux_testing_bcachefs.zfs_2_1
-- linuxKernel.packages.linux_xanmod.zfs
-- linuxKernel.packages.linux_xanmod.zfsUnstable
-- linuxKernel.packages.linux_xanmod.zfs_2_1
-- linuxKernel.packages.linux_xanmod_latest.zfs
-- linuxKernel.packages.linux_xanmod_latest.zfsUnstable
-- linuxKernel.packages.linux_xanmod_latest.zfs_2_1
-- linuxKernel.packages.linux_xanmod_stable.zfs
-- linuxKernel.packages.linux_xanmod_stable.zfsUnstable
-- linuxKernel.packages.linux_xanmod_stable.zfs_2_1
-- linuxKernel.packages.linux_zen.zfs
-- linuxKernel.packages.linux_zen.zfsUnstable
-- linuxKernel.packages.linux_zen.zfs_2_1
-
-  88 packages built:
-
-- appvm
-- booster
-- ceph
-- ceph-client
-- ceph-csi
-- ceph.dev
-- ceph.doc
-- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
-- ceph.man
-- check_zfs
-- collectd
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- docker-machine-kvm
-- docker-machine-kvm2
-- easysnap
-- gnome.gnome-boxes
-- libguestfs
-- librenms
-- libvirt
-- libvirt-glib
-- libvirt-glib.dev
-- libvirt-glib.devdoc
-- linuxKernel.packages.linux_4_19.zfs (linuxKernel.packages.linux_4_19.zfsUnstable)
-- linuxKernel.packages.linux_4_19.zfs_2_1
-- linuxKernel.packages.linux_4_19_hardened.zfs (linuxKernel.packages.linux_4_19_hardened.zfsUnstable)
-- linuxKernel.packages.linux_4_19_hardened.zfs_2_1
-- linuxKernel.packages.linux_5_10.zfs (linuxKernel.packages.linux_5_10.zfsUnstable)
-- linuxKernel.packages.linux_5_10.zfs_2_1
-- linuxKernel.packages.linux_5_10_hardened.zfs (linuxKernel.packages.linux_5_10_hardened.zfsUnstable)
-- linuxKernel.packages.linux_5_10_hardened.zfs_2_1
-- linuxKernel.packages.linux_5_15.zfs (linuxKernel.packages.linux_5_15.zfsUnstable)
-- linuxKernel.packages.linux_5_15.zfs_2_1
-- linuxKernel.packages.linux_5_15_hardened.zfs (linuxKernel.packages.linux_5_15_hardened.zfsUnstable)
-- linuxKernel.packages.linux_5_15_hardened.zfs_2_1
-- linuxKernel.packages.linux_5_4.zfs (linuxKernel.packages.linux_5_4.zfsUnstable)
-- linuxKernel.packages.linux_5_4.zfs_2_1
-- linuxKernel.packages.linux_5_4_hardened.zfs (linuxKernel.packages.linux_5_4_hardened.zfsUnstable)
-- linuxKernel.packages.linux_5_4_hardened.zfs_2_1
-- linuxKernel.packages.linux_6_1.zfs (linuxKernel.packages.linux_6_1.zfsUnstable)
-- linuxKernel.packages.linux_6_1.zfs_2_1
-- linuxKernel.packages.linux_hardened.zfs (linuxKernel.packages.linux_6_1_hardened.zfs ,linuxKernel.packages.linux_hardened.zfsUnstable)
-- linuxKernel.packages.linux_hardened.zfs_2_1 (linuxKernel.packages.linux_6_1_hardened.zfs_2_1)
-- linuxKernel.packages.linux_libre.zfs (linuxKernel.packages.linux_libre.zfsUnstable)
-- linuxKernel.packages.linux_libre.zfs_2_1
-- mgmt
-- minikube
-- minishift
-- nixops_unstable
-- nixops_unstable.dist
-- ocamlPackages.ocaml_libvirt
-- partition-manager
-- perl536Packages.SysVirt
-- perl536Packages.SysVirt.devdoc
-- perl538Packages.SysVirt
-- perl538Packages.SysVirt.devdoc
-- python310Packages.guestfs
-- python310Packages.guestfs.dist
-- python310Packages.libvirt
-- python310Packages.libvirt.dist
-- python310Packages.py-libzfs
-- python310Packages.py-libzfs.dist
-- python311Packages.guestfs
-- python311Packages.guestfs.dist
-- python311Packages.libvirt
-- python311Packages.libvirt.dist
-- python311Packages.py-libzfs
-- python311Packages.py-libzfs.dist
-- qemu_full
-- qemu_full.ga
-- rubyPackages.ruby-libvirt
-- rubyPackages_3_2.ruby-libvirt
-- rubyPackages_3_3.ruby-libvirt
-- sanoid
-- vagrant
-- virt-manager
-- virt-manager-qt
-- virt-manager.dist
-- virt-top
-- virt-viewer
-- zfs (zfsUnstable)
-- zfs.dev (zfsUnstable.dev)
-- zfs_2_1
-- zfs_2_1.dev
-- zfstools
-- zpool-auto-expand-partitions
-- zxfer
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/271463
+base-commit: fd7f5fd9a28c18eb35630d2aef1bc766da7ab37f

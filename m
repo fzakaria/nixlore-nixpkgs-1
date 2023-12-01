@@ -1,15 +1,16 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] {,ungoogled-}chromium: 119.0.6045.159 -> 119.0.6045.199
-Date: Fri, 01 Dec 2023 14:20:56 +0000
-Message-ID: <271292.merged.1701440456@nixpkgs.nixlore.dev>
-In-Reply-To: <271292@nixpkgs.nixlore.dev>
-References: <271292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vprof: init at 0.38
+Date: Fri, 01 Dec 2023 14:23:33 +0000
+Message-ID: <271419.c1836201662@nixpkgs.nixlore.dev>
+In-Reply-To: <271419@nixpkgs.nixlore.dev>
+References: <271419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271292
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271419#issuecomment-1836201662
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as a177b44f44fe2cf86a541c59fbeadac203dbdfe7.
+Great. But we don't prefer to commit a lock file because it would make the nixpkgs tarball too heavy.
+The best way is to ask upstream to add package-lock.json, but for now it might be better to get the source from PyPI.

@@ -1,17 +1,15 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pianotrans: add missing resampy dependency
-Date: Fri, 01 Dec 2023 05:16:27 +0000
-Message-ID: <269775.c1835475260@nixpkgs.nixlore.dev>
-In-Reply-To: <269775@nixpkgs.nixlore.dev>
-References: <269775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-mapnik: disable more failing tests
+Date: Fri, 01 Dec 2023 05:38:15 +0000
+Message-ID: <269937.c1835497580@nixpkgs.nixlore.dev>
+In-Reply-To: <269937@nixpkgs.nixlore.dev>
+References: <269937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269775#issuecomment-1835475260
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269937#issuecomment-1835497580
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilytrau Please review.
-
-The test failure is due to `resampy` is broken on aarch64-linux, unrelated to this PR.
+darwin is failing [cairo_test](https://logs.ofborg.org/?key=nixos/nixpkgs.269937&attempt_id=4c4d116e-6e10-4a15-bf12-78887d65acd8)

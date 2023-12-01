@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-ipware: 5.0.2 -> 6.0.1
-Date: Fri, 01 Dec 2023 12:08:20 +0000
-Message-ID: <271290.merged.1701432500@nixpkgs.nixlore.dev>
-In-Reply-To: <271290@nixpkgs.nixlore.dev>
-References: <271290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: 2.2.1 -> 2.2.2, zfs_2_1: 2.1.13 -> 2.1.14
+Date: Fri, 01 Dec 2023 12:08:45 +0000
+Message-ID: <271328.merged.1701432525@nixpkgs.nixlore.dev>
+In-Reply-To: <271328@nixpkgs.nixlore.dev>
+References: <271328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271290
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271328
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62c993513c5dbe267fceb6d829a1841a6ab04e25.
+Merged into master as 52d7a036b840ad86af74d191510e0a72311ac41a.

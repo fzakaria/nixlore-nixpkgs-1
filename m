@@ -1,39 +1,46 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] plasma-hud: remove `with lib;`
-Date: Fri, 01 Dec 2023 16:32:02 +0000
-Message-ID: <271479.patch.37caa1334e45@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] plasma-hud: fix potential splicing issue (see #211340)
+Date: Fri, 01 Dec 2023 16:32:03 +0000
+Message-ID: <271479.patch.55b7c924c496@nixpkgs.nixlore.dev>
 In-Reply-To: <271479@nixpkgs.nixlore.dev>
 References: <271479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271479/commits/37caa1334e45aaf3fc3f8f4809759813b9323a0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271479/commits/55b7c924c49685074817ab2e5ab0b92c2cdb9b1b
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/plasma-hud/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/misc/plasma-hud/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/misc/plasma-hud/default.nix b/pkgs/misc/plasma-hud/default.nix
-index 262a11d94d6a..ce26b5e9e3be 100644
+index ce26b5e9e3be..b0adf0e1efc6 100644
 --- a/pkgs/misc/plasma-hud/default.nix
 +++ b/pkgs/misc/plasma-hud/default.nix
-@@ -43,12 +43,12 @@ python3.pkgs.buildPythonApplication rec {
-     runHook postInstall
-   '';
+@@ -1,12 +1,12 @@
+ { wrapGAppsHook
+ , lib
+-, python3
++, python3Packages
+ , fetchFromGitHub
+ , rofi
+ , gobject-introspection
+ }:
  
--  meta = with lib;{
--    license = licenses.gpl2Only;
-+  meta = {
-+    license = lib.licenses.gpl2Only;
-     homepage = "https://github.com/Zren/plasma-hud";
--    platforms = platforms.unix;
-+    platforms = lib.platforms.unix;
-     description = "Run menubar commands, much like the Unity 7 Heads-Up Display (HUD)";
--    maintainers = with maintainers; [ pasqui23 ];
-+    maintainers = with lib.maintainers; [ pasqui23 ];
-     mainProgram = "plasma-hud";
-   };
- }
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "plasma-hud";
+   version = "19.10.1";
+   format = "other";
+@@ -23,7 +23,7 @@ python3.pkgs.buildPythonApplication rec {
+     wrapGAppsHook
+   ];
+ 
+-  propagatedBuildInputs = (with python3.pkgs; [
++  propagatedBuildInputs = (with python3Packages; [
+     dbus-python
+     pygobject3
+     setproctitle

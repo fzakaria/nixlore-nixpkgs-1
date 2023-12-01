@@ -1,12 +1,12 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacsPackages.emacspy: init at unstable-2023-03-04
-Date: Fri, 01 Dec 2023 11:57:33 +0000
-Message-ID: <270061.rc1412018636@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 11:58:56 +0000
+Message-ID: <270061.rc1412019781@nixpkgs.nixlore.dev>
 In-Reply-To: <270061.patch.f9792e4d8b62@nixpkgs.nixlore.dev>
 References: <270061@nixpkgs.nixlore.dev> <270061.patch.f9792e4d8b62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270061#discussion_r1412018636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270061#discussion_r1412019781
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rm emacs-module.h
 > +    substituteInPlace Makefile --replace gcc cc --replace python3 python3-embed
 
-```suggestion
-    substituteInPlace Makefile --replace gcc $CC --replace python3 python3-embed
-```
+Why is `--replace python3 python3-embed` needed?

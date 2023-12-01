@@ -1,59 +1,98 @@
-From: "sontek" <sontek@users.noreply.github.com>
+From: "John Anderson" <sontek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] snowmachine: 1.0.1 -> 2.0.1
-Date: Fri, 01 Dec 2023 02:44:22 +0000
-Message-ID: <271347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] snowmachine: 1.0.1 -> 2.0.1
+Date: Fri, 01 Dec 2023 02:44:23 +0000
+Message-ID: <271347.patch.25096a982657@nixpkgs.nixlore.dev>
+In-Reply-To: <271347@nixpkgs.nixlore.dev>
+References: <271347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271347/commits/25096a982657adb471e2d47275cacd8dee0e150c
 X-GitHub-Login: sontek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Snowmachine v2 has a few nice features like printing a christmas tree and has a more modern packaging system.
-
-I verified this was working by testing locally in the folder:
-```
-nix-build -E 'with import <nixpkgs> {}; with pkgs.python3Packages; callPackage ./default.nix {}'
-```
-as well as running:
-```
-nix-shell -p nixpkgs-review --run "nixpkgs-review pr 271347"
-```
-They produced usable application at version 2.0.0.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Snowmachine v2 has a few nice features like printing a christmas tree
+and has a more modern packaging system.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271347
-base-commit: 77651cc03509c9a6fc29329b5db77272f2e2cec2
+ .../applications/misc/snowmachine/default.nix | 24 ------------------
+ pkgs/by-name/sn/snowmachine/package.nix       | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 25 insertions(+), 26 deletions(-)
+ delete mode 100644 pkgs/applications/misc/snowmachine/default.nix
+ create mode 100644 pkgs/by-name/sn/snowmachine/package.nix
+
+diff --git a/pkgs/applications/misc/snowmachine/default.nix b/pkgs/applications/misc/snowmachine/default.nix
+deleted file mode 100644
+index 022d75030d0a..000000000000
+--- a/pkgs/applications/misc/snowmachine/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ buildPythonPackage, lib, click, colorama, fetchPypi, setuptools-git }:
+-
+-buildPythonPackage rec {
+-  pname = "snowmachine";
+-  version = "1.0.1";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1v385hhxy2a8vx5p0fhn0di8l4qfpb0a86j6nwsg0aw6ngb09qf1";
+-  };
+-
+-  buildInputs = [ setuptools-git ];
+-  propagatedBuildInputs = [ click colorama ];
+-
+-  doCheck = false;
+-  pythonImportsCheck = [ "snowmachine" ];
+-
+-  meta = with lib; {
+-    description = "A python script that will make your terminal snow";
+-    homepage = "https://github.com/sontek/snowmachine";
+-    license = with licenses; [ bsd3 ];
+-    maintainers = with maintainers; [ djanatyn ];
+-  };
+-}
+diff --git a/pkgs/by-name/sn/snowmachine/package.nix b/pkgs/by-name/sn/snowmachine/package.nix
+new file mode 100644
+index 000000000000..c7da1dc6b00f
+--- /dev/null
++++ b/pkgs/by-name/sn/snowmachine/package.nix
+@@ -0,0 +1,25 @@
++{ python3Packages, lib, fetchPypi }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "snowmachine";
++  version = "2.0.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256:119e6da12f430af1519f1a9f091b77b7676c7a9dbeaab6616cb196fe793d8e61";
++  };
++
++  propagatedBuildInputs = with python3Packages; [ click colorama hatchling ];
++
++  doCheck = false;
++  pythonImportsCheck = [ "snowmachine" ];
++
++  meta = with lib; {
++    description = "A python script that will make your terminal snow";
++    homepage = "https://github.com/sontek/snowmachine";
++    mainProgram = "snowmachine";
++    license = with licenses; [ bsd3 ];
++    maintainers = with maintainers; [ djanatyn ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 886cda6033ce..7ad98d217518 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41684,8 +41684,6 @@ with pkgs;
+ 
+   snowsql = callPackage ../applications/misc/snowsql { };
+ 
+-  snowmachine = python3Packages.callPackage ../applications/misc/snowmachine { };
+-
+   sidequest = callPackage ../applications/misc/sidequest { };
+ 
+   maphosts = callPackage ../tools/networking/maphosts { };

@@ -1,41 +1,45 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "Julian Stecklina" <js@alien8.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux: remove unused features
-Date: Fri, 01 Dec 2023 11:14:30 +0000
-Message-ID: <271420.patch.73f2e124d7fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doc: remove misleading kernel.features explanation
+Date: Fri, 01 Dec 2023 11:14:31 +0000
+Message-ID: <271420.patch.6eaa59a6bdda@nixpkgs.nixlore.dev>
 In-Reply-To: <271420@nixpkgs.nixlore.dev>
 References: <271420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271420/commits/73f2e124d7fef2e93dcfc9df160aa81200aee7df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271420/commits/6eaa59a6bdda5c9f8707d47f4909afd62edc6bb7
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+At this point kernel.features is more of an implementation detail and
+normal users should not come into contact with it.
 ---
- pkgs/os-specific/linux/kernel/generic.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ doc/packages/linux.section.md | 14 --------------
+ 1 file changed, 14 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index df67005dd816..27d744c1ab77 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -37,7 +37,7 @@
-   modDirVersion ? null
+diff --git a/doc/packages/linux.section.md b/doc/packages/linux.section.md
+index 0edf40043361..4c3b2a3b132a 100644
+--- a/doc/packages/linux.section.md
++++ b/doc/packages/linux.section.md
+@@ -12,20 +12,6 @@ Both functions have an argument `kernelPatches` which should be a list of `{name
  
- , # An attribute set whose attributes express the availability of
--  # certain features in this kernel.  E.g. `{iwlwifi = true;}'
-+  # certain features in this kernel.  E.g. `{ia32Emulation = true;}'
-   # indicates a kernel that provides Intel wireless support.  Used in
-   # NixOS to implement kernel-specific behaviour.
-   features ? {}
-@@ -89,9 +89,7 @@ let
+ The kernel derivation created with `pkgs.buildLinux` exports an attribute `features` specifying whether optional functionality is or isn’t enabled. This is used in NixOS to implement kernel-specific behaviour.
  
-   # Combine the `features' attribute sets of all the kernel patches.
-   kernelFeatures = lib.foldr (x: y: (x.features or {}) // y) ({
--    iwlwifi = true;
-     efiBootStub = true;
--    needsCifsUtils = true;
-     netfilterRPFilter = true;
-     ia32Emulation = true;
-   } // features) kernelPatches;
+-:::{.example #ex-skip-package-from-kernel-feature}
+-
+-# Skipping an external package because of a kernel feature
+-
+-For instance, if the kernel has the `iwlwifi` feature (i.e., has built-in support for Intel wireless chipsets), then NixOS doesn’t have to build the external `iwlwifi` package:
+-
+-```nix
+-modulesTree = [kernel]
+-  ++ pkgs.lib.optional (!kernel.features ? iwlwifi) kernelPackages.iwlwifi
+-  ++ ...;
+-```
+-
+-:::
+-
+ If you are using a kernel packaged in Nixpkgs, you can customize it by overriding its arguments. For details on how each argument affects the generated kernel, refer to [the `pkgs.buildLinux` source code](https://github.com/NixOS/nixpkgs/blob/d77bda728d5041c1294a68fb25c79e2d161f62b9/pkgs/os-specific/linux/kernel/generic.nix).
+ 
+ :::{.example #ex-overriding-kernel-derivation}

@@ -1,32 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Versions of Nix >= 2.4 disappear from nixpkgs frequently
-Date: Fri, 01 Dec 2023 00:11:13 +0000
-Message-ID: <271321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fpdf2: init at 2.7.6
+Date: Fri, 01 Dec 2023 00:13:16 +0000
+Message-ID: <271076.c1835010575@nixpkgs.nixlore.dev>
+In-Reply-To: <271076@nixpkgs.nixlore.dev>
+References: <271076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271321
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271076#issuecomment-1835010575
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migration of
 
-- https://github.com/NixOS/nix/issues/9419
+> That's informative! Thanks!
+> Would you mind if I use your version
 
-which I was told belonged in the nixpkgs issuetracker.
+Yeah, for sure, go ahead
 
----
+> ## I have a few questions:
+> 
+> - Is this for disabling filesystem tests?
+> ```nix
+>   postPatch = ''
+>     substituteInPlace setup.cfg \
+>       --replace "--cov=fpdf --cov-report=xml" ""
+>   '';
+> ```
 
-In
+This disables the need to have `pytest-cov` in our dependencies (as we don't need coverage info of the tests)
+Speaking of: I forgot to take out `pytest-cov` from the top of the file...
 
-- https://github.com/NixOS/nix/issues/9412
+> - is `disabledTestPaths` for disabling whole test files and/or directories with test files and is `disabledTests` for specific test functions only?
 
-@RaitoBezarius asked what regressions still exist, relative to Nix 2.3.16.  I would like to add this one: `nix_2_3` has been continuously available in nixpkgs for years, whereas all the other versions seem to appear and disappear at random intervals.
+Yup, thats right
 
-This unstable availability can be considered a regression relative to the 2.3.x series.
+> - and did you manually check each test to determine which tests are pure?
 
-:warning: Please note that this issue is not asking that **every** >=2.4 version be prevented from randomly disappearing.  It simply asks that **at least one designated** such version be non-disappearable if we are seeking parity with what Nix 2.3.x offers.
+I went by the error messages pytest gave me during checkPhase (this is also how I got the packages for nativeCheckInputs)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/271321
+I also did some searching in the code on GitHub, but I can't be sure I got everything. Please do check whether those disabled tests are also broken for you too.
+You can never be 100% sure that everything is "pure", but if it works for a few people and OfBorg, you can be pretty sure, you got it 99% right

@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: init at 0.32.0
-Date: Fri, 01 Dec 2023 21:52:09 +0000
-Message-ID: <265288.r1760614053@nixpkgs.nixlore.dev>
-In-Reply-To: <265288@nixpkgs.nixlore.dev>
-References: <265288@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 22:16:34 +0000
+Message-ID: <265288.rc1412620383@nixpkgs.nixlore.dev>
+In-Reply-To: <265288.rc1412602716@nixpkgs.nixlore.dev>
+References: <265288@nixpkgs.nixlore.dev> <265288.rc1412602716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265288#pullrequestreview-1760614053
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265288#discussion_r1412620383
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure why ofborg fails. In question try rebasing but this should be fixed before merging.
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +          repo = "hy3";
+> +          rev = "hl${hyprland.version}";
+> +          hash = "sha256-j49bEOLjBa1CH2gTwM+A2Edrw/GspE2m8q1teAn6SuQ=";
+> +        };
+> +
+> +        nativeBuildInputs = [ cmake pkg-config ];
+> +
+> +        cmakeBuildType = "Release";
+
+fixed

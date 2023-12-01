@@ -1,27 +1,32 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] treewide: depend on `shutdown.target` if `DefaultDependencies=no` in almost every case
-Date: Fri, 01 Dec 2023 06:52:12 +0000
-Message-ID: <271326.rc1411681628@nixpkgs.nixlore.dev>
-In-Reply-To: <271326.rc1411458671@nixpkgs.nixlore.dev>
-References: <271326@nixpkgs.nixlore.dev> <271326.rc1411458671@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2023-12-01
+Date: Fri, 01 Dec 2023 06:52:43 +0000
+Message-ID: <271377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271326#discussion_r1411681628
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -1408,9 +1408,11 @@ in
-> [...]
->      systemd.services.domainname = lib.mkIf (cfg.domain != null) {
->        wantedBy = [ "sysinit.target" ];
-> -      before = [ "sysinit.target" ];
-> +      before = [ "sysinit.target" "shutdown.target" ];
-> +      conflicts = [ "shutdown.target" ];
->        unitConfig.DefaultDependencies = false;
->        serviceConfig.ExecStart = ''${pkgs.nettools}/bin/domainname "${cfg.domain}"'';
-> +      serviceConfig.Type = "oneshot";
+The first past-23.11 iteration.
 
-Only if it makes sense. I don't really know anything about this service. Should it be considered present from the completion of this service? Like, is there a reason to consider it running, or is there a stop procedure when the system shuts down?
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/263535
+- - - 
+##### Mass breakages
+(will be edited based on progress)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271377
+base-commit: 306b3a15bcab67a598ff4a97c319bdc736930310

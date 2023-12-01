@@ -1,196 +1,53 @@
-From: "Gustavo Coutinho de Souza" <dev@onemoresuza.mailer.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] hare: unstable-2023-10-23 -> unstable-2023-11-27
-Date: Fri, 01 Dec 2023 16:23:55 +0000
-Message-ID: <271476.patch.a47d6e0fd6ed@nixpkgs.nixlore.dev>
-In-Reply-To: <271476@nixpkgs.nixlore.dev>
-References: <271476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/README.md: base32 hash -> SRI formatted hash encoded with base64
+Date: Fri, 01 Dec 2023 16:24:26 +0000
+Message-ID: <271477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476/commits/a47d6e0fd6edf862d53ea8554a181f810acb21b5
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271477
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And also:
-- move platform and arch to outer let-in
-- patch tzdata paths to use the nix store
-- set `outputs` to `[ "out" "man" ]`
-- append `nixpkgs` `hare version`'s output
-- compact `postFixup` phase
-- rework description
-- move `binutils-unwrapped` only to `buildInputs`
+updated the references to base32 hash to SRI formatted hash encoded with base64. the wording is taken from `nix-hash --help`.
 
-[1]: https://nixpk.gs/pr-tracker.html?pr=265124
+testing: copy pasted `nix-hash --type sha256 --to-sri HASH` replaced hash with a sha256 hash and verified correct sri formated hash generated.
+
+verified `nix-prefetch-github` returns sri formated hashes encoded with base64.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/by-name/ha/hare/001-tzdata.patch | 28 +++++++++
- pkgs/by-name/ha/hare/package.nix      | 85 ++++++++++++---------------
- 2 files changed, 66 insertions(+), 47 deletions(-)
- create mode 100644 pkgs/by-name/ha/hare/001-tzdata.patch
-
-diff --git a/pkgs/by-name/ha/hare/001-tzdata.patch b/pkgs/by-name/ha/hare/001-tzdata.patch
-new file mode 100644
-index 000000000000..bb510514eb53
---- /dev/null
-+++ b/pkgs/by-name/ha/hare/001-tzdata.patch
-@@ -0,0 +1,28 @@
-+diff --git a/time/chrono/+freebsd.ha b/time/chrono/+freebsd.ha
-+index 26d78ab1..6861bfe8 100644
-+--- a/time/chrono/+freebsd.ha
-++++ b/time/chrono/+freebsd.ha
-+@@ -2,7 +2,7 @@
-+ // (c) Hare authors <https://harelang.org>
-+ 
-+ def LOCALTIME_PATH: str = "/etc/localtime";
-+-def ZONEINFO_PREFIX: str = "/usr/share/zoneinfo/";
-++def ZONEINFO_PREFIX: str = "@tzdata@/share/zoneinfo/";
-+ 
-+ // The filepath of the system's "leap-seconds.list" file, which contains UTC/TAI
-+ // leap second data.
-+diff --git a/time/chrono/+linux.ha b/time/chrono/+linux.ha
-+index 600f606c..8d5617e2 100644
-+--- a/time/chrono/+linux.ha
-++++ b/time/chrono/+linux.ha
-+@@ -2,8 +2,8 @@
-+ // (c) Hare authors <https://harelang.org>
-+ 
-+ def LOCALTIME_PATH: str = "/etc/localtime";
-+-def ZONEINFO_PREFIX: str = "/usr/share/zoneinfo/";
-++def ZONEINFO_PREFIX: str = "@tzdata@/share/zoneinfo/";
-+ 
-+ // The filepath of the system's "leap-seconds.list" file, which contains UTC/TAI
-+ // leap second data.
-+-export def UTC_LEAPSECS_FILE: str = "/usr/share/zoneinfo/leap-seconds.list";
-++export def UTC_LEAPSECS_FILE: str = "@tzdata@/share/zoneinfo/leap-seconds.list";
-diff --git a/pkgs/by-name/ha/hare/package.nix b/pkgs/by-name/ha/hare/package.nix
-index a78b3706f678..c509955c6f09 100644
---- a/pkgs/by-name/ha/hare/package.nix
-+++ b/pkgs/by-name/ha/hare/package.nix
-@@ -6,26 +6,40 @@
- , makeWrapper
- , qbe
- , scdoc
-+, tzdata
-+, substituteAll
- }:
- 
- let
-   # We use harec's override of qbe until 1.2 is released, but the `qbe` argument
-   # is kept to avoid breakage.
-   qbe = harec.qbeUnstable;
-+  # https://harelang.org/platforms/
-+  arch = stdenv.hostPlatform.uname.processor;
-+  platform = lib.strings.toLower stdenv.hostPlatform.uname.system;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hare";
--  version = "unstable-2023-10-23";
-+  version = "unstable-2023-11-27";
-+
-+  outputs = [ "out" "man" ];
- 
-   src = fetchFromSourcehut {
-     owner = "~sircmpwn";
-     repo = "hare";
--    rev = "1048620a7a25134db370bf24736efff1ffcb2483";
--    hash = "sha256-slQPIhrcM+KAVAvjuRnqNdEAEr4Xa4iQNVEpI7Wl+Ks=";
-+    rev = "d94f355481a320fb2aec13ef62cb3bfe2416f5e4";
-+    hash = "sha256-Mpl3VO4xvLCKHeYr/FPuS6jl8CkyeqDz18mQ6Zv05oc=";
-   };
- 
-+  patches = [
-+    # Replace FHS paths with nix store
-+    (substituteAll {
-+      src = ./001-tzdata.patch;
-+      inherit tzdata;
-+    })
-+  ];
-+
-   nativeBuildInputs = [
--    binutils-unwrapped
-     harec
-     makeWrapper
-     qbe
-@@ -36,62 +50,39 @@ stdenv.mkDerivation (finalAttrs: {
-     binutils-unwrapped
-     harec
-     qbe
-+    tzdata
-   ];
- 
--  # Append the distribution name to the version
--  env.LOCALVER = "nix";
-+  makeFlags = [
-+    "HARECACHE=.harecache"
-+    "PREFIX=${builtins.placeholder "out"}"
-+    "PLATFORM=${platform}"
-+    "ARCH=${arch}"
-+  ];
- 
--  configurePhase =
--    let
--      # https://harelang.org/platforms/
--      arch =
--        if stdenv.isx86_64 then "x86_64"
--        else if stdenv.isAarch64 then "aarch64"
--        else if stdenv.hostPlatform.isRiscV && stdenv.is64bit then "riscv64"
--        else "unsupported";
--      platform =
--        if stdenv.isLinux then "linux"
--        else if stdenv.isFreeBSD then "freebsd"
--        else "unsupported";
--    in
--    ''
--      runHook preConfigure
-+  enableParallelBuilding = true;
- 
--      cp config.example.mk config.mk
--      makeFlagsArray+=(
--        PREFIX="${builtins.placeholder "out"}"
--        HARECACHE="$(mktemp -d --tmpdir harecache.XXXXXXXX)"
--        BINOUT="$(mktemp -d --tmpdir bin.XXXXXXXX)"
--        PLATFORM="${platform}"
--        ARCH="${arch}"
--      )
-+  # Append the distribution name to the version
-+  env.LOCALVER = "nixpkgs";
- 
--      runHook postConfigure
--    '';
-+  strictDeps = true;
- 
-   doCheck = true;
- 
--  postFixup =
--    let
--      binPath = lib.makeBinPath [
--        binutils-unwrapped
--        harec
--        qbe
--      ];
--    in
--    ''
--      wrapProgram $out/bin/hare --prefix PATH : ${binPath}
--    '';
-+  preConfigure = ''
-+    ln -s config.example.mk config.mk
-+  '';
- 
--  setupHook = ./setup-hook.sh;
-+  postFixup = ''
-+    wrapProgram $out/bin/hare \
-+      --prefix PATH : ${lib.makeBinPath [binutils-unwrapped harec qbe]}
-+  '';
- 
--  strictDeps = true;
--  enableParallelBuilding = true;
-+  setupHook = ./setup-hook.sh;
- 
-   meta = {
-     homepage = "https://harelang.org/";
--    description =
--      "A systems programming language designed to be simple, stable, and robust";
-+    description = "Systems programming language designed to be simple, stable, and robust";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ onemoresuza ];
-     mainProgram = "hare";
+GitHub: https://github.com/NixOS/nixpkgs/pull/271477
+base-commit: 4052ea54b7761120c99fd144b0671f5615283dcf

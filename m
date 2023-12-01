@@ -1,17 +1,17 @@
-From: "evan-goode" <evan-goode@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pollymc: init at 8.0
-Date: Fri, 01 Dec 2023 17:34:52 +0000
-Message-ID: <270815.c1836513808@nixpkgs.nixlore.dev>
-In-Reply-To: <270815@nixpkgs.nixlore.dev>
-References: <270815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Systemd netboot
+Date: Fri, 01 Dec 2023 18:26:03 +0000
+Message-ID: <270611.c1836581559@nixpkgs.nixlore.dev>
+In-Reply-To: <270611@nixpkgs.nixlore.dev>
+References: <270611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270815#issuecomment-1836513808
-X-GitHub-Login: evan-goode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270611#issuecomment-1836581559
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like you copied the PrismLauncher derivation and just made some minor changes to it. Maybe it would be better if there was a base which contains the common code between PrismLauncher and PollyMC to avoid duplication ? This would also allow to easily bring back old PolyMC into nixpkgs.
+> The point is that you're using `depends` wrong. It should be a list of stage 2 paths. NixOS is supposed to take care of prepending the stage 1 `/sysroot` / `/mnt-root` for you. This is for `depends` though, not the overlay mount options. What you've done will necessarily depend on `/sysroot/sysroot/foo` instead, once `depends` is implemented for systemd; which, I might add, it is not, so this misuse of `depends` isn't even doing anything.
 
-I think sharing code between the derivations might be more trouble than it's worth. PollyMC is a small project compared to Prism Launcher, so I don't want to make their maintainers maintain a more complex derivation just for us. And while PollyMC is close to upstream, it has its own release cycle. If, for example, Prism Launcher releases 9.0 and rewrites their whole build system and adds some dependencies, PollyMC will still be on 8.0 and will need to use the old build process.
+@ElvishJerricco Right, `depends` doesn't need to be changed. I dropped that.

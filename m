@@ -1,19 +1,23 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docs: improve source highlighting
-Date: Fri, 01 Dec 2023 22:20:58 +0000
-Message-ID: <271495.r1760645823@nixpkgs.nixlore.dev>
-In-Reply-To: <271495@nixpkgs.nixlore.dev>
-References: <271495@nixpkgs.nixlore.dev>
+Subject: Re: Package request: bob (neovim)
+Date: Fri, 01 Dec 2023 22:21:55 +0000
+Message-ID: <271480.c1836858691@nixpkgs.nixlore.dev>
+In-Reply-To: <271480@nixpkgs.nixlore.dev>
+References: <271480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271495#pullrequestreview-1760645823
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271480#issuecomment-1836858691
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks like the lock file wasn't updated on a while, I opened a PR:
 
-Looks good! What options do we have for a "regular" package? In any case, seems good enough as it is for now.
+https://github.com/neovim/neovim/pull/26355
 
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+You can test it with my fork:
+
+```
+nix run 'github:jlesquembre/neovim?dir=contrib' -- --version
+```

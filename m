@@ -1,31 +1,50 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.csound-expression-typed: unbreak
-Date: Fri, 01 Dec 2023 22:49:11 +0000
-Message-ID: <271229.c1836881367@nixpkgs.nixlore.dev>
-In-Reply-To: <271229@nixpkgs.nixlore.dev>
-References: <271229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libadwaita: 1.4.0 -> 1.4.1
+Date: Fri, 01 Dec 2023 22:49:55 +0000
+Message-ID: <271542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271229#issuecomment-1836881367
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271542
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To the matter on hand: You are right a change to hackage-packages.nix is not feasible. We do this with overrides. Have a look at configuration-common.nix for tons of examples.
+## Description of changes
+Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.4.0...1.4.1
 
-Thanks, exactly what I was looking for.
+Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.4.1/NEWS
 
-> Secondly, we really don’t like shipping our own patches in nixpkgs. And your patch is huuuuge and it seems to contain tons of changes which are not required to make the package build.
+## Things done
 
-It became very huge because I diffed the git version to the hackage version, and both platforms use different line endings.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> We should really find a better solution than that. Is there no chance that we can get a new upstream release?
+### Priorities
 
-The override approach allowed me to point to the git source instead of using a patch.
+Add a :+1: [reaction] to [pull requests you find important].
 
-The compilation problem on recent GHC versions has been fixed upstream more than a year ago (https://github.com/spell-music/csound-expression/pull/68).
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-By now, the known ways to use the package are building from git or downgrading GHC.
-
-Considering that nothing happens on hackage for such a long time, I think it's reasonable to provide a way for users to use the software again, which can of course be removed once hackage ships a working version.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271542
+base-commit: b47ec406f29dbed4efb34871750704728339a234

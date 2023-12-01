@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadow: 4.14.1 -> 4.14.2
-Date: Fri, 01 Dec 2023 00:48:24 +0000
-Message-ID: <264349.merged.1701391704@nixpkgs.nixlore.dev>
-In-Reply-To: <264349@nixpkgs.nixlore.dev>
-References: <264349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/guix: init
+Date: Fri, 01 Dec 2023 08:13:23 +0000
+Message-ID: <264331.r1759241766@nixpkgs.nixlore.dev>
+In-Reply-To: <264331@nixpkgs.nixlore.dev>
+References: <264331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264349
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264331#pullrequestreview-1759241766
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5f3a2d687ef2b9b04184062f899a881851b07747.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

@@ -1,19 +1,25 @@
-From: "c4710n" <c4710n@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] beamPackages.mixRelease: deterministic erlang builds
-Date: Fri, 01 Dec 2023 01:53:43 +0000
-Message-ID: <271288.c1835285523@nixpkgs.nixlore.dev>
-In-Reply-To: <271288@nixpkgs.nixlore.dev>
-References: <271288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: Resolve mktemp and rm path before resetting $PATH
+Date: Fri, 01 Dec 2023 01:53:45 +0000
+Message-ID: <271159.c1835285558@nixpkgs.nixlore.dev>
+In-Reply-To: <271159@nixpkgs.nixlore.dev>
+References: <271159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271288#issuecomment-1835285523
-X-GitHub-Login: c4710n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271159#issuecomment-1835285558
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @mattpolzin, I just tested your code in [the branch `test-beamPackages-mixRelease-deterministic` of `plastic-gun/nix-mix-release-unwanted-references` repo](https://github.com/plastic-gun/nix-mix-release-unwanted-references/tree/test-beamPackages-mixRelease-deterministic).
+Please consider this solution instead:
 
-It works for all the `.beam` files built by mixRelease. This is great!
+- https://github.com/NixOS/nixpkgs/pull/271339/commits/baa7dfd14770b14a8d22e619cbf90a948bb6f7c0
 
-> But it does not work for Elixir itself, we should also build Elixir in the deterministic way.
+From PR
+
+- https://github.com/NixOS/nixpkgs/pull/271339
+
+which includes
+
+- https://github.com/NixOS/nixpkgs/pull/266838

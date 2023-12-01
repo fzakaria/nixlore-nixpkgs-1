@@ -1,50 +1,86 @@
-From: "lcscosta" <lcscosta@users.noreply.github.com>
+From: "lcscosta" <lcscosta@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] en-croissant: init at 0.9.2
-Date: Fri, 01 Dec 2023 17:43:29 +0000
-Message-ID: <271493@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] en-croissant: init at 0.7.1
+Date: Fri, 01 Dec 2023 17:43:30 +0000
+Message-ID: <271493.patch.bfe273b02ea4@nixpkgs.nixlore.dev>
+In-Reply-To: <271493@nixpkgs.nixlore.dev>
+References: <271493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271493/commits/bfe273b02ea43a750416ce5f932116df45ed11f9
 X-GitHub-Login: lcscosta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added the [en-croissant](https://www.encroissant.org/) a Modern Chess Database .
-This is an app built with [Tauri](https://github.com/tauri-apps/tauri).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271493
-base-commit: 786100e12d24e50888986a553a26a60bbd484f01
+ pkgs/games/en-croissant/default.nix | 46 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/games/en-croissant/default.nix
+
+diff --git a/pkgs/games/en-croissant/default.nix b/pkgs/games/en-croissant/default.nix
+new file mode 100644
+index 000000000000..fcfd407d8615
+--- /dev/null
++++ b/pkgs/games/en-croissant/default.nix
+@@ -0,0 +1,46 @@
++{ stdenv
++, lib
++, dpkg
++, fetchurl
++, autoPatchelfHook
++, wrapGAppsHook
++, webkitgtk
++, libsoup
++, openssl_1_1
++}:
++
++stdenv.mkDerivation rec {
++  name = "en-croissant";
++  version = "0.7.1";
++
++  src = fetchurl {
++    url = "https://github.com/franciscoBSalgueiro/en-croissant/releases/download/v${version}/en-croissant_${version}_amd64.deb";
++    sha256 = "1lrl0pg0aihx87yqygfailbf9n9ra1l0a7zg40j36c92h8k0zmcb";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++  ];
++
++  buildInputs = [
++    openssl_1_1
++    libsoup
++    webkitgtk
++    wrapGAppsHook
++  ];
++
++  unpackCmd = "dpkg-deb -x $curSrc source";
++
++  installPhase = "mv usr $out";
++
++  meta = with lib; {
++    description = "A Modern Chess Database";
++    homepage = "https://github.com/franciscoBSalgueiro/en-croissant/";
++    maintainers = [ maintainers.lcscosta ];
++    license = licenses.mit;
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    platforms = platforms.linux;
++    mainProgram = "en-croissant";
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5404a77beab0..e41e8b125533 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37738,6 +37738,8 @@ with pkgs;
+ 
+   EmptyEpsilon = callPackage ../games/empty-epsilon { };
+ 
++  en-croissant = callPackage ../games/en-croissant { };
++
+   endgame-singularity = callPackage ../games/endgame-singularity { };
+ 
+   endless-sky = callPackage ../games/endless-sky { };

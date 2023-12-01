@@ -1,15 +1,15 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Resolve mktemp and rm path before resetting $PATH
-Date: Fri, 01 Dec 2023 07:19:15 +0000
-Message-ID: <271159.closed.1701415155@nixpkgs.nixlore.dev>
-In-Reply-To: <271159@nixpkgs.nixlore.dev>
-References: <271159@nixpkgs.nixlore.dev>
+Subject: Re: `nix-config.drv` fails to build with nix from master
+Date: Fri, 01 Dec 2023 07:31:46 +0000
+Message-ID: <271146.c1835612714@nixpkgs.nixlore.dev>
+In-Reply-To: <271146@nixpkgs.nixlore.dev>
+References: <271146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271159
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271146#issuecomment-1835612714
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Uh, I though deprecated aliases were only throwing a warning, not a hard error. @nixos/nix-team is that really the behaviour we want?

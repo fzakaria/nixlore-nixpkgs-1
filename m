@@ -1,35 +1,84 @@
 From: "NinjaFB" <oscar@oronberg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ninjafb
-Date: Fri, 01 Dec 2023 11:21:29 +0000
-Message-ID: <271424.patch.5f4a326244e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kalgebra: init at 23.08.3
+Date: Fri, 01 Dec 2023 11:21:30 +0000
+Message-ID: <271424.patch.44d6d9ff6a2d@nixpkgs.nixlore.dev>
 In-Reply-To: <271424@nixpkgs.nixlore.dev>
 References: <271424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271424/commits/5f4a326244e68adcf1ad27b1eb9a8b3dd15f2423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271424/commits/44d6d9ff6a2d7ec65d0bd5174ee7bd09d94352f1
 X-GitHub-Login: NinjaFB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/kde/default.nix  |  1 +
+ pkgs/applications/kde/kalgebra.nix | 46 ++++++++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/kde/kalgebra.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1abc5c1d9c2e..6fb74068bd66 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13094,6 +13094,12 @@
-       fingerprint = "9B1A 7906 5D2F 2B80 6C8A  5A1C 7D2A CDAF 4653 CF28";
-     }];
-   };
-+  ninjafb = {
-+    email = "oscar@oronberg.com";
-+    github = "NinjaFB";
-+    githubId = 54169044;
-+    name = "NinjaFB";
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 32d1e71facf0..ab2c10d15779 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -101,6 +101,7 @@ let
+       kaccounts-providers = callPackage ./kaccounts-providers.nix {};
+       kaddressbook = callPackage ./kaddressbook.nix {};
+       kalarm = callPackage ./kalarm.nix {};
++      kalgebra = callPackage ./kalgebra.nix {};
+       merkuro = callPackage ./merkuro.nix {};
+       kalzium = callPackage ./kalzium.nix {};
+       kamoso = callPackage ./kamoso.nix {};
+diff --git a/pkgs/applications/kde/kalgebra.nix b/pkgs/applications/kde/kalgebra.nix
+new file mode 100644
+index 000000000000..ed1b0b567e0b
+--- /dev/null
++++ b/pkgs/applications/kde/kalgebra.nix
+@@ -0,0 +1,46 @@
++{ mkDerivation
++, lib
++, extra-cmake-modules
++, kdoctools
++, analitza
++, ki18n
++, kinit
++, kirigami2
++, kconfigwidgets
++, kwidgetsaddons
++, kio
++, kxmlgui
++, qtwebengine
++, plasma-framework
++}:
++
++mkDerivation {
++  pname = "kalgebra";
++
++  outputs = [ "out" "dev" ];
++
++  nativeBuildInputs = [
++    extra-cmake-modules
++    kdoctools
++  ];
++
++  buildInputs = [
++    ki18n
++    analitza
++    kinit
++    kirigami2
++    kconfigwidgets
++    kwidgetsaddons
++    kio
++    kxmlgui
++    qtwebengine
++    plasma-framework
++  ];
++
++  meta = {
++    homepage = "https://apps.kde.org/kalgebra/";
++    description = "A 2D and 3D Graph Calculator";
++    license = with lib.licenses; [ gpl2Plus ];
++    maintainers = with lib.maintainers; [ ninjafb ];
 +  };
-   nintron = {
-     email = "nintron@sent.com";
-     github = "Nintron27";
++}

@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.downloader-cli: 0.3.3 -> 0.3.4
-Date: Fri, 01 Dec 2023 01:37:24 +0000
-Message-ID: <271337.patch.dc592d4c22ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.downloader-cli: add changelog to meta
+Date: Fri, 01 Dec 2023 01:37:25 +0000
+Message-ID: <271337.patch.c2e660173d73@nixpkgs.nixlore.dev>
 In-Reply-To: <271337@nixpkgs.nixlore.dev>
 References: <271337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271337/commits/dc592d4c22ed7bb4cced11b57cedb272fdf229cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271337/commits/c2e660173d734b6bc10b9a3995b2a6013ec3bda3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/downloader-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/downloader-cli/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/downloader-cli/default.nix b/pkgs/development/python-modules/downloader-cli/default.nix
-index 40cfd888a5d4..01415dc68d08 100644
+index 01415dc68d08..e6334daff641 100644
 --- a/pkgs/development/python-modules/downloader-cli/default.nix
 +++ b/pkgs/development/python-modules/downloader-cli/default.nix
-@@ -7,7 +7,7 @@
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "downloader-cli";
--  version = "0.3.3";
-+  version = "0.3.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,8 +15,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "deepjyoti30";
-     repo = pname;
--    rev = version;
--    hash = "sha256-Dl5XIvdZInz+edL9uQv7V6Kc6FB+7hFAGe/nybnqvQU=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-E2K3n9qCQofm4gXu1l7/0iMoJsniuzhsBUplr4aZ39s=";
+-    repo = pname;
++    repo = "downloader-cli";
+     rev = "refs/tags/${version}";
+     hash = "sha256-E2K3n9qCQofm4gXu1l7/0iMoJsniuzhsBUplr4aZ39s=";
    };
- 
-   propagatedBuildInputs = [
+@@ -33,6 +33,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Downloader with an awesome customizable progressbar";
+     homepage = "https://github.com/deepjyoti30/downloader-cli";
++    changelog = "https://github.com/deepjyoti30/downloader-cli/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ j0hax ];
+   };

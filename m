@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] snowmachine: 1.0.1 -> 2.0.1
-Date: Fri, 01 Dec 2023 03:32:55 +0000
-Message-ID: <271347.rc1411562539@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 03:36:31 +0000
+Message-ID: <271347.rc1411564123@nixpkgs.nixlore.dev>
 In-Reply-To: <271347.patch.faf5bc67d7a0@nixpkgs.nixlore.dev>
 References: <271347@nixpkgs.nixlore.dev> <271347.patch.faf5bc67d7a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271347#discussion_r1411562539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271347#discussion_r1411564123
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/sn/snowmachine/package.nix b/pkgs/by-name/sn/snowmachine/package.nix
 > @@ -1,16 +1,16 @@
-> [...]
-> -  version = "1.0.1";
-> +  version = "2.0.1";
-> +  pyproject = true;
->  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "1v385hhxy2a8vx5p0fhn0di8l4qfpb0a86j6nwsg0aw6ngb09qf1";
-> +    sha256 = "119e6da12f430af1519f1a9f091b77b7676c7a9dbeaab6616cb196fe793d8e61";
+> -{ buildPythonPackage, lib, click, colorama, fetchPypi, setuptools-git }:
+> +{ buildPythonPackage, lib, click, colorama, hatchling, fetchPypi, setuptools-git }:
 
-```suggestion
-    hash = "119e6da12f430af1519f1a9f091b77b7676c7a9dbeaab6616cb196fe793d8e61";
-```
-
-you will also need to change to SRI hash notation
+`setuptools-git` is unused

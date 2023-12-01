@@ -1,55 +1,85 @@
-From: "SMFloris" <SMFloris@users.noreply.github.com>
+From: "Floris Stoica" <floris@nusunt.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] c3c: unstable-2021-07-30 -> 0.5.5
-Date: Fri, 01 Dec 2023 22:06:52 +0000
-Message-ID: <271534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] c3c: unstable-2021-07-30 -> 0.5.5
+Date: Fri, 01 Dec 2023 22:06:53 +0000
+Message-ID: <271534.patch.a9c6372eba7a@nixpkgs.nixlore.dev>
+In-Reply-To: <271534@nixpkgs.nixlore.dev>
+References: <271534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271534/commits/a9c6372eba7a2bbf72d93299d17c00148f873e43
 X-GitHub-Login: SMFloris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Update c3c compiler to the newest released stable version.
-
-## Description of changes
-
-Updated the package to the latest upstream stable version.
-
-Added a patch in order for CMake to be able to find the ldd libs since on Nix the ldd lib is split from the llvm libs.
-
-[Latest changelog of the c3c compiler](https://github.com/c3lang/c3c/releases/tag/release_0.5)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271534
-base-commit: f5710818997d3d517521bd79348f92e546bb7bbe
+ pkgs/development/compilers/c3c/default.nix | 33 +++++++++++++++-------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/compilers/c3c/default.nix b/pkgs/development/compilers/c3c/default.nix
+index b68ffc045f64..4310ad931792 100644
+--- a/pkgs/development/compilers/c3c/default.nix
++++ b/pkgs/development/compilers/c3c/default.nix
+@@ -3,38 +3,51 @@
+ , fetchFromGitHub
+ , cmake
+ , python3
++, curl
++, libxml2
++, libffi
++, xar
+ }:
+ 
+ llvmPackages.stdenv.mkDerivation rec {
+   pname = "c3c";
+-  version = "unstable-2021-07-30";
++  version = "0.5.5";
+ 
+   src = fetchFromGitHub {
+     owner = "c3lang";
+     repo = pname;
+-    rev = "2246b641b16e581aec9059c8358858e10a548d94";
+-    sha256 = "VdMKdQsedDQCnsmTxO4HnBj5GH/EThspnotvrAscSqE=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-iOljE1BRVc92NJZj+nr1G6KkBTCwJEUOadXHUDNoPGk=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "\''${LLVM_LIBRARY_DIRS}" "${llvmPackages.lld.lib}/lib ${llvmPackages.llvm.lib}/lib"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++  ];
+ 
+   buildInputs = [
+     llvmPackages.llvm
+     llvmPackages.lld
++    curl
++    libxml2
++    libffi
++  ] ++ lib.optionals llvmPackages.stdenv.isDarwin [
++    xar
+   ];
+ 
+   nativeCheckInputs = [ python3 ];
+ 
+-  doCheck = true;
++  doCheck = llvmPackages.stdenv.system == "x86_64-linux";
+ 
+   checkPhase = ''
++    runHook preCheck
+     ( cd ../resources/testproject; ../../build/c3c build )
+     ( cd ../test; python src/tester.py ../build/c3c test_suite )
+-  '';
+-
+-  installPhase = ''
+-    install -Dm755 c3c $out/bin/c3c
+-    cp -r lib $out
++    runHook postCheck
+   '';
+ 
+   meta = with lib; {

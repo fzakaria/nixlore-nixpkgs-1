@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-cli: 0.25.0 -> 0.25.1
-Date: Fri, 01 Dec 2023 15:12:53 +0000
-Message-ID: <271411.r1760013618@nixpkgs.nixlore.dev>
-In-Reply-To: <271411@nixpkgs.nixlore.dev>
-References: <271411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-cursors: init at unstable-2023-11-30
+Date: Fri, 01 Dec 2023 15:12:54 +0000
+Message-ID: <271281.rc1412231588@nixpkgs.nixlore.dev>
+In-Reply-To: <271281.patch.98c619e4174e@nixpkgs.nixlore.dev>
+References: <271281@nixpkgs.nixlore.dev> <271281.patch.98c619e4174e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271411#pullrequestreview-1760013618
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271281#discussion_r1412231588
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/material-cursors/package.nix b/pkgs/by-name/ma/material-cursors/package.nix
+> @@ -0,0 +1,44 @@
+> +{ lib, inkscape, xcursorgen, stdenvNoCC, fetchFromGitHub }:
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Placing these on separate lines gives better diffs
+```suggestion
+{ lib
+, stdenvNoCC
+, fetchFromGitHub
+, inkscape
+, xcursorgen
+}:
+```

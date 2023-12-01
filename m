@@ -1,12 +1,12 @@
 From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] csmash: init at 0.6.6
-Date: Fri, 01 Dec 2023 15:08:22 +0000
-Message-ID: <268627.rc1412226444@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 15:08:57 +0000
+Message-ID: <268627.rc1412227138@nixpkgs.nixlore.dev>
 In-Reply-To: <268627.patch.248de7d44d2c@nixpkgs.nixlore.dev>
 References: <268627@nixpkgs.nixlore.dev> <268627.patch.248de7d44d2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268627#discussion_r1412226444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268627#discussion_r1412227138
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,9 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/cs/csmash/package.nix b/pkgs/by-name/cs/csmash/package.nix
 > @@ -0,0 +1,54 @@
-> [...]
-> +  enableParallelBuilding = true;
-> +
-> +  meta = {
-> +    description = "Cannon Smash - a 3D table tennis game";
-> +    homepage = "https://cannonsmash.sourceforge.net";
-> +    license = lib.licenses.gpl2Plus;
-> +    maintainers = with lib.maintainers; [ alexoundos ];
-> +    platforms = lib.platforms.linux;
+> +{ lib
 
 ```suggestion
-    platforms = platforms.linux;
+{ lib
+, stdenv
 ```

@@ -1,49 +1,51 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.05] gitea: mark as insecure
-Date: Fri, 01 Dec 2023 23:43:57 +0000
-Message-ID: <271553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea: mark as insecure
+Date: Fri, 01 Dec 2023 23:43:58 +0000
+Message-ID: <271553.patch.393e70a0b959@nixpkgs.nixlore.dev>
+In-Reply-To: <271553@nixpkgs.nixlore.dev>
+References: <271553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271553/commits/393e70a0b959b77086e57e04e3c4d3df72b0ea8f
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Equivalent of #271199 for Gitea.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271553
-base-commit: b9fadb43409c5ded6afea9b16c91d4f318a3b2d2
+ .../version-management/gitea/default.nix      | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index 0b9e1a9d93ab..e4f987c65154 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -88,5 +88,28 @@ buildGoModule rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ disassembler kolaente ma27 techknowlogick ];
+     broken = stdenv.isDarwin;
++    knownVulnerabilities = [
++      ''
++        Gitea's API and web endpoints before version 1.20.5 are affected by multiple
++        critical security vulnerabilities.
++
++        Non-exhaustive list:
++         - reveal comments from issues and pull-requests from private repositories
++         - delete comments from issues and pull-requests
++         - get private release attachments
++         - delete releases and tags
++         - get ssh deployment keys (public key)
++         - get OAuth2 applications (except for the secret)
++         - 2FA not being enforced for the container registry login (docker login)
++
++        There isn't a clear way how to backport and validate all those fixes to the now EOL
++        Gitea 1.19.x and bumping the release from 1.19.x to 1.20.x is not possible due to
++        its breaking nature.
++        Given nixpkgs 23.11 has been released by now and nixpkgs 23.05 will reach EOL very
++        soon (2023-12-31), please update to nixpkgs 23.11 instead.
++
++        forgejo's blogpost on these issues: https://forgejo.org/2023-11-release-v1-20-5-1/#responsible-disclosure-to-gitea
++      ''
++    ];
+   };
+ }

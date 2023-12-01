@@ -1,12 +1,12 @@
 From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] csmash: init at 0.6.6
-Date: Fri, 01 Dec 2023 15:07:53 +0000
-Message-ID: <268627.rc1412225918@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 15:08:04 +0000
+Message-ID: <268627.rc1412226101@nixpkgs.nixlore.dev>
 In-Reply-To: <268627.patch.248de7d44d2c@nixpkgs.nixlore.dev>
 References: <268627@nixpkgs.nixlore.dev> <268627.patch.248de7d44d2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268627#discussion_r1412225918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268627#discussion_r1412226101
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cs/csmash/package.nix b/pkgs/by-name/cs/csmash/package.nix
 > @@ -0,0 +1,54 @@
 > [...]
-> +  env.NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
 > +
 > +  enableParallelBuilding = true;
 > +
@@ -23,7 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Cannon Smash - a 3D table tennis game";
 > +    homepage = "https://cannonsmash.sourceforge.net";
 > +    license = lib.licenses.gpl2Plus;
+> +    maintainers = with lib.maintainers; [ alexoundos ];
 
 ```suggestion
-    license = licenses.gpl2Plus;
+    maintainers = with maintainers; [ alexoundos ];
 ```

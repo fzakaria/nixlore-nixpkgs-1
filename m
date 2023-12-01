@@ -1,34 +1,39 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] plasma-hud: clean up src
-Date: Fri, 01 Dec 2023 16:32:01 +0000
-Message-ID: <271479.patch.45985a0cb2ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] plasma-hud: remove `with lib;`
+Date: Fri, 01 Dec 2023 16:32:02 +0000
+Message-ID: <271479.patch.37caa1334e45@nixpkgs.nixlore.dev>
 In-Reply-To: <271479@nixpkgs.nixlore.dev>
 References: <271479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271479/commits/45985a0cb2ea0b9ec99b7e76bd99d1aaef1d196b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271479/commits/37caa1334e45aaf3fc3f8f4809759813b9323a0a
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/plasma-hud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/plasma-hud/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/misc/plasma-hud/default.nix b/pkgs/misc/plasma-hud/default.nix
-index ed61a5821ca3..262a11d94d6a 100644
+index 262a11d94d6a..ce26b5e9e3be 100644
 --- a/pkgs/misc/plasma-hud/default.nix
 +++ b/pkgs/misc/plasma-hud/default.nix
-@@ -13,9 +13,9 @@ python3.pkgs.buildPythonApplication rec {
+@@ -43,12 +43,12 @@ python3.pkgs.buildPythonApplication rec {
+     runHook postInstall
+   '';
  
-   src = fetchFromGitHub {
-     owner = "Zren";
--    repo = pname;
-+    repo = "plasma-hud";
-     rev = version;
--    sha256 = "19vlc156jfdamw7q1pc78fmlf0h3sff5ar3di9j316vbb60js16l";
-+    hash = "sha256-1AQtgVlrmzBkim1kVZzTAwJHq0OH3YAPr6o5aUpgdKc=";
+-  meta = with lib;{
+-    license = licenses.gpl2Only;
++  meta = {
++    license = lib.licenses.gpl2Only;
+     homepage = "https://github.com/Zren/plasma-hud";
+-    platforms = platforms.unix;
++    platforms = lib.platforms.unix;
+     description = "Run menubar commands, much like the Unity 7 Heads-Up Display (HUD)";
+-    maintainers = with maintainers; [ pasqui23 ];
++    maintainers = with lib.maintainers; [ pasqui23 ];
+     mainProgram = "plasma-hud";
    };
- 
-   nativeBuildInputs = [
+ }

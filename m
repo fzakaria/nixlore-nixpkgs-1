@@ -1,13 +1,13 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Fri, 01 Dec 2023 17:58:53 +0000
-Message-ID: <269551.rc1412420886@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 18:33:24 +0000
+Message-ID: <269551.rc1412450326@nixpkgs.nixlore.dev>
 In-Reply-To: <269551.rc1412396433@nixpkgs.nixlore.dev>
 References: <269551@nixpkgs.nixlore.dev> <269551.rc1412396433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412420886
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412450326
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +               then "lib64"
 > +               else "lib";
 
-Certainly on linux systems, this should be set to the traditionally-used `lib<qual>` string mentioned in the FHS spec: https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch03s10.html
+> What's done on non-linux doesn't really matter to `ldso.nix`.
+
+No, but it matters for the correctness of lib.systems, which is what I care about.  If it's unclear what it's supposed to be on non-Linux, set it to null.

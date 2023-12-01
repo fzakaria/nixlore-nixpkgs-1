@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_simplotask:_1.11.5_=E2=86=92_1.12.0?=
-Date: Fri, 01 Dec 2023 20:46:38 +0000
-Message-ID: <268181.merged.1701463598@nixpkgs.nixlore.dev>
-In-Reply-To: <268181@nixpkgs.nixlore.dev>
-References: <268181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: M5g -> M5j
+Date: Fri, 01 Dec 2023 22:28:15 +0000
+Message-ID: <268089.c1836864235@nixpkgs.nixlore.dev>
+In-Reply-To: <268089@nixpkgs.nixlore.dev>
+References: <268089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268181
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268089#issuecomment-1836864235
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c074160dcfa338f8424c440ccb0f0a5412de0dbf.
+Result of `nixpkgs-review pr 268089` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- unison-ucm

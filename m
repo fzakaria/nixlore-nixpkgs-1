@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Fri, 01 Dec 2023 19:11:42 +0000
-Message-ID: <269551.rc1412481034@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 19:17:36 +0000
+Message-ID: <269551.rc1412485905@nixpkgs.nixlore.dev>
 In-Reply-To: <269551.rc1412396433@nixpkgs.nixlore.dev>
 References: <269551@nixpkgs.nixlore.dev> <269551.rc1412396433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412481034
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412485905
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +               then "lib64"
 > +               else "lib";
 
-The FHS spec has a leading / — could we do that too, for consistency, and to make it clearer that (as used) it's an absolute path?
+Well, all the implementations I'm aware of use the same name under `/usr` for less system-critical libraries, as well. We happen to be using it relative to `/`, but it is valid to use it relative to deeper directories, and putting `/usr${libDir}` somewhere is going to look really weird compared to `/usr/${libDir}`.
+
+Other potential uses include generalizing `buildFHSUserEnv` to other multiarch environments besides x86, where the `/usr` thing will matter, and everything will generally be put together in `$out` anyway.
+
+Overall, I think it's just more ergonomic to not put the `/` on the front of the value.

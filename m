@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "adamtrain" <adamtrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.gehomesdk: 0.5.23 -> 0.5.25
-Date: Fri, 01 Dec 2023 20:03:54 +0000
-Message-ID: <271518.patch.27adb1a85f6a@nixpkgs.nixlore.dev>
-In-Reply-To: <271518@nixpkgs.nixlore.dev>
-References: <271518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] litterbox: init at 1.9
+Date: Fri, 01 Dec 2023 20:04:37 +0000
+Message-ID: <271512.c1836707502@nixpkgs.nixlore.dev>
+In-Reply-To: <271512@nixpkgs.nixlore.dev>
+References: <271512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271518/commits/27adb1a85f6a8ee581f47bab37a9c520a613eba7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271512#issuecomment-1836707502
+X-GitHub-Login: adamtrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/simbaja/gehome/blob/master/CHANGELOG.md
----
- pkgs/development/python-modules/gehomesdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gehomesdk/default.nix b/pkgs/development/python-modules/gehomesdk/default.nix
-index 7e1d88cde508..93ef73227310 100644
---- a/pkgs/development/python-modules/gehomesdk/default.nix
-+++ b/pkgs/development/python-modules/gehomesdk/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "gehomesdk";
--  version = "0.5.23";
-+  version = "0.5.25";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6Xk7wAF0bZrHriSyDMnPfaPRBiVinHawj3nEqpwbUmo=";
-+    hash = "sha256-VQSefwzw4zA9ycO8723kBlMbtrOJxmKgZ8tfXZmtyQc=";
-   };
- 
-   propagatedBuildInputs = [
+I may misunderstand, but is this not the proper way to get the new package into the 23.11 channel? Or is it unnecessary to do this PR? I avoid unstable myself and am hoping to use the package sooner rather than later is all

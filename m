@@ -1,37 +1,103 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] libaom: 3.7.0 -> 3.7.1
-Date: Fri, 01 Dec 2023 06:52:44 +0000
-Message-ID: <271377.patch.5afd78645bb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] nss_latest: 3.94 -> 3.95
+Date: Fri, 01 Dec 2023 06:52:45 +0000
+Message-ID: <271377.patch.0e06e6f4f87b@nixpkgs.nixlore.dev>
 In-Reply-To: <271377@nixpkgs.nixlore.dev>
 References: <271377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/5afd78645bb04b31796204718d35b6c30b664414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/0e06e6f4f87be5ccbe30bce91bd9f8fe165ef293
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://aomedia.googlesource.com/aom/+/refs/tags/v3.7.1
+- https://github.com/nss-dev/nss/blob/NSS_3_95_RTM/doc/rst/releases/nss_3_95.rst
+- switch to fetching from github, because they forgot/failed to upload a release tarball (again)
 ---
- pkgs/development/libraries/libaom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/nss/esr.nix     |  2 +-
+ pkgs/development/libraries/nss/generic.nix | 24 ++++++++++------------
+ pkgs/development/libraries/nss/latest.nix  |  4 ++--
+ 3 files changed, 14 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
-index 30d3c0d81b55..826dc544a88f 100644
---- a/pkgs/development/libraries/libaom/default.nix
-+++ b/pkgs/development/libraries/libaom/default.nix
-@@ -9,11 +9,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "libaom";
--  version = "3.7.0";
-+  version = "3.7.1";
+diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
+index fe3cc87192af..55e09511aab1 100644
+--- a/pkgs/development/libraries/nss/esr.nix
++++ b/pkgs/development/libraries/nss/esr.nix
+@@ -1,4 +1,4 @@
+ import ./generic.nix {
+   version = "3.90";
+-  hash = "sha256-ms1lNMQdjq0Z/Kb8s//+0vnwnEN8PXn+5qTuZoqqk7Y=";
++  hash = "sha256-ZEG6ZcEymQ8Yw02ziT2LFWuvwZ1rRuT93rRHGYM22yQ=";
+ }
+diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+index 592dbffbdffc..82bbd2f4a13f 100644
+--- a/pkgs/development/libraries/nss/generic.nix
++++ b/pkgs/development/libraries/nss/generic.nix
+@@ -1,7 +1,7 @@
+-{ version, hash }:
++{ version, hash, github ? false }:
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitHub
+ , nspr
+ , perl
+ , zlib
+@@ -26,8 +26,10 @@ stdenv.mkDerivation rec {
+   pname = "nss";
+   inherit version;
  
-   src = fetchzip {
-     url = "https://aomedia.googlesource.com/aom/+archive/v${version}.tar.gz";
--    hash = "sha256-Zf0g/CMI73O9Dkn9o7aIvwZ/8wh3lCmVY8nZaPwBp68=";
-+    hash = "sha256-v2SBiDE4zZe3LMrlo/tP9GzmG/PJZ42rKi1svKJR6ZA=";
-     stripRoot = false;
+-  src = fetchurl {
+-    url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
++  src = fetchFromGitHub {
++    owner = "nss-dev";
++    repo = "nss";
++    rev = "NSS_${lib.replaceStrings ["."] ["_"] version}_RTM";
+     inherit hash;
    };
  
+@@ -50,25 +52,21 @@ stdenv.mkDerivation rec {
+     ./remove-c25519-support.patch
+   ];
+ 
+-  patchFlags = [ "-p0" ];
+-
+   postPatch = ''
+-    patchShebangs nss
++    patchShebangs .
+ 
+-    for f in nss/coreconf/config.gypi nss/build.sh; do
++    for f in coreconf/config.gypi build.sh; do
+       substituteInPlace "$f" --replace "/usr/bin/env" "${buildPackages.coreutils}/bin/env"
+     done
+ 
+-    substituteInPlace nss/coreconf/config.gypi --replace "/usr/bin/grep" "${buildPackages.coreutils}/bin/env grep"
++    substituteInPlace coreconf/config.gypi --replace "/usr/bin/grep" "${buildPackages.coreutils}/bin/env grep"
+   '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace nss/coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
+-    substituteInPlace nss/coreconf/config.gypi --replace "'DYLIB_INSTALL_NAME_BASE': '@executable_path'" "'DYLIB_INSTALL_NAME_BASE': '$out/lib'"
++    substituteInPlace coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
++    substituteInPlace coreconf/config.gypi --replace "'DYLIB_INSTALL_NAME_BASE': '@executable_path'" "'DYLIB_INSTALL_NAME_BASE': '$out/lib'"
+   '';
+ 
+   outputs = [ "out" "dev" "tools" ];
+ 
+-  preConfigure = "cd nss";
+-
+   buildPhase =
+     let
+       getArch = platform:
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index c4d619e77144..a759e2c86f5e 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,6 +5,6 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+ 
+ import ./generic.nix {
+-  version = "3.94";
+-  hash = "sha256-RjrhgO6eXunjrU9ikyZlfiNngMyGVXKpMKFlIKutndg=";
++  version = "3.95";
++  hash = "sha256-qgSbzlRbU+gElC2ae3FEGRUFSM1JHd/lNGNXC0x4xt4=";
+ }

@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] Merge pull request #265738 from Artturin/patchshebangcon
-Date: Fri, 01 Dec 2023 06:54:07 +0000
-Message-ID: <271377.patch.4b27e14f8c9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] Merge master into staging-next
+Date: Fri, 01 Dec 2023 06:54:08 +0000
+Message-ID: <271377.patch.f844210eab3c@nixpkgs.nixlore.dev>
 In-Reply-To: <271377@nixpkgs.nixlore.dev>
 References: <271377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/4b27e14f8c9af2f79d232d2ae5566fb672634f8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/f844210eab3c5e45188f5c9e0827a827f0097d5e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4b27e14f8c9af2f79d232d2ae5566fb672634f8c is a merge and has no patch of its own.]
+[nixlore: commit f844210eab3c5e45188f5c9e0827a827f0097d5e is a merge and has no patch of its own.]

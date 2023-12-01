@@ -1,24 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] en-croissant: init at 0.9.2
-Date: Fri, 01 Dec 2023 20:38:01 +0000
-Message-ID: <271493.rc1412553085@nixpkgs.nixlore.dev>
-In-Reply-To: <271493.patch.747e191e565f@nixpkgs.nixlore.dev>
-References: <271493@nixpkgs.nixlore.dev> <271493.patch.747e191e565f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] litterbox: init at 1.9
+Date: Fri, 01 Dec 2023 20:38:45 +0000
+Message-ID: <271512.c1836745930@nixpkgs.nixlore.dev>
+In-Reply-To: <271512@nixpkgs.nixlore.dev>
+References: <271512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271493#discussion_r1412553085
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271512#issuecomment-1836745930
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -37738,6 +37738,8 @@ with pkgs;
->  
->    EmptyEpsilon = callPackage ../games/empty-epsilon { };
->  
-> +  en-croissant = callPackage ../games/en-croissant { };
+> I may misunderstand, but is this not the proper way to get the new package into the 23.11 channel? 
 
-new packages should be added into pkgs/by-name 
+Yes, it is. I was asking why you triggered the backport.
 
-you can read more about it https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md
+> I avoid unstable myself and am hoping to use the package sooner rather than later is all
+
+Acceptable. Questionable, but acceptable.

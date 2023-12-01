@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: Append Python to PATH rather than prepend
-Date: Thu, 30 Nov 2023 23:24:49 +0000
-Message-ID: <263667.c1834717459@nixpkgs.nixlore.dev>
-In-Reply-To: <263667@nixpkgs.nixlore.dev>
-References: <263667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qgpgme: 1.23.0 -> 1.23.2
+Date: Fri, 01 Dec 2023 14:42:05 +0000
+Message-ID: <263944.closed.1701441725@nixpkgs.nixlore.dev>
+In-Reply-To: <263944@nixpkgs.nixlore.dev>
+References: <263944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263667#issuecomment-1834717459
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263944
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3022
+Closed without merging.

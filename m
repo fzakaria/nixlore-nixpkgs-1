@@ -1,18 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vprof: init at 0.38
-Date: Fri, 01 Dec 2023 14:44:01 +0000
-Message-ID: <271419.c1836232742@nixpkgs.nixlore.dev>
-In-Reply-To: <271419@nixpkgs.nixlore.dev>
-References: <271419@nixpkgs.nixlore.dev>
+Subject: Re: Test failure: herbstluftwm
+Date: Fri, 01 Dec 2023 14:47:05 +0000
+Message-ID: <271275.c1836237474@nixpkgs.nixlore.dev>
+In-Reply-To: <271275@nixpkgs.nixlore.dev>
+References: <271275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271419#issuecomment-1836232742
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271275#issuecomment-1836237474
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but for now it might be better to get the source from PyPI.
-
-Indeed, it works fine with the Pypi sources: no need to bother with the `buildNpmPackage` stuff.
-The only downsides is that the tests are not shipped there, so we cannot really run them. Does that matter ?
+@ThibautMarty Thank you so much!  I appreciate your effort and time spent resolving this.

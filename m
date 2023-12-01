@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond-unstable: 2.25.9 -> 2.25.10
-Date: Fri, 01 Dec 2023 09:26:36 +0000
-Message-ID: <269425.merged.1701422796@nixpkgs.nixlore.dev>
-In-Reply-To: <269425@nixpkgs.nixlore.dev>
-References: <269425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_19: init at 2.19.1, nixVersions.unstable: 2.18 -> 2.19
+Date: Fri, 01 Dec 2023 10:04:21 +0000
+Message-ID: <269439.r1759446678@nixpkgs.nixlore.dev>
+In-Reply-To: <269439@nixpkgs.nixlore.dev>
+References: <269439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269425
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269439#pullrequestreview-1759446678
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 856eb0d6580da1977518536e00da472cd48b56da.
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>

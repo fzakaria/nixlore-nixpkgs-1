@@ -1,26 +1,19 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg always throws segmentation fault at conversion
-Date: Fri, 01 Dec 2023 15:06:25 +0000
-Message-ID: <271313.c1836274601@nixpkgs.nixlore.dev>
-In-Reply-To: <271313@nixpkgs.nixlore.dev>
-References: <271313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: 0.3.1 -> 0.4.1
+Date: Fri, 01 Dec 2023 15:10:29 +0000
+Message-ID: <271261.r1760009237@nixpkgs.nixlore.dev>
+In-Reply-To: <271261@nixpkgs.nixlore.dev>
+References: <271261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271313#issuecomment-1836274601
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271261#pullrequestreview-1760009237
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amazing, thank you. In case it helps anyone who'd like a fix in the meantime, here's a drop-in alternative:
+Approved.
 
-```nix
-(pkgs.ffmpeg.override {
-  x264 = pkgs.x264.overrideAttrs (old: {
-    postPatch = old.postPatch
-      + pkgs.lib.optionalString (pkgs.stdenv.isDarwin) ''
-        substituteInPlace Makefile --replace '$(if $(STRIP), $(STRIP) -x $@)' '$(if $(STRIP), $(STRIP) -S $@)'
-      '';
-  });
-})
-```
+LGTM
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

@@ -1,32 +1,33 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] nixos/suid-sgid-wrappers: ensure correct ordering w.r.t. shutdown.target
-Date: Fri, 01 Dec 2023 00:17:59 +0000
-Message-ID: <271326.patch.a7a5b2eca105@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] nixos/firewall-iptables: ensure correct ordering w.r.t. shutdown.target
+Date: Fri, 01 Dec 2023 00:18:00 +0000
+Message-ID: <271326.patch.5ab8a128deb5@nixpkgs.nixlore.dev>
 In-Reply-To: <271326@nixpkgs.nixlore.dev>
 References: <271326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271326/commits/a7a5b2eca1054166a60ac366d90da701e57b9138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271326/commits/5ab8a128deb592b1c509b45e9a8b68442f9b262e
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/wrappers/default.nix | 3 ++-
+ nixos/modules/services/networking/firewall-iptables.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-index 250f9775be14..4e123fa9ca5e 100644
---- a/nixos/modules/security/wrappers/default.nix
-+++ b/nixos/modules/security/wrappers/default.nix
-@@ -278,7 +278,8 @@ in
-     systemd.services.suid-sgid-wrappers = {
-       description = "Create SUID/SGID Wrappers";
+diff --git a/nixos/modules/services/networking/firewall-iptables.nix b/nixos/modules/services/networking/firewall-iptables.nix
+index e90086838720..2d1151770008 100644
+--- a/nixos/modules/services/networking/firewall-iptables.nix
++++ b/nixos/modules/services/networking/firewall-iptables.nix
+@@ -308,8 +308,9 @@ in
+       description = "Firewall";
        wantedBy = [ "sysinit.target" ];
--      before = [ "sysinit.target" ];
-+      before = [ "sysinit.target" "shutdown.target" ];
+       wants = [ "network-pre.target" ];
+-      before = [ "network-pre.target" ];
+       after = [ "systemd-modules-load.service" ];
++      before = [ "network-pre.target" "shutdown.target" ];
 +      conflicts = [ "shutdown.target" ];
-       unitConfig.DefaultDependencies = false;
-       unitConfig.RequiresMountsFor = [ "/nix/store" "/run/wrappers" ];
-       serviceConfig.Type = "oneshot";
+ 
+       path = [ cfg.package ] ++ cfg.extraPackages;
+ 

@@ -1,68 +1,120 @@
 From: "Tomas Antonio Lopez" <entropy.overseer@entropic.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] nixos/sourcehut: ensure that the repos directory exists
-Date: Fri, 01 Dec 2023 00:16:26 +0000
-Message-ID: <271324.patch.147cc4061eed@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] srht-gen-oauth-tok: init at 0.1
+Date: Fri, 01 Dec 2023 00:16:27 +0000
+Message-ID: <271324.patch.1c2a4b971eb0@nixpkgs.nixlore.dev>
 In-Reply-To: <271324@nixpkgs.nixlore.dev>
 References: <271324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271324/commits/147cc4061eed12dc418ec753def00a1f9544fc23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271324/commits/1c2a4b971eb0e683a85d1adcc97acd6f9b51e65b
 X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a bug where, if the OpenSSH server starts before the first initialization
-of the git service, the SSH service fails to find the corresponding bind mount
-and terminates with a 226/NAMESPACE error.
+Promote the srht-gen-oauth-tok package to a Nixpkgs package.
 ---
- .../services/misc/sourcehut/default.nix       | 22 +++++++++++++------
- nixos/tests/sourcehut/git.nix                 |  2 --
- 2 files changed, 15 insertions(+), 9 deletions(-)
+ nixos/tests/sourcehut/nodes/common.nix        |  2 +-
+ nixos/tests/sourcehut/srht-gen-oauth-tok.nix  | 31 --------------
+ .../by-name/sr/srht-gen-oauth-tok/package.nix | 42 +++++++++++++++++++
+ 3 files changed, 43 insertions(+), 32 deletions(-)
+ delete mode 100644 nixos/tests/sourcehut/srht-gen-oauth-tok.nix
+ create mode 100644 pkgs/by-name/sr/srht-gen-oauth-tok/package.nix
 
-diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index aa803d3bb693..f002635d0bb3 100644
---- a/nixos/modules/services/misc/sourcehut/default.nix
-+++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -790,13 +790,21 @@ in
-         '';
-       };
-       systemd.tmpfiles.settings."10-sourcehut-gitsrht" = mkIf cfg.git.enable (
--        builtins.listToAttrs (map (name: {
--          name = "/var/log/sourcehut/gitsrht-${name}";
--          value.f = {
--            inherit (cfg.git) user group;
--            mode = "0644";
--          };
--        }) [ "keys" "shell" "update-hook" ])
-+        mkMerge [
-+          (builtins.listToAttrs (map (name: {
-+            name = "/var/log/sourcehut/gitsrht-${name}";
-+            value.f = {
-+              inherit (cfg.git) user group;
-+              mode = "0644";
-+            };
-+          }) [ "keys" "shell" "update-hook" ]))
-+          {
-+            ${cfg.settings."git.sr.ht".repos}.d = {
-+              inherit (cfg.git) user group;
-+              mode = "0644";
-+            };
-+          }
-+        ]
-       );
-       systemd.services.sshd = {
-         preStart = mkIf cfg.hg.enable ''
-diff --git a/nixos/tests/sourcehut/git.nix b/nixos/tests/sourcehut/git.nix
-index cb3ca57ddf62..ed184d5d5518 100644
---- a/nixos/tests/sourcehut/git.nix
-+++ b/nixos/tests/sourcehut/git.nix
-@@ -49,8 +49,6 @@ in
-     ''
-       start_all()
-       machine.wait_for_unit("multi-user.target")
--      # For some reason, OpenSSH fails to start on boot with code 226/NAMESPACE
--      machine.systemctl("start sshd.service")
-       machine.wait_for_unit("sshd.service")
+diff --git a/nixos/tests/sourcehut/nodes/common.nix b/nixos/tests/sourcehut/nodes/common.nix
+index 79626eb582ef..f0a81358f972 100644
+--- a/nixos/tests/sourcehut/nodes/common.nix
++++ b/nixos/tests/sourcehut/nodes/common.nix
+@@ -102,6 +102,6 @@ in
  
-       with subtest("Check whether meta comes up"):
+   environment.systemPackages = with pkgs; [
+     hut # For interacting with the Sourcehut APIs via CLI
+-    (callPackage ../srht-gen-oauth-tok.nix { }) # To automatically generate OAuth tokens
++    srht-gen-oauth-tok # To automatically generate user OAuth tokens
+   ];
+ }
+diff --git a/nixos/tests/sourcehut/srht-gen-oauth-tok.nix b/nixos/tests/sourcehut/srht-gen-oauth-tok.nix
+deleted file mode 100644
+index 0a6527c9ecbb..000000000000
+--- a/nixos/tests/sourcehut/srht-gen-oauth-tok.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{ stdenv, pkgs, lib, fetchFromSourcehut }:
+-
+-let
+-  perl = pkgs.perl.withPackages (pps: [
+-    pps.CryptSSLeay
+-    pps.WWWMechanize
+-    pps.XMLLibXML
+-  ]);
+-in
+-stdenv.mkDerivation rec {
+-  pname = "srht-gen-oauth-tok";
+-  version = "0.1";
+-
+-  src = fetchFromSourcehut {
+-    domain = "entropic.network";
+-    owner = "~nessdoor";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-GcqP3XbVw2sR5n4+aLUmA4fthNkuVAGnhV1h7suJYdI=";
+-  };
+-
+-  buildInputs = [ perl ];
+-  nativeBuildInputs = [ perl ];
+-
+-  installPhase = "install -Dm755 srht-gen-oauth-tok $out/bin/srht-gen-oauth-tok";
+-
+-  meta = {
+-    description = "A script to register a new Sourcehut OAuth token for the given user";
+-    license = lib.licenses.gpl3;
+-  };
+-}
+diff --git a/pkgs/by-name/sr/srht-gen-oauth-tok/package.nix b/pkgs/by-name/sr/srht-gen-oauth-tok/package.nix
+new file mode 100644
+index 000000000000..16a0b2c2cfd7
+--- /dev/null
++++ b/pkgs/by-name/sr/srht-gen-oauth-tok/package.nix
+@@ -0,0 +1,42 @@
++{ stdenv, pkgs, lib, fetchFromSourcehut, nixosTests }:
++
++let
++  perl = pkgs.perl.withPackages (pps: [
++    pps.CryptSSLeay
++    pps.WWWMechanize
++    pps.XMLLibXML
++  ]);
++in
++stdenv.mkDerivation rec {
++  pname = "srht-gen-oauth-tok";
++  version = "0.1";
++
++  src = fetchFromSourcehut {
++    domain = "entropic.network";
++    owner = "~nessdoor";
++    repo = pname;
++    rev = version;
++    hash = "sha256-GcqP3XbVw2sR5n4+aLUmA4fthNkuVAGnhV1h7suJYdI=";
++  };
++
++  buildInputs = [ perl ];
++  nativeBuildInputs = [ perl ];
++
++  installPhase = "install -Dm755 srht-gen-oauth-tok $out/bin/srht-gen-oauth-tok";
++
++  passthru.tests.sourcehut = nixosTests.sourcehut;
++
++  meta = {
++    description = "A script to register a new Sourcehut OAuth token for a given user";
++    longDescription = ''
++      srht-gen-oauth-tok is a Perl script for automating the generation of user
++      OAuth tokens for Sourcehut-based code forges. This is done by emulating a
++      browser and interacting with the Web interface.
++    '';
++    maintainers = with lib.maintainers; [ nessdoor ];
++    mainProgram = "srht-gen-oauth-tok";
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.all;
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++  };
++}

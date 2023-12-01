@@ -1,36 +1,40 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] gst_all_1.gst-rtsp-server: 1.22.6 -> 1.22.7
-Date: Fri, 01 Dec 2023 06:53:55 +0000
-Message-ID: <271377.patch.6858aabf62db@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] gst_all_1.gst-editing-services: 1.22.6 -> 1.22.7
+Date: Fri, 01 Dec 2023 06:53:56 +0000
+Message-ID: <271377.patch.94f7fa9544a2@nixpkgs.nixlore.dev>
 In-Reply-To: <271377@nixpkgs.nixlore.dev>
 References: <271377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/6858aabf62db21e5f7f24a753da815e37a8acfa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/94f7fa9544a25b11bbc40120c92c8f92ffbfa979
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/rtsp-server/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/ges/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-index aa211eb51a50..1420a438b6f6 100644
---- a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-+++ b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
+index 93ddc619a573..764bd78c083a 100644
+--- a/pkgs/development/libraries/gstreamer/ges/default.nix
++++ b/pkgs/development/libraries/gstreamer/ges/default.nix
+@@ -18,7 +18,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "gst-rtsp-server";
+   pname = "gst-editing-services";
 -  version = "1.22.6";
 +  version = "1.22.7";
  
+   outputs = [
+     "out"
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
    src = fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-CuM6i1BEO2LxFYGpGB6Qa0HNOHey15nb6nKRLD7aS7M=";
-+    hash = "sha256-9/rAAeIK0h420YOXdBxGV8XUNXHrHMO0n5qTrhJ9yI8=";
+-    hash = "sha256-dI1CNnLFl/h24TCAT7mEhI9bS4nv14pQbLF/dkZ5UwE=";
++    hash = "sha256-/sVqLDeiU80EjSiNTH7abv8ZECKwnbl14HosEF0bUh4=";
    };
  
-   outputs = [
+   nativeBuildInputs = [

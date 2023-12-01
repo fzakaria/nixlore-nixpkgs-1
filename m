@@ -1,27 +1,15 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-edit: unstable-2023-11-02 -> unstable-2023-11-29
-Date: Fri, 01 Dec 2023 15:31:20 +0000
-Message-ID: <271454.rc1412251862@nixpkgs.nixlore.dev>
-In-Reply-To: <271454.rc1412239482@nixpkgs.nixlore.dev>
-References: <271454@nixpkgs.nixlore.dev> <271454.rc1412239482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] firefox-beta-unwrapped: 121.0b4 -> 121.0b5
+Date: Fri, 01 Dec 2023 15:32:09 +0000
+Message-ID: <271259.merged.1701444729@nixpkgs.nixlore.dev>
+In-Reply-To: <271259@nixpkgs.nixlore.dev>
+References: <271259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271454#discussion_r1412251862
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271259
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "cosmic-edit";
-> +  version = "unstable-2023-11-29";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "pop-os";
-> +    repo = "pname";
-
-Fixed now!
+Merged into release-23.11 as 8ce27dc770aabf044910fe18cde1a88e740af6f3.

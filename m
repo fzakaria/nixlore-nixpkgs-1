@@ -1,20 +1,47 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-23.11] dns-root-data: update B.root-servers.net addresses
-Date: Fri, 01 Dec 2023 06:28:40 +0000
-Message-ID: <271375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dns-root-data: update B.root-servers.net addresses
+Date: Fri, 01 Dec 2023 06:28:41 +0000
+Message-ID: <271375.patch.9453ca590497@nixpkgs.nixlore.dev>
+In-Reply-To: <271375@nixpkgs.nixlore.dev>
+References: <271375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271375/commits/9453ca590497e4424471a10f8b7c3174c33db604
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-23.11`, triggered by a label in #270657.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://gitlab.nic.cz/knot/knot-resolver/-/merge_requests/1478
+(cherry picked from commit e30be98231b26fd9277532d53803646716ed2d78)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271375
-base-commit: 6bbceb4ebd6ee21eca7dd087f6cff01ec9bde35f
+ pkgs/data/misc/dns-root-data/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/misc/dns-root-data/default.nix b/pkgs/data/misc/dns-root-data/default.nix
+index abf945e9df55..1c6121473c74 100644
+--- a/pkgs/data/misc/dns-root-data/default.nix
++++ b/pkgs/data/misc/dns-root-data/default.nix
+@@ -6,11 +6,11 @@ let
+     # Original source https://www.internic.net/domain/named.root
+     # occasionally suffers from pointless hash changes,
+     # and having stable sources for older versions has advantages, too.
+-    urls = map (prefix: prefix + "cc5e14a264912/etc/root.hints") [
++    urls = map (prefix: prefix + "d9c96ae96f066a85d7/etc/root.hints") [
+       "https://gitlab.nic.cz/knot/knot-resolver/raw/"
+       "https://raw.githubusercontent.com/CZ-NIC/knot-resolver/"
+     ];
+-    sha256 = "0vdrff4l8s8grif52dnh091s8qydhh88k25zqd9rj66sf1qwcwxl";
++    hash = "sha256-4lG/uPnNHBNIZ/XIeDM1w3iukrpeW0JIjTnGSwkJ8U4=";
+   };
+ 
+   rootKey = ./root.key;
+@@ -20,7 +20,7 @@ in
+ 
+ stdenv.mkDerivation {
+   pname = "dns-root-data";
+-  version = "2019-01-11";
++  version = "2023-11-27";
+ 
+   buildCommand = ''
+     mkdir $out

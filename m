@@ -1,15 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] Merge staging-next into staging
-Date: Fri, 01 Dec 2023 06:54:13 +0000
-Message-ID: <271377.patch.4069806fb6f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] roc-toolkit: 0.2.5 -> 0.3.0
+Date: Fri, 01 Dec 2023 06:54:14 +0000
+Message-ID: <271377.patch.f3ee548e96fa@nixpkgs.nixlore.dev>
 In-Reply-To: <271377@nixpkgs.nixlore.dev>
 References: <271377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/4069806fb6f0e457266dc1cd4de2dfb4989f9197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/f3ee548e96fae8919ab8ca0944e08fa64f6314d3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4069806fb6f0e457266dc1cd4de2dfb4989f9197 is a merge and has no patch of its own.]
+Diff: https://github.com/roc-streaming/roc-toolkit/compare/v0.2.5...v0.3.0
+---
+ pkgs/development/libraries/audio/roc-toolkit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/audio/roc-toolkit/default.nix b/pkgs/development/libraries/audio/roc-toolkit/default.nix
+index c2cdd5285aa3..cbb580413c2b 100644
+--- a/pkgs/development/libraries/audio/roc-toolkit/default.nix
++++ b/pkgs/development/libraries/audio/roc-toolkit/default.nix
+@@ -21,7 +21,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "roc-toolkit";
+-  version = "0.2.5";
++  version = "0.3.0";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     owner = "roc-streaming";
+     repo = "roc-toolkit";
+     rev = "v${version}";
+-    hash = "sha256-vosw4H3YTTCXdDOnQQYRNZgufPo1BxUtfg6jutArzTI=";
++    hash = "sha256-tC0rjb3eDtEciUk0NmVye+N//Y/RFsi5d3kFS031y8I=";
+   };
+ 
+   nativeBuildInputs = [

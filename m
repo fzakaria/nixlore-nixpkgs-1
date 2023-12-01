@@ -1,43 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "chasecaleb" <chasecaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libadwaita: 1.4.0 -> 1.4.1
-Date: Fri, 01 Dec 2023 22:49:56 +0000
-Message-ID: <271542.patch.c88d8bba727d@nixpkgs.nixlore.dev>
-In-Reply-To: <271542@nixpkgs.nixlore.dev>
-References: <271542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: sphinx disable test that is flaky on hydra
+Date: Fri, 01 Dec 2023 22:51:22 +0000
+Message-ID: <271525.c1836882953@nixpkgs.nixlore.dev>
+In-Reply-To: <271525@nixpkgs.nixlore.dev>
+References: <271525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271542/commits/c88d8bba727da10529957e7e6cded8a492438732
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271525#issuecomment-1836882953
+X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.4.0...1.4.1
+Here's an excerpt of failure output that I got from the current nixos-unstable version of awscli2, just for reference:
+```
+=================================== FAILURES ===================================
+_______________ test_connect_to_selfsigned_with_tls_verify_false _______________
 
-Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.4.1/NEWS
----
- pkgs/development/libraries/libadwaita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+app = <SphinxTestApp buildername='linkcheck'>
 
-diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
-index 3b4aed7a8215..3a3d32e61da9 100644
---- a/pkgs/development/libraries/libadwaita/default.nix
-+++ b/pkgs/development/libraries/libadwaita/default.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libadwaita";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "devdoc"; # demo app
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "libadwaita";
-     rev = version;
--    hash = "sha256-LXrlTca50ALo+Nm55fwXNb4k3haLqHNnzLPc08VhA5s=";
-+    hash = "sha256-ztbvVRkNbkeAomRIxToUEQrYB5XnG1WPcfSB/iXHKoA=";
-   };
- 
-   depsBuildBuild = [
+    @pytest.mark.sphinx('linkcheck', testroot='linkcheck-localserver-https', freshenv=True)
+    def test_connect_to_selfsigned_with_tls_verify_false(app):
+        app.config.tls_verify = False
+        with https_server(OKHandler):
+            app.build()
+    
+        with open(app.outdir / 'output.json', encoding='utf-8') as fp:
+            content = json.load(fp)
+>       assert content == {
+            "code": 0,
+            "status": "working",
+            "filename": "index.rst",
+            "lineno": 1,
+            "uri": "https://localhost:7777/",
+            "info": "",
+        }
+E       assert {'code': 0, '...neno': 1, ...} == {'code': 0, '...neno': 1, ...}
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'status': 'broken'} != {'status': 'working'}
+E         {'info': "HTTPSConnectionPool(host='localhost', port=7777): Read timed out. (read timeout=0.05)"} != {'info': ''}
+E         Use -v to get more diff
+
+tests/test_build_linkcheck.py:629: AssertionError
+```
+The "read timed out" makes a race condition particularly suspect in my opinion. Anyways, I can't do the official review/approval but this LGTM.

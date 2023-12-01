@@ -1,25 +1,27 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Fri, 01 Dec 2023 18:35:13 +0000
-Message-ID: <269551.rc1412451652@nixpkgs.nixlore.dev>
-In-Reply-To: <269551.rc1412396433@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev> <269551.rc1412396433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
+Date: Fri, 01 Dec 2023 18:54:40 +0000
+Message-ID: <269444.rc1412467632@nixpkgs.nixlore.dev>
+In-Reply-To: <269444.patch.66f8bb337ade@nixpkgs.nixlore.dev>
+References: <269444@nixpkgs.nixlore.dev> <269444.patch.66f8bb337ade@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412451652
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#discussion_r1412467632
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -89,6 +89,10 @@ rec {
->          # is why we use the more obscure "bfd" and not "binutils" for this
->          # choice.
->          else                                     "bfd";
-> +      # The standard lib directory name on *other* implementations of this system, not nixpkgs'
-> +      libDir = if final.isLinux && (final.isx86_64 || final.isMips64 || final.isPower64)
-> +               then "lib64"
-> +               else "lib";
+> diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
+> @@ -1,78 +1,71 @@
+> [...]
+> -    "SHOTCUT_VERSION=${version}"
+> -    "DEFINES+=SHOTCUT_NOUPGRADE"
+> +  env.NIX_CFLAGS_COMPILE = "-DSHOTCUT_NOUPGRADE";
+> +  cmakeFlags = [
+> +    "-DSHOTCUT_VERSION=${version}"
+>    ];
+>  
+>    prePatch = ''
 
-Yeah, I'd been thinking maybe I should do that.
+This breaks patches and should be done in postPatch. Also why are those not patches? That would make silent breakages way less likely.

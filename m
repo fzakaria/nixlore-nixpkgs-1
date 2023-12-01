@@ -1,44 +1,44 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] qtutilities: add Qt6 support
-Date: Fri, 01 Dec 2023 13:18:17 +0000
-Message-ID: <271444.patch.0e54559d137b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] qtforkawesome: add Qt6 support
+Date: Fri, 01 Dec 2023 13:18:18 +0000
+Message-ID: <271444.patch.ae3e7a0a482b@nixpkgs.nixlore.dev>
 In-Reply-To: <271444@nixpkgs.nixlore.dev>
 References: <271444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271444/commits/0e54559d137b5ff63519a39ecbe8bbfbbcda4df1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271444/commits/ae3e7a0a482b195af4db6c75fbc74df893cf53a5
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qtutilities/default.nix | 1 +
- pkgs/top-level/qt6-packages.nix                    | 2 ++
+ pkgs/development/libraries/qtforkawesome/default.nix | 1 +
+ pkgs/top-level/qt6-packages.nix                      | 2 ++
  2 files changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
-index 860e39227513..6c2bbe06cc95 100644
---- a/pkgs/development/libraries/qtutilities/default.nix
-+++ b/pkgs/development/libraries/qtutilities/default.nix
-@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/qtforkawesome/default.nix b/pkgs/development/libraries/qtforkawesome/default.nix
+index 0841c0d457fd..432023a2ac65 100644
+--- a/pkgs/development/libraries/qtforkawesome/default.nix
++++ b/pkgs/development/libraries/qtforkawesome/default.nix
+@@ -40,6 +40,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     qtutilities
    ];
- 
    cmakeFlags = [
 +    "-DQT_PACKAGE_PREFIX=Qt${lib.versions.major qtbase.version}"
-     "-DBUILD_SHARED_LIBS=ON"
-   ];
- 
+     # Current freetype used by NixOS users doesn't support the `.woff2` font
+     # format, so we use ttf. See
+     # https://github.com/NixOS/nixpkgs/pull/174875#discussion_r883423881
 diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index c5feac2b1489..46c671b64566 100644
+index 46c671b64566..051d79e8d904 100644
 --- a/pkgs/top-level/qt6-packages.nix
 +++ b/pkgs/top-level/qt6-packages.nix
-@@ -60,6 +60,8 @@ makeScopeWithSplicing' {
-     qt5Kvantum = pkgs.libsForQt5.qtstyleplugin-kvantum;
-   };
+@@ -50,6 +50,8 @@ makeScopeWithSplicing' {
  
-+  qtutilities = callPackage ../development/libraries/qtutilities { };
+   qt6gtk2 = callPackage ../tools/misc/qt6gtk2 { };
+ 
++  qtforkawesome = callPackage ../development/libraries/qtforkawesome { };
 +
-   quazip = callPackage ../development/libraries/quazip { };
- 
-   qscintilla = callPackage ../development/libraries/qscintilla { };
+   qtkeychain = callPackage ../development/libraries/qtkeychain {
+     inherit (pkgs.darwin.apple_sdk.frameworks) CoreFoundation Security;
+   };

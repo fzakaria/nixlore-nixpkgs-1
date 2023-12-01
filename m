@@ -1,56 +1,135 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zfs: 2.2.1 -> 2.2.2, zfs_2_1: 2.1.13 -> 2.1.14
-Date: Fri, 01 Dec 2023 00:28:41 +0000
-Message-ID: <271328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zfsStable/zfsUnstable: 2.2.1 -> 2.2.2
+Date: Fri, 01 Dec 2023 00:28:42 +0000
+Message-ID: <271328.patch.c3fa6659dd6a@nixpkgs.nixlore.dev>
+In-Reply-To: <271328@nixpkgs.nixlore.dev>
+References: <271328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271328/commits/c3fa6659dd6a01c32f9a0c8430e9a6d1c316e9dd
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This includes the adopted fix for the recent data loss issue.
-
-https://github.com/openzfs/zfs/releases/tag/zfs-2.2.2
-
-https://github.com/openzfs/zfs/releases/tag/zfs-2.1.14
-
-- zfsStable/zfsUnstable: 2.2.1 -> 2.2.2
-- zfs_2_1: 2.1.13 -> 2.1.14
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271328
-base-commit: a66c1d8c1e8257562b3ee4fd96bfd72b218786a8
+ ...dmu-offset-next-sync-by-default-v2-2.patch | 44 -------------------
+ pkgs/os-specific/linux/zfs/stable.nix         |  9 +---
+ pkgs/os-specific/linux/zfs/unstable.nix       | 11 ++---
+ 3 files changed, 6 insertions(+), 58 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/zfs/patches/disable-zfs-dmu-offset-next-sync-by-default-v2-2.patch
+
+diff --git a/pkgs/os-specific/linux/zfs/patches/disable-zfs-dmu-offset-next-sync-by-default-v2-2.patch b/pkgs/os-specific/linux/zfs/patches/disable-zfs-dmu-offset-next-sync-by-default-v2-2.patch
+deleted file mode 100644
+index 197aa6f223b7..000000000000
+--- a/pkgs/os-specific/linux/zfs/patches/disable-zfs-dmu-offset-next-sync-by-default-v2-2.patch
++++ /dev/null
+@@ -1,44 +0,0 @@
+-From 3ba4ff328ab001d88d7714087d8a89687bc68312 Mon Sep 17 00:00:00 2001
+-From: Andrew Marshall <andrew@johnandrewmarshall.com>
+-Date: Sun, 26 Nov 2023 12:46:18 -0500
+-Subject: [PATCH] Disable zfs_dmu_offset_next_sync tunable by default
+-
+-This helps mitigate a data corruption bug. This was previously defaulted
+-to zero, so doing so seems safe.
+-
+-See https://github.com/openzfs/zfs/issues/11900
+-See https://github.com/openzfs/zfs/issues/15526
+----
+- man/man4/zfs.4   | 2 +-
+- module/zfs/dmu.c | 2 +-
+- 2 files changed, 2 insertions(+), 2 deletions(-)
+-
+-diff --git a/man/man4/zfs.4 b/man/man4/zfs.4
+-index 4ec52a2fb..2a69a8f54 100644
+---- a/man/man4/zfs.4
+-+++ b/man/man4/zfs.4
+-@@ -1660,7 +1660,7 @@ Allow no-operation writes.
+- The occurrence of nopwrites will further depend on other pool properties
+- .Pq i.a. the checksumming and compression algorithms .
+- .
+--.It Sy zfs_dmu_offset_next_sync Ns = Ns Sy 1 Ns | Ns 0 Pq int
+-+.It Sy zfs_dmu_offset_next_sync Ns = Ns Sy 0 Ns | Ns 1 Pq int
+- Enable forcing TXG sync to find holes.
+- When enabled forces ZFS to sync data when
+- .Sy SEEK_HOLE No or Sy SEEK_DATA
+-diff --git a/module/zfs/dmu.c b/module/zfs/dmu.c
+-index ddb29020b..5d37b6f92 100644
+---- a/module/zfs/dmu.c
+-+++ b/module/zfs/dmu.c
+-@@ -82,7 +82,7 @@ static uint_t zfs_per_txg_dirty_frees_percent = 30;
+-  * Disabling this option will result in holes never being reported in dirty
+-  * files which is always safe.
+-  */
+--static int zfs_dmu_offset_next_sync = 1;
+-+static int zfs_dmu_offset_next_sync = 0;
+- 
+- /*
+-  * Limit the amount we can prefetch with one call to this amount.  This
+--- 
+-2.42.0
+-
+diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
+index 4ac88eaf4667..5f879320b4dc 100644
+--- a/pkgs/os-specific/linux/zfs/stable.nix
++++ b/pkgs/os-specific/linux/zfs/stable.nix
+@@ -3,7 +3,6 @@
+ , stdenv
+ , linuxKernel
+ , removeLinuxDRM ? false
+-, fetchpatch
+ , nixosTests
+ , ...
+ } @ args:
+@@ -26,16 +25,12 @@ callPackage ./generic.nix args {
+     else linuxKernel.packages.linux_6_1;
+ 
+   # this package should point to the latest release.
+-  version = "2.2.1";
+-
+-  extraPatches = [
+-    ./patches/disable-zfs-dmu-offset-next-sync-by-default-v2-2.patch
+-  ];
++  version = "2.2.2";
+ 
+   tests = [
+     nixosTests.zfs.installer
+     nixosTests.zfs.stable
+   ];
+ 
+-  hash = "sha256-2Q/Nhp3YKgMCLPNRNBq5r9U4GeuYlWMWAsjsQy3vFW4=";
++  hash = "sha256-CqhETAwhWMhbld5ib3Rz1dxms+GQbLwjEZw/V7U/2nE=";
+ }
+diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+index 7da4f1f89bb7..997cbe18ba7d 100644
+--- a/pkgs/os-specific/linux/zfs/unstable.nix
++++ b/pkgs/os-specific/linux/zfs/unstable.nix
+@@ -15,7 +15,8 @@ callPackage ./generic.nix args {
+   # this attribute is the correct one for this package.
+   kernelModuleAttribute = "zfsUnstable";
+   # check the release notes for compatible kernels
+-  kernelCompatible = if stdenv'.isx86_64 || removeLinuxDRM
++  kernelCompatible =
++    if stdenv'.isx86_64 || removeLinuxDRM
+     then kernel.kernelOlder "6.7"
+     else kernel.kernelOlder "6.2";
+ 
+@@ -27,16 +28,12 @@ callPackage ./generic.nix args {
+   # IMPORTANT: Always use a tagged release candidate or commits from the
+   # zfs-<version>-staging branch, because this is tested by the OpenZFS
+   # maintainers.
+-  version = "2.2.1";
+-
+-  hash = "sha256-2Q/Nhp3YKgMCLPNRNBq5r9U4GeuYlWMWAsjsQy3vFW4=";
++  version = "2.2.2";
+ 
+   isUnstable = true;
+   tests = [
+     nixosTests.zfs.unstable
+   ];
+ 
+-  extraPatches = [
+-    ./patches/disable-zfs-dmu-offset-next-sync-by-default-v2-2.patch
+-  ];
++  hash = "sha256-CqhETAwhWMhbld5ib3Rz1dxms+GQbLwjEZw/V7U/2nE=";
+ }

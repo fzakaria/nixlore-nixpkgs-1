@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] openocd-rp2040: override openocd package instead
-Date: Fri, 01 Dec 2023 11:36:48 +0000
-Message-ID: <271396.merged.1701430608@nixpkgs.nixlore.dev>
-In-Reply-To: <271396@nixpkgs.nixlore.dev>
-References: <271396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] In-kernel Rust on Linux (Optional)
+Date: Fri, 01 Dec 2023 11:38:04 +0000
+Message-ID: <271222.rc1412002180@nixpkgs.nixlore.dev>
+In-Reply-To: <271222.rc1411505108@nixpkgs.nixlore.dev>
+References: <271222@nixpkgs.nixlore.dev> <271222.rc1411505108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271396
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271222#discussion_r1412002180
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 069752b028f2f4f173d337376a2510aebf4eeb59.
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -56,15 +57,6 @@ let
+> [...]
+> -  moduleBuildDependencies = [
+> -    pahole
+> -    perl
+> -    libelf
+> -    # module makefiles often run uname commands to find out the kernel version
+> -    (buildPackages.deterministic-uname.override { inherit modDirVersion; })
+> -  ] ++ optional (lib.versionAtLeast version "5.13") zstd;
+> -
+
+This just moved into the `drvAttrs` function below, because it depends on `withRust`.

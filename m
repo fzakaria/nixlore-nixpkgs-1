@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-hijack: 3.4.2 -> 3.4.3
-Date: Fri, 01 Dec 2023 22:20:47 +0000
-Message-ID: <271279.merged.1701469247@nixpkgs.nixlore.dev>
-In-Reply-To: <271279@nixpkgs.nixlore.dev>
-References: <271279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docs: improve source highlighting
+Date: Fri, 01 Dec 2023 22:20:58 +0000
+Message-ID: <271495.r1760645823@nixpkgs.nixlore.dev>
+In-Reply-To: <271495@nixpkgs.nixlore.dev>
+References: <271495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271279
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271495#pullrequestreview-1760645823
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b47ec406f29dbed4efb34871750704728339a234.
+Approved.
+
+Looks good! What options do we have for a "regular" package? In any case, seems good enough as it is for now.
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>

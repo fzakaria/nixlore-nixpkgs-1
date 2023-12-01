@@ -1,51 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.torchmetrics: 1.2.0 -> 1.2.1
-Date: Fri, 01 Dec 2023 17:14:22 +0000
-Message-ID: <271487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.torchmetrics: 1.2.0 -> 1.2.1
+Date: Fri, 01 Dec 2023 17:14:23 +0000
+Message-ID: <271487.patch.6a0ca85da09b@nixpkgs.nixlore.dev>
+In-Reply-To: <271487@nixpkgs.nixlore.dev>
+References: <271487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271487/commits/6a0ca85da09be7b58660ed90c2b6d02c5155b9b6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/Lightning-AI/torchmetrics/compare/refs/tags/v1.2.0...v1.2.1
 
 Changelog: https://github.com/Lightning-AI/torchmetrics/releases/tag/v1.2.1
-
-cc @SomeoneSerge
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271487
-base-commit: 49a204d40e716c4dfff411613dad75ebf205b111
+ pkgs/development/python-modules/torchmetrics/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
+index ee66ee817d1f..9b980206c32a 100644
+--- a/pkgs/development/python-modules/torchmetrics/default.nix
++++ b/pkgs/development/python-modules/torchmetrics/default.nix
+@@ -20,7 +20,7 @@
+ 
+ let
+   pname = "torchmetrics";
+-  version = "1.2.0";
++  version = "1.2.1";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -30,7 +30,7 @@ buildPythonPackage {
+     owner = "Lightning-AI";
+     repo = "torchmetrics";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-g5JuTbiRd8yWx2nM3UE8ejOhuZ0XpAQdS5AC9AlrSFY=";
++    hash = "sha256-uvebKCJL2TSQUGmtVE1MtYwzgs+0lWvHvsN5PwJyl/g=";
+   };
+ 
+   disabled = pythonOlder "3.8";
+@@ -90,6 +90,7 @@ buildPythonPackage {
+   meta = with lib; {
+     description = "Machine learning metrics for distributed, scalable PyTorch applications (used in pytorch-lightning)";
+     homepage = "https://lightning.ai/docs/torchmetrics/";
++    changelog = "https://github.com/Lightning-AI/torchmetrics/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [
+       SomeoneSerge

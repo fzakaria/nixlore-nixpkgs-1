@@ -1,21 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/thinkfan: restart on failure
-Date: Fri, 01 Dec 2023 06:56:58 +0000
-Message-ID: <271376.r1759137586@nixpkgs.nixlore.dev>
-In-Reply-To: <271376@nixpkgs.nixlore.dev>
-References: <271376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchtorrent, fetchipfs: default to unfree
+Date: Fri, 01 Dec 2023 06:57:10 +0000
+Message-ID: <271210.c1835567644@nixpkgs.nixlore.dev>
+In-Reply-To: <271210@nixpkgs.nixlore.dev>
+References: <271210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271376#pullrequestreview-1759137586
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271210#issuecomment-1835567644
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for your contribution!
-
-Could you rebase your two commits into one and adjust the commit message according to the [convention][convention]?
-
-[convention]: https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions
+If we need to ban derivations at hydra than we should have an explicit meta attribute that does that, because "unfree" is a quintessentially vague word that is open for interpretation in any regard.

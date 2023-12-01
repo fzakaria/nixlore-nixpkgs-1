@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.xkcdpass: 1.19.6 -> 1.19.8
-Date: Fri, 01 Dec 2023 11:58:39 +0000
-Message-ID: <271409.c1836002318@nixpkgs.nixlore.dev>
-In-Reply-To: <271409@nixpkgs.nixlore.dev>
-References: <271409@nixpkgs.nixlore.dev>
+Subject: Re: `nix-config.drv` fails to build with nix from master
+Date: Fri, 01 Dec 2023 11:58:46 +0000
+Message-ID: <271146.c1836002458@nixpkgs.nixlore.dev>
+In-Reply-To: <271146@nixpkgs.nixlore.dev>
+References: <271146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271409#issuecomment-1836002318
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271146#issuecomment-1836002458
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271409` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Would the new syntax also work for users that still use nix 2.3?
 
-  4 packages built:
-
-- python310Packages.xkcdpass
-- python310Packages.xkcdpass.dist
-- xkcdpass (python311Packages.xkcdpass)
-- xkcdpass.dist (python311Packages.xkcdpass.dist)
+I will test the PR later today nevertheless.

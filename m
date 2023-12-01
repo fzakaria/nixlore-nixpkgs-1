@@ -1,19 +1,20 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gawkextlib.haru: fix compilation errors due to typos fixed in libharu
-Date: Fri, 01 Dec 2023 19:20:09 +0000
-Message-ID: <271510.c1836647333@nixpkgs.nixlore.dev>
-In-Reply-To: <271510@nixpkgs.nixlore.dev>
-References: <271510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] litterbox: init at 1.9
+Date: Fri, 01 Dec 2023 19:21:18 +0000
+Message-ID: <271512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271510#issuecomment-1836647333
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271512
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tomberek 
+Bot-based backport to `release-23.11`, triggered by a label in #266526.
 
-I thought it's likely better for the readability of the file if we can specify patches selectively for extensions that need them (instead of having to list them globally), which is why I added a `patches` argument to the `buildExtension` function: https://github.com/NixOS/nixpkgs/pull/271510/commits/bce0bd56e80922990dd2e322476db6c73f6547a0
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-I hope that's alright. If you know of a better way to achieve this, I'm interested to learn :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271512
+base-commit: b6552a9de643c3adb6c94406d6804b194bdeda16

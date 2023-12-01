@@ -1,39 +1,21 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] avahi: apply patch for CVE-2023-38470
-Date: Fri, 01 Dec 2023 06:54:23 +0000
-Message-ID: <271377.patch.f65b41f13dc3@nixpkgs.nixlore.dev>
-In-Reply-To: <271377@nixpkgs.nixlore.dev>
-References: <271377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/thinkfan: restart on failure
+Date: Fri, 01 Dec 2023 06:56:58 +0000
+Message-ID: <271376.r1759137586@nixpkgs.nixlore.dev>
+In-Reply-To: <271376@nixpkgs.nixlore.dev>
+References: <271376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/f65b41f13dc33338d287d9d8637d63fd2ae6978b
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271376#pullrequestreview-1759137586
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/avahi/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index a51d104228ad..ca742975e91b 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -51,8 +51,15 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/lathiat/avahi/commit/a2696da2f2c50ac43b6c4903f72290d5c3fa9f6f.patch";
-       sha256 = "sha256-BEYFGCnQngp+OpiKIY/oaKygX7isAnxJpUPCUvg+efc=";
-     })
-+    # CVE-2023-38470
-+    # https://github.com/lathiat/avahi/pull/457 merged Sep 19
-+    (fetchpatch {
-+      name = "CVE-2023-38470.patch";
-+      url = "https://github.com/lathiat/avahi/commit/94cb6489114636940ac683515417990b55b5d66c.patch";
-+      sha256 = "sha256-Fanh9bvz+uknr5pAmltqijuUAZIG39JR2Lyq5zGKJ58=";
-+    })
-     # CVE-2023-38473
--    # https://github.com/lathiat/avahi/pull/486
-+    # https://github.com/lathiat/avahi/pull/486 merged Oct 18
-     (fetchpatch {
-       name = "CVE-2023-38473.patch";
-       url = "https://github.com/lathiat/avahi/commit/b448c9f771bada14ae8de175695a9729f8646797.patch";
+Thanks for your contribution!
+
+Could you rebase your two commits into one and adjust the commit message according to the [convention][convention]?
+
+[convention]: https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions

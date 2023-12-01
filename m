@@ -1,31 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torchmetrics: 1.2.0 -> 1.2.1
-Date: Fri, 01 Dec 2023 18:44:01 +0000
-Message-ID: <271487.c1836605397@nixpkgs.nixlore.dev>
-In-Reply-To: <271487@nixpkgs.nixlore.dev>
-References: <271487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] treewide: "KDE6" prep, part 1
+Date: Fri, 01 Dec 2023 18:45:31 +0000
+Message-ID: <271444.rc1412459654@nixpkgs.nixlore.dev>
+In-Reply-To: <271444.patch.8cf720ba33e5@nixpkgs.nixlore.dev>
+References: <271444@nixpkgs.nixlore.dev> <271444.patch.8cf720ba33e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271487#issuecomment-1836605397
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271444#discussion_r1412459654
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271487` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/qca/default.nix b/pkgs/development/libraries/qca/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    (lib.cmakeBool "QT6" isQt6)
+> +    # tricks CMake into using this CA bundle file if it is not accessible (in a sandbox)
+> +    "-Dqca_CERTSTORE=/etc/ssl/certs/ca-certificates.crt"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Qt Cryptographic Architecture";
+> +    homepage = "http://delta.affinix.com/qca";
 
-  2 packages marked as broken and skipped:
-
-- piper-train
-- piper-train.dist
-
-  8 packages built:
-
-- python310Packages.pytorch-lightning
-- python310Packages.pytorch-lightning.dist
-- python310Packages.torchmetrics
-- python310Packages.torchmetrics.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
+```suggestion
+    homepage = "https://invent.kde.org/libraries/qca";
+```

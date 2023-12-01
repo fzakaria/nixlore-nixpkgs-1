@@ -1,49 +1,91 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] revup: init at 0.2.1
-Date: Fri, 01 Dec 2023 03:23:52 +0000
-Message-ID: <271356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] revup: init at 0.2.1
+Date: Fri, 01 Dec 2023 03:23:53 +0000
+Message-ID: <271356.patch.43d0502b96b6@nixpkgs.nixlore.dev>
+In-Reply-To: <271356@nixpkgs.nixlore.dev>
+References: <271356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271356/commits/43d0502b96b6ad2af5cb04ade44734462b70afd1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supercedes https://github.com/NixOS/nixpkgs/pull/214411
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271356
-base-commit: e274bc3056e1062f9b98d8f473ae8b65ffe8c6b5
+ pkgs/by-name/re/revup/package.nix | 66 +++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/re/revup/package.nix
+
+diff --git a/pkgs/by-name/re/revup/package.nix b/pkgs/by-name/re/revup/package.nix
+new file mode 100644
+index 000000000000..2aacb3ce5670
+--- /dev/null
++++ b/pkgs/by-name/re/revup/package.nix
+@@ -0,0 +1,66 @@
++{ lib
++, stdenv
++, python3
++, fetchPypi
++}:
++
++let
++  pname = "revup";
++  version = "0.2.1";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-EaBI414m5kihuaOkaHYAzvVxeJCgMIh9lD0JnCeVdZM=";
++  };
++in
++python3.pkgs.buildPythonPackage {
++  inherit pname version src;
++
++  nativeBuildInputs = with python3.pkgs; [
++    pip
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    aiohttp
++    aiosignal
++    async-lru
++    async-timeout
++    charset-normalizer
++    multidict
++    requests
++    rich
++    yarl
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytest
++  ];
++
++  meta = {
++    homepage = "https://github.com/Skydio/revup";
++    description = " Revolutionary github tools";
++    longDescription = ''
++      Revup provides command-line tools that allow developers to iterate faster
++      on parallel changes and reduce the overhead of creating and maintaining
++      code reviews.
++
++      Features:
++
++      - Revup creates multiple independent chains of branches for you in the
++        background and without touching your working tree. It then creates and
++        manages github pull requests for all those branches.
++      - Pull requests target the actual base branch and can be merged manually
++        or by continuous integration
++      - Rebase detection saves time and continuous integration cost by not
++        re-pushing if the patch hasn't changed
++      - Adds reviewers, labels, and creates drafts all from the commit text
++      - Adds auto-updating "review graph" and "patchsets" elements to make pull
++        requests easier to navigate revup amend and revup restack save time by
++        replacing slow rebases
++    '';
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    mainProgram = "revup";
++  };
++}

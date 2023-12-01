@@ -1,52 +1,199 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trigger-control: unstable-2023-06-18 -> 1.5.1
-Date: Fri, 01 Dec 2023 02:01:05 +0000
-Message-ID: <271340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trigger-control: unstable-2023-06-18 -> 1.5.1
+Date: Fri, 01 Dec 2023 02:01:06 +0000
+Message-ID: <271340.patch.be94fe030857@nixpkgs.nixlore.dev>
+In-Reply-To: <271340@nixpkgs.nixlore.dev>
+References: <271340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271340/commits/be94fe030857a967e745b4ad261697b62316c59f
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Changelog https://github.com/Etaash-mathamsetty/trigger-control/releases
-
-Also fix build on darwin/clang, ZHF https://github.com/NixOS/nixpkgs/issues/265948
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Also fix build on darwin/clang
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271340
-base-commit: c44849a29e0487a55dd31cb07b7c3173ccfd2253
+ pkgs/by-name/tr/trigger-control/package.nix  | 82 ++++++++++++++++++++
+ pkgs/tools/games/trigger-control/default.nix | 69 ----------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 82 insertions(+), 71 deletions(-)
+ create mode 100644 pkgs/by-name/tr/trigger-control/package.nix
+ delete mode 100644 pkgs/tools/games/trigger-control/default.nix
+
+diff --git a/pkgs/by-name/tr/trigger-control/package.nix b/pkgs/by-name/tr/trigger-control/package.nix
+new file mode 100644
+index 000000000000..b0a389e29ec4
+--- /dev/null
++++ b/pkgs/by-name/tr/trigger-control/package.nix
+@@ -0,0 +1,82 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, makeWrapper
++, pkg-config
++, SDL2
++, dbus
++, libdecor
++, libnotify
++, dejavu_fonts
++, gnome
++}:
++
++let
++  inherit (gnome) zenity;
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "trigger-control";
++  version = "1.5.1";
++
++  src = fetchFromGitHub {
++    owner = "Etaash-mathamsetty";
++    repo = "trigger-control";
++    # upstream does not use consistant tags pattern, so we use git commit hash
++    # https://github.com/Etaash-mathamsetty/trigger-control/tags
++    rev = "7b46e743227830d3a97720067d0a6cf20133af90";
++    hash = "sha256-nWSvsgksZ4Cxy1+i0xy8pNalgsiAuaqxNVwT/CThaBI=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    makeWrapper
++    pkg-config
++  ];
++
++  buildInputs = [
++    SDL2
++    dbus
++    libnotify
++  ] ++ lib.optionals stdenv.isLinux [
++    libdecor
++  ];
++
++  patches = [
++    # Fix build on clang https://github.com/Etaash-mathamsetty/trigger-control/pull/23
++    (fetchpatch {
++      name = "clang.patch";
++      url = "https://github.com/Etaash-mathamsetty/trigger-control/commit/bbec33296fdac7e2ca0398ae19ca8de8ad883407.patch";
++      hash = "sha256-x6RymdzBlzAJ8O8QGqXQtvkZkjdTaC5X8syFPunqZik=";
++    })
++  ];
++
++  # The app crashes without a changed fontdir and upstream recommends dejavu as font
++  postPatch = ''
++    substituteInPlace trigger-control.cpp --replace "/usr/share/fonts/" "${dejavu_fonts}/share/fonts/"
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D trigger-control $out/bin/trigger-control
++
++    runHook postInstall
++  '';
++
++  postInstall = lib.optionalString stdenv.isLinux ''
++    wrapProgram $out/bin/trigger-control \
++      --prefix PATH : ${lib.makeBinPath [ zenity ]}
++  '';
++
++  meta = with lib; {
++    description = "Control the dualsense's triggers on Linux (and Windows) with a gui and C++ api";
++    homepage = "https://github.com/Etaash-mathamsetty/trigger-control";
++    license = licenses.mit;
++    mainProgram = "trigger-control";
++    maintainers = with maintainers; [ azuwis ];
++    platforms = platforms.all;
++  };
++})
+diff --git a/pkgs/tools/games/trigger-control/default.nix b/pkgs/tools/games/trigger-control/default.nix
+deleted file mode 100644
+index 0d1ef9ef1d47..000000000000
+--- a/pkgs/tools/games/trigger-control/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, makeWrapper
+-, pkg-config
+-, SDL2
+-, dbus
+-, libdecor
+-, libnotify
+-, dejavu_fonts
+-, gnome
+-}:
+-
+-let
+-  inherit (gnome) zenity;
+-in
+-
+-stdenv.mkDerivation rec {
+-  pname = "trigger-control";
+-  version = "unstable-2023-06-18";
+-
+-  src = fetchFromGitHub {
+-    owner = "Etaash-mathamsetty";
+-    repo = "trigger-control";
+-    rev = "d457ebd9e0844cfc456bfa4fa4bb694bb8ad982a";
+-    hash = "sha256-QWhUQ8xqS8oRVF0KUpEthlrOoXmhcfEkIHauDI1/5a8=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    makeWrapper
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    SDL2
+-    dbus
+-    libnotify
+-  ] ++ lib.optionals stdenv.isLinux [
+-    libdecor
+-  ];
+-
+-  # The app crashes without a changed fontdir and upstream recommends dejavu as font
+-  postPatch = ''
+-    substituteInPlace trigger-control.cpp --replace "/usr/share/fonts/" "${dejavu_fonts}/share/fonts/"
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -D trigger-control $out/bin/trigger-control
+-
+-    runHook postInstall
+-  '';
+-
+-  postInstall = lib.optionalString stdenv.isLinux ''
+-    wrapProgram $out/bin/trigger-control \
+-      --prefix PATH : ${lib.makeBinPath [ zenity ]}
+-  '';
+-
+-  meta = with lib; {
+-    description = "Control the dualsense's triggers on Linux (and Windows) with a gui and C++ api";
+-    homepage = "https://github.com/Etaash-mathamsetty/trigger-control";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ azuwis ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6934627702a0..c91dc36b6cbe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2087,8 +2087,6 @@ with pkgs;
+ 
+   transmission-rss = callPackage ../tools/networking/transmission-rss { };
+ 
+-  trigger-control = callPackage ../tools/games/trigger-control { };
+-
+   trimage = callPackage ../applications/graphics/trimage { inherit (qt5) wrapQtAppsHook; };
+ 
+   ttchat = callPackage ../tools/misc/ttchat { };

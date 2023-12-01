@@ -1,45 +1,27 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: 15.0.0 -> 15.0.1
-Date: Fri, 01 Dec 2023 19:17:00 +0000
-Message-ID: <271511.patch.339a90f30bf2@nixpkgs.nixlore.dev>
-In-Reply-To: <271511@nixpkgs.nixlore.dev>
-References: <271511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 10.5.0 -> 10.5.1
+Date: Fri, 01 Dec 2023 19:20:07 +0000
+Message-ID: <271490.r1760431068@nixpkgs.nixlore.dev>
+In-Reply-To: <271490@nixpkgs.nixlore.dev>
+References: <271490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271511/commits/339a90f30bf2777229f53ec08777df812a537187
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271490#pullrequestreview-1760431068
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-index 3aa72be01392..8613beaef905 100644
---- a/pkgs/development/interpreters/wasmtime/default.nix
-+++ b/pkgs/development/interpreters/wasmtime/default.nix
-@@ -2,19 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasmtime";
--  version = "15.0.0";
-+  version = "15.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-oX8xhSyK7D5gFvgTJuXK59kcuYDa/9w25ndfwfhGPDE=";
-+    hash = "sha256-9vArmudz1Avxz46IS9FZIKbs8wZXoeWMd/FGLmpPitw=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
--  cargoHash = "sha256-cTQrC4xXgx6HMMq5TqGnFLhGAHGt57zKXp1Cc8jEX8Y=";
-+  cargoHash = "sha256-/mX9zUN+dZoOCOPMeWCJ9U7KfI6JnFl8B2leYosy2jQ=";
-   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
- 
-   outputs = [ "out" "dev" ];
+Result of `nixpkgs-review pr 271490` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- phpunit
+
+<hr>
+
+Tried a few things manually and it works fine.
+
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>

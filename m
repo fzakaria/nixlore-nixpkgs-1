@@ -1,32 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2023-12-01
-Date: Fri, 01 Dec 2023 06:52:43 +0000
-Message-ID: <271377@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libaom: 3.7.0 -> 3.7.1
+Date: Fri, 01 Dec 2023 06:52:44 +0000
+Message-ID: <271377.patch.5afd78645bb0@nixpkgs.nixlore.dev>
+In-Reply-To: <271377@nixpkgs.nixlore.dev>
+References: <271377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/5afd78645bb04b31796204718d35b6c30b664414
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first past-23.11 iteration.
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/263535
-- - - 
-##### Mass breakages
-(will be edited based on progress)
-
+Changes: https://aomedia.googlesource.com/aom/+/refs/tags/v3.7.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271377
-base-commit: 306b3a15bcab67a598ff4a97c319bdc736930310
+ pkgs/development/libraries/libaom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
+index 30d3c0d81b55..826dc544a88f 100644
+--- a/pkgs/development/libraries/libaom/default.nix
++++ b/pkgs/development/libraries/libaom/default.nix
+@@ -9,11 +9,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "libaom";
+-  version = "3.7.0";
++  version = "3.7.1";
+ 
+   src = fetchzip {
+     url = "https://aomedia.googlesource.com/aom/+archive/v${version}.tar.gz";
+-    hash = "sha256-Zf0g/CMI73O9Dkn9o7aIvwZ/8wh3lCmVY8nZaPwBp68=";
++    hash = "sha256-v2SBiDE4zZe3LMrlo/tP9GzmG/PJZ42rKi1svKJR6ZA=";
+     stripRoot = false;
+   };
+ 

@@ -1,46 +1,67 @@
-From: "netali" <me@netali.de>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libnss-mysql: add test
-Date: Fri, 01 Dec 2023 13:10:05 +0000
-Message-ID: <271441.patch.c0b2326892f6@nixpkgs.nixlore.dev>
-In-Reply-To: <271441@nixpkgs.nixlore.dev>
-References: <271441@nixpkgs.nixlore.dev>
+Subject: squeezelite service cannot connect to Pulseaudio
+Date: Fri, 01 Dec 2023 13:12:00 +0000
+Message-ID: <271442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271441/commits/c0b2326892f6f2468522b2062745e8d1cd1fae09
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271442
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libnss-mysql/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+### Describe the bug
 
-diff --git a/pkgs/os-specific/linux/libnss-mysql/default.nix b/pkgs/os-specific/linux/libnss-mysql/default.nix
-index 77e629b03074..133312801119 100644
---- a/pkgs/os-specific/linux/libnss-mysql/default.nix
-+++ b/pkgs/os-specific/linux/libnss-mysql/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, which, libmysqlclient }:
-+{ lib
-+, nixosTests
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, which
-+, libmysqlclient
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libnss-mysql";
-@@ -20,6 +27,10 @@ stdenv.mkDerivation rec {
-     rm -r $out/etc
-   '';
- 
-+  passthru.tests = {
-+    inherit (nixosTests) auth-mysql;
-+  };
-+
-   meta = with lib; {
-     description = "MySQL module for the Solaris Nameservice Switch (NSS)";
-     homepage = "https://github.com/saknopper/libnss-mysql";
+When enabled and used with Pulseaudio, the `squeezelite` service fails to connect to the sound server.
+
+Relevant log:
+```
+Nov 19 18:15:29 ev-nixos systemd[1]: Started Software Squeezebox emulator.
+Nov 19 18:15:29 ev-nixos squeezelite-pulse[21522]: Failed to create secure directory (//.config/pulse): No such file or directory
+Nov 19 18:15:29 ev-nixos squeezelite-pulse[21522]: [18:15:29.260327] pulse_connection_init:140 failed to connect to PulseAudio server: Connection refused
+Nov 19 18:15:29 ev-nixos systemd[1]: squeezelite.service: Main process exited, code=exited, status=1/FAILURE
+Nov 19 18:15:29 ev-nixos systemd[1]: squeezelite.service: Failed with result 'exit-code'.
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use the following configuration:
+```
+  sound.enable = true;
+  hardware.pulseaudio.enable = true;
+  nixpkgs.config.pulseaudio = true;
+  services.squeezelite.enable = true;
+  services.squeezelite.pulseAudio = true;
+```
+3. Run `nixos-rebuild switch`.
+4. The aforementioned error appears.
+
+### Expected behavior
+`squeezelite` should connect to Pulseaudio.
+
+### Additional context
+The systemd service runs with a dynamic user, whose homedir is not writable, much like what is described in this issue: #71362.
+
+### Notify maintainers
+
+@adamcstephens @peterhoeg  Thanks a lot!
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.63, NixOS, 24.05 (Uakari), 24.05.20231129.e92039b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271442

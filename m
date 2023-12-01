@@ -1,19 +1,17 @@
-From: "RGBCube" <RGBCube@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "gruvbox-plus-icons: init at unstable-2023-11-30"
-Date: Fri, 01 Dec 2023 16:49:51 +0000
-Message-ID: <271455.c1836450390@nixpkgs.nixlore.dev>
-In-Reply-To: <271455@nixpkgs.nixlore.dev>
-References: <271455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update
+Date: Fri, 01 Dec 2023 16:49:53 +0000
+Message-ID: <271429.c1836450410@nixpkgs.nixlore.dev>
+In-Reply-To: <271429@nixpkgs.nixlore.dev>
+References: <271429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271455#issuecomment-1836450390
-X-GitHub-Login: RGBCube
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271429#issuecomment-1836450410
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #266188 has nasty propagatedBuildInputs and a larger closure?
-> 
-> And the commits aren't properly split...
+Add them to https://github.com/nixos/nixpkgs/blob/master/pkgs/development/node-packages/overrides.nix
 
-And the installation logic is flawed, copying everything instead of the icons and doing nested directories of the same name
+but if you need an update for anything in this, it should be moved out of nodePackages. see #229475

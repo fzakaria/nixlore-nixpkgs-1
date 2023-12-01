@@ -1,23 +1,27 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] In-kernel Rust on Linux (Optional)
-Date: Fri, 01 Dec 2023 01:43:01 +0000
-Message-ID: <271222.rc1411505026@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 01:43:11 +0000
+Message-ID: <271222.rc1411505108@nixpkgs.nixlore.dev>
 In-Reply-To: <271222.patch.46bb06731e27@nixpkgs.nixlore.dev>
 References: <271222@nixpkgs.nixlore.dev> <271222.patch.46bb06731e27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271222#discussion_r1411505026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271222#discussion_r1411505108
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -202,7 +209,7 @@ let
->      inherit kernelPatches randstructSeed extraMakeFlags extraMeta configfile;
->      pos = builtins.unsafeGetAttrPos "version" args;
->  
-> -    config = { CONFIG_MODULES = "y"; CONFIG_FW_LOADER = "m"; };
-> +    config = { CONFIG_MODULES = "y"; CONFIG_FW_LOADER = "m"; } // lib.optionalAttrs withRust { CONFIG_RUST = "y"; };
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -56,15 +57,6 @@ let
+> [...]
+> -  moduleBuildDependencies = [
+> -    pahole
+> -    perl
+> -    libelf
+> -    # module makefiles often run uname commands to find out the kernel version
+> -    (buildPackages.deterministic-uname.override { inherit modDirVersion; })
+> -  ] ++ optional (lib.versionAtLeast version "5.13") zstd;
+> -
 
-It seems like you're adding CONFIG_RUST in multiple places here... something's not right.
+??

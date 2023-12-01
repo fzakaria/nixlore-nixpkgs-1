@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-23.05] forgejo: mark as insecure
-Date: Fri, 01 Dec 2023 20:28:17 +0000
-Message-ID: <271199.merged.1701462497@nixpkgs.nixlore.dev>
-In-Reply-To: <271199@nixpkgs.nixlore.dev>
-References: <271199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livekit: init at 1.5.1
+Date: Fri, 01 Dec 2023 20:28:52 +0000
+Message-ID: <271503.c1836735370@nixpkgs.nixlore.dev>
+In-Reply-To: <271503@nixpkgs.nixlore.dev>
+References: <271503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271199
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271503#issuecomment-1836735370
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as b9fadb43409c5ded6afea9b16c91d4f318a3b2d2.
+@mgdelacroix can you either update commit message of last commit to match contribution guidelines, or squash it with first commit

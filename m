@@ -1,44 +1,35 @@
-From: "NinjaFB" <NinjaFB@users.noreply.github.com>
+From: "NinjaFB" <oscar@oronberg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kalgebra: init at 23.08.3
-Date: Fri, 01 Dec 2023 11:21:28 +0000
-Message-ID: <271424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ninjafb
+Date: Fri, 01 Dec 2023 11:21:29 +0000
+Message-ID: <271424.patch.5f4a326244e6@nixpkgs.nixlore.dev>
+In-Reply-To: <271424@nixpkgs.nixlore.dev>
+References: <271424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271424/commits/5f4a326244e68adcf1ad27b1eb9a8b3dd15f2423
 X-GitHub-Login: NinjaFB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Hello, this is my first contribution to nix-pkgs so I hope it is all good. I am adding [Kalgebra](https://apps.kde.org/en-gb/kalgebra/) an KDE's graphing calculator alternative.
-
-I also believe that the list in #62168 should be updated after merging :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md). #
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271424
-base-commit: cc8f80e61865526340b36e7f092d00189649836c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1abc5c1d9c2e..6fb74068bd66 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13094,6 +13094,12 @@
+       fingerprint = "9B1A 7906 5D2F 2B80 6C8A  5A1C 7D2A CDAF 4653 CF28";
+     }];
+   };
++  ninjafb = {
++    email = "oscar@oronberg.com";
++    github = "NinjaFB";
++    githubId = 54169044;
++    name = "NinjaFB";
++  };
+   nintron = {
+     email = "nintron@sent.com";
+     github = "Nintron27";

@@ -1,55 +1,45 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix.nix: Support new Nix 2.20 command syntax
-Date: Fri, 01 Dec 2023 11:17:26 +0000
-Message-ID: <271423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix.nix: Support new Nix 2.20 command syntax
+Date: Fri, 01 Dec 2023 11:17:27 +0000
+Message-ID: <271423.patch.2d0f4a7ec190@nixpkgs.nixlore.dev>
+In-Reply-To: <271423@nixpkgs.nixlore.dev>
+References: <271423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271423/commits/2d0f4a7ec19082248094eb04a35c93c94b1d35d5
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Otherwise it shows a deprecation warning, which is escalated to an error. For context, see
+Otherwise it shows a deprecation warning, which is escalated to
+an error. For context, see
 https://github.com/NixOS/nixpkgs/pull/139075#discussion_r733615550
-
-Not tested.
-
-- Fixes #271146
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271423
-base-commit: 4d729250221a4dd8bd9c18d7d00261d0d8f329a2
+ nixos/modules/config/nix.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+index cee4f54db0cb..2769d8b25ef6 100644
+--- a/nixos/modules/config/nix.nix
++++ b/nixos/modules/config/nix.nix
+@@ -109,13 +109,17 @@ let
+         if pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform then ''
+           echo "Ignoring validation for cross-compilation"
+         ''
+-        else ''
++        else
++        let
++          showCommand = if isNixAtLeast "2.20pre" then "config show" else "show-config";
++        in
++        ''
+           echo "Validating generated nix.conf"
+           ln -s $out ./nix.conf
+           set -e
+           set +o pipefail
+           NIX_CONF_DIR=$PWD \
+-            ${cfg.package}/bin/nix show-config ${optionalString (isNixAtLeast "2.3pre") "--no-net"} \
++            ${cfg.package}/bin/nix ${showCommand} ${optionalString (isNixAtLeast "2.3pre") "--no-net"} \
+               ${optionalString (isNixAtLeast "2.4pre") "--option experimental-features nix-command"} \
+             |& sed -e 's/^warning:/error:/' \
+             | (! grep '${if cfg.checkAllErrors then "^error:" else "^error: unknown setting"}')

@@ -1,15 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] krita: 5.1.5 -> 5.2.0
-Date: Thu, 30 Nov 2023 18:47:51 +0000
-Message-ID: <261138.merged.1701370071@nixpkgs.nixlore.dev>
-In-Reply-To: <261138@nixpkgs.nixlore.dev>
-References: <261138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlib: build with fftw, blas and webp
+Date: Fri, 01 Dec 2023 23:11:19 +0000
+Message-ID: <261509.r1760686573@nixpkgs.nixlore.dev>
+In-Reply-To: <261509@nixpkgs.nixlore.dev>
+References: <261509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261138
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261509#pullrequestreview-1760686573
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 52c8e138c78d101fc65ae9f0f7e9048c7229de81.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>

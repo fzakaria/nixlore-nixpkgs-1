@@ -1,13 +1,13 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Fri, 01 Dec 2023 17:40:18 +0000
-Message-ID: <269551.rc1412404673@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 17:47:24 +0000
+Message-ID: <269551.rc1412411058@nixpkgs.nixlore.dev>
 In-Reply-To: <269551.rc1412396433@nixpkgs.nixlore.dev>
 References: <269551@nixpkgs.nixlore.dev> <269551.rc1412396433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412404673
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412411058
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +               then "lib64"
 > +               else "lib";
 
-I'm also not necessarily clear what this should actually be set to outside of linux systems. That's definitely up for some debate, and isn't my area of experience.
+> There are multiple places where a lib directory might go, but this is just about the name of the directory itself.
+
+But you're using it as the absolute path of the directory here:
+
+https://github.com/NixOS/nixpkgs/blob/bd0a766464a019515dde59ff81c36969067d0c89/nixos/modules/config/ldso.nix#L40-L46

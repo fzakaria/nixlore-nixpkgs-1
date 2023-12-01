@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-assign-cgroups: init at 0.4.0
-Date: Fri, 01 Dec 2023 10:18:42 +0000
-Message-ID: <268949.merged.1701425922@nixpkgs.nixlore.dev>
-In-Reply-To: <268949@nixpkgs.nixlore.dev>
-References: <268949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpris: 1.0 -> 1.1
+Date: Fri, 01 Dec 2023 10:52:56 +0000
+Message-ID: <268696.merged.1701427976@nixpkgs.nixlore.dev>
+In-Reply-To: <268696@nixpkgs.nixlore.dev>
+References: <268696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268949
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268696
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fde91cc1311dd0e74226ca67aa32c15276cf622.
+Merged into master as ca032865fec5f5eb3bc7e21bec81f499ed53445a.

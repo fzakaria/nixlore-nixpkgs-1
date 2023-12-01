@@ -1,13 +1,13 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
-Date: Fri, 01 Dec 2023 21:32:16 +0000
-Message-ID: <269444.rc1412591211@nixpkgs.nixlore.dev>
-In-Reply-To: <269444.patch.66f8bb337ade@nixpkgs.nixlore.dev>
-References: <269444@nixpkgs.nixlore.dev> <269444.patch.66f8bb337ade@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 22:08:00 +0000
+Message-ID: <269444.rc1412615290@nixpkgs.nixlore.dev>
+In-Reply-To: <269444.rc1412591211@nixpkgs.nixlore.dev>
+References: <269444@nixpkgs.nixlore.dev> <269444.rc1412591211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#discussion_r1412591211
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#discussion_r1412615290
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    # remove when updating to shotcut 23.11
 
-btw. https://github.com/mltframework/shotcut/releases/tag/v23.11.29 :-)
+i saw, the only problem is that it requires mlt 7.22.0, which is not yet in nixpkgs, see #270928

@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Fri, 01 Dec 2023 19:07:42 +0000
-Message-ID: <269551.rc1412477938@nixpkgs.nixlore.dev>
-In-Reply-To: <269551.rc1412393506@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev> <269551.rc1412393506@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 19:11:42 +0000
+Message-ID: <269551.rc1412481034@nixpkgs.nixlore.dev>
+In-Reply-To: <269551.rc1412396433@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev> <269551.rc1412396433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412477938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412481034
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,7 @@ Content-Transfer-Encoding: 8bit
 >          else                                     "bfd";
 > +      # The standard lib directory name on *other* implementations of this system, not nixpkgs'
 > +      libDir = if final.isLinux && (final.isx86_64 || final.isMips64 || final.isPower64)
+> +               then "lib64"
+> +               else "lib";
 
-In that case I think the comment could be improved — it would be good if it was more precise than "*other* implementations" ("that binaries distributed for this platform will commonly use"?)
+The FHS spec has a leading / — could we do that too, for consistency, and to make it clearer that (as used) it's an absolute path?

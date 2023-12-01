@@ -1,31 +1,27 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eris-server: fix nixos test
-Date: Fri, 01 Dec 2023 11:25:07 +0000
-Message-ID: <271426.patch.4411e1933d9b@nixpkgs.nixlore.dev>
-In-Reply-To: <271426@nixpkgs.nixlore.dev>
-References: <271426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] In-kernel Rust on Linux (Optional)
+Date: Fri, 01 Dec 2023 11:28:29 +0000
+Message-ID: <271222.rc1411977911@nixpkgs.nixlore.dev>
+In-Reply-To: <271222.rc1411503500@nixpkgs.nixlore.dev>
+References: <271222@nixpkgs.nixlore.dev> <271222.rc1411503500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271426/commits/4411e1933d9ba6c10441f70f0b76646a09cabca1
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271222#discussion_r1411977911
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/eris-server.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -373,6 +373,18 @@ let
+> [...]
+> +    # Enables Rust support in the Linux kernel. This is currently not enabled by default, because it requires
+> +    # patching the Linux kernel for the specific Rust toolchain in nixpkgs. These patches usually take a bit
+> +    # of time to appear and this would hold up Linux kernel and Rust toolchain updates.
+> +    #
+> +    # Once Rust in the kernel has more users, we can reconsider enabling it by default.
+> +    rust = optionalAttrs ((features.rust or false)
+> +                          && versionAtLeast version "6.6"
+> +                          && stdenv.hostPlatform.system == "x86_64-linux") {
 
-diff --git a/nixos/tests/eris-server.nix b/nixos/tests/eris-server.nix
-index a50db3afebf5..b9d2b57401e0 100644
---- a/nixos/tests/eris-server.nix
-+++ b/nixos/tests/eris-server.nix
-@@ -3,7 +3,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-   meta.maintainers = with lib.maintainers; [ ehmry ];
- 
-   nodes.server = {
--    environment.systemPackages = [ pkgs.eris-go pkgs.nim.pkgs.eris ];
-+    environment.systemPackages = [ pkgs.eris-go pkgs.eriscmd ];
-     services.eris-server = {
-       enable = true;
-       decode = true;
+Fixed.

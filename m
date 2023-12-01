@@ -1,13 +1,13 @@
-From: "Lukas-Heiligenbrunner" <Lukas-Heiligenbrunner@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] resources: init at 1.2.1
-Date: Fri, 01 Dec 2023 18:53:23 +0000
-Message-ID: <270250.rc1412466483@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 18:56:57 +0000
+Message-ID: <270250.rc1412469542@nixpkgs.nixlore.dev>
 In-Reply-To: <270250.rc1410802644@nixpkgs.nixlore.dev>
 References: <270250@nixpkgs.nixlore.dev> <270250.rc1410802644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270250#discussion_r1412466483
-X-GitHub-Login: Lukas-Heiligenbrunner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270250#discussion_r1412469542
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    inherit (finalAttrs) src;
 > +    name = "${finalAttrs.pname}-${finalAttrs.version}";
 
-Ok, thanks, but in the referenced issue it is only mentioned that it is bad practice to use pname for the git repo name of the application which is understandable. 
-If I am correct the name attribute in the fetchCargoTarball function is just the name of the fetched tarball, right? 
-Why does this name matter that much at all?
+For the same reasons explained in the link I posted. Basically, changing the `pname` shouldn't alter the subsequent `srcs` in `fetchCargoTarball`, there's no need to.

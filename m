@@ -1,17 +1,45 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/teeworlds: reduce closure size
-Date: Fri, 01 Dec 2023 22:33:03 +0000
-Message-ID: <271289.c1836868312@nixpkgs.nixlore.dev>
-In-Reply-To: <271289@nixpkgs.nixlore.dev>
-References: <271289@nixpkgs.nixlore.dev>
+Subject: Build failure: opam
+Date: Fri, 01 Dec 2023 22:38:12 +0000
+Message-ID: <271537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271289#issuecomment-1836868312
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271537
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+### Steps To Reproduce
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1275
+Steps to reproduce the behavior:
+1. build opam
+
+### Build log
+https://gist.github.com/leana8959/4875a175e2cdec3adcbda81889ef4126
+
+### Additional context
+It seems to be a linking problem, might be related with the fact that I'm on darwin.
+
+### Notify maintainers
+@henrytill 
+@marsam
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.1.0, macOS 14.1.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.19.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+
+Thank you !!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271537

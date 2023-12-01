@@ -1,33 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-vibe: init at unstable 2022-12-29
-Date: Fri, 01 Dec 2023 12:38:18 +0000
-Message-ID: <271283.rc1412056470@nixpkgs.nixlore.dev>
-In-Reply-To: <271283.patch.fac1c2e8d141@nixpkgs.nixlore.dev>
-References: <271283@nixpkgs.nixlore.dev> <271283.patch.fac1c2e8d141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vprof: init at 0.38
+Date: Fri, 01 Dec 2023 12:40:08 +0000
+Message-ID: <271419.c1836054905@nixpkgs.nixlore.dev>
+In-Reply-To: <271419@nixpkgs.nixlore.dev>
+References: <271419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271283#discussion_r1412056470
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271419#issuecomment-1836054905
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-vibe/package.nix b/pkgs/by-name/ca/cargo-vibe/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [
-> +    dbus
-> +    udev
-> +    openssl
-> +  ];
-
-```suggestion
-  buildInputs = [
-    dbus
-    openssl
-  ] ++ lib.optionals stdenv.isLinux [ udev ]
-    ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ AppKit IOKit CoreBluetooth ]);
-```
+You are right. Should I declare the node package in a `let` `in` block ?

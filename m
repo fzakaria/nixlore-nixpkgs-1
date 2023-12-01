@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/screen: clean up module
-Date: Fri, 01 Dec 2023 01:08:11 +0000
-Message-ID: <262133.rc1411485515@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 01:51:36 +0000
+Message-ID: <262133.rc1411510499@nixpkgs.nixlore.dev>
 In-Reply-To: <262133.rc1411479810@nixpkgs.nixlore.dev>
 References: <262133@nixpkgs.nixlore.dev> <262133.rc1411479810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262133#discussion_r1411485515
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262133#discussion_r1411510499
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  config = {
 > +    # TODO: Added in 24.05, remove before 24.11
 
-I'm a bit confused. Didn't 23.11 just release?
+Oh sorry, I read it wrong.

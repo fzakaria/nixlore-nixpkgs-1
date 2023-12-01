@@ -1,27 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linien: init at 1.0.0
-Date: Fri, 01 Dec 2023 10:58:55 +0000
-Message-ID: <269358.r1759525966@nixpkgs.nixlore.dev>
-In-Reply-To: <269358@nixpkgs.nixlore.dev>
-References: <269358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
+Date: Fri, 01 Dec 2023 11:21:35 +0000
+Message-ID: <269551.c1835919775@nixpkgs.nixlore.dev>
+In-Reply-To: <269551@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#pullrequestreview-1759525966
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1835919775
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@Atemu I’m not sure to understand, are you in favor of removing completely the error message in favor of a link, or do you want both the current message + a link?
 
-Thanks for calling me for a review. I would like to be very involved in the addition of this package, but I see various issues. I also wonder how come many dependecies I noticed needed when I first wanted to add these packages in https://github.com/NixOS/nixpkgs/pull/195144 weren't required. In anycase, I barely have time nowadays :cry: , so I'm afraid it will take me time to approve this after the next iteration.
-
-Here are some general comments I have:
-
-What would be the purpose of adding the `linien-server` package? It can run only on a RedPitaya OS - `armv7l-linux`, and Nix, nor NixOS don't support that yet. Not only that, it doesn't support running `linien-server` as a systemd service. I talked with upstream about this issues in numerous threads in their bug tracker. I will also note that I managed to add a `flake.nix` to linien's repo, and to cross compile it to armv7l, and I even managed to patch it to support a systemd based setup - that's all mentioned in these issues:
-
-https://github.com/linien-org/linien/issues?q=is%3Aissue+is%3Aopen+involves%3Adoronbehar
-
-Due to all of that, I'd remove linien-server from this PR in the meantime.
-
-Additionally, the v1.0.0 update is supposed to be important. Please make sure that at least `linien-gui` v1.0.0 works with a real redpitaya running a linien-server v1.0.0.
+Personally, I’d be in favor of adding both if such a resource were existing, but I’d be against removing the current message that I find short and helpful (notably, mentioning nix-ld is a good point since it is by far the simpler solutions for people not wanting to learn how to package stuff in NixOs). A link alone has several issues: first it requires an additional level of indirection, it requires internet, takes time to load (especially on slow connections given the huge size of the manual), is harder to spot in logs, and quite often it ends up being a 404 error…

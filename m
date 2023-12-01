@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] [DO NOT MERGE] Temporary Plasma 6 integration branch
-Date: Fri, 01 Dec 2023 13:30:23 +0000
-Message-ID: <266868.c1836122677@nixpkgs.nixlore.dev>
-In-Reply-To: <266868@nixpkgs.nixlore.dev>
-References: <266868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.repoze-{lru,sphinx-autointerface,who}: rename from repoze_{lru,sphinx_autointerface,who}
+Date: Fri, 01 Dec 2023 22:22:06 +0000
+Message-ID: <266822.r1760646713@nixpkgs.nixlore.dev>
+In-Reply-To: <266822@nixpkgs.nixlore.dev>
+References: <266822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868#issuecomment-1836122677
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266822#pullrequestreview-1760646713
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split off everything that can be merged as-is into https://github.com/NixOS/nixpkgs/pull/271444, with the hopes of merging as-is.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

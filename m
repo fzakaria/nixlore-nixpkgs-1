@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fwupd: make auto-refresh run (and work)
-Date: Fri, 01 Dec 2023 03:56:48 +0000
-Message-ID: <261993.c1835416890@nixpkgs.nixlore.dev>
-In-Reply-To: <261993@nixpkgs.nixlore.dev>
-References: <261993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passExtensions.pass-file: init at 1.0.0
+Date: Fri, 01 Dec 2023 11:25:31 +0000
+Message-ID: <262046.c1835925217@nixpkgs.nixlore.dev>
+In-Reply-To: <262046@nixpkgs.nixlore.dev>
+References: <262046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261993#issuecomment-1835416890
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262046#issuecomment-1835925217
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ncfavier Sounds like a different problem, can you open another issue?
+Result of `nixpkgs-review pr 262046` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- passExtensions.pass-file

@@ -1,51 +1,41 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust-bindgen: 0.66.1 -> 0.69.1
-Date: Fri, 01 Dec 2023 10:37:51 +0000
-Message-ID: <271407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-bindgen: 0.66.1 -> 0.69.1
+Date: Fri, 01 Dec 2023 10:37:52 +0000
+Message-ID: <271407.patch.4434d3b8f17e@nixpkgs.nixlore.dev>
+In-Reply-To: <271407@nixpkgs.nixlore.dev>
+References: <271407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271407/commits/4434d3b8f17edcab33fc32e7f0174e746367be94
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR updates Rust bindgen to the latest version. This is required to build Rust components in Linux kernels starting from 6.7 (#271222).
-
-I'll leave this in draft until I managed to see what the fallout of this is.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271407
-base-commit: 684ced4db82dbf75931cafddc86f61fb9485af08
+ pkgs/development/tools/rust/bindgen/unwrapped.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
+index a6aeb9854697..c2ea437148c6 100644
+--- a/pkgs/development/tools/rust/bindgen/unwrapped.nix
++++ b/pkgs/development/tools/rust/bindgen/unwrapped.nix
+@@ -7,15 +7,15 @@ let
+   rustfmt-nightly = rustfmt.override { asNightly = true; };
+ in rustPlatform.buildRustPackage rec {
+   pname = "rust-bindgen-unwrapped";
+-  version = "0.66.1";
++  version = "0.69.1";
+ 
+   src = fetchCrate {
+     pname = "bindgen-cli";
+     inherit version;
+-    sha256 = "sha256-xVTVC3dNGIJeFm/v3swekzuJ2RQOe+wSh05vuWYTDRs=";
++    sha256 = "sha256-zqyIc07RLti2xb23bWzL7zFjreEZuUstnYSp+jUX8Lw=";
+   };
+ 
+-  cargoHash = "sha256-eIvl0RSKErNPip0r6iz7JVHm5YvuY3ke/6aMgkryRcI=";
++  cargoHash = "sha256-o1B8jq7Ze97pBLE9gvNsmCaD/tsW4f6DL0upzQkxbA4=";
+ 
+   buildInputs = [ clang.cc.lib ];
+ 

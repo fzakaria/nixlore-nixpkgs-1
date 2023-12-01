@@ -1,66 +1,22 @@
-From: "artav4" <artav4@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: error: builder for '/nix/store/k5yns4jmlvmd8f5f331z5ck577a75z3k-check-sshd-config.drv' failed with exit code 1
-Date: Fri, 01 Dec 2023 12:01:45 +0000
-Message-ID: <271434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.luqum: refactor
+Date: Fri, 01 Dec 2023 12:05:03 +0000
+Message-ID: <271432.c1836010402@nixpkgs.nixlore.dev>
+In-Reply-To: <271432@nixpkgs.nixlore.dev>
+References: <271432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271434
-X-GitHub-Login: artav4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271432#issuecomment-1836010402
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am trying to update my NixOS from 23.05 to 23.11. But when I launch `sudo nixos-rebuild switch`, the command stops with these lines:
+Result of `nixpkgs-review pr 271432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> building '/nix/store/k5yns4jmlvmd8f5f331z5ck577a75z3k-check-sshd-config.drv'...
-copying path '/nix/store/ldll0l8a0ax6l6l2hsly0h6hijh180gd-dbus-1.14.10' from 'https://cache.nixos.org'...
-copying path '/nix/store/mpwvx8ss80m57vfjr4ywqm0017hp2cl5-php-readline-8.2.13' from 'https://cache.nixos.org'...
-copying path '/nix/store/vy66fdl6g2skr8mrg1fm854cl14i05fp-bluez-5.70' from 'https://cache.nixos.org'...
-copying path '/nix/store/l3r2bpli32fak86c44kl1y222100pijw-dnsmasq-2.89' from 'https://cache.nixos.org'...
-copying path '/nix/store/1ikpbgksm9krz7plj36n0rm459ihx047-avahi-0.8' from 'https://cache.nixos.org'...
-copying path '/nix/store/zrs710jpfn7ngy5z4c6rrwwjq33b2a0y-git-2.42.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/p2vp1196x78vhwsa9rzghrsqv2xsg3ly-curl-8.4.0-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/ybmdzvab1s6hfkfj4hm848pgdxzlc36g-glib-2.78.1-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/dm7k36rmwh3pcacqrwmrd71zpnyqcnnl-libjack2-1.9.22' from 'https://cache.nixos.org'...
-copying path '/nix/store/qr95q8fnpn7jfmh8bv5q560vxy332s2z-libxml2-2.11.5-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/659a0l706rxvh9jq5ak3rvkgikk310jv-modemmanager-1.20.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/s1j6mcbcaw629g0c9h9mzmjdzhz9jw1p-php-posix-8.2.13' from 'https://cache.nixos.org'...
-copying path '/nix/store/hrlgqh917wv4sslzlfyaz9anc9vkp6px-php-pgsql-8.2.13' from 'https://cache.nixos.org'...
-copying path '/nix/store/ijpnn4358lmnzq95azlgcdsach5hb58a-perl5.38.0-XML-Parser-2.46' from 'https://cache.nixos.org'...
-copying path '/nix/store/mnjqn0qmnvjjp5c3ly5i7a7jhp83zlfg-at-spi2-core-2.50.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/yliddbyasz1915h3f5y6yq1hy0mfpnxg-gupnp-igd-1.2.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/a6w3j29zipbwd11g5friwvkxdbiql5xl-lvm2-2.03.22' from 'https://cache.nixos.org'...
-copying path '/nix/store/6g4i9q1csl2pdfd8yjpdd3825x9hldz4-php-redis-6.0.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/fc92n5cy82s60hzmgpdnsb5md3jz1ffl-php-session-8.2.13' from 'https://cache.nixos.org'...
-copying path '/nix/store/wcz0ynpxab49jjblwh6lkc1nqwfcgp93-php-simplexml-8.2.13' from 'https://cache.nixos.org'...
-Invalid port '' in test mode specification lport=
-error: builder for '/nix/store/k5yns4jmlvmd8f5f331z5ck577a75z3k-check-sshd-config.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/ivvwbd7ikd6vkcc7zph8w6jh4cm2fdlk-nixos-system-nixserver-23.11.928.50aa30a13c4a.drv' failed to build
+  4 packages built:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Change the channel to the release-23.11
-2. Run `sudo nix-channel --update`
-3. Run `sudo nixos-rebuild switch`
-
-### Expected behavior
-To rebuild the configuration without any error
-
-### Additional context
-The machine on which the bug was found is used as a home server, with nginx, nextcloud, onlyoffice and freshrss deployed on it.
-
-### Metadata
-
->- system: `"x86_64-linux"`
->- host os: `Linux 6.1.63, NixOS, 23.05 (Stoat), 23.05.4981.5b528f99f73c`
->- multi-user?: `yes`
->- sandbox: `yes`
->- version: `nix-env (Nix) 2.13.6`
->- channels(root): `"home-manager-23.11.tar.gz, nixos-23.11, sops-nix"`
->- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-I apologize if the issue has already been posted, I can provide any more info that you need.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/271434
+- python310Packages.luqum
+- python310Packages.luqum.dist
+- python311Packages.luqum
+- python311Packages.luqum.dist

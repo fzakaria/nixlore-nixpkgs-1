@@ -1,16 +1,17 @@
-From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Test failure: herbstluftwm
-Date: Fri, 01 Dec 2023 12:00:14 +0000
-Message-ID: <271275.c1836004260@nixpkgs.nixlore.dev>
-In-Reply-To: <271275@nixpkgs.nixlore.dev>
-References: <271275@nixpkgs.nixlore.dev>
+Subject: Re: `nix-config.drv` fails to build with nix from master
+Date: Fri, 01 Dec 2023 12:01:19 +0000
+Message-ID: <271146.c1836005592@nixpkgs.nixlore.dev>
+In-Reply-To: <271146@nixpkgs.nixlore.dev>
+References: <271146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271275#issuecomment-1836004260
-X-GitHub-Login: ThibautMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271146#issuecomment-1836005592
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for reporting.
-The culprit is #237364 (bisecting the issue confirms that), I'll look into it.
+Okay, just checked the changes in the PR. You do indeed a version based switch of the actual command to use :+1:
+
+I will give it a try in a couple of hours, need to be back at PC first.

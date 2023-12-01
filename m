@@ -1,12 +1,12 @@
 From: "MrMe360" <mr360@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] devcontainers-cli: refactor remove acl entry option
-Date: Fri, 01 Dec 2023 09:58:50 +0000
-Message-ID: <271392.patch.80a0ddcd346d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] devcontainers-cli: refactor keep description on one line
+Date: Fri, 01 Dec 2023 09:58:51 +0000
+Message-ID: <271392.patch.eda3ad66cada@nixpkgs.nixlore.dev>
 In-Reply-To: <271392@nixpkgs.nixlore.dev>
 References: <271392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271392/commits/80a0ddcd346d00632280d5fc6e635c7246330305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271392/commits/eda3ad66cada16f48cc09bfcb6f624f96f0c0087
 X-GitHub-Login: mr360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/tools/devcontainers-cli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/devcontainers-cli/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/devcontainers-cli/default.nix b/pkgs/development/tools/devcontainers-cli/default.nix
-index d3188e312099..683bb806270f 100644
+index 683bb806270f..f26c1d1617f9 100644
 --- a/pkgs/development/tools/devcontainers-cli/default.nix
 +++ b/pkgs/development/tools/devcontainers-cli/default.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation {
-       require('$out/dist/spec-node/devContainersSpecCLI');
-     EOF
- 
--    chmod a+x $out/bin/devcontainer
-+    chmod +x $out/bin/devcontainer
-   '';
+@@ -39,8 +39,7 @@ stdenv.mkDerivation {
  
    meta = with lib; {
+     homepage = "https://containers.dev";
+-    description = "A reference implementation for the specification that \
+-      can create and configure a dev container from a devcontainer.json";
++    description = "A reference implementation for the specification that can create and configure a dev container from a devcontainer.json";
+     license = licenses.mit;
+     platforms = lib.intersectLists (lib.platforms.linux) (lib.platforms.x86_64);
+     maintainers = with maintainers; [ mr360 ];

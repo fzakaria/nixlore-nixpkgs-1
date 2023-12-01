@@ -1,15 +1,15 @@
-From: "adamtrain" <adamtrain@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] litterbox: init at 1.9
-Date: Fri, 01 Dec 2023 20:04:37 +0000
-Message-ID: <271512.c1836707502@nixpkgs.nixlore.dev>
-In-Reply-To: <271512@nixpkgs.nixlore.dev>
-References: <271512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.luqum: refactor
+Date: Fri, 01 Dec 2023 20:05:01 +0000
+Message-ID: <271432.merged.1701461101@nixpkgs.nixlore.dev>
+In-Reply-To: <271432@nixpkgs.nixlore.dev>
+References: <271432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271512#issuecomment-1836707502
-X-GitHub-Login: adamtrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271432
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I may misunderstand, but is this not the proper way to get the new package into the 23.11 channel? Or is it unnecessary to do this PR? I avoid unstable myself and am hoping to use the package sooner rather than later is all
+Merged into master as 1054ed56aa8cfd70684c0ae7a62a763cf2202bdd.

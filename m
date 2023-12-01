@@ -1,13 +1,13 @@
-From: "sontek" <sontek@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] snowmachine: 1.0.1 -> 2.0.1
-Date: Fri, 01 Dec 2023 03:44:39 +0000
-Message-ID: <271347.rc1411567404@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 03:45:39 +0000
+Message-ID: <271347.rc1411567819@nixpkgs.nixlore.dev>
 In-Reply-To: <271347.rc1411566250@nixpkgs.nixlore.dev>
 References: <271347@nixpkgs.nixlore.dev> <271347.rc1411566250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271347#discussion_r1411567404
-X-GitHub-Login: sontek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271347#discussion_r1411567819
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 > -{ buildPythonPackage, lib, click, colorama, fetchPypi, setuptools-git }:
 > +{ buildPythonApplication, lib, click, colorama, hatchling, fetchPypi }:
 
-I still need `fetchPypi` though, right?
+fetchPypi is also python3Packages.fetchPypi

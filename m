@@ -1,73 +1,70 @@
 From: "Phil Dyer" <phildyer@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/ryzen-smu: init module
-Date: Fri, 01 Dec 2023 02:17:33 +0000
-Message-ID: <271342.patch.ba0566726ec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] ryzen-monitor-ng: init at 2.0.5
+Date: Fri, 01 Dec 2023 02:17:34 +0000
+Message-ID: <271342.patch.a352dc5e0ff3@nixpkgs.nixlore.dev>
 In-Reply-To: <271342@nixpkgs.nixlore.dev>
 References: <271342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342/commits/ba0566726ec5c55f4091fb3dd93a9b313215384d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342/commits/a352dc5e0ff3b482e2aad50ca664693eafda20de
 X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Provide a module for installing ryzen_smu, a Linux kernel driver
-that exposes access to the SMU (System Management Unit) for
-certain AMD Ryzen Processors.
+A userspace tool for setting and getting AMD CPU power
+and performance parameters.
 
-Installs monitor_cpu, a userspace tool for viewing info.
-
-Using fork of original to match ryzen_monitor_ng, a more advanced
-userspace tool for accessing the SMU via this kernel module,
-planned for a later commit.
+Relies on the ryzen_smu kernel module.
 ---
- nixos/modules/hardware/cpu/amd-ryzen-smu.nix | 26 ++++++++++++++++++++
- nixos/modules/module-list.nix                |  1 +
- 2 files changed, 27 insertions(+)
- create mode 100644 nixos/modules/hardware/cpu/amd-ryzen-smu.nix
+ pkgs/by-name/ry/ryzen-monitor-ng/package.nix | 41 ++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/ry/ryzen-monitor-ng/package.nix
 
-diff --git a/nixos/modules/hardware/cpu/amd-ryzen-smu.nix b/nixos/modules/hardware/cpu/amd-ryzen-smu.nix
+diff --git a/pkgs/by-name/ry/ryzen-monitor-ng/package.nix b/pkgs/by-name/ry/ryzen-monitor-ng/package.nix
 new file mode 100644
-index 000000000000..b1a5895aaa24
+index 000000000000..9a9996ecf61a
 --- /dev/null
-+++ b/nixos/modules/hardware/cpu/amd-ryzen-smu.nix
-@@ -0,0 +1,26 @@
-+{ config
-+, lib
-+, ...
-+}:
-+let
-+  inherit (lib) mkEnableOption mkIf;
-+  cfg = config.hardware.cpu.amd.ryzen-smu;
-+  ryzen-smu = config.boot.kernelPackages.ryzen-smu;
-+in
-+{
-+  options.hardware.cpu.amd.ryzen-smu = {
-+    enable = mkEnableOption ''
-+        ryzen_smu, a linux kernel driver that exposes access to the SMU (System Management Unit) for certain AMD Ryzen Processors.
++++ b/pkgs/by-name/ry/ryzen-monitor-ng/package.nix
+@@ -0,0 +1,41 @@
++{ lib, stdenv, fetchFromGitHub }:
 +
-+        WARNING: Damage cause by use of your AMD processor outside of official AMD specifications or outside of factory settings are not covered under any AMD product warranty and may not be covered by your board or system manufacturer's warranty
-+      '';
++stdenv.mkDerivation {
++  pname = "ryzen-monitor-ng";
++  version = "2.0.5-unstable-2023-11-05";
++
++  # Upstream has not updated ryzen_smu header version
++  # This fork corrects ryzen_smu header version and
++  # adds support for Matisse AMD CPUs.
++  src = fetchFromGitHub {
++    owner = "plasmin";
++    repo = "ryzen_monitor_ng";
++    rev = "8b7854791d78de731a45ce7d30dd17983228b7b1";
++    hash = "sha256-fcW2fEsCFliRnMFnboR0jchzVIlCYbr2AE6AS06cb6o=";
 +  };
 +
-+  config = mkIf cfg.enable {
-+    boot.kernelModules = [ "ryzen-smu" ];
-+    boot.extraModulePackages = [ ryzen-smu ];
-+    environment.systemPackages = [ ryzen-smu ];
-+  };
++  ## Remove binaries committed into upstream repo
++  preBuild = ''
++    rm src/ryzen_monitor
++  '';
 +
-+  meta.maintainers = with lib.maintainers; [ Cryolitia phdyellow ];
++  makeTargets = [ "clean" "install" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    mv ./src/ryzen_monitor $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Access Ryzen SMU information exposed by the ryzen_smu driver";
++    homepage = "https://github.com/mann1x/ryzen_monitor_ng";
++    license = licenses.agpl3Only;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ phdyellow ];
++    mainProgram = "ryzen_monitor";
++  };
 +}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index ec022713e12e..aee2aa2ef489 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -54,6 +54,7 @@
-   ./hardware/corectrl.nix
-   ./hardware/cpu/amd-microcode.nix
-   ./hardware/cpu/amd-sev.nix
-+  ./hardware/cpu/amd-ryzen-smu.nix
-   ./hardware/cpu/intel-microcode.nix
-   ./hardware/cpu/intel-sgx.nix
-   ./hardware/cpu/x86-msr.nix

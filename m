@@ -1,38 +1,39 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] avahi: apply patch for CVE-2023-38473
-Date: Fri, 01 Dec 2023 06:53:23 +0000
-Message-ID: <271377.patch.73ff1fc60130@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] openh264: 2.3.1 -> 2.4.0
+Date: Fri, 01 Dec 2023 06:53:24 +0000
+Message-ID: <271377.patch.618c7304c0cf@nixpkgs.nixlore.dev>
 In-Reply-To: <271377@nixpkgs.nixlore.dev>
 References: <271377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/73ff1fc601308d78b45759bc632aa69d2603f562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377/commits/618c7304c0cffe1db707be30737416193076845e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As no release appears to be imminent...
-https://github.com/lathiat/avahi/issues/503
+Changes: https://github.com/cisco/openh264/releases/tag/v2.4.0
 ---
- pkgs/development/libraries/avahi/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/openh264/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index 772650bd3a8a..7fb9abf04979 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -51,6 +51,13 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/lathiat/avahi/commit/a2696da2f2c50ac43b6c4903f72290d5c3fa9f6f.patch";
-       sha256 = "sha256-BEYFGCnQngp+OpiKIY/oaKygX7isAnxJpUPCUvg+efc=";
-     })
-+    # CVE-2023-38473
-+    # https://github.com/lathiat/avahi/pull/486
-+    (fetchpatch {
-+      name = "CVE-2023-38473.patch";
-+      url = "https://github.com/lathiat/avahi/commit/b448c9f771bada14ae8de175695a9729f8646797.patch";
-+      sha256 = "sha256-/ZVhsBkf70vjDWWG5KXxvGXIpLOZUXdRkn3413iSlnI=";
-+    })
-   ];
+diff --git a/pkgs/development/libraries/openh264/default.nix b/pkgs/development/libraries/openh264/default.nix
+index 479ffbc78eee..c250b31ecd71 100644
+--- a/pkgs/development/libraries/openh264/default.nix
++++ b/pkgs/development/libraries/openh264/default.nix
+@@ -2,13 +2,13 @@
  
-   depsBuildBuild = [
+ stdenv.mkDerivation rec {
+   pname = "openh264";
+-  version = "2.3.1";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cisco";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-L5u0xkoza3G1ZHdtJH7ayVOgcVbPWYp7MC3lJd7LsSY=";
++    hash = "sha256-vPVHXATsSWmqKOAj09WRR5jCi2NU2lq0j4K15KBzARY=";
+   };
+ 
+   nativeBuildInputs = [ nasm ];

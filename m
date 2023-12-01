@@ -1,15 +1,27 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wash-cli: init at 0.24.0
-Date: Fri, 01 Dec 2023 04:38:49 +0000
-Message-ID: <269385.r1758992461@nixpkgs.nixlore.dev>
-In-Reply-To: <269385@nixpkgs.nixlore.dev>
-References: <269385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linien: init at 1.0.0
+Date: Fri, 01 Dec 2023 05:23:15 +0000
+Message-ID: <269358.rc1411623902@nixpkgs.nixlore.dev>
+In-Reply-To: <269358.rc1403200533@nixpkgs.nixlore.dev>
+References: <269358@nixpkgs.nixlore.dev> <269358.rc1403200533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269385#pullrequestreview-1758992461
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#discussion_r1411623902
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs!
+> diff --git a/pkgs/development/python-modules/linien-common/default.nix b/pkgs/development/python-modules/linien-common/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    importlib-metadata
+> +    numpy
+> +    rpyc
+> +    scipy
+> +  ];
+> +
+
+@natsukium updated

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.0.2048 -> 9.0.2116
-Date: Fri, 01 Dec 2023 06:11:46 +0000
-Message-ID: <268532.c1835526114@nixpkgs.nixlore.dev>
-In-Reply-To: <268532@nixpkgs.nixlore.dev>
-References: <268532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: fix bcachefs filesystem with symlinks
+Date: Fri, 01 Dec 2023 07:15:12 +0000
+Message-ID: <268127.c1835585381@nixpkgs.nixlore.dev>
+In-Reply-To: <268127@nixpkgs.nixlore.dev>
+References: <268127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268532#issuecomment-1835526114
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268127#issuecomment-1835585381
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.11`:
-- #271373
+Ok seriously, let's figure this out. Only one of our initrd implementations needs to be fixed, presumably because the issue lies elsewhere. Can we please identify that issue? If that's not right, then let's fix the other initrd (but only if we can prove it's a problem)

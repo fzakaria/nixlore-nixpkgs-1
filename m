@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediainfo: 23.10 -> 23.11
-Date: Fri, 01 Dec 2023 18:40:58 +0000
-Message-ID: <271504.patch.8062ed4beff0@nixpkgs.nixlore.dev>
-In-Reply-To: <271504@nixpkgs.nixlore.dev>
-References: <271504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.torchmetrics: 1.2.0 -> 1.2.1
+Date: Fri, 01 Dec 2023 18:44:01 +0000
+Message-ID: <271487.c1836605397@nixpkgs.nixlore.dev>
+In-Reply-To: <271487@nixpkgs.nixlore.dev>
+References: <271487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271504/commits/8062ed4beff02f4e0e18f067a62e743a9e3b948f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271487#issuecomment-1836605397
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mediainfo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 271487` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/mediainfo/default.nix b/pkgs/applications/misc/mediainfo/default.nix
-index 094f8c17903d..b6a5166bd213 100644
---- a/pkgs/applications/misc/mediainfo/default.nix
-+++ b/pkgs/applications/misc/mediainfo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mediainfo";
--  version = "23.10";
-+  version = "23.11";
- 
-   src = fetchurl {
-     url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
--    hash = "sha256-t0OuJSHZ2Oi5pYUNfCop3jC6d321JzjQ37oXzARnduc=";
-+    hash = "sha256-gByxsNG//MEibeymISoe41Mi6LsSYwozu7B6kqioycM=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+  2 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+
+  8 packages built:
+
+- python310Packages.pytorch-lightning
+- python310Packages.pytorch-lightning.dist
+- python310Packages.torchmetrics
+- python310Packages.torchmetrics.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist

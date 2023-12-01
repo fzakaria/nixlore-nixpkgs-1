@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Fri, 01 Dec 2023 17:47:24 +0000
-Message-ID: <269551.rc1412411058@nixpkgs.nixlore.dev>
+Date: Fri, 01 Dec 2023 17:50:57 +0000
+Message-ID: <269551.rc1412414066@nixpkgs.nixlore.dev>
 In-Reply-To: <269551.rc1412396433@nixpkgs.nixlore.dev>
 References: <269551@nixpkgs.nixlore.dev> <269551.rc1412396433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412411058
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#discussion_r1412414066
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,8 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +               then "lib64"
 > +               else "lib";
 
-> There are multiple places where a lib directory might go, but this is just about the name of the directory itself.
-
-But you're using it as the absolute path of the directory here:
-
-https://github.com/NixOS/nixpkgs/blob/bd0a766464a019515dde59ff81c36969067d0c89/nixos/modules/config/ldso.nix#L40-L46
+Given that this is a nixos module, it's certainly Linux anyway if this code is coming into play. What's done on non-linux doesn't really matter to `ldso.nix`.

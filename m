@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vprof: init at 0.38
-Date: Fri, 01 Dec 2023 12:13:11 +0000
-Message-ID: <271419.c1836020841@nixpkgs.nixlore.dev>
-In-Reply-To: <271419@nixpkgs.nixlore.dev>
-References: <271419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] librewolf-unwrapped: 119.0.1-1 -> 120.0-1
+Date: Fri, 01 Dec 2023 12:13:47 +0000
+Message-ID: <271364.merged.1701432827@nixpkgs.nixlore.dev>
+In-Reply-To: <271364@nixpkgs.nixlore.dev>
+References: <271364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271419#issuecomment-1836020841
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271364
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271419` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.vprof
-- python310Packages.vprof.dist
-- vprof (python311Packages.vprof)
-- vprof.dist (python311Packages.vprof.dist)
+Merged into release-23.11 as 9fa06ee411556cc555a8feca5c51666f0eb3a2e0.

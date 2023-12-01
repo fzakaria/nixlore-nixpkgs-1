@@ -1,23 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] In-kernel Rust on Linux (Optional)
-Date: Fri, 01 Dec 2023 10:44:50 +0000
-Message-ID: <271222.rc1411924910@nixpkgs.nixlore.dev>
-In-Reply-To: <271222.rc1411502350@nixpkgs.nixlore.dev>
-References: <271222@nixpkgs.nixlore.dev> <271222.rc1411502350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sogo: fix build
+Date: Fri, 01 Dec 2023 10:45:12 +0000
+Message-ID: <271174.merged.1701427512@nixpkgs.nixlore.dev>
+In-Reply-To: <271174@nixpkgs.nixlore.dev>
+References: <271174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271222#discussion_r1411924910
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271174
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-> @@ -7,15 +7,15 @@ let
->    rustfmt-nightly = rustfmt.override { asNightly = true; };
->  in rustPlatform.buildRustPackage rec {
->    pname = "rust-bindgen-unwrapped";
-> -  version = "0.66.1";
-> +  version = "0.69.1";
-
-I've opened #271407.
+Merged into master as 954c4d37ea83603e5291b88888b0777fbf2e9105.

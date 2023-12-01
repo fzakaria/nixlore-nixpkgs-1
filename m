@@ -1,43 +1,39 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] palemoon-bin: 32.5.0 -> 32.5.1
-Date: Fri, 01 Dec 2023 13:58:45 +0000
-Message-ID: <271451.patch.9f68c762aee0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] palemoon-bin: Fix WebGL support
+Date: Fri, 01 Dec 2023 13:58:46 +0000
+Message-ID: <271451.patch.b5ded105970c@nixpkgs.nixlore.dev>
 In-Reply-To: <271451@nixpkgs.nixlore.dev>
 References: <271451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271451/commits/9f68c762aee0aab12b22e698f101bef1e0d98000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271451/commits/b5ded105970c1ff3adccd45c19443202f62d4720
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Needs libglvnd to find libGL.so.1
 ---
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/palemoon/bin.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 2ea777728f95..9bf721bca971 100644
+index 9bf721bca971..aa2337f86d70 100644
 --- a/pkgs/applications/networking/browsers/palemoon/bin.nix
 +++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -18,7 +18,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "32.5.0";
-+  version = "32.5.1";
- 
-   src = fetchzip {
-     urls = [
-@@ -26,9 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "https://rm-us.palemoon.org/release/palemoon-${finalAttrs.version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
-     ];
-     hash = if withGTK3 then
--      "sha256-1MJ5K9Zc/BHeQwwlq3XyUV8XTFEpPytNyTnsDpE1tBI="
-+      "sha256-hWqL/WoRRigw8cNeJImOQLM8hewyS3PYNGr2WYP+cMk="
-     else
--      "sha256-xXunZTqoc2A+ilosRUUluxDwewD3xwITF5nb5Lbyv7Y=";
-+      "sha256-dlBnXP3WUgQ0spkLRowfzMcPArhGfpowsvwgCA+kvUA=";
-   };
- 
-   preferLocalBuild = true;
+@@ -9,6 +9,7 @@
+ , gtk2-x11
+ , withGTK3 ? true
+ , gtk3
++, libglvnd
+ , libXt
+ , libpulseaudio
+ , makeDesktopItem
+@@ -147,6 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gappsWrapperArgs+=(
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [
+         ffmpeg
++        libglvnd
+         libpulseaudio
+       ]}"
+     )

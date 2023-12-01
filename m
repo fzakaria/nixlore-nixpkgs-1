@@ -1,29 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: make redirect status code configurable
-Date: Fri, 01 Dec 2023 21:34:49 +0000
-Message-ID: <271506.rc1412592896@nixpkgs.nixlore.dev>
-In-Reply-To: <271506.patch.a3c60d2ddc9f@nixpkgs.nixlore.dev>
-References: <271506@nixpkgs.nixlore.dev> <271506.patch.a3c60d2ddc9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: sphinx disable test that is flaky on hydra
+Date: Fri, 01 Dec 2023 21:34:50 +0000
+Message-ID: <271525.c1836808800@nixpkgs.nixlore.dev>
+In-Reply-To: <271525@nixpkgs.nixlore.dev>
+References: <271525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271506#discussion_r1412592896
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271525#issuecomment-1836808800
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-> @@ -307,8 +308,20 @@ with lib;
-> [...]
-> +      type = types.ints.between 300 399;
-> +      default = 301;
-> +      example = "308";
-> +      description = lib.mdDoc ''
-> +        HTTP status used by `globalRedirect` and `forceSSL`. Possible usecases
-> +        include temporary (302, 307) redirects, keeping the request method and
-> +        body (307, 308), or explicitly resetting the method to GET (303).
-> +        See https://developer.mozilla.org/en-US/docs/Web/HTTP/Redirections.
+> Thank you! 💯
+> 
+> I think this is just a straight up flaky test and not a hydra-specific issue, for the record. I've been looking at this too and it fails inconsistently for me across a few different systems when deleting from the store and rebuilding, which makes me suspect a race condition of some sort.
 
-```suggestion
-        See <https://developer.mozilla.org/en-US/docs/Web/HTTP/Redirections>.
-```
+good to know that its a flake, I build it many times locally with different versions of python and never failed

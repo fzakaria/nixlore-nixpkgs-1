@@ -1,35 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passwdqc: init at 2.0.3
-Date: Fri, 01 Dec 2023 12:53:05 +0000
-Message-ID: <271271.rc1412069367@nixpkgs.nixlore.dev>
-In-Reply-To: <271271.patch.8b5666c133a5@nixpkgs.nixlore.dev>
-References: <271271@nixpkgs.nixlore.dev> <271271.patch.8b5666c133a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] snowmachine: 1.0.1 -> 2.0.1
+Date: Fri, 01 Dec 2023 12:54:16 +0000
+Message-ID: <271347.c1836073352@nixpkgs.nixlore.dev>
+In-Reply-To: <271347@nixpkgs.nixlore.dev>
+References: <271347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271271#discussion_r1412069367
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271347#issuecomment-1836073352
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/passwdqc/package.nix b/pkgs/by-name/pa/passwdqc/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "openwall";
-> +    repo = "passwdqc";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-EgPeccqS+DDDMBVMc4bd70EMnXFuyglftxuqoaYHwNY=";
-> +  };
-> +
+> What are the next steps for getting this merged?
 
-```suggestion
-  patches = [
-    # Fix macOS and Solaris builds
-    (fetchpatch {
-      url = "https://github.com/openwall/passwdqc/commit/fbf38229857f3d1982aa305c20da5e1ea0195b3e.patch";
-      hash = "sha256-FaEWROHwFzd4ZTeKyPvuAr9vcgnHEv8MhERblIU8JC4=";
-    })
-  ];
-```
+Wait for a someone with a committer bit to see it and they'll most likely  just merged it now that all the little stuff is fixed... Or they might have a nitpick or two then merge it

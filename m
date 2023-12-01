@@ -1,51 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.torchmetrics: 1.2.0 -> 1.2.1
-Date: Fri, 01 Dec 2023 17:14:23 +0000
-Message-ID: <271487.patch.6a0ca85da09b@nixpkgs.nixlore.dev>
-In-Reply-To: <271487@nixpkgs.nixlore.dev>
-References: <271487@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qrcode (on Darwin?)
+Date: Fri, 01 Dec 2023 17:15:20 +0000
+Message-ID: <271439.c1836486163@nixpkgs.nixlore.dev>
+In-Reply-To: <271439@nixpkgs.nixlore.dev>
+References: <271439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271487/commits/6a0ca85da09be7b58660ed90c2b6d02c5155b9b6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271439#issuecomment-1836486163
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Lightning-AI/torchmetrics/compare/refs/tags/v1.2.0...v1.2.1
-
-Changelog: https://github.com/Lightning-AI/torchmetrics/releases/tag/v1.2.1
----
- pkgs/development/python-modules/torchmetrics/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
-index ee66ee817d1f..9b980206c32a 100644
---- a/pkgs/development/python-modules/torchmetrics/default.nix
-+++ b/pkgs/development/python-modules/torchmetrics/default.nix
-@@ -20,7 +20,7 @@
- 
- let
-   pname = "torchmetrics";
--  version = "1.2.0";
-+  version = "1.2.1";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -30,7 +30,7 @@ buildPythonPackage {
-     owner = "Lightning-AI";
-     repo = "torchmetrics";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-g5JuTbiRd8yWx2nM3UE8ejOhuZ0XpAQdS5AC9AlrSFY=";
-+    hash = "sha256-uvebKCJL2TSQUGmtVE1MtYwzgs+0lWvHvsN5PwJyl/g=";
-   };
- 
-   disabled = pythonOlder "3.8";
-@@ -90,6 +90,7 @@ buildPythonPackage {
-   meta = with lib; {
-     description = "Machine learning metrics for distributed, scalable PyTorch applications (used in pytorch-lightning)";
-     homepage = "https://lightning.ai/docs/torchmetrics/";
-+    changelog = "https://github.com/Lightning-AI/torchmetrics/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [
-       SomeoneSerge
+Ouch. OK, on Linux it breaks with `clang16Stdenv` too, at least (not with default `gcc` `stdenv` or `gcc13stdenv` or `clangStdenv` yet)… If you tag me in a PR that applies that patch, I will definitely merge it (after letting OfBorg builds pass just to be sure I am not missing something); getting around to pushing your patch myself will take longer… (given I only use Linux, am DataMatrix-biased, and mostly use ZXing for QR-codes), but hopefully eventually I will get around to it.

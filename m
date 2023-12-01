@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vprof: init at 0.38
-Date: Fri, 01 Dec 2023 12:12:30 +0000
-Message-ID: <271419.c1836019984@nixpkgs.nixlore.dev>
-In-Reply-To: <271419@nixpkgs.nixlore.dev>
-References: <271419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pyasn1: 0.5.0 -> 0.5.1
+Date: Fri, 01 Dec 2023 12:12:54 +0000
+Message-ID: <271238.c1836020473@nixpkgs.nixlore.dev>
+In-Reply-To: <271238@nixpkgs.nixlore.dev>
+References: <271238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271419#issuecomment-1836019984
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271238#issuecomment-1836020473
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271419` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.vprof
-- python310Packages.vprof.dist
-- vprof (python311Packages.vprof)
-- vprof.dist (python311Packages.vprof.dist)
+@ofborg build python311Packages.pyasn1 python311Packages.acme python311Packages.paramiko smbmap home-assistant freeipa

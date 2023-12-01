@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
-Date: Fri, 01 Dec 2023 00:26:31 +0000
-Message-ID: <269444.rc1411454762@nixpkgs.nixlore.dev>
-In-Reply-To: <269444.patch.66f8bb337ade@nixpkgs.nixlore.dev>
-References: <269444@nixpkgs.nixlore.dev> <269444.patch.66f8bb337ade@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Ensure all jobset attributes evaluate, and check that in CT
+Date: Fri, 01 Dec 2023 00:53:14 +0000
+Message-ID: <269356.c1835206550@nixpkgs.nixlore.dev>
+In-Reply-To: <269356@nixpkgs.nixlore.dev>
+References: <269356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#discussion_r1411454762
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356#issuecomment-1835206550
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-> @@ -92,6 +85,7 @@ mkDerivation rec {
->      homepage = "https://shotcut.org";
->      license = licenses.gpl3Plus;
->      maintainers = with maintainers; [ goibhniu woffs peti ];
-> +    mainProgram = "shotcut";
-
-Please rebase onto master where this already exists.
+Hmm I see yeah. Then how about using GitHub Actions to test this instead for now? This is one way to not be reliant on ofborg. This only works in this case because it doesn't need a huge amount of resources.

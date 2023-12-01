@@ -1,17 +1,15 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal: drop drawin support
-Date: Fri, 01 Dec 2023 10:16:36 +0000
-Message-ID: <271252.r1759467803@nixpkgs.nixlore.dev>
-In-Reply-To: <271252@nixpkgs.nixlore.dev>
-References: <271252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.0.27 -> 0.0.28
+Date: Fri, 01 Dec 2023 10:17:11 +0000
+Message-ID: <271246.merged.1701425831@nixpkgs.nixlore.dev>
+In-Reply-To: <271246@nixpkgs.nixlore.dev>
+References: <271246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271252#pullrequestreview-1759467803
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271246
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: schuelermine <schuelermine@users.noreply.github.com>
+Merged into master as 61bc4eb133ff1c484c0edf3f23a91b20bae8be0c.

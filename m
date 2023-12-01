@@ -1,31 +1,55 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg always throws segmentation fault at conversion
-Date: Fri, 01 Dec 2023 11:35:49 +0000
-Message-ID: <271313.c1835954619@nixpkgs.nixlore.dev>
-In-Reply-To: <271313@nixpkgs.nixlore.dev>
-References: <271313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] librenms-agent: init, nixos/librenms-agent: init
+Date: Fri, 01 Dec 2023 11:35:51 +0000
+Message-ID: <271427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271313#issuecomment-1835954619
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271427
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With that video, I too can reproduce. Simple reproducer:
+## Description of changes
 
-    nix run github:nixos/nixpkgs/8fe28ecb250fcd75ff53ebd46a04f4ca952896f0#ffmpeg -- -i https://www.larmoire.info/jellyfish/media/jellyfish-3-mbps-hd-h264.mkv video.mp4
+Adds [`librenms-agent`](https://github.com/librenms/librenms-agent) which is a nice companion to the recently-introduced LibreNMS service.
 
-Let's try and break this down. Decoding works:
+## Things done
 
-    nix run github:nixos/nixpkgs/8fe28ecb250fcd75ff53ebd46a04f4ca952896f0#ffmpeg -- -i https://www.larmoire.info/jellyfish/media/jellyfish-3-mbps-hd-h264.mkv -f null /dev/null
+Add a new `librenms-agent` package and a socket-based service based on the [setup instructions](https://docs.librenms.org/Extensions/Agent-Setup/) of the agent.
 
-Encoding an empty video breaks:
+In addition, added customizable `listenStream` and `ipAddressAllow` options for slightly better security. Since the agent itself has no authentication, I've made `ipAddressAllow` mandatory.
 
-    nix run github:nixos/nixpkgs/8fe28ecb250fcd75ff53ebd46a04f4ca952896f0#ffmpeg -- -f rawvideo -r 30 -s 1920x1080 -i /dev/zero -f h264 -y /dev/null
+The upstream agent has support for reporting the status of [third-party applications](https://docs.librenms.org/Extensions/Applications/). This is currently not supported by the service due to the fact that enabling and configuring these integrations is quite imperative (and introduce additional dependencies). It would be possible to create options for each one of them, but would require quite a bit of effort in development & testing.
 
-Then x264 directly also breaks (cc @tadeokondrak)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-    nix run github:nixos/nixpkgs/8fe28ecb250fcd75ff53ebd46a04f4ca952896f0#x264 -- --input-res 1920x1080 /dev/zero -o /dev/null
+### Priorities
 
-Changing stdenv back to llvmPackages_11.stdenv doesn't help running x264 directly as you've found... This is all very weird. cc @reckenrode, do you have any ideas?
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271427
+base-commit: ca024fefd72c5107c6d77798427ca8419804fcf6

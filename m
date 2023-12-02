@@ -1,25 +1,42 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "sakompella" <sakompella@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] treewide: deprecate `libelf` package in favor of `elfutils`
-Date: Sat, 02 Dec 2023 01:58:49 +0000
-Message-ID: <271568.rc1412700323@nixpkgs.nixlore.dev>
-In-Reply-To: <271568.patch.3bb7122e31cb@nixpkgs.nixlore.dev>
-References: <271568@nixpkgs.nixlore.dev> <271568.patch.3bb7122e31cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] Update Jetbrains RustRover to 2023.3 EAP Build 4
+Date: Sat, 02 Dec 2023 01:59:20 +0000
+Message-ID: <271570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568#discussion_r1412700323
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271570
+X-GitHub-Login: sakompella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/nvc/default.nix b/pkgs/applications/science/electronics/nvc/default.nix
-> @@ -52,9 +48,9 @@ stdenv.mkDerivation rec {
->    configureScript = "../configure";
->  
->    configureFlags = [
-> -    "--enable-vhpi"
->      "--disable-lto"
->    ];
-> +  dontDisableStatic = true;
+## Description of changes
 
-I added this to silence a build warning.
+Updated RustRover package to the EAP 2023.3 Build 4 / Build `233.10527.212`, from build `233.10527.39`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271570
+base-commit: 4b21d11c50d436db2cc6887d3ee3b682a2ba8df9

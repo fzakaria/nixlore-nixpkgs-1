@@ -1,20 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ivan770" <ivan@ivan770.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] mako: add mainProgram
-Date: Sat, 02 Dec 2023 16:33:25 +0000
-Message-ID: <271713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mako: add mainProgram
+Date: Sat, 02 Dec 2023 16:33:26 +0000
+Message-ID: <271713.patch.38815bd9219d@nixpkgs.nixlore.dev>
+In-Reply-To: <271713@nixpkgs.nixlore.dev>
+References: <271713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271713/commits/38815bd9219d30c8c0232d493318a347b701789d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #269216.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8bfe8944cf48f7d2c0e9af812d551340e09e6cd2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271713
-base-commit: c86f89e6c8c8258b84caeea022ecfc68e77d99ba
+ pkgs/applications/misc/mako/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/misc/mako/default.nix b/pkgs/applications/misc/mako/default.nix
+index ffad5a5684fa..b4eeb51049be 100644
+--- a/pkgs/applications/misc/mako/default.nix
++++ b/pkgs/applications/misc/mako/default.nix
+@@ -35,5 +35,6 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ dywedir synthetica ];
+     platforms = platforms.linux;
++    mainProgram = "mako";
+   };
+ }

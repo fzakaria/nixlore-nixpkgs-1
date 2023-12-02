@@ -1,27 +1,24 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aba: 0.7.1 -> 0.8.0
-Date: Fri, 01 Dec 2023 19:50:22 +0000
-Message-ID: <265937.rc1412513768@nixpkgs.nixlore.dev>
-In-Reply-To: <265937.rc1410907153@nixpkgs.nixlore.dev>
-References: <265937@nixpkgs.nixlore.dev> <265937.rc1410907153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.websockets: 11.0.3 -> 12.0
+Date: Sat, 02 Dec 2023 01:02:20 +0000
+Message-ID: <265612.rc1412690078@nixpkgs.nixlore.dev>
+In-Reply-To: <265612.patch.334c7402bce7@nixpkgs.nixlore.dev>
+References: <265612@nixpkgs.nixlore.dev> <265612.patch.334c7402bce7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265937#discussion_r1412513768
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265612#discussion_r1412690078
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ab/aba/package.nix b/pkgs/by-name/ab/aba/package.nix
-> @@ -16,29 +16,27 @@ rustPlatform.buildRustPackage {
-> [...]
->    preBuild = ''
->      justFlagsArray+=(
->        PREFIX=${builtins.placeholder "out"}
->        MANIFEST_OPTS="--frozen --locked --profile=release"
-> -      INSTALL_OPTS=--no-track
-> +      INSTALL_OPTS="--no-track"
->      )
->    '';
+> diff --git a/pkgs/development/python-modules/websockets/default.nix b/pkgs/development/python-modules/websockets/default.nix
+> @@ -8,16 +8,16 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "websockets";
+> -  version = "11.0.3";
+> +  version = "12.0";
+>    format = "setuptools";
 
-I've added a comment explaining why `justFlags` is used instead of `justFlagsArray`.
+Enable the PEP517 build.

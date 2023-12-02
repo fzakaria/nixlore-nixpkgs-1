@@ -1,17 +1,20 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] signal-desktop: 6.39.1 -> 6.40.0
-Date: Sat, 02 Dec 2023 11:22:43 +0000
-Message-ID: <271577.r1760859235@nixpkgs.nixlore.dev>
-In-Reply-To: <271577@nixpkgs.nixlore.dev>
-References: <271577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] libadwaita: 1.4.0 -> 1.4.1
+Date: Sat, 02 Dec 2023 11:23:58 +0000
+Message-ID: <271633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271577#pullrequestreview-1760859235
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271633
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #271542.
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271633
+base-commit: c07ce01072ed4164f3319fe9b9d95308e44d3b70

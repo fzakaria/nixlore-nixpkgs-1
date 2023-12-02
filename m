@@ -1,27 +1,15 @@
-From: "mr360" <mr360@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] devcontainers-cli: init at 0.54.1
-Date: Sat, 02 Dec 2023 20:41:01 +0000
-Message-ID: <271392.rc1412868585@nixpkgs.nixlore.dev>
-In-Reply-To: <271392.rc1412847105@nixpkgs.nixlore.dev>
-References: <271392@nixpkgs.nixlore.dev> <271392.rc1412847105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] zfs: 2.2.1 -> 2.2.2, zfs_2_1: 2.1.13 -> 2.1.14
+Date: Sat, 02 Dec 2023 20:41:55 +0000
+Message-ID: <271366.c1837249018@nixpkgs.nixlore.dev>
+In-Reply-To: <271366@nixpkgs.nixlore.dev>
+References: <271366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271392#discussion_r1412868585
-X-GitHub-Login: mr360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271366#issuecomment-1837249018
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/devcontainers-cli/default.nix b/pkgs/development/tools/devcontainers-cli/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    cp -a "$src/." "$out"
-> +    rm devcontainer.js
-> +  '';
-> +
-> +  postFixup = ''
-> +    cat <<EOF > $out/bin/devcontainer
-> +    #!${nodejs_18}/bin/node
-> +      require('$out/dist/spec-node/devContainersSpecCLI');
-
-Yes it does
+Please proceed, I already reviewed the stuff

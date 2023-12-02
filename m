@@ -1,99 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python311Packages.gunicorn: use pep517 builder, expose extras
-Date: Sat, 02 Dec 2023 03:28:09 +0000
-Message-ID: <271586.patch.9d873cfdc1b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python311Packages.pyzmq: fix build
+Date: Sat, 02 Dec 2023 03:28:10 +0000
+Message-ID: <271586.patch.21a8a8d05375@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/9d873cfdc1b9d2e5c3d306cdca9c75d6e2a90b23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/21a8a8d053754cb0a53d67042cf3b9099110d49b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gunicorn/default.nix       | 46 ++++++++++++++++---
- 1 file changed, 39 insertions(+), 7 deletions(-)
+ .../python-modules/pyzmq/default.nix          | 28 +++++++++++++++++--
+ 1 file changed, 25 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gunicorn/default.nix b/pkgs/development/python-modules/gunicorn/default.nix
-index 9a425be27878..ec2ed2aaf63d 100644
---- a/pkgs/development/python-modules/gunicorn/default.nix
-+++ b/pkgs/development/python-modules/gunicorn/default.nix
-@@ -1,17 +1,28 @@
+diff --git a/pkgs/development/python-modules/pyzmq/default.nix b/pkgs/development/python-modules/pyzmq/default.nix
+index 88fbf7d63c05..442577fcc5e3 100644
+--- a/pkgs/development/python-modules/pyzmq/default.nix
++++ b/pkgs/development/python-modules/pyzmq/default.nix
+@@ -1,6 +1,17 @@
  { lib
  , buildPythonPackage
- , fetchFromGitHub
--, packaging
- , pythonOlder
+ , fetchPypi
++, isPyPy
 +
 +# build-system
++, cython_3
 +, setuptools
++, setuptools-scm
++, packaging
++, cffi
 +
 +# dependencies
-+, packaging
 +
-+# optional-dependencies
- , eventlet
- , gevent
-+, tornado
-+, setproctitle
-+
+ , py
  , pytestCheckHook
- }:
- 
+ , python
+@@ -13,7 +24,7 @@
  buildPythonPackage rec {
-   pname = "gunicorn";
-   version = "21.2.0";
+   pname = "pyzmq";
+   version = "25.1.1";
 -  format = "setuptools";
 +  pyproject = true;
-+
-   disabled = pythonOlder "3.5";
  
-   src = fetchFromGitHub {
-@@ -26,19 +37,40 @@ buildPythonPackage rec {
-       --replace "--cov=gunicorn --cov-report=xml" ""
-   '';
+   disabled = pythonOlder "3.6";
+ 
+@@ -22,12 +33,22 @@ buildPythonPackage rec {
+     hash = "sha256-JZwiSFtxq6zfqL95cgzXvPS50SizDqVU8BrnH9v9qiM=";
+   };
  
 +  nativeBuildInputs = [
 +    setuptools
-+  ];
++    setuptools-scm
++    packaging
++  ] ++ (if isPyPy then [
++    cffi
++  ] else [
++    cython_3
++  ]);
 +
-   propagatedBuildInputs = [
-     packaging
+   buildInputs = [
+     zeromq
    ];
  
--  nativeCheckInputs = [
--    eventlet
--    gevent
--    pytestCheckHook
-+  passthru.optional-dependencies = {
-+    gevent = [
-+      gevent
-+    ];
-+    eventlet = [
-+      eventlet
-+    ];
-+    tornado = [
-+      tornado
-+    ];
-+    gthread = [];
-+    setproctitle = [
-+      setproctitle
-+    ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "gunicorn"
+-  propagatedBuildInputs = [
+-    py
++  propagatedBuildInputs = lib.optionals isPyPy [
++    cffi
    ];
  
--  pythonImportsCheck = [ "gunicorn" ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
+   nativeCheckInputs = [
+@@ -45,6 +66,7 @@ buildPythonPackage rec {
+     # pytest.ini is missing in pypi's sdist
+     # https://github.com/zeromq/pyzmq/issues/1853#issuecomment-1592731986
+     "--asyncio-mode auto"
++    "--ignore=$out/lib/python3.12/site-packages/zmq/tests/test_mypy.py"
+   ];
  
-   meta = with lib; {
-+    changelog = "https://github.com/benoitc/gunicorn/releases/tag/${version}";
-     homepage = "https://github.com/benoitc/gunicorn";
-     description = "gunicorn 'Green Unicorn' is a WSGI HTTP Server for UNIX, fast clients and sleepy applications";
-     license = licenses.mit;
+   disabledTests = [

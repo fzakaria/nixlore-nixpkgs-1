@@ -1,54 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python311Packages.pytest-subtests: fix build
-Date: Sat, 02 Dec 2023 03:28:29 +0000
-Message-ID: <271586.patch.96a328c424a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python311Packages.pillow: drop pyroma test dependency
+Date: Sat, 02 Dec 2023 03:28:30 +0000
+Message-ID: <271586.patch.8037c388b08a@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/96a328c424a8a6627db5f31d96893432bd2d2d5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/8037c388b08a7cb18e203c0d0f9d4ed5df9ff3b1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checking runtime dependencies for pytest_subtests-0.11.0-py3-none-any.whl
-  - attrs not installed
+It is used for code quality, but the tests case is disabled and pyroma
+is not compatible with Python 3.12.
 ---
- .../python-modules/pytest-subtests/default.nix      | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pillow/default.nix | 2 +-
+ pkgs/development/python-modules/pillow/generic.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-subtests/default.nix b/pkgs/development/python-modules/pytest-subtests/default.nix
-index b391ece3556a..eb292e61537d 100644
---- a/pkgs/development/python-modules/pytest-subtests/default.nix
-+++ b/pkgs/development/python-modules/pytest-subtests/default.nix
-@@ -1,10 +1,17 @@
- { lib
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index 3b5dffb42cf0..7cf0bb9420fe 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -5,7 +5,7 @@
  , fetchPypi
--, pytestCheckHook
- , pythonOlder
-+
-+# build-system
- , setuptools
- , setuptools-scm
-+
-+# dependencies
-+, attrs
-+
-+# tests
-+, pytestCheckHook
- }:
+ , isPyPy
+ , defusedxml, olefile, freetype, libjpeg, zlib, libtiff, libwebp, libxcrypt, tcl, lcms2, tk, libX11
+-, libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook, setuptools
++, libxcb, openjpeg, libimagequant, numpy, pytestCheckHook, setuptools
+ # for passthru.tests
+ , imageio, matplotlib, pilkit, pydicom, reportlab
+ }@args:
+diff --git a/pkgs/development/python-modules/pillow/generic.nix b/pkgs/development/python-modules/pillow/generic.nix
+index 80863c904a51..33276d3abd08 100644
+--- a/pkgs/development/python-modules/pillow/generic.nix
++++ b/pkgs/development/python-modules/pillow/generic.nix
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ olefile ]
+     ++ lib.optionals (lib.versionAtLeast version "8.2.0") [ defusedxml ];
  
- buildPythonPackage rec {
-@@ -24,6 +31,10 @@ buildPythonPackage rec {
-     setuptools-scm
-   ];
+-  nativeCheckInputs = [ pytestCheckHook pyroma numpy ];
++  nativeCheckInputs = [ pytestCheckHook numpy ];
  
-+  propagatedBuildInputs = [
-+    attrs
-+  ];
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
+   nativeBuildInputs = [ setuptools ];
+ 

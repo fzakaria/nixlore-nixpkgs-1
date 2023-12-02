@@ -1,22 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Nexushunter" <Nexushunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibutils: fix cross compilation
-Date: Sat, 02 Dec 2023 18:19:55 +0000
-Message-ID: <270556.rc1412849495@nixpkgs.nixlore.dev>
-In-Reply-To: <270556.rc1407498227@nixpkgs.nixlore.dev>
-References: <270556@nixpkgs.nixlore.dev> <270556.rc1407498227@nixpkgs.nixlore.dev>
+Subject: Re: Flutter local development issues
+Date: Sat, 02 Dec 2023 19:17:01 +0000
+Message-ID: <271042.c1837232645@nixpkgs.nixlore.dev>
+In-Reply-To: <271042@nixpkgs.nixlore.dev>
+References: <271042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270556#discussion_r1412849495
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271042#issuecomment-1837232645
+X-GitHub-Login: Nexushunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bibutils/default.nix b/pkgs/tools/misc/bibutils/default.nix
-> @@ -18,13 +18,20 @@ stdenv.mkDerivation rec {
->        --replace '-Wl,-soname,$(SONAME)' ""
->    '';
->  
-> +  configurePlatforms = [ ];
+Unfortunately that didn't work. I set just the `flutter` package to be apart of the system packages (instead of `flutter-unwrapped` and `flutter doctor` complained about the missing dependencies for the linux toolchain:
+- cmake
+- ninja
+- pkg-config
+- clang++
 
-Not sure if this warrants a comment
+Once I installed those packages flutter doctor throws a complaint about missing `gtk3`. I've added that to the system packages ( `pkgs.gtk3` also and it still isn't resolved (unlike the others mentioned above).
+
+Any thoughts here?

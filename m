@@ -1,15 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pikepdf: 8.4.0 -> 8.7.1
-Date: Sat, 02 Dec 2023 17:41:23 +0000
-Message-ID: <269802.merged.1701538883@nixpkgs.nixlore.dev>
-In-Reply-To: <269802@nixpkgs.nixlore.dev>
-References: <269802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pylint: 2.17.5 -> 3.0.1, python311Packages.astroid: 2.15.6 -> 3.0.1, nbqa: 1.7.0 -> 1.7.1
+Date: Sat, 02 Dec 2023 17:56:17 +0000
+Message-ID: <269847.rc1412846678@nixpkgs.nixlore.dev>
+In-Reply-To: <269847.patch.aacbfa10df52@nixpkgs.nixlore.dev>
+References: <269847@nixpkgs.nixlore.dev> <269847.patch.aacbfa10df52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269847#discussion_r1412846678
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 1f26727efeb7873fef7f3af6fff5801141c0f60e.
+> diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
+> @@ -16,41 +16,34 @@
+> [...]
+>      pytestCheckHook
+> -    typing-extensions
+>    ];
+>  
+>    disabledTests = [
+>      # DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('tests.testdata.python3.data.path_pkg_resources_1.package')`.
+> -    "test_identify_old_namespace_package_protocol"
+> +    # "test_identify_old_namespace_package_protocol"
+
+Will not merge like that.

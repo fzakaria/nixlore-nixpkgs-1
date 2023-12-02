@@ -1,29 +1,37 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] themix-gui: init at 1.15.1
-Date: Sat, 02 Dec 2023 08:52:56 +0000
-Message-ID: <261960.rc1412765248@nixpkgs.nixlore.dev>
-In-Reply-To: <261960.patch.37a543002cce@nixpkgs.nixlore.dev>
-References: <261960@nixpkgs.nixlore.dev> <261960.patch.37a543002cce@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 08:54:15 +0000
+Message-ID: <261960.r1760839769@nixpkgs.nixlore.dev>
+In-Reply-To: <261960@nixpkgs.nixlore.dev>
+References: <261960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261960#discussion_r1412765248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261960#pullrequestreview-1760839769
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/themix-gui/package.nix b/pkgs/by-name/th/themix-gui/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    py
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace packaging/bin/{oomox,themix}-gui --replace python3 ${lib.getExe py}
+Result of `nixpkgs-review pr 261960` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    substituteInPlace gui.sh packaging/bin/{oomox,themix}-gui --replace python3 ${lib.getExe py}
-```
+  1 package built:
+
+- themix-gui
+
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
+
+Runs fine, just a small improvement then LGTM

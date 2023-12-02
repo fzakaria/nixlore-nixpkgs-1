@@ -1,15 +1,15 @@
-From: "tcurdt" <tcurdt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: caddy tls internal not working
-Date: Sat, 02 Dec 2023 17:52:58 +0000
-Message-ID: <270297.c1837214349@nixpkgs.nixlore.dev>
-In-Reply-To: <270297@nixpkgs.nixlore.dev>
-References: <270297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Sat, 02 Dec 2023 18:06:45 +0000
+Message-ID: <270429.c1837218311@nixpkgs.nixlore.dev>
+In-Reply-To: <270429@nixpkgs.nixlore.dev>
+References: <270429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270297#issuecomment-1837214349
-X-GitHub-Login: tcurdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#issuecomment-1837218311
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it's more in the style of nixOS to generate the cert as part of the nix configuration?
+That one only claims to support ffmpeg_4 anyways. It was probably already broken by yours truly. Could you make it use ffmpeg_4?

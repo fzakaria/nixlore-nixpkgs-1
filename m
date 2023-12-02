@@ -1,31 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_renoise:_3.3.2_=E2=86=92_3.4.3?=
-Date: Sat, 02 Dec 2023 22:51:18 +0000
-Message-ID: <271772.rc1412891674@nixpkgs.nixlore.dev>
-In-Reply-To: <271772.patch.c1f435acb5b9@nixpkgs.nixlore.dev>
-References: <271772@nixpkgs.nixlore.dev> <271772.patch.c1f435acb5b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] amoeba: fix build
+Date: Sat, 02 Dec 2023 22:51:45 +0000
+Message-ID: <271759.c1837273282@nixpkgs.nixlore.dev>
+In-Reply-To: <271759@nixpkgs.nixlore.dev>
+References: <271759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271772#discussion_r1412891674
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271759#issuecomment-1837273282
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/renoise/default.nix b/pkgs/applications/audio/renoise/default.nix
-> @@ -12,21 +12,31 @@ in
-> [...]
-> +          ".tar.gz"
-> +        ];
-> +    in fetchurl {
-> +      urls = map mkUrl (lib.attrsets.cartesianProductOfSets {
-> +        urlStem = [ "" "https://web.archive.org/web/" ];
-> +        archSuffix = [ "_x86_64" "" ];
-> +      });
-> +      sha256 = "0nkyidxyp8r7jgdjld6f1bsk59927rw0n1n4j492ncwblwszmp0j";
+Result of `nixpkgs-review pr 271759` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      hash = "0nkyidxyp8r7jgdjld6f1bsk59927rw0n1n4j492ncwblwszmp0j";
-```
+  1 package built:
 
-you will also need to change has to SRI representation
+- amoeba

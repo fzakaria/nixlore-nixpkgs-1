@@ -1,24 +1,19 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimage-run: add libthai
-Date: Sat, 02 Dec 2023 09:49:13 +0000
-Message-ID: <271170.c1837106236@nixpkgs.nixlore.dev>
-In-Reply-To: <271170@nixpkgs.nixlore.dev>
-References: <271170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove unreferenced patch files
+Date: Sat, 02 Dec 2023 09:59:30 +0000
+Message-ID: <271362.r1760849329@nixpkgs.nixlore.dev>
+In-Reply-To: <271362@nixpkgs.nixlore.dev>
+References: <271362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271170#issuecomment-1837106236
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271362#pullrequestreview-1760849329
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->```
->nix-build -E 'with import <nixpkgs> {}; callPackage ./package.nix {}'
->```
-`with import <nixpkgs>` means that you are using main version of nixpkgs (instead of the local one), which doesn't have libthai in appimage-run. But with `./package.nix` you are using the local version of immersed-vr, which also doesn't have libthai.
+Approved.
 
-You are supposed to do `nix-build -A immersed-vr` from the root of your nixpkgs.
-Alternatively:
-```
-nix-build -E 'with import <nixpkgs> {}; pkgs.immersed-vr' -I nixpkgs=path/to/your/nixpkgs
-```
+I went through the file history of all the patches that were modified less than a year ago. Nearly all were just forgotten to remove when their reference was deleted. The gcc patches were moved and refactored recently (https://github.com/NixOS/nixpkgs/commit/911452ccbdea2285872936c5594a66cc5af7d4a5), I've verified they weren't referenced before. I'd say patches older than a year won't be missed if they're not referenced anywhere.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

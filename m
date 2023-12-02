@@ -1,15 +1,28 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passExtensions.pass-file: init at 1.0.0
-Date: Fri, 01 Dec 2023 11:26:03 +0000
-Message-ID: <262046.c1835926203@nixpkgs.nixlore.dev>
-In-Reply-To: <262046@nixpkgs.nixlore.dev>
-References: <262046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] themix-gui: init at 1.15.1
+Date: Sat, 02 Dec 2023 08:52:45 +0000
+Message-ID: <261960.rc1412765225@nixpkgs.nixlore.dev>
+In-Reply-To: <261960.patch.37a543002cce@nixpkgs.nixlore.dev>
+References: <261960@nixpkgs.nixlore.dev> <261960.patch.37a543002cce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262046#issuecomment-1835926203
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261960#discussion_r1412765225
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution and welcome to nixpkgs!
+> diff --git a/pkgs/by-name/th/themix-gui/package.nix b/pkgs/by-name/th/themix-gui/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  buildInputs = [
+> +    gdk-pixbuf
+> +    glib
+> +    gtk3
+> +    librsvg
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+
+```suggestion
+```

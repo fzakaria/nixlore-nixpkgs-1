@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gifgen: init at 1.2.0
-Date: Sat, 02 Dec 2023 14:12:45 +0000
-Message-ID: <266595.merged.1701526365@nixpkgs.nixlore.dev>
-In-Reply-To: <266595@nixpkgs.nixlore.dev>
-References: <266595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.repoze-{lru,sphinx-autointerface,who}: rename from repoze_{lru,sphinx_autointerface,who}
+Date: Sat, 02 Dec 2023 15:36:21 +0000
+Message-ID: <266822.c1837183938@nixpkgs.nixlore.dev>
+In-Reply-To: <266822@nixpkgs.nixlore.dev>
+References: <266822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266595
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266822#issuecomment-1837183938
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6f6997e41776bc1ece1d21c7c897acb499b10a3.
+I fixed the commit messages.
+`pytho3Packages` -> `python3Packages`

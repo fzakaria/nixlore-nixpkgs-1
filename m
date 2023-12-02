@@ -1,31 +1,20 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timeular: fix hash
-Date: Sat, 02 Dec 2023 02:10:26 +0000
-Message-ID: <271571.patch.442c67f96e09@nixpkgs.nixlore.dev>
-In-Reply-To: <271571@nixpkgs.nixlore.dev>
-References: <271571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] sagittarius-scheme: unbreak on darwin
+Date: Sat, 02 Dec 2023 02:11:18 +0000
+Message-ID: <271572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271571/commits/442c67f96e09b7aca0849fd7c09a66c40d896a80
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271572
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/timeular/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #271361.
 
-diff --git a/pkgs/applications/office/timeular/default.nix b/pkgs/applications/office/timeular/default.nix
-index 824a20a31329..8dec32cfc6c0 100644
---- a/pkgs/applications/office/timeular/default.nix
-+++ b/pkgs/applications/office/timeular/default.nix
-@@ -10,7 +10,7 @@ let
- 
-   src = fetchurl {
-     url = "https://s3.amazonaws.com/timeular-desktop-packages/linux/production/Timeular-${version}.AppImage";
--    sha256 = "sha256-RmWRNKy2w3BM/ipQyFpkNC3+XXsJXjN6VYWNo8OKpy0=";
-+    hash = "sha256-kacJSlctE1bNAByH26Qpu609ZNbdkYTx6OUEgCmefqg=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271572
+base-commit: e474d3b5fe8ed1379cf38ad885d4782af4c5b887

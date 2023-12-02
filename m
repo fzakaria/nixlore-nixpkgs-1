@@ -1,17 +1,29 @@
-From: "artav4" <artav4@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreshRSS : Unable to add extensions
-Date: Sat, 02 Dec 2023 21:40:42 +0000
-Message-ID: <271721.c1837260083@nixpkgs.nixlore.dev>
-In-Reply-To: <271721@nixpkgs.nixlore.dev>
-References: <271721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/home-assistant: fix error when switching between writable and none writable lovelace config
+Date: Sat, 02 Dec 2023 21:46:35 +0000
+Message-ID: <271760.rc1412881938@nixpkgs.nixlore.dev>
+In-Reply-To: <271760.patch.57bfbc781c39@nixpkgs.nixlore.dev>
+References: <271760@nixpkgs.nixlore.dev> <271760.patch.57bfbc781c39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271721#issuecomment-1837260083
-X-GitHub-Login: artav4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271760#discussion_r1412881938
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the fast answer!
+> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+> @@ -455,10 +455,13 @@ in {
+>            ln -s /etc/home-assistant/configuration.yaml "${cfg.configDir}/configuration.yaml"
+>          '';
+>          copyLovelaceConfig = if cfg.lovelaceConfigWritable then ''
+> +          # delete potential dangling symlink caused by switching writable config
+> +          if [[ -L ${cfg.configDir}/ui-lovelace.yaml ]]; then
+> +            rm -f "${cfg.configDir}/ui-lovelace.yaml"
+> +          fi
 
-Concerning `/var/lib/freshrss`, that is what I understood about the data directory. So the issue can be closed with that element, but then my question is how can I declare freshrss with the extensions packages in it ? Is there a need to package and add the extensions in the nixpkgs repo, and / or is there a way to do it without that ?
+```suggestion
+          rm -f "${cfg.configDir}/ui-lovelace.yaml"
+```
+
+We're overwriting the file anyway, so this shouldn't make much of a difference. Let's not overcomplicate the logic here.

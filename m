@@ -1,34 +1,57 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python311Packages.playwright: let setuptools-scm generate version file
-Date: Sat, 02 Dec 2023 03:28:40 +0000
-Message-ID: <271586.patch.7c3f8ad5b7b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python311Packages.aiounittest: use pep517 build, disable on py312
+Date: Sat, 02 Dec 2023 03:28:41 +0000
+Message-ID: <271586.patch.ce2bea7b9e7a@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/7c3f8ad5b7b100259bd72a25d54539a152d5b3fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/ce2bea7b9e7ae6414afd5e640878f25ef7a7dcda
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/playwright/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ .../python-modules/aiounittest/default.nix          | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-index 13e29eacc741..31ded41872f1 100644
---- a/pkgs/development/python-modules/playwright/default.nix
-+++ b/pkgs/development/python-modules/playwright/default.nix
-@@ -55,10 +55,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/aiounittest/default.nix b/pkgs/development/python-modules/aiounittest/default.nix
+index 4358c22f8be0..045613837902 100644
+--- a/pkgs/development/python-modules/aiounittest/default.nix
++++ b/pkgs/development/python-modules/aiounittest/default.nix
+@@ -1,17 +1,20 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, pythonAtLeast
++, setuptools
+ , nose
+ , coverage
+-, isPy27
+ , wrapt
+ }:
  
-     substituteInPlace pyproject.toml \
-       --replace 'requires = ["setuptools==68.2.2", "setuptools-scm==8.0.4", "wheel==0.41.2", "auditwheel==5.4.0"]' \
--                'requires = ["setuptools", "setuptools-scm", "wheel"]' \
--      --replace 'version_file = "playwright/_repo_version.py"' ""
--    # FIXME version_file is available in setuptools-scm>=8.0.0
--    echo "__version__ = version = '${version}'" > playwright/_repo_version.py
-+                'requires = ["setuptools", "setuptools-scm", "wheel"]'
+ buildPythonPackage rec {
+   pname = "aiounittest";
+   version = "1.4.2";
+-  format = "setuptools";
+-  disabled = isPy27;
++  pyproject = true;
++
++  # requires the imp module
++  disabled = pythonAtLeast "3.12";
  
-     # Skip trying to download and extract the driver.
-     # This is done manually in postInstall instead.
+   src = fetchFromGitHub {
+     owner = "kwarunek";
+@@ -20,6 +23,10 @@ buildPythonPackage rec {
+     hash = "sha256-7lDOI1SHPpRZLTHRTmfbKlZH18T73poJdFyVmb+HKms=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     wrapt
+   ];

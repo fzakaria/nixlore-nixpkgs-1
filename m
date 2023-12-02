@@ -1,15 +1,27 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Krita 5.2.0
-Date: Sat, 02 Dec 2023 12:38:48 +0000
-Message-ID: <261146.c1837139078@nixpkgs.nixlore.dev>
-In-Reply-To: <261146@nixpkgs.nixlore.dev>
-References: <261146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passmark-performancetest: init at 11.0.1002
+Date: Sat, 02 Dec 2023 17:10:27 +0000
+Message-ID: <261158.rc1412840652@nixpkgs.nixlore.dev>
+In-Reply-To: <261158@nixpkgs.nixlore.dev>
+References: <261158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261146#issuecomment-1837139078
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261158#discussion_r1412840652
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Krita 5.2.1 available: https://krita.org/en/item/krita-5-2-1-released/
+> diff --git a/pkgs/tools/misc/passmark-performancetest/default.nix b/pkgs/tools/misc/passmark-performancetest/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    };
+> +  };
+> +in
+> +stdenv.mkDerivation rec {
+> +  inherit version;
+> +  pname = "passmark-performancetest";
+> +
+> +  src = fetchurl (sources.${stdenv.system});
+
+This is missing an or otherwise eval on other platforms fails with a syntax error.

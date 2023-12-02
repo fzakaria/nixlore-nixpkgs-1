@@ -1,80 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.yapf: 0.40.1 -> 0.40.2
-Date: Sat, 02 Dec 2023 03:27:48 +0000
-Message-ID: <271586.patch.4c43b78d1b73@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.zeroc-ice: 3.7.9.1 -> 3.7.10
+Date: Sat, 02 Dec 2023 03:27:49 +0000
+Message-ID: <271586.patch.db86fcb7e89e@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/4c43b78d1b7331f11d1f80b4d919f9d594c0a8ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/db86fcb7e89ec00c7bf88ae62f2a04bc105f0493
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/google/yapf/blob/v0.40.2/CHANGELOG.md
 ---
- .../python-modules/yapf/default.nix           | 27 +++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ .../python-modules/zeroc-ice/default.nix      | 24 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yapf/default.nix b/pkgs/development/python-modules/yapf/default.nix
-index 0084082c1687..70f31fe5308b 100644
---- a/pkgs/development/python-modules/yapf/default.nix
-+++ b/pkgs/development/python-modules/yapf/default.nix
-@@ -1,25 +1,32 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, isPyPy
--, nose
-+
-+# build-system
+diff --git a/pkgs/development/python-modules/zeroc-ice/default.nix b/pkgs/development/python-modules/zeroc-ice/default.nix
+index b830634eb52a..39ee5b6cba7d 100644
+--- a/pkgs/development/python-modules/zeroc-ice/default.nix
++++ b/pkgs/development/python-modules/zeroc-ice/default.nix
+@@ -1,16 +1,30 @@
+-{ stdenv, lib, buildPythonPackage, fetchPypi, openssl, bzip2 }:
++{ stdenv
++, lib
++, buildPythonPackage
++, fetchPypi
 +, setuptools
-+
-+# dependencies
- , importlib-metadata
- , platformdirs
- , tomli
-+
-+# tests
-+, pytestCheckHook
- }:
++, bzip2
++, openssl
++}:
  
  buildPythonPackage rec {
-   pname = "yapf";
--  version = "0.40.1";
+   pname = "zeroc-ice";
+-  version = "3.7.9.1";
 -  format = "setuptools";
-+  version = "0.40.2";
++  version = "3.7.10";
 +  pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-lYWH61yOxshgEZqcJdAq3fMKRPdaoVKkIg0w5WqYA3w=";
-+    hash = "sha256-TauKXtcTTibVfBZHx0g6+z8TaHi1eQYreGyboWuUY3s=";
+     inherit version pname;
+-    hash = "sha256-MOVsYfUq3n62hPEUIOGA75RviGofHcXaJKMnYERxg74=";
++    hash = "sha256-Bwn2Y/Bbu6O89iaSNWvMpXBhyJRmj6eL8j6HiPpbQbM=";
    };
  
--  # nose is unavailable on pypy
--  doCheck = !isPyPy;
+-  buildInputs = [ openssl bzip2 ];
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
- 
-   propagatedBuildInputs = [
-     importlib-metadata
-@@ -27,11 +34,15 @@ buildPythonPackage rec {
-     tomli
-   ];
- 
-+  # nose is unavailable on pypy
-+  #doCheck = !isPyPy;
 +
-   nativeCheckInputs = [
--    nose
-+    pytestCheckHook
-   ];
++  buildInputs = [
++    bzip2
++    openssl
++  ];
  
-   meta = {
-+    changelog = "https://github.com/google/yapf/blob/v${version}/CHANGELOG.md";
-     homepage = "https://github.com/google/yapf";
-     description = "Yet Another Python Formatter";
-     longDescription = ''
+   pythonImportsCheck = [ "Ice" ];
+ 

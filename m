@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] angie: init at 1.4.0
-Date: Sat, 02 Dec 2023 21:01:39 +0000
-Message-ID: <268806.c1837252471@nixpkgs.nixlore.dev>
-In-Reply-To: <268806@nixpkgs.nixlore.dev>
-References: <268806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Use lib.withFeature
+Date: Sat, 02 Dec 2023 22:01:53 +0000
+Message-ID: <269009.r1760978741@nixpkgs.nixlore.dev>
+In-Reply-To: <269009@nixpkgs.nixlore.dev>
+References: <269009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268806#issuecomment-1837252471
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269009#pullrequestreview-1760978741
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved conflicts.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

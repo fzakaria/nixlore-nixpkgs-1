@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monitoring-plugins: fix path to ping in check_ping
-Date: Sat, 02 Dec 2023 13:20:23 +0000
-Message-ID: <269777.merged.1701523223@nixpkgs.nixlore.dev>
-In-Reply-To: <269777@nixpkgs.nixlore.dev>
-References: <269777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] teleport_11: 11.3.25 -> 11.3.27
+Date: Sat, 02 Dec 2023 13:52:54 +0000
+Message-ID: <269730.r1760876152@nixpkgs.nixlore.dev>
+In-Reply-To: <269730@nixpkgs.nixlore.dev>
+References: <269730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269777
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269730#pullrequestreview-1760876152
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a5ba089a16dac44a26ccf067dfd73c192c5f369.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

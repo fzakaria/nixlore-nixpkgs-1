@@ -1,37 +1,35 @@
 From: "Kirill Kazakov" <me@kirikaza.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Temporary disable qtile-extras' strava widget tests
-Date: Sat, 02 Dec 2023 20:38:56 +0000
-Message-ID: <271749.patch.30251bcec9c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Removed trailing whitespaces
+Date: Sat, 02 Dec 2023 20:38:57 +0000
+Message-ID: <271749.patch.bae005882a16@nixpkgs.nixlore.dev>
 In-Reply-To: <271749@nixpkgs.nixlore.dev>
 References: <271749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271749/commits/30251bcec9c0102df67fe6e1fbe30ade645cbbc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271749/commits/bae005882a166fb306a5a4a5c2f6bebe69cdebb0
 X-GitHub-Login: kirikaza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround for https://github.com/NixOS/nixpkgs/issues/271610
 ---
- pkgs/development/python-modules/qtile-extras/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/qtile-extras/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
-index 9555ef07c36a..8e9b47698ce3 100644
+index 8e9b47698ce3..b749592229d4 100644
 --- a/pkgs/development/python-modules/qtile-extras/default.nix
 +++ b/pkgs/development/python-modules/qtile-extras/default.nix
-@@ -91,6 +91,13 @@ buildPythonPackage rec {
-     "test_widget_init_config"
-     "test_decoration_output"
+@@ -94,10 +94,10 @@ buildPythonPackage rec {
+ 
+   disabledTestPaths = [
+     # AttributeError: type object 'Activity' has no attribute 'RUN'
+-    # https://github.com/NixOS/nixpkgs/issues/271610 
++    # https://github.com/NixOS/nixpkgs/issues/271610
+     "test/widget/test_strava.py"
    ];
+-  
 +
-+  disabledTestPaths = [
-+    # AttributeError: type object 'Activity' has no attribute 'RUN'
-+    # https://github.com/NixOS/nixpkgs/issues/271610 
-+    "test/widget/test_strava.py"
-+  ];
-+  
    preCheck = ''
      export HOME=$(mktemp -d)
    '';

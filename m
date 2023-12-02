@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.fontawesomefree: 6.4.2 -> 6.5.1
-Date: Sat, 02 Dec 2023 06:47:30 +0000
-Message-ID: <271602.patch.5b9f691ffe6c@nixpkgs.nixlore.dev>
-In-Reply-To: <271602@nixpkgs.nixlore.dev>
-References: <271602@nixpkgs.nixlore.dev>
+Subject: Package request: gtkclipblock
+Date: Sat, 02 Dec 2023 06:54:11 +0000
+Message-ID: <271603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271602/commits/5b9f691ffe6cc373f581dbdaac4b0a1a074c09b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271603
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fontawesomefree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+>  A hack to prevent GTK programs from interacting with the primary clipboard (aka "primary selection")
 
-diff --git a/pkgs/development/python-modules/fontawesomefree/default.nix b/pkgs/development/python-modules/fontawesomefree/default.nix
-index 437259ff6d3e..dea884ab0b30 100644
---- a/pkgs/development/python-modules/fontawesomefree/default.nix
-+++ b/pkgs/development/python-modules/fontawesomefree/default.nix
-@@ -5,7 +5,7 @@
- 
- buildPythonPackage rec {
-   pname = "fontawesomefree";
--  version = "6.4.2";
-+  version = "6.5.1";
-   format = "wheel";
- 
-   # they only provide a wheel
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-     inherit pname version format;
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-zq/378T8Odrf88P/cpinoQlUAxENNz8iRWuxw0q22wI=";
-+    hash = "sha256-jexKLuN7+OUzeeu/DTjO/sTgbHySJ/Wa8527exYygXs=";
-   };
- 
-   pythonImportsCheck = [
+Most useful if this can be added to `firefox`'s ld preload, so wayland users on kde who disabled paste with middle click are able to copy links from the search bar.
+
+**Metadata**
+
+* homepage URL: https://github.com/notpeelz/gtkclipblock
+* source URL: https://github.com/notpeelz/gtkclipblock
+* license: lgpl3
+* platforms: unix
+
+**Priorities**
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271603

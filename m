@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-autoupdate: init at 1.2.30
-Date: Sat, 02 Dec 2023 21:00:42 +0000
-Message-ID: <271752.rc1412872994@nixpkgs.nixlore.dev>
-In-Reply-To: <271752.patch.55cb8998140b@nixpkgs.nixlore.dev>
-References: <271752@nixpkgs.nixlore.dev> <271752.patch.55cb8998140b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Xfce updates 2023-12-02
+Date: Sat, 02 Dec 2023 21:01:09 +0000
+Message-ID: <271626.r1760958155@nixpkgs.nixlore.dev>
+In-Reply-To: <271626@nixpkgs.nixlore.dev>
+References: <271626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271752#discussion_r1412872994
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271626#pullrequestreview-1760958155
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/minecraft-autoupdate/default.nix b/pkgs/games/minecraft-autoupdate/default.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +
-> +  };
-> +
-> +  fhs = generic { };
-> +
-> +  run = generic {
-> +    name = "minecraft-run";
-> +    runScript = writeShellScript "minecraft-run" ''
+Approved.
 
-was useful in debugging missing libraries
+Reviewed-by: romildo <romildo@users.noreply.github.com>

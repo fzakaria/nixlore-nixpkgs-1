@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texinfo: 7.0.3 -> 7.1
-Date: Sat, 02 Dec 2023 17:09:26 +0000
-Message-ID: <262276.rc1412840521@nixpkgs.nixlore.dev>
-In-Reply-To: <262276.rc1367546038@nixpkgs.nixlore.dev>
-References: <262276@nixpkgs.nixlore.dev> <262276.rc1367546038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librda: init at 0.0.5-unstable-2023-09-15
+Date: Sat, 02 Dec 2023 19:13:19 +0000
+Message-ID: <262174.c1837231846@nixpkgs.nixlore.dev>
+In-Reply-To: <262174@nixpkgs.nixlore.dev>
+References: <262174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262276#discussion_r1412840521
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262174#issuecomment-1837231846
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20289,8 +20289,9 @@ with pkgs;
->    texinfo6_5 = callPackage ../development/tools/misc/texinfo/6.5.nix { }; # needed for allegro
->    texinfo6_7 = callPackage ../development/tools/misc/texinfo/6.7.nix { }; # needed for gpm, iksemel and fwknop
->    texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
-> -  texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
-> -  texinfo = texinfo7;
-> +  texinfo7_0 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
+No clue why eval fails on CI after switching to the new unstable versioning scheme, `nixpkgs-review` says it's fine for me?
 
-We can also do this later.
+Edit: apparently that just affects abunch of PRs right now, how lovely.

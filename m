@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mr360" <mr360@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revup: init at 0.2.1
-Date: Sat, 02 Dec 2023 20:34:59 +0000
-Message-ID: <271356.c1837247755@nixpkgs.nixlore.dev>
-In-Reply-To: <271356@nixpkgs.nixlore.dev>
-References: <271356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] devcontainers-cli: init at 0.54.1
+Date: Sat, 02 Dec 2023 20:41:01 +0000
+Message-ID: <271392.rc1412868585@nixpkgs.nixlore.dev>
+In-Reply-To: <271392.rc1412847105@nixpkgs.nixlore.dev>
+References: <271392@nixpkgs.nixlore.dev> <271392.rc1412847105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271356#issuecomment-1837247755
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271392#discussion_r1412868585
+X-GitHub-Login: mr360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/tools/devcontainers-cli/default.nix b/pkgs/development/tools/devcontainers-cli/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    cp -a "$src/." "$out"
+> +    rm devcontainer.js
+> +  '';
+> +
+> +  postFixup = ''
+> +    cat <<EOF > $out/bin/devcontainer
+> +    #!${nodejs_18}/bin/node
+> +      require('$out/dist/spec-node/devContainersSpecCLI');
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3031
+Yes it does

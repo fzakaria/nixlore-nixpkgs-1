@@ -1,15 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: init lxc team and take ownership of components
-Date: Sat, 02 Dec 2023 15:03:44 +0000
-Message-ID: <271689.c1837168553@nixpkgs.nixlore.dev>
-In-Reply-To: <271689@nixpkgs.nixlore.dev>
-References: <271689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleek: init at 2.0.2
+Date: Sat, 02 Dec 2023 15:07:12 +0000
+Message-ID: <271676.c1837173333@nixpkgs.nixlore.dev>
+In-Reply-To: <271676@nixpkgs.nixlore.dev>
+References: <271676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271689#issuecomment-1837168553
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271676#issuecomment-1837173333
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also created a matrix room if others are interested. I'll get a better alias and added to the Topics space if so. https://matrix.to/#/#nixos-lxc:robins.wtf
+yarn complains
+```console
+Error output:
+warning You don't appear to have an internet connection. Try the --offline flag to use the cache for registry queries.
+```
+even though all the `yarn`s in the package.json were replaced with `yarn --offline`

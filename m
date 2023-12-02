@@ -1,17 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensearch: 2.11.0 -> 2.11.1
-Date: Sat, 02 Dec 2023 11:29:27 +0000
-Message-ID: <271507.r1760859821@nixpkgs.nixlore.dev>
-In-Reply-To: <271507@nixpkgs.nixlore.dev>
-References: <271507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctranslate2: 3.22.0 -> 3.23.0
+Date: Sat, 02 Dec 2023 11:38:33 +0000
+Message-ID: <271450.merged.1701517113@nixpkgs.nixlore.dev>
+In-Reply-To: <271450@nixpkgs.nixlore.dev>
+References: <271450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271507#pullrequestreview-1760859821
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271450
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Merged into master as bea9ec6d4ae820ee21bb1f8c37fd073678423180.

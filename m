@@ -1,45 +1,62 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Xfce updates 2023-12-02
-Date: Sat, 02 Dec 2023 10:30:21 +0000
-Message-ID: <271626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] xfce.parole: 4.18.0 -> 4.18.1
+Date: Sat, 02 Dec 2023 10:30:22 +0000
+Message-ID: <271626.patch.c31bc86da875@nixpkgs.nixlore.dev>
+In-Reply-To: <271626@nixpkgs.nixlore.dev>
+References: <271626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271626/commits/c31bc86da8753de6575603385dd2e260af056f8e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/xfce-mirror/xfce4-settings/compare/xfce4-settings-4.18.3...xfce4-settings-4.18.4
-https://github.com/xfce-mirror/xfce4-power-manager/compare/xfce4-power-manager-4.18.2...xfce4-power-manager-4.18.3
-https://github.com/xfce-mirror/tumbler/compare/tumbler-4.18.1...tumbler-4.18.2
-https://github.com/xfce-mirror/parole/compare/parole-4.18.0...parole-4.18.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.xfce.org/apps/parole/-/compare/parole-4.18.0...parole-4.18.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271626
-base-commit: 3c9e42e35172ea77d19e95e7a2e14215cc71c001
+ .../xfce/applications/parole/default.nix      | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/parole/default.nix b/pkgs/desktops/xfce/applications/parole/default.nix
+index 070ea4f7d0cb..eeadfe793a7c 100644
+--- a/pkgs/desktops/xfce/applications/parole/default.nix
++++ b/pkgs/desktops/xfce/applications/parole/default.nix
+@@ -1,15 +1,25 @@
+-{ lib, mkXfceDerivation, dbus, dbus-glib
+-, gst_all_1, gtk3, libnotify, libxfce4ui, libxfce4util
+-, taglib, xfconf }:
++{ lib
++, mkXfceDerivation
++, dbus
++, dbus-glib
++, gst_all_1
++, gtk3
++, libnotify
++, libX11
++, libxfce4ui
++, libxfce4util
++, taglib
++, xfconf
++}:
+ 
+ # Doesn't seem to find H.264 codec even though built with gst-plugins-bad.
+ 
+ mkXfceDerivation {
+   category = "apps";
+   pname = "parole";
+-  version = "4.18.0";
++  version = "4.18.1";
+ 
+-  sha256 = "sha256-TLH9ZUggjclJlbBg3EBVgbcrdiMZ8n+cGDgfNgYNiPI=";
++  sha256 = "sha256-g+Wy90tHpCeylbU7aUa8578ehmuyWI5WlCK7YdJKlNQ=";
+ 
+   postPatch = ''
+     substituteInPlace src/plugins/mpris2/Makefile.am \
+@@ -25,6 +35,7 @@ mkXfceDerivation {
+     gst-plugins-ugly
+     gtk3
+     libnotify
++    libX11
+     libxfce4ui
+     libxfce4util
+     taglib

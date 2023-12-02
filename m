@@ -1,50 +1,29 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] usbview: 2.0 -> 3.1
-Date: Sat, 02 Dec 2023 05:39:24 +0000
-Message-ID: <271598.patch.35992ca5c546@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] usbview: add mainProgram
+Date: Sat, 02 Dec 2023 05:39:25 +0000
+Message-ID: <271598.patch.6259a32b452d@nixpkgs.nixlore.dev>
 In-Reply-To: <271598@nixpkgs.nixlore.dev>
 References: <271598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271598/commits/35992ca5c5468f45fb1bfa691328305ff230b000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271598/commits/6259a32b452d693bb5d1892b0d18a93e2d9c876d
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/usbview/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/usbview/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/misc/usbview/default.nix b/pkgs/tools/misc/usbview/default.nix
-index 2f417ea86de5..ade6366c9715 100644
+index ade6366c9715..5a2f90dda25e 100644
 --- a/pkgs/tools/misc/usbview/default.nix
 +++ b/pkgs/tools/misc/usbview/default.nix
-@@ -3,23 +3,25 @@
- , fetchFromGitHub
- , autoreconfHook
- , pkg-config
-+, imagemagick
- , gtk3
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "usbview";
--  version = "2.0";
-+  version = "3.1";
- 
-   src = fetchFromGitHub {
-     owner = "gregkh";
-     repo = "usbview";
-     rev = "v${version}";
--    sha256 = "1cw5jjpidjn34rxdjslpdlj99k4dqaq1kz6mplv5hgjdddijvn5p";
-+    hash = "sha256-h+sB83BYsrB2VxwtatPWNiM0WdTCMY289nh+/0o8GOw=";
+@@ -34,5 +34,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://www.kroah.com/linux-usb/";
+     maintainers = with maintainers; [ shamilton ];
+     platforms = platforms.linux;
++    mainProgram = "usbview";
    };
- 
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
-+    imagemagick
-   ];
- 
-   buildInputs = [
+ }

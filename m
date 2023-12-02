@@ -1,53 +1,51 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] transmission_4-{qt,gtk}: install application bundle on darwin
-Date: Sat, 02 Dec 2023 12:23:46 +0000
-Message-ID: <271650.patch.296391033c0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] transmission_4-gtk: include default icon theme on darwin
+Date: Sat, 02 Dec 2023 12:23:47 +0000
+Message-ID: <271650.patch.c2bddce3634f@nixpkgs.nixlore.dev>
 In-Reply-To: <271650@nixpkgs.nixlore.dev>
 References: <271650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271650/commits/296391033c0f920bd0b349360392cb43bde03c45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271650/commits/c2bddce3634f9263be890167bce156e4e28508fd
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/transmission/4.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/applications/networking/p2p/transmission/4.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
-index 19d32ca6e9df..2466a59fe58f 100644
+index 2466a59fe58f..d85fc8c7587c 100644
 --- a/pkgs/applications/networking/p2p/transmission/4.nix
 +++ b/pkgs/applications/networking/p2p/transmission/4.nix
-@@ -22,6 +22,8 @@
- , libnatpmp
- , libiconv
- , Foundation
-+, libicns
-+, writeDarwinBundle
-   # Build options
+@@ -28,6 +28,7 @@
  , enableGTK3 ? false
  , gtkmm3
-@@ -94,6 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+ , xorg
++, gnome
+ , wrapGAppsHook
+ , enableQt ? false
+ , qt5
+@@ -117,6 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
    ]
-   ++ lib.optionals enableGTK3 [ wrapGAppsHook ]
-   ++ lib.optionals enableQt [ qt5.wrapQtAppsHook ]
-+  ++ lib.optionals stdenv.isDarwin [ libicns writeDarwinBundle ]
-   ;
- 
-   buildInputs = [
-@@ -144,6 +147,13 @@ stdenv.mkDerivation (finalAttrs: {
-     }
-     EOF
-     install -Dm0444 -t $out/share/icons ../qt/icons/transmission.svg
-+  '' + lib.optionalString (stdenv.isDarwin && (enableQt || enableGTK3)) ''
-+    mkdir -p $out/Applications/Transmission.app/Contents/{MacOS,Resources}
-+    icnsutil \
-+      -c icns \
-+      -o $out/Applications/Transmission.app/Contents/Resources/AppIcon.icns \
-+      ../macosx/Images/Images.xcassets/AppIcon.appiconset
-+    write-darwin-bundle "$out" "Transmission" "${finalAttrs.meta.mainProgram}" "AppIcon"
+   ++ lib.optionals enableQt [ qt5.qttools qt5.qtbase ]
+   ++ lib.optionals enableGTK3 [ gtkmm3 xorg.libpthreadstubs ]
++  ++ lib.optionals (stdenv.isDarwin && enableGTK3) [ gnome.adwaita-icon-theme ]
+   ++ lib.optionals enableSystemd [ systemd ]
+   ++ lib.optionals stdenv.isLinux [ inotify-tools ]
+   ++ lib.optionals stdenv.isDarwin [ libiconv Foundation ];
+@@ -156,6 +158,12 @@ stdenv.mkDerivation (finalAttrs: {
+     write-darwin-bundle "$out" "Transmission" "${finalAttrs.meta.mainProgram}" "AppIcon"
    '';
  
++  preFixup = lib.optionalString (stdenv.isDarwin && enableGTK3) ''
++    gappsWrapperArgs+=(
++      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS"
++    )
++  '';
++
    passthru.tests = {
+     apparmor = nixosTests.transmission_4; # starts the service with apparmor enabled
+     smoke-test = nixosTests.bittorrent;

@@ -1,24 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] livekit: init at 1.5.1
-Date: Fri, 01 Dec 2023 23:57:21 +0000
-Message-ID: <271503.r1760718279@nixpkgs.nixlore.dev>
-In-Reply-To: <271503@nixpkgs.nixlore.dev>
-References: <271503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cudaPackages.setupCudaHook: propagate deps and the hook
+Date: Sat, 02 Dec 2023 00:05:18 +0000
+Message-ID: <271078.c1836942109@nixpkgs.nixlore.dev>
+In-Reply-To: <271078@nixpkgs.nixlore.dev>
+References: <271078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271503#pullrequestreview-1760718279
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271078#issuecomment-1836942109
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 271503` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- livekit
-- livekit-cli
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+I suspect that most of this PR wouldn't have been required with https://github.com/NixOS/nixpkgs/pull/102613

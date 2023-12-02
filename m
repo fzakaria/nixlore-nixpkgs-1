@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trivial-builders: add onlyBin
-Date: Sat, 02 Dec 2023 14:24:40 +0000
-Message-ID: <266544.rc1412807693@nixpkgs.nixlore.dev>
-In-Reply-To: <266544.patch.035d1e2cf9ce@nixpkgs.nixlore.dev>
-References: <266544@nixpkgs.nixlore.dev> <266544.patch.035d1e2cf9ce@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 14:46:03 +0000
+Message-ID: <266544.rc1412809907@nixpkgs.nixlore.dev>
+In-Reply-To: <266544.rc1412807693@nixpkgs.nixlore.dev>
+References: <266544@nixpkgs.nixlore.dev> <266544.rc1412807693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266544#discussion_r1412807693
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266544#discussion_r1412809907
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out
 > +    ln -s ${drv}/bin $out/bin
 
-```suggestion
-    ln -s ${lib.getBin drv}/bin $out/bin
-```
+(let me squash)

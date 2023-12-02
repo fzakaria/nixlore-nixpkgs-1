@@ -1,47 +1,66 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heroku: add updateScript
-Date: Sat, 02 Dec 2023 11:20:24 +0000
-Message-ID: <271632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heroku: add updateScript
+Date: Sat, 02 Dec 2023 11:20:25 +0000
+Message-ID: <271632.patch.d7522e6c9bc6@nixpkgs.nixlore.dev>
+In-Reply-To: <271632@nixpkgs.nixlore.dev>
+References: <271632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271632/commits/d7522e6c9bc69f05aa626b2dd695ba10742c0345
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271632
-base-commit: 70d27ac5a80d93fe2834b92d4ac619fb8e9747d5
+ pkgs/development/tools/heroku/default.nix | 28 ++++++++++++++---------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/heroku/default.nix b/pkgs/development/tools/heroku/default.nix
+index 090e5fa8fd7d..0df1b97b1520 100644
+--- a/pkgs/development/tools/heroku/default.nix
++++ b/pkgs/development/tools/heroku/default.nix
+@@ -1,19 +1,12 @@
+-{ stdenv, lib, fetchzip, makeWrapper, nodejs }:
++{ stdenv, lib, fetchzip, makeWrapper, nodejs, writeScript }:
+ 
+-let
+-  # version and commit pairs can be found in the URLs at
+-  # https://cli-assets.heroku.com/versions/heroku-linux-x64-tar-xz.json
+-  version = "8.7.1";
+-  commit = "3f5e369";
+-  hash = "sha256-3pCutQBS8N1Yw4JKTvU046UrOxBi0wLRQywxwezAEeU";
+-in
+ stdenv.mkDerivation {
+   pname = "heroku";
+-  inherit version;
++  version = "8.7.1";
+ 
+   src = fetchzip {
+-    url = "https://cli-assets.heroku.com/versions/${version}/${commit}/heroku-v${version}-${commit}-linux-x64.tar.xz";
+-    inherit hash;
++    url = "https://cli-assets.heroku.com/versions/8.7.1/3f5e369/heroku-v8.7.1-3f5e369-linux-x64.tar.xz";
++    hash = "sha256-3pCutQBS8N1Yw4JKTvU046UrOxBi0wLRQywxwezAEeU=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -29,6 +22,19 @@ stdenv.mkDerivation {
+       --set HEROKU_DISABLE_AUTOUPDATE 1
+   '';
+ 
++  passthru.updateScript = writeScript "update-heroku" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -I nixpkgs=./. -i bash -p nix-prefetch curl jq common-updater-scripts
++    resp="$(
++        curl -L "https://cli-assets.heroku.com/versions/heroku-linux-x64-tar-xz.json" \
++            | jq '[to_entries[] | { version: .key, url: .value } | select(.version|contains("-")|not)] | sort_by(.version|split(".")|map(tonumber)) | .[-1]'
++    )"
++    url="$(jq <<<"$resp" .url --raw-output)"
++    version="$(jq <<<"$resp" .version --raw-output)"
++    hash="$(nix-prefetch fetchzip --url "$(jq <<<"$resp" .url --raw-output)")"
++    update-source-version heroku "$version" "$hash" "$url"
++  '';
++
+   meta = {
+     homepage = "https://devcenter.heroku.com/articles/heroku-cli";
+     description = "Everything you need to get started using Heroku";

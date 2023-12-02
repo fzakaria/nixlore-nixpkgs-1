@@ -1,19 +1,17 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-appservice-irc: fix syscall filter
-Date: Sat, 02 Dec 2023 20:23:05 +0000
-Message-ID: <271740.c1837245358@nixpkgs.nixlore.dev>
-In-Reply-To: <271740@nixpkgs.nixlore.dev>
-References: <271740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywalfox-native: fixup indentation
+Date: Sat, 02 Dec 2023 20:26:17 +0000
+Message-ID: <271681.c1837245910@nixpkgs.nixlore.dev>
+In-Reply-To: <271681@nixpkgs.nixlore.dev>
+References: <271681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271740#issuecomment-1837245358
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271681#issuecomment-1837245910
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, I discovered this the hard way on updating to 23.11. This workaround got me going:
+> not sure whats up with ofborg eval, but it builds
 
-```nix
-systemd.services."matrix-appservice-irc".serviceConfig.SystemCallFilter = ["@chown"];
-```
+The same happened when running `nixpkgs-review`, but since I saw the same `error: cannot coerce a Boolean to a string` in other PRs I assumed it was okay, but strange nonetheless.

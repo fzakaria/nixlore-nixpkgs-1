@@ -1,103 +1,114 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] chromium: fix build for chromium >=120
-Date: Sat, 02 Dec 2023 14:17:15 +0000
-Message-ID: <271677.patch.17ca7f652958@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] electron_26: fix backported patch conflict
+Date: Sat, 02 Dec 2023 14:17:16 +0000
+Message-ID: <271677.patch.09159529f97c@nixpkgs.nixlore.dev>
 In-Reply-To: <271677@nixpkgs.nixlore.dev>
 References: <271677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271677/commits/17ca7f65295805d8ebfeef2b81b68122fb30886e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271677/commits/09159529f97cd4905af4973fbf5b98b85de1b371
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../chromium/chromium-120-llvm-16.patch       | 43 +++++++++++++++++++
- .../networking/browsers/chromium/common.nix   |  4 ++
- .../networking/browsers/chromium/default.nix  |  1 -
- 3 files changed, 47 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/networking/browsers/chromium/chromium-120-llvm-16.patch
+ pkgs/development/tools/electron/common.nix    |  4 +
+ .../electron-26-remove-web_tests-patch.patch  | 73 +++++++++++++++++++
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/tools/electron/electron-26-remove-web_tests-patch.patch
 
-diff --git a/pkgs/applications/networking/browsers/chromium/chromium-120-llvm-16.patch b/pkgs/applications/networking/browsers/chromium/chromium-120-llvm-16.patch
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+index 8443a302481b..497a321c3f14 100644
+--- a/pkgs/development/tools/electron/common.nix
++++ b/pkgs/development/tools/electron/common.nix
+@@ -48,6 +48,10 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+       src = ./version.patch;
+       inherit (info) version;
+     })
++
++  # we remove the web_tests directory in the chromium src FOD to reduce the output size, but this backported patch includes patches on web_tests
++  ++ lib.optional (lib.versions.major info.version == "26")
++    ./electron-26-remove-web_tests-patch.patch
+   ;
+ 
+   unpackPhase = ''
+diff --git a/pkgs/development/tools/electron/electron-26-remove-web_tests-patch.patch b/pkgs/development/tools/electron/electron-26-remove-web_tests-patch.patch
 new file mode 100644
-index 000000000000..99a8c521a08a
+index 000000000000..f3dfce6f4144
 --- /dev/null
-+++ b/pkgs/applications/networking/browsers/chromium/chromium-120-llvm-16.patch
-@@ -0,0 +1,43 @@
-+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
-+index de1cd6e..bb5700b 100644
-+--- a/build/config/compiler/BUILD.gn
-++++ b/build/config/compiler/BUILD.gn
-+@@ -616,24 +616,6 @@ config("compiler") {
-+       }
-+     }
-+ 
-+-    # TODO(crbug.com/1488374): This causes binary size growth and potentially
-+-    # other problems.
-+-    # TODO(crbug.com/1491036): This isn't supported by Cronet's mainline llvm version.
-+-    if (default_toolchain != "//build/toolchain/cros:target" &&
-+-        !llvm_android_mainline) {
-+-      cflags += [
-+-        "-mllvm",
-+-        "-split-threshold-for-reg-with-hint=0",
-+-      ]
-+-      if (use_thin_lto && is_a_target_toolchain) {
-+-        if (is_win) {
-+-          ldflags += [ "-mllvm:-split-threshold-for-reg-with-hint=0" ]
-+-        } else {
-+-          ldflags += [ "-Wl,-mllvm,-split-threshold-for-reg-with-hint=0" ]
-+-        }
-+-      }
-+-    }
-+-
-+     # TODO(crbug.com/1235145): Investigate why/if this should be needed.
-+     if (is_win) {
-+       cflags += [ "/clang:-ffp-contract=off" ]
-+@@ -800,13 +782,6 @@ config("compiler") {
-+       if (is_apple) {
-+         ldflags += [ "-Wcrl,object_path_lto" ]
-+       }
-+-      if (!is_chromeos) {
-+-        # TODO(https://crbug.com/972449): turn on for ChromeOS when that
-+-        # toolchain has this flag.
-+-        # We only use one version of LLVM within a build so there's no need to
-+-        # upgrade debug info, which can be expensive since it runs the verifier.
-+-        ldflags += [ "-Wl,-mllvm,-disable-auto-upgrade-debug-info" ]
-+-      }
-+     }
-+ 
-+     # TODO(https://crbug.com/1211155): investigate why this isn't effective on
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 249c8b45f3f5..a322a171051f 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -246,6 +246,7 @@ let
-       # (we currently package 1.26 in Nixpkgs while Chromium bundles 1.21):
-       # Source: https://bugs.chromium.org/p/angleproject/issues/detail?id=7582#c1
-       ./patches/angle-wayland-include-protocol.patch
-+    ] ++ lib.optionals (!chromiumVersionAtLeast "120") [
-       # We need to revert this patch to build M114+ with LLVM 16:
-       (githubPatch {
-         # Reland [clang] Disable autoupgrading debug info in ThinLTO builds
-@@ -253,6 +254,9 @@ let
-         hash = "sha256-Vryjg8kyn3cxWg3PmSwYRG6zrHOqYWBMSdEMGiaPg6M=";
-         revert = true;
-       })
-+    ] ++ lib.optionals (chromiumVersionAtLeast "120") [
-+      # We need to revert this patch to build M120+ with LLVM 16:
-+      ./chromium-120-llvm-16.patch
-     ] ++ lib.optionals (!chromiumVersionAtLeast "119.0.6024.0") [
-       # Fix build with at-spi2-core ≥ 2.49
-       # This version is still needed for electron.
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 7c2c75e74974..c1ac2dee602c 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -1,6 +1,5 @@
- { newScope, config, stdenv, fetchurl, makeWrapper
- , buildPackages
--, llvmPackages_16
- , ed, gnugrep, coreutils, xdg-utils
- , glib, gtk3, gtk4, gnome, gsettings-desktop-schemas, gn, fetchgit
- , libva, pipewire, wayland
++++ b/pkgs/development/tools/electron/electron-26-remove-web_tests-patch.patch
+@@ -0,0 +1,73 @@
++diff --git a/electron/patches/chromium/cherry-pick-80106e31c7ea.patch b/electron/patches/chromium/cherry-pick-80106e31c7ea.patch
++index 3f8ae7d1b2..af8859a1a5 100644
++--- a/electron/patches/chromium/cherry-pick-80106e31c7ea.patch
+++++ b/electron/patches/chromium/cherry-pick-80106e31c7ea.patch
++@@ -361,68 +361,3 @@ index 3d562fa22bd84dc438abfe9fa883eff6f5846b1b..c64c7fb1b15f7f523b37671abca2ab50
++    auto* resolver = MakeGarbageCollected<ScriptPromiseResolver>(
++        script_state, exception_state.GetContext());
++    ScriptPromise promise = resolver->Promise();
++-diff --git a/third_party/blink/web_tests/external/wpt/webusb/usbDevice.https.any.js b/third_party/blink/web_tests/external/wpt/webusb/usbDevice.https.any.js
++-index b1b0c133ce160a314ea392514ac5b38e4cac136d..804af2afb9db3a0d5fafbeb26aed64f89badb1b3 100644
++---- a/third_party/blink/web_tests/external/wpt/webusb/usbDevice.https.any.js
++-+++ b/third_party/blink/web_tests/external/wpt/webusb/usbDevice.https.any.js
++-@@ -1247,3 +1247,60 @@ usb_test((t) => {
++-         .then(() => promise_rejects_dom(t, 'NotFoundError', device.reset()));
++-   });
++- }, 'resetDevice rejects when called on a disconnected device');
++-+
++-+usb_test(async (t) => {
++-+  const PACKET_COUNT = 4;
++-+  const PACKET_LENGTH = 8;
++-+  const {device, fakeDevice} = await getFakeDevice();
++-+  await device.open();
++-+  await device.selectConfiguration(2);
++-+  await device.claimInterface(0);
++-+  await device.selectAlternateInterface(0, 1);
++-+  const buffer = new Uint8Array(PACKET_COUNT * PACKET_LENGTH);
++-+  const packetLengths = new Array(PACKET_COUNT).fill(PACKET_LENGTH);
++-+  packetLengths[0] = PACKET_LENGTH - 1;
++-+  await promise_rejects_dom(
++-+      t, 'DataError', device.isochronousTransferOut(1, buffer, packetLengths));
++-+}, 'isochronousTransferOut rejects when buffer size exceeds packet lengths');
++-+
++-+usb_test(async (t) => {
++-+  const PACKET_COUNT = 4;
++-+  const PACKET_LENGTH = 8;
++-+  const {device, fakeDevice} = await getFakeDevice();
++-+  await device.open();
++-+  await device.selectConfiguration(2);
++-+  await device.claimInterface(0);
++-+  await device.selectAlternateInterface(0, 1);
++-+  const buffer = new Uint8Array(PACKET_COUNT * PACKET_LENGTH);
++-+  const packetLengths = new Array(PACKET_COUNT).fill(PACKET_LENGTH);
++-+  packetLengths[0] = PACKET_LENGTH + 1;
++-+  await promise_rejects_dom(
++-+      t, 'DataError', device.isochronousTransferOut(1, buffer, packetLengths));
++-+}, 'isochronousTransferOut rejects when packet lengths exceed buffer size');
++-+
++-+usb_test(async (t) => {
++-+  const PACKET_COUNT = 2;
++-+  const PACKET_LENGTH = 8;
++-+  const {device, fakeDevice} = await getFakeDevice();
++-+  await device.open();
++-+  await device.selectConfiguration(2);
++-+  await device.claimInterface(0);
++-+  await device.selectAlternateInterface(0, 1);
++-+  const packetLengths = [0xffffffff, 1];
++-+  await promise_rejects_dom(
++-+      t, 'DataError', device.isochronousTransferIn(1, packetLengths));
++-+}, 'isochronousTransferIn rejects when packet lengths exceed maximum size');
++-+
++-+usb_test(async (t) => {
++-+  const PACKET_COUNT = 2;
++-+  const PACKET_LENGTH = 8;
++-+  const {device, fakeDevice} = await getFakeDevice();
++-+  await device.open();
++-+  await device.selectConfiguration(2);
++-+  await device.claimInterface(0);
++-+  await device.selectAlternateInterface(0, 1);
++-+  const buffer = new Uint8Array(PACKET_LENGTH * PACKET_COUNT);
++-+  const packetLengths = [0xffffffff, 1];
++-+  await promise_rejects_dom(
++-+      t, 'DataError', device.isochronousTransferOut(1, buffer, packetLengths));
++-+}, 'isochronousTransferOut rejects when packet lengths exceed maximum size');

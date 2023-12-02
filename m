@@ -1,33 +1,29 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] element-desktop: use electron version 27
-Date: Sat, 02 Dec 2023 12:41:07 +0000
-Message-ID: <271655.patch.63743c5c217e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] element-desktop: add jq to update script
+Date: Sat, 02 Dec 2023 12:41:08 +0000
+Message-ID: <271655.patch.7f8c313f8036@nixpkgs.nixlore.dev>
 In-Reply-To: <271655@nixpkgs.nixlore.dev>
 References: <271655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271655/commits/63743c5c217ed226c0d5a0b2108ab0bd558d9887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271655/commits/7f8c313f803627a18ec0c8a883d1da3fbfb9c245
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream switched to electron 27 in version 1.11.48
-https://github.com/vector-im/element-desktop/releases/tag/v1.11.48
 ---
- pkgs/top-level/all-packages.nix | 2 +-
+ .../networking/instant-messengers/element/update.sh             | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2dc6f3b67260..8dd7f3afc9ed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5222,7 +5222,7 @@ with pkgs;
+diff --git a/pkgs/applications/networking/instant-messengers/element/update.sh b/pkgs/applications/networking/instant-messengers/element/update.sh
+index c68a347e68ae..0a1cc0595f87 100755
+--- a/pkgs/applications/networking/instant-messengers/element/update.sh
++++ b/pkgs/applications/networking/instant-messengers/element/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=../../../../../ -i bash -p nix wget prefetch-yarn-deps nix-prefetch-github
++#!nix-shell -I nixpkgs=../../../../../ -i bash -p nix wget prefetch-yarn-deps nix-prefetch-github jq
  
-   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix {
-     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
--    electron = electron_26;
-+    electron = electron_27;
-   };
-   element-desktop-wayland = writeScriptBin "element-desktop" ''
-     #!/bin/sh
+ if [ "$#" -gt 1 ] || [[ "$1" == -* ]]; then
+   echo "Regenerates packaging data for the element packages."

@@ -1,12 +1,12 @@
 From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] signal-desktop: 6.39.1 -> 6.40.0
-Date: Sat, 02 Dec 2023 11:21:49 +0000
-Message-ID: <271576.r1760859159@nixpkgs.nixlore.dev>
-In-Reply-To: <271576@nixpkgs.nixlore.dev>
-References: <271576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] signal-desktop: 6.39.1 -> 6.40.0
+Date: Sat, 02 Dec 2023 11:22:43 +0000
+Message-ID: <271577.r1760859235@nixpkgs.nixlore.dev>
+In-Reply-To: <271577@nixpkgs.nixlore.dev>
+References: <271577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271576#pullrequestreview-1760859159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271577#pullrequestreview-1760859235
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

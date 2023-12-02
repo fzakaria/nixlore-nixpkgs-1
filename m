@@ -1,15 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] palemoon-bin: 32.5.0 -> 32.5.1
-Date: Sat, 02 Dec 2023 11:12:39 +0000
-Message-ID: <271451.merged.1701515559@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 11:13:11 +0000
+Message-ID: <271451.c1837122823@nixpkgs.nixlore.dev>
 In-Reply-To: <271451@nixpkgs.nixlore.dev>
 References: <271451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271451
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271451#issuecomment-1837122823
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e18e89d8f069d9d47406934dc842a133e4349038.
+Successfully created backport PR for `release-23.05`:
+- #271630

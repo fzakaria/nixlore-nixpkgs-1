@@ -1,12 +1,12 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/40] dpdk: depend on elfutils instead of unmaintained libelf
-Date: Sat, 02 Dec 2023 01:52:31 +0000
-Message-ID: <271568.patch.4bc450b91f0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/40] iproute2: depend on elfutils instead of unmaintained libelf
+Date: Sat, 02 Dec 2023 01:52:32 +0000
+Message-ID: <271568.patch.44a8472b11cf@nixpkgs.nixlore.dev>
 In-Reply-To: <271568@nixpkgs.nixlore.dev>
 References: <271568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/4bc450b91f0f9b78d4c6fdfa6a066eebd53b3c81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/44a8472b11cfe1048f9b0b377a347e392b662248
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 See nixos/nixpkgs#271473
 ---
- pkgs/os-specific/linux/dpdk/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/iproute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index 481cbfa40aa5..9dcaa7ff8662 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -10,7 +10,7 @@
- , numactl
- , libbpf
- , zlib
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index c34125ac2ae0..89e416716c6d 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -7,7 +7,7 @@
+ , pkg-config
+ , db
+ , iptables
 -, libelf
 +, elfutils
- , jansson
- , openssl
- , libpcap
-@@ -50,10 +50,11 @@ stdenv.mkDerivation {
-     python3.pkgs.sphinx
-     python3.pkgs.pyelftools
-   ];
-+
-   buildInputs = [
-     jansson
-     libbpf
--    libelf
-+    elfutils
-     libpcap
-     numactl
-     openssl.dev
+ , libmnl
+ , gitUpdater
+ }:
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ]; # netem requires $HOSTCC
+   nativeBuildInputs = [ bison flex pkg-config ];
+-  buildInputs = [ db iptables libelf libmnl ];
++  buildInputs = [ db iptables elfutils libmnl ];
+ 
+   enableParallelBuilding = true;
+ 

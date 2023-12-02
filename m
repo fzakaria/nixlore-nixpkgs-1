@@ -1,15 +1,21 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpunit: 10.5.0 -> 10.5.1
-Date: Sat, 02 Dec 2023 07:09:35 +0000
-Message-ID: <271490.merged.1701500975@nixpkgs.nixlore.dev>
-In-Reply-To: <271490@nixpkgs.nixlore.dev>
-References: <271490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] appimageTools.wrapAppImage: remove version from `pname`
+Date: Sat, 02 Dec 2023 07:10:44 +0000
+Message-ID: <271071.c1837068623@nixpkgs.nixlore.dev>
+In-Reply-To: <271071@nixpkgs.nixlore.dev>
+References: <271071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271490
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#issuecomment-1837068623
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdb13abdbdb195bfd0c71f1d6f561aa2d47326ab.
+> Please split this out into two PRs.
+
+Is it preferred to merge a mass breakage?
+
+> It's hard to review the actual change when there's 82 commits that don't really have anything to do with it. Honestly
+
+The commits view is great, and you only need to check the top two. I could squash it if you prefer.

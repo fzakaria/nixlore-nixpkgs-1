@@ -1,15 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: sphinx disable test that is flaky on hydra
-Date: Sat, 02 Dec 2023 00:35:28 +0000
-Message-ID: <271525.c1836959657@nixpkgs.nixlore.dev>
-In-Reply-To: <271525@nixpkgs.nixlore.dev>
-References: <271525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/snmpd: init
+Date: Sat, 02 Dec 2023 00:45:23 +0000
+Message-ID: <271481.rc1412686077@nixpkgs.nixlore.dev>
+In-Reply-To: <271481.patch.2b0bf78df61b@nixpkgs.nixlore.dev>
+References: <271481@nixpkgs.nixlore.dev> <271481.patch.2b0bf78df61b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271525#issuecomment-1836959657
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271481#discussion_r1412686077
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-something that doesn't make sense, sphinx is a dependency of so many packages. does it only fail for awscli2 ? or just no one noticed yet ?
+> diff --git a/nixos/modules/services/monitoring/snmpd.nix b/nixos/modules/services/monitoring/snmpd.nix
+> @@ -0,0 +1,62 @@
+> +{ pkgs, config, lib, ... }:
+> +
+> +with lib;
+
+```suggestion
+```
+
+Get rid of global with lib.

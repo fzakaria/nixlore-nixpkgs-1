@@ -1,15 +1,15 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlt: 7.20.0 -> 7.22.0
-Date: Sat, 02 Dec 2023 23:46:03 +0000
-Message-ID: <270928.merged.1701560763@nixpkgs.nixlore.dev>
-In-Reply-To: <270928@nixpkgs.nixlore.dev>
-References: <270928@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qmk on aarch64-darwin.
+Date: Sat, 02 Dec 2023 23:58:45 +0000
+Message-ID: <270986.c1837284333@nixpkgs.nixlore.dev>
+In-Reply-To: <270986@nixpkgs.nixlore.dev>
+References: <270986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270928
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270986#issuecomment-1837284333
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 600572706589601e291abd818009c0c4a623a523.
+#271787 fixes the cross-compiler issues, but fixing the qmk build failure on aarch64-darwin will require updated the qmk derivation to use a newer version of GCC. It’s currently hard-coded to use GCC 8.

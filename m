@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] driftctl: 0.39.0 -> 0.40.0
-Date: Sat, 02 Dec 2023 10:26:04 +0000
-Message-ID: <271625.patch.cae7fd99c3aa@nixpkgs.nixlore.dev>
-In-Reply-To: <271625@nixpkgs.nixlore.dev>
-References: <271625@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] zfs: 2.2.0 -> 2.2.1
+Date: Sat, 02 Dec 2023 10:26:05 +0000
+Message-ID: <271624.patch.3283cdc931db@nixpkgs.nixlore.dev>
+In-Reply-To: <271624@nixpkgs.nixlore.dev>
+References: <271624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271625/commits/cae7fd99c3aaafa170e8a9235e8104e341b5b357
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/3283cdc931db590f4cf7dc933ec8a2571e92b49c
+X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/driftctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Now supports Kernel 6.6.
 
-diff --git a/pkgs/applications/networking/cluster/driftctl/default.nix b/pkgs/applications/networking/cluster/driftctl/default.nix
-index 4104c40bf045..b116f566c5ce 100644
---- a/pkgs/applications/networking/cluster/driftctl/default.nix
-+++ b/pkgs/applications/networking/cluster/driftctl/default.nix
-@@ -2,16 +2,16 @@
+(cherry picked from commit 365cc96597f674e9c1c70eb08fc84f0d2f9b25b3)
+---
+ pkgs/os-specific/linux/zfs/stable.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
+index 3e53ba902cbd..76a2787c4c77 100644
+--- a/pkgs/os-specific/linux/zfs/stable.nix
++++ b/pkgs/os-specific/linux/zfs/stable.nix
+@@ -14,15 +14,15 @@ callPackage ./generic.nix args {
+   # check the release notes for compatible kernels
+   kernelCompatible =
+     if stdenv'.isx86_64 || removeLinuxDRM
+-    then kernel.kernelOlder "6.6"
++    then kernel.kernelOlder "6.7"
+     else kernel.kernelOlder "6.2";
  
- buildGoModule rec {
-   pname = "driftctl";
--  version = "0.39.0";
-+  version = "0.40.0";
+   latestCompatibleLinuxPackages = if stdenv'.isx86_64 || removeLinuxDRM
+-    then linuxKernel.packages.linux_6_5
++    then linuxKernel.packages.linux_6_6
+     else linuxKernel.packages.linux_6_1;
  
-   src = fetchFromGitHub {
-     owner = "snyk";
-     repo = "driftctl";
-     rev = "v${version}";
--    sha256 = "sha256-1i5x05q0Mo3E3ExM9qONRtQCH3nO7pXyNqOaAtz7qYE=";
-+    sha256 = "sha256-IDKfW0NCEsgKXpHA7SwkHjMeoGAIYITlDVR/vI/b9hk=";
-   };
+   # this package should point to the latest release.
+-  version = "2.2.0";
++  version = "2.2.1";
  
--  vendorHash = "sha256-H/+LORl7Bjy1NshjtWDzj13YCrlQQgtBr4+Rz/rxQkY=";
-+  vendorHash = "sha256-JFvC9PReziktHSXbltGkGHjVR8hTM1hPJ0OqrZQXRQM=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+-  sha256 = "sha256-s1sdXSrLu6uSOmjprbUa4cFsE2Vj7JX5i75e4vRnlvg=";
++  sha256 = "sha256-2Q/Nhp3YKgMCLPNRNBq5r9U4GeuYlWMWAsjsQy3vFW4=";
+ }

@@ -1,56 +1,49 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/40] opencpn: depend on elfutils instead of unmaintained libelf
-Date: Sat, 02 Dec 2023 01:51:57 +0000
-Message-ID: <271568.patch.cb63c8bd3300@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/40] suricata: depend on elfutils instead of unmaintained libelf
+Date: Sat, 02 Dec 2023 01:51:58 +0000
+Message-ID: <271568.patch.ec85e5e85d1f@nixpkgs.nixlore.dev>
 In-Reply-To: <271568@nixpkgs.nixlore.dev>
 References: <271568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/cb63c8bd3300f458efeaafbb5377fc7885598258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/ec85e5e85d1fa85089f621c150b92af97cab654c
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See nixos/nixpkgs#271473.
-
-This is a really cool application. I tested it out and it appears to
-work excellently on NixOS.
 ---
- pkgs/applications/misc/opencpn/default.nix | 4 ++--
+ pkgs/applications/networking/ids/suricata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/opencpn/default.nix b/pkgs/applications/misc/opencpn/default.nix
-index 313f61e28ce0..841338ff0d8c 100644
---- a/pkgs/applications/misc/opencpn/default.nix
-+++ b/pkgs/applications/misc/opencpn/default.nix
-@@ -7,6 +7,7 @@
- , cmake
- , curl
- , dbus
+diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
+index eb784c95b9fc..3a735ba4b4e0 100644
+--- a/pkgs/applications/networking/ids/suricata/default.nix
++++ b/pkgs/applications/networking/ids/suricata/default.nix
+@@ -5,12 +5,12 @@
+ , llvm
+ , pkg-config
+ , makeWrapper
 +, elfutils
- , fetchFromGitHub
- , fetchpatch
- , flac
-@@ -15,7 +16,6 @@
- , libGLU
- , libarchive
- , libdatrie
+ , file
+ , hyperscan
+ , jansson
+ , libbpf
+ , libcap_ng
 -, libelf
- , libepoxy
- , libexif
- , libogg
-@@ -83,12 +83,12 @@ stdenv.mkDerivation rec {
-     # gtk3 propagates AppKit from the 10.12 SDK
-     AppKit
-   ] ++ [
+ , libevent
+ , libmaxminddb
+ , libnet
+@@ -50,10 +50,10 @@ stdenv.mkDerivation rec {
+   ;
+ 
+   buildInputs = [
 +    elfutils
-     gtk3
-     jasper
-     libGLU
-     libarchive
-     libdatrie
+     jansson
+     libbpf
+     libcap_ng
 -    libelf
-     libepoxy
-     libexif
-     libogg
+     libevent
+     libmagic
+     libmaxminddb

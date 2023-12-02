@@ -1,17 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.systems.elaborate: fix passing `rust` (more)
-Date: Sat, 02 Dec 2023 16:39:04 +0000
-Message-ID: <271707.c1837198239@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 16:43:59 +0000
+Message-ID: <271707.r1760922957@nixpkgs.nixlore.dev>
 In-Reply-To: <271707@nixpkgs.nixlore.dev>
 References: <271707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271707#issuecomment-1837198239
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271707#pullrequestreview-1760922957
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should check out of tree Rust builders to see what they do regarding that.
+Approved.
 
-Regarding what exactly?
+LGTM! Fixes both armv7l & riscv64 issue for me
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

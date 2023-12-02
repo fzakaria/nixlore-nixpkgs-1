@@ -1,49 +1,33 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3.pkgs.requests: Use dependencies & optional-dependencies params
-Date: Sat, 02 Dec 2023 05:34:39 +0000
-Message-ID: <271597.patch.7ba7e2dd65fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3.pkgs.pendulum: Use build-system & dependencies params
+Date: Sat, 02 Dec 2023 05:34:40 +0000
+Message-ID: <271597.patch.07a221b41f63@nixpkgs.nixlore.dev>
 In-Reply-To: <271597@nixpkgs.nixlore.dev>
 References: <271597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271597/commits/7ba7e2dd65fe4cf8a8288461162de1761a520004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271597/commits/07a221b41f63cd4ec023d48104b21533686c1cc3
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/requests/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pendulum/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
-index 44733b2da0af..33749a992471 100644
---- a/pkgs/development/python-modules/requests/default.nix
-+++ b/pkgs/development/python-modules/requests/default.nix
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     hash = "sha256-lCxadY+Y15Dq7Ropy27vx/+w0c968Fw9J5Flbb1q0eE=";
-   };
+diff --git a/pkgs/development/python-modules/pendulum/default.nix b/pkgs/development/python-modules/pendulum/default.nix
+index cdc7ab035ed3..631494a1d9a3 100644
+--- a/pkgs/development/python-modules/pendulum/default.nix
++++ b/pkgs/development/python-modules/pendulum/default.nix
+@@ -20,8 +20,8 @@ buildPythonPackage rec {
+     export HOME=$TMPDIR
+   '';
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     brotlicffi
-     certifi
-     charset-normalizer
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     urllib3
-   ];
+-  nativeBuildInputs = [ poetry-core ];
+-  propagatedBuildInputs = [ python-dateutil pytzdata ]
++  build-system = [ poetry-core ];
++  dependencies = [ python-dateutil pytzdata ]
+   ++ lib.optional (pythonOlder "3.5") typing
+   ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
  
--  passthru.optional-dependencies = {
-+  optional-dependencies = {
-     security = [];
-     socks = [
-       pysocks
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-     pytest-xdist
-     pytestCheckHook
-   ]
--  ++ passthru.optional-dependencies.socks;
-+  ++ optional-dependencies.socks;
- 
-   disabledTests = [
-     # Disable tests that require network access and use httpbin

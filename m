@@ -1,67 +1,50 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Librewolf 120.0-1 remote does not work
-Date: Sat, 02 Dec 2023 03:07:41 +0000
-Message-ID: <271582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] gopass: 1.15.10 -> 1.15.11
+Date: Sat, 02 Dec 2023 03:08:45 +0000
+Message-ID: <271583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271582
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271583
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Since Librewolf was updated to 120.0-1 in 64282d466bc02218e88d2fa25bf7349c4cc7d715, the remote seems to have stopped working correctly.
+Diff: https://github.com/gopasspw/gopass/compare/v1.15.10...v1.15.11
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `git checkout 64282d466bc02218e88d2fa25bf7349c4cc7d715`
-2. `nix run .#librewolf -- -P "default" &`
-3. `nix run .#librewolf -- -P "default"`
+Changelog: https://github.com/gopasspw/gopass/blob/v1.15.11/CHANGELOG.md
+## Description of changes
 
-The last command should hang for a few seconds, printing the following terminal output (new as of 120):
-```
-JavaScript error: resource://gre/modules/XULStore.sys.mjs, line 60: Error: Can't find profile directory.
-JavaScript error: resource://gre/modules/XULStore.sys.mjs, line 60: Error: Can't find profile directory.
-JavaScript error: resource://gre/modules/XULStore.sys.mjs, line 60: Error: Can't find profile directory.
-JavaScript error: resource://gre/modules/XULStore.sys.mjs, line 60: Error: Can't find profile directory.
-JavaScript error: resource://gre/modules/XULStore.sys.mjs, line 60: Error: Can't find profile directory.
-```
+## Things done
 
-And then the following message is displayed:
-> LibreWolf is already running, but is not responding. To use LibreWolf, you must first close the existing LibreWolf process, restart your device, or use a different profile.
-
-### Expected behavior
-A new window should be opened after executing the second command.
-
-### Screenshots
-![Screenshot showing the message "LibreWolf is already running, but is not responding. To use LibreWolf, you must first close the existing LibreWolf process, restart your device, or use a different profile."](https://github.com/NixOS/nixpkgs/assets/938744/65a87bc1-1db6-4699-ad79-7d55cb6f2340)
-
-### Additional context
-The dbus service still seems to appear, so my best guess is that the problem is on either side of the equation. I'm still trying to work out what exactly is going wrong.
-
-If anyone has an idea of how I might debug this further, or has a hunch for what's wrong, please let me know.
-
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.3, NixOS, 24.05 (Uakari), 24.05.20231201.a66c1d8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - channels(john): `""`
- - nixpkgs: `/nix/store/41v9nwqyyw2knscqs3sj86r2vp1ffpd0-source`
- ```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ### Priorities
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/271582
+GitHub: https://github.com/NixOS/nixpkgs/pull/271583
+base-commit: c00fb2171b0be557b2a9db4cd810f720acf2fc85

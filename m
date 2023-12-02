@@ -1,15 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.iso8601: 2.0.0 -> 2.1.0
-Date: Sat, 02 Dec 2023 01:08:56 +0000
-Message-ID: <263927.c1836973123@nixpkgs.nixlore.dev>
-In-Reply-To: <263927@nixpkgs.nixlore.dev>
-References: <263927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: Append Python to PATH rather than prepend
+Date: Sat, 02 Dec 2023 15:04:33 +0000
+Message-ID: <263667.c1837168730@nixpkgs.nixlore.dev>
+In-Reply-To: <263667@nixpkgs.nixlore.dev>
+References: <263667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263927#issuecomment-1836973123
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263667#issuecomment-1837168730
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `meta.changelog`.
+Result of `nixpkgs-review pr 263667` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  15 packages built:
+
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community
+- jetbrains.idea-ultimate
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+LGTM, thanks

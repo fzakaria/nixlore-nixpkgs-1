@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncast: 0.1.1 -> 0.1.2
-Date: Sat, 02 Dec 2023 11:47:23 +0000
-Message-ID: <270237.c1837129102@nixpkgs.nixlore.dev>
-In-Reply-To: <270237@nixpkgs.nixlore.dev>
-References: <270237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.05] python3Packages.gevent: add patch for CVE-2023-41419
+Date: Sat, 02 Dec 2023 11:55:49 +0000
+Message-ID: <270159.c1837130599@nixpkgs.nixlore.dev>
+In-Reply-To: <270159@nixpkgs.nixlore.dev>
+References: <270159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270237#issuecomment-1837129102
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270159#issuecomment-1837130599
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-46480 (fix seems to be https://github.com/owncast/owncast/pull/3398).
+Let's see if we can abuse the auto-backport to "backport" this to 23.11...

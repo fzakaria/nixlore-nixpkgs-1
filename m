@@ -1,15 +1,29 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roc-toolkit: 0.2.5 -> 0.2.6
-Date: Sat, 02 Dec 2023 23:35:45 +0000
-Message-ID: <266049.c1837280737@nixpkgs.nixlore.dev>
-In-Reply-To: <266049@nixpkgs.nixlore.dev>
-References: <266049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aba: 0.7.1 -> 0.8.0
+Date: Sat, 02 Dec 2023 23:54:42 +0000
+Message-ID: <265937.rc1412897206@nixpkgs.nixlore.dev>
+In-Reply-To: <265937.rc1412871269@nixpkgs.nixlore.dev>
+References: <265937@nixpkgs.nixlore.dev> <265937.rc1412871269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266049#issuecomment-1837280737
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265937#discussion_r1412897206
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: 0.3.0 is available https://roc-streaming.org/toolkit/docs/development/changelog.html#version-0-3-0-nov-22-2023
+> diff --git a/pkgs/by-name/ab/aba/package.nix b/pkgs/by-name/ab/aba/package.nix
+> @@ -16,29 +16,28 @@ rustPlatform.buildRustPackage {
+> [...]
+> -    # Let only nix strip the binary by disabling cargo's `strip = true`, like buildRustPackage does.
+> +    # Let only nix strip the binary by disabling cargo's `strip = true`, like
+> +    # buildRustPackage does when not using just's setup hooks.
+>      sed -i '/strip[[:space:]]*=[[:space:]]*true/s/true/false/' ./Cargo.toml
+>    '';
+>  
+>    preBuild = ''
+> +    # Used instead of justFlags because of spaces on MANIFEST_OPTS.
+
+Structure args do not need to get rid of Bash, you can manipulate it with e.g.: jq.
+
+But I disgress, back to the topic.

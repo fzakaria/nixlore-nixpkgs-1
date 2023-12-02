@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/snmpd: init
-Date: Sat, 02 Dec 2023 16:00:07 +0000
-Message-ID: <271481.rc1412831886@nixpkgs.nixlore.dev>
-In-Reply-To: <271481.patch.2b0bf78df61b@nixpkgs.nixlore.dev>
-References: <271481@nixpkgs.nixlore.dev> <271481.patch.2b0bf78df61b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripgrep: fix shell completions when cross compiling
+Date: Sat, 02 Dec 2023 16:02:52 +0000
+Message-ID: <271072.rc1412832246@nixpkgs.nixlore.dev>
+In-Reply-To: <271072.rc1411443130@nixpkgs.nixlore.dev>
+References: <271072@nixpkgs.nixlore.dev> <271072.rc1411443130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271481#discussion_r1412831886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271072#discussion_r1412832246
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/snmpd.nix b/nixos/modules/services/monitoring/snmpd.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
+> @@ -7,10 +7,12 @@
 > [...]
-> +    };
-> +
-> +    configFile = lib.mkOption {
-> +      type = lib.types.path;
-> +      description = lib.mdDoc ''
-> +        Path to the snmpd.conf file.
-> +      '';
-> +    };
+>  , pcre2
+> -, enableManpages ? stdenv.hostPlatform.emulatorAvailable buildPackages
+>  }:
+>  
+> -rustPlatform.buildRustPackage rec {
+> +let
+> +  canRunRg = stdenv.hostPlatform.emulatorAvailable buildPackages;
+> +  rg = "${stdenv.hostPlatform.emulator buildPackages} $out/bin/rg";
 
-Must this be a file? Woudln't it be easier to write the config in string form?
+fine for me

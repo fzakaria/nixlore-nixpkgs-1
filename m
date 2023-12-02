@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docs: improve source highlighting
-Date: Sat, 02 Dec 2023 23:34:11 +0000
-Message-ID: <271495.c1837280501@nixpkgs.nixlore.dev>
-In-Reply-To: <271495@nixpkgs.nixlore.dev>
-References: <271495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] treewide: "KDE6" prep, part 1
+Date: Sat, 02 Dec 2023 23:38:06 +0000
+Message-ID: <271444.c1837281072@nixpkgs.nixlore.dev>
+In-Reply-To: <271444@nixpkgs.nixlore.dev>
+References: <271444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271495#issuecomment-1837280501
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271444#issuecomment-1837281072
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #271780
+Shuffled the commits around a bit, so the smaller changes go first, and AppStream goes last.

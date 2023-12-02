@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.11] gdtoolkit, sca2d: fix lark override
-Date: Sat, 02 Dec 2023 14:41:24 +0000
-Message-ID: <271544.merged.1701528084@nixpkgs.nixlore.dev>
-In-Reply-To: <271544@nixpkgs.nixlore.dev>
-References: <271544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: make redirect status code configurable
+Date: Sat, 02 Dec 2023 15:29:24 +0000
+Message-ID: <271506.rc1412821956@nixpkgs.nixlore.dev>
+In-Reply-To: <271506.rc1412592627@nixpkgs.nixlore.dev>
+References: <271506@nixpkgs.nixlore.dev> <271506.rc1412592627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271544
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271506#discussion_r1412821956
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as d2bfda6231c6318a3d599e1dccf1c30d2fdc6ae8.
+> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+> @@ -307,8 +308,20 @@ with lib;
+> [...]
+> +        configurable with `redirectCode`) to the given hostname.
+> +      '';
+> +    };
+> +
+> +    redirectCode = mkOption {
+> +      type = types.ints.between 300 399;
+> +      default = 301;
+> +      example = "308";
+
+Thank you! Fixed

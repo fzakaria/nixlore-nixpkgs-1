@@ -1,30 +1,15 @@
-From: "Fugi" <me@fugi.dev>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-sabnzbd-exporter: disable DynamicUser
-Date: Sat, 02 Dec 2023 20:48:50 +0000
-Message-ID: <271751.patch.3605b708eda4@nixpkgs.nixlore.dev>
-In-Reply-To: <271751@nixpkgs.nixlore.dev>
-References: <271751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-appservice-irc: fix syscall filter
+Date: Sat, 02 Dec 2023 20:49:17 +0000
+Message-ID: <271740.c1837250478@nixpkgs.nixlore.dev>
+In-Reply-To: <271740@nixpkgs.nixlore.dev>
+References: <271740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271751/commits/3605b708eda471656114176d162c67db3a65faf9
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271740#issuecomment-1837250478
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/monitoring/prometheus/exporters/sabnzbd.nix        | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix b/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix
-index 411277494013..0c377be87382 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix
-@@ -43,5 +43,7 @@ in
-         export SABNZBD_APIKEYS="${apiKeys}"
-         exec ${lib.getExe pkgs.prometheus-sabnzbd-exporter}
-       '';
-+
-+      serviceConfig.DynamicUser = false;
-     };
- }
+Thanks for the quick merge!

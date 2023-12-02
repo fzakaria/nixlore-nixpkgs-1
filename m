@@ -1,78 +1,103 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python311Packages.vispy: cleanup dependencies
-Date: Sat, 02 Dec 2023 03:28:43 +0000
-Message-ID: <271586.patch.1aa7f793a89e@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python311Packages.jira: cleanup dependencies
+Date: Sat, 02 Dec 2023 03:28:44 +0000
+Message-ID: <271586.patch.dd2d3fc9f24c@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/1aa7f793a89e453cb98bed444da05e2d9175847c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/dd2d3fc9f24c075b54418a3019f91c0bb28d469f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vispy/default.nix            | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ .../python-modules/jira/default.nix           | 40 +++++++++++++++----
+ 1 file changed, 33 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vispy/default.nix b/pkgs/development/python-modules/vispy/default.nix
-index ae52494d78cd..ad8d696f91d9 100644
---- a/pkgs/development/python-modules/vispy/default.nix
-+++ b/pkgs/development/python-modules/vispy/default.nix
-@@ -3,22 +3,25 @@
+diff --git a/pkgs/development/python-modules/jira/default.nix b/pkgs/development/python-modules/jira/default.nix
+index 474be09556d1..1d2424dca7eb 100644
+--- a/pkgs/development/python-modules/jira/default.nix
++++ b/pkgs/development/python-modules/jira/default.nix
+@@ -2,23 +2,30 @@
  , buildPythonPackage
- , substituteAll
- , fetchPypi
--, cython
-+, cython_3
- , fontconfig
- , freetype-py
- , hsluv
- , kiwisolver
- , libGL
- , numpy
-+, oldest-supported-numpy
+ , fetchFromGitHub
+ , defusedxml
++, filemagic
+ , flaky
++, ipython
+ , keyring
 +, packaging
- , pythonOlder
++, pyjwt
++, pytestCheckHook
++, pythonOlder
++, requests
++, requests-futures
+ , requests-mock
+ , requests-oauthlib
+ , requests-toolbelt
 +, setuptools
  , setuptools-scm
 -, setuptools-scm-git-archive
-+, wheel
+-, pytestCheckHook
+-, pythonOlder
++, typing-extensions
  }:
  
  buildPythonPackage rec {
-   pname = "vispy";
-   version = "0.14.1";
--  format = "setuptools";
+   pname = "jira";
+   version = "3.5.2";
+-  format = "pyproject";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-@@ -36,9 +39,11 @@ buildPythonPackage rec {
-   ];
+   src = fetchFromGitHub {
+     owner = "pycontribs";
+@@ -28,17 +35,35 @@ buildPythonPackage rec {
+   };
  
    nativeBuildInputs = [
--    cython
-+    cython_3
-+    oldest-supported-numpy
 +    setuptools
      setuptools-scm
 -    setuptools-scm-git-archive
-+    wheel
-   ];
- 
-   buildInputs = [
-@@ -46,11 +51,11 @@ buildPythonPackage rec {
    ];
  
    propagatedBuildInputs = [
--    fontconfig
-     freetype-py
-     hsluv
-     kiwisolver
-     numpy
+     defusedxml
+-    keyring
 +    packaging
++    requests
+     requests-oauthlib
+     requests-toolbelt
++    typing-extensions
    ];
  
-   doCheck = false;  # otherwise runs OSX code on linux.
++  passthru.optional-dependencies = {
++    cli = [
++      ipython
++      keyring
++    ];
++    opt = [
++      filemagic
++      pyjwt
++      # requests-jwt
++      # requests-keyberos
++    ];
++    async = [
++      requests-futures
++    ];
++  };
++
+   nativeCheckInputs = [
+     flaky
+     pytestCheckHook
+@@ -63,5 +88,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/pycontribs/jira/releases/tag/${version}";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ ];
++    mainProgram = "jirashell";
+   };
+ }

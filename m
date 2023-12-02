@@ -1,34 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] update-python-libraries: quiet nix stderr output
-Date: Sat, 02 Dec 2023 02:31:21 +0000
-Message-ID: <271575.patch.ac82700414f1@nixpkgs.nixlore.dev>
-In-Reply-To: <271575@nixpkgs.nixlore.dev>
-References: <271575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] signal-desktop: 6.39.1 -> 6.40.0
+Date: Sat, 02 Dec 2023 02:35:21 +0000
+Message-ID: <271576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271575/commits/ac82700414f1c2877cc33d11bbc39d309295e367
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271576
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We query lots of derivation attributes, most of which do not exist, so
-logging stderr causes a lot of noise for no gain.
----
- .../python/update-python-libraries/update-python-libraries.py  | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-23.05`, triggered by a label in #271103.
 
-diff --git a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
-index ff58c4438057..d9b539926b83 100755
---- a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
-+++ b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
-@@ -87,7 +87,8 @@ def _get_attr_value(attr_path: str) -> Optional[Any]:
-                 f"{NIXPKGS_ROOT}/default.nix",
-                 "--json",
-                 f"{attr_path}",
--            ]
-+            ],
-+            stderr=subprocess.DEVNULL,
-         )
-         return json.loads(response.decode())
-     except (subprocess.CalledProcessError, ValueError):
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271576
+base-commit: b9fadb43409c5ded6afea9b16c91d4f318a3b2d2

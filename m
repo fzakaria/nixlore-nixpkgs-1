@@ -1,17 +1,15 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.93 -> 0.94
-Date: Sat, 02 Dec 2023 02:03:13 +0000
-Message-ID: <271417.r1760754481@nixpkgs.nixlore.dev>
-In-Reply-To: <271417@nixpkgs.nixlore.dev>
-References: <271417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dataprep-ml: 0.0.18 -> 0.0.20
+Date: Sat, 02 Dec 2023 02:04:53 +0000
+Message-ID: <271221.merged.1701482693@nixpkgs.nixlore.dev>
+In-Reply-To: <271221@nixpkgs.nixlore.dev>
+References: <271221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271417#pullrequestreview-1760754481
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271221
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wahjava <wahjava@users.noreply.github.com>
+Merged into master as f83b7103d3849f92d56f29b300024ef0aac84d6f.

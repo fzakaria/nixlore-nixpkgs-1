@@ -1,64 +1,41 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "r3dl3g" <r3dl3g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python311Packages.clarifai-grpc: 9.10.0 -> 9.10.5
-Date: Sat, 02 Dec 2023 10:26:21 +0000
-Message-ID: <271624.patch.e873281367be@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python311Packages.pyvoro: mark as broken and unmaintained, preparing for removal (#270041)
+Date: Sat, 02 Dec 2023 10:26:22 +0000
+Message-ID: <271624.patch.d218f5e6e375@nixpkgs.nixlore.dev>
 In-Reply-To: <271624@nixpkgs.nixlore.dev>
 References: <271624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/e873281367bebaedefabb315bfa53ed015019d34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/d218f5e6e375bf04cddb3f7014e9b64eaa5e7e59
 X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Clarifai/clarifai-python-grpc/compare/9.10.0...9.10.5
+(cherry picked from commit 7aa812b06df7453c6dbf93bd57a1e69bcb841926)
 
-Changelog: https://github.com/Clarifai/clarifai-python-grpc/releases/tag/9.10.5
-(cherry picked from commit 219f5595b9ce61e86fec22703172f016dc26d831)
+Co-authored-by: Antoine Pietri <antoine.pietri1@gmail.com>
 ---
- .../python-modules/clarifai-grpc/default.nix  | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pyvoro/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/clarifai-grpc/default.nix b/pkgs/development/python-modules/clarifai-grpc/default.nix
-index e6bff88f4321..4aa60582bfc4 100644
---- a/pkgs/development/python-modules/clarifai-grpc/default.nix
-+++ b/pkgs/development/python-modules/clarifai-grpc/default.nix
-@@ -1,7 +1,8 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , pythonOlder
-+, setuptools
- , googleapis-common-protos
- , grpcio
- , protobuf
-@@ -10,16 +11,22 @@
- 
- buildPythonPackage rec {
-   pname = "clarifai-grpc";
--  version = "9.10.0";
--  format = "setuptools";
-+  version = "9.10.5";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-8jx2OP1VcQtGmen58r1k/w7srjSJC/53sNxFrRm7IXs=";
-+  src = fetchFromGitHub {
-+    owner = "Clarifai";
-+    repo = "clarifai-python-grpc";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-lTvxafPdWET0p6dRnaTiOd8oPOjcRFZ45AtXkObNSBQ=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
+diff --git a/pkgs/development/python-modules/pyvoro/default.nix b/pkgs/development/python-modules/pyvoro/default.nix
+index 802ad73a6411..595fa345f303 100644
+--- a/pkgs/development/python-modules/pyvoro/default.nix
++++ b/pkgs/development/python-modules/pyvoro/default.nix
+@@ -20,5 +20,15 @@ buildPythonPackage rec {
+     description = "2D and 3D Voronoi tessellations: a python entry point for the voro++ library";
+     license = licenses.mit;
+     maintainers = [ ];
 +
-   propagatedBuildInputs = [
-     googleapis-common-protos
-     grpcio
++    # Cython generated code is vendored directly and no longer compatible with
++    # newer versions of the CPython C API.
++    #
++    # Upstream explicitly removed the Cython source files from the source
++    # distribution, making it impossible for us to force-compile them:
++    # https://github.com/joe-jordan/pyvoro/commit/922bba6db32d44c2e1825228627a25aa891f9bc1
++    #
++    # No upstream activity since 2014.
++    broken = true;
+   };
+ }

@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pylint: 2.17.5 -> 3.0.1, python311Packages.astroid: 2.15.6 -> 3.0.1, nbqa: 1.7.0 -> 1.7.1
-Date: Sat, 02 Dec 2023 22:06:50 +0000
-Message-ID: <269847.merged.1701554810@nixpkgs.nixlore.dev>
-In-Reply-To: <269847@nixpkgs.nixlore.dev>
-References: <269847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vinegar: init at 1.5.8
+Date: Sat, 02 Dec 2023 22:56:49 +0000
+Message-ID: <270020.r1760988884@nixpkgs.nixlore.dev>
+In-Reply-To: <270020@nixpkgs.nixlore.dev>
+References: <270020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269847
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270020#pullrequestreview-1760988884
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as .
+Approved.
+
+Looks good, thank you!
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libde265: 1.0.12 -> 1.0.14
-Date: Sat, 02 Dec 2023 01:17:01 +0000
-Message-ID: <268884.merged.1701479821@nixpkgs.nixlore.dev>
-In-Reply-To: <268884@nixpkgs.nixlore.dev>
-References: <268884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alp: init at 1.1.17
+Date: Sat, 02 Dec 2023 02:17:25 +0000
+Message-ID: <268588.merged.1701483445@nixpkgs.nixlore.dev>
+In-Reply-To: <268588@nixpkgs.nixlore.dev>
+References: <268588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268884
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268588
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ac9705a86aba54e99e126aa6caa2ee4d8aba3850.
+Merged into master as f14bfcba0ac3efe6ebadeb03e72754612c16e884.

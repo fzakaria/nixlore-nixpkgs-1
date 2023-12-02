@@ -1,57 +1,89 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.wsme: 0.11.0 -> 0.12.1
-Date: Sat, 02 Dec 2023 03:27:41 +0000
-Message-ID: <271586.patch.4541b39cbce4@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.wtforms: 3.0.1 -> 3.1.1
+Date: Sat, 02 Dec 2023 03:27:42 +0000
+Message-ID: <271586.patch.ede0b217f944@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/4541b39cbce4a8b11357ab1fe98f3693568e5ac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/ede0b217f944ff549ff92f8ea0e237932bda6732
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pythonhosted.org/WSME/changes.html
+https://github.com/wtforms/wtforms/blob/3.1.1/CHANGES.rst
 ---
- pkgs/development/python-modules/wsme/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../python-modules/wtforms/default.nix        | 40 +++++++++++++------
+ 1 file changed, 28 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wsme/default.nix b/pkgs/development/python-modules/wsme/default.nix
-index 764977051635..7af0f410969b 100644
---- a/pkgs/development/python-modules/wsme/default.nix
-+++ b/pkgs/development/python-modules/wsme/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , pythonAtLeast
- , pbr
+diff --git a/pkgs/development/python-modules/wtforms/default.nix b/pkgs/development/python-modules/wtforms/default.nix
+index deffda6ef5fe..4b724ce6acbd 100644
+--- a/pkgs/development/python-modules/wtforms/default.nix
++++ b/pkgs/development/python-modules/wtforms/default.nix
+@@ -1,29 +1,45 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, markupsafe
++, fetchFromGitHub
++, pythonOlder
++
++# build-system
+ , babel
+-, pytestCheckHook
++, hatchling
 +, setuptools
- , six
- , simplegeneric
- , netaddr
-@@ -22,18 +23,21 @@
++
++# dependencies
++, markupsafe
++
++# optional-dependencies
+ , email-validator
+-, pythonOlder
++
++# tests
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "wsme";
--  version = "0.11.0";
+   pname = "wtforms";
+-  version = "3.0.1";
 -  format = "setuptools";
-+  version = "0.12.1";
++  version = "3.1.1";
 +  pyproject = true;
  
-   disabled = pythonAtLeast "3.9";
+   disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     pname = "WSME";
-     inherit version;
--    sha256 = "bd2dfc715bedcc8f4649611bc0c8a238f483dc01cff7102bc1efa6bea207b64b";
-+    hash = "sha256-m36yJErzxwSskUte0iGVS7aK3QqLKy84okSwZ7M3mS0=";
+-  src = fetchPypi {
+-    pname = "WTForms";
+-    inherit version;
+-    hash = "sha256-azUbuxLdWK9X/+8FvHhCXQjRkU4P1o7hQUO3reAjxbw=";
++  src = fetchFromGitHub {
++    owner = "wtforms";
++    repo = "wtforms";
++    rev = "refs/tags/${version}";
++    hash = "sha256-9EryEXGlGCtDH/XPM4Oihla42HnY0nho9DaauHfYnNQ=";
    };
  
--  nativeBuildInputs = [ pbr ];
 +  nativeBuildInputs = [
-+    pbr
++    babel
++    hatchling
 +    setuptools
 +  ];
- 
++
    propagatedBuildInputs = [
-     netaddr
+     markupsafe
+-    babel
+   ];
+ 
+   passthru.optional-dependencies = {
+@@ -34,7 +50,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [
+     "wtforms"

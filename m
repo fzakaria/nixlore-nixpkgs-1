@@ -1,110 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python311Packages.django-tables2: 2.7.0 -> 2.7.0
-Date: Sat, 02 Dec 2023 03:28:39 +0000
-Message-ID: <271586.patch.c914d1554713@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python311Packages.playwright: let setuptools-scm generate version file
+Date: Sat, 02 Dec 2023 03:28:40 +0000
+Message-ID: <271586.patch.7c3f8ad5b7b1@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/c914d1554713b5c805c5a2a7b7c5958b1f9ab6ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/7c3f8ad5b7b100259bd72a25d54539a152d5b3fc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jieter/django-tables2/blob/v2.7.0/CHANGELOG.md
 ---
- .../python-modules/django-tables2/default.nix | 58 ++++++++++++++-----
- 1 file changed, 45 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/playwright/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-tables2/default.nix b/pkgs/development/python-modules/django-tables2/default.nix
-index 96811351269d..a6a873bee00e 100644
---- a/pkgs/development/python-modules/django-tables2/default.nix
-+++ b/pkgs/development/python-modules/django-tables2/default.nix
-@@ -2,41 +2,73 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-+
-+# build-system
-+, setuptools
-+
-+# dependencies
- , django
- , tablib
--, python
-+
-+# tests
-+, lxml
-+, openpyxl
-+, psycopg2
-+, pytz
-+, pyyaml
-+, pytest-django
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
+index 13e29eacc741..31ded41872f1 100644
+--- a/pkgs/development/python-modules/playwright/default.nix
++++ b/pkgs/development/python-modules/playwright/default.nix
+@@ -55,10 +55,7 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "django-tables2";
--  version = "2.6.0";
--  format = "setuptools";
-+  version = "2.7.0";
-+  pyproject = true;
-+
-   disabled = pythonOlder "3.6";
+     substituteInPlace pyproject.toml \
+       --replace 'requires = ["setuptools==68.2.2", "setuptools-scm==8.0.4", "wheel==0.41.2", "auditwheel==5.4.0"]' \
+-                'requires = ["setuptools", "setuptools-scm", "wheel"]' \
+-      --replace 'version_file = "playwright/_repo_version.py"' ""
+-    # FIXME version_file is available in setuptools-scm>=8.0.0
+-    echo "__version__ = version = '${version}'" > playwright/_repo_version.py
++                'requires = ["setuptools", "setuptools-scm", "wheel"]'
  
-   src = fetchFromGitHub {
-     owner = "jieter";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-n8qvsm/i+2VclFc00jQGO0Z4l6Ke8qZ03EYuEQcPuVQ=";
-+    hash = "sha256-VB7xmcBncTUYllzKS4o7G7u+KoivMiiEQGZ4x+Rnces=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     django
--    tablib
-   ];
- 
--  pythonImportsCheck = [
--    # Requested setting DJANGO_TABLES2_TEMPLATE, but settings are not configured.
--  ];
-+  passthru.optional-dependencies = {
-+    tablib = [
-+      tablib
-+    ]
-+    ++ tablib.optional-dependencies.xls
-+    ++ tablib.optional-dependencies.yaml;
-+  };
- 
--  doCheck = false; # needs django-boostrap{3,4} packages
-+  env.DJANGO_SETTINGS_MODULE = "tests.app.settings";
- 
--  # Leave this in! Discovering how to run tests is annoying in Django apps
--  checkPhase = ''
--    ${python.interpreter} example/manage.py test
--  '';
-+  nativeCheckInputs = [
-+    lxml
-+    openpyxl
-+    psycopg2
-+    pytz
-+    pyyaml
-+    pytest-django
-+    pytestCheckHook
-+  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
-+
-+  disabledTestPaths = [
-+    # requires django-filters
-+    "tests/test_views.py"
-+  ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/jieter/django-tables2/blob/v${version}/CHANGELOG.md";
-     description = "Django app for creating HTML tables";
-     homepage = "https://github.com/jieter/django-tables2";
-     license = licenses.bsd2;
+     # Skip trying to download and extract the driver.
+     # This is done manually in postInstall instead.

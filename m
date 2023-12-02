@@ -1,21 +1,32 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs: 2.2.1 -> 2.2.2, zfs_2_1: 2.1.13 -> 2.1.14
-Date: Sat, 02 Dec 2023 22:24:49 +0000
-Message-ID: <271328.c1837268490@nixpkgs.nixlore.dev>
-In-Reply-To: <271328@nixpkgs.nixlore.dev>
-References: <271328@nixpkgs.nixlore.dev>
+Subject: Re: `lib.fileset` should have a way to filter directories
+Date: Sat, 02 Dec 2023 22:24:54 +0000
+Message-ID: <271307.c1837268505@nixpkgs.nixlore.dev>
+In-Reply-To: <271307@nixpkgs.nixlore.dev>
+References: <271307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271328#issuecomment-1837268490
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271307#issuecomment-1837268505
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius It seems like it's worth it to add ztest to a NixOS test suite and ask upstream for/contribute more tests, but this will obviously not fix the "we need pools with history to exercise edgecases" and "we basically need dedicated test hardware" problems. 
+That might work.
 
-That being said... possibly crackpot idea that may solve half of this. The idea is to make a NixOS test script that converges a handful of pools onto some state, and have disk images containing exported pools corresponding to that state be the output of the test. Then we duplicate the derivation, and have it depend on the previous test's output.
+Here's another alternative though:
 
-The obvious trouble here is that we'd need a derivation per iteration, which makes this really difficult, because we are eternally cursed to test a mutable filesystem developed by Sun Microsystems (RIP) using state stored in an immutable store. But it actually seems doable if the store path of one previous iteration is kept around.
+```
+lib.fileset.withinDirectory "target" ./.
+```
 
-I may try something like this when I've got a few free cycles, since I have a machine running a large SSD pool.
+This would returns all files within subdirectories named "target". Does it satisfy the requirements?
+
+1. :heavy_check_mark: Yes, it can stop the recursion early
+2. :heavy_check_mark: Yes, this function should be fairly intuitive
+
+The problem with this one is that it's not as powerful as a predicate anymore. If you wanted to only get files within directories like `foo...`, that wouldn't work.
+
+But, I think that might be fine, all use cases I know of only need a constant directory name (like `target` or `tests`). If a more powerful function is needed later, we can still introduce that.
+
+Would this work for you @JRMurr?

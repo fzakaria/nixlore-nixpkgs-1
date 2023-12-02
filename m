@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dlib: build with fftw, blas and webp
-Date: Fri, 01 Dec 2023 23:11:26 +0000
-Message-ID: <261509.merged.1701472286@nixpkgs.nixlore.dev>
-In-Reply-To: <261509@nixpkgs.nixlore.dev>
-References: <261509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Krita 5.2.0
+Date: Sat, 02 Dec 2023 12:38:48 +0000
+Message-ID: <261146.c1837139078@nixpkgs.nixlore.dev>
+In-Reply-To: <261146@nixpkgs.nixlore.dev>
+References: <261146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261509
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261146#issuecomment-1837139078
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f889c8f562399433993b4fc362633ba347b11f54.
+Krita 5.2.1 available: https://krita.org/en/item/krita-5-2-1-released/

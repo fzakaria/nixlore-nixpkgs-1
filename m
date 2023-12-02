@@ -1,20 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "asifakonjee" <asifakonjee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2023/12/02 major updates (python312Packages, pythonRuntimeDepsCheckHook)
-Date: Sat, 02 Dec 2023 16:12:42 +0000
-Message-ID: <271586.rc1412833418@nixpkgs.nixlore.dev>
-In-Reply-To: <271586.r1760919228@nixpkgs.nixlore.dev>
-References: <271586@nixpkgs.nixlore.dev> <271586.r1760919228@nixpkgs.nixlore.dev>
+Subject: Re: fcitx5-openbangla-keyboard package does not work
+Date: Sat, 02 Dec 2023 16:15:51 +0000
+Message-ID: <271697.c1837193378@nixpkgs.nixlore.dev>
+In-Reply-To: <271697@nixpkgs.nixlore.dev>
+References: <271697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586#discussion_r1412833418
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271697#issuecomment-1837193378
+X-GitHub-Login: asifakonjee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/setuptools-scm/setup-hook.sh b/pkgs/development/python-modules/setuptools-scm/setup-hook.sh
-> @@ -0,0 +1,32 @@
-> +# Let built package know its version.
-
-reposting here to not leave the comments in the closed PR:
-Should we clean up SETUPTOOLS_SCM_PRETEND_VERSION now?
+Here are some screenshots.
+![mpv-shot0003](https://github.com/NixOS/nixpkgs/assets/121393032/d90f4bff-9aed-4067-9d66-5326f7359e3d)
+![fcitx5 crash](https://github.com/NixOS/nixpkgs/assets/121393032/abfbbcab-8d7c-4d0e-8772-1a709552e3c6)
+![mpv-shot0002](https://github.com/NixOS/nixpkgs/assets/121393032/9f103e58-c39a-4613-acbb-fd9933a10521)

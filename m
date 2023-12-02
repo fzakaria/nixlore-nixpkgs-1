@@ -1,84 +1,49 @@
-From: "aleksana" <me@aleksana.moe>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valent: unstable-2023-08-26 -> unstable-2023-11-11
-Date: Sat, 02 Dec 2023 08:58:27 +0000
-Message-ID: <271616.patch.93dcbe91e843@nixpkgs.nixlore.dev>
-In-Reply-To: <271616@nixpkgs.nixlore.dev>
-References: <271616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rmg: init at 0.5.4
+Date: Sat, 02 Dec 2023 09:06:54 +0000
+Message-ID: <271617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271616/commits/93dcbe91e8438fd5017f0aa999e810205f2d3ada
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271617
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5b44443d4b01b22b3246e7ad939f3e4faae5319a)
----
- pkgs/applications/misc/valent/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/valent/default.nix b/pkgs/applications/misc/valent/default.nix
-index e60803e5b6ee..75318acda6cc 100644
---- a/pkgs/applications/misc/valent/default.nix
-+++ b/pkgs/applications/misc/valent/default.nix
-@@ -5,7 +5,6 @@
- , meson
- , ninja
- , pkg-config
--, vala
- , wrapGAppsHook4
- , evolution-data-server-gtk4
- , glib
-@@ -14,7 +13,7 @@
- , gst_all_1
- , json-glib
- , libadwaita
--, libpeas
-+, libpeas2
- , libportal-gtk4
- , pulseaudio
- , sqlite
-@@ -22,14 +21,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "valent";
--  version = "unstable-2023-08-26";
-+  version = "unstable-2023-11-11";
- 
-   src = fetchFromGitHub {
-     owner = "andyholmes";
-     repo = "valent";
--    rev = "89d1e5a0312a0371bfcd9a95486805917c3729c0";
-+    rev = "51bca834b1c52a1cc49b79fe79d45dfcd9113c02";
-     fetchSubmodules = true;
--    hash = "sha256-28l+SkjVQkOA/5f5nT5BbqIV2BrMLmSK/YtDGYl1xjQ=";
-+    hash = "sha256-jmhio/vS+w37IW81XgV4xfb/6ralMgAlwi3zigr4t20=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,7 +36,6 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkg-config
--    vala
-     wrapGAppsHook4
-   ];
- 
-@@ -50,7 +48,7 @@ stdenv.mkDerivation rec {
-     gst_all_1.gst-plugins-base
-     json-glib
-     libadwaita
--    libpeas
-+    libpeas2
-     libportal-gtk4
-     pulseaudio
-     sqlite
-@@ -58,6 +56,8 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dplugin_bluez=true"
-+    # FIXME: libpeas2 (and libpeas) not compiled with -Dvapi=true
-+    "-Dvapi=false"
-   ];
- 
-   meta = with lib; {
+https://github.com/Rosalie241/RMG
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271617
+base-commit: 88b354a0f6a474e94783862d62e5899fa7cd7730

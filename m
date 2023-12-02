@@ -1,29 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlit: 1.28.2 -> 1.29.0
-Date: Sat, 02 Dec 2023 13:39:01 +0000
-Message-ID: <271661.c1837151150@nixpkgs.nixlore.dev>
-In-Reply-To: <271661@nixpkgs.nixlore.dev>
-References: <271661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-desktop: use electron version 27
+Date: Sat, 02 Dec 2023 13:39:43 +0000
+Message-ID: <271655.c1837151285@nixpkgs.nixlore.dev>
+In-Reply-To: <271655@nixpkgs.nixlore.dev>
+References: <271655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271661#issuecomment-1837151150
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271655#issuecomment-1837151285
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271661` at 5ec7d5d5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python310Packages.streamlit
-- streamlit (python311Packages.streamlit)
-
---------
-
-Result of `nixpkgs-review pr 271661` at 5ec7d5d5 run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python310Packages.streamlit
-- streamlit (python311Packages.streamlit)
+Please pin it to electron_27, since we will default the `electron` attribute to 28 soon

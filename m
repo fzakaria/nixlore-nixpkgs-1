@@ -1,57 +1,53 @@
-From: "orhnk" <orhnk@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Patching RustRover JetBrains IDE
-Date: Sat, 02 Dec 2023 08:31:21 +0000
-Message-ID: <271612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hdrop: init at 0.2.4
+Date: Sat, 02 Dec 2023 08:34:27 +0000
+Message-ID: <271613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271612
-X-GitHub-Login: orhnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271613
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-as JetBrains requires some patches as described in [NixOS wiki](https://nixos.wiki/wiki/Jetbrains_Tools)
-but applying these patches (as following) doesn't have an effect to RustRover.
+## Description of changes
 
-[Gist to my config](https://gist.github.com/utfeight/60c1f1794b46b5732e2660646fca2cae)
+I messed up #267356 and this is a new PR with a fresh fork. @AndersonTorres please continue with the review and thank you for your patience.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install RustRover
-2. Patch it according to my config
-3. Initializing RustRover gives errors.
+[hdrop](https://github.com/Schweber/hdrop) is a helper script for [Hyprland](https://github.com/hyprwm/Hyprland) window manager that allows the user to run, show and hide specified programs via keybinds.
 
-### Expected behavior
-clean init process
+I am the author of hdrop and would also like to be its maintainer on nixpkgs.
 
-### Screenshots
+## Things done
 
-https://github.com/NixOS/nixpkgs/assets/101834410/77b01356-2a46-4d78-9c0f-b53a9c5d4413
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-I'm using clion as well. I have applied the same configuration to CLion which works almost smoothly (which-key plugin gives pukes some errors but It doesn't have a patch on nixpkgs)
-
-### Notify maintainers
-@Followin @wegank
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.61, NixOS, 23.11 (Tapir), 23.11.20231104.85f1ba3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ### Priorities
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/271612
+GitHub: https://github.com/NixOS/nixpkgs/pull/271613
+base-commit: ba75066821491104c5104fd3b9503fb76d18ecf5

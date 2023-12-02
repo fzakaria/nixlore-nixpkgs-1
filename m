@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cu1ch3n" <cu1ch3n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notejot: fix build with newer vala
-Date: Sat, 02 Dec 2023 01:48:22 +0000
-Message-ID: <271543.r1760752258@nixpkgs.nixlore.dev>
-In-Reply-To: <271543@nixpkgs.nixlore.dev>
-References: <271543@nixpkgs.nixlore.dev>
+Subject: Re: vscode: Warning: 'ozone-platform-hint' is not in the list of known options, but still passed to Electron/Chromium.
+Date: Sat, 02 Dec 2023 01:54:41 +0000
+Message-ID: <271461.c1836990378@nixpkgs.nixlore.dev>
+In-Reply-To: <271461@nixpkgs.nixlore.dev>
+References: <271461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271543#pullrequestreview-1760752258
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271461#issuecomment-1836990378
+X-GitHub-Login: cu1ch3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> unfortunately, the answer is to stop using ozone wayland, i.e. remove the envvar NIXOS_OZONE_WL from your config
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@eclairevoyant Thanks! It works! I will close the issue.

@@ -1,41 +1,51 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.botocore: add passthru.optional-dependencies.crt
-Date: Sat, 02 Dec 2023 03:27:57 +0000
-Message-ID: <271586.patch.24f657d938f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python311Packages.boto3: 1.28.57 -> 1.33.6
+Date: Sat, 02 Dec 2023 03:27:58 +0000
+Message-ID: <271586.patch.5d49cc8acbd5@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/24f657d938f78f40e4feb18f46baac1694e5b303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/5d49cc8acbd5bc8396811a9b63b6e2139b9f97c8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/boto/boto3/compare/1.28.57...1.33.6
 ---
- pkgs/development/python-modules/botocore/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/boto3/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index 202b7fb62c6b..ea7ea23fc40d 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -6,6 +6,7 @@
- , urllib3
- , pytestCheckHook
- , jsonschema
-+, awscrt
- }:
+diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+index 779871db10ed..717bb264283f 100644
+--- a/pkgs/development/python-modules/boto3/default.nix
++++ b/pkgs/development/python-modules/boto3/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-@@ -41,6 +42,10 @@ buildPythonPackage rec {
-     "botocore"
+   pname = "boto3";
+-  version = "1.28.57"; # N.B: if you change this, change botocore and awscli to a matching version
++  version = "1.33.6"; # N.B: if you change this, change botocore and awscli to a matching version
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "boto";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-+kuILCUK10tvpfTEAHZGvKKmpw6Pgn+v2kQkwCkPMKg=";
++    hash = "sha256-oOrUVBh1sbaOibU8A+bGZ4z7IEiE4gjHwZ+8889Hv60=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,6 +43,10 @@ buildPythonPackage rec {
+     "tests/integration"
    ];
  
 +  passthru.optional-dependencies = {
-+    crt = [ awscrt ];
++    crt = [ botocore.optional-dependencies.crt ];
 +  };
 +
    meta = with lib; {
-     homepage = "https://github.com/boto/botocore";
-     changelog = "https://github.com/boto/botocore/blob/${version}/CHANGELOG.rst";
+     homepage = "https://github.com/boto/boto3";
+     changelog = "https://github.com/boto/boto3/blob/${version}/CHANGELOG.rst";

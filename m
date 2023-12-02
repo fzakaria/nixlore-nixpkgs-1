@@ -1,12 +1,12 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/40] clasp-common-lisp: depend on elfutils instead of unmaintained libelf
-Date: Sat, 02 Dec 2023 01:52:25 +0000
-Message-ID: <271568.patch.017683d286d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/40] avrdude: depend on elfutils instead of unmaintained libelf
+Date: Sat, 02 Dec 2023 01:52:26 +0000
+Message-ID: <271568.patch.3c4c64bee3c0@nixpkgs.nixlore.dev>
 In-Reply-To: <271568@nixpkgs.nixlore.dev>
 References: <271568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/017683d286d434e019198f7ea7be9d0ca83bf097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/3c4c64bee3c0ec2e6cd520031e4852f7e7051214
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,48 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 See nixos/nixpkgs#271473
 ---
- pkgs/development/compilers/clasp/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/embedded/avrdude/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/clasp/default.nix b/pkgs/development/compilers/clasp/default.nix
-index 60d2027e6ed5..fdde1e64a1bc 100644
---- a/pkgs/development/compilers/clasp/default.nix
-+++ b/pkgs/development/compilers/clasp/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/embedded/avrdude/default.nix b/pkgs/development/embedded/avrdude/default.nix
+index b2b3f7c3fcfe..fcd317d14d0b 100644
+--- a/pkgs/development/embedded/avrdude/default.nix
++++ b/pkgs/development/embedded/avrdude/default.nix
+@@ -1,12 +1,12 @@
+ { lib
+ , stdenv
  , fetchFromGitHub
- , boost
- , cacert
+-, cmake
+ , bison
++, cmake
 +, elfutils
- , fmt_9
- , git
- , gmpxx
- , libclang
+ , flex
+-, libusb-compat-0_1
 -, libelf
- , libunwind
- , llvm
- , ninja
-@@ -71,17 +71,17 @@ stdenv.mkDerivation {
-   inherit src;
- 
-   nativeBuildInputs = [
--    sbcl
--    git
--    pkg-config
-+    boost
-+    elfutils
-     fmt_9
-+    git
-     gmpxx
--    libelf
--    boost
-+    libclang
-     libunwind
--    ninja
-     llvm
--    libclang
-+    ninja
-+    pkg-config
-+    sbcl
+ , libftdi1
++, libusb-compat-0_1
+ , readline
+   # documentation building is broken on darwin
+ , docSupport ? (!stdenv.isDarwin)
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     texi2html
    ];
  
-   configurePhase = ''
+-  buildInputs = [ libusb-compat-0_1 libelf libftdi1 readline ];
++  buildInputs = [ elfutils libusb-compat-0_1 libftdi1 readline ];
+ 
+   cmakeFlags = lib.optionals docSupport [
+     "-DBUILD_DOC=ON"

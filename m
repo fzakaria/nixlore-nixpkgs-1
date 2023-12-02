@@ -1,51 +1,57 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncurses: gate postFixup related to unicode support (closes #271716)
-Date: Sat, 02 Dec 2023 17:44:09 +0000
-Message-ID: <271720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncurses: gate postFixup related to unicode support (closes #271716)
+Date: Sat, 02 Dec 2023 17:44:10 +0000
+Message-ID: <271720.patch.5ac7bc519751@nixpkgs.nixlore.dev>
+In-Reply-To: <271720@nixpkgs.nixlore.dev>
+References: <271720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271720/commits/5ac7bc5197516267524bfc740456f700867745fb
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #271716 by gating portions of `postFixup` related to unicode support by the `unicodeSupport` boolean.
-
-This should result in no rebuilds given I was careful in editing `postFixup`, but should allow builds with `unicodeSupport = false`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271720
-base-commit: f8012b8090aea8c0acfd943d56460281565f9a14
+ pkgs/development/libraries/ncurses/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index 9c1c8b422a98..2d383c876cba 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -89,14 +89,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = false;
+ 
+-  # When building a wide-character (Unicode) build, create backward
+-  # compatibility links from the the "normal" libraries to the
+-  # wide-character libraries (e.g. libncurses.so to libncursesw.so).
+   postFixup = let
+     abiVersion-extension = if stdenv.isDarwin then "${abiVersion}.$dylibtype" else "$dylibtype.${abiVersion}"; in
+   ''
+     # Determine what suffixes our libraries have
+     suffix="$(awk -F': ' 'f{print $3; f=0} /default library suffix/{f=1}' config.log)"
++  ''
++  # When building a wide-character (Unicode) build, create backward
++  # compatibility links from the the "normal" libraries to the
++  # wide-character libraries (e.g. libncurses.so to libncursesw.so).
++  + lib.optionalString unicodeSupport ''
+     libs="$(ls $dev/lib/pkgconfig | tr ' ' '\n' | sed "s,\(.*\)$suffix\.pc,\1,g")"
+     suffixes="$(echo "$suffix" | awk '{for (i=1; i < length($0); i++) {x=substr($0, i+1, length($0)-i); print x}}')"
+ 
+@@ -139,10 +141,13 @@ stdenv.mkDerivation (finalAttrs: {
+         ln -svf ''${library}$suffix.pc $dev/lib/pkgconfig/$library$newsuffix.pc
+       done
+     done
++    ''
++    # Unconditional patches. Leading newline is to avoid mass rebuilds.
++    + ''
+ 
+     # add pkg-config aliases for libraries that are built-in to libncurses(w)
+     for library in tinfo tic; do
+-      for suffix in "" w; do
++      for suffix in "" ${lib.optionalString unicodeSupport "w"}; do
+         ln -svf ncurses$suffix.pc $dev/lib/pkgconfig/$library$suffix.pc
+       done
+     done

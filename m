@@ -1,27 +1,27 @@
 From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haredo: init at 1.0.5
-Date: Sat, 02 Dec 2023 19:13:13 +0000
-Message-ID: <269767.rc1412855897@nixpkgs.nixlore.dev>
-In-Reply-To: <269767.rc1411481602@nixpkgs.nixlore.dev>
-References: <269767@nixpkgs.nixlore.dev> <269767.rc1411481602@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 19:14:23 +0000
+Message-ID: <269767.rc1412857175@nixpkgs.nixlore.dev>
+In-Reply-To: <269767.rc1411480827@nixpkgs.nixlore.dev>
+References: <269767@nixpkgs.nixlore.dev> <269767.rc1411480827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1412855897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1412857175
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/haredo/setup-hook.sh b/pkgs/by-name/ha/haredo/setup-hook.sh
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/by-name/ha/haredo/package.nix b/pkgs/by-name/ha/haredo/package.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> +                checkTargets=("${dofile%".do"}")
-> +                break
-> +            }
-> +        done
-> +    fi
+> +    scdoc
+> +  ];
 > +
-> +    if [[ -z "${checkTargets:-}" ]]; then
-> +        printf -- 'no check targets found for haredo\n'
+> +  preBuild = ''
+> +    HARECACHE="$(mktemp -d --tmpdir harecache.XXXXXXXX)"
+> +    export HARECACHE
+> +    export PREFIX=${builtins.placeholder "out"}
+> +  '';
 
-I've changed it to state the no tests were found.
+Indeed it is.

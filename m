@@ -1,15 +1,23 @@
-From: "alex-fu27" <alex-fu27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add alex-fu27
-Date: Sat, 02 Dec 2023 17:51:40 +0000
-Message-ID: <271696.c1837214096@nixpkgs.nixlore.dev>
-In-Reply-To: <271696@nixpkgs.nixlore.dev>
-References: <271696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2023/12/02 major updates (python312Packages, pythonRuntimeDepsCheckHook)
+Date: Sat, 02 Dec 2023 17:52:46 +0000
+Message-ID: <271586.rc1412846227@nixpkgs.nixlore.dev>
+In-Reply-To: <271586@nixpkgs.nixlore.dev>
+References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271696#issuecomment-1837214096
-X-GitHub-Login: alex-fu27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586#discussion_r1412846227
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, thought it was squash merged.
+> diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
+> @@ -50,14 +50,6 @@ let
+>        libpq = "${postgresql.lib}/lib/libpq${stdenv.hostPlatform.extensions.sharedLibrary}";
+>        libc = "${stdenv.cc.libc}/lib/libc.so.6";
+>      })
+> -
+> -    (fetchpatch {
+
+If I still could, I would just have pushed nit fixup to remove the unused input 🙃

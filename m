@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] zfs: 2.2.1 -> 2.2.2, zfs_2_1: 2.1.13 -> 2.1.14
-Date: Sat, 02 Dec 2023 21:07:50 +0000
-Message-ID: <271366.merged.1701551270@nixpkgs.nixlore.dev>
-In-Reply-To: <271366@nixpkgs.nixlore.dev>
-References: <271366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update
+Date: Sat, 02 Dec 2023 21:10:35 +0000
+Message-ID: <271429.c1837254245@nixpkgs.nixlore.dev>
+In-Reply-To: <271429@nixpkgs.nixlore.dev>
+References: <271429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271366
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271429#issuecomment-1837254245
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 4818eccfc2ab66fbafc1705d7849a5362842c17c.
+buildNpmPackage doesn't support pnpm.
+
+> I don't understand how to add these to the `overrides.nix` 🤔
+
+That is a bit like constructing normal overlays. Never tried messing with deps. sorry.

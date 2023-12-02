@@ -1,59 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python311Packages.tokenize-rt: 4.2.1 -> 5.2.0
-Date: Sat, 02 Dec 2023 03:28:17 +0000
-Message-ID: <271586.patch.e19e4c49b6b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python311Packages.constantly: 15.1.0 -> 23.10.4
+Date: Sat, 02 Dec 2023 03:28:18 +0000
+Message-ID: <271586.patch.d75322086558@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/e19e4c49b6b11df6e5104683ed5b75ff2351c6d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/d7532208655842b2ce3b88a5fd196cdc6a2d35f2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/asottile/tokenize-rt/compare/v4.2.1...v5.2.0
 ---
- .../python-modules/tokenize-rt/default.nix       | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ .../python-modules/constantly/default.nix     | 29 +++++++++++++++----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tokenize-rt/default.nix b/pkgs/development/python-modules/tokenize-rt/default.nix
-index 46af9553fcd1..695ce44c20a8 100644
---- a/pkgs/development/python-modules/tokenize-rt/default.nix
-+++ b/pkgs/development/python-modules/tokenize-rt/default.nix
-@@ -2,23 +2,31 @@
- , lib
- , fetchFromGitHub
- , isPy27
+diff --git a/pkgs/development/python-modules/constantly/default.nix b/pkgs/development/python-modules/constantly/default.nix
+index 4aad363632c2..e2fbc7818837 100644
+--- a/pkgs/development/python-modules/constantly/default.nix
++++ b/pkgs/development/python-modules/constantly/default.nix
+@@ -1,25 +1,44 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, twisted }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# build-system
 +, setuptools
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "tokenize-rt";
--  version = "4.2.1";
--  format = "setuptools";
-+  version = "5.2.0";
-+  pyproject = true;
++, versioneer
 +
-   disabled = isPy27;
++# tests
++, twisted
++}:
  
-   src = fetchFromGitHub {
-     owner = "asottile";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-YNt4YwkuA3DVq4EjJaIES9V3A6ENa3k6/qVKisjA5Pc=";
-+    hash = "sha256-G4Dn6iZLVOovzfEt9eMzp93mTX+bo0tHI5cCbaJLxBQ=";
-   };
+ let
+   self = buildPythonPackage rec {
+     pname = "constantly";
+-    version = "15.1.0";
+-    format = "setuptools";
++    version = "23.10.4";
++    pyproject = true;
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
+     src = fetchFromGitHub {
+       owner = "twisted";
+       repo = "constantly";
+       rev = version;
+-      hash = "sha256-0RPK5Vy0b6V4ubvm+vfNOAua7Qpa6j+G+QNExFuHgUU=";
++      hash = "sha256-HTj6zbrCrxvh0PeSkeCSOCloTrVGUX6+o57snrKf6PA=";
+     };
+ 
++    nativeBuildInputs = [
++      setuptools
++      versioneer
++    ] ++ versioneer.optional-dependencies.toml;
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
+     # would create dependency loop with twisted
+     doCheck = false;
  
-   meta = with lib; {
-     description = "A wrapper around the stdlib `tokenize` which roundtrips";
+-    nativeCheckInputs = [ twisted ];
++    nativeCheckInputs = [
++      twisted
++    ];
+ 
+     checkPhase = ''
++      runHook preCheck
+       trial constantly
++      runHook postCheck
+     '';
+ 
+     pythonImportsCheck = [ "constantly" ];

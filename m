@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shadow: backport `clang-16` build fix
-Date: Sat, 02 Dec 2023 21:05:57 +0000
-Message-ID: <271756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shadow: backport `clang-16` build fix
+Date: Sat, 02 Dec 2023 21:05:58 +0000
+Message-ID: <271756.patch.2730bc7f8df7@nixpkgs.nixlore.dev>
+In-Reply-To: <271756@nixpkgs.nixlore.dev>
+References: <271756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271756/commits/2730bc7f8df767a13dfeb63ca5293f03c5b89fe9
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,39 +19,31 @@ Without the change build fails on `clang-16` as:
     shadow> vipw.c:549:8: error: call to undeclared function 'getdef_bool'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
     shadow>                         if (getdef_bool ("USE_TCB") && (NULL != user)) {
     shadow>                             ^
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271756
-base-commit: 25a03498e23dbcbf7d4f1ae636a474c24e530045
+ pkgs/os-specific/linux/shadow/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
+index 38fec65b3334..1905184e777a 100644
+--- a/pkgs/os-specific/linux/shadow/default.nix
++++ b/pkgs/os-specific/linux/shadow/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub
++{ lib, stdenv, fetchFromGitHub, fetchpatch
+ , runtimeShell, nixosTests
+ , autoreconfHook, bison, flex
+ , docbook_xml_dtd_45, docbook_xsl
+@@ -47,6 +47,13 @@ stdenv.mkDerivation rec {
+     ./respect-xml-catalog-files-var.patch
+     ./runtime-shell.patch
+     ./fix-install-with-tcb.patch
++    # Fix build against `clang-16` and upcoming `gcc-14`:
++    #   https://github.com/shadow-maint/shadow/pull/857
++    (fetchpatch {
++      name = "fix-implicit-getdef_bool.patch";
++      url = "https://github.com/shadow-maint/shadow/commit/5abe0811b880208600f646356549b7e5cad89060.patch";
++      hash = "sha256-XqvVv8mYY58uXJBKRwncHQRSI45PUkp3dQNn44gzezU=";
++    })
+   ];
+ 
+   # The nix daemon often forbids even creating set[ug]id files.

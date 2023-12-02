@@ -1,41 +1,35 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pygls: 1.2.0 -> 1.2.1
-Date: Sat, 02 Dec 2023 19:31:47 +0000
-Message-ID: <271734.patch.69fb19a73a74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pygls: 1.2.0 -> 1.2.1
+Date: Sat, 02 Dec 2023 19:38:48 +0000
+Message-ID: <271734.c1837237012@nixpkgs.nixlore.dev>
 In-Reply-To: <271734@nixpkgs.nixlore.dev>
 References: <271734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271734/commits/69fb19a73a74988fae7dcae55936b54ef30f30ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271734#issuecomment-1837237012
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openlawlibrary/pygls/blob/cfeab888a898a140d8692217776b0595d9443541/CHANGELOG.md
----
- pkgs/development/python-modules/pygls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 271734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pygls/default.nix b/pkgs/development/python-modules/pygls/default.nix
-index 34ed59e96061..74e5b243e60b 100644
---- a/pkgs/development/python-modules/pygls/default.nix
-+++ b/pkgs/development/python-modules/pygls/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pygls";
--  version = "1.2.0";
-+  version = "1.2.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "openlawlibrary";
-     repo = "pygls";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-hIr06qzOkObEcrIgFUloAPBJdOtcipl4htpbbUVkbdw=";
-+    hash = "sha256-ARez9fs50kScfMp/W/aFIOcJonpFrcfyrzJuVwou7fk=";
-   };
- 
-   nativeBuildInputs = [
+  17 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- cmake-language-server
+- cmake-language-server.dist
+- python310Packages.jedi-language-server
+- python310Packages.jedi-language-server.dist
+- python310Packages.pygls
+- python310Packages.pygls.dist
+- python311Packages.jedi-language-server
+- python311Packages.jedi-language-server.dist
+- python311Packages.pygls
+- python311Packages.pygls.dist
+- ruff-lsp
+- ruff-lsp.dist
+- vimPlugins.YouCompleteMe
+- vscode-extensions.ms-python.python
+- ycmd

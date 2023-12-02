@@ -1,61 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python311Packages.pyarrow: relax setuptools_scm constraint
-Date: Sat, 02 Dec 2023 03:29:09 +0000
-Message-ID: <271586.patch.31fac1b80ddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python311Packages.pyelftools: 0.29 -> 0.30
+Date: Sat, 02 Dec 2023 03:29:10 +0000
+Message-ID: <271586.patch.e60b8c52391a@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/31fac1b80ddf4a6b9a8c82487596225748a406db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/e60b8c52391ad4820be111c5a9da8af7f8a90616
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and enable PEP517 build.
----
- pkgs/development/python-modules/pyarrow/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Diff: https://github.com/eliben/pyelftools/compare/v0.29...v0.30
 
-diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
-index 39c042054207..fc424376477e 100644
---- a/pkgs/development/python-modules/pyarrow/default.nix
-+++ b/pkgs/development/python-modules/pyarrow/default.nix
-@@ -17,8 +17,9 @@
- , pytest-lazy-fixture
- , pkg-config
- , scipy
--, fetchpatch
-+, setuptools
- , setuptools-scm
-+, oldest-supported-numpy
- }:
- 
- let
-@@ -27,18 +28,25 @@ in
+Changelog: https://github.com/eliben/pyelftools/blob/v0.30/CHANGES
+---
+ pkgs/development/python-modules/pyelftools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
+index 817a39cedf9e..206062b5316f 100644
+--- a/pkgs/development/python-modules/pyelftools/default.nix
++++ b/pkgs/development/python-modules/pyelftools/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "pyarrow";
--  format = "setuptools";
-   inherit (arrow-cpp) version src;
-+  pyproject = true;
+   pname = "pyelftools";
+-  version = "0.29";
++  version = "0.30";
+   format = "setuptools";
  
    disabled = pythonOlder "3.7";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "eliben";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-tPY0C5CoA9hGHeEA/KWQ1RAVT5kqMlAwuWpOSH+KJ9Y=";
++    hash = "sha256-A9etnN7G24/Gu8YlV/YDpxZV+TG2eVXGx2ZjVnA9ZD4=";
+   };
  
-   sourceRoot = "apache-arrow-${version}/python";
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml setup.py \
-+      --replace "setuptools_scm < 8.0.0" "setuptools_scm"
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     cython
-     pkg-config
-+    setuptools
-     setuptools-scm
-+    oldest-supported-numpy
-   ];
- 
-   buildInputs = [ arrow-cpp ];
+   doCheck = stdenv.hostPlatform.system == "x86_64-linux" && stdenv.hostPlatform.isGnu;

@@ -1,20 +1,15 @@
-From: "tcurdt" <tcurdt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: caddy tls internal not working
-Date: Sat, 02 Dec 2023 17:45:53 +0000
-Message-ID: <270297.c1837212972@nixpkgs.nixlore.dev>
-In-Reply-To: <270297@nixpkgs.nixlore.dev>
-References: <270297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.markdown: 3.4.4 -> 3.5.1
+Date: Sat, 02 Dec 2023 17:52:21 +0000
+Message-ID: <270311.merged.1701539541@nixpkgs.nixlore.dev>
+In-Reply-To: <270311@nixpkgs.nixlore.dev>
+References: <270311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270297#issuecomment-1837212972
-X-GitHub-Login: tcurdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270311
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, what I learned: `environment.systemPackage` will not make tit available to the service.
-
-I guess the question is whether caddy can work without installing the root cert via `caddy trust` or not.
-For dev testing I really don't care about the cert chain 😔
-
-I opened a help ticket at https://caddy.community/t/tls-internal-not-working/21856
+Merged into python-updates as 167817fe4e784929d33177e48ba6a02d3d8e2185.

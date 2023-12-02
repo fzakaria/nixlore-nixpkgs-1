@@ -1,47 +1,56 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python311Packages.cheroot: fix build with setuptools-scm>=8
-Date: Sat, 02 Dec 2023 03:28:46 +0000
-Message-ID: <271586.patch.d61a2b1ee727@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python311Packages.ruyaml: fix build with setuptools-scm>=8
+Date: Sat, 02 Dec 2023 03:28:47 +0000
+Message-ID: <271586.patch.cff232438908@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/d61a2b1ee727d172c2237be12c210ec4b5c29bc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/cff2324389085170ce39949c88901b9607fa6139
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cheroot/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ .../python-modules/ruyaml/default.nix         | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
-index 839894e1505b..89d4d69b9161 100644
---- a/pkgs/development/python-modules/cheroot/default.nix
-+++ b/pkgs/development/python-modules/cheroot/default.nix
-@@ -14,7 +14,6 @@
- , requests-toolbelt
- , requests-unixsocket
+diff --git a/pkgs/development/python-modules/ruyaml/default.nix b/pkgs/development/python-modules/ruyaml/default.nix
+index 4aa659c37a25..e5b2108831df 100644
+--- a/pkgs/development/python-modules/ruyaml/default.nix
++++ b/pkgs/development/python-modules/ruyaml/default.nix
+@@ -2,10 +2,10 @@
+ , buildPythonPackage
+ , distro
+ , fetchFromGitHub
++, fetchpatch
+ , pytestCheckHook
+ , pythonOlder
  , setuptools-scm
 -, setuptools-scm-git-archive
- , six
  }:
  
-@@ -30,9 +29,19 @@ buildPythonPackage rec {
-     hash = "sha256-WcShh3/vmWmzw8CAyqrzd+J4CRlDeFP8DTKp30CzEfA=";
+ buildPythonPackage rec {
+@@ -22,9 +22,24 @@ buildPythonPackage rec {
+     sha256 = "0gxvwry7n1gczxkjzyfrr3fammllkvnnamja4yln8xrg3n1h89al";
    };
  
-+  # remove setuptools-scm-git-archive dependency
-+  # https://github.com/cherrypy/cheroot/commit/f0c51af263e20f332c6f675aa90ec6705ae4f5d1
-+  # there is a difference between the github source and the pypi tarball source,
-+  # and it is not easy to apply patches.
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace '"setuptools_scm_git_archive>=1.1",' ""
-+    substituteInPlace setup.cfg \
-+      --replace "setuptools_scm_git_archive>=1.0" ""
-+  '';
++  patches = [
++    (fetchpatch {
++      name = "remove-setuptools-scm-git-archive-from-setupcfg.patch";
++      url = "https://github.com/pycontribs/ruyaml/commit/8922dd826cbb97b29e9826b00fb28a65d584e985.patch";
++      includes = [ "setup.cfg" ];
++      hash = "sha256-XAsORoPvYRElHswlZ4S377UwuJNCU1JuCz5iyFXoXOQ=";
++    })
++
++    # https://github.com/pycontribs/ruyaml/pull/107
++    (fetchpatch {
++      name = "remove-setuptools-scm-git-archive-from-pyproject.patch";
++      url = "https://github.com/pycontribs/ruyaml/commit/4d605bf63f799696c8ba3c1f0a0f505db0ca33ce.patch";
++      hash = "sha256-X6HWXBot5ZIo+odoSHhXMb03tgpQfRw/Ze8nFgH43ZI=";
++    })
++  ];
 +
    nativeBuildInputs = [
      setuptools-scm

@@ -1,15 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qmk on aarch64-darwin.
-Date: Sat, 02 Dec 2023 04:01:57 +0000
-Message-ID: <270986.c1837029737@nixpkgs.nixlore.dev>
-In-Reply-To: <270986@nixpkgs.nixlore.dev>
-References: <270986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdcron: fix build by correcting a C function conflict in nokogiri
+Date: Sat, 02 Dec 2023 10:35:45 +0000
+Message-ID: <270725.c1837115379@nixpkgs.nixlore.dev>
+In-Reply-To: <270725@nixpkgs.nixlore.dev>
+References: <270725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270986#issuecomment-1837029737
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270725#issuecomment-1837115379
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be the culprit? @reckenrode https://github.com/NixOS/nixpkgs/commit/299c06a0f55e02d41d26035fb0d649ae972bdc37#diff-d1246565164cb461f83e31e05da151af0dc07ee74d45fd2a56d3396739f92ee5R416
+@lovek323 @manveru 
+
+Since I started this PR as a draft and only force-pushed a final version later on, I'm not sure if you were notified correctly. The reviewers section on the PR is empty, so I thought I'd try pinging you like this separately, too. Sorry if that's spammy…

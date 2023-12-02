@@ -1,21 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update
-Date: Sat, 02 Dec 2023 20:16:13 +0000
-Message-ID: <271429.c1837244094@nixpkgs.nixlore.dev>
-In-Reply-To: <271429@nixpkgs.nixlore.dev>
-References: <271429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ytree: 2.05 -> 2.06
+Date: Sat, 02 Dec 2023 20:19:39 +0000
+Message-ID: <271469.c1837244713@nixpkgs.nixlore.dev>
+In-Reply-To: <271469@nixpkgs.nixlore.dev>
+References: <271469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271429#issuecomment-1837244094
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271469#issuecomment-1837244713
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Add them to https://github.com/nixos/nixpkgs/blob/master/pkgs/development/node-packages/overrides.nix
-> 
-> but if you need an update for anything in this, it should be moved out of nodePackages. see #229475
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I don't understand how to add these to the `overrides.nix` :thinking:
-
-Adding it using `buildNpmPackage` is turning out to be quite the pain since they are using pnpm and referencing other local packages. I might take another stab at it but for now I will just reference this branch.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3030

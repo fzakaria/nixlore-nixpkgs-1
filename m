@@ -1,15 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spandsp: fix function argument name (typo)
-Date: Fri, 01 Dec 2023 22:05:02 +0000
-Message-ID: <262842.merged.1701468302@nixpkgs.nixlore.dev>
-In-Reply-To: <262842@nixpkgs.nixlore.dev>
-References: <262842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raysession: 0.13.1 -> 0.14.2
+Date: Sat, 02 Dec 2023 09:53:04 +0000
+Message-ID: <262866.c1837106907@nixpkgs.nixlore.dev>
+In-Reply-To: <262866@nixpkgs.nixlore.dev>
+References: <262866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262842
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262866#issuecomment-1837106907
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e0464aa5062265b6e46c676dcd6afe95390a2ad.
+Result of `nixpkgs-review pr 262866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- raysession
+
+Seems to run fine, thanks!

@@ -1,31 +1,38 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gcc11: mark as bad on aarch64-darwin when building a cross-compiler
-Date: Sat, 02 Dec 2023 23:57:59 +0000
-Message-ID: <271787.patch.4a538d6b3df9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gcc{6,7,8,9,10,11}: fix cross-compiler build on x86_64-darwin
+Date: Sat, 02 Dec 2023 23:58:00 +0000
+Message-ID: <271787.patch.f2a7764cab57@nixpkgs.nixlore.dev>
 In-Reply-To: <271787@nixpkgs.nixlore.dev>
 References: <271787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271787/commits/4a538d6b3df931c87fb38b14fa1d0038d39f45e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271787/commits/f2a7764cab5799d2a68e6771679780303b5b3afa
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Building a cross-compiler fails due to register storage class specifier
+errors when building with clang 16 due to its defaulting to C++17.
+Downgrading the error allows the older cross-compilers to build.
 ---
- pkgs/development/compilers/gcc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/gcc/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-index 46b2404e99e5..de82b1795ba3 100644
+index de82b1795ba3..628b259acbd9 100644
 --- a/pkgs/development/compilers/gcc/default.nix
 +++ b/pkgs/development/compilers/gcc/default.nix
-@@ -420,6 +420,8 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
-     ;
-   } // lib.optionalAttrs (!atLeast11) {
-     badPlatforms = if !(is48 || is49) then [ "aarch64-darwin" ] else lib.platforms.darwin;
-+  } // lib.optionalAttrs is11 {
-+    badPlatforms = if targetPlatform != hostPlatform then [ "aarch64-darwin" ] else [ ];
-   };
- } // lib.optionalAttrs (!atLeast10 && stdenv.targetPlatform.isDarwin) {
-   # GCC <10 requires default cctools `strip` instead of `llvm-strip` used by Darwin bintools.
+@@ -392,7 +392,11 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+       EXTRA_LDFLAGS_FOR_TARGET
+       ;
+   } // optionalAttrs is7 {
+-    NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.cc.isClang && langFortran) "-Wno-unused-command-line-argument";
++    NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.cc.isClang && langFortran) "-Wno-unused-command-line-argument"
++      # Downgrade register storage class specifier errors to warnings when building a cross compiler from a clang stdenv.
++      + lib.optionalString (stdenv.cc.isClang && targetPlatform != hostPlatform) " -Wno-register";
++  } // optionalAttrs (!is7 && !atLeast12 && stdenv.cc.isClang && targetPlatform != hostPlatform) {
++    NIX_CFLAGS_COMPILE = "-Wno-register";
+   } // optionalAttrs (!atLeast7) {
+     inherit langJava;
+   } // optionalAttrs atLeast6 {

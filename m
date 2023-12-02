@@ -1,17 +1,15 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: add shared libs and split llvm
-Date: Sat, 02 Dec 2023 15:58:23 +0000
-Message-ID: <271379.c1837189156@nixpkgs.nixlore.dev>
-In-Reply-To: <271379@nixpkgs.nixlore.dev>
-References: <271379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eks-node-viewer: 0.5.0 -> 0.6.0
+Date: Sat, 02 Dec 2023 15:59:07 +0000
+Message-ID: <271520.merged.1701532747@nixpkgs.nixlore.dev>
+In-Reply-To: <271520@nixpkgs.nixlore.dev>
+References: <271520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271379#issuecomment-1837189156
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271520
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sequencer 
-Thanks for the information!
-I'll check if I can add that to the existing LLVM build, or add it as a new package.
+Merged into master as 2580b79ca42c46225339ad80d4d29894659e31ed.

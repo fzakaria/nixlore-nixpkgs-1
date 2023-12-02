@@ -1,63 +1,29 @@
-From: "tsandrini" <tomas.sandrini@seznam.cz>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pywalfox-native: fixup indentation
-Date: Sat, 02 Dec 2023 14:25:46 +0000
-Message-ID: <271681.patch.a988bde189a8@nixpkgs.nixlore.dev>
-In-Reply-To: <271681@nixpkgs.nixlore.dev>
-References: <271681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-meta: rename to mihomo
+Date: Sat, 02 Dec 2023 14:29:22 +0000
+Message-ID: <271658.rc1412808206@nixpkgs.nixlore.dev>
+In-Reply-To: <271658.rc1412804157@nixpkgs.nixlore.dev>
+References: <271658@nixpkgs.nixlore.dev> <271658.rc1412804157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271681/commits/a988bde189a828def4d03a83c6ba3061e2baff15
-X-GitHub-Login: tsandrini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271658#discussion_r1412808206
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes incorrect indentation (not fitting .editorconfig) introduced
-in PR 271023 (pywalfox-native: init at 2.7.4)
----
- pkgs/by-name/py/pywalfox-native/package.nix | 32 ++++++++++-----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+> diff --git a/pkgs/tools/networking/mihomo/default.nix b/pkgs/tools/networking/mihomo/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  meta = with lib; {
+> +    description = ''
+> +      A simple Python Pydantic model for Honkai: Star Rail parsed data from the Mihomo API
+> +    '';
+> +    homepage = "https://github.com/MetaCubeX/mihomo";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ oluceps ];
+> +    mainProgram = "mihomo";
 
-diff --git a/pkgs/by-name/py/pywalfox-native/package.nix b/pkgs/by-name/py/pywalfox-native/package.nix
-index e52feb2d297d..7f7884de57ec 100644
---- a/pkgs/by-name/py/pywalfox-native/package.nix
-+++ b/pkgs/by-name/py/pywalfox-native/package.nix
-@@ -1,22 +1,22 @@
- { lib, python3, fetchPypi }:
- 
- python3.pkgs.buildPythonApplication rec {
--    pname = "pywalfox-native";
--    version = "2.7.4";
-+  pname = "pywalfox-native";
-+  version = "2.7.4";
- 
--    src = fetchPypi {
--      inherit version;
--      pname = "pywalfox";
--      hash = "sha256-Wec9fic4lXT7gBY04D2EcfCb/gYoZcrYA/aMRWaA7WY=";
--    };
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "pywalfox";
-+    hash = "sha256-Wec9fic4lXT7gBY04D2EcfCb/gYoZcrYA/aMRWaA7WY=";
-+  };
- 
--    pythonImportsCheck = [ "pywalfox" ];
-+  pythonImportsCheck = [ "pywalfox" ];
- 
--    meta = with lib; {
--      homepage = "https://github.com/Frewacom/pywalfox-native";
--      description = "Native app used alongside the Pywalfox addon";
--      mainProgram = "pywalfox";
--      license = licenses.mpl20;
--      maintainers = with maintainers; [ tsandrini ];
--    };
--  }
-+  meta = with lib; {
-+    homepage = "https://github.com/Frewacom/pywalfox-native";
-+    description = "Native app used alongside the Pywalfox addon";
-+    mainProgram = "pywalfox";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ tsandrini ];
-+  };
-+}
+> Can we provide an alias for its original name `clash-meta`? This may enhance backward compatibility for legacy third-party programs or scripts.
+
+Alias added, attached a warning.

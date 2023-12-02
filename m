@@ -1,49 +1,139 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cucumber: 9.0.2 -> 9.1.0
-Date: Sat, 02 Dec 2023 11:46:18 +0000
-Message-ID: <271644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cucumber: 9.0.2 -> 9.1.0
+Date: Sat, 02 Dec 2023 11:46:19 +0000
+Message-ID: <271644.patch.4054f6a9e7c3@nixpkgs.nixlore.dev>
+In-Reply-To: <271644@nixpkgs.nixlore.dev>
+References: <271644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271644/commits/4054f6a9e7c322cea980d457ffcf89c0c12feee3
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/cucumber/cucumber-ruby/releases/tag/v9.1.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271644
-base-commit: bea9ec6d4ae820ee21bb1f8c37fd073678423180
+ pkgs/development/tools/cucumber/Gemfile.lock | 24 ++++++++++----------
+ pkgs/development/tools/cucumber/gemset.nix   | 20 ++++++++--------
+ 2 files changed, 22 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/tools/cucumber/Gemfile.lock b/pkgs/development/tools/cucumber/Gemfile.lock
+index 11d066eaea1b..56928d9368e9 100644
+--- a/pkgs/development/tools/cucumber/Gemfile.lock
++++ b/pkgs/development/tools/cucumber/Gemfile.lock
+@@ -2,12 +2,12 @@ GEM
+   remote: https://rubygems.org/
+   specs:
+     builder (3.2.4)
+-    cucumber (9.0.2)
++    cucumber (9.1.0)
+       builder (~> 3.2, >= 3.2.4)
+       cucumber-ci-environment (~> 9.2, >= 9.2.0)
+-      cucumber-core (~> 11.1, >= 11.1.0)
+-      cucumber-cucumber-expressions (~> 16.1, >= 16.1.2)
+-      cucumber-gherkin (>= 24, < 26.2.1)
++      cucumber-core (~> 12.0)
++      cucumber-cucumber-expressions (~> 17.0)
++      cucumber-gherkin (>= 24, < 27)
+       cucumber-html-formatter (~> 20.4, >= 20.4.0)
+       cucumber-messages (>= 19, < 23)
+       diff-lcs (~> 1.5, >= 1.5.0)
+@@ -15,17 +15,17 @@ GEM
+       multi_test (~> 1.1, >= 1.1.0)
+       sys-uname (~> 1.2, >= 1.2.3)
+     cucumber-ci-environment (9.2.0)
+-    cucumber-core (11.1.0)
+-      cucumber-gherkin (>= 24, < 27)
+-      cucumber-messages (>= 19, < 22)
+-      cucumber-tag-expressions (~> 4.1, >= 4.1.0)
+-    cucumber-cucumber-expressions (16.1.2)
++    cucumber-core (12.0.0)
++      cucumber-gherkin (>= 25, < 27)
++      cucumber-messages (>= 20, < 23)
++      cucumber-tag-expressions (~> 5.0, >= 5.0.4)
++    cucumber-cucumber-expressions (17.0.1)
+     cucumber-gherkin (26.2.0)
+       cucumber-messages (>= 19.1.4, < 22.1)
+     cucumber-html-formatter (20.4.0)
+       cucumber-messages (>= 18.0, < 22.1)
+-    cucumber-messages (21.0.1)
+-    cucumber-tag-expressions (4.1.0)
++    cucumber-messages (22.0.0)
++    cucumber-tag-expressions (5.0.6)
+     diff-lcs (1.5.0)
+     ffi (1.16.3)
+     mini_mime (1.1.5)
+@@ -40,4 +40,4 @@ DEPENDENCIES
+   cucumber
+ 
+ BUNDLED WITH
+-   2.4.20
++   2.4.22
+diff --git a/pkgs/development/tools/cucumber/gemset.nix b/pkgs/development/tools/cucumber/gemset.nix
+index 16d750887a3e..1f8f35f1098c 100644
+--- a/pkgs/development/tools/cucumber/gemset.nix
++++ b/pkgs/development/tools/cucumber/gemset.nix
+@@ -15,10 +15,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0hwbq5sn4hsd922j1p3a4p2404306yczgx2vqggvr20q01fzx55h";
++      sha256 = "0gmbbj4s4cv9aifks29q9w9yjcrvihcz1i8sijplwbps7334skv1";
+       type = "gem";
+     };
+-    version = "9.0.2";
++    version = "9.1.0";
+   };
+   cucumber-ci-environment = {
+     groups = ["default"];
+@@ -36,20 +36,20 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "02mrykswrxziy08fc9fjvg3l2aa6jfji2012wzh7pyamhm8pcnjb";
++      sha256 = "1ylxpganbvlzcd4picmgbs060cf0nlpkjc7lqxndyr6xaz2g99y2";
+       type = "gem";
+     };
+-    version = "11.1.0";
++    version = "12.0.0";
+   };
+   cucumber-cucumber-expressions = {
+     groups = ["default"];
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0s8bazf8bwlm0zar2316p4xxmpy44wyjnw2z6bj7zc5nl8nmyvym";
++      sha256 = "0xyvg7l2y9b9gh682z47zcf1na179n8j7bwfyahp79w8s047660b";
+       type = "gem";
+     };
+-    version = "16.1.2";
++    version = "17.0.1";
+   };
+   cucumber-gherkin = {
+     dependencies = ["cucumber-messages"];
+@@ -78,20 +78,20 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0482a63y7my0arn2bv208g401dq8525f0gwhnwaa11mhv6ph0q5i";
++      sha256 = "06d7dnixz68ivngf6qflmi6xrjshjyi85gmyjrl07pbmhqi6r2nh";
+       type = "gem";
+     };
+-    version = "21.0.1";
++    version = "22.0.0";
+   };
+   cucumber-tag-expressions = {
+     groups = ["default"];
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0v1ssg4chkahck1ddl2j1hcifm0vlcn9sb104ywshw5gyv59s9qd";
++      sha256 = "0rmbw044fdy2756ypnqray8abfxqvwrn1jhsdafdbjwihvvsk62f";
+       type = "gem";
+     };
+-    version = "4.1.0";
++    version = "5.0.6";
+   };
+   diff-lcs = {
+     groups = ["default"];

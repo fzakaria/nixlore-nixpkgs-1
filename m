@@ -1,50 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.license-expression: 30.1.1 -> 30.2.0
-Date: Sat, 02 Dec 2023 21:05:11 +0000
-Message-ID: <271708.c1837253129@nixpkgs.nixlore.dev>
-In-Reply-To: <271708@nixpkgs.nixlore.dev>
-References: <271708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadow: backport `clang-16` build fix
+Date: Sat, 02 Dec 2023 21:05:57 +0000
+Message-ID: <271756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271708#issuecomment-1837253129
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271756
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271708` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Without the change build fails on `clang-16` as:
 
-  4 packages failed to build:
+    $ nix build --impure --expr 'with import ./. {}; shadow.override { stdenv = clangStdenv; }' -L
+    ...
+    shadow> vipw.c:549:8: error: call to undeclared function 'getdef_bool'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    shadow>                         if (getdef_bool ("USE_TCB") && (NULL != user)) {
+    shadow>                             ^
 
-- python310Packages.scancode-toolkit
-- python310Packages.scancode-toolkit.dist
-- python311Packages.scancode-toolkit
-- python311Packages.scancode-toolkit.dist
+## Description of changes
 
-  25 packages built:
+## Things done
 
-- amberol
-- checkov
-- checkov.dist
-- pip-audit
-- pip-audit.dist
-- python310Packages.cyclonedx-python-lib
-- python310Packages.cyclonedx-python-lib.dist
-- python310Packages.license-expression
-- python310Packages.license-expression.dist
-- python310Packages.spdx-tools
-- python310Packages.spdx-tools.dist
-- python310Packages.tern
-- python310Packages.tern.dist
-- python311Packages.cyclonedx-python-lib
-- python311Packages.cyclonedx-python-lib.dist
-- python311Packages.license-expression
-- python311Packages.license-expression.dist
-- python311Packages.spdx-tools
-- python311Packages.spdx-tools.dist
-- python311Packages.tern
-- python311Packages.tern.dist
-- reuse
-- reuse.dist
-- sbomnix
-- sbomnix.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271756
+base-commit: 25a03498e23dbcbf7d4f1ae636a474c24e530045

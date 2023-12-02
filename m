@@ -1,51 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.zfec: 1.5.7.2 -> 1.5.7.4
-Date: Sat, 02 Dec 2023 03:27:50 +0000
-Message-ID: <271586.patch.34541266196f@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.zipp: 3.16.2 -> 3.17.0
+Date: Sat, 02 Dec 2023 03:27:51 +0000
+Message-ID: <271586.patch.a903a5c771ba@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/34541266196f6958d760e0f8ce0df625b6a6213c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/a903a5c771ba7cf71360bfaed75210f0eada67be
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zfec/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/zipp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zfec/default.nix b/pkgs/development/python-modules/zfec/default.nix
-index 12253f43d868..fc3b710919bc 100644
---- a/pkgs/development/python-modules/zfec/default.nix
-+++ b/pkgs/development/python-modules/zfec/default.nix
-@@ -1,20 +1,25 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, setuptools
- , pyutil
- , twisted
- }:
+diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
+index 1b033810b5b4..6555d172ce2e 100644
+--- a/pkgs/development/python-modules/zipp/default.nix
++++ b/pkgs/development/python-modules/zipp/default.nix
+@@ -9,14 +9,14 @@
  
- buildPythonPackage rec {
-   pname = "zfec";
--  version = "1.5.7.2";
--  format = "setuptools";
-+  version = "1.5.7.4";
-+  pyproject = true;
+ let zipp = buildPythonPackage rec {
+   pname = "zipp";
+-  version = "3.16.2";
++  version = "3.17.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-TuUZvg3MfaLohIK8/Av5d6Ql4dfoJ4z1u7uNAPiir7Y=";
-+    hash = "sha256-EGmFchj4ur5AhEOXEnIIA6Ef6RsU8gvHepak5vThER8=";
+-    hash = "sha256-68FZRqp4vWNFiZL8gew7b3sektUcNebeHDgE5zt5kUc=";
++    hash = "sha256-hOZKHCjPfpHtIHi7jMjCWcsZt2lCCWyNe4SUdpDKuvA=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [ pyutil ];
- 
-   nativeCheckInputs = [ twisted ];
+   nativeBuildInputs = [

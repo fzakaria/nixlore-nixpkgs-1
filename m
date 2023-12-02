@@ -1,51 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gevent: add some key reverse-dependencies to passthru.tests
-Date: Sat, 02 Dec 2023 12:03:22 +0000
-Message-ID: <271645.patch.0f6ba7d1a5b5@nixpkgs.nixlore.dev>
-In-Reply-To: <271645@nixpkgs.nixlore.dev>
-References: <271645@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.qtile-extras on `nixpkgs/nixos-23.11`
+Date: Sat, 02 Dec 2023 12:03:51 +0000
+Message-ID: <271610.c1837132141@nixpkgs.nixlore.dev>
+In-Reply-To: <271610@nixpkgs.nixlore.dev>
+References: <271610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271645/commits/0f6ba7d1a5b53cf132e5c3ad5d7c3f2808004948
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271610#issuecomment-1837132141
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 96cb82f81bdfa757a062729f026ef5401f9529a9)
----
- pkgs/development/python-modules/gevent/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+From what I could tell from git bisecting, this broke in commit `8dfad603247387df1df4826b8bea58efc5d012d8` (this was a merge from the staging branch)
+I'll do some more research on what exactly broke it.
 
-diff --git a/pkgs/development/python-modules/gevent/default.nix b/pkgs/development/python-modules/gevent/default.nix
-index bb534d6b9cb5..a82e6472057c 100644
---- a/pkgs/development/python-modules/gevent/default.nix
-+++ b/pkgs/development/python-modules/gevent/default.nix
-@@ -14,6 +14,12 @@
- , zope_event
- , zope_interface
- , pythonOlder
-+
-+# for passthru.tests
-+, dulwich
-+, gunicorn
-+, opentracing
-+, pika
- }:
- 
- buildPythonPackage rec {
-@@ -66,6 +72,14 @@ buildPythonPackage rec {
-     "gevent.events"
-   ];
- 
-+  passthru.tests = {
-+    inherit
-+      dulwich
-+      gunicorn
-+      opentracing
-+      pika;
-+  } // lib.filterAttrs (k: v: lib.hasInfix "gevent" k) python.pkgs;
-+
-   meta = with lib; {
-     description = "Coroutine-based networking library";
-     homepage = "http://www.gevent.org/";
+Turns out, this was the update which made python 3.11 the default, but this is not what caused the problem.
+
+The update from `python3.pkgs.stravalib` version `1.2.0` to `1.5` caused the issue.
+(`Activity.*` constants were deprecated in the `1.2.0->1.3.0` update)
+
+This could be solved by replacing `Activity.RUN` with `"Run"`
+
+However I was encountering other problems with the `Unit`s passed to `stravalib`, which passes it to `pydantic`
+
+I hope I could help, but I can't figure out how to solve this

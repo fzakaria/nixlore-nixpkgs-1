@@ -1,15 +1,15 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nix-config.drv` fails to build with nix from master
-Date: Sat, 02 Dec 2023 16:38:21 +0000
-Message-ID: <271146.c1837198073@nixpkgs.nixlore.dev>
-In-Reply-To: <271146@nixpkgs.nixlore.dev>
-References: <271146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mysql-auth: fix passwords in config files
+Date: Sat, 02 Dec 2023 16:42:19 +0000
+Message-ID: <271441.r1760922792@nixpkgs.nixlore.dev>
+In-Reply-To: <271441@nixpkgs.nixlore.dev>
+References: <271441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271146#issuecomment-1837198073
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271441#pullrequestreview-1760922792
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was finally able to check, and the PR seems to work for me. Just took ages as I had to build qemu from scratch…
+changes look good, would you mind updating the `nixosTests.auth-mysql`, which currently fails on master and in this pr?

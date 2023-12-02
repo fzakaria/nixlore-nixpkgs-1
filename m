@@ -1,74 +1,36 @@
-From: "Manuel Frischknecht" <manuel.frischknecht@gmail.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] kapacitor: fix build of embedded `libflux` dependency with current rust
-Date: Sat, 02 Dec 2023 10:26:45 +0000
-Message-ID: <271624.patch.7f706a07d27b@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] kapacitor: fix aarch64-darwin build
+Date: Sat, 02 Dec 2023 10:26:46 +0000
+Message-ID: <271624.patch.9838f429be0c@nixpkgs.nixlore.dev>
 In-Reply-To: <271624@nixpkgs.nixlore.dev>
 References: <271624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/7f706a07d27b4d44dcc55cf4c832fe8d98569214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/9838f429be0c17d14a258ba6f0edf6d884d1088d
 X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The embedded `libflux` dependency of `kapacitor` fails to build with
-more current rust tooling due to an unneeded `.clone()` call that
-is promoted into an error message by a strict linting build config.
-
-This introduces a patch that removes the offending method call.
-The issue is already resolved upstream, but even the current `kapacitor`
-version still depends on this specific version of `libflux` [1], and the
-respective git commit contains a lot of other (automated) changes [2],
-so cherry-picking the patch via a GitHub URL seems even more brittle.
-
-[1]: https://github.com/influxdata/kapacitor/blob/v1.7.1/go.mod#L26
-[2]: https://github.com/influxdata/flux/commit/e7f7023848929e16ad5bd3b41d217847bd4fd72b#diff-96572e971d9e19b54290a434debbf7db054b21c9ce19035159542756ffb8ab87
-
-(cherry picked from commit 8e6e709ca1fcdb1d3a75b117c90cce769cd6b65a)
+(cherry picked from commit 63b5de1e53849969ae404ce3502dd60ca7f53ef5)
 ---
- pkgs/servers/monitoring/kapacitor/default.nix       | 10 ++++++++++
- .../fix-linting-error-on-unneeded-clone.patch       | 13 +++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/servers/monitoring/kapacitor/fix-linting-error-on-unneeded-clone.patch
+ pkgs/servers/monitoring/kapacitor/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/servers/monitoring/kapacitor/default.nix b/pkgs/servers/monitoring/kapacitor/default.nix
-index 4adaefa053cb..663407f712f9 100644
+index 663407f712f9..fe1cf89fd2b4 100644
 --- a/pkgs/servers/monitoring/kapacitor/default.nix
 +++ b/pkgs/servers/monitoring/kapacitor/default.nix
-@@ -20,6 +20,16 @@ let
-       hash = "sha256-v9MUR+PcxAus91FiHYrMN9MbNOTWewh7MT6/t/QWQcM=";
-     };
-     patches = [
-+      # This fixes a linting error due to an unneeded call to `.clone()`
-+      # that gets enforced by a strict `deny(warnings)` build config.
-+      # This is already fixed with newer versions of `libflux`, but it
-+      # has been changed in a giant commit with a lot of autmated changes:
-+      # https://github.com/influxdata/flux/commit/e7f7023848929e16ad5bd3b41d217847bd4fd72b#diff-96572e971d9e19b54290a434debbf7db054b21c9ce19035159542756ffb8ab87
-+      #
-+      # Can be removed as soon as kapacitor depends on a newer version of `libflux`, cf:
-+      # https://github.com/influxdata/kapacitor/blob/v1.7.0/go.mod#L26
-+      ./fix-linting-error-on-unneeded-clone.patch
+@@ -92,6 +92,12 @@ buildGoModule rec {
+     rm server/server_test.go
+   '';
+ 
++  # Tests start http servers which need to bind to local addresses,
++  # but that fails in the Darwin sandbox by default unless this option is turned on
++  # Error is: panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
++  # See also https://github.com/NixOS/nix/pull/1646
++  __darwinAllowLocalNetworking = true;
 +
-       # https://github.com/influxdata/flux/pull/5273
-       # fix compile error with Rust 1.64
-       (fetchpatch {
-diff --git a/pkgs/servers/monitoring/kapacitor/fix-linting-error-on-unneeded-clone.patch b/pkgs/servers/monitoring/kapacitor/fix-linting-error-on-unneeded-clone.patch
-new file mode 100644
-index 000000000000..23391f0f4f38
---- /dev/null
-+++ b/pkgs/servers/monitoring/kapacitor/fix-linting-error-on-unneeded-clone.patch
-@@ -0,0 +1,13 @@
-+diff --git a/flux-core/src/semantic/flatbuffers/types.rs b/flux-core/src/semantic/flatbuffers/types.rs
-+index c3eecf06..9baf4070 100644
-+--- a/flux-core/src/semantic/flatbuffers/types.rs
-++++ b/flux-core/src/semantic/flatbuffers/types.rs
-+@@ -715,7 +715,7 @@ mod tests {
-+
-+     fn test_serde(expr: &'static str) {
-+         // let want = parser::parse(expr).unwrap();
-+-        let mut p = parser::Parser::new(expr.clone());
-++        let mut p = parser::Parser::new(expr);
-+
-+         let typ_expr = p.parse_type_expression();
-+         if let Err(err) = ast::check::check(ast::walk::Node::TypeExpression(&typ_expr)) {
+   meta = with lib; {
+     description = "Open source framework for processing, monitoring, and alerting on time series data";
+     homepage = "https://influxdata.com/time-series-platform/kapacitor/";

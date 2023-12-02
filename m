@@ -1,60 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deltachat-desktop: 1.42.1 -> 1.42.2
-Date: Sat, 02 Dec 2023 17:43:19 +0000
-Message-ID: <271719.patch.5dda2abb3f33@nixpkgs.nixlore.dev>
-In-Reply-To: <271719@nixpkgs.nixlore.dev>
-References: <271719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncurses: gate postFixup related to unicode support (closes #271716)
+Date: Sat, 02 Dec 2023 17:44:09 +0000
+Message-ID: <271720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271719/commits/5dda2abb3f3395c57ca7a626fb092646f6b7ba64
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271720
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deltachat/deltachat-desktop/compare/v1.42.1...v1.42.2
+## Description of changes
 
-Changelog: https://github.com/deltachat/deltachat-desktop/blob/v1.42.2/CHANGELOG.md
+Closes #271716 by gating portions of `postFixup` related to unicode support by the `unicodeSupport` boolean.
+
+This should result in no rebuilds given I was careful in editing `postFixup`, but should allow builds with `unicodeSupport = false`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- .../instant-messengers/deltachat-desktop/default.nix   | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-index a946ab60e4db..ab6b0ff5abc4 100644
---- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-@@ -23,12 +23,12 @@
- let
-   esbuild' = esbuild.override {
-     buildGoModule = args: buildGoModule (args // rec {
--      version = "0.14.54";
-+      version = "0.19.8";
-       src = fetchFromGitHub {
-         owner = "evanw";
-         repo = "esbuild";
-         rev = "v${version}";
--        hash = "sha256-qCtpy69ROCspRgPKmCV0YY/EOSWiNU/xwDblU0bQp4w=";
-+        hash = "sha256-f13YbgHFQk71g7twwQ2nSOGA0RG0YYM01opv6txRMuw=";
-       };
-       vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
-     });
-@@ -36,16 +36,16 @@ let
- in
- buildNpmPackage rec {
-   pname = "deltachat-desktop";
--  version = "1.42.1";
-+  version = "1.42.2";
- 
-   src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-desktop";
-     rev = "v${version}";
--    hash = "sha256-Ua4HN02203l2FgeMotqLjcRSEHFP/4OTrl8sPS/0C+k=";
-+    hash = "sha256-c8eK6YpxCP+Ga/VcqbbOUYuL1h4xspjglCZ1wiEAags=";
-   };
- 
--  npmDepsHash = "sha256-c9ZwShmHIoFJ2mAabKyYkYsCMXqxUf+tAS1a1/7s0qo=";
-+  npmDepsHash = "sha256-7xMSsKESK9BqQrMvxceEhsETwDFue0/viCNULtzzwGo=";
- 
-   postPatch = ''
-     test \
+GitHub: https://github.com/NixOS/nixpkgs/pull/271720
+base-commit: f8012b8090aea8c0acfd943d56460281565f9a14

@@ -1,15 +1,15 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RuneLite no longer able to use GPU (GPU/117 HD plugins fail)
-Date: Sat, 02 Dec 2023 20:12:25 +0000
-Message-ID: <271739.c1837243419@nixpkgs.nixlore.dev>
-In-Reply-To: <271739@nixpkgs.nixlore.dev>
-References: <271739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-appservice-irc: fix syscall filter
+Date: Sat, 02 Dec 2023 20:14:49 +0000
+Message-ID: <271740.c1837243846@nixpkgs.nixlore.dev>
+In-Reply-To: <271740@nixpkgs.nixlore.dev>
+References: <271740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271739#issuecomment-1837243419
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271740#issuecomment-1837243846
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry thought I had tested for this, taking a look now.
+Does this also need backporting to 23.11?

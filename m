@@ -1,48 +1,20 @@
-From: "Alvin Shen" <29553973+asian-dev@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pest-ide-tools: fix package not building on Darwin
-Date: Sat, 02 Dec 2023 16:23:21 +0000
-Message-ID: <271709.patch.e3c52566dbe4@nixpkgs.nixlore.dev>
-In-Reply-To: <271709@nixpkgs.nixlore.dev>
-References: <271709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.elaborate: fix passing `rust` (more)
+Date: Sat, 02 Dec 2023 16:23:49 +0000
+Message-ID: <271707.r1760920828@nixpkgs.nixlore.dev>
+In-Reply-To: <271707@nixpkgs.nixlore.dev>
+References: <271707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271709/commits/e3c52566dbe401ed66205d0d59ac3db6a6b24b30
-X-GitHub-Login: alven-shin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271707#pullrequestreview-1760920828
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security framework is needed to properly compile and link on MacOS
----
- pkgs/development/tools/misc/pest-ide-tools/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/tools/misc/pest-ide-tools/default.nix b/pkgs/development/tools/misc/pest-ide-tools/default.nix
-index 3398810dace4..162817c68357 100644
---- a/pkgs/development/tools/misc/pest-ide-tools/default.nix
-+++ b/pkgs/development/tools/misc/pest-ide-tools/default.nix
-@@ -1,9 +1,11 @@
- { lib
-+, stdenv
- , fetchFromGitHub
- , rustPlatform
- , nix-update-script
- , pkg-config
- , openssl
-+, darwin
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -18,7 +20,11 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-SymtMdj7QVOEiSeTjmVidejFeGK8swnM6nfT7u18URs=";
-   };
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ openssl ];
-+  buildInputs = [
-+    openssl
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.Security
-+  ];
- 
-   passthru = {
-     updateScript = nix-update-script { };
+This fixes the build of an armv7l cross NixOS for me.
+Thanks!
+
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>

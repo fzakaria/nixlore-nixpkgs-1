@@ -1,43 +1,19 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/home-assistant: fix custom lovelace module loading
-Date: Sat, 02 Dec 2023 23:54:13 +0000
-Message-ID: <271785.patch.663dbfb82d63@nixpkgs.nixlore.dev>
-In-Reply-To: <271785@nixpkgs.nixlore.dev>
-References: <271785@nixpkgs.nixlore.dev>
+Subject: Re: FreshRSS : Unable to add extensions
+Date: Sat, 02 Dec 2023 23:55:36 +0000
+Message-ID: <271721.c1837283877@nixpkgs.nixlore.dev>
+In-Reply-To: <271721@nixpkgs.nixlore.dev>
+References: <271721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271785/commits/663dbfb82d631c8fcc4b6c46a4db3760a99e1c36
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271721#issuecomment-1837283877
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-based on https://community.home-assistant.io/t/ui-lovelace-yaml-and-custom-resources/240178/4
+no its a valid feature request. no need to close it.
 
-Tested on a home-assistant server and before the card was not loaded at all.
-After this it threw an error that my config is wrong.
----
- nixos/modules/services/home-automation/home-assistant.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+so consider it equally to the functionality of [vscode extensions](https://nixos.wiki/wiki/Visual_Studio_Code#NixOS). We would have to define a way to pass additional packages to the `freshrss`-package.
 
-diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-index 54fd3e17292f..e1fe1d9f54cb 100644
---- a/nixos/modules/services/home-automation/home-assistant.nix
-+++ b/nixos/modules/services/home-automation/home-assistant.nix
-@@ -11,14 +11,12 @@ let
-   # options shown in settings.
-   # We post-process the result to add support for YAML functions, like secrets or includes, see e.g.
-   # https://www.home-assistant.io/docs/configuration/secrets/
--  filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ null ])) cfg.config or {};
-+  filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ null ])) (lib.recursiveUpdate customLovelaceModulesResources (cfg.config or {}));
-   configFile = pkgs.runCommandLocal "configuration.yaml" { } ''
-     cp ${format.generate "configuration.yaml" filteredConfig} $out
-     sed -i -e "s/'\!\([a-z_]\+\) \(.*\)'/\!\1 \2/;s/^\!\!/\!/;" $out
-   '';
--  lovelaceConfig = if (cfg.lovelaceConfig == null) then {}
--    else (lib.recursiveUpdate customLovelaceModulesResources cfg.lovelaceConfig);
--  lovelaceConfigFile = format.generate "ui-lovelace.yaml" lovelaceConfig;
-+  lovelaceConfigFile = format.generate "ui-lovelace.yaml" cfg.lovelaceConfig;
- 
-   # Components advertised by the home-assistant package
-   availableComponents = cfg.package.availableComponents;
+I have not yet done this myself yet.

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: use kde mirror everywhere
-Date: Sat, 02 Dec 2023 16:17:39 +0000
-Message-ID: <271540.c1837193707@nixpkgs.nixlore.dev>
-In-Reply-To: <271540@nixpkgs.nixlore.dev>
-References: <271540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notejot: fix build with newer vala
+Date: Sat, 02 Dec 2023 16:19:05 +0000
+Message-ID: <271543.r1760920254@nixpkgs.nixlore.dev>
+In-Reply-To: <271543@nixpkgs.nixlore.dev>
+References: <271543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271540#issuecomment-1837193707
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271543#pullrequestreview-1760920254
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed that
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

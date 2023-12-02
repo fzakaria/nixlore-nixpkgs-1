@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: set 29 as default version and remove 28
-Date: Fri, 01 Dec 2023 23:40:46 +0000
-Message-ID: <270558.c1836926814@nixpkgs.nixlore.dev>
-In-Reply-To: <270558@nixpkgs.nixlore.dev>
-References: <270558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simgrid: 3.34 -> 3.35
+Date: Sat, 02 Dec 2023 02:04:42 +0000
+Message-ID: <270695.merged.1701482682@nixpkgs.nixlore.dev>
+In-Reply-To: <270695@nixpkgs.nixlore.dev>
+References: <270695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270558#issuecomment-1836926814
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270695
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am for removing emacs 28 without backporting that removal. Next stable release of Nixpkgs it will be dead.
+Merged into master as e8ba25580a44fc45a27b114cd7972a86e96059b0.

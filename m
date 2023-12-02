@@ -1,19 +1,15 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.93 -> 0.94
-Date: Sat, 02 Dec 2023 01:58:24 +0000
-Message-ID: <271417.c1836991416@nixpkgs.nixlore.dev>
-In-Reply-To: <271417@nixpkgs.nixlore.dev>
-References: <271417@nixpkgs.nixlore.dev>
+Subject: Re: vscode: Warning: 'ozone-platform-hint' is not in the list of known options, but still passed to Electron/Chromium.
+Date: Sat, 02 Dec 2023 02:00:53 +0000
+Message-ID: <271461.c1836992039@nixpkgs.nixlore.dev>
+In-Reply-To: <271461@nixpkgs.nixlore.dev>
+References: <271461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271417#issuecomment-1836991416
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271461#issuecomment-1836992039
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271417` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- got
+Glad to help. More context about this behaviour is explained in https://github.com/NixOS/nixpkgs/pull/262343.

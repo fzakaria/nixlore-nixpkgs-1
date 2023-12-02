@@ -1,8 +1,8 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] python3.pkgs.scipy: 1.11.3 -> 1.11.4
-Date: Sat, 02 Dec 2023 02:46:41 +0000
-Message-ID: <271257.closed.1701485201@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 02:46:43 +0000
+Message-ID: <271257.reopened.1701485203@nixpkgs.nixlore.dev>
 In-Reply-To: <271257@nixpkgs.nixlore.dev>
 References: <271257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

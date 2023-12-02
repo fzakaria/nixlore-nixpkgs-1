@@ -1,21 +1,19 @@
-From: "orhnk" <orhnk@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Patching RustRover JetBrains IDE
-Date: Sat, 02 Dec 2023 20:20:20 +0000
-Message-ID: <271612.c1837244838@nixpkgs.nixlore.dev>
-In-Reply-To: <271612@nixpkgs.nixlore.dev>
-References: <271612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywalfox-native: fixup indentation
+Date: Sat, 02 Dec 2023 20:22:56 +0000
+Message-ID: <271681.r1760949866@nixpkgs.nixlore.dev>
+In-Reply-To: <271681@nixpkgs.nixlore.dev>
+References: <271681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271612#issuecomment-1837244838
-X-GitHub-Login: orhnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271681#pullrequestreview-1760949866
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem initiated because I have installed the bare product at first. (Then changed it to get patched)
-Before switching to the patched config format. I did install some plugins (e.g ideavim) which was then listed in the patchlist.
-The ideavim I'd installed before patching conflicted with the patched version so nothing did actually get patched (because the file-tree was there) so I saw some errors related to plugins I have already patched.
+Approved.
 
-So deleting the plug-ins and restrating the IDE will fix your issue.
+not sure whats up with ofborg eval, but it builds
 
-(Because the plugins I've installed before patching will get replaced by the patched versions)
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

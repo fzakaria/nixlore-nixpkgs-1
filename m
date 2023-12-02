@@ -1,40 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python312Packages.nosexcover: disable
-Date: Sat, 02 Dec 2023 03:28:11 +0000
-Message-ID: <271586.patch.120bc876bea1@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python311Packages.gitdb: relax smmap constraint
+Date: Sat, 02 Dec 2023 03:28:12 +0000
+Message-ID: <271586.patch.95752988a46f@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/120bc876bea11890ede0aa285ff3ebff15f9c958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/95752988a46f500314d32b83499b18aa3132796e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Checking runtime dependencies for gitdb-4.0.11-py3-none-any.whl
+  - smmap<6,>=3.0.1 not satisfied by version 6.0.0
 ---
- pkgs/development/python-modules/nosexcover/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/gitdb/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/nosexcover/default.nix b/pkgs/development/python-modules/nosexcover/default.nix
-index 21d11f0d6d90..19d34904739b 100644
---- a/pkgs/development/python-modules/nosexcover/default.nix
-+++ b/pkgs/development/python-modules/nosexcover/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/gitdb/default.nix b/pkgs/development/python-modules/gitdb/default.nix
+index dc6be575153c..996387f45135 100644
+--- a/pkgs/development/python-modules/gitdb/default.nix
++++ b/pkgs/development/python-modules/gitdb/default.nix
+@@ -3,6 +3,7 @@
  , fetchPypi
-+, pythonAtLeast
- , coverage
- , nose
+ , pytestCheckHook
+ , pythonOlder
++, pythonRelaxDepsHook
+ , setuptools
+ , smmap
  }:
-@@ -10,6 +11,9 @@ buildPythonPackage rec {
-   version = "1.0.11";
-   format = "setuptools";
+@@ -21,6 +22,11 @@ buildPythonPackage rec {
  
-+  # requires the imp module
-+  disabled = pythonAtLeast "3.12";
+   nativeBuildInputs = [
+     setuptools
++    pythonRelaxDepsHook
++  ];
 +
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "298c3c655da587f6cab8a666e9f4b150320032431062dea91353988d45c8b883";
++  pythonRelaxDeps = [
++    "smmap"
+   ];
+ 
+   propagatedBuildInputs = [

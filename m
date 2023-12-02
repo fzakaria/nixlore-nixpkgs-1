@@ -1,13 +1,13 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
-Date: Sat, 02 Dec 2023 22:54:39 +0000
-Message-ID: <269444.rc1412891946@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 23:04:51 +0000
+Message-ID: <269444.rc1412893035@nixpkgs.nixlore.dev>
 In-Reply-To: <269444.rc1412591211@nixpkgs.nixlore.dev>
 References: <269444@nixpkgs.nixlore.dev> <269444.rc1412591211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#discussion_r1412891946
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#discussion_r1412893035
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    # remove when updating to shotcut 23.11
 
-i think i'm just gonna keep it to 23.09.29 for now, unless the mlt pr gets merged before this one, in which case i'll update to 23.11.29
+Less PRs is better given the limited number of committers IMO - 3 PRs becomes just 1 if you update accordingly. I'd prefer to combine the `mlt` update here and close out the bot PR.

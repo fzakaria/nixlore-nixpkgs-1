@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.pkgs.timescaledb_toolkit: 1.16.0 -> 1.18.0
-Date: Sat, 02 Dec 2023 21:37:49 +0000
-Message-ID: <270909.c1837259512@nixpkgs.nixlore.dev>
-In-Reply-To: <270909@nixpkgs.nixlore.dev>
-References: <270909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbackrest: 2.48 -> 2.49
+Date: Sat, 02 Dec 2023 21:46:20 +0000
+Message-ID: <270929.r1760967948@nixpkgs.nixlore.dev>
+In-Reply-To: <270929@nixpkgs.nixlore.dev>
+References: <270929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270909#issuecomment-1837259512
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270929#pullrequestreview-1760967948
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds great !
+Approved.
+
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>

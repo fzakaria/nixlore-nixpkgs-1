@@ -1,27 +1,19 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pylint: 2.17.5 -> 3.0.1, python311Packages.astroid: 2.15.6 -> 3.0.1, nbqa: 1.7.0 -> 1.7.1
-Date: Sat, 02 Dec 2023 01:11:44 +0000
-Message-ID: <269847.rc1412692451@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 01:12:05 +0000
+Message-ID: <269847.rc1412692530@nixpkgs.nixlore.dev>
 In-Reply-To: <269847.patch.aacbfa10df52@nixpkgs.nixlore.dev>
 References: <269847@nixpkgs.nixlore.dev> <269847.patch.aacbfa10df52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269847#discussion_r1412692451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269847#discussion_r1412692530
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
-> @@ -16,16 +16,16 @@
-> [...]
-> -    repo = pname;
-> +    repo = "astroid";
->      rev = "refs/tags/v${version}";
-> -    hash = "sha256-0oNNEVD8rYGkM11nGUD+XMwE7xgk7mJIaplrAXaECFg=";
-> +    hash = "sha256-z6FmB3I3VmiIx0MSsrkvHmDVv2h3CaaeXlDG3DewGXw=";
->    };
->  
->    nativeBuildInputs = [
 
-Drop `wheel` here. It isn't required.
+Clean up the propagatedBuildInputs and remove duplicate packages from nativeCheckInputs.
+
+https://github.com/pylint-dev/astroid/blob/v3.0.1/pyproject.toml#L32-L34

@@ -1,19 +1,16 @@
-From: "r3dl3g" <r3dl3g@users.noreply.github.com>
+From: "eddyb" <eddyb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avidemux: fix missing libraries at startup
-Date: Sat, 02 Dec 2023 10:44:13 +0000
-Message-ID: <265545.r1760854950@nixpkgs.nixlore.dev>
-In-Reply-To: <265545@nixpkgs.nixlore.dev>
-References: <265545@nixpkgs.nixlore.dev>
+Subject: Re: Tracking package regressions with electron 25
+Date: Sat, 02 Dec 2023 16:01:44 +0000
+Message-ID: <265125.c1837189929@nixpkgs.nixlore.dev>
+In-Reply-To: <265125@nixpkgs.nixlore.dev>
+References: <265125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265545#pullrequestreview-1760854950
-X-GitHub-Login: r3dl3g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265125#issuecomment-1837189929
+X-GitHub-Login: eddyb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fixes the broken package
-
-Reviewed-by: r3dl3g <r3dl3g@users.noreply.github.com>
+Likely relevant:
+- https://github.com/electron/electron/issues/39449

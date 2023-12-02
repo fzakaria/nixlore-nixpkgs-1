@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notejot: fix build with newer vala
-Date: Sat, 02 Dec 2023 16:19:05 +0000
-Message-ID: <271543.r1760920254@nixpkgs.nixlore.dev>
-In-Reply-To: <271543@nixpkgs.nixlore.dev>
-References: <271543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/snmpd: init
+Date: Sat, 02 Dec 2023 16:21:12 +0000
+Message-ID: <271481.r1760920525@nixpkgs.nixlore.dev>
+In-Reply-To: <271481@nixpkgs.nixlore.dev>
+References: <271481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271543#pullrequestreview-1760920254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271481#pullrequestreview-1760920525
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,82 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python311Packages.pyzmq: fix build
-Date: Sat, 02 Dec 2023 03:28:10 +0000
-Message-ID: <271586.patch.21a8a8d05375@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python312Packages.nosexcover: disable
+Date: Sat, 02 Dec 2023 03:28:11 +0000
+Message-ID: <271586.patch.120bc876bea1@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/21a8a8d053754cb0a53d67042cf3b9099110d49b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/120bc876bea11890ede0aa285ff3ebff15f9c958
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyzmq/default.nix          | 28 +++++++++++++++++--
- 1 file changed, 25 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/nosexcover/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyzmq/default.nix b/pkgs/development/python-modules/pyzmq/default.nix
-index 88fbf7d63c05..442577fcc5e3 100644
---- a/pkgs/development/python-modules/pyzmq/default.nix
-+++ b/pkgs/development/python-modules/pyzmq/default.nix
-@@ -1,6 +1,17 @@
+diff --git a/pkgs/development/python-modules/nosexcover/default.nix b/pkgs/development/python-modules/nosexcover/default.nix
+index 21d11f0d6d90..19d34904739b 100644
+--- a/pkgs/development/python-modules/nosexcover/default.nix
++++ b/pkgs/development/python-modules/nosexcover/default.nix
+@@ -1,6 +1,7 @@
  { lib
  , buildPythonPackage
  , fetchPypi
-+, isPyPy
++, pythonAtLeast
+ , coverage
+ , nose
+ }:
+@@ -10,6 +11,9 @@ buildPythonPackage rec {
+   version = "1.0.11";
+   format = "setuptools";
+ 
++  # requires the imp module
++  disabled = pythonAtLeast "3.12";
 +
-+# build-system
-+, cython_3
-+, setuptools
-+, setuptools-scm
-+, packaging
-+, cffi
-+
-+# dependencies
-+
- , py
- , pytestCheckHook
- , python
-@@ -13,7 +24,7 @@
- buildPythonPackage rec {
-   pname = "pyzmq";
-   version = "25.1.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -22,12 +33,22 @@ buildPythonPackage rec {
-     hash = "sha256-JZwiSFtxq6zfqL95cgzXvPS50SizDqVU8BrnH9v9qiM=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+    packaging
-+  ] ++ (if isPyPy then [
-+    cffi
-+  ] else [
-+    cython_3
-+  ]);
-+
-   buildInputs = [
-     zeromq
-   ];
- 
--  propagatedBuildInputs = [
--    py
-+  propagatedBuildInputs = lib.optionals isPyPy [
-+    cffi
-   ];
- 
-   nativeCheckInputs = [
-@@ -45,6 +66,7 @@ buildPythonPackage rec {
-     # pytest.ini is missing in pypi's sdist
-     # https://github.com/zeromq/pyzmq/issues/1853#issuecomment-1592731986
-     "--asyncio-mode auto"
-+    "--ignore=$out/lib/python3.12/site-packages/zmq/tests/test_mypy.py"
-   ];
- 
-   disabledTests = [
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "298c3c655da587f6cab8a666e9f4b150320032431062dea91353988d45c8b883";

@@ -1,62 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python312Packages.future: apply patch for imp removal compat
-Date: Sat, 02 Dec 2023 03:28:13 +0000
-Message-ID: <271586.patch.6614be37273e@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python312Packages.sure: disable tests
+Date: Sat, 02 Dec 2023 03:28:14 +0000
+Message-ID: <271586.patch.8df5d6262c65@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/6614be37273ea3a9bb34198d8bb2b633749fff3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/8df5d6262c6509e75965b02898bb8c710576fc0e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+They use nose and nose requires the imp module.
 ---
- .../python-modules/future/default.nix         | 22 +++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sure/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/future/default.nix b/pkgs/development/python-modules/future/default.nix
-index 7c4a5507b540..7c6c21d4d356 100644
---- a/pkgs/development/python-modules/future/default.nix
-+++ b/pkgs/development/python-modules/future/default.nix
-@@ -1,19 +1,37 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
-+
-+# build-system
-+, setuptools
- }:
+diff --git a/pkgs/development/python-modules/sure/default.nix b/pkgs/development/python-modules/sure/default.nix
+index 55638abad003..aaa7cba6494e 100644
+--- a/pkgs/development/python-modules/sure/default.nix
++++ b/pkgs/development/python-modules/sure/default.nix
+@@ -30,6 +30,8 @@ buildPythonPackage rec {
+     six
+   ];
  
- buildPythonPackage rec {
-   pname = "future";
-   version = "0.18.3";
--
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-NKF0Nu0elml6hvnePRWjsL4B2LyN6cHf/Vn7gjTtUwc=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/PythonCharmers/python-future/commit/1901c1c347bcad603e8404b64656994eb2cc0439.patch";
-+      hash = "sha256-wUSWVs7+KTsTmEM4OkpViAjDGWqx5h0SLPIacMZCpWU=";
-+      excludes = [
-+        "build.sh"
-+        "docs/whatsnew.rst"
-+      ];
-+    })
-+  ];
++  doCheck = pythonOlder "3.12"; # nose requires imp module
 +
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   pythonImportsCheck = [
-     "future.builtins"
-     "future.moves"
+   nativeCheckInputs = [
+     nose
+   ];

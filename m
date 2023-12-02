@@ -1,57 +1,74 @@
 From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] php: add flags for static build and zend engine tweaks
-Date: Sat, 02 Dec 2023 14:19:16 +0000
-Message-ID: <271678.patch.7da500d7cbcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] frankenphp: add darwin support
+Date: Sat, 02 Dec 2023 14:19:17 +0000
+Message-ID: <271678.patch.21e686eaec7d@nixpkgs.nixlore.dev>
 In-Reply-To: <271678@nixpkgs.nixlore.dev>
 References: <271678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271678/commits/7da500d7cbcc6fbb02e021041395039a6b808e0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271678/commits/21e686eaec7d5527fa5ee22ca2d18a3ba23b106f
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/generic.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/fr/frankenphp/package.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index ba5ce5537bbb..3bea507ad0a9 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -53,7 +53,10 @@ let
-     , argon2Support ? true
-     , cgotoSupport ? false
-     , embedSupport ? false
-+    , staticSupport ? false
-     , ipv6Support ? true
-+    , zendSignalsSupport ? true
-+    , zendMaxExecutionTimersSupport ? false
-     , systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd
-     , valgrindSupport ? !stdenv.isDarwin && lib.meta.availableOn stdenv.hostPlatform valgrind
-     , ztsSupport ? apxs2Support
-@@ -236,7 +239,6 @@ let
-             # PCRE
-             ++ [ "--with-external-pcre=${pcre2.dev}" ]
+diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
+index 3bc94389d67f..3b45a425c2cf 100644
+--- a/pkgs/by-name/fr/frankenphp/package.nix
++++ b/pkgs/by-name/fr/frankenphp/package.nix
+@@ -5,6 +5,8 @@
+ , php
+ , testers
+ , frankenphp
++, darwin
++, pkg-config
+ , runCommand
+ , writeText
+ }:
+@@ -13,6 +15,9 @@ let
+   phpEmbedWithZts = php.override {
+     embedSupport = true;
+     ztsSupport = true;
++    staticSupport = stdenv.isDarwin;
++    zendSignalsSupport = false;
++    zendMaxExecutionTimersSupport = stdenv.isLinux;
+   };
+   phpUnwrapped = phpEmbedWithZts.unwrapped;
+   phpConfig = "${phpUnwrapped.dev}/bin/php-config";
+@@ -36,6 +41,7 @@ in buildGoModule rec {
+   vendorHash = "sha256-Lgj/pFtSQIgjrycajJ1zNY3ytvArmuk0E3IjsAzsNdM=";
  
--
-             # Enable sapis
-             ++ lib.optional (!cgiSupport) "--disable-cgi"
-             ++ lib.optional (!cliSupport) "--disable-cli"
-@@ -250,11 +252,14 @@ let
-             ++ lib.optional apxs2Support "--with-apxs2=${apacheHttpd.dev}/bin/apxs"
-             ++ lib.optional argon2Support "--with-password-argon2=${libargon2}"
-             ++ lib.optional cgotoSupport "--enable-re2c-cgoto"
--            ++ lib.optional embedSupport "--enable-embed"
-+            ++ lib.optional embedSupport "--enable-embed${lib.optionalString staticSupport "=static"}"
-             ++ lib.optional (!ipv6Support) "--disable-ipv6"
-             ++ lib.optional systemdSupport "--with-fpm-systemd"
-             ++ lib.optional valgrindSupport "--with-valgrind=${valgrind.dev}"
-             ++ lib.optional ztsSupport "--enable-zts"
-+            ++ lib.optional staticSupport "--enable-static"
-+            ++ lib.optional (!zendSignalsSupport) ["--disable-zend-signals"]
-+            ++ lib.optional zendMaxExecutionTimersSupport "--enable-zend-max-execution-timers"
+   buildInputs = [ phpUnwrapped ] ++ phpUnwrapped.buildInputs;
++  nativeBuildInputs = lib.optionals stdenv.isDarwin [ pkg-config darwin.cctools darwin.autoSignDarwinBinariesHook ];
  
+   subPackages = [ "frankenphp" ];
  
-             # Sendmail
+@@ -52,7 +58,15 @@ in buildGoModule rec {
+     export CGO_CFLAGS="$(${phpConfig} --includes)"
+     export CGO_LDFLAGS="-DFRANKENPHP_VERSION=${version} \
+       $(${phpConfig} --ldflags) \
+-      -Wl,--start-group $(${phpConfig} --libs) -Wl,--end-group"
++      $(${phpConfig} --libs)"
++  '' + lib.optionalString stdenv.isDarwin ''
++    # replace hard-code homebrew path
++    substituteInPlace ../frankenphp.go \
++      --replace "-L/opt/homebrew/opt/libiconv/lib" "-L${darwin.libiconv}/lib"
++
++    # remove when https://github.com/dunglas/frankenphp/pull/331 is merged and released
++    substituteInPlace ../frankenphp.go \
++      --replace "darwin pkg-config: libxml-2.0 sqlite3" "darwin pkg-config: libxml-2.0"
+   '';
+ 
+   doCheck = false;
+@@ -83,6 +97,6 @@ in buildGoModule rec {
+     license = licenses.mit;
+     mainProgram = "frankenphp";
+     maintainers = with maintainers; [ gaelreyrol ];
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }

@@ -1,106 +1,39 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] kamailio: make "modules" customiziable by overrideAttrs
-Date: Sat, 02 Dec 2023 10:25:58 +0000
-Message-ID: <271624.patch.4af6579fe510@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] kamailio: make "modules" customiziable by overrideAttrs
+Date: Sat, 02 Dec 2023 10:25:59 +0000
+Message-ID: <271624.patch.9d1ddd9068a4@nixpkgs.nixlore.dev>
 In-Reply-To: <271624@nixpkgs.nixlore.dev>
 References: <271624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/4af6579fe51088ec4165dc88cafbb2d8fc205b7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/9d1ddd9068a44a30e8021f27d7877ccfc9915e64
 X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9f3a21f0e9f2b23efce8af4a44ae968446ebcb91)
+(cherry picked from commit 231b889d799e2350a52edef0ef23a10e1fc8bf16)
 ---
- pkgs/servers/sip/kamailio/default.nix | 60 ++++++++++++++-------------
- 1 file changed, 31 insertions(+), 29 deletions(-)
+ pkgs/servers/sip/kamailio/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/servers/sip/kamailio/default.nix b/pkgs/servers/sip/kamailio/default.nix
-index 5fd4a63281c0..11a7a3346d6f 100644
+index 11a7a3346d6f..129bc9f9b515 100644
 --- a/pkgs/servers/sip/kamailio/default.nix
 +++ b/pkgs/servers/sip/kamailio/default.nix
-@@ -16,6 +16,7 @@
+@@ -16,7 +16,6 @@
  , coreutils
  , gdb
  , gnused
-+, openssl
+-, openssl
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -33,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -34,7 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
      libxml2
      mariadb-connector-c
      pcre
-+    openssl
+-    openssl
    ];
  
    nativeBuildInputs = [
-@@ -42,37 +44,37 @@ stdenv.mkDerivation (finalAttrs: {
-     flex
-   ];
- 
--  configurePhase = let
--    modules = [
--      "db_mysql"
--      "dialplan"
--      "jsonrpcc"
--      "json"
--      "lcr"
--      "presence"
--      "presence_conference"
--      "presence_dialoginfo"
--      "presence_mwi"
--      "presence_profile"
--      "presence_reginfo"
--      "presence_xml"
--      "pua"
--      "pua_bla"
--      "pua_dialoginfo"
--      "pua_json"
--      "pua_reginfo"
--      "pua_rpc"
--      "pua_usrloc"
--      "pua_xmpp"
--      "regex"
--      "rls"
--      "xcap_client"
--      "xcap_server"
--    ];
--   in ''
-+  modules = [
-+    "db_mysql"
-+    "dialplan"
-+    "jsonrpcc"
-+    "json"
-+    "lcr"
-+    "presence"
-+    "presence_conference"
-+    "presence_dialoginfo"
-+    "presence_mwi"
-+    "presence_profile"
-+    "presence_reginfo"
-+    "presence_xml"
-+    "pua"
-+    "pua_bla"
-+    "pua_dialoginfo"
-+    "pua_json"
-+    "pua_reginfo"
-+    "pua_rpc"
-+    "pua_usrloc"
-+    "pua_xmpp"
-+    "regex"
-+    "rls"
-+    "xcap_client"
-+    "xcap_server"
-+  ];
-+
-+  configurePhase = ''
-     runHook preConfigure
- 
--    make PREFIX="$out" include_modules="${lib.concatStringsSep " " modules}" cfg
-+    make PREFIX="$out" include_modules="${lib.concatStringsSep " " finalAttrs.modules}" cfg
- 
-     runHook postConfigure
-   '';

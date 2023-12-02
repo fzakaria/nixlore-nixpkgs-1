@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: 1.4.0 -> 1.4.1
-Date: Sat, 02 Dec 2023 02:19:05 +0000
-Message-ID: <271542.r1760756944@nixpkgs.nixlore.dev>
-In-Reply-To: <271542@nixpkgs.nixlore.dev>
-References: <271542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tart: 2.3.0 -> 2.4.1
+Date: Sat, 02 Dec 2023 02:21:48 +0000
+Message-ID: <271425.r1760757324@nixpkgs.nixlore.dev>
+In-Reply-To: <271425@nixpkgs.nixlore.dev>
+References: <271425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271542#pullrequestreview-1760756944
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271425#pullrequestreview-1760757324
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Changelog looks okay, demo works.
+lgtm. thanks!
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Reviewed-by: emilytrau <emilytrau@users.noreply.github.com>

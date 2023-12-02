@@ -1,23 +1,26 @@
-From: "Nexushunter" <Nexushunter@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flutter local development issues
-Date: Sat, 02 Dec 2023 19:17:01 +0000
-Message-ID: <271042.c1837232645@nixpkgs.nixlore.dev>
-In-Reply-To: <271042@nixpkgs.nixlore.dev>
-References: <271042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pywalfox-native: init at 2.7.4
+Date: Sat, 02 Dec 2023 20:13:37 +0000
+Message-ID: <271023.rc1412864069@nixpkgs.nixlore.dev>
+In-Reply-To: <271023.rc1412143646@nixpkgs.nixlore.dev>
+References: <271023@nixpkgs.nixlore.dev> <271023.rc1412143646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271042#issuecomment-1837232645
-X-GitHub-Login: Nexushunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271023#discussion_r1412864069
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately that didn't work. I set just the `flutter` package to be apart of the system packages (instead of `flutter-unwrapped` and `flutter doctor` complained about the missing dependencies for the linux toolchain:
-- cmake
-- ninja
-- pkg-config
-- clang++
+> diff --git a/pkgs/by-name/py/pywalfox-native/package.nix b/pkgs/by-name/py/pywalfox-native/package.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, python3, fetchPypi }:
+> +
+> +python3.pkgs.buildPythonApplication rec {
+> +    pname = "pywalfox-native";
 
-Once I installed those packages flutter doctor throws a complaint about missing `gtk3`. I've added that to the system packages ( `pkgs.gtk3` also and it still isn't resolved (unlike the others mentioned above).
+@AndersonTorres I've created the fixup PR #271681. I was, however, confused at first that ofborg fails with 
 
-Any thoughts here?
+`error: cannot coerce a Boolean to a string`
+
+but it seems that this happens to every PR that isnt an init or update? Atleast from what I see in other PRs. The same output happens for `nixpkgs-review pr 271681`. Hopefully this is normal behaviour I guess.

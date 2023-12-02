@@ -1,48 +1,45 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] lib2geom: pick patch from Inkscape 1.3.1
-Date: Sat, 02 Dec 2023 10:26:07 +0000
-Message-ID: <271624.patch.ed8a0d56c85d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_016/100]_inkscape:_1.3_=E2=86=92_1.3.1?=
+Date: Sat, 02 Dec 2023 10:26:08 +0000
+Message-ID: <271624.patch.20fd38001f3a@nixpkgs.nixlore.dev>
 In-Reply-To: <271624@nixpkgs.nixlore.dev>
 References: <271624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/ed8a0d56c85da0c257f61cf00565c891917c4308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/20fd38001f3a2763f3682ef4e8fe0a925728b3f9
 X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inkscape 1.3.1 updates the lib2geom submodule as follows:
+https://inkscape.org/news/2023/11/18/big-small-release-inkscape-131-is-out/
+https://media.inkscape.org/media/doc/release_notes/1.3.1/Inkscape_1.3.1.html
+https://gitlab.com/inkscape/inkscape/-/compare/INKSCAPE_1_3...INKSCAPE_1_3_1
+https://gitlab.com/inkscape/extensions/-/compare/b4b9cbbb9fbd66a3789bd0cf2b67dce154f8203f...e014a9958a5bccdb377275bee0271c4c4b05e60c
 https://gitlab.com/inkscape/lib2geom/-/compare/18fc32f9972dfaee597055b3226c5b7ef3bfbb4c...cf523857e48c87f9f6a09217bdf935fff457823d
 
-We already have the clang patch and do not care about mingw,
-let’s backport the ellipsis patch since it affects rendering:
+No build changes; lib2geom submodule, picking the patches in parent commit.
 
-https://gitlab.com/inkscape/inkscape/-/issues/4445
-(cherry picked from commit 97a745805508b7477040d0514c479644b0c1c2a1)
+(cherry picked from commit 1975237b43acf3a6e0de6b4e4c2bba44878179a5)
 ---
- pkgs/development/libraries/lib2geom/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/applications/graphics/inkscape/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/lib2geom/default.nix b/pkgs/development/libraries/lib2geom/default.nix
-index 0c97f116a0bf..98e03b2db43d 100644
---- a/pkgs/development/libraries/lib2geom/default.nix
-+++ b/pkgs/development/libraries/lib2geom/default.nix
-@@ -37,6 +37,17 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/inkscape/lib2geom/-/commit/23d9393af4bee17aeb66a3c13bdad5dbed982d08.patch";
-       hash = "sha256-LAaGMIXpDI/Wzv5E2LasW1Y2/G4ukhuEzDmFu3AzZOA=";
-     })
-+
-+    # Fix ellipses rendering near page corners.
-+    # https://gitlab.com/inkscape/lib2geom/-/issues/66
-+    (fetchpatch {
-+      url = "https://gitlab.com/inkscape/lib2geom/-/commit/039ce8d4af23a0a2a9d48eb970b321d9795dcc08.patch";
-+      hash = "sha256-JfgGrqBcYSYKcdl4Bt7vGZ4aTBPSHM6JjZ95IlzxPwI=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.com/inkscape/lib2geom/-/commit/cf523857e48c87f9f6a09217bdf935fff457823d.patch";
-+      hash = "sha256-BRg8ANHMSgoi6vt9PNbhwG1fRkzEPXb4gPTPO3sY0XE=";
-+    })
-   ];
+diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+index 85b067d9fb29..6350cec90e95 100644
+--- a/pkgs/applications/graphics/inkscape/default.nix
++++ b/pkgs/applications/graphics/inkscape/default.nix
+@@ -67,11 +67,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "inkscape";
+-  version = "1.3";
++  version = "1.3.1";
  
-   nativeBuildInputs = [
+   src = fetchurl {
+     url = "https://inkscape.org/release/inkscape-${version}/source/archive/xz/dl/inkscape-${version}.tar.xz";
+-    sha256 = "sha256-v08oawJeAWm4lIzBTVGZqbTCBNdhyJTEtISWVx7HYwc=";
++    sha256 = "sha256-Qh4ANf5bOwVKCGXcgjW+P55uLepUGQ2Sa4gKTOBbANg=";
+   };
+ 
+   # Inkscape hits the ARGMAX when linking on macOS. It appears to be

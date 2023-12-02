@@ -1,27 +1,17 @@
-From: "mgdelacroix" <mgdelacroix@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] livekit: init at 1.5.1
-Date: Sat, 02 Dec 2023 10:32:50 +0000
-Message-ID: <271503.rc1412779195@nixpkgs.nixlore.dev>
-In-Reply-To: <271503.rc1412698064@nixpkgs.nixlore.dev>
-References: <271503@nixpkgs.nixlore.dev> <271503.rc1412698064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fpdf2: init at 2.7.6
+Date: Sat, 02 Dec 2023 10:34:21 +0000
+Message-ID: <271076.c1837115142@nixpkgs.nixlore.dev>
+In-Reply-To: <271076@nixpkgs.nixlore.dev>
+References: <271076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271503#discussion_r1412779195
-X-GitHub-Login: mgdelacroix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271076#issuecomment-1837115142
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/livekit-cli/package.nix b/pkgs/by-name/li/livekit-cli/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  subPackages = [ "cmd/livekit-cli" ];
-> +
-> +  meta = with lib; {
-> +    description = "Command line interface to LiveKit";
-> +    homepage = "https://livekit.io/";
-> +    mainProgram = "livekit-cli";
-> +    license = with licenses; [ asl20 ];
-
-Thanks for the suggestion, applied and squashed into a single commit. Could you please point me to the documentation where that recommended format is described?
+I ran those tests again, which I initially marked as having hash mismatches, and it ran fine... I don't know why I was having issues in the first place.
+When I was writing it I had low battery in my laptop, so maybe that somehow influenced it (doubt it). I'll check it again later.
+I think it'll be fine as long as OfBorg/Hydra can run it.

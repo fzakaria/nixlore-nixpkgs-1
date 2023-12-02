@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: migrate to prefetch-yarn-deps
-Date: Sat, 02 Dec 2023 11:31:15 +0000
-Message-ID: <269318.c1837126052@nixpkgs.nixlore.dev>
-In-Reply-To: <269318@nixpkgs.nixlore.dev>
-References: <269318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libplacebo: 5.264.1 -> 6.338.1
+Date: Sat, 02 Dec 2023 11:52:50 +0000
+Message-ID: <269415.r1760862092@nixpkgs.nixlore.dev>
+In-Reply-To: <269415@nixpkgs.nixlore.dev>
+References: <269415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269318#issuecomment-1837126052
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269415#pullrequestreview-1760862092
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #271640
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

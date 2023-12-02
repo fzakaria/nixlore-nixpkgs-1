@@ -1,12 +1,12 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/40] mesa: depend on elfutils instead of unmaintained libelf
-Date: Sat, 02 Dec 2023 01:52:28 +0000
-Message-ID: <271568.patch.738d6f6cc5de@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/40] malt: depend on elfutils instead of unmaintained libelf
+Date: Sat, 02 Dec 2023 01:52:29 +0000
+Message-ID: <271568.patch.863a59b79ef2@nixpkgs.nixlore.dev>
 In-Reply-To: <271568@nixpkgs.nixlore.dev>
 References: <271568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/738d6f6cc5de26cb4e02a57199db71d76eb5a5c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/863a59b79ef2b8a4e3c8448962c8aa77d8d5872c
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,56 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 See nixos/nixpkgs#271473
 ---
- pkgs/development/libraries/mesa/default.nix | 22 ++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/development/tools/profiling/malt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index af5ea8d50319..e9416d4b9860 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -22,7 +22,7 @@
- , libffi
- , libomxil-bellagio
- , libva-minimal
+diff --git a/pkgs/development/tools/profiling/malt/default.nix b/pkgs/development/tools/profiling/malt/default.nix
+index 96becd49d5e5..2ba346f6f49a 100644
+--- a/pkgs/development/tools/profiling/malt/default.nix
++++ b/pkgs/development/tools/profiling/malt/default.nix
+@@ -2,9 +2,9 @@
+ , lib
+ , fetchFromGitHub
+ , cmake
+-, nodejs
 -, libelf
 +, elfutils
- , libvdpau
- , libglvnd
  , libunwind
-@@ -245,26 +245,26 @@ let
-     ++ lib.optional (vulkanLayers != [ ]) "-D vulkan-layers=${builtins.concatStringsSep "," vulkanLayers}";
++, nodejs
+ }:
  
-     buildInputs = with xorg; [
-+      elfutils
-       expat
-       glslang
--      llvmPackages.libllvm
--      libglvnd
--      xorgproto
-       libX11
-       libXext
--      libxcb
--      libXt
-       libXfixes
--      libxshmfence
-       libXrandr
--      libffi
--      libvdpau
--      libelf
-+      libXt
-       libXvMC
-+      libffi
-+      libglvnd
-       libpthreadstubs
-+      libunwind
-+      libvdpau
-+      libxcb
-+      libxshmfence
-+      llvmPackages.libllvm
-+      xorgproto
-       openssl /*or another sha1 provider*/
-       zstd
--      libunwind
-       python3Packages.python # for shebang
-     ] ++ lib.optionals haveWayland [ wayland wayland-protocols ]
-     ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal udev lm_sensors ]
+ stdenv.mkDerivation rec {
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ libelf libunwind ];
++  buildInputs = [ elfutils libunwind ];
+ 
+   meta = with lib; {
+     description = "Memory tool to find where you allocate your memory";

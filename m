@@ -1,42 +1,54 @@
-From: "Lorenz Brun" <lorenz@brun.one>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernel: enable support for MT798X
-Date: Sat, 02 Dec 2023 02:29:07 +0000
-Message-ID: <271574.patch.5d2504d224c3@nixpkgs.nixlore.dev>
-In-Reply-To: <271574@nixpkgs.nixlore.dev>
-References: <271574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] update-python-libraries: various improvements
+Date: Sat, 02 Dec 2023 02:31:17 +0000
+Message-ID: <271575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271574/commits/5d2504d224c3e9053cb74ded47a61b210b80aa6e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271575
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds two kernel config settings, one to make MediaTek network
-modules visible (so the modules get built) and one to support the
-SoC-integrated MT7915E variant in the module.
+## Description of changes
 
-This gets the MT798X series of SoCs working with a stock NixOS kernel.
+The update script has gained the following new features:
 
-(cherry picked from commit 4915a2e7821a29dd68dcdfe8de4ab16653acd69b)
+- don't update packages with `cargoDeps`, which we cannot handle
+- add the changelog to the commit message, if `meta.changelog` exists
+- quiet nix stderr output
+- reformatted with black/isort
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 2954ee8f78b9..4b38ffc5069c 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -275,6 +275,12 @@ let
-       INFINIBAND = module;
-       INFINIBAND_IPOIB = module;
-       INFINIBAND_IPOIB_CM = yes;
-+    } // optionalAttrs (stdenv.hostPlatform.system == "aarch64-linux") {
-+      # Not enabled by default, hides modules behind it
-+      NET_VENDOR_MEDIATEK = yes;
-+      # Enable SoC interface for MT7915 module, required for MT798X.
-+      MT7986_WMAC = whenBetween "5.18" "6.6" yes;
-+      MT798X_WMAC = whenAtLeast "6.6" yes;
-     };
- 
-     wireless = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/271575
+base-commit: 1e8a99adc3d299eea2812e6e3623dba3682a3813

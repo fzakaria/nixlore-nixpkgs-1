@@ -1,38 +1,20 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vsce: 2.21.1 -> 2.22.0
-Date: Sat, 02 Dec 2023 11:30:55 +0000
-Message-ID: <271638.patch.6069c24427a9@nixpkgs.nixlore.dev>
-In-Reply-To: <271638@nixpkgs.nixlore.dev>
-References: <271638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] element-desktop: migrate to prefetch-yarn-deps
+Date: Sat, 02 Dec 2023 11:31:02 +0000
+Message-ID: <271639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271638/commits/6069c24427a965ef4842434566231c4bc9af74e0
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271639
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/vsce/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #269318.
 
-diff --git a/pkgs/development/tools/vsce/default.nix b/pkgs/development/tools/vsce/default.nix
-index caddb568c65f..911ee57a6932 100644
---- a/pkgs/development/tools/vsce/default.nix
-+++ b/pkgs/development/tools/vsce/default.nix
-@@ -12,13 +12,13 @@
- 
- buildNpmPackage rec {
-   pname = "vsce";
--  version = "2.21.1";
-+  version = "2.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "vscode-vsce";
-     rev = "v${version}";
--    hash = "sha256-cFqjoWQu/6cvbT1vxReERybuKpeL4LCVl5qhvSwr6fs=";
-+    hash = "sha256-zpZ/PsqZ9yRDKTXkSrcBgSxYer7JdjNZqsseHwfzkEY=";
-   };
- 
-   npmDepsHash = "sha256-Difk9a9TYmfwzP9SawEuaxm7iHVjdfO+FxFCE7aEMzM=";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271639
+base-commit: c72d4d8058f9e27ac6acf59c7fa691c5090ff3e7

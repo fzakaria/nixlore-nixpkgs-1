@@ -1,41 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.adafruit-platformdetect: 3.54.0 -> 3.56.0
-Date: Sat, 02 Dec 2023 21:04:40 +0000
-Message-ID: <271755.patch.a6844e11a39b@nixpkgs.nixlore.dev>
-In-Reply-To: <271755@nixpkgs.nixlore.dev>
-References: <271755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.license-expression: 30.1.1 -> 30.2.0
+Date: Sat, 02 Dec 2023 21:05:11 +0000
+Message-ID: <271708.c1837253129@nixpkgs.nixlore.dev>
+In-Reply-To: <271708@nixpkgs.nixlore.dev>
+References: <271708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271755/commits/a6844e11a39b5815f6a670749fb07161847a070f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271708#issuecomment-1837253129
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/adafruit/Adafruit_Python_PlatformDetect/releases/tag/3.56.0
----
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 271708` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index 97966e6bb33e..080717e1a2cc 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "adafruit-platformdetect";
--  version = "3.54.0";
-+  version = "3.56.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Adafruit-PlatformDetect";
-     inherit version;
--    hash = "sha256-P+f7eBqD0/KIEry/807dQQCvtokB2cYu4i0H6CTYIWg=";
-+    hash = "sha256-PApfNjW7sfVmYT0NcEKs5MZJG65P7WQ5WVpQuOj8EV4=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+  4 packages failed to build:
+
+- python310Packages.scancode-toolkit
+- python310Packages.scancode-toolkit.dist
+- python311Packages.scancode-toolkit
+- python311Packages.scancode-toolkit.dist
+
+  25 packages built:
+
+- amberol
+- checkov
+- checkov.dist
+- pip-audit
+- pip-audit.dist
+- python310Packages.cyclonedx-python-lib
+- python310Packages.cyclonedx-python-lib.dist
+- python310Packages.license-expression
+- python310Packages.license-expression.dist
+- python310Packages.spdx-tools
+- python310Packages.spdx-tools.dist
+- python310Packages.tern
+- python310Packages.tern.dist
+- python311Packages.cyclonedx-python-lib
+- python311Packages.cyclonedx-python-lib.dist
+- python311Packages.license-expression
+- python311Packages.license-expression.dist
+- python311Packages.spdx-tools
+- python311Packages.spdx-tools.dist
+- python311Packages.tern
+- python311Packages.tern.dist
+- reuse
+- reuse.dist
+- sbomnix
+- sbomnix.dist

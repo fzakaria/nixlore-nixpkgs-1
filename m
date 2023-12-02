@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-23.11] librewolf-unwrapped: 119.0.1-1 -> 120.0-1
-Date: Sat, 02 Dec 2023 19:52:46 +0000
-Message-ID: <271364.c1837239463@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 19:52:47 +0000
+Message-ID: <271364.c1837239464@nixpkgs.nixlore.dev>
 In-Reply-To: <271364@nixpkgs.nixlore.dev>
 References: <271364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271364#issuecomment-1837239463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271364#issuecomment-1837239464
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

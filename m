@@ -1,49 +1,93 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.lspce: unstable-2023-10-30 -> unstable-2023-12-01
-Date: Sat, 02 Dec 2023 23:33:44 +0000
-Message-ID: <271779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.lspce: unstable-2023-10-30 -> unstable-2023-12-01
+Date: Sat, 02 Dec 2023 23:33:45 +0000
+Message-ID: <271779.patch.abe696495262@nixpkgs.nixlore.dev>
+In-Reply-To: <271779@nixpkgs.nixlore.dev>
+References: <271779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271779/commits/abe69649526224d9dcd95260f0ee519f9f74baec
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/zbelial/lspce/compare/34c59787bcdbf414c92d9b3bf0a0f5306cb98d64...1958b6fcdfb6288aa17fa42360315d6c4aa85991
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271779
-base-commit: 4487f72c5d527dca200627c1ca8e0d8952d06419
+ .../manual-packages/lspce/default.nix         | 31 +++++++------------
+ 1 file changed, 12 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/default.nix
+index 29157c802411..67b1b600390e 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/default.nix
+@@ -9,13 +9,13 @@
+ }:
+ 
+ let
+-  version = "unstable-2023-10-30";
++  version = "unstable-2023-12-01";
+ 
+   src = fetchFromGitHub {
+     owner = "zbelial";
+     repo = "lspce";
+-    rev = "34c59787bcdbf414c92d9b3bf0a0f5306cb98d64";
+-    hash = "sha256-kUHGdeJo2zXA410FqXGclgXmgWrll30Zv8fSprcmnIo=";
++    rev = "1958b6fcdfb6288aa17fa42360315d6c4aa85991";
++    hash = "sha256-HUIRm1z6xNJWgX7ykujzniBrOTh76D3dJHrm0LR3nuQ=";
+   };
+ 
+   meta = {
+@@ -30,17 +30,19 @@ let
+     inherit version src meta;
+     pname = "lspce-module";
+ 
+-    cargoHash = "sha256-eqSromwJrFhtJWedDVJivfbKpAtSFEtuCP098qOxFgI=";
++    cargoHash = "sha256-qMLwdZwqrK7bPXL1bIbOqM7xQPpeiO8FDoje0CEJeXQ=";
+ 
+     checkFlags = [
+       # flaky test
+       "--skip=msg::tests::serialize_request_with_null_params"
+     ];
+ 
+-    postFixup = ''
++    postInstall = ''
++      mkdir -p $out/share/emacs/site-lisp
+       for f in $out/lib/*; do
+-        mv $f $out/lib/lspce-module.''${f##*.}
++        mv $f $out/share/emacs/site-lisp/lspce-module.''${f##*.}
+       done
++      rmdir $out/lib
+     '';
+   };
+ in
+@@ -48,25 +50,16 @@ trivialBuild rec {
+   inherit version src meta;
+   pname = "lspce";
+ 
+-  preBuild = ''
+-    ln -s ${lspce-module}/lib/lspce-module* .
+-
+-    # Fix byte-compilation
+-    substituteInPlace lspce-util.el \
+-      --replace "(require 'yasnippet)" "(require 'yasnippet)(require 'url-util)"
+-    substituteInPlace lspce-calltree.el \
+-      --replace "(require 'compile)" "(require 'compile)(require 'cl-lib)"
+-  '';
+-
+   buildInputs = propagatedUserEnvPkgs;
+ 
+   propagatedUserEnvPkgs = [
+     f
+     markdown-mode
+     yasnippet
++    lspce-module
+   ];
+ 
+-  postInstall = ''
+-    install lspce-module* $LISPDIR
+-  '';
++  passthru = {
++    inherit lspce-module;
++  };
+ }

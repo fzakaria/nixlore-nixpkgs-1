@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gojq: 0.12.13 -> 0.12.14
-Date: Sat, 02 Dec 2023 04:47:45 +0000
-Message-ID: <271517.merged.1701492465@nixpkgs.nixlore.dev>
-In-Reply-To: <271517@nixpkgs.nixlore.dev>
-References: <271517@nixpkgs.nixlore.dev>
+Subject: Re: vscode: Warning: 'ozone-platform-hint' is not in the list of known options, but still passed to Electron/Chromium.
+Date: Sat, 02 Dec 2023 04:48:01 +0000
+Message-ID: <271461.c1837039057@nixpkgs.nixlore.dev>
+In-Reply-To: <271461@nixpkgs.nixlore.dev>
+References: <271461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271517
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271461#issuecomment-1837039057
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdbb0583170589677d0972a5102a9ec33c396398.
+oh wow, sorry, didn't see...

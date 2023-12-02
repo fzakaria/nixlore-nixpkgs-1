@@ -1,16 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "adtya" <adtya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] powerdns-admin: fix build
-Date: Sat, 02 Dec 2023 16:11:01 +0000
-Message-ID: <264232.c1837192192@nixpkgs.nixlore.dev>
-In-Reply-To: <264232@nixpkgs.nixlore.dev>
-References: <264232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smc-manjari: init at 2.200
+Date: Sat, 02 Dec 2023 18:02:09 +0000
+Message-ID: <264540.c1837217175@nixpkgs.nixlore.dev>
+In-Reply-To: <264540@nixpkgs.nixlore.dev>
+References: <264540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264232#issuecomment-1837192192
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264540#issuecomment-1837217175
+X-GitHub-Login: adtya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally got around to update this PR. Now using patch files instead of search-and-replace (see the two new commits).
-I tried again, but it seems like flask-seasurf does not support pytest.
+@FliegendeWurst can you approve this?

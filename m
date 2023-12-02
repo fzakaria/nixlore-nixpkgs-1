@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: use kde mirror everywhere
-Date: Sat, 02 Dec 2023 09:36:58 +0000
-Message-ID: <271540.c1837104013@nixpkgs.nixlore.dev>
-In-Reply-To: <271540@nixpkgs.nixlore.dev>
-References: <271540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos-anywhere: 1.0.0 -> 1.1.0
+Date: Sat, 02 Dec 2023 09:42:34 +0000
+Message-ID: <271535.r1760847747@nixpkgs.nixlore.dev>
+In-Reply-To: <271535@nixpkgs.nixlore.dev>
+References: <271535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271540#issuecomment-1837104013
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271535#pullrequestreview-1760847747
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eval is broken :(
+Approved.
+
+Small update with a few important bug fixes, but nothing breaking
+
+Reviewed-by: phaer <phaer@users.noreply.github.com>

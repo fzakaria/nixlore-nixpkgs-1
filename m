@@ -1,43 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python311Packages.pyelftools: 0.29 -> 0.30
-Date: Sat, 02 Dec 2023 03:29:10 +0000
-Message-ID: <271586.patch.e60b8c52391a@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python311Packages.rpds-py: 0.10.3 -> 0.10.6
+Date: Sat, 02 Dec 2023 03:29:11 +0000
+Message-ID: <271586.patch.bec91aecdf42@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/e60b8c52391ad4820be111c5a9da8af7f8a90616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/bec91aecdf42ec6e4d8765b9f8ee8eddaf970144
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/eliben/pyelftools/compare/v0.29...v0.30
-
-Changelog: https://github.com/eliben/pyelftools/blob/v0.30/CHANGES
 ---
- pkgs/development/python-modules/pyelftools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/rpds-py/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
-index 817a39cedf9e..206062b5316f 100644
---- a/pkgs/development/python-modules/pyelftools/default.nix
-+++ b/pkgs/development/python-modules/pyelftools/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/rpds-py/default.nix b/pkgs/development/python-modules/rpds-py/default.nix
+index 6cd3f5dea28e..b86ed00e3594 100644
+--- a/pkgs/development/python-modules/rpds-py/default.nix
++++ b/pkgs/development/python-modules/rpds-py/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "pyelftools";
--  version = "0.29";
-+  version = "0.30";
-   format = "setuptools";
+   pname = "rpds-py";
+-  version = "0.10.3";
++  version = "0.10.6";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "eliben";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-tPY0C5CoA9hGHeEA/KWQ1RAVT5kqMlAwuWpOSH+KJ9Y=";
-+    hash = "sha256-A9etnN7G24/Gu8YlV/YDpxZV+TG2eVXGx2ZjVnA9ZD4=";
+   disabled = pythonOlder "3.8";
+@@ -20,13 +20,13 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "rpds_py";
+     inherit version;
+-    hash = "sha256-/MHrt1YaPiSmWI98be0V2ArsIsZqBwx1dVm1exf/0cs=";
++    hash = "sha256-TOWnCNZajb83SNJHS1gNYGsbn5G1xqsqMW4LDPekulA=";
    };
  
-   doCheck = stdenv.hostPlatform.system == "x86_64-linux" && stdenv.hostPlatform.isGnu;
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-iWy6BHVsKsZB0SVrh3CVhryaavk4gAQVvRdu9xBiDRg=";
++    hash = "sha256-8bXCTrZErdE7JhuoudU/4dDndCMwvjy2a+2IY0DWDzg=";
+   };
+ 
+   nativeBuildInputs = [

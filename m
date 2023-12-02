@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tests.fetchtorrent: add license
-Date: Sat, 02 Dec 2023 10:32:26 +0000
-Message-ID: <271562.merged.1701513146@nixpkgs.nixlore.dev>
-In-Reply-To: <271562@nixpkgs.nixlore.dev>
-References: <271562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-scarlett-gui: 0.3.2 -> 0.3.3
+Date: Sat, 02 Dec 2023 10:39:18 +0000
+Message-ID: <271618.r1760854058@nixpkgs.nixlore.dev>
+In-Reply-To: <271618@nixpkgs.nixlore.dev>
+References: <271618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271562
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271618#pullrequestreview-1760854058
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f742f2795a2372b55cd2693803061109d2dc26b0.
+Approved.
+
+LGTM
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

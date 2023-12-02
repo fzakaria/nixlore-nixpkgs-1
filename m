@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: sphinx disable test that is flaky on hydra
-Date: Sat, 02 Dec 2023 15:48:55 +0000
-Message-ID: <271525.c1837186963@nixpkgs.nixlore.dev>
-In-Reply-To: <271525@nixpkgs.nixlore.dev>
-References: <271525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: add libglvnd to runtimeDependencies
+Date: Sat, 02 Dec 2023 15:53:05 +0000
+Message-ID: <271352.r1760916489@nixpkgs.nixlore.dev>
+In-Reply-To: <271352@nixpkgs.nixlore.dev>
+References: <271352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271525#issuecomment-1837186963
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271352#pullrequestreview-1760916489
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In which case I'd prefer if you kept that disabled test downstream.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

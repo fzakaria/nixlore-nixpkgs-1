@@ -1,28 +1,20 @@
-From: "kirikaza" <kirikaza@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.qtile-extras on `nixpkgs/nixos-23.11`
-Date: Sat, 02 Dec 2023 20:33:05 +0000
-Message-ID: <271610.c1837247382@nixpkgs.nixlore.dev>
-In-Reply-To: <271610@nixpkgs.nixlore.dev>
-References: <271610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/matrix-appservice-irc: fix syscall filter
+Date: Sat, 02 Dec 2023 20:33:08 +0000
+Message-ID: <271745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271610#issuecomment-1837247382
-X-GitHub-Login: kirikaza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271745
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now we can disable tests for the strava widget. I don't think there many Strava users who set up qtile-extras on new NixOS 23.11 :)
+Bot-based backport to `release-23.11`, triggered by a label in #271740.
 
-Workaround for configuration.nix:
-```
-services.xserver.windowManager.qtile = {
-    ...
-    extraPackages = python3Packages: with python3Packages; [
-       ...
-        (qtile-extras.overridePythonAttrs(old: { disabledTestPaths = [ "test/widget/test_strava.py" ]; }))
-    ];
-};
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-I drafted a patch suggesting the same for the distribution definition --- #271753 . Probably, the PR doesn't fit contributing rules so if you agree with the solution I would appreciate your aid to let PR reach the repo :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271745
+base-commit: 933d7dc155096e7575d207be6fb7792bc9f34f6d

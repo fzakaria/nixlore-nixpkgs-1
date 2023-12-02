@@ -1,15 +1,21 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mysql-auth: fix passwords in config files
-Date: Sat, 02 Dec 2023 20:09:10 +0000
-Message-ID: <271441.c1837242800@nixpkgs.nixlore.dev>
-In-Reply-To: <271441@nixpkgs.nixlore.dev>
-References: <271441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update
+Date: Sat, 02 Dec 2023 20:16:13 +0000
+Message-ID: <271429.c1837244094@nixpkgs.nixlore.dev>
+In-Reply-To: <271429@nixpkgs.nixlore.dev>
+References: <271429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271441#issuecomment-1837242800
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271429#issuecomment-1837244094
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libnss-mysql pam_mysql
+> Add them to https://github.com/nixos/nixpkgs/blob/master/pkgs/development/node-packages/overrides.nix
+> 
+> but if you need an update for anything in this, it should be moved out of nodePackages. see #229475
+
+I don't understand how to add these to the `overrides.nix` :thinking:
+
+Adding it using `buildNpmPackage` is turning out to be quite the pain since they are using pnpm and referencing other local packages. I might take another stab at it but for now I will just reference this branch.

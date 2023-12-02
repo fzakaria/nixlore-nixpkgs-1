@@ -1,15 +1,15 @@
 From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ycmd: unstable-2022-08-15 -> unstable-2023-11-06
-Date: Sat, 02 Dec 2023 02:16:11 +0000
-Message-ID: <271169.merged.1701483371@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 02:16:16 +0000
+Message-ID: <271169.c1836996912@nixpkgs.nixlore.dev>
 In-Reply-To: <271169@nixpkgs.nixlore.dev>
 References: <271169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271169#issuecomment-1836996912
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ee54c174ee8195eb2008fa2199458d40527b91f.
+Thanks!

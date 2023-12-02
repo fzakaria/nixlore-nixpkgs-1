@@ -1,65 +1,27 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asn1editor: init at 0.8.0
-Date: Sat, 02 Dec 2023 10:20:28 +0000
-Message-ID: <271622.patch.55fa0edfb6e1@nixpkgs.nixlore.dev>
-In-Reply-To: <271622@nixpkgs.nixlore.dev>
-References: <271622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyunpack: fix build
+Date: Sat, 02 Dec 2023 10:23:24 +0000
+Message-ID: <271611.rc1412777834@nixpkgs.nixlore.dev>
+In-Reply-To: <271611.patch.e3a3e517080d@nixpkgs.nixlore.dev>
+References: <271611@nixpkgs.nixlore.dev> <271611.patch.e3a3e517080d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271622/commits/55fa0edfb6e108f4e822ee4a9f311d85dc338a96
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271611#discussion_r1412777834
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python based editor for ASN.1 encoded data.
+> diff --git a/pkgs/development/python-modules/pyunpack/default.nix b/pkgs/development/python-modules/pyunpack/default.nix
+> @@ -1,16 +1,18 @@
+> [...]
+> +, cabextract
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "pyunpack";
+>    version = "0.3";
+> -  format = "setuptools";
+> +  pyformat = true;
 
-https://github.com/Futsch1/asn1editor
----
- pkgs/by-name/as/asn1editor/package.nix | 37 ++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/as/asn1editor/package.nix
-
-diff --git a/pkgs/by-name/as/asn1editor/package.nix b/pkgs/by-name/as/asn1editor/package.nix
-new file mode 100644
-index 000000000000..a85d8f53fe6d
---- /dev/null
-+++ b/pkgs/by-name/as/asn1editor/package.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "asn1editor";
-+  version = "0.8.0";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "Futsch1";
-+    repo = "asn1editor";
-+    rev = "v${version}";
-+    hash = "sha256-mgluhC2DMS4OyS/BoWqBdVf7GcxquOtOKTHZ/hbiHQM=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    asn1tools
-+    coverage
-+    wxPython_4_2
-+  ];
-+
-+  pythonImportsCheck = [ "asn1editor" ];
-+
-+  # Tests fail in sandbox, e.g.
-+  # "SystemExit: Unable to access the X Display, is $DISPLAY set properly?"
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Python based editor for ASN.1 encoded data";
-+    homepage = "https://github.com/Futsch1/asn1editor";
-+    license = licenses.mit;
-+    mainProgram = "asn1editor";
-+    maintainers = with maintainers; [ bjornfor ];
-+  };
-+}
+what is `pyformat`?  it doesn't seem to exist in nixpkgs.

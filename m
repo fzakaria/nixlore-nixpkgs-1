@@ -1,32 +1,52 @@
-From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/matrix-appservice-irc: fix syscall filter
-Date: Sat, 02 Dec 2023 20:08:41 +0000
-Message-ID: <271740.patch.dffba1404316@nixpkgs.nixlore.dev>
-In-Reply-To: <271740@nixpkgs.nixlore.dev>
-References: <271740@nixpkgs.nixlore.dev>
+Subject: claws-mail: plugins fail to load after update
+Date: Sat, 02 Dec 2023 20:10:09 +0000
+Message-ID: <271741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271740/commits/dffba14043168d767a12ff86c39464b8503d3d29
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271741
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pre-start script requires @chown; the service fails without it.
----
- nixos/modules/services/matrix/appservice-irc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+claws-mail saves the enabled plugins into its configuration under ~/.claws-mail/clawsrc. It does that by saving the absolute paths to the shared libraries which implement the plugins. Due to that claws-mail continues to use the plugins from a previous derivation, after installing a new claws-mail derivation, e.g. due to updates.
 
-diff --git a/nixos/modules/services/matrix/appservice-irc.nix b/nixos/modules/services/matrix/appservice-irc.nix
-index d153ffc2ace8..c79cd799b4d0 100644
---- a/nixos/modules/services/matrix/appservice-irc.nix
-+++ b/nixos/modules/services/matrix/appservice-irc.nix
-@@ -214,7 +214,7 @@ in {
-         RestrictRealtime = true;
-         PrivateMounts = true;
-         SystemCallFilter = [
--          "@system-service @pkey"
-+          "@system-service @pkey @chown"
-           "~@privileged @resources"
-         ];
-         SystemCallArchitectures = "native";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install claws-mail from 23.05 branch
+2. Start claws-mail and enable a few plugins
+3. Install claws-mail from 23.11 branch or unstable
+4. Make sure to delete the old derivation from 23.05
+5. Start claws-mail
+6. claws-mail fails to load plugins.
+
+### Expected behavior
+Claws Mail uses the plugins from the same derivation
+
+### Notify maintainers
+@fpletz @globin @orivej @oxzi @ajs124
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.63, NixOS, 24.05 (Uakari), 24.05.20231129.e92039b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - channels(madmaurice): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271741

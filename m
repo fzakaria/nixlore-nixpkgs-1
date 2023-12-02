@@ -1,16 +1,15 @@
-From: "eddyb" <eddyb@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian does not work with Electron 25 with `NIXOS_OZONE_WL`
-Date: Sat, 02 Dec 2023 16:01:30 +0000
-Message-ID: <263764.c1837189864@nixpkgs.nixlore.dev>
-In-Reply-To: <263764@nixpkgs.nixlore.dev>
-References: <263764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osinfo-db-tools: 1.10.0 -> 1.11.0
+Date: Sat, 02 Dec 2023 18:23:45 +0000
+Message-ID: <263953.merged.1701541425@nixpkgs.nixlore.dev>
+In-Reply-To: <263953@nixpkgs.nixlore.dev>
+References: <263953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263764#issuecomment-1837189864
-X-GitHub-Login: eddyb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263953
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Likely relevant:
-- https://github.com/electron/electron/issues/39449
+Merged into master as c36d884e6aafc55f1ce06cfef41f702cb16ece6f.

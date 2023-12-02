@@ -1,17 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mysql-auth: fix passwords in config files
-Date: Sat, 02 Dec 2023 21:33:18 +0000
-Message-ID: <271441.r1760965256@nixpkgs.nixlore.dev>
-In-Reply-To: <271441@nixpkgs.nixlore.dev>
-References: <271441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexus: 3.52.0-01 -> 3.62.0-01
+Date: Sat, 02 Dec 2023 21:36:22 +0000
+Message-ID: <271120.c1837259251@nixpkgs.nixlore.dev>
+In-Reply-To: <271120@nixpkgs.nixlore.dev>
+References: <271120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271441#pullrequestreview-1760965256
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271120#issuecomment-1837259251
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+Nice! Great job in moving this to building from source. Looking at the change, how is the yarn lock v1 generated? Are you considering automating this process through an update script so that we get "free" updates for that too?

@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/home-assistant: fix custom lovelace module loading
-Date: Sat, 02 Dec 2023 23:54:12 +0000
-Message-ID: <271785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/home-assistant: fix custom lovelace module loading
+Date: Sat, 02 Dec 2023 23:54:13 +0000
+Message-ID: <271785.patch.663dbfb82d63@nixpkgs.nixlore.dev>
+In-Reply-To: <271785@nixpkgs.nixlore.dev>
+References: <271785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271785/commits/663dbfb82d631c8fcc4b6c46a4db3760a99e1c36
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 based on https://community.home-assistant.io/t/ui-lovelace-yaml-and-custom-resources/240178/4
 
-Tested on a home-assistant server and before the card was not loaded at all. After this it threw an error that my config is wrong.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Tested on a home-assistant server and before the card was not loaded at all.
+After this it threw an error that my config is wrong.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271785
-base-commit: d71187cf338e837642a46e143b42559c03f835df
+ nixos/modules/services/home-automation/home-assistant.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+index 54fd3e17292f..e1fe1d9f54cb 100644
+--- a/nixos/modules/services/home-automation/home-assistant.nix
++++ b/nixos/modules/services/home-automation/home-assistant.nix
+@@ -11,14 +11,12 @@ let
+   # options shown in settings.
+   # We post-process the result to add support for YAML functions, like secrets or includes, see e.g.
+   # https://www.home-assistant.io/docs/configuration/secrets/
+-  filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ null ])) cfg.config or {};
++  filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ null ])) (lib.recursiveUpdate customLovelaceModulesResources (cfg.config or {}));
+   configFile = pkgs.runCommandLocal "configuration.yaml" { } ''
+     cp ${format.generate "configuration.yaml" filteredConfig} $out
+     sed -i -e "s/'\!\([a-z_]\+\) \(.*\)'/\!\1 \2/;s/^\!\!/\!/;" $out
+   '';
+-  lovelaceConfig = if (cfg.lovelaceConfig == null) then {}
+-    else (lib.recursiveUpdate customLovelaceModulesResources cfg.lovelaceConfig);
+-  lovelaceConfigFile = format.generate "ui-lovelace.yaml" lovelaceConfig;
++  lovelaceConfigFile = format.generate "ui-lovelace.yaml" cfg.lovelaceConfig;
+ 
+   # Components advertised by the home-assistant package
+   availableComponents = cfg.package.availableComponents;

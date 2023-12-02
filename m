@@ -1,37 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_02/12]_evolution:_3.50.1_=E2=86=92_3.50.2?=
-Date: Sat, 02 Dec 2023 14:21:40 +0000
-Message-ID: <271680.patch.beaaa587219c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/12]_gnome.gnome-disk-utility:_45.0_=E2=86=92_45.1?=
+Date: Sat, 02 Dec 2023 14:21:41 +0000
+Message-ID: <271680.patch.487b33d61a79@nixpkgs.nixlore.dev>
 In-Reply-To: <271680@nixpkgs.nixlore.dev>
 References: <271680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271680/commits/beaaa587219c15e6713a2928a65021ee7adec213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271680/commits/487b33d61a79d66fa113385f03c5cd71c84fddef
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution/-/compare/3.50.1...3.50.2
+https://gitlab.gnome.org/GNOME/gnome-disk-utility/-/compare/45.0...45.1
 ---
- .../networking/mailreaders/evolution/evolution/default.nix    | 4 ++--
+ pkgs/desktops/gnome/core/gnome-disk-utility/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-index 896c2a6c269c..b7167d261b21 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-@@ -44,11 +44,11 @@
+diff --git a/pkgs/desktops/gnome/core/gnome-disk-utility/default.nix b/pkgs/desktops/gnome/core/gnome-disk-utility/default.nix
+index b0189cc1321d..a35e6921ff25 100644
+--- a/pkgs/desktops/gnome/core/gnome-disk-utility/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-disk-utility/default.nix
+@@ -27,11 +27,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "evolution";
--  version = "3.50.1";
-+  version = "3.50.2";
+   pname = "gnome-disk-utility";
+-  version = "45.0";
++  version = "45.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "5CA240m4Mrkbprxg+Zxkte0AjrDrM7wipU8p9I7r1Zg=";
-+    sha256 = "D4M1214mmFRHi01tlHLu2s0Kiev3+0+DdWJDMMqqcSA=";
+     url = "mirror://gnome/sources/gnome-disk-utility/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-PYYl+qmQR7xK79KZIa1yirTXAM/4bg8uxn6Nuod9DdM=";
++    sha256 = "sha256-VA/07JprljAAP/TNYNYk85/nDyWpVZ5TMziWA8hblSk=";
    };
  
    nativeBuildInputs = [

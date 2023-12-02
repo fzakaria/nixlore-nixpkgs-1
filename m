@@ -1,17 +1,27 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: init at 0.32.0
-Date: Sat, 02 Dec 2023 21:00:25 +0000
-Message-ID: <265288.c1837252263@nixpkgs.nixlore.dev>
-In-Reply-To: <265288@nixpkgs.nixlore.dev>
-References: <265288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv fix avd directory, and making config options more available
+Date: Sat, 02 Dec 2023 22:59:46 +0000
+Message-ID: <265504.rc1412892507@nixpkgs.nixlore.dev>
+In-Reply-To: <265504.rc1412870182@nixpkgs.nixlore.dev>
+References: <265504@nixpkgs.nixlore.dev> <265504.rc1412870182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265288#issuecomment-1837252263
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265504#discussion_r1412892507
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not sure why ofborg fails. In question try rebasing but this should be fixed before merging.
+> diff --git a/pkgs/development/mobile/androidenv/emulate-app.nix b/pkgs/development/mobile/androidenv/emulate-app.nix
+> @@ -1,16 +1,19 @@
+> [...]
+> +{ name
+> +, app ? null
+>  , platformVersion ? "33"
+>  , abiVersion ? "armeabi-v7a"
+>  , systemImageType ? "default"
+> -, enableGPU ? false
+> -, extraAVDFiles ? []
+> +, enableGPU ? false # Enable GPU acceleration. It's deprecated, instead use `configOptions` below.
 
-ofborg still fails :(
+Thanks for the review and the hint. Fixed in [51dd776](https://github.com/NixOS/nixpkgs/pull/265504/commits/51dd776c0cff30f3056a1354383b9dc2c6208e34)

@@ -1,15 +1,46 @@
-From: "r3dl3g" <r3dl3g@users.noreply.github.com>
+From: =?utf-8?q?Jakob_Sch=C3=B6ttl?= <jschoett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] Merge pull request #270326 from NixOS/backport-269786-to-release-23.11
-Date: Sat, 02 Dec 2023 10:26:28 +0000
-Message-ID: <271624.patch.d4e995928f8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] nixos/dolibarr: add package option
+Date: Sat, 02 Dec 2023 10:26:29 +0000
+Message-ID: <271624.patch.238aed0b2b49@nixpkgs.nixlore.dev>
 In-Reply-To: <271624@nixpkgs.nixlore.dev>
 References: <271624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/d4e995928f8d3b17ce37f40e9c6407b5be00e0b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/238aed0b2b49e8bd55d050df891f8d98c9bf47ee
 X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d4e995928f8d3b17ce37f40e9c6407b5be00e0b4 is a merge and has no patch of its own.]
+Allow users to easily use a different dolibarr version, e.g. version 18
+(currently in unstable) instead of 16.
+
+(cherry picked from commit 7a363cef5fde13b484019ef342dbdd91c30b3200)
+---
+ nixos/modules/services/web-apps/dolibarr.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/dolibarr.nix b/nixos/modules/services/web-apps/dolibarr.nix
+index 453229c130c2..aa95a3c4199f 100644
+--- a/nixos/modules/services/web-apps/dolibarr.nix
++++ b/nixos/modules/services/web-apps/dolibarr.nix
+@@ -1,8 +1,8 @@
+ { config, pkgs, lib, ... }:
+ let
+-  inherit (lib) any boolToString concatStringsSep isBool isString mapAttrsToList mkDefault mkEnableOption mkIf mkMerge mkOption optionalAttrs types;
++  inherit (lib) any boolToString concatStringsSep isBool isString mapAttrsToList mkDefault mkEnableOption mkIf mkMerge mkOption optionalAttrs types mkPackageOptionMD;
+ 
+-  package = pkgs.dolibarr.override { inherit (cfg) stateDir; };
++  package = cfg.package.override { inherit (cfg) stateDir; };
+ 
+   cfg = config.services.dolibarr;
+   vhostCfg = lib.optionalAttrs (cfg.nginx != null) config.services.nginx.virtualHosts."${cfg.domain}";
+@@ -50,6 +50,8 @@ in
+   options.services.dolibarr = {
+     enable = mkEnableOption (lib.mdDoc "dolibarr");
+ 
++    package = mkPackageOptionMD pkgs "dolibarr" { };
++
+     domain = mkOption {
+       type = types.str;
+       default = "localhost";

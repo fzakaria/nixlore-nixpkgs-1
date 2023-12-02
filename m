@@ -1,33 +1,20 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sagittarius-scheme: mark broken on aarch64-darwin
-Date: Sat, 02 Dec 2023 02:11:20 +0000
-Message-ID: <271572.patch.3d64ace51e7a@nixpkgs.nixlore.dev>
-In-Reply-To: <271572@nixpkgs.nixlore.dev>
-References: <271572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] ycmd: unstable-2022-08-15 -> unstable-2023-11-06
+Date: Sat, 02 Dec 2023 02:16:46 +0000
+Message-ID: <271573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271572/commits/3d64ace51e7a60067c0b5242697d0f213063e22d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271573
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sagittarius Scheme doesn't support aarch64-darwin yet.
+Bot-based backport to `release-23.11`, triggered by a label in #271169.
 
-(cherry picked from commit 87b356872620ec18f3ce22bd1a03dc1ea13d1da2)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/compilers/sagittarius-scheme/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/compilers/sagittarius-scheme/default.nix b/pkgs/development/compilers/sagittarius-scheme/default.nix
-index 255540c08fe8..941ac1bcb2c3 100644
---- a/pkgs/development/compilers/sagittarius-scheme/default.nix
-+++ b/pkgs/development/compilers/sagittarius-scheme/default.nix
-@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-Wno-error=int-conversion";
- 
-   meta = with lib; {
-+    broken = stdenv.isDarwin && stdenv.isAarch64;
-     description = "An R6RS/R7RS Scheme system";
-     longDescription = ''
-       Sagittarius Scheme is a free Scheme implementation supporting
+GitHub: https://github.com/NixOS/nixpkgs/pull/271573
+base-commit: e474d3b5fe8ed1379cf38ad885d4782af4c5b887

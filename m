@@ -1,17 +1,15 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komga: 1.6.4 -> 1.8.3
-Date: Sat, 02 Dec 2023 10:05:18 +0000
-Message-ID: <271555.r1760849875@nixpkgs.nixlore.dev>
-In-Reply-To: <271555@nixpkgs.nixlore.dev>
-References: <271555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimage-run: add libthai
+Date: Sat, 02 Dec 2023 10:17:37 +0000
+Message-ID: <271170.c1837111751@nixpkgs.nixlore.dev>
+In-Reply-To: <271170@nixpkgs.nixlore.dev>
+References: <271170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271555#pullrequestreview-1760849875
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271170#issuecomment-1837111751
+X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GovanifY <GovanifY@users.noreply.github.com>
+OK. I'll try that. Thank you!!

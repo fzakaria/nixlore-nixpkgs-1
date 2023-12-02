@@ -1,41 +1,20 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remmina: enable wayland
-Date: Sat, 02 Dec 2023 01:15:16 +0000
-Message-ID: <271563.patch.4a15b6bd3013@nixpkgs.nixlore.dev>
-In-Reply-To: <271563@nixpkgs.nixlore.dev>
-References: <271563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] remmina: 1.4.31 -> 1.4.33
+Date: Sat, 02 Dec 2023 01:16:29 +0000
+Message-ID: <271564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271563/commits/4a15b6bd301364b9e2e7cb23fc5f56a05e3036ca
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271564
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add wayland depdendency to remmina to make it support wayland
+Bot-based backport to `release-23.11`, triggered by a label in #266368.
 
-It just works afterwards
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/applications/networking/remote/remmina/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/networking/remote/remmina/default.nix b/pkgs/applications/networking/remote/remmina/default.nix
-index 6d3d6610cf91..5aedd89cb68d 100644
---- a/pkgs/applications/networking/remote/remmina/default.nix
-+++ b/pkgs/applications/networking/remote/remmina/default.nix
-@@ -6,6 +6,7 @@
- , libvncserver, libpthreadstubs, libXdmcp, libxkbcommon
- , libsecret, libsoup_3, spice-protocol, spice-gtk, libepoxy, at-spi2-core
- , openssl, gsettings-desktop-schemas, json-glib, libsodium, webkitgtk_4_1, harfbuzz
-+, wayland
- # The themes here are soft dependencies; only icons are missing without them.
- , gnome
- , withKf5Wallet ? stdenv.isLinux, libsForQt5
-@@ -38,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libepoxy at-spi2-core
-     openssl gnome.adwaita-icon-theme json-glib libsodium
-     harfbuzz python3
-+    wayland
-   ] ++ lib.optionals stdenv.isLinux [ libappindicator-gtk3 libdbusmenu-gtk3 webkitgtk_4_1 ]
-     ++ lib.optionals withLibsecret [ libsecret ]
-     ++ lib.optionals withKf5Wallet [ libsForQt5.kwallet ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/271564
+base-commit: 8530eb7228a4eeedd91c23a77774b00ba3c0c2c1

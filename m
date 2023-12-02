@@ -1,39 +1,38 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/40] wcc-unstable: 2018-04-05 -> 2023-02-04
-Date: Sat, 02 Dec 2023 01:52:00 +0000
-Message-ID: <271568.patch.258c7df8837c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/40] wcc-unstable: depend on elfutils instead of unmaintained libelf
+Date: Sat, 02 Dec 2023 01:52:01 +0000
+Message-ID: <271568.patch.c81a3d5df798@nixpkgs.nixlore.dev>
 In-Reply-To: <271568@nixpkgs.nixlore.dev>
 References: <271568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/258c7df8837cc855b616f175b7dd9a772126c1db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/c81a3d5df798cc7644e060f41b9ce4ddc7172953
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See nixos/nixpkgs#271473
 ---
- pkgs/development/compilers/wcc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/wcc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/wcc/default.nix b/pkgs/development/compilers/wcc/default.nix
-index 644e9ad646a8..377fcc74bf70 100644
+index 377fcc74bf70..9b9c20401f20 100644
 --- a/pkgs/development/compilers/wcc/default.nix
 +++ b/pkgs/development/compilers/wcc/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, capstone, libbfd, libelf, libiberty, readline }:
++{ lib, stdenv, fetchFromGitHub, capstone, elfutils, libbfd, libiberty, readline }:
  
  stdenv.mkDerivation {
    pname = "wcc-unstable";
--  version = "2018-04-05";
-+  version = "2023-02-04";
- 
-   src = fetchFromGitHub {
-     owner = "endrazine";
-     repo = "wcc";
--    rev = "f141963ff193d7e1931d41acde36d20d7221e74f";
--    sha256 = "1f0w869x0176n5nsq7m70r344gv5qvfmk7b58syc0jls8ghmjvb4";
-+    rev = "825448004e5e53c3ab9a9dac0886544bc499d259";
-+    sha256 = "sha256-Cy7CkqzpgmNPQrg/ubTxLi8vWMSQtGY/a7Trb3e6L+o=";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation {
      fetchSubmodules = true;
    };
  
+-  buildInputs = [ capstone libbfd libelf libiberty readline ];
++  buildInputs = [ capstone elfutils libbfd libiberty readline ];
+ 
+   postPatch = ''
+     sed -i src/wsh/include/libwitch/wsh.h src/wsh/scripts/INDEX \

@@ -1,32 +1,15 @@
-From: "nicoo" <nicoo@mur.at>
+From: "r3dl3g" <r3dl3g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] nixos/x2goserver: Work with both Miller's sudo and sudo-rs
-Date: Sat, 02 Dec 2023 10:27:27 +0000
-Message-ID: <271624.patch.43a1599d0e12@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] Merge pull request #270528 from NixOS/backport-265730-to-release-23.11
+Date: Sat, 02 Dec 2023 10:27:28 +0000
+Message-ID: <271624.patch.31b865a5a36f@nixpkgs.nixlore.dev>
 In-Reply-To: <271624@nixpkgs.nixlore.dev>
 References: <271624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/43a1599d0e12aaf00eda279094cd6e578704d6ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/31b865a5a36fcbba0a4268242a3246072bdfbcb0
 X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f28ce985605031e0d772fe7f4f4710bb92c07ad)
----
- nixos/modules/services/networking/x2goserver.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/nixos/modules/services/networking/x2goserver.nix b/nixos/modules/services/networking/x2goserver.nix
-index 1242229a0b60..f1eba9fafc1c 100644
---- a/nixos/modules/services/networking/x2goserver.nix
-+++ b/nixos/modules/services/networking/x2goserver.nix
-@@ -160,5 +160,8 @@ in {
-     security.sudo.extraConfig = ''
-       Defaults  env_keep+=QT_GRAPHICSSYSTEM
-     '';
-+    security.sudo-rs.extraConfig = ''
-+      Defaults  env_keep+=QT_GRAPHICSSYSTEM
-+    '';
-   };
- }
+[nixlore: commit 31b865a5a36fcbba0a4268242a3246072bdfbcb0 is a merge and has no patch of its own.]

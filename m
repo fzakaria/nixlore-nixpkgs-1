@@ -1,15 +1,22 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix_workspace: 23.07.0 -> 23.09.0
-Date: Sat, 02 Dec 2023 14:18:45 +0000
-Message-ID: <267562.merged.1701526725@nixpkgs.nixlore.dev>
-In-Reply-To: <267562@nixpkgs.nixlore.dev>
-References: <267562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.prisma: 5.4.1 -> 5.6.0
+Date: Sat, 02 Dec 2023 14:31:30 +0000
+Message-ID: <267718.c1837161847@nixpkgs.nixlore.dev>
+In-Reply-To: <267718@nixpkgs.nixlore.dev>
+References: <267718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267718#issuecomment-1837161847
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82be7c3a86e0c0d9c35e76718dfdbf46d4d688e6.
+Result of `nixpkgs-review pr 267718` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- documenso
+- prisma-engines
+
+Runs fine and LGTM, thanks

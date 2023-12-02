@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] teleport_11: 11.3.25 -> 11.3.27
-Date: Sat, 02 Dec 2023 14:40:11 +0000
-Message-ID: <269730.merged.1701528011@nixpkgs.nixlore.dev>
-In-Reply-To: <269730@nixpkgs.nixlore.dev>
-References: <269730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] python311Packages.pydantic: 1.10.12 -> 2.3.0
+Date: Sat, 02 Dec 2023 15:40:46 +0000
+Message-ID: <269633.merged.1701531646@nixpkgs.nixlore.dev>
+In-Reply-To: <269633@nixpkgs.nixlore.dev>
+References: <269633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269730
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269633
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as cffe4a4c119a2663b00ea4088a4552b55547962c.
+Merged into python-updates as 8b197a5881350eb1e2c2c90da37b7fab11b4da0b.

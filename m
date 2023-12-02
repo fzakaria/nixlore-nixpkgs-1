@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qgpgme: 1.23.0 -> 1.23.2
-Date: Fri, 01 Dec 2023 14:42:05 +0000
-Message-ID: <263944.closed.1701441725@nixpkgs.nixlore.dev>
-In-Reply-To: <263944@nixpkgs.nixlore.dev>
-References: <263944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.iso8601: 2.0.0 -> 2.1.0
+Date: Sat, 02 Dec 2023 01:08:56 +0000
+Message-ID: <263927.c1836973123@nixpkgs.nixlore.dev>
+In-Reply-To: <263927@nixpkgs.nixlore.dev>
+References: <263927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263944
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263927#issuecomment-1836973123
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Add `meta.changelog`.

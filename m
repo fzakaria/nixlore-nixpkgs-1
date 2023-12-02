@@ -1,41 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_07/12]_libadwaita:_1.4.1_=E2=86=92_1.4.2?=
-Date: Sat, 02 Dec 2023 14:21:45 +0000
-Message-ID: <271680.patch.26e2bd4a8249@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_08/12]_loupe:_45.1_=E2=86=92_45.2?=
+Date: Sat, 02 Dec 2023 14:21:46 +0000
+Message-ID: <271680.patch.22a0523a86b8@nixpkgs.nixlore.dev>
 In-Reply-To: <271680@nixpkgs.nixlore.dev>
 References: <271680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271680/commits/26e2bd4a824948e4068d13110e22f9554dc88451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271680/commits/22a0523a86b8046ddf7a3b0e9969c6b57f211398
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.4.1...1.4.2
+https://gitlab.gnome.org/GNOME/loupe/-/compare/45.1...45.2
 ---
- pkgs/development/libraries/libadwaita/default.nix | 4 ++--
+ pkgs/by-name/lo/loupe/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
-index 3a3d32e61da9..76fbf815525e 100644
---- a/pkgs/development/libraries/libadwaita/default.nix
-+++ b/pkgs/development/libraries/libadwaita/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/by-name/lo/loupe/package.nix b/pkgs/by-name/lo/loupe/package.nix
+index 2d32c70788ec..a42fb0f87d59 100644
+--- a/pkgs/by-name/lo/loupe/package.nix
++++ b/pkgs/by-name/lo/loupe/package.nix
+@@ -21,11 +21,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "libadwaita";
--  version = "1.4.1";
-+  version = "1.4.2";
+   pname = "loupe";
+-  version = "45.1";
++  version = "45.2";
  
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "devdoc"; # demo app
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "libadwaita";
-     rev = version;
--    hash = "sha256-ztbvVRkNbkeAomRIxToUEQrYB5XnG1WPcfSB/iXHKoA=";
-+    hash = "sha256-SsQbCnNtgiRWMZerEjSSw+CU5m6bGRv8ILY/TITGtL4=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/loupe/${lib.versions.major version}/loupe-${version}.tar.xz";
+-    hash = "sha256-nX+ieKEASHKUQZoopvCo1ZGL2XnRy0tGqF6Pfe0U0+w=";
++    hash = "sha256-uLP/rzZXAmsX4E8Z4EDLqNUetNDKtU5CKVsOWlJxwKs=";
    };
  
-   depsBuildBuild = [
+   patches = [

@@ -1,27 +1,27 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: init at 0.32.0
-Date: Fri, 01 Dec 2023 22:17:19 +0000
-Message-ID: <265288.rc1412620811@nixpkgs.nixlore.dev>
-In-Reply-To: <265288.rc1412603170@nixpkgs.nixlore.dev>
-References: <265288@nixpkgs.nixlore.dev> <265288.rc1412603170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.responses: 0.23.3 -> 0.24.0
+Date: Sat, 02 Dec 2023 01:02:35 +0000
+Message-ID: <265338.rc1412690144@nixpkgs.nixlore.dev>
+In-Reply-To: <265338.patch.6eed048cc5fb@nixpkgs.nixlore.dev>
+References: <265338@nixpkgs.nixlore.dev> <265338.patch.6eed048cc5fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265288#discussion_r1412620811
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265338#discussion_r1412690144
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/development/python-modules/responses/default.nix b/pkgs/development/python-modules/responses/default.nix
+> @@ -11,24 +11,23 @@
 > [...]
-> +, pkg-config
-> +, gcc13Stdenv
-> +, hyprland
-> +}:
-> +let
-> +  mkHyprlandPlugin =
-> +    a@{ pluginName, ... }:
-> +    gcc13Stdenv.mkDerivation (a // {
+>  , urllib3
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "responses";
+> -  version = "0.23.3";
+> +  version = "0.24.0";
+>    format = "setuptools";
 
-fixed
+Enable the PEP517 build.

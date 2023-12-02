@@ -1,44 +1,45 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] xearth: improve meta.license
-Date: Sat, 02 Dec 2023 10:27:08 +0000
-Message-ID: <271624.patch.dca5cd94d9f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] ngrep: improve meta.license
+Date: Sat, 02 Dec 2023 10:27:09 +0000
+Message-ID: <271624.patch.eba92fadf035@nixpkgs.nixlore.dev>
 In-Reply-To: <271624@nixpkgs.nixlore.dev>
 References: <271624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/dca5cd94d9f2b9959edc3cd868d59f31941580a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/eba92fadf035a6ced8be75a73e0b67546abe86c5
 X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 428dc289daec1f51162116c158157348289088c0)
----
- pkgs/applications/science/astronomy/xearth/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Replace stringy license with attrset. Also update the comments, as
+upstream now document the license in README.md and LICENSE.
 
-diff --git a/pkgs/applications/science/astronomy/xearth/default.nix b/pkgs/applications/science/astronomy/xearth/default.nix
-index bd92ae01ebb1..7fcc588658ae 100644
---- a/pkgs/applications/science/astronomy/xearth/default.nix
-+++ b/pkgs/applications/science/astronomy/xearth/default.nix
-@@ -17,14 +17,18 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "sets the X root window to an image of the Earth";
--    homepage = "http://xplanet.org";
-+    homepage = "https://xearth.org";
-     longDescription =
-       '' Xearth  sets  the X root window to an image of the Earth, as seen from your favorite vantage point in space,
-          correctly shaded for the current position of the Sun.
-          By default, xearth updates the displayed image every  five  minutes.
-       '';
-     maintainers = [ maintainers.mafo ];
--    license = "xearth";
-+    license  = {
-+      fullName = "xearth license";
-+      url = "https://xearth.org/copyright.html";
+Ref https://github.com/NixOS/nixpkgs/issues/269788
+
+(cherry picked from commit eb602b02dedd22b29c08808b405c7f158d0cb8dc)
+---
+ pkgs/tools/networking/ngrep/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/ngrep/default.nix b/pkgs/tools/networking/ngrep/default.nix
+index bee8678d1c93..c44f6e1eb832 100644
+--- a/pkgs/tools/networking/ngrep/default.nix
++++ b/pkgs/tools/networking/ngrep/default.nix
+@@ -44,10 +44,12 @@ stdenv.mkDerivation rec {
+       more common packet sniffing tools, such as tcpdump and snoop.
+     '';
+     homepage = "https://github.com/jpr5/ngrep/";
+-    # <ngrep>/doc/README.txt says that ngrep itself is licensed under a
+-    # 'BSD-like' license but that the 'regex' library (in the ngrep tarball) is
+-    # GPLv2.
+-    license = "ngrep";  # Some custom BSD-style, see LICENSE.txt
++    license = {
++      shortName = "ngrep";  # BSD-style, see README.md and LICENSE
++      url = "https://github.com/jpr5/ngrep/blob/master/LICENSE";
 +      free = true;
++      redistributable = true;
 +    };
-     platforms=platforms.unix;
+     platforms = with platforms; linux ++ darwin;
+     maintainers = [ maintainers.bjornfor ];
    };
- 

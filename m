@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] cc2538-bsl: 2023-08-14 -> 2.1-unstable-2023-10-03
-Date: Sat, 02 Dec 2023 03:27:55 +0000
-Message-ID: <271586.patch.be581257de69@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python312Packages.array-record: disable
+Date: Sat, 02 Dec 2023 03:27:56 +0000
+Message-ID: <271586.patch.3549cdfb56a1@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/be581257de691ff9381af482c65ba40715308ba0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/3549cdfb56a191c020ec12cd50c76a6fba165f80
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We package a wheel, and there is none for 3.12.
 ---
- pkgs/tools/misc/cc2538-bsl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/array-record/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/cc2538-bsl/default.nix b/pkgs/tools/misc/cc2538-bsl/default.nix
-index 602327ab79b1..a4b3c992544a 100644
---- a/pkgs/tools/misc/cc2538-bsl/default.nix
-+++ b/pkgs/tools/misc/cc2538-bsl/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/array-record/default.nix b/pkgs/development/python-modules/array-record/default.nix
+index 0497c542fe24..0f3f99a8a1d5 100644
+--- a/pkgs/development/python-modules/array-record/default.nix
++++ b/pkgs/development/python-modules/array-record/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , pythonOlder
++, pythonAtLeast
+ , python
+ , fetchPypi
+ , absl-py
+@@ -16,7 +17,7 @@ buildPythonPackage rec {
+   format = "wheel";
  
- python3Packages.buildPythonPackage rec {
-   pname = "cc2538-bsl";
--  version = "unstable-2023-08-14";
-+  version = "2.1-unstable-2023-10-03";
-   format = "pyproject";
+   # As of 2023-10-31, PyPI includes wheels for Python 3.9, 3.10, and 3.11.
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.9" || pythonAtLeast "3.12";
  
-   src = fetchFromGitHub {
-     owner = "JelmerT";
-     repo = "cc2538-bsl";
--    rev = "641305fb5cae98415a28cbfab6e63436c1753abf";
--    hash = "sha256-fPY12kValxbJORi9xNyxzwkGpD9F9u3M1+aa9IlSiaE=";
-+    rev = "4d64ac633dbaf29d098842c5937ed6eea2fd7c45";
-+    hash = "sha256-NX2jPYAz15bSucj/YR5E/0eJy/cbszSrNxyJHRsbXxo=";
-   };
- 
-   patches = [
+   src = let
+     pyShortVersion = "cp${builtins.replaceStrings ["."] [""] python.pythonVersion}";

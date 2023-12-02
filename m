@@ -1,17 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS fails to mount partitions with "label=partitionlabel" because it is wrongly using by-label instead of by-partlabel
-Date: Sat, 02 Dec 2023 22:38:52 +0000
-Message-ID: <271731.c1837270841@nixpkgs.nixlore.dev>
-In-Reply-To: <271731@nixpkgs.nixlore.dev>
-References: <271731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.11] nixos/mysql-auth: fix passwords in config files
+Date: Sat, 02 Dec 2023 22:39:50 +0000
+Message-ID: <271771.r1760985446@nixpkgs.nixlore.dev>
+In-Reply-To: <271771@nixpkgs.nixlore.dev>
+References: <271771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271731#issuecomment-1837270841
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271771#pullrequestreview-1760985446
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strongly disagree. You cannot mount a partition (partlabel), only a filesystem (label). So the natural meaning of `.label` should be the FS label. Your suggestion is the far more surprising behaviour.
+Approved.
 
-If you want to use partlabel, you'd have to extend the `fileSystems` submodule.
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>

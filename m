@@ -1,69 +1,41 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/40] mgba: depend on elfutils instead of unmaintained libelf
-Date: Sat, 02 Dec 2023 01:51:54 +0000
-Message-ID: <271568.patch.8dc67cb3305a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/40] dynamips: depend on elfutils instead of unmaintained libelf
+Date: Sat, 02 Dec 2023 01:51:55 +0000
+Message-ID: <271568.patch.2e1a1267196a@nixpkgs.nixlore.dev>
 In-Reply-To: <271568@nixpkgs.nixlore.dev>
 References: <271568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/8dc67cb3305a12587545ae86493b88b426f5b2ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/2e1a1267196a92eb7c070ebf9a38a6d3b54dfbe6
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    See nixos/nixpkgs#271473.
-
-    I added `zstd` based on reading the build log, which said that the
-    detection for the [USE_ELF](https://github.com/mgba-emu/mgba/blob/master/CMakeLists.txt#L523)
-    feature wasn't triggering because `elfutils` needed `libzstd`.
+See nixos/nixpkgs#271473.
 ---
- pkgs/applications/emulators/mgba/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/applications/emulators/dynamips/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/mgba/default.nix b/pkgs/applications/emulators/mgba/default.nix
-index a52ee7ca30ce..cf5f87e21378 100644
---- a/pkgs/applications/emulators/mgba/default.nix
-+++ b/pkgs/applications/emulators/mgba/default.nix
-@@ -1,18 +1,19 @@
- { lib
+diff --git a/pkgs/applications/emulators/dynamips/default.nix b/pkgs/applications/emulators/dynamips/default.nix
+index 2c529af3a80f..5efd0a61aa86 100644
+--- a/pkgs/applications/emulators/dynamips/default.nix
++++ b/pkgs/applications/emulators/dynamips/default.nix
+@@ -2,7 +2,7 @@
  , stdenv
--, fetchFromGitHub
- , SDL2
+ , fetchFromGitHub
  , cmake
-+, elfutils
-+, fetchFromGitHub
- , ffmpeg
- , libedit
 -, libelf
- , libepoxy
-+, libsForQt5
- , libzip
- , lua5_4
- , minizip
- , pkg-config
--, libsForQt5
- , wrapGAppsHook
-+, zstd
++, elfutils
+ , libpcap
+ , nix-update-script
  }:
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   };
  
- let
-@@ -48,9 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ libelf libpcap ];
++  buildInputs = [ elfutils libpcap ];
  
-   buildInputs = [
-     SDL2
-+    elfutils
-     ffmpeg
-     libedit
--    libelf
-     libepoxy
-     libzip
-     lua
-@@ -58,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-     qtbase
-     qtmultimedia
-     qttools
-+    zstd
-   ];
+   cmakeFlags = [ "-DDYNAMIPS_CODE=stable" ];
  
-   meta = with lib; {

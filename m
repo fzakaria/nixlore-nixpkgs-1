@@ -1,8 +1,8 @@
 From: "asifakonjee" <asifakonjee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fcitx5-openbangla-keyboard package does not work
-Date: Sat, 02 Dec 2023 16:16:01 +0000
-Message-ID: <271697.closed.1701533761@nixpkgs.nixlore.dev>
+Date: Sat, 02 Dec 2023 16:16:21 +0000
+Message-ID: <271697.reopened.1701533781@nixpkgs.nixlore.dev>
 In-Reply-To: <271697@nixpkgs.nixlore.dev>
 References: <271697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

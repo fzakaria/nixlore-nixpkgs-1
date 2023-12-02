@@ -1,17 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "robwhitaker" <robwhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Temporary disable qtile-extras' strava widget tests
-Date: Sat, 02 Dec 2023 22:49:11 +0000
-Message-ID: <271753.c1837272863@nixpkgs.nixlore.dev>
-In-Reply-To: <271753@nixpkgs.nixlore.dev>
-References: <271753@nixpkgs.nixlore.dev>
+Subject: Re: RuneLite no longer able to use GPU (GPU/117 HD plugins fail)
+Date: Sat, 02 Dec 2023 22:49:36 +0000
+Message-ID: <271739.c1837272917@nixpkgs.nixlore.dev>
+In-Reply-To: <271739@nixpkgs.nixlore.dev>
+References: <271739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271753#issuecomment-1837272863
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271739#issuecomment-1837272917
+X-GitHub-Login: robwhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you merge the 2 commits into 1?
-
-(You could do `git rebase -i HEAD~2` and set the second commit to be `fixup` instead of `pick`)
+@majiru Done! https://github.com/NixOS/nixpkgs/pull/271774

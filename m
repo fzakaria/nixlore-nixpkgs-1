@@ -1,49 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.wcwidth: 0.2.6 -> 0.2.12
-Date: Sat, 02 Dec 2023 03:27:35 +0000
-Message-ID: <271586.patch.3d058563b56a@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.websocket-client: 1.6.3 -> 1.6.4
+Date: Sat, 02 Dec 2023 03:27:36 +0000
+Message-ID: <271586.patch.ad5a998c2303@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/3d058563b56ab1a3a48a060c38d5aba60424a1d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/ad5a998c230308384b739b4285c5dc5ace14d051
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/websocket-client/websocket-client/blob/v1.6.4/ChangeLog
 ---
- .../development/python-modules/wcwidth/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/websocket-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wcwidth/default.nix b/pkgs/development/python-modules/wcwidth/default.nix
-index badb09bbef11..ee12162a0632 100644
---- a/pkgs/development/python-modules/wcwidth/default.nix
-+++ b/pkgs/development/python-modules/wcwidth/default.nix
-@@ -4,17 +4,21 @@
+diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
+index 26c27825f7bd..d3d8263117b5 100644
+--- a/pkgs/development/python-modules/websocket-client/default.nix
++++ b/pkgs/development/python-modules/websocket-client/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "wcwidth";
--  version = "0.2.6";
--  format = "setuptools";
-+  version = "0.2.12";
-+  pyproject = true;
+   pname = "websocket-client";
+-  version = "1.6.3";
++  version = "1.6.4";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-pSIHgKQE2+M1N4mHCXjkcs/kd3YfBu5VB3JW5QmxVtA=";
-+    hash = "sha256-8BwQTv31eXG8t1bwVN1Y3exSBN0V+jHWUD6leUfZfAI=";
+-    hash = "sha256-Oq0l0xKEJmvPz9H9inQ/YygjBaNkuNCUikO9YGrMZS8=";
++    hash = "sha256-szJAGbPChXIIbEoxn5HR3NRObhHNNAIyl4xoSnZQ0N8=";
    };
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
- 
--  propagatedBuildInputs = [ setuptools ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   # To prevent infinite recursion with pytest
-   doCheck = false;
+   propagatedBuildInputs = [

@@ -1,63 +1,49 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] lxc: remove with lib
-Date: Sat, 02 Dec 2023 14:55:24 +0000
-Message-ID: <271689.patch.f8160d8856f3@nixpkgs.nixlore.dev>
-In-Reply-To: <271689@nixpkgs.nixlore.dev>
-References: <271689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sing-box: 1.7.0 -> 1.7.1
+Date: Sat, 02 Dec 2023 15:00:03 +0000
+Message-ID: <271690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271689/commits/f8160d8856f3f385a060b6324ed62a125b9833d2
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271690
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/lxc/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Diff: https://github.com/SagerNet/sing-box/compare/v1.7.0...v1.7.1
 
-diff --git a/pkgs/os-specific/linux/lxc/default.nix b/pkgs/os-specific/linux/lxc/default.nix
-index c09baefa7927..4192de0cfeab 100644
---- a/pkgs/os-specific/linux/lxc/default.nix
-+++ b/pkgs/os-specific/linux/lxc/default.nix
-@@ -6,7 +6,6 @@
- , libcap ? null, systemd ? null
- }:
- 
--with lib;
- stdenv.mkDerivation rec {
-   pname = "lxc";
-   version = "4.0.12";
-@@ -48,10 +47,10 @@ stdenv.mkDerivation rec {
-     "--disable-api-docs"
-     "--with-init-script=none"
-     "--with-distro=nixos" # just to be sure it is "unknown"
--  ] ++ optional (libapparmor != null) "--enable-apparmor"
--    ++ optional (libselinux != null) "--enable-selinux"
--    ++ optional (libseccomp != null) "--enable-seccomp"
--    ++ optional (libcap != null) "--enable-capabilities"
-+  ] ++ lib.optional (libapparmor != null) "--enable-apparmor"
-+    ++ lib.optional (libselinux != null) "--enable-selinux"
-+    ++ lib.optional (libseccomp != null) "--enable-seccomp"
-+    ++ lib.optional (libcap != null) "--enable-capabilities"
-     ++ [
-     "--disable-examples"
-     "--enable-python"
-@@ -90,7 +89,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = "https://linuxcontainers.org/";
-     description = "Userspace tools for Linux Containers, a lightweight virtualization system";
--    license = licenses.lgpl21Plus;
-+    license = lib.licenses.lgpl21Plus;
- 
-     longDescription = ''
-       LXC is the userspace control package for Linux Containers, a
-@@ -100,7 +99,7 @@ stdenv.mkDerivation rec {
-       mechanisms to Linux’s existing process management infrastructure.
-     '';
- 
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
-     maintainers = lib.teams.lxc.members;
-   };
- }
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271690
+base-commit: 1079eccc636ff7ae1f46f008847c8c93e8c8e628

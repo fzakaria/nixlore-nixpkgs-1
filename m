@@ -1,93 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python311Packages.elasticsearch: add optional-dependencies
-Date: Sat, 02 Dec 2023 03:29:02 +0000
-Message-ID: <271586.patch.a40ddfdebbde@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python311Packages.pyasn1: refactor
+Date: Sat, 02 Dec 2023 03:29:03 +0000
+Message-ID: <271586.patch.8d1ee0150d41@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/a40ddfdebbde82a7557f54d83765134d22b54b53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/8d1ee0150d412446ec3ed66061d7f01277cd05f0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- clean-up inputs
-- add pythonImportsCheck
-- equalize content
 ---
- .../python-modules/elasticsearch/default.nix  | 43 ++++++++++++++-----
- 1 file changed, 32 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/pyasn1/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/elasticsearch/default.nix b/pkgs/development/python-modules/elasticsearch/default.nix
-index bca2a363f3c4..f2e5a4b599a6 100644
---- a/pkgs/development/python-modules/elasticsearch/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch/default.nix
-@@ -1,15 +1,20 @@
--{ buildPythonPackage
-+{ lib
-+, aiohttp
-+, buildPythonPackage
-+, certifi
-+, elastic-transport
+diff --git a/pkgs/development/python-modules/pyasn1/default.nix b/pkgs/development/python-modules/pyasn1/default.nix
+index 5ea3623980be..d4fb73d50998 100644
+--- a/pkgs/development/python-modules/pyasn1/default.nix
++++ b/pkgs/development/python-modules/pyasn1/default.nix
+@@ -2,12 +2,13 @@
+ , buildPythonPackage
  , fetchPypi
--, setuptools
--, urllib3, requests
--, nosexcover, mock
--, lib
-+, pythonOlder
-+, requests
-+, urllib3
+ , pythonOlder
++, setuptools
  }:
  
--buildPythonPackage (rec {
-+buildPythonPackage rec {
-   pname = "elasticsearch";
-   version = "8.11.0";
--  pyproject = true;
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+ buildPythonPackage rec {
+   pname = "pyasn1";
+   version = "0.5.1";
+-  format = "setuptools";
++  pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
-@@ -17,14 +22,30 @@ buildPythonPackage (rec {
+   disabled = pythonOlder "3.7";
+ 
+@@ -16,6 +17,10 @@ buildPythonPackage rec {
+     hash = "sha256-bTkaluWbIxMKXPp01v1/OI274mzI8e3zn93fCNnWZ2w=";
    };
  
-   nativeBuildInputs = [
--    setuptools
-+    elastic-transport
++  nativeBuildInputs = [
++    setuptools
 +  ];
 +
-+  propagatedBuildInputs = [
-+    urllib3
-+    certifi
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    requests = [
-+      requests
-+    ];
-+    async = [
-+      aiohttp
-+    ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "elasticsearch"
+   pythonImportsCheck = [
+     "pyasn1"
    ];
- 
-   # Check is disabled because running them destroy the content of the local cluster!
-   # https://github.com/elasticsearch/elasticsearch-py/tree/master/test_elasticsearch
-   doCheck = false;
--  propagatedBuildInputs = [ urllib3 requests ];
--  buildInputs = [ nosexcover mock ];
- 
-   meta = with lib; {
-     description = "Official low-level client for Elasticsearch";
-@@ -33,4 +54,4 @@ buildPythonPackage (rec {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ desiderius ];
-   };
--})
-+}

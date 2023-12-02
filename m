@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mailchecker: 5.0.9 -> 6.0.1
-Date: Sat, 02 Dec 2023 22:09:09 +0000
-Message-ID: <271710.c1837265810@nixpkgs.nixlore.dev>
-In-Reply-To: <271710@nixpkgs.nixlore.dev>
-References: <271710@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_sunvox_v2.1c_=E2=86=92_v2.1.1c?=
+Date: Sat, 02 Dec 2023 22:09:16 +0000
+Message-ID: <271763.c1837265832@nixpkgs.nixlore.dev>
+In-Reply-To: <271763@nixpkgs.nixlore.dev>
+References: <271763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271710#issuecomment-1837265810
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271763#issuecomment-1837265832
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python310Packages.mailchecker
-- python310Packages.mailchecker.dist
-- python310Packages.python-benedict
-- python310Packages.python-benedict.dist
-- python311Packages.mailchecker
-- python311Packages.mailchecker.dist
-- python311Packages.python-benedict
-- python311Packages.python-benedict.dist
+The current version in nixpkgs is not available so building fails.
+The hash of the new version is
+`sha256-LfBQ/f2X75bcqLp39c2tdaSlDm+E73GUvB68XFqiicw=`

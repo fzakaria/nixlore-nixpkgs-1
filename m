@@ -1,49 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.xxhash: 3.3.0 -> 3.4.1
-Date: Sat, 02 Dec 2023 03:27:46 +0000
-Message-ID: <271586.patch.01d1408be6e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.xyzservices: 2023.7.0 -> 2023.10.1
+Date: Sat, 02 Dec 2023 03:27:47 +0000
+Message-ID: <271586.patch.b0e9532b0b71@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/01d1408be6e0c461477378ac21b6e92ba5c256dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/b0e9532b0b71bb5e8f7880ae696acde7f4804ca2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/geopandas/xyzservices/releases/tag/2023.10.1
 ---
- pkgs/development/python-modules/xxhash/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/xyzservices/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xxhash/default.nix b/pkgs/development/python-modules/xxhash/default.nix
-index 4f226e731295..dacab477b026 100644
---- a/pkgs/development/python-modules/xxhash/default.nix
-+++ b/pkgs/development/python-modules/xxhash/default.nix
-@@ -1,21 +1,21 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, setuptools-scm
-+, setuptools
- }:
+diff --git a/pkgs/development/python-modules/xyzservices/default.nix b/pkgs/development/python-modules/xyzservices/default.nix
+index 797242993f92..8836d5195fc2 100644
+--- a/pkgs/development/python-modules/xyzservices/default.nix
++++ b/pkgs/development/python-modules/xyzservices/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
--  version = "3.3.0";
--  format = "setuptools";
-   pname = "xxhash";
-+  version = "3.4.1";
-+  pyproject = true;
+   pname = "xyzservices";
+-  version = "2023.7.0";
++  version = "2023.10.1";
+   format = "pyproject";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-w/njIrHr7r1E49nS2bEk4MVQwe9BvVUq/c3XGVFu5Bo=";
-+    hash = "sha256-A3nWzx/5h81CFgmiZM4CXnTzRuPhRd0QbAzC4+w/mak=";
+-    hash = "sha256-DskodCIn1vXUNn6ntFf8/tlDQp9N4pSbWwKoLN9VadY=";
++    hash = "sha256-CRIpJpBDvIJYBC7b7a1Py0RoSwRz7eAntWcq1A3J+gI=";
    };
  
    nativeBuildInputs = [
--    setuptools-scm
-+    setuptools
-   ];
- 
-   meta = with lib; {

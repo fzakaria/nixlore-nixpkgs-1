@@ -1,51 +1,41 @@
-From: "r3dl3g" <r3dl3g@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Submit/avidemux 2.8.1 fix
-Date: Sat, 02 Dec 2023 10:25:52 +0000
-Message-ID: <271624@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] mmlgui: unstable-2023-09-20 -> unstable-2023-11-16
+Date: Sat, 02 Dec 2023 10:25:53 +0000
+Message-ID: <271624.patch.df8ab56be12c@nixpkgs.nixlore.dev>
+In-Reply-To: <271624@nixpkgs.nixlore.dev>
+References: <271624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/df8ab56be12c8a9d2acb3ffdc297fbbbe677e7de
 X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Change LD_LIBRARY_PATH prefix for wrapper.
-
-## Things done
-
-Change LD_LIBRARY_PATH prefix for wrapper from "${libXext}/lib" to "$out/lib" so that connected libraries can be found again. No Idea, why ${libXext}/lib was sufficient in prior versions. I check binaries from 23.05 and they had $out/lib in their rpath.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+(cherry picked from commit 09dbc6d462131ef4b7302a49e32d15fc84d06bb7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271624
-base-commit: 3c9e42e35172ea77d19e95e7a2e14215cc71c001
+ pkgs/applications/audio/mmlgui/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/mmlgui/default.nix b/pkgs/applications/audio/mmlgui/default.nix
+index 4959a567c417..d31ece0187d3 100644
+--- a/pkgs/applications/audio/mmlgui/default.nix
++++ b/pkgs/applications/audio/mmlgui/default.nix
+@@ -15,14 +15,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mmlgui";
+-  version = "unstable-2023-09-20";
++  version = "unstable-2023-11-16";
+ 
+   src = fetchFromGitHub {
+     owner = "superctr";
+     repo = "mmlgui";
+-    rev = "a941dbcb34d2e1d56ac4489fbec5f893e9b8fb6d";
++    rev = "627bfc7b67d4d87253517ba71df2d699a8acdd10";
+     fetchSubmodules = true;
+-    hash = "sha256-d5DznY0WRJpiUEtUQ8Yihc0Ej8+k5cYTqrzUSp/1wg4=";
++    hash = "sha256-d/QLRlSfCrrcvzIhwEBKB5chK+XqO/R8xJ5VfagDi4U=";
+   };
+ 
+   postPatch = ''

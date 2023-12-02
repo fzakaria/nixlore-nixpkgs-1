@@ -1,33 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: gtkclipblock
-Date: Sat, 02 Dec 2023 06:54:11 +0000
-Message-ID: <271603@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jiten
+Date: Sat, 02 Dec 2023 06:54:55 +0000
+Message-ID: <271600.c1837064345@nixpkgs.nixlore.dev>
+In-Reply-To: <271600@nixpkgs.nixlore.dev>
+References: <271600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271603
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271600#issuecomment-1837064345
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
->  A hack to prevent GTK programs from interacting with the primary clipboard (aka "primary selection")
-
-Most useful if this can be added to `firefox`'s ld preload, so wayland users on kde who disabled paste with middle click are able to copy links from the search bar.
-
-**Metadata**
-
-* homepage URL: https://github.com/notpeelz/gtkclipblock
-* source URL: https://github.com/notpeelz/gtkclipblock
-* license: lgpl3
-* platforms: unix
-
-**Priorities**
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/271603
+i am running bisect now, it used to build, so something must have changed

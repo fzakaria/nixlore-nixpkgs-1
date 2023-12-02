@@ -1,39 +1,19 @@
-From: "Rob Whitaker" <dev@robwhitaker.com>
+From: "ahydronous" <ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runelite: fix GPU error (missing libGL.so.1)
-Date: Sat, 02 Dec 2023 22:45:15 +0000
-Message-ID: <271774.patch.c5df6668dbd6@nixpkgs.nixlore.dev>
-In-Reply-To: <271774@nixpkgs.nixlore.dev>
-References: <271774@nixpkgs.nixlore.dev>
+Subject: Re: NixOS fails to mount partitions with "label=partitionlabel" because it is wrongly using by-label instead of by-partlabel
+Date: Sat, 02 Dec 2023 22:47:12 +0000
+Message-ID: <271731.c1837272575@nixpkgs.nixlore.dev>
+In-Reply-To: <271731@nixpkgs.nixlore.dev>
+References: <271731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271774/commits/c5df6668dbd6e339d5a23114ad41d7b2bbda86aa
-X-GitHub-Login: robwhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271731#issuecomment-1837272575
+X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/runelite/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> You cannot mount a partition (partlabel)
 
-diff --git a/pkgs/games/runelite/default.nix b/pkgs/games/runelite/default.nix
-index 88c27d864cf1..9d390292733f 100644
---- a/pkgs/games/runelite/default.nix
-+++ b/pkgs/games/runelite/default.nix
-@@ -6,6 +6,7 @@
- , jre
- , xorg
- , gitUpdater
-+, libGL
- }:
- 
- maven.buildMavenPackage rec {
-@@ -45,7 +46,7 @@ maven.buildMavenPackage rec {
-     ln -s ${desktop}/share/applications/RuneLite.desktop $out/share/applications/RuneLite.desktop
- 
-     makeWrapper ${jre}/bin/java $out/bin/runelite \
--      --prefix LD_LIBRARY_PATH : "${xorg.libXxf86vm}/lib" \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ xorg.libXxf86vm libGL ]}" \
-       --add-flags "-jar $out/share/RuneLite.jar"
-   '';
- 
+I mean, that's literally what I'm doing to workaround this bug, via `device = /dev/disk/by-partlabel/mypartition`
+
+Perhaps the name of `.label` should be changed to something less ambiguous.

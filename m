@@ -1,43 +1,45 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/40] simavr: depend on elfutils instead of unmaintained libelf
-Date: Sat, 02 Dec 2023 01:52:30 +0000
-Message-ID: <271568.patch.c87703fd12b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/40] dpdk: depend on elfutils instead of unmaintained libelf
+Date: Sat, 02 Dec 2023 01:52:31 +0000
+Message-ID: <271568.patch.4bc450b91f0f@nixpkgs.nixlore.dev>
 In-Reply-To: <271568@nixpkgs.nixlore.dev>
 References: <271568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/c87703fd12b4eb1e83942364ce567ae847340161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271568/commits/4bc450b91f0f9b78d4c6fdfa6a066eebd53b3c81
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See nixos/nixpkgs#271473
-
-There's an unrelated build warning about not being able to run `git`.
 ---
- pkgs/development/tools/simavr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/dpdk/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/simavr/default.nix b/pkgs/development/tools/simavr/default.nix
-index 7d2d2055c6d6..b1c2dd5ae556 100644
---- a/pkgs/development/tools/simavr/default.nix
-+++ b/pkgs/development/tools/simavr/default.nix
-@@ -2,7 +2,7 @@
- , stdenv
- , makeSetupHook
- , fetchFromGitHub
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index 481cbfa40aa5..9dcaa7ff8662 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -10,7 +10,7 @@
+ , numactl
+ , libbpf
+ , zlib
 -, libelf
 +, elfutils
- , which
- , pkg-config
- , freeglut
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ which pkg-config avrgcc ]
-     ++ lib.optional stdenv.isDarwin setupHookDarwin;
--  buildInputs = [ libelf freeglut libGLU libGL ]
-+  buildInputs = [ elfutils freeglut libGLU libGL ]
-     ++ lib.optional stdenv.isDarwin GLUT;
- 
-   # remove forbidden references to $TMPDIR
+ , jansson
+ , openssl
+ , libpcap
+@@ -50,10 +50,11 @@ stdenv.mkDerivation {
+     python3.pkgs.sphinx
+     python3.pkgs.pyelftools
+   ];
++
+   buildInputs = [
+     jansson
+     libbpf
+-    libelf
++    elfutils
+     libpcap
+     numactl
+     openssl.dev

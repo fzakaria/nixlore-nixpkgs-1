@@ -1,15 +1,41 @@
-From: "r3dl3g" <r3dl3g@users.noreply.github.com>
+From: "Scott Dier" <scott@dier.name>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_090/100]_Merge_pull_request_#270445_from_adamcstephens/b?= =?utf-8?q?ackport-270275-to-rele=E2=80=A6?=
-Date: Sat, 02 Dec 2023 10:27:22 +0000
-Message-ID: <271624.patch.ee7dc395e4df@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python311Packages.py-partialql-parser: 0.4.0 -> 0.4.2
+Date: Sat, 02 Dec 2023 10:27:23 +0000
+Message-ID: <271624.patch.5e868434a875@nixpkgs.nixlore.dev>
 In-Reply-To: <271624@nixpkgs.nixlore.dev>
 References: <271624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/ee7dc395e4dff6135d4d0f4157372f4a1aa5b76b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271624/commits/5e868434a875fdc6a09004a77cd801d996b90c06
 X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ee7dc395e4dff6135d4d0f4157372f4a1aa5b76b is a merge and has no patch of its own.]
+(cherry picked from commit ae18f5de96e1424846f5c3fb3f50da69d2c64030)
+---
+ pkgs/development/python-modules/py-partiql-parser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/py-partiql-parser/default.nix b/pkgs/development/python-modules/py-partiql-parser/default.nix
+index 56036d21c109..fd2fb808bb43 100644
+--- a/pkgs/development/python-modules/py-partiql-parser/default.nix
++++ b/pkgs/development/python-modules/py-partiql-parser/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "py-partiql-parser";
+-  version = "0.4.0";
++  version = "0.4.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "getmoto";
+     repo = "py-partiql-parser";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-gxoBc7PjS4EQix38VNX6u9cwy4FCjENcUN1euOJJLCo=";
++    hash = "sha256-EV5Md7dAkHcBbfF4DhmUHwKxjlXI4Jbb1VryeOwRTWo=";
+   };
+ 
+   nativeBuildInputs = [

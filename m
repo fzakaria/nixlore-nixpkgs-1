@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] nifi: 1.23.2 -> 1.24.0
-Date: Sat, 02 Dec 2023 12:22:43 +0000
-Message-ID: <271648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nifi: 1.23.2 -> 1.24.0
+Date: Sat, 02 Dec 2023 12:22:44 +0000
+Message-ID: <271648.patch.20e7267dde21@nixpkgs.nixlore.dev>
+In-Reply-To: <271648@nixpkgs.nixlore.dev>
+References: <271648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271648/commits/20e7267dde2132e293935eec53ea0b35f2b38440
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #271408.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c5a39e6eda5d5ff5ad2c5c10611af5e8dc9804b7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271648
-base-commit: c72d4d8058f9e27ac6acf59c7fa691c5090ff3e7
+ pkgs/servers/web-apps/nifi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/nifi/default.nix b/pkgs/servers/web-apps/nifi/default.nix
+index cbbfbd08091a..2965f83f55c6 100644
+--- a/pkgs/servers/web-apps/nifi/default.nix
++++ b/pkgs/servers/web-apps/nifi/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nifi";
+-  version = "1.23.2";
++  version = "1.24.0";
+ 
+   src = fetchzip {
+     url = "mirror://apache/nifi/${version}/nifi-${version}-bin.zip";
+-    hash = "sha256-NRX0lEE5/HsYnZXtLDlPUpgWMsg/2Z3cRUnJwKDGxfw=";
++    hash = "sha256-8S06E8RiH/EnfAa60eRzjmHmzMn+3UZbykJpvFFXEho=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];

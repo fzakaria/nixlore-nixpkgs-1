@@ -1,33 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haredo: init at 1.0.5
-Date: Sat, 02 Dec 2023 18:02:52 +0000
-Message-ID: <269767.rc1412847731@nixpkgs.nixlore.dev>
-In-Reply-To: <269767.rc1411481602@nixpkgs.nixlore.dev>
-References: <269767@nixpkgs.nixlore.dev> <269767.rc1411481602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pylint: 2.17.5 -> 3.0.1, python311Packages.astroid: 2.15.6 -> 3.0.1, nbqa: 1.7.0 -> 1.7.1
+Date: Sat, 02 Dec 2023 18:06:05 +0000
+Message-ID: <269847.rc1412848112@nixpkgs.nixlore.dev>
+In-Reply-To: <269847.rc1412846678@nixpkgs.nixlore.dev>
+References: <269847@nixpkgs.nixlore.dev> <269847.rc1412846678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1412847731
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269847#discussion_r1412848112
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/haredo/setup-hook.sh b/pkgs/by-name/ha/haredo/setup-hook.sh
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
+> @@ -16,41 +16,34 @@
 > [...]
-> +                checkTargets=("${dofile%".do"}")
-> +                break
-> +            }
-> +        done
-> +    fi
-> +
-> +    if [[ -z "${checkTargets:-}" ]]; then
-> +        printf -- 'no check targets found for haredo\n'
+>      pytestCheckHook
+> -    typing-extensions
+>    ];
+>  
+>    disabledTests = [
+>      # DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('tests.testdata.python3.data.path_pkg_resources_1.package')`.
+> -    "test_identify_old_namespace_package_protocol"
+> +    # "test_identify_old_namespace_package_protocol"
 
-> But I can see your point that this is an error. It occurs when:
-
-python3Packages has this for legacy reasons and it isn't the biggest hit we ever did. Explicitly saying there are not tests is usually better.
-
-> Perhaps redirecting its output to `stderr` like so:
-
-It only gets written to the log nix captures, not sure if there is any difference, I don't think so.
+Yes sure, I am trying to build without it at the moment.
+I will remove it completely if it succeeds. Sorry for the useless push.

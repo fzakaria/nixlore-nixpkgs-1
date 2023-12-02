@@ -1,38 +1,80 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.xyzservices: 2023.7.0 -> 2023.10.1
-Date: Sat, 02 Dec 2023 03:27:47 +0000
-Message-ID: <271586.patch.b0e9532b0b71@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.yapf: 0.40.1 -> 0.40.2
+Date: Sat, 02 Dec 2023 03:27:48 +0000
+Message-ID: <271586.patch.4c43b78d1b73@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/b0e9532b0b71bb5e8f7880ae696acde7f4804ca2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/4c43b78d1b7331f11d1f80b4d919f9d594c0a8ca
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/geopandas/xyzservices/releases/tag/2023.10.1
+https://github.com/google/yapf/blob/v0.40.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/xyzservices/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/yapf/default.nix           | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xyzservices/default.nix b/pkgs/development/python-modules/xyzservices/default.nix
-index 797242993f92..8836d5195fc2 100644
---- a/pkgs/development/python-modules/xyzservices/default.nix
-+++ b/pkgs/development/python-modules/xyzservices/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/yapf/default.nix b/pkgs/development/python-modules/yapf/default.nix
+index 0084082c1687..70f31fe5308b 100644
+--- a/pkgs/development/python-modules/yapf/default.nix
++++ b/pkgs/development/python-modules/yapf/default.nix
+@@ -1,25 +1,32 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, isPyPy
+-, nose
++
++# build-system
++, setuptools
++
++# dependencies
+ , importlib-metadata
+ , platformdirs
+ , tomli
++
++# tests
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "xyzservices";
--  version = "2023.7.0";
-+  version = "2023.10.1";
-   format = "pyproject";
+   pname = "yapf";
+-  version = "0.40.1";
+-  format = "setuptools";
++  version = "0.40.2";
++  pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-DskodCIn1vXUNn6ntFf8/tlDQp9N4pSbWwKoLN9VadY=";
-+    hash = "sha256-CRIpJpBDvIJYBC7b7a1Py0RoSwRz7eAntWcq1A3J+gI=";
+-    hash = "sha256-lYWH61yOxshgEZqcJdAq3fMKRPdaoVKkIg0w5WqYA3w=";
++    hash = "sha256-TauKXtcTTibVfBZHx0g6+z8TaHi1eQYreGyboWuUY3s=";
    };
  
-   nativeBuildInputs = [
+-  # nose is unavailable on pypy
+-  doCheck = !isPyPy;
++  nativeBuildInputs = [
++    setuptools
++  ];
+ 
+   propagatedBuildInputs = [
+     importlib-metadata
+@@ -27,11 +34,15 @@ buildPythonPackage rec {
+     tomli
+   ];
+ 
++  # nose is unavailable on pypy
++  #doCheck = !isPyPy;
++
+   nativeCheckInputs = [
+-    nose
++    pytestCheckHook
+   ];
+ 
+   meta = {
++    changelog = "https://github.com/google/yapf/blob/v${version}/CHANGELOG.md";
+     homepage = "https://github.com/google/yapf";
+     description = "Yet Another Python Formatter";
+     longDescription = ''

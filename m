@@ -1,31 +1,53 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] transmission_4-{qt,gtk}: fix build on darwin
-Date: Sat, 02 Dec 2023 12:23:45 +0000
-Message-ID: <271650.patch.86e671a40218@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] transmission_4-{qt,gtk}: install application bundle on darwin
+Date: Sat, 02 Dec 2023 12:23:46 +0000
+Message-ID: <271650.patch.296391033c0f@nixpkgs.nixlore.dev>
 In-Reply-To: <271650@nixpkgs.nixlore.dev>
 References: <271650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271650/commits/86e671a40218eff7208b31a890876cf9fb54cb86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271650/commits/296391033c0f920bd0b349360392cb43bde03c45
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/transmission/4.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/networking/p2p/transmission/4.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
-index 027564ae7a01..19d32ca6e9df 100644
+index 19d32ca6e9df..2466a59fe58f 100644
 --- a/pkgs/applications/networking/p2p/transmission/4.nix
 +++ b/pkgs/applications/networking/p2p/transmission/4.nix
-@@ -66,6 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ] ++ lib.optionals stdenv.isDarwin [
-       # Transmission sets this to 10.13 if not explicitly specified, see https://github.com/transmission/transmission/blob/0be7091eb12f4eb55f6690f313ef70a66795ee72/CMakeLists.txt#L7-L16.
-       "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.hostPlatform.darwinMinVersion}"
-+      # qt translation generation segfaults
-+      "-DENABLE_NLS=OFF"
-     ];
+@@ -22,6 +22,8 @@
+ , libnatpmp
+ , libiconv
+ , Foundation
++, libicns
++, writeDarwinBundle
+   # Build options
+ , enableGTK3 ? false
+ , gtkmm3
+@@ -94,6 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals enableGTK3 [ wrapGAppsHook ]
+   ++ lib.optionals enableQt [ qt5.wrapQtAppsHook ]
++  ++ lib.optionals stdenv.isDarwin [ libicns writeDarwinBundle ]
+   ;
  
-   postPatch = ''
+   buildInputs = [
+@@ -144,6 +147,13 @@ stdenv.mkDerivation (finalAttrs: {
+     }
+     EOF
+     install -Dm0444 -t $out/share/icons ../qt/icons/transmission.svg
++  '' + lib.optionalString (stdenv.isDarwin && (enableQt || enableGTK3)) ''
++    mkdir -p $out/Applications/Transmission.app/Contents/{MacOS,Resources}
++    icnsutil \
++      -c icns \
++      -o $out/Applications/Transmission.app/Contents/Resources/AppIcon.icns \
++      ../macosx/Images/Images.xcassets/AppIcon.appiconset
++    write-darwin-bundle "$out" "Transmission" "${finalAttrs.meta.mainProgram}" "AppIcon"
+   '';
+ 
+   passthru.tests = {

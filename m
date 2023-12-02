@@ -1,40 +1,31 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.cfn-lint: update src.repo,meta.homepage
-Date: Sat, 02 Dec 2023 03:28:03 +0000
-Message-ID: <271586.patch.333506712279@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.aws-sam-translator: fix build for darwin
+Date: Sat, 02 Dec 2023 03:28:04 +0000
+Message-ID: <271586.patch.53a69aa1e041@nixpkgs.nixlore.dev>
 In-Reply-To: <271586@nixpkgs.nixlore.dev>
 References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/333506712279c0ca7891e8e2f5854302386c5d7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586/commits/53a69aa1e0412357e246d3b3a0114df7050eaf6e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cfn-lint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aws-sam-translator/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
-index 923ba7c71713..98f8208335e9 100644
---- a/pkgs/development/python-modules/cfn-lint/default.nix
-+++ b/pkgs/development/python-modules/cfn-lint/default.nix
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/aws-sam-translator/default.nix b/pkgs/development/python-modules/aws-sam-translator/default.nix
+index 72930b85bb6d..12e0a8803552 100644
+--- a/pkgs/development/python-modules/aws-sam-translator/default.nix
++++ b/pkgs/development/python-modules/aws-sam-translator/default.nix
+@@ -77,6 +77,8 @@ buildPythonPackage rec {
+     "test_unexpected_sar_error_stops_processing"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "aws-cloudformation";
--    repo = "cfn-python-lint";
-+    repo = "cfn-lint";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-0NHD8P+lKsrsEX/ypUS5dIwHOLudQcqkH8zG5RxANxE=";
-   };
-@@ -76,7 +76,7 @@ buildPythonPackage rec {
- 
++  __darwinAllowLocalNetworking = true;
++
    meta = with lib; {
-     description = "Checks cloudformation for practices and behaviour that could potentially be improved";
--    homepage = "https://github.com/aws-cloudformation/cfn-python-lint";
-+    homepage = "https://github.com/aws-cloudformation/cfn-lint";
-     changelog = "https://github.com/aws-cloudformation/cfn-lint/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
+     description = "Python library to transform SAM templates into AWS CloudFormation templates";
+     homepage = "https://github.com/aws/serverless-application-model";

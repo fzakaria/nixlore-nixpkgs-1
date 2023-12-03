@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "bhavitsharma" <bhavitsharma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-system-tools: init at unstable-2023-11-14
-Date: Sun, 03 Dec 2023 10:15:11 +0000
-Message-ID: <267507.merged.1701598511@nixpkgs.nixlore.dev>
-In-Reply-To: <267507@nixpkgs.nixlore.dev>
-References: <267507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.90.1 -> 3.93.0
+Date: Sun, 03 Dec 2023 10:24:40 +0000
+Message-ID: <267316.c1837435519@nixpkgs.nixlore.dev>
+In-Reply-To: <267316@nixpkgs.nixlore.dev>
+References: <267316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267507
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267316#issuecomment-1837435519
+X-GitHub-Login: bhavitsharma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 760c98640866dab95e102b5e70e322773b61dfca.
+@Trundle @veehaitch @teto sorry for the ping again guys, is there any way it can merged?

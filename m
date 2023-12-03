@@ -1,40 +1,51 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] streamlit: 1.28.2 -> 1.29.0
-Date: Sun, 03 Dec 2023 15:31:31 +0000
-Message-ID: <271886.patch.5ec7d5d57465@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] cargo-deb: 1.42.2 -> 2.0.0
+Date: Sun, 03 Dec 2023 15:31:32 +0000
+Message-ID: <271886.patch.d30ab98a05c4@nixpkgs.nixlore.dev>
 In-Reply-To: <271886@nixpkgs.nixlore.dev>
 References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/5ec7d5d574652337423fe9151c29df93451a689a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/d30ab98a05c4ef5cd2bc866ed1f3269fc531edae
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/streamlit/streamlit/releases/tag/1.29.0
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/python-modules/streamlit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/cargo-deb/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/streamlit/default.nix b/pkgs/development/python-modules/streamlit/default.nix
-index 73c36577413a..a043430f8584 100644
---- a/pkgs/development/python-modules/streamlit/default.nix
-+++ b/pkgs/development/python-modules/streamlit/default.nix
-@@ -32,14 +32,14 @@
+diff --git a/pkgs/development/tools/rust/cargo-deb/default.nix b/pkgs/development/tools/rust/cargo-deb/default.nix
+index a9b76710605e..257819f4ad3b 100644
+--- a/pkgs/development/tools/rust/cargo-deb/default.nix
++++ b/pkgs/development/tools/rust/cargo-deb/default.nix
+@@ -7,16 +7,16 @@
  
- buildPythonPackage rec {
-   pname = "streamlit";
--  version = "1.28.2";
-+  version = "1.29.0";
-   pyproject = true;
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-deb";
+-  version = "1.42.2";
++  version = "2.0.0";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-wUQWiIG/e9bWAXqb/eWFtS0gCHsQstXIXTdu9tUqqO4=";
-+    hash = "sha256-tt//nF4TLlUYySFQ781FKYDbSSpF+v6sPUaI0jNO+gc=";
+   src = fetchFromGitHub {
+     owner = "kornelski";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-s/piZ8sCdBz5zFW9i7xdVrf7dQiMjQp/ixCDjFh5SLc=";
++    hash = "sha256-DgKGnIA2ovBLja+r+nYZ97UPaWO7a7RXeXa10guZBTc=";
    };
  
+-  cargoHash = "sha256-4iJghmSXsaijNCvYyrM3dEsqCDk6zeTU92oP5Qs6tOY=";
++  cargoHash = "sha256-Sv9i8f0ywMNvjA2yvCX+2ZhFuNCovEGiaMxkg/IV36g=";
+ 
    nativeBuildInputs = [
+     makeWrapper
+@@ -25,6 +25,7 @@ rustPlatform.buildRustPackage rec {
+   # This is an FHS specific assert depending on glibc location
+   checkFlags = [
+     "--skip=dependencies::resolve_test"
++    "--skip=run_cargo_deb_command_on_example_dir_with_separate_debug_symbols"
+   ];
+ 
+   postInstall = ''

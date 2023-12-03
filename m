@@ -1,15 +1,15 @@
 From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] Merge pull request #271518 from fabaff/gehomesdk-bump
-Date: Sun, 03 Dec 2023 15:32:15 +0000
-Message-ID: <271886.patch.11d7c38f129b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_091/100]_Merge_pull_request_#271443_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python311Package=E2=80=A6?=
+Date: Sun, 03 Dec 2023 15:32:16 +0000
+Message-ID: <271886.patch.187c4aed7c7d@nixpkgs.nixlore.dev>
 In-Reply-To: <271886@nixpkgs.nixlore.dev>
 References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/11d7c38f129b47b5875d30d972a84fb3428eed55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/187c4aed7c7d6922464c2bdd5ddaf5c82b36bc7b
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 11d7c38f129b47b5875d30d972a84fb3428eed55 is a merge and has no patch of its own.]
+[nixlore: commit 187c4aed7c7d6922464c2bdd5ddaf5c82b36bc7b is a merge and has no patch of its own.]

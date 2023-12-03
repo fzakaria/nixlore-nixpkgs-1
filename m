@@ -1,49 +1,290 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {nixos/sshx, nixosTests.sshx}: init
-Date: Sun, 03 Dec 2023 23:30:20 +0000
-Message-ID: <271948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] {nixos/sshx, nixosTests.sshx}: init
+Date: Sun, 03 Dec 2023 23:30:21 +0000
+Message-ID: <271948.patch.9b4550b0b24d@nixpkgs.nixlore.dev>
+In-Reply-To: <271948@nixpkgs.nixlore.dev>
+References: <271948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271948/commits/9b4550b0b24d171722576cff4159c26e59839d64
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #271881
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2405.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/networking/sshx.nix    | 157 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/sshx.nix                          |  20 +++
+ pkgs/tools/misc/sshx/default.nix              |   7 +-
+ 6 files changed, 186 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/modules/services/networking/sshx.nix
+ create mode 100644 nixos/tests/sshx.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/271948
-base-commit: 8a61a2348d9354bbb0d57ee91d432f41a475cb9d
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 9191a204a7a1..73831d21a389 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -23,6 +23,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - [Clevis](https://github.com/latchset/clevis), a pluggable framework for automated decryption, used to unlock encrypted devices in initrd. Available as [boot.initrd.clevis.enable](#opt-boot.initrd.clevis.enable).
+ 
++- [sshx](https://sshx.io), A secure web-based, collaborative terminal. Available as [services.sshx](#opt-services.sshx).
++
+ ## Backward Incompatibilities {#sec-release-24.05-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index fee7c35ed8f4..bde3f458ba27 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1092,6 +1092,7 @@
+   ./services/networking/squid.nix
+   ./services/networking/ssh/lshd.nix
+   ./services/networking/ssh/sshd.nix
++  ./services/networking/sshx.nix
+   ./services/networking/sslh.nix
+   ./services/networking/strongswan-swanctl/module.nix
+   ./services/networking/strongswan.nix
+diff --git a/nixos/modules/services/networking/sshx.nix b/nixos/modules/services/networking/sshx.nix
+new file mode 100644
+index 000000000000..acef79f7708c
+--- /dev/null
++++ b/nixos/modules/services/networking/sshx.nix
+@@ -0,0 +1,157 @@
++{ config, lib, pkgs, ... }:
++let
++  cfg = config.services.sshx;
++  inherit (lib) types;
++in
++{
++  options.services.sshx = {
++    enable = lib.mkEnableOption (lib.mdDoc "sshx, a secure web-based, collaborative terminal.");
++
++    package = lib.mkPackageOptionMD pkgs "sshx-server" { };
++
++    nginx.enable = lib.mkEnableOption (lib.mdDoc ''
++      NGINX for virtual host management.
++      The virtual host will be named according to `services.sshx.settings.hostName`.
++      Further NGINX configuration can be done by adapting `services.nginx.virtualHosts.<name>`.
++      See [](#opt-services.nginx.virtualHosts) for further information.
++    '');
++
++    caddy.enable = lib.mkEnableOption (lib.mdDoc ''
++      Caddy for virtual host management.
++      The virtual host will be named according to `services.sshx.settings.hostName`.
++      Further Caddy configuration can be done by adapting `services.caddy.virtualHosts.<name>`.
++      See [](#opt-services.caddy.virtualHosts) for further information.
++    '');
++
++    settings = {
++      port = lib.mkOption {
++        type = types.port;
++        default = 8051;
++        example = 2222;
++        description = lib.mdDoc "The port for `sshx-server` to listen on.";
++      };
++
++      listenAddress = lib.mkOption {
++        type = types.str;
++        default = "127.0.0.1";
++        example = "0.0.0.0";
++        description = lib.mdDoc "The IP address or network interface for `sshx-server` to listen on.";
++      };
++
++      signingSecret = lib.mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        example = "/etc/sshx/secret";
++        description = lib.mdDoc ''
++          Secret used for signing session tokens.
++          The file must be in the format of 'SSHX_SECRET=<THE_ACTUAL_SECRET>'.
++          If null, a random secret will be automatically generated by `sshx-server`.
++        '';
++      };
++
++      hostName = lib.mkOption {
++        type = types.str;
++        default = config.networking.hostName;
++        defaultText = lib.literalExpression "config.networking.hostName";
++        example = "example.com";
++        description = lib.mdDoc ''
++          The hostname/domain of sshx instance.
++          This will be used as virtual host name if `services.sshx.nginx.enable` or `services.sshx.caddy.enable` are used.
++        '';
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    users.users.sshx = {
++      group = "sshx";
++      isSystemUser = true;
++    };
++
++    users.groups.sshx = { };
++
++    services.redis.servers.sshx = {
++      enable = true;
++      user = "sshx";
++    };
++
++    systemd.services.sshx = {
++      description = "sshx, a secure web-based, collaborative terminal";
++      wantedBy = [ "multi-user.target" ];
++      requires = [ "network.target" "redis-sshx.service" ];
++      after = [ "network.target" "redis-sshx.service" ];
++      serviceConfig = {
++        User = "sshx";
++        Group = "sshx";
++        EnvironmentFile = lib.mkIf (cfg.settings.signingSecret != null) cfg.settings.signingSecret;
++        ExecStart = ''${lib.getExe cfg.package} ${lib.escapeShellArgs [
++          "--port" (toString cfg.settings.port)
++          "--listen" cfg.settings.listenAddress
++          "--host" cfg.settings.hostName
++          "--redis-url" "redis+unix://${config.services.redis.servers.sshx.unixSocket}"
++        ]}'';
++
++        # Hardening
++        ProtectSystem = "strict";
++        AmbientCapabilities = if (cfg.settings.port <= 1024) then [ "CAP_NET_BIND_SERVICE" ] else "";
++        CapabilityBoundingSet = if (cfg.settings.port <= 1024) then [ "CAP_NET_BIND_SERVICE" ] else "";
++        DeviceAllow = "";
++        LockPersonality = true;
++        NoNewPrivileges = true;
++        MemoryDenyWriteExecute = true;
++        RemoveIPC = true;
++        PrivateTmp = true;
++        PrivateMounts = true;
++        PrivateDevices = true;
++        PrivateUsers = (cfg.settings.port >= 1024);
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProcSubset = "pid";
++        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [ "@system-service" "~@privileged" "~@resources" ];
++        UMask = "0077";
++      };
++    };
++
++    services.nginx = lib.mkIf cfg.nginx.enable {
++      enable = true;
++      virtualHosts.${cfg.settings.hostName} = {
++        locations = {
++          "/" = {
++            proxyPass = "http://${cfg.settings.listenAddress}:${toString cfg.settings.port}";
++            proxyWebsockets = true;
++          };
++          "/sshx.SshxService/Channel".extraConfig = ''
++            grpc_pass grpc://${cfg.settings.listenAddress}:${toString cfg.settings.port};
++          '';
++        };
++      };
++    };
++
++    services.caddy = lib.mkIf cfg.caddy.enable {
++      enable = true;
++      virtualHosts.${cfg.settings.hostName} = {
++        extraConfig = ''
++          handle {
++              reverse_proxy http://${cfg.settings.listenAddress}:${toString cfg.settings.port}
++          }
++          handle /sshx.SshxService/Channel {
++              reverse_proxy h2c://${cfg.settings.listenAddress}:${toString cfg.settings.port}
++          }
++        '';
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ kranzes ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e0572e3bed9c..49fb0abeee95 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -778,6 +778,7 @@ in {
+   sqlite3-to-mysql = handleTest ./sqlite3-to-mysql.nix {};
+   sslh = handleTest ./sslh.nix {};
+   ssh-audit = handleTest ./ssh-audit.nix {};
++  sshx = runTest ./sshx.nix;
+   sssd = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./sssd.nix {};
+   sssd-ldap = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./sssd-ldap.nix {};
+   stalwart-mail = handleTest ./stalwart-mail.nix {};
+diff --git a/nixos/tests/sshx.nix b/nixos/tests/sshx.nix
+new file mode 100644
+index 000000000000..8aa2ed1c498d
+--- /dev/null
++++ b/nixos/tests/sshx.nix
+@@ -0,0 +1,20 @@
++{ lib, pkgs, ... }:
++
++{
++  name = "sshx";
++
++  nodes.machine.services.sshx.enable = true;
++
++  testScript = { nodes, ... }: ''
++    machine.wait_for_unit("sshx.service")
++    machine.execute(
++      """
++      timeout 5 ${lib.getExe pkgs.sshx} \
++        --server http://${nodes.machine.services.sshx.settings.listenAddress}:${toString nodes.machine.services.sshx.settings.port} \
++        --shell ${lib.getExe pkgs.bashInteractive} > output
++      """,
++      check_return = False
++    )
++    machine.succeed("grep '${lib.getExe pkgs.bashInteractive}' output >&2")
++  '';
++}
+diff --git a/pkgs/tools/misc/sshx/default.nix b/pkgs/tools/misc/sshx/default.nix
+index 9ae65dcaee1c..cca6be138668 100644
+--- a/pkgs/tools/misc/sshx/default.nix
++++ b/pkgs/tools/misc/sshx/default.nix
+@@ -6,6 +6,7 @@
+ , darwin
+ , stdenv
+ , buildNpmPackage
++, nixosTests
+ }:
+ let
+   version = "unstable-2023-11-23";
+@@ -18,7 +19,7 @@ let
+   };
+ 
+   mkSshxPackage = { pname, cargoHash, ... }@args:
+-    rustPlatform.buildRustPackage (rec {
++    rustPlatform.buildRustPackage (lib.recursiveUpdate args rec {
+       inherit
+         pname
+         version
+@@ -31,6 +32,8 @@ let
+       cargoBuildFlags = [ "--package" pname ];
+       cargoTestFlags = cargoBuildFlags;
+ 
++      passthru.tests = { inherit (nixosTests) sshx; };
++
+       meta = {
+         description = "Fast, collaborative live terminal sharing over the web";
+         homepage = "https://github.com/ekzhang/sshx";
+@@ -38,7 +41,7 @@ let
+         maintainers = with lib.maintainers; [ pinpox kranzes ];
+         mainProgram = pname;
+       };
+-    } // args);
++    });
+ in
+ {
+   sshx = mkSshxPackage {

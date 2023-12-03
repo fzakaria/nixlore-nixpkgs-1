@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/harmonia: test if extra-allowed-users works
-Date: Sun, 03 Dec 2023 18:22:04 +0000
-Message-ID: <268303.rc1413170818@nixpkgs.nixlore.dev>
-In-Reply-To: <268303.rc1401003339@nixpkgs.nixlore.dev>
-References: <268303@nixpkgs.nixlore.dev> <268303.rc1401003339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchgitlab: add sparseCheckout and forceFetchGit args
+Date: Sun, 03 Dec 2023 23:50:11 +0000
+Message-ID: <268304.r1761410858@nixpkgs.nixlore.dev>
+In-Reply-To: <268304@nixpkgs.nixlore.dev>
+References: <268304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268303#discussion_r1413170818
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268304#pullrequestreview-1761410858
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/harmonia.nix b/nixos/tests/harmonia.nix
-> @@ -13,6 +13,9 @@
->  
->        networking.firewall.allowedTCPPorts = [ 5000 ];
->        system.extraDependencies = [ pkgs.emptyFile ];
-> +
-> +      # check that extra-allowed-users is effective for harmonia
-> +      nix.settings.allowed-users = [];
+Approved.
 
-true, wasn't obvious to me at first.
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

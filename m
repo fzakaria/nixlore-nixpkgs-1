@@ -1,15 +1,16 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] prefetch-npm-deps: use default value when lockfile has no deps
-Date: Sun, 03 Dec 2023 05:53:59 +0000
-Message-ID: <269078.merged.1701582839@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2023 05:54:31 +0000
+Message-ID: <269078.c1837379740@nixpkgs.nixlore.dev>
 In-Reply-To: <269078@nixpkgs.nixlore.dev>
 References: <269078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269078
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269078#issuecomment-1837379740
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b678419eaca6a0c582822c47724f773818a1b7ef.
+Successfully created backport PR for `release-23.05`:
+- #271815

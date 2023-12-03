@@ -1,49 +1,42 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] python3Packages.vllm: specify stdenv with bulidPython*.override
-Date: Sun, 03 Dec 2023 23:25:14 +0000
-Message-ID: <271947.patch.7b3a129bba7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] python3Packages.xformers: specify stdenv with bulidPython*.override
+Date: Sun, 03 Dec 2023 23:25:15 +0000
+Message-ID: <271947.patch.3f137b616b7e@nixpkgs.nixlore.dev>
 In-Reply-To: <271947@nixpkgs.nixlore.dev>
 References: <271947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271947/commits/7b3a129bba7cd6d4490505a37f49dc65b3347628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271947/commits/3f137b616b7e1318a014679469bc5f1cb1211553
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vllm/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/xformers/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index 0d554e5a5491..ba1ab448f963 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -45,7 +45,7 @@
-   rocmSupport ? !config.cudaSupport,
-   rocmPackages ? { },
-   gpuTargets ? [ ],
--}@args:
-+}:
- 
- let
-   cutlass = fetchFromGitHub {
-@@ -56,13 +56,14 @@ let
-   };
+diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
+index 7b8e9a35f4d1..9e3f298d46c8 100644
+--- a/pkgs/development/python-modules/xformers/default.nix
++++ b/pkgs/development/python-modules/xformers/default.nix
+@@ -32,7 +32,9 @@ let
+   inherit (torch) cudaCapabilities cudaPackages cudaSupport;
+   version = "0.0.28.post3";
  in
- 
--buildPythonPackage rec {
-+let
-+  stdenv' = if cudaSupport then cudaPackages.backendStdenv else stdenv;
-+in
-+buildPythonPackage.override { stdenv = stdenv'; } rec {
-   pname = "vllm";
-   version = "0.6.2";
+-buildPythonPackage {
++buildPythonPackage.override {
++  stdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
++} {
+   pname = "xformers";
+   inherit version;
    pyproject = true;
+@@ -64,8 +66,6 @@ buildPythonPackage {
+     TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep ";" torch.cudaCapabilities}";
+   };
  
--  stdenv = if cudaSupport then cudaPackages.backendStdenv else args.stdenv;
+-  stdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
 -
-   src = fetchFromGitHub {
-     owner = "vllm-project";
-     repo = pname;
+   buildInputs = lib.optionals cudaSupport (
+     with cudaPackages;
+     [

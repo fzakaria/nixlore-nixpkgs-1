@@ -1,47 +1,60 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] nv-codec-headers: 12.0.16.0 -> 12.1.14.0 ;ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1;
-Date: Sun, 03 Dec 2023 10:06:42 +0000
-Message-ID: <271837@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] gcc11: drop AVR patch on Darwin (no longer needed)
+Date: Sun, 03 Dec 2023 10:06:43 +0000
+Message-ID: <271837.patch.c697d3876057@nixpkgs.nixlore.dev>
+In-Reply-To: <271837@nixpkgs.nixlore.dev>
+References: <271837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271837/commits/c697d3876057cf246dc1bc2e2310f304dbb8d788
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271837
-base-commit: 2705caa784bfc2c19a4cb21636167289740f5b3d
+ .../gcc/patches/11/avr-gcc-11.3-darwin.patch  | 20 -------------------
+ .../compilers/gcc/patches/default.nix         |  3 ---
+ 2 files changed, 23 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/patches/11/avr-gcc-11.3-darwin.patch
+
+diff --git a/pkgs/development/compilers/gcc/patches/11/avr-gcc-11.3-darwin.patch b/pkgs/development/compilers/gcc/patches/11/avr-gcc-11.3-darwin.patch
+deleted file mode 100644
+index 787862fbcffa..000000000000
+--- a/pkgs/development/compilers/gcc/patches/11/avr-gcc-11.3-darwin.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+---- a/gcc/config/avr/avr.c	2022-10-08 19:18:33.000000000 +0200
+-+++ b/gcc/config/avr/avr.patched.c	2022-10-08 19:19:34.000000000 +0200
+-@@ -10196,7 +10196,7 @@
+-    to track need of __do_copy_data.  */
+- 
+- static void
+--avr_output_data_section_asm_op (const void *data)
+-+avr_output_data_section_asm_op (const char *data)
+- {
+-   avr_need_copy_data_p = true;
+- 
+-@@ -10209,7 +10209,7 @@
+-    to track need of __do_clear_bss.  */
+- 
+- static void
+--avr_output_bss_section_asm_op (const void *data)
+-+avr_output_bss_section_asm_op (const char *data)
+- {
+-   avr_need_clear_bss_p = true;
+- 
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+index 9eda241f6d3a..32938be376d9 100644
+--- a/pkgs/development/compilers/gcc/patches/default.nix
++++ b/pkgs/development/compilers/gcc/patches/default.nix
+@@ -175,9 +175,6 @@ in
+ 
+ ## gcc 11.0 and older ##############################################################################
+ 
+-# https://github.com/osx-cross/homebrew-avr/issues/280#issuecomment-1272381808
+-++ optional (is11 && stdenv.isDarwin && targetPlatform.isAvr) ./avr-gcc-11.3-darwin.patch
+-
+ # libgcc’s `configure` script misdetects aarch64-darwin, resulting in an invalid deployment target.
+ ++ optional (is11 && stdenv.isDarwin && stdenv.isAarch64) ./11/libgcc-aarch64-darwin-detection.patch
+ 

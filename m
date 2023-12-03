@@ -1,51 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 10.2.0 -> 10.2.2
-Date: Sun, 03 Dec 2023 23:43:50 +0000
-Message-ID: <271950.patch.5286ff070a06@nixpkgs.nixlore.dev>
-In-Reply-To: <271950@nixpkgs.nixlore.dev>
-References: <271950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridtracker: 1.23.1112 -> 1.23.1202
+Date: Sun, 03 Dec 2023 23:53:51 +0000
+Message-ID: <271781.merged.1701647631@nixpkgs.nixlore.dev>
+In-Reply-To: <271781@nixpkgs.nixlore.dev>
+References: <271781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271950/commits/5286ff070a0631800f328ce77172d7b185d59866
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271781
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index c4c9c75903a2..0ccde0228c7d 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,23 +2,23 @@
- 
- buildGoModule rec {
-   pname = "grafana";
--  version = "10.2.0";
-+  version = "10.2.2";
- 
-   excludedPackages = [ "alert_webhook_listener" "clean-swagger" "release_publisher" "slow_proxy" "slow_proxy_mac" "macaron" "devenv" "modowners" ];
- 
-   src = fetchFromGitHub {
--    rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    hash = "sha256-PNKvu7DfVHzBaRGM/Zej0oI5pbi6gPta+ZzVEXXmTsI=";
-+    rev = "v${version}";
-+    hash = "sha256-MlrGBa/ZQwfETr5vt7CyJxtvZC021aeWsgKtfuc8wAc=";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    hash = "sha256-KE026VWxlJYzRqTqry4h8vm1NIXB7sJUucz+W/s1eoE=";
-+    hash = "sha256-Mt0si5TxkXGQp5vmVD37fl3WKXuuIcJNtiTcEYCroZ8=";
-   };
- 
--  vendorHash = "sha256-Mybo7ZVP7fwmBwloC3jHJnqPmhbj1DQSwz8T2onkL3Y=";
-+  vendorHash = "sha256-z2eDbnezG9TWrqLPxAXHBgdtXvaEf8ccUQUe9MnhjtQ=";
- 
-   nativeBuildInputs = [ wire ];
- 
+Merged into master as eb31ab21cf21ec39bf9f176a5668c9c0d23abb30.

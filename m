@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastgron: 0.6.4 -> 0.6.5
-Date: Sun, 03 Dec 2023 00:20:48 +0000
-Message-ID: <271765.merged.1701562848@nixpkgs.nixlore.dev>
-In-Reply-To: <271765@nixpkgs.nixlore.dev>
-References: <271765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runelite: fix GPU error (missing libGL.so.1)
+Date: Sun, 03 Dec 2023 00:23:38 +0000
+Message-ID: <271774.r1760994543@nixpkgs.nixlore.dev>
+In-Reply-To: <271774@nixpkgs.nixlore.dev>
+References: <271774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271765
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271774#pullrequestreview-1760994543
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0616776a5e4072e9455e3966d1fce58feefa7a58.
+Approved.
+
+Thanks!
+
+Reviewed-by: majiru <majiru@users.noreply.github.com>

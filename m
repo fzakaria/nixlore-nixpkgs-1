@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.jupyterlab-lsp: 5.0.0 -> 5.0.1
-Date: Sun, 03 Dec 2023 21:25:32 +0000
-Message-ID: <271928.patch.fbce8ca3f436@nixpkgs.nixlore.dev>
-In-Reply-To: <271928@nixpkgs.nixlore.dev>
-References: <271928@nixpkgs.nixlore.dev>
+Subject: Re: Don't depend on ffmpeg-full
+Date: Sun, 03 Dec 2023 21:25:40 +0000
+Message-ID: <271863.c1837605057@nixpkgs.nixlore.dev>
+In-Reply-To: <271863@nixpkgs.nixlore.dev>
+References: <271863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271928/commits/fbce8ca3f4360d9ec4184e57e3692dfdd015bc76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271863#issuecomment-1837605057
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyterlab-lsp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@justinas thanks a bunch.
 
-diff --git a/pkgs/development/python-modules/jupyterlab-lsp/default.nix b/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-index 6d57bc519646..3cca263c795d 100644
---- a/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "jupyterlab-lsp";
--  version = "5.0.0";
-+  version = "5.0.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-D4jiaAPQ8+TIyL7wip+GHycGp3ym1NkvZQJsCelYFks=";
-+    hash = "sha256-jQ8mhTfZ+6F9EgDfBWVI6I/I3n2lIlJs+mM0OJ0MKTQ=";
-   };
- 
-   propagatedBuildInputs = [
+With cuda we'll have to see how much it bloats closure size. Is it actually required though? HW transcode should only require cuvid, no?
+
+I don't think you need opencl to HW transcode either.
+
+Most of the other stuff is either unimportant, should be enabled in headless too or is proprietary AFAICT.
+
+We could also think about making jellyfin's fork a regular variant of the ffmpeg package.

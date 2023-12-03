@@ -1,56 +1,42 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] prefetch-npm-deps: use default value when lockfile has no deps
-Date: Sun, 03 Dec 2023 05:54:34 +0000
-Message-ID: <271815.patch.13692c08e06c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] fetchNpmDeps: add test case where empty default lockfile packages is needed
+Date: Sun, 03 Dec 2023 05:54:35 +0000
+Message-ID: <271815.patch.aac51180a3a4@nixpkgs.nixlore.dev>
 In-Reply-To: <271815@nixpkgs.nixlore.dev>
 References: <271815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271815/commits/13692c08e06ce9b3ef1d140da327183aa811120b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271815/commits/aac51180a3a41ca3b58b8b7673f5a658418f5811
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 77571a847f4c6c744a2541b493b2b7e9751a13ce)
+(cherry picked from commit 09081aa859322fa382c1f106d989b5b4b3b37e74)
 ---
- .../node/fetch-npm-deps/src/parse/lock.rs     | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ pkgs/build-support/node/fetch-npm-deps/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs b/pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs
-index f7273d6a7888..e3580cfca0d3 100644
---- a/pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs
-+++ b/pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs
-@@ -18,23 +18,20 @@ pub(super) fn packages(content: &str) -> anyhow::Result<Vec<Package>> {
-         1 => {
-             let initial_url = get_initial_url()?;
+diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
+index c31c5154dfc4..8ca59e2a9f2b 100644
+--- a/pkgs/build-support/node/fetch-npm-deps/default.nix
++++ b/pkgs/build-support/node/fetch-npm-deps/default.nix
+@@ -125,6 +125,18 @@
  
--            lockfile
--                .dependencies
--                .map(|p| to_new_packages(p, &initial_url))
--                .transpose()?
-+            to_new_packages(lockfile.dependencies.unwrap_or_default(), &initial_url)?
-         }
--        2 | 3 => lockfile.packages.map(|pkgs| {
--            pkgs.into_iter()
--                .filter(|(n, p)| !n.is_empty() && matches!(p.resolved, Some(UrlOrString::Url(_))))
--                .map(|(n, p)| Package { name: Some(n), ..p })
--                .collect()
--        }),
-+        2 | 3 => lockfile
-+            .packages
-+            .unwrap_or_default()
-+            .into_iter()
-+            .filter(|(n, p)| !n.is_empty() && matches!(p.resolved, Some(UrlOrString::Url(_))))
-+            .map(|(n, p)| Package { name: Some(n), ..p })
-+            .collect(),
-         _ => bail!(
-             "We don't support lockfile version {}, please file an issue.",
-             lockfile.version
-         ),
--    }
--    .expect("lockfile should have packages");
-+    };
+           forceGitDeps = true;
+         };
++
++        # This package has a lockfile v1 git dependency with no `dependencies` attribute, since it sementically has no dependencies.
++        jitsiMeet9111 = makeTest {
++          name = "jitsi-meet-9111";
++
++          src = fetchurl {
++            url = "https://raw.githubusercontent.com/jitsi/jitsi-meet/stable/jitsi-meet_9111/package-lock.json";
++            hash = "sha256-NU+eQD4WZ4BMur8uX79uk8wUPsZvIT02KhPWHTmaihk=";
++          };
++
++          hash = "sha256-FhxlJ0HdJMPiWe7+n1HaGLWOr/2HJEPwiS65uqXZM8Y=";
++        };
+       };
  
-     packages.par_sort_by(|x, y| {
-         x.resolved
+     meta = with lib; {

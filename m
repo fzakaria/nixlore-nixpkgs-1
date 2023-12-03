@@ -1,27 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] qrcode: add patch to fix compiler errors
-Date: Sun, 03 Dec 2023 10:50:07 +0000
-Message-ID: <271808.c1837441663@nixpkgs.nixlore.dev>
-In-Reply-To: <271808@nixpkgs.nixlore.dev>
-References: <271808@nixpkgs.nixlore.dev>
+Subject: FreeFileSync "Options" not opening when language is set to anything other than english
+Date: Sun, 03 Dec 2023 10:50:35 +0000
+Message-ID: <271842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271808#issuecomment-1837441663
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271842
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+FreeFileSync "**Options**" is not opening when the language is set to anything other than **English**.
 
-  1 package built:
+I am using NixOS 23.11 and Gnome. System is up to date, nothing special installed.
 
-- qrcode
+![FreeFileSync Options](https://github.com/NixOS/nixpkgs/assets/4227548/4d933a9d-224c-4df8-9406-8be184e376ca)
 
-<hr>
-
-Result of `nixpkgs-review pr 271808` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- qrcode
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271842

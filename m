@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ./cache/zoxide/init.nu uses deprecated nushell syntax
-Date: Sun, 03 Dec 2023 19:59:19 +0000
-Message-ID: <271898.c1837584056@nixpkgs.nixlore.dev>
-In-Reply-To: <271898@nixpkgs.nixlore.dev>
-References: <271898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatoolkit: Replace vendored Qt plugins with symlinks
+Date: Sun, 03 Dec 2023 20:07:44 +0000
+Message-ID: <271923.rc1413198149@nixpkgs.nixlore.dev>
+In-Reply-To: <271923@nixpkgs.nixlore.dev>
+References: <271923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271898#issuecomment-1837584056
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271923#discussion_r1413198149
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just fetch https://github.com/ajeetdsouza/zoxide/commit/f537a4e6d2f8c2eb84c63f79e290a6d1b16eeb71 as patch since the change is trivial.
+> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+> @@ -252,13 +252,21 @@ backendStdenv.mkDerivation rec {
+>        mv pkg/builds/nsight_systems/target-linux-x64 $out/target-linux-x64
+>        mv pkg/builds/nsight_systems/host-linux-x64 $out/host-linux-x64
+>        rm $out/host-linux-x64/libstdc++.so*
+> +
+>      ''}
+>        ${lib.optionalString (lib.versionAtLeast version "11.8")
+
+I've just realised this should only be done for 12 onwards, since we don't replace Qt libs for 11.x, fixing.

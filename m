@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aba: 0.7.1 -> 0.8.0
-Date: Sat, 02 Dec 2023 23:54:42 +0000
-Message-ID: <265937.rc1412897206@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2023 00:12:23 +0000
+Message-ID: <265937.rc1412898812@nixpkgs.nixlore.dev>
 In-Reply-To: <265937.rc1412871269@nixpkgs.nixlore.dev>
 References: <265937@nixpkgs.nixlore.dev> <265937.rc1412871269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265937#discussion_r1412897206
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265937#discussion_r1412898812
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    preBuild = ''
 > +    # Used instead of justFlags because of spaces on MANIFEST_OPTS.
 
-Structure args do not need to get rid of Bash, you can manipulate it with e.g.: jq.
-
-But I disgress, back to the topic.
+So, Should the comment be kept or removed?

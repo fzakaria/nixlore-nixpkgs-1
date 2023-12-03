@@ -1,15 +1,15 @@
-From: "povik" <povik@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yosys: add option to build with Python binding
-Date: Sun, 03 Dec 2023 16:42:57 +0000
-Message-ID: <271233.c1837534616@nixpkgs.nixlore.dev>
-In-Reply-To: <271233@nixpkgs.nixlore.dev>
-References: <271233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: finalAttrs.doCheck -> finalAttrs.finalPackage.doCheck
+Date: Sun, 03 Dec 2023 17:07:55 +0000
+Message-ID: <271241.c1837540932@nixpkgs.nixlore.dev>
+In-Reply-To: <271241@nixpkgs.nixlore.dev>
+References: <271241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271233#issuecomment-1837534616
-X-GitHub-Login: povik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271241#issuecomment-1837540932
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On second thought, instead of introducing a new passthru, isn't this exactly the job for `propagatedBuildInputs`? Whatever we decide, I should be able to write the patch for it.
+Either the cross logic needs to take place during the `finalAttrs` fixed-point, or we do [this](https://github.com/NixOS/nixpkgs/blob/5de0b32be6e85dc1a9404c75131316e4ffbc634c/pkgs/games/easyrpg-player/default.nix#L123) everywhere.

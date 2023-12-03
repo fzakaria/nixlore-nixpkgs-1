@@ -1,23 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] makeOverridablePythonPackage: simplify implementation and make compatible with `<pkg>.overrideAttrs`
-Date: Sun, 03 Dec 2023 09:35:47 +0000
-Message-ID: <267296.rc1413035061@nixpkgs.nixlore.dev>
-In-Reply-To: <267296.rc1412848752@nixpkgs.nixlore.dev>
-References: <267296@nixpkgs.nixlore.dev> <267296.rc1412848752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framework-system-tools: init at unstable-2023-11-14
+Date: Sun, 03 Dec 2023 10:15:11 +0000
+Message-ID: <267507.merged.1701598511@nixpkgs.nixlore.dev>
+In-Reply-To: <267507@nixpkgs.nixlore.dev>
+References: <267507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296#discussion_r1413035061
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267507
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-> @@ -3,12 +3,42 @@
->  let
->    tests =
->      let
-> -      p = pkgs.python3Packages.xpybutil.overridePythonAttrs (_: { dontWrapPythonPrograms = true; });
-> +      inherit (pkgsAllowingBroken.python3Packages) pillow xpybutil;
-
-Addressed.
+Merged into master as 760c98640866dab95e102b5e70e322773b61dfca.

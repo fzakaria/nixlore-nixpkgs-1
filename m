@@ -1,59 +1,48 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] prefetch-npm-deps: make cargo happy
-Date: Sun, 03 Dec 2023 05:54:32 +0000
-Message-ID: <271815.patch.7a8e60b8d427@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] prefetch-npm-deps: instrument some logging
+Date: Sun, 03 Dec 2023 05:54:33 +0000
+Message-ID: <271815.patch.0b41cc5b7473@nixpkgs.nixlore.dev>
 In-Reply-To: <271815@nixpkgs.nixlore.dev>
 References: <271815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271815/commits/7a8e60b8d427fe30b155581d3f1dc01e94d3dd73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271815/commits/0b41cc5b74735d8d986eb87d7ba5dc3a1cf4898b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 81ed58b0fef21985242dea442e398b3bb81c9d67)
+(cherry picked from commit daec4bf7347a779d5d4a25524e056987c46ea519)
 ---
- pkgs/build-support/node/fetch-npm-deps/src/cacache.rs    | 9 +++++----
- pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs | 1 +
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/build-support/node/fetch-npm-deps/src/cacache.rs b/pkgs/build-support/node/fetch-npm-deps/src/cacache.rs
-index 75133b1b03ea..c49c094b85c6 100644
---- a/pkgs/build-support/node/fetch-npm-deps/src/cacache.rs
-+++ b/pkgs/build-support/node/fetch-npm-deps/src/cacache.rs
-@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
- use sha1::Sha1;
- use sha2::{Sha256, Sha512};
+diff --git a/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs b/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
+index 880a972e80e9..0bca33f03915 100644
+--- a/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
++++ b/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
+@@ -1,5 +1,6 @@
+ use anyhow::{anyhow, bail, Context};
+ use lock::UrlOrString;
++use log::{debug, info};
+ use rayon::prelude::*;
+ use serde_json::{Map, Value};
  use std::{
-+    fmt::Write as FmtWrite,
-     fs::{self, File},
-     io::Write,
-     path::PathBuf,
-@@ -78,10 +79,10 @@ impl Cache {
+@@ -19,6 +20,8 @@ pub fn lockfile(
+     force_git_deps: bool,
+     force_empty_cache: bool,
+ ) -> anyhow::Result<Vec<Package>> {
++    debug!("parsing lockfile with contents:\n{content}");
++
+     let mut packages = lock::packages(content)
+         .context("failed to extract packages from lockfile")?
+         .into_par_iter()
+@@ -46,6 +49,8 @@ pub fn lockfile(
  
-             push_hash_segments(
-                 &mut p,
--                &hash
--                    .into_iter()
--                    .map(|n| format!("{n:02x}"))
--                    .collect::<String>(),
-+                &hash.into_iter().fold(String::new(), |mut out, n| {
-+                    let _ = write!(out, "{n:02x}");
-+                    out
-+                }),
-             );
+         let path = dir.path().join("package");
  
-             p
-diff --git a/pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs b/pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs
-index f50a31651d0e..f7273d6a7888 100644
---- a/pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs
-+++ b/pkgs/build-support/node/fetch-npm-deps/src/parse/lock.rs
-@@ -182,6 +182,7 @@ impl fmt::Display for Hash {
-     }
- }
++        info!("recursively parsing lockfile for {} at {path:?}", pkg.name);
++
+         let lockfile_contents = fs::read_to_string(path.join("package-lock.json"));
  
-+#[allow(clippy::incorrect_partial_ord_impl_on_ord_type)]
- impl PartialOrd for Hash {
-     fn partial_cmp(&self, other: &Hash) -> Option<Ordering> {
-         let lhs = self.0.split_once('-')?.0;
+         let package_json_path = path.join("package.json");

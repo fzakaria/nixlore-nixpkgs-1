@@ -1,51 +1,86 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc8: support avr cross compilation on aarch64-darwin, qmk aarch64-darwin support pt. 1
-Date: Sun, 03 Dec 2023 19:39:14 +0000
-Message-ID: <271919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc8: support avr cross compilation on aarch64-darwin
+Date: Sun, 03 Dec 2023 19:39:15 +0000
+Message-ID: <271919.patch.f6e48acfa21b@nixpkgs.nixlore.dev>
+In-Reply-To: <271919@nixpkgs.nixlore.dev>
+References: <271919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271919/commits/f6e48acfa21ba34298e976c327939567135e1acc
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Gets `avr-gcc8` building on `aarch64-darwin`. There's more work to be done before it successfully compiles QMK firmware for AVR, but this is enough to unblock the `qmk` package on `aarch64-darwin` when targeting ARM keyboards.
-
-Related #270986
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/gcc/default.nix       |  8 ++++++--
+ .../gcc/patches/8/avr-gcc-8-darwin.patch         | 16 ++++++++++++++++
+ .../compilers/gcc/patches/default.nix            |  5 +++++
+ 3 files changed, 27 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/compilers/gcc/patches/8/avr-gcc-8-darwin.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/271919
-base-commit: a0ba4615da4053ce59c6367a3aa276c1a8d24d9e
+diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+index 628b259acbd9..eef6faf26424 100644
+--- a/pkgs/development/compilers/gcc/default.nix
++++ b/pkgs/development/compilers/gcc/default.nix
+@@ -29,7 +29,7 @@
+ , buildPackages
+ , pkgsBuildTarget
+ , libxcrypt
+-, disableGdbPlugin ? !enablePlugin
++, disableGdbPlugin ? !enablePlugin || (stdenv.targetPlatform.isAvr && stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)
+ , nukeReferences
+ , callPackage
+ , majorMinorVersion
+@@ -423,7 +423,11 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+       maintainers
+     ;
+   } // lib.optionalAttrs (!atLeast11) {
+-    badPlatforms = if !(is48 || is49) then [ "aarch64-darwin" ] else lib.platforms.darwin;
++    badPlatforms =
++      # avr-gcc8 is maintained for the `qmk` package
++      if (is8 && targetPlatform.isAvr) then []
++      else if !(is48 || is49) then [ "aarch64-darwin" ]
++      else lib.platforms.darwin;
+   } // lib.optionalAttrs is11 {
+     badPlatforms = if targetPlatform != hostPlatform then [ "aarch64-darwin" ] else [ ];
+   };
+diff --git a/pkgs/development/compilers/gcc/patches/8/avr-gcc-8-darwin.patch b/pkgs/development/compilers/gcc/patches/8/avr-gcc-8-darwin.patch
+new file mode 100644
+index 000000000000..3705ed99c49a
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/8/avr-gcc-8-darwin.patch
+@@ -0,0 +1,16 @@
++From https://gist.githubusercontent.com/DavidEGrayson/88bceb3f4e62f45725ecbb9248366300/raw/c1f515475aff1e1e3985569d9b715edb0f317648/gcc-11-arm-darwin.patch
++
++diff -ur a/gcc/config/host-darwin.c b/gcc/config/host-darwin.c
++--- a/gcc/config/host-darwin.c	2021-04-27 03:00:13.000000000 -0700
+++++ b/gcc/config/host-darwin.c	2021-06-11 14:49:13.754000000 -0700
++@@ -22,6 +22,10 @@
++ #include "coretypes.h"
++ #include "diagnostic-core.h"
++ #include "config/host-darwin.h"
+++#include "hosthooks.h"
+++#include "hosthooks-def.h"
+++
+++const struct host_hooks host_hooks = HOST_HOOKS_INITIALIZER;
++ 
++ /* Yes, this is really supposed to work.  */
++ /* This allows for a pagesize of 16384, which we have on Darwin20, but should
+\ No newline at end of file
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+index 32938be376d9..55636b8ab51c 100644
+--- a/pkgs/development/compilers/gcc/patches/default.nix
++++ b/pkgs/development/compilers/gcc/patches/default.nix
+@@ -215,6 +215,11 @@ in
+ # which is not supported by the clang integrated assembler used by default on Darwin.
+ ++ optional (is8 && hostPlatform.isDarwin) ./8/gcc8-darwin-as-gstabs.patch
+ 
++# Make avr-gcc8 build on aarch64-darwin
++# avr-gcc8 is maintained for the `qmk` package
++# https://github.com/osx-cross/homebrew-avr/blob/main/Formula/avr-gcc%408.rb#L69
++++ optional (is8 && targetPlatform.isAvr && hostPlatform.isDarwin && hostPlatform.isAarch64) ./8/avr-gcc-8-darwin.patch
++
+ 
+ ## gcc 7.0 and older ##############################################################################
+ 

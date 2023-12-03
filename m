@@ -1,27 +1,73 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: claws-mail: plugins fail to load after update
+Subject: =?utf-8?q?[PATCH_058/100]_evolution-data-server:_3.50.1_=E2=86=92_3.50.2?=
 Date: Sun, 03 Dec 2023 15:31:43 +0000
-Message-ID: <271741.c1837517151@nixpkgs.nixlore.dev>
-In-Reply-To: <271741@nixpkgs.nixlore.dev>
-References: <271741@nixpkgs.nixlore.dev>
+Message-ID: <271886.patch.1f628480761c@nixpkgs.nixlore.dev>
+In-Reply-To: <271886@nixpkgs.nixlore.dev>
+References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271741#issuecomment-1837517151
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/1f628480761c8e7f21380c952e3bea0a9a802ce5
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately, unless I'm mistaking something, this is the behavior with every Claws Mail update.
+Adds custom eds-oauth2 URI protocol handler.
 
-That's what I said.
+https://gitlab.gnome.org/GNOME/evolution-data-server/-/compare/3.50.1...3.50.2
+---
+ pkgs/desktops/gnome/core/evolution-data-server/default.nix  | 4 ++--
+ .../core/evolution-data-server/hardcode-gsettings.patch     | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-> As the plugins are being built and stored as part of the claws-mail package, their location is within the nix store. Thus, when updating Claws Mail, the path to the plugins has also changed, e.g., from /nix/store/_OLD_-claws-mail-_OLD_/lib/claws-mail/plugins/FOO.so to /nix/store/_NEW_-claws-mail-_NEW_/lib/claws-mail/plugins/FOO.so.
-
-I understood that.
-
-> Please try reloading the plugins within Claws Mail - Configuration > Plugins... > Load - and report back if this solves the issue for you.
-
-And that right there is my issue. That's not a longterm solution. That's an obvious but very temporary fix. Apart from the fact that a user would need to deal with this load error ever so often, on a bit more serious note essentially updating claws-mail doesn't update the plugins, despite them being installed. That means missing security fixes.
-
-I created this bug report in order to come up with a solution where claws-mail would automatically use the plugins from the lib folder of its own installation and not save some absolute nix store paths to some old installation into the configuration. Maybe we could add a patch that makes claws-mail save relative paths in the configuration and then prepends its lib path for loading?
+diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+index f372f688eabc..24a2e7d50e0d 100644
+--- a/pkgs/desktops/gnome/core/evolution-data-server/default.nix
++++ b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+@@ -51,13 +51,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "evolution-data-server";
+-  version = "3.50.1";
++  version = "3.50.2";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "kfT/w4objS/ok5g0RJrFQcC/9KObRE7cKpUpNEoo6Yo=";
++    sha256 = "XmYnA4jVDBTzsa4/oNISe5/tznUqzTk7VUUoGwH8SXA=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/desktops/gnome/core/evolution-data-server/hardcode-gsettings.patch b/pkgs/desktops/gnome/core/evolution-data-server/hardcode-gsettings.patch
+index 4857efc4c230..f502e89a71bd 100644
+--- a/pkgs/desktops/gnome/core/evolution-data-server/hardcode-gsettings.patch
++++ b/pkgs/desktops/gnome/core/evolution-data-server/hardcode-gsettings.patch
+@@ -202,7 +202,7 @@ index 2525856..7ecc1a8 100644
+  				g_clear_object (&settings);
+  			}
+ diff --git a/src/calendar/libecal/e-reminder-watcher.c b/src/calendar/libecal/e-reminder-watcher.c
+-index c01e8b2..59fb4c4 100644
++index ade0a73..d7c3e73 100644
+ --- a/src/calendar/libecal/e-reminder-watcher.c
+ +++ b/src/calendar/libecal/e-reminder-watcher.c
+ @@ -2626,8 +2626,33 @@ e_reminder_watcher_init (EReminderWatcher *watcher)
+@@ -312,7 +312,7 @@ index bef9188..ce92f6c 100644
+  	g_clear_object (&settings);
+  
+ diff --git a/src/camel/camel-gpg-context.c b/src/camel/camel-gpg-context.c
+-index db5fc2e..162e00f 100644
++index 4deae76..ebe0a1b 100644
+ --- a/src/camel/camel-gpg-context.c
+ +++ b/src/camel/camel-gpg-context.c
+ @@ -747,7 +747,18 @@ gpg_ctx_get_executable_name (void)
+@@ -505,7 +505,7 @@ index 3bb1071..199e822 100644
+  		g_object_unref (settings);
+  
+ diff --git a/src/libedataserver/e-oauth2-service.c b/src/libedataserver/e-oauth2-service.c
+-index 2364f3e..e8f59f2 100644
++index af59b0b..0c7e75e 100644
+ --- a/src/libedataserver/e-oauth2-service.c
+ +++ b/src/libedataserver/e-oauth2-service.c
+ @@ -94,7 +94,18 @@ eos_default_guess_can_process (EOAuth2Service *service,

@@ -1,43 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.fastnumbers: 5.0.1 -> 5.1.0
-Date: Sun, 03 Dec 2023 15:37:44 +0000
-Message-ID: <271889.patch.40bbc8fe0dc9@nixpkgs.nixlore.dev>
-In-Reply-To: <271889@nixpkgs.nixlore.dev>
-References: <271889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dvc-objects: 1.3.0 -> 1.3.2
+Date: Sun, 03 Dec 2023 15:38:00 +0000
+Message-ID: <271861.c1837518971@nixpkgs.nixlore.dev>
+In-Reply-To: <271861@nixpkgs.nixlore.dev>
+References: <271861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271889/commits/40bbc8fe0dc9d50f6c5768ec4e933e547c7ddb12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271861#issuecomment-1837518971
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SethMMorton/fastnumbers/compare/refs/tags/5.0.1...5.1.0
+Result of `nixpkgs-review pr 271861` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/SethMMorton/fastnumbers/blob/5.1.0/CHANGELOG.md
----
- pkgs/development/python-modules/fastnumbers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  38 packages built:
 
-diff --git a/pkgs/development/python-modules/fastnumbers/default.nix b/pkgs/development/python-modules/fastnumbers/default.nix
-index 7be3e25698ba..69cdd4c3e378 100644
---- a/pkgs/development/python-modules/fastnumbers/default.nix
-+++ b/pkgs/development/python-modules/fastnumbers/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "fastnumbers";
--  version = "5.0.1";
-+  version = "5.1.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "SethMMorton";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-y9QnFh44zHC+CSlYtKPmkhLSFBUquYZv4qP/pQxu9e0=";
-+    hash = "sha256-TC9+xOvskABpChlrSJcHy6O7D7EnIKL6Ekt/vaLBX2E=";
-   };
- 
-   nativeBuildInputs = [
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- python310Packages.dvc
+- python310Packages.dvc-azure
+- python310Packages.dvc-azure.dist
+- python310Packages.dvc-data
+- python310Packages.dvc-data.dist
+- python310Packages.dvc-gs
+- python310Packages.dvc-gs.dist
+- python310Packages.dvc-http
+- python310Packages.dvc-http.dist
+- python310Packages.dvc-objects
+- python310Packages.dvc-objects.dist
+- python310Packages.dvc-s3
+- python310Packages.dvc-s3.dist
+- python310Packages.dvc-ssh
+- python310Packages.dvc-ssh.dist
+- python310Packages.dvc.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist
+- python311Packages.dvc-data
+- python311Packages.dvc-data.dist
+- python311Packages.dvc-gs
+- python311Packages.dvc-gs.dist
+- python311Packages.dvc-http
+- python311Packages.dvc-http.dist
+- python311Packages.dvc-objects
+- python311Packages.dvc-objects.dist
+- python311Packages.dvc-s3
+- python311Packages.dvc-s3.dist
+- python311Packages.dvc-ssh
+- python311Packages.dvc-ssh.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist

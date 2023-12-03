@@ -1,27 +1,15 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] androidenv fix avd directory, and making config options more available
-Date: Sun, 03 Dec 2023 14:27:18 +0000
-Message-ID: <265504.rc1413113099@nixpkgs.nixlore.dev>
-In-Reply-To: <265504.rc1412870182@nixpkgs.nixlore.dev>
-References: <265504@nixpkgs.nixlore.dev> <265504.rc1412870182@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2023 14:44:50 +0000
+Message-ID: <265504.c1837504476@nixpkgs.nixlore.dev>
+In-Reply-To: <265504@nixpkgs.nixlore.dev>
+References: <265504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265504#discussion_r1413113099
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265504#issuecomment-1837504476
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/emulate-app.nix b/pkgs/development/mobile/androidenv/emulate-app.nix
-> @@ -1,16 +1,19 @@
-> [...]
-> +{ name
-> +, app ? null
->  , platformVersion ? "33"
->  , abiVersion ? "armeabi-v7a"
->  , systemImageType ? "default"
-> -, enableGPU ? false
-> -, extraAVDFiles ? []
-> +, enableGPU ? false # Enable GPU acceleration. It's deprecated, instead use `configOptions` below.
-
-I changed it to https://github.com/NixOS/nixpkgs/pull/265504/commits/c465aeccf420f9029c666a67b8e34ef579659d99 to make it more concise.
+Squash the commits according to the contributing guide.

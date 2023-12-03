@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 1.9.4.4039 -> 1.10.5.4116
-Date: Sun, 03 Dec 2023 15:10:03 +0000
-Message-ID: <270325.merged.1701616203@nixpkgs.nixlore.dev>
-In-Reply-To: <270325@nixpkgs.nixlore.dev>
-References: <270325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python311Packages.botocore: 1.31.57 -> 1.32.7
+Date: Sun, 03 Dec 2023 16:01:17 +0000
+Message-ID: <270402.c1837525173@nixpkgs.nixlore.dev>
+In-Reply-To: <270402@nixpkgs.nixlore.dev>
+References: <270402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270325
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270402#issuecomment-1837525173
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eed4a71d05bb04490e058ebecb3e46abe819076.
+Feel free to rebase onto python-updates to add what is missing right now.

@@ -1,29 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.mkXfcederivation: Fix ofborg maintainer ping
-Date: Sun, 03 Dec 2023 12:22:01 +0000
-Message-ID: <270687.c1837464642@nixpkgs.nixlore.dev>
-In-Reply-To: <270687@nixpkgs.nixlore.dev>
-References: <270687@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qmk on aarch64-darwin.
+Date: Sun, 03 Dec 2023 12:31:58 +0000
+Message-ID: <270986.c1837466914@nixpkgs.nixlore.dev>
+In-Reply-To: <270986@nixpkgs.nixlore.dev>
+References: <270986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270687#issuecomment-1837464642
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270986#issuecomment-1837466914
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-instantiate ofborg/src/maintainers.nix --arg changedattrsjson ./changedattrs.json --arg changedpathsjson ./changedpaths.json --eval` seems to work for me now, trying again.
+> QMK broke on `x86_64-darwin`...
+> 
+> cc @amjoseph-nixpkgs
 
-`changedattrs.json`
+Ah, it's been nearly a decade since I was a Darwin user; I'm afraid I'm not too much help with that.  Fortunately @reckenrode is.
 
-```
-[["xfce","xfce4-screenshooter"]]
-```
+Regarding AVR, it would be awesome if we had a test that ran some kind of AVR binary in an emulator, just as a smoke check.  We're never going to have AVR builders (not sure that's even possible), but at least this way we'd notice when things break.
 
-`changedpaths.json`
-
-```
-["pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix"]
-```
-
-![](https://github.com/NixOS/nixpkgs/assets/20080233/ad869e99-16f2-4240-93af-8b8250189b8e)
+For STM32 we could get this sort of coverage from the `gnuk` package's test suite, which runs an emulator.  I've been meaning to implement that.

@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "akshaymankar" <akshaymankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Outdated `gnomeExtensions` README.md
-Date: Sun, 03 Dec 2023 17:30:12 +0000
-Message-ID: <271800.c1837546016@nixpkgs.nixlore.dev>
-In-Reply-To: <271800@nixpkgs.nixlore.dev>
-References: <271800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-appservice-irc: Allow syscalls in the @chown set
+Date: Sun, 03 Dec 2023 17:30:28 +0000
+Message-ID: <271870.closed.1701624628@nixpkgs.nixlore.dev>
+In-Reply-To: <271870@nixpkgs.nixlore.dev>
+References: <271870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271800#issuecomment-1837546016
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271870
+X-GitHub-Login: akshaymankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apart from "one line/item per extension" which is not 100% true anymore since two weeks ago, I don't see anything substantially wrong in there. Feel free to point specific issues out instead of being vague. Also feel free to simply make improvement PRs and I'll review them. I agree though that the `extensionOverrides.nix` could be mentioned in there.
+Closed without merging.

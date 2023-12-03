@@ -1,23 +1,27 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Don't depend on ffmpeg-full
-Date: Sun, 03 Dec 2023 21:34:07 +0000
-Message-ID: <271863.c1837606992@nixpkgs.nixlore.dev>
-In-Reply-To: <271863@nixpkgs.nixlore.dev>
-References: <271863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmus: fix feature detection on darwin
+Date: Sun, 03 Dec 2023 21:34:29 +0000
+Message-ID: <271584.rc1413211568@nixpkgs.nixlore.dev>
+In-Reply-To: <271584.patch.78018ef67e20@nixpkgs.nixlore.dev>
+References: <271584@nixpkgs.nixlore.dev> <271584.patch.78018ef67e20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271863#issuecomment-1837606992
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271584#discussion_r1413211568
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With cuda we'll have to see how much it bloats closure size. Is it actually required though? HW transcode should only require cuvid, no?
-> 
-> I don't think you need opencl to HW transcode either.
+> diff --git a/pkgs/applications/audio/cmus/default.nix b/pkgs/applications/audio/cmus/default.nix
+> @@ -104,7 +104,15 @@ stdenv.mkDerivation rec {
+>    patches = [
+>      ./option-debugging.patch
+>      # ffmpeg 6 fix https://github.com/cmus/cmus/pull/1254/
+> -    (fetchpatch { url = "https://github.com/cmus/cmus/commit/07b368ff1500e1d2957cad61ced982fa10243fbc.patch"; hash = "sha256-5gsz3q8R9FPobHoLj8BQPsa9s4ULEA9w2VQR+gmpmgA="; })
+> +    (fetchpatch {
+> +      url = "https://github.com/cmus/cmus/commit/07b368ff1500e1d2957cad61ced982fa10243fbc.patch";
 
-Jellyfin's [hardware acceleration](https://jellyfin.org/docs/general/administration/hardware-acceleration/) covers all the major GPUs, and OpenCL is one of the options for HDR-to-SDR tonemapping on Intel and AMD hardware ([I was previously told to add opencl for this reason](https://github.com/jellyfin/jellyfin/issues/7944#issuecomment-1159834814)).
-
-CUDA [was also previously requested by the upstream maintainers](https://github.com/jellyfin/jellyfin/issues/7944#issuecomment-1156880067), and [seems to be used](https://github.com/jellyfin/jellyfin/blob/1d5fbd772abe21ab8b1e9e8607395be51a9d5823/MediaBrowser.MediaEncoding/Encoder/EncoderValidator.cs#L99-L103) for tonemapping, subtitle burn-in, etc. 
-
-@nyanmisaka could probably answer any jellyfin-ffmpeg question better than me :slightly_smiling_face:  (hope they don't mind the mention).
+```suggestion
+      name = "ffmpeg-6-compat.patch";
+      url = "https://github.com/cmus/cmus/commit/07b368ff1500e1d2957cad61ced982fa10243fbc.patch";
+```

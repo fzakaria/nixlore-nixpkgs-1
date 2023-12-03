@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "isiko" <isiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.11] gcc: Darwin cross-compiler build fixes
-Date: Sun, 03 Dec 2023 12:12:35 +0000
-Message-ID: <271850.c1837462327@nixpkgs.nixlore.dev>
-In-Reply-To: <271850@nixpkgs.nixlore.dev>
-References: <271850@nixpkgs.nixlore.dev>
+Subject: Re: Pipewire Microphone detected but no Sound recieved
+Date: Sun, 03 Dec 2023 12:17:05 +0000
+Message-ID: <271847.c1837463470@nixpkgs.nixlore.dev>
+In-Reply-To: <271847@nixpkgs.nixlore.dev>
+References: <271847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271850#issuecomment-1837462327
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271847#issuecomment-1837463470
+X-GitHub-Login: isiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I have an Internal Mic and a Scarlet Solo Audio interface. Both are recognized in Applications, both don't give me sound data

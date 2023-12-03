@@ -1,20 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "c4710n" <c4710n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] cudaPackages.setupCudaHook: propagate deps and the hook
-Date: Sun, 03 Dec 2023 02:49:57 +0000
-Message-ID: <271078.c1837316907@nixpkgs.nixlore.dev>
-In-Reply-To: <271078@nixpkgs.nixlore.dev>
-References: <271078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beamPackages.mixRelease: deterministic erlang builds
+Date: Sun, 03 Dec 2023 02:56:17 +0000
+Message-ID: <271288.c1837317833@nixpkgs.nixlore.dev>
+In-Reply-To: <271288@nixpkgs.nixlore.dev>
+References: <271288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271078#issuecomment-1837316907
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271288#issuecomment-1837317833
+X-GitHub-Login: c4710n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Back to ~6G:
+Hi, @mattpolzin. [The PR of elixir deterministic build](https://github.com/NixOS/nixpkgs/pull/271350) has been merged. Can you rebase your branch on `master` branch of nixpkgs?
 
-```
-❯ nix build --impure --expr 'with (import ./. { config = { cudaSupport = true; cudaCapabilities = [ "8.6" ]; allowUnfree = true; }; }); python3.withPackages (ps: with ps; [ torch torchvision torchaudio torch.cxxdev ])' --print-out-paths | xargs nix path-info --closure-size --human-readable
-/nix/store/mf3cy3la3d8ywa0yjpgf4bf20g8hp7cd-python3-3.11.6-env     6.1G
-```
+Then, I can: 
++ contribute todos mentioned by  https://github.com/NixOS/nixpkgs/pull/271288#issuecomment-1835397042 on your branch.
++ create a test repo which targets on your branch. This will help the maintainers to review this PR.
+
+Then, you can merge my contributes into your branch. And the code will appear on this PR.

@@ -1,25 +1,42 @@
-From: "ahydronous" <ahydronous@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS fails to mount partitions with "label=partitionlabel" because it is wrongly using by-label instead of by-partlabel
-Date: Sun, 03 Dec 2023 02:05:41 +0000
-Message-ID: <271731.c1837309841@nixpkgs.nixlore.dev>
-In-Reply-To: <271731@nixpkgs.nixlore.dev>
-References: <271731@nixpkgs.nixlore.dev>
+Subject: Documentation: Outdated `gnomeExtensions` README.md
+Date: Sun, 03 Dec 2023 02:22:11 +0000
+Message-ID: <271800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271731#issuecomment-1837309841
-X-GitHub-Login: ahydronous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271800
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am aware that `by-label` is a property of GPT whereas `by-partlabel` lives in the filesystem.
-The NixOS manual itself suggests "root-partition" as an example "label".
+## Problem
 
-Let's just take Gparted as the lead here, I trust they have thought this through much more deeply than either of us :)
+The documentation at https://github.com/NixOS/nixpkgs/tree/master/pkgs/desktops/gnome/extensions#readme is out of date; it was last updated 2 years ago and is now (As far as I know) incorrect.
 
-`by-label` is what corresponds to `Name` in Gparted, and `by-partlabel` corresponds to `Label` in Gparted.
-NixOS is flouting this convention which leads to users making assumptions and getting into trouble.
+## Proposal
 
-Note that `fileSystems.<name>.encrypted.label` also use the `label` terminology.
+@piegamesde should review the README.md linked above and make changes as necessary, as they are the maintainer of the majority of Gnome shell extensions.
 
-Perhaps `fileSystems.label` should be renamed `fileSystems.gptlabel` and `partlabel` should become `fileSystems.fslabel` to prevent any future confusion.
+## Checklist
+
+- [X] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [X] checked [open documentation issues] for possible duplicates
+- [X] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271800

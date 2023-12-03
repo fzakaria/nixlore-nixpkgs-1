@@ -1,24 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireplumber: 0.4.16 -> 0.4.17
-Date: Sun, 03 Dec 2023 22:30:58 +0000
-Message-ID: <271915.c1837620695@nixpkgs.nixlore.dev>
-In-Reply-To: <271915@nixpkgs.nixlore.dev>
-References: <271915@nixpkgs.nixlore.dev>
+Subject: Package request: HDDSuperClone, OpenSuperClone
+Date: Sun, 03 Dec 2023 22:31:45 +0000
+Message-ID: <271938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271915#issuecomment-1837620695
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271938
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+**Project description**
+Just getting this out there.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-271915-to-release-23.11 origin/release-23.11
-cd .worktree/backport-271915-to-release-23.11
-git switch --create backport-271915-to-release-23.11
-git cherry-pick -x b3e348323eea142b8bdff8a4e693c7de8c8e5039
-```
+These are two open source forks of the original HDDSuperClone utility used for data recovery.
+
+It may be good to package both since thesourcerer says they are currently divergent.
+https://github.com/thesourcerer8/hddsuperclone
+https://github.com/ISpillMyDrink/OpenSuperClone/
+
+I think there are some additional docs at https://www.hddsuperclone.com/ though this may be included in the repos.
+
+**Metadata**
+
+* homepage URL:
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271938

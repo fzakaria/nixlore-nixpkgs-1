@@ -1,69 +1,125 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enscript: use system getopt for all builds; fix darwin
-Date: Sun, 03 Dec 2023 09:27:40 +0000
-Message-ID: <271830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enscript: use system getopt for all builds; fix darwin
+Date: Sun, 03 Dec 2023 09:27:41 +0000
+Message-ID: <271830.patch.34cfc9e26125@nixpkgs.nixlore.dev>
+In-Reply-To: <271830@nixpkgs.nixlore.dev>
+References: <271830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271830/commits/34cfc9e26125727e4fed0c5ca4d2aa9c99ea3db1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-enscript has its own implementation of getopt that gets ifdef'd out for linux but not for darwin. this change just removes the vendored implementation to use the system implementation for all builds.  this seems to be a well known issue and different bsd related distributions have various hacks.
-
-testing: built enscript on x64 darwin and linux, converted some pages from text to postscript, verified options still work
-
-https://hydra.nixos.org/build/241092390
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- enscript
-- foo2zjs
-- foomatic-filters
-
-<hr>
-
-Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- enscript
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271830
-base-commit: d41449afb37485a15fcf21a9150c61727304feb8
+ .../enscript/0001-use-system-getopt.patch     | 68 +++++++++++++++++++
+ pkgs/tools/text/enscript/default.nix          | 20 ++++--
+ 2 files changed, 82 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/tools/text/enscript/0001-use-system-getopt.patch
+
+diff --git a/pkgs/tools/text/enscript/0001-use-system-getopt.patch b/pkgs/tools/text/enscript/0001-use-system-getopt.patch
+new file mode 100644
+index 000000000000..0ae8776f361e
+--- /dev/null
++++ b/pkgs/tools/text/enscript/0001-use-system-getopt.patch
+@@ -0,0 +1,68 @@
++From 4c5cbf6db71cf2981fc836ed370c82149748d8ea Mon Sep 17 00:00:00 2001
++From: annalee <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
++Date: Wed, 6 Dec 2023 22:57:19 +0000
++Subject: [PATCH] use system getopt
++
++the file compat/getopt.h also needs to be removed otherwise it will
++create conflicts with the system includes
++---
++ compat/Makefile.am | 4 ++--
++ compat/Makefile.in | 6 +++---
++ 2 files changed, 5 insertions(+), 5 deletions(-)
++
++diff --git a/compat/Makefile.am b/compat/Makefile.am
++index aefc06f..23aaf81 100644
++--- a/compat/Makefile.am
+++++ b/compat/Makefile.am
++@@ -25,7 +25,7 @@
++ AUTOMAKE_OPTIONS = no-dependencies
++ 
++ noinst_LIBRARIES = libcompat.a
++-libcompat_a_SOURCES = getopt.c getopt1.c xalloc.c regex.c
+++libcompat_a_SOURCES = xalloc.c regex.c
++ libcompat_a_LIBADD = @LIBOBJS@ @ALLOCA@
++ libcompat_a_DEPENDENCIES = @LIBOBJS@ @ALLOCA@
++ 
++@@ -34,7 +34,7 @@ libcompat_a_SOURCES_windelta =	\
++ 	+../w32/getpwd.c	\
++ 	+../w32/getuid.c
++ 
++-noinst_HEADERS = getopt.h regex.h xalloc.h
+++noinst_HEADERS = regex.h xalloc.h
++ 
++ EXTRA_DIST = ChangeLog.old strerror.c memmove.c memcpy.c strtol.c	\
++ 	strtoul.c gettext.h
++diff --git a/compat/Makefile.in b/compat/Makefile.in
++index edfc620..dee05d7 100644
++--- a/compat/Makefile.in
+++++ b/compat/Makefile.in
++@@ -137,7 +137,7 @@ am__v_AR_ = $(am__v_AR_@AM_DEFAULT_V@)
++ am__v_AR_0 = @echo "  AR      " $@;
++ am__v_AR_1 = 
++ libcompat_a_AR = $(AR) $(ARFLAGS)
++-am_libcompat_a_OBJECTS = getopt.$(OBJEXT) getopt1.$(OBJEXT) \
+++am_libcompat_a_OBJECTS = \
++ 	xalloc.$(OBJEXT) regex.$(OBJEXT)
++ libcompat_a_OBJECTS = $(am_libcompat_a_OBJECTS)
++ AM_V_P = $(am__v_P_@AM_V@)
++@@ -326,7 +326,7 @@ top_builddir = @top_builddir@
++ top_srcdir = @top_srcdir@
++ AUTOMAKE_OPTIONS = no-dependencies
++ noinst_LIBRARIES = libcompat.a
++-libcompat_a_SOURCES = getopt.c getopt1.c xalloc.c regex.c
+++libcompat_a_SOURCES = xalloc.c regex.c
++ libcompat_a_LIBADD = @LIBOBJS@ @ALLOCA@
++ libcompat_a_DEPENDENCIES = @LIBOBJS@ @ALLOCA@
++ libcompat_a_SOURCES_windelta = \
++@@ -334,7 +334,7 @@ libcompat_a_SOURCES_windelta = \
++ 	+../w32/getpwd.c	\
++ 	+../w32/getuid.c
++ 
++-noinst_HEADERS = getopt.h regex.h xalloc.h
+++noinst_HEADERS = regex.h xalloc.h
++ EXTRA_DIST = ChangeLog.old strerror.c memmove.c memcpy.c strtol.c	\
++ 	strtoul.c gettext.h
++ 
++-- 
++2.42.0
++
+diff --git a/pkgs/tools/text/enscript/default.nix b/pkgs/tools/text/enscript/default.nix
+index 1299ef78679c..e5aeb75ca626 100644
+--- a/pkgs/tools/text/enscript/default.nix
++++ b/pkgs/tools/text/enscript/default.nix
+@@ -9,12 +9,20 @@ stdenv.mkDerivation rec {
+     sha256 = "1fy0ymvzrrvs889zanxcaxjfcxarm2d3k43c9frmbl1ld7dblmkd";
+   };
+ 
+-  preBuild =
+-    ''
+-      # Fix building on Darwin with GCC.
+-      substituteInPlace compat/regex.c --replace \
+-         __private_extern__  '__attribute__ ((visibility ("hidden")))'
+-    '';
++  patches = [
++    # fix compile failure on macos. use system getopt like linux
++    # requires that compat/getopt.h is also removed
++    # https://savannah.gnu.org/bugs/?64307
++    ./0001-use-system-getopt.patch
++  ];
++
++  postPatch = ''
++    # the delete component of 0001-use-system-getopt.patch
++    rm compat/getopt.h
++    # Fix building on Darwin with GCC.
++    substituteInPlace compat/regex.c --replace \
++       __private_extern__  '__attribute__ ((visibility ("hidden")))'
++  '';
+ 
+   buildInputs = [ gettext ];
+ 

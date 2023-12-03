@@ -1,77 +1,49 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Don't depend on ffmpeg-full
-Date: Sun, 03 Dec 2023 21:15:53 +0000
-Message-ID: <271863.c1837602735@nixpkgs.nixlore.dev>
-In-Reply-To: <271863@nixpkgs.nixlore.dev>
-References: <271863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.psycopg: 3.1.13 -> 3.1.14
+Date: Sun, 03 Dec 2023 21:16:45 +0000
+Message-ID: <271927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271863#issuecomment-1837602735
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271927
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding `jellyfin-ffmpeg`: I went over what `ffmpeg --version` in their [official Docker images](https://hub.docker.com/r/jellyfin/jellyfin) reports being configured with, and summarized below in the expandable table.
+https://github.com/psycopg/psycopg/blob/3.1.14/docs/news.rst#current-release
 
-A few libraries seem to be missing altogether from Nix's FFmpeg, although some of them might not be essential for normal use of Jellyfin.
+## Description of changes
 
-Jellyfin should not need the "head" support (so we could build without FFplay, Xcb, etc.), but  it does need some stuff that relates to graphics accelerators (CUDA, OpenCL, etc.) to facilitate hardware-accelerated transcoding.
+## Things done
 
-The few interesting cases are where codecs such as AAC and WebP are gated behind the `full` flavor. Other than that, we currently require `full` for GPU acceleration stuff such as libplacebo, opencl, vulkan, as well as a few other libs I'm not familiar with.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Jellyfin-ffmpeg flags vs Nix ffmpeg flavors
-| Jellyfin-ffmpeg configure flag    | Nix ffmpeg equivalent | Nix FFmpeg type  |
-| --------------------------------- | --------------------- | ---------------- |
-| --arch=amd64                      |                       |                  |
-| --disable-doc                     | withDocumentation?    | inc. in headless |
-| --disable-ffplay                  | buildFfplay = false   | inc. in full     |
-| --disable-libxcb                  | withXcb* = false      | inc. in full     |
-| --disable-ptx-compression         | N/A, added in j-f.nix |                  |
-| --disable-sdl2                    | withSdl2 = false      | inc. in small    |
-| --disable-static                  | N/A                   |                  |
-| --disable-xlib                    | withXlib = false      | inc. in full     |
-| --enable-amf                      | N/A?                  |                  |
-| --enable-chromaprint              | N/A, added in j-f.nix |                  |
-| --enable-cuda                     | withCuda              | full             |
-| --enable-cuda-llvm                | withCudaLLVM          | full             |
-| --enable-cuvid                    | withNvdec             | headless         |
-| --enable-ffnvcodec                | N/A                   |                  |
-| --enable-gmp                      | N/A                   |                  |
-| --enable-gnutls                   | withGnutls            | headless         |
-| --enable-gpl                      | withGPL               | any              |
-| --enable-libass                   | withAss               | headless         |
-| --enable-libbluray                | withBluray            | full             |
-| --enable-libdav1d                 | withDav1d             | headless         |
-| --enable-libdrm                   | withDrm               | headless         |
-| --enable-libfdk-aac               | withFdkAac            | full             |
-| --enable-libfontconfig            | withFontconfig        | headless         |
-| --enable-libfreetype              | withFreetype          | headless         |
-| --enable-libfribidi               | withFribidi           | full             |
-| --enable-libmfx                   | withMfx               | full             |
-| --enable-libmp3lame               | withMp3lame           | headless         |
-| --enable-libopenmpt               | withOpenMpt           | full             |
-| --enable-libopus                  | withOpus              | headless         |
-| --enable-libplacebo               | withLibplacebo        | full             |
-| --enable-libshaderc               | N/A                   |                  |
-| --enable-libsvtav1                | withSvtav1            | headless         |
-| --enable-libtheora                | withTheora            | headless         |
-| --enable-libvorbis                | withVorbis            | headless         |
-| --enable-libvpx                   | withVpx               | headless         |
-| --enable-libwebp                  | withWebp              | full             |
-| --enable-libx264                  | withX264              | headless         |
-| --enable-libx265                  | withX265              | headless         |
-| --enable-libzimg                  | withZimg              | headless         |
-| --enable-libzvbi                  | N/A                   |                  |
-| --enable-lto                      | N/A                   |                  |
-| --enable-nvdec                    | withNvdec             | headless         |
-| --enable-nvenc                    | withNvenc             | headless         |
-| --enable-opencl                   | withOpencl            | full             |
-| --enable-shared                   | N/A                   |                  |
-| --enable-vaapi                    | withVaapi             | headless         |
-| --enable-version3                 | withGPLv3             | any              |
-| --enable-vulkan                   | withVulkan            | full             |
-| --extra-libs=-lfftw3f             | ???                   |                  |
-| --extra-version=Jellyfin          |                       |                  |
-| --prefix=/usr/lib/jellyfin-ffmpeg |                       |                  |
-| --target-os=linux                 |                       |                  |
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271927
+base-commit: 23eb27c2d80ffe8e68d6a962ce7f1ba9bb7c7012

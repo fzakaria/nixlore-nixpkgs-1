@@ -1,119 +1,48 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] buildPython*: allow stdenv customization through <function>.override
-Date: Sun, 03 Dec 2023 23:25:06 +0000
-Message-ID: <271947.patch.c3fc0ad60ce3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] doc: document buildPython* stdenv overriding via <function>.override
+Date: Sun, 03 Dec 2023 23:25:07 +0000
+Message-ID: <271947.patch.50053fe73324@nixpkgs.nixlore.dev>
 In-Reply-To: <271947@nixpkgs.nixlore.dev>
 References: <271947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271947/commits/c3fc0ad60ce38b0a4348cfb6a02739e94f8117f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271947/commits/50053fe733242f7f766885c7f6d4fddd320983d1
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python/mk-python-derivation.nix           |  5 ++-
- .../python/python-packages-base.nix           | 36 ++++++++++++++-----
- .../python/python2/mk-python-derivation.nix   |  4 +--
- 3 files changed, 32 insertions(+), 13 deletions(-)
+ doc/languages-frameworks/python.section.md | 4 ++++
+ doc/redirects.json                         | 3 +++
+ 2 files changed, 7 insertions(+)
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 24791a6c41ea..01e1d365d569 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -4,6 +4,8 @@
-   lib,
-   config,
-   python,
-+  # Allow passing in a custom stdenv to buildPython*.override
-+  stdenv,
-   wrapPython,
-   unzip,
-   ensureNewerSourcesForZipFilesHook,
-@@ -199,9 +201,6 @@ in
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 207401dd13de..55cd0839c768 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -542,6 +542,10 @@ are used in [`buildPythonPackage`](#buildpythonpackage-function).
+   with the `pipInstallHook`.
+ - `unittestCheckHook` will run tests with `python -m unittest discover`. See [example usage](#using-unittestcheckhook).
  
-   disabledTestPaths ? [ ],
- 
--  # Allow passing in a custom stdenv to buildPython*
--  stdenv ? python.stdenv,
--
-   ...
- }@attrs:
- 
-diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-index e7a57391c9a7..822cedd8bdf2 100644
---- a/pkgs/development/interpreters/python/python-packages-base.nix
-+++ b/pkgs/development/interpreters/python/python-packages-base.nix
-@@ -43,21 +43,41 @@ let
-       override = lib.mirrorFunctionArgs f.override (fdrv: makeOverridablePythonPackage (f.override fdrv));
-     };
- 
-+  overrideStdenvCompat =
-+    f:
-+    lib.setFunctionArgs (
-+      args:
-+      if !(lib.isFunction args) && (args ? stdenv) then
-+        f.override { stdenv = args.stdenv; } args
-+      else
-+        f args
-+    ) (removeAttrs (lib.functionArgs f) [ "stdenv" ])
-+    // {
-+      # Intentionally drop the effect of overrideStdenvCompat when calling `buildPython*.override`.
-+      inherit (f) override;
-+    };
++#### Overriding build helpers {#overriding-python-build-helpers}
 +
-   mkPythonDerivation =
-     if python.isPy3k then ./mk-python-derivation.nix else ./python2/mk-python-derivation.nix;
++Like most of the build helpers provided by Nixpkgs, most Python build helpers provide a `<function>.override` attributes. It works like [<pkg>.override](#sec-pkg-override), and can be used to override the dependencies of each build helper. Specifically, the `stdenv` used by `buildPythonPackage` and `buildPythonApplication`, which defaults to `python.stdenv`, can be overridden with `buildPythonPackage.override { stdenv = customStdenv; }` and `buildPythonApplication.override { stdenv = customStdenv; }`, respectively.
++
+ ## User Guide {#user-guide}
  
-   buildPythonPackage = makeOverridablePythonPackage (
--    callPackage mkPythonDerivation {
--      inherit namePrefix; # We want Python libraries to be named like e.g. "python3.6-${name}"
--      inherit toPythonModule; # Libraries provide modules
--    }
-+    overrideStdenvCompat (
-+      callPackage mkPythonDerivation {
-+        inherit namePrefix; # We want Python libraries to be named like e.g. "python3.6-${name}"
-+        inherit toPythonModule; # Libraries provide modules
-+        inherit (python) stdenv;
-+      }
-+    )
-   );
- 
-   buildPythonApplication = makeOverridablePythonPackage (
--    callPackage mkPythonDerivation {
--      namePrefix = ""; # Python applications should not have any prefix
--      toPythonModule = x: x; # Application does not provide modules.
--    }
-+    overrideStdenvCompat (
-+      callPackage mkPythonDerivation {
-+        namePrefix = ""; # Python applications should not have any prefix
-+        toPythonModule = x: x; # Application does not provide modules.
-+        inherit (python) stdenv;
-+      }
-+    )
-   );
- 
-   # Check whether a derivation provides a Python module.
-diff --git a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-index 5bdfa4cd2992..ef7e8e1b135b 100644
---- a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-@@ -4,6 +4,8 @@
-   lib,
-   config,
-   python,
-+  # Allow passing in a custom stdenv to buildPython*.override
-+  stdenv,
-   wrapPython,
-   unzip,
-   ensureNewerSourcesForZipFilesHook,
-@@ -101,8 +103,6 @@
- }@attrs:
- 
- let
--  inherit (python) stdenv;
--
-   withDistOutput = lib.elem format [
-     "pyproject"
-     "setuptools"
+ ### Using Python {#using-python}
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 4fada4e6cf2f..885f5179727b 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -3406,6 +3406,9 @@
+   "buildpythonpackage-parameters": [
+     "index.html#buildpythonpackage-parameters"
+   ],
++  "overriding-python-build-helpers": [
++    "index.html#overriding-python-build-helpers"
++  ],
+   "overriding-python-packages": [
+     "index.html#overriding-python-packages"
+   ],

@@ -1,75 +1,37 @@
-From: "dadada" <dadada@dadada.li>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] nixos/doc: add documentation on using FIDO2 tokens in systemd stage1
-Date: Sun, 03 Dec 2023 15:30:46 +0000
-Message-ID: <271886.patch.0f8084ba6bc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0
+Date: Sun, 03 Dec 2023 15:30:47 +0000
+Message-ID: <271886.patch.d4283a97fdd6@nixpkgs.nixlore.dev>
 In-Reply-To: <271886@nixpkgs.nixlore.dev>
 References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/0f8084ba6bc3d11c2a42744b59fe430a3e2bc127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/d4283a97fdd63f650bfcd29d6cf932b91204380b
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../luks-file-systems.section.md              | 42 ++++++++++++++++++-
- 1 file changed, 40 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/nv-codec-headers/12_x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/configuration/luks-file-systems.section.md b/nixos/doc/manual/configuration/luks-file-systems.section.md
-index b5d0407d1659..7615b95aef42 100644
---- a/nixos/doc/manual/configuration/luks-file-systems.section.md
-+++ b/nixos/doc/manual/configuration/luks-file-systems.section.md
-@@ -42,8 +42,12 @@ boot.loader.grub.enableCryptodisk = true;
+diff --git a/pkgs/development/libraries/nv-codec-headers/12_x.nix b/pkgs/development/libraries/nv-codec-headers/12_x.nix
+index 1ad0076eeb20..dcbb34e33cdb 100644
+--- a/pkgs/development/libraries/nv-codec-headers/12_x.nix
++++ b/pkgs/development/libraries/nv-codec-headers/12_x.nix
+@@ -5,12 +5,12 @@
  
- ## FIDO2 {#sec-luks-file-systems-fido2}
+ stdenv.mkDerivation rec {
+   pname = "nv-codec-headers";
+-  version = "12.0.16.0";
++  version = "12.1.14.0";
  
--NixOS also supports unlocking your LUKS-Encrypted file system using a
--FIDO2 compatible token. In the following example, we will create a new
-+NixOS also supports unlocking your LUKS-Encrypted file system using a FIDO2
-+compatible token.
-+
-+### Without systemd in initrd {#sec-luks-file-systems-fido2-legacy}
-+
-+In the following example, we will create a new
- FIDO2 credential and add it as a new key to our existing device
- `/dev/sda2`:
+   src = fetchgit {
+     url = "https://git.videolan.org/git/ffmpeg/nv-codec-headers.git";
+     rev = "n${version}";
+-    sha256 = "sha256-8YZU9pb0kzat0JBVEotaZUkNicQvLNIrIyPU9KTTjwg=";
++    sha256 = "sha256-WJYuFmMGSW+B32LwE7oXv/IeTln6TNEeXSkquHh85Go=";
+   };
  
-@@ -75,3 +79,37 @@ as [Trezor](https://trezor.io/).
- ```nix
- boot.initrd.luks.devices."/dev/sda2".fido2.passwordLess = true;
- ```
-+
-+### systemd Stage 1 {#sec-luks-file-systems-fido2-systemd}
-+
-+If systemd stage 1 is enabled, it handles unlocking of LUKS-enrypted volumes
-+during boot. The following example enables systemd stage1 and adds support for
-+unlocking the existing LUKS2 volume `root` using any enrolled FIDO2 compatible
-+tokens.
-+
-+```nix
-+boot.initrd = {
-+  luks.devices.root = {
-+    crypttabExtraOpts = [ "fido2-device=auto" ];
-+    device = "/dev/sda2";
-+  };
-+  systemd.enable = true;
-+};
-+```
-+
-+All tokens that should be used for unlocking the LUKS2-encrypted volume must
-+first be enrolled using [systemd-cryptenroll](https://www.freedesktop.org/software/systemd/man/systemd-cryptenroll.html).
-+In the following example, a new key slot for the first discovered token is
-+added to the LUKS volume.
-+
-+```ShellSession
-+# systemd-cryptenroll --fido2-device=auto /dev/sda2
-+```
-+
-+Existing key slots are left intact, unless `--wipe-slot=` is specified. It is
-+recommened to add a recovery key that should be stored in a secure physical
-+location and can be entered wherever a password would be entered.
-+
-+```ShellSession
-+# systemd-cryptenroll --recovery-key /dev/sda2
-+```
+   makeFlags = [

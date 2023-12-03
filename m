@@ -1,24 +1,24 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Outdated `gnomeExtensions` README.md
-Date: Sun, 03 Dec 2023 20:12:15 +0000
-Message-ID: <271800.c1837587056@nixpkgs.nixlore.dev>
-In-Reply-To: <271800@nixpkgs.nixlore.dev>
-References: <271800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatoolkit: Replace vendored Qt plugins with symlinks
+Date: Sun, 03 Dec 2023 20:12:17 +0000
+Message-ID: <271923.rc1413198776@nixpkgs.nixlore.dev>
+In-Reply-To: <271923.rc1413198149@nixpkgs.nixlore.dev>
+References: <271923@nixpkgs.nixlore.dev> <271923.rc1413198149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271800#issuecomment-1837587056
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271923#discussion_r1413198776
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They can be found in the `pkgs.gnomeXYExtensions` for XY being a GNOME version. The package names are the extension’s UUID, which can be a bit unwieldy to use. 
+> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+> @@ -252,13 +252,21 @@ backendStdenv.mkDerivation rec {
+>        mv pkg/builds/nsight_systems/target-linux-x64 $out/target-linux-x64
+>        mv pkg/builds/nsight_systems/host-linux-x64 $out/host-linux-x64
+>        rm $out/host-linux-x64/libstdc++.so*
+> +
+>      ''}
+>        ${lib.optionalString (lib.versionAtLeast version "11.8")
 
-As far as I know the full UUID is not required, only `gnomeExtensions.extname` (not `gnomeExtensions.extname@fqdn.example.com`). `gnome45Extensions` also seems to be non-functional: [https://search.nixos.org](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=gnome45)
-
-> `pkgs.gnomeExtensions` is a set of manually curated extensions that match the current `gnome.gnome-shell` versions. Their name is human-friendly, compared to the other extensions sets. Some of its extensions are manually packaged.
-
-Either this is incorrect or I'm interpreting it incorrectly - it seems that some of the extensions here are out of date (e.x: https://github.com/NixOS/nixpkgs/tree/master/pkgs/desktops/gnome/extensions/drop-down-terminal); the last version was for gnome 3.x
-
-Those seem to be the main things. Again, I could be wrong - I'm not super familiar with `nixpkgs` as a whole.
-If I'm incorrect please just close the issue. Apologies for any confusion, I was quite busy the other day.
+Or, rather, we only remove the Qt libs and let patchelf sort out dependencies from 12.x onwards, so I think it only makes sense to do this symlinking for 12.x to avoid having a mixture some libraries copied in and some symlinked.

@@ -1,12 +1,12 @@
 From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] androidenv fix avd directory, and making config options more available
-Date: Sat, 02 Dec 2023 22:59:46 +0000
-Message-ID: <265504.rc1412892507@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2023 14:27:18 +0000
+Message-ID: <265504.rc1413113099@nixpkgs.nixlore.dev>
 In-Reply-To: <265504.rc1412870182@nixpkgs.nixlore.dev>
 References: <265504@nixpkgs.nixlore.dev> <265504.rc1412870182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265504#discussion_r1412892507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265504#discussion_r1413113099
 X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -, extraAVDFiles ? []
 > +, enableGPU ? false # Enable GPU acceleration. It's deprecated, instead use `configOptions` below.
 
-Thanks for the review and the hint. Fixed in [51dd776](https://github.com/NixOS/nixpkgs/pull/265504/commits/51dd776c0cff30f3056a1354383b9dc2c6208e34)
+I changed it to https://github.com/NixOS/nixpkgs/pull/265504/commits/c465aeccf420f9029c666a67b8e34ef579659d99 to make it more concise.

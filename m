@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftctl: 0.39.0 -> 0.40.0
-Date: Sun, 03 Dec 2023 12:04:44 +0000
-Message-ID: <271625.merged.1701605084@nixpkgs.nixlore.dev>
-In-Reply-To: <271625@nixpkgs.nixlore.dev>
-References: <271625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapper: 0.10.6 -> 0.10.7
+Date: Sun, 03 Dec 2023 12:05:07 +0000
+Message-ID: <271833.merged.1701605107@nixpkgs.nixlore.dev>
+In-Reply-To: <271833@nixpkgs.nixlore.dev>
+References: <271833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271625
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271833
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3643039ea05710fc59265d4504299a7fd13e6375.
+Merged into master as e4c3ba7a3e93d4dde6fd2df80ac623c052eec851.

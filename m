@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snippetexpander: init at 1.0.1
-Date: Sun, 03 Dec 2023 19:10:25 +0000
-Message-ID: <269750.c1837571481@nixpkgs.nixlore.dev>
-In-Reply-To: <269750@nixpkgs.nixlore.dev>
-References: <269750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-mapnik: disable more failing tests
+Date: Sun, 03 Dec 2023 19:29:34 +0000
+Message-ID: <269937.c1837577085@nixpkgs.nixlore.dev>
+In-Reply-To: <269937@nixpkgs.nixlore.dev>
+References: <269937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269750#issuecomment-1837571481
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269937#issuecomment-1837577085
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It will then be possible for people to choose whether they want to use the GUI, CLI, or auto expander daemon packages in any combination, with the daemon always being included.
+> Tests for images seem to fail frequently (even in other packages). I think these tests can also be disabled.
 
-It would be nicer if this would be one package with different outputs but due to different go.mod files which is rather unusual, this doesn't work.
+Done.

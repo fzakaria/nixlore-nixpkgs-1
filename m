@@ -1,41 +1,88 @@
 From: "PassiveLemon" <lemonl3mn@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] maintainers: add passivelemon
-Date: Sun, 03 Dec 2023 15:36:06 +0000
-Message-ID: <271888.patch.1063c0ea2a7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] animdl: init at 1.7.27
+Date: Sun, 03 Dec 2023 15:36:07 +0000
+Message-ID: <271888.patch.62beb3db5bb3@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/1063c0ea2a7d4d38491f27e50b21e3a7a6461d47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/62beb3db5bb392af81fa93c5b5c0afe547e7c374
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/applications/video/animdl/default.nix | 63 ++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/applications/video/animdl/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 445aed56fe88..c147cb524b68 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13943,6 +13943,18 @@
-     githubId = 6931743;
-     name = "pasqui23";
-   };
-+  passivelemon = {
-+    email = "jeremyseber@gmail.com";
-+    github = "PassiveLemon";
-+    githubId = 72527881;
-+    name = "PassiveLemon";
+diff --git a/pkgs/applications/video/animdl/default.nix b/pkgs/applications/video/animdl/default.nix
+new file mode 100644
+index 000000000000..3f1be6f5833a
+--- /dev/null
++++ b/pkgs/applications/video/animdl/default.nix
+@@ -0,0 +1,63 @@
++{ lib,
++  buildPythonApplication,
++  fetchFromGitHub,
++  poetry-core,
++  anchor-kr,
++  anitopy,
++  click,
++  cssselect,
++  httpx,
++  lxml,
++  packaging,
++  pkginfo,
++  pycryptodomex,
++  pyyaml,
++  regex,
++  rich,
++  tqdm,
++  yarl
++}:
++buildPythonApplication {
++  pname = "animdl";
++  version = "1.7.27";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "justfoolingaround";
++    repo = "animdl";
++    # Using the commit hash because upstream does not have releases. https://github.com/justfoolingaround/animdl/issues/277
++    rev = "c7c3b79198e66695e0bbbc576f9d9b788616957f";
++    hash = "sha256-kn6vCCFhJNlruxoO+PTHVIwTf1E5j1aSdBhrFuGzUq4=";
 +  };
-+  patricksjackson = {
-+    email = "patrick@jackson.dev";
-+    github = "patricksjackson";
-+    githubId = 160646;
-+    name = "Patrick Jackson";
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++  propagatedBuildInputs = [
++    anchor-kr
++    anitopy
++    click
++    cssselect
++    httpx
++    lxml
++    packaging
++    pkginfo
++    pycryptodomex
++    pyyaml
++    regex
++    rich
++    tqdm
++    yarl
++  ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "A highly efficient, powerful and fast anime scraper";
++    homepage = "https://github.com/justfoolingaround/animdl";
++    license = licenses.gpl3Only;
++    mainProgram = "animdl";
++    maintainers = with maintainers; [ passivelemon ];
++    platforms = [ "x86_64-linux" ];
 +  };
-   patryk27 = {
-     email = "pwychowaniec@pm.me";
-     github = "Patryk27";
++}

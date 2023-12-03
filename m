@@ -1,118 +1,43 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] nixos/tsm-client: add migration code for freeform settings
-Date: Sun, 03 Dec 2023 15:35:35 +0000
-Message-ID: <271888.patch.20a9a21b246c@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python311Packages.es-client: 8.10.3 -> 8.11.0
+Date: Sun, 03 Dec 2023 15:35:36 +0000
+Message-ID: <271888.patch.64ceb7ef3fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/20a9a21b246ca684e4e5a45e543a8a53be46e1d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/64ceb7ef3fb42c89c83fb0496d5942cd69f2868d
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To help users migrate from the previous
-settings to new freeform settings type,
-the commit at hand adds some
-`mkRemovedOptionModule` and `mkRenamedOptionModule`.
+Diff: https://github.com/untergeek/es_client/compare/refs/tags/v8.10.3...v8.11.0
 
-These modules are not designed to work
-inside an attribute set of submodules.
-They create values for `assertions` and
-`warnings` to inform the user of required changes.
-Also, these informational texts do not contain
-the full attribute path of the changed options.
-To work around these deficiencies,
-we define the required options `assertions` and `warnings`
-inside the submodule and later add the values collected
-inside these options to the corresponding top-level options.
-In the course of doing so, we also add the full attribute path
-to the informational texts so the user knows these warning
-and error messages refer to the `tsmClient.servers` option.
-
-Also, we have to filter out `warnings`, `assertions`, and
-the "old" options when rendering the target config file.
+Changelog: https://github.com/untergeek/es_client/releases/tag/v8.11.0
 ---
- nixos/modules/programs/tsm-client.nix | 36 ++++++++++++++++++++++++---
- 1 file changed, 33 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/es-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/programs/tsm-client.nix b/nixos/modules/programs/tsm-client.nix
-index 03dc50eea801..45d436221ee3 100644
---- a/nixos/modules/programs/tsm-client.nix
-+++ b/nixos/modules/programs/tsm-client.nix
-@@ -1,4 +1,5 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:  # XXX migration code for freeform settings: `options` can be removed in 2025
-+let optionsGlobal = options; in
+diff --git a/pkgs/development/python-modules/es-client/default.nix b/pkgs/development/python-modules/es-client/default.nix
+index e0a88d607c5b..7c72732f7499 100644
+--- a/pkgs/development/python-modules/es-client/default.nix
++++ b/pkgs/development/python-modules/es-client/default.nix
+@@ -19,7 +19,7 @@
  
- let
+ buildPythonPackage rec {
+   pname = "es-client";
+-  version = "8.10.3";
++  version = "8.11.0";
+   format = "pyproject";
  
-@@ -95,6 +96,19 @@ let
-     };
-     config.commmethod = mkDefault "v6tcpip";  # uses v4 or v6, based on dns lookup result
-     config.passwordaccess = if config.genPasswd then "generate" else "prompt";
-+    # XXX migration code for freeform settings, these can be removed in 2025:
-+    options.warnings = optionsGlobal.warnings;
-+    options.assertions = optionsGlobal.assertions;
-+    imports = let inherit (lib.modules) mkRemovedOptionModule mkRenamedOptionModule; in [
-+      (mkRemovedOptionModule [ "extraConfig" ] "Please just add options directly to the server attribute set, cf. the description of `programs.tsmClient.servers`.")
-+      (mkRemovedOptionModule [ "text" ] "Please just add options directly to the server attribute set, cf. the description of `programs.tsmClient.servers`.")
-+      (mkRenamedOptionModule [ "name" ] [ "servername" ])
-+      (mkRenamedOptionModule [ "server" ] [ "tcpserveraddress" ])
-+      (mkRenamedOptionModule [ "port" ] [ "tcpport" ])
-+      (mkRenamedOptionModule [ "node" ] [ "nodename" ])
-+      (mkRenamedOptionModule [ "passwdDir" ] [ "passworddir" ])
-+      (mkRenamedOptionModule [ "includeExclude" ] [ "inclexcl" ])
-+    ];
+   disabled = pythonOlder "3.7";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "untergeek";
+     repo = "es_client";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-EvE40HLNKYl38PZ2bShAhFCsX3DMYsMmusUTcAql9b4=";
++    hash = "sha256-VsHpWe37/CZvGm3PqVq4mJCBA9juvOD9FLmDeW8OjiM=";
    };
  
-   options.programs.tsmClient = {
-@@ -209,7 +223,9 @@ let
-         contain duplicate names
-         (note that setting names are case insensitive).
-       '';
--    }) cfg.servers);
-+    }) cfg.servers)
-+    # XXX migration code for freeform settings, this can be removed in 2025:
-+    ++ (enrichMigrationInfos "assertions" (addText: { assertion, message }: { inherit assertion; message = addText message; }));
- 
-   makeDsmSysLines = key: value:
-     # Turn a key-value pair from the server options attrset
-@@ -228,7 +244,12 @@ let
-   makeDsmSysStanza = {servername, ... }@serverCfg:
-     let
-       # drop special values that should not go into server config block
--      attrs = removeAttrs serverCfg [ "servername" "genPasswd" ];
-+      attrs = removeAttrs serverCfg [ "servername" "genPasswd"
-+        # XXX migration code for freeform settings, these can be removed in 2025:
-+        "assertions" "warnings"
-+        "extraConfig" "text"
-+        "name" "server" "port" "node" "passwdDir" "includeExclude"
-+      ];
-     in
-       ''
-         servername  ${servername}
-@@ -246,6 +267,13 @@ let
-     ${concatLines (map makeDsmSysStanza (attrValues cfg.servers))}
-   '';
- 
-+  # XXX migration code for freeform settings, this can be removed in 2025:
-+  enrichMigrationInfos = what: how: concatLists (
-+    mapAttrsToList
-+    (name: serverCfg: map (how (text: "In `programs.tsmClient.servers.${name}`: ${text}")) serverCfg."${what}")
-+    cfg.servers
-+  );
-+
- in
- 
- {
-@@ -260,6 +288,8 @@ in
-       dsmSysApi = dsmSysCli;
-     };
-     environment.systemPackages = [ cfg.wrappedPackage ];
-+    # XXX migration code for freeform settings, this can be removed in 2025:
-+    warnings = enrichMigrationInfos "warnings" (addText: addText);
-   };
- 
-   meta.maintainers = [ lib.maintainers.yarny ];
+   pythonRelaxDeps = true;

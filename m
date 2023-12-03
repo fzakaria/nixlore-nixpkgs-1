@@ -1,27 +1,44 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hareThirdParty.hare-json: init at unstable-2023-09-21
-Date: Sun, 03 Dec 2023 16:10:06 +0000
-Message-ID: <268982.r1761295757@nixpkgs.nixlore.dev>
-In-Reply-To: <268982@nixpkgs.nixlore.dev>
-References: <268982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beets: fix building
+Date: Sun, 03 Dec 2023 16:17:12 +0000
+Message-ID: <268598.c1837528817@nixpkgs.nixlore.dev>
+In-Reply-To: <268598@nixpkgs.nixlore.dev>
+References: <268598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268982#pullrequestreview-1761295757
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268598#issuecomment-1837528817
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hey all, I haven't delved into the details of this PR, but I experienced an issue related to this change which maybe could be improved. I had the following in one of my overlays:
 
-Result of `nixpkgs-review pr 268982` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```nix
+self: super: {
+  # select plugins in beets
+  beets = super.beets.override {
+    pluginOverrides = {
+      # Many other overrides with simple `enable = false/true` that
+      # didn't cause issues
+      # ...
+      # This one is problematic
+      sonosUpdate = { enable = false; };
+    };
+  };
+}
+```
 
-  1 package built:
+And I got the build error:
 
-- hareThirdParty.hare-json
+```
+Disabled tests path "test/test_sonosUpdate.py" does not exist. Aborting
+```
 
-Seems like no compilation takes place, it only puts the hare-json sources in a directory structure for downstream use.
+I guessed correctly that I needed instead:
 
-Just a quick nit and it should be ready for merge
+```nix
+      sonosUpdate = { enable = false; testPaths = []; };
+```
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+But it wasn't trivial to figure that out... Could we perhaps improve the override API to always set `testPaths = []` in case `enable = false;`?

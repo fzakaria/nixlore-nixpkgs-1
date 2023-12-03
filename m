@@ -1,30 +1,15 @@
-From: "madirishman" <madirishman@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gis-weather
-Date: Sun, 03 Dec 2023 12:00:04 +0000
-Message-ID: <271852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deb: 1.42.2 -> 2.0.0
+Date: Sun, 03 Dec 2023 12:00:19 +0000
+Message-ID: <271669.merged.1701604819@nixpkgs.nixlore.dev>
+In-Reply-To: <271669@nixpkgs.nixlore.dev>
+References: <271669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271852
-X-GitHub-Login: madirishman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271669
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-**Metadata**
-
-* homepage URL: https://github.com/RingOV/gis-weather
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
-**Priorities**
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/271852
+Merged into master as 49b431fcd74ee99a8165b0c10f6048ffda2874a2.

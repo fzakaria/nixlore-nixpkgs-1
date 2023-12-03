@@ -1,17 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeFileSync "Options" not opening when language is set to anything other than english
-Date: Sun, 03 Dec 2023 23:13:09 +0000
-Message-ID: <271842.c1837632617@nixpkgs.nixlore.dev>
-In-Reply-To: <271842@nixpkgs.nixlore.dev>
-References: <271842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.example-robot-data: 4.0.8 -> 4.0.9
+Date: Sun, 03 Dec 2023 23:13:49 +0000
+Message-ID: <271903.c1837632793@nixpkgs.nixlore.dev>
+In-Reply-To: <271903@nixpkgs.nixlore.dev>
+References: <271903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271842#issuecomment-1837632617
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271903#issuecomment-1837632793
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's strange, I can't reproduce it on unstable, but with FreeFileSync 13.2... Probably backporting that update would help?
+Result of `nixpkgs-review pr 271903` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/assets/9713184/46a3de31-2d37-4f8f-bb36-a90344d5951b
+  6 packages built:
+
+- crocoddyl
+- example-robot-data
+- python310Packages.crocoddyl
+- python310Packages.example-robot-data
+- python311Packages.crocoddyl
+- python311Packages.example-robot-data

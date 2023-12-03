@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
-Date: Sun, 03 Dec 2023 18:38:34 +0000
-Message-ID: <271476.rc1413179117@nixpkgs.nixlore.dev>
-In-Reply-To: <271476.patch.a47d6e0fd6ed@nixpkgs.nixlore.dev>
-References: <271476@nixpkgs.nixlore.dev> <271476.patch.a47d6e0fd6ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdal: 2.5.6 -> 2.6.1
+Date: Sun, 03 Dec 2023 19:24:58 +0000
+Message-ID: <271463.c1837575892@nixpkgs.nixlore.dev>
+In-Reply-To: <271463@nixpkgs.nixlore.dev>
+References: <271463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#discussion_r1413179117
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271463#issuecomment-1837575892
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hare/package.nix b/pkgs/by-name/ha/hare/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    '';
-> +
-> +  setupHook = ./setup-hook.sh;
-> +
-> +  meta = {
-> +    homepage = "https://harelang.org/";
-> +    description =
-> +      "A systems programming language designed to be simple, stable, and robust";
+Result of `nixpkgs-review pr 271463` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    description = "Systems programming language designed to be simple, stable, and robust";
-```
+  3 packages failed to build:
+
+- grass
+- qgis
+- qgis-ltr
+
+  3 packages built:
+
+- cloudcompare
+- entwine
+- pdal

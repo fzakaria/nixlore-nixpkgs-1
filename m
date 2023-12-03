@@ -1,40 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python311Packages.gehomesdk: 0.5.23 -> 0.5.25
-Date: Sun, 03 Dec 2023 15:35:18 +0000
-Message-ID: <271888.patch.27adb1a85f6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] komga: 1.6.4 -> 1.8.3
+Date: Sun, 03 Dec 2023 15:35:19 +0000
+Message-ID: <271888.patch.7e8be1c6ae1c@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/27adb1a85f6a8ee581f47bab37a9c520a613eba7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/7e8be1c6ae1ce32d23baea8bcfcf4fe654fbb967
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/simbaja/gehome/blob/master/CHANGELOG.md
+See https://github.com/gotson/komga/blob/1.8.3/CHANGELOG.md#183-2023-11-30
 ---
- pkgs/development/python-modules/gehomesdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/komga/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gehomesdk/default.nix b/pkgs/development/python-modules/gehomesdk/default.nix
-index 7e1d88cde508..93ef73227310 100644
---- a/pkgs/development/python-modules/gehomesdk/default.nix
-+++ b/pkgs/development/python-modules/gehomesdk/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/servers/komga/default.nix b/pkgs/servers/komga/default.nix
+index f29a9b5f701e..e35f552a347d 100644
+--- a/pkgs/servers/komga/default.nix
++++ b/pkgs/servers/komga/default.nix
+@@ -8,11 +8,11 @@
  
- buildPythonPackage rec {
-   pname = "gehomesdk";
--  version = "0.5.23";
-+  version = "0.5.25";
-   format = "setuptools";
+ stdenvNoCC.mkDerivation rec {
+   pname = "komga";
+-  version = "1.6.4";
++  version = "1.8.3";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6Xk7wAF0bZrHriSyDMnPfaPRBiVinHawj3nEqpwbUmo=";
-+    hash = "sha256-VQSefwzw4zA9ycO8723kBlMbtrOJxmKgZ8tfXZmtyQc=";
+   src = fetchurl {
+-    url = "https://github.com/gotson/${pname}/releases/download/v${version}/${pname}-${version}.jar";
+-    sha256 = "sha256-tqrC3l2njYGRVIdvt86JVKTCVaAK7GPoYacx3hFRggg=";
++    url = "https://github.com/gotson/${pname}/releases/download/${version}/${pname}-${version}.jar";
++    sha256 = "sha256-kZzyDzFDVrzjScpvCFw5xXk3uCYW01sP7y28YDADVHc=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
+@@ -27,12 +27,12 @@ stdenvNoCC.mkDerivation rec {
+     komga = nixosTests.komga;
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Free and open source comics/mangas server";
+     homepage = "https://komga.org/";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     platforms = jdk17_headless.meta.platforms;
+-    maintainers = with maintainers; [ govanify ];
++    maintainers = with lib.maintainers; [ govanify ];
+     mainProgram = "komga";
+   };
+ 

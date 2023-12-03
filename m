@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.adafruit-platformdetect: 3.54.0 -> 3.56.0
-Date: Sun, 03 Dec 2023 14:47:35 +0000
-Message-ID: <271755.merged.1701614855@nixpkgs.nixlore.dev>
-In-Reply-To: <271755@nixpkgs.nixlore.dev>
-References: <271755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scancode-toolkit: 32.0.6 -> 32.0.8
+Date: Sun, 03 Dec 2023 14:48:06 +0000
+Message-ID: <271877.c1837505507@nixpkgs.nixlore.dev>
+In-Reply-To: <271877@nixpkgs.nixlore.dev>
+References: <271877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271755
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271877#issuecomment-1837505507
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 278acea512f29cc704e68aa85e6e748acee5cfd6.
+Result of `nixpkgs-review pr 271877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.scancode-toolkit
+- python310Packages.scancode-toolkit.dist
+- python311Packages.scancode-toolkit
+- python311Packages.scancode-toolkit.dist

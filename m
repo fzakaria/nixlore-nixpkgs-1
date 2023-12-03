@@ -1,27 +1,27 @@
 From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
-Date: Sun, 03 Dec 2023 20:28:09 +0000
-Message-ID: <271476.rc1413201503@nixpkgs.nixlore.dev>
-In-Reply-To: <271476.rc1413178937@nixpkgs.nixlore.dev>
-References: <271476@nixpkgs.nixlore.dev> <271476.rc1413178937@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2023 20:29:01 +0000
+Message-ID: <271476.rc1413201588@nixpkgs.nixlore.dev>
+In-Reply-To: <271476.rc1413178777@nixpkgs.nixlore.dev>
+References: <271476@nixpkgs.nixlore.dev> <271476.rc1413178777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#discussion_r1413201503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#discussion_r1413201588
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hare/package.nix b/pkgs/by-name/ha/hare/package.nix
-> @@ -0,0 +1,117 @@
+> diff --git a/pkgs/by-name/ha/hare/001-tzdata.patch b/pkgs/by-name/ha/hare/001-tzdata.patch
+> @@ -0,0 +1,28 @@
 > [...]
-> +    "HARECACHE=.cache"
-> +    "PREFIX=${builtins.placeholder "out"}"
-> +    "PLATFORM=${platform}"
-> +    "ARCH=${arch}"
-> +  ];
+> + def LOCALTIME_PATH: str = "/etc/localtime";
+> +-def ZONEINFO_PREFIX: str = "/usr/share/zoneinfo/";
+> ++def ZONEINFO_PREFIX: str = "@tzdata@/share/zoneinfo/";
 > +
-> +  # Append the distribution name to the version
-> +  env.LOCALVER = "nix";
+> + // The filepath of the system's "leap-seconds.list" file, which contains UTC/TAI
+> + // leap second data.
+> +-export def UTC_LEAPSECS_FILE: str = "/usr/share/zoneinfo/leap-seconds.list";
+> ++export def UTC_LEAPSECS_FILE: str = "@tzdata@/share/zoneinfo/leap-seconds.list";
 
-Changed `LOCALVER` from `nix` to `nixpkgs`.
+Changed this PR to draft until https://github.com/NixOS/nixpkgs/pull/265124 is merged.

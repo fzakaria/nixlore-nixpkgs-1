@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-23.11] prefetch-npm-deps: use default value when lockfile has no deps
-Date: Sun, 03 Dec 2023 14:57:11 +0000
-Message-ID: <271816.merged.1701615431@nixpkgs.nixlore.dev>
-In-Reply-To: <271816@nixpkgs.nixlore.dev>
-References: <271816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/customisation: fix eval error (attribute "levenshtein" missing)
+Date: Sun, 03 Dec 2023 14:57:39 +0000
+Message-ID: <271806.c1837508180@nixpkgs.nixlore.dev>
+In-Reply-To: <271806@nixpkgs.nixlore.dev>
+References: <271806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271816
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271806#issuecomment-1837508180
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as debf948b2690014220671496fce75d688786f1f1.
+We do have error tests as well, but not for all parts of `lib` (see https://github.com/NixOS/nixpkgs/tree/master/lib#running-tests)

@@ -1,75 +1,15 @@
-From: "Graham Bennett" <graham@grahambennett.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatoolkit: Replace vendored Qt plugins with symlinks
-Date: Sun, 03 Dec 2023 19:57:13 +0000
-Message-ID: <271923.patch.a5b8caa346ba@nixpkgs.nixlore.dev>
-In-Reply-To: <271923@nixpkgs.nixlore.dev>
-References: <271923@nixpkgs.nixlore.dev>
+Subject: Re: ./cache/zoxide/init.nu uses deprecated nushell syntax
+Date: Sun, 03 Dec 2023 19:59:19 +0000
+Message-ID: <271898.c1837584056@nixpkgs.nixlore.dev>
+In-Reply-To: <271898@nixpkgs.nixlore.dev>
+References: <271898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271923/commits/a5b8caa346ba946749136c9896b40d25266958f0
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271898#issuecomment-1837584056
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This resolves crashes in nsys-ui
----
- .../cuda-modules/cudatoolkit/default.nix      | 31 ++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/cuda-modules/cudatoolkit/default.nix b/pkgs/development/cuda-modules/cudatoolkit/default.nix
-index e0868e2b1c2c..229602b6ddff 100644
---- a/pkgs/development/cuda-modules/cudatoolkit/default.nix
-+++ b/pkgs/development/cuda-modules/cudatoolkit/default.nix
-@@ -258,7 +258,7 @@ backendStdenv.mkDerivation rec {
-         rm $out/host-linux-x64/libstdc++.so*
-       ''}
-         ${
--          lib.optionalString (lib.versionAtLeast version "11.8")
-+          lib.optionalString (lib.versionAtLeast version "11.8" && lib.versionOlder version "12")
-             # error: auto-patchelf could not satisfy dependency libtiff.so.5 wanted by /nix/store/.......-cudatoolkit-12.0.1/host-linux-x64/Plugins/imageformats/libqtiff.so
-             # we only ship libtiff.so.6, so let's use qt plugins built by Nix.
-             # TODO: don't copy, come up with a symlink-based "merge"
-@@ -266,6 +266,21 @@ backendStdenv.mkDerivation rec {
-               rsync ${lib.getLib qt6Packages.qtimageformats}/lib/qt-6/plugins/ $out/host-linux-x64/Plugins/ -aP
-             ''
-         }
-+        ${
-+          lib.optionalString (lib.versionAtLeast version "12")
-+            # Use Qt plugins built by Nix.
-+            ''
-+              for qtlib in $out/host-linux-x64/Plugins/*/libq*.so; do
-+                qtdir=$(basename $(dirname $qtlib))
-+                filename=$(basename $qtlib)
-+                for qtpkgdir in ${lib.concatMapStringsSep " " (x: qt6Packages.${x}) ["qtbase" "qtimageformats" "qtsvg" "qtwayland"]}; do
-+                  if [ -e $qtpkgdir/lib/qt-6/plugins/$qtdir/$filename ]; then
-+                    ln -snf $qtpkgdir/lib/qt-6/plugins/$qtdir/$filename $qtlib
-+                  fi
-+                done
-+              done
-+            ''
-+        }
- 
-       rm -f $out/tools/CUDA_Occupancy_Calculator.xls # FIXME: why?
- 
-@@ -336,6 +351,20 @@ backendStdenv.mkDerivation rec {
-       wrapProgram "$out/bin/$b" \
-         --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE"
-     done
-+    ${
-+      lib.optionalString (lib.versionAtLeast version "12")
-+        # Check we don't have any lurking vendored qt libraries that weren't
-+        # replaced during installPhase
-+        ''
-+          qtlibfiles=$(find $out -name "libq*.so" -type f)
-+          if [ ! -z "$qtlibfiles" ]; then
-+            echo "Found unexpected vendored Qt library files in $out" >&2
-+            echo $qtlibfiles >&2
-+            echo "These should be replaced with symlinks in installPhase" >&2
-+            exit 1
-+          fi
-+        ''
-+    }
-   '';
- 
-   # cuda-gdb doesn't run correctly when not using sandboxing, so
+Just fetch https://github.com/ajeetdsouza/zoxide/commit/f537a4e6d2f8c2eb84c63f79e290a6d1b16eeb71 as patch since the change is trivial.

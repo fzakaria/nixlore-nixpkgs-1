@@ -1,15 +1,24 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CHOWTapeModel: 2.10.0 -> 2.11.4
-Date: Sun, 03 Dec 2023 16:46:57 +0000
-Message-ID: <268076.merged.1701622017@nixpkgs.nixlore.dev>
-In-Reply-To: <268076@nixpkgs.nixlore.dev>
-References: <268076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/harmonia: test if extra-allowed-users works
+Date: Sun, 03 Dec 2023 18:22:04 +0000
+Message-ID: <268303.rc1413170818@nixpkgs.nixlore.dev>
+In-Reply-To: <268303.rc1401003339@nixpkgs.nixlore.dev>
+References: <268303@nixpkgs.nixlore.dev> <268303.rc1401003339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268076
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268303#discussion_r1413170818
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d15fde7e3f77a59a5c353f30957883b9d12933ef.
+> diff --git a/nixos/tests/harmonia.nix b/nixos/tests/harmonia.nix
+> @@ -13,6 +13,9 @@
+>  
+>        networking.firewall.allowedTCPPorts = [ 5000 ];
+>        system.extraDependencies = [ pkgs.emptyFile ];
+> +
+> +      # check that extra-allowed-users is effective for harmonia
+> +      nix.settings.allowed-users = [];
+
+true, wasn't obvious to me at first.

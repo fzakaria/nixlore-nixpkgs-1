@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.gptcache: 0.1.42 -> 0.1.43
-Date: Sun, 03 Dec 2023 01:41:11 +0000
-Message-ID: <271799.patch.52e689197f1e@nixpkgs.nixlore.dev>
-In-Reply-To: <271799@nixpkgs.nixlore.dev>
-References: <271799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20231122065640 -> 20231201183121
+Date: Sun, 03 Dec 2023 01:52:24 +0000
+Message-ID: <271558.merged.1701568344@nixpkgs.nixlore.dev>
+In-Reply-To: <271558@nixpkgs.nixlore.dev>
+References: <271558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271799/commits/52e689197f1e59e2612eadab637937b3167dc869
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271558
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gptcache/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gptcache/default.nix b/pkgs/development/python-modules/gptcache/default.nix
-index ea2c09eed4a3..ce04d7df2273 100644
---- a/pkgs/development/python-modules/gptcache/default.nix
-+++ b/pkgs/development/python-modules/gptcache/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "gptcache";
--  version = "0.1.42";
-+  version = "0.1.43";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8.1";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "zilliztech";
-     repo = "GPTCache";
-     rev = "refs/tags/${version}";
--    hash = "sha256-rrPs5ZwBooltVcvrs4AHObx69xmZ8F+IP/lJGPVTNXY=";
-+    hash = "sha256-EDsHzl55j4sehbKk0/be+WOl83f1/7zPLvPyzKnTBP4=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 1f49d550c6d55337db92a2425f004cbd41ff8206.

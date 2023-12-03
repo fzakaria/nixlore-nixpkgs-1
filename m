@@ -1,44 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-desktop-portal-xapp: 1.0.3 -> 1.0.4
-Date: Sun, 03 Dec 2023 10:02:22 +0000
-Message-ID: <271836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-desktop-portal-xapp: 1.0.3 -> 1.0.4
+Date: Sun, 03 Dec 2023 10:02:23 +0000
+Message-ID: <271836.patch.c391b7d46cd9@nixpkgs.nixlore.dev>
+In-Reply-To: <271836@nixpkgs.nixlore.dev>
+References: <271836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271836/commits/c391b7d46cd93df29d35c3a16f7c8ecd92c6a93f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/linuxmint/xdg-desktop-portal-xapp/compare/1.0.3...1.0.4
-
-## Description of changes
-
-Tested color picker using ashpd-demo
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271836
-base-commit: 3ff9ed03fb1e225529d72d7bf29aacb2ae9736c8
+ .../development/libraries/xdg-desktop-portal-xapp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
+index bb1569b3a258..e2d12c250171 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal-xapp";
+-  version = "1.0.3";
++  version = "1.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "xdg-desktop-portal-xapp";
+     rev = version;
+-    hash = "sha256-sPpRDoQuzyjqB+kwz0U2WFm/Byx7SueM3aCtpgy38JM=";
++    hash = "sha256-Zz44PCociYhUuHTS3HJNxJPCkiIl01FFe4//7jtgDsk=";
+   };
+ 
+   nativeBuildInputs = [

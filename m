@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] sdrangel: 7.17.0 -> 7.17.1
-Date: Sun, 03 Dec 2023 15:31:12 +0000
-Message-ID: <271886.patch.7dd6eadd8e7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] rsibreak: use kde mirror, switch to pname+version
+Date: Sun, 03 Dec 2023 15:31:13 +0000
+Message-ID: <271886.patch.a45059f3d561@nixpkgs.nixlore.dev>
 In-Reply-To: <271886@nixpkgs.nixlore.dev>
 References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/7dd6eadd8e7df96a6a17f93165a67a3b68a62c9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/a45059f3d561f4fe0ef0c9994ddf97c03c412daf
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/sdrangel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/rsibreak/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-index 1a986b6b0d18..fc1e6425c1c4 100644
---- a/pkgs/applications/radio/sdrangel/default.nix
-+++ b/pkgs/applications/radio/sdrangel/default.nix
-@@ -52,13 +52,13 @@
+diff --git a/pkgs/applications/misc/rsibreak/default.nix b/pkgs/applications/misc/rsibreak/default.nix
+index 9f765793dc9a..eb0944fd2a03 100644
+--- a/pkgs/applications/misc/rsibreak/default.nix
++++ b/pkgs/applications/misc/rsibreak/default.nix
+@@ -4,15 +4,12 @@
+   knotifyconfig, kidletime, kwindowsystem, ktextwidgets, kcrash
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdrangel";
--  version = "7.17.0";
-+  version = "7.17.1";
+-let
++mkDerivation rec {
+   pname = "rsibreak";
+-  version = "0.12";
+-  revision = ".13";
+-in mkDerivation rec {
+-  name = "rsibreak-${version}${revision}";
++  version = "0.12.13";
  
-   src = fetchFromGitHub {
-     owner = "f4exb";
-     repo = "sdrangel";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-v2ESMFAbsYbZVVIHlGCU01QPDorUZyLiUEhexr6zF5o=";
-+    hash = "sha256-TMYFKt4nkNKZdlxszbVM55RMidBBD2HTaYc1OqW9/ck=";
+   src = fetchurl {
+-    url = "https://download.kde.org/stable/${pname}/${version}/${name}.tar.xz";
++    url = "mirror://kde/stable/rsibreak/${version}/rsibreak-${version}.tar.xz";
+     sha256 = "N0C+f788fq5yotSC54H2K4WDc6PnGi8Nh/vXL4v0fxo=";
    };
  
-   nativeBuildInputs = [

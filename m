@@ -1,48 +1,39 @@
-From: "Dominique Martinet" <asmadeus@codewreck.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] ankisyncd: mark module as deprecated
-Date: Sun, 03 Dec 2023 15:31:06 +0000
-Message-ID: <271886.patch.8a2c07ba4051@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python311Packages.opentsne: 1.0.0 -> 1.0.1
+Date: Sun, 03 Dec 2023 15:31:07 +0000
+Message-ID: <271886.patch.41f513ee7337@nixpkgs.nixlore.dev>
 In-Reply-To: <271886@nixpkgs.nixlore.dev>
 References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/8a2c07ba4051260104a9d4163b517d695a42b229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/41f513ee7337c48709ee6658ada0870369110529
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md | 1 +
- nixos/modules/services/misc/ankisyncd.nix         | 6 ++++++
- 2 files changed, 7 insertions(+)
+ pkgs/development/python-modules/opentsne/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 749ebc5cb13b..f99b20094942 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -17,6 +17,7 @@ In addition to numerous new and upgraded packages, this release has the followin
- - [maubot](https://github.com/maubot/maubot), a plugin-based Matrix bot framework. Available as [services.maubot](#opt-services.maubot.enable).
+diff --git a/pkgs/development/python-modules/opentsne/default.nix b/pkgs/development/python-modules/opentsne/default.nix
+index 9fc3c7fe8143..c01994a0260b 100644
+--- a/pkgs/development/python-modules/opentsne/default.nix
++++ b/pkgs/development/python-modules/opentsne/default.nix
+@@ -15,14 +15,14 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "opentsne";
+-    version = "1.0.0";
++    version = "1.0.1";
+     format = "pyproject";
  
- - [Anki Sync Server](https://docs.ankiweb.net/sync-server.html), the official sync server built into recent versions of Anki. Available as [services.anki-sync-server](#opt-services.anki-sync-server.enable).
-+The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been marked deprecated and will be dropped after 24.05 due to lack of maintenance of the anki-sync-server softwares.
- 
- ## Backward Incompatibilities {#sec-release-24.05-incompatibilities}
- 
-diff --git a/nixos/modules/services/misc/ankisyncd.nix b/nixos/modules/services/misc/ankisyncd.nix
-index e4de46e19a8f..f5acfbb0ee96 100644
---- a/nixos/modules/services/misc/ankisyncd.nix
-+++ b/nixos/modules/services/misc/ankisyncd.nix
-@@ -46,6 +46,12 @@ in
+     src = fetchFromGitHub {
+       owner = "pavlin-policar";
+       repo = "openTSNE";
+       rev = "v${version}";
+-      hash = "sha256-L5Qx6dMJlXF3EaWwlFTQ3dkhGXc5PvQBXYJo+QO+Hxc=";
++      hash = "sha256-UTfEjjNz1mm5fhyTw9GRlMNURwWlr6kLMjrMngkFV3Y=";
      };
  
-     config = mkIf cfg.enable {
-+      warnings = [
-+        ''
-+        `services.ankisyncd` has been replaced by `services.anki-sync-server` and will be removed after
-+        24.05 because anki-sync-server(-rs and python) are not maintained.
-+        ''
-+      ];
-       networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
- 
-       systemd.services.ankisyncd = {
+     nativeBuildInputs = [

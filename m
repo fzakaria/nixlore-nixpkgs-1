@@ -1,17 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/buildbot: fix worker package
-Date: Sun, 03 Dec 2023 22:57:24 +0000
-Message-ID: <271942.r1761389459@nixpkgs.nixlore.dev>
-In-Reply-To: <271942@nixpkgs.nixlore.dev>
-References: <271942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt6.qtmultimedia: Enable ffmpeg/VAAPI backend
+Date: Sun, 03 Dec 2023 22:57:59 +0000
+Message-ID: <271922.rc1413228959@nixpkgs.nixlore.dev>
+In-Reply-To: <271922.rc1413200318@nixpkgs.nixlore.dev>
+References: <271922@nixpkgs.nixlore.dev> <271922.rc1413200318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271942#pullrequestreview-1761389459
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271922#discussion_r1413228959
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
+> @@ -33,6 +33,8 @@ qtModule {
+>      ++ lib.optionals stdenv.isLinux [ gstreamer gst-plugins-base gst-plugins-good gst-libav gst-vaapi ]
+>      ++ lib.optionals stdenv.isDarwin [ VideoToolbox ];
+>  
+> +  cmakeFlags = [ "-DENABLE_DYNAMIC_RESOLVE_VAAPI_SYMBOLS=0" ];
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+libva loads backends dynamically (and impurely), so this is totally fine.

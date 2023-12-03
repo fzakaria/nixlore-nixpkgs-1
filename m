@@ -1,15 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ./cache/zoxide/init.nu uses deprecated nushell syntax
-Date: Sun, 03 Dec 2023 18:32:43 +0000
-Message-ID: <271898.c1837562224@nixpkgs.nixlore.dev>
-In-Reply-To: <271898@nixpkgs.nixlore.dev>
-References: <271898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusuma: 3.1.0 -> 3.3.1
+Date: Sun, 03 Dec 2023 18:33:13 +0000
+Message-ID: <271867.r1761337073@nixpkgs.nixlore.dev>
+In-Reply-To: <271867@nixpkgs.nixlore.dev>
+References: <271867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271898#issuecomment-1837562224
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271867#pullrequestreview-1761337073
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shouldn't zoxide push out a new release first?
+Approved.
+
+Thanks, builds and runs on linux-x86.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

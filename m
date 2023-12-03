@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NeverBehave" <NeverBehave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] passmark-performancetest: init at 11.0.1002
-Date: Sat, 02 Dec 2023 17:10:27 +0000
-Message-ID: <261158.rc1412840652@nixpkgs.nixlore.dev>
-In-Reply-To: <261158@nixpkgs.nixlore.dev>
-References: <261158@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2023 06:51:21 +0000
+Message-ID: <261158.rc1413013470@nixpkgs.nixlore.dev>
+In-Reply-To: <261158.rc1412840652@nixpkgs.nixlore.dev>
+References: <261158@nixpkgs.nixlore.dev> <261158.rc1412840652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261158#discussion_r1412840652
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261158#discussion_r1413013470
+X-GitHub-Login: NeverBehave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchurl (sources.${stdenv.system});
 
-This is missing an or otherwise eval on other platforms fails with a syntax error.
+I use the same style as Geekbench --- is there an suggested way to fix this issue? I saw eval will only take place based on `meta.platform` 
+
+https://github.com/NixOS/nixpkgs/blob/187c4aed7c7d6922464c2bdd5ddaf5c82b36bc7b/pkgs/tools/misc/geekbench/6.nix#L30

@@ -1,17 +1,15 @@
-From: "kirikaza" <kirikaza@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Temporary disable qtile-extras' strava widget tests
-Date: Sun, 03 Dec 2023 18:34:18 +0000
-Message-ID: <271753.c1837562663@nixpkgs.nixlore.dev>
-In-Reply-To: <271753@nixpkgs.nixlore.dev>
-References: <271753@nixpkgs.nixlore.dev>
+Subject: Re: groff: renders weird ~ and ^ characters in man pages under UTF-8, since 1.23
+Date: Sun, 03 Dec 2023 18:34:37 +0000
+Message-ID: <271810.c1837562719@nixpkgs.nixlore.dev>
+In-Reply-To: <271810@nixpkgs.nixlore.dev>
+References: <271810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271753#issuecomment-1837562663
-X-GitHub-Login: kirikaza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271810#issuecomment-1837562719
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt yes, of course I can squash them. But anyway the PR has that red cross "No channel PR / This PR is is targeting a channel branch (pull_request)" though the target branch is "release-*". And I don't know what to do with it.
-
-@a-n-n-a-l-e-e My intention is to fix a broken package in the stable (23.11) asap. Except for the strava widget, everything else (i.e. other widgets) work well for me. Surely we need to bump the issue to the upstream developers but I don't know how long it can take.
+Thanks for the excellent bug report and bringing this to attention, @bryango, I'll have a closer look. I'd like to check back with groff folks about the motiviation for the change. At first glance I think my preference would be a man-specific rather than a general groff utf-8 device solution.

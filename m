@@ -1,53 +1,77 @@
-From: "bzm3r" <bzm3r@users.noreply.github.com>
+From: "Brian Merchant" <bzm3r@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: diagram explaining what it means for a dependency to be propagated
-Date: Sun, 03 Dec 2023 01:11:39 +0000
-Message-ID: <271797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Clarify dependency propagation
+Date: Sun, 03 Dec 2023 01:11:40 +0000
+Message-ID: <271797.patch.b37adfc009b0@nixpkgs.nixlore.dev>
+In-Reply-To: <271797@nixpkgs.nixlore.dev>
+References: <271797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271797/commits/b37adfc009b0a292caf0a222405e85e9808bb0f7
 X-GitHub-Login: bzm3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The text alone was confusing (as a beginner), but a diagram helped, hence this contribution.
-
-## Description of changes
-
-Included an SVG, which was generated using [draw.io](https://www.drawio.com/).
-Linked to this SVG within the `stdenv` docs, and provided a short description that refers to labels within the diagram (but could not figure out how to center the image using Commonmark).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [x] Confirmed that the documentation builds and displays correctly using `devmode`
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Priorities
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/271797
-base-commit: 3954346c04b812f617216061c5c40ed93db23ce3
+ doc/stdenv/stdenv.chapter.md | 44 ++++++++++++++++++++++++++++++++----
+ 1 file changed, 40 insertions(+), 4 deletions(-)
+
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 03bb8a9ff790..417bd9504793 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -261,14 +261,50 @@ For more complex cases, like libraries linked into an executable which is then e
+ 
+ As described in the Nix manual, almost any `*.drv` store path in a derivation’s attribute set will induce a dependency on that derivation. `mkDerivation`, however, takes a few attributes intended to include all the dependencies of a package. This is done both for structure and consistency, but also so that certain other setup can take place. For example, certain dependencies need their bin directories added to the `PATH`. That is built-in, but other setup is done via a pluggable mechanism that works in conjunction with these dependency attributes. See [](#ssec-setup-hooks) for details.
+ 
+-Dependencies can be broken down along three axes: their host and target platforms relative to the new derivation’s, and whether they are propagated. The platform distinctions are motivated by cross compilation; see [](#chap-cross) for exactly what each platform means. [^footnote-stdenv-ignored-build-platform] But even if one is not cross compiling, the platforms imply whether or not the dependency is needed at run-time or build-time, a concept that makes perfect sense outside of cross compilation. By default, the run-time/build-time distinction is just a hint for mental clarity, but with `strictDeps` set it is mostly enforced even in the native case.
++Dependencies can be broken down along these axes: their host and target platforms relative to the new derivation’s. The platform distinctions are motivated by cross compilation; see [](#chap-cross) for exactly what each platform means. [^footnote-stdenv-ignored-build-platform] But even if one is not cross compiling, the platforms imply whether a dependency is needed at run-time or build-time.
+ 
+ The extension of `PATH` with dependencies, alluded to above, proceeds according to the relative platforms alone. The process is carried out only for dependencies whose host platform matches the new derivation’s build platform i.e. dependencies which run on the platform where the new derivation will be built. [^footnote-stdenv-native-dependencies-in-path] For each dependency \<dep\> of those dependencies, `dep/bin`, if present, is added to the `PATH` environment variable.
+ 
+-A dependency is said to be **propagated** when some of its other-transitive (non-immediate) downstream dependencies also need it as an immediate dependency.
+-[^footnote-stdenv-propagated-dependencies]
++### Dependency propagation {#ssec-stdenv-dependencies-propagated}
+ 
+-It is important to note that dependencies are not necessarily propagated as the same sort of dependency that they were before, but rather as the corresponding sort so that the platform rules still line up. To determine the exact rules for dependency propagation, we start by assigning to each dependency a couple of ternary numbers (`-1` for `build`, `0` for `host`, and `1` for `target`) representing its [dependency type](#possible-dependency-types), which captures how its host and target platforms are each "offset" from the depending derivation’s host and target platforms. The following table summarize the different combinations that can be obtained:
++Propagated dependencies are made available to all downstream dependencies.
++This is particularly useful for interpreted languages, where all transitive dependencies have to be present in the same environment.
++Therefore it is used for the Python infrastructure in Nixpkgs.
++
++:::{.note}
++Propagated dependencies should be used with care, because they obscure the actual build inputs of dependent derivations and cause side effects through setup hooks.
++This can lead to conflicting dependencies that cannot easily be resolved.
++:::
++
++:::{.example}
++# A propagated dependency
++
++```nix
++with import <nixpkgs> {};
++let
++  bar = stdenv.mkDerivation {
++    name = "bar";
++    dontUnpack = true;
++    # `hello` is also made available to dependents, such as `foo`
++    propagatedBuildInputs = [ hello ];
++    postInstall = "mkdir $out";
++  };
++  foo = stdenv.mkDerivation {
++    name = "foo";
++    dontUnpack = true;
++    # `bar` is a direct dependency, which implicitly includes the propagated `hello`
++    buildInputs = [ bar ];
++    # The `hello` binary is available!
++    postInstall = "hello > $out";
++  };
++in
++foo
++```
++:::
++
++Dependency propagation takes cross compilation into account, meaning that dependencies that cross platform boundaries are properly adjusted.
++
++To determine the exact rules for dependency propagation, we start by assigning to each dependency a couple of ternary numbers (`-1` for `build`, `0` for `host`, and `1` for `target`) representing its [dependency type](#possible-dependency-types), which captures how its host and target platforms are each "offset" from the depending derivation’s host and target platforms. The following table summarize the different combinations that can be obtained:
+ 
+ | `host → target`     | attribute name      | offset   |
+ | ------------------- | ------------------- | -------- |

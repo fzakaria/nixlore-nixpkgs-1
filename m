@@ -1,15 +1,15 @@
 From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-23.11] GNOME updates 2023-12-02
-Date: Sun, 03 Dec 2023 13:08:10 +0000
-Message-ID: <271860.merged.1701608890@nixpkgs.nixlore.dev>
-In-Reply-To: <271860@nixpkgs.nixlore.dev>
-References: <271860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_staging-23.11]_gtk4:_4.12.3_=E2=86=92?= =?utf-8?q?_4.12.4?=
+Date: Sun, 03 Dec 2023 13:08:13 +0000
+Message-ID: <271859.merged.1701608893@nixpkgs.nixlore.dev>
+In-Reply-To: <271859@nixpkgs.nixlore.dev>
+References: <271859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271859
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 20643cc9a93e6d09f3b131e068cfafddb083921b.
+Merged into staging-23.11 as f67ccbb18121e231adaca16dc339c573668a7bc8.

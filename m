@@ -1,19 +1,24 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beets: fix building
-Date: Sun, 03 Dec 2023 16:33:07 +0000
-Message-ID: <268598.c1837532382@nixpkgs.nixlore.dev>
-In-Reply-To: <268598@nixpkgs.nixlore.dev>
-References: <268598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrzsz: fix clang -Werror on darwin
+Date: Sun, 03 Dec 2023 17:03:34 +0000
+Message-ID: <268833.c1837539807@nixpkgs.nixlore.dev>
+In-Reply-To: <268833@nixpkgs.nixlore.dev>
+References: <268833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268598#issuecomment-1837532382
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268833#issuecomment-1837539807
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we can just set `testPaths` to `[]` when a plugin is disabled, as plugins that actually have tests still need their tests listed in `testPaths` so we can exclude their tests when the plugin is disabled (that's all `testPaths` is used for).
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-I think the issue you're seeing would have actually happened before this PR too (the package would still be assuming sonosupdate has tests), except there wouldn't have been an easy workaround.
-
-A better solution is definitely required here though.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-268833-to-release-23.11 origin/release-23.11
+cd .worktree/backport-268833-to-release-23.11
+git switch --create backport-268833-to-release-23.11
+git cherry-pick -x a91d4613a64c84819c0f533383adf4a938958d52
+```

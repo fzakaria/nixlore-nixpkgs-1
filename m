@@ -1,88 +1,51 @@
 From: "PassiveLemon" <lemonl3mn@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] animdl: init at 1.7.27
-Date: Sun, 03 Dec 2023 15:36:07 +0000
-Message-ID: <271888.patch.62beb3db5bb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] anchor: init at 3
+Date: Sun, 03 Dec 2023 15:36:08 +0000
+Message-ID: <271888.patch.3fae5c931ee9@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/62beb3db5bb392af81fa93c5b5c0afe547e7c374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/3fae5c931ee9492cac4349f86d9e1e39f5e21f5c
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/animdl/default.nix | 63 ++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/applications/video/animdl/default.nix
+ .../python-modules/anchor-kr/default.nix      | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/anchor-kr/default.nix
 
-diff --git a/pkgs/applications/video/animdl/default.nix b/pkgs/applications/video/animdl/default.nix
+diff --git a/pkgs/development/python-modules/anchor-kr/default.nix b/pkgs/development/python-modules/anchor-kr/default.nix
 new file mode 100644
-index 000000000000..3f1be6f5833a
+index 000000000000..32ce534e6b6b
 --- /dev/null
-+++ b/pkgs/applications/video/animdl/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/anchor-kr/default.nix
+@@ -0,0 +1,26 @@
 +{ lib,
-+  buildPythonApplication,
-+  fetchFromGitHub,
-+  poetry-core,
-+  anchor-kr,
-+  anitopy,
-+  click,
-+  cssselect,
-+  httpx,
-+  lxml,
-+  packaging,
-+  pkginfo,
-+  pycryptodomex,
-+  pyyaml,
-+  regex,
-+  rich,
-+  tqdm,
-+  yarl
++  buildPythonPackage,
++  fetchFromGitHub
 +}:
-+buildPythonApplication {
-+  pname = "animdl";
-+  version = "1.7.27";
-+  format = "pyproject";
++buildPythonPackage {
++  pname = "anchor";
++  version = "3";
++  format = "setuptools";
 +
 +  src = fetchFromGitHub {
 +    owner = "justfoolingaround";
-+    repo = "animdl";
-+    # Using the commit hash because upstream does not have releases. https://github.com/justfoolingaround/animdl/issues/277
-+    rev = "c7c3b79198e66695e0bbbc576f9d9b788616957f";
-+    hash = "sha256-kn6vCCFhJNlruxoO+PTHVIwTf1E5j1aSdBhrFuGzUq4=";
++    repo = "anchor";
++    # Using the commit hash because upstream does not have releases. https://github.com/justfoolingaround/anchor/issues/1
++    rev = "4cedb6a51877ed3a292cad61eb19013382915e86";
++    hash = "sha256-t75IFBSz6ncHRqXRxbrM9EQdr8xPXjSd9di+/y2LegE=";
 +  };
 +
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+  propagatedBuildInputs = [
-+    anchor-kr
-+    anitopy
-+    click
-+    cssselect
-+    httpx
-+    lxml
-+    packaging
-+    pkginfo
-+    pycryptodomex
-+    pyyaml
-+    regex
-+    rich
-+    tqdm
-+    yarl
-+  ];
-+
-+  doCheck = true;
++  pythonImportsCheck = [ "anchor" ];
 +
 +  meta = with lib; {
-+    description = "A highly efficient, powerful and fast anime scraper";
-+    homepage = "https://github.com/justfoolingaround/animdl";
-+    license = licenses.gpl3Only;
-+    mainProgram = "animdl";
++    description = "Python library for scraping";
++    homepage = "https://github.com/justfoolingaround/anchor";
++    license = licenses.unfree;
 +    maintainers = with maintainers; [ passivelemon ];
-+    platforms = [ "x86_64-linux" ];
 +  };
 +}

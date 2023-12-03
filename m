@@ -1,20 +1,17 @@
-From: "W95Psp" <W95Psp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sweet Home 3D not starting
-Date: Sun, 03 Dec 2023 05:54:19 +0000
-Message-ID: <270010.c1837379710@nixpkgs.nixlore.dev>
-In-Reply-To: <270010@nixpkgs.nixlore.dev>
-References: <270010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snippetexpander: init at 1.0.1
+Date: Sun, 03 Dec 2023 10:44:13 +0000
+Message-ID: <269750.c1837440243@nixpkgs.nixlore.dev>
+In-Reply-To: <269750@nixpkgs.nixlore.dev>
+References: <269750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270010#issuecomment-1837379710
-X-GitHub-Login: W95Psp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269750#issuecomment-1837440243
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got the same issue, and none of the solutions given in #71752 appear to work.
-On my side `lspci` says my GPU is `Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics]`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-EDIT: I should mention SH3D 7.02 works fine on my setup
-
-Mmh, I just tried with [nixGL](https://github.com/nix-community/nixGL), and things work just fine (even though I'm on NixOS + `glxinfo` tells me OpenGL is happy)...
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3033

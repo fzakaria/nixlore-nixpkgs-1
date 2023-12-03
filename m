@@ -1,40 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_054/100]_deja-dup:_44.2_=E2=86=92_45.1?=
-Date: Sun, 03 Dec 2023 15:35:47 +0000
-Message-ID: <271888.patch.de584ff45d30@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_055/100]_libadwaita:_1.4.1_=E2=86=92_1.4.2?=
+Date: Sun, 03 Dec 2023 15:35:48 +0000
+Message-ID: <271888.patch.26e2bd4a8249@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/de584ff45d3087439509de6fc347370efcdfe2d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/26e2bd4a824948e4068d13110e22f9554dc88451
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.gnome.org/World/deja-dup/-/compare/44.2...45.1
+https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.4.1...1.4.2
 ---
- pkgs/applications/backup/deja-dup/default.nix | 4 ++--
+ pkgs/development/libraries/libadwaita/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/backup/deja-dup/default.nix b/pkgs/applications/backup/deja-dup/default.nix
-index da97e45b63f6..1980fae8e194 100644
---- a/pkgs/applications/backup/deja-dup/default.nix
-+++ b/pkgs/applications/backup/deja-dup/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
+index 3a3d32e61da9..76fbf815525e 100644
+--- a/pkgs/development/libraries/libadwaita/default.nix
++++ b/pkgs/development/libraries/libadwaita/default.nix
+@@ -21,7 +21,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "deja-dup";
--  version = "44.2";
-+  version = "45.1";
+   pname = "libadwaita";
+-  version = "1.4.1";
++  version = "1.4.2";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "deja-dup";
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "devdoc"; # demo app
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "libadwaita";
      rev = version;
--    hash = "sha256-TnyH2tIvzG1B2hbDPyFyaTArfuMJaP6GKw6yahwsQ1Q=";
-+    hash = "sha256-2vNAppy8fYYcxH3ci4B6bUIl2sO5NC6yA13y9iU4V/A=";
+-    hash = "sha256-ztbvVRkNbkeAomRIxToUEQrYB5XnG1WPcfSB/iXHKoA=";
++    hash = "sha256-SsQbCnNtgiRWMZerEjSSw+CU5m6bGRv8ILY/TITGtL4=";
    };
  
-   patches = [
+   depsBuildBuild = [

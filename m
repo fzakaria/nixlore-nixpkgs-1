@@ -1,296 +1,311 @@
 From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] powerdns-admin: use patch files
-Date: Sun, 03 Dec 2023 23:19:51 +0000
-Message-ID: <271945.patch.a6d0f525c257@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] flask-seasurf: use patch files
+Date: Sun, 03 Dec 2023 23:19:52 +0000
+Message-ID: <271945.patch.fc6e765563c6@nixpkgs.nixlore.dev>
 In-Reply-To: <271945@nixpkgs.nixlore.dev>
 References: <271945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271945/commits/a6d0f525c257d032e506f4a702c5de714a80c013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271945/commits/fc6e765563c648bcfe78ca90edcbf2bfe9b55088
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 06feb44c1ab13a2cc42826c1d114f7c16fa00e00)
+(cherry picked from commit e73f3d007e456c39bb4e155a5dee42b049a64a28)
 ---
- .../0001-Fix-flask-2.3-issue.patch            | 25 ++++++++++++
- .../0002-Remove-cssrewrite-filter.patch       | 34 +++++++++++++++++
- ...-Fix-flask-migrate-4.0-compatibility.patch | 25 ++++++++++++
- ...ion-and-powerdns-admin-compatibility.patch | 26 +++++++++++++
- ...005-Use-app-context-to-create-routes.patch | 27 +++++++++++++
- ...006-Register-modules-before-starting.patch | 27 +++++++++++++
- .../networking/powerdns-admin/default.nix     | 38 +++++++------------
- 7 files changed, 177 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/applications/networking/powerdns-admin/0001-Fix-flask-2.3-issue.patch
- create mode 100644 pkgs/applications/networking/powerdns-admin/0002-Remove-cssrewrite-filter.patch
- create mode 100644 pkgs/applications/networking/powerdns-admin/0003-Fix-flask-migrate-4.0-compatibility.patch
- create mode 100644 pkgs/applications/networking/powerdns-admin/0004-Fix-flask-session-and-powerdns-admin-compatibility.patch
- create mode 100644 pkgs/applications/networking/powerdns-admin/0005-Use-app-context-to-create-routes.patch
- create mode 100644 pkgs/applications/networking/powerdns-admin/0006-Register-modules-before-starting.patch
+ ...001-Fix-with-new-dependency-versions.patch | 257 ++++++++++++++++++
+ .../python-modules/flask-seasurf/default.nix  |  13 +-
+ 2 files changed, 259 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/python-modules/flask-seasurf/0001-Fix-with-new-dependency-versions.patch
 
-diff --git a/pkgs/applications/networking/powerdns-admin/0001-Fix-flask-2.3-issue.patch b/pkgs/applications/networking/powerdns-admin/0001-Fix-flask-2.3-issue.patch
+diff --git a/pkgs/development/python-modules/flask-seasurf/0001-Fix-with-new-dependency-versions.patch b/pkgs/development/python-modules/flask-seasurf/0001-Fix-with-new-dependency-versions.patch
 new file mode 100644
-index 000000000000..8645e0dbfa7d
+index 000000000000..c12c85e0de25
 --- /dev/null
-+++ b/pkgs/applications/networking/powerdns-admin/0001-Fix-flask-2.3-issue.patch
-@@ -0,0 +1,25 @@
-+From 29b58e29c813d9bf0b31139a19b556614c28638e Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/python-modules/flask-seasurf/0001-Fix-with-new-dependency-versions.patch
+@@ -0,0 +1,257 @@
++From 001549503eed364d4baaa5804242f67c6236f6c2 Mon Sep 17 00:00:00 2001
 +From: Flakebi <flakebi@t-online.de>
-+Date: Sat, 2 Dec 2023 16:26:22 +0100
-+Subject: [PATCH 1/6] Fix flask 2.3 issue
++Date: Sat, 2 Dec 2023 16:55:05 +0100
++Subject: [PATCH] Fix with new dependency versions
 +
-+'Blueprint' object has no attribute 'before_app_first_request'
++- cookie_jar is private in werkzeug 2.3, so recreate the client instead
++- set_cookie does not take a hostname argument anymore, use domain instead
++- Headers need to specify a content type
 +---
-+ powerdnsadmin/routes/index.py | 1 -
-+ 1 file changed, 1 deletion(-)
++ test_seasurf.py | 63 ++++++++++++++++++++++++-------------------------
++ 1 file changed, 31 insertions(+), 32 deletions(-)
 +
-+diff --git a/powerdnsadmin/routes/index.py b/powerdnsadmin/routes/index.py
-+index d56ce61..2176bd6 100644
-+--- a/powerdnsadmin/routes/index.py
-++++ b/powerdnsadmin/routes/index.py
-+@@ -46,7 +46,6 @@ index_bp = Blueprint('index',
-+                      url_prefix='/')
++diff --git a/test_seasurf.py b/test_seasurf.py
++index 517b2d7..501f82d 100644
++--- a/test_seasurf.py
+++++ b/test_seasurf.py
++@@ -71,18 +71,18 @@ class SeaSurfTestCase(BaseTestCase):
++         self.assertEqual(type(token), str)
++ 
++     def test_exempt_view(self):
++-        rv = self.app.test_client().post('/foo')
+++        rv = self.app.test_client().post('/foo', content_type='application/json')
++         self.assertIn(b('bar'), rv.data)
++ 
++-        rv = self.app.test_client().post(u'/foo/\xf8')
+++        rv = self.app.test_client().post(u'/foo/\xf8', content_type='application/json')
++         self.assertIn(b('bar'), rv.data)
++ 
++     def test_token_validation(self):
++         # should produce a logger warning
++-        rv = self.app.test_client().post('/bar')
+++        rv = self.app.test_client().post('/bar', content_type='application/json')
++         self.assertIn(b('403 Forbidden'), rv.data)
++ 
++-        rv = self.app.test_client().post(u'/bar/\xf8')
+++        rv = self.app.test_client().post(u'/bar/\xf8', content_type='application/json')
++         self.assertIn(b('403 Forbidden'), rv.data)
++ 
++     def test_json_token_validation_bad(self):
++@@ -107,7 +107,7 @@ class SeaSurfTestCase(BaseTestCase):
++         data = {'_csrf_token': token}
++         with self.app.test_client() as client:
++             with client.session_transaction() as sess:
++-                client.set_cookie('www.example.com', self.csrf._csrf_name, token)
+++                client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')
++                 sess[self.csrf._csrf_name] = token
++ 
++             rv = client.post('/bar', data=data)
++@@ -121,7 +121,7 @@ class SeaSurfTestCase(BaseTestCase):
++             with client.session_transaction() as sess:
++                 token = self.csrf._generate_token()
++ 
++-                client.set_cookie('www.example.com', self.csrf._csrf_name, token)
+++                client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')
++                 sess[self.csrf._csrf_name] = token
++ 
++             # once this is reached the session was stored
++@@ -144,7 +144,7 @@ class SeaSurfTestCase(BaseTestCase):
++             with client.session_transaction() as sess:
++                 token = self.csrf._generate_token()
++ 
++-                client.set_cookie('www.example.com', self.csrf._csrf_name, token)
+++                client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')
++                 sess[self.csrf._csrf_name] = token
++ 
++             # once this is reached the session was stored
++@@ -167,7 +167,7 @@ class SeaSurfTestCase(BaseTestCase):
++             with client.session_transaction() as sess:
++                 token = self.csrf._generate_token()
++ 
++-                client.set_cookie('www.example.com', self.csrf._csrf_name, token)
+++                client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')
++                 sess[self.csrf._csrf_name] = token
++ 
++             rv = client.post('/bar',
++@@ -187,10 +187,10 @@ class SeaSurfTestCase(BaseTestCase):
++                 self.csrf._csrf_header_name: token,
++             }
++ 
++-            rv = client.post('/bar', headers=headers)
+++            rv = client.post('/bar', headers=headers, content_type='application/json')
++             self.assertEqual(rv.status_code, 200, rv)
++ 
++-            rv = client.post(u'/bar/\xf8', headers=headers)
+++            rv = client.post(u'/bar/\xf8', headers=headers, content_type='application/json')
++             self.assertEqual(rv.status_code, 200, rv)
++ 
++     def test_token_in_form_data(self):
++@@ -280,14 +280,14 @@ class SeaSurfTestCaseExemptViews(BaseTestCase):
++ 
++     def test_exempt_view(self):
++         with self.app.test_client() as c:
++-            rv = c.post('/foo')
+++            rv = c.post('/foo', content_type='application/json')
++             self.assertIn(b('bar'), rv.data)
++             cookie = get_cookie(rv, self.csrf._csrf_name)
++             self.assertEqual(cookie, None)
++ 
++     def test_token_validation(self):
++         # should produce a logger warning
++-        rv = self.app.test_client().post('/bar')
+++        rv = self.app.test_client().post('/bar', content_type='application/json')
++         self.assertIn(b('403 Forbidden'), rv.data)
 + 
 + 
-+-@index_bp.before_app_first_request
-+ def register_modules():
-+     global google
-+     global github
++@@ -319,18 +319,18 @@ class SeaSurfTestCaseIncludeViews(BaseTestCase):
++             return 'foo'
++ 
++     def test_include_view(self):
++-        rv = self.app.test_client().post('/foo')
+++        rv = self.app.test_client().post('/foo', content_type='application/json')
++         self.assertIn(b('403 Forbidden'), rv.data)
++ 
++-        rv = self.app.test_client().post(u'/foo/\xf8')
+++        rv = self.app.test_client().post(u'/foo/\xf8', content_type='application/json')
++         self.assertIn(b('403 Forbidden'), rv.data)
++ 
++     def test_token_validation(self):
++         # should produce a logger warning
++-        rv = self.app.test_client().post('/bar')
+++        rv = self.app.test_client().post('/bar', content_type='application/json')
++         self.assertIn(b('foo'), rv.data)
++ 
++-        rv = self.app.test_client().post(u'/bar/\xf8')
+++        rv = self.app.test_client().post(u'/bar/\xf8', content_type='application/json')
++         self.assertIn(b('foo'), rv.data)
++ 
++ 
++@@ -363,10 +363,10 @@ class SeaSurfTestCaseExemptUrls(BaseTestCase):
++             return 'foo'
++ 
++     def test_exempt_view(self):
++-        rv = self.app.test_client().post('/foo/baz')
+++        rv = self.app.test_client().post('/foo/baz', content_type='application/json')
++         self.assertIn(b('bar'), rv.data)
++         with self.app.test_client() as c:
++-            rv = c.post('/foo/quz')
+++            rv = c.post('/foo/quz', content_type='application/json')
++             self.assertIn(b('bar'), rv.data)
++             cookie = get_cookie(rv, self.csrf._csrf_name)
++             self.assertEqual(cookie, None)
++@@ -374,7 +374,7 @@ class SeaSurfTestCaseExemptUrls(BaseTestCase):
++     def test_token_validation(self):
++         with self.app.test_client() as c:
++             # should produce a logger warning
++-            rv = c.post('/bar')
+++            rv = c.post('/bar', content_type='application/json')
++             self.assertIn(b('403 Forbidden'), rv.data)
++             cookie = get_cookie(rv, self.csrf._csrf_name)
++             token = self.csrf._get_token()
++@@ -434,7 +434,7 @@ class SeaSurfTestCaseDisableCookie(unittest.TestCase):
++ 
++     def test_no_csrf_cookie_even_after_manually_validated(self):
++         with self.app.test_client() as c:
++-            rv = c.post('/manual')
+++            rv = c.post('/manual', content_type='application/json')
++             self.assertIn(b('403 Forbidden'), rv.data)
++             cookie = get_cookie(rv, self.csrf._csrf_name)
++             self.assertEqual(cookie, None)
++@@ -474,14 +474,14 @@ class SeaSurfTestCaseEnableCookie(unittest.TestCase):
++ 
++     def test_has_csrf_cookie(self):
++         with self.app.test_client() as c:
++-            rv = c.post('/exempt_with_cookie')
+++            rv = c.post('/exempt_with_cookie', content_type='application/json')
++             cookie = get_cookie(rv, self.csrf._csrf_name)
++             token = self.csrf._get_token()
++             self.assertEqual(cookie, token)
++ 
++     def test_has_csrf_cookie_but_doesnt_validate(self):
++         with self.app.test_client() as c:
++-            rv = c.post('/exempt_with_cookie')
+++            rv = c.post('/exempt_with_cookie', content_type='application/json')
++             self.assertIn(b('exempt_with_cookie'), rv.data)
++             cookie = get_cookie(rv, self.csrf._csrf_name)
++             token = self.csrf._get_token()
++@@ -530,7 +530,7 @@ class SeaSurfTestCaseSkipValidation(unittest.TestCase):
++ 
++     def test_skips_validation(self):
++         with self.app.test_client() as c:
++-            rv = c.post('/foo/quz')
+++            rv = c.post('/foo/quz', content_type='application/json')
++             self.assertIn(b('bar'), rv.data)
++             cookie = get_cookie(rv, self.csrf._csrf_name)
++             token = self.csrf._get_token()
++@@ -538,20 +538,20 @@ class SeaSurfTestCaseSkipValidation(unittest.TestCase):
++ 
++     def test_enforces_validation_reject(self):
++         with self.app.test_client() as c:
++-            rv = c.delete('/foo/baz')
+++            rv = c.delete('/foo/baz', content_type='application/json')
++             self.assertIn(b('403 Forbidden'), rv.data)
++ 
++     def test_enforces_validation_accept(self):
++         with self.app.test_client() as c:
++             # GET generates CSRF token
++             c.get('/foo/baz')
++-            rv = c.delete('/foo/baz',
+++            rv = c.delete('/foo/baz', content_type='application/json',
++                           headers={'X-CSRFToken': self.csrf._get_token()})
++             self.assertIn(b('bar'), rv.data)
++ 
++     def test_manual_validation(self):
++         with self.app.test_client() as c:
++-            rv = c.post('/manual')
+++            rv = c.post('/manual', content_type='application/json')
++             self.assertIn(b('403 Forbidden'), rv.data)
++ 
++ 
++@@ -578,7 +578,7 @@ class SeaSurfTestManualValidation(unittest.TestCase):
++ 
++     def test_can_manually_validate_exempt_views(self):
++         with self.app.test_client() as c:
++-            rv = c.post('/manual')
+++            rv = c.post('/manual', content_type='application/json')
++             self.assertIn(b('403 Forbidden'), rv.data)
++             cookie = get_cookie(rv, self.csrf._csrf_name)
++             token = self.csrf._get_token()
++@@ -651,7 +651,7 @@ class SeaSurfTestCaseReferer(BaseTestCase):
++             with client.session_transaction() as sess:
++                 token = self.csrf._generate_token()
++ 
++-                client.set_cookie('www.example.com', self.csrf._csrf_name, token)
+++                client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')
++                 sess[self.csrf._csrf_name] = token
++ 
++             # once this is reached the session was stored
++@@ -728,8 +728,7 @@ class SeaSurfTestCaseSetCookie(BaseTestCase):
++                           res3.headers.get('Set-Cookie', ''),
++                           'CSRF cookie always be re-set if a token is requested by the template')
++ 
++-            client.cookie_jar.clear()
++-
+++        with self.app.test_client() as client:
++             res4 = client.get('/foo')
++ 
++             self.assertIn(self.csrf._csrf_name,
++@@ -739,14 +738,14 @@ class SeaSurfTestCaseSetCookie(BaseTestCase):
++     def test_header_set_on_post(self):
++         with self.app.test_client() as client:
++             headers = {}
++-            res1 = client.post('/bar', headers=headers)
+++            res1 = client.post('/bar', headers=headers, content_type='application/json')
++             self.assertEqual(res1.status_code, 403)
++ 
++             for cookie in client.cookie_jar:
++                 if cookie.name == self.csrf._csrf_name:
++                     headers[self.csrf._csrf_header_name] = cookie.value
++ 
++-            res2 = client.post('/bar', headers=headers)
+++            res2 = client.post('/bar', headers=headers, content_type='application/json')
++             self.assertEqual(res2.status_code, 200)
++ 
++     def test_header_set_cookie_samesite(self):
 +-- 
 +2.42.0
 +
-diff --git a/pkgs/applications/networking/powerdns-admin/0002-Remove-cssrewrite-filter.patch b/pkgs/applications/networking/powerdns-admin/0002-Remove-cssrewrite-filter.patch
-new file mode 100644
-index 000000000000..9b442d5f3d7d
---- /dev/null
-+++ b/pkgs/applications/networking/powerdns-admin/0002-Remove-cssrewrite-filter.patch
-@@ -0,0 +1,34 @@
-+From c60a9658fe2ca429327680fbffb86f609d98c52c Mon Sep 17 00:00:00 2001
-+From: Flakebi <flakebi@t-online.de>
-+Date: Sat, 2 Dec 2023 16:27:49 +0100
-+Subject: [PATCH 2/6] Remove cssrewrite filter
-+
-+---
-+ powerdnsadmin/assets.py | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/powerdnsadmin/assets.py b/powerdnsadmin/assets.py
-+index d46d431..3c582be 100644
-+--- a/powerdnsadmin/assets.py
-++++ b/powerdnsadmin/assets.py
-+@@ -13,7 +13,7 @@ css_login = Bundle(
-+     'node_modules/@fortawesome/fontawesome-free/css/all.css',
-+     'node_modules/icheck/skins/square/blue.css',
-+     'node_modules/admin-lte/dist/css/adminlte.css',
-+-    filters=('rcssmin', 'cssrewrite'),
-++    filters=('rcssmin'),
-+     output='generated/login.css')
-+ 
-+ js_login = Bundle(
-+@@ -37,7 +37,7 @@ css_main = Bundle(
-+     'node_modules/admin-lte/dist/css/adminlte.css',
-+     'custom/css/custom.css',
-+     'node_modules/bootstrap-datepicker/dist/css/bootstrap-datepicker.css',
-+-    filters=('rcssmin', 'cssrewrite'),
-++    filters=('rcssmin'),
-+     output='generated/main.css')
-+ 
-+ js_main = Bundle(
-+-- 
-+2.42.0
-+
-diff --git a/pkgs/applications/networking/powerdns-admin/0003-Fix-flask-migrate-4.0-compatibility.patch b/pkgs/applications/networking/powerdns-admin/0003-Fix-flask-migrate-4.0-compatibility.patch
-new file mode 100644
-index 000000000000..c9956ae22f75
---- /dev/null
-+++ b/pkgs/applications/networking/powerdns-admin/0003-Fix-flask-migrate-4.0-compatibility.patch
-@@ -0,0 +1,25 @@
-+From 8c320a34bcca6dc2c1b423a1445235bf178b653e Mon Sep 17 00:00:00 2001
-+From: Flakebi <flakebi@t-online.de>
-+Date: Sat, 2 Dec 2023 16:31:02 +0100
-+Subject: [PATCH 3/6] Fix flask-migrate 4.0 compatibility
-+
-+See https://github.com/PowerDNS-Admin/PowerDNS-Admin/issues/1376
-+---
-+ migrations/env.py | 1 -
-+ 1 file changed, 1 deletion(-)
-+
-+diff --git a/migrations/env.py b/migrations/env.py
-+index 4742e14..739d753 100755
-+--- a/migrations/env.py
-++++ b/migrations/env.py
-+@@ -73,7 +73,6 @@ def run_migrations_online():
-+     context.configure(connection=connection,
-+                       target_metadata=target_metadata,
-+                       process_revision_directives=process_revision_directives,
-+-                      render_as_batch=config.get_main_option('sqlalchemy.url').startswith('sqlite:'),
-+                       **current_app.extensions['migrate'].configure_args)
-+ 
-+     try:
-+-- 
-+2.42.0
-+
-diff --git a/pkgs/applications/networking/powerdns-admin/0004-Fix-flask-session-and-powerdns-admin-compatibility.patch b/pkgs/applications/networking/powerdns-admin/0004-Fix-flask-session-and-powerdns-admin-compatibility.patch
-new file mode 100644
-index 000000000000..b1aaa8c531d1
---- /dev/null
-+++ b/pkgs/applications/networking/powerdns-admin/0004-Fix-flask-session-and-powerdns-admin-compatibility.patch
-@@ -0,0 +1,26 @@
-+From 4b4ac26ef1cbb0b5b2354c251b216498325d0411 Mon Sep 17 00:00:00 2001
-+From: Flakebi <flakebi@t-online.de>
-+Date: Sat, 2 Dec 2023 16:31:50 +0100
-+Subject: [PATCH 4/6] Fix flask-session and powerdns-admin compatibility
-+
-+flask-session and powerdns-admin both try to add sqlalchemy to flask.
-+Reuse the database for flask-session.
-+---
-+ powerdnsadmin/__init__.py | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/powerdnsadmin/__init__.py b/powerdnsadmin/__init__.py
-+index d447a00..653af33 100755
-+--- a/powerdnsadmin/__init__.py
-++++ b/powerdnsadmin/__init__.py
-+@@ -60,6 +60,7 @@ def create_app(config=None):
-+     if 'SESSION_TYPE' in os.environ:
-+         app.config['SESSION_TYPE'] = os.environ.get('SESSION_TYPE')
-+ 
-++    app.config['SESSION_SQLALCHEMY'] = models.base.db
-+     sess = Session(app)
-+ 
-+     # create sessions table if using sqlalchemy backend
-+-- 
-+2.42.0
-+
-diff --git a/pkgs/applications/networking/powerdns-admin/0005-Use-app-context-to-create-routes.patch b/pkgs/applications/networking/powerdns-admin/0005-Use-app-context-to-create-routes.patch
-new file mode 100644
-index 000000000000..b6931c25d546
---- /dev/null
-+++ b/pkgs/applications/networking/powerdns-admin/0005-Use-app-context-to-create-routes.patch
-@@ -0,0 +1,27 @@
-+From 3eb1a408758b68543c73d5214b467c2905fbea2a Mon Sep 17 00:00:00 2001
-+From: Flakebi <flakebi@t-online.de>
-+Date: Sat, 2 Dec 2023 16:32:36 +0100
-+Subject: [PATCH 5/6] Use app context to create routes
-+
-+Routes creates session database tables, so it needs a context.
-+---
-+ powerdnsadmin/__init__.py | 3 ++-
-+ 1 file changed, 2 insertions(+), 1 deletion(-)
-+
-+diff --git a/powerdnsadmin/__init__.py b/powerdnsadmin/__init__.py
-+index 653af33..bc6f7df 100755
-+--- a/powerdnsadmin/__init__.py
-++++ b/powerdnsadmin/__init__.py
-+@@ -73,7 +73,8 @@ def create_app(config=None):
-+     # Load app's components
-+     assets.init_app(app)
-+     models.init_app(app)
-+-    routes.init_app(app)
-++    with app.app_context():
-++        routes.init_app(app)
-+     services.init_app(app)
-+ 
-+     # Register filters
-+-- 
-+2.42.0
-+
-diff --git a/pkgs/applications/networking/powerdns-admin/0006-Register-modules-before-starting.patch b/pkgs/applications/networking/powerdns-admin/0006-Register-modules-before-starting.patch
-new file mode 100644
-index 000000000000..dd552cc28403
---- /dev/null
-+++ b/pkgs/applications/networking/powerdns-admin/0006-Register-modules-before-starting.patch
-@@ -0,0 +1,27 @@
-+From 86dcc9f308d2ca65704953f1ff9fe043d743e536 Mon Sep 17 00:00:00 2001
-+From: Flakebi <flakebi@t-online.de>
-+Date: Sat, 2 Dec 2023 16:33:45 +0100
-+Subject: [PATCH 6/6] Register modules before starting
-+
-+Fixes flask 2.3: 'Blueprint' object has no attribute 'before_app_first_request'
-+---
-+ run.py | 3 +++
-+ 1 file changed, 3 insertions(+)
-+
-+diff --git a/run.py b/run.py
-+index 5ffcde3..52e719d 100755
-+--- a/run.py
-++++ b/run.py
-+@@ -1,6 +1,9 @@
-+ #!/usr/bin/env python3
-+ from powerdnsadmin import create_app
-++from .powerdnsadmin.routes.index import register_modules
-+ 
-+ if __name__ == '__main__':
-+     app = create_app()
-++    with app.app_context():
-++        register_modules()
-+     app.run(debug=True, host=app.config.get('BIND_ADDRESS', '127.0.0.1'), port=app.config.get('PORT', '9191'))
-+-- 
-+2.42.0
-+
-diff --git a/pkgs/applications/networking/powerdns-admin/default.nix b/pkgs/applications/networking/powerdns-admin/default.nix
-index d029c9068023..61a728d983b3 100644
---- a/pkgs/applications/networking/powerdns-admin/default.nix
-+++ b/pkgs/applications/networking/powerdns-admin/default.nix
-@@ -19,10 +19,9 @@ let
-     lima lxml passlib pyasn1 pytimeparse pyyaml jinja2 itsdangerous webcolors werkzeug zipp zxcvbn
+diff --git a/pkgs/development/python-modules/flask-seasurf/default.nix b/pkgs/development/python-modules/flask-seasurf/default.nix
+index c46e9520b946..26dd2d7f5e08 100644
+--- a/pkgs/development/python-modules/flask-seasurf/default.nix
++++ b/pkgs/development/python-modules/flask-seasurf/default.nix
+@@ -18,20 +18,11 @@ buildPythonPackage rec {
+       url = "https://github.com/maxcountryman/flask-seasurf/commit/9039764a4e44aeb1acb6ae7747deb438bee0826b.patch";
+       hash = "sha256-bVYzJN6MXzH3fNMknd2bh+04JlPJRkU0cLcWv+Rigqc=";
+     })
++    ./0001-Fix-with-new-dependency-versions.patch
    ];
  
--  all_post_patch = ''
--    # flask 2.3: 'Blueprint' object has no attribute 'before_app_first_request'
--    substituteInPlace powerdnsadmin/routes/index.py --replace '@index_bp.before_app_first_request' ""
--  '';
-+  all_patches = [
-+    ./0001-Fix-flask-2.3-issue.patch
-+  ];
- 
-   assets = mkYarnPackage {
-     inherit src version;
-@@ -40,10 +39,9 @@ let
-     };
- 
-     nativeBuildInputs = pythonDeps;
--    patchPhase = ''
--      sed -i -r -e "s|'rcssmin',\s?'cssrewrite'|'rcssmin'|g" powerdnsadmin/assets.py
--      ${all_post_patch}
--    '';
-+    patches = all_patches ++ [
-+      ./0002-Remove-cssrewrite-filter.patch
-+    ];
-     buildPhase = ''
-       # The build process expects the directory to be writable
-       # with node_modules at a specific path
-@@ -92,25 +90,15 @@ in stdenv.mkDerivation {
-     exec python -m gunicorn.app.wsgiapp "powerdnsadmin:create_app()" "$@"
-   '';
- 
-+  patches = all_patches ++ [
-+    ./0003-Fix-flask-migrate-4.0-compatibility.patch
-+    ./0004-Fix-flask-session-and-powerdns-admin-compatibility.patch
-+    ./0005-Use-app-context-to-create-routes.patch
-+    ./0006-Register-modules-before-starting.patch
-+  ];
-+
    postPatch = ''
-     rm -r powerdnsadmin/static powerdnsadmin/assets.py
--    # flask-migrate 4.0 compatibility: https://github.com/PowerDNS-Admin/PowerDNS-Admin/issues/1376
--    substituteInPlace migrations/env.py --replace "render_as_batch=config.get_main_option('sqlalchemy.url').startswith('sqlite:')," ""
--    # flask-session and powerdns-admin both try to add sqlalchemy to flask.
--    # Reuse the database for flask-session
--    substituteInPlace powerdnsadmin/__init__.py --replace "sess = Session(app)" "app.config['SESSION_SQLALCHEMY'] = models.base.db; sess = Session(app)"
--    # Routes creates session database tables, so it needs a context
--    substituteInPlace powerdnsadmin/__init__.py --replace "routes.init_app(app)" "with app.app_context(): routes.init_app(app)"
+-    # - cookie_jar is private in werkzeug 2.3, so recreate the client instead
+-    # - set_cookie does not take a hostname argument anymore, use domain instead
+-    substituteInPlace test_seasurf.py \
+-      --replace '    client.cookie_jar.clear()' 'with self.app.test_client() as client:' \
+-      --replace "client.set_cookie('www.example.com', self.csrf._csrf_name, token)" "client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')" \
+-      --replace "c.delete('/foo/baz'," "c.delete('/foo/baz', content_type='application/json'," \
 -
--    # flask 2.3: 'Blueprint' object has no attribute 'before_app_first_request'
--    # Run code before app.run() instead
--    substituteInPlace run.py \
--      --replace 'from powerdnsadmin import create_app' 'from powerdnsadmin import create_app
--    from .powerdnsadmin.routes.index import register_modules' \
--      --replace 'app = create_app()' 'app = create_app()
--        with app.app_context():
--            register_modules()'
--    ${all_post_patch}
+-    # Headers need to specify a content type
+-    sed -i "s#\(post\|delete\)(\(u\?'[^']*'\(, headers=headers\)\?\))#\1(\2, content_type='application/json')#g" test_seasurf.py
+-
+-    # Disable some tests
++    # Disable some tests, pytest is not supported
+     sed -i "s#\(\(test_header_set_on_post\|test_https_good_referer\|test_https_referer_check_disabled\)(self):\)#\1\n        return#g" test_seasurf.py
    '';
  
-   installPhase = ''

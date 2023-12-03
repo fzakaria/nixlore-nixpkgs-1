@@ -1,17 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdrop: init at 0.2.4
-Date: Sun, 03 Dec 2023 13:12:30 +0000
-Message-ID: <271613.r1761211170@nixpkgs.nixlore.dev>
-In-Reply-To: <271613@nixpkgs.nixlore.dev>
-References: <271613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [23.11] gcc: Darwin cross-compiler build fixes
+Date: Sun, 03 Dec 2023 13:15:09 +0000
+Message-ID: <271850.c1837477666@nixpkgs.nixlore.dev>
+In-Reply-To: <271850@nixpkgs.nixlore.dev>
+References: <271850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271613#pullrequestreview-1761211170
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271850#issuecomment-1837477666
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 271850` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+  2 packages built:
+
+- qmk
+- qmk.dist

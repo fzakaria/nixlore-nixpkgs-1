@@ -1,15 +1,17 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: 1.2.2 -> 1.3.0
-Date: Sun, 03 Dec 2023 20:49:16 +0000
-Message-ID: <269601.closed.1701636556@nixpkgs.nixlore.dev>
-In-Reply-To: <269601@nixpkgs.nixlore.dev>
-References: <269601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nikto: 2.2.0 -> 2.5.0
+Date: Sun, 03 Dec 2023 22:25:00 +0000
+Message-ID: <269949.c1837619290@nixpkgs.nixlore.dev>
+In-Reply-To: <269949@nixpkgs.nixlore.dev>
+References: <269949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269601
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269949#issuecomment-1837619290
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+2.5.0 was just released https://github.com/sullo/nikto/releases/tag/2.5.0
+I've just tested on darwin and it's working too.
+(unless there is strong feedback, I plan to merge this in 24h).

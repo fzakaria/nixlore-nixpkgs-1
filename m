@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librenms-agent: init, nixos/librenms-agent: init
-Date: Sun, 03 Dec 2023 20:29:54 +0000
-Message-ID: <271427.r1761361461@nixpkgs.nixlore.dev>
-In-Reply-To: <271427@nixpkgs.nixlore.dev>
-References: <271427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
+Date: Sun, 03 Dec 2023 20:36:23 +0000
+Message-ID: <271476.c1837592918@nixpkgs.nixlore.dev>
+In-Reply-To: <271476@nixpkgs.nixlore.dev>
+References: <271476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271427#pullrequestreview-1761361461
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#issuecomment-1837592918
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't have the know-how to work with this code. Sorry but I can't be useful here.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+No worries!

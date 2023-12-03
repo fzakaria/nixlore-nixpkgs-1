@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-session: init at 0-unstable-2024-01-17
-Date: Sun, 03 Dec 2023 03:39:54 +0000
-Message-ID: <266339.r1761040596@nixpkgs.nixlore.dev>
-In-Reply-To: <266339@nixpkgs.nixlore.dev>
-References: <266339@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch
+Date: Sun, 03 Dec 2023 07:56:21 +0000
+Message-ID: <266260.c1837400986@nixpkgs.nixlore.dev>
+In-Reply-To: <266260@nixpkgs.nixlore.dev>
+References: <266260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266339#pullrequestreview-1761040596
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266260#issuecomment-1837400986
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs updating to the latest commit :)
+I'm not sure what I did or if I did anything, but steam is back to consistently launching for me, if anyone else wants to check.

@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python310Packages.gptcache: 0.1.42 -> 0.1.43
-Date: Sun, 03 Dec 2023 15:36:10 +0000
-Message-ID: <271888.patch.52e689197f1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] vsce: 2.21.1 -> 2.22.0
+Date: Sun, 03 Dec 2023 15:36:11 +0000
+Message-ID: <271888.patch.6069c24427a9@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/52e689197f1e59e2612eadab637937b3167dc869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/6069c24427a965ef4842434566231c4bc9af74e0
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gptcache/default.nix | 4 ++--
+ pkgs/development/tools/vsce/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gptcache/default.nix b/pkgs/development/python-modules/gptcache/default.nix
-index ea2c09eed4a3..ce04d7df2273 100644
---- a/pkgs/development/python-modules/gptcache/default.nix
-+++ b/pkgs/development/python-modules/gptcache/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/tools/vsce/default.nix b/pkgs/development/tools/vsce/default.nix
+index caddb568c65f..911ee57a6932 100644
+--- a/pkgs/development/tools/vsce/default.nix
++++ b/pkgs/development/tools/vsce/default.nix
+@@ -12,13 +12,13 @@
  
- buildPythonPackage rec {
-   pname = "gptcache";
--  version = "0.1.42";
-+  version = "0.1.43";
-   format = "setuptools";
+ buildNpmPackage rec {
+   pname = "vsce";
+-  version = "2.21.1";
++  version = "2.22.0";
  
-   disabled = pythonOlder "3.8.1";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "zilliztech";
-     repo = "GPTCache";
-     rev = "refs/tags/${version}";
--    hash = "sha256-rrPs5ZwBooltVcvrs4AHObx69xmZ8F+IP/lJGPVTNXY=";
-+    hash = "sha256-EDsHzl55j4sehbKk0/be+WOl83f1/7zPLvPyzKnTBP4=";
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "vscode-vsce";
+     rev = "v${version}";
+-    hash = "sha256-cFqjoWQu/6cvbT1vxReERybuKpeL4LCVl5qhvSwr6fs=";
++    hash = "sha256-zpZ/PsqZ9yRDKTXkSrcBgSxYer7JdjNZqsseHwfzkEY=";
    };
  
-   propagatedBuildInputs = [
+   npmDepsHash = "sha256-Difk9a9TYmfwzP9SawEuaxm7iHVjdfO+FxFCE7aEMzM=";

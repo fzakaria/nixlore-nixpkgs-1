@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sinanmohd" <sinan@sinanmohd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] nerdctl: 1.7.0 -> 1.7.1
-Date: Sun, 03 Dec 2023 15:31:15 +0000
-Message-ID: <271886.patch.8f660c7f4329@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] pinentry-bemenu: 0.12.0 -> 0.13.1
+Date: Sun, 03 Dec 2023 15:31:16 +0000
+Message-ID: <271886.patch.bb29472c5f26@nixpkgs.nixlore.dev>
 In-Reply-To: <271886@nixpkgs.nixlore.dev>
 References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/8f660c7f4329ce02afd7283377deb3f400a661db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/bb29472c5f26cdb3690c743adebf218bf9fed440
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/nerdctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/pinentry-bemenu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
-index 0d2a26478e7c..96e6d9eec7d2 100644
---- a/pkgs/applications/networking/cluster/nerdctl/default.nix
-+++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/tools/security/pinentry-bemenu/default.nix b/pkgs/tools/security/pinentry-bemenu/default.nix
+index aec655d0b559..ed43ee382597 100644
+--- a/pkgs/tools/security/pinentry-bemenu/default.nix
++++ b/pkgs/tools/security/pinentry-bemenu/default.nix
+@@ -3,13 +3,13 @@
  
- buildGoModule rec {
-   pname = "nerdctl";
--  version = "1.7.0";
-+  version = "1.7.1";
+ stdenv.mkDerivation rec {
+   pname = "pinentry-bemenu";
+-  version = "0.12.0";
++  version = "0.13.1";
  
    src = fetchFromGitHub {
-     owner = "containerd";
+     owner = "t-8ch";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-PR3vhNfY84vKQaAMKmPPmY7kK3BRxELAC34NfMYXQPk=";
-+    hash = "sha256-jjYSvY7NT9G/tcsM+9qHnsL81QKItyVMZZWuD2mpln0=";
+-    sha256 = "sha256-5ll4a/1Ughx0s2l/mcIsp1g4oNoNhm0RWvY/tXDvPGE=";
++    sha256 = "sha256-h+PC8IGwCW5ZroLGpypcmpejOo+JGM7zG4N5fguBWvM=";
    };
  
--  vendorHash = "sha256-qLxUAICm/SGy2iHAbg+12xmId+P335dFyjltYlB45iw=";
-+  vendorHash = "sha256-O48QzyQLkt7T9j+CKQG8TcHlmtS+ykoMoCamsEswPjk=";
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
+   nativeBuildInputs = [ meson ninja pkg-config ];

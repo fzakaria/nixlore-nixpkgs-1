@@ -1,48 +1,55 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] doc: document buildPython* stdenv overriding via <function>.override
-Date: Sun, 03 Dec 2023 23:25:07 +0000
-Message-ID: <271947.patch.50053fe73324@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] buildPython*: warn against passing `stdenv` as a `buildPython*` attr
+Date: Sun, 03 Dec 2023 23:25:08 +0000
+Message-ID: <271947.patch.328c00d14ed5@nixpkgs.nixlore.dev>
 In-Reply-To: <271947@nixpkgs.nixlore.dev>
 References: <271947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271947/commits/50053fe733242f7f766885c7f6d4fddd320983d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271947/commits/328c00d14ed56a54ba984456854b483759c08a91
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/python.section.md | 4 ++++
- doc/redirects.json                         | 3 +++
- 2 files changed, 7 insertions(+)
+Guide users to use `buildPython*.override` to customize stdenv
+instead of `buildPython*`
+with a warning message.
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 207401dd13de..55cd0839c768 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -542,6 +542,10 @@ are used in [`buildPythonPackage`](#buildpythonpackage-function).
-   with the `pipInstallHook`.
- - `unittestCheckHook` will run tests with `python -m unittest discover`. See [example usage](#using-unittestcheckhook).
+Users can remedy the warning
+by using an overridden versi,on of `buildPython*`.
+---
+ .../interpreters/python/python-packages-base.nix  | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+index 822cedd8bdf2..cc03f74ee1e3 100644
+--- a/pkgs/development/interpreters/python/python-packages-base.nix
++++ b/pkgs/development/interpreters/python/python-packages-base.nix
+@@ -48,12 +48,25 @@ let
+     lib.setFunctionArgs (
+       args:
+       if !(lib.isFunction args) && (args ? stdenv) then
+-        f.override { stdenv = args.stdenv; } args
++        let
++          pos = builtins.unsafeGetAttrPos "stdenv" args;
++          deprecate = lib.warn "${toString pos.file}:${toString pos.line}:${toString pos.column}: Passing argument stdenv into buildPython* is deprecated. Pass into buildPython*.override instead.";
++        in
++        f.override {
++          stdenv = args.stdenv // {
++            mkDerivation = fpArgs: (args.stdenv.mkDerivation fpArgs).overrideAttrs (previousAttrs: {
++              name = deprecate previousAttrs.name;
++            });
++          };
++        } args
+       else
+         f args
+     ) (removeAttrs (lib.functionArgs f) [ "stdenv" ])
+     // {
+       # Intentionally drop the effect of overrideStdenvCompat when calling `buildPython*.override`.
++      # Users can therefore remedy the warning caused by upstream projects
++      # using `buildPythonPackageCustom.override { /* stdenv = ...; */ }`
++      # or `custom-package.override (previousAttrs: { buildPythonPackage = previousAttrs.buildPythonPackage.override { /* stdenv = ...; */ }; })`
+       inherit (f) override;
+     };
  
-+#### Overriding build helpers {#overriding-python-build-helpers}
-+
-+Like most of the build helpers provided by Nixpkgs, most Python build helpers provide a `<function>.override` attributes. It works like [<pkg>.override](#sec-pkg-override), and can be used to override the dependencies of each build helper. Specifically, the `stdenv` used by `buildPythonPackage` and `buildPythonApplication`, which defaults to `python.stdenv`, can be overridden with `buildPythonPackage.override { stdenv = customStdenv; }` and `buildPythonApplication.override { stdenv = customStdenv; }`, respectively.
-+
- ## User Guide {#user-guide}
- 
- ### Using Python {#using-python}
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 4fada4e6cf2f..885f5179727b 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -3406,6 +3406,9 @@
-   "buildpythonpackage-parameters": [
-     "index.html#buildpythonpackage-parameters"
-   ],
-+  "overriding-python-build-helpers": [
-+    "index.html#overriding-python-build-helpers"
-+  ],
-   "overriding-python-packages": [
-     "index.html#overriding-python-packages"
-   ],

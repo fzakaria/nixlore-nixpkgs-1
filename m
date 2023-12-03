@@ -1,40 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.icontract: 2.6.4 -> 2.6.6
-Date: Sun, 03 Dec 2023 15:31:47 +0000
-Message-ID: <271887.patch.922e4c14a411@nixpkgs.nixlore.dev>
-In-Reply-To: <271887@nixpkgs.nixlore.dev>
-References: <271887@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] revup: init at 0.2.1
+Date: Sun, 03 Dec 2023 15:31:48 +0000
+Message-ID: <271886.patch.43d0502b96b6@nixpkgs.nixlore.dev>
+In-Reply-To: <271886@nixpkgs.nixlore.dev>
+References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271887/commits/922e4c14a4112f0da1496fe9478e3e4cac85fe3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/43d0502b96b6ad2af5cb04ade44734462b70afd1
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/icontract/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/re/revup/package.nix | 66 +++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/re/revup/package.nix
 
-diff --git a/pkgs/development/python-modules/icontract/default.nix b/pkgs/development/python-modules/icontract/default.nix
-index 76e1814ddddd..e525cf89cca2 100644
---- a/pkgs/development/python-modules/icontract/default.nix
-+++ b/pkgs/development/python-modules/icontract/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "icontract";
--  version = "2.6.4";
-+  version = "2.6.6";
-   format = "setuptools";
-   disabled = pythonOlder "3.6";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "Parquery";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-zuaS9mmq47hUIBObYRuzEYQQdTArFXR3TpK9nfZt/yk=";
-+    hash = "sha256-R5/FBfuTvXItfTlNZMSnO18Q+etnHbQyXFWpaOpOLes=";
-   };
- 
-   preCheck = ''
+diff --git a/pkgs/by-name/re/revup/package.nix b/pkgs/by-name/re/revup/package.nix
+new file mode 100644
+index 000000000000..2aacb3ce5670
+--- /dev/null
++++ b/pkgs/by-name/re/revup/package.nix
+@@ -0,0 +1,66 @@
++{ lib
++, stdenv
++, python3
++, fetchPypi
++}:
++
++let
++  pname = "revup";
++  version = "0.2.1";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-EaBI414m5kihuaOkaHYAzvVxeJCgMIh9lD0JnCeVdZM=";
++  };
++in
++python3.pkgs.buildPythonPackage {
++  inherit pname version src;
++
++  nativeBuildInputs = with python3.pkgs; [
++    pip
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    aiohttp
++    aiosignal
++    async-lru
++    async-timeout
++    charset-normalizer
++    multidict
++    requests
++    rich
++    yarl
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytest
++  ];
++
++  meta = {
++    homepage = "https://github.com/Skydio/revup";
++    description = " Revolutionary github tools";
++    longDescription = ''
++      Revup provides command-line tools that allow developers to iterate faster
++      on parallel changes and reduce the overhead of creating and maintaining
++      code reviews.
++
++      Features:
++
++      - Revup creates multiple independent chains of branches for you in the
++        background and without touching your working tree. It then creates and
++        manages github pull requests for all those branches.
++      - Pull requests target the actual base branch and can be merged manually
++        or by continuous integration
++      - Rebase detection saves time and continuous integration cost by not
++        re-pushing if the patch hasn't changed
++      - Adds reviewers, labels, and creates drafts all from the commit text
++      - Adds auto-updating "review graph" and "patchsets" elements to make pull
++        requests easier to navigate revup amend and revup restack save time by
++        replacing slow rebases
++    '';
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    mainProgram = "revup";
++  };
++}

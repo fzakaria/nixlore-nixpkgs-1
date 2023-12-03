@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keepalived: add openFirewall option
-Date: Sun, 03 Dec 2023 19:37:10 +0000
-Message-ID: <270467.merged.1701632230@nixpkgs.nixlore.dev>
-In-Reply-To: <270467@nixpkgs.nixlore.dev>
-References: <270467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python311Packages.botocore: 1.31.57 -> 1.32.7
+Date: Sun, 03 Dec 2023 19:40:16 +0000
+Message-ID: <270402.merged.1701632416@nixpkgs.nixlore.dev>
+In-Reply-To: <270402@nixpkgs.nixlore.dev>
+References: <270402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270467
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270402
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0ba4615da4053ce59c6367a3aa276c1a8d24d9e.
+Merged into python-updates as .

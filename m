@@ -1,49 +1,279 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] authentik: init at 2023.10.7
-Date: Sun, 03 Dec 2023 15:16:42 +0000
-Message-ID: <271885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] authentik: init at 2023.10.7
+Date: Sun, 03 Dec 2023 15:16:43 +0000
+Message-ID: <271885.patch.3d9a9b12aba3@nixpkgs.nixlore.dev>
+In-Reply-To: <271885@nixpkgs.nixlore.dev>
+References: <271885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885/commits/3d9a9b12aba3cf57f3b42e411f08a6bcdba8850d
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This packages the authentik IdP. I've verified that it works, I was able to use the LDAP outpost to log into tandoor-recipes (also from nixpkgs).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/au/authentik/package.nix | 254 ++++++++++++++++++++++++++
+ 1 file changed, 254 insertions(+)
+ create mode 100644 pkgs/by-name/au/authentik/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/271885
-base-commit: 253022eea75dcbc1b60ec25a85a0b32348e84d0d
+diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+new file mode 100644
+index 000000000000..a4de19b066d7
+--- /dev/null
++++ b/pkgs/by-name/au/authentik/package.nix
+@@ -0,0 +1,254 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, buildNpmPackage
++, buildGoModule
++, runCommand
++, openapi-generator-cli
++, nodejs
++, python3
++, codespell
++, makeWrapper }:
++
++let
++  version = "2023.10.7";
++
++  src = fetchFromGitHub {
++    owner = "goauthentik";
++    repo = "authentik";
++    rev = "version/${version}";
++    hash = "sha256-+1IdXRt28UZ2KTa0zsmjneNUOcutP99UUwqcYyVyqTI=";
++  };
++
++  meta = with lib; {
++    description = "The authentication glue you need";
++    changelog = "https://github.com/goauthentik/authentik/releases/tag/version%2F${version}";
++    homepage = "https://goauthentik.io/";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ jvanbruegge ];
++  };
++
++  website = buildNpmPackage {
++    pname = "authentik-website";
++    inherit version src meta;
++    npmDepsHash = "sha256-4dgFxEvMnp+35nSQNsEchtN1qoS5X2KzEbLPvMnyR+k=";
++
++    NODE_ENV = "production";
++    NODE_OPTIONS = "--openssl-legacy-provider";
++
++    postPatch = ''
++      cd website
++    '';
++
++    installPhase = ''
++      cp -r help $out
++    '';
++
++    npmInstallFlags = [ "--include=dev" ];
++    npmBuildScript = "build-docs-only";
++  };
++
++  clientapi = stdenvNoCC.mkDerivation {
++    pname = "authentik-client-api";
++    inherit version src meta;
++
++    postPatch = ''
++      rm Makefile
++
++      substituteInPlace ./scripts/api-ts-config.yaml \
++        --replace-fail '/local' "$(pwd)/"
++    '';
++
++    nativeBuildInputs = [ openapi-generator-cli ];
++    buildPhase = ''
++      runHook preBuild
++      openapi-generator-cli generate -i ./schema.yml \
++      -g typescript-fetch -o $out \
++      -c ./scripts/api-ts-config.yaml \
++        --additional-properties=npmVersion=${nodejs.pkgs.npm.version} \
++        --git-repo-id authentik --git-user-id goauthentik
++      runHook postBuild
++    '';
++  };
++
++  webui = buildNpmPackage {
++    pname = "authentik-webui";
++    inherit version meta;
++
++    src = runCommand "authentik-webui-source" {} ''
++      mkdir -p $out/web/node_modules/@goauthentik/
++      cp -r ${src}/web $out/
++      ln -s ${src}/website $out/
++      ln -s ${clientapi} $out/web/node_modules/@goauthentik/api
++    '';
++    npmDepsHash = "sha256-5aCKlArtoEijGqeYiY3zoV0Qo7/Xt5hSXbmy2uYZpok=";
++
++    postPatch = ''
++      cd web
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mkdir $out
++      cp -r dist $out/dist
++      cp -r authentik $out/authentik
++      runHook postInstall
++    '';
++
++    NODE_ENV = "production";
++    NODE_OPTIONS = "--openssl-legacy-provider";
++
++    npmInstallFlags = [ "--include=dev" ];
++  };
++
++  python = python3.override {
++    self = python;
++    packageOverrides = final: prev: {
++      authentik-django = prev.buildPythonPackage {
++        pname = "authentik-django";
++        inherit version src meta;
++        pyproject = true;
++
++        postPatch = ''
++          substituteInPlace authentik/root/settings.py \
++            --replace-fail 'Path(__file__).absolute().parent.parent.parent' "\"$out\""
++          substituteInPlace authentik/lib/default.yml \
++            --replace-fail '/blueprints' "$out/blueprints"
++          substituteInPlace pyproject.toml \
++            --replace-fail 'dumb-init = "*"' "" \
++            --replace-fail 'djangorestframework-guardian' 'djangorestframework-guardian2'
++        '';
++
++        nativeBuildInputs = [ prev.poetry-core ];
++
++        propagatedBuildInputs = with prev; [
++          argon2-cffi
++          celery
++          channels
++          channels-redis
++          colorama
++          dacite
++          daphne
++          deepmerge
++          defusedxml
++          django
++          django-filter
++          django-guardian
++          django-model-utils
++          django-prometheus
++          django-redis
++          djangorestframework
++          djangorestframework-guardian2
++          docker
++          drf-spectacular
++          duo-client
++          facebook-sdk
++          flower
++          geoip2
++          gunicorn
++          httptools
++          kubernetes
++          ldap3
++          lxml
++          opencontainers
++          packaging
++          paramiko
++          psycopg
++          pycryptodome
++          pydantic
++          pydantic-scim
++          pyjwt
++          pyyaml
++          requests-oauthlib
++          sentry-sdk
++          structlog
++          swagger-spec-validator
++          twilio
++          twisted
++          ua-parser
++          urllib3
++          uvicorn
++          uvloop
++          watchdog
++          webauthn
++          websockets
++          wsproto
++          xmlsec
++          zxcvbn
++          jsonpatch
++        ] ++ [
++          codespell
++        ];
++
++        postInstall = ''
++          mkdir -p $out/web $out/website
++          cp -r lifecycle manage.py $out/${prev.python.sitePackages}/
++          cp -r blueprints $out/
++          cp -r ${webui}/dist ${webui}/authentik $out/web/
++          cp -r ${website} $out/website/help
++          ln -s $out/${prev.python.sitePackages}/lifecycle $out/lifecycle
++        '';
++      };
++    };
++  };
++
++  inherit (python.pkgs) authentik-django;
++
++  proxy = buildGoModule {
++    pname = "authentik-proxy";
++    inherit version src meta;
++
++    postPatch = ''
++      substituteInPlace internal/gounicorn/gounicorn.go \
++        --replace-fail './lifecycle' "${authentik-django}/lifecycle"
++      substituteInPlace web/static.go \
++        --replace-fail './web' "${authentik-django}/web"
++      substituteInPlace internal/web/static.go \
++        --replace-fail './web' "${authentik-django}/web"
++    '';
++
++    CGO_ENABLED = 0;
++
++    vendorHash = "sha256-74rSuZrO5c7mjhHh0iQlJEkOslsFrcDb1aRXXC4RsUM=";
++
++    postInstall = ''
++      mv $out/bin/server $out/bin/authentik
++    '';
++
++    subPackages = [ "cmd/server" ];
++  };
++
++in stdenvNoCC.mkDerivation {
++  pname = "authentik";
++  inherit src version;
++
++  postPatch = ''
++    rm Makefile
++    patchShebangs lifecycle/ak
++
++    # This causes issues in systemd services
++    substituteInPlace lifecycle/ak \
++      --replace-fail 'printf' '>&2 printf' \
++      --replace-fail '> /dev/stderr' ""
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp -r lifecycle/ak $out/bin/
++
++    wrapProgram $out/bin/ak \
++      --prefix PATH : ${lib.makeBinPath [ (python.withPackages (ps: [ps.authentik-django])) proxy ]} \
++      --set TMPDIR /dev/shm \
++      --set PYTHONDONTWRITEBYTECODE 1 \
++      --set PYTHONUNBUFFERED 1
++    runHook postInstall
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  meta = meta // {
++    mainProgram = "ak";
++  };
++}

@@ -1,51 +1,35 @@
-From: "Hyeon-Gi Jeon" <hgijeon@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] yq-go: 4.40.1 -> 4.40.3
-Date: Sun, 03 Dec 2023 15:30:57 +0000
-Message-ID: <271886.patch.6b0c8452c753@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python310Packages.empy: 3.3.4 -> 4.0
+Date: Sun, 03 Dec 2023 15:30:58 +0000
+Message-ID: <271886.patch.04d95042f3d6@nixpkgs.nixlore.dev>
 In-Reply-To: <271886@nixpkgs.nixlore.dev>
 References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/6b0c8452c7530eceb87c4398055ea6433923eb79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/04d95042f3d66a4d07d839cb7703511d9a944b02
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/yq-go/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/empy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/yq-go/default.nix b/pkgs/development/tools/yq-go/default.nix
-index 9dbbd19d4680..35066727de98 100644
---- a/pkgs/development/tools/yq-go/default.nix
-+++ b/pkgs/development/tools/yq-go/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/empy/default.nix b/pkgs/development/python-modules/empy/default.nix
+index 544506efb0d4..22f2830a447e 100644
+--- a/pkgs/development/python-modules/empy/default.nix
++++ b/pkgs/development/python-modules/empy/default.nix
+@@ -2,10 +2,10 @@
  
- buildGoModule rec {
-   pname = "yq-go";
--  version = "4.40.1";
-+  version = "4.40.3";
- 
-   src = fetchFromGitHub {
-     owner = "mikefarah";
-     repo = "yq";
-     rev = "v${version}";
--    hash = "sha256-S2hsZkospf1VMH/fDLiALEraOA8dbG62JejGY2T/tRU=";
-+    hash = "sha256-id8KhHOOpRruANLGxdHIvs86ZEIDzhdbXtgXqWtl5Tc=";
+ buildPythonPackage rec {
+   pname = "empy";
+-  version = "3.3.4";
++  version = "4.0";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c6xJeFtgFHnfTqGKfHm8EwSop8NMArlHLPEgauiPAbM=";
++    sha256 = "sha256-JNmmKyN+G1+c7Lqw6Ta/9zVAJS0R6sb95/62OxSHuOM=";
    };
- 
--  vendorHash = "sha256-ggb8ZX2KBj/oY+vomCme/7KlnfsykMm4l027kwlxpWY=";
-+  vendorHash = "sha256-9gLtVO4HFra1FaFjTwE02x8q1MkrI/Vo/mYZ2iIa7cU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -23,7 +23,7 @@ buildGoModule rec {
-   '';
- 
-   passthru.tests = {
--    simple = runCommand "${pname}-test" {} ''
-+    simple = runCommand "${pname}-test" { } ''
-       echo "test: 1" | ${yq-go}/bin/yq eval -j > $out
-       [ "$(cat $out | tr -d $'\n ')" = '{"test":1}' ]
-     '';
+   pythonImportsCheck = [ "em" ];
+   meta = with lib; {

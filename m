@@ -1,49 +1,74 @@
-From: "joachimschmidt557" <joachimschmidt557@users.noreply.github.com>
+From: "joachimschmidt557" <joachim.schmidt557@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nimmm: 0.2.0 -> 0.3.0
-Date: Sun, 03 Dec 2023 12:36:00 +0000
-Message-ID: <271857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nimmm: 0.2.0 -> 0.3.0
+Date: Sun, 03 Dec 2023 12:36:01 +0000
+Message-ID: <271857.patch.fd448e5c0f2d@nixpkgs.nixlore.dev>
+In-Reply-To: <271857@nixpkgs.nixlore.dev>
+References: <271857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271857/commits/fd448e5c0f2d4ba4cc7c05f81b358740ebd3cace
 X-GitHub-Login: joachimschmidt557
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/joachimschmidt557/nimmm/releases/tag/v0.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nimmm/lock.json   | 14 +++++++-------
+ pkgs/by-name/ni/nimmm/package.nix |  6 +++---
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/271857
-base-commit: ec3ae8ddf699f31aced16ec9e0ef74bef689a9c3
+diff --git a/pkgs/by-name/ni/nimmm/lock.json b/pkgs/by-name/ni/nimmm/lock.json
+index d55a02fefc61..fb705b4f4fd1 100644
+--- a/pkgs/by-name/ni/nimmm/lock.json
++++ b/pkgs/by-name/ni/nimmm/lock.json
+@@ -27,14 +27,14 @@
+     {
+       "method": "fetchzip",
+       "packages": [
+-        "noise"
++        "wcwidth"
+       ],
+-      "path": "/nix/store/cqn9s90ivzsx7mq5k8m19565247sdsg6-source",
+-      "ref": "v0.1.8",
+-      "rev": "3cb3250ddcdaa74809aad931c066e7ef6e4af36d",
+-      "sha256": "0qmak5n5nrf8nb8szhlz8sf05gmbs0x648p4vcd7ca600kaxfgj0",
+-      "srcDir": "",
+-      "url": "https://github.com/jangko/nim-noise/archive/3cb3250ddcdaa74809aad931c066e7ef6e4af36d.tar.gz"
++      "path": "/nix/store/inpq6nm27r7ixyjsdsm4sg6qna7d2vbc-source",
++      "ref": "v0.1.3",
++      "rev": "fd60d2dd10fd945a471450551ba471c3be80df52",
++      "sha256": "06b9ylqbjcxgm9mjfzljbi8gr9sbajykcqpcxgyqymynqyhxmqjn",
++      "srcDir": "src",
++      "url": "https://github.com/shoyu777/wcwidth-nim/archive/fd60d2dd10fd945a471450551ba471c3be80df52.tar.gz"
+     }
+   ]
+ }
+diff --git a/pkgs/by-name/ni/nimmm/package.nix b/pkgs/by-name/ni/nimmm/package.nix
+index e085ed218609..be3e01b7dcae 100644
+--- a/pkgs/by-name/ni/nimmm/package.nix
++++ b/pkgs/by-name/ni/nimmm/package.nix
+@@ -2,13 +2,13 @@
+ 
+ buildNimPackage (finalAttrs: {
+   pname = "nimmm";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "joachimschmidt557";
+     repo = "nimmm";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "168n61avphbxsxfq8qzcnlqx6wgvz5yrjvs14g25cg3k46hj4xqg";
++    hash = "sha256-gRQWReZP7bpGX9fvueQaQkX8yMmngT5DT3o4ly9Ux1g=";
+   };
+ 
+   lockFile = ./lock.json;
+@@ -19,7 +19,7 @@ buildNimPackage (finalAttrs: {
+     description = "Terminal file manager written in Nim";
+     homepage = "https://github.com/joachimschmidt557/nimmm";
+     license = lib.licenses.gpl3;
+-    platforms = lib.platforms.unix;
++    platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.joachimschmidt557 ];
+   };
+ })

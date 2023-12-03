@@ -1,22 +1,23 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SMFloris" <SMFloris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildPython*: support fixed-point arguments
-Date: Sun, 03 Dec 2023 08:40:45 +0000
-Message-ID: <271387.rc1413027197@nixpkgs.nixlore.dev>
-In-Reply-To: <271387.rc1412848440@nixpkgs.nixlore.dev>
-References: <271387@nixpkgs.nixlore.dev> <271387.rc1412848440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: unstable-2021-07-30 -> 0.5.5
+Date: Sun, 03 Dec 2023 09:17:26 +0000
+Message-ID: <271534.c1837419843@nixpkgs.nixlore.dev>
+In-Reply-To: <271534@nixpkgs.nixlore.dev>
+References: <271534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271387#discussion_r1413027197
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271534#issuecomment-1837419843
+X-GitHub-Login: SMFloris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-> @@ -26,6 +26,23 @@
->  , eggInstallHook
->  }:
->  
-> +let
+So it appears we still have the following things that fail:
 
-It's still relevant because it is used by `pypy2.pkgs.buildPython*`. and that PyPy says that they will continue to support PyPy 2, as RPython (the language they use to implement the PyPy interpreter) is essentially a Python 2 subset.
+- on aarch64-linux: it does not even build -- will investigate
+- on aarch64-darwin: build succeeds, but 2 tests out of 733 fail
+- on x86_x64-darwin: build succeeds, but 1 test out of 733 fail
+
+It does seem like the tests that fail are known issues in this release. It is expected that a new language that didn't even hit 1.0 will have these, but I will investigate more as time allows.
+
+The thing that does concern me is the aarch64-linux build.This should probably work; will check upstream as well.

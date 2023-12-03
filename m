@@ -1,109 +1,59 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.postgrest broken
-Date: Sun, 03 Dec 2023 13:43:19 +0000
-Message-ID: <271868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/redmine: Fix database assertions
+Date: Sun, 03 Dec 2023 13:50:48 +0000
+Message-ID: <271869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271868
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271869
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-```
-$ nix-build -A haskellPackages.postgrest
-```
+Recent [PR 266270][1] modified an assertion related to database settings of the redmine service. There are two problems with that change:
 
-### Additional context
+1. Assert message was not updated to reflect the change in the assert condition.
 
-The package refuses to evaluate because `configurator-pg-0.2.7` is marked as broken; after fixing that a number of other issues occur.
-I managed to get it to work locally by applying the following nixpkgs overlay (mostly changing package versions) - but I don't know how to make a proper PR for the Haskell package set that fixes all these issues in the correct way. Maybe some kind maintainer can help me out?
+2. The new condition applies only to postgresql, not the default mysql. Therefore, the assertion breaks existing mysql-based installations without any reason.
 
-I have also tried with the latest `haskell-updates` branch but that does not resolve the issues.
+This commit fixes these by 1) reverting the modified assertion to the previous value, making the message match the condition and 2) adding a new assertion that applies only to postgresql.
 
-```
-(final: prev: {
-  haskellPackages = prev.haskellPackages.override {
-    overrides = let
-      inherit (pkgs.haskell.lib.compose)
-        doJailbreak
-        markUnbroken
-        overrideSrc
-        overrideCabal
-        addBuildDepends
-      ;
-    in
-      self: super: {
-        configurator-pg = pkgs.lib.pipe super.configurator-pg [
-          markUnbroken
-          doJailbreak
-        ];
-        fuzzyset = pkgs.lib.pipe super.fuzzyset [
-          markUnbroken
-          (overrideCabal (drv: {
-            version = "0.2.4";
-            sha256 = "sha256-tsOPShYkKxCccIwKj1aL4rURgXWN4N8HJyV5Jn5pRmY=";
-            revision = "0";
-            editedCabalFile = "sha256-8bbei/Myd79iVSB1QdZQKPHx6pOvVUG2VMhrVnSZVIU=";
-          }))
-          (addBuildDepends [
-            self.data-default
-          ])
-        ];
-        hasql-pool = pkgs.lib.pipe super.hasql-pool [
-          (overrideCabal (drv: {
-            version = "0.10";
-            sha256 = "sha256-EeyKo3NPIpBLv6e7DVQYMus3soGtMC/IzKVg6qBWBZY=";
-            revision = "0";
-            editedCabalFile = "sha256-kSGXoyisuFUF+Yu5cA1h82a4dlnKRRJsXC1jZoe4AcM=";
-          }))
-        ];
-        postgrest = pkgs.lib.pipe super.postgrest [
-          (overrideSrc {
-            version = "11.2.2";
-            src = pkgs.fetchFromGitHub {
-              owner = "PostgREST";
-              repo = "postgrest";
-              rev = "v11.2.2";
-              hash = "sha256-6Nv0NSAiNUSg2T/cmWs7zGSInLSmF0WDA3E/KxlA7O8=";
-            };
-          })
-          (addBuildDepends [
-            self.extra self.fuzzyset self.cache self.timeit
-          ])
-        ];
-      };
-  };
-})
-```
+I tested that configurations with both database types (mysql, postgresql) work.
 
-### Notify maintainers
+[1]: https://github.com/NixOS/nixpkgs/pull/266270
 
-@cdepillabout @sternenseemann 
+## Things done
 
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.2, NixOS, 24.05 (Uakari), 24.05.20231123.79245fc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(frijters): `""`
- - channels(root): `""`
- - nixpkgs: `/etc/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/271868
+GitHub: https://github.com/NixOS/nixpkgs/pull/271869
+base-commit: d1fc3a5f9f5ae99a394be01effbbc93c5f906439

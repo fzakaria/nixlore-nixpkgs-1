@@ -1,15 +1,27 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wash-cli: init at 0.24.0
-Date: Sun, 03 Dec 2023 03:58:23 +0000
-Message-ID: <269385.merged.1701575903@nixpkgs.nixlore.dev>
-In-Reply-To: <269385@nixpkgs.nixlore.dev>
-References: <269385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
+Date: Sun, 03 Dec 2023 04:20:21 +0000
+Message-ID: <269444.rc1412995660@nixpkgs.nixlore.dev>
+In-Reply-To: <269444.rc1412591211@nixpkgs.nixlore.dev>
+References: <269444@nixpkgs.nixlore.dev> <269444.rc1412591211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269385
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#discussion_r1412995660
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0aa1cc9fa4c2d70efece2bb5532c358c937de47d.
+> diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
+> @@ -1,78 +1,71 @@
+> [...]
+>  
+> -  qtWrapperArgs = [
+> -    "--prefix FREI0R_PATH : ${frei0r}/lib/frei0r-1"
+> -    "--prefix LADSPA_PATH : ${ladspaPlugins}/lib/ladspa"
+> -    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ jack1 SDL2 ]}"
+> -    "--prefix PATH : ${mlt}/bin"
+> +  patches = [
+> +    # remove when updating to shotcut 23.11
+
+the pr got merged! updated to 23.11.29

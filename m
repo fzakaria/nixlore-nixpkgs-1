@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20231122065640 -> 20231201183121
-Date: Sun, 03 Dec 2023 01:52:24 +0000
-Message-ID: <271558.merged.1701568344@nixpkgs.nixlore.dev>
-In-Reply-To: <271558@nixpkgs.nixlore.dev>
-References: <271558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] transmission_4-{qt,gtk}: fix darwin build, install darwin application bundle
+Date: Sun, 03 Dec 2023 01:54:30 +0000
+Message-ID: <271650.r1760999238@nixpkgs.nixlore.dev>
+In-Reply-To: <271650@nixpkgs.nixlore.dev>
+References: <271650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271558
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271650#pullrequestreview-1760999238
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f49d550c6d55337db92a2425f004cbd41ff8206.
+i noticed there were some pkg-conf warnings at the start of the build for gtk.
+
+following them through seems like adding 
+pcre2, libdatrie, libthai, libepoxy, and xorg.libXdmcp to the build inputs when gtk3 is enabled satisfied all of them. though that didn't seem to help with the greyed out menu items.

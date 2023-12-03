@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbip-country-lite: 2023-11 -> 2023-12
-Date: Sun, 03 Dec 2023 14:49:28 +0000
-Message-ID: <271556.merged.1701614968@nixpkgs.nixlore.dev>
-In-Reply-To: <271556@nixpkgs.nixlore.dev>
-References: <271556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.grafanalib: init at 0.7.0
+Date: Sun, 03 Dec 2023 14:49:32 +0000
+Message-ID: <271882.c1837505900@nixpkgs.nixlore.dev>
+In-Reply-To: <271882@nixpkgs.nixlore.dev>
+References: <271882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271556
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271882#issuecomment-1837505900
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18f875916745f288c653c6720195a0c82a58828e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/85

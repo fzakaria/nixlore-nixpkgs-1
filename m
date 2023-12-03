@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <elodef42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python310Packages.gspread: 5.12.0 -> 5.12.1
-Date: Sun, 03 Dec 2023 15:32:04 +0000
-Message-ID: <271886.patch.ed0cb7cd8a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] uiua: 0.4.1 -> 0.5.1
+Date: Sun, 03 Dec 2023 15:32:05 +0000
+Message-ID: <271886.patch.f58eceb3ac2c@nixpkgs.nixlore.dev>
 In-Reply-To: <271886@nixpkgs.nixlore.dev>
 References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/ed0cb7cd8a013b8bbab2b0132490980ed345e4fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/f58eceb3ac2c90be23e3cc32beb4cc3ee0f98a45
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gspread/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ui/uiua/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gspread/default.nix b/pkgs/development/python-modules/gspread/default.nix
-index f71690c877e2..0e56dd26cb8d 100644
---- a/pkgs/development/python-modules/gspread/default.nix
-+++ b/pkgs/development/python-modules/gspread/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+index 3f2aa9fb7ecb..5e91612f3613 100644
+--- a/pkgs/by-name/ui/uiua/package.nix
++++ b/pkgs/by-name/ui/uiua/package.nix
+@@ -14,16 +14,16 @@
  
- buildPythonPackage rec {
-   pname = "gspread";
--  version = "5.12.0";
-+  version = "5.12.1";
-   format = "pyproject";
+ rustPlatform.buildRustPackage rec {
+   pname = "uiua";
+-  version = "0.4.1";
++  version = "0.5.1";
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "burnash";
-     repo = "gspread";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-v6kpje5rw3/OfcoMWdSCZdkmETyIJ08cly8lLUt9j64=";
-+    hash = "sha256-cuSR5QWURHSL1o2R4rc/m3KETz3X+78TC8LuuzZghbs=";
+   src = fetchFromGitHub {
+     owner = "uiua-lang";
+     repo = "uiua";
+     rev = version;
+-    hash = "sha256-a5KSB2i7xg1b6aaNhdlU171wZ1REmFUtnsCWsKIHFGE=";
++    hash = "sha256-xDHr3U+Lc/C2L7jER2VqJvvw9mxCkDzO+K8tzC4Fw2A=";
    };
  
-   nativeBuildInputs = [
+-  cargoHash = "sha256-5ogQI2J9JxoUKCqDrLCsop/3WSwtKqL+CG1ASN/BUSc=";
++  cargoHash = "sha256-9xjTXQJVGIvdx+SfJGPVa5Ax9wvS4Fms7blxAVrt6IY=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.isDarwin [
+     rustPlatform.bindgenHook

@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bup: Fix build on Darwin with LLVM 16
-Date: Sun, 03 Dec 2023 22:58:03 +0000
-Message-ID: <271912.r1761389667@nixpkgs.nixlore.dev>
-In-Reply-To: <271912@nixpkgs.nixlore.dev>
-References: <271912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/buildbot: fix worker package
+Date: Sun, 03 Dec 2023 23:05:40 +0000
+Message-ID: <271942.r1761391159@nixpkgs.nixlore.dev>
+In-Reply-To: <271942@nixpkgs.nixlore.dev>
+References: <271942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271912#pullrequestreview-1761389667
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271942#pullrequestreview-1761391159
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

@@ -1,17 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] treewide: "KDE6" prep, part 1
-Date: Sat, 02 Dec 2023 23:43:18 +0000
-Message-ID: <271444.r1760991888@nixpkgs.nixlore.dev>
-In-Reply-To: <271444@nixpkgs.nixlore.dev>
-References: <271444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bosh-cli: 7.4.1 -> 7.5.0
+Date: Sun, 03 Dec 2023 00:12:14 +0000
+Message-ID: <271530.r1760993794@nixpkgs.nixlore.dev>
+In-Reply-To: <271530@nixpkgs.nixlore.dev>
+References: <271530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271444#pullrequestreview-1760991888
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271530#pullrequestreview-1760993794
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+`nixpkgs-review` happy, macos 12 x86_64, nixos x86_64. Binary runs.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

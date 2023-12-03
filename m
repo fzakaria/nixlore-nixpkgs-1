@@ -1,24 +1,17 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {dosbox,dosbox-x}: Fix modem & IPX support, fix crash with Windows 3.0
-Date: Sun, 03 Dec 2023 07:12:56 +0000
-Message-ID: <271207.c1837392462@nixpkgs.nixlore.dev>
-In-Reply-To: <271207@nixpkgs.nixlore.dev>
-References: <271207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jextract: 2023-04-14 -> 2023-11-27 (JDK 21)
+Date: Sun, 03 Dec 2023 07:15:19 +0000
+Message-ID: <271127.r1761147071@nixpkgs.nixlore.dev>
+In-Reply-To: <271127@nixpkgs.nixlore.dev>
+References: <271127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271207#issuecomment-1837392462
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271127#pullrequestreview-1761147071
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271207` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- bottles
-- dosbox
-- dosbox-x
-- keen4
-- open-watcom-v2
-- open-watcom-v2-unwrapped
+Reviewed-by: SharzyL <SharzyL@users.noreply.github.com>

@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "slotThe" <slotThe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 1.2.3 -> 1.3.0
-Date: Sun, 03 Dec 2023 19:00:02 +0000
-Message-ID: <268583.c1837568767@nixpkgs.nixlore.dev>
-In-Reply-To: <268583@nixpkgs.nixlore.dev>
-References: <268583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Use lib.withFeature
+Date: Sun, 03 Dec 2023 19:26:09 +0000
+Message-ID: <269009.rc1413191871@nixpkgs.nixlore.dev>
+In-Reply-To: <269009.rc1413034547@nixpkgs.nixlore.dev>
+References: <269009@nixpkgs.nixlore.dev> <269009.rc1413034547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268583#issuecomment-1837568767
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269009#discussion_r1413191871
+X-GitHub-Login: slotThe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could also just apply the small patch for now.
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -329,14 +329,16 @@ mkDerivation (finalAttrs: {
+> [...]
+> +    (lib.withFeature withNativeCompilation "native-compilation")
+> +    (lib.withFeature withImageMagick "imagemagick")
+> +    (lib.withFeature withSmallJaDic "small-ja-dic")
+> +    (lib.withFeature withTreeSitter "tree-sitter")
+> +    (lib.withFeature withXinput2 "xinput2")
+> +    (lib.withFeature withXwidgets "xwidgets")
+> +  ]
+>    ;
 
-To which small patch are you referring?
+Indeed, that looks much better

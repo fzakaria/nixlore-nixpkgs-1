@@ -1,16 +1,15 @@
-From: "prehonor" <prehonor@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How can I update Flutter on my own because the version in nixpkgs is not the latest (due to frequent updates from the Flutter official)?
-Date: Sun, 03 Dec 2023 04:51:44 +0000
-Message-ID: <271812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/customisation: fix eval error (attribute "levenshtein" missing)
+Date: Sun, 03 Dec 2023 04:51:51 +0000
+Message-ID: <271806.merged.1701579111@nixpkgs.nixlore.dev>
+In-Reply-To: <271806@nixpkgs.nixlore.dev>
+References: <271806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271812
-X-GitHub-Login: prehonor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271806
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been trying to use the official binary package of Flutter in the FHS environment but I encountered some issues. Therefore, I am seeking a good solution here
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/271812
+Merged into master as 3cf86d366ef6e00a9602d1d600e5e070fda6b13c.

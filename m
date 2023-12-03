@@ -1,17 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.mkXfcederivation: Fix ofborg maintainer ping
-Date: Sun, 03 Dec 2023 14:20:21 +0000
-Message-ID: <270687.c1837497838@nixpkgs.nixlore.dev>
-In-Reply-To: <270687@nixpkgs.nixlore.dev>
-References: <270687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkbootimage: init at 2.3-unstable-2022-05-26
+Date: Sun, 03 Dec 2023 14:50:05 +0000
+Message-ID: <270950.rc1413121809@nixpkgs.nixlore.dev>
+In-Reply-To: <270950.rc1412839130@nixpkgs.nixlore.dev>
+References: <270950@nixpkgs.nixlore.dev> <270950.rc1412839130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270687#issuecomment-1837497838
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270950#discussion_r1413121809
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the [test commit](https://github.com/NixOS/nixpkgs/commit/8e96a7b591913382e5b7c3f02e22b6b1234587fe).
+> diff --git a/pkgs/by-name/mk/mkbootimage/package.nix b/pkgs/by-name/mk/mkbootimage/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    description = "An open source replacement of the Xilinx bootgen application";
+> +    homepage = "https://github.com/antmicro/zynq-mkbootimage";
+> +    license = licenses.bsd2;
+> +    platforms = platforms.linux;
+> +    maintainers = [ maintainers.fsagbuya ];
+> +    mainProgram = "mkbootimage";
+> +  };
+> +}
 
-@ofborg test xfce
+May I know the significance of the requested change?

@@ -1,17 +1,18 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ahydronous" <ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gcc: Darwin cross-compiler build fixes
-Date: Sun, 03 Dec 2023 01:15:46 +0000
-Message-ID: <271787.c1837300070@nixpkgs.nixlore.dev>
-In-Reply-To: <271787@nixpkgs.nixlore.dev>
-References: <271787@nixpkgs.nixlore.dev>
+Subject: Re: NixOS fails to mount partitions with "label=partitionlabel" because it is wrongly using by-label instead of by-partlabel
+Date: Sun, 03 Dec 2023 01:23:09 +0000
+Message-ID: <271731.c1837301360@nixpkgs.nixlore.dev>
+In-Reply-To: <271731@nixpkgs.nixlore.dev>
+References: <271731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271787#issuecomment-1837300070
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271731#issuecomment-1837301360
+X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also confirmed the following `pkgsCross.{avr,gnu64}.buildPackages.gcc` versions built:
-* aarch64-darwin: 12, 13; and
-* x86_64-darwin: 6, 7, 8, 9, 10, 11, 12, 13.
+. .label means label, they're quite literally the same word, I fail to see the ambiguity. If you'd like .partlabel perhaps a PR is in order?
+
+... you cannot see how `by-label` and `by-partlabel` are horribly ambiguous?
+Not to mention that calling `by-label` a label is wrong these days, its called partition **name**, precisely to prevent this ambiguity and confusion.

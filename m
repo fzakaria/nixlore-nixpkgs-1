@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] go-task: 3.31.0 -> 3.32.0
-Date: Sun, 03 Dec 2023 15:35:17 +0000
-Message-ID: <271888.patch.e5be9971ef44@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python311Packages.gehomesdk: 0.5.23 -> 0.5.25
+Date: Sun, 03 Dec 2023 15:35:18 +0000
+Message-ID: <271888.patch.27adb1a85f6a@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/e5be9971ef44e3bbd3d4449b0c0fadaacfc2cd28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/27adb1a85f6a8ee581f47bab37a9c520a613eba7
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/simbaja/gehome/blob/master/CHANGELOG.md
 ---
- pkgs/development/tools/go-task/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/gehomesdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
-index f03d51273454..77689b1e1f87 100644
---- a/pkgs/development/tools/go-task/default.nix
-+++ b/pkgs/development/tools/go-task/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/development/python-modules/gehomesdk/default.nix b/pkgs/development/python-modules/gehomesdk/default.nix
+index 7e1d88cde508..93ef73227310 100644
+--- a/pkgs/development/python-modules/gehomesdk/default.nix
++++ b/pkgs/development/python-modules/gehomesdk/default.nix
+@@ -13,14 +13,14 @@
  
- buildGoModule rec {
-   pname = "go-task";
--  version = "3.31.0";
-+  version = "3.32.0";
+ buildPythonPackage rec {
+   pname = "gehomesdk";
+-  version = "0.5.23";
++  version = "0.5.25";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "task";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KkswkTgdhDzPLfbAdyhbo9IyYqxG5se0pt9QVTNZclM=";
-+    hash = "sha256-ngBYnPwZ+B5BB2avnR2J6+8mNxT9vxtI8f9agNtD8uw=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-6Xk7wAF0bZrHriSyDMnPfaPRBiVinHawj3nEqpwbUmo=";
++    hash = "sha256-VQSefwzw4zA9ycO8723kBlMbtrOJxmKgZ8tfXZmtyQc=";
    };
  
--  vendorHash = "sha256-ha2vJDh1rduoFU4a1Ta1cNWegAGt2VCq8N1emUYUZ64=";
-+  vendorHash = "sha256-mPQ7sSFLzvcWtNh3pFhHKpnu5gXK+wC5qbGMRLZFTBE=";
- 
-   doCheck = false;
- 
+   propagatedBuildInputs = [

@@ -1,47 +1,75 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "dadada" <dadada@dadada.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Update ffmpeg
-Date: Sun, 03 Dec 2023 15:30:45 +0000
-Message-ID: <271886@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos/doc: add documentation on using FIDO2 tokens in systemd stage1
+Date: Sun, 03 Dec 2023 15:30:46 +0000
+Message-ID: <271886.patch.0f8084ba6bc3@nixpkgs.nixlore.dev>
+In-Reply-To: <271886@nixpkgs.nixlore.dev>
+References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/0f8084ba6bc3d11c2a42744b59fe430a3e2bc127
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../luks-file-systems.section.md              | 42 ++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/271886
-base-commit: 8deedf1ffb276f5d75f5b60c4f08a3e0b12ff9e0
+diff --git a/nixos/doc/manual/configuration/luks-file-systems.section.md b/nixos/doc/manual/configuration/luks-file-systems.section.md
+index b5d0407d1659..7615b95aef42 100644
+--- a/nixos/doc/manual/configuration/luks-file-systems.section.md
++++ b/nixos/doc/manual/configuration/luks-file-systems.section.md
+@@ -42,8 +42,12 @@ boot.loader.grub.enableCryptodisk = true;
+ 
+ ## FIDO2 {#sec-luks-file-systems-fido2}
+ 
+-NixOS also supports unlocking your LUKS-Encrypted file system using a
+-FIDO2 compatible token. In the following example, we will create a new
++NixOS also supports unlocking your LUKS-Encrypted file system using a FIDO2
++compatible token.
++
++### Without systemd in initrd {#sec-luks-file-systems-fido2-legacy}
++
++In the following example, we will create a new
+ FIDO2 credential and add it as a new key to our existing device
+ `/dev/sda2`:
+ 
+@@ -75,3 +79,37 @@ as [Trezor](https://trezor.io/).
+ ```nix
+ boot.initrd.luks.devices."/dev/sda2".fido2.passwordLess = true;
+ ```
++
++### systemd Stage 1 {#sec-luks-file-systems-fido2-systemd}
++
++If systemd stage 1 is enabled, it handles unlocking of LUKS-enrypted volumes
++during boot. The following example enables systemd stage1 and adds support for
++unlocking the existing LUKS2 volume `root` using any enrolled FIDO2 compatible
++tokens.
++
++```nix
++boot.initrd = {
++  luks.devices.root = {
++    crypttabExtraOpts = [ "fido2-device=auto" ];
++    device = "/dev/sda2";
++  };
++  systemd.enable = true;
++};
++```
++
++All tokens that should be used for unlocking the LUKS2-encrypted volume must
++first be enrolled using [systemd-cryptenroll](https://www.freedesktop.org/software/systemd/man/systemd-cryptenroll.html).
++In the following example, a new key slot for the first discovered token is
++added to the LUKS volume.
++
++```ShellSession
++# systemd-cryptenroll --fido2-device=auto /dev/sda2
++```
++
++Existing key slots are left intact, unless `--wipe-slot=` is specified. It is
++recommened to add a recovery key that should be stored in a secure physical
++location and can be entered wherever a password would be entered.
++
++```ShellSession
++# systemd-cryptenroll --recovery-key /dev/sda2
++```

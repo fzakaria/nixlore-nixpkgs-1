@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fusuma: 3.1.0 -> 3.3.1
-Date: Sun, 03 Dec 2023 17:48:11 +0000
-Message-ID: <271867.rc1413162162@nixpkgs.nixlore.dev>
-In-Reply-To: <271867.rc1413141640@nixpkgs.nixlore.dev>
-References: <271867@nixpkgs.nixlore.dev> <271867.rc1413141640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video-trimmer: use ffmpeg-headless, to reduce closure
+Date: Sun, 03 Dec 2023 17:54:24 +0000
+Message-ID: <271876.c1837552096@nixpkgs.nixlore.dev>
+In-Reply-To: <271876@nixpkgs.nixlore.dev>
+References: <271876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271867#discussion_r1413162162
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271876#issuecomment-1837552096
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fusuma/Gemfile.lock b/pkgs/tools/inputmethods/fusuma/Gemfile.lock
-> @@ -1,35 +1,32 @@
-> [...]
-> -    ruby-dbus (0.19.0)
-> +    rexml (3.2.6)
-> +    ruby-dbus (0.23.1)
->        rexml
->  
->  PLATFORMS
-> -  ruby
-> +  aarch64-linux
+> Does video-trimmer require headed ffmpeg (SDL, pipewire, xorg etc.)? If not, please use ffmpeg-headless.
 
-Done.
+Good idea, Thanks.

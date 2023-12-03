@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-12-01
-Date: Sun, 03 Dec 2023 06:20:31 +0000
-Message-ID: <271377.c1837383715@nixpkgs.nixlore.dev>
-In-Reply-To: <271377@nixpkgs.nixlore.dev>
-References: <271377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] vencord: 1.6.3 -> 1.6.4
+Date: Sun, 03 Dec 2023 06:24:11 +0000
+Message-ID: <271404.merged.1701584651@nixpkgs.nixlore.dev>
+In-Reply-To: <271404@nixpkgs.nixlore.dev>
+References: <271404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377#issuecomment-1837383715
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271404
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `libkrb5` fails on *-darwin, each with a bit different error message, **blocking ~43k builds**
-  https://hydra.nixos.org/build/242992531/nixlog/1/tail
-  https://hydra.nixos.org/build/243007717/nixlog/1/tail
-  https://github.com/NixOS/nixpkgs/pull/271846
+Merged into release-23.05 as 25e67be8787d1e8d4fbeb7d3d7cf3555718c7143.

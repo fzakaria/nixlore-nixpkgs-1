@@ -1,23 +1,27 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nv-codec-headers: 12.0.16.0 -> 12.1.14.0 ;ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1;
-Date: Sun, 03 Dec 2023 10:15:50 +0000
-Message-ID: <271837.rc1413041183@nixpkgs.nixlore.dev>
-In-Reply-To: <271837@nixpkgs.nixlore.dev>
-References: <271837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matlab-language-server: init at 1.1.6
+Date: Sun, 03 Dec 2023 10:16:49 +0000
+Message-ID: <271823.rc1413041309@nixpkgs.nixlore.dev>
+In-Reply-To: <271823.patch.f4df7ea9887a@nixpkgs.nixlore.dev>
+References: <271823@nixpkgs.nixlore.dev> <271823.patch.f4df7ea9887a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271837#discussion_r1413041183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271823#discussion_r1413041309
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/wl-screenrec/default.nix b/pkgs/tools/wayland/wl-screenrec/default.nix
-> @@ -3,7 +3,7 @@
->  , fetchFromGitHub
->  , pkg-config
->  , libdrm
-> -, ffmpeg
-> +, ffmpeg_5
+> diff --git a/pkgs/by-name/ma/matlab-language-server/package.nix b/pkgs/by-name/ma/matlab-language-server/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  npmBuildScript = "package";
+> +
+> +  meta = {
+> +    description = "Language Server for MATLAB® code";
+> +    homepage = "https://github.com/mathworks/MATLAB-language-server";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ doronbehar ];
 
-same here
+mainProgram

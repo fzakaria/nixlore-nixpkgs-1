@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.2.22.982.g794acc0a -> 1.2.25.1011.g0348b2ea
-Date: Sun, 03 Dec 2023 15:12:15 +0000
-Message-ID: <271702.merged.1701616335@nixpkgs.nixlore.dev>
-In-Reply-To: <271702@nixpkgs.nixlore.dev>
-References: <271702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] spotify: 1.2.22.982.g794acc0a -> 1.2.25.1011.g0348b2ea
+Date: Sun, 03 Dec 2023 15:12:45 +0000
+Message-ID: <271884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271702
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271884
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61f4e1ed001ce943ce6d7bc77e8d4c0ce028bdb0.
+Bot-based backport to `release-23.11`, triggered by a label in #271702.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271884
+base-commit: 50de38fc5a39f6eb2041d7ef1a082ecb23aed8ad

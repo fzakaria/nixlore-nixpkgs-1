@@ -1,61 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.olefile: refactor
-Date: Sun, 03 Dec 2023 09:16:18 +0000
-Message-ID: <271827.patch.ac6997914256@nixpkgs.nixlore.dev>
-In-Reply-To: <271827@nixpkgs.nixlore.dev>
-References: <271827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.sentry-sdk: 1.37.1 -> 1.38.0
+Date: Sun, 03 Dec 2023 09:16:28 +0000
+Message-ID: <271828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271827/commits/ac69979142560ed6b057425327d9a2e2305b3d2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271828
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/olefile/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Diff: https://github.com/getsentry/sentry-python/compare/refs/tags/1.37.1...1.38.0
 
-diff --git a/pkgs/development/python-modules/olefile/default.nix b/pkgs/development/python-modules/olefile/default.nix
-index f0df020d39c3..9cde974e3237 100644
---- a/pkgs/development/python-modules/olefile/default.nix
-+++ b/pkgs/development/python-modules/olefile/default.nix
-@@ -2,19 +2,27 @@
- , buildPythonPackage
- , fetchPypi
- , pytestCheckHook
-+, pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "olefile";
-   version = "0.47";
--  format = "setuptools";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "sha256-WZODOBoL89+9kyygymUVrNF07UiHDL9/7hI9aYwZLBw=";
-+    hash = "sha256-WZODOBoL89+9kyygymUVrNF07UiHDL9/7hI9aYwZLBw=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
-@@ -25,7 +33,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Python package to parse, read and write Microsoft OLE2 files";
--    homepage = "https://www.decalage.info/python/olefileio";
-+    homepage = "https://olefile.readthedocs.io/";
-     # BSD2 + reference to Pillow
-     # http://olefile.readthedocs.io/en/latest/License.html
-     license = with licenses; [ bsd2 /* and */ hpnd ];
+Changelog: https://github.com/getsentry/sentry-python/blob/1.38.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+### Priorities
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271828
+base-commit: 3ff9ed03fb1e225529d72d7bf29aacb2ae9736c8

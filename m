@@ -1,15 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] light: Add `meta.mainProgram`
-Date: Sun, 03 Dec 2023 18:03:06 +0000
-Message-ID: <271705.merged.1701626586@nixpkgs.nixlore.dev>
-In-Reply-To: <271705@nixpkgs.nixlore.dev>
-References: <271705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] light: Add `meta.mainProgram`
+Date: Sun, 03 Dec 2023 18:03:38 +0000
+Message-ID: <271902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271705
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271902
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8978c7baa00ec684ea4c085320542b716060c94.
+Bot-based backport to `release-23.11`, triggered by a label in #271705.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271902
+base-commit: 31067e23cf1ac9a85c645ebabd6e52a9c21a9792

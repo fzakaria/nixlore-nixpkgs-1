@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gptcache: 0.1.42 -> 0.1.43
-Date: Sun, 03 Dec 2023 06:05:20 +0000
-Message-ID: <271799.merged.1701583520@nixpkgs.nixlore.dev>
-In-Reply-To: <271799@nixpkgs.nixlore.dev>
-References: <271799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.grpcio-health-checking: 1.59.0 -> 1.59.3
+Date: Sun, 03 Dec 2023 06:08:32 +0000
+Message-ID: <271802.c1837381974@nixpkgs.nixlore.dev>
+In-Reply-To: <271802@nixpkgs.nixlore.dev>
+References: <271802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271799
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271802#issuecomment-1837381974
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49b3903e84ecc63eb03f519bd586f5186616abcb.
+@ofborg eval

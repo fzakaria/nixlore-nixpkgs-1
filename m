@@ -1,15 +1,15 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RuneLite no longer able to use GPU (GPU/117 HD plugins fail)
-Date: Sun, 03 Dec 2023 16:23:34 +0000
-Message-ID: <271739.closed.1701620614@nixpkgs.nixlore.dev>
-In-Reply-To: <271739@nixpkgs.nixlore.dev>
-References: <271739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-appservice-irc: Allow syscalls in the @chown set
+Date: Sun, 03 Dec 2023 16:26:31 +0000
+Message-ID: <271870.c1837530996@nixpkgs.nixlore.dev>
+In-Reply-To: <271870@nixpkgs.nixlore.dev>
+References: <271870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271739
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271870#issuecomment-1837530996
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This looks like a dupe of https://github.com/NixOS/nixpkgs/pull/271740 (which is already merged and backported)?

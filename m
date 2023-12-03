@@ -1,15 +1,17 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] beamPackages.mixRelease: deterministic erlang builds
-Date: Sun, 03 Dec 2023 13:41:20 +0000
-Message-ID: <271288.c1837484270@nixpkgs.nixlore.dev>
-In-Reply-To: <271288@nixpkgs.nixlore.dev>
-References: <271288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
+Date: Sun, 03 Dec 2023 13:49:07 +0000
+Message-ID: <271476.c1837486079@nixpkgs.nixlore.dev>
+In-Reply-To: <271476@nixpkgs.nixlore.dev>
+References: <271476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271288#issuecomment-1837484270
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#issuecomment-1837486079
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NobbZ i can throw in a Boolean toggle for this option. I'm guessing based on your comment that you would lean toward defaulting that off so that we don't break any existing packages rather than on so that any broken packages need to be updated to override the toggle, but want to confirm that with you.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3035

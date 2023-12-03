@@ -1,42 +1,33 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] python3Packages.xformers: specify stdenv with bulidPython*.override
-Date: Sun, 03 Dec 2023 23:25:15 +0000
-Message-ID: <271947.patch.3f137b616b7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] webmacs: specify stdenv with bulidPython*.override
+Date: Sun, 03 Dec 2023 23:25:16 +0000
+Message-ID: <271947.patch.57edbc9e6511@nixpkgs.nixlore.dev>
 In-Reply-To: <271947@nixpkgs.nixlore.dev>
 References: <271947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271947/commits/3f137b616b7e1318a014679469bc5f1cb1211553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271947/commits/57edbc9e6511c0e6660e762d470371c9b844babc
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xformers/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/webmacs/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
-index 7b8e9a35f4d1..9e3f298d46c8 100644
---- a/pkgs/development/python-modules/xformers/default.nix
-+++ b/pkgs/development/python-modules/xformers/default.nix
-@@ -32,7 +32,9 @@ let
-   inherit (torch) cudaCapabilities cudaPackages cudaSupport;
-   version = "0.0.28.post3";
- in
--buildPythonPackage {
-+buildPythonPackage.override {
-+  stdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
-+} {
-   pname = "xformers";
-   inherit version;
-   pyproject = true;
-@@ -64,8 +66,6 @@ buildPythonPackage {
-     TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep ";" torch.cudaCapabilities}";
-   };
+diff --git a/pkgs/applications/networking/browsers/webmacs/default.nix b/pkgs/applications/networking/browsers/webmacs/default.nix
+index fbec74002d1f..53abdcd43734 100644
+--- a/pkgs/applications/networking/browsers/webmacs/default.nix
++++ b/pkgs/applications/networking/browsers/webmacs/default.nix
+@@ -7,9 +7,7 @@
+   herbstluftwm,
+ }:
  
--  stdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+-mkDerivationWith python3Packages.buildPythonApplication rec {
+-  inherit stdenv;
 -
-   buildInputs = lib.optionals cudaSupport (
-     with cudaPackages;
-     [
++mkDerivationWith python3Packages.buildPythonApplication.override { inherit stdenv; } rec {
+   pname = "webmacs";
+   version = "0.8";
+ 

@@ -1,17 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: add hmacKey support
-Date: Sun, 03 Dec 2023 02:46:59 +0000
-Message-ID: <270260.r1761008111@nixpkgs.nixlore.dev>
-In-Reply-To: <270260@nixpkgs.nixlore.dev>
-References: <270260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libkrb5: 1.20.2 -> 1.21.2
+Date: Sun, 03 Dec 2023 06:20:56 +0000
+Message-ID: <270081.c1837383784@nixpkgs.nixlore.dev>
+In-Reply-To: <270081@nixpkgs.nixlore.dev>
+References: <270081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270260#pullrequestreview-1761008111
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270081#issuecomment-1837383784
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+It's broken on *-darwin now, most likely due to this merge.  Links: https://github.com/NixOS/nixpkgs/pull/271377#issuecomment-1837383715

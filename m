@@ -1,29 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunvox: 2.1c -> 2.1.1c
-Date: Sun, 03 Dec 2023 06:11:51 +0000
-Message-ID: <271789.rc1413009646@nixpkgs.nixlore.dev>
-In-Reply-To: <271789.patch.c9f07e75553f@nixpkgs.nixlore.dev>
-References: <271789@nixpkgs.nixlore.dev> <271789.patch.c9f07e75553f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] ct/tasks.nix: revert migration hack, invoke lib/tests/release.nix from single CT entry point
+Date: Sun, 03 Dec 2023 06:14:02 +0000
+Message-ID: <271819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271789#discussion_r1413009646
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271819
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/sunvox/default.nix b/pkgs/applications/audio/sunvox/default.nix
-> @@ -13,11 +13,11 @@ let
-> [...]
->    pname = "SunVox";
-> -  version = "2.1c";
-> +  version = "2.1.1c";
->  
->    src = fetchurl {
->      url = "https://www.warmplace.ru/soft/sunvox/sunvox-${version}.zip";
-> -    sha256 = "sha256-yPVcbtlAVbO9uMsFlfZ51T408hA1VPJAI+R+Jdjcyjw=";
-> +    sha256 = "sha256-LfBQ/f2X75bcqLp39c2tdaSlDm+E73GUvB68XFqiicw=";
+Please do not merge this until OfBorg has merged **and deployed** the following PR:
 
-```suggestion
-    hash = "sha256-LfBQ/f2X75bcqLp39c2tdaSlDm+E73GUvB68XFqiicw=";
-```
+- https://github.com/NixOS/ofborg/pull/660
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271819
+base-commit: 49b3903e84ecc63eb03f519bd586f5186616abcb

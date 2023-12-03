@@ -1,38 +1,40 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] vsce: 2.21.1 -> 2.22.0
-Date: Sun, 03 Dec 2023 15:36:11 +0000
-Message-ID: <271888.patch.6069c24427a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python310Packages.gspread: 5.12.0 -> 5.12.1
+Date: Sun, 03 Dec 2023 15:36:12 +0000
+Message-ID: <271888.patch.ed0cb7cd8a01@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/6069c24427a965ef4842434566231c4bc9af74e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/ed0cb7cd8a013b8bbab2b0132490980ed345e4fa
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/vsce/default.nix | 4 ++--
+ pkgs/development/python-modules/gspread/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/vsce/default.nix b/pkgs/development/tools/vsce/default.nix
-index caddb568c65f..911ee57a6932 100644
---- a/pkgs/development/tools/vsce/default.nix
-+++ b/pkgs/development/tools/vsce/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/gspread/default.nix b/pkgs/development/python-modules/gspread/default.nix
+index f71690c877e2..0e56dd26cb8d 100644
+--- a/pkgs/development/python-modules/gspread/default.nix
++++ b/pkgs/development/python-modules/gspread/default.nix
+@@ -12,7 +12,7 @@
  
- buildNpmPackage rec {
-   pname = "vsce";
--  version = "2.21.1";
-+  version = "2.22.0";
+ buildPythonPackage rec {
+   pname = "gspread";
+-  version = "5.12.0";
++  version = "5.12.1";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "vscode-vsce";
-     rev = "v${version}";
--    hash = "sha256-cFqjoWQu/6cvbT1vxReERybuKpeL4LCVl5qhvSwr6fs=";
-+    hash = "sha256-zpZ/PsqZ9yRDKTXkSrcBgSxYer7JdjNZqsseHwfzkEY=";
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "burnash";
+     repo = "gspread";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-v6kpje5rw3/OfcoMWdSCZdkmETyIJ08cly8lLUt9j64=";
++    hash = "sha256-cuSR5QWURHSL1o2R4rc/m3KETz3X+78TC8LuuzZghbs=";
    };
  
-   npmDepsHash = "sha256-Difk9a9TYmfwzP9SawEuaxm7iHVjdfO+FxFCE7aEMzM=";
+   nativeBuildInputs = [

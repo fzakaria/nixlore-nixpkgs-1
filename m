@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.duecredit: 0.9.2 -> 0.9.3
-Date: Sun, 03 Dec 2023 15:23:55 +0000
-Message-ID: <271349.c1837515103@nixpkgs.nixlore.dev>
-In-Reply-To: <271349@nixpkgs.nixlore.dev>
-References: <271349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beamPackages.mixRelease: deterministic erlang builds
+Date: Sun, 03 Dec 2023 15:27:14 +0000
+Message-ID: <271288.c1837515966@nixpkgs.nixlore.dev>
+In-Reply-To: <271288@nixpkgs.nixlore.dev>
+References: <271288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271349#issuecomment-1837515103
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271288#issuecomment-1837515966
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Release dropped the six dependency
+I'll have a change pushed that adds that default-on toggle to both `mixRelase` and now (as of the work merged by Zeke) `buildMix` as soon as I've tested the change.
 
-Done, also raised the minimum python version, since importlib-metadata is required on python < 3.8.
+Then I'll look into who I should ping as package maintainers.

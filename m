@@ -1,290 +1,292 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] {nixos/sshx, nixosTests.sshx}: init
-Date: Sun, 03 Dec 2023 23:30:21 +0000
-Message-ID: <271948.patch.9b4550b0b24d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sshx-server: apply patches for improving self-hosting
+Date: Sun, 03 Dec 2023 23:30:22 +0000
+Message-ID: <271948.patch.86ac6aed4620@nixpkgs.nixlore.dev>
 In-Reply-To: <271948@nixpkgs.nixlore.dev>
 References: <271948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271948/commits/9b4550b0b24d171722576cff4159c26e59839d64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271948/commits/86ac6aed4620491fcadad459331f3d532de388a0
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2405.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/networking/sshx.nix    | 157 ++++++++++++++++++
- nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/sshx.nix                          |  20 +++
- pkgs/tools/misc/sshx/default.nix              |   7 +-
- 6 files changed, 186 insertions(+), 2 deletions(-)
- create mode 100644 nixos/modules/services/networking/sshx.nix
- create mode 100644 nixos/tests/sshx.nix
+ pkgs/tools/misc/sshx/default.nix              |   4 +
+ .../0001-web-self-hosting-optimizations.patch | 251 ++++++++++++++++++
+ 2 files changed, 255 insertions(+)
+ create mode 100644 pkgs/tools/misc/sshx/patches/0001-web-self-hosting-optimizations.patch
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 9191a204a7a1..73831d21a389 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -23,6 +23,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- 
- - [Clevis](https://github.com/latchset/clevis), a pluggable framework for automated decryption, used to unlock encrypted devices in initrd. Available as [boot.initrd.clevis.enable](#opt-boot.initrd.clevis.enable).
- 
-+- [sshx](https://sshx.io), A secure web-based, collaborative terminal. Available as [services.sshx](#opt-services.sshx).
-+
- ## Backward Incompatibilities {#sec-release-24.05-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index fee7c35ed8f4..bde3f458ba27 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1092,6 +1092,7 @@
-   ./services/networking/squid.nix
-   ./services/networking/ssh/lshd.nix
-   ./services/networking/ssh/sshd.nix
-+  ./services/networking/sshx.nix
-   ./services/networking/sslh.nix
-   ./services/networking/strongswan-swanctl/module.nix
-   ./services/networking/strongswan.nix
-diff --git a/nixos/modules/services/networking/sshx.nix b/nixos/modules/services/networking/sshx.nix
-new file mode 100644
-index 000000000000..acef79f7708c
---- /dev/null
-+++ b/nixos/modules/services/networking/sshx.nix
-@@ -0,0 +1,157 @@
-+{ config, lib, pkgs, ... }:
-+let
-+  cfg = config.services.sshx;
-+  inherit (lib) types;
-+in
-+{
-+  options.services.sshx = {
-+    enable = lib.mkEnableOption (lib.mdDoc "sshx, a secure web-based, collaborative terminal.");
-+
-+    package = lib.mkPackageOptionMD pkgs "sshx-server" { };
-+
-+    nginx.enable = lib.mkEnableOption (lib.mdDoc ''
-+      NGINX for virtual host management.
-+      The virtual host will be named according to `services.sshx.settings.hostName`.
-+      Further NGINX configuration can be done by adapting `services.nginx.virtualHosts.<name>`.
-+      See [](#opt-services.nginx.virtualHosts) for further information.
-+    '');
-+
-+    caddy.enable = lib.mkEnableOption (lib.mdDoc ''
-+      Caddy for virtual host management.
-+      The virtual host will be named according to `services.sshx.settings.hostName`.
-+      Further Caddy configuration can be done by adapting `services.caddy.virtualHosts.<name>`.
-+      See [](#opt-services.caddy.virtualHosts) for further information.
-+    '');
-+
-+    settings = {
-+      port = lib.mkOption {
-+        type = types.port;
-+        default = 8051;
-+        example = 2222;
-+        description = lib.mdDoc "The port for `sshx-server` to listen on.";
-+      };
-+
-+      listenAddress = lib.mkOption {
-+        type = types.str;
-+        default = "127.0.0.1";
-+        example = "0.0.0.0";
-+        description = lib.mdDoc "The IP address or network interface for `sshx-server` to listen on.";
-+      };
-+
-+      signingSecret = lib.mkOption {
-+        type = types.nullOr types.path;
-+        default = null;
-+        example = "/etc/sshx/secret";
-+        description = lib.mdDoc ''
-+          Secret used for signing session tokens.
-+          The file must be in the format of 'SSHX_SECRET=<THE_ACTUAL_SECRET>'.
-+          If null, a random secret will be automatically generated by `sshx-server`.
-+        '';
-+      };
-+
-+      hostName = lib.mkOption {
-+        type = types.str;
-+        default = config.networking.hostName;
-+        defaultText = lib.literalExpression "config.networking.hostName";
-+        example = "example.com";
-+        description = lib.mdDoc ''
-+          The hostname/domain of sshx instance.
-+          This will be used as virtual host name if `services.sshx.nginx.enable` or `services.sshx.caddy.enable` are used.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    users.users.sshx = {
-+      group = "sshx";
-+      isSystemUser = true;
-+    };
-+
-+    users.groups.sshx = { };
-+
-+    services.redis.servers.sshx = {
-+      enable = true;
-+      user = "sshx";
-+    };
-+
-+    systemd.services.sshx = {
-+      description = "sshx, a secure web-based, collaborative terminal";
-+      wantedBy = [ "multi-user.target" ];
-+      requires = [ "network.target" "redis-sshx.service" ];
-+      after = [ "network.target" "redis-sshx.service" ];
-+      serviceConfig = {
-+        User = "sshx";
-+        Group = "sshx";
-+        EnvironmentFile = lib.mkIf (cfg.settings.signingSecret != null) cfg.settings.signingSecret;
-+        ExecStart = ''${lib.getExe cfg.package} ${lib.escapeShellArgs [
-+          "--port" (toString cfg.settings.port)
-+          "--listen" cfg.settings.listenAddress
-+          "--host" cfg.settings.hostName
-+          "--redis-url" "redis+unix://${config.services.redis.servers.sshx.unixSocket}"
-+        ]}'';
-+
-+        # Hardening
-+        ProtectSystem = "strict";
-+        AmbientCapabilities = if (cfg.settings.port <= 1024) then [ "CAP_NET_BIND_SERVICE" ] else "";
-+        CapabilityBoundingSet = if (cfg.settings.port <= 1024) then [ "CAP_NET_BIND_SERVICE" ] else "";
-+        DeviceAllow = "";
-+        LockPersonality = true;
-+        NoNewPrivileges = true;
-+        MemoryDenyWriteExecute = true;
-+        RemoveIPC = true;
-+        PrivateTmp = true;
-+        PrivateMounts = true;
-+        PrivateDevices = true;
-+        PrivateUsers = (cfg.settings.port >= 1024);
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProcSubset = "pid";
-+        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [ "@system-service" "~@privileged" "~@resources" ];
-+        UMask = "0077";
-+      };
-+    };
-+
-+    services.nginx = lib.mkIf cfg.nginx.enable {
-+      enable = true;
-+      virtualHosts.${cfg.settings.hostName} = {
-+        locations = {
-+          "/" = {
-+            proxyPass = "http://${cfg.settings.listenAddress}:${toString cfg.settings.port}";
-+            proxyWebsockets = true;
-+          };
-+          "/sshx.SshxService/Channel".extraConfig = ''
-+            grpc_pass grpc://${cfg.settings.listenAddress}:${toString cfg.settings.port};
-+          '';
-+        };
-+      };
-+    };
-+
-+    services.caddy = lib.mkIf cfg.caddy.enable {
-+      enable = true;
-+      virtualHosts.${cfg.settings.hostName} = {
-+        extraConfig = ''
-+          handle {
-+              reverse_proxy http://${cfg.settings.listenAddress}:${toString cfg.settings.port}
-+          }
-+          handle /sshx.SshxService/Channel {
-+              reverse_proxy h2c://${cfg.settings.listenAddress}:${toString cfg.settings.port}
-+          }
-+        '';
-+      };
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ kranzes ];
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e0572e3bed9c..49fb0abeee95 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -778,6 +778,7 @@ in {
-   sqlite3-to-mysql = handleTest ./sqlite3-to-mysql.nix {};
-   sslh = handleTest ./sslh.nix {};
-   ssh-audit = handleTest ./ssh-audit.nix {};
-+  sshx = runTest ./sshx.nix;
-   sssd = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./sssd.nix {};
-   sssd-ldap = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./sssd-ldap.nix {};
-   stalwart-mail = handleTest ./stalwart-mail.nix {};
-diff --git a/nixos/tests/sshx.nix b/nixos/tests/sshx.nix
-new file mode 100644
-index 000000000000..8aa2ed1c498d
---- /dev/null
-+++ b/nixos/tests/sshx.nix
-@@ -0,0 +1,20 @@
-+{ lib, pkgs, ... }:
-+
-+{
-+  name = "sshx";
-+
-+  nodes.machine.services.sshx.enable = true;
-+
-+  testScript = { nodes, ... }: ''
-+    machine.wait_for_unit("sshx.service")
-+    machine.execute(
-+      """
-+      timeout 5 ${lib.getExe pkgs.sshx} \
-+        --server http://${nodes.machine.services.sshx.settings.listenAddress}:${toString nodes.machine.services.sshx.settings.port} \
-+        --shell ${lib.getExe pkgs.bashInteractive} > output
-+      """,
-+      check_return = False
-+    )
-+    machine.succeed("grep '${lib.getExe pkgs.bashInteractive}' output >&2")
-+  '';
-+}
 diff --git a/pkgs/tools/misc/sshx/default.nix b/pkgs/tools/misc/sshx/default.nix
-index 9ae65dcaee1c..cca6be138668 100644
+index cca6be138668..f0f68e882b24 100644
 --- a/pkgs/tools/misc/sshx/default.nix
 +++ b/pkgs/tools/misc/sshx/default.nix
-@@ -6,6 +6,7 @@
- , darwin
- , stdenv
- , buildNpmPackage
-+, nixosTests
- }:
- let
-   version = "unstable-2023-11-23";
-@@ -18,7 +19,7 @@ let
-   };
- 
-   mkSshxPackage = { pname, cargoHash, ... }@args:
--    rustPlatform.buildRustPackage (rec {
-+    rustPlatform.buildRustPackage (lib.recursiveUpdate args rec {
-       inherit
-         pname
+@@ -66,6 +66,10 @@ in
          version
-@@ -31,6 +32,8 @@ let
-       cargoBuildFlags = [ "--package" pname ];
-       cargoTestFlags = cargoBuildFlags;
+         src;
  
-+      passthru.tests = { inherit (nixosTests) sshx; };
++      patches = [
++        ./patches/0001-web-self-hosting-optimizations.patch
++      ];
 +
-       meta = {
-         description = "Fast, collaborative live terminal sharing over the web";
-         homepage = "https://github.com/ekzhang/sshx";
-@@ -38,7 +41,7 @@ let
-         maintainers = with lib.maintainers; [ pinpox kranzes ];
-         mainProgram = pname;
-       };
--    } // args);
-+    });
- in
- {
-   sshx = mkSshxPackage {
+       postPatch = ''
+         substituteInPlace vite.config.ts \
+           --replace 'execSync("git rev-parse --short HEAD").toString().trim()' '"${src.rev}"'
+diff --git a/pkgs/tools/misc/sshx/patches/0001-web-self-hosting-optimizations.patch b/pkgs/tools/misc/sshx/patches/0001-web-self-hosting-optimizations.patch
+new file mode 100644
+index 000000000000..ffedb1c6d13e
+--- /dev/null
++++ b/pkgs/tools/misc/sshx/patches/0001-web-self-hosting-optimizations.patch
+@@ -0,0 +1,251 @@
++From 66f9a5adbea203232e5f59b5e6aa4ebe6450cb51 Mon Sep 17 00:00:00 2001
++From: Ilan Joselevich <personal@ilanjoselevich.com>
++Date: Tue, 5 Dec 2023 16:10:33 +0200
++Subject: [PATCH] web: self-hosting optimizations
++
++Don't mention sshx.io (except in svg screenshot) or author.
++The author does not want to support self-hosting so I don't mention his
++contacts so people don't come and bother him for help with their
++self-hosted instances.
++---
++ src/app.html               |  20 -------
++ src/lib/ui/Settings.svelte |   7 ---
++ src/routes/+error.svelte   |   6 +-
++ src/routes/+page.svelte    | 115 +++----------------------------------
++ 4 files changed, 9 insertions(+), 139 deletions(-)
++
++diff --git a/src/app.html b/src/app.html
++index aea33c9..c2f21f6 100644
++--- a/src/app.html
+++++ b/src/app.html
++@@ -3,27 +3,7 @@
++   <head>
++     <meta charset="utf-8" />
++     <link rel="icon" href="/favicon.svg" />
++-    <meta
++-      name="viewport"
++-      content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no"
++-    />
++-
++     <title>sshx</title>
++-    <meta property="og:title" content="sshx · share collaborative terminals" />
++-    <meta
++-      name="description"
++-      content="Fast, collaborative live terminals in the browser, with real-time chat, cursors, and activity tracking."
++-    />
++-    <meta
++-      property="og:description"
++-      content="Fast, collaborative live terminals in the browser, with real-time chat, cursors, and activity tracking."
++-    />
++-    <meta
++-      property="og:image"
++-      content="https://sshx.io/images/social-image2.png"
++-    />
++-    <meta name="twitter:card" content="summary_large_image" />
++-
++     %sveltekit.head%
++   </head>
++   <body class="dark:bg-[#111111] dark:text-white">
++diff --git a/src/lib/ui/Settings.svelte b/src/lib/ui/Settings.svelte
++index 0a33965..66a1a0d 100644
++--- a/src/lib/ui/Settings.svelte
+++++ b/src/lib/ui/Settings.svelte
++@@ -60,13 +60,6 @@
++       <div class="text-red-500">Coming soon</div>
++     </div>
++   </div>
++-
++-  <!-- svelte-ignore missing-declaration -->
++-  <p class="mt-6 text-sm text-right text-zinc-400">
++-    <a target="_blank" rel="noreferrer" href="https://github.com/ekzhang/sshx"
++-      >sshx-server v{__APP_VERSION__}</a
++-    >
++-  </p>
++ </OverlayMenu>
++ 
++ <style lang="postcss">
++diff --git a/src/routes/+error.svelte b/src/routes/+error.svelte
++index 7db6edb..a803733 100644
++--- a/src/routes/+error.svelte
+++++ b/src/routes/+error.svelte
++@@ -21,11 +21,7 @@
++ </pre>
++     {/if}
++     <p>
++-      Perhaps try coming back later? If you have any feedback, please feel free
++-      to reach out at
++-      <a class="underline text-white" href="mailto:ekzhang1@gmail.com"
++-        >ekzhang1@gmail.com</a
++-      >.
+++      Perhaps try coming back later?
++     </p>
++   </div>
++ 
++diff --git a/src/routes/+page.svelte b/src/routes/+page.svelte
++index 7eb6e15..f3ab93e 100644
++--- a/src/routes/+page.svelte
+++++ b/src/routes/+page.svelte
++@@ -10,40 +10,11 @@
++     RefreshCwIcon,
++     Share2Icon,
++   } from "svelte-feather-icons";
+++  import { browser } from "$app/environment";
+++	import { page } from "$app/stores";
++ 
++-  let installationEl: HTMLDivElement;
+++  let sharingEl: HTMLDivElement;
++ 
++-  const installs = [
++-    {
++-      title: "macOS / Linux",
++-      steps: `curl -sSf https://sshx.io/get | sh`,
++-    },
++-    {
++-      title: "Rust (from source)",
++-      steps: `cargo install sshx`,
++-    },
++-  ];
++-
++-  const socials = [
++-    {
++-      title: "🤖\xa0 GitHub",
++-      href: "https://github.com/ekzhang/sshx",
++-    },
++-    {
++-      title: "🌸\xa0 Twitter",
++-      href: "https://twitter.com/ekzhang1",
++-    },
++-    {
++-      title: "💌\xa0 Email",
++-      href: "mailto:ekzhang1@gmail.com",
++-    },
++-    {
++-      title: "🌎\xa0 Website",
++-      href: "https://www.ekzhang.com",
++-    },
++-  ];
++-
++-  let selectedInstall = installs[0];
++ </script>
++ 
++ <div class="overflow-x-hidden absolute inset-0">
++@@ -92,7 +63,7 @@
++     <div class="pb-12 md:pb-36">
++       <button
++         class="bg-pink-700 hover:bg-pink-600 active:ring-4 active:ring-pink-500/50 text-lg font-semibold px-8 py-2 rounded-full"
++-        on:click={() => installationEl.scrollIntoView({ behavior: "smooth" })}
+++        on:click={() => sharingEl.scrollIntoView({ behavior: "smooth" })}
++       >
++         Get Started
++       </button>
++@@ -152,53 +123,15 @@
++       </div>
++     </div>
++ 
++-    <h2 bind:this={installationEl} class="mt-40 mb-16">
++-      Get started in <span class="title-gradient">two quick steps</span>
+++    <h2 bind:this={sharingEl} class="mt-40 mb-12">
+++      Share your <span class="title-gradient">terminal</span>
++     </h2>
++ 
++-    <div
++-      class="mx-auto max-w-screen-lg grid lg:grid-cols-2 gap-16 lg:text-center mb-12 text-lg text-gray-300"
++-    >
++-      <div class="space-y-6">
++-        <h3 class="step-heading">
++-          <span class="pill mr-3">1</span> Install the CLI
++-        </h3>
++-        <p class="text-gray-400">
++-          Get the <code>sshx</code> CLI by running this in your terminal. It's tiny
++-          and downloads in seconds (3 MB).
++-        </p>
++-        <div class="flex flex-col items-start text-base">
++-          <div class="flex rounded-t text-sm bg-gray-900">
++-            {#each installs as method}
++-              <button
++-                class="px-2 py-1 border-l border-t last:border-r border-gray-500 first:rounded-tl last:rounded-tr"
++-                class:bg-gray-700={selectedInstall === method}
++-                on:click={() => (selectedInstall = method)}
++-              >
++-                {method.title}
++-              </button>
++-            {/each}
++-          </div>
++-          <pre class="rounded-b rounded-r w-full">{selectedInstall.steps}</pre>
++-        </div>
++-
++-        <p class="text-gray-400">
++-          You can also build it <a
++-            target="_blank"
++-            rel="noreferrer"
++-            class="underline underline-offset-2 text-gray-300"
++-            href="https://github.com/ekzhang/sshx">from source</a
++-          >, if you'd like.
++-        </p>
++-      </div>
+++    <div class="mx-auto max-w-screen-lg lg:text-center mb-12 text-lg">
++       <div class="space-y-6">
++-        <h3 class="step-heading">
++-          <span class="pill mr-3">2</span> Share your terminal
++-        </h3>
++-
++         <p class="text-gray-400">Run this command in your favorite terminal.</p>
++ 
++-        <pre class="rounded">sshx</pre>
+++				<pre class="rounded">sshx --server {$page.url.origin}</pre>
++ 
++         <p class="text-gray-400">
++           This kicks off a live, encrypted session. Open the link in your web
++@@ -206,25 +139,6 @@
++         </p>
++       </div>
++     </div>
++-
++-    <hr class="mt-40 mb-12" />
++-
++-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6">
++-      {#each socials as social}
++-        <a
++-          target="_blank"
++-          rel="noreferrer"
++-          href={social.href}
++-          class="border border-gray-700 hover:bg-gray-900 transition-colors p-4 text-center text-lg font-medium rounded-lg"
++-        >
++-          {social.title}
++-        </a>
++-      {/each}
++-    </div>
++-
++-    <p class="mb-12 text-center text-gray-400">
++-      open source, &copy; Eric Zhang 2023
++-    </p>
++   </main>
++ </div>
++ 
++@@ -250,10 +164,6 @@
++     @apply bg-gray-900 p-3 whitespace-pre-wrap border border-gray-500;
++   }
++ 
++-  hr {
++-    @apply mx-auto md:w-1/2 border-gray-800;
++-  }
++-
++   .title-gradient {
++     @apply text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-blue-500;
++   }
++@@ -296,13 +206,4 @@
++   .feature-icon {
++     @apply inline-block p-3 rounded-full mb-3 shadow-md border border-gray-600;
++   }
++-
++-  .step-heading {
++-    @apply text-2xl text-gray-200 font-semibold flex items-center md:justify-center;
++-  }
++-
++-  .pill {
++-    @apply flex justify-center items-center w-7 h-7 rounded-full;
++-    @apply text-base font-normal border border-current;
++-  }
++ </style>
++-- 
++2.42.0

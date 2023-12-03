@@ -1,16 +1,17 @@
-From: "kallistoteles" <kallistoteles@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/thinkfan: restart on failure
-Date: Sun, 03 Dec 2023 08:06:02 +0000
-Message-ID: <271376.c1837403142@nixpkgs.nixlore.dev>
-In-Reply-To: <271376@nixpkgs.nixlore.dev>
-References: <271376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revup: init at 0.2.1
+Date: Sun, 03 Dec 2023 08:16:22 +0000
+Message-ID: <271356.r1761154660@nixpkgs.nixlore.dev>
+In-Reply-To: <271356@nixpkgs.nixlore.dev>
+References: <271356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271376#issuecomment-1837403142
-X-GitHub-Login: kallistoteles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271356#pullrequestreview-1761154660
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, @jian-lin does it look better?
-(also, I have been to Nanjing multiple times, I love the city)
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

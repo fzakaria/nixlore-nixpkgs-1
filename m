@@ -1,15 +1,15 @@
-From: "isiko" <isiko@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pipewire Microphone detected but no Sound recieved
-Date: Sun, 03 Dec 2023 12:17:05 +0000
-Message-ID: <271847.c1837463470@nixpkgs.nixlore.dev>
-In-Reply-To: <271847@nixpkgs.nixlore.dev>
-References: <271847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nv-codec-headers: 12.0.16.0 -> 12.1.14.0 ;ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1;
+Date: Sun, 03 Dec 2023 12:20:09 +0000
+Message-ID: <271837.closed.1701606009@nixpkgs.nixlore.dev>
+In-Reply-To: <271837@nixpkgs.nixlore.dev>
+References: <271837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271847#issuecomment-1837463470
-X-GitHub-Login: isiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271837
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have an Internal Mic and a Scarlet Solo Audio interface. Both are recognized in Applications, both don't give me sound data
+Closed without merging.

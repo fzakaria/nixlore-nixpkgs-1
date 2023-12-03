@@ -1,47 +1,60 @@
-From: "emilylange" <git@emilylange.de>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] grafana-agent: 0.38.0 -> 0.38.1
-Date: Sun, 03 Dec 2023 15:36:00 +0000
-Message-ID: <271888.patch.b8617c69c0c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] gcc11: drop AVR patch on Darwin (no longer needed)
+Date: Sun, 03 Dec 2023 15:36:01 +0000
+Message-ID: <271888.patch.db20831951ce@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/b8617c69c0c0d2f5a687a05b7415dc840638bf5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/db20831951cebae92b8e630b61bf5ca3c1bdad11
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grafana/agent/releases/tag/v0.38.1
-https://github.com/grafana/agent/blob/v0.38.1/CHANGELOG.md
-diff: https://github.com/grafana/agent/compare/v0.38.0...v0.38.1
-
-Fixes CVE-2023-47108.
 ---
- pkgs/servers/monitoring/grafana-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../gcc/patches/11/avr-gcc-11.3-darwin.patch  | 20 -------------------
+ .../compilers/gcc/patches/default.nix         |  3 ---
+ 2 files changed, 23 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/patches/11/avr-gcc-11.3-darwin.patch
 
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index 18af89b946b0..96487015df8c 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -14,16 +14,16 @@
+diff --git a/pkgs/development/compilers/gcc/patches/11/avr-gcc-11.3-darwin.patch b/pkgs/development/compilers/gcc/patches/11/avr-gcc-11.3-darwin.patch
+deleted file mode 100644
+index 787862fbcffa..000000000000
+--- a/pkgs/development/compilers/gcc/patches/11/avr-gcc-11.3-darwin.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+---- a/gcc/config/avr/avr.c	2022-10-08 19:18:33.000000000 +0200
+-+++ b/gcc/config/avr/avr.patched.c	2022-10-08 19:19:34.000000000 +0200
+-@@ -10196,7 +10196,7 @@
+-    to track need of __do_copy_data.  */
+- 
+- static void
+--avr_output_data_section_asm_op (const void *data)
+-+avr_output_data_section_asm_op (const char *data)
+- {
+-   avr_need_copy_data_p = true;
+- 
+-@@ -10209,7 +10209,7 @@
+-    to track need of __do_clear_bss.  */
+- 
+- static void
+--avr_output_bss_section_asm_op (const void *data)
+-+avr_output_bss_section_asm_op (const char *data)
+- {
+-   avr_need_clear_bss_p = true;
+- 
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+index 9eda241f6d3a..32938be376d9 100644
+--- a/pkgs/development/compilers/gcc/patches/default.nix
++++ b/pkgs/development/compilers/gcc/patches/default.nix
+@@ -175,9 +175,6 @@ in
  
- buildGoModule rec {
-   pname = "grafana-agent";
--  version = "0.38.0";
-+  version = "0.38.1";
+ ## gcc 11.0 and older ##############################################################################
  
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "agent";
-     rev = "v${version}";
--    hash = "sha256-lXjtKZJNkYffizNiX+rrRVu94mr+WXnsKKpEaLdd2Rs=";
-+    hash = "sha256-caqJE92yEzqU/UQS7Cgxe+4+wGqBqPshhhPAyPP2WPQ=";
-   };
+-# https://github.com/osx-cross/homebrew-avr/issues/280#issuecomment-1272381808
+-++ optional (is11 && stdenv.isDarwin && targetPlatform.isAvr) ./avr-gcc-11.3-darwin.patch
+-
+ # libgcc’s `configure` script misdetects aarch64-darwin, resulting in an invalid deployment target.
+ ++ optional (is11 && stdenv.isDarwin && stdenv.isAarch64) ./11/libgcc-aarch64-darwin-detection.patch
  
--  vendorHash = "sha256-+6ReDdjCHED8kYVt7WSUFT+Gsmg+AIyS3oIfj2kTCGo=";
-+  vendorHash = "sha256-aN/vIBbezieMhWG/czwXxx+/M40mDySZmM8pxVVs3Vs=";
-   proxyVendor = true; # darwin/linux hash mismatch
- 
-   frontendYarnOfflineCache = fetchYarnDeps {

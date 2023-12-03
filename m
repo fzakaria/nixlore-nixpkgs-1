@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aba: 0.7.1 -> 0.8.0
-Date: Sun, 03 Dec 2023 11:09:41 +0000
-Message-ID: <265937.merged.1701601781@nixpkgs.nixlore.dev>
-In-Reply-To: <265937@nixpkgs.nixlore.dev>
-References: <265937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshx: init at unstable-2023-11-04
+Date: Sun, 03 Dec 2023 23:32:46 +0000
+Message-ID: <265822.c1837638275@nixpkgs.nixlore.dev>
+In-Reply-To: <265822@nixpkgs.nixlore.dev>
+References: <265822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265937
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265822#issuecomment-1837638275
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4af3336ebd36388c5888f01bfd7ec1611c85146f.
+> I already tried selfhosting, but gave up after weird issues with gRPC and nginx :/
+
+check out https://github.com/NixOS/nixpkgs/pull/271881 and https://github.com/NixOS/nixpkgs/pull/271948 :^)

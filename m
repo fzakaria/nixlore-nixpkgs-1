@@ -1,37 +1,41 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] python3Packages.psutil: specify stdenv with bulidPython*.override
-Date: Sun, 03 Dec 2023 23:25:10 +0000
-Message-ID: <271947.patch.8df37973b0be@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python3Packages.mapnik: drop the buildPython* argument stdenv
+Date: Sun, 03 Dec 2023 23:25:11 +0000
+Message-ID: <271947.patch.0779bb14ba47@nixpkgs.nixlore.dev>
 In-Reply-To: <271947@nixpkgs.nixlore.dev>
 References: <271947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271947/commits/8df37973b0bee310d57c59f7695e87d34f35fb49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271947/commits/0779bb14ba4739f3179a14cd2ead7ac79fa75d73
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/psutil/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/python-mapnik/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index 0292027a607b..0ec2f47a241c 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -11,13 +11,11 @@
-   pythonOlder,
+diff --git a/pkgs/development/python-modules/python-mapnik/default.nix b/pkgs/development/python-modules/python-mapnik/default.nix
+index 33770c3d8291..34f06a3177b7 100644
+--- a/pkgs/development/python-modules/python-mapnik/default.nix
++++ b/pkgs/development/python-modules/python-mapnik/default.nix
+@@ -27,6 +27,9 @@
+   sparsehash,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage.override { inherit stdenv; } rec {
-   pname = "psutil";
-   version = "6.1.1";
-   pyproject = true;
++let
++  stdenv = python.stdenv;
++in
+ buildPythonPackage rec {
+   pname = "python-mapnik";
+   version = "3.0.16-unstable-2024-02-22";
+@@ -53,8 +56,6 @@ buildPythonPackage rec {
+     ./python-mapnik_std_optional.patch
+   ];
  
--  inherit stdenv;
+-  stdenv = python.stdenv;
 -
-   disabled = pythonOlder "3.7";
+   build-system = [ setuptools ];
  
-   src = fetchPypi {
+   nativeBuildInputs = [

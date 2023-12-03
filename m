@@ -1,24 +1,23 @@
-From: "puetzk" <puetzk@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt6.qtmultimedia: Enable ffmpeg/VAAPI backend
-Date: Sun, 03 Dec 2023 23:17:51 +0000
-Message-ID: <271922.rc1413231975@nixpkgs.nixlore.dev>
-In-Reply-To: <271922.rc1413201379@nixpkgs.nixlore.dev>
-References: <271922@nixpkgs.nixlore.dev> <271922.rc1413201379@nixpkgs.nixlore.dev>
+Subject: Re: rocm-runtime is still using gcc, is about to become broken by gcc13
+Date: Sun, 03 Dec 2023 23:18:11 +0000
+Message-ID: <271943.c1837633935@nixpkgs.nixlore.dev>
+In-Reply-To: <271943@nixpkgs.nixlore.dev>
+References: <271943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271922#discussion_r1413231975
-X-GitHub-Login: puetzk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271943#issuecomment-1837633935
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -50,3 +50,6 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
->    - New instances of Gitea using MySQL now ignore the `[database].CHARSET` config option and always use the `utf8mb4` charset, existing instances should migrate via the `gitea doctor convert` CLI command.
->  
->  - The `hardware.pulseaudio` module now sets permission of pulse user home directory to 755 when running in "systemWide" mode. It fixes [issue 114399](https://github.com/NixOS/nixpkgs/issues/114399).
-> +
-> +- QtMultimedia has changed its default backend to `QT_MEDIA_BACKEND=ffmpeg` (previously `gstreamer` on Linux or `darwin` on MacOS).
-> +  The previous native backends remain available but are now minimally maintained. Refer to [upstream documentation](https://doc.qt.io/qt-6/qtmultimedia-index.html#ffmpeg-as-the-default-backend) for further details about each platform.
+>you guys think you're using only clang, but in fact you're not.
 
-easy enough to use an override in the case I cared about. If there isn't actually much moving toward Qt6 until 24.05 that's a sane reason to leave well enough alone.
+Unfortunately, I'm aware. I was working on making ``rocmPackages`` use only libc/libcxx/etc, but it's rather WIP.
+
+>I tried to do this, but it's far from clear where this needs to be done.
+
+It's likely all the way to the root - ROCm LLVM. It has a GCC backend which is used.
+
+Any chance you could give me the error log for ``rocm-runtime`` so I don't have to rebuild ROCm LLVM and a bunch of other stuff?

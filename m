@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapper: 0.10.6 -> 0.10.7
-Date: Sun, 03 Dec 2023 09:47:21 +0000
-Message-ID: <271833.patch.839fe5f25f48@nixpkgs.nixlore.dev>
-In-Reply-To: <271833@nixpkgs.nixlore.dev>
-References: <271833@nixpkgs.nixlore.dev>
+Subject: nixos: fwupd-refresh doesn't wait for network
+Date: Sun, 03 Dec 2023 09:54:35 +0000
+Message-ID: <271834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271833/commits/839fe5f25f489f0ac729cd7d3501d9fcd8a89e44
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271834
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/snapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/misc/snapper/default.nix b/pkgs/tools/misc/snapper/default.nix
-index 865bd0eb8077..dd50b9a04089 100644
---- a/pkgs/tools/misc/snapper/default.nix
-+++ b/pkgs/tools/misc/snapper/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snapper";
--  version = "0.10.6";
-+  version = "0.10.7";
- 
-   src = fetchFromGitHub {
-     owner = "openSUSE";
-     repo = "snapper";
-     rev = "v${version}";
--    sha256 = "sha256-tKxjzJ69wr48QQEgYLp7G6aOqxs9CCUiTHV1kaRCiHM=";
-+    sha256 = "sha256-ELhWVimZWKaHL/PK7HtALKCTmzjcZN2ScDS0yOX3lVs=";
-   };
- 
-   strictDeps = true;
+Occasionally, on waking my computer from suspend, the `fwupd-refresh` systemd service fails with the following error:
+
+```
+failed to download file: Could not resolve host: cdn.fwupd.org
+```
+
+~Maybe it's as simple as adding a dependency on `network-online.target`, but I don't know if that behaves correctly on wake.~ The unit already has that.
+
+### Steps To Reproduce
+
+Not 100% reproducible. Suspend your computer for long enough for the `fwupd-refresh.timer` to go off, then wake it up.
+
+### Notify maintainers
+
+@peterhoeg https://github.com/NixOS/nixpkgs/pull/261993
+
+### Priorities
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271834

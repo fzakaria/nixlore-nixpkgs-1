@@ -1,38 +1,40 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eartag: add appstream build input
-Date: Sun, 03 Dec 2023 08:03:17 +0000
-Message-ID: <271822.patch.87798ce2c96f@nixpkgs.nixlore.dev>
-In-Reply-To: <271822@nixpkgs.nixlore.dev>
-References: <271822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matlab-language-server: init at 1.1.6
+Date: Sun, 03 Dec 2023 08:06:06 +0000
+Message-ID: <271823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271822/commits/87798ce2c96feff984e65b087eb8fde95cd17147
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271823
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/eartag/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/eartag/default.nix b/pkgs/applications/audio/eartag/default.nix
-index 5b431179406d..02c1b7e8bf22 100644
---- a/pkgs/applications/audio/eartag/default.nix
-+++ b/pkgs/applications/audio/eartag/default.nix
-@@ -10,6 +10,7 @@
- , glib
- , gobject-introspection
- , desktop-file-utils
-+, appstream
- , appstream-glib
- , gtk4
- , librsvg
-@@ -41,6 +42,7 @@ python3Packages.buildPythonApplication rec {
-     ninja
-     glib
-     desktop-file-utils
-+    appstream
-     appstream-glib
-     pkg-config
-     gettext
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271823
+base-commit: 48d38a834f33f45ab5cf6fd67b177b68cfaf6723

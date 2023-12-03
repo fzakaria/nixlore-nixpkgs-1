@@ -1,43 +1,61 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python311Packages.es-client: 8.10.3 -> 8.11.0
-Date: Sun, 03 Dec 2023 15:35:36 +0000
-Message-ID: <271888.patch.64ceb7ef3fb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] luddite: 1.0.2 -> 1.0.3
+Date: Sun, 03 Dec 2023 15:35:37 +0000
+Message-ID: <271888.patch.ecdfa2f4c7f3@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/64ceb7ef3fb42c89c83fb0496d5942cd69f2868d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/ecdfa2f4c7f3374ad695298258e42e85d2bc95b3
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/untergeek/es_client/compare/refs/tags/v8.10.3...v8.11.0
-
-Changelog: https://github.com/untergeek/es_client/releases/tag/v8.11.0
 ---
- pkgs/development/python-modules/es-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/luddite/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/es-client/default.nix b/pkgs/development/python-modules/es-client/default.nix
-index e0a88d607c5b..7c72732f7499 100644
---- a/pkgs/development/python-modules/es-client/default.nix
-+++ b/pkgs/development/python-modules/es-client/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/luddite/default.nix b/pkgs/development/python-modules/luddite/default.nix
+index 26570a1540b6..e70493e750c0 100644
+--- a/pkgs/development/python-modules/luddite/default.nix
++++ b/pkgs/development/python-modules/luddite/default.nix
+@@ -1,31 +1,31 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, setuptools
++, packaging
+ , pytestCheckHook
+-, pytest-socket
+ , pytest-mock
+ }:
  
  buildPythonPackage rec {
-   pname = "es-client";
--  version = "8.10.3";
-+  version = "8.11.0";
-   format = "pyproject";
+   pname = "luddite";
+-  version = "1.0.2";
++  version = "1.0.3";
  
-   disabled = pythonOlder "3.7";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "untergeek";
-     repo = "es_client";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-EvE40HLNKYl38PZ2bShAhFCsX3DMYsMmusUTcAql9b4=";
-+    hash = "sha256-VsHpWe37/CZvGm3PqVq4mJCBA9juvOD9FLmDeW8OjiM=";
+   src = fetchFromGitHub {
+     owner = "jumptrading";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "8/7uwO5HLhyXYt+T6VUO/O7TN9+FfRlT8y0r5+CJ/l4=";
++    hash = "sha256-JXIM7/5LO95oabM16GwAt3v3a8uldGpGXDWmVic8Ins=";
    };
  
-   pythonRelaxDeps = true;
+   postPatch = ''
+     substituteInPlace pytest.ini \
+-      --replace "--cov=luddite --cov-report=html --cov-report=term --no-cov-on-fail" ""
++      --replace "--cov=luddite --cov-report=html --cov-report=term --no-cov-on-fail" "" \
++      --replace "--disable-socket" ""
+   '';
+ 
+-  propagatedBuildInputs = [ setuptools ];
++  propagatedBuildInputs = [ packaging ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook pytest-socket pytest-mock ];
++  nativeCheckInputs = [ pytestCheckHook pytest-mock ];
+   pythonImportsCheck = [ "luddite" ];
+ 
+   meta = with lib; {

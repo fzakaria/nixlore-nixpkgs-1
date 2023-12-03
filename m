@@ -1,27 +1,23 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openseachest: 23.03.1 -> 23.12
-Date: Sun, 03 Dec 2023 20:29:24 +0000
-Message-ID: <271825.r1761361447@nixpkgs.nixlore.dev>
-In-Reply-To: <271825@nixpkgs.nixlore.dev>
-References: <271825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.18.2 -> 1.20.0
+Date: Sun, 03 Dec 2023 20:34:37 +0000
+Message-ID: <271750.r1761362074@nixpkgs.nixlore.dev>
+In-Reply-To: <271750@nixpkgs.nixlore.dev>
+References: <271750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271825#pullrequestreview-1761361447
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271750#pullrequestreview-1761362074
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Basic functions work
+Result of `nixpkgs-review pr 271750` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-# ./result/bin/openSeaChest_Basics -i -d /dev/sda | grep Temperature
-        Temperature Data:
-                Current Temperature (C): 32
-                Highest Temperature (C): 44
-                Lowest Temperature (C): 0
-```
+  1 package built:
 
-Reviewed-by: justinas <justinas@users.noreply.github.com>
+- istioctl
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

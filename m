@@ -1,29 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matlab-language-server: init at 1.1.6
-Date: Sun, 03 Dec 2023 10:43:12 +0000
-Message-ID: <271823.rc1413045210@nixpkgs.nixlore.dev>
-In-Reply-To: <271823.rc1413041309@nixpkgs.nixlore.dev>
-References: <271823@nixpkgs.nixlore.dev> <271823.rc1413041309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunvox: 2.1c -> 2.1.1c
+Date: Sun, 03 Dec 2023 10:43:42 +0000
+Message-ID: <271789.rc1413045316@nixpkgs.nixlore.dev>
+In-Reply-To: <271789.rc1413009646@nixpkgs.nixlore.dev>
+References: <271789@nixpkgs.nixlore.dev> <271789.rc1413009646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271823#discussion_r1413045210
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271789#discussion_r1413045316
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matlab-language-server/package.nix b/pkgs/by-name/ma/matlab-language-server/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/applications/audio/sunvox/default.nix b/pkgs/applications/audio/sunvox/default.nix
+> @@ -13,11 +13,11 @@ let
 > [...]
-> +
-> +  npmBuildScript = "package";
-> +
-> +  meta = {
-> +    description = "Language Server for MATLAB® code";
-> +    homepage = "https://github.com/mathworks/MATLAB-language-server";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ doronbehar ];
+>    pname = "SunVox";
+> -  version = "2.1c";
+> +  version = "2.1.1c";
+>  
+>    src = fetchurl {
+>      url = "https://www.warmplace.ru/soft/sunvox/sunvox-${version}.zip";
+> -    sha256 = "sha256-yPVcbtlAVbO9uMsFlfZ51T408hA1VPJAI+R+Jdjcyjw=";
+> +    sha256 = "sha256-LfBQ/f2X75bcqLp39c2tdaSlDm+E73GUvB68XFqiicw=";
 
-> mainProgram
-
-Done, thanks.
+sure

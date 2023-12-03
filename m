@@ -1,41 +1,36 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] rsibreak: use kde mirror, switch to pname+version
-Date: Sun, 03 Dec 2023 15:35:21 +0000
-Message-ID: <271888.patch.a45059f3d561@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] panoply: 5.2.10 -> 5.3.0
+Date: Sun, 03 Dec 2023 15:35:22 +0000
+Message-ID: <271888.patch.b61a26fa0e34@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/a45059f3d561f4fe0ef0c9994ddf97c03c412daf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/b61a26fa0e346671071675352b9f0c0575f3f80b
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/rsibreak/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/panoply/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/rsibreak/default.nix b/pkgs/applications/misc/rsibreak/default.nix
-index 9f765793dc9a..eb0944fd2a03 100644
---- a/pkgs/applications/misc/rsibreak/default.nix
-+++ b/pkgs/applications/misc/rsibreak/default.nix
-@@ -4,15 +4,12 @@
-   knotifyconfig, kidletime, kwindowsystem, ktextwidgets, kcrash
- }:
+diff --git a/pkgs/tools/misc/panoply/default.nix b/pkgs/tools/misc/panoply/default.nix
+index 5a333a38a4bc..0f6471c322c7 100644
+--- a/pkgs/tools/misc/panoply/default.nix
++++ b/pkgs/tools/misc/panoply/default.nix
+@@ -2,11 +2,11 @@
  
--let
-+mkDerivation rec {
-   pname = "rsibreak";
--  version = "0.12";
--  revision = ".13";
--in mkDerivation rec {
--  name = "rsibreak-${version}${revision}";
-+  version = "0.12.13";
+ stdenvNoCC.mkDerivation rec {
+   pname = "panoply";
+-  version = "5.2.10";
++  version = "5.3.0";
  
    src = fetchurl {
--    url = "https://download.kde.org/stable/${pname}/${version}/${name}.tar.xz";
-+    url = "mirror://kde/stable/rsibreak/${version}/rsibreak-${version}.tar.xz";
-     sha256 = "N0C+f788fq5yotSC54H2K4WDc6PnGi8Nh/vXL4v0fxo=";
+     url = "https://www.giss.nasa.gov/tools/panoply/download/PanoplyJ-${version}.tgz";
+-    sha256 = "sha256-en/CAmk9Rj2MrUF5vfsZu1fUDJFaAifL7PYgUT3Uu8k=";
++    sha256 = "sha256-UU+CVLUSysDercLvPzDwO0f+w0DNgHmQ/JrC/MJ7Qtg=";
    };
  
+   nativeBuildInputs = [ makeWrapper ];

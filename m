@@ -1,46 +1,91 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] scrcpy: 2.2 -> 2.3.1
-Date: Sun, 03 Dec 2023 15:35:55 +0000
-Message-ID: <271888.patch.1c0851c453f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] revup: init at 0.2.1
+Date: Sun, 03 Dec 2023 15:35:56 +0000
+Message-ID: <271888.patch.43d0502b96b6@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/1c0851c453f72562b2388aa21d1074d0e880f416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/43d0502b96b6ad2af5cb04ade44734462b70afd1
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/scrcpy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/re/revup/package.nix | 66 +++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/re/revup/package.nix
 
-diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
-index 8630cc859917..a1c8fb43c20f 100644
---- a/pkgs/misc/scrcpy/default.nix
-+++ b/pkgs/misc/scrcpy/default.nix
-@@ -16,12 +16,12 @@
- }:
- 
- let
--  version = "2.2";
-+  version = "2.3.1";
-   prebuilt_server = fetchurl {
-     name = "scrcpy-server";
-     inherit version;
-     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
--    hash = "sha256-yFxKqEMF77aRFc1JehIOvdECWJk7TPEjqCRbPZnUmHQ=";
-+    hash = "sha256-9oFIIvwwinpTLyU0hckDgYPGKWpsXfRwqeODtPjnYFs=";
-   };
- in
- stdenv.mkDerivation rec {
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     owner = "Genymobile";
-     repo = "scrcpy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2/IsDZJAtERs2AG6J4LR/ffy4XYmaj0KeSwZLQ849Lc=";
-+    hash = "sha256-RM29WjzsYnn26x/Xr2RKp0p87/v+Jl8skEcAwxhZEtU=";
-   };
- 
-   #   display.c: When run without a hardware accelerator, this allows the command to continue working rather than failing unexpectedly.
+diff --git a/pkgs/by-name/re/revup/package.nix b/pkgs/by-name/re/revup/package.nix
+new file mode 100644
+index 000000000000..2aacb3ce5670
+--- /dev/null
++++ b/pkgs/by-name/re/revup/package.nix
+@@ -0,0 +1,66 @@
++{ lib
++, stdenv
++, python3
++, fetchPypi
++}:
++
++let
++  pname = "revup";
++  version = "0.2.1";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-EaBI414m5kihuaOkaHYAzvVxeJCgMIh9lD0JnCeVdZM=";
++  };
++in
++python3.pkgs.buildPythonPackage {
++  inherit pname version src;
++
++  nativeBuildInputs = with python3.pkgs; [
++    pip
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    aiohttp
++    aiosignal
++    async-lru
++    async-timeout
++    charset-normalizer
++    multidict
++    requests
++    rich
++    yarl
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytest
++  ];
++
++  meta = {
++    homepage = "https://github.com/Skydio/revup";
++    description = " Revolutionary github tools";
++    longDescription = ''
++      Revup provides command-line tools that allow developers to iterate faster
++      on parallel changes and reduce the overhead of creating and maintaining
++      code reviews.
++
++      Features:
++
++      - Revup creates multiple independent chains of branches for you in the
++        background and without touching your working tree. It then creates and
++        manages github pull requests for all those branches.
++      - Pull requests target the actual base branch and can be merged manually
++        or by continuous integration
++      - Rebase detection saves time and continuous integration cost by not
++        re-pushing if the patch hasn't changed
++      - Adds reviewers, labels, and creates drafts all from the commit text
++      - Adds auto-updating "review graph" and "patchsets" elements to make pull
++        requests easier to navigate revup amend and revup restack save time by
++        replacing slow rebases
++    '';
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    mainProgram = "revup";
++  };
++}

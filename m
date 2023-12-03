@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.txtorcon: 23.5.0 -> 23.11.0
-Date: Sun, 03 Dec 2023 07:27:32 +0000
-Message-ID: <268952.merged.1701588452@nixpkgs.nixlore.dev>
-In-Reply-To: <268952@nixpkgs.nixlore.dev>
-References: <268952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxedo-rs: 0.2.3 -> 0.3.0
+Date: Sun, 03 Dec 2023 07:55:33 +0000
+Message-ID: <268559.c1837400848@nixpkgs.nixlore.dev>
+In-Reply-To: <268559@nixpkgs.nixlore.dev>
+References: <268559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268952
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268559#issuecomment-1837400848
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a08523fc7c735cf3de73ef34784bcfd534af5394.
+cc @blitz @gonzaloetjo might be interested in testing this

@@ -1,15 +1,15 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/flood: init
-Date: Sun, 03 Dec 2023 19:59:37 +0000
-Message-ID: <269726.c1837584157@nixpkgs.nixlore.dev>
-In-Reply-To: <269726@nixpkgs.nixlore.dev>
-References: <269726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 1.2.2 -> 1.3.0
+Date: Sun, 03 Dec 2023 20:49:16 +0000
+Message-ID: <269601.c1837595890@nixpkgs.nixlore.dev>
+In-Reply-To: <269601@nixpkgs.nixlore.dev>
+References: <269601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269726#issuecomment-1837584157
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269601#issuecomment-1837595890
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+The other PR got merged (thanks!), closing.

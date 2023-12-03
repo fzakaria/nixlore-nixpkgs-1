@@ -1,27 +1,24 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunvox: 2.1c -> 2.1.1c
-Date: Sun, 03 Dec 2023 10:40:03 +0000
-Message-ID: <271789.rc1413044729@nixpkgs.nixlore.dev>
-In-Reply-To: <271789.rc1413009646@nixpkgs.nixlore.dev>
-References: <271789@nixpkgs.nixlore.dev> <271789.rc1413009646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: 0.38.0 -> 0.38.1
+Date: Sun, 03 Dec 2023 10:40:16 +0000
+Message-ID: <271773.c1837439269@nixpkgs.nixlore.dev>
+In-Reply-To: <271773@nixpkgs.nixlore.dev>
+References: <271773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271789#discussion_r1413044729
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271773#issuecomment-1837439269
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/sunvox/default.nix b/pkgs/applications/audio/sunvox/default.nix
-> @@ -13,11 +13,11 @@ let
-> [...]
->    pname = "SunVox";
-> -  version = "2.1c";
-> +  version = "2.1.1c";
->  
->    src = fetchurl {
->      url = "https://www.warmplace.ru/soft/sunvox/sunvox-${version}.zip";
-> -    sha256 = "sha256-yPVcbtlAVbO9uMsFlfZ51T408hA1VPJAI+R+Jdjcyjw=";
-> +    sha256 = "sha256-LfBQ/f2X75bcqLp39c2tdaSlDm+E73GUvB68XFqiicw=";
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-To-be-fixed in https://github.com/NixOS/nixpkgs/pull/246544 along with abunch of other issues I have with the derivation, is it fine if this just bumps it to fix the build?
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-271773-to-release-23.11 origin/release-23.11
+cd .worktree/backport-271773-to-release-23.11
+git switch --create backport-271773-to-release-23.11
+git cherry-pick -x b8617c69c0c0d2f5a687a05b7415dc840638bf5b
+```

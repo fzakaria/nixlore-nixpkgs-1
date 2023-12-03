@@ -1,27 +1,29 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
-Date: Sun, 03 Dec 2023 20:29:01 +0000
-Message-ID: <271476.rc1413201588@nixpkgs.nixlore.dev>
-In-Reply-To: <271476.rc1413178777@nixpkgs.nixlore.dev>
-References: <271476@nixpkgs.nixlore.dev> <271476.rc1413178777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librenms-agent: init, nixos/librenms-agent: init
+Date: Sun, 03 Dec 2023 20:29:31 +0000
+Message-ID: <271427.rc1413201627@nixpkgs.nixlore.dev>
+In-Reply-To: <271427.patch.5905b7b40d2d@nixpkgs.nixlore.dev>
+References: <271427@nixpkgs.nixlore.dev> <271427.patch.5905b7b40d2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#discussion_r1413201588
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271427#discussion_r1413201627
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hare/001-tzdata.patch b/pkgs/by-name/ha/hare/001-tzdata.patch
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/by-name/li/librenms-agent/package.nix b/pkgs/by-name/li/librenms-agent/package.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> + def LOCALTIME_PATH: str = "/etc/localtime";
-> +-def ZONEINFO_PREFIX: str = "/usr/share/zoneinfo/";
-> ++def ZONEINFO_PREFIX: str = "@tzdata@/share/zoneinfo/";
+> +stdenv.mkDerivation {
+> +  pname = "librenms-agent";
+> +  version = "1.2.6b5";
 > +
-> + // The filepath of the system's "leap-seconds.list" file, which contains UTC/TAI
-> + // leap second data.
-> +-export def UTC_LEAPSECS_FILE: str = "/usr/share/zoneinfo/leap-seconds.list";
-> ++export def UTC_LEAPSECS_FILE: str = "@tzdata@/share/zoneinfo/leap-seconds.list";
+> +  src = fetchFromGitHub {
+> +    owner = "librenms";
+> +    repo = "librenms-agent";
+> +    # upstream provides no visible releases/tags
 
-Changed this PR to draft until https://github.com/NixOS/nixpkgs/pull/265124 is merged.
+```suggestion
+    # upstream provides no git tags
+```

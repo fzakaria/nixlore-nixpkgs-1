@@ -1,23 +1,22 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/thinkfan: restart on failure
-Date: Sun, 03 Dec 2023 08:17:50 +0000
-Message-ID: <271376.r1761154868@nixpkgs.nixlore.dev>
-In-Reply-To: <271376@nixpkgs.nixlore.dev>
-References: <271376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildPython*: support fixed-point arguments
+Date: Sun, 03 Dec 2023 08:40:45 +0000
+Message-ID: <271387.rc1413027197@nixpkgs.nixlore.dev>
+In-Reply-To: <271387.rc1412848440@nixpkgs.nixlore.dev>
+References: <271387@nixpkgs.nixlore.dev> <271387.rc1412848440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271376#pullrequestreview-1761154868
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271387#discussion_r1413027197
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
+> @@ -26,6 +26,23 @@
+>  , eggInstallHook
+>  }:
+>  
+> +let
 
-LGTM
-
-It would be better to add more info to the commit message by specifying what settings are added.
-
-I will merge this PR once our CI finishes.
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+It's still relevant because it is used by `pypy2.pkgs.buildPython*`. and that PyPy says that they will continue to support PyPy 2, as RPython (the language they use to implement the PyPy interpreter) is essentially a Python 2 subset.

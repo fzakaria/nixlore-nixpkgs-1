@@ -1,16 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Temporary disable qtile-extras' strava widget tests
-Date: Sun, 03 Dec 2023 21:38:22 +0000
-Message-ID: <271753.c1837607922@nixpkgs.nixlore.dev>
-In-Reply-To: <271753@nixpkgs.nixlore.dev>
-References: <271753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] light: Add `meta.mainProgram`
+Date: Sun, 03 Dec 2023 21:41:30 +0000
+Message-ID: <271902.merged.1701639690@nixpkgs.nixlore.dev>
+In-Reply-To: <271902@nixpkgs.nixlore.dev>
+References: <271902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271753#issuecomment-1837607922
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271902
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thank you for looking into this! I'll take care of the upstream issue, but it would be great if this could get merged and backported in the mean time. I can confirm that this does fix the build problem for now.
-So if you could update the PR to follow the contributing guidelines that would be great!
+Merged into release-23.11 as 3bc119fb097a530e7cb0dbfa13657243e23960f7.

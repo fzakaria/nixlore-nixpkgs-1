@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/guix: init
-Date: Sun, 03 Dec 2023 12:03:44 +0000
-Message-ID: <264331.merged.1701605024@nixpkgs.nixlore.dev>
-In-Reply-To: <264331@nixpkgs.nixlore.dev>
-References: <264331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] powerdns-admin: fix build
+Date: Sun, 03 Dec 2023 15:31:02 +0000
+Message-ID: <264232.c1837516974@nixpkgs.nixlore.dev>
+In-Reply-To: <264232@nixpkgs.nixlore.dev>
+References: <264232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264331
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264232#issuecomment-1837516974
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e81387d5b5c7c46d4ffc44ec0a9f2991ecb1842.
+@ofborg eval

@@ -1,86 +1,40 @@
-From: "PassiveLemon" <lemonl3mn@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] anitopy: init at 2.1.1
-Date: Sun, 03 Dec 2023 15:32:01 +0000
-Message-ID: <271886.patch.6be18c387c86@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python310Packages.gptcache: 0.1.42 -> 0.1.43
+Date: Sun, 03 Dec 2023 15:32:02 +0000
+Message-ID: <271886.patch.52e689197f1e@nixpkgs.nixlore.dev>
 In-Reply-To: <271886@nixpkgs.nixlore.dev>
 References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/6be18c387c86cc7dc4904d02c28c3f746cbf10aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/52e689197f1e59e2612eadab637937b3167dc869
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/anitopy/default.nix        | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- pkgs/top-level/python-packages.nix            |  4 +++
- 3 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/anitopy/default.nix
+ pkgs/development/python-modules/gptcache/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/anitopy/default.nix b/pkgs/development/python-modules/anitopy/default.nix
-new file mode 100644
-index 000000000000..313f9631154e
---- /dev/null
-+++ b/pkgs/development/python-modules/anitopy/default.nix
-@@ -0,0 +1,26 @@
-+{ lib,
-+  buildPythonPackage,
-+  fetchFromGitHub
-+}:
-+buildPythonPackage rec {
-+  pname = "anitopy";
-+  version = "2.1.1";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "igorcmoura";
-+    repo = "anitopy";
-+    rev = "v${version}";
-+    hash = "sha256-xXEf7AJKg7grDmkKfFuC4Fk6QYFJtezClyfA3vq8TfQ=";
-+  };
-+
-+  pythonImportsCheck = [ "anitopy" ];
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    description = "Python library for parsing anime video filenames";
-+    homepage = "https://github.com/igorcmoura/anitopy";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ passivelemon ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 274e3bc36e98..b55bb7b37463 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -42132,4 +42132,6 @@ with pkgs;
-   mdhtml = callPackage ../tools/text/mdhtml { };
+diff --git a/pkgs/development/python-modules/gptcache/default.nix b/pkgs/development/python-modules/gptcache/default.nix
+index ea2c09eed4a3..ce04d7df2273 100644
+--- a/pkgs/development/python-modules/gptcache/default.nix
++++ b/pkgs/development/python-modules/gptcache/default.nix
+@@ -11,7 +11,7 @@
  
-   insulator2 = callPackage ../applications/misc/insulator2 {};
-+
-+  animdl = python3Packages.callPackage ../applications/video/animdl { };
- }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7c037664c4ac..96f3f67cd8ed 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -516,6 +516,8 @@ self: super: with self; {
+ buildPythonPackage rec {
+   pname = "gptcache";
+-  version = "0.1.42";
++  version = "0.1.43";
+   format = "setuptools";
  
-   amqtt = callPackage ../development/python-modules/amqtt { };
+   disabled = pythonOlder "3.8.1";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "zilliztech";
+     repo = "GPTCache";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-rrPs5ZwBooltVcvrs4AHObx69xmZ8F+IP/lJGPVTNXY=";
++    hash = "sha256-EDsHzl55j4sehbKk0/be+WOl83f1/7zPLvPyzKnTBP4=";
+   };
  
-+  anchor-kr = callPackage ../development/python-modules/anchor-kr { };
-+
-   ancp-bids = callPackage ../development/python-modules/ancp-bids { };
- 
-   android-backup = callPackage ../development/python-modules/android-backup { };
-@@ -538,6 +540,8 @@ self: super: with self; {
- 
-   aniso8601 = callPackage ../development/python-modules/aniso8601 { };
- 
-+  anitopy = callPackage ../development/python-modules/anitopy { };
-+
-   annexremote = callPackage ../development/python-modules/annexremote { };
- 
-   annotated-types = callPackage ../development/python-modules/annotated-types { };
+   propagatedBuildInputs = [

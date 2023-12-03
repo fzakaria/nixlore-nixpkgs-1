@@ -1,27 +1,15 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linien: init at 1.0.0
-Date: Sun, 03 Dec 2023 16:24:38 +0000
-Message-ID: <269358.rc1413149528@nixpkgs.nixlore.dev>
-In-Reply-To: <269358.rc1411930004@nixpkgs.nixlore.dev>
-References: <269358@nixpkgs.nixlore.dev> <269358.rc1411930004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
+Date: Sun, 03 Dec 2023 16:33:27 +0000
+Message-ID: <269444.c1837532459@nixpkgs.nixlore.dev>
+In-Reply-To: <269444@nixpkgs.nixlore.dev>
+References: <269444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#discussion_r1413149528
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#issuecomment-1837532459
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/linien-common/default.nix b/pkgs/development/python-modules/linien-common/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +, rpyc
-> +, scipy
-> +, callPackage
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "linien-common";
-> +  version = "0.8.0";
-
-Built with `preBuild` flag.
+Opening, applying filters and exporting worked. Thank you for your work!!

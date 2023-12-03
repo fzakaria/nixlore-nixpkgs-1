@@ -1,15 +1,18 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.venafi_venafi: 0.24.2 -> 0.25.0
-Date: Sat, 12 Dec 2026 16:56:19 +0000
-Message-ID: <601426.patch.e1ace2a453ae@nixpkgs.nixlore.dev>
-In-Reply-To: <601426@nixpkgs.nixlore.dev>
-References: <601426@nixpkgs.nixlore.dev>
+Subject: corretto19 has wrong `meta.position` (maybe related to usage of `overrideAttrs`?)
+Date: Sun, 03 Dec 2023 18:00:11 +0000
+Message-ID: <272142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601426/commits/e1ace2a453ae2ae492f872368be771ff5a3ad01d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272142
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e1ace2a453ae2ae492f872368be771ff5a3ad01d is not available, so this message has no patch.]
+As of today, this search https://search.nixos.org/packages?channel=unstable&show=corretto19&from=0&size=50&sort=relevance&type=packages&query=corretto yields 3 items for Corretto.  The "Source"-buttons for ~~all~~some of them point to OpenJDK even though the package is Corretto.
+
+Corretto has been added [recently](https://github.com/NixOS/nixpkgs/pull/263736) and is based on the corresponding OpenJDK version (using [overrideAttr](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/compilers/corretto/mk-corretto.nix#L25C5-L25C18)). At a first glance, the the usage of `overrideAttr` looks like the issue. However, when searching for [htop ](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=htop), the "Source"-button for `htop-vim` correctly points to `htop-vim.nix` eventhough the latter also uses `overrideAttr`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272142

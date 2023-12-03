@@ -1,19 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oni2: remove
-Date: Sun, 03 Dec 2023 11:22:24 +0000
-Message-ID: <269322.c1837449237@nixpkgs.nixlore.dev>
-In-Reply-To: <269322@nixpkgs.nixlore.dev>
-References: <269322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libplacebo: 5.264.1 -> 6.338.1
+Date: Sun, 03 Dec 2023 12:27:41 +0000
+Message-ID: <269415.r1761203057@nixpkgs.nixlore.dev>
+In-Reply-To: <269415@nixpkgs.nixlore.dev>
+References: <269415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269322#issuecomment-1837449237
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269415#pullrequestreview-1761203057
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
+From the ffmpeg side, this LGTM.
 
-- oni2
+Could you provide a little example of how you tested this?
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

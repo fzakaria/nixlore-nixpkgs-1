@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pywalfox-native: fixup indentation
-Date: Sun, 03 Dec 2023 14:48:13 +0000
-Message-ID: <271681.r1761262464@nixpkgs.nixlore.dev>
-In-Reply-To: <271681@nixpkgs.nixlore.dev>
-References: <271681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nbd: add missing libnl dependency
+Date: Sun, 03 Dec 2023 14:48:34 +0000
+Message-ID: <271718.c1837505631@nixpkgs.nixlore.dev>
+In-Reply-To: <271718@nixpkgs.nixlore.dev>
+References: <271718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271681#pullrequestreview-1761262464
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271718#issuecomment-1837505631
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+@ofborg eval

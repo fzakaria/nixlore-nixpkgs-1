@@ -1,15 +1,17 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shotcut: 21.09.20 -> 23.11.29
-Date: Sun, 03 Dec 2023 16:33:27 +0000
-Message-ID: <269444.c1837532459@nixpkgs.nixlore.dev>
-In-Reply-To: <269444@nixpkgs.nixlore.dev>
-References: <269444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 1.2.2 -> 1.3.0
+Date: Sun, 03 Dec 2023 16:34:57 +0000
+Message-ID: <269392.c1837532796@nixpkgs.nixlore.dev>
+In-Reply-To: <269392@nixpkgs.nixlore.dev>
+References: <269392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269444#issuecomment-1837532459
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269392#issuecomment-1837532796
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opening, applying filters and exporting worked. Thank you for your work!!
+> I'll have a fresh look tomorrow anyway
+
+Did you end up following up? Not entirely sure what the status of this PR is at the moment.

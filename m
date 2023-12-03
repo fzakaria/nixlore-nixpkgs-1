@@ -1,49 +1,90 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsimd: refresh musl and darwin patches
-Date: Sun, 03 Dec 2023 22:30:25 +0000
-Message-ID: <271937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsimd: refresh musl and darwin patches
+Date: Sun, 03 Dec 2023 22:30:26 +0000
+Message-ID: <271937.patch.57f0668383ab@nixpkgs.nixlore.dev>
+In-Reply-To: <271937@nixpkgs.nixlore.dev>
+References: <271937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271937/commits/57f0668383abd4a8116d9edd032146e55eb7b483
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The chnage fixes patch application and tests for `pkgsMusl.xsimd`.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/xsimd/disable-exp10-test.patch          | 10 ++++++----
+ .../libraries/xsimd/disable-polar-test.patch          | 11 +++++++----
+ 2 files changed, 13 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/271937
-base-commit: 360a5f0549cc556bed6bcf5c5ef8d2b603765c19
+diff --git a/pkgs/development/libraries/xsimd/disable-exp10-test.patch b/pkgs/development/libraries/xsimd/disable-exp10-test.patch
+index 62e24e18c6b7..8d2940c3b080 100644
+--- a/pkgs/development/libraries/xsimd/disable-exp10-test.patch
++++ b/pkgs/development/libraries/xsimd/disable-exp10-test.patch
+@@ -4,23 +4,25 @@ Date:   Tue Aug 1 13:26:04 2023 +0300
+ 
+     Darwin & Musl: Disable failing exp10 test
+ 
+-diff --git a/test/test_xsimd_api.cpp b/test/test_xsimd_api.cpp
+-index 84b4b0b..1b29742 100644
+ --- a/test/test_xsimd_api.cpp
+ +++ b/test/test_xsimd_api.cpp
+-@@ -515,11 +515,6 @@ struct xsimd_api_float_types_functions
++@@ -515,15 +515,6 @@ struct xsimd_api_float_types_functions
+          value_type val(2);
+          CHECK_EQ(extract(xsimd::exp(T(val))), std::exp(val));
+      }
+ -    void test_exp10()
+ -    {
+ -        value_type val(2);
++-#ifdef EMSCRIPTEN
++-        CHECK_EQ(extract(xsimd::exp10(T(val))), doctest::Approx(std::pow(value_type(10), val)));
++-#else
+ -        CHECK_EQ(extract(xsimd::exp10(T(val))), std::pow(value_type(10), val));
++-#endif
+ -    }
+      void test_exp2()
+      {
+          value_type val(2);
+-@@ -804,11 +799,6 @@ TEST_CASE_TEMPLATE("[xsimd api | float types functions]", B, FLOAT_TYPES)
++@@ -813,11 +804,6 @@ TEST_CASE_TEMPLATE("[xsimd api | float types functions]", B, FLOAT_TYPES)
+          Test.test_exp();
+      }
+  
+diff --git a/pkgs/development/libraries/xsimd/disable-polar-test.patch b/pkgs/development/libraries/xsimd/disable-polar-test.patch
+index cbb7c0313c6d..91128f43c2d5 100644
+--- a/pkgs/development/libraries/xsimd/disable-polar-test.patch
++++ b/pkgs/development/libraries/xsimd/disable-polar-test.patch
+@@ -4,11 +4,9 @@ Date:   Tue Aug 1 13:29:16 2023 +0300
+ 
+     aarch64-Darwin: Disable failing polar test
+ 
+-diff --git a/test/test_xsimd_api.cpp b/test/test_xsimd_api.cpp
+-index 1b29742..03c6b4b 100644
+ --- a/test/test_xsimd_api.cpp
+ +++ b/test/test_xsimd_api.cpp
+-@@ -652,12 +652,6 @@ struct xsimd_api_float_types_functions
++@@ -661,17 +661,6 @@ struct xsimd_api_float_types_functions
+          value_type val1(4);
+          CHECK_EQ(extract(xsimd::nextafter(T(val0), T(val1))), std::nextafter(val0, val1));
+      }
+@@ -16,12 +14,17 @@ index 1b29742..03c6b4b 100644
+ -    {
+ -        value_type val0(3);
+ -        value_type val1(4);
++-#ifndef EMSCRIPTEN
+ -        CHECK_EQ(extract(xsimd::polar(T(val0), T(val1))), std::polar(val0, val1));
++-#else
++-        CHECK_EQ(std::real(extract(xsimd::polar(T(val0), T(val1)))), doctest::Approx(std::real(std::polar(val0, val1))));
++-        CHECK_EQ(std::imag(extract(xsimd::polar(T(val0), T(val1)))), doctest::Approx(std::imag(std::polar(val0, val1))));
++-#endif
+ -    }
+      void test_pow()
+      {
+          value_type val0(2);
+-@@ -912,11 +906,6 @@ TEST_CASE_TEMPLATE("[xsimd api | float types functions]", B, FLOAT_TYPES)
++@@ -931,11 +920,6 @@ TEST_CASE_TEMPLATE("[xsimd api | float types functions]", B, FLOAT_TYPES)
+          Test.test_nextafter();
+      }
+  

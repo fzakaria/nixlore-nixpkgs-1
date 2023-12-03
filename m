@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
-Date: Sun, 03 Dec 2023 18:37:19 +0000
-Message-ID: <271476.rc1413178906@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2023 18:37:29 +0000
+Message-ID: <271476.rc1413178937@nixpkgs.nixlore.dev>
 In-Reply-To: <271476.patch.a47d6e0fd6ed@nixpkgs.nixlore.dev>
 References: <271476@nixpkgs.nixlore.dev> <271476.patch.a47d6e0fd6ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#discussion_r1413178906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#discussion_r1413178937
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ha/hare/package.nix b/pkgs/by-name/ha/hare/package.nix
 > @@ -0,0 +1,117 @@
 > [...]
-> +    harec
-> +    makeWrapper
-> +    qbe
-> +    scdoc
+> +    "HARECACHE=.cache"
+> +    "PREFIX=${builtins.placeholder "out"}"
+> +    "PLATFORM=${platform}"
+> +    "ARCH=${arch}"
 > +  ];
 > +
-> +  buildInputs = [
-> +    binutils-unwrapped
+> +  # Append the distribution name to the version
+> +  env.LOCALVER = "nix";
 
-We need this in both?
+```suggestion
+  env.LOCALVER = "nixpkgs";
+```

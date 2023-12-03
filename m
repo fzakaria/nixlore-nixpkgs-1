@@ -1,15 +1,27 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "este-rs" <este-rs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-settings: unstable-2023-10-26 -> unstable-2023-12-02
-Date: Sun, 03 Dec 2023 03:29:01 +0000
-Message-ID: <271804.closed.1701574141@nixpkgs.nixlore.dev>
-In-Reply-To: <271804@nixpkgs.nixlore.dev>
-References: <271804@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_renoise:_3.3.2_=E2=86=92_3.4.3?=
+Date: Sun, 03 Dec 2023 03:37:23 +0000
+Message-ID: <271772.rc1412938083@nixpkgs.nixlore.dev>
+In-Reply-To: <271772.rc1412891674@nixpkgs.nixlore.dev>
+References: <271772@nixpkgs.nixlore.dev> <271772.rc1412891674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271804
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271772#discussion_r1412938083
+X-GitHub-Login: este-rs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/audio/renoise/default.nix b/pkgs/applications/audio/renoise/default.nix
+> @@ -12,21 +12,31 @@ in
+> [...]
+> +          ".tar.gz"
+> +        ];
+> +    in fetchurl {
+> +      urls = map mkUrl (lib.attrsets.cartesianProductOfSets {
+> +        urlStem = [ "" "https://web.archive.org/web/" ];
+> +        archSuffix = [ "_x86_64" "" ];
+> +      });
+> +      sha256 = "0nkyidxyp8r7jgdjld6f1bsk59927rw0n1n4j492ncwblwszmp0j";
+
+Aha, that’s something I was *definitely* wondering about updating. Thanks for the lint.

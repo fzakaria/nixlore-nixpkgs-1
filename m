@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Joseph Stahl" <1269177+josephst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python310Packages.dask-glm: 0.3.0 -> 0.3.2
-Date: Sun, 03 Dec 2023 15:35:02 +0000
-Message-ID: <271888.patch.c3cf18b5924e@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] whois: add implicit.patch to fix builds with clang 16
+Date: Sun, 03 Dec 2023 15:35:03 +0000
+Message-ID: <271888.patch.cda7e5350c3b@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/c3cf18b5924e94c8f1f11283420bafb1df5dc4a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/cda7e5350c3b62c8946a1449b9e0ff956cd6dd7b
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dask-glm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Based on work from Macports by @ryandesign.
 
-diff --git a/pkgs/development/python-modules/dask-glm/default.nix b/pkgs/development/python-modules/dask-glm/default.nix
-index 4e0357ddd823..dd5cfe0d2981 100644
---- a/pkgs/development/python-modules/dask-glm/default.nix
-+++ b/pkgs/development/python-modules/dask-glm/default.nix
-@@ -15,14 +15,14 @@
+Clang 16 now reports error (instead of warning)
+for -Wimplicit-function-declaration which was breaking builds
+---
+ pkgs/tools/networking/whois/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/whois/default.nix b/pkgs/tools/networking/whois/default.nix
+index fe4950d5c240..992303ec6072 100644
+--- a/pkgs/tools/networking/whois/default.nix
++++ b/pkgs/tools/networking/whois/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, perl, gettext, pkg-config, libidn2, libiconv }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, perl, gettext, pkg-config, libidn2, libiconv }:
  
- buildPythonPackage rec {
-   pname = "dask-glm";
--  version = "0.3.0";
-+  version = "0.3.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ddaYNBUlvsMzrku7fKrlozRmjshVbQ9yrYIlaRBQCp4=";
-+    hash = "sha256-yUelZoZmmKAdeZeK5zIzy16DitXq1ghRQ1gsXpMLmko=";
+ stdenv.mkDerivation rec {
+   version = "5.5.20";
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-0vQ6GBBtNA6Phlqhl3NZvEJqoyZ1um7VdkpsIRKhsm4=";
    };
  
-   nativeBuildInputs = [
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/macports/macports-ports/raw/93de4e9fc1e5e8427bf98f48209e783a5e8fab57/net/whois/files/implicit.patch";
++      extraPrefix = "";
++      hash = "sha256-ogVylQz//tpXxPNIWIHkhghvToU1z1D1FfnUBdZLyRY=";
++    })
++  ];
++
+   nativeBuildInputs = [ perl gettext pkg-config ];
+   buildInputs = [ libidn2 libiconv ];
+ 

@@ -1,17 +1,20 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
-Date: Sun, 03 Dec 2023 20:36:23 +0000
-Message-ID: <271476.c1837592918@nixpkgs.nixlore.dev>
-In-Reply-To: <271476@nixpkgs.nixlore.dev>
-References: <271476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zandronum: 3.0.1 -> 3.1.0
+Date: Sun, 03 Dec 2023 20:38:32 +0000
+Message-ID: <271498.c1837593460@nixpkgs.nixlore.dev>
+In-Reply-To: <271498@nixpkgs.nixlore.dev>
+References: <271498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#issuecomment-1837592918
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271498#issuecomment-1837593460
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't have the know-how to work with this code. Sorry but I can't be useful here.
+Result of `nixpkgs-review pr 271498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No worries!
+  2 packages built:
+
+- zandronum
+- zandronum-server

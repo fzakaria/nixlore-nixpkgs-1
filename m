@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] panoply: 5.2.10 -> 5.3.0
-Date: Sun, 03 Dec 2023 15:35:22 +0000
-Message-ID: <271888.patch.b61a26fa0e34@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] nerdctl: 1.7.0 -> 1.7.1
+Date: Sun, 03 Dec 2023 15:35:23 +0000
+Message-ID: <271888.patch.8f660c7f4329@nixpkgs.nixlore.dev>
 In-Reply-To: <271888@nixpkgs.nixlore.dev>
 References: <271888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/b61a26fa0e346671071675352b9f0c0575f3f80b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271888/commits/8f660c7f4329ce02afd7283377deb3f400a661db
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/panoply/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/nerdctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/panoply/default.nix b/pkgs/tools/misc/panoply/default.nix
-index 5a333a38a4bc..0f6471c322c7 100644
---- a/pkgs/tools/misc/panoply/default.nix
-+++ b/pkgs/tools/misc/panoply/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
+index 0d2a26478e7c..96e6d9eec7d2 100644
+--- a/pkgs/applications/networking/cluster/nerdctl/default.nix
++++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
+@@ -10,16 +10,16 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "panoply";
--  version = "5.2.10";
-+  version = "5.3.0";
+ buildGoModule rec {
+   pname = "nerdctl";
+-  version = "1.7.0";
++  version = "1.7.1";
  
-   src = fetchurl {
-     url = "https://www.giss.nasa.gov/tools/panoply/download/PanoplyJ-${version}.tgz";
--    sha256 = "sha256-en/CAmk9Rj2MrUF5vfsZu1fUDJFaAifL7PYgUT3Uu8k=";
-+    sha256 = "sha256-UU+CVLUSysDercLvPzDwO0f+w0DNgHmQ/JrC/MJ7Qtg=";
+   src = fetchFromGitHub {
+     owner = "containerd";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-PR3vhNfY84vKQaAMKmPPmY7kK3BRxELAC34NfMYXQPk=";
++    hash = "sha256-jjYSvY7NT9G/tcsM+9qHnsL81QKItyVMZZWuD2mpln0=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+-  vendorHash = "sha256-qLxUAICm/SGy2iHAbg+12xmId+P335dFyjltYlB45iw=";
++  vendorHash = "sha256-O48QzyQLkt7T9j+CKQG8TcHlmtS+ykoMoCamsEswPjk=";
+ 
+   nativeBuildInputs = [ makeWrapper installShellFiles ];
+ 

@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gcc: Darwin cross-compiler build fixes
-Date: Sun, 03 Dec 2023 07:08:17 +0000
-Message-ID: <271787.c1837391624@nixpkgs.nixlore.dev>
-In-Reply-To: <271787@nixpkgs.nixlore.dev>
-References: <271787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: init lxc team and take ownership of components
+Date: Sun, 03 Dec 2023 07:15:16 +0000
+Message-ID: <271689.c1837392892@nixpkgs.nixlore.dev>
+In-Reply-To: <271689@nixpkgs.nixlore.dev>
+References: <271689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271787#issuecomment-1837391624
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271689#issuecomment-1837392892
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of curiosity, why is aarch64-darwin cross compiling broken on gcc11 only?
+I'm also interested!

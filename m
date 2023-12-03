@@ -1,15 +1,21 @@
-From: "AlephNought0" <AlephNought0@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rog-control-center fails to start: NoGlutinConfigs
-Date: Sun, 03 Dec 2023 20:41:36 +0000
-Message-ID: <271793.c1837594242@nixpkgs.nixlore.dev>
-In-Reply-To: <271793@nixpkgs.nixlore.dev>
-References: <271793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.z3-solver: rename from z3
+Date: Sun, 03 Dec 2023 20:46:42 +0000
+Message-ID: <271924.c1837595361@nixpkgs.nixlore.dev>
+In-Reply-To: <271924@nixpkgs.nixlore.dev>
+References: <271924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271793#issuecomment-1837594242
-X-GitHub-Login: AlephNought0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271924#issuecomment-1837595361
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm. I wanted to look into this but I do not have time right now. I will later unless someone else does.
+Hey @natsukium, thanks for your contributions to #245383!
+
+I want to make sure
+
+> 4. Update all references to the old attribute name treewide
+
+means change all references to the old package to the new one across nixpkgs?

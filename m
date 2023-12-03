@@ -1,88 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python311Packages.opentsne: refactor
-Date: Sun, 03 Dec 2023 15:31:08 +0000
-Message-ID: <271886.patch.303a0a0bc0dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] go-task: 3.31.0 -> 3.32.0
+Date: Sun, 03 Dec 2023 15:31:09 +0000
+Message-ID: <271886.patch.e5be9971ef44@nixpkgs.nixlore.dev>
 In-Reply-To: <271886@nixpkgs.nixlore.dev>
 References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/303a0a0bc0ddb621f45c2dbe8829ce20015bd2ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/e5be9971ef44e3bbd3d4449b0c0fadaacfc2cd28
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/opentsne/default.nix       | 28 ++++++++++++-------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ pkgs/development/tools/go-task/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentsne/default.nix b/pkgs/development/python-modules/opentsne/default.nix
-index c01994a0260b..ba3e0b8460b1 100644
---- a/pkgs/development/python-modules/opentsne/default.nix
-+++ b/pkgs/development/python-modules/opentsne/default.nix
-@@ -7,7 +7,7 @@
- , scipy
- , scikit-learn
- , pytestCheckHook
--, nix-update-script
-+, pythonOlder
- , setuptools
- , wheel
- }:
-@@ -16,12 +16,14 @@ let
-   self = buildPythonPackage rec {
-     pname = "opentsne";
-     version = "1.0.1";
--    format = "pyproject";
-+    pyproject = true;
-+
-+    disabled = pythonOlder "3.7";
+diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
+index f03d51273454..77689b1e1f87 100644
+--- a/pkgs/development/tools/go-task/default.nix
++++ b/pkgs/development/tools/go-task/default.nix
+@@ -8,16 +8,16 @@
  
-     src = fetchFromGitHub {
-       owner = "pavlin-policar";
-       repo = "openTSNE";
--      rev = "v${version}";
-+      rev = "refs/tags/v${version}";
-       hash = "sha256-UTfEjjNz1mm5fhyTw9GRlMNURwWlr6kLMjrMngkFV3Y=";
-     };
+ buildGoModule rec {
+   pname = "go-task";
+-  version = "3.31.0";
++  version = "3.32.0";
  
-@@ -32,13 +34,19 @@ let
-       wheel
-     ];
- 
--    propagatedBuildInputs = [ numpy scipy scikit-learn ];
-+    propagatedBuildInputs = [
-+      numpy
-+      scipy
-+      scikit-learn
-+    ];
-+
-+    pythonImportsCheck = [
-+      "openTSNE"
-+    ];
- 
--    pythonImportsCheck = [ "openTSNE" ];
-     doCheck = false;
- 
-     passthru = {
--      updateScript = nix-update-script {};
-       tests.pytest = self.overridePythonAttrs (old: {
-         pname = "${old.pname}-tests";
-         format = "other";
-@@ -53,12 +61,12 @@ let
-       });
-     };
- 
--    meta = {
-+    meta = with lib; {
-       description = "Modular Python implementation of t-Distributed Stochasitc Neighbor Embedding";
-       homepage = "https://github.com/pavlin-policar/openTSNE";
--      changelog = "https://github.com/pavlin-policar/openTSNE/releases/tag/${version}";
--      license = [ lib.licenses.bsd3 ];
--      maintainers = [ lib.maintainers.lucasew ];
-+      changelog = "https://github.com/pavlin-policar/openTSNE/releases/tag/v${version}";
-+      license = licenses.bsd3;
-+      maintainers = with maintainers; [ lucasew ];
-     };
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = "task";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-KkswkTgdhDzPLfbAdyhbo9IyYqxG5se0pt9QVTNZclM=";
++    hash = "sha256-ngBYnPwZ+B5BB2avnR2J6+8mNxT9vxtI8f9agNtD8uw=";
    };
- in self
+ 
+-  vendorHash = "sha256-ha2vJDh1rduoFU4a1Ta1cNWegAGt2VCq8N1emUYUZ64=";
++  vendorHash = "sha256-mPQ7sSFLzvcWtNh3pFhHKpnu5gXK+wC5qbGMRLZFTBE=";
+ 
+   doCheck = false;
+ 

@@ -1,18 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: sphinx disable test that is flaky on hydra
-Date: Sun, 03 Dec 2023 20:01:50 +0000
-Message-ID: <271525.c1837584660@nixpkgs.nixlore.dev>
-In-Reply-To: <271525@nixpkgs.nixlore.dev>
-References: <271525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] toml-cli: init at 0.2.3
+Date: Sun, 03 Dec 2023 20:11:41 +0000
+Message-ID: <271082.c1837586945@nixpkgs.nixlore.dev>
+In-Reply-To: <271082@nixpkgs.nixlore.dev>
+References: <271082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271525#issuecomment-1837584660
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271082#issuecomment-1837586945
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt @chasecaleb 
-![image](https://github.com/NixOS/nixpkgs/assets/12160/1946ad18-2860-41d3-a225-c9a4adeb1806)
-
-:joy: :joy: :joy: :joy: :joy: :joy: :joy: :joy:
+Tested on `x86_64-linux`. LGTM.

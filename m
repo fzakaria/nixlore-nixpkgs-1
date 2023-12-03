@@ -1,54 +1,38 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] komga: 1.6.4 -> 1.8.3
-Date: Sun, 03 Dec 2023 15:31:11 +0000
-Message-ID: <271886.patch.7e8be1c6ae1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] sdrangel: 7.17.0 -> 7.17.1
+Date: Sun, 03 Dec 2023 15:31:12 +0000
+Message-ID: <271886.patch.7dd6eadd8e7d@nixpkgs.nixlore.dev>
 In-Reply-To: <271886@nixpkgs.nixlore.dev>
 References: <271886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/7e8be1c6ae1ce32d23baea8bcfcf4fe654fbb967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271886/commits/7dd6eadd8e7df96a6a17f93165a67a3b68a62c9b
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/gotson/komga/blob/1.8.3/CHANGELOG.md#183-2023-11-30
 ---
- pkgs/servers/komga/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/radio/sdrangel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/komga/default.nix b/pkgs/servers/komga/default.nix
-index f29a9b5f701e..e35f552a347d 100644
---- a/pkgs/servers/komga/default.nix
-+++ b/pkgs/servers/komga/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
+index 1a986b6b0d18..fc1e6425c1c4 100644
+--- a/pkgs/applications/radio/sdrangel/default.nix
++++ b/pkgs/applications/radio/sdrangel/default.nix
+@@ -52,13 +52,13 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "komga";
--  version = "1.6.4";
-+  version = "1.8.3";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdrangel";
+-  version = "7.17.0";
++  version = "7.17.1";
  
-   src = fetchurl {
--    url = "https://github.com/gotson/${pname}/releases/download/v${version}/${pname}-${version}.jar";
--    sha256 = "sha256-tqrC3l2njYGRVIdvt86JVKTCVaAK7GPoYacx3hFRggg=";
-+    url = "https://github.com/gotson/${pname}/releases/download/${version}/${pname}-${version}.jar";
-+    sha256 = "sha256-kZzyDzFDVrzjScpvCFw5xXk3uCYW01sP7y28YDADVHc=";
+   src = fetchFromGitHub {
+     owner = "f4exb";
+     repo = "sdrangel";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-v2ESMFAbsYbZVVIHlGCU01QPDorUZyLiUEhexr6zF5o=";
++    hash = "sha256-TMYFKt4nkNKZdlxszbVM55RMidBBD2HTaYc1OqW9/ck=";
    };
  
    nativeBuildInputs = [
-@@ -27,12 +27,12 @@ stdenvNoCC.mkDerivation rec {
-     komga = nixosTests.komga;
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Free and open source comics/mangas server";
-     homepage = "https://komga.org/";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     platforms = jdk17_headless.meta.platforms;
--    maintainers = with maintainers; [ govanify ];
-+    maintainers = with lib.maintainers; [ govanify ];
-     mainProgram = "komga";
-   };
- 

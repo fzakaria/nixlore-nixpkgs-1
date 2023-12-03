@@ -1,40 +1,17 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haruna: use `ffmpeg-headless` over `ffmpeg-full`
-Date: Sun, 03 Dec 2023 22:07:29 +0000
-Message-ID: <271931.patch.612e91db9a81@nixpkgs.nixlore.dev>
-In-Reply-To: <271931@nixpkgs.nixlore.dev>
-References: <271931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nv-codec-headers: 12.0.16.0 -> 12.1.14.0, ffmpeg: 6.0 -> 6.1, jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Sun, 03 Dec 2023 22:07:52 +0000
+Message-ID: <271905.c1837614986@nixpkgs.nixlore.dev>
+In-Reply-To: <271905@nixpkgs.nixlore.dev>
+References: <271905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271931/commits/612e91db9a81abb53884990025979f7011af6b0c
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271905#issuecomment-1837614986
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/haruna/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> might be worth pinging gifsik and wl-screenrec maintainers after merging so they know about the switch to ffmpeg_5 (it would be hard to notice the change in all-packages.nix)
 
-diff --git a/pkgs/applications/video/haruna/default.nix b/pkgs/applications/video/haruna/default.nix
-index 8b112ed838a3..dcfce40ee12b 100644
---- a/pkgs/applications/video/haruna/default.nix
-+++ b/pkgs/applications/video/haruna/default.nix
-@@ -5,7 +5,7 @@
- , breeze-qt5
- , cmake
- , extra-cmake-modules
--, ffmpeg-full
-+, ffmpeg-headless
- , kconfig
- , kcoreaddons
- , kfilemetadata
-@@ -47,7 +47,7 @@ mkDerivation rec {
-     qqc2-desktop-style
-     yt-dlp
- 
--    ffmpeg-full
-+    ffmpeg-headless
-     kconfig
-     kcoreaddons
-     kfilemetadata
+Done.

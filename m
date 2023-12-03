@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.h5netcdf: 1.2.0 -> 1.3.0
-Date: Sun, 03 Dec 2023 05:50:21 +0000
-Message-ID: <271814.patch.8b55ddc0642a@nixpkgs.nixlore.dev>
-In-Reply-To: <271814@nixpkgs.nixlore.dev>
-References: <271814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-23.05] prefetch-npm-deps: use default value when lockfile has no deps
+Date: Sun, 03 Dec 2023 05:54:30 +0000
+Message-ID: <271815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271814/commits/8b55ddc0642a1de807c3c2da23077c9a7efebd21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271815
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/h5netcdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #269078.
 
-diff --git a/pkgs/development/python-modules/h5netcdf/default.nix b/pkgs/development/python-modules/h5netcdf/default.nix
-index 1c97861f1eee..def0fabdfb01 100644
---- a/pkgs/development/python-modules/h5netcdf/default.nix
-+++ b/pkgs/development/python-modules/h5netcdf/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "h5netcdf";
--  version = "1.2.0";
-+  version = "1.3.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-f2snM73gbqJXW3mmRQ2b1cOJGP9MsqNVvyK76Mhsa88=";
-+    hash = "sha256-oXHAJ9rrNLJMJKO2MEGVuOq7tvEMdIJW7Tz+GYBjg88=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271815
+base-commit: 2bb5619adbe3d7a517c6a44b20974e320a3c2e7a

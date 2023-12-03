@@ -1,15 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nv-codec-headers-12: 12.0.16.0 -> 12.1.14.0; ffmpeg: 6.0 -> 6.1; jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
-Date: Sun, 03 Dec 2023 09:29:51 +0000
-Message-ID: <270429.closed.1701595791@nixpkgs.nixlore.dev>
+Date: Sun, 03 Dec 2023 09:30:02 +0000
+Message-ID: <270429.c1837422881@nixpkgs.nixlore.dev>
 In-Reply-To: <270429@nixpkgs.nixlore.dev>
 References: <270429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270429#issuecomment-1837422881
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Re-open in a new PR.

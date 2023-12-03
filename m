@@ -1,19 +1,41 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-lsp: 14.2.0 -> 15.0.0
-Date: Sat, 02 Dec 2023 13:03:19 +0000
-Message-ID: <267935.r1760870411@nixpkgs.nixlore.dev>
-In-Reply-To: <267935@nixpkgs.nixlore.dev>
-References: <267935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] when: init at 1.1.45
+Date: Sun, 03 Dec 2023 11:51:48 +0000
+Message-ID: <268055.rc1413063128@nixpkgs.nixlore.dev>
+In-Reply-To: <268055.patch.38fe5aa51199@nixpkgs.nixlore.dev>
+References: <268055@nixpkgs.nixlore.dev> <268055.patch.38fe5aa51199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267935#pullrequestreview-1760870411
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268055#discussion_r1413063128
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wh/when/package.nix b/pkgs/by-name/wh/when/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +stdenvNoCC.mkDerivation {
+> +  pname = "when";
+> +  version = "1.1.46";
+> +
+> +  src = fetchFromBitbucket {
+> +    owner = "ben-crowell";
+> +    repo = "when";
+> +    rev = "a57ccbdf1d30e28a43a4bc5c68c37c171bb649ab";
 
-Things seem to work nicely, although I haven't really tried out the new multi-server functionality properly yet.
+```suggestion
+let
+  version = "1.1.46";
+in
+stdenvNoCC.mkDerivation {
+  pname = "when";
+  inherit version;
 
-Reviewed-by: alois31 <alois31@users.noreply.github.com>
+  src = fetchFromBitbucket {
+    owner = "ben-crowell";
+    repo = "when";
+    rev = version;
+```
+
+Here's how it should be updated.

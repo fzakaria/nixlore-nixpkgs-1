@@ -1,20 +1,17 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Ensure all jobset attributes evaluate, and check that in CT
-Date: Mon, 04 Dec 2023 20:45:07 +0000
-Message-ID: <269356.rc1414472531@nixpkgs.nixlore.dev>
-In-Reply-To: <269356@nixpkgs.nixlore.dev>
-References: <269356@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 20:47:02 +0000
+Message-ID: <269356.rc1414474202@nixpkgs.nixlore.dev>
+In-Reply-To: <269356.patch.eda44b741587@nixpkgs.nixlore.dev>
+References: <269356@nixpkgs.nixlore.dev> <269356.patch.eda44b741587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356#discussion_r1414472531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356#discussion_r1414474202
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/tests/default.nix b/tests/default.nix
-> @@ -0,0 +1,28 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -I nixpkgs=. ./. --pure --run true
+> diff --git a/pkgs/top-level/release-attrpaths-superset.nix b/pkgs/top-level/release-attrpaths-superset.nix
 
-Not a fan of this. How about a simple `nix-build` that builds a script?
+With `<nixpkgs/[tests|ct|ci]>` existing, I think this file would fit better in there. Same for `release-outpaths.nix`.

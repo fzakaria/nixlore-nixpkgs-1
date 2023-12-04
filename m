@@ -1,87 +1,32 @@
-From: "Sylvain Fankhauser" <sephi@fhtagn.top>
+From: "hab25" <hab25@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-anymail: fix package
-Date: Mon, 04 Dec 2023 14:33:58 +0000
-Message-ID: <272050.patch.1bd1b47005de@nixpkgs.nixlore.dev>
-In-Reply-To: <272050@nixpkgs.nixlore.dev>
-References: <272050@nixpkgs.nixlore.dev>
+Subject: Package request: `pkgs.emacsPackages.nongnuDevelPackages`
+Date: Mon, 04 Dec 2023 14:35:09 +0000
+Message-ID: <272051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272050/commits/1bd1b47005de3ec01b23da542f0b8491f0f5f319
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272051
+X-GitHub-Login: hab25
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-anymail/default.nix | 34 +++++++++++--------
- 1 file changed, 19 insertions(+), 15 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/django-anymail/default.nix b/pkgs/development/python-modules/django-anymail/default.nix
-index a4944b830d23..572df3948186 100644
---- a/pkgs/development/python-modules/django-anymail/default.nix
-+++ b/pkgs/development/python-modules/django-anymail/default.nix
-@@ -5,16 +5,17 @@
- , requests
- , django
- , boto3
-+, hatchling
- , python
- , mock
--, pytestCheckHook
--, pytest-django
-+, responses
- }:
- 
- buildPythonPackage rec {
-   pname = "django-anymail";
-   version = "10.1";
--  format = "setuptools";
-+
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anymail";
-@@ -23,28 +24,31 @@ buildPythonPackage rec {
-     hash = "sha256-unmbYQFLeqfqE1uFLMPLUad1UqA+sgbTzwRfpRhM3ik=";
-   };
- 
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-   propagatedBuildInputs = [
--    six
-     requests
-     django
--    boto3
-   ];
- 
-   nativeCheckInputs = [
--    pytestCheckHook
--    pytest-django
-     mock
--  ];
-+    responses
-+  ] ++ passthru.optional-dependencies.amazon-ses;
- 
--  disabledTests = [
--    # Require networking
--    "test_debug_logging"
--    "test_no_debug_logging"
--  ];
-+  passthru.optional-dependencies = {
-+    amazon-ses = [ boto3 ];
-+  };
- 
--  pythonImportsCheck = [ "anymail" ];
-+  checkPhase = ''
-+    runHook preCheck
-+    CONTINUOUS_INTEGRATION=1 python runtests.py
-+    runHook postCheck
-+  '';
- 
--  DJANGO_SETTINGS_MODULE = "tests.test_settings.settings_3_2";
-+  pythonImportsCheck = [ "anymail" ];
- 
-   meta = with lib; {
-     description = "Django email backends and webhooks for Mailgun";
+NonGNU-devel ELPA Packages; i.e., development versions of the already packaged `pkgs.emacsPackages.nongnuPackages`
+
+**Metadata**
+
+* homepage URL: https://elpa.nongnu.org/nongnu-devel/
+* source URL: https://git.savannah.gnu.org/gitweb/?p=emacs/nongnu.git
+* license: probably `lib.license.free` (guessed by looking at [nongnu-generated.nix](https://github.com/NixOS/nixpkgs/blob/e8b20a3ef651c4e5da839e85cd739af3c7613a7e/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix))
+* platforms: probably all (guessed by looking at [nongnu-generated.nix](https://github.com/NixOS/nixpkgs/blob/e8b20a3ef651c4e5da839e85cd739af3c7613a7e/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix))
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272051

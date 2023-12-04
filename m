@@ -1,19 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: Fix broken workerd on linux
-Date: Mon, 04 Dec 2023 20:47:01 +0000
-Message-ID: <272014.r1763377466@nixpkgs.nixlore.dev>
-In-Reply-To: <272014@nixpkgs.nixlore.dev>
-References: <272014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-23.05] prefetch-npm-deps: use default value when lockfile has no deps
+Date: Mon, 04 Dec 2023 20:49:29 +0000
+Message-ID: <271815.c1839452928@nixpkgs.nixlore.dev>
+In-Reply-To: <271815@nixpkgs.nixlore.dev>
+References: <271815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272014#pullrequestreview-1763377466
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271815#issuecomment-1839452928
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Fails for me, macos 12 x86_64
 
-sigh, sad that we cannot just use buildNpmPackage
+Hmm, I can't replicate this on darwin community builder (macOS 13.6, aarch64 nor rosetta)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Can you check if it already fails similarly on `release-23.05` for you?
+
+If this PR made any changes, it would just be in the FOD output given nothing else (not even lockfile fixup code) was touched, and presumably the FOD hash is matching for you so there would have been no differences

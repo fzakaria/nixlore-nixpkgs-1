@@ -1,17 +1,31 @@
-From: "varris1" <varris1@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 32-bit Source games do not launch properly
-Date: Mon, 04 Dec 2023 11:53:42 +0000
-Message-ID: <271483.c1838479605@nixpkgs.nixlore.dev>
-In-Reply-To: <271483@nixpkgs.nixlore.dev>
-References: <271483@nixpkgs.nixlore.dev>
+Subject: Re: `lib.fileset` should have a way to filter directories
+Date: Mon, 04 Dec 2023 12:17:48 +0000
+Message-ID: <271307.c1838518805@nixpkgs.nixlore.dev>
+In-Reply-To: <271307@nixpkgs.nixlore.dev>
+References: <271307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271483#issuecomment-1838479605
-X-GitHub-Login: varris1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271307#issuecomment-1838518805
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If the bug is reproducible on other distros, it should probably be [reported upstream](https://github.com/ValveSoftware/Source-1-Games/issues) it if wasn't yet.
+I don't like to bunch up many operations into a single call, because composition tends to be more flexible and self-explanatory. Nonetheless, maybe we have a case here where combined functionality is not to the detriment of flexibility, and does not result in ambiguity? (Note: check again)
+What about
 
-https://github.com/ValveSoftware/Source-1-Games/issues/5043
+```nix
+fileset.filterNodes {
+  directory = { name, hasExt, ... }: ... /*bool*/;
+  file = { name, hasExt, ... }: ... /*bool*/;
+}
+```
+
+Still not getting good vibes tbh.
+
+> 2\. an inverted predicate
+
+`filter`'s assignment of meaning to `true` and `false` has always struck me as arbitrary, and the only way I can remember it is the design rule of having the least negations. Matching `false` to inclusion into the result would be "wrong" according to such a rule, even if it is "positively" excluded. Inclusion is what matters. Did I confuse you yet? Anyway...
+
+Perhaps by joining these filter functions, the still somewhat arbitrary meaning appears more consistent, and is easier to get right?

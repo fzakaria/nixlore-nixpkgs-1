@@ -1,139 +1,83 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] tensorrt: dont break eval for unrelated packages
-Date: Mon, 04 Dec 2023 15:27:44 +0000
-Message-ID: <272063.patch.3ee37e4356ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/24] opensubdiv: drop the cudatoolkit.run file, and respect cudaFlags
+Date: Mon, 04 Dec 2023 15:27:45 +0000
+Message-ID: <272063.patch.e5b174bedb0a@nixpkgs.nixlore.dev>
 In-Reply-To: <272063@nixpkgs.nixlore.dev>
 References: <272063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/3ee37e4356ef08d0a4b872e76031983288e40a80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/e5b174bedb0af5f8da2be151f241b6d0174f6bfb
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/tensorrt/extension.nix       | 28 +++++++++++++++----
- .../science/math/tensorrt/generic.nix         | 15 ++++++----
- pkgs/top-level/python-packages.nix            |  2 +-
- 3 files changed, 32 insertions(+), 13 deletions(-)
+ .../libraries/opensubdiv/default.nix          | 30 +++++++++++++------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/tensorrt/extension.nix b/pkgs/development/libraries/science/math/tensorrt/extension.nix
-index b4018c6cc284..ffd9b672684c 100644
---- a/pkgs/development/libraries/science/math/tensorrt/extension.nix
-+++ b/pkgs/development/libraries/science/math/tensorrt/extension.nix
-@@ -17,16 +17,32 @@ final: prev: let
-     isSupported = fileData: elem cudaVersion fileData.supportedCudaVersions;
-     # Return the first file that is supported. In practice there should only ever be one anyway.
-     supportedFile = files: findFirst isSupported null files;
--    # Supported versions with versions as keys and file as value
--    supportedVersions = filterAttrs (version: file: file !=null ) (mapAttrs (version: files: supportedFile files) tensorRTVersions);
-+
-     # Compute versioned attribute name to be used in this package set
-     computeName = version: "tensorrt_${toUnderscore version}";
-+
-+    # Supported versions with versions as keys and file as value
-+    supportedVersions = lib.recursiveUpdate
-+      {
-+        tensorrt = {
-+          enable = false;
-+          fileVersionCuda = null;
-+          fileVersionCudnn = null;
-+          fullVersion = "0.0.0";
-+          sha256 = null;
-+          tarball = null;
-+          supportedCudaVersions = [ ];
-+        };
-+      }
-+      (mapAttrs' (version: attrs: nameValuePair (computeName version) attrs)
-+        (filterAttrs (version: file: file != null) (mapAttrs (version: files: supportedFile files) tensorRTVersions)));
-+
-     # Add all supported builds as attributes
--    allBuilds = mapAttrs' (version: file: nameValuePair (computeName version) (buildTensorRTPackage (removeAttrs file ["fileVersionCuda"]))) supportedVersions;
-+    allBuilds = mapAttrs (name: file: buildTensorRTPackage (removeAttrs file ["fileVersionCuda"])) supportedVersions;
-+
-     # Set the default attributes, e.g. tensorrt = tensorrt_8_4;
--    defaultBuild = { "tensorrt" = if allBuilds ? ${computeName tensorRTDefaultVersion}
--      then allBuilds.${computeName tensorRTDefaultVersion}
--      else throw "tensorrt-${tensorRTDefaultVersion} does not support your cuda version ${cudaVersion}"; };
-+    defaultName = computeName tensorRTDefaultVersion;
-+    defaultBuild = lib.optionalAttrs (allBuilds ? ${defaultName}) { tensorrt = allBuilds.${computeName tensorRTDefaultVersion}; };
-   in {
-     inherit buildTensorRTPackage;
-   } // allBuilds // defaultBuild;
-diff --git a/pkgs/development/libraries/science/math/tensorrt/generic.nix b/pkgs/development/libraries/science/math/tensorrt/generic.nix
-index 165c6f356da8..2bcdd8e588cf 100644
---- a/pkgs/development/libraries/science/math/tensorrt/generic.nix
-+++ b/pkgs/development/libraries/science/math/tensorrt/generic.nix
-@@ -8,20 +8,22 @@
- , cudnn
+diff --git a/pkgs/development/libraries/opensubdiv/default.nix b/pkgs/development/libraries/opensubdiv/default.nix
+index b0ff4b528864..b946d8ab718a 100644
+--- a/pkgs/development/libraries/opensubdiv/default.nix
++++ b/pkgs/development/libraries/opensubdiv/default.nix
+@@ -1,9 +1,7 @@
+ { config, lib, stdenv, fetchFromGitHub, cmake, pkg-config, xorg, libGLU
+ , libGL, glew, ocl-icd, python3
+-, cudaSupport ? config.cudaSupport, cudatoolkit
+-  # For visibility mostly. The whole approach to cuda architectures and capabilities
+-  # will be reworked soon.
+-, cudaArch ? "compute_37"
++, cudaSupport ? config.cudaSupport
++, cudaPackages
+ , openclSupport ? !cudaSupport
+ , darwin
  }:
- 
--{ fullVersion
-+{ enable ? true
-+, fullVersion
- , fileVersionCudnn ? null
- , tarball
- , sha256
- , supportedCudaVersions ? [ ]
- }:
- 
--assert fileVersionCudnn == null || lib.assertMsg (lib.strings.versionAtLeast cudnn.version fileVersionCudnn)
-+assert !enable || fileVersionCudnn == null || lib.assertMsg (lib.strings.versionAtLeast cudnn.version fileVersionCudnn)
-   "This version of TensorRT requires at least cuDNN ${fileVersionCudnn} (current version is ${cudnn.version})";
- 
- backendStdenv.mkDerivation rec {
-   pname = "cudatoolkit-${cudatoolkit.majorVersion}-tensorrt";
-   version = fullVersion;
--  src = requireFile rec {
-+  src = if !enable then null else
-+  requireFile rec {
-     name = tarball;
-     inherit sha256;
-     message = ''
-@@ -38,13 +40,13 @@ backendStdenv.mkDerivation rec {
+@@ -21,7 +19,11 @@ stdenv.mkDerivation rec {
  
    outputs = [ "out" "dev" ];
  
--  nativeBuildInputs = [
-+  nativeBuildInputs = lib.optionals enable [
-     autoPatchelfHook
-     autoAddOpenGLRunpathHook
-   ];
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    cudaPackages.cuda_nvcc
++  ];
+   buildInputs =
+     [ libGLU libGL python3
+       # FIXME: these are not actually needed, but the configure script wants them.
+@@ -30,21 +32,31 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optional (openclSupport && !stdenv.isDarwin) ocl-icd
+     ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [OpenCL Cocoa CoreVideo IOKit AppKit AGL ])
+-    ++ lib.optional cudaSupport cudatoolkit;
++    ++ lib.optional cudaSupport [
++      cudaPackages.cuda_cudart
++    ];
++
++  # It's important to set OSD_CUDA_NVCC_FLAGS,
++  # because otherwise OSD might piggyback unwanted architectures:
++  # https://github.com/PixarAnimationStudios/OpenSubdiv/blob/7d0ab5530feef693ac0a920585b5c663b80773b3/CMakeLists.txt#L602
++  preConfigure = lib.optionalString cudaSupport ''
++    cmakeFlagsArray+=(
++      -DOSD_CUDA_NVCC_FLAGS="${lib.concatStringsSep " " cudaPackages.cudaFlags.gencode}"
++    )
++  '';
  
-   # Used by autoPatchelfHook
--  buildInputs = [
-+  buildInputs = lib.optionals enable [
-     backendStdenv.cc.cc.lib # libstdc++
-     cudatoolkit
-     cudnn
-@@ -75,6 +77,7 @@ backendStdenv.mkDerivation rec {
-     '';
+   cmakeFlags =
+     [ "-DNO_TUTORIALS=1"
+       "-DNO_REGRESSION=1"
+       "-DNO_EXAMPLES=1"
+       "-DNO_METAL=1" # don’t have metal in apple sdk
++      (lib.cmakeBool "NO_OPENCL" (!openclSupport))
++      (lib.cmakeBool "NO_CUDA" (!cudaSupport))
+     ] ++ lib.optionals (!stdenv.isDarwin) [
+       "-DGLEW_INCLUDE_DIR=${glew.dev}/include"
+       "-DGLEW_LIBRARY=${glew.dev}/lib"
+     ] ++ lib.optionals cudaSupport [
+-      "-DOSD_CUDA_NVCC_FLAGS=--gpu-architecture=${cudaArch}"
+-      "-DCUDA_HOST_COMPILER=${cudatoolkit.cc}/bin/cc"
+     ] ++ lib.optionals (!openclSupport) [
+-      "-DNO_OPENCL=1"
+     ];
  
-   passthru.stdenv = backendStdenv;
-+  passthru.enable = enable;
- 
-   meta = with lib; {
-     # Check that the cudatoolkit version satisfies our min/max constraints (both
-@@ -82,7 +85,7 @@ backendStdenv.mkDerivation rec {
-     # official version constraints (as recorded in default.nix). In some cases
-     # you _may_ be able to smudge version constraints, just know that you're
-     # embarking into unknown and unsupported territory when doing so.
--    broken = !(elem cudaVersion supportedCudaVersions);
-+    broken = !enable || !(elem cudaVersion supportedCudaVersions);
-     description = "TensorRT: a high-performance deep learning interface";
-     homepage = "https://developer.nvidia.com/tensorrt";
-     license = licenses.unfree;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d2abc3c70698..8eb3cfcc14e9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13956,7 +13956,7 @@ self: super: with self; {
- 
-   tensorly = callPackage ../development/python-modules/tensorly { };
- 
--  tensorrt = callPackage ../development/python-modules/tensorrt { };
-+  tensorrt = callPackage ../development/python-modules/tensorrt { cudaPackages = pkgs.cudaPackages_11; };
- 
-   tensorstore = callPackage ../development/python-modules/tensorstore { };
- 
+   preBuild = let maxBuildCores = 16; in lib.optionalString cudaSupport ''

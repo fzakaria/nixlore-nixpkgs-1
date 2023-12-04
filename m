@@ -1,71 +1,51 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump cachix/cachix-action from 12 to 13
-Date: Mon, 04 Dec 2023 11:07:03 +0000
-Message-ID: <272012.patch.28fc515e1234@nixpkgs.nixlore.dev>
-In-Reply-To: <272012@nixpkgs.nixlore.dev>
-References: <272012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tftui: init at v0.9
+Date: Mon, 04 Dec 2023 11:11:35 +0000
+Message-ID: <272013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272012/commits/28fc515e1234fdbd3b4c9b4bbb90ae9f913ce8ea
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272013
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [cachix/cachix-action](https://github.com/cachix/cachix-action) from 12 to 13.
-- [Release notes](https://github.com/cachix/cachix-action/releases)
-- [Commits](https://github.com/cachix/cachix-action/compare/6a9a34cdd93d0ae4b4b59fd678660efb08109f2f...6a2e08b5ebf7a9f285ff57b1870a4262b06e0bee)
+## Description of changes
+
+Added tftui package.
+
+This is a replacement for #265844 and packages the latest version 0.9 rather than the now outdated 0.8. It incorporates the changes kindly suggested by @MikaelFangel in the v0.8 PR.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-updated-dependencies:
-- dependency-name: cachix/cachix-action
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- .github/workflows/basic-eval.yml     | 2 +-
- .github/workflows/manual-nixos.yml   | 2 +-
- .github/workflows/manual-nixpkgs.yml | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/.github/workflows/basic-eval.yml b/.github/workflows/basic-eval.yml
-index 7b77b9897b1e..46f87b0297c3 100644
---- a/.github/workflows/basic-eval.yml
-+++ b/.github/workflows/basic-eval.yml
-@@ -20,7 +20,7 @@ jobs:
-     steps:
-     - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
-     - uses: cachix/install-nix-action@7ac1ec25491415c381d9b62f0657c7a028df52a7 # v24
--    - uses: cachix/cachix-action@6a9a34cdd93d0ae4b4b59fd678660efb08109f2f # v13
-+    - uses: cachix/cachix-action@6a2e08b5ebf7a9f285ff57b1870a4262b06e0bee # v13
-       with:
-         # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
-         name: nixpkgs-ci
-diff --git a/.github/workflows/manual-nixos.yml b/.github/workflows/manual-nixos.yml
-index 9b54bc61a532..2c42f83e3010 100644
---- a/.github/workflows/manual-nixos.yml
-+++ b/.github/workflows/manual-nixos.yml
-@@ -22,7 +22,7 @@ jobs:
-         with:
-           # explicitly enable sandbox
-           extra_nix_config: sandbox = true
--      - uses: cachix/cachix-action@6a9a34cdd93d0ae4b4b59fd678660efb08109f2f # v13
-+      - uses: cachix/cachix-action@6a2e08b5ebf7a9f285ff57b1870a4262b06e0bee # v13
-         with:
-           # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
-           name: nixpkgs-ci
-diff --git a/.github/workflows/manual-nixpkgs.yml b/.github/workflows/manual-nixpkgs.yml
-index 2ffd9dbecd10..d10b5b9bb701 100644
---- a/.github/workflows/manual-nixpkgs.yml
-+++ b/.github/workflows/manual-nixpkgs.yml
-@@ -23,7 +23,7 @@ jobs:
-         with:
-           # explicitly enable sandbox
-           extra_nix_config: sandbox = true
--      - uses: cachix/cachix-action@6a9a34cdd93d0ae4b4b59fd678660efb08109f2f # v13
-+      - uses: cachix/cachix-action@6a2e08b5ebf7a9f285ff57b1870a4262b06e0bee # v13
-         with:
-           # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
-           name: nixpkgs-ci
+GitHub: https://github.com/NixOS/nixpkgs/pull/272013
+base-commit: 076fc3ad3158bdf0b04374570dfaa30fd0aaf9a9

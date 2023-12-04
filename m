@@ -1,20 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_bcache-tools_1.0.7_=E2=86=92_1.1.0,_new_ups?= =?utf-8?q?tream?=
-Date: Mon, 04 Dec 2023 08:42:50 +0000
-Message-ID: <271977.c1838078366@nixpkgs.nixlore.dev>
-In-Reply-To: <271977@nixpkgs.nixlore.dev>
-References: <271977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pls: 5.4.0 -> 0.0.1-beta.2
+Date: Mon, 04 Dec 2023 08:51:29 +0000
+Message-ID: <271952.c1838091515@nixpkgs.nixlore.dev>
+In-Reply-To: <271952@nixpkgs.nixlore.dev>
+References: <271952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271977#issuecomment-1838078366
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271952#issuecomment-1838091515
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So https://github.com/g2p/bcache-tools/ has the releases up to and including 1.0.8, and then https://git.kernel.org/pub/scm/linux/kernel/git/colyli/bcache-tools.git has only a 1.1.0 release?
+Result of `nixpkgs-review pr 271952` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I guess we need to figure out:
-* What is the right/maintained upstream?
-* What happened with the missing releases?
-* Can upstream make a new release, since the last one is >= 4 years old?
+  1 package built:
+
+- pls

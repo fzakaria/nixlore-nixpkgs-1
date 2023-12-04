@@ -1,41 +1,15 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwupd: 1.9.9 -> 1.9.10
-Date: Mon, 04 Dec 2023 14:05:55 +0000
-Message-ID: <272044.patch.a8f317f6dccb@nixpkgs.nixlore.dev>
-In-Reply-To: <272044@nixpkgs.nixlore.dev>
-References: <272044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pls: 5.4.0 -> 0.0.1-beta.2
+Date: Mon, 04 Dec 2023 14:07:06 +0000
+Message-ID: <271952.c1838712269@nixpkgs.nixlore.dev>
+In-Reply-To: <271952@nixpkgs.nixlore.dev>
+References: <271952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272044/commits/a8f317f6dccbc6c21719510fdebf0f3638626217
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271952#issuecomment-1838712269
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fwupd/fwupd/releases/tag/1.9.10
----
- pkgs/os-specific/linux/firmware/fwupd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-index c77c01df8508..e96902a13029 100644
---- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
-+++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-@@ -122,7 +122,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fwupd";
--  version = "1.9.9";
-+  version = "1.9.10";
- 
-   # libfwupd goes to lib
-   # daemon, plug-ins and libfwupdplugin go to out
-@@ -133,7 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fwupd";
-     repo = "fwupd";
-     rev = finalAttrs.version;
--    hash = "sha256-UUrG3CMCAC5hyy2U5I4zqvJoSP/+zuiq1P+2Pdb3QD0=";
-+    hash = "sha256-qB7SGkjPahZmLax8HrSdLvORAXTBcuN5NohT0KUjCnM=";
-   };
- 
-   patches = [
+The build is failing on darwin due to `ld: framework not found Security`, would you like to fix it?

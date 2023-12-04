@@ -1,41 +1,19 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastgron: 0.6.5 -> 0.7.0
-Date: Mon, 04 Dec 2023 10:05:47 +0000
-Message-ID: <272003.patch.e60dcbf2f4e7@nixpkgs.nixlore.dev>
-In-Reply-To: <272003@nixpkgs.nixlore.dev>
-References: <272003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nv-codec-headers: 12.0.16.0 -> 12.1.14.0, ffmpeg: 6.0 -> 6.1, jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 04 Dec 2023 10:06:18 +0000
+Message-ID: <271905.c1838215794@nixpkgs.nixlore.dev>
+In-Reply-To: <271905@nixpkgs.nixlore.dev>
+References: <271905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272003/commits/e60dcbf2f4e736e57edec1254a39b0e7ffb14fc6
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271905#issuecomment-1838215794
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adamritter/fastgron/compare/v0.6.5...v0.7.0
+> Diff LGTM.
+> 
+> Do you not want to add yourself as a maintainer anymore?
 
-Changelog: https://github.com/adamritter/fastgron/releases/tag/v0.7.0
----
- pkgs/development/tools/fastgron/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/fastgron/default.nix b/pkgs/development/tools/fastgron/default.nix
-index d92c72e04d8f..77c09fef99f3 100644
---- a/pkgs/development/tools/fastgron/default.nix
-+++ b/pkgs/development/tools/fastgron/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastgron";
--  version = "0.6.5";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "adamritter";
-     repo = "fastgron";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-R4s41p7pnYFrjM2CTY1TAYNZCCcKqBS4sPe54CTRFyY=";
-+    hash = "sha256-IBs6oC+dbssAkUGk84vXteSlO6j88LZlmlmcV77M2YM=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+I think it's better to get more familiar with Nix and the Nixpkgs workflow before maintaining such an important package. I'll just do PRs for now.

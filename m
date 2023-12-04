@@ -1,31 +1,79 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/24] ucc: respect cudaFlags
-Date: Mon, 04 Dec 2023 15:27:57 +0000
-Message-ID: <272063.patch.0f047c2372f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/24] openmpi: drop the cudatoolkit runfile
+Date: Mon, 04 Dec 2023 15:27:58 +0000
+Message-ID: <272063.patch.4c6d2b81cf4d@nixpkgs.nixlore.dev>
 In-Reply-To: <272063@nixpkgs.nixlore.dev>
 References: <272063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/0f047c2372f2ebfaf67fad4aaacc131f5d879583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/4c6d2b81cf4dd94398a6fc5b3727c685b439f4b3
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ucc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/openmpi/default.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/ucc/default.nix b/pkgs/development/libraries/ucc/default.nix
-index a6e7e7710a97..68f358b3d3de 100644
---- a/pkgs/development/libraries/ucc/default.nix
-+++ b/pkgs/development/libraries/ucc/default.nix
-@@ -41,6 +41,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
+index 1c4955e2c51a..a8bd8acacd59 100644
+--- a/pkgs/development/libraries/openmpi/default.nix
++++ b/pkgs/development/libraries/openmpi/default.nix
+@@ -3,7 +3,7 @@
+ , libpsm2, libfabric, pmix, ucx, ucc
+ , config
+ # Enable CUDA support
+-, cudaSupport ? config.cudaSupport, cudatoolkit
++, cudaSupport ? config.cudaSupport, cudaPackages
  
-   preConfigure = ''
-     ./autogen.sh
-+  '' + lib.optionalString enableCuda ''
-+    configureFlagsArray+=( "--with-nvcc-gencode=${builtins.concatStringsSep " " cudaPackages.cudaFlags.gencode}" )
-   '';
-   configureFlags = [ ]
-    ++ lib.optional enableSse41 "--with-sse41"
+ # Enable the Sun Grid Engine bindings
+ , enableSGE ? false
+@@ -18,12 +18,7 @@
+ , fortranSupport ? true
+ }:
+ 
+-let
+-  cudatoolkit_joined = symlinkJoin {
+-    name = "${cudatoolkit.name}-unsplit";
+-    paths = [ cudatoolkit.out cudatoolkit.lib ];
+-  };
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "openmpi";
+   version = "4.1.6";
+ 
+@@ -47,12 +42,13 @@ in stdenv.mkDerivation rec {
+ 
+   buildInputs = [ zlib ]
+     ++ lib.optionals stdenv.isLinux [ libnl numactl pmix ucx ucc ]
+-    ++ lib.optionals cudaSupport [ cudatoolkit ]
++    ++ lib.optionals cudaSupport [ cudaPackages.cuda_cudart ]
+     ++ [ libevent hwloc ]
+     ++ lib.optional (stdenv.isLinux || stdenv.isFreeBSD) rdma-core
+     ++ lib.optionals fabricSupport [ libpsm2 libfabric ];
+ 
+   nativeBuildInputs = [ perl ]
++    ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ]
+     ++ lib.optionals fortranSupport [ gfortran ];
+ 
+   configureFlags = lib.optional (!cudaSupport) "--disable-mca-dso"
+@@ -67,7 +63,7 @@ in stdenv.mkDerivation rec {
+     # TODO: add UCX support, which is recommended to use with cuda for the most robust OpenMPI build
+     # https://github.com/openucx/ucx
+     # https://www.open-mpi.org/faq/?category=buildcuda
+-    ++ lib.optionals cudaSupport [ "--with-cuda=${cudatoolkit_joined}" "--enable-dlopen" ]
++    ++ lib.optionals cudaSupport [ "--with-cuda=${cudaPackages.cuda_cudart}" "--enable-dlopen" ]
+     ++ lib.optionals fabricSupport [ "--with-psm2=${lib.getDev libpsm2}" "--with-libfabric=${lib.getDev libfabric}" ]
+     ;
+ 
+@@ -98,7 +94,8 @@ in stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   passthru = {
+-    inherit cudaSupport cudatoolkit;
++    inherit cudaSupport;
++    cudatoolkit = cudaPackages.cudatoolkit; # For backward compatibility only
+   };
+ 
+   meta = with lib; {

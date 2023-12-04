@@ -1,17 +1,17 @@
-From: "mayl" <mayl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openems: unstable-2020-02-15 -> 0.0.36
-Date: Mon, 04 Dec 2023 21:21:22 +0000
-Message-ID: <266961.c1839496959@nixpkgs.nixlore.dev>
-In-Reply-To: <266961@nixpkgs.nixlore.dev>
-References: <266961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kddejong.vscode-cfn-lint: 0.21.0 -> 0.25.1
+Date: Mon, 04 Dec 2023 21:44:14 +0000
+Message-ID: <266968.c1839530748@nixpkgs.nixlore.dev>
+In-Reply-To: <266968@nixpkgs.nixlore.dev>
+References: <266968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266961#issuecomment-1839496959
-X-GitHub-Login: mayl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266968#issuecomment-1839530748
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh.  Sorry, I misstyped the interpolation syntax.  I'm doing this in between other things and obviously need to slow down...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I manually built these on my machine, so this should be working again now...  :crossed_fingers:
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3040

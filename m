@@ -1,28 +1,20 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pynitrokey: 0.4.42 -> 0.4.43
-Date: Mon, 04 Dec 2023 08:42:33 +0000
-Message-ID: <271973.r1761854757@nixpkgs.nixlore.dev>
-In-Reply-To: <271973@nixpkgs.nixlore.dev>
-References: <271973@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_bcache-tools_1.0.7_=E2=86=92_1.1.0,_new_ups?= =?utf-8?q?tream?=
+Date: Mon, 04 Dec 2023 08:42:50 +0000
+Message-ID: <271977.c1838078366@nixpkgs.nixlore.dev>
+In-Reply-To: <271977@nixpkgs.nixlore.dev>
+References: <271977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271973#pullrequestreview-1761854757
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271977#issuecomment-1838078366
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+So https://github.com/g2p/bcache-tools/ has the releases up to and including 1.0.8, and then https://git.kernel.org/pub/scm/linux/kernel/git/colyli/bcache-tools.git has only a 1.1.0 release?
 
-Result of `nixpkgs-review pr 271973` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- nitrokey-app2
-- nitrokey-app2.dist
-- pynitrokey
-- pynitrokey.dist
-
-Tested with Nitrokey App2, LGTM
-
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+I guess we need to figure out:
+* What is the right/maintained upstream?
+* What happened with the missing releases?
+* Can upstream make a new release, since the last one is >= 4 years old?

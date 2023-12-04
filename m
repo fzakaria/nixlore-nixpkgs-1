@@ -1,17 +1,15 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vault-bin: fix license, 1.15.2 -> 1.15.3
-Date: Mon, 04 Dec 2023 17:47:23 +0000
-Message-ID: <272060.r1763042331@nixpkgs.nixlore.dev>
-In-Reply-To: <272060@nixpkgs.nixlore.dev>
-References: <272060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/mastodon; Releasenotes and (possibly) better error messages for `streamingProcesses`
+Date: Mon, 04 Dec 2023 17:47:25 +0000
+Message-ID: <272056.merged.1701712045@nixpkgs.nixlore.dev>
+In-Reply-To: <272056@nixpkgs.nixlore.dev>
+References: <272056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272060#pullrequestreview-1763042331
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272056
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
+Merged into release-23.11 as a12e4b04bc9ad4ea46ef6e5f8be03a47294a5d1c.

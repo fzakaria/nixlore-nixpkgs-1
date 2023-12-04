@@ -1,23 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: make redirect status code configurable
-Date: Mon, 04 Dec 2023 15:11:49 +0000
-Message-ID: <271506.rc1414044545@nixpkgs.nixlore.dev>
-In-Reply-To: <271506.rc1413323840@nixpkgs.nixlore.dev>
-References: <271506@nixpkgs.nixlore.dev> <271506.rc1413323840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmm: 8.0.0 -> 8.1.0
+Date: Mon, 04 Dec 2023 15:43:24 +0000
+Message-ID: <271431.r1762763747@nixpkgs.nixlore.dev>
+In-Reply-To: <271431@nixpkgs.nixlore.dev>
+References: <271431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271506#discussion_r1414044545
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271431#pullrequestreview-1762763747
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-> @@ -221,7 +222,7 @@ with lib;
->          IP address / port.
->          If there is one server block configured to enable http2, then it is
->          enabled for all server blocks on this IP.
-> -        See https://stackoverflow.com/a/39466948/263061.
-> +        See <https://stackoverflow.com/a/39466948/263061>.
-
-The task failed successfully.
+Superseded by #272067 which includes required fixes.

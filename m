@@ -1,30 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] devcontainers-cli: init at 0.54.1
-Date: Mon, 04 Dec 2023 22:48:28 +0000
-Message-ID: <271392.rc1414597952@nixpkgs.nixlore.dev>
-In-Reply-To: <271392.patch.09c7fc89fc9b@nixpkgs.nixlore.dev>
-References: <271392@nixpkgs.nixlore.dev> <271392.patch.09c7fc89fc9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.evohome-async: 0.4.11 -> 0.4.13
+Date: Mon, 04 Dec 2023 22:57:07 +0000
+Message-ID: <271521.r1763595919@nixpkgs.nixlore.dev>
+In-Reply-To: <271521@nixpkgs.nixlore.dev>
+References: <271521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271392#discussion_r1414597952
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271521#pullrequestreview-1763595919
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/devcontainers-cli/default.nix b/pkgs/development/tools/devcontainers-cli/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://containers.dev";
-> +    description = "A reference implementation for the specification that can create and configure a dev container from a devcontainer.json";
-> +    license = licenses.mit;
-> +    platforms = lib.intersectLists (lib.platforms.linux) (lib.platforms.x86_64);
-> +    maintainers = with maintainers; [ mr360 ];
+Approved.
 
-```suggestion
-    maintainers = with maintainers; [ mr360 ];
-    mainProgram = "devcontainer";
-```
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

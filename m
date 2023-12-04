@@ -1,77 +1,47 @@
-From: "dpk" <dpk@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile: Fix posix_spawn use on Darwin, Hurd, and other platforms
-Date: Mon, 04 Dec 2023 15:15:31 +0000
-Message-ID: <272047.c1838858277@nixpkgs.nixlore.dev>
-In-Reply-To: <272047@nixpkgs.nixlore.dev>
-References: <272047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.14.4 -> 1.14.7
+Date: Mon, 04 Dec 2023 15:21:32 +0000
+Message-ID: <272054.c1838870651@nixpkgs.nixlore.dev>
+In-Reply-To: <272054@nixpkgs.nixlore.dev>
+References: <272054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272047#issuecomment-1838858277
-X-GitHub-Login: dpk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272054#issuecomment-1838870651
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272047` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 272054` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages failed to build:
+  2 packages built:
 
-- ao (python311Packages.libfive)
-- dico
-- disarchive
-- guile-git
-- guile-goblins
-- guile-lzma
-- guile-ncurses
-- python310Packages.libfive
+- kubernetes-helmPlugins.helm-secrets
+- vault
 
-  48 packages built:
+-----
 
-- akku
-- fetch-scm
-- freetalk
-- gash
-- gash-utils
-- gnu-shepherd
-- guile
-- guile-aspell
-- guile-avahi
-- guile-cairo
-- guile-commonmark
-- guile-config
-- guile-fibers
-- guile-gcrypt
-- guile-gnutls
-- guile-hall
-- guile-json
-- guile-lib
-- guile-lzlib
-- guile-opengl
-- guile-quickcheck
-- guile-reader
-- guile-sdl2
-- guile-semver
-- guile-sjson
-- guile-sqlite3
-- guile-ssh
-- guile-zlib
-- guile-zstd
-- guile.dev
-- guile.info
-- haunt
-- kakounePlugins.kakoune-rainbow
-- libctl
-- libmatheval
-- mcron
-- scheme-bytestructures
-- skribilo
-- slibGuile
-- weechat
-- weechat-unwrapped
-- weechat-unwrapped.guile
-- weechat-unwrapped.lua
-- weechat-unwrapped.man
-- weechat-unwrapped.perl
-- weechat-unwrapped.python
-- weechat-unwrapped.ruby
-- weechat-unwrapped.tcl
+Result of `nixpkgs-review pr 272054` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- kubernetes-helmPlugins.helm-secrets
+- vault
+
+-----
+
+Result of `nixpkgs-review pr 272054` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- kubernetes-helmPlugins.helm-secrets
+- vault
+
+-----
+
+Result of `nixpkgs-review pr 272054` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- kubernetes-helmPlugins.helm-secrets
+- vault

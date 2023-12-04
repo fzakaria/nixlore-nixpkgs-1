@@ -1,43 +1,66 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump korthout/backport-action from 2.1.1 to 2.2.0
-Date: Mon, 04 Dec 2023 11:06:58 +0000
-Message-ID: <272010.patch.e80c223d09cd@nixpkgs.nixlore.dev>
-In-Reply-To: <272010@nixpkgs.nixlore.dev>
-References: <272010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 23 to 24
+Date: Mon, 04 Dec 2023 11:07:00 +0000
+Message-ID: <272011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272010/commits/e80c223d09cd900c8a360f7e614e860e4010a181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272011
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 2.1.1 to 2.2.0.
-- [Release notes](https://github.com/korthout/backport-action/releases)
-- [Commits](https://github.com/korthout/backport-action/compare/08bafb375e6e9a9a2b53a744b987e5d81a133191...b982d297e31f500652b2246cf26714796312bd23)
+Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 23 to 24.
+
+Release notes
+*Sourced from cachix/install-nix-action's releases <https://github.com/cachix/install-nix-action/releases>.*
+<blockquote>
+<h2>install-nix-action-v24</h2>
+
+- Nix 2.19.1
+- enables KVM on linux
+- set `TMPDIR` to avoid potential disk space issues
+- don't use the default GitHub token for Enterprise
+
+</blockquote>
+
+Commits
+
+- `7ac1ec2` <https://github.com/cachix/install-nix-action/commit/7ac1ec25491415c381d9b62f0657c7a028df52a7> Nix 2.19.1
+- `dc33a21` <https://github.com/cachix/install-nix-action/commit/dc33a216cbd044f83110bee873ffbcfaa075a6e6> Merge pull request #200 <https://redirect.github.com/cachix/install-nix-action/issues/200> from cachix/fix/196
+- `2b90cd3` <https://github.com/cachix/install-nix-action/commit/2b90cd313075d73080ff29dcb061b44f1cefe928> Merge pull request #202 <https://redirect.github.com/cachix/install-nix-action/issues/202> from cachix/feature/kvm
+- `fe19c91` <https://github.com/cachix/install-nix-action/commit/fe19c91c6b0293441aca084e88a60ee59640922c> feat: enable KVM on Linux if available
+- `a56e3a8` <https://github.com/cachix/install-nix-action/commit/a56e3a80896f10bfe28feea2c49695c0225b2485> Merge pull request #199 <https://redirect.github.com/cachix/install-nix-action/issues/199> from jalaziz/tempdir
+- `81eb746` <https://github.com/cachix/install-nix-action/commit/81eb746179c512cd2af2b52874a906e8bff47eb0> Update install-nix.sh
+- `97a1be3` <https://github.com/cachix/install-nix-action/commit/97a1be3c09645647090b7f312d24568f1b5ef1ef> fix: don't use the default GitHub token for Enterprise
+- `2cce1fd` <https://github.com/cachix/install-nix-action/commit/2cce1fd76b6d5513f60cb776b3ea7d9874d849ba> fix: Set TMPDIR to avoid disk space issues
+- `300721f` <https://github.com/cachix/install-nix-action/commit/300721fe01bc8c4cf4677859b80e55154023c7d3> Merge pull request #193 <https://redirect.github.com/cachix/install-nix-action/issues/193> from cachix/dependabot/github_actions/actions/checkout-4
+- `fe6788c` <https://github.com/cachix/install-nix-action/commit/fe6788c5dea49aece3f6356cb7609a0500cc4bec> chore(deps): bump actions/checkout from 3 to 4
+- See full diff in compare view <https://github.com/cachix/install-nix-action/compare/6a9a9e84a173d90b3ffb42c5ddaf9ea033fad011...7ac1ec25491415c381d9b62f0657c7a028df52a7>
+
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/install-nix-action&package-manager=github_actions&previous-version=23&new-version=24)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
 
 ---
-updated-dependencies:
-- dependency-name: korthout/backport-action
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot merge` will merge this PR after your CI passes on it
+- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
+- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
+- `@dependabot reopen` will reopen this PR if it is closed
+- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
 ---
- .github/workflows/backport.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index c49eeac5a20b..b69f7db995bc 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -24,7 +24,7 @@ jobs:
-         with:
-           ref: ${{ github.event.pull_request.head.sha }}
-       - name: Create backport PRs
--        uses: korthout/backport-action@08bafb375e6e9a9a2b53a744b987e5d81a133191 # v2.1.1
-+        uses: korthout/backport-action@b982d297e31f500652b2246cf26714796312bd23 # v2.2.0
-         with:
-           # Config README: https://github.com/korthout/backport-action#backport-action
-           copy_labels_pattern: 'severity:\ssecurity'
+GitHub: https://github.com/NixOS/nixpkgs/pull/272011
+base-commit: 869a1157c20b5695f927ddfe44283a3369de4132

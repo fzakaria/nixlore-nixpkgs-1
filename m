@@ -1,19 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] 23.11 release notes: editing updates
-Date: Mon, 04 Dec 2023 16:19:03 +0000
-Message-ID: <270967.c1838987419@nixpkgs.nixlore.dev>
-In-Reply-To: <270967@nixpkgs.nixlore.dev>
-References: <270967@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 16:21:20 +0000
+Message-ID: <270967.rc1414153975@nixpkgs.nixlore.dev>
+In-Reply-To: <270967.patch.0fc9c809bfa6@nixpkgs.nixlore.dev>
+References: <270967@nixpkgs.nixlore.dev> <270967.patch.0fc9c809bfa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270967#issuecomment-1838987419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270967#discussion_r1414153975
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was not very smart to trim the line lengths of the changelog because now we have a shit ton of merge conflict for no reason.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -267,295 +259,977 @@
+> [...]
+> +  changes](https://github.com/gjtorikian/html-proofer/blob/v5.0.8/UPGRADING.md).
+> +
+> +- `kratos` has been updated from v0.10.1 to the first stable v1.0.0, please
+> +  read the [v0.10.1 to
+> +  v0.11.0](https://github.com/ory/kratos/releases/tag/v0.11.0), [v0.11.0 to
+> +  v0.11.1](https://github.com/ory/kratos/releases/tag/v0.11.1), [v0.11.1 to
+> +  v0.13.0](https://github.com/ory/kratos/releases/tag/v0.13.0) and [v0.13.0 to
+> +  v1.0.0](https://github.com/ory/kratos/releases/tag/v1.0.0) upgrade guides.
 
-Also this should have been done in a separate commit. Now no one knows if not a mistake in some line was done or something was deleted by accident. The release before this, that happened and some lines were just forgotten in the merge conflicts.
-
-In addition to that line length does not matter for the final output of markdown and there are certain ppeople (like me) which have a pretty hard time to understand what is written in a sentence when it is split over 5 lines. So I usually need to undo the short line formatting otherwise I have a pretty hard time to understand what is actually written.
+The link text is now also no longer searchable and a simple grep for the link text shown in the final document does not reveal this location. This just creates churn and frustration.

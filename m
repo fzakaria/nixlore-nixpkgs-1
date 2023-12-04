@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bottles: Can't switch from "Library" to "Bottles" tab because `ca.desrt.dconf` dbus service is missing
-Date: Mon, 04 Dec 2023 21:21:31 +0000
-Message-ID: <270565.closed.1701724891@nixpkgs.nixlore.dev>
-In-Reply-To: <270565@nixpkgs.nixlore.dev>
-References: <270565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serverless: use buildNpmPackage
+Date: Mon, 04 Dec 2023 21:44:12 +0000
+Message-ID: <271034.c1839530629@nixpkgs.nixlore.dev>
+In-Reply-To: <271034@nixpkgs.nixlore.dev>
+References: <271034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270565
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271034#issuecomment-1839530629
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3040

@@ -1,79 +1,44 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torch: enable cuDNN & NCCL only if available
-Date: Mon, 04 Dec 2023 18:51:06 +0000
-Message-ID: <272107.patch.f8ecce2e7a43@nixpkgs.nixlore.dev>
-In-Reply-To: <272107@nixpkgs.nixlore.dev>
-References: <272107@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_mpvScripts.{blacklistExtensions,_seekTo}:_unstable-?= =?utf-8?q?2022-10-02_=E2=86=92_2023-11-25?=
+Date: Mon, 04 Dec 2023 18:57:38 +0000
+Message-ID: <272108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272107/commits/f8ecce2e7a4332aa60cabec4af15711608297039
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272108
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5bf016e1e98accfd62c5bbd5a6dea3049af72595)
----
- .../python-modules/torch/default.nix          | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-index dae916a18525..5523a87b6b5e 100644
---- a/pkgs/development/python-modules/torch/default.nix
-+++ b/pkgs/development/python-modules/torch/default.nix
-@@ -55,10 +55,7 @@
- 
- let
-   inherit (lib) attrsets lists strings trivial;
--  inherit (cudaPackages) cudaFlags cudnn;
--
--  # Some packages are not available on all platforms
--  nccl = cudaPackages.nccl or null;
-+  inherit (cudaPackages) cudaFlags cudnn nccl;
- 
-   setBool = v: if v then "1" else "0";
- 
-@@ -209,10 +206,11 @@ in buildPythonPackage rec {
-   # For more, see https://github.com/open-mpi/ompi/issues/7733#issuecomment-629806195.
-   preConfigure = lib.optionalString cudaSupport ''
-     export TORCH_CUDA_ARCH_LIST="${gpuTargetString}"
--    export CUDNN_INCLUDE_DIR=${cudnn.dev}/include
--    export CUDNN_LIB_DIR=${cudnn.lib}/lib
-     export CUPTI_INCLUDE_DIR=${cudaPackages.cuda_cupti.dev}/include
-     export CUPTI_LIBRARY_DIR=${cudaPackages.cuda_cupti.lib}/lib
-+  '' + lib.optionalString (cudaSupport && cudaPackages ? cudnn) ''
-+    export CUDNN_INCLUDE_DIR=${cudnn.dev}/include
-+    export CUDNN_LIB_DIR=${cudnn.lib}/lib
-   '' + lib.optionalString rocmSupport ''
-     export ROCM_PATH=${rocmtoolkit_joined}
-     export ROCM_SOURCE_DIR=${rocmtoolkit_joined}
-@@ -270,7 +268,7 @@ in buildPythonPackage rec {
-   PYTORCH_BUILD_VERSION = version;
-   PYTORCH_BUILD_NUMBER = 0;
- 
--  USE_NCCL = setBool (nccl != null);
-+  USE_NCCL = setBool (cudaPackages ? nccl);
-   USE_SYSTEM_NCCL = setBool useSystemNccl;                  # don't build pytorch's third_party NCCL
-   USE_STATIC_NCCL = setBool useSystemNccl;
- 
-@@ -345,8 +343,6 @@ in buildPythonPackage rec {
-       cuda_nvrtc.lib
-       cuda_nvtx.dev
-       cuda_nvtx.lib # -llibNVToolsExt
--      cudnn.dev
--      cudnn.lib
-       libcublas.dev
-       libcublas.lib
-       libcufft.dev
-@@ -357,7 +353,10 @@ in buildPythonPackage rec {
-       libcusolver.lib
-       libcusparse.dev
-       libcusparse.lib
--    ] ++ lists.optionals (nccl != null) [
-+    ] ++ lists.optionals (cudaPackages ? cudnn) [
-+      cudnn.dev
-+      cudnn.lib
-+    ] ++ lists.optionals (useSystemNccl && cudaPackages ? nccl) [
-       # Some platforms do not support NCCL (i.e., Jetson)
-       nccl.dev # Provides nccl.h AND a static copy of NCCL!
-     ] ++ lists.optionals (strings.versionOlder cudaVersion "11.8") [
+In `mpv/scripts/occivink.nix`:
+- ~~added custom `updateScript`~~
+  somehow got `common-updater-scripts` to cope with this kind of factored-out drvs
+- ran `updateScript`, updating from `unstable-2022-10-02` to `2023-11-25`
+  fix a bug in `blacklistExtensions`, breaking the `remove_files_without_extension` option
+
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested `updateScript`
+- [x] Tested compilation of all affected packages
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272108
+base-commit: 7132428502b376e4e8b6298a0bad0d48a6e5336d

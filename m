@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.psycopg
-Date: Mon, 04 Dec 2023 17:21:35 +0000
-Message-ID: <271926.c1839118137@nixpkgs.nixlore.dev>
-In-Reply-To: <271926@nixpkgs.nixlore.dev>
-References: <271926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-identity: fix propogatedBuildImports and darwin
+Date: Mon, 04 Dec 2023 17:26:27 +0000
+Message-ID: <272020.c1839127170@nixpkgs.nixlore.dev>
+In-Reply-To: <272020@nixpkgs.nixlore.dev>
+References: <272020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271926#issuecomment-1839118137
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272020#issuecomment-1839127170
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please submit it upstream and let Daniele take a look. I will try to get this resolved later tonight, have a deadline coming up.
+> Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+looks like `release-23.11` is still at 1.14.0 so will skip the backport.

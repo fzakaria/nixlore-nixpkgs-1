@@ -1,27 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "lcscosta" <lcscosta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildPython*: support fixed-point arguments
-Date: Mon, 04 Dec 2023 00:57:52 +0000
-Message-ID: <271387.rc1413270028@nixpkgs.nixlore.dev>
-In-Reply-To: <271387.rc1412848592@nixpkgs.nixlore.dev>
-References: <271387@nixpkgs.nixlore.dev> <271387.rc1412848592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] en-croissant: init at 0.9.2
+Date: Mon, 04 Dec 2023 01:05:57 +0000
+Message-ID: <271493.rc1413275259@nixpkgs.nixlore.dev>
+In-Reply-To: <271493.rc1412552334@nixpkgs.nixlore.dev>
+References: <271493@nixpkgs.nixlore.dev> <271493.rc1412552334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271387#discussion_r1413270028
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271493#discussion_r1413275259
+X-GitHub-Login: lcscosta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyspread/package.nix b/pkgs/by-name/py/pyspread/package.nix
-> @@ -6,28 +6,22 @@
+> diff --git a/pkgs/games/en-croissant/default.nix b/pkgs/games/en-croissant/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +python3.pkgs.buildPythonApplication (finalAttrs: {
->    pname = "pyspread";
->    version = "2.2.2";
->    src = fetchPypi {
-> -    inherit pname version;
-> +    pname = "pyspread";
-> +    inherit (finalAttrs) version;
->      hash = "sha256-vbBu/dMXQf14F7qWvyHX5T8/AkjeZhaQt1eQ6Nidpsc=";
+> +, openssl_1_1
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "en-croissant";
+> +  version = "0.7.1";
+> +
+> +  src = fetchurl {
 
-In the case of `fetchPypi`, the `outPath` changes when `version` changes. The FOD package will be rebuild even when `hash` isn't changed.
+Hi @kirillrdy, thank you very much for your revision. I checked, and building from source doesn't require this deprecated version of OpenSSL. I will work on this throughout the week.

@@ -1,61 +1,49 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tensorflow: move asserts to broken to avoid breaking eval
-Date: Mon, 04 Dec 2023 17:02:40 +0000
-Message-ID: <272085.patch.31607456eeb8@nixpkgs.nixlore.dev>
-In-Reply-To: <272085@nixpkgs.nixlore.dev>
-References: <272085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jaxlib-bin: move asserts to broken to unbreak eval
+Date: Mon, 04 Dec 2023 17:04:32 +0000
+Message-ID: <272086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272085/commits/31607456eeb8eff28603e0ee56493b0ac166fec1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272086
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tensorflow/default.nix       | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index ff95c847eae5..c8e292e31674 100644
---- a/pkgs/development/python-modules/tensorflow/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -57,7 +57,8 @@ let
-   # use compatible cuDNN (https://www.tensorflow.org/install/source#gpu)
-   # cudaPackages.cudnn led to this:
-   # https://github.com/tensorflow/tensorflow/issues/60398
--  cudnn = cudaPackages.cudnn_8_6;
-+  cudnnAttribute = "cudnn_8_6";
-+  cudnn = cudaPackages.${cudnnAttribute};
-   gentoo-patches = fetchzip {
-     url = "https://dev.gentoo.org/~perfinion/patches/tensorflow-patches-2.12.0.tar.bz2";
-     hash = "sha256-SCRX/5/zML7LmKEPJkcM5Tebez9vv/gmE4xhT/jyqWs=";
-@@ -65,15 +66,7 @@ let
-   protobuf-extra = linkFarm "protobuf-extra" [
-     { name = "include"; path = protobuf-core.src; }
-   ];
--in
--
--assert cudaSupport -> cudatoolkit != null
--                   && cudnn != null;
- 
--# unsupported combination
--assert ! (stdenv.isDarwin && cudaSupport);
--
--let
-   withTensorboard = (pythonOlder "3.6") || tensorboardSupport;
- 
-   # FIXME: migrate to redist cudaPackages
-@@ -490,7 +483,11 @@ let
-       license = licenses.asl20;
-       maintainers = with maintainers; [ abbradar ];
-       platforms = with platforms; linux ++ darwin;
--      broken = stdenv.isDarwin || !(xlaSupport -> cudaSupport);
-+      broken =
-+        stdenv.isDarwin
-+        || !(xlaSupport -> cudaSupport)
-+        || !(cudaSupport -> builtins.hasAttr cudnnAttribute cudaPackages)
-+        || !(cudaSupport -> cudaPackages ? cudatoolkit);
-     } // lib.optionalAttrs stdenv.isDarwin {
-       timeout = 86400; # 24 hours
-       maxSilent = 14400; # 4h, double the default of 7200s
+Asserts can break eval and cause `nixpkgs-review` to fail to run. This PR moves the asserts into `broken` to avoid breaking eval.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272086
+base-commit: 4679e3657f53b39b7822eb7069abc13d6ffcdda1

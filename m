@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.mkdocs-swagger-ui-tag: 0.6.6 -> 0.6.7
-Date: Mon, 04 Dec 2023 14:14:50 +0000
-Message-ID: <271981.r1762501255@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 14:14:59 +0000
+Message-ID: <271981.merged.1701699299@nixpkgs.nixlore.dev>
 In-Reply-To: <271981@nixpkgs.nixlore.dev>
 References: <271981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271981#pullrequestreview-1762501255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271981
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as dd12da53efe59fb4ba0ba4e2121369bdb1b9797a.

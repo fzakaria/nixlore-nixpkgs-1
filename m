@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nyawox" <nyawox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ia-writer-quattro: init at unstable-2023-06-16
-Date: Sun, 03 Dec 2023 23:31:23 +0000
-Message-ID: <268798.merged.1701646283@nixpkgs.nixlore.dev>
-In-Reply-To: <268798@nixpkgs.nixlore.dev>
-References: <268798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.tapo: init at 2.11.0 python3Packages.plugp100: init at 3.13.1
+Date: Mon, 04 Dec 2023 10:39:17 +0000
+Message-ID: <268729.c1838271693@nixpkgs.nixlore.dev>
+In-Reply-To: <268729@nixpkgs.nixlore.dev>
+References: <268729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268798
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268729#issuecomment-1838271693
+X-GitHub-Login: nyawox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c14a7761870518cd9187d5a8e020f698e4681e6.
+Patching `get_host` to `util.parse_url` seems not enough.
+I will push an update whenever I figure out how to make this work again.

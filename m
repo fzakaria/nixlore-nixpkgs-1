@@ -1,49 +1,68 @@
-From: "starzation" <starzation@users.noreply.github.com>
+From: "starzation" <145975416+starzation@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hareThirdParty.hare-compress: init at unstable-2023-10-30
-Date: Mon, 04 Dec 2023 09:31:24 +0000
-Message-ID: <272000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hareThirdParty.hare-compress: init at unstable-2023-11-01
+Date: Mon, 04 Dec 2023 09:31:25 +0000
+Message-ID: <272000.patch.0530fcc0b137@nixpkgs.nixlore.dev>
+In-Reply-To: <272000@nixpkgs.nixlore.dev>
+References: <272000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272000/commits/0530fcc0b137fe7e38a58a95b83703777ecac935
 X-GitHub-Login: starzation
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[hare-compress](https://git.sr.ht/~sircmpwn/hare-compress) package provides compression algorithms for Hare.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../hare-compress/default.nix                 | 31 +++++++++++++++++++
+ pkgs/top-level/hare-third-party.nix           |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/hare-third-party/hare-compress/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272000
-base-commit: 14c5d38b5326311cb5f6e11a2740d27bea6d83bf
+diff --git a/pkgs/development/hare-third-party/hare-compress/default.nix b/pkgs/development/hare-third-party/hare-compress/default.nix
+new file mode 100644
+index 000000000000..cc52e3e47eab
+--- /dev/null
++++ b/pkgs/development/hare-third-party/hare-compress/default.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, hare, harec, fetchFromSourcehut }:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hare-compress";
++  version = "unstable-2023-11-01";
++
++  src = fetchFromSourcehut {
++    owner = "~sircmpwn";
++    repo = "hare-compress";
++    rev = "562706946871d1c994f60361883269916cbaa08e";
++    hash = "sha256-sz8xPBZaUFye3HH4lkRnH52ye451e6seZXN/qvg87jE=";
++  };
++
++  nativeBuildInputs = [ hare ];
++
++  makeFlags = [
++    "HARECACHE=.harecache"
++    "PREFIX=${builtins.placeholder "out"}"
++  ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    homepage = "https://git.sr.ht/~sircmpwn/hare-compress/";
++    description = "Compression algorithms for Hare";
++    license = with licenses; [ mpl20 ];
++    maintainers = with maintainers; [ starzation ];
++
++    inherit (harec.meta) platforms badPlatforms;
++  };
++})
+diff --git a/pkgs/top-level/hare-third-party.nix b/pkgs/top-level/hare-third-party.nix
+index 084e749c676c..73ffbc0ea790 100644
+--- a/pkgs/top-level/hare-third-party.nix
++++ b/pkgs/top-level/hare-third-party.nix
+@@ -6,4 +6,6 @@ let
+ in
+ {
+   hare-json = callPackage ../development/hare-packages/hare-json { };
++
++  hare-compress = callPackage ../development/hare-third-party/hare-compress {};
+ })

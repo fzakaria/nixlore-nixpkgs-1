@@ -1,17 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch most users from abandoned `libelf` to `elfutils`
-Date: Mon, 04 Dec 2023 20:10:28 +0000
-Message-ID: <271473.c1839397200@nixpkgs.nixlore.dev>
-In-Reply-To: <271473@nixpkgs.nixlore.dev>
-References: <271473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update
+Date: Mon, 04 Dec 2023 20:46:47 +0000
+Message-ID: <271429.r1763376892@nixpkgs.nixlore.dev>
+In-Reply-To: <271429@nixpkgs.nixlore.dev>
+References: <271429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271473#issuecomment-1839397200
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271429#pullrequestreview-1763376892
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ius on "Exotic Nix Targets" pointed out that `elfutils` is marked broken on `pkgsStatic` (`elfutils` loads backends dynamically).
+Approved.
 
-That might limit the scope of transition to packages that already assume dynamic linking, like `mesa`. Or there is a chance to make the dependency optional just for dynamic case.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

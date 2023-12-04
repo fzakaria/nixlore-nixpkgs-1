@@ -1,55 +1,17 @@
-From: "nicoo" <nicoo@mur.at>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_mpvScripts.{blacklistExtensions,_seekTo}:_unstable-?= =?utf-8?q?2022-10-02_=E2=86=92_2023-12-18?=
-Date: Mon, 04 Dec 2023 18:57:40 +0000
-Message-ID: <272108.patch.941397c1b141@nixpkgs.nixlore.dev>
-In-Reply-To: <272108@nixpkgs.nixlore.dev>
-References: <272108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxlib-bin: move asserts to broken to unbreak eval
+Date: Mon, 04 Dec 2023 19:01:29 +0000
+Message-ID: <272086.r1763178141@nixpkgs.nixlore.dev>
+In-Reply-To: <272086@nixpkgs.nixlore.dev>
+References: <272086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272108/commits/941397c1b1414dd8c9ce3181df873281f771c16a
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272086#pullrequestreview-1763178141
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/mpv/scripts/occivink.nix             | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/video/mpv/scripts/occivink.nix b/pkgs/applications/video/mpv/scripts/occivink.nix
-index 3f7864d7d8f6..f4ea27c1c1aa 100644
---- a/pkgs/applications/video/mpv/scripts/occivink.nix
-+++ b/pkgs/applications/video/mpv/scripts/occivink.nix
-@@ -13,12 +13,12 @@ let
-   mkScript = name: args:
-     let self = rec {
-       pname = camelToKebab name;
--      version = "unstable-2022-10-02";
-+      version = "unstable-2023-12-18";
-       src = fetchFromGitHub {
-         owner = "occivink";
-         repo = "mpv-scripts";
--        rev = "af360f332897dda907644480f785336bc93facf1";
--        hash = "sha256-KdCrUkJpbxxqmyUHksVVc8KdMn8ivJeUA2eerFZfEE8=";
-+        rev = "f0426bd6b107b1f4b124552dae923b62f58ce3b6";
-+        hash = "sha256-oag5lcDoezyNXs5EBr0r0UE3ikeftvbfxSzfbxV1Oy0=";
-       };
-       passthru.updateScript = unstableGitUpdater {};
- 
-@@ -39,13 +39,7 @@ in
- lib.mapAttrs (name: lib.makeOverridable (mkScript name)) {
- 
-   # Usage: `pkgs.mpv.override { scripts = [ pkgs.mpvScripts.seekTo ]; }`
--  seekTo = {
--    meta.description = "Mpv script for seeking to a specific position";
--    outputHash = "sha256-3RlbtUivmeoR9TZ6rABiZSd5jd2lFv/8p/4irHMLshs=";
--  };
--
--  blacklistExtensions = {
--    meta.description = "Automatically remove playlist entries based on their extension.";
--    outputHash = "sha256-qw9lz8ofmvvh23F9aWLxiU4YofY+YflRETu+nxMhvVE=";
--  };
-+  seekTo.meta.description = "Mpv script for seeking to a specific position";
-+  blacklistExtensions.meta.description =
-+    "Automatically remove playlist entries based on their extension.";
- }
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>

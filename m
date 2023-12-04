@@ -1,21 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kalgebra: init at 23.08.3
-Date: Mon, 04 Dec 2023 05:52:05 +0000
-Message-ID: <271424.r1761642370@nixpkgs.nixlore.dev>
-In-Reply-To: <271424@nixpkgs.nixlore.dev>
-References: <271424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cudaPackages.setupCudaHook: propagate deps and the hook
+Date: Mon, 04 Dec 2023 07:17:49 +0000
+Message-ID: <271078.r1761727918@nixpkgs.nixlore.dev>
+In-Reply-To: <271078@nixpkgs.nixlore.dev>
+References: <271078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271424#pullrequestreview-1761642370
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271078#pullrequestreview-1761727918
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi !
-
-Thanks for your first contribution! Education packages are very welcome in `nixpkgs`!
-
-I've left some comments, let me know if this is clear enough.
+Sounds like a neat idea! Haven't dug into the diff yet as it sounds like things are still in flux, but I'm always a fan of refactors to make life easier for downstream packages/users

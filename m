@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/redmine: Fix database assertions
-Date: Mon, 04 Dec 2023 15:58:34 +0000
-Message-ID: <272039.merged.1701705514@nixpkgs.nixlore.dev>
-In-Reply-To: <272039@nixpkgs.nixlore.dev>
-References: <272039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] vscode-extensions.davidanson.vscode-markdownlint: 0.52.0 -> 0.53.0
+Date: Mon, 04 Dec 2023 15:58:53 +0000
+Message-ID: <272048.r1762803825@nixpkgs.nixlore.dev>
+In-Reply-To: <272048@nixpkgs.nixlore.dev>
+References: <272048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272039
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272048#pullrequestreview-1762803825
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 99b6719abb4e0476207a23a030fb692cd5731ec3.
+Approved.
+
+Reviewed-by: datafoo <datafoo@users.noreply.github.com>

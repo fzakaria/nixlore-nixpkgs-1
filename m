@@ -1,68 +1,47 @@
-From: "Samuel Rounce" <me@samuelrounce.co.uk>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tftui: init at v0.9
-Date: Mon, 04 Dec 2023 11:11:36 +0000
-Message-ID: <272013.patch.06c75518399b@nixpkgs.nixlore.dev>
-In-Reply-To: <272013@nixpkgs.nixlore.dev>
-References: <272013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrangler: Fix broken workerd on linux
+Date: Mon, 04 Dec 2023 11:17:12 +0000
+Message-ID: <272014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272013/commits/06c75518399be9e602987d8735b196753a48eb16
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272014
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tf/tftui/package.nix | 43 +++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/tf/tftui/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/tf/tftui/package.nix b/pkgs/by-name/tf/tftui/package.nix
-new file mode 100644
-index 000000000000..f7c82d481003
---- /dev/null
-+++ b/pkgs/by-name/tf/tftui/package.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "tftui";
-+  version = "0.9";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "idoavrah";
-+    repo = "terraform-tui";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-7nNR9mueSEoO1sNxazyL4ViiO7e0vlGSINCCyaU/f1s=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "version = \"x.x.x\"" "version = \"${version}\""
-+  '';
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-+    wheel
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    posthog
-+    pyperclip
-+    requests
-+    textual
-+  ];
-+
-+  meta = with lib; {
-+    description = "A powerful textual GUI that empowers users to effortlessly view and interact with their Terraform state";
-+    homepage = "https://github.com/idoavrah/terraform-tui";
-+    changelog = "https://github.com/idoavrah/terraform-tui/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ srounce ];
-+    mainProgram = "tftui";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272014
+base-commit: 869a1157c20b5695f927ddfe44283a3369de4132

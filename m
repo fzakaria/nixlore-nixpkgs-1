@@ -1,25 +1,22 @@
 From: "puetzk" <puetzk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qtwebengine: replace targetPlatform with hostPlatform
-Date: Mon, 04 Dec 2023 03:07:25 +0000
-Message-ID: <267292.c1837767512@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 03:20:07 +0000
+Message-ID: <267292.c1837776427@nixpkgs.nixlore.dev>
 In-Reply-To: <267292@nixpkgs.nixlore.dev>
 References: <267292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267292#issuecomment-1837767512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267292#issuecomment-1837776427
 X-GitHub-Login: puetzk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bet the difference on darwin is coming from https://github.com/NixOS/nixpkgs/blob/72061433dd3711fe9a06b177323e4ffd4a81847a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix#L66-L69
+Also seems like https://github.com/NixOS/nixpkgs/blob/91ac57c627e3e0f0e446d06d42bb9c9a9e09733e/pkgs/development/libraries/qt-6/default.nix#L28-L31 is perhaps not using apple_sdk_11_0 as intended (or at least not as documented).
 
-which overrides `darwinSdkVersion` for `targetPlatform` but not `hostPlatform`. It seems like Qt was definitely aiming to get the higher `CMAKE_OSX_DEPLOYMENT_TARGET = "11.0"` set there; they went out of their way to override stdenv on darwin accordingly: 
+https://nixos.org/manual/nixpkgs/unstable/#sec-darwin says
+> x86_64-darwin uses the 10.12 SDK by default, but some software is not compatible with that version of the SDK. In that case, the 11.0 SDK used by aarch64-darwin is available for use on x86_64-darwin. To use it, reference apple_sdk_11_0 instead of apple_sdk in your derivation and use pkgs.darwin.apple_sdk_11_0.callPackage instead of pkgs.callPackage. On Linux, this will have the same effect as pkgs.callPackage, so you can use pkgs.darwin.apple_sdk_11_0.callPackage regardless of platform.
 
-https://github.com/NixOS/nixpkgs/blob/91ac57c627e3e0f0e446d06d42bb9c9a9e09733e/pkgs/development/libraries/qt-6/default.nix#L30
+So it seems like this perhaps should be using the whole `apple_sdk_11_0.callPackage` instead of its own callPackage with only the `stdenv` changes from 11.0, but all the other SDK packages left at 10.12?
 
-And this is presumably per the upstream platform support being [macOS 11, 12, 13](https://doc.qt.io/qt-6/macos.html) but nothing older.
-
-So, while this change seems logically correct (qtWebEngine isn't a cross-compiler and should use `hostPlatform`, I think darwin.apple_sdk_11_0 would need to be fixed to set `hostPlatform` as well to make that all work out.
-
-Either that or qtwebengine should just be literally coding CMAKE_OSX_DEPLOYMENT_TARGET=11.0 (the minimum per upstream's requirements), and not trying to make different binaries per host revision. greping nixpkgs for CMAKE_OSX_DEPLOYMENT_TARGET  seems to find that more often, and it would make for fewer distinct builds...
+I don't have any `x86_64-darwin` machine, though.

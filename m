@@ -1,17 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvim: only wrap rc if not empty
-Date: Mon, 04 Dec 2023 23:27:08 +0000
-Message-ID: <271907.c1839716207@nixpkgs.nixlore.dev>
-In-Reply-To: <271907@nixpkgs.nixlore.dev>
-References: <271907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump korthout/backport-action from 2.1.1 to 2.2.0
+Date: Mon, 04 Dec 2023 23:39:18 +0000
+Message-ID: <272010.r1763643515@nixpkgs.nixlore.dev>
+In-Reply-To: <272010@nixpkgs.nixlore.dev>
+References: <272010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271907#issuecomment-1839716207
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272010#pullrequestreview-1763643515
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi,
+Approved.
 
-thanks for contribution. You can already control the value of wrapRc using wrapNeovimUnstable directly as is done in home-manager for example. Changing the default is a breaking change and if you check out vim issues and PR you will see that there are some breaking changes lining up. If that's ok with you I prefer to do this breaking change in my PRs because there are many things to take into account, it will need some discussion and doc.
+I think at some point down the road we'll probably want the `detect_merge_method` enabled. Not sure if we want to opt into it, while it is considered experimental though.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

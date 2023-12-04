@@ -1,43 +1,110 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.bluetooth-data-tools: 1.15.0 -> 1.17.0
-Date: Mon, 04 Dec 2023 17:06:51 +0000
-Message-ID: <272087.patch.ccdb9285bcc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.habluetooth: init at 0.5.1
+Date: Mon, 04 Dec 2023 17:06:52 +0000
+Message-ID: <272087.patch.385e6d0a14b4@nixpkgs.nixlore.dev>
 In-Reply-To: <272087@nixpkgs.nixlore.dev>
 References: <272087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272087/commits/ccdb9285bcc4d122771c69251a32dd13ab034f61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272087/commits/385e6d0a14b40a92f869bebcbab913713a049be6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bluetooth-data-tools/compare/refs/tags/v1.15.0...v1.17.0
+Library for high availability Bluetooth
 
-Changelog: https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/v1.17.0/CHANGELOG.md
+https://github.com/Bluetooth-Devices/habluetooth
 ---
- .../python-modules/bluetooth-data-tools/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/habluetooth/default.nix    | 68 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/habluetooth/default.nix
 
-diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-index ca4f1a540bbb..370dd50d41f7 100644
---- a/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
+new file mode 100644
+index 000000000000..f42d8413dd32
+--- /dev/null
++++ b/pkgs/development/python-modules/habluetooth/default.nix
+@@ -0,0 +1,68 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, cython
++, poetry-core
++, setuptools
++, wheel
++, bleak
++, pytestCheckHook
++, bleak-retry-connector
++, bluetooth-adapters
++, bluetooth-auto-recovery
++, bluetooth-data-tools
++, home-assistant-bluetooth
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "habluetooth";
++  version = "0.5.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "Bluetooth-Devices";
++    repo = "habluetooth";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-olR900l/xJug5DeXb8CR0vQBzjzegdiCLCp6AIQu7Tg=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov=habluetooth --cov-report=term-missing:skip-covered" ""
++  '';
++
++  nativeBuildInputs = [
++    cython
++    poetry-core
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    bleak
++    bleak-retry-connector
++    bluetooth-adapters
++    bluetooth-auto-recovery
++    bluetooth-data-tools
++    home-assistant-bluetooth
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "habluetooth"
++  ];
++
++  meta = with lib; {
++    description = "Library for high availability Bluetooth";
++    homepage = "https://github.com/Bluetooth-Devices/habluetooth";
++    changelog = "https://github.com/Bluetooth-Devices/habluetooth/blob/${version}/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ebf97327f53f..e965fe2441f2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4951,6 +4951,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "bluetooth-data-tools";
--  version = "1.15.0";
-+  version = "1.17.0";
-   format = "pyproject";
+   habanero = callPackage ../development/python-modules/habanero { };
  
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-8Gbw2vXqKvWo30QKExrmH7lUkZBg7zd3o2xWEqGxSBM=";
-+    hash = "sha256-CJyTWNBtBk3YpoaiL1/P+aUE4ttthQDTdDuKBYEXrBg=";
-   };
++  habluetooth = callPackage ../development/python-modules/habluetooth { };
++
+   habitipy = callPackage ../development/python-modules/habitipy { };
  
-   # The project can build both an optimized cython version and an unoptimized
+   hachoir = callPackage ../development/python-modules/hachoir { };

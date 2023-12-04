@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] pkcs11helper: 1.29.0 -> 1.30.0
-Date: Mon, 04 Dec 2023 21:25:13 +0000
-Message-ID: <272132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkcs11helper: 1.29.0 -> 1.30.0
+Date: Mon, 04 Dec 2023 21:25:14 +0000
+Message-ID: <272132.patch.8b44411deba8@nixpkgs.nixlore.dev>
+In-Reply-To: <272132@nixpkgs.nixlore.dev>
+References: <272132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272132/commits/8b44411deba8b962f52b1228e87f3256fd3be173
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #271482.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f69a2325c77f184f2ac9855d1ee02926ec1a4355)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/272132
-base-commit: a12e4b04bc9ad4ea46ef6e5f8be03a47294a5d1c
+ pkgs/development/libraries/pkcs11helper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pkcs11helper/default.nix b/pkgs/development/libraries/pkcs11helper/default.nix
+index 660313092202..3723a6806ad9 100644
+--- a/pkgs/development/libraries/pkcs11helper/default.nix
++++ b/pkgs/development/libraries/pkcs11helper/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pkcs11-helper";
+-  version = "1.29.0";
++  version = "1.30.0";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenSC";
+     repo = "pkcs11-helper";
+     rev = "${pname}-${version}";
+-    sha256 = "sha256-HPaPmsCJ81NaS7mgRGbR7KFG6AM3s6HXdWKdfREhcLc=";
++    hash = "sha256-FP3y/YHsPPqey4QfxIiC4QjruuK1K2Bg+2QL2gXDT+k=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];

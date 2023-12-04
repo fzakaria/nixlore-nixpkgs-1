@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-autoupdate: init at 1.2.30
-Date: Mon, 04 Dec 2023 09:44:17 +0000
-Message-ID: <271752.c1838177743@nixpkgs.nixlore.dev>
-In-Reply-To: <271752@nixpkgs.nixlore.dev>
-References: <271752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.millheater: 0.11.6 -> 0.11.7
+Date: Mon, 04 Dec 2023 09:46:27 +0000
+Message-ID: <271982.merged.1701683187@nixpkgs.nixlore.dev>
+In-Reply-To: <271982@nixpkgs.nixlore.dev>
+References: <271982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271752#issuecomment-1838177743
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271982
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure if `https://launchermeta.mojang.com/v1` or `https://redstone-launcher.mojang.com/release/v2/` is a more correct source.
-
-We use `piston-data.mojang.com` at Prism Launcher. The other two endpoints mirror the same data afaik. No matter which endpoint you use, most manifests reference piston-data, so it seems like that's the definitive source.
+Merged into master as 246e74513f2ecb89840fbbee1d3e5d7bfda5876b.

@@ -1,49 +1,97 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.fzy: init at 1.0-1
-Date: Mon, 04 Dec 2023 16:34:21 +0000
-Message-ID: <272077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.fzy: init at 1.0-1
+Date: Mon, 04 Dec 2023 16:34:22 +0000
+Message-ID: <272077.patch.ee63234407a8@nixpkgs.nixlore.dev>
+In-Reply-To: <272077@nixpkgs.nixlore.dev>
+References: <272077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272077/commits/ee63234407a8433208a7cbb1b48ee3bb691f2ea0
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-CC @teto
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 33 +++++++++++++++++++
+ pkgs/development/lua-modules/overrides.nix    | 10 ++++++
+ 3 files changed, 44 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272077
-base-commit: 216b111fb87091632d077898df647d1438fc2edb
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index c0f416edcb9e..1a581a450c26 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -17,6 +17,7 @@ dkjson,,,,,,
+ fennel,,,,,,misterio77
+ fifo,,,,,,
+ fluent,,,,,,alerque
++fzy,,,,,,mrcjkb
+ gitsigns.nvim,https://github.com/lewis6991/gitsigns.nvim.git,,,,5.1,
+ haskell-tools.nvim,,,,,,
+ http,,,,0.3-0,,vcunat
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 0bd4d885504e..b1d016ba7dca 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -514,6 +514,39 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++fzy = callPackage({ buildLuarocksPackage, fetchgit, fetchurl, lua, luaOlder }:
++buildLuarocksPackage {
++  pname = "fzy";
++  version = "1.0-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/fzy-1.0-1.rockspec";
++    sha256 = "1v050lm3rn1k5wwi2nimlbp1b7j6b8vkwvhc1npyqzj8jv7w9w9n";
++  }).outPath;
++  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
++  "url": "https://github.com/swarn/fzy-lua",
++  "rev": "2d018a56e3a240bca4b3142a723b2f56392f3e4a",
++  "date": "2023-01-29T07:05:02-06:00",
++  "path": "/nix/store/nz19glmy52jbz46wl7xf0jd8m441klf0-fzy-lua",
++  "sha256": "0xknm5513a6nlariwxgqndf3wj8xals26swjsv06hx133ihna01x",
++  "hash": "sha256-PQBlYRwjdGjA1pJrIzRVHUk+XLP4dR6zotaoEUqpdnY=",
++  "fetchLFS": false,
++  "fetchSubmodules": true,
++  "deepClone": false,
++  "leaveDotGit": false
++}
++ '') ["date" "path" "sha256"]) ;
++
++  disabled = (luaOlder "5.1");
++  propagatedBuildInputs = [ lua ];
++
++  meta = {
++    homepage = "https://github.com/swarn/fzy-lua";
++    description = "A fuzzy string-matching algorithm";
++    maintainers = with lib.maintainers; [ mrcjkb ];
++    license.fullName = "MIT";
++  };
++}) {};
++
+ gitsigns-nvim = callPackage({ buildLuarocksPackage, fetchgit, lua }:
+ buildLuarocksPackage {
+   pname = "gitsigns.nvim";
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index d6b95eb6593d..72334f6d0ff0 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -126,6 +126,16 @@ with prev;
+     '';
+   });
+ 
++  # Until https://github.com/swarn/fzy-lua/pull/8 is merged,
++  # we have to invoke busted manually
++  fzy = prev.fzy.overrideAttrs(oa: {
++    doCheck = true;
++    nativeCheckInputs = [ prev.busted ];
++    checkPhase = ''
++      busted test/test.lua
++    '';
++  });
++
+   http = prev.http.overrideAttrs (oa: {
+     patches = [
+       (fetchpatch {

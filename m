@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.plaid-python: 18.0.0 -> 18.2.0
-Date: Mon, 04 Dec 2023 17:52:24 +0000
-Message-ID: <272094.patch.0e8c66d7c1a6@nixpkgs.nixlore.dev>
-In-Reply-To: <272094@nixpkgs.nixlore.dev>
-References: <272094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
+Date: Mon, 04 Dec 2023 17:53:17 +0000
+Message-ID: <272092.r1763049513@nixpkgs.nixlore.dev>
+In-Reply-To: <272092@nixpkgs.nixlore.dev>
+References: <272092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272094/commits/0e8c66d7c1a663803c0c5aa13298a7f20aaee0e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#pullrequestreview-1763049513
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plaid-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
-index 1fcff9e47803..8c8343aef5f4 100644
---- a/pkgs/development/python-modules/plaid-python/default.nix
-+++ b/pkgs/development/python-modules/plaid-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "plaid-python";
--  version = "18.0.0";
-+  version = "18.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1OV/oybxZXF2kjLoSA2KyQaTR91jqEWstpELSlUIg2o=";
-+    hash = "sha256-xUaAuk1uQWZQPpLzSHDavZuCCqTEWhj+V3S1DLb9XQc=";
-   };
- 
-   propagatedBuildInputs = [
+Changes requested.

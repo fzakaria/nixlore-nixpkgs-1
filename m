@@ -1,19 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Outdated `gnomeExtensions` README.md
-Date: Mon, 04 Dec 2023 13:21:30 +0000
-Message-ID: <271800.c1838634887@nixpkgs.nixlore.dev>
-In-Reply-To: <271800@nixpkgs.nixlore.dev>
-References: <271800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-panel: 1.26.3 -> 1.26.4
+Date: Mon, 04 Dec 2023 13:22:38 +0000
+Message-ID: <271692.merged.1701696158@nixpkgs.nixlore.dev>
+In-Reply-To: <271692@nixpkgs.nixlore.dev>
+References: <271692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271800#issuecomment-1838634887
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271692
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I see. There are some confusions, and yes the docs could be updated on these.
-
-- `gnomeExtensions` and `gnomeXYExtensions` are different, the latter uses full UUIDs while the former uses the curated short names
-- `gnomeXYExtensions` are not indexed by the search to not clutter the results with old extensions, however they should be functional nevertheless
-- `gnomeExtensions` used to only contain extensions for the newest shell version, but because sometimes extensions can work on newer shell versions without modifications, we also include those which target oldstable and oldoldstable gnome. We can do this because Gnome nowadays checks the extension compatibility and using old extensions is opt-out. (Another motivation was to not break everybody's config evaluation for the two weeks until the extensions update)
+Merged into master as cf5dc9997b3736d41e04b222cb13cd586d0e2652.

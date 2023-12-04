@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] quantum-espresso: 6.6 -> 7.2
-Date: Mon, 04 Dec 2023 15:48:33 +0000
-Message-ID: <270650.rc1414102116@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 16:08:28 +0000
+Message-ID: <270650.rc1414134326@nixpkgs.nixlore.dev>
 In-Reply-To: <270650.rc1414080739@nixpkgs.nixlore.dev>
 References: <270650@nixpkgs.nixlore.dev> <270650.rc1414080739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270650#discussion_r1414102116
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270650#discussion_r1414134326
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  gitSubmodules = {
 > +    devxlib = fetchgit {
 
-It actually should support `group`:
-https://github.com/NixOS/nixpkgs/blob/af69bf31f1952ce944dfacf541d3b4bef9faed78/pkgs/build-support/fetchgitlab/default.nix#L5
+Hu, it does! :smile: Buuuut somehow wrong. In this case I have to give the owner as the group and the group as the owner or the URL is wrong :sweat_smile:  Anyway; changed.

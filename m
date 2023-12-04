@@ -1,48 +1,67 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] mpvScripts: Add generic tests to all drvs
-Date: Mon, 04 Dec 2023 17:07:02 +0000
-Message-ID: <272088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] mpvScripts: Add test validating `scriptName`
+Date: Mon, 04 Dec 2023 17:07:03 +0000
+Message-ID: <272088.patch.1bb85ca0d483@nixpkgs.nixlore.dev>
+In-Reply-To: <272088@nixpkgs.nixlore.dev>
+References: <272088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272088/commits/1bb85ca0d483ea7c3fbbcba7d12ce57d57c70e90
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- `mpvScripts.buildLua`: Fix bug in `scriptName` inferrence
-  `wrapMpv` expects `scriptName` to be the name of the file/directory under `share/mpv/scripts`
-- Add 2 generic tests to all drvs in `mpvScripts`:
-  - `scriptName-is-valid` checks that a given drv provides `share/mpv/scripts/${drv.scriptName}` as `wrapMpv` expects;
-    this would have caught the bug in `buildLua`
-  - `single-main-in-script-dir`: if the script is a directory (under `share/mpv/scripts`), check there is exactly one `main.*` file
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Ran all package tests under `mpvScripts`
-  except for derivations under non-free licenses
-- [x] Tested compilation of all affected packages with `nixpkgs-review`
-  No rebuild needed
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  No change in the drv's outputs
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ .../video/mpv/scripts/default.nix             | 29 ++++++++++++++++---
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272088
-base-commit: e18dd77cff5144f6ab778264c3dcbd946ff3142f
+diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
+index 4083c52b3d90..67baba53983d 100644
+--- a/pkgs/applications/video/mpv/scripts/default.nix
++++ b/pkgs/applications/video/mpv/scripts/default.nix
+@@ -1,11 +1,32 @@
+ { lib
+ , callPackage
+ , config
++, runCommand
+ }:
+ 
+-let buildLua = callPackage ./buildLua.nix { };
+-in lib.recurseIntoAttrs
+-  ({
++let
++  buildLua = callPackage ./buildLua.nix { };
++
++  addTests = name: drv: drv.override { passthru.tests = lib.attrsets.unionOfDisjoint (drv.passthru.tests or {}) {
++    scriptName-is-valid = let
++      inherit (drv) scriptName;
++      scriptPath = "${drv}/share/mpv/scripts/${scriptName}";
++    in runCommand "mpvScripts.${name}.passthru.tests.scriptName-is-valid" {
++      meta.maintainers = with lib.maintainers; [ nicoo ];
++      preferLocalBuild = true;
++    } ''
++      if [ -e "${scriptPath}" ]; then
++        touch $out
++      else
++        echo "mpvScripts.\"${name}\" does not contain a script named \"${scriptName}\"" >&2
++        exit 1
++      fi
++    '';
++  }; };
++in
++
++lib.recurseIntoAttrs
++  (lib.mapAttrs addTests ({
+     acompressor = callPackage ./acompressor.nix { inherit buildLua; };
+     autocrop = callPackage ./autocrop.nix { };
+     autodeint = callPackage ./autodeint.nix { };
+@@ -28,7 +49,7 @@ in lib.recurseIntoAttrs
+     webtorrent-mpv-hook = callPackage ./webtorrent-mpv-hook.nix { };
+     cutter = callPackage ./cutter.nix { };
+   }
+-  // (callPackage ./occivink.nix { inherit buildLua; }))
++  // (callPackage ./occivink.nix { inherit buildLua; })))
+   // lib.optionalAttrs config.allowAliases {
+   youtube-quality = throw "'youtube-quality' is no longer maintained, use 'quality-menu' instead"; # added 2023-07-14
+ }

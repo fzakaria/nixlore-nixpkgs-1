@@ -1,29 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: fix passthru adapter
-Date: Mon, 04 Dec 2023 16:13:36 +0000
-Message-ID: <264887.rc1414142421@nixpkgs.nixlore.dev>
-In-Reply-To: <264887.rc1406115747@nixpkgs.nixlore.dev>
-References: <264887@nixpkgs.nixlore.dev> <264887.rc1406115747@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.pyarrow on x86_64-darwin
+Date: Mon, 04 Dec 2023 16:33:22 +0000
+Message-ID: <264662.c1839014771@nixpkgs.nixlore.dev>
+In-Reply-To: <264662@nixpkgs.nixlore.dev>
+References: <264662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264887#discussion_r1414142421
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264662#issuecomment-1839014771
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
-> @@ -126,7 +131,18 @@ in stdenv.mkDerivation {
-> [...]
-> +        wrapProgram $out/bin/codelldb \
-> +          --set-default LLDB_DEBUGSERVER_PATH "${lldb.out}/bin/lldb-server" \
-> +          --add-flags "--liblldb" --add-flags "${lldb.lib}/lib/liblldb.so"
-> +        # XXX: codelldb expects libcodelldb.so to be in the same
-> +        # directory as the executable, and can't find it in $out/lib.
-> +        # This is necessary to make codelldb executable as a standalone.
-> +        ln -s $out/lib/libcodelldb.so $out/bin/libcodelldb.so
-> +      '';
-
-@Majiir Interesting... I don't use VSCode, so I can't test this without much effort.
-Is it broken for you on `master`, too? Or just my fork?
-If it's broken on `master`, I suggest you open an issue, so that we can address it separately.
+This seems to be fixed now (building on 91050ea1e57e50388fa87a3302ba12d188ef723a), possibly by https://github.com/NixOS/nixpkgs/pull/265102.

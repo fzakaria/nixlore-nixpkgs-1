@@ -1,24 +1,53 @@
-From: "nyanmisaka" <nyanmisaka@users.noreply.github.com>
+From: "SuperBo" <SuperBo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Don't depend on ffmpeg-full
-Date: Mon, 04 Dec 2023 06:06:43 +0000
-Message-ID: <271863.c1837900239@nixpkgs.nixlore.dev>
-In-Reply-To: <271863@nixpkgs.nixlore.dev>
-References: <271863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibus-engines.bamboo: 0.7.8 -> 0.8.2-rc18
+Date: Mon, 04 Dec 2023 06:16:12 +0000
+Message-ID: <271978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271863#issuecomment-1837900239
-X-GitHub-Login: nyanmisaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271978
+X-GitHub-Login: SuperBo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > With cuda we'll have to see how much it bloats closure size. Is it actually required though? HW transcode should only require cuvid, no?
-> > I don't think you need opencl to HW transcode either.
-> 
-> Jellyfin's [hardware acceleration](https://jellyfin.org/docs/general/administration/hardware-acceleration/) covers all the major GPUs, and OpenCL is one of the options for HDR-to-SDR tonemapping on Intel and AMD hardware ([I was previously told to add opencl for this reason](https://github.com/jellyfin/jellyfin/issues/7944#issuecomment-1159834814)).
-> 
-> CUDA [was also previously requested by the upstream maintainers](https://github.com/jellyfin/jellyfin/issues/7944#issuecomment-1156880067), and [seems to be used](https://github.com/jellyfin/jellyfin/blob/1d5fbd772abe21ab8b1e9e8607395be51a9d5823/MediaBrowser.MediaEncoding/Encoder/EncoderValidator.cs#L99-L103) for tonemapping, subtitle burn-in, etc.
-> 
-> @nyanmisaka could probably answer any jellyfin-ffmpeg question better than me 🙂 (hope they don't mind the mention).
+## Description of changes
 
-CUDA and OpenCL are act as the off-screen 2D image processor to run the programmable kernel/shader to modify (pixel format conversion/HDR tone-mapping/subtitle-burn-in) the HW decoded video before sending it to the HW encoder. Imagine not having OpenGL on a Linux desktop, or DirectX on Windows, it would be a disastrous GUI experience.
+Update ibus-engines.bamboo to 0.8.2 version. Because there are no official 0.8.2 version in homepage. I choose latest version before 0.8.3-RC1 as the version for 0.8.2.
+
+https://github.com/BambooEngine/ibus-bamboo/tags
+
+closes #190910
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271978
+base-commit: 3f916c8d59ab7d8e4c9b9cc107f4711064a7b3cf

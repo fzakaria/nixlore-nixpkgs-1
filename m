@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: gate postFixup related to unicode support (closes #271716)
-Date: Mon, 04 Dec 2023 18:15:31 +0000
-Message-ID: <271720.c1839208460@nixpkgs.nixlore.dev>
-In-Reply-To: <271720@nixpkgs.nixlore.dev>
-References: <271720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {nixos/sshx, nixosTests.sshx}: init
+Date: Mon, 04 Dec 2023 18:17:06 +0000
+Message-ID: <271948.c1839211015@nixpkgs.nixlore.dev>
+In-Reply-To: <271948@nixpkgs.nixlore.dev>
+References: <271948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271720#issuecomment-1839208460
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271948#issuecomment-1839211015
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi would you mind taking a look if you have the bandwidth?
+also, just finished building, works like a charm!

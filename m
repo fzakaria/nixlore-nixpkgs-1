@@ -1,93 +1,49 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: Add contribution guidelines
-Date: Mon, 04 Dec 2023 16:52:03 +0000
-Message-ID: <272083.patch.395fc06431dd@nixpkgs.nixlore.dev>
-In-Reply-To: <272083@nixpkgs.nixlore.dev>
-References: <272083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ctranslate2: enable cuDNN only if it is available
+Date: Mon, 04 Dec 2023 16:54:22 +0000
+Message-ID: <272084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272083/commits/395fc06431dd2d89f2a2718867266df249463598
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272084
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Robert Hensing <robert@roberthensing.nl>
----
- lib/README.md | 63 +++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
+## Description of changes
 
-diff --git a/lib/README.md b/lib/README.md
-index 220940bc2122..32a85eba8740 100644
---- a/lib/README.md
-+++ b/lib/README.md
-@@ -36,6 +36,69 @@ The [module system](https://nixos.org/manual/nixpkgs/#module-system) spans multi
- - [`options.nix`](options.nix): `lib.options` for anything relating to option definitions
- - [`types.nix`](types.nix): `lib.types` for module system types
- 
-+## PR Guidelines
-+
-+Follow these guidelines for proposing a change to the interface of `lib`.
-+
-+### Provide a Motivation
-+
-+Clearly describe why the change is necessary and its use cases.
-+
-+Make sure that the change benefits the user more than the added mental effort of looking it up and keeping track of its definition.
-+If the same can reasonably be done with the existing interface,
-+consider just updating the documentation with more examples and links.
-+This is also known as the [Fairbairn Threshold](https://wiki.haskell.org/Fairbairn_threshold).
-+
-+Through this principle we avoid the human cost of duplicated functionality in an overly large library.
-+
-+### Make one PR for each change
-+
-+Don't have multiple changes in one PR, instead split it up into multiple ones.
-+
-+This keeps the conversation focused and has a higher chance of getting merged.
-+
-+### Name the interface appropriately
-+
-+When introducing new names to the interface, such as new function, or new function attributes,
-+make sure to name it appropriately.
-+
-+Names should be self-explanatory and consistent with the rest of `lib`.
-+If there's no obvious best name, include the alternatives you considered.
-+
-+### Write documentation
-+
-+Update the [reference documentation](#reference-documentation) to reflect the change.
-+
-+Be generous with links to related functionality.
-+
-+### Write tests
-+
-+Add good test coverage for the change, including:
-+
-+- Tests for edge cases, such as empty values or lists.
-+- Tests for tricky inputs, such as a string with string context or a path that doesn't exist.
-+- Test all code paths, such as `if-then-else` branches and returned attributes.
-+- If the tests for the sub-library are written in bash,
-+  test messages of custom errors, such as `throw` or `abortMsg`,
-+
-+  At the time this is only not necessary for sub-libraries tested with [`tests/misc.nix`](./tests/misc.nix).
-+
-+See [running tests](#running-tests) for more details on the test suites.
-+
-+### Write tidy code
-+
-+Name variables well, even if they're internal.
-+The code should be as self-explanatory as possible.
-+Be generous with code comments when appropriate.
-+
-+As a baseline, follow the [Nixpkgs code conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#code-conventions).
-+
-+### Write efficient code
-+
-+Nix generally does not have free abstractions.
-+Be aware that seemingly straightforward changes can cause more allocations and a decrease in performance.
-+That said, don't optimise prematurely, especially in new code.
-+
- ## Reference documentation
- 
- Reference documentation for library functions is written above each function as a multi-line comment.
+Guard use of `cudnn` with its existence in the package set -- it's not always available (e.g., Jetson or certain CUDA releases).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272084
+base-commit: 5f5e76c08153f251bd7cd5dba20fe8254925597d

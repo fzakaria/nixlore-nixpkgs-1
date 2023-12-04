@@ -1,15 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.farm-haystack: 1.22.0 -> 1.22.1
-Date: Mon, 04 Dec 2023 22:53:12 +0000
-Message-ID: <272072.merged.1701730392@nixpkgs.nixlore.dev>
-In-Reply-To: <272072@nixpkgs.nixlore.dev>
-References: <272072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] postgresql.pkgs.timescaledb_toolkit: 1.16.0 -> 1.18.0
+Date: Mon, 04 Dec 2023 22:54:04 +0000
+Message-ID: <272145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272072
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272145
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 541a7505033be5efc5fe76f3efdf6d7325100c70.
+Bot-based backport to `release-23.11`, triggered by a label in #270909.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272145
+base-commit: a12e4b04bc9ad4ea46ef6e5f8be03a47294a5d1c

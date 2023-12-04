@@ -1,23 +1,21 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kalgebra: init at 23.08.3
-Date: Mon, 04 Dec 2023 05:51:38 +0000
-Message-ID: <271424.rc1413398854@nixpkgs.nixlore.dev>
-In-Reply-To: <271424.patch.44d6d9ff6a2d@nixpkgs.nixlore.dev>
-References: <271424@nixpkgs.nixlore.dev> <271424.patch.44d6d9ff6a2d@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 05:52:05 +0000
+Message-ID: <271424.r1761642370@nixpkgs.nixlore.dev>
+In-Reply-To: <271424@nixpkgs.nixlore.dev>
+References: <271424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271424#discussion_r1413398854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271424#pullrequestreview-1761642370
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/kalgebra.nix b/pkgs/applications/kde/kalgebra.nix
-> @@ -0,0 +1,20 @@
-> +{
-> +  mkDerivation, lib,
-> +    extra-cmake-modules, kdoctools,
-> +    analitza, ki18n, kinit, kirigami2, kconfigwidgets, kwidgetsaddons, kio, kxmlgui, qtwebengine, plasma-framework
-> +}:
+Changes requested.
 
-Can you please use one single line per parameter?
+Hi !
+
+Thanks for your first contribution! Education packages are very welcome in `nixpkgs`!
+
+I've left some comments, let me know if this is clear enough.

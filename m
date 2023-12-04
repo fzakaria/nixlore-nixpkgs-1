@@ -1,36 +1,50 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/roundcube: adjust maxAttachmentSize, clarify documentation
-Date: Mon, 04 Dec 2023 03:16:30 +0000
-Message-ID: <271968.patch.54a9a81e1b7a@nixpkgs.nixlore.dev>
-In-Reply-To: <271968@nixpkgs.nixlore.dev>
-References: <271968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] todoist-electron: 8.10.1 -> 8.11.2
+Date: Mon, 04 Dec 2023 03:22:09 +0000
+Message-ID: <271969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271968/commits/54a9a81e1b7aad6ff7da5c6ce5e2a66a0d6de7bf
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271969
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: h7x4 <h7x4@nani.wtf>
----
- nixos/modules/services/mail/roundcube.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## Description of changes
+This pr address two changes:
+- Bump todoist-electron to 8.11.2
+- Bring aarch64-linux support (Likely experimental, as I do not have any arm64 machine)
 
-diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-index c35ece8362f6..7d6d360b3654 100644
---- a/nixos/modules/services/mail/roundcube.nix
-+++ b/nixos/modules/services/mail/roundcube.nix
-@@ -96,10 +96,9 @@ in
-       description = lib.mdDoc ''
-         The maximum attachment size in MB.
- 
--        Note: Since roundcube only uses 70% of max upload values configured in php
--        30% is added automatically to [](#opt-services.roundcube.maxAttachmentSize).
-+        Note: Since there is some overhead in encoding attachments 37% is added automatically to offset this
-       '';
--      apply = configuredMaxAttachmentSize: "${toString (configuredMaxAttachmentSize * 1.3)}M";
-+      apply = configuredMaxAttachmentSize: "${toString (configuredMaxAttachmentSize * 1.37)}M";
-     };
- 
-     extraConfig = mkOption {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271969
+base-commit: 9e71df9f5ef28c3868430b50c9e532b34a719751

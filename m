@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 4.6.0 include missing xcbutil dependency
-Date: Mon, 04 Dec 2023 14:09:31 +0000
-Message-ID: <271964.merged.1701698971@nixpkgs.nixlore.dev>
-In-Reply-To: <271964@nixpkgs.nixlore.dev>
-References: <271964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {nixos/sshx, nixosTests.sshx}: init
+Date: Mon, 04 Dec 2023 14:09:36 +0000
+Message-ID: <271948.c1838716537@nixpkgs.nixlore.dev>
+In-Reply-To: <271948@nixpkgs.nixlore.dev>
+References: <271948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271964
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271948#issuecomment-1838716537
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d85490d8c62f96750476d39fb2b21325e0c8ef6.
+@NyCodeGHG Does this and https://github.com/NixOS/nixpkgs/pull/271881 fix the issues you had with self-hosting?

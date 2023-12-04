@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.podman: 4.8.0 -> 4.8.0.post1
-Date: Mon, 04 Dec 2023 18:22:43 +0000
-Message-ID: <272100.patch.0f248f30536c@nixpkgs.nixlore.dev>
-In-Reply-To: <272100@nixpkgs.nixlore.dev>
-References: <272100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: enable cuDNN & NCCL only if available
+Date: Mon, 04 Dec 2023 18:22:52 +0000
+Message-ID: <272082.rc1414316697@nixpkgs.nixlore.dev>
+In-Reply-To: <272082.patch.5bf016e1e98a@nixpkgs.nixlore.dev>
+References: <272082@nixpkgs.nixlore.dev> <272082.patch.5bf016e1e98a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272100/commits/0f248f30536c2a1e9d3dbbd78e56538b37ef3955
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272082#discussion_r1414316697
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -210,13 +207,14 @@ in buildPythonPackage rec {
+> [...]
+> -    export CUDNN_LIB_DIR=${cudnn.lib}/lib
+>      export CUPTI_INCLUDE_DIR=${cudaPackages.cuda_cupti.dev}/include
+>      export CUPTI_LIBRARY_DIR=${cudaPackages.cuda_cupti.lib}/lib
+> -  '' + lib.optionalString rocmSupport ''
+> +  '' + lib.optionalString (cudaPackages ? cudnn) ''
+> +    export CUDNN_INCLUDE_DIR=${cudnn.dev}/include
+> +    export CUDNN_LIB_DIR=${cudnn.lib}/lib
+> +  '') + lib.optionalString rocmSupport ''
 
-diff --git a/pkgs/development/python-modules/podman/default.nix b/pkgs/development/python-modules/podman/default.nix
-index b3ba05351ea2..9624f322a74e 100644
---- a/pkgs/development/python-modules/podman/default.nix
-+++ b/pkgs/development/python-modules/podman/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "podman";
--  version = "4.8.0";
-+  version = "4.8.0.post1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "containers";
-     repo = "podman-py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lw8ZW1Uh6pbL5Z15NBBgKFm1143rEyFdecBHsSwBYVo=";
-+    hash = "sha256-d7rNXqYeeDHilzNc1jcIWq7rNcYZCvlf9ipu1m3oFfw=";
-   };
- 
-   nativeBuildInputs = [
+Oof I'm not sure we've got a single autoformatter that would keep this intact. I know pytorch's formatting is mostly manual, but I would prefer if local changes were moving us towards where autoformatters would keep more stuff in place
+
+Would `optionalString cudaSupport && cudaPackages ? cudnn` be too much?

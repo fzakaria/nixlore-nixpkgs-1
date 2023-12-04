@@ -1,50 +1,51 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "mattfawcett" <mattfawcett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fish: 3.6.1 -> 3.6.4
-Date: Mon, 04 Dec 2023 18:04:18 +0000
-Message-ID: <272095.patch.7ad508ade792@nixpkgs.nixlore.dev>
-In-Reply-To: <272095@nixpkgs.nixlore.dev>
-References: <272095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pymysql: 1.0.2 -> 1.1.0
+Date: Mon, 04 Dec 2023 18:04:43 +0000
+Message-ID: <272096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272095/commits/7ad508ade792c2a264339d0df92e40563d31db70
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272096
+X-GitHub-Login: mattfawcett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fish-shell/fish-shell/compare/3.6.1...3.6.4
----
- pkgs/shells/fish/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index 1fa5b9c6151a..b756da0754eb 100644
---- a/pkgs/shells/fish/default.nix
-+++ b/pkgs/shells/fish/default.nix
-@@ -135,7 +135,7 @@ let
- 
-   fish = stdenv.mkDerivation rec {
-     pname = "fish";
--    version = "3.6.1";
-+    version = "3.6.4";
- 
-     src = fetchurl {
-       # There are differences between the release tarball and the tarball GitHub
-@@ -145,7 +145,7 @@ let
-       # --version`), as well as the local documentation for all builtins (and
-       # maybe other things).
-       url = "https://github.com/fish-shell/fish-shell/releases/download/${version}/${pname}-${version}.tar.xz";
--      hash = "sha256-VUArtHymc52KuiXkF4CQW1zhvOCl4N0X3KkItbwLSbI=";
-+      hash = "sha256-Dz9hDlgN4JL76ILIqnZiPs+Ruxb98FQyQebpDV1Lw5M=";
-     };
- 
-     # Fix FHS paths in tests
-@@ -156,6 +156,8 @@ let
-       sed -i 's|L"/bin/echo"|L"${coreutils}/bin/echo"|' src/fish_tests.cpp
-       sed -i 's|L"/bin/c"|L"${coreutils}/bin/c"|' src/fish_tests.cpp
-       sed -i 's|L"/bin/ca"|L"${coreutils}/bin/ca"|' src/fish_tests.cpp
-+      # disable flakey test
-+      sed -i '/{TEST_GROUP("history_races"), history_tests_t::test_history_races},/d' src/fish_tests.cpp
- 
-       # tests/checks/cd.fish
-       sed -i 's|/bin/pwd|${coreutils}/bin/pwd|' tests/checks/cd.fish
+Upgrade PyMySQL from 1.0.2 to 1.1.0
+
+https://github.com/PyMySQL/PyMySQL/releases
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272096
+base-commit: f8012b8090aea8c0acfd943d56460281565f9a14

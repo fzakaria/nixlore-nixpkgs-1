@@ -1,33 +1,20 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mlterm: fix build on darwin/clang_16
-Date: Mon, 04 Dec 2023 15:33:38 +0000
-Message-ID: <272064.patch.6660f639da24@nixpkgs.nixlore.dev>
-In-Reply-To: <272064@nixpkgs.nixlore.dev>
-References: <272064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] grafana: 10.2.0 -> 10.2.2
+Date: Mon, 04 Dec 2023 15:36:04 +0000
+Message-ID: <272065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272064/commits/6660f639da24b925e88600be69372d6fdc812308
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272065
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/mlterm/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-23.11`, triggered by a label in #271950.
 
-diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
-index 3614046f6846..f11c456d4376 100644
---- a/pkgs/applications/terminal-emulators/mlterm/default.nix
-+++ b/pkgs/applications/terminal-emulators/mlterm/default.nix
-@@ -165,6 +165,10 @@ in stdenv.mkDerivation (finalAttrs: {
-       --replace "-m 4755 -o root" " "
-   '';
- 
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    NIX_CFLAGS_COMPILE = "-Wno-error=int-conversion -Wno-error=incompatible-function-pointer-types";
-+  };
-+
-   configureFlags = [
-     (withFeaturesList "type-engines" enableTypeEngines)
-     (withFeaturesList "tools" enableTools)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272065
+base-commit: 8ddbd921c3b5350b2da93c02089f22fe909fac38

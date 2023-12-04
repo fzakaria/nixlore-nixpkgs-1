@@ -1,46 +1,52 @@
 From: "Gustavo Coutinho de Souza" <dev@onemoresuza.mailer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hareThirdParty.hare-json: move to `pkgs/development/hare-third-party`
-Date: Mon, 04 Dec 2023 21:47:08 +0000
-Message-ID: <272136.patch.494bd4255cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hareThirdParty.hare-json: unstable-2023-09-21 -> unstable-2023-03-13
+Date: Mon, 04 Dec 2023 21:47:09 +0000
+Message-ID: <272136.patch.521b9c3d3607@nixpkgs.nixlore.dev>
 In-Reply-To: <272136@nixpkgs.nixlore.dev>
 References: <272136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272136/commits/494bd4255cfb73592329aece20d678260f93e5fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272136/commits/521b9c3d3607a20c2c4f18cab01924802397d15c
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hare-packages/hare-json/default.nix       | 39 -------------------
- .../hare-third-party/hare-json/default.nix    | 39 +++++++++++++++++++
- pkgs/top-level/hare-third-party.nix           |  4 +-
- 3 files changed, 41 insertions(+), 41 deletions(-)
- delete mode 100644 pkgs/development/hare-packages/hare-json/default.nix
- create mode 100644 pkgs/development/hare-third-party/hare-json/default.nix
+Although the version date is going back in time, the commit,
+88256102[1], is newer than the one on e24e5dceb[2], as it may be seen
+from the Sourcehut's log[3].
 
-diff --git a/pkgs/development/hare-packages/hare-json/default.nix b/pkgs/development/hare-packages/hare-json/default.nix
-deleted file mode 100644
-index d9afdeadf7f0..000000000000
---- a/pkgs/development/hare-packages/hare-json/default.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{ lib, stdenv, hare, harec, fetchFromSourcehut }:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "hare-json";
+Also refactor the `configurePhase` into `makeFlags`.
+
+[1]: https://git.sr.ht/~sircmpwn/hare-json/commit/88256102a9fec62d494628e32cb406574e49e5e1
+[2]: https://git.sr.ht/~sircmpwn/hare-json/commit/e24e5dceb8628ff569338e6c4fdba35a5017c5e2
+[3]: https://git.sr.ht/~sircmpwn/hare-json/log
+---
+ .../hare-third-party/hare-json/default.nix    | 22 ++++++-------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/hare-third-party/hare-json/default.nix b/pkgs/development/hare-third-party/hare-json/default.nix
+index d9afdeadf7f0..c7a71f342967 100644
+--- a/pkgs/development/hare-third-party/hare-json/default.nix
++++ b/pkgs/development/hare-third-party/hare-json/default.nix
+@@ -2,29 +2,21 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hare-json";
 -  version = "unstable-2023-09-21";
--
--  src = fetchFromSourcehut {
--    owner = "~sircmpwn";
--    repo = "hare-json";
++  version = "unstable-2023-03-13";
+ 
+   src = fetchFromSourcehut {
+     owner = "~sircmpwn";
+     repo = "hare-json";
 -    rev = "e24e5dceb8628ff569338e6c4fdba35a5017c5e2";
 -    hash = "sha256-7QRieokqXarKwLfZynS8Rum9JV9hcxod00BWAUwwliM=";
--  };
--
--  nativeBuildInputs = [ hare ];
--
++    rev = "88256102a9fec62d494628e32cb406574e49e5e1";
++    hash = "sha256-Sx+RBiLhR3ftP89AwinVlBg0u0HX4GVP7TLmuofgC9s=";
+   };
+ 
+   nativeBuildInputs = [ hare ];
+ 
 -  configurePhase = ''
 -    runHook preConfigure
 -
@@ -53,74 +59,10 @@ index d9afdeadf7f0..000000000000
 -
 -    runHook postConfigure
 -  '';
--
--  doCheck = true;
--
--  meta = with lib; {
--    homepage = "https://git.sr.ht/~sircmpwn/hare-json/";
--    description = "This package provides JSON support for Hare";
--    license = with licenses; [ mpl20 ];
--    maintainers = with maintainers; [ starzation ];
--
--    inherit (harec.meta) platforms badPlatforms;
--  };
--})
-diff --git a/pkgs/development/hare-third-party/hare-json/default.nix b/pkgs/development/hare-third-party/hare-json/default.nix
-new file mode 100644
-index 000000000000..d9afdeadf7f0
---- /dev/null
-+++ b/pkgs/development/hare-third-party/hare-json/default.nix
-@@ -0,0 +1,39 @@
-+{ lib, stdenv, hare, harec, fetchFromSourcehut }:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hare-json";
-+  version = "unstable-2023-09-21";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~sircmpwn";
-+    repo = "hare-json";
-+    rev = "e24e5dceb8628ff569338e6c4fdba35a5017c5e2";
-+    hash = "sha256-7QRieokqXarKwLfZynS8Rum9JV9hcxod00BWAUwwliM=";
-+  };
-+
-+  nativeBuildInputs = [ hare ];
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    export HARECACHE="$NIX_BUILD_TOP/.harecache"
-+    export BINOUT="$NIX_BUILD_TOP/.bin"
-+
-+    makeFlagsArray+=(
-+      PREFIX="${builtins.placeholder "out"}"
-+    )
-+
-+    runHook postConfigure
-+  '';
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    homepage = "https://git.sr.ht/~sircmpwn/hare-json/";
-+    description = "This package provides JSON support for Hare";
-+    license = with licenses; [ mpl20 ];
-+    maintainers = with maintainers; [ starzation ];
-+
-+    inherit (harec.meta) platforms badPlatforms;
-+  };
-+})
-diff --git a/pkgs/top-level/hare-third-party.nix b/pkgs/top-level/hare-third-party.nix
-index 73ffbc0ea790..ac2dc254e50d 100644
---- a/pkgs/top-level/hare-third-party.nix
-+++ b/pkgs/top-level/hare-third-party.nix
-@@ -5,7 +5,7 @@ let
-   inherit (self) callPackage;
- in
- {
--  hare-json = callPackage ../development/hare-packages/hare-json { };
++  makeFlags = [
++    "HARECACHE=.harecache"
++    "PREFIX=${builtins.placeholder "out"}"
++  ];
  
--  hare-compress = callPackage ../development/hare-third-party/hare-compress {};
-+  hare-compress = callPackage ../development/hare-third-party/hare-compress { };
-+  hare-json = callPackage ../development/hare-third-party/hare-json { };
- })
+   doCheck = true;
+ 

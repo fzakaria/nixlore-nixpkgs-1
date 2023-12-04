@@ -1,27 +1,26 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "sequencer" <sequencer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] circt: add shared libs and split llvm
-Date: Mon, 04 Dec 2023 08:32:12 +0000
-Message-ID: <271379.rc1413526176@nixpkgs.nixlore.dev>
-In-Reply-To: <271379.rc1413517884@nixpkgs.nixlore.dev>
-References: <271379@nixpkgs.nixlore.dev> <271379.rc1413517884@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 08:33:15 +0000
+Message-ID: <271379.rc1413527340@nixpkgs.nixlore.dev>
+In-Reply-To: <271379.rc1413519457@nixpkgs.nixlore.dev>
+References: <271379@nixpkgs.nixlore.dev> <271379.rc1413519457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271379#discussion_r1413526176
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271379#discussion_r1413527340
+X-GitHub-Login: sequencer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
 > @@ -25,17 +28,12 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "-DLLVM_ENABLE_OCAMLDOC=OFF"
-> -    "-DLLVM_BUILD_EXAMPLES=OFF"
-> -    "-DLLVM_OPTIMIZED_TABLEGEN=ON"
-> -    "-DLLVM_ENABLE_PROJECTS=mlir"
-> -    "-DLLVM_EXTERNAL_PROJECTS=circt"
-> -    "-DLLVM_EXTERNAL_CIRCT_SOURCE_DIR=.."
-> +    "-DBUILD_SHARED_LIBS=ON"
-> +    "-DMLIR_DIR=${circt-llvm.dev}/lib/cmake/mlir"
+>  
+>    requiredSystemFeatures = [ "big-parallel" ];
+>  
+> -  nativeBuildInputs = [ cmake ninja git pythonEnv ];
+> +  nativeBuildInputs = [ cmake ninja git pythonEnv autoPatchelfHook ];
+> +  buildInputs = [ circt-llvm ];
 
-Thanks for checking!
+Current circt only depends on z3 for lec, but it personally think there are no user to it.
+And Z3 releasing is pretty awkward…
+How about leaving it without z3 until there are someone really request it?

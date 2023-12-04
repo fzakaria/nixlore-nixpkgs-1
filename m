@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "c4710n" <c4710n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.millheater: 0.11.6 -> 0.11.7
-Date: Mon, 04 Dec 2023 07:50:41 +0000
-Message-ID: <271982.r1761772837@nixpkgs.nixlore.dev>
-In-Reply-To: <271982@nixpkgs.nixlore.dev>
-References: <271982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammar: ensure enough space when updating id of shared lib on Darwin
+Date: Mon, 04 Dec 2023 07:51:26 +0000
+Message-ID: <271974.c1838006697@nixpkgs.nixlore.dev>
+In-Reply-To: <271974@nixpkgs.nixlore.dev>
+References: <271974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271982#pullrequestreview-1761772837
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271974#issuecomment-1838006697
+X-GitHub-Login: c4710n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks, @a-n-n-a-l-e-e. Your solution works, it's better to scope special code to my own case. 
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+I'll close this PR. Thank you, again.

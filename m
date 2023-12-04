@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.plugwise: 0.35.3 -> 0.35.4
-Date: Mon, 04 Dec 2023 18:10:17 +0000
-Message-ID: <272099.patch.c48ef007b6a0@nixpkgs.nixlore.dev>
-In-Reply-To: <272099@nixpkgs.nixlore.dev>
-References: <272099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 3.6.1 -> 3.6.4
+Date: Mon, 04 Dec 2023 18:10:28 +0000
+Message-ID: <272095.c1839200462@nixpkgs.nixlore.dev>
+In-Reply-To: <272095@nixpkgs.nixlore.dev>
+References: <272095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272099/commits/c48ef007b6a00b3834efc1c7ac1b8c5a95fe2a20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272095#issuecomment-1839200462
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Did the tests pass for you?
 
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index 9888ef279f47..7eb310c93008 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "plugwise";
--  version = "0.35.3";
-+  version = "0.35.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "python-plugwise";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-DCG1sKpUUV2/2mVJ2ltCkzCxQxAkDtxzNX6uMSpJhi4=";
-+    hash = "sha256-5clHLE8QavccxAhBEa6W2yOtWYmQ5oa9ZcctEIKXru4=";
-   };
- 
-   propagatedBuildInputs = [
+When I was testing earlier, I ran into test failures on 3.6.3 that supposedly should have been fixed (https://github.com/fish-shell/fish-shell/issues/10134). However, unlike that issue claims, I only see that test failure on 3.6.3 and not 3.6.2.

@@ -1,34 +1,51 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "RohanHart" <RohanHart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Don't depend on ffmpeg-full
-Date: Mon, 04 Dec 2023 02:43:11 +0000
-Message-ID: <271863.c1837750863@nixpkgs.nixlore.dev>
-In-Reply-To: <271863@nixpkgs.nixlore.dev>
-References: <271863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-workspaces: 4.6.0 include missing xcbutil dependency
+Date: Mon, 04 Dec 2023 02:44:30 +0000
+Message-ID: <271964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271863#issuecomment-1837750863
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271964
+X-GitHub-Login: RohanHart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-liquidsoap is a framework for interacting with media tools programmatically. It's very hard to know what features consumers use and so the package has (at least until now) aimed at being as feature complete as possible.
+## Description of changes
 
-The closure of the package is 2.2G, switching to `ffmpeg` or `ffmpeg-headless` makes that 1.7G.
+Upgrading to Nixos 23.11 caused the AWS Workspaces client build to fail due to the missing dependency `libxcb-util.so.1` from the client's `libvchan-plugin-clipboard.so` plugin.
 
-Looking at the ffmpeg package commit you've provided I've made a list of features gated behind full which I think are reasonable for liquidsoap users to care about:
+Can't be any more precise about when this breakage occurred as Hydra does not build non-free packages like this.
 
-* `withAom ? withFullDeps # AV1 reference encoder`
-* `withFdkAac ? withFullDeps && withUnfree # Fraunhofer FDK AAC de/encoder`
-* `withLibplacebo ? withFullDeps && !stdenv.isDarwin # libplacebo video processing library`
-* `withWebp ? withFullDeps # WebP encoder`
+## Things done
 
-Maybe:
-* `withCelt ? withFullDeps # CELT decoder`
-  * I've at least seen this mentioned while working with liquidsoap
-  
-I don't know much about HW transcoding, but I imagine it's important for us as well, whatever you land on in the discussion above.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I'd argue an AV1 encoder should be in the default ffmpeg package regardless of what liquidsoap needs.
-  
-Again it's hard to know what all users of liquidsoap use, but since nix makes it easy to override I think we can move forward to replace the dependency. Thanks for the initiative!
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271964
+base-commit: 72061433dd3711fe9a06b177323e4ffd4a81847a

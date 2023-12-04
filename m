@@ -1,47 +1,57 @@
-From: "twingate-build-bot" <twingate-build-bot@users.noreply.github.com>
+From: "Twingate Build Bot" <build-bot@twingate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twingate: 2023.250.97595 -> 2023.338.105758
-Date: Mon, 04 Dec 2023 15:37:34 +0000
-Message-ID: <272066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twingate: 2023.250.97595 -> 2023.338.105758
+Date: Mon, 04 Dec 2023 15:37:35 +0000
+Message-ID: <272066.patch.6113b90362a6@nixpkgs.nixlore.dev>
+In-Reply-To: <272066@nixpkgs.nixlore.dev>
+References: <272066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272066/commits/6113b90362a6c3798dce7c4e63cf692dc6976375
 X-GitHub-Login: twingate-build-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/twingate.nix    | 4 ++--
+ pkgs/applications/networking/twingate/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272066
-base-commit: fe01686ae3d5c3f26998a26bfabbedc87023480d
+diff --git a/nixos/modules/services/networking/twingate.nix b/nixos/modules/services/networking/twingate.nix
+index 6874b1c18b57..74df11d1a0bb 100644
+--- a/nixos/modules/services/networking/twingate.nix
++++ b/nixos/modules/services/networking/twingate.nix
+@@ -6,13 +6,13 @@ in
+ {
+   options.services.twingate = {
+     enable = lib.mkEnableOption (lib.mdDoc "Twingate Client daemon");
+-    package = lib.mkPackageOption pkgs "twingate" { };
++    package = lib.mkPackageOptionMD pkgs "twingate" { };
+   };
+ 
+   config = lib.mkIf cfg.enable {
+     systemd.packages = [ cfg.package ];
+     systemd.services.twingate = {
+-      preStart = "cp -r --update=none ${cfg.package}/etc/twingate/. /etc/twingate/";
++      preStart = "cp -r --update ${cfg.package}/etc/twingate/. /etc/twingate/";
+       wantedBy = [ "multi-user.target" ];
+     };
+ 
+diff --git a/pkgs/applications/networking/twingate/default.nix b/pkgs/applications/networking/twingate/default.nix
+index 86349576d44d..192e92be7b1b 100644
+--- a/pkgs/applications/networking/twingate/default.nix
++++ b/pkgs/applications/networking/twingate/default.nix
+@@ -13,11 +13,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "twingate";
+-  version = "2023.250.97595";
++  version = "2023.338.105720";
+ 
+   src = fetchurl {
+     url = "https://binaries.twingate.com/client/linux/DEB/x86_64/${version}/twingate-amd64.deb";
+-    hash = "sha256-JTkyJLbcAEcmftPKejMnxwIY+ICkaFar2fahKeXk3fs=";
++    hash = "sha256-ykZOedpBSPhWlYqEkgFBr1hWUg+osHvrMHAS273GgOw=";
+   };
+ 
+   buildInputs = [

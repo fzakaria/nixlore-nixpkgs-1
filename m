@@ -1,45 +1,33 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/96] agdaPackages.standard-library: 1.7.3 -> 2.0
-Date: Mon, 04 Dec 2023 18:05:54 +0000
-Message-ID: <272097.patch.38baa1f3af43@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/96] haskell.packages.ghc98.haskell-language-server: Enable job
+Date: Mon, 04 Dec 2023 18:05:55 +0000
+Message-ID: <272097.patch.7ac0108ffa94@nixpkgs.nixlore.dev>
 In-Reply-To: <272097@nixpkgs.nixlore.dev>
 References: <272097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097/commits/38baa1f3af43f967824b1b3ecfadf94717dfe2e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097/commits/7ac0108ffa944bf9e6ddbb20c5b7929ba0df2baa
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agda/agda-stdlib/blob/v2.0/CHANGELOG.md
 ---
- .../development/libraries/agda/standard-library/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/release-haskell.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/agda/standard-library/default.nix b/pkgs/development/libraries/agda/standard-library/default.nix
-index 10fd1034ebe2..d7b49893b96f 100644
---- a/pkgs/development/libraries/agda/standard-library/default.nix
-+++ b/pkgs/development/libraries/agda/standard-library/default.nix
-@@ -2,18 +2,18 @@
- 
- mkDerivation rec {
-   pname = "standard-library";
--  version = "1.7.3";
-+  version = "2.0";
- 
-   src = fetchFromGitHub {
-     repo = "agda-stdlib";
-     owner = "agda";
-     rev = "v${version}";
--    hash = "sha256-vtL6VPvTXhl/mepulUm8SYyTjnGsqno4RHDmTIy22Xg=";
-+    hash = "sha256-TjGvY3eqpF+DDwatT7A78flyPcTkcLHQ1xcg+MKgCoE=";
-   };
- 
-   nativeBuildInputs = [ (ghcWithPackages (self : [ self.filemanip ])) ];
-   preConfigure = ''
--    runhaskell GenerateEverything.hs
-+    runhaskell GenerateEverything.hs --include-deprecated
-     # We will only build/consider Everything.agda, in particular we don't want Everything*.agda
-     # do be copied to the store.
-     rm EverythingSafe.agda
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index f1b5645e52b6..b40a39ac8640 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -497,9 +497,7 @@ let
+       funcmp = released;
+       haskell-language-server = lib.subtractLists [
+         # Support ceased as of 2.3.0.0
+-        compilerNames.ghc8107
+-        # Not yet supported
+-        compilerNames.ghc981
++        compilerNames.ghc810
+       ] released;
+       hoogle = lib.subtractLists [
+         compilerNames.ghc962

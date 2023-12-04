@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JamesGuthrie" <JamesGuthrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serverless: use buildNpmPackage
-Date: Mon, 04 Dec 2023 21:44:12 +0000
-Message-ID: <271034.c1839530629@nixpkgs.nixlore.dev>
-In-Reply-To: <271034@nixpkgs.nixlore.dev>
-References: <271034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql.pkgs.timescaledb_toolkit: 1.16.0 -> 1.18.0
+Date: Mon, 04 Dec 2023 22:14:54 +0000
+Message-ID: <270909.c1839576095@nixpkgs.nixlore.dev>
+In-Reply-To: <270909@nixpkgs.nixlore.dev>
+References: <270909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271034#issuecomment-1839530629
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270909#issuecomment-1839576095
+X-GitHub-Login: JamesGuthrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3040
+Is there any chance that this can be backported to 23.11?

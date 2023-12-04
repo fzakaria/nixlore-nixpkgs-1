@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] quantum-espresso: 6.6 -> 7.2
-Date: Mon, 04 Dec 2023 15:32:55 +0000
-Message-ID: <270650.rc1414080739@nixpkgs.nixlore.dev>
-In-Reply-To: <270650.patch.50fc2bfb8bbb@nixpkgs.nixlore.dev>
-References: <270650@nixpkgs.nixlore.dev> <270650.patch.50fc2bfb8bbb@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 15:45:37 +0000
+Message-ID: <270650.rc1414097955@nixpkgs.nixlore.dev>
+In-Reply-To: <270650.rc1414080739@nixpkgs.nixlore.dev>
+References: <270650@nixpkgs.nixlore.dev> <270650.rc1414080739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270650#discussion_r1414080739
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270650#discussion_r1414097955
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  gitSubmodules = {
 > +    devxlib = fetchgit {
 
-`FetchFromGitLab` does not work here?
+No, fetchFromGitLab is not able to handle a owner -> group -> repo combination. Only directly owner -> repo

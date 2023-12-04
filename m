@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {nixos/sshx, nixosTests.sshx}: init
-Date: Mon, 04 Dec 2023 17:20:15 +0000
-Message-ID: <271948.c1839115795@nixpkgs.nixlore.dev>
-In-Reply-To: <271948@nixpkgs.nixlore.dev>
-References: <271948@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.psycopg
+Date: Mon, 04 Dec 2023 17:21:35 +0000
+Message-ID: <271926.c1839118137@nixpkgs.nixlore.dev>
+In-Reply-To: <271926@nixpkgs.nixlore.dev>
+References: <271926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271948#issuecomment-1839115795
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271926#issuecomment-1839118137
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixosTests.sshx
+Please submit it upstream and let Daniele take a look. I will try to get this resolved later tonight, have a deadline coming up.

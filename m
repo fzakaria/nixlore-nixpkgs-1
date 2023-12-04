@@ -1,75 +1,59 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/24] cudaPackages.setupCudaHook: fix cudart flags
-Date: Mon, 04 Dec 2023 15:28:00 +0000
-Message-ID: <272063.patch.a7891f2adaf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/24] cudaPackages.setupCudaHook: rewrite cudartFlags, remove infinite recursion in cudatoolkit
+Date: Mon, 04 Dec 2023 15:28:01 +0000
+Message-ID: <272063.patch.182e6b41d08d@nixpkgs.nixlore.dev>
 In-Reply-To: <272063@nixpkgs.nixlore.dev>
 References: <272063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/a7891f2adaf409a95b2c0d8e373270993951e69d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/182e6b41d08d37c8eb817212b88b37b671abfb22
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We don't need to add the extra nvcc flags to locate cudart when using
+cudatoolkit because it comes in the merged layout and nvcc doesn't have
+any trouble locating dependencies in the same prefix
 ---
- .../compilers/cudatoolkit/extension.nix          | 13 +++++++++++++
- .../compilers/cudatoolkit/redist/overrides.nix   | 16 ----------------
- 2 files changed, 13 insertions(+), 16 deletions(-)
+ pkgs/development/compilers/cudatoolkit/extension.nix   | 10 +++++++---
+ .../compilers/cudatoolkit/hooks/setup-cuda-hook.sh     |  5 +++--
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
-index 93800a0dbc6b..be482e2cc799 100644
+index be482e2cc799..d75d288f5577 100644
 --- a/pkgs/development/compilers/cudatoolkit/extension.nix
 +++ b/pkgs/development/compilers/cudatoolkit/extension.nix
-@@ -54,11 +54,24 @@ final: prev: let
-         {
-           name = "setup-cuda-hook";
- 
-+          # Point NVCC at a compatible compiler
-           substitutions.ccRoot = "${backendStdenv.cc}";
- 
-           # Required in addition to ccRoot as otherwise bin/gcc is looked up
-           # when building CMakeCUDACompilerId.cu
-           substitutions.ccFullPath = "${backendStdenv.cc}/bin/${backendStdenv.cc.targetPrefix}c++";
-+
-+          # Required by cmake's enable_language(CUDA) to build a test program
-+          # When implementing cross-compilation support: this is
-+          # final.pkgs.targetPackages.cudaPackages.cuda_cudart
-+          # Given the multiple-outputs each CUDA redist has, we can specify the exact components we
-+          # need from the package. CMake requires:
-+          # - the cuda_runtime.h header, which is in the dev output
-+          # - the dynamic library, which is in the lib output
-+          # - the static library, which is in the static output
-+          substitutions.cudartInclude = "${final.cuda_cudart.dev}";
-+          substitutions.cudartLib = "${final.cuda_cudart.lib}";
-+          substitutions.cudartStatic = "${final.cuda_cudart.static}";
+@@ -69,9 +69,13 @@ final: prev: let
+           # - the cuda_runtime.h header, which is in the dev output
+           # - the dynamic library, which is in the lib output
+           # - the static library, which is in the static output
+-          substitutions.cudartInclude = "${final.cuda_cudart.dev}";
+-          substitutions.cudartLib = "${final.cuda_cudart.lib}";
+-          substitutions.cudartStatic = "${final.cuda_cudart.static}";
++          substitutions.cudartFlags = let cudart = final.cuda_cudart; in
++            builtins.concatStringsSep " " (final.lib.optionals (final ? cuda_cudart) ([
++              "-I${final.lib.getDev cudart}/include"
++              "-L${final.lib.getLib cudart}/lib"
++            ] ++ final.lib.optionals (builtins.elem "static" cudart.outputs) [
++              "-L${cudart.static}/lib"
++            ]));
          }
          ./hooks/setup-cuda-hook.sh)
      { });
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
-index 5cc560fa0fd2..16b03b93b1db 100644
---- a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
-+++ b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
-@@ -52,22 +52,6 @@ in
-   );
+diff --git a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
+index 5ea57594211c..0272e7938b9a 100644
+--- a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
++++ b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
+@@ -55,8 +55,9 @@ setupCUDAToolkitCompilers() {
  
-   cuda_nvcc = prev.cuda_nvcc.overrideAttrs (oldAttrs: {
--    # Required by cmake's enable_language(CUDA) to build a test program
--    # When implementing cross-compilation support: this is
--    # final.pkgs.targetPackages.cudaPackages.cuda_cudart
--    env = {
--      # Given the multiple-outputs each CUDA redist has, we can specify the exact components we
--      # need from the package. CMake requires:
--      # - the cuda_runtime.h header, which is in the dev output
--      # - the dynamic library, which is in the lib output
--      # - the static library, which is in the static output
--      cudartInclude = "${final.cuda_cudart.dev}";
--      cudartLib = "${final.cuda_cudart.lib}";
--      cudartStatic = "${final.cuda_cudart.static}";
--    };
--
--    # Point NVCC at a compatible compiler
--
-     # Desiredata: whenever a package (e.g. magma) adds cuda_nvcc to
-     # nativeBuildInputs (offsets `(-1, 0)`), magma should also source the
-     # setupCudaHook, i.e. we want it the hook to be propagated into the
+     # CMake's enable_language(CUDA) runs a compiler test and it doesn't account for
+     # CUDAToolkit_ROOT. We have to help it locate libcudart
+-    if [[ -z "${nvccDontPrependCudartFlags-}" ]] ; then
+-        export NVCC_APPEND_FLAGS+=" -L@cudartLib@/lib -L@cudartStatic@/lib -I@cudartInclude@/include"
++    local cudartFlags="@cudartFlags@"
++    if [[ -z "${nvccDontPrependCudartFlags-}" ]] && [[ -n "${cudartFlags:-}" ]] ; then
++        export NVCC_APPEND_FLAGS+=" $cudartFlags"
+     fi
+ }
+ 

@@ -1,62 +1,71 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tensorflow: move asserts to broken to avoid breaking eval
-Date: Mon, 04 Dec 2023 19:43:11 +0000
-Message-ID: <272115.patch.48bf62058830@nixpkgs.nixlore.dev>
-In-Reply-To: <272115@nixpkgs.nixlore.dev>
-References: <272115@nixpkgs.nixlore.dev>
+Subject: Flameshot repeatedly asks for "Use QT_QPA_PLATFORM=wayland to run on Wayland anyway"
+Date: Mon, 04 Dec 2023 19:44:02 +0000
+Message-ID: <272116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272115/commits/48bf620588308b54cc6603a038e9529dee32584b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272116
+X-GitHub-Login: bashfulrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 31607456eeb8eff28603e0ee56493b0ac166fec1)
----
- .../python-modules/tensorflow/default.nix       | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index ff95c847eae5..c8e292e31674 100644
---- a/pkgs/development/python-modules/tensorflow/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -57,7 +57,8 @@ let
-   # use compatible cuDNN (https://www.tensorflow.org/install/source#gpu)
-   # cudaPackages.cudnn led to this:
-   # https://github.com/tensorflow/tensorflow/issues/60398
--  cudnn = cudaPackages.cudnn_8_6;
-+  cudnnAttribute = "cudnn_8_6";
-+  cudnn = cudaPackages.${cudnnAttribute};
-   gentoo-patches = fetchzip {
-     url = "https://dev.gentoo.org/~perfinion/patches/tensorflow-patches-2.12.0.tar.bz2";
-     hash = "sha256-SCRX/5/zML7LmKEPJkcM5Tebez9vv/gmE4xhT/jyqWs=";
-@@ -65,15 +66,7 @@ let
-   protobuf-extra = linkFarm "protobuf-extra" [
-     { name = "include"; path = protobuf-core.src; }
-   ];
--in
--
--assert cudaSupport -> cudatoolkit != null
--                   && cudnn != null;
- 
--# unsupported combination
--assert ! (stdenv.isDarwin && cudaSupport);
--
--let
-   withTensorboard = (pythonOlder "3.6") || tensorboardSupport;
- 
-   # FIXME: migrate to redist cudaPackages
-@@ -490,7 +483,11 @@ let
-       license = licenses.asl20;
-       maintainers = with maintainers; [ abbradar ];
-       platforms = with platforms; linux ++ darwin;
--      broken = stdenv.isDarwin || !(xlaSupport -> cudaSupport);
-+      broken =
-+        stdenv.isDarwin
-+        || !(xlaSupport -> cudaSupport)
-+        || !(cudaSupport -> builtins.hasAttr cudnnAttribute cudaPackages)
-+        || !(cudaSupport -> cudaPackages ? cudatoolkit);
-     } // lib.optionalAttrs stdenv.isDarwin {
-       timeout = 86400; # 24 hours
-       maxSilent = 14400; # 4h, double the default of 7200s
+After the latest update, Flameshot no longer works.
+
+- Shortcut products no GUI, or output
+- running `flameshot gui` at the terminal outputs:
+```
+λ flameshot gui
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+flameshot: error: Unable to capture screen
+flameshot: error: Unable to capture screen
+flameshot: info: Screenshot aborted.
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install flamshot from nixpkgs
+2. open a terminal
+3. Ensure `QT_QPA_PLATFORM=wayland` is set
+4. run `flameshot gui`
+
+### Expected behavior
+
+I would have expected the screen selector to show up so I could take a screenshot.
+
+### Other Info
+```
+λ gnome-shell --version
+GNOME Shell 45.1
+```
+```
+λ echo $QT_QPA_PLATFORM
+wayland
+```
+```
+λ flameshot --version
+Flameshot v12.1.0 (-)
+Compiled with Qt 5.15.11
+```
+### Notify maintainers
+
+### Metadata
+```console
+λ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.63, NixOS, 24.05 (Uakari), 24.05.20231129.e92039b`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272116

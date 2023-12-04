@@ -1,45 +1,15 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/96] haskellPackages.gi-vte: fix by adding missing gi-cairo dep
-Date: Mon, 04 Dec 2023 18:06:30 +0000
-Message-ID: <272097.patch.9a00eb12503d@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/96] Merge pull request #277010 from cdepillabout/fix-gi-vte
+Date: Mon, 04 Dec 2023 18:06:31 +0000
+Message-ID: <272097.patch.b2e27ff53162@nixpkgs.nixlore.dev>
 In-Reply-To: <272097@nixpkgs.nixlore.dev>
 References: <272097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097/commits/9a00eb12503d9e5eac895c2eae16006f8f0b625f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097/commits/b2e27ff5316260759d3b36d579710664ec38f0c2
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix     | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 97ece05b508b..7c3e26c96528 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2186,6 +2186,22 @@ self: super: {
-   gi-gtk-declarative = doJailbreak super.gi-gtk-declarative;
-   gi-gtk-declarative-app-simple = doJailbreak super.gi-gtk-declarative-app-simple;
- 
-+  # Missing dependency on gi-cairo
-+  # https://github.com/haskell-gi/haskell-gi/pull/420
-+  gi-vte =
-+    overrideCabal
-+      (oldAttrs: {
-+        # This is implemented as a sed expression instead of pulling a patch
-+        # from upstream because the gi-vte repo doesn't actually contain a
-+        # gi-vte.cabal file.  The gi-vte.cabal file is generated from metadata
-+        # in the repo.
-+        postPatch = (oldAttrs.postPatch or "") + ''
-+          sed -i 's/\(gi-gtk == .*\),/\1, gi-cairo == 1.0.*,/' ./gi-vte.cabal
-+        '';
-+        buildDepends = (oldAttrs.buildDepends or []) ++ [self.gi-cairo];
-+      })
-+      super.gi-vte;
-+
-   # 2023-04-09: haskell-ci needs Cabal-syntax 3.10
-   # 2023-07-03: allow lattices-2.2, waiting on https://github.com/haskell-CI/haskell-ci/pull/664
-   haskell-ci = doJailbreak (super.haskell-ci.overrideScope (self: super: {
+[nixlore: commit b2e27ff5316260759d3b36d579710664ec38f0c2 is a merge and has no patch of its own.]

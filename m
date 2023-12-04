@@ -1,15 +1,17 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: init at v0.9
-Date: Mon, 04 Dec 2023 21:00:08 +0000
-Message-ID: <272013.r1763396180@nixpkgs.nixlore.dev>
-In-Reply-To: <272013@nixpkgs.nixlore.dev>
-References: <272013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyfetch: 1.4.10 -> 1.4.11
+Date: Mon, 04 Dec 2023 21:01:33 +0000
+Message-ID: <271921.r1763410256@nixpkgs.nixlore.dev>
+In-Reply-To: <271921@nixpkgs.nixlore.dev>
+References: <271921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272013#pullrequestreview-1763396180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271921#pullrequestreview-1763410256
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

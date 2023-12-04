@@ -1,20 +1,53 @@
-From: "puetzk" <puetzk@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt6.qtmultimedia: Enable ffmpeg/VAAPI backend
-Date: Mon, 04 Dec 2023 00:12:15 +0000
-Message-ID: <271922.c1837652788@nixpkgs.nixlore.dev>
-In-Reply-To: <271922@nixpkgs.nixlore.dev>
-References: <271922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocmPackages_5: pin stdenv to GCC 12
+Date: Mon, 04 Dec 2023 00:32:56 +0000
+Message-ID: <271954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271922#issuecomment-1837652788
-X-GitHub-Login: puetzk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271954
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One failure from nixpkgs-review (so far), on olive-editor-unstable
+## Description of changes
+Lazy fix for the linked issue that I have not tested, as I do not have much time currently.
+Only merge once #268097 is merged.
 
-> /nix/store/4lxc6c85wgyc68rz8fl2b4mjg9h23pgn-openimageio-2.5.5.0-dev/include/OpenImageIO/Imath.h:26:13: fatal error: OpenEXR/ImathColor.h: No such file or directory
->    26 | #   include <OpenEXR/ImathColor.h>
+There is a lot more I can do here, there was a ``rocmPackages`` rework I was working on, ~~which I think I accidentally just killed with this branch~~ thankfully github is smart (https://github.com/Madouura/nixpkgs/tree/dev/rocm-rework). Oh well. Any further improvements/nitpicks should go to that, this is just a quick fix.
 
-This seems unrelated and already known (https://github.com/NixOS/nixpkgs/pull/260603#issuecomment-1826959307 saw it on master last week), and has its own PR #271909 going already.
+Fixes: #271943
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271954
+base-commit: 7629c42f3bf7529c3e592509b34d5363d79ca227

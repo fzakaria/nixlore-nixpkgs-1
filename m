@@ -1,15 +1,15 @@
 From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/96] Merge pull request #275606 from sternenseemann/misc-release-haskell
-Date: Mon, 04 Dec 2023 18:06:42 +0000
-Message-ID: <272097.patch.91065f31dd63@nixpkgs.nixlore.dev>
+Subject: [PATCH 79/96] Merge pull request #275616 from sternenseemann/ghc-cross-docs
+Date: Mon, 04 Dec 2023 18:06:43 +0000
+Message-ID: <272097.patch.0bd0847ecdb8@nixpkgs.nixlore.dev>
 In-Reply-To: <272097@nixpkgs.nixlore.dev>
 References: <272097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097/commits/91065f31dd63e99541528b90daed641201099ea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097/commits/0bd0847ecdb878caebf9bba74e4b973f7614d49f
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 91065f31dd63e99541528b90daed641201099ea7 is a merge and has no patch of its own.]
+[nixlore: commit 0bd0847ecdb878caebf9bba74e4b973f7614d49f is a merge and has no patch of its own.]

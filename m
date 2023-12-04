@@ -1,64 +1,55 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Emacs_Magit_doesn=E2=80=99t_work_on_23.11?=
-Date: Mon, 04 Dec 2023 11:49:22 +0000
-Message-ID: <272019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.azure-identity: fix propogatedBuildImports and darwin
+Date: Mon, 04 Dec 2023 11:52:52 +0000
+Message-ID: <272020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272019
-X-GitHub-Login: Nebucatnetzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272020
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When on tries to open magit on 23.11 you get the `^L` in the output and the commands aren’t working as expected.
+PR https://github.com/NixOS/nixpkgs/pull/268667 seems to have mistakenly updated the propogatedBuildInputs using the information from [sdk/keyvault/azure-mgmt-keyvault/setup.py](https://github.com/Azure/azure-sdk-for-python/blob/azure-identity_1.15.0/sdk/keyvault/azure-mgmt-keyvault/setup.py) rather than [sdk/identity/azure-identity/setup.py](https://github.com/Azure/azure-sdk-for-python/blob/azure-identity_1.15.0/sdk/identity/azure-identity/setup.py) this caused the darwin build to break https://hydra.nixos.org/build/242773001 but the linux build somehow soldiered on.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Update to 23.11
-2. Start Emacs and Magit in a Git repo of your choice.
-3. Try to select a commit for example.
+this change updates the propogatedBuildImports to use the correct setup.py and the meta.changelog to point back to the correct python module.
 
-### Expected behavior
-The commit diff should be shown.
+testing: very limited. built on darwin and linux but there are no tests except for an import check.
 
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/2287221/432dc0b0-c499-4c56-a1d8-b6ddaae454ac)
+## Description of changes
 
-### Additional context
-The issue is already fixed upstream but requires some changes in Nixpkgs:
-- https://github.com/magit/magit/issues/5011
-- https://github.com/magit/magit/issues/5011#issuecomment-1836861539
+## Things done
 
-### Notify maintainers
-
-@AndersonTorres
-@adisbladis
-@Atemu 
-@jwiegley
-@lovek323
-@matthewbauer
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 6.1.64, NixOS, 23.11 (Tapir), 23.11.20231202.933d7dc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `""`
- - nixpkgs: `/nix/store/chi01x4fh8hx7wwh0rqd7m1c8583iyhv-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+@fabaff
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/272019
+GitHub: https://github.com/NixOS/nixpkgs/pull/272020
+base-commit: 955aaaa91689161ad71a884d5ea201a1cc630f31

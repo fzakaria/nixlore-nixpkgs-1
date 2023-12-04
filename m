@@ -1,52 +1,165 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.nccl-tests: support building with CUDA < 11.4 with cudatoolkit
-Date: Mon, 04 Dec 2023 17:37:34 +0000
-Message-ID: <272093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.nccl-tests: support building with CUDA < 11.4 with cudatoolkit
+Date: Mon, 04 Dec 2023 17:37:35 +0000
+Message-ID: <272093.patch.ebef0c310740@nixpkgs.nixlore.dev>
+In-Reply-To: <272093@nixpkgs.nixlore.dev>
+References: <272093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272093/commits/ebef0c31074009f49a7d2e900deff099137ed0fd
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!Note]
-> This PR was formatted with Reformatted with https://github.com/piegamesde/nixfmt/commit/21ef16e7fe9011ecd77ba05fa5873287e4c0d2a4.
-
-## Description of changes
-
-Allows building `nccl-tests` with CUDA < 11.4 by adding support for `cudatoolkit` back.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/science/math/nccl/tests.nix     | 131 ++++++++++--------
+ 1 file changed, 73 insertions(+), 58 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272093
-base-commit: 216b111fb87091632d077898df647d1438fc2edb
+diff --git a/pkgs/development/libraries/science/math/nccl/tests.nix b/pkgs/development/libraries/science/math/nccl/tests.nix
+index 9d826b92f164..5c2f29b7ed56 100644
+--- a/pkgs/development/libraries/science/math/nccl/tests.nix
++++ b/pkgs/development/libraries/science/math/nccl/tests.nix
+@@ -1,69 +1,84 @@
+-{ backendStdenv
+-, config
+-, cuda_cccl
+-, cuda_cudart
+-, cuda_nvcc
+-, cudaVersion
+-, fetchFromGitHub
+-, gitUpdater
+-, lib
+-, mpi
+-, mpiSupport ? false
+-, nccl
+-, which
++# NOTE: Though NCCL tests is called within the cudaPackages package set, we avoid passing in
++# the names of dependencies from that package set directly to avoid evaluation errors
++# in the case redistributable packages are not available.
++{
++  config,
++  cudaPackages,
++  fetchFromGitHub,
++  gitUpdater,
++  lib,
++  mpi,
++  mpiSupport ? false,
++  which,
+ }:
++let
++  inherit (cudaPackages)
++    backendStdenv
++    cuda_cccl
++    cuda_cudart
++    cuda_nvcc
++    cudatoolkit
++    cudaVersion
++    nccl
++    ;
++in
++backendStdenv.mkDerivation (
++  finalAttrs: {
+ 
+-backendStdenv.mkDerivation (finalAttrs: {
++    pname = "nccl-tests";
++    version = "2.13.8";
+ 
+-  pname = "nccl-tests";
+-  version = "2.13.8";
++    src = fetchFromGitHub {
++      owner = "NVIDIA";
++      repo = finalAttrs.pname;
++      rev = "v${finalAttrs.version}";
++      hash = "sha256-dxLoflsTHDBnZRTzoXdm30OyKpLlRa73b784YWALBHg=";
++    };
+ 
+-  src = fetchFromGitHub {
+-    owner = "NVIDIA";
+-    repo = finalAttrs.pname;
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-dxLoflsTHDBnZRTzoXdm30OyKpLlRa73b784YWALBHg=";
+-  };
++    strictDeps = true;
+ 
+-  strictDeps = true;
++    nativeBuildInputs =
++      [which]
++      ++ lib.optionals (lib.versionOlder cudaVersion "11.4") [cudatoolkit]
++      ++ lib.optionals (lib.versionAtLeast cudaVersion "11.4") [cuda_nvcc];
+ 
+-  nativeBuildInputs = [
+-    cuda_nvcc
+-    which
+-  ];
+-
+-  buildInputs = [
+-    cuda_cudart
+-    nccl
+-  ] ++ lib.optionals (lib.versionAtLeast cudaVersion "12.0") [
+-    cuda_cccl.dev # <nv/target>
+-  ] ++ lib.optional mpiSupport mpi;
++    buildInputs =
++      [nccl]
++      ++ lib.optionals (lib.versionOlder cudaVersion "11.4") [cudatoolkit]
++      ++ lib.optionals (lib.versionAtLeast cudaVersion "11.4") [
++        cuda_nvcc.dev # crt/host_config.h
++        cuda_cudart
++      ]
++      ++ lib.optionals (lib.versionAtLeast cudaVersion "12.0") [
++        cuda_cccl.dev # <nv/target>
++      ]
++      ++ lib.optionals mpiSupport [mpi];
+ 
+-  makeFlags = [
+-    "CUDA_HOME=${cuda_nvcc}"
+-    "NCCL_HOME=${nccl}"
+-  ] ++ lib.optionals mpiSupport [
+-    "MPI=1"
+-  ];
++    makeFlags =
++      ["NCCL_HOME=${nccl}"]
++      ++ lib.optionals (lib.versionOlder cudaVersion "11.4") ["CUDA_HOME=${cudatoolkit}"]
++      ++ lib.optionals (lib.versionAtLeast cudaVersion "11.4") ["CUDA_HOME=${cuda_nvcc}"]
++      ++ lib.optionals mpiSupport ["MPI=1"];
+ 
+-  enableParallelBuilding = true;
++    enableParallelBuilding = true;
+ 
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp -r build/* $out/bin/
+-  '';
++    installPhase = ''
++      mkdir -p $out/bin
++      cp -r build/* $out/bin/
++    '';
+ 
+-  passthru.updateScript = gitUpdater {
+-    inherit (finalAttrs) pname version;
+-    rev-prefix = "v";
+-  };
++    passthru.updateScript = gitUpdater {
++      inherit (finalAttrs) pname version;
++      rev-prefix = "v";
++    };
+ 
+-  meta = with lib; {
+-    description = "Tests to check both the performance and the correctness of NVIDIA NCCL operations";
+-    homepage = "https://github.com/NVIDIA/nccl-tests";
+-    platforms = platforms.linux;
+-    license = licenses.bsd3;
+-    broken = !config.cudaSupport || (mpiSupport && mpi == null);
+-    maintainers = with maintainers; [ jmillerpdt ] ++ teams.cuda.members;
+-  };
+-})
++    meta = with lib; {
++      description = "Tests to check both the performance and the correctness of NVIDIA NCCL operations";
++      homepage = "https://github.com/NVIDIA/nccl-tests";
++      platforms = platforms.linux;
++      license = licenses.bsd3;
++      broken = !config.cudaSupport || (mpiSupport && mpi == null);
++      maintainers = with maintainers; [jmillerpdt] ++ teams.cuda.members;
++    };
++  }
++)

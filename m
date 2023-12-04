@@ -1,16 +1,24 @@
-From: "varris1" <varris1@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 32-bit Source games do not launch properly
-Date: Mon, 04 Dec 2023 08:26:48 +0000
-Message-ID: <271483.c1838055011@nixpkgs.nixlore.dev>
-In-Reply-To: <271483@nixpkgs.nixlore.dev>
-References: <271483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: add shared libs and split llvm
+Date: Mon, 04 Dec 2023 08:30:01 +0000
+Message-ID: <271379.rc1413524059@nixpkgs.nixlore.dev>
+In-Reply-To: <271379.rc1413519457@nixpkgs.nixlore.dev>
+References: <271379@nixpkgs.nixlore.dev> <271379.rc1413519457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271483#issuecomment-1838055011
-X-GitHub-Login: varris1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271379#discussion_r1413524059
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bug is not only affecting NixOS. You can work around the crash by adding pkgsi686Linux.gperftools to systemPackages and then use this launch option within Steam:
- `LD_PRELOAD=$LD_PRELOAD:/run/current-system/sw/lib/libtcmalloc_minimal.so %command%`
+> diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
+> @@ -25,17 +28,12 @@ stdenv.mkDerivation rec {
+>  
+>    requiredSystemFeatures = [ "big-parallel" ];
+>  
+> -  nativeBuildInputs = [ cmake ninja git pythonEnv ];
+> +  nativeBuildInputs = [ cmake ninja git pythonEnv autoPatchelfHook ];
+> +  buildInputs = [ circt-llvm ];
+
+the output binary seems to work without z3, but I guess it would be better to add it.

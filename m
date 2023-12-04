@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.oauthenticator: 16.2.0 -> 16.2.1
-Date: Mon, 04 Dec 2023 10:38:29 +0000
-Message-ID: <272006.patch.406772bf9953@nixpkgs.nixlore.dev>
-In-Reply-To: <272006@nixpkgs.nixlore.dev>
-References: <272006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.example-robot-data: 4.0.8 -> 4.0.9
+Date: Mon, 04 Dec 2023 10:38:41 +0000
+Message-ID: <271903.merged.1701686321@nixpkgs.nixlore.dev>
+In-Reply-To: <271903@nixpkgs.nixlore.dev>
+References: <271903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272006/commits/406772bf9953775aa19ddadb6abde5681a1d916e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271903
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oauthenticator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/oauthenticator/default.nix b/pkgs/development/python-modules/oauthenticator/default.nix
-index ae8d6737380e..9bc3ced1208b 100644
---- a/pkgs/development/python-modules/oauthenticator/default.nix
-+++ b/pkgs/development/python-modules/oauthenticator/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "oauthenticator";
--  version = "16.2.0";
-+  version = "16.2.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-z5CFFfVJYeXaDFVPYaBOfUMzgl+Uvn3LYS5Zn1AHRy0=";
-+    hash = "sha256-qJrreq2GhJxrX9keZOYVzjihs0RCymad+MGErW5ecPc=";
-   };
- 
-   postPatch = ''
+Merged into master as 32766c488e76ae9584cf81556be0c3348e97bb3a.

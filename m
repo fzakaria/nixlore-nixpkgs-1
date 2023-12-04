@@ -1,17 +1,27 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pat: 0.15.0 -> 0.15.1
-Date: Mon, 04 Dec 2023 19:18:15 +0000
-Message-ID: <271956.r1763203267@nixpkgs.nixlore.dev>
-In-Reply-To: <271956@nixpkgs.nixlore.dev>
-References: <271956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {nixos/sshx, nixosTests.sshx}: init
+Date: Mon, 04 Dec 2023 19:32:14 +0000
+Message-ID: <271948.rc1414393683@nixpkgs.nixlore.dev>
+In-Reply-To: <271948.rc1414319452@nixpkgs.nixlore.dev>
+References: <271948@nixpkgs.nixlore.dev> <271948.rc1414319452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271956#pullrequestreview-1763203267
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271948#discussion_r1414393683
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/sshx.nix b/nixos/modules/services/networking/sshx.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +
+> +      signingSecret = lib.mkOption {
+> +        type = types.nullOr types.path;
+> +        default = null;
+> +        example = "/etc/sshx/secret";
+> +        description = lib.mdDoc ''
+> +          Secret used for signing session tokens.
+> +          The file must be in the format of 'SSHX_SECRET=<THE_ACTUAL_SECRET>'.
 
-Reviewed-by: mattmelling <mattmelling@users.noreply.github.com>
+you could do it like cfdyndns and set the environment variable in a wrapper script

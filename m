@@ -1,46 +1,55 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.switchboard-plug-about: Backport AppStream 1.0 build fix
-Date: Mon, 04 Dec 2023 14:33:12 +0000
-Message-ID: <272049.patch.ff98aa0ef0a8@nixpkgs.nixlore.dev>
-In-Reply-To: <272049@nixpkgs.nixlore.dev>
-References: <272049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django-anymail: fix package
+Date: Mon, 04 Dec 2023 14:33:57 +0000
+Message-ID: <272050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272049/commits/ff98aa0ef0a837b00b9c596774140aeb49366cf0
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272050
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pantheon/apps/switchboard-plugs/about/default.nix  | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
-index 3c9fc107a978..5aff02f08170 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , nix-update-script
- , meson
- , ninja
-@@ -29,6 +30,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-MJybc2yAchU6qMqkoRz45QdhR7bj/UFk2nyxcBivsHI=";
-   };
- 
-+  patches = [
-+    # Add support for AppStream 1.0
-+    # https://github.com/elementary/switchboard-plug-about/pull/275
-+    (fetchpatch {
-+      url = "https://github.com/elementary/switchboard-plug-about/commit/72d7da13da2824812908276751fd3024db2dd0f8.patch";
-+      hash = "sha256-R7oW3mL77/JNqxuMiqxtdMlHWMJgGRQBBzVeRiqx8PY=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
+Current django-anymail package doesn’t build:
+
+* Version 10.1 of the package doesn’t have a `setup.py` anymore (uses `pyproject.toml` with hatchling)
+* The test suite doesn’t use pytest
+* Some tests require network access (setting `CONTINUOUS_INTEGRATION` skips them)
+
+(I tried updating the package to 10.2 but it uses the `Django 5.0` classifier which doesn’t seem to be available in the hatchling version in nixpkgs)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272050
+base-commit: f27bb1216c942b4a7b3ec57fcbd24acb9b34c71c

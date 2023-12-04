@@ -1,29 +1,27 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgfutils: init at 0.25-unstable-2017-11-27
-Date: Mon, 04 Dec 2023 21:13:16 +0000
-Message-ID: <271166.rc1414506919@nixpkgs.nixlore.dev>
-In-Reply-To: <271166.rc1410604099@nixpkgs.nixlore.dev>
-References: <271166@nixpkgs.nixlore.dev> <271166.rc1410604099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librenms-agent: init, nixos/librenms-agent: init
+Date: Mon, 04 Dec 2023 21:17:15 +0000
+Message-ID: <271427.rc1414510648@nixpkgs.nixlore.dev>
+In-Reply-To: <271427.rc1413220567@nixpkgs.nixlore.dev>
+References: <271427@nixpkgs.nixlore.dev> <271427.rc1413220567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271166#discussion_r1414506919
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271427#discussion_r1414510648
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/sgfutils/default.nix b/pkgs/games/sgfutils/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/by-name/li/librenms-agent/package.nix b/pkgs/by-name/li/librenms-agent/package.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +, imagemagick
-> +, makeFontsConf
-> +}:
-> +stdenv.mkDerivation
-> +{
-> +  pname = "sgfutils";
-> +  version = "unstable-2017-11-27";
-> +  buildInputs = [ openssl makeWrapper ] ++ lib.optionals stdenv.isDarwin [ iconv ];
+> +  version = "1.2.6b5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "librenms";
+> +    repo = "librenms-agent";
+> +    # upstream provides no git tags
+> +    rev = "f6d6ff5b88bd47e738754fe72c4a4e5eb4e78d08";
+> +    sha256 = "sha256-b62xkwJ09BQe/XRXZqnOr5JUpLjLIqYRETr/wTim/h4=";
 
-I agree this is minor and frankly I would probably not request this myself to be honest. Anyway I would suggest we follow @mweinelt's suggestion as a gesture of a good will since he did most of the work for reviewing this PR.
-
-@ggPeti Could you move `buildInputs` above the `buildPhase`. I think we ideally want to make everyone involved happy with the merge.
+@AndersonTorres , done. Please re-review.

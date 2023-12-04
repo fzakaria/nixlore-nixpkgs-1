@@ -1,23 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cudaPackages: drop some runfile dependencies and fix a few builds
-Date: Mon, 04 Dec 2023 20:47:33 +0000
-Message-ID: <272063.c1839450123@nixpkgs.nixlore.dev>
-In-Reply-To: <272063@nixpkgs.nixlore.dev>
-References: <272063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x264: Add mingw32 hostPlatform support
+Date: Mon, 04 Dec 2023 20:47:48 +0000
+Message-ID: <272101.rc1414474860@nixpkgs.nixlore.dev>
+In-Reply-To: <272101.patch.3ac584ced04c@nixpkgs.nixlore.dev>
+References: <272101@nixpkgs.nixlore.dev> <272101.patch.3ac584ced04c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063#issuecomment-1839450123
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272101#discussion_r1414474860
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the commit message:
+> diff --git a/pkgs/development/libraries/x264/default.nix b/pkgs/development/libraries/x264/default.nix
+> @@ -49,9 +53,9 @@ stdenv.mkDerivation rec {
+> [...]
+>    meta = with lib; {
+>      description = "Library for encoding H264/AVC video streams";
+> -    homepage    = "http://www.videolan.org/developers/x264.html";
+> -    license     = licenses.gpl2Plus;
+> -    platforms   = platforms.unix;
+> +    homepage = "http://www.videolan.org/developers/x264.html";
+> +    license = licenses.gpl2Plus;
+> +    platforms = platforms.unix ++ platforms.windows;
 
-
-cudaPackages.setupCudaHook: rewrite cudartFlags, remove infinite recu…
-…rsion in cudatoolkit
-
-We don't need to add the extra nvcc flags to locate cudart when using
-cudatoolkit because it comes in the merged layout and nvcc doesn't have
-any trouble locating dependencies in the same prefix
+Have you tested it?

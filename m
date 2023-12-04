@@ -1,23 +1,20 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow: move asserts to broken to unbreak eval
-Date: Mon, 04 Dec 2023 18:38:17 +0000
-Message-ID: <272085.rc1414332416@nixpkgs.nixlore.dev>
-In-Reply-To: <272085.patch.31607456eeb8@nixpkgs.nixlore.dev>
-References: <272085@nixpkgs.nixlore.dev> <272085.patch.31607456eeb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] ncurses: gate postFixup related to unicode support (closes #271716)
+Date: Mon, 04 Dec 2023 18:40:18 +0000
+Message-ID: <272105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272085#discussion_r1414332416
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272105
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -57,6 +57,8 @@ let
->    # use compatible cuDNN (https://www.tensorflow.org/install/source#gpu)
->    # cudaPackages.cudnn led to this:
->    # https://github.com/tensorflow/tensorflow/issues/60398
-> +  # NOTE: Make sure to update the broken condition in `meta` when there is a
-> +  # cuDNN version bump.
+Bot-based backport to `release-23.11`, triggered by a label in #271720.
 
-Maybe `let cudnnAttribute = "cudnn_8_6"` and `hasAttr` then
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272105
+base-commit: a12e4b04bc9ad4ea46ef6e5f8be03a47294a5d1c

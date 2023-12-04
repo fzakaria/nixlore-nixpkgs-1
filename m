@@ -1,17 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
-Date: Mon, 04 Dec 2023 20:34:52 +0000
-Message-ID: <270537.c1839432833@nixpkgs.nixlore.dev>
-In-Reply-To: <270537@nixpkgs.nixlore.dev>
-References: <270537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon; Releasenotes and (possibly) better error messages for `streamingProcesses`
+Date: Mon, 04 Dec 2023 20:41:46 +0000
+Message-ID: <270522.rc1414469118@nixpkgs.nixlore.dev>
+In-Reply-To: <270522.rc1413275884@nixpkgs.nixlore.dev>
+References: <270522@nixpkgs.nixlore.dev> <270522.rc1413275884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#issuecomment-1839432833
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270522#discussion_r1414469118
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The function seems to support a _superset_ of `pkgs/by-name` functionality. Using files instead of directories is only supported by function, not `pkgs/by-name`. Same for the recursive sets. Notably the additional checking of `pkgs/by-name` is only implemented in CI. So people could e.g. create `pkgs/by-name/foo/foo.nix` locally, and it works just fine locally, but then CI complains. Comparatively before this PR it just didn't work.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -68,10 +68,13 @@ Make sure to also check the many updates in the [Nixpkgs library](#sec-release-2
+> [...]
+> +
+>  - `services.mastodon` doesn't support providing a TCP port to its `streaming`
+>    component anymore, as upstream implemented parallelization by running
+>    multiple instances instead of running multiple processes in one instance.
+> -  Please create a PR if you are interested in this feature.
+> +  Please create a PR if you are interested in this feature.\
+> +  Due to this, the desired number of such instances
+> +  {option}`services.mastodon.streamingProcesses` now needs to be declared explicitly.
 
-Furthermore, as soon as you have a package set there's the requirement of being able to override it. If you use `lib.makeScope` this gets handled somewhat decently at least for one level, but it's going to get messy for multiple levels. This really needs a lot of thought, and I don't have the capacity for this right now.
+> I just noticed that someone had trimmed the release notes markdown line length, and thus did the same.
+
+Same and I totally disagree with that since then I can't easily read the changelog anymore and it is fine to use more than 1/6 of my screen width.

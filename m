@@ -1,21 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: simple-scan: FileChooser dialog causes crash when saving
-Date: Mon, 04 Dec 2023 22:01:31 +0000
-Message-ID: <271991.c1839557133@nixpkgs.nixlore.dev>
-In-Reply-To: <271991@nixpkgs.nixlore.dev>
-References: <271991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunvox: 2.1c -> 2.1.1c
+Date: Mon, 04 Dec 2023 22:02:38 +0000
+Message-ID: <271789.r1763524585@nixpkgs.nixlore.dev>
+In-Reply-To: <271789@nixpkgs.nixlore.dev>
+References: <271789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271991#issuecomment-1839557133
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271789#pullrequestreview-1763524585
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting.
+Approved.
 
-If you run simple-scan in console, do you see anything logged?
-
-Could you get the result of `bt` in `coredumpctl gdb` after the crash?
-
-Preferably with GTK debug symbols (add `gtk4` to `environment.systemPackages` and `environment.enableDebugInfo = true;`. You might need to re-log in (or run the `coredumpctl` command with `NIX_DEBUG_INFO_DIRS=/run/current-system/sw/lib/debug` in the environment) if you have not enabled it before.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

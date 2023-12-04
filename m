@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mkdocs-swagger-ui-tag: 0.6.6 -> 0.6.7
-Date: Mon, 04 Dec 2023 14:14:59 +0000
-Message-ID: <271981.merged.1701699299@nixpkgs.nixlore.dev>
-In-Reply-To: <271981@nixpkgs.nixlore.dev>
-References: <271981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sshx: update, split component and add web to sshx-server
+Date: Mon, 04 Dec 2023 14:15:03 +0000
+Message-ID: <271881.c1838726042@nixpkgs.nixlore.dev>
+In-Reply-To: <271881@nixpkgs.nixlore.dev>
+References: <271881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271981
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271881#issuecomment-1838726042
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd12da53efe59fb4ba0ba4e2121369bdb1b9797a.
+Looks good to me, but I can't really comment as I don't fully understand yet. Is there a benefit of doing it like this instead of having normal separate packages? In any case, it would be nice if [nix-update](https://github.com/Mic92/nix-update) is able to recognize the format, as I use it for submitting updates where possible.

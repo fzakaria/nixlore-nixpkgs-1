@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] {dosbox,dosbox-x}: Fix modem & IPX support, fix crash with Windows 3.0
-Date: Mon, 04 Dec 2023 10:40:00 +0000
-Message-ID: <271935.merged.1701686400@nixpkgs.nixlore.dev>
-In-Reply-To: <271935@nixpkgs.nixlore.dev>
-References: <271935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.ariadne: remove opentracing dependency
+Date: Mon, 04 Dec 2023 10:40:44 +0000
+Message-ID: <271999.c1838274094@nixpkgs.nixlore.dev>
+In-Reply-To: <271999@nixpkgs.nixlore.dev>
+References: <271999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271935
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271999#issuecomment-1838274094
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 9b16b42732966f53cdd411c90dc9ba14ae0f01d2.
+python3.pkgs.ariadne doesn't seem like it is triggering builds.
+
+@ofborg build python311Packages.ariadne

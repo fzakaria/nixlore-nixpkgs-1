@@ -1,59 +1,71 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/24] cudaPackages.setupCudaHook: rewrite cudartFlags, remove infinite recursion in cudatoolkit
-Date: Mon, 04 Dec 2023 15:28:01 +0000
-Message-ID: <272063.patch.182e6b41d08d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/24] cudaPackages_11_3.saxpy: fallback to the cudatoolkit runfile
+Date: Mon, 04 Dec 2023 15:28:02 +0000
+Message-ID: <272063.patch.e084a6c648fe@nixpkgs.nixlore.dev>
 In-Reply-To: <272063@nixpkgs.nixlore.dev>
 References: <272063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/182e6b41d08d37c8eb817212b88b37b671abfb22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/e084a6c648fecd473ff6190a5acac3369b292530
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't need to add the extra nvcc flags to locate cudart when using
-cudatoolkit because it comes in the merged layout and nvcc doesn't have
-any trouble locating dependencies in the same prefix
 ---
- pkgs/development/compilers/cudatoolkit/extension.nix   | 10 +++++++---
- .../compilers/cudatoolkit/hooks/setup-cuda-hook.sh     |  5 +++--
- 2 files changed, 10 insertions(+), 5 deletions(-)
+ .../compilers/cudatoolkit/saxpy/default.nix   | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
-index be482e2cc799..d75d288f5577 100644
---- a/pkgs/development/compilers/cudatoolkit/extension.nix
-+++ b/pkgs/development/compilers/cudatoolkit/extension.nix
-@@ -69,9 +69,13 @@ final: prev: let
-           # - the cuda_runtime.h header, which is in the dev output
-           # - the dynamic library, which is in the lib output
-           # - the static library, which is in the static output
--          substitutions.cudartInclude = "${final.cuda_cudart.dev}";
--          substitutions.cudartLib = "${final.cuda_cudart.lib}";
--          substitutions.cudartStatic = "${final.cuda_cudart.static}";
-+          substitutions.cudartFlags = let cudart = final.cuda_cudart; in
-+            builtins.concatStringsSep " " (final.lib.optionals (final ? cuda_cudart) ([
-+              "-I${final.lib.getDev cudart}/include"
-+              "-L${final.lib.getLib cudart}/lib"
-+            ] ++ final.lib.optionals (builtins.elem "static" cudart.outputs) [
-+              "-L${cudart.static}/lib"
-+            ]));
-         }
-         ./hooks/setup-cuda-hook.sh)
-     { });
-diff --git a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-index 5ea57594211c..0272e7938b9a 100644
---- a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-+++ b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-@@ -55,8 +55,9 @@ setupCUDAToolkitCompilers() {
+diff --git a/pkgs/development/compilers/cudatoolkit/saxpy/default.nix b/pkgs/development/compilers/cudatoolkit/saxpy/default.nix
+index f347b43d1d11..2da6da29004d 100644
+--- a/pkgs/development/compilers/cudatoolkit/saxpy/default.nix
++++ b/pkgs/development/compilers/cudatoolkit/saxpy/default.nix
+@@ -1,12 +1,13 @@
+ { autoAddOpenGLRunpathHook
+ , backendStdenv
+ , cmake
+-, cuda_cccl
+-, cuda_cudart
++, cuda_cccl ? null
++, cuda_cudart ? null
+ , cudaFlags
+-, cuda_nvcc
++, cuda_nvcc ? null
++, cudatoolkit ? null
+ , lib
+-, libcublas
++, libcublas ? null
+ , setupCudaHook
+ , stdenv
+ }:
+@@ -17,23 +18,24 @@ backendStdenv.mkDerivation {
  
-     # CMake's enable_language(CUDA) runs a compiler test and it doesn't account for
-     # CUDAToolkit_ROOT. We have to help it locate libcudart
--    if [[ -z "${nvccDontPrependCudartFlags-}" ]] ; then
--        export NVCC_APPEND_FLAGS+=" -L@cudartLib@/lib -L@cudartStatic@/lib -I@cudartInclude@/include"
-+    local cudartFlags="@cudartFlags@"
-+    if [[ -z "${nvccDontPrependCudartFlags-}" ]] && [[ -n "${cudartFlags:-}" ]] ; then
-+        export NVCC_APPEND_FLAGS+=" $cudartFlags"
-     fi
- }
+   src = ./.;
  
+-  buildInputs = [
++  buildInputs = lib.optionals (cuda_cudart != null) [
+     libcublas
+     cuda_cudart
+     cuda_cccl
++  ] ++ lib.optionals (cuda_cudart == null) [
++    cudatoolkit
+   ];
+   nativeBuildInputs = [
+     cmake
+ 
+-    # NOTE: this needs to be pkgs.buildPackages.cudaPackages_XX_Y.cuda_nvcc for
+-    # cross-compilation to work. This should work automatically once we move to
+-    # spliced scopes. Delete this comment once that happens
+-    cuda_nvcc
+-
+     # Alternatively, we could remove the propagated hook from cuda_nvcc and add
+     # directly:
+     # setupCudaHook
+     autoAddOpenGLRunpathHook
++  ] ++ lib.optionals (cuda_nvcc != null) [
++    cuda_nvcc
++  ] ++ lib.optionals (cuda_nvcc == null) [
++    cudatoolkit
+   ];
+ 
+   cmakeFlags = [

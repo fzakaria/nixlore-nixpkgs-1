@@ -1,27 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] devcontainers-cli: init at 0.54.1
-Date: Mon, 04 Dec 2023 23:05:41 +0000
-Message-ID: <271392.rc1414611800@nixpkgs.nixlore.dev>
-In-Reply-To: <271392.patch.09c7fc89fc9b@nixpkgs.nixlore.dev>
-References: <271392@nixpkgs.nixlore.dev> <271392.patch.09c7fc89fc9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librenms-agent: init, nixos/librenms-agent: init
+Date: Mon, 04 Dec 2023 23:16:06 +0000
+Message-ID: <271427.r1763620056@nixpkgs.nixlore.dev>
+In-Reply-To: <271427@nixpkgs.nixlore.dev>
+References: <271427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271392#discussion_r1414611800
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271427#pullrequestreview-1763620056
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/devcontainers-cli/default.nix b/pkgs/development/tools/devcontainers-cli/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  fetchzip,
-> +  nodejs_18
-> +}:
-> +let
-> +  pname = "devcontainers-cli";
-> +  version = "0.54.1";
-> +  hash = "sha256-L6sVDmKuFmrf9Bm9M54ABmmWFVB8ZlqU+5gAeITBS1Q=";
-> +in
+Approved.
 
-Why are these outside the `mkDerivation`?
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

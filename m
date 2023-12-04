@@ -1,15 +1,22 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.17.5 -> 0.17.10
-Date: Mon, 04 Dec 2023 10:26:17 +0000
-Message-ID: <272004.c1838250069@nixpkgs.nixlore.dev>
-In-Reply-To: <272004@nixpkgs.nixlore.dev>
-References: <272004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nv-codec-headers: 12.0.16.0 -> 12.1.14.0, ffmpeg: 6.0 -> 6.1, jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 04 Dec 2023 10:27:02 +0000
+Message-ID: <271905.rc1413662082@nixpkgs.nixlore.dev>
+In-Reply-To: <271905.rc1413658868@nixpkgs.nixlore.dev>
+References: <271905@nixpkgs.nixlore.dev> <271905.rc1413658868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272004#issuecomment-1838250069
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271905#discussion_r1413662082
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/beam
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -441,6 +439,8 @@ stdenv.mkDerivation (finalAttrs: {
+>       *  External libraries
+>       */
+>      (enableFeature withAlsa "alsa")
+> +    # FIXME: see if jellyfin-ffmpegm is already on a version >= 6.1 to use enableFeature
+
+Done.

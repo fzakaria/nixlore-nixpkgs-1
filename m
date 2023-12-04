@@ -1,51 +1,64 @@
-From: "r-k-b" <r-k-b@users.noreply.github.com>
+From: "Robert K. Bell" <robert.k.bell@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/dockerTools: fix includeStorePaths when enableFakechroot
-Date: Mon, 04 Dec 2023 04:22:55 +0000
-Message-ID: <271976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/dockerTools: fix includeStorePaths when enableFakechroot
+Date: Mon, 04 Dec 2023 04:22:56 +0000
+Message-ID: <271976.patch.8353fad13da8@nixpkgs.nixlore.dev>
+In-Reply-To: <271976@nixpkgs.nixlore.dev>
+References: <271976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271976/commits/8353fad13da8983b95c47426a355e044099cee91
 X-GitHub-Login: r-k-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+After #268458, when setting `enableFakechroot = true` and
+`includeStorePaths = false`, some of the store paths were getting
+included into the image anyway, thru `bind-paths`.
+This resulted in unexpectedly large images.
 
-After #268458, when setting `enableFakechroot = true` and `includeStorePaths = false`, some of the store paths were getting included into the image anyway, thru `bind-paths`. This resulted in unexpectedly large images.
-
-Now, the images will not contain any store paths under those circumstances.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Now, the images will not contain any store paths under those
+circumstances.
 ---
+ nixos/tests/docker-tools.nix           | 2 ++
+ pkgs/build-support/docker/default.nix  | 1 +
+ pkgs/build-support/docker/examples.nix | 1 +
+ 3 files changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/271976
-base-commit: 4db2e0cc80f38b19f92fcddd846f6bf6caf7ea60
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index fcdfa586fd55..9ff286af4c26 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -75,6 +75,8 @@ in {
+             docker.succeed("${examples.helloOnRootNoStore} | docker load")
+             docker.fail("docker run --rm hello | grep -i hello")
+             docker.succeed("docker image rm hello:latest")
++        with subtest("Ensure ZERO paths are added to the store"):
++            docker.fail("${examples.helloOnRootNoStore} | ${pkgs.crane}/bin/crane export - - | tar t | grep 'nix/store/'")
+         with subtest("includeStorePath = false; works with mounted store"):
+             docker.succeed("${examples.helloOnRootNoStore} | docker load")
+             docker.succeed("docker run --rm --volume ${builtins.storeDir}:${builtins.storeDir}:ro hello | grep -i hello")
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 7218d67062e7..8cdfd7cddb28 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -922,6 +922,7 @@ rec {
+                   --sort name \
+                   --exclude=./proc \
+                   --exclude=./sys \
++                  --exclude=.${builtins.storeDir} \
+                   --numeric-owner --mtime "@$SOURCE_DATE_EPOCH" \
+                   --hard-dereference \
+                   -cf $out/layer.tar .
+diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
+index 5784e650dc2e..109bea54ec0c 100644
+--- a/pkgs/build-support/docker/examples.nix
++++ b/pkgs/build-support/docker/examples.nix
+@@ -637,6 +637,7 @@ rec {
+     ];
+     config.Cmd = [ "hello" ];
+     includeStorePaths = false;
++    enableFakechroot = true;
+   };
+ 
+   etc =

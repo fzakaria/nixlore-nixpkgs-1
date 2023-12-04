@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olive-editor: fix build by pinning openimageio to 2.4.15.0
-Date: Mon, 04 Dec 2023 21:56:42 +0000
-Message-ID: <271909.r1763516317@nixpkgs.nixlore.dev>
-In-Reply-To: <271909@nixpkgs.nixlore.dev>
-References: <271909@nixpkgs.nixlore.dev>
+Subject: Re: simple-scan: FileChooser dialog causes crash when saving
+Date: Mon, 04 Dec 2023 22:01:31 +0000
+Message-ID: <271991.c1839557133@nixpkgs.nixlore.dev>
+In-Reply-To: <271991@nixpkgs.nixlore.dev>
+References: <271991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271909#pullrequestreview-1763516317
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271991#issuecomment-1839557133
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for reporting.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+If you run simple-scan in console, do you see anything logged?
+
+Could you get the result of `bt` in `coredumpctl gdb` after the crash?
+
+Preferably with GTK debug symbols (add `gtk4` to `environment.systemPackages` and `environment.enableDebugInfo = true;`. You might need to re-log in (or run the `coredumpctl` command with `NIX_DEBUG_INFO_DIRS=/run/current-system/sw/lib/debug` in the environment) if you have not enabled it before.

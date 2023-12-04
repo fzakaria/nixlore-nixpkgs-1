@@ -1,17 +1,26 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cudaPackages: drop some runfile dependencies and fix a few builds
-Date: Mon, 04 Dec 2023 17:41:16 +0000
-Message-ID: <272063.c1839152064@nixpkgs.nixlore.dev>
-In-Reply-To: <272063@nixpkgs.nixlore.dev>
-References: <272063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.screenlogicpy: 0.9.4 -> 0.10.0
+Date: Mon, 04 Dec 2023 17:43:44 +0000
+Message-ID: <272089.c1839155959@nixpkgs.nixlore.dev>
+In-Reply-To: <272089@nixpkgs.nixlore.dev>
+References: <272089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063#issuecomment-1839152064
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272089#issuecomment-1839155959
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh it really does still use cuda10. Give me a moment
+Result of `nixpkgs-review pr 272089` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Note that this is only an issue until we've merged https://github.com/NixOS/nixpkgs/blob/874916d667e60009055cf36c7d550b85e5008a48/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh#L102-L113 (just noticed a typo there, will fix)
+  1 package failed to build:
+
+- home-assistant-component-tests.screenlogic
+
+  4 packages built:
+
+- python310Packages.screenlogicpy
+- python310Packages.screenlogicpy.dist
+- python311Packages.screenlogicpy
+- python311Packages.screenlogicpy.dist

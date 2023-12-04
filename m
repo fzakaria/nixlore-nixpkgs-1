@@ -1,19 +1,16 @@
-From: "itsvic-dev" <itsvic-dev@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 32-bit Source games do not launch properly
-Date: Mon, 04 Dec 2023 09:38:04 +0000
-Message-ID: <271483.c1838167327@nixpkgs.nixlore.dev>
-In-Reply-To: <271483@nixpkgs.nixlore.dev>
-References: <271483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: add shared libs and split llvm
+Date: Mon, 04 Dec 2023 09:38:09 +0000
+Message-ID: <271379.c1838167423@nixpkgs.nixlore.dev>
+In-Reply-To: <271379@nixpkgs.nixlore.dev>
+References: <271379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271483#issuecomment-1838167327
-X-GitHub-Login: itsvic-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271379#issuecomment-1838167423
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This bug is not only affecting NixOS. You can work around the crash by adding pkgsi686Linux.gperftools to systemPackages and then use this launch option within Steam: `LD_PRELOAD=$LD_PRELOAD:/run/current-system/sw/lib/libtcmalloc_minimal.so %command%`
-
-The workaround seems to work, thank you!
-
-If the bug is reproducible on other distros, it should probably be [reported upstream](https://github.com/ValveSoftware/Source-1-Games/issues) it if wasn't yet.
+I updated the PR.
+It now can test circt with `llvm-lit`.

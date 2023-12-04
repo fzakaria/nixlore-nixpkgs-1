@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] devcontainers-cli: init at 0.54.1
-Date: Mon, 04 Dec 2023 22:48:00 +0000
-Message-ID: <271392.rc1414597650@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 22:48:28 +0000
+Message-ID: <271392.rc1414597952@nixpkgs.nixlore.dev>
 In-Reply-To: <271392.patch.09c7fc89fc9b@nixpkgs.nixlore.dev>
 References: <271392@nixpkgs.nixlore.dev> <271392.patch.09c7fc89fc9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271392#discussion_r1414597650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271392#discussion_r1414597952
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = lib.intersectLists (lib.platforms.linux) (lib.platforms.x86_64);
 > +    maintainers = with maintainers; [ mr360 ];
 
-Would you mind adding me as a maintainer?
+```suggestion
+    maintainers = with maintainers; [ mr360 ];
+    mainProgram = "devcontainer";
+```

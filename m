@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texinfo: 7.0.3 -> 7.1
-Date: Mon, 04 Dec 2023 01:30:31 +0000
-Message-ID: <262276.c1837699686@nixpkgs.nixlore.dev>
-In-Reply-To: <262276@nixpkgs.nixlore.dev>
-References: <262276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tevent: 0.15.0 -> 0.16.0
+Date: Mon, 04 Dec 2023 10:56:58 +0000
+Message-ID: <262422.merged.1701687418@nixpkgs.nixlore.dev>
+In-Reply-To: <262422@nixpkgs.nixlore.dev>
+References: <262422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262276#issuecomment-1837699686
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262422
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The eval failure is probably because texinfo is so deep into the tree and causes to many rebuilds.
-
-@ofborg eval
+Merged into master as 869a1157c20b5695f927ddfe44283a3369de4132.

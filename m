@@ -1,15 +1,23 @@
-From: "RGBCube" <RGBCube@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gruvbox-plus-icon-pack: init at unstable-2023-11-07
-Date: Mon, 04 Dec 2023 19:48:15 +0000
-Message-ID: <266188.c1839365797@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 20:28:25 +0000
+Message-ID: <266188.c1839423545@nixpkgs.nixlore.dev>
 In-Reply-To: <266188@nixpkgs.nixlore.dev>
 References: <266188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266188#issuecomment-1839365797
-X-GitHub-Login: RGBCube
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266188#issuecomment-1839423545
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the breeze-icons necessary? gnome icons are already used
+> Is the breeze-icons necessary? gnome icons are already used
+
+Not strictly. The `index.theme` file has the line:
+```
+Inherits=Breeze Dark, gnome, hicolor
+```
+That means that icons not provided by this theme will be taken first from Breeze Dark, then from gnome, then from hicolor, in that order. In other words, this theme inherits from them. Therefore those themes complement this one. If the parent themes are not installed, then some icons may not be found.
+
+Then, for completeness of the icon set, we use to install also the parent themes.

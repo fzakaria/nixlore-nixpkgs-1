@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haredo: init at 1.0.5
-Date: Mon, 04 Dec 2023 01:29:21 +0000
-Message-ID: <269767.rc1413282624@nixpkgs.nixlore.dev>
-In-Reply-To: <269767.patch.68fee72c5201@nixpkgs.nixlore.dev>
-References: <269767@nixpkgs.nixlore.dev> <269767.patch.68fee72c5201@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 02:20:28 +0000
+Message-ID: <269767.rc1413300230@nixpkgs.nixlore.dev>
+In-Reply-To: <269767.rc1413282624@nixpkgs.nixlore.dev>
+References: <269767@nixpkgs.nixlore.dev> <269767.rc1413282624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1413282624
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1413300230
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -25,7 +25,6 @@ Content-Transfer-Encoding: 8bit
 > +        printf -- 'no tests found; doing nothing\n'
 
 ```suggestion
-        printf -- 'no tests found; doing nothing\n'
-        exit 1
+        >&2 printf -- 'no tests found; doing nothing\n'
 ```
-I am a bit undecided about this but I think this would be a good setting to avoid silently no longer executing checks and no one notices it.
+At least

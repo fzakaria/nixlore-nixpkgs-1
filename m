@@ -1,33 +1,31 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3.hooks: Dont completely overwrite passthru when creating setup hook
-Date: Mon, 04 Dec 2023 02:31:14 +0000
-Message-ID: <271961.patch.e23b9013214a@nixpkgs.nixlore.dev>
-In-Reply-To: <271961@nixpkgs.nixlore.dev>
-References: <271961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nv-codec-headers: 12.0.16.0 -> 12.1.14.0, ffmpeg: 6.0 -> 6.1, jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 04 Dec 2023 02:36:11 +0000
+Message-ID: <271905.rc1413307901@nixpkgs.nixlore.dev>
+In-Reply-To: <271905.rc1413286837@nixpkgs.nixlore.dev>
+References: <271905@nixpkgs.nixlore.dev> <271905.rc1413286837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271961/commits/e23b9013214a82ccb85bf42c10ff52253b6dd126
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271905#discussion_r1413307901
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/hooks/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
+> @@ -148,6 +148,11 @@ let
+>  
+>        depsBuildBuild = [ buildPackages.stdenv.cc ];
+>  
+> +      # FIXME: see if it stills necessary and remove on next release
+> +      patches = [
+> +        ./ffmpeg-6.1.patch
 
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index 04748df7f49c..bc7d011944e1 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -8,7 +8,9 @@ let
-   pythonCheckInterpreter = python.interpreter;
-   setuppy = ../run_setup.py;
- in {
--  makePythonHook = args: pkgs.makeSetupHook ({passthru.provides.setupHook = true; } // args);
-+  makePythonHook = let
-+    defaultArgs = { passthru.provides.setupHook = true; };
-+  in args: pkgs.makeSetupHook (lib.recursiveUpdate defaultArgs args);
- 
-   condaInstallHook = callPackage ({ makePythonHook, gnutar, lbzip2 }:
-     makePythonHook {
+fetchpatch can skip files with `excludes`:
+```nix
+fetchpatch {
+  url = "https://github.com/MusicPlayerDaemon/MPD/commit/50c1e3738a672f933560247b5527d365d17b1c02.patch"; 
+  hash = "sha256-99XL3Yb1f9yrD0p+Ssn1HfAHrVoO/ky6bp3e1n1+yvg="; 
+  excludes = [ "NEWS" ]; 
+};
+```

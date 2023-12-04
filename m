@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haredo: init at 1.0.5
-Date: Mon, 04 Dec 2023 23:17:00 +0000
-Message-ID: <269767.rc1414623671@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 23:18:03 +0000
+Message-ID: <269767.rc1414624736@nixpkgs.nixlore.dev>
 In-Reply-To: <269767.rc1413282624@nixpkgs.nixlore.dev>
 References: <269767@nixpkgs.nixlore.dev> <269767.rc1413282624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1414623671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1414624736
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if [[ -z "${checkTargets:-}" ]]; then
 > +        printf -- 'no tests found; doing nothing\n'
 
-Is it possible to detect if doCheck is unset? If so, then raise a warning. If set to true, throw an error. If false, don't check
+that way a package may introduce tests in a bump which the nixpkgs build environ by default will try to run

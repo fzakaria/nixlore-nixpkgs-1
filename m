@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] rustc-wasm32: fix build
-Date: Mon, 04 Dec 2023 23:10:41 +0000
-Message-ID: <272131.c1839690946@nixpkgs.nixlore.dev>
-In-Reply-To: <272131@nixpkgs.nixlore.dev>
-References: <272131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Add contribution guidelines
+Date: Mon, 04 Dec 2023 23:14:53 +0000
+Message-ID: <272083.c1839695673@nixpkgs.nixlore.dev>
+In-Reply-To: <272083@nixpkgs.nixlore.dev>
+References: <272083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272131#issuecomment-1839690946
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272083#issuecomment-1839695673
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pagefind lldap polkadot
+@roberth I incorporated your feedback, though I did a bit of rewriting for a more consistent style [(diff)](https://github.com/NixOS/nixpkgs/compare/b39453ebafc0ed8e53e2bcaf1fc5d5c26e2c4574..5925f696b4771f1f49f5df15c63d3ba107050639)

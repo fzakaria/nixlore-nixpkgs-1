@@ -1,21 +1,28 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] maintainers-list.nix: Document (current) invitation process, add get-maintainer.sh
-Date: Sun, 03 Dec 2023 18:52:22 +0000
-Message-ID: <267084.rc1413181513@nixpkgs.nixlore.dev>
-In-Reply-To: <267084.rc1412899501@nixpkgs.nixlore.dev>
-References: <267084@nixpkgs.nixlore.dev> <267084.rc1412899501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kor: initial at 0.3.0
+Date: Mon, 04 Dec 2023 00:00:57 +0000
+Message-ID: <267199.rc1413245283@nixpkgs.nixlore.dev>
+In-Reply-To: <267199.patch.c8b52e55f76f@nixpkgs.nixlore.dev>
+References: <267199@nixpkgs.nixlore.dev> <267199.patch.c8b52e55f76f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267084#discussion_r1413181513
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267199#discussion_r1413245283
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/get-maintainer.sh b/maintainers/scripts/get-maintainer.sh
-> @@ -0,0 +1,72 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p jq ncurses
-> +# shellcheck shell=bash
+> diff --git a/pkgs/by-name/ko/kor/package.nix b/pkgs/by-name/ko/kor/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    hash = "sha256-emijYJL054UCOAUobspDqSc7LuQjUjT2E/rQKqJDvA8=";
+> +  };
+> +
+> +  vendorHash = "sha256-iAqptugku3qX6e45+YYf1bU9j2YntNQj82vR04bFMOQ=";
+> +
+> +  # ```console
+> +  # kor> slack_test.go:59: Expected no error, got failed to create output file: open /homeless-shelter/kor-scan-results.txt: no such file or directory
+> +  # ```
 
-Done!
+```suggestion
+```

@@ -1,23 +1,47 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-12-01
-Date: Mon, 04 Dec 2023 21:23:35 +0000
-Message-ID: <271377.c1839500277@nixpkgs.nixlore.dev>
-In-Reply-To: <271377@nixpkgs.nixlore.dev>
-References: <271377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
+Date: Mon, 04 Dec 2023 21:24:28 +0000
+Message-ID: <271476.c1839501724@nixpkgs.nixlore.dev>
+In-Reply-To: <271476@nixpkgs.nixlore.dev>
+References: <271476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377#issuecomment-1839500277
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#issuecomment-1839501724
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I think I am ready with
+> one packages fails to build. is this expected?
+> 
+> Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 1 package marked as broken and skipped:
+> 
+>     * himitsu-firefox
+> 
+> 
+> 1 package failed to build:
+> 
+>     * hareThirdParty.hare-json
+> 
+> 
+> 4 packages built:
+> 
+>     * hare
+> 
+>     * hare.man
+> 
+>     * harec
+> 
+>     * himitsu
+> 
+> 
+> other than that LGTM. a few nits described inline.
 
-- https://github.com/NixOS/nixpkgs/pull/268097
+This is to be expected: I've had the same problem when packaging [`hare-toml`](https://github.com/NixOS/nixpkgs/pull/271761/files).
 
-I would really like to merge it fairly soon, since right now I'm able to compare it against `release-23.11`.  If a job builds on `release-23.11` (in theory every job should) and also builds on the `gcc13` PR, but breaks when that PR is rebased to `staging`, then the culprit is in the ~week worth of commits between branchoff and current `staging`.
+~I'm going to create a patch upstream and a PR to update `hare-json` to this version of `Hare`.~
 
-The longer I wait, the larger the divergence gets, and the harder it will be to figure out whether a failing job is due to `gcc13` or due to something that happened post-release.
+Actually, upstream seems to have already fix it: see [here](https://git.sr.ht/~sircmpwn/hare-json/commit/8632e5c80dc14dd8ec4fb096cec3fc38702024d9).
 
-Do you have any objections to me landing the `gcc13` version-bump soon?  Currently out of 51,255 jobs there are less than 412 failing jobs.  Most are leaf jobs (no referrers), so I've picked all the low-hanging fruit... at this point it's getting to the point of "one fix = one build succeeds".
+Created the [`hare-json` PR](https://github.com/NixOS/nixpkgs/pull/272136#issue-2024814067).

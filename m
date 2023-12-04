@@ -1,41 +1,23 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: 4.1.10 -> 4.1.11
-Date: Mon, 04 Dec 2023 18:37:28 +0000
-Message-ID: <272104.patch.cb247025eca8@nixpkgs.nixlore.dev>
-In-Reply-To: <272104@nixpkgs.nixlore.dev>
-References: <272104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensorflow: move asserts to broken to unbreak eval
+Date: Mon, 04 Dec 2023 18:38:17 +0000
+Message-ID: <272085.rc1414332416@nixpkgs.nixlore.dev>
+In-Reply-To: <272085.patch.31607456eeb8@nixpkgs.nixlore.dev>
+References: <272085@nixpkgs.nixlore.dev> <272085.patch.31607456eeb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272104/commits/cb247025eca8748625cec2e5db16ea10eb4fdb8e
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272085#discussion_r1414332416
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mastodon/source.nix  | 4 ++--
- pkgs/servers/mastodon/version.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -57,6 +57,8 @@ let
+>    # use compatible cuDNN (https://www.tensorflow.org/install/source#gpu)
+>    # cudaPackages.cudnn led to this:
+>    # https://github.com/tensorflow/tensorflow/issues/60398
+> +  # NOTE: Make sure to update the broken condition in `meta` when there is a
+> +  # cuDNN version bump.
 
-diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index 7d58015770da..7c7b73465b15 100644
---- a/pkgs/servers/mastodon/source.nix
-+++ b/pkgs/servers/mastodon/source.nix
-@@ -3,8 +3,8 @@
-   src = fetchFromGitHub {
-     owner = "mastodon";
-     repo = "mastodon";
--    rev = "v4.1.10";
--    sha256 = "22AhrI4wk/FhVJeRfhiI10MeYOJFoS0dwg3fWuWltoM=";
-+    rev = "v4.1.11";
-+    sha256 = "mvVXQDVFYzLFkVxmyf9tdvKUnCCf6MI585lRrE7ih3U=";
-   };
- in applyPatches {
-   inherit src;
-diff --git a/pkgs/servers/mastodon/version.nix b/pkgs/servers/mastodon/version.nix
-index 880372de44e3..51296dcf8184 100644
---- a/pkgs/servers/mastodon/version.nix
-+++ b/pkgs/servers/mastodon/version.nix
-@@ -1 +1 @@
--"4.1.10"
-+"4.1.11"
+Maybe `let cudnnAttribute = "cudnn_8_6"` and `hasAttr` then

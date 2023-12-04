@@ -1,16 +1,19 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "danteu" <danteu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_mpvScripts.uosc:_4.7.0_=E2=86=92_5.1.1?=
-Date: Mon, 04 Dec 2023 11:51:07 +0000
-Message-ID: <270962.c1838475727@nixpkgs.nixlore.dev>
-In-Reply-To: <270962@nixpkgs.nixlore.dev>
-References: <270962@nixpkgs.nixlore.dev>
+Subject: Re: jupyter-book: Default template build fails
+Date: Mon, 04 Dec 2023 12:58:45 +0000
+Message-ID: <270728.c1838582994@nixpkgs.nixlore.dev>
+In-Reply-To: <270728@nixpkgs.nixlore.dev>
+References: <270728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270962#issuecomment-1838475727
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270728#issuecomment-1838582994
+X-GitHub-Login: danteu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed the name of the environment variable, while upstreaming the change:
-it's not an issue for nixpkgs users (who use `wrapMpv`) but `ZIGGY` seemed like a name collision would be too likely in general.
+In case someone else has the same problem: until the package is fixed upstream, you can use an older nixpkgs version:
+
+```
+nix-shell -p python311Packages.jupyter-book -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/c63a98dd41bb7fd6e7e32db4eb88fc0e84a81236.tar.gz
+```

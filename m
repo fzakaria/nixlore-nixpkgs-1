@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc-wasm32: fix build
-Date: Mon, 04 Dec 2023 21:20:08 +0000
-Message-ID: <272024.c1839495226@nixpkgs.nixlore.dev>
-In-Reply-To: <272024@nixpkgs.nixlore.dev>
-References: <272024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] In-kernel Rust on Linux (Optional) (2nd Attempt)
+Date: Mon, 04 Dec 2023 21:20:11 +0000
+Message-ID: <272029.rc1414513264@nixpkgs.nixlore.dev>
+In-Reply-To: <272029.patch.d1f33201effb@nixpkgs.nixlore.dev>
+References: <272029@nixpkgs.nixlore.dev> <272029.patch.d1f33201effb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272024#issuecomment-1839495226
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029#discussion_r1414513264
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #272131
+> diff --git a/nixos/tests/kernel-rust.nix b/nixos/tests/kernel-rust.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +        }
+> +      ];
+> +    };
+> +
+> +  testScript = ''
+> +    machine.wait_for_unit("default.target")
+> +    machine.succeed("modprobe rust_out_of_tree")
+> +  '';
+
+Nice test.

@@ -1,33 +1,41 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "nyawox" <nyawox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.davidanson.vscode-markdownlint: 0.52.0 -> 0.53.0
-Date: Mon, 04 Dec 2023 10:44:06 +0000
-Message-ID: <272007.patch.00accfe5651c@nixpkgs.nixlore.dev>
-In-Reply-To: <272007@nixpkgs.nixlore.dev>
-References: <272007@nixpkgs.nixlore.dev>
+Subject: Error: node-red cannot be found in pkgs
+Date: Mon, 04 Dec 2023 10:48:14 +0000
+Message-ID: <272008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272007/commits/00accfe5651cdd279e9b705f592e387c5fc4e129
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272008
+X-GitHub-Login: nyawox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+After [this](https://github.com/NixOS/nixpkgs/commit/0a37316d6cfea44280f4470b6867a711a24606bd) commit, just enabling `services.node-red.enable` does not work because node-red package is under `nodePackages`
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 1b804de2b304..15d0a03f9593 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -906,8 +906,8 @@ let
-         mktplcRef = {
-           name = "vscode-markdownlint";
-           publisher = "DavidAnson";
--          version = "0.52.0";
--          sha256 = "sha256-Y8qkcNEvJ/yzT8PDeErRzKGxYBNKKfbNNsJVaFDeIV4=";
-+          version = "0.53.0";
-+          sha256 = "sha256-ApCX636M51zN9obFqrUHmaJB3YoFmJPQfjKEWf9bosk=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/DavidAnson.vscode-markdownlint/changelog";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Just enable `services.node-red.enable`
+### Expected behavior
+Pull `node-red` package correctly
+
+### Screenshots
+![screenshot_2023-12-04-194452](https://github.com/NixOS/nixpkgs/assets/93813719/7e028e59-85f0-4f88-ab85-d5fe5c86342e)
+
+### Additional context
+I think the package option should be something like this
+`package = mkPackageOption pkgs "nodePackages.node-red" { };`
+instead of
+`package = mkPackageOption pkgs "node-red" { };`
+easy fix I guess
+### Notify maintainers
+
+I don't know where `meta.maintainers` is found for nixos modules
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272008

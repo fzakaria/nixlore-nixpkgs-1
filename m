@@ -1,43 +1,19 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipcat: 0.11.0 -> 0.13.0
-Date: Mon, 04 Dec 2023 13:19:15 +0000
-Message-ID: <272034.patch.1e42700bb25a@nixpkgs.nixlore.dev>
-In-Reply-To: <272034@nixpkgs.nixlore.dev>
-References: <272034@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Outdated `gnomeExtensions` README.md
+Date: Mon, 04 Dec 2023 13:21:30 +0000
+Message-ID: <271800.c1838634887@nixpkgs.nixlore.dev>
+In-Reply-To: <271800@nixpkgs.nixlore.dev>
+References: <271800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272034/commits/1e42700bb25a9628a43cb88961e3569e37724ad6
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271800#issuecomment-1838634887
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/xrelkd/clipcat/compare/v0.11.0...v0.13.0
----
- pkgs/applications/misc/clipcat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Okay, I see. There are some confusions, and yes the docs could be updated on these.
 
-diff --git a/pkgs/applications/misc/clipcat/default.nix b/pkgs/applications/misc/clipcat/default.nix
-index c7f5c265127f..be12af08f92b 100644
---- a/pkgs/applications/misc/clipcat/default.nix
-+++ b/pkgs/applications/misc/clipcat/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "clipcat";
--  version = "0.11.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "xrelkd";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-6L6u8inHkiEz7lp3T0a237z3JQwGDWKXtTBVNIKct64=";
-+    hash = "sha256-BpJI6IseQpAHrdZ+rbh9Ar8HhAVD6grdM2tpviKd51c=";
-   };
- 
--  cargoHash = "sha256-uzIqIGjCZEmChM3uVAnAp7eTIznTLXW/4t+NVoryjtk=";
-+  cargoHash = "sha256-BcqrQ4oUZazTSVtaAPgNKmLxhBbxR+sfpFFD1WiYP40=";
- 
-   nativeBuildInputs = [
-     protobuf
+- `gnomeExtensions` and `gnomeXYExtensions` are different, the latter uses full UUIDs while the former uses the curated short names
+- `gnomeXYExtensions` are not indexed by the search to not clutter the results with old extensions, however they should be functional nevertheless
+- `gnomeExtensions` used to only contain extensions for the newest shell version, but because sometimes extensions can work on newer shell versions without modifications, we also include those which target oldstable and oldoldstable gnome. We can do this because Gnome nowadays checks the extension compatibility and using old extensions is opt-out. (Another motivation was to not break everybody's config evaluation for the two weeks until the extensions update)

@@ -1,53 +1,40 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "Julien Malka" <julien@malka.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/clevis: guard zfs code behind config.clevis.boot.initrd.enable & skip filesystem with device = null
-Date: Mon, 04 Dec 2023 15:24:55 +0000
-Message-ID: <272061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/clevis: guard zfs code behind config.clevis.boot.initrd.enable
+Date: Mon, 04 Dec 2023 15:24:56 +0000
+Message-ID: <272061.patch.9b6b934949a0@nixpkgs.nixlore.dev>
+In-Reply-To: <272061@nixpkgs.nixlore.dev>
+References: <272061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272061/commits/9b6b934949a02ef19868f76df0f5dbcef67a8278
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The rationale behind the expression before was that `clevisDatasets` is empty if clevis is disabled. The problem is that the evaluation of `clevisDatasets` can fail when the users has filesystems with `device = null` (if you are mounting by label for example), currently causing issues for users that are not using clevis.
-
-This introduces two changes:
-1) Isolates any user without clevis enabled from clevis implementation. The only offending case was in `zfs.nix`.
-2) Skips filesystems with `device = null`. Better support for clevis devices by label will be implemented in a followup.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/tasks/filesystems/zfs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272061
-base-commit: 739d72c5c2181fc202d1a64fd1d575d1bdaca722
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index fd92a0014002..1879d76f1347 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -157,7 +157,7 @@ let
+           poolImported "${pool}" || poolImport "${pool}"  # Try one last time, e.g. to import a degraded pool.
+         fi
+         if poolImported "${pool}"; then
+-        ${concatMapStringsSep "\n" (elem: "clevis decrypt < /etc/clevis/${elem}.jwe | zfs load-key ${elem} || true ") (filter (p: (elemAt (splitString "/" p) 0) == pool) clevisDatasets)}
++        ${optionalString config.boot.initrd.clevis.enable (concatMapStringsSep "\n" (elem: "clevis decrypt < /etc/clevis/${elem}.jwe | zfs load-key ${elem} || true ") (filter (p: (elemAt (splitString "/" p) 0) == pool) clevisDatasets))}
+ 
+ 
+           ${optionalString keyLocations.hasKeys ''
+@@ -630,7 +630,7 @@ in
+               poolImported "${pool}" || poolImport "${pool}"  # Try one last time, e.g. to import a degraded pool.
+             fi
+ 
+-            ${concatMapStringsSep "\n" (elem: "clevis decrypt < /etc/clevis/${elem}.jwe | zfs load-key ${elem}") (filter (p: (elemAt (splitString "/" p) 0) == pool) clevisDatasets)}
++            ${optionalString config.boot.initrd.clevis.enable (concatMapStringsSep "\n" (elem: "clevis decrypt < /etc/clevis/${elem}.jwe | zfs load-key ${elem}") (filter (p: (elemAt (splitString "/" p) 0) == pool) clevisDatasets))}
+ 
+             ${if isBool cfgZfs.requestEncryptionCredentials
+               then optionalString cfgZfs.requestEncryptionCredentials ''

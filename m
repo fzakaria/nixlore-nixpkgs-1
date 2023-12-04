@@ -1,113 +1,52 @@
-From: "Anton Gusev" <uartman@mail.ru>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gtkclipblock: init at 0.2.2
-Date: Mon, 04 Dec 2023 17:28:02 +0000
-Message-ID: <272092.patch.0cdcc5febbfd@nixpkgs.nixlore.dev>
-In-Reply-To: <272092@nixpkgs.nixlore.dev>
-References: <272092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages.nccl-tests: support building with CUDA < 11.4 with cudatoolkit
+Date: Mon, 04 Dec 2023 17:37:34 +0000
+Message-ID: <272093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092/commits/0cdcc5febbfd1083dc82466bdfc46f3154f41636
-X-GitHub-Login: UARTman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272093
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gtkclipblock: fix formatting
+> [!Note]
+> This PR was formatted with Reformatted with https://github.com/piegamesde/nixfmt/commit/21ef16e7fe9011ecd77ba05fa5873287e4c0d2a4.
 
-gtkclipblock: remove trailing whitespace
+## Description of changes
 
-gtkclipblock: change sha256 to hash in fetchFromGitHub calls
+Allows building `nccl-tests` with CUDA < 11.4 by adding support for `cudatoolkit` back.
 
-gtkclipblock: reformat with blank lines
+## Things done
 
-gtkclipblock: set dontUseCmakeConfigure
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-gtkclipblock: change to by-name hierarchy
-
-gtkclipblock: clarify description
-
-Co-authored-by: Peder Bergebakken Sundt <pbsds@hotmail.com>
-
-gtkclipblock: restrict platform to x86 linux
-
-Co-authored-by: Peder Bergebakken Sundt <pbsds@hotmail.com>
-
-gtkclipblock: factor more things out into vars
-
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
- pkgs/by-name/gt/gtkclipblock/package.nix | 51 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/gt/gtkclipblock/package.nix
 
-diff --git a/pkgs/by-name/gt/gtkclipblock/package.nix b/pkgs/by-name/gt/gtkclipblock/package.nix
-new file mode 100644
-index 000000000000..a4d5400af6fe
---- /dev/null
-+++ b/pkgs/by-name/gt/gtkclipblock/package.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, meson
-+, cmake
-+, ninja
-+, pkg-config
-+, gtk2
-+, gtk3
-+, gtk4
-+}:
-+
-+let
-+  distorm-src = fetchFromGitHub {
-+    owner = "gdabah";
-+    repo = "distorm";
-+    rev = "3.5.2b";
-+    hash = "sha256-2ftEV3TMS3HT7f96k+Pwt3Mm31fVEXcHpcbbz05jycU=";
-+  };
-+  pname = "gtkclipblock";
-+  version = "0.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "notpeelz";
-+    repo = "gtkclipblock";
-+    rev = "v${version}";
-+    hash = "sha256-ok/D7M0KekN8zf8AzhcOLtedbYVRHHv3m9zEHsJfcPM=";
-+    fetchSubmodules = true;
-+  };
-+in
-+stdenv.mkDerivation {
-+  inherit pname version src;
-+
-+  nativeBuildInputs = [ meson cmake ninja pkg-config ];
-+
-+  buildInputs = [ gtk2 gtk3 gtk4 ];
-+
-+  postPatch = ''
-+    substituteInPlace subprojects/funchook-helper/subprojects/funchook/CMakeLists.txt \
-+      --replace "GIT_REPOSITORY https://github.com/gdabah/distorm.git" "SOURCE_DIR ${distorm-src}"
-+  '';
-+
-+  dontUseCmakeConfigure = true;
-+
-+  meta = with lib; {
-+    description = "A LD_PRELOAD hack to prevent GTK programs from interacting with the primary clipboard";
-+    license = licenses.lgpl3Only;
-+    maintainers = with maintainers; [ uartman ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 274e3bc36e98..51c5da1bebb3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8974,6 +8974,8 @@ with pkgs;
- 
-   gtdialog = callPackage ../development/libraries/gtdialog { };
- 
-+  gtkclipblock = callPackage ../by-name/gt/gtkclipblock/package.nix { stdenv = gcc13Stdenv; };
-+
-   gtkd = callPackage ../development/libraries/gtkd { dcompiler = ldc; };
- 
-   gtkgnutella = callPackage ../tools/networking/p2p/gtk-gnutella { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272093
+base-commit: 216b111fb87091632d077898df647d1438fc2edb

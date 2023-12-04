@@ -1,40 +1,125 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twitter-color-emoji: 14.1.2 -> 15.0.2
-Date: Mon, 04 Dec 2023 16:45:54 +0000
-Message-ID: <272078.patch.a1975fdf659c@nixpkgs.nixlore.dev>
-In-Reply-To: <272078@nixpkgs.nixlore.dev>
-References: <272078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] cudaPackages: drop some runfile dependencies and fix a few builds
+Date: Mon, 04 Dec 2023 16:47:18 +0000
+Message-ID: <272063.c1839048851@nixpkgs.nixlore.dev>
+In-Reply-To: <272063@nixpkgs.nixlore.dev>
+References: <272063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272078/commits/a1975fdf659c395ca5a759b3a894edd6945df9d8
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063#issuecomment-1839048851
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jdecked/twemoji/releases/tag/v15.0.2
----
- pkgs/data/fonts/twitter-color-emoji/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm getting the following eval error from `Nixpkgs-review`.
 
-diff --git a/pkgs/data/fonts/twitter-color-emoji/default.nix b/pkgs/data/fonts/twitter-color-emoji/default.nix
-index c3e41cca36dd..69aae92d966a 100644
---- a/pkgs/data/fonts/twitter-color-emoji/default.nix
-+++ b/pkgs/data/fonts/twitter-color-emoji/default.nix
-@@ -14,14 +14,14 @@
- }:
- 
- let
--  version = "14.1.2";
-+  version = "15.0.2";
- 
-   twemojiSrc = fetchFromGitHub {
-     name = "twemoji";
-     owner = "jdecked";
-     repo = "twemoji";
-     rev = "v${version}";
--    sha256 = "sha256-UQ4PwO4D1kw7JOMf6xSaRBfT822KwrvWBPDmaQjkRVQ=";
-+    hash = "sha256-FLOqXDpSFyClBlG5u3IRL0EKeu1mckCfRizJh++IWxo=";
-   };
- 
-   pythonEnv =
+EDIT: I suspect it's because it references `cudatoolkit-10.2.89` it's trying to reference a redistributable within the CUDA 10.x package set?
+
+```console
+error:
+       … while querying the derivation named 'dcgm-3.2.5'
+
+       … while calling the 'getAttr' builtin
+
+         at /derivation-internal.nix:19:19:
+
+           18|       value = commonAttrs // {
+           19|         outPath = builtins.getAttr outputName strict;
+             |                   ^
+           20|         drvPath = strict.drvPath;
+
+       … while calling the 'derivationStrict' builtin
+
+         at /derivation-internal.nix:9:12:
+
+            8|
+            9|   strict = derivationStrict drvAttrs;
+             |            ^
+           10|
+
+       … while evaluating derivation 'dcgm-3.2.5'
+         whose name attribute is located at /home/connorbaker/.cache/nixpkgs-review/pr-272063/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:348:7
+
+       … while evaluating attribute 'EXTRA_CUDA_PATHS' of derivation 'dcgm-3.2.5'
+
+         at /home/connorbaker/.cache/nixpkgs-review/pr-272063/nixpkgs/pkgs/os-specific/linux/dcgm/default.nix:98:3:
+
+           97|   # Add our paths to the CUDA paths so FindCuda.cmake can find them.
+           98|   EXTRA_CUDA_PATHS = lib.concatMapStringsSep "\n" mkAppendCudaPaths cudaPackageSetByVersion;
+             |   ^
+           99|   prePatch = ''
+
+       … from call site
+
+         at /home/connorbaker/.cache/nixpkgs-review/pr-272063/nixpkgs/pkgs/os-specific/linux/dcgm/default.nix:98:22:
+
+           97|   # Add our paths to the CUDA paths so FindCuda.cmake can find them.
+           98|   EXTRA_CUDA_PATHS = lib.concatMapStringsSep "\n" mkAppendCudaPaths cudaPackageSetByVersion;
+             |                      ^
+           99|   prePatch = ''
+
+       … while calling 'concatMapStringsSep'
+
+         at /home/connorbaker/.cache/nixpkgs-review/pr-272063/nixpkgs/lib/strings.nix:117:5:
+
+          116|     # List of input strings
+          117|     list: concatStringsSep sep (map f list);
+             |     ^
+          118|
+
+       … while calling 'mkAppendCudaPaths'
+
+         at /home/connorbaker/.cache/nixpkgs-review/pr-272063/nixpkgs/pkgs/os-specific/linux/dcgm/default.nix:65:23:
+
+           64|   # Builds CMake code to add CUDA paths for include and lib.
+           65|   mkAppendCudaPaths = { version, pkgSet }:
+             |                       ^
+           66|     let
+
+       … while evaluating derivation 'cuda-combined-10'
+         whose name attribute is located at /home/connorbaker/.cache/nixpkgs-review/pr-272063/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:348:7
+
+       … while evaluating attribute 'paths' of derivation 'cuda-combined-10'
+
+         at /home/connorbaker/.cache/nixpkgs-review/pr-272063/nixpkgs/pkgs/os-specific/linux/dcgm/default.nix:74:9:
+
+           73|         name = "cuda-combined-${version}";
+           74|         paths = pkgSet;
+             |         ^
+           75|       };
+
+       … while evaluating derivation 'cudatoolkit-10.2.89'
+         whose name attribute is located at /home/connorbaker/.cache/nixpkgs-review/pr-272063/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:348:7
+
+       … while evaluating attribute 'depsTargetTargetPropagated' of derivation 'cudatoolkit-10.2.89'
+
+         at /home/connorbaker/.cache/nixpkgs-review/pr-272063/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:403:7:
+
+          402|       propagatedBuildInputs       = elemAt (elemAt propagatedDependencies 1) 1;
+          403|       depsTargetTargetPropagated  = elemAt (elemAt propagatedDependencies 2) 0;
+             |       ^
+          404|
+
+       … while evaluating derivation 'setup-cuda-hook'
+         whose name attribute is located at /home/connorbaker/.cache/nixpkgs-review/pr-272063/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:348:7
+
+       … while evaluating attribute 'cudartInclude' of derivation 'setup-cuda-hook'
+
+         at /home/connorbaker/.cache/nixpkgs-review/pr-272063/nixpkgs/pkgs/development/compilers/cudatoolkit/extension.nix:72:11:
+
+           71|           # - the static library, which is in the static output
+           72|           substitutions.cudartInclude = "${final.cuda_cudart.dev}";
+             |           ^
+           73|           substitutions.cudartLib = "${final.cuda_cudart.lib}";
+
+       error: attribute 'cuda_cudart' missing
+
+       at /home/connorbaker/.cache/nixpkgs-review/pr-272063/nixpkgs/pkgs/development/compilers/cudatoolkit/extension.nix:72:44:
+
+           71|           # - the static library, which is in the static output
+           72|           substitutions.cudartInclude = "${final.cuda_cudart.dev}";
+             |                                            ^
+           73|           substitutions.cudartLib = "${final.cuda_cudart.lib}";
+https://github.com/NixOS/nixpkgs/pull/272063 failed to build: Failed to list packages: nix-env failed with exit code 1
+```

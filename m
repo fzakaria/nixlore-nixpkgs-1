@@ -1,68 +1,47 @@
 From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/kernel-rust: init
-Date: Mon, 04 Dec 2023 12:54:07 +0000
-Message-ID: <272029.patch.d1f33201effb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] doc: explain how to enable Rust support in the Linux kernel
+Date: Mon, 04 Dec 2023 12:54:08 +0000
+Message-ID: <272029.patch.ec2016dda402@nixpkgs.nixlore.dev>
 In-Reply-To: <272029@nixpkgs.nixlore.dev>
 References: <272029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029/commits/d1f33201effb2ce5b09e86bc15f787b909d40f99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029/commits/ec2016dda402ded1261d2af0e29d02506b191eab
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix   |  1 +
- nixos/tests/kernel-rust.nix | 30 ++++++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 nixos/tests/kernel-rust.nix
+ .../configuration/linux-kernel.chapter.md      | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index be394c19ebef..a5eda261139d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -448,6 +448,7 @@ in {
-   kerberos = handleTest ./kerberos/default.nix {};
-   kernel-generic = handleTest ./kernel-generic.nix {};
-   kernel-latest-ath-user-regd = handleTest ./kernel-latest-ath-user-regd.nix {};
-+  kernel-rust = runTestOn ["x86_64-linux"] ./kernel-rust.nix;
-   keter = handleTest ./keter.nix {};
-   kexec = handleTest ./kexec.nix {};
-   keycloak = discoverTests (import ./keycloak.nix);
-diff --git a/nixos/tests/kernel-rust.nix b/nixos/tests/kernel-rust.nix
-new file mode 100644
-index 000000000000..80eb38693677
---- /dev/null
-+++ b/nixos/tests/kernel-rust.nix
-@@ -0,0 +1,30 @@
-+{ pkgs, ... }: {
-+  name = "kernel-rust";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ blitz ];
-+  };
+diff --git a/nixos/doc/manual/configuration/linux-kernel.chapter.md b/nixos/doc/manual/configuration/linux-kernel.chapter.md
+index 9d1b2bc2f9b8..99c94fe64e82 100644
+--- a/nixos/doc/manual/configuration/linux-kernel.chapter.md
++++ b/nixos/doc/manual/configuration/linux-kernel.chapter.md
+@@ -92,6 +92,24 @@ To use your custom kernel package in your NixOS configuration, set
+ boot.kernelPackages = pkgs.linuxPackagesFor yourCustomKernel;
+ ```
+ 
++## Rust
 +
-+  nodes.machine = { config, pkgs, ... }:
-+    {
-+      boot.kernelPackages = pkgs.linuxPackages_testing;
++The Linux kernel does not have Rust language support enabled by
++default. For kernel versions 6.7 or newer, experimental Rust support
++can be enabled. In a NixOS configuration, set:
 +
-+      boot.extraModulePackages = [
-+        config.boot.kernelPackages.rust-out-of-tree-module
-+      ];
-+
-+      boot.kernelPatches = [
-+        {
-+          name = "Rust Support";
-+          patch = null;
-+          features = {
-+            rust = true;
-+          };
-+        }
-+      ];
++```nix
++boot.kernelPatches = [
++  {
++    name = "Rust Support";
++    patch = null;
++    features = {
++      rust = true;
 +    };
++  }
++];
++```
 +
-+  testScript = ''
-+    machine.wait_for_unit("default.target")
-+    machine.succeed("modprobe rust_out_of_tree")
-+  '';
-+}
+ ## Developing kernel modules {#sec-linux-config-developing-modules}
+ 
+ This section was moved to the [Nixpkgs manual](https://nixos.org/nixpkgs/manual#sec-linux-kernel-developing-modules).

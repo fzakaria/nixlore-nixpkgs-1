@@ -1,31 +1,15 @@
-From: =?utf-8?q?Martin_Povi=C5=A1er?= <povik@protonmail.com>
+From: "povik" <povik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yosys: propagate build inputs as need be for plugins
-Date: Mon, 04 Dec 2023 13:30:50 +0000
-Message-ID: <272035.patch.5993e3f232e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: propagate build inputs as need be for plugins
+Date: Mon, 04 Dec 2023 13:32:09 +0000
+Message-ID: <272035.c1838651681@nixpkgs.nixlore.dev>
 In-Reply-To: <272035@nixpkgs.nixlore.dev>
 References: <272035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272035/commits/5993e3f232e9968a0611b348eb2252edf4934196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272035#issuecomment-1838651681
 X-GitHub-Login: povik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/yosys/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index 833c0db468a7..35d6e542a514 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -88,7 +88,7 @@ in stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
-   nativeBuildInputs = [ pkg-config bison flex ];
--  buildInputs = [
-+  propagatedBuildInputs = [
-     tcl
-     readline
-     libffi
+Confirmed this makes `yosys-synlig` build on aarch64-darwin (with patched `doCheck=false;` on Yosys), other of the plugins are not supported on that platform.

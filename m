@@ -1,69 +1,68 @@
 From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rust-out-of-tree-module: init
-Date: Mon, 04 Dec 2023 12:54:06 +0000
-Message-ID: <272029.patch.5fca7feab9b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/kernel-rust: init
+Date: Mon, 04 Dec 2023 12:54:07 +0000
+Message-ID: <272029.patch.d1f33201effb@nixpkgs.nixlore.dev>
 In-Reply-To: <272029@nixpkgs.nixlore.dev>
 References: <272029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029/commits/5fca7feab9b1811348b6bb86fc0bbfa86a3acfea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029/commits/d1f33201effb2ce5b09e86bc15f787b909d40f99
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding this as an example and test whether the Rust support in the
-Linux kernel works.
 ---
- .../linux/rust-out-of-tree-module/default.nix | 28 +++++++++++++++++++
- pkgs/top-level/linux-kernels.nix              |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
+ nixos/tests/all-tests.nix   |  1 +
+ nixos/tests/kernel-rust.nix | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 nixos/tests/kernel-rust.nix
 
-diff --git a/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix b/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index be394c19ebef..a5eda261139d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -448,6 +448,7 @@ in {
+   kerberos = handleTest ./kerberos/default.nix {};
+   kernel-generic = handleTest ./kernel-generic.nix {};
+   kernel-latest-ath-user-regd = handleTest ./kernel-latest-ath-user-regd.nix {};
++  kernel-rust = runTestOn ["x86_64-linux"] ./kernel-rust.nix;
+   keter = handleTest ./keter.nix {};
+   kexec = handleTest ./kexec.nix {};
+   keycloak = discoverTests (import ./keycloak.nix);
+diff --git a/nixos/tests/kernel-rust.nix b/nixos/tests/kernel-rust.nix
 new file mode 100644
-index 000000000000..fd6b85a4dbd6
+index 000000000000..80eb38693677
 --- /dev/null
-+++ b/pkgs/os-specific/linux/rust-out-of-tree-module/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, fetchFromGitHub, kernel }:
-+kernel.stdenv.mkDerivation {
-+  name = "rust-out-of-tree-module";
-+
-+  src = fetchFromGitHub {
-+    owner = "Rust-for-linux";
-+    repo = "rust-out-of-tree-module";
-+
-+    rev = "7addf9dafba795524f6179a557f7272ecbe1b165";
-+    hash = "sha256-Bj7WonZ499W/FajbxjM7yBkU9iTxTW7CrRbCSzWbsSc=";
++++ b/nixos/tests/kernel-rust.nix
+@@ -0,0 +1,30 @@
++{ pkgs, ... }: {
++  name = "kernel-rust";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ blitz ];
 +  };
 +
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+  makeFlags = kernel.makeFlags ++ [ "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" ];
++  nodes.machine = { config, pkgs, ... }:
++    {
++      boot.kernelPackages = pkgs.linuxPackages_testing;
 +
-+  installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
-+  installTargets = [ "modules_install" ];
++      boot.extraModulePackages = [
++        config.boot.kernelPackages.rust-out-of-tree-module
++      ];
 +
-+  meta = {
-+    broken = !kernel.withRust;
-+    description = "A basic template for an out-of-tree Linux kernel module written in Rust";
-+    homepage = "https://github.com/Rust-for-Linux/rust-out-of-tree-module";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = [ lib.maintainers.blitz ];
-+    platforms = lib.platforms.linux;
-+  };
++      boot.kernelPatches = [
++        {
++          name = "Rust Support";
++          patch = null;
++          features = {
++            rust = true;
++          };
++        }
++      ];
++    };
 +
++  testScript = ''
++    machine.wait_for_unit("default.target")
++    machine.succeed("modprobe rust_out_of_tree")
++  '';
 +}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index dc71b01f3c26..9017edd70126 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -458,6 +458,8 @@ in {
- 
-     facetimehd = callPackage ../os-specific/linux/facetimehd { };
- 
-+    rust-out-of-tree-module = if lib.versionAtLeast kernel.version "6.7" then callPackage ../os-specific/linux/rust-out-of-tree-module { } else null;
-+
-     tuxedo-keyboard = if lib.versionAtLeast kernel.version "4.14" then callPackage ../os-specific/linux/tuxedo-keyboard { } else null;
- 
-     jool = callPackage ../os-specific/linux/jool { };

@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nialov" <nialov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: enable debug info
-Date: Mon, 04 Dec 2023 17:12:35 +0000
-Message-ID: <272009.c1839102145@nixpkgs.nixlore.dev>
-In-Reply-To: <272009@nixpkgs.nixlore.dev>
-References: <272009@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.psycopg
+Date: Mon, 04 Dec 2023 17:20:02 +0000
+Message-ID: <271926.c1839115348@nixpkgs.nixlore.dev>
+In-Reply-To: <271926@nixpkgs.nixlore.dev>
+References: <271926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272009#issuecomment-1839102145
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271926#issuecomment-1839115348
+X-GitHub-Login: nialov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/nix/store/wg3h2lw2gj4fwgdib16wndn21rlphgc7-systemd-254.6-debug	 35.4M
+I implemented the `refcount` marking as suggested in <https://github.com/psycopg/psycopg/issues/692> here: https://github.com/NixOS/nixpkgs/commit/7b91fb89faa09e21d057e63b8063aca25228f889
+
+Use if needed or ignore.
+
+Let me know if you want me to do anything else. I believe the issue is now known (to some extent) and fix will happen in either upstream or at least in `nixpkgs`! Thanks for maintaining and help!

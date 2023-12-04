@@ -1,61 +1,31 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/24] ucc: drop the cudatoolkit runfile
-Date: Mon, 04 Dec 2023 15:27:56 +0000
-Message-ID: <272063.patch.3e37f3c9836d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/24] ucc: respect cudaFlags
+Date: Mon, 04 Dec 2023 15:27:57 +0000
+Message-ID: <272063.patch.0f047c2372f2@nixpkgs.nixlore.dev>
 In-Reply-To: <272063@nixpkgs.nixlore.dev>
 References: <272063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/3e37f3c9836da7cf6dd2c3d66a442cd8c74113b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/0f047c2372f2ebfaf67fad4aaacc131f5d879583
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ucc/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/ucc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/ucc/default.nix b/pkgs/development/libraries/ucc/default.nix
-index a92c6bea37d7..a6e7e7710a97 100644
+index a6e7e7710a97..68f358b3d3de 100644
 --- a/pkgs/development/libraries/ucc/default.nix
 +++ b/pkgs/development/libraries/ucc/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchFromGitHub, libtool, automake, autoconf, ucx
- , config
- , enableCuda ? config.cudaSupport
--, cudatoolkit
-+, cudaPackages
- , enableAvx ? stdenv.hostPlatform.avxSupport
- , enableSse41 ? stdenv.hostPlatform.sse4_1Support
- , enableSse42 ? stdenv.hostPlatform.sse4_2Support
-@@ -30,19 +30,23 @@ stdenv.mkDerivation rec {
-     done
-   '';
+@@ -41,6 +41,8 @@ stdenv.mkDerivation rec {
  
-+  nativeBuildInputs = [ libtool automake autoconf ]
-+    ++ lib.optionals enableCuda [ cudaPackages.cuda_nvcc ];
-+  buildInputs = [ ucx ]
-+    ++ lib.optionals enableCuda [
-+      cudaPackages.cuda_cccl
-+      cudaPackages.cuda_cudart
-+    ];
-+
-+
    preConfigure = ''
      ./autogen.sh
++  '' + lib.optionalString enableCuda ''
++    configureFlagsArray+=( "--with-nvcc-gencode=${builtins.concatStringsSep " " cudaPackages.cudaFlags.gencode}" )
    '';
--
--  nativeBuildInputs = [ libtool automake autoconf ];
--  buildInputs = [ ucx ]
--    ++ lib.optional enableCuda cudatoolkit;
--
    configureFlags = [ ]
     ++ lib.optional enableSse41 "--with-sse41"
-    ++ lib.optional enableSse42 "--with-sse42"
-    ++ lib.optional enableAvx "--with-avx"
--   ++ lib.optional enableCuda "--with-cuda=${cudatoolkit}";
-+   ++ lib.optional enableCuda "--with-cuda=${cudaPackages.cuda_cudart}";
- 
-   postInstall = ''
-     find $out/lib/ -name "*.la" -exec rm -f \{} \;

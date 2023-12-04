@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] treewide: "KDE6" prep, part 1
-Date: Mon, 04 Dec 2023 15:00:01 +0000
-Message-ID: <271444.c1838827192@nixpkgs.nixlore.dev>
-In-Reply-To: <271444@nixpkgs.nixlore.dev>
-References: <271444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: make redirect status code configurable
+Date: Mon, 04 Dec 2023 15:11:49 +0000
+Message-ID: <271506.rc1414044545@nixpkgs.nixlore.dev>
+In-Reply-To: <271506.rc1413323840@nixpkgs.nixlore.dev>
+References: <271506@nixpkgs.nixlore.dev> <271506.rc1413323840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271444#issuecomment-1838827192
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271506#discussion_r1414044545
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no rush really, Plasma 6 stable is in February, so hopefully things switch over by that time.
+> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+> @@ -221,7 +222,7 @@ with lib;
+>          IP address / port.
+>          If there is one server block configured to enable http2, then it is
+>          enabled for all server blocks on this IP.
+> -        See https://stackoverflow.com/a/39466948/263061.
+> +        See <https://stackoverflow.com/a/39466948/263061>.
+
+The task failed successfully.

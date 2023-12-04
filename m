@@ -1,57 +1,73 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.torchaudio: fix build when cudaSupport is enabled
-Date: Mon, 04 Dec 2023 14:43:02 +0000
-Message-ID: <272052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.torchaudio: fix build when cudaSupport is enabled
+Date: Mon, 04 Dec 2023 14:43:03 +0000
+Message-ID: <272052.patch.e9269d82f784@nixpkgs.nixlore.dev>
+In-Reply-To: <272052@nixpkgs.nixlore.dev>
+References: <272052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272052/commits/e9269d82f7842c0c3050c402ee98ebfdc20524bb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`torchaudio` currently fails to build with CUDA.
-
-Error:
-```
-CMake Error at /nix/store/vnhl4zdy7igx9gd3q1d548vwzz15a9ma-cmake-3.27.7/share/cmake-3.27/Modules/FindPackageHandleStandardArgs.cmake:230 (message):
-  Could NOT find CUDAToolkit (missing: CUDAToolkit_INCLUDE_DIR) (found
-  version "11.8.89")
-```
-cc @ConnorBaker @SomeoneSerge
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0001-setup.py-propagate-cmakeFlags.patch  | 32 +++++++++++++++++++
+ .../python-modules/torchaudio/default.nix     |  4 +++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/torchaudio/0001-setup.py-propagate-cmakeFlags.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272052
-base-commit: a7013edac9066efabc1fc8e4e5c34bd54cd57440
+diff --git a/pkgs/development/python-modules/torchaudio/0001-setup.py-propagate-cmakeFlags.patch b/pkgs/development/python-modules/torchaudio/0001-setup.py-propagate-cmakeFlags.patch
+new file mode 100644
+index 000000000000..a1f6b5ea8aeb
+--- /dev/null
++++ b/pkgs/development/python-modules/torchaudio/0001-setup.py-propagate-cmakeFlags.patch
+@@ -0,0 +1,32 @@
++From 789ec77d09171f22d82006493cafbcf2496b4f8f Mon Sep 17 00:00:00 2001
++From: Someone Serge <sergei.kozlukov@aalto.fi>
++Date: Sat, 2 Dec 2023 12:47:00 +0000
++Subject: [PATCH] setup.py: propagate cmakeFlags
++
++---
++ tools/setup_helpers/extension.py | 3 +++
++ 1 file changed, 3 insertions(+)
++
++diff --git a/tools/setup_helpers/extension.py b/tools/setup_helpers/extension.py
++index 2415bbae..7c2a9351 100644
++--- a/tools/setup_helpers/extension.py
+++++ b/tools/setup_helpers/extension.py
++@@ -1,6 +1,7 @@
++ import distutils.sysconfig
++ import os
++ import platform
+++import shlex
++ import subprocess
++ from pathlib import Path
++ 
++@@ -141,6 +142,8 @@ class CMakeBuild(build_ext):
++             f"-DUSE_OPENMP:BOOL={'ON' if _USE_OPENMP else 'OFF'}",
++             f"-DUSE_FFMPEG:BOOL={'ON' if _USE_FFMPEG else 'OFF'}",
++         ]
+++        if "cmakeFlags" in os.environ:
+++            cmake_args.extend(shlex.split(os.environ["cmakeFlags"]))
++         build_args = ["--target", "install"]
++         # Pass CUDA architecture to cmake
++         if _TORCH_CUDA_ARCH_LIST is not None:
++-- 
++2.42.0
+diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
+index 4ff44d123a48..1014ab523821 100644
+--- a/pkgs/development/python-modules/torchaudio/default.nix
++++ b/pkgs/development/python-modules/torchaudio/default.nix
+@@ -24,6 +24,10 @@ buildPythonPackage rec {
+     hash = "sha256-5UlnOGXXFu1p9M5B+Ixc9DW5hLZ1nskv81Y+McbWu6Q=";
+   };
+ 
++  patches = [
++    ./0001-setup.py-propagate-cmakeFlags.patch
++  ];
++
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace 'print(" --- Initializing submodules")' "return" \

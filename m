@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goredo: 2.4.0 -> 2.5.0
-Date: Mon, 04 Dec 2023 00:11:36 +0000
-Message-ID: <270409.merged.1701648696@nixpkgs.nixlore.dev>
-In-Reply-To: <270409@nixpkgs.nixlore.dev>
-References: <270409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon; Releasenotes and (possibly) better error messages for `streamingProcesses`
+Date: Mon, 04 Dec 2023 01:07:22 +0000
+Message-ID: <270522.rc1413275740@nixpkgs.nixlore.dev>
+In-Reply-To: <270522.patch.cbf69c83d3b2@nixpkgs.nixlore.dev>
+References: <270522@nixpkgs.nixlore.dev> <270522.patch.cbf69c83d3b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270409
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270522#discussion_r1413275740
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f55d25c956d2eacdf7b55a9162dfc435810b2b8.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -68,10 +68,13 @@ Make sure to also check the many updates in the [Nixpkgs library](#sec-release-2
+>    binary, but the previous build used a wrapper script that would store them in
+>    `~/.config/unity3d/srylain Inc_/Clone Hero`.
+>  
+> +
+
+```suggestion
+```

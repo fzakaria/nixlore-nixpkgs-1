@@ -1,30 +1,19 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: enable debug info
-Date: Mon, 04 Dec 2023 10:58:53 +0000
-Message-ID: <272009.patch.cad4aa5604b5@nixpkgs.nixlore.dev>
-In-Reply-To: <272009@nixpkgs.nixlore.dev>
-References: <272009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nv-codec-headers: 12.0.16.0 -> 12.1.14.0, ffmpeg: 6.0 -> 6.1, jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Mon, 04 Dec 2023 10:58:59 +0000
+Message-ID: <271905.c1838391887@nixpkgs.nixlore.dev>
+In-Reply-To: <271905@nixpkgs.nixlore.dev>
+References: <271905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272009/commits/cad4aa5604b5132790126d9e476a560dfa23e24b
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271905#issuecomment-1838391887
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> I think it's better to get more familiar with Nix and the Nixpkgs workflow before maintaining such an important package. I'll just do PRs for now.
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 87db00c618be..3f80812d66ac 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -376,6 +376,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   outputs = [ "out" "dev" ] ++ (lib.optional (!buildLibsOnly) "man");
-+  separateDebugInfo = true;
- 
-   nativeBuildInputs =
-     [
+Nah, you're fine. Maintainership "only" means that people come to you if the package needs to change. You'll get pinged on any PRs that touches ffmpeg for example.
+
+What you need to maintain a package is knowledge about the package's specifics; how to test it still works etc. General Nix/Nixpkgs experience always helps of course but that's not the important part here.

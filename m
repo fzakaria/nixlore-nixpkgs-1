@@ -1,60 +1,40 @@
-From: "Matt Fawcett" <matt.fawcett@formstack.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.PyMySQL: 1.0.2 -> 1.1.0
-Date: Mon, 04 Dec 2023 18:04:44 +0000
-Message-ID: <272096.patch.6d490c535e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <272096@nixpkgs.nixlore.dev>
-References: <272096@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/96] haskellPackages: update stackage and hackage
+Date: Mon, 04 Dec 2023 18:05:24 +0000
+Message-ID: <272097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272096/commits/6d490c535e2ababbd0c2fc97211748e13947adb4
-X-GitHub-Login: mattfawcett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pymysql/default.nix        | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+### This Merge
 
-diff --git a/pkgs/development/python-modules/pymysql/default.nix b/pkgs/development/python-modules/pymysql/default.nix
-index 888b5b9d309c..a6edc03c6598 100644
---- a/pkgs/development/python-modules/pymysql/default.nix
-+++ b/pkgs/development/python-modules/pymysql/default.nix
-@@ -1,22 +1,30 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , cryptography
-+, setuptools
-+, build
- }:
- 
- buildPythonPackage rec {
-   pname = "PyMySQL";
--  version = "1.0.2";
-+  version = "1.1.0";
-+  format = "pyproject";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "816927a350f38d56072aeca5dfb10221fe1dc653745853d30a216637f5d7ad36";
-+  src = fetchFromGitHub {
-+    inherit pname;
-+    owner = "PyMySQL";
-+    repo = "PyMySQL";
-+    rev = "v${version}";
-+    sha256 = "sha256-j9RF4vPIFg6RvV5xREL71RAlXM7YWP0LULghlZC/1yA=";
-   };
- 
-   propagatedBuildInputs = [ cryptography ];
- 
--  # Wants to connect to MySQL
--  doCheck = false;
-+  nativeBuildInputs = [
-+    setuptools
-+    build
-+  ];
- 
-   meta = with lib; {
-     description = "Pure Python MySQL Client";
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
+---
+
+This is the follow-up to #268652. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272097
+base-commit: aeca39024902034d198ac955cab5196b3729511c

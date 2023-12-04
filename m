@@ -1,32 +1,75 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/24] python311Packages.torchWithCuda: drop cuda_cudart.static at runtime
-Date: Mon, 04 Dec 2023 15:27:59 +0000
-Message-ID: <272063.patch.9d729f260d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/24] cudaPackages.setupCudaHook: fix cudart flags
+Date: Mon, 04 Dec 2023 15:28:00 +0000
+Message-ID: <272063.patch.a7891f2adaf4@nixpkgs.nixlore.dev>
 In-Reply-To: <272063@nixpkgs.nixlore.dev>
 References: <272063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/9d729f260d023569a20c4339776e6b442a9f588c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/a7891f2adaf409a95b2c0d8e373270993951e69d
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/torch/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../compilers/cudatoolkit/extension.nix          | 13 +++++++++++++
+ .../compilers/cudatoolkit/redist/overrides.nix   | 16 ----------------
+ 2 files changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-index d18dd97df5b4..b648e2d7bf36 100644
---- a/pkgs/development/python-modules/torch/default.nix
-+++ b/pkgs/development/python-modules/torch/default.nix
-@@ -337,7 +337,8 @@ in buildPythonPackage rec {
-   buildInputs = [ blas blas.provider ]
-     ++ lib.optionals cudaSupport (with cudaPackages; [
-       cuda_cccl.dev # <thrust/*>
--      cuda_cudart # cuda_runtime.h and libraries
-+      cuda_cudart.dev # cuda_runtime.h and libraries
-+      cuda_cudart.lib
-       cuda_cupti.dev # For kineto
-       cuda_cupti.lib # For kineto
-       cuda_nvcc.dev # crt/host_config.h; even though we include this in nativeBuildinputs, it's needed here too
+diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
+index 93800a0dbc6b..be482e2cc799 100644
+--- a/pkgs/development/compilers/cudatoolkit/extension.nix
++++ b/pkgs/development/compilers/cudatoolkit/extension.nix
+@@ -54,11 +54,24 @@ final: prev: let
+         {
+           name = "setup-cuda-hook";
+ 
++          # Point NVCC at a compatible compiler
+           substitutions.ccRoot = "${backendStdenv.cc}";
+ 
+           # Required in addition to ccRoot as otherwise bin/gcc is looked up
+           # when building CMakeCUDACompilerId.cu
+           substitutions.ccFullPath = "${backendStdenv.cc}/bin/${backendStdenv.cc.targetPrefix}c++";
++
++          # Required by cmake's enable_language(CUDA) to build a test program
++          # When implementing cross-compilation support: this is
++          # final.pkgs.targetPackages.cudaPackages.cuda_cudart
++          # Given the multiple-outputs each CUDA redist has, we can specify the exact components we
++          # need from the package. CMake requires:
++          # - the cuda_runtime.h header, which is in the dev output
++          # - the dynamic library, which is in the lib output
++          # - the static library, which is in the static output
++          substitutions.cudartInclude = "${final.cuda_cudart.dev}";
++          substitutions.cudartLib = "${final.cuda_cudart.lib}";
++          substitutions.cudartStatic = "${final.cuda_cudart.static}";
+         }
+         ./hooks/setup-cuda-hook.sh)
+     { });
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
+index 5cc560fa0fd2..16b03b93b1db 100644
+--- a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
++++ b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
+@@ -52,22 +52,6 @@ in
+   );
+ 
+   cuda_nvcc = prev.cuda_nvcc.overrideAttrs (oldAttrs: {
+-    # Required by cmake's enable_language(CUDA) to build a test program
+-    # When implementing cross-compilation support: this is
+-    # final.pkgs.targetPackages.cudaPackages.cuda_cudart
+-    env = {
+-      # Given the multiple-outputs each CUDA redist has, we can specify the exact components we
+-      # need from the package. CMake requires:
+-      # - the cuda_runtime.h header, which is in the dev output
+-      # - the dynamic library, which is in the lib output
+-      # - the static library, which is in the static output
+-      cudartInclude = "${final.cuda_cudart.dev}";
+-      cudartLib = "${final.cuda_cudart.lib}";
+-      cudartStatic = "${final.cuda_cudart.static}";
+-    };
+-
+-    # Point NVCC at a compatible compiler
+-
+     # Desiredata: whenever a package (e.g. magma) adds cuda_nvcc to
+     # nativeBuildInputs (offsets `(-1, 0)`), magma should also source the
+     # setupCudaHook, i.e. we want it the hook to be propagated into the

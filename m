@@ -1,140 +1,27 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x264: Add mingw32 hostPlatform support
-Date: Mon, 04 Dec 2023 22:48:59 +0000
-Message-ID: <272101.rc1414598317@nixpkgs.nixlore.dev>
-In-Reply-To: <272101.rc1414474860@nixpkgs.nixlore.dev>
-References: <272101@nixpkgs.nixlore.dev> <272101.rc1414474860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.eliom: 10.1.0 -> 10.1.2
+Date: Mon, 04 Dec 2023 22:49:17 +0000
+Message-ID: <272081.rc1414598508@nixpkgs.nixlore.dev>
+In-Reply-To: <272081.rc1414279836@nixpkgs.nixlore.dev>
+References: <272081@nixpkgs.nixlore.dev> <272081.rc1414279836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272101#discussion_r1414598317
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272081#discussion_r1414598508
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/x264/default.nix b/pkgs/development/libraries/x264/default.nix
-> @@ -49,9 +53,9 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/ocaml-modules/eliom/default.nix b/pkgs/development/ocaml-modules/eliom/default.nix
+> @@ -20,23 +17,20 @@
 > [...]
->    meta = with lib; {
->      description = "Library for encoding H264/AVC video streams";
-> -    homepage    = "http://www.videolan.org/developers/x264.html";
-> -    license     = licenses.gpl2Plus;
-> -    platforms   = platforms.unix;
-> +    homepage = "http://www.videolan.org/developers/x264.html";
-> +    license = licenses.gpl2Plus;
-> +    platforms = platforms.unix ++ platforms.windows;
+> +    hash = "sha256-Cxwp534ADUO7AHnxZnGsrqxGDkhcJ314M5wytO4e8/0=";
+>    };
+>  
+>    nativeBuildInputs = [
+> -    ocaml
+>      which
+> -    findlib
+>      opaline
 
-printing the help message using wine works.
-```
-[nix-shell:/nix/store/x0q1wplg9ihbngpywj6q44djkizp0lvr-x264-i686-w64-mingw32-unstable-2021-06-13/bin]$ wine x264.exe --help
-007c:fixme:hid:handle_IRP_MN_QUERY_ID Unhandled type 00000005
-007c:fixme:hid:handle_IRP_MN_QUERY_ID Unhandled type 00000005
-007c:fixme:hid:handle_IRP_MN_QUERY_ID Unhandled type 00000005
-007c:fixme:hid:handle_IRP_MN_QUERY_ID Unhandled type 00000005
-007c:fixme:wineusb:query_id Unhandled ID query type 0x5.
-007c:fixme:wineusb:query_id Unhandled ID query type 0x5.
-007c:fixme:wineusb:query_id Unhandled ID query type 0x5.
-007c:fixme:wineusb:query_id Unhandled ID query type 0x5.
-007c:fixme:wineusb:query_id Unhandled ID query type 0x5.
-007c:fixme:wineusb:query_id Unhandled ID query type 0x5.
-007c:fixme:hid:handle_IRP_MN_QUERY_ID Unhandled type 00000005
-007c:fixme:xinput:pdo_pnp IRP_MN_QUERY_ID type 5, not implemented!
-007c:fixme:xinput:pdo_pnp IRP_MN_QUERY_ID type 5, not implemented!
-007c:fixme:xinput:pdo_pnp IRP_MN_QUERY_ID type 5, not implemented!
-007c:fixme:xinput:pdo_pnp IRP_MN_QUERY_ID type 5, not implemented!
-x264 core:163
-Syntax: x264 [options] -o outfile infile
-
-Infile can be raw (in which case resolution is required),
-  or YUV4MPEG (*.y4m),
-  or Avisynth if compiled with support (yes).
-  or libav* formats if compiled with lavf support (no) or ffms support (no).
-Outfile type is selected by filename:
- .264 -> Raw bytestream
- .mkv -> Matroska
- .flv -> Flash Video
- .mp4 -> MP4 if compiled with GPAC or L-SMASH support (no)
-Output bit depth: 8/10
-.
-Options:
-
-  -h, --help                  List basic options
-      --longhelp              List more options
-      --fullhelp              List all options
-
-Example usage:
-
-      Constant quality mode:
-            x264 --crf 24 -o <output> <input>
-
-      Two-pass with a bitrate of 1000kbps:
-            x264 --pass 1 --bitrate 1000 -o <output> <input>
-            x264 --pass 2 --bitrate 1000 -o <output> <input>
-
-      Lossless:
-            x264 --qp 0 -o <output> <input>
-
-      Maximum PSNR at the cost of speed and visual quality:
-            x264 --preset placebo --tune psnr -o <output> <input>
-
-      Constant bitrate at 1000kbps with a 2 second-buffer:
-            x264 --vbv-bufsize 2000 --bitrate 1000 -o <output> <input>
-
-Presets:
-
-      --profile <string>      Force the limits of an H.264 profile
-                                  Overrides all settings.
-                                  - baseline, main, high, high10, high422, high444
-      --preset <string>       Use a preset to select encoding settings [medium]
-                                  Overridden by user settings.
-                                  - ultrafast,superfast,veryfast,faster,fast
-                                  - medium,slow,slower,veryslow,placebo
-      --tune <string>         Tune the settings for a particular type of source
-                              or situation
-                                  Overridden by user settings.
-                                  Multiple tunings are separated by commas.
-                                  Only one psy tuning can be used at a time.
-                                  - psy tunings: film,animation,grain,
-                                                 stillimage,psnr,ssim
-                                  - other tunings: fastdecode,zerolatency
-
-Frame-type options:
-
-  -I, --keyint <integer or "infinite"> Maximum GOP size [250]
-      --tff                   Enable interlaced mode (top field first)
-      --bff                   Enable interlaced mode (bottom field first)
-      --pulldown <string>     Use soft pulldown to change frame rate
-                                  - none, 22, 32, 64, double, triple, euro (requires cfr input)
-
-Ratecontrol:
-
-  -B, --bitrate <integer>     Set bitrate (kbit/s)
-      --crf <float>           Quality-based VBR (-12-51) [23.0]
-      --vbv-maxrate <integer> Max local bitrate (kbit/s) [0]
-      --vbv-bufsize <integer> Set size of the VBV buffer (kbit) [0]
-  -p, --pass <integer>        Enable multipass ratecontrol
-                                  - 1: First pass, creates stats file
-                                  - 2: Last pass, does not overwrite stats file
-
-Input/Output:
-
-  -o, --output <string>       Specify output file
-      --sar width:height      Specify Sample Aspect Ratio
-      --fps <float|rational>  Specify framerate
-      --seek <integer>        First frame to encode
-      --frames <integer>      Maximum number of frames to encode
-      --level <string>        Specify level (as defined by Annex A)
-      --quiet                 Quiet Mode
-
-Filtering:
-
-      --vf, --video-filter <filter0>/<filter1>/... Apply video filtering to the input file
-
-      Filter options may be specified in <filter>:<option>=<value> format.
-
-      Available filters:
-      crop:left,top,right,bottom
-      select_every:step,offset1[,...]
-
-
-```
+Done, thanks!

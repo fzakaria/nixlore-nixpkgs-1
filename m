@@ -1,51 +1,185 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/24] cudaPackages: drop some runfile dependencies and fix a few builds
-Date: Mon, 04 Dec 2023 15:27:42 +0000
-Message-ID: <272063@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/24] cudaPackagesGoogle: init, a package-set for jax and tf
+Date: Mon, 04 Dec 2023 15:27:43 +0000
+Message-ID: <272063.patch.5bda2ec626a4@nixpkgs.nixlore.dev>
+In-Reply-To: <272063@nixpkgs.nixlore.dev>
+References: <272063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063/commits/5bda2ec626a4107f8adc3a7e58c16c0594c40d2c
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A bunch of fixes aggregated from https://github.com/NixOS/nixpkgs/pull/271078 and https://github.com/NixOS/nixpkgs/pull/269639. Idk the other two PRs are going to be merged, but this specific diff should be mostly a no-brainer
-
-@NixOS/cuda-maintainers
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/jaxlib/bin.nix   |  8 ++++----
+ .../python-modules/jaxlib/default.nix            |  4 ++--
+ .../python-modules/tensorflow/bin.nix            |  6 +++---
+ .../python-modules/tensorflow/default.nix        | 16 ++++++++--------
+ pkgs/top-level/all-packages.nix                  |  4 ++++
+ pkgs/top-level/python-packages.nix               |  1 -
+ 6 files changed, 21 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272063
-base-commit: 96482988bdccbba9b6684db8db6930f1c80d87e8
+diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
+index d80cbc2a6018..e35b4759bd64 100644
+--- a/pkgs/development/python-modules/jaxlib/bin.nix
++++ b/pkgs/development/python-modules/jaxlib/bin.nix
+@@ -29,11 +29,11 @@
+ , stdenv
+   # Options:
+ , cudaSupport ? config.cudaSupport
+-, cudaPackages ? {}
++, cudaPackagesGoogle
+ }:
+ 
+ let
+-  inherit (cudaPackages) cudatoolkit cudnn;
++  inherit (cudaPackagesGoogle) cudatoolkit cudnn;
+ 
+   version = "0.4.20";
+ 
+@@ -210,8 +210,8 @@ buildPythonPackage {
+     maintainers = with maintainers; [ samuela ];
+     platforms = [ "aarch64-darwin" "x86_64-linux" "x86_64-darwin" ];
+     broken =
+-      !(cudaSupport -> (cudaPackages ? cudatoolkit) && lib.versionAtLeast cudatoolkit.version "11.1")
+-      || !(cudaSupport -> (cudaPackages ? cudnn) && lib.versionAtLeast cudnn.version "8.2")
++      !(cudaSupport -> (cudaPackagesGoogle ? cudatoolkit) && lib.versionAtLeast cudatoolkit.version "11.1")
++      || !(cudaSupport -> (cudaPackagesGoogle ? cudnn) && lib.versionAtLeast cudnn.version "8.2")
+       || !(cudaSupport -> stdenv.isLinux);
+   };
+ }
+diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+index c70ab0ac2b32..a04d6973ca4b 100644
+--- a/pkgs/development/python-modules/jaxlib/default.nix
++++ b/pkgs/development/python-modules/jaxlib/default.nix
+@@ -44,14 +44,14 @@
+ , config
+   # CUDA flags:
+ , cudaSupport ? config.cudaSupport
+-, cudaPackages ? {}
++, cudaPackagesGoogle
+ 
+   # MKL:
+ , mklSupport ? true
+ }:
+ 
+ let
+-  inherit (cudaPackages) backendStdenv cudatoolkit cudaFlags cudnn nccl;
++  inherit (cudaPackagesGoogle) backendStdenv cudatoolkit cudaFlags cudnn nccl;
+ 
+   pname = "jaxlib";
+   version = "0.4.20";
+diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+index fa70e4cc4a30..104002361926 100644
+--- a/pkgs/development/python-modules/tensorflow/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/bin.nix
+@@ -22,7 +22,7 @@
+ , tensorboard
+ , config
+ , cudaSupport ? config.cudaSupport
+-, cudaPackages ? {}
++, cudaPackagesGoogle
+ , zlib
+ , python
+ , keras-applications
+@@ -43,7 +43,7 @@ assert ! (stdenv.isDarwin && cudaSupport);
+ 
+ let
+   packages = import ./binary-hashes.nix;
+-  inherit (cudaPackages) cudatoolkit cudnn;
++  inherit (cudaPackagesGoogle) cudatoolkit cudnn;
+ in buildPythonPackage {
+   pname = "tensorflow" + lib.optionalString cudaSupport "-gpu";
+   inherit (packages) version;
+@@ -200,7 +200,7 @@ in buildPythonPackage {
+   ];
+ 
+   passthru = {
+-    inherit cudaPackages;
++    cudaPackages = cudaPackagesGoogle;
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index c8e292e31674..be8b26f3d0e9 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -19,8 +19,8 @@
+ # https://groups.google.com/a/tensorflow.org/forum/#!topic/developers/iRCt5m4qUz0
+ , config
+ , cudaSupport ? config.cudaSupport
+-, cudaPackages ? { }
+-, cudaCapabilities ? cudaPackages.cudaFlags.cudaCapabilities
++, cudaPackagesGoogle
++, cudaCapabilities ? cudaPackagesGoogle.cudaFlags.cudaCapabilities
+ , mklSupport ? false, mkl
+ , tensorboardSupport ? true
+ # XLA without CUDA is broken
+@@ -50,15 +50,15 @@ let
+   # __ZN4llvm11SmallPtrSetIPKNS_10AllocaInstELj8EED1Ev in any of the
+   # translation units, so the build fails at link time
+   stdenv =
+-    if cudaSupport then cudaPackages.backendStdenv
++    if cudaSupport then cudaPackagesGoogle.backendStdenv
+     else if originalStdenv.isDarwin then llvmPackages_11.stdenv
+     else originalStdenv;
+-  inherit (cudaPackages) cudatoolkit nccl;
++  inherit (cudaPackagesGoogle) cudatoolkit nccl;
+   # use compatible cuDNN (https://www.tensorflow.org/install/source#gpu)
+   # cudaPackages.cudnn led to this:
+   # https://github.com/tensorflow/tensorflow/issues/60398
+   cudnnAttribute = "cudnn_8_6";
+-  cudnn = cudaPackages.${cudnnAttribute};
++  cudnn = cudaPackagesGoogle.${cudnnAttribute};
+   gentoo-patches = fetchzip {
+     url = "https://dev.gentoo.org/~perfinion/patches/tensorflow-patches-2.12.0.tar.bz2";
+     hash = "sha256-SCRX/5/zML7LmKEPJkcM5Tebez9vv/gmE4xhT/jyqWs=";
+@@ -486,8 +486,8 @@ let
+       broken =
+         stdenv.isDarwin
+         || !(xlaSupport -> cudaSupport)
+-        || !(cudaSupport -> builtins.hasAttr cudnnAttribute cudaPackages)
+-        || !(cudaSupport -> cudaPackages ? cudatoolkit);
++        || !(cudaSupport -> builtins.hasAttr cudnnAttribute cudaPackagesGoogle)
++        || !(cudaSupport -> cudaPackagesGoogle ? cudatoolkit);
+     } // lib.optionalAttrs stdenv.isDarwin {
+       timeout = 86400; # 24 hours
+       maxSilent = 14400; # 4h, double the default of 7200s
+@@ -590,7 +590,7 @@ in buildPythonPackage {
+   # Regression test for #77626 removed because not more `tensorflow.contrib`.
+ 
+   passthru = {
+-    inherit cudaPackages;
++    cudaPackages = cudaPackagesGoogle;
+     deps = bazel-build.deps;
+     libtensorflow = bazel-build.out;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e32f668e0d65..e7ee7c01292b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7318,6 +7318,10 @@ with pkgs;
+   cudaPackages_12_2 = callPackage ./cuda-packages.nix { cudaVersion = "12.2"; };
+   cudaPackages_12 = cudaPackages_12_0;
+ 
++  # Use the older cudaPackages for tensorflow and jax, as determined by cudnn
++  # compatibility: https://www.tensorflow.org/install/source#gpu
++  cudaPackagesGoogle = cudaPackages_11;
++
+   # TODO: try upgrading once there is a cuDNN release supporting CUDA 12. No
+   # such cuDNN release as of 2023-01-10.
+   cudaPackages = recurseIntoAttrs cudaPackages_11;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ebf97327f53f..d2abc3c70698 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13924,7 +13924,6 @@ self: super: with self; {
+   callPackage ../development/python-modules/tensorflow {
+     inherit (pkgs.darwin) cctools;
+     inherit (pkgs.config) cudaSupport;
+-    inherit (self.tensorflow-bin) cudaPackages;
+     inherit (pkgs.darwin.apple_sdk.frameworks) Foundation Security;
+     flatbuffers-core = pkgs.flatbuffers;
+     flatbuffers-python = self.flatbuffers;

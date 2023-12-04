@@ -1,22 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeModulesClosure: handle firmware glob patterns
-Date: Sun, 03 Dec 2023 20:46:27 +0000
-Message-ID: <264052.rc1413204700@nixpkgs.nixlore.dev>
-In-Reply-To: <264052.rc1413182523@nixpkgs.nixlore.dev>
-References: <264052@nixpkgs.nixlore.dev> <264052.rc1413182523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-tui: 2.5.1 -> 2.6.0
+Date: Mon, 04 Dec 2023 00:14:15 +0000
+Message-ID: <263904.merged.1701648855@nixpkgs.nixlore.dev>
+In-Reply-To: <263904@nixpkgs.nixlore.dev>
+References: <263904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264052#discussion_r1413204700
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263904
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
-> @@ -66,8 +66,8 @@ for module in $rootModules; do
->      fi
->  done
->  
-> -mkdir -p $out/lib/firmware
-
-Oh yeah, that seems like the thing to do if it works.
+Merged into master as a51b1871475eb266fb7c49fd29e03ef65c3e6756.

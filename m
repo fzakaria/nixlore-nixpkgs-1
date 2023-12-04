@@ -1,40 +1,82 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Kazuto" <Kazuto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechat-unwrapped: 4.1.1 -> 4.1.2
-Date: Mon, 04 Dec 2023 11:37:10 +0000
-Message-ID: <272015.patch.43029b506fcf@nixpkgs.nixlore.dev>
-In-Reply-To: <272015@nixpkgs.nixlore.dev>
-References: <272015@nixpkgs.nixlore.dev>
+Subject: [Darwin] glibc-nolibgcc-2.38-27 not available on the requested hostPlatform
+Date: Mon, 04 Dec 2023 11:39:28 +0000
+Message-ID: <272016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272015/commits/43029b506fcf3dc2a346c9ac3003e8ab93348f77
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272016
+X-GitHub-Login: Kazuto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://weechat.org/files/doc/weechat/ChangeLog-4.1.2.html
----
- pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Trying to rebuild my system suddenly does not work anymore.
 
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index 952ca75bb6af..96854c3cdb62 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -36,14 +36,14 @@ let
-   in
-     assert lib.all (p: p.enabled -> ! (builtins.elem null p.buildInputs)) plugins;
-     stdenv.mkDerivation rec {
--      version = "4.1.1";
-+      version = "4.1.2";
-       pname = "weechat";
- 
-       hardeningEnable = [ "pie" ];
- 
-       src = fetchurl {
-         url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
--        hash = "sha256-d0I4YU2OY+TT1ac6bLZA7Hb+BsyYK4eoySNlFXkndnU=";
-+        hash = "sha256-mpuRD752i7nefHrJRPXbjyM4M/NFsuUF4W7G7zXv+7U=";
-       };
- 
-       # Why is this needed? https://github.com/weechat/weechat/issues/2031
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1.  Rebuilding a darwin system using my [nix configuration](https://github.com/kazuto/.nix)
+
+### Expected behavior
+Rebuild succeeds
+
+### Metadata
+
+```console
+[user@system:~]$ darwin-rebuild switch --flake ./#amaterasu
+ Package ‘glibc-nolibgcc-2.38-27’ in /nix/store/chi01x4fh8hx7wwh0rqd7m1c8583iyhv-source/pkgs/development/libraries/glibc/default.nix:185 is not available 
+on the requested hostPlatform:
+         hostPlatform.config = "aarch64-apple-darwin"
+         package.meta.platforms = [
+           "aarch64-linux"
+           "armv5tel-linux"
+           "armv6l-linux"
+           "armv7a-linux"
+           "armv7l-linux"
+           "i686-linux"
+           "loongarch64-linux"
+           "m68k-linux"
+           "microblaze-linux"
+           "microblazeel-linux"
+           "mips-linux"
+           "mips64-linux"
+           "mips64el-linux"
+           "mipsel-linux"
+           "powerpc64-linux"
+           "powerpc64le-linux"
+           "riscv32-linux"
+           "riscv64-linux"
+           "s390-linux"
+           "s390x-linux"
+           "x86_64-linux"
+         ]
+         package.meta.badPlatforms = [ ]
+       , refusing to evaluate.
+
+       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnsupportedSystem = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnsupportedSystem = true; }
+       to ~/.config/nixpkgs/config.nix.
+
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272016

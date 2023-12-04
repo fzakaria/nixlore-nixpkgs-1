@@ -1,79 +1,49 @@
-From: "Adrian Pistol" <vifino@posteo.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ndi: 5.5.2 -> 5.6.0
-Date: Mon, 04 Dec 2023 16:02:57 +0000
-Message-ID: <272073.patch.1b25a006dc5f@nixpkgs.nixlore.dev>
-In-Reply-To: <272073@nixpkgs.nixlore.dev>
-References: <272073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] setzer: 62 -> 63
+Date: Mon, 04 Dec 2023 16:11:43 +0000
+Message-ID: <272074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272073/commits/1b25a006dc5f8a551e30d7d72475060bbb9626ea
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272074
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ndi/default.nix  | 16 +++++++++++-----
- pkgs/development/libraries/ndi/version.json |  2 +-
- 2 files changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/ndi/default.nix b/pkgs/development/libraries/ndi/default.nix
-index 9cd0d186302b..06eb1b815069 100644
---- a/pkgs/development/libraries/ndi/default.nix
-+++ b/pkgs/development/libraries/ndi/default.nix
-@@ -2,6 +2,12 @@
- 
- let
-   versionJSON = lib.importJSON ./version.json;
-+  ndiPlatform =
-+    if stdenv.isAarch64 then "aarch64-rpi4-linux-gnueabi"
-+    else if stdenv.isAarch32 then "arm-rpi2-linux-gnueabihf"
-+    else if stdenv.isx86_64 then "x86_64-linux-gnu"
-+    else if stdenv.isi686 then "i686-linux-gnu"
-+    else throw "unsupported platform for NDI SDK";
- in
- stdenv.mkDerivation rec {
-   pname = "ndi";
-@@ -35,12 +41,13 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir $out
--    mv bin/x86_64-linux-gnu $out/bin
-+    mv bin/${ndiPlatform} $out/bin
-     for i in $out/bin/*; do
-+      if [ -L "$i" ]; then continue; fi
-       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$i"
-     done
-     patchelf --set-rpath "${avahi}/lib:${stdenv.cc.libc}/lib" $out/bin/ndi-record
--    mv lib/x86_64-linux-gnu $out/lib
-+    mv lib/${ndiPlatform} $out/lib
-     for i in $out/lib/*; do
-       if [ -L "$i" ]; then continue; fi
-       patchelf --set-rpath "${avahi}/lib:${stdenv.cc.libc}/lib" "$i"
-@@ -48,7 +55,6 @@ stdenv.mkDerivation rec {
-     mv include examples $out/
-     mkdir -p $out/share/doc/${pname}-${version}
-     mv licenses $out/share/doc/${pname}-${version}/licenses
--    mv logos $out/share/doc/${pname}-${version}/logos
-     mv documentation/* $out/share/doc/${pname}-${version}/
-   '';
- 
-@@ -61,9 +67,9 @@ stdenv.mkDerivation rec {
-   passthru.updateScript = ./update.py;
- 
-   meta = with lib; {
--    homepage = "https://ndi.tv/sdk/";
-+    homepage = "https://ndi.video/ndi-sdk/";
-     description = "NDI Software Developer Kit";
--    platforms = ["x86_64-linux"];
-+    platforms = ["x86_64-linux" "i686-linux" "aarch64-linux" "armv7l-linux"];
-     hydraPlatforms = [];
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.unfree;
-diff --git a/pkgs/development/libraries/ndi/version.json b/pkgs/development/libraries/ndi/version.json
-index d751aa79e431..686abdb2c2b7 100644
---- a/pkgs/development/libraries/ndi/version.json
-+++ b/pkgs/development/libraries/ndi/version.json
-@@ -1 +1 @@
--{"hash": "sha256:70e04c2e7a629a9854de2727e0f978175b7a4ec6cf4cd9799a22390862f6fa27", "version": "5.5.2"}
-+{"hash": "sha256:4ff4b92f2c5f42d234aa7d142e2de7e9b045c72b46ad5149a459d48efd9218de", "version": "5.6.0"}
+## Description of changes
+Diff: https://github.com/cvfosammmm/Setzer/compare/v62...v63
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272074
+base-commit: 4679e3657f53b39b7822eb7069abc13d6ffcdda1

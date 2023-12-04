@@ -1,15 +1,23 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lpd8editor: init at v0.0.16
-Date: Mon, 04 Dec 2023 14:22:00 +0000
-Message-ID: <264389.c1838739163@nixpkgs.nixlore.dev>
-In-Reply-To: <264389@nixpkgs.nixlore.dev>
-References: <264389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polyml: enable tests
+Date: Mon, 04 Dec 2023 23:30:39 +0000
+Message-ID: <264385.c1839719512@nixpkgs.nixlore.dev>
+In-Reply-To: <264385@nixpkgs.nixlore.dev>
+References: <264385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264389#issuecomment-1838739163
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264385#issuecomment-1839719512
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil  Anything open to do here?
+Result of `nixpkgs-review pr 264385` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- hol
+- isabelle
+- isabelle-components.isabelle-linter
+- polyml
+- tlaps

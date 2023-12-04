@@ -1,52 +1,126 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "Gustavo Coutinho de Souza" <dev@onemoresuza.mailer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hareThirdParty.hare-json: unstable-2023-09-21 -> unstable-2023-03-13
-Date: Mon, 04 Dec 2023 21:47:07 +0000
-Message-ID: <272136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hareThirdParty.hare-json: move to `pkgs/development/hare-third-party`
+Date: Mon, 04 Dec 2023 21:47:08 +0000
+Message-ID: <272136.patch.494bd4255cfb@nixpkgs.nixlore.dev>
+In-Reply-To: <272136@nixpkgs.nixlore.dev>
+References: <272136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272136/commits/494bd4255cfb73592329aece20d678260f93e5fc
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- hareThirdParty.hare-json: move to `pkgs/development/hare-third-party`
-- hareThirdParty.hare-json: refactor `configurePhase` into `makeFlags`
-- hareThirdParty.hare-json: unstable-2023-09-21 -> unstable-2023-03-13
-
-Ready `hareThirdParty.hare-json` to changes to be brought by [#271476](https://github.com/NixOS/nixpkgs/pull/271476).
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../hare-packages/hare-json/default.nix       | 39 -------------------
+ .../hare-third-party/hare-json/default.nix    | 39 +++++++++++++++++++
+ pkgs/top-level/hare-third-party.nix           |  4 +-
+ 3 files changed, 41 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/development/hare-packages/hare-json/default.nix
+ create mode 100644 pkgs/development/hare-third-party/hare-json/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272136
-base-commit: 39bbee99ffc7e2f0c34c395beb7f6a699230d5af
+diff --git a/pkgs/development/hare-packages/hare-json/default.nix b/pkgs/development/hare-packages/hare-json/default.nix
+deleted file mode 100644
+index d9afdeadf7f0..000000000000
+--- a/pkgs/development/hare-packages/hare-json/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ lib, stdenv, hare, harec, fetchFromSourcehut }:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "hare-json";
+-  version = "unstable-2023-09-21";
+-
+-  src = fetchFromSourcehut {
+-    owner = "~sircmpwn";
+-    repo = "hare-json";
+-    rev = "e24e5dceb8628ff569338e6c4fdba35a5017c5e2";
+-    hash = "sha256-7QRieokqXarKwLfZynS8Rum9JV9hcxod00BWAUwwliM=";
+-  };
+-
+-  nativeBuildInputs = [ hare ];
+-
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    export HARECACHE="$NIX_BUILD_TOP/.harecache"
+-    export BINOUT="$NIX_BUILD_TOP/.bin"
+-
+-    makeFlagsArray+=(
+-      PREFIX="${builtins.placeholder "out"}"
+-    )
+-
+-    runHook postConfigure
+-  '';
+-
+-  doCheck = true;
+-
+-  meta = with lib; {
+-    homepage = "https://git.sr.ht/~sircmpwn/hare-json/";
+-    description = "This package provides JSON support for Hare";
+-    license = with licenses; [ mpl20 ];
+-    maintainers = with maintainers; [ starzation ];
+-
+-    inherit (harec.meta) platforms badPlatforms;
+-  };
+-})
+diff --git a/pkgs/development/hare-third-party/hare-json/default.nix b/pkgs/development/hare-third-party/hare-json/default.nix
+new file mode 100644
+index 000000000000..d9afdeadf7f0
+--- /dev/null
++++ b/pkgs/development/hare-third-party/hare-json/default.nix
+@@ -0,0 +1,39 @@
++{ lib, stdenv, hare, harec, fetchFromSourcehut }:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hare-json";
++  version = "unstable-2023-09-21";
++
++  src = fetchFromSourcehut {
++    owner = "~sircmpwn";
++    repo = "hare-json";
++    rev = "e24e5dceb8628ff569338e6c4fdba35a5017c5e2";
++    hash = "sha256-7QRieokqXarKwLfZynS8Rum9JV9hcxod00BWAUwwliM=";
++  };
++
++  nativeBuildInputs = [ hare ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    export HARECACHE="$NIX_BUILD_TOP/.harecache"
++    export BINOUT="$NIX_BUILD_TOP/.bin"
++
++    makeFlagsArray+=(
++      PREFIX="${builtins.placeholder "out"}"
++    )
++
++    runHook postConfigure
++  '';
++
++  doCheck = true;
++
++  meta = with lib; {
++    homepage = "https://git.sr.ht/~sircmpwn/hare-json/";
++    description = "This package provides JSON support for Hare";
++    license = with licenses; [ mpl20 ];
++    maintainers = with maintainers; [ starzation ];
++
++    inherit (harec.meta) platforms badPlatforms;
++  };
++})
+diff --git a/pkgs/top-level/hare-third-party.nix b/pkgs/top-level/hare-third-party.nix
+index 73ffbc0ea790..ac2dc254e50d 100644
+--- a/pkgs/top-level/hare-third-party.nix
++++ b/pkgs/top-level/hare-third-party.nix
+@@ -5,7 +5,7 @@ let
+   inherit (self) callPackage;
+ in
+ {
+-  hare-json = callPackage ../development/hare-packages/hare-json { };
+ 
+-  hare-compress = callPackage ../development/hare-third-party/hare-compress {};
++  hare-compress = callPackage ../development/hare-third-party/hare-compress { };
++  hare-json = callPackage ../development/hare-third-party/hare-json { };
+ })

@@ -1,27 +1,17 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haredo: init at 1.0.5
-Date: Mon, 04 Dec 2023 17:13:52 +0000
-Message-ID: <269767.rc1414226659@nixpkgs.nixlore.dev>
-In-Reply-To: <269767.rc1413082883@nixpkgs.nixlore.dev>
-References: <269767@nixpkgs.nixlore.dev> <269767.rc1413082883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] azuredatastudio 1.44.1 > 1.47
+Date: Mon, 04 Dec 2023 21:20:44 +0000
+Message-ID: <269635.c1839496064@nixpkgs.nixlore.dev>
+In-Reply-To: <269635@nixpkgs.nixlore.dev>
+References: <269635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1414226659
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269635#issuecomment-1839496064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/haredo/setup-hook.sh b/pkgs/by-name/ha/haredo/setup-hook.sh
-> @@ -0,0 +1,68 @@
-> [...]
-> +    runHook postInstall
-> +}
-> +
-> +if [[ -z "${dontUseHaredoBuild-}" && -z "${buildPhase-}" ]]; then
-> +    buildPhase="haredoBuildPhase"
-> +fi
-> +
-> +if [[ -n "${useHaredoCheck-}" && -z "${checkPhase-}" ]]; then
+Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
 
-I see. Then I believe It should be explicitly set as it is now.
+This means we should end up with one commit in this PR.

@@ -1,41 +1,24 @@
-From: "nyawox" <nyawox@users.noreply.github.com>
+From: "r-k-b" <r-k-b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Error: node-red cannot be found in pkgs
-Date: Mon, 04 Dec 2023 10:48:14 +0000
-Message-ID: <272008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dockerTools: fix includeStorePaths when enableFakechroot
+Date: Mon, 04 Dec 2023 10:49:35 +0000
+Message-ID: <271976.rc1413693778@nixpkgs.nixlore.dev>
+In-Reply-To: <271976.rc1413630668@nixpkgs.nixlore.dev>
+References: <271976@nixpkgs.nixlore.dev> <271976.rc1413630668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272008
-X-GitHub-Login: nyawox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271976#discussion_r1413693778
+X-GitHub-Login: r-k-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After [this](https://github.com/NixOS/nixpkgs/commit/0a37316d6cfea44280f4470b6867a711a24606bd) commit, just enabling `services.node-red.enable` does not work because node-red package is under `nodePackages`
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -922,6 +922,7 @@ rec {
+>                    --sort name \
+>                    --exclude=./proc \
+>                    --exclude=./sys \
+> +                  ${optionalString (!includeStorePaths) "--exclude=.${builtins.storeDir}"} \
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Just enable `services.node-red.enable`
-### Expected behavior
-Pull `node-red` package correctly
+Thanks for the tip! I've amended my commit to: ~~f09b8484b3604beeaafae15c4e3d1170175da126~~ 9be14e2f323c56c57e4fb034dd73720358370b84
 
-### Screenshots
-![screenshot_2023-12-04-194452](https://github.com/NixOS/nixpkgs/assets/93813719/7e028e59-85f0-4f88-ab85-d5fe5c86342e)
-
-### Additional context
-I think the package option should be something like this
-`package = mkPackageOption pkgs "nodePackages.node-red" { };`
-instead of
-`package = mkPackageOption pkgs "node-red" { };`
-easy fix I guess
-### Notify maintainers
-
-I don't know where `meta.maintainers` is found for nixos modules
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/272008
+About the nixos tests, I'm new to them; I'll try to add them this week.

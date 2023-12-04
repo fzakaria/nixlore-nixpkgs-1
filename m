@@ -1,19 +1,15 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polyml: enable tests
-Date: Mon, 04 Dec 2023 02:55:45 +0000
-Message-ID: <264385.c1837759784@nixpkgs.nixlore.dev>
-In-Reply-To: <264385@nixpkgs.nixlore.dev>
-References: <264385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lpd8editor: init at v0.0.16
+Date: Mon, 04 Dec 2023 14:21:35 +0000
+Message-ID: <264389.c1838738417@nixpkgs.nixlore.dev>
+In-Reply-To: <264389@nixpkgs.nixlore.dev>
+References: <264389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264385#issuecomment-1837759784
-X-GitHub-Login: someplaceguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264389#issuecomment-1838738417
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds `checkTarget = "check";` didn't work (got the same `no Makefile or custom checkPhase, doing nothing` message and no tests were ran), but the other suggestion works fine.
-
-I've updated the PR to incorporate the conflicting hash change in the master branch as well as @pbsds's suggestion.
-
-Thanks!
+@ofborg build lpd8editor

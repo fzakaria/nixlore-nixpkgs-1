@@ -1,22 +1,27 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nv-codec-headers: 12.0.16.0 -> 12.1.14.0, ffmpeg: 6.0 -> 6.1, jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
-Date: Mon, 04 Dec 2023 10:27:16 +0000
-Message-ID: <271905.rc1413662383@nixpkgs.nixlore.dev>
-In-Reply-To: <271905.rc1413659583@nixpkgs.nixlore.dev>
-References: <271905@nixpkgs.nixlore.dev> <271905.rc1413659583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.example-robot-data: 4.0.8 -> 4.0.9
+Date: Mon, 04 Dec 2023 10:27:35 +0000
+Message-ID: <271903.rc1413662773@nixpkgs.nixlore.dev>
+In-Reply-To: <271903.rc1413450877@nixpkgs.nixlore.dev>
+References: <271903@nixpkgs.nixlore.dev> <271903.rc1413450877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271905#discussion_r1413662383
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271903#discussion_r1413662773
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-> @@ -148,6 +148,15 @@ let
+> diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
+> @@ -8,14 +8,14 @@
+> [...]
+>    pname = "example-robot-data";
+> -  version = "4.0.8";
+> +  version = "4.0.9";
 >  
->        depsBuildBuild = [ buildPackages.stdenv.cc ];
->  
-> +      # FIXME: see if it stills necessary and remove on next release
+>    src = fetchFromGitHub {
+>      owner = "Gepetto";
+> -    repo = finalAttrs.pname;
+> +    repo = "example-robot-data";
 
-Done.
+I understand now, thanks !

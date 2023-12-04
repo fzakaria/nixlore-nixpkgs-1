@@ -1,31 +1,53 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dcecile" <dcecile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nv-codec-headers: 12.0.16.0 -> 12.1.14.0, ffmpeg: 6.0 -> 6.1, jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
-Date: Mon, 04 Dec 2023 02:36:11 +0000
-Message-ID: <271905.rc1413307901@nixpkgs.nixlore.dev>
-In-Reply-To: <271905.rc1413286837@nixpkgs.nixlore.dev>
-References: <271905@nixpkgs.nixlore.dev> <271905.rc1413286837@nixpkgs.nixlore.dev>
+Subject: dbmate: CLI application not included
+Date: Mon, 04 Dec 2023 02:36:33 +0000
+Message-ID: <271962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271905#discussion_r1413307901
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271962
+X-GitHub-Login: dcecile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-> @@ -148,6 +148,11 @@ let
->  
->        depsBuildBuild = [ buildPackages.stdenv.cc ];
->  
-> +      # FIXME: see if it stills necessary and remove on next release
-> +      patches = [
-> +        ./ffmpeg-6.1.patch
+### Describe the bug
+The [dbmate](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/database/dbmate/default.nix) Nix package seems to only install the Go module, and not the CLI application.
 
-fetchpatch can skip files with `excludes`:
-```nix
-fetchpatch {
-  url = "https://github.com/MusicPlayerDaemon/MPD/commit/50c1e3738a672f933560247b5527d365d17b1c02.patch"; 
-  hash = "sha256-99XL3Yb1f9yrD0p+Ssn1HfAHrVoO/ky6bp3e1n1+yvg="; 
-  excludes = [ "NEWS" ]; 
-};
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install dbmate in Nix
+2. Run `dbmate`
+
+### Expected behavior
+I expected to have the `dbmate` application available on my PATH and see the listing of dbmate commands.
+
+### Additional context
+Another Go-based CLI application is [task](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/go-task/default.nix). This package also uses `buildGoModule`, so maybe some patterns can be followed from here?
+
+### Notify maintainers
+
+@manveru
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/2bk3cqpj26fi3fwgshgg3k0fxwz0h55g-nix-info
+copying path '/nix/store/2bk3cqpj26fi3fwgshgg3k0fxwz0h55g-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-88-generic, Ubuntu, 20.04.6 LTS (Focal Fossa), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.0`
+ - nixpkgs: `/nix/store/7g8wbm1z6948x0qma4hzkkb9a3xys76w-source`
 ```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/271962

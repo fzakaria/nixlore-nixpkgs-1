@@ -1,25 +1,23 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgfutils: init at 0.25-unstable-2017-11-27
-Date: Mon, 04 Dec 2023 21:17:47 +0000
-Message-ID: <271166.c1839491999@nixpkgs.nixlore.dev>
-In-Reply-To: <271166@nixpkgs.nixlore.dev>
-References: <271166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-12-01
+Date: Mon, 04 Dec 2023 21:23:35 +0000
+Message-ID: <271377.c1839500277@nixpkgs.nixlore.dev>
+In-Reply-To: <271377@nixpkgs.nixlore.dev>
+References: <271377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271166#issuecomment-1839491999
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377#issuecomment-1839500277
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @ggPeti. Anyway to keep everyone happy I would suggest we also address this comment https://github.com/NixOS/nixpkgs/pull/271166#discussion_r1414506919
+@vcunat I think I am ready with
 
-So my suggestion is:
+- https://github.com/NixOS/nixpkgs/pull/268097
 
-1. Please move `buildInputs` following the suggestion
-2. Squash commits in the PR to one again
-3. I think we can merge this
+I would really like to merge it fairly soon, since right now I'm able to compare it against `release-23.11`.  If a job builds on `release-23.11` (in theory every job should) and also builds on the `gcc13` PR, but breaks when that PR is rebased to `staging`, then the culprit is in the ~week worth of commits between branchoff and current `staging`.
 
-I have a feeling that communication in this PR might not have been as smooth as I believe all parties involved would hope for. This is my suggestion for resolution.
+The longer I wait, the larger the divergence gets, and the harder it will be to figure out whether a failing job is due to `gcc13` or due to something that happened post-release.
 
-Once this is done I will be happy to merge PR myself with peace in mind that no one has a reason to feel wronged in the process. I hope this is acceptable to everyone.
+Do you have any objections to me landing the `gcc13` version-bump soon?  Currently out of 51,255 jobs there are less than 412 failing jobs.  Most are leaf jobs (no referrers), so I've picked all the low-hanging fruit... at this point it's getting to the point of "one fix = one build succeeds".

@@ -1,24 +1,15 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: add shared libs and split llvm
-Date: Mon, 04 Dec 2023 08:36:35 +0000
-Message-ID: <271379.rc1413530457@nixpkgs.nixlore.dev>
-In-Reply-To: <271379.rc1413519457@nixpkgs.nixlore.dev>
-References: <271379@nixpkgs.nixlore.dev> <271379.rc1413519457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdal: 2.5.6 -> 2.6.1
+Date: Mon, 04 Dec 2023 08:39:47 +0000
+Message-ID: <271463.c1838073931@nixpkgs.nixlore.dev>
+In-Reply-To: <271463@nixpkgs.nixlore.dev>
+References: <271463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271379#discussion_r1413530457
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271463#issuecomment-1838073931
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
-> @@ -25,17 +28,12 @@ stdenv.mkDerivation rec {
->  
->    requiredSystemFeatures = [ "big-parallel" ];
->  
-> -  nativeBuildInputs = [ cmake ninja git pythonEnv ];
-> +  nativeBuildInputs = [ cmake ninja git pythonEnv autoPatchelfHook ];
-> +  buildInputs = [ circt-llvm ];
-
-Sounds good. I'll resolve this.
+PDAL 2.6.1 fails to build also with QGIS LTR. Upstream issue created - https://github.com/PDAL/PDAL/issues/4273

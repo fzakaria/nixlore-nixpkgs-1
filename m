@@ -1,52 +1,207 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.nccl: support building with CUDA < 11.4 with cudatoolkit
-Date: Mon, 04 Dec 2023 17:27:48 +0000
-Message-ID: <272091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.nccl: support building with CUDA < 11.4 with cudatoolkit
+Date: Mon, 04 Dec 2023 17:27:49 +0000
+Message-ID: <272091.patch.d2800c585b0b@nixpkgs.nixlore.dev>
+In-Reply-To: <272091@nixpkgs.nixlore.dev>
+References: <272091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272091/commits/d2800c585b0b69c7f531860331b2a9223065e8a9
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!Note]
-> This PR was formatted with Reformatted with https://github.com/piegamesde/nixfmt/commit/21ef16e7fe9011ecd77ba05fa5873287e4c0d2a4.
-
-## Description of changes
-
-Allows building NCCL with CUDA < 11.4 by adding support for `cudatoolkit` back.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/science/math/nccl/default.nix   | 170 ++++++++++--------
+ 1 file changed, 99 insertions(+), 71 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272091
-base-commit: eb796d4f97d6628487973a71ba6b5d78a99c9731
+diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
+index d1df26456447..d877e19a6dd6 100644
+--- a/pkgs/development/libraries/science/math/nccl/default.nix
++++ b/pkgs/development/libraries/science/math/nccl/default.nix
+@@ -1,85 +1,113 @@
+-{ lib
+-, backendStdenv
+-, fetchFromGitHub
+-, python3
+-, which
+-, autoAddOpenGLRunpathHook
+-, cuda_cccl
+-, cuda_cudart
+-, cuda_nvcc
+-, cudaFlags
+-, cudaVersion
+-# passthru.updateScript
+-, gitUpdater
++# NOTE: Though NCCL is called within the cudaPackages package set, we avoid passing in
++# the names of dependencies from that package set directly to avoid evaluation errors
++# in the case redistributable packages are not available.
++{
++  lib,
++  fetchFromGitHub,
++  python3,
++  which,
++  cudaPackages,
++  # passthru.updateScript
++  gitUpdater,
+ }:
+ let
+-  # Output looks like "-gencode=arch=compute_86,code=sm_86 -gencode=arch=compute_86,code=compute_86"
+-  gencode = lib.concatStringsSep " " cudaFlags.gencode;
++
++  inherit (cudaPackages)
++    autoAddOpenGLRunpathHook
++    backendStdenv
++    cuda_cccl
++    cuda_cudart
++    cuda_nvcc
++    cudaFlags
++    cudatoolkit
++    cudaVersion
++    ;
+ in
+-backendStdenv.mkDerivation (finalAttrs: {
+-  pname = "nccl";
+-  version = "2.19.3-1";
++backendStdenv.mkDerivation (
++  finalAttrs: {
++    pname = "nccl";
++    version = "2.19.3-1";
+ 
+-  src = fetchFromGitHub {
+-    owner = "NVIDIA";
+-    repo = finalAttrs.pname;
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-59FlOKM5EB5Vkm4dZBRCkn+IgIcdQehE+FyZAdTCT/A=";
+-  };
++    src = fetchFromGitHub {
++      owner = "NVIDIA";
++      repo = finalAttrs.pname;
++      rev = "v${finalAttrs.version}";
++      hash = "sha256-59FlOKM5EB5Vkm4dZBRCkn+IgIcdQehE+FyZAdTCT/A=";
++    };
+ 
+-  outputs = [ "out" "dev" ];
++    strictDeps = true;
+ 
+-  nativeBuildInputs = [
+-    which
+-    autoAddOpenGLRunpathHook
+-    cuda_nvcc
+-    python3
+-  ];
++    outputs = [
++      "out"
++      "dev"
++    ];
+ 
+-  buildInputs = [
+-    cuda_cudart
+-  ]
+-  # NOTE: CUDA versions in Nixpkgs only use a major and minor version. When we do comparisons
+-  # against other version, like below, it's important that we use the same format. Otherwise,
+-  # we'll get incorrect results.
+-  # For example, lib.versionAtLeast "12.0" "12.0.0" == false.
+-  ++ lib.optionals (lib.versionAtLeast cudaVersion "12.0") [
+-    cuda_cccl
+-  ];
++    nativeBuildInputs =
++      [
++        which
++        autoAddOpenGLRunpathHook
++        python3
++      ]
++      ++ lib.optionals (lib.versionOlder cudaVersion "11.4") [cudatoolkit]
++      ++ lib.optionals (lib.versionAtLeast cudaVersion "11.4") [cuda_nvcc];
++
++    buildInputs =
++      lib.optionals (lib.versionOlder cudaVersion "11.4") [cudatoolkit]
++      ++ lib.optionals (lib.versionAtLeast cudaVersion "11.4") [
++        cuda_nvcc.dev # crt/host_config.h
++        cuda_cudart
++      ]
++      # NOTE: CUDA versions in Nixpkgs only use a major and minor version. When we do comparisons
++      # against other version, like below, it's important that we use the same format. Otherwise,
++      # we'll get incorrect results.
++      # For example, lib.versionAtLeast "12.0" "12.0.0" == false.
++      ++ lib.optionals (lib.versionAtLeast cudaVersion "12.0") [cuda_cccl];
+ 
+-  preConfigure = ''
+-    patchShebangs ./src/device/generate.py
+-    makeFlagsArray+=(
+-      "NVCC_GENCODE=${gencode}"
+-    )
+-  '';
++    env.NIX_CFLAGS_COMPILE = toString ["-Wno-unused-function"];
+ 
+-  makeFlags = [
+-    "CUDA_HOME=${cuda_nvcc}"
+-    "CUDA_LIB=${lib.getLib cuda_cudart}/lib"
+-    "CUDA_INC=${lib.getDev cuda_cudart}/include"
+-    "PREFIX=$(out)"
+-  ];
++    preConfigure = ''
++      patchShebangs ./src/device/generate.py
++      makeFlagsArray+=(
++        "NVCC_GENCODE=${lib.concatStringsSep " " cudaFlags.gencode}"
++      )
++    '';
+ 
+-  postFixup = ''
+-    moveToOutput lib/libnccl_static.a $dev
+-  '';
++    makeFlags =
++      ["PREFIX=$(out)"]
++      ++ lib.optionals (lib.versionOlder cudaVersion "11.4") [
++        "CUDA_HOME=${cudatoolkit}"
++        "CUDA_LIB=${lib.getLib cudatoolkit}/lib"
++        "CUDA_INC=${lib.getDev cudatoolkit}/include"
++      ]
++      ++ lib.optionals (lib.versionAtLeast cudaVersion "11.4") [
++        "CUDA_HOME=${cuda_nvcc}"
++        "CUDA_LIB=${lib.getLib cuda_cudart}/lib"
++        "CUDA_INC=${lib.getDev cuda_cudart}/include"
++      ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [ "-Wno-unused-function" ];
++    enableParallelBuilding = true;
+ 
+-  # Run the update script with: `nix-shell maintainers/scripts/update.nix --argstr package cudaPackages.nccl`
+-  passthru.updateScript = gitUpdater {
+-    inherit (finalAttrs) pname version;
+-    rev-prefix = "v";
+-  };
++    postFixup = ''
++      moveToOutput lib/libnccl_static.a $dev
++    '';
+ 
+-  enableParallelBuilding = true;
++    passthru.updateScript = gitUpdater {
++      inherit (finalAttrs) pname version;
++      rev-prefix = "v";
++    };
+ 
+-  meta = with lib; {
+-    description = "Multi-GPU and multi-node collective communication primitives for NVIDIA GPUs";
+-    homepage = "https://developer.nvidia.com/nccl";
+-    license = licenses.bsd3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ mdaiter orivej ] ++ teams.cuda.members;
+-  };
+-})
++    meta = with lib; {
++      description = "Multi-GPU and multi-node collective communication primitives for NVIDIA GPUs";
++      homepage = "https://developer.nvidia.com/nccl";
++      license = licenses.bsd3;
++      platforms = platforms.linux;
++      maintainers =
++        with maintainers;
++        [
++          mdaiter
++          orivej
++        ]
++        ++ teams.cuda.members;
++    };
++  }
++)

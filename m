@@ -1,27 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2023/12/02 major updates (python312Packages, pythonRuntimeDepsCheckHook)
-Date: Mon, 04 Dec 2023 21:07:49 +0000
-Message-ID: <271586.rc1414502310@nixpkgs.nixlore.dev>
-In-Reply-To: <271586.patch.9be98b971215@nixpkgs.nixlore.dev>
-References: <271586@nixpkgs.nixlore.dev> <271586.patch.9be98b971215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.14.4 -> 1.14.7
+Date: Mon, 04 Dec 2023 21:12:10 +0000
+Message-ID: <272054.r1763429511@nixpkgs.nixlore.dev>
+In-Reply-To: <272054@nixpkgs.nixlore.dev>
+References: <272054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586#discussion_r1414502310
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272054#pullrequestreview-1763429511
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dbus/default.nix b/pkgs/development/python-modules/dbus/default.nix
-> @@ -1,46 +1,85 @@
-> [...]
-> +, setuptools
-> +
-> +# native dependencies
-> +, dbus
-> +, dbus-glib
-> +
-> +# tests
-> +, pygobject3
+Approved.
 
-unused
+Looks good.
+
+Result of `nixpkgs-review pr 272054` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- kubernetes-helmPlugins.helm-secrets
+- vault
+
+Fixes CVE-2023-5954.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

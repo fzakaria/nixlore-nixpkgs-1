@@ -1,27 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snippetexpander: init at 1.0.1
-Date: Mon, 04 Dec 2023 21:58:00 +0000
-Message-ID: <269750.rc1414556872@nixpkgs.nixlore.dev>
-In-Reply-To: <269750.rc1413184608@nixpkgs.nixlore.dev>
-References: <269750@nixpkgs.nixlore.dev> <269750.rc1413184608@nixpkgs.nixlore.dev>
+Date: Mon, 04 Dec 2023 21:59:27 +0000
+Message-ID: <269750.c1839554337@nixpkgs.nixlore.dev>
+In-Reply-To: <269750@nixpkgs.nixlore.dev>
+References: <269750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269750#discussion_r1414556872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269750#issuecomment-1839554337
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snippetexpanderd/package.nix b/pkgs/by-name/sn/snippetexpanderd/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  version = "1.0.1";
-> +
-> +  src = fetchFromSourcehut {
-> +    owner = "~ianmjones";
-> +    repo = "snippetexpander";
-> +    rev = "v${version}";
-> +    hash = "sha256-y3TJ+L3kXYfZFzAD1vmhvP6Yarctu5LHq/74005h8sI=";
-> +  };
+> Hmm, I wonder, if I didn't use `buildGoModule`, and created a single `snippetexpander` package with the dependencies for all of the binaries in it and let `make` do its thing, would that open it up to using multiple outputs?
 
-I think the easiest is to just inherit version and src from the main package.
+You want to use buildGoModule because otherwise you need to create the fod and vendor directory manually which is a pain.
+
+I think upstream should just share the go.mod's for all packages and build the different binaries from different subdirs. See https://github.com/sapcc/gatekeeper-addons/ for an example of that.

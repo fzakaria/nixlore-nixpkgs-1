@@ -1,49 +1,38 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "Nicolas Goudry" <goudry.nicolas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitkraken: 9.9.2 -> 9.10.0
-Date: Mon, 04 Dec 2023 22:14:19 +0000
-Message-ID: <272139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add nicolas-goudry
+Date: Mon, 04 Dec 2023 22:14:20 +0000
+Message-ID: <272139.patch.652e9e4956ad@nixpkgs.nixlore.dev>
+In-Reply-To: <272139@nixpkgs.nixlore.dev>
+References: <272139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272139/commits/652e9e4956ad9b6be2f4f0865a1755a3062b44ac
 X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See [official release notes](https://help.gitkraken.com/gitkraken-client/current/#version-9-10-0).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272139
-base-commit: 99953b22d391aca71179bd563ee1615fe3f8f50d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e5b51f01540d..8cc36a9164d6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13088,6 +13088,15 @@
+     githubId = 8214542;
+     name = "Nicolò Balzarotti";
+   };
++  nicolas-goudry = {
++    email = "goudry.nicolas@gmail.com";
++    github = "nicolas-goudry";
++    githubId = 8753998;
++    name = "Nicolas Goudry";
++    keys = [{
++      fingerprint = "21B6 A59A 4E89 0B1B 83E3 0CDB 01C8 8C03 5450 9AA9";
++    }];
++  };
+   nicoo = {
+     email = "nicoo@debian.org";
+     github = "nbraud";

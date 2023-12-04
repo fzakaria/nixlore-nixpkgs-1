@@ -1,55 +1,87 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "Sylvain Fankhauser" <sephi@fhtagn.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-anymail: fix package
-Date: Mon, 04 Dec 2023 14:33:57 +0000
-Message-ID: <272050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-anymail: fix package
+Date: Mon, 04 Dec 2023 14:33:58 +0000
+Message-ID: <272050.patch.1bd1b47005de@nixpkgs.nixlore.dev>
+In-Reply-To: <272050@nixpkgs.nixlore.dev>
+References: <272050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272050/commits/1bd1b47005de3ec01b23da542f0b8491f0f5f319
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Current django-anymail package doesn’t build:
-
-* Version 10.1 of the package doesn’t have a `setup.py` anymore (uses `pyproject.toml` with hatchling)
-* The test suite doesn’t use pytest
-* Some tests require network access (setting `CONTINUOUS_INTEGRATION` skips them)
-
-(I tried updating the package to 10.2 but it uses the `Django 5.0` classifier which doesn’t seem to be available in the hatchling version in nixpkgs)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/django-anymail/default.nix | 34 +++++++++++--------
+ 1 file changed, 19 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272050
-base-commit: f27bb1216c942b4a7b3ec57fcbd24acb9b34c71c
+diff --git a/pkgs/development/python-modules/django-anymail/default.nix b/pkgs/development/python-modules/django-anymail/default.nix
+index a4944b830d23..572df3948186 100644
+--- a/pkgs/development/python-modules/django-anymail/default.nix
++++ b/pkgs/development/python-modules/django-anymail/default.nix
+@@ -5,16 +5,17 @@
+ , requests
+ , django
+ , boto3
++, hatchling
+ , python
+ , mock
+-, pytestCheckHook
+-, pytest-django
++, responses
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "django-anymail";
+   version = "10.1";
+-  format = "setuptools";
++
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "anymail";
+@@ -23,28 +24,31 @@ buildPythonPackage rec {
+     hash = "sha256-unmbYQFLeqfqE1uFLMPLUad1UqA+sgbTzwRfpRhM3ik=";
+   };
+ 
++  nativeBuildInputs = [
++    hatchling
++  ];
++
+   propagatedBuildInputs = [
+-    six
+     requests
+     django
+-    boto3
+   ];
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+-    pytest-django
+     mock
+-  ];
++    responses
++  ] ++ passthru.optional-dependencies.amazon-ses;
+ 
+-  disabledTests = [
+-    # Require networking
+-    "test_debug_logging"
+-    "test_no_debug_logging"
+-  ];
++  passthru.optional-dependencies = {
++    amazon-ses = [ boto3 ];
++  };
+ 
+-  pythonImportsCheck = [ "anymail" ];
++  checkPhase = ''
++    runHook preCheck
++    CONTINUOUS_INTEGRATION=1 python runtests.py
++    runHook postCheck
++  '';
+ 
+-  DJANGO_SETTINGS_MODULE = "tests.test_settings.settings_3_2";
++  pythonImportsCheck = [ "anymail" ];
+ 
+   meta = with lib; {
+     description = "Django email backends and webhooks for Mailgun";

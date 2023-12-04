@@ -1,35 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc-wasm32: fix build
-Date: Mon, 04 Dec 2023 12:00:34 +0000
-Message-ID: <272024.patch.a449e06d5fb1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc-wasm32: fix build
+Date: Mon, 04 Dec 2023 12:03:09 +0000
+Message-ID: <272024.c1838496711@nixpkgs.nixlore.dev>
 In-Reply-To: <272024@nixpkgs.nixlore.dev>
 References: <272024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272024/commits/a449e06d5fb1aa174ff5e6f7c429d2f02e1b5548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272024#issuecomment-1838496711
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rust.config was never intended to exist, and has been removed.
-
-Link: https://github.com/NixOS/nixpkgs/pull/271707#issuecomment-1838471170
-Fixes: 973120823b58 ("lib.systems.elaborate: fix passing `rust` (more) (#271707)")
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0ed33bbeef96..1576b4f9e783 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16934,7 +16934,7 @@ with pkgs;
-       targetPlatform = lib.systems.elaborate {
-         # lib.systems.elaborate won't recognize "unknown" as the last component.
-         config = "wasm32-unknown-wasi";
--        rust.config = "wasm32-unknown-unknown";
-+        rust.rustcTarget = "wasm32-unknown-unknown";
-       };
-     };
-   }).overrideAttrs (old: {
+BTW the real fix here is https://github.com/NixOS/nixpkgs/pull/271494, but it's probably not a good idea to backport that one, so this is an interim fix.

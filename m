@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_vulkan_beta: 535.43.16 -> 535.43.19
-Date: Mon, 04 Dec 2023 15:57:52 +0000
-Message-ID: <271682.merged.1701705472@nixpkgs.nixlore.dev>
-In-Reply-To: <271682@nixpkgs.nixlore.dev>
-References: <271682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/redmine: Fix database assertions
+Date: Mon, 04 Dec 2023 15:58:34 +0000
+Message-ID: <272039.merged.1701705514@nixpkgs.nixlore.dev>
+In-Reply-To: <272039@nixpkgs.nixlore.dev>
+References: <272039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272039
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4b30ebc1eeb801ddd7c508f866a840d04a3b455.
+Merged into release-23.11 as 99b6719abb4e0476207a23a030fb692cd5731ec3.

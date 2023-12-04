@@ -1,37 +1,20 @@
-From: "Shane Sveller" <shane@sveller.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logseq: 0.9.20 -> 0.10.0
-Date: Mon, 04 Dec 2023 21:07:07 +0000
-Message-ID: <272126.patch.d4f0515e0767@nixpkgs.nixlore.dev>
-In-Reply-To: <272126@nixpkgs.nixlore.dev>
-References: <272126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] vault: 1.14.4 -> 1.14.7
+Date: Mon, 04 Dec 2023 21:13:38 +0000
+Message-ID: <272127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272126/commits/d4f0515e07679841c8b6edab19c2ed8d698fde32
-X-GitHub-Login: shanesveller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272127
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/logseq/logseq/releases/tag/0.10.0
----
- pkgs/applications/misc/logseq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #272054.
 
-diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index a40064bb5ff8..f4e07656752c 100644
---- a/pkgs/applications/misc/logseq/default.nix
-+++ b/pkgs/applications/misc/logseq/default.nix
-@@ -14,11 +14,11 @@ stdenv.mkDerivation (finalAttrs: let
- 
- in {
-   pname = "logseq";
--  version = "0.9.20";
-+  version = "0.10.0";
- 
-   src = fetchurl {
-     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
--    hash = "sha256-iT0Gc/ePx1tUNTPoE2Ol+dHUmbS4CkneZbyraRBx5Ak=";
-+    hash = "sha256-igZM+kNe1GDPYckXU6fOjyovHe9gwyBWr7Mc3BxAzOA=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272127
+base-commit: a12e4b04bc9ad4ea46ef6e5f8be03a47294a5d1c

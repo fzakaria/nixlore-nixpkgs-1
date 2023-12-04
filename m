@@ -1,42 +1,51 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "RohanHart" <RohanHart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/aerospike: use NixOS option instead of custom script
-Date: Mon, 04 Dec 2023 21:26:14 +0000
-Message-ID: <272133.patch.dec7a368c61b@nixpkgs.nixlore.dev>
-In-Reply-To: <272133@nixpkgs.nixlore.dev>
-References: <272133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] aws-workspaces: 4.6.0 include missing xcbutil dependency
+Date: Mon, 04 Dec 2023 21:32:16 +0000
+Message-ID: <272134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272133/commits/dec7a368c61b669d1b1a7f7b68d1ad8a8184216c
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272134
+X-GitHub-Login: RohanHart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 2c5abd89c7e917acde9077fc4d12596e35b73e17 setting this option no longer has any downsides compared to what was previously used.
----
- nixos/modules/services/databases/aerospike.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+(cherry picked from commit df6a845b71064dfdde801a0962e1dac76258fa51)
 
-diff --git a/nixos/modules/services/databases/aerospike.nix b/nixos/modules/services/databases/aerospike.nix
-index 48a0f6a5a945..4b0c59d4cf07 100644
---- a/nixos/modules/services/databases/aerospike.nix
-+++ b/nixos/modules/services/databases/aerospike.nix
-@@ -123,6 +123,7 @@ in
-       };
- 
-       boot.kernel.sysctl = {
-+        "net.core.rmem_max" = mkDefault 15728640;
-         "net.core.wmem_max" = mkDefault 5242880;
-       };
- 
-@@ -135,10 +136,6 @@ in
-           echo "kernel.shmmax too low, setting to 1GB"
-           ${pkgs.procps}/bin/sysctl -w kernel.shmmax=1073741824
-         fi
--        if [ $(echo "$(cat /proc/sys/net/core/rmem_max) < 15728640" | ${pkgs.bc}/bin/bc) == "1" ]; then
--          echo "increasing socket buffer limit (/proc/sys/net/core/rmem_max): $(cat /proc/sys/net/core/rmem_max) -> 15728640"
--          echo 15728640 > /proc/sys/net/core/rmem_max
--        fi
-         install -d -m0700 -o ${serviceConfig.User} -g ${serviceConfig.Group} "${cfg.workDir}"
-         install -d -m0700 -o ${serviceConfig.User} -g ${serviceConfig.Group} "${cfg.workDir}/smd"
-         install -d -m0700 -o ${serviceConfig.User} -g ${serviceConfig.Group} "${cfg.workDir}/udf"
+Original MR https://github.com/NixOS/nixpkgs/pull/271964
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272134
+base-commit: a12e4b04bc9ad4ea46ef6e5f8be03a47294a5d1c

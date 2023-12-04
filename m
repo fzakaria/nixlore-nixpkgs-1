@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.numpy-stl: 3.0.1 -> 3.1.1
-Date: Mon, 04 Dec 2023 09:24:36 +0000
-Message-ID: <271997.patch.a358f6347aae@nixpkgs.nixlore.dev>
-In-Reply-To: <271997@nixpkgs.nixlore.dev>
-References: <271997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/keepalived: add openFirewall option
+Date: Mon, 04 Dec 2023 09:28:58 +0000
+Message-ID: <271998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271997/commits/a358f6347aae695c52c39f9f54799c67daa855b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271998
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/numpy-stl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #270467.
 
-diff --git a/pkgs/development/python-modules/numpy-stl/default.nix b/pkgs/development/python-modules/numpy-stl/default.nix
-index fd2ad5c5e8c1..155d1c60b175 100644
---- a/pkgs/development/python-modules/numpy-stl/default.nix
-+++ b/pkgs/development/python-modules/numpy-stl/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "numpy-stl";
--  version = "3.0.1";
-+  version = "3.1.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-3U2ho3nSYy8WhRi+jc2c3dftxsMjgJT9jSFHazWGoLw=";
-+    hash = "sha256-947qYsgJOL9T6pFPpbbJL0SPDqtWCeDlpzfd4DlAQzQ=";
-   };
- 
-   propagatedBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/271998
+base-commit: 7823e1f33ae67656f759beca4d37f841a9d82120

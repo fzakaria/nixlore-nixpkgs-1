@@ -1,256 +1,193 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nongnu-packages: updated 2023-12-04 (from overlay)
-Date: Mon, 04 Dec 2023 13:03:31 +0000
-Message-ID: <272032.patch.bb9fa5075972@nixpkgs.nixlore.dev>
-In-Reply-To: <272032@nixpkgs.nixlore.dev>
-References: <272032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-identity: fix propogatedBuildImports and darwin
+Date: Mon, 04 Dec 2023 13:04:21 +0000
+Message-ID: <272020.c1838597655@nixpkgs.nixlore.dev>
+In-Reply-To: <272020@nixpkgs.nixlore.dev>
+References: <272020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272032/commits/bb9fa507597292bb8be17a2e1fd280723f8636bf
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272020#issuecomment-1838597655
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs/elisp-packages/nongnu-generated.nix | 110 +++++++++++-------
- 1 file changed, 67 insertions(+), 43 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-index 37a9e04418c6..77e636148d2c 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-@@ -336,10 +336,10 @@
-       elpaBuild {
-         pname = "cdlatex";
-         ename = "cdlatex";
--        version = "4.18.3";
-+        version = "4.18.4";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/cdlatex-4.18.3.tar";
--          sha256 = "0zz73csyjagq4vfv1fdnzwg4jhscggg3vk75kjdl78dg1ly191iz";
-+          url = "https://elpa.nongnu.org/nongnu/cdlatex-4.18.4.tar";
-+          sha256 = "0qa4wp76jykykh244an84kmlvwnsqjnc8ii38mdnd5jjnhacg11v";
-         };
-         packageRequires = [];
-         meta = {
-@@ -361,10 +361,10 @@
-       elpaBuild {
-         pname = "cider";
-         ename = "cider";
--        version = "1.11.1";
-+        version = "1.12.0";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/cider-1.11.1.tar";
--          sha256 = "1zp24p67w9wcc26s0b95idvzy1ndk35a8rabj3ckg1sgddgzh0p6";
-+          url = "https://elpa.nongnu.org/nongnu/cider-1.12.0.tar";
-+          sha256 = "17vikav3mxw7fz9xryr2qlqb3i1yw3nr9wwzi027kxc117c2j4m6";
-         };
-         packageRequires = [
-           clojure-mode
-@@ -385,10 +385,10 @@
-       elpaBuild {
-         pname = "clojure-mode";
-         ename = "clojure-mode";
--        version = "5.18.0";
-+        version = "5.18.1";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/clojure-mode-5.18.0.tar";
--          sha256 = "1wh1r3kdjya7aqnnm6ask9q93pxm7h6ff4b7p6lrhwg4iyn2njss";
-+          url = "https://elpa.nongnu.org/nongnu/clojure-mode-5.18.1.tar";
-+          sha256 = "1wnl10r79cc1p9a1zwyzhj9ddvc166xkmc7f04pibwxw9j4l3ppg";
-         };
-         packageRequires = [ emacs ];
-         meta = {
-@@ -1564,10 +1564,10 @@
-       elpaBuild {
-         pname = "helm";
-         ename = "helm";
--        version = "3.9.5";
-+        version = "3.9.6";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/helm-3.9.5.tar";
--          sha256 = "1vsg1xflz5880h477s8hqrxinv4wdx12gdvs08zy7xbmypzwhrz1";
-+          url = "https://elpa.nongnu.org/nongnu/helm-3.9.6.tar";
-+          sha256 = "03w5zz8rj1v3hgyki1yciggmq8kwy9vncxs5llcya54wa7p1zmy2";
-         };
-         packageRequires = [ helm-core popup wfnames ];
-         meta = {
-@@ -1579,10 +1579,10 @@
-       elpaBuild {
-         pname = "helm-core";
-         ename = "helm-core";
--        version = "3.9.5";
-+        version = "3.9.6";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/helm-core-3.9.5.tar";
--          sha256 = "1ixbbh0zcxnkl5ry5sswgh8nw8a2hrgkw9hqzznz9wiw1avs4g9c";
-+          url = "https://elpa.nongnu.org/nongnu/helm-core-3.9.6.tar";
-+          sha256 = "1n6c06mfjj3ja7nfapc0w3pvp73pinfss8br4bjafisj5lbhgxda";
-         };
-         packageRequires = [ async emacs ];
-         meta = {
-@@ -1661,16 +1661,25 @@
-                               , map
-                               , persist
-                               , plz
-+                              , taxy-magit-section
-                               , transient }:
-       elpaBuild {
-         pname = "hyperdrive";
-         ename = "hyperdrive";
--        version = "0.2";
-+        version = "0.3";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/hyperdrive-0.2.tar";
--          sha256 = "1cvsl7caprdms83mvhlv3crk4ylka1g0swg0klqld04hayzikq0z";
-+          url = "https://elpa.nongnu.org/nongnu/hyperdrive-0.3.tar";
-+          sha256 = "1q23xrq80wmh4l87rpzfp6gc671gkalvhidfichlapk507sll1y6";
-         };
--        packageRequires = [ compat emacs map persist plz transient ];
-+        packageRequires = [
-+          compat
-+          emacs
-+          map
-+          persist
-+          plz
-+          taxy-magit-section
-+          transient
-+        ];
-         meta = {
-           homepage = "https://elpa.gnu.org/packages/hyperdrive.html";
-           license = lib.licenses.free;
-@@ -1854,10 +1863,10 @@
-       elpaBuild {
-         pname = "keycast";
-         ename = "keycast";
--        version = "1.3.2";
-+        version = "1.3.3";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/keycast-1.3.2.tar";
--          sha256 = "0z8q1xxx02di0788kgc4xpvl43iyknkj57l9cwf6qq6hi032c9kj";
-+          url = "https://elpa.nongnu.org/nongnu/keycast-1.3.3.tar";
-+          sha256 = "0cvya8vbbmzly1hjf5jm3n9phml4wmwy2hn4igxp8f2pg1x46049";
-         };
-         packageRequires = [ compat emacs ];
-         meta = {
-@@ -2365,6 +2374,21 @@
-           license = lib.licenses.free;
-         };
-       }) {};
-+    p4-16-mode = callPackage ({ elpaBuild, fetchurl, lib }:
-+      elpaBuild {
-+        pname = "p4-16-mode";
-+        ename = "p4-16-mode";
-+        version = "0.3";
-+        src = fetchurl {
-+          url = "https://elpa.nongnu.org/nongnu/p4-16-mode-0.3.tar";
-+          sha256 = "1jl8mcwpzry7lmfm486wjvvx76053pjp68p1abcrjvg4ppsmbj93";
-+        };
-+        packageRequires = [];
-+        meta = {
-+          homepage = "https://elpa.gnu.org/packages/p4-16-mode.html";
-+          license = lib.licenses.free;
-+        };
-+      }) {};
-     package-lint = callPackage ({ cl-lib ? null
-                                 , compat
-                                 , elpaBuild
-@@ -2435,10 +2459,10 @@
-       elpaBuild {
-         pname = "parseclj";
-         ename = "parseclj";
--        version = "1.1.0";
-+        version = "1.1.1";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/parseclj-1.1.0.tar";
--          sha256 = "0h6fia59crqb1y83a04sjlhlpm6349s6c14zsiqsfi73m97dli6p";
-+          url = "https://elpa.nongnu.org/nongnu/parseclj-1.1.1.tar";
-+          sha256 = "14xczcd7vknsqkfwlk430kd6jz8fi51jwbjpzjqkymnixma32qd6";
-         };
-         packageRequires = [ emacs ];
-         meta = {
-@@ -2515,10 +2539,10 @@
-       elpaBuild {
-         pname = "php-mode";
-         ename = "php-mode";
--        version = "1.25.0";
-+        version = "1.25.1";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/php-mode-1.25.0.tar";
--          sha256 = "05n53risvyzgyqr0r7v7bgd267dh30wq266mmfhj2q37v1gkfjiv";
-+          url = "https://elpa.nongnu.org/nongnu/php-mode-1.25.1.tar";
-+          sha256 = "0b8svrjzc7lrbmwib1y1nbmn6pw3w289zqbfinjak9kvma2k7njv";
-         };
-         packageRequires = [ emacs ];
-         meta = {
-@@ -2608,10 +2632,10 @@
-       elpaBuild {
-         pname = "racket-mode";
-         ename = "racket-mode";
--        version = "1.0.20231115.104415";
-+        version = "1.0.20231203.100509";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/racket-mode-1.0.20231115.104415.tar";
--          sha256 = "01ihh66c20c2dv6apswgww8wxwn1ldqhpk70mfbgjipc9a7ykwws";
-+          url = "https://elpa.nongnu.org/nongnu/racket-mode-1.0.20231203.100509.tar";
-+          sha256 = "0s1c6ig0y4z6skvlv07k7k88k1ngay9pzc7mwz9zh32l4cax7879";
-         };
-         packageRequires = [ emacs ];
-         meta = {
-@@ -2668,10 +2692,10 @@
-       elpaBuild {
-         pname = "reformatter";
-         ename = "reformatter";
--        version = "0.7";
-+        version = "0.8";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/reformatter-0.7.tar";
--          sha256 = "17y61gqljc4r66dp3qbggvpgj8wacnhv7kq4pwkpbb1h5a5l5b6z";
-+          url = "https://elpa.nongnu.org/nongnu/reformatter-0.8.tar";
-+          sha256 = "0yr0h8f53gaxnfz0dvvs9b4jqwp6p0j8xvv01g76j0map0fxkcam";
-         };
-         packageRequires = [ emacs ];
-         meta = {
-@@ -2987,10 +3011,10 @@
-       elpaBuild {
-         pname = "subed";
-         ename = "subed";
--        version = "1.2.7";
-+        version = "1.2.8";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/subed-1.2.7.tar";
--          sha256 = "1rvc17pvig3ihc74d7i25kl3lnigp0h8lh634x0676hdx38h91ib";
-+          url = "https://elpa.nongnu.org/nongnu/subed-1.2.8.tar";
-+          sha256 = "13li315vc08kfd1v92x1dn3liqvqx0m4zz4xdjbvp0ryaq1jvs4w";
-         };
-         packageRequires = [ emacs ];
-         meta = {
-@@ -3002,10 +3026,10 @@
-       elpaBuild {
-         pname = "sweeprolog";
-         ename = "sweeprolog";
--        version = "0.27.0";
-+        version = "0.27.2";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/sweeprolog-0.27.0.tar";
--          sha256 = "1r0qspi9qdnsa4gm9bmxzsjyalqi14jhjx96jqw725pmhvjy9933";
-+          url = "https://elpa.nongnu.org/nongnu/sweeprolog-0.27.2.tar";
-+          sha256 = "15lnijckpz73gwrfkp4607ij4jiw97ap5hw09pxgq3z08z6lx8rn";
-         };
-         packageRequires = [ compat emacs ];
-         meta = {
-@@ -3471,10 +3495,10 @@
-       elpaBuild {
-         pname = "xah-fly-keys";
-         ename = "xah-fly-keys";
--        version = "24.18.20231115084756";
-+        version = "24.18.20231124130215";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/xah-fly-keys-24.18.20231115084756.tar";
--          sha256 = "1vj8l4g4hpdvs1yvgkcy79vbf2ibhwxfgcrg1mj26qj3f9naf25s";
-+          url = "https://elpa.nongnu.org/nongnu/xah-fly-keys-24.18.20231124130215.tar";
-+          sha256 = "0skjkjmp59hbf690y72w50qwmkvyxsbxqcw4zcq6iy4zw40vang9";
-         };
-         packageRequires = [ emacs ];
-         meta = {
+  175 packages built:
+
+- barman
+- barman.dist
+- baserow
+- baserow.dist
+- browsr
+- browsr.dist
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- paperless-ngx
+- parsedmarc (python311Packages.parsedmarc)
+- parsedmarc.dist (python311Packages.parsedmarc.dist)
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python310Packages.adlfs
+- python310Packages.adlfs.dist
+- python310Packages.azure-identity
+- python310Packages.azure-identity.dist
+- python310Packages.celery
+- python310Packages.celery-redbeat
+- python310Packages.celery-redbeat.dist
+- python310Packages.celery-singleton
+- python310Packages.celery-singleton.dist
+- python310Packages.celery.dist
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python310Packages.django-celery-beat
+- python310Packages.django-celery-beat.dist
+- python310Packages.django-celery-email
+- python310Packages.django-celery-email.dist
+- python310Packages.django-celery-results
+- python310Packages.django-celery-results.dist
+- python310Packages.django-google-analytics-app
+- python310Packages.django-google-analytics-app.dist
+- python310Packages.django-health-check
+- python310Packages.django-health-check.dist
+- python310Packages.django-raster
+- python310Packages.django-raster.dist
+- python310Packages.djmail
+- python310Packages.djmail.dist
+- python310Packages.dvc
+- python310Packages.dvc-azure
+- python310Packages.dvc-azure.dist
+- python310Packages.dvc-task
+- python310Packages.dvc-task.dist
+- python310Packages.dvc.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.flower
+- python310Packages.flower.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.kombu
+- python310Packages.kombu.dist
+- python310Packages.opencensus-ext-azure
+- python310Packages.opencensus-ext-azure.dist
+- python310Packages.parsedmarc
+- python310Packages.parsedmarc.dist
+- python310Packages.qcodes
+- python310Packages.qcodes-contrib-drivers
+- python310Packages.qcodes-contrib-drivers.dist
+- python310Packages.qcodes.dist
+- python310Packages.securesystemslib
+- python310Packages.securesystemslib.dist
+- python310Packages.skrl
+- python310Packages.skrl.dist
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-loggers.dist
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-lookups-data.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.tuf
+- python310Packages.tuf.dist
+- python310Packages.wandb
+- python310Packages.wandb.dist
+- python311Packages.adlfs
+- python311Packages.adlfs.dist
+- python311Packages.azure-identity
+- python311Packages.azure-identity.dist
+- python311Packages.celery
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.celery-singleton
+- python311Packages.celery-singleton.dist
+- python311Packages.celery.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python311Packages.django-celery-email
+- python311Packages.django-celery-email.dist
+- python311Packages.django-celery-results
+- python311Packages.django-celery-results.dist
+- python311Packages.django-google-analytics-app
+- python311Packages.django-google-analytics-app.dist
+- python311Packages.django-health-check
+- python311Packages.django-health-check.dist
+- python311Packages.django-raster
+- python311Packages.django-raster.dist
+- python311Packages.djmail
+- python311Packages.djmail.dist
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist
+- python311Packages.dvc-task
+- python311Packages.dvc-task.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.flower
+- python311Packages.flower.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.kombu
+- python311Packages.kombu.dist
+- python311Packages.opencensus-ext-azure
+- python311Packages.opencensus-ext-azure.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes.dist
+- python311Packages.securesystemslib
+- python311Packages.securesystemslib.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.tuf
+- python311Packages.tuf.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
+- tts
+- tts.dist

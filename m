@@ -1,63 +1,51 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ffado: remove unused kernel argument, cleanup python env creation
-Date: Mon, 04 Dec 2023 23:27:41 +0000
-Message-ID: <272150.patch.2ae45935d0ca@nixpkgs.nixlore.dev>
-In-Reply-To: <272150@nixpkgs.nixlore.dev>
-References: <272150@nixpkgs.nixlore.dev>
+Subject: `protobuf.override` doesn't work as expected
+Date: Mon, 04 Dec 2023 23:40:51 +0000
+Message-ID: <272151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272150/commits/2ae45935d0ca8b3d12de6a97697a24091e6e49d9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272151
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ffado/default.nix | 4 +---
- pkgs/top-level/all-packages.nix          | 4 +---
- 2 files changed, 2 insertions(+), 6 deletions(-)
+### Describe the bug
+`protobuf` and the version-specific variants (e.g. `protobuf3_20`, `protobuf3_21`, etc) are implemented internally using `callPackage`. This means I can’t override them myself because they're exposed in the top-level pkg set as `callPackage` that invokes `callPackage`, and so the only arg visible to `override` is `callPackage`.
 
-diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
-index dfa974e3e683..610f9d31353e 100644
---- a/pkgs/os-specific/linux/ffado/default.nix
-+++ b/pkgs/os-specific/linux/ffado/default.nix
-@@ -8,7 +8,6 @@
- , fetchurl
- , fetchpatch
- , glibmm
--, kernel
- , libavc1394
- , libconfig
- , libiec61883
-@@ -22,7 +21,6 @@
- }:
- 
- let
--  inherit (python3.pkgs) pyqt5 dbus-python;
-   python = python3.withPackages (pkgs: with pkgs; [ pyqt5 dbus-python ]);
- in
- mkDerivation rec {
-@@ -61,7 +59,7 @@ mkDerivation rec {
-     pkg-config
-     which
-     python
--    pyqt5
-+    python3.pkgs.pyqt5
-     wrapQtAppsHook
-   ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0c0b46ffaead..0f31d3d0a440 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27261,9 +27261,7 @@ with pkgs;
- 
-   fatrace = callPackage ../os-specific/linux/fatrace { };
- 
--  ffado = libsForQt5.callPackage ../os-specific/linux/ffado {
--    inherit (linuxPackages) kernel;
--  };
-+  ffado = libsForQt5.callPackage ../os-specific/linux/ffado { };
-   libffado = ffado;
- 
-   fbterm = callPackage ../os-specific/linux/fbterm { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Try to override `protobuf` with something like `protobuf.override { stdenv = myCustomizedStdenv; }`
+
+### Expected behavior
+I should get a modified `protobuf` derivation with my new stdenv.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@jonringer
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix run nixpkgs#nix-info -- -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.60, NixOS, 23.11 (Tapir), 23.11.20231029.0cbe9f6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272151

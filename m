@@ -1,49 +1,78 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.torch: enable cuDNN & NCCL only if available
-Date: Mon, 04 Dec 2023 16:51:45 +0000
-Message-ID: <272082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.torch: enable cuDNN & NCCL only if available
+Date: Mon, 04 Dec 2023 16:51:46 +0000
+Message-ID: <272082.patch.5bf016e1e98a@nixpkgs.nixlore.dev>
+In-Reply-To: <272082@nixpkgs.nixlore.dev>
+References: <272082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272082/commits/5bf016e1e98accfd62c5bbd5a6dea3049af72595
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Guard use of `nccl` and `cudnn` with their existence in the package set -- they're not always available (e.g., Jetson or certain CUDA releases).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/torch/default.nix          | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272082
-base-commit: 92df577d8797e5b1f033654cc2109e56179707f2
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index 49ed033bd6a1..d18dd97df5b4 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -56,10 +56,7 @@
+ 
+ let
+   inherit (lib) attrsets lists strings trivial;
+-  inherit (cudaPackages) cudaFlags cudnn;
+-
+-  # Some packages are not available on all platforms
+-  nccl = cudaPackages.nccl or null;
++  inherit (cudaPackages) cudaFlags cudnn nccl;
+ 
+   setBool = v: if v then "1" else "0";
+ 
+@@ -212,10 +209,11 @@ in buildPythonPackage rec {
+   # For more, see https://github.com/open-mpi/ompi/issues/7733#issuecomment-629806195.
+   preConfigure = lib.optionalString cudaSupport ''
+     export TORCH_CUDA_ARCH_LIST="${gpuTargetString}"
+-    export CUDNN_INCLUDE_DIR=${cudnn.dev}/include
+-    export CUDNN_LIB_DIR=${cudnn.lib}/lib
+     export CUPTI_INCLUDE_DIR=${cudaPackages.cuda_cupti.dev}/include
+     export CUPTI_LIBRARY_DIR=${cudaPackages.cuda_cupti.lib}/lib
++  '' + lib.optionalString (cudaSupport && cudaPackages ? cudnn) ''
++    export CUDNN_INCLUDE_DIR=${cudnn.dev}/include
++    export CUDNN_LIB_DIR=${cudnn.lib}/lib
+   '' + lib.optionalString rocmSupport ''
+     export ROCM_PATH=${rocmtoolkit_joined}
+     export ROCM_SOURCE_DIR=${rocmtoolkit_joined}
+@@ -273,7 +271,7 @@ in buildPythonPackage rec {
+   PYTORCH_BUILD_VERSION = version;
+   PYTORCH_BUILD_NUMBER = 0;
+ 
+-  USE_NCCL = setBool (nccl != null);
++  USE_NCCL = setBool (cudaPackages ? nccl);
+   USE_SYSTEM_NCCL = setBool useSystemNccl;                  # don't build pytorch's third_party NCCL
+   USE_STATIC_NCCL = setBool useSystemNccl;
+ 
+@@ -348,8 +346,6 @@ in buildPythonPackage rec {
+       cuda_nvrtc.lib
+       cuda_nvtx.dev
+       cuda_nvtx.lib # -llibNVToolsExt
+-      cudnn.dev
+-      cudnn.lib
+       libcublas.dev
+       libcublas.lib
+       libcufft.dev
+@@ -360,7 +356,10 @@ in buildPythonPackage rec {
+       libcusolver.lib
+       libcusparse.dev
+       libcusparse.lib
+-    ] ++ lists.optionals (nccl != null) [
++    ] ++ lists.optionals (cudaPackages ? cudnn) [
++      cudnn.dev
++      cudnn.lib
++    ] ++ lists.optionals (useSystemNccl && cudaPackages ? nccl) [
+       # Some platforms do not support NCCL (i.e., Jetson)
+       nccl.dev # Provides nccl.h AND a static copy of NCCL!
+     ] ++ lists.optionals (strings.versionOlder cudaVersion "11.8") [

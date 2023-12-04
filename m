@@ -1,38 +1,31 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/96] release-haskell.nix: add missing ghc948 jobs
-Date: Mon, 04 Dec 2023 18:06:13 +0000
-Message-ID: <272097.patch.bd16733467de@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/96] pkgsCross.*.haskell.packages.ghc96.terminfo: fix evaluation
+Date: Mon, 04 Dec 2023 18:06:14 +0000
+Message-ID: <272097.patch.3d2fdba896fd@nixpkgs.nixlore.dev>
 In-Reply-To: <272097@nixpkgs.nixlore.dev>
 References: <272097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097/commits/bd16733467dee0b515fc0c0f8a56b9d548fc132c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097/commits/3d2fdba896fd532fc7d6a4b13e3e5c10873c8af2
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-haskell.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index f1b5645e52b6..eb72f5b97c10 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -70,6 +70,7 @@ let
-     ghc945
-     ghc946
-     ghc947
-+    ghc948
-     ghc962
-     ghc963
-     ghc981
-@@ -567,6 +568,7 @@ let
-         compilerNames.ghc945
-         compilerNames.ghc946
-         compilerNames.ghc947
-+        compilerNames.ghc948
-         compilerNames.ghc962
-         compilerNames.ghc963
-       ];
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index 879f06537353..9a341fb02dbc 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -54,7 +54,7 @@ self: super: {
+   system-cxx-std-lib = null;
+   template-haskell = null;
+   # terminfo is not built if GHC is a cross compiler
+-  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_5;
++  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_6;
+   text = null;
+   time = null;
+   transformers = null;

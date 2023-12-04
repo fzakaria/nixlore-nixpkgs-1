@@ -1,35 +1,27 @@
-From: "midchildan" <git@midchildan.org>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/containers: use pkgs.stdenv instead of options.nixpkgs.hostPlatform
-Date: Mon, 04 Dec 2023 18:46:17 +0000
-Message-ID: <272106.patch.46e19d74119d@nixpkgs.nixlore.dev>
-In-Reply-To: <272106@nixpkgs.nixlore.dev>
-References: <272106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: enable cuDNN & NCCL only if available
+Date: Mon, 04 Dec 2023 18:49:55 +0000
+Message-ID: <272082.rc1414343273@nixpkgs.nixlore.dev>
+In-Reply-To: <272082.rc1414316697@nixpkgs.nixlore.dev>
+References: <272082@nixpkgs.nixlore.dev> <272082.rc1414316697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272106/commits/46e19d74119dd5a4ff2c5f82a4f88688c58aac0d
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272082#discussion_r1414343273
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/nixos-containers.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -210,13 +207,14 @@ in buildPythonPackage rec {
+> [...]
+> -    export CUDNN_LIB_DIR=${cudnn.lib}/lib
+>      export CUPTI_INCLUDE_DIR=${cudaPackages.cuda_cupti.dev}/include
+>      export CUPTI_LIBRARY_DIR=${cudaPackages.cuda_cupti.lib}/lib
+> -  '' + lib.optionalString rocmSupport ''
+> +  '' + lib.optionalString (cudaPackages ? cudnn) ''
+> +    export CUDNN_INCLUDE_DIR=${cudnn.dev}/include
+> +    export CUDNN_LIB_DIR=${cudnn.lib}/lib
+> +  '') + lib.optionalString rocmSupport ''
 
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index d4fa707b2dd5..8a80afe78448 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -488,9 +488,9 @@ in
-                       extraConfig = { options, ... }: {
-                         _file = "module at ${__curPos.file}:${toString __curPos.line}";
-                         config = {
--                          nixpkgs = if options.nixpkgs?hostPlatform && host.options.nixpkgs.hostPlatform.isDefined
--                                    then { inherit (host.config.nixpkgs) hostPlatform; }
--                                    else { inherit (host.config.nixpkgs) localSystem; }
-+                          nixpkgs = if pkgs.stdenv ? hostPlatform
-+                                    then { inherit (pkgs.stdenv) hostPlatform; }
-+                                    else { inherit (pkgs.stdenv) localSystem; }
-                           ;
-                           boot.isContainer = true;
-                           networking.hostName = mkDefault name;
+Not at all! Fixed in the latest.

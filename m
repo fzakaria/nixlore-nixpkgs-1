@@ -1,15 +1,27 @@
-From: "Elinvention" <Elinvention@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Seahub doesn't start on NixOS 23.11
-Date: Mon, 04 Dec 2023 22:28:43 +0000
-Message-ID: <272025.c1839603037@nixpkgs.nixlore.dev>
-In-Reply-To: <272025@nixpkgs.nixlore.dev>
-References: <272025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: diagram explaining what it means for a dependency to be propagated
+Date: Mon, 04 Dec 2023 22:32:16 +0000
+Message-ID: <271797.rc1414586931@nixpkgs.nixlore.dev>
+In-Reply-To: <271797.patch.b37adfc009b0@nixpkgs.nixlore.dev>
+References: <271797@nixpkgs.nixlore.dev> <271797.patch.b37adfc009b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272025#issuecomment-1839603037
-X-GitHub-Login: Elinvention
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271797#discussion_r1414586931
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After searching more about this issue, I found #249523, which should solve this once merged.
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -265,8 +265,14 @@ Dependencies can be broken down along three axes: their host and target platform
+> [...]
+> +A dependency is said to be **propagated** when some of its other-transitive
+> +(non-immediate) downstream dependencies also need it as an immediate dependency;
+> +for example, `dep:2` is propagated to `dep:0` (through `dep:1`) in the following
+> +diagram, as `dep:2` is a dependency of `dep:0` both immediately and transitively
+> +(through `dep:1`):
+> +
+> +![dep:2 is propagated to dep:0, as it is a dependency of dep:0 both
+> +immediately and transitively (through dep:1).](./propagation.svg)
+
+@infinisil, I couldn't find recommendations about figures in [doc/README.md](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md)

@@ -1,51 +1,45 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/96] agdaPackages.agda-categories: 0.1.7.2 -> 0.2.0
-Date: Mon, 04 Dec 2023 18:06:29 +0000
-Message-ID: <272097.patch.5692c3bc501f@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/96] haskellPackages.gi-vte: fix by adding missing gi-cairo dep
+Date: Mon, 04 Dec 2023 18:06:30 +0000
+Message-ID: <272097.patch.9a00eb12503d@nixpkgs.nixlore.dev>
 In-Reply-To: <272097@nixpkgs.nixlore.dev>
 References: <272097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097/commits/5692c3bc501ffe00c1e9a4ef92ad7b014f351fdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097/commits/9a00eb12503d9e5eac895c2eae16006f8f0b625f
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agda/agda-categories/releases/tag/v0.2.0
 ---
- .../libraries/agda/agda-categories/default.nix            | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-common.nix     | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/development/libraries/agda/agda-categories/default.nix b/pkgs/development/libraries/agda/agda-categories/default.nix
-index 2b26a9562965..11c129badd64 100644
---- a/pkgs/development/libraries/agda/agda-categories/default.nix
-+++ b/pkgs/development/libraries/agda/agda-categories/default.nix
-@@ -1,14 +1,14 @@
- { lib, mkDerivation, fetchFromGitHub, standard-library }:
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 97ece05b508b..7c3e26c96528 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2186,6 +2186,22 @@ self: super: {
+   gi-gtk-declarative = doJailbreak super.gi-gtk-declarative;
+   gi-gtk-declarative-app-simple = doJailbreak super.gi-gtk-declarative-app-simple;
  
- mkDerivation rec {
--  version = "0.1.7.2";
-+  version = "0.2.0";
-   pname = "agda-categories";
- 
-   src = fetchFromGitHub {
-     owner = "agda";
-     repo = "agda-categories";
-     rev = "v${version}";
--    sha256 = "sha256-lQzAfPqkdb0pG5seYVODPngSLrJxhbH1jf0K6qqoj3c=";
-+    sha256 = "sha256-GQuQxzYSQxAIVSJ1vf0blRC0juoxAqD1AHW66H/6NSk=";
-   };
- 
-   postPatch = ''
-@@ -26,6 +26,10 @@ mkDerivation rec {
-     find src -name '*.agda' | sed -e 's|^src/[/]*|import |' -e 's|/|.|g' -e 's/.agda//' -e '/import Everything/d' | LC_COLLATE='C' sort > Everything.agda
-   '';
- 
-+  # agda: Heap exhausted;
-+  # agda: Current maximum heap size is 4294967296 bytes (4096 MB).
-+  GHCRTS = "-M5G";
++  # Missing dependency on gi-cairo
++  # https://github.com/haskell-gi/haskell-gi/pull/420
++  gi-vte =
++    overrideCabal
++      (oldAttrs: {
++        # This is implemented as a sed expression instead of pulling a patch
++        # from upstream because the gi-vte repo doesn't actually contain a
++        # gi-vte.cabal file.  The gi-vte.cabal file is generated from metadata
++        # in the repo.
++        postPatch = (oldAttrs.postPatch or "") + ''
++          sed -i 's/\(gi-gtk == .*\),/\1, gi-cairo == 1.0.*,/' ./gi-vte.cabal
++        '';
++        buildDepends = (oldAttrs.buildDepends or []) ++ [self.gi-cairo];
++      })
++      super.gi-vte;
 +
-   buildInputs = [ standard-library ];
- 
-   meta = with lib; {
+   # 2023-04-09: haskell-ci needs Cabal-syntax 3.10
+   # 2023-07-03: allow lattices-2.2, waiting on https://github.com/haskell-CI/haskell-ci/pull/664
+   haskell-ci = doJailbreak (super.haskell-ci.overrideScope (self: super: {

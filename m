@@ -1,38 +1,41 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 91/96] haskellPackages.postgrest: 11.2.2 -> 12.0.2
-Date: Mon, 04 Dec 2023 18:06:55 +0000
-Message-ID: <272097.patch.677d868ca34c@nixpkgs.nixlore.dev>
+Subject: [PATCH 92/96] haskellPackages.postgrest: Add more build-depends for 12.0.2
+Date: Mon, 04 Dec 2023 18:06:56 +0000
+Message-ID: <272097.patch.111c8d73a479@nixpkgs.nixlore.dev>
 In-Reply-To: <272097@nixpkgs.nixlore.dev>
 References: <272097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097/commits/677d868ca34ccf131ec0c1b3a18e5fa5ee79af00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097/commits/111c8d73a479f707e920307564c0a16285d1d41a
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/PostgREST/postgrest/releases/tag/v12.0.2
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f9d7324c4695..c4e4910201a9 100644
+index c4e4910201a9..850529f06bdf 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2723,12 +2723,12 @@ self: super: {
-     (addBuildDepends [ self.extra self.fuzzyset_0_2_4 ])
+@@ -2714,14 +2714,14 @@ self: super: {
+   co-log-polysemy = doJailbreak super.co-log-polysemy;
+   co-log-polysemy-formatting = doJailbreak super.co-log-polysemy-formatting;
+ 
+-  # 2023-12-20: Needs newer postgrest package and extra dependencies
+-  # 2022-12-02: Hackage release lags behind actual releases: https://github.com/PostgREST/postgrest/issues/2275
+-  # 2022-12-02: Too strict bounds: https://github.com/PostgREST/postgrest/issues/2580
++  # 2023-12-20: Needs newer hasql-pool package and extra dependencies
+   postgrest = lib.pipe (super.postgrest.overrideScope (lself: lsuper: {
+     hasql-pool = lself.hasql-pool_0_10;
+   })) [
+-    (addBuildDepends [ self.extra self.fuzzyset_0_2_4 ])
++    (addBuildDepends [ self.extra self.fuzzyset_0_2_4 self.cache self.timeit ])
++    # 2022-12-02: Too strict bounds: https://github.com/PostgREST/postgrest/issues/2580
      doJailbreak
++    # 2022-12-02: Hackage release lags behind actual releases: https://github.com/PostgREST/postgrest/issues/2275
      (overrideSrc rec {
--      version = "11.2.2";
-+      version = "12.0.2";
+       version = "12.0.2";
        src = pkgs.fetchFromGitHub {
-         owner = "PostgREST";
-         repo = "postgrest";
-         rev = "v${version}";
--        hash = "sha256-6Nv0NSAiNUSg2T/cmWs7zGSInLSmF0WDA3E/KxlA7O8=";
-+        hash = "sha256-fpGeL8R6hziEtIgHUMfWLF7JAjo3FDYQw3xPSeQH+to=";
-       };
-     })
-   ];

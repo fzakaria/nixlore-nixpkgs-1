@@ -1,15 +1,29 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/mastodon; Releasenotes and (possibly) better error messages for `streamingProcesses`
-Date: Mon, 04 Dec 2023 17:47:25 +0000
-Message-ID: <272056.merged.1701712045@nixpkgs.nixlore.dev>
-In-Reply-To: <272056@nixpkgs.nixlore.dev>
-References: <272056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
+Date: Mon, 04 Dec 2023 17:51:11 +0000
+Message-ID: <272092.rc1414271013@nixpkgs.nixlore.dev>
+In-Reply-To: <272092.r1763049513@nixpkgs.nixlore.dev>
+References: <272092@nixpkgs.nixlore.dev> <272092.r1763049513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272056
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#discussion_r1414271013
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as a12e4b04bc9ad4ea46ef6e5f8be03a47294a5d1c.
+> diff --git a/pkgs/tools/misc/gtkclipblock/default.nix b/pkgs/tools/misc/gtkclipblock/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +, gtk4
+> +}:
+> +let
+> +  distorm-src = fetchFromGitHub {
+> +    owner = "gdabah";
+> +    repo = "distorm";
+> +    rev = "3.5.2b";
+> +    sha256 = "sha256-2ftEV3TMS3HT7f96k+Pwt3Mm31fVEXcHpcbbz05jycU=";
+
+```suggestion
+    hash = "sha256-2ftEV3TMS3HT7f96k+Pwt3Mm31fVEXcHpcbbz05jycU=";
+```

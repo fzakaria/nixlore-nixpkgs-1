@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] cinnamon.xviewer: 3.4.2 -> 3.4.3
-Date: Mon, 04 Dec 2023 13:58:01 +0000
-Message-ID: <272040.patch.f8c95bdc6eb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] lightdm-slick-greeter: 2.0.0 -> 2.0.1
+Date: Mon, 04 Dec 2023 13:58:02 +0000
+Message-ID: <272040.patch.a50e21b23982@nixpkgs.nixlore.dev>
 In-Reply-To: <272040@nixpkgs.nixlore.dev>
 References: <272040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272040/commits/f8c95bdc6eb72aae54c9d4b049c95fa451ecaf3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272040/commits/a50e21b2398292ed22747f6347e8dc95c5b7ba01
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xviewer/compare/3.4.2...3.4.3
+https://github.com/linuxmint/slick-greeter/compare/2.0.0...2.0.1
 ---
- pkgs/desktops/cinnamon/xviewer/default.nix | 4 ++--
+ .../display-managers/lightdm-slick-greeter/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/xviewer/default.nix b/pkgs/desktops/cinnamon/xviewer/default.nix
-index 1c7e03de9204..301ec24f8f7c 100644
---- a/pkgs/desktops/cinnamon/xviewer/default.nix
-+++ b/pkgs/desktops/cinnamon/xviewer/default.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix b/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
+index d49689255b98..eeb0fbdad1dc 100644
+--- a/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
++++ b/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
+@@ -22,13 +22,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "xviewer";
--  version = "3.4.2";
-+  version = "3.4.3";
+   pname = "lightdm-slick-greeter";
+-  version = "2.0.0";
++  version = "2.0.1";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "slick-greeter";
      rev = version;
--    sha256 = "sha256-bI0TFJYulj1XlgKU5YLrlYKnkHORVYz4TK9mhl9mGag=";
-+    sha256 = "sha256-q8Eg84mnsu+dJkF6K27HISfSF6OI3GcTdo0Fft50G9A=";
+-    sha256 = "sha256-2iwH8npCfo4z1K4WQNP2Pd32PJTkCX/rT0+1RTrBO8E=";
++    sha256 = "sha256-Tyyhsel4yWfp8Npn9vERtd+9jzxdvjsj91ebEnvA/D0=";
    };
  
    nativeBuildInputs = [

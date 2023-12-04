@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pybullet: 3.2.5 -> 3.2.6
-Date: Mon, 04 Dec 2023 21:17:21 +0000
-Message-ID: <272129.patch.c76bdd7491aa@nixpkgs.nixlore.dev>
-In-Reply-To: <272129@nixpkgs.nixlore.dev>
-References: <272129@nixpkgs.nixlore.dev>
+Subject: Package request: converseen
+Date: Mon, 04 Dec 2023 21:17:25 +0000
+Message-ID: <272130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272129/commits/c76bdd7491aac547977f1d900011e3134431d518
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272130
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pybullet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/pybullet/default.nix b/pkgs/development/python-modules/pybullet/default.nix
-index 4e9e848070f6..2ce4724eb372 100644
---- a/pkgs/development/python-modules/pybullet/default.nix
-+++ b/pkgs/development/python-modules/pybullet/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "pybullet";
--  version = "3.2.5";
-+  version = "3.2.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-G8ua+4eghr4bLeGPCE0f2rgZTaG/cfJkdDyia6o5w1E=";
-+    hash = "sha256-2idSVDPIhpjcn9i8IPpK5NB3OLRlZjNlnr2CwtKITgg=";
-   };
- 
-   buildInputs = [
+![alt text](https://converseen.fasterland.net/images/appstream/converseen-appdata-1.png "Converseen on Kde")
+
+**Converseen** is a free **cross-platform batch image processor** for **Windows**, **Linux**, **macOS**, **FreeBSD**, and other operating systems. It allows you to **convert**, **resize**, **rotate**, and **flip** an infinite number of images with a single mouse click. Moreover, **Converseen** can convert an entire **PDF** document into a set of images with your preferred characteristics. You can choose from over **100+ formats**, set the size, resolution, and the filename.
+
+**Metadata**
+
+* homepage URL: https://converseen.fasterland.net
+* source URL: https://github.com/Faster3ck/Converseen
+* license: GPL-3.0 license
+* platforms: unix, linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272130

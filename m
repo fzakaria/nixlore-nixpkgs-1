@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-mapnik: disable more failing tests
-Date: Tue, 05 Dec 2023 11:02:10 +0000
-Message-ID: <269937.r1764742431@nixpkgs.nixlore.dev>
-In-Reply-To: <269937@nixpkgs.nixlore.dev>
-References: <269937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haredo: init at 1.0.5
+Date: Tue, 05 Dec 2023 16:13:28 +0000
+Message-ID: <269767.rc1415889969@nixpkgs.nixlore.dev>
+In-Reply-To: <269767.rc1413282624@nixpkgs.nixlore.dev>
+References: <269767@nixpkgs.nixlore.dev> <269767.rc1413282624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269937#pullrequestreview-1764742431
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1415889969
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ha/haredo/setup-hook.sh b/pkgs/by-name/ha/haredo/setup-hook.sh
+> @@ -0,0 +1,68 @@
+> [...]
+> +                checkTargets=("${dofile%".do"}")
+> +                break
+> +            }
+> +        done
+> +    fi
+> +
+> +    if [[ -z "${checkTargets:-}" ]]; then
+> +        printf -- 'no tests found; doing nothing\n'
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Thinking it over, i believe `exit 1` is actually fine since `doCheck` in `stdenv.mkDerivation` defaults to false.

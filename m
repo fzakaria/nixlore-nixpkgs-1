@@ -1,12 +1,12 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainer-list: fix gm6k/zeuner data
-Date: Tue, 05 Dec 2023 06:05:40 +0000
-Message-ID: <272199.patch.3429e794dad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] maintainer-list: fix tomkoid data
+Date: Tue, 05 Dec 2023 06:05:41 +0000
+Message-ID: <272199.patch.bc0adb23897c@nixpkgs.nixlore.dev>
 In-Reply-To: <272199@nixpkgs.nixlore.dev>
 References: <272199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272199/commits/3429e794dad2af887b3905b19c89f854fdad8053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272199/commits/bc0adb23897c2d9a3016d221259ef25f2a140ab1
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ github/githubId was missing.
  1 file changed, 2 insertions(+)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 445aed56fe88..ba1c2182b49b 100644
+index ba1c2182b49b..6ede7d58713a 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -6715,6 +6715,8 @@
+@@ -18469,6 +18469,8 @@
    };
-   gm6k = {
-     email = "nix@quidecco.pl";
-+    github = "zeuner";
-+    githubId = 2545850;
-     name = "Isidor Zeuner";
+   tomkoid = {
+     email = "tomaszierl@outlook.com";
++    github = "Tomkoid";
++    githubId = 67477750;
+     name = "Tomkoid";
    };
-   gmemstr = {
+   tomodachi94 = {

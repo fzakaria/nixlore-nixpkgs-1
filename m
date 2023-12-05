@@ -1,17 +1,23 @@
-From: "reedrw" <reedrw@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gping: 1.15.1 -> 1.16.0
-Date: Tue, 05 Dec 2023 19:12:41 +0000
-Message-ID: <272312.r1765926502@nixpkgs.nixlore.dev>
-In-Reply-To: <272312@nixpkgs.nixlore.dev>
-References: <272312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Add contribution guidelines
+Date: Tue, 05 Dec 2023 19:13:05 +0000
+Message-ID: <272083.c1841463149@nixpkgs.nixlore.dev>
+In-Reply-To: <272083@nixpkgs.nixlore.dev>
+References: <272083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272312#pullrequestreview-1765926502
-X-GitHub-Login: reedrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272083#issuecomment-1841463149
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't want people to just link to one part of it.
 
-Reviewed-by: reedrw <reedrw@users.noreply.github.com>
+Why's that?
+
+
+
+> This section should be short
+
+I agree, but seems quite unrelated.

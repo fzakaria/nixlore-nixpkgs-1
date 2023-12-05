@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] abracadabra: 2.2.4 -> 2.3.1
-Date: Tue, 05 Dec 2023 21:41:32 +0000
-Message-ID: <272351.rc1416310561@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 21:43:36 +0000
+Message-ID: <272351.rc1416312274@nixpkgs.nixlore.dev>
 In-Reply-To: <272351.rc1416292460@nixpkgs.nixlore.dev>
 References: <272351@nixpkgs.nixlore.dev> <272351.rc1416292460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272351#discussion_r1416310561
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272351#discussion_r1416312274
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "sha256-gpZ6ckV//fhDlpAqmMwL4XNXX7xFmGi58fkOC4oRcDM=";
 > +    sha256 = "sha256-HRwgtNCrEzo6uXNJHG3PwpBAXVTppYUTmiwKWi3reho=";
 
-This is a change that should be done once a tree-wide basis via a script...
+I am not aware of tree-wide initiative for this, right now, it seems to be incremental each time a line that contains sha256 is updated.

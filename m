@@ -1,207 +1,220 @@
 From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/25] apksigner: convert to gradle setup hook
-Date: Tue, 05 Dec 2023 23:38:45 +0000
-Message-ID: <272380.patch.3304e8a0e6b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/25] fastddsgen: convert to gradle setup hook
+Date: Tue, 05 Dec 2023 23:38:46 +0000
+Message-ID: <272380.patch.346bfec1c876@nixpkgs.nixlore.dev>
 In-Reply-To: <272380@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380/commits/3304e8a0e6b139cfda144ac660d0a73f6612d0a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380/commits/346bfec1c87687d49a2d908574cc2f5bc01a0269
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/apksigner/default.nix |  40 +------
- pkgs/development/tools/apksigner/deps.json   | 119 +++++++++++++++++++
- 2 files changed, 124 insertions(+), 35 deletions(-)
- create mode 100644 pkgs/development/tools/apksigner/deps.json
+ pkgs/development/tools/fastddsgen/default.nix | 73 +++++----------
+ pkgs/development/tools/fastddsgen/deps.json   | 93 +++++++++++++++++++
+ 2 files changed, 114 insertions(+), 52 deletions(-)
+ create mode 100644 pkgs/development/tools/fastddsgen/deps.json
 
-diff --git a/pkgs/development/tools/apksigner/default.nix b/pkgs/development/tools/apksigner/default.nix
-index 1df733c183b4..0a918df061a7 100644
---- a/pkgs/development/tools/apksigner/default.nix
-+++ b/pkgs/development/tools/apksigner/default.nix
-@@ -3,7 +3,6 @@
- , fetchgit
- , jdk_headless
- , gradle
--, perl
- , makeWrapper
- }:
+diff --git a/pkgs/development/tools/fastddsgen/default.nix b/pkgs/development/tools/fastddsgen/default.nix
+index ec4523e270c2..1a38ca3050ce 100644
+--- a/pkgs/development/tools/fastddsgen/default.nix
++++ b/pkgs/development/tools/fastddsgen/default.nix
+@@ -1,8 +1,14 @@
+-{ lib, stdenv, runtimeShell, writeText, fetchFromGitHub, gradle_7, openjdk17, git, perl, cmake }:
++{ lib, stdenv, runtimeShell, fetchFromGitHub, gradle_7, openjdk17 }:
+ let
+   pname = "fastddsgen";
+   version = "3.3.0";
  
-@@ -39,41 +38,14 @@ stdenv.mkDerivation rec {
-     sed -i -e '/conscrypt/s/testImplementation/implementation/' build.gradle
-   '';
++  gradle = gradle_7;
++
++in
++stdenv.mkDerivation {
++  inherit pname version;
++
+   src = fetchFromGitHub {
+     owner = "eProsima";
+     repo = "Fast-DDS-Gen";
+@@ -11,65 +17,21 @@ let
+     hash = "sha256-oqbSIzsYUwD8bTqGKZ9he9d18EDq9mHZFoNUp0RK0qU=";
+   };
  
+-  gradle = gradle_7;
+-
 -  # fake build to pre-download deps into fixed-output derivation
 -  deps = stdenv.mkDerivation {
 -    pname = "${pname}-deps";
--    inherit src version postPatch;
--    nativeBuildInputs = [ gradle perl ];
+-    inherit src version;
+-    nativeBuildInputs = [ gradle openjdk17 perl ];
+-
 -    buildPhase = ''
--      export GRADLE_USER_HOME=$(mktemp -d)
--      gradle --no-daemon build
+-      export GRADLE_USER_HOME=$(mktemp -d);
+-      gradle --no-daemon -x submodulesUpdate assemble
 -    '';
--    # perl code mavenizes pathes (com.squareup.okio/okio/1.13.0/a9283170b7305c8d92d25aff02a6ab7e45d06cbe/okio-1.13.0.jar -> com/squareup/okio/okio/1.13.0/okio-1.13.0.jar)
+-
+-    # perl code mavenizes paths (com.squareup.okio/okio/1.13.0/a9283170b7305c8d92d25aff02a6ab7e45d06cbe/okio-1.13.0.jar -> com/squareup/okio/okio/1.13.0/okio-1.13.0.jar)
 -    installPhase = ''
 -      find $GRADLE_USER_HOME/caches/modules-2 -type f -regex '.*\.\(jar\|pom\)' \
--        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/''${\($5 =~ s/okio-jvm/okio/r)}" #e' \
+-        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
 -        | sh
 -    '';
--    # Don't move info to share/
--    forceShare = [ "dummy" ];
+-
+-    dontStrip = true;
+-
+-    outputHashAlgo = "sha256";
 -    outputHashMode = "recursive";
--    # Downloaded jars differ by platform
--    outputHash = "sha256-cs95YI0SpvzCo5x5trMXlVUGepNKIH9oZ95AfLErKIU=";
-+  mitmCache = gradle.fetchDeps {
-+    inherit pname;
-+    data = ./deps.json;
-   };
+-    outputHash = "sha256-YkVRp6TXI7/5O+u0DDYiCq7DITfGJ4lT/L4hT90JOL8=";
+-  };
+-in
+-stdenv.mkDerivation {
+-  inherit pname src version;
+-
+   nativeBuildInputs = [ gradle openjdk17 ];
  
--  preBuild = ''
--    # Use the local packages from -deps
--    sed -i -e '/repositories {/a maven { url uri("${deps}") }' build.gradle
+-  # use our offline deps
+-  postPatch = ''
+-    sed -ie '1i\
+-    pluginManagement {\
+-      repositories {\
+-        maven { url "${deps}" }\
+-      }\
+-    }' thirdparty/idl-parser/settings.gradle
+-    sed -ie "s#mavenCentral()#maven { url '${deps}' }#g" build.gradle
+-    sed -ie "s#mavenCentral()#maven { url '${deps}' }#g" thirdparty/idl-parser/build.gradle
 -  '';
 -
 -  buildPhase = ''
 -    runHook preBuild
+-
+-    export GRADLE_USER_HOME=$(mktemp -d)
++  mitmCache = gradle.fetchDeps {
++    inherit pname;
++    data = ./deps.json;
++  };
+ 
+-    # Run gradle with daemon to make installPhase faster
+-    gradle --offline -x submodulesUpdate assemble
 +  __darwinAllowLocalNetworking = true;
  
--    export GRADLE_USER_HOME=$(mktemp -d)
--    gradle --offline --no-daemon build
--
 -    runHook postBuild
 -  '';
-+  doCheck = true;
++  gradleFlags = [ "-x" "submodulesUpdate" ];
  
-   nativeBuildInputs = [ gradle makeWrapper ];
+   installPhase = ''
+     runHook preInstall
  
-@@ -83,8 +55,6 @@ stdenv.mkDerivation rec {
-       --add-flags "-jar $out/lib/apksigner.jar"
+-    gradle --offline -x submodulesUpdate install --install_path=$out
++    gradle install --install_path=$out
+ 
+     # Override the default start script to use absolute java path
+     cat  <<EOF >$out/bin/fastddsgen
+@@ -81,6 +43,13 @@ stdenv.mkDerivation {
+     runHook postInstall
    '';
  
--  __darwinAllowLocalNetworking = true;
--
++  postGradleUpdate = ''
++    cd thirdparty/idl-parser
++    # fix "Task 'submodulesUpdate' not found"
++    gradleFlags=
++    gradle nixDownloadDeps
++  '';
++
    meta = with lib; {
-     description = "Command line tool to sign and verify Android APKs";
-     mainProgram = "apksigner";
-diff --git a/pkgs/development/tools/apksigner/deps.json b/pkgs/development/tools/apksigner/deps.json
+     description = "Fast-DDS IDL code generator tool";
+     mainProgram = "fastddsgen";
+diff --git a/pkgs/development/tools/fastddsgen/deps.json b/pkgs/development/tools/fastddsgen/deps.json
 new file mode 100644
-index 000000000000..a0f5ccb9c489
+index 000000000000..c749fd049ad9
 --- /dev/null
-+++ b/pkgs/development/tools/apksigner/deps.json
-@@ -0,0 +1,119 @@
++++ b/pkgs/development/tools/fastddsgen/deps.json
+@@ -0,0 +1,93 @@
 +{
 + "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
 + "!version": 1,
-+ "https://jcenter.bintray.com": {
-+  "com/google#google/1": {
-+   "pom": "sha256-zW2xehGjHt55TMvR3w5Nl1D2QCNHMfIc/4hamZcnfoE="
++ "https://repo.maven.apache.org/maven2": {
++  "com/ibm/icu#icu4j/72.1": {
++   "jar": "sha256-PfVyskCmjRO1zXeK0jk+iF0mQRQ0zY8JisWYfqLmTOM=",
++   "pom": "sha256-Pe8rKa9KGa2AXLFTBWklqJqQP5L77hre4S7S/BTETug="
 +  },
-+  "com/google/code/findbugs#jsr305/3.0.2": {
-+   "jar": "sha256-dmrSoHg/JoeWLIrXTO7MOKKLn3Ki0IXuQ4t4E+ko0Mc=",
-+   "pom": "sha256-GYidvfGyVLJgGl7mRbgUepdGRIgil2hMeYr+XWPXjf4="
++  "org/abego/treelayout#org.abego.treelayout.core/1.0.3": {
++   "jar": "sha256-+l4xOVw5wufUasoPgfcgYJMWB7L6Qb02A46yy2+5MyY=",
++   "pom": "sha256-o7KyI3lDcDVeeSQzrwEvyZNmfAMxviusrYTbwJrOSgw="
 +  },
-+  "com/google/errorprone#error_prone_annotations/2.2.0": {
-+   "jar": "sha256-br0iyhudjsBtQd6NZOBZaYHZYHtCA1+e03T53icaSBo=",
-+   "pom": "sha256-XgJY6huk5RoTN0JoC8IkSPerIUvkBz6GGfZF7xvkLdU="
++  "org/antlr#ST4/4.3.4": {
++   "jar": "sha256-+SesOExG10n4texolypTrtIeADE1CSmWFu23O/oV/zM=",
++   "pom": "sha256-nnwfPkiZGUQOjBMInlljcp1bf4D3AjO/uuMJxkmryj4="
 +  },
-+  "com/google/errorprone#error_prone_parent/2.2.0": {
-+   "pom": "sha256-xGCQLd9ezmiDLGsnHOUqCSiwXPOmrIGo9UjHPL1UETg="
++  "org/antlr#antlr-master/3.5.3": {
++   "pom": "sha256-6p43JQ9cTC52tlOL6XtX8zSb2lhe31PzypfiB7OFuJU="
 +  },
-+  "com/google/gradle#osdetector-gradle-plugin/1.6.2": {
-+   "jar": "sha256-hFw+/OY70j2WLyELE77rqwXE1YOJihsaf/uMez7X1dQ=",
-+   "pom": "sha256-W/T2le0Rd+gFJFJbbloECl1+pLFhlrERCILGLmmlVeg="
++  "org/antlr#antlr-runtime/3.5.3": {
++   "jar": "sha256-aL+fWjPfyzQDNJXFh+Yja+9ON6pmEpGfWx6EO5Bmn7k=",
++   "pom": "sha256-EymODgqvr0FP99RAZCfKtuxPv6NkJ/bXEDxDLzLAfSU="
 +  },
-+  "com/google/guava#failureaccess/1.0.1": {
-+   "jar": "sha256-oXHuTHNN0tqDfksWvp30Zhr6typBra8x64Tf2vk2yiY=",
-+   "pom": "sha256-6WBCznj+y6DaK+lkUilHyHtAopG1/TzWcqQ0kkEDxLk="
++  "org/antlr#antlr4-master/4.13.0": {
++   "pom": "sha256-IiBv17pJUVLlJvUO/sn8j03QX8tD38+PJk6Dffa2Qk8="
 +  },
-+  "com/google/guava#guava-parent/26.0-android": {
-+   "pom": "sha256-+GmKtGypls6InBr8jKTyXrisawNNyJjUWDdCNgAWzAQ="
++  "org/antlr#antlr4-runtime/4.13.0": {
++   "jar": "sha256-vX97XQe8CwR/EJFbMspLsd6eV9gEkJiILkRTyIwHal0=",
++   "pom": "sha256-GY40+1rHWXsaPDGTAwHgjOlB5cpQQRbdVKOnU3iRSn8="
 +  },
-+  "com/google/guava#guava-parent/27.0.1-jre": {
-+   "pom": "sha256-MX6IKRJi4M8oBelWwYhQ8dRWXIXC4REvXZ0Iqxcy5pY="
++  "org/antlr#antlr4/4.13.0": {
++   "jar": "sha256-HA3rJpklFJIvuLmWGRmPCcMveYQkbcatHDu8SYPeHTU=",
++   "pom": "sha256-OdLSWEk8QnvL1EAGP34PQqt4j6wVp4wP73RK5hk2d8k="
 +  },
-+  "com/google/guava#guava/27.0.1-jre": {
-+   "jar": "sha256-4cgU/QRJKifDjgMX6r6qGz6VDsgBAjnkAP6QrWyRB7Q=",
-+   "pom": "sha256-ao3QQfI6a7FKhuRA/MuZNTe2InE1eg2sCjyw/zkVjzY="
++  "org/apiguardian#apiguardian-api/1.1.0": {
++   "jar": "sha256-qarp/4rj4XoqGPeRdegrFiZ8JG+708qd+7spCwjc/dQ=",
++   "pom": "sha256-qUW5y1zZt3sscRhE5lnEPsBw71nZ9Qn6n0wYYbSGJxE="
 +  },
-+  "com/google/guava#listenablefuture/9999.0-empty-to-avoid-conflict-with-guava": {
-+   "jar": "sha256-s3KgN9QjCqV/vv/e8w/WEj+cDC24XQrO0AyRuXTzP5k=",
-+   "pom": "sha256-GNSx2yYVPU5VB5zh92ux/gXNuGLvmVSojLzE/zi4Z5s="
++  "org/junit/jupiter#junit-jupiter-api/5.5.2": {
++   "jar": "sha256-JJov29OTGYfAKY0AygjtJISW4PwR4EY8CMT4LgzHmxw=",
++   "pom": "sha256-dqFdgNhYehpaOlsULSzrNzBPvZEZi6QlSG5X920IiGA="
 +  },
-+  "com/google/j2objc#j2objc-annotations/1.1": {
-+   "jar": "sha256-KZSn63jycQvT07+2ObLJTiGc7awNTQhNUW54wW3d7PY=",
-+   "pom": "sha256-8MmMVx6Tp8tN0Y3w+jCPCWPnoGIKwtQkTmHnCdA61r4="
++  "org/junit/jupiter#junit-jupiter-engine/5.5.2": {
++   "jar": "sha256-bXd9qYduLvegM26PCY+NdKWmT4EKo6Si9fO3Zs6Xg3s=",
++   "pom": "sha256-Ay/vTiVjCE05fq5IGjiAEPRDQBr2JSv9N312MH9vi/4="
 +  },
-+  "com/google/protobuf#protobuf-bom/3.8.0": {
-+   "pom": "sha256-WjrGCFOIDEORPNXLY7Np626WRuHtDEgGnsmpMTd700c="
++  "org/junit/platform#junit-platform-commons/1.5.2": {
++   "jar": "sha256-/ESv38DyDIXnGmbnlDKBrvO8Hg/WLS1po2y2kB5oLBA=",
++   "pom": "sha256-O9DU3tYyqK+MpYf7Z2QBnedxsda8uJrNViQ1oQCfqto="
 +  },
-+  "com/google/protobuf#protobuf-gradle-plugin/0.8.11": {
-+   "jar": "sha256-gFr+/pf6AYFXpWvxQtvuStIo0RSyq3s97le5fD4teHk=",
-+   "pom": "sha256-RBeVBVv4AjSXKcjFWdrVcmi4C4tk6KPePK2lQmo45aA="
++  "org/junit/platform#junit-platform-engine/1.5.2": {
++   "jar": "sha256-/yC6StjADvF7rvnFVRL5wC2aaHQPfxrAGppqoCOZMfg=",
++   "pom": "sha256-LUuVVVwh4IXrwd299C156x1VZA3Bk7G35hACQP0vGJ8="
 +  },
-+  "com/google/protobuf#protobuf-javalite/3.8.0": {
-+   "jar": "sha256-HSWDsgkvIdvCnJCabwV+u4bYTkxU/LHXvAAmO4AaM/g=",
-+   "pom": "sha256-4EnZCbCH/zokFi4H0KgIFE7BnnwK6Z1Ee0dZZ83361s="
++  "org/openjdk/nashorn#nashorn-core/15.4": {
++   "jar": "sha256-b4FuhN/WOoHU6qeCnAgze7r/PsaD/zv2u9kNAXoA3G8=",
++   "pom": "sha256-aan3ueR+zPR7vO5yGtT7A5yn2bZQF05thgKq23flrCM="
 +  },
-+  "com/google/protobuf#protobuf-parent/3.8.0": {
-+   "pom": "sha256-cGPoFu/yyZcFW9KmbuLJtObNEvhcj8lW5UhweQmAHEU="
++  "org/opentest4j#opentest4j/1.2.0": {
++   "jar": "sha256-WIEt5giY2Xb7ge87YtoFxmBMGP1KJJ9QRCgkefwoavI=",
++   "pom": "sha256-qW5nGBbB/4gDvex0ySQfAlvfsnfaXStO4CJmQFk2+ZQ="
 +  },
-+  "com/google/protobuf#protoc/3.8.0": {
-+   "pom": "sha256-0bqQU0Wx2o1GXQ0DCkzgiuVX0nz8krZiMvEN3ks4V9I="
++  "org/ow2#ow2/1.5": {
++   "pom": "sha256-D4obEW52C4/mOJxRuE5LB6cPwRCC1Pk25FO1g91QtDs="
 +  },
-+  "com/google/protobuf/protoc/3.8.0/protoc-3.8.0-linux-x86_64": {
-+   "exe": "sha256-eeGGIvawJqOETt7d5Fzw4M98+8emLCho2dgtvtYSZeQ="
++  "org/ow2/asm#asm-analysis/7.3.1": {
++   "jar": "sha256-Rrio79S5T6y1q0s1r+MO4FRq56Q9LGTm3vVsLxaP76U=",
++   "pom": "sha256-be7rsjbIAyhFrcO3XuWrEiPr1T5M8+hTQsMTvaBtVH8="
 +  },
-+  "commons-lang#commons-lang/2.6": {
-+   "jar": "sha256-UPEbCfh3wpTVbyRGP0fSj5Kc9QRPZIZhwPDPuumi9Jw=",
-+   "pom": "sha256-7Xa4iRwwtWYonHQ2Vvik1DWYaYJDjUDFZ8YmIzJH5xE="
++  "org/ow2/asm#asm-commons/7.3.1": {
++   "jar": "sha256-h82Ls8a/a8uzP8pIBgxQZfZuv2o9fem/GL/1G88Vbrw=",
++   "pom": "sha256-2jEe/3FqEUJ8JCS1iFvR+0lC2QNml2zW1aVae6DfWkA="
 +  },
-+  "junit#junit/4.13": {
-+   "jar": "sha256-S4Uy9jvcDgZhUH+UfrMkqVTR26xjGtGciqmgD+7R2GM=",
-+   "pom": "sha256-mg3Ew/orCG5wgiZzfvS7N4R8PLHOTiA1F8CfYwWyJn4="
++  "org/ow2/asm#asm-tree/7.3.1": {
++   "jar": "sha256-+RpKiqhoxcRmW7T9E0AZqR+fi5IWUn+6KV48i1Qit4s=",
++   "pom": "sha256-yrFmzVNdMJgzasVcG2du7WYxZbWG+gPXmWBSO+0f8Ew="
 +  },
-+  "kr/motd/maven#os-maven-plugin/1.6.2": {
-+   "jar": "sha256-OgxJXeHOvIP2e+qhd2p5NvAvEfKt3Th5WWp4sqhryqM=",
-+   "pom": "sha256-bXDR8vJydzDXedMqH9L7seoI51pnpQotjn0P2zoqSvM="
++  "org/ow2/asm#asm-util/7.3.1": {
++   "jar": "sha256-GCEoWSdC7UiDrIK/IF8Te2v74SNMaOb+sTdZ51qFtyk=",
++   "pom": "sha256-DzYMMOEoeTfh1C/txvrWmCT9Vl5P//7RQS7I2HMD+8o="
 +  },
-+  "org/apache#apache/7": {
-+   "pom": "sha256-E5fOHbQzrcnyI9vwdJbRM2gUSHUfSuKeWPaOePtLbCU="
-+  },
-+  "org/apache/commons#commons-parent/17": {
-+   "pom": "sha256-lucYuvU0h07mLOTULeJl8t2s2IORpUDgMNWdmPp8RAg="
-+  },
-+  "org/bouncycastle#bcprov-jdk15on/1.68": {
-+   "jar": "sha256-9zKkbI3n4iMvIAfGgqIdH0zIqKAUm2t71qoa/cZaD40=",
-+   "pom": "sha256-2QfezWhfnNlx5xvfbOWXzzqVt8j/ajSCNRv9irwXz+A="
-+  },
-+  "org/checkerframework#checker-qual/2.5.2": {
-+   "jar": "sha256-ZLAmkci51OdwD47i50Lc5+osboHmYrdSLJ7jv1aMBAo=",
-+   "pom": "sha256-3EzUOKNkYtATwjOMjiBtECoyKgDzNynolV7iGYWcnt4="
-+  },
-+  "org/codehaus/mojo#animal-sniffer-annotations/1.17": {
-+   "jar": "sha256-kmVPST7P7FIILnY1Tw6/h2SNw9XOwuPDzblHwBZ0elM=",
-+   "pom": "sha256-6VarXS60j6uuEjANDNLTKU1KKkGrwgaMI8tNYK12y+U="
-+  },
-+  "org/codehaus/mojo#animal-sniffer-parent/1.17": {
-+   "pom": "sha256-GKA98W4qGExYLbexJWM8Fft3FAJ6hMG1MtcpM9wIuB8="
-+  },
-+  "org/codehaus/mojo#mojo-parent/40": {
-+   "pom": "sha256-/GSNzcQE+L9m4Fg5FOz5gBdmGCASJ76hFProUEPLdV4="
-+  },
-+  "org/conscrypt#conscrypt-openjdk-uber/2.5.1": {
-+   "jar": "sha256-AfnHQstZKhUeLmK9U5eomAYoqWcAH82s1KpHRGeGhfM=",
-+   "pom": "sha256-XivA41GARnUwxVpnqvq+XvmOBg7raY6a9tCw3N26lc0="
-+  },
-+  "org/hamcrest#hamcrest-core/1.3": {
-+   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
-+   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
-+  },
-+  "org/hamcrest#hamcrest-parent/1.3": {
-+   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
++  "org/ow2/asm#asm/7.3.1": {
++   "jar": "sha256-L2fhHO7IGevYjd7lMAq6aZscurLiDCLpfPAn076TlZs=",
++   "pom": "sha256-6s3NUA1lJ+ljiI2u2jGSPkvCQaJUJNzDisyi5gHn/eI="
 +  },
 +  "org/sonatype/oss#oss-parent/7": {
 +   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="

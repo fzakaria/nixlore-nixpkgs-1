@@ -1,21 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation: pkgs.nixos
-Date: Tue, 05 Dec 2023 21:14:29 +0000
-Message-ID: <270294.c1841622224@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 22:50:53 +0000
+Message-ID: <270294.c1841756255@nixpkgs.nixlore.dev>
 In-Reply-To: <270294@nixpkgs.nixlore.dev>
 References: <270294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270294#issuecomment-1841622224
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270294#issuecomment-1841756255
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > become a user later
-> 
-> Not sure actually what you mean here.
+The error should clarify that if you want NixOS to manage Nixpkgs, you need to use the normal NixOS entrypoint.
 
-Start out with `pkgs.builders.nixos` at first, then enable `programs.ccache`: https://github.com/NixOS/nixpkgs/blob/b1cea2ed0389442182814dc197aeb72986b5e362/nixos/modules/programs/ccache.nix#L54-L55
+I agree that it's not super nice, but being nice is how you get chaos. Sometimes you have to draw a line. Boundaries are an important aspect of Nix as well. Some things that are forbidden, so that you get guarantees about something else.
 
-And now you get an error that `nixpkgs.overlays` is read-only and are forced to stop using `pkgs.builders.nixos`.
+If it's not a different approach to working with NixOS, then what's the point of having another entrypoint?

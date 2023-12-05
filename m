@@ -1,25 +1,25 @@
 From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/25] jextract: convert to gradle setup hook
-Date: Tue, 05 Dec 2023 23:38:38 +0000
-Message-ID: <272380.patch.f9c2c4a8be18@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/25] jextract-21: convert to gradle setup hook
+Date: Tue, 05 Dec 2023 23:38:39 +0000
+Message-ID: <272380.patch.6d513fb24636@nixpkgs.nixlore.dev>
 In-Reply-To: <272380@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380/commits/f9c2c4a8be1816dff9ad1697d29e795ae839f921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380/commits/6d513fb246368da5acd51e2eef9d427a1af08223
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/je/jextract/package.nix | 52 +++-------------------------
+ pkgs/by-name/je/jextract-21/package.nix | 52 +++----------------------
  1 file changed, 5 insertions(+), 47 deletions(-)
 
-diff --git a/pkgs/by-name/je/jextract/package.nix b/pkgs/by-name/je/jextract/package.nix
-index 187a0e91f93a..891eac01ae79 100644
---- a/pkgs/by-name/je/jextract/package.nix
-+++ b/pkgs/by-name/je/jextract/package.nix
+diff --git a/pkgs/by-name/je/jextract-21/package.nix b/pkgs/by-name/je/jextract-21/package.nix
+index efff21c27c07..ec2ad3b1485d 100644
+--- a/pkgs/by-name/je/jextract-21/package.nix
++++ b/pkgs/by-name/je/jextract-21/package.nix
 @@ -1,41 +1,12 @@
  { lib
  , stdenv
@@ -28,7 +28,7 @@ index 187a0e91f93a..891eac01ae79 100644
 -, writeText
  , makeBinaryWrapper
  , gradle
- , jdk22
+ , jdk21
  , llvmPackages
  }:
  
@@ -61,14 +61,14 @@ index 187a0e91f93a..891eac01ae79 100644
 -
  stdenv.mkDerivation {
    pname = "jextract";
-   version = "unstable-2024-03-13";
+   version = "unstable-2023-11-27";
 @@ -52,27 +23,14 @@ stdenv.mkDerivation {
      makeBinaryWrapper
    ];
  
 -  env = {
 -    ORG_GRADLE_PROJECT_llvm_home = llvmPackages.libclang.lib;
--    ORG_GRADLE_PROJECT_jdk22_home = jdk22;
+-    ORG_GRADLE_PROJECT_jdk21_home = jdk21;
 -  };
 -
 -  buildPhase = ''
@@ -81,7 +81,7 @@ index 187a0e91f93a..891eac01ae79 100644
 -  '';
 +  gradleFlags = [
 +    "-Pllvm_home=${llvmPackages.libclang.lib}"
-+    "-Pjdk22_home=${jdk22}"
++    "-Pjdk21_home=${jdk21}"
 +  ];
  
    doCheck = true;

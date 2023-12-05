@@ -1,47 +1,60 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "clerie" <git@clerie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-atlas-exporter: init at 1.0.4
-Date: Tue, 05 Dec 2023 17:56:28 +0000
-Message-ID: <272311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-atlas-exporter: init at 1.0.4
+Date: Tue, 05 Dec 2023 17:56:29 +0000
+Message-ID: <272311.patch.acf19ab36fbe@nixpkgs.nixlore.dev>
+In-Reply-To: <272311@nixpkgs.nixlore.dev>
+References: <272311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272311/commits/acf19ab36fbee119e0f96d668cb590c7da271c09
 X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../monitoring/prometheus/atlas-exporter.nix  | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/prometheus/atlas-exporter.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272311
-base-commit: 6b255c9db2c54aea2912c30a597b83c672de1b6f
+diff --git a/pkgs/servers/monitoring/prometheus/atlas-exporter.nix b/pkgs/servers/monitoring/prometheus/atlas-exporter.nix
+new file mode 100644
+index 000000000000..ce40a93e66f8
+--- /dev/null
++++ b/pkgs/servers/monitoring/prometheus/atlas-exporter.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "atlas-exporter";
++  version = "1.0.4";
++
++  src = fetchFromGitHub {
++    owner = "czerwonk";
++    repo = "atlas_exporter";
++    rev = version;
++    sha256 = "sha256-vhUhWO7fQpUHT5nyxbT8AylgUqDNZRSb+EGRNGZJ14E=";
++  };
++
++  vendorHash = "sha256-tR+OHxj/97AixuAp0Kx9xQsKPAxpvF6hDha5BgMBha0=";
++
++  meta = with lib; {
++    description = "Prometheus exporter for RIPE Atlas measurement results ";
++    homepage = "https://github.com/czerwonk/atlas_exporter";
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ clerie ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c9a80d2a5741..6d4c32c88f33 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27147,6 +27147,7 @@ with pkgs;
+   prometheus-alertmanager = callPackage ../servers/monitoring/prometheus/alertmanager.nix { };
+   prometheus-apcupsd-exporter = callPackage ../servers/monitoring/prometheus/apcupsd-exporter.nix { };
+   prometheus-artifactory-exporter = callPackage ../servers/monitoring/prometheus/artifactory-exporter.nix { };
++  prometheus-atlas-exporter = callPackage ../servers/monitoring/prometheus/atlas-exporter.nix { };
+   prometheus-aws-s3-exporter = callPackage ../servers/monitoring/prometheus/aws-s3-exporter.nix { };
+   prometheus-bind-exporter = callPackage ../servers/monitoring/prometheus/bind-exporter.nix { };
+   prometheus-bird-exporter = callPackage ../servers/monitoring/prometheus/bird-exporter.nix { };

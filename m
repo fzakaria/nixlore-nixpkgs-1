@@ -1,48 +1,26 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.awkward: unbreak on darwin
-Date: Tue, 05 Dec 2023 05:20:24 +0000
-Message-ID: <272191.patch.ab18d1eae2a0@nixpkgs.nixlore.dev>
-In-Reply-To: <272191@nixpkgs.nixlore.dev>
-References: <272191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbc: fix build with clang 16
+Date: Tue, 05 Dec 2023 05:32:47 +0000
+Message-ID: <272185.rc1414901931@nixpkgs.nixlore.dev>
+In-Reply-To: <272185.patch.999811113f40@nixpkgs.nixlore.dev>
+References: <272185@nixpkgs.nixlore.dev> <272185.patch.999811113f40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272191/commits/ab18d1eae2a0c6a2d750536e4cff386624b31d13
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272185#discussion_r1414901931
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awkward/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/math/cbc/default.nix b/pkgs/applications/science/math/cbc/default.nix
+> @@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ zlib bzip2 ];
+>  
+> +  env.CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++14";
+> +
 
-diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-index b4e4774af8ce..da217b4496bb 100644
---- a/pkgs/development/python-modules/awkward/default.nix
-+++ b/pkgs/development/python-modules/awkward/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-@@ -57,8 +58,6 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     fsspec
--    jax
--    jaxlib
-     numba
-     setuptools
-     numexpr
-@@ -66,6 +65,10 @@ buildPythonPackage rec {
-     pyarrow
-     pytest-xdist
-     pytestCheckHook
-+  ] ++ lib.optionals (!stdenv.isDarwin) [
-+    # no support for darwin
-+    jax
-+    jaxlib
-   ];
- 
-   # The following tests have been disabled because they need to be run on a GPU platform.
+nit: add to configureFlags instead.
+```nix
+configureFlags = [ "-C" "--enable-static" ] ++ lib.optionals stdenv.cc.isClang [ "CXXFLAGS=-std=c++14" ];
+```

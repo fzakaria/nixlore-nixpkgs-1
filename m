@@ -1,83 +1,78 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages.kappa-library: init at 4.1-unstable-2023-11-30
-Date: Tue, 05 Dec 2023 01:03:18 +0000
-Message-ID: <272170.patch.b1acd0089e23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ocamlPackages.kappa-agents: init at 4.1-unstable-2023-11-30
+Date: Tue, 05 Dec 2023 01:03:19 +0000
+Message-ID: <272170.patch.e87b35f36fd4@nixpkgs.nixlore.dev>
 In-Reply-To: <272170@nixpkgs.nixlore.dev>
 References: <272170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272170/commits/b1acd0089e238305437c24c3c6b729cda60ad195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272170/commits/e87b35f36fd445485ce3b1e907b9bf47aff09fc5
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/kappa-library/default.nix   | 44 +++++++++++++++++++
+ .../ocaml-modules/kappa-agents/default.nix    | 39 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/kappa-library/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/kappa-agents/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/kappa-library/default.nix b/pkgs/development/ocaml-modules/kappa-library/default.nix
+diff --git a/pkgs/development/ocaml-modules/kappa-agents/default.nix b/pkgs/development/ocaml-modules/kappa-agents/default.nix
 new file mode 100644
-index 000000000000..b750af65d198
+index 000000000000..58608dfa4ff5
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/kappa-library/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/ocaml-modules/kappa-agents/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, buildDunePackage
-+, fetchFromGitHub
 +, num
 +, re
 +, yojson
 +, lwt
-+, stdlib-shims
 +, fmt
 +, logs
-+, result
-+, camlp-streams
++, kappa-library
++, atdgen-runtime
++, atdgen
 +}:
 +
 +buildDunePackage {
-+  pname = "kappa-library";
-+  version = "4.1-unstable-2023-11-30";
++  pname = "kappa-agents";
++  inherit (kappa-library) version src;
 +
-+  src = fetchFromGitHub {
-+    owner = "Kappa-Dev";
-+    repo = "KappaTools";
-+    rev = "e01791c5487be46e5912150e57375e4b83391a1e";
-+    hash = "sha256-DINok0LviwO7UMhjjq9c0KGv9mdlpsbzivij2imOoxI=";
-+  };
++  nativeBuildInputs = [
++    atdgen
++  ];
 +
 +  propagatedBuildInputs = [
 +    num
 +    re
 +    yojson
 +    lwt
-+    stdlib-shims
 +    fmt
 +    logs
-+    result
-+    camlp-streams
++    kappa-library
++    atdgen-runtime
 +  ];
 +
 +  meta = {
-+    description = "Public internals of the Kappa tool suite";
++    description = "Backends for an interactive use of the Kappa tool suite";
 +    homepage = "https://kappalanguage.org/";
 +    license = lib.licenses.lgpl3Only;
 +    maintainers = with lib.maintainers; [ wegank ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index e788578d669f..42db21e446d0 100644
+index 42db21e446d0..1607d6b3b3ff 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
 @@ -884,6 +884,8 @@ let
  
      kafka_lwt = callPackage ../development/ocaml-modules/kafka/lwt.nix { };
  
-+    kappa-library = callPackage ../development/ocaml-modules/kappa-library { };
++    kappa-agents = callPackage ../development/ocaml-modules/kappa-agents { };
 +
-     kcas = callPackage ../development/ocaml-modules/kcas { };
+     kappa-library = callPackage ../development/ocaml-modules/kappa-library { };
  
-     ke = callPackage ../development/ocaml-modules/ke { };
+     kcas = callPackage ../development/ocaml-modules/kcas { };

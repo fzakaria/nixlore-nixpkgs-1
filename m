@@ -1,29 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Rename to Nixpkgs reference manual and restate purpose
-Date: Tue, 05 Dec 2023 14:32:18 +0000
-Message-ID: <272183.rc1415711027@nixpkgs.nixlore.dev>
-In-Reply-To: <272183.patch.f5dafbfa8303@nixpkgs.nixlore.dev>
-References: <272183@nixpkgs.nixlore.dev> <272183.patch.f5dafbfa8303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyorthanc: 1.13.1 -> 1.15.0
+Date: Tue, 05 Dec 2023 14:32:24 +0000
+Message-ID: <272182.r1765240867@nixpkgs.nixlore.dev>
+In-Reply-To: <272182@nixpkgs.nixlore.dev>
+References: <272182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272183#discussion_r1415711027
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272182#pullrequestreview-1765240867
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/preface.chapter.md b/doc/preface.chapter.md
-> @@ -6,11 +6,14 @@ The Nix Packages collection (Nixpkgs) is a set of thousands of packages for the
-> [...]
-> -Nixpkgs. If you like to learn more about the Nix package manager and the Nix
-> -expression language, then you are kindly referred to the [Nix manual](https://nixos.org/nix/manual/).
-> -The NixOS distribution is documented in the [NixOS manual](https://nixos.org/nixos/manual/).
-> +This document is the user [_reference_](https://nix.dev/contributing/documentation/diataxis#reference) manual for Nixpkgs.
-> +Its purpose is to contain consise and complete listings of all functions, arguments and attributes with examples and cross-links.
-> +
-> +To discover other kinds of documentation:
-> +- [nix.dev](https://nix.dev/): Documentation entry-point including tutorials and guides for the Nix package manager and the Nix expression language
+Approved.
 
-```suggestion
-- [nix.dev](https://nix.dev/): Tutorials and guides for learning about and achieving goals with Nix
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

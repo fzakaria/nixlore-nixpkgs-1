@@ -1,55 +1,15 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui-beta: 8.10.20-1 -> 8.10.22-21
-Date: Tue, 05 Dec 2023 22:02:35 +0000
-Message-ID: <272365.patch.cef7f4505fa8@nixpkgs.nixlore.dev>
-In-Reply-To: <272365@nixpkgs.nixlore.dev>
-References: <272365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland: 0.32.3 -> 0.33.1
+Date: Tue, 05 Dec 2023 22:04:15 +0000
+Message-ID: <272333.c1841692663@nixpkgs.nixlore.dev>
+In-Reply-To: <272333@nixpkgs.nixlore.dev>
+References: <272333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272365/commits/cef7f4505fa80cbeda65f95319c2e9cfd5437839
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272333#issuecomment-1841692663
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/1password-gui/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
-index 2a46cfd50035..27d07e9d57f2 100644
---- a/pkgs/applications/misc/1password-gui/default.nix
-+++ b/pkgs/applications/misc/1password-gui/default.nix
-@@ -9,7 +9,7 @@
- let
- 
-   pname = "1password";
--  version = if channel == "stable" then "8.10.20" else "8.10.20-1.BETA";
-+  version = if channel == "stable" then "8.10.20" else "8.10.22-21.BETA";
- 
-   sources = {
-     stable = {
-@@ -33,19 +33,19 @@ let
-     beta = {
-       x86_64-linux = {
-         url = "https://downloads.1password.com/linux/tar/beta/x86_64/1password-${version}.x64.tar.gz";
--        hash = "sha256-+wHxtlE0zeVEObzdpcIP75LKbbjsG8LMqdIPFkY0BoU=";
-+        hash = "sha256-R4jj5U2a8AoAs1qVIjMQx6odK0Ks4WeqRURf3pOOduo=";
-       };
-       aarch64-linux = {
-         url = "https://downloads.1password.com/linux/tar/beta/aarch64/1password-${version}.arm64.tar.gz";
--        hash = "sha256-BRsp/hhBwgQFU+5Tt1M9V5Lx8oRLN3uaqLrzrPo/xpo=";
-+        hash = "sha256-1opo/RZ0aTZn3Jo9XIw/g8WYK2xgRiaRKgd7RstGJ5g=";
-       };
-       x86_64-darwin = {
-         url = "https://downloads.1password.com/mac/1Password-${version}-x86_64.zip";
--        hash = "sha256-WVP5a007cU1GR/lnL7C6QiJpTTsjzaiS69H2LJzYm70=";
-+        hash = "sha256-jlQgXlLLUF78g2B7KYgTSQZAEe57TRw4vN7MPn3IwwI=";
-       };
-       aarch64-darwin = {
-         url = "https://downloads.1password.com/mac/1Password-${version}-aarch64.zip";
--        hash = "sha256-BBSUSSnot1ktC0ik7yMhqsgLdkeQBrJUpHBvwu0w9m0=";
-+        hash = "sha256-nzKESK3QKsi0Xzm3ytXWIH08LV2F6jLKvCLDHzVR9xQ=";
-       };
-     };
-   };
+release notes https://github.com/hyprwm/Hyprland/releases/tag/v0.33.0

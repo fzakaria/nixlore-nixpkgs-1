@@ -1,29 +1,31 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlang: weekly.2023.44 -> 0.4.3
-Date: Tue, 05 Dec 2023 19:08:08 +0000
-Message-ID: <272219.rc1416163065@nixpkgs.nixlore.dev>
-In-Reply-To: <272219.rc1415628038@nixpkgs.nixlore.dev>
-References: <272219@nixpkgs.nixlore.dev> <272219.rc1415628038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] cudaPackages: drop some runfile dependencies and fix a few builds
+Date: Tue, 05 Dec 2023 19:10:07 +0000
+Message-ID: <272063.rc1416164997@nixpkgs.nixlore.dev>
+In-Reply-To: <272063.patch.182e6b41d08d@nixpkgs.nixlore.dev>
+References: <272063@nixpkgs.nixlore.dev> <272063.patch.182e6b41d08d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272219#discussion_r1416163065
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063#discussion_r1416164997
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
-> @@ -1,20 +1,20 @@
+> diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
+> @@ -54,11 +54,28 @@ final: prev: let
 > [...]
->      #include <sys/types.h>
->      #include <sys/ptrace.h>
->    '';
->    # Required for bootstrap.
->    vc = stdenv.mkDerivation {
->      pname = "v.c";
-> -    version = "unstable-2023-10-30";
-> +    version = "unstable-2023-12-04";
+> +          # - the cuda_runtime.h header, which is in the dev output
+> +          # - the dynamic library, which is in the lib output
+> +          # - the static library, which is in the static output
+> +          substitutions.cudartFlags = let cudart = final.cuda_cudart; in
+> +            builtins.concatStringsSep " " (final.lib.optionals (final ? cuda_cudart) ([
+> +              "-I${final.lib.getDev cudart}/include"
+> +              "-L${final.lib.getLib cudart}/lib"
+> +            ] ++ final.lib.optionals (builtins.elem "lib" cudart.outputs) [
 
-> I haven't dabbled in vlang for a while. Is it possible to find and pin the exact commit for this to keep complete compatibility with the release version? I don't think we should use just whatever the latest git version is if possible.
+```suggestion
+            ] ++ final.lib.optionals (cudart ? static) [
+```
 
-Good call. v.c. is basically the v code auto-ported to C (for bootsrapping), so it should be set to the same version. I've changed it to the correct commit.
+you use the `static` output, so it seems odd you check for the `lib` output. (Recall that with the individually-packaged CUDA redistributables `lib` contains dynamic libraries and `static` contains static libraries.)

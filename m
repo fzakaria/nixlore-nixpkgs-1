@@ -1,51 +1,84 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scripts/create-amis.sh: Update region list
-Date: Tue, 05 Dec 2023 17:33:02 +0000
-Message-ID: <272307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scripts/create-amis.sh: Update region list
+Date: Tue, 05 Dec 2023 17:33:03 +0000
+Message-ID: <272307.patch.4d1f62836e26@nixpkgs.nixlore.dev>
+In-Reply-To: <272307@nixpkgs.nixlore.dev>
+References: <272307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272307/commits/4d1f62836e26369630434fab2e77c4e3336e94b4
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Re-do #263075
-- Fix the command and make the process even easier
-   - Removed the excessive indentation. Sorry for the one-time diff, but not adding that to the sed command. Just use the whitespace ~slider~ checkbox in the diff settings this time, or https://github.com/NixOS/nixpkgs/pull/272307/files?diff=split&w=1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/maintainers/scripts/ec2/create-amis.sh | 54 +++++++++++---------
+ 1 file changed, 30 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272307
-base-commit: b3caa5f50a90a069b1f9596b48be6cb95d94171b
+diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
+index 0c1656efaf1c..d182c5c2a479 100755
+--- a/nixos/maintainers/scripts/ec2/create-amis.sh
++++ b/nixos/maintainers/scripts/ec2/create-amis.sh
+@@ -27,31 +27,37 @@ var ${bucket:=nixos-amis}
+ var ${service_role_name:=vmimport}
+ 
+ # Output of the command:
+-# > aws ec2 describe-regions --all-regions --query "Regions[].{Name:RegionName}" --output text | sort
++# $ nix-shell -I nixpkgs=. -p awscli --run 'aws ec2 describe-regions --region us-east-1 --all-regions --query "Regions[].{Name:RegionName}" --output text | sort | sed -e s/^/\ \ /'
+ var ${regions:=
+-         af-south-1
+-         ap-east-1
+-         ap-northeast-1
+-         ap-northeast-2
+-         ap-northeast-3
+-         ap-south-1
+-         ap-southeast-1
+-         ap-southeast-2
+-         ap-southeast-3
+-         ca-central-1
+-         eu-central-1
+-         eu-north-1
+-         eu-south-1
+-         eu-west-1
+-         eu-west-2
+-         eu-west-3
+-         me-south-1
+-         sa-east-1
+-         us-east-1
+-         us-east-2
+-         us-west-1
+-         us-west-2
+-     }
++  af-south-1
++  ap-east-1
++  ap-northeast-1
++  ap-northeast-2
++  ap-northeast-3
++  ap-south-1
++  ap-south-2
++  ap-southeast-1
++  ap-southeast-2
++  ap-southeast-3
++  ap-southeast-4
++  ca-central-1
++  eu-central-1
++  eu-central-2
++  eu-north-1
++  eu-south-1
++  eu-south-2
++  eu-west-1
++  eu-west-2
++  eu-west-3
++  il-central-1
++  me-central-1
++  me-south-1
++  sa-east-1
++  us-east-1
++  us-east-2
++  us-west-1
++  us-west-2
++}
+ 
+ regions=($regions)
+ 

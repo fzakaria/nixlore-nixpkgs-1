@@ -1,27 +1,31 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] protonvpn-gui: 1.12.0 -> 4.1.0-unstable-2023-10-25, protonvpn-gui_legacy: init at 1.12.0
-Date: Tue, 05 Dec 2023 17:22:41 +0000
-Message-ID: <267259.rc1416031848@nixpkgs.nixlore.dev>
-In-Reply-To: <267259.rc1414657977@nixpkgs.nixlore.dev>
-References: <267259@nixpkgs.nixlore.dev> <267259.rc1414657977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] maintainers-list.nix: Document (current) invitation process, add get-maintainer.sh
+Date: Tue, 05 Dec 2023 18:17:43 +0000
+Message-ID: <267084.rc1416102703@nixpkgs.nixlore.dev>
+In-Reply-To: <267084.patch.b6010ec4f737@nixpkgs.nixlore.dev>
+References: <267084@nixpkgs.nixlore.dev> <267084.patch.b6010ec4f737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259#discussion_r1416031848
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267084#discussion_r1416102703
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/proton-core/default.nix b/pkgs/development/python-modules/proton-core/default.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/maintainers/scripts/README.md b/maintainers/scripts/README.md
+> @@ -0,0 +1,22 @@
 > [...]
-> +    python-gnupg
-> +    requests
-> +  ];
+> +What follows is a (very incomplete) overview of available scripts.
 > +
-> +  pythonImportsCheck = [ "proton" ];
 > +
-> +  checkInputs = [
-> +    pytest-cov
+> +## Metadata
+> +
+> +### `get-maintainer.sh`
+> +
+> +`get-maintainer.sh [selector] [value]` returns a JSON object describing
 
-Awesome, thank you!
+```suggestion
+`get-maintainer.sh [selector] value` returns a JSON object describing
+```
+
+`value` is not optional

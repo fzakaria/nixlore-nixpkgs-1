@@ -1,15 +1,26 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ffmpeg_6.0_=E2=86=92_6.1?=
-Date: Tue, 05 Dec 2023 16:25:35 +0000
-Message-ID: <266920.closed.1701793535@nixpkgs.nixlore.dev>
-In-Reply-To: <266920@nixpkgs.nixlore.dev>
-References: <266920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dnf4: init at 4.18.1
+Date: Tue, 05 Dec 2023 16:43:07 +0000
+Message-ID: <266635.rc1415958320@nixpkgs.nixlore.dev>
+In-Reply-To: <266635.rc1414703416@nixpkgs.nixlore.dev>
+References: <266635@nixpkgs.nixlore.dev> <266635.rc1414703416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266920
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266635#discussion_r1415958320
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6137,8 +6139,22 @@ self: super: with self; {
+>  
+>    libcloud = callPackage ../development/python-modules/libcloud { };
+>  
+> +  libcomps = lib.pipe pkgs.libcomps [
+> +    toPythonModule
+> +    (p: p.overrideAttrs (super: { meta = super.meta // { outputsToInstall = [ "py" ]; }; }))
+> +    (p: p.override { inherit python; })
+> +    (p: p.py)
+
+it's fine really. i just hadn't seen it before

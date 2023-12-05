@@ -1,15 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libglibutil: 1.0.74 -> 1.0.75
-Date: Tue, 05 Dec 2023 14:42:17 +0000
-Message-ID: <272214.merged.1701787337@nixpkgs.nixlore.dev>
-In-Reply-To: <272214@nixpkgs.nixlore.dev>
-References: <272214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Rename to Nixpkgs reference manual and restate purpose
+Date: Tue, 05 Dec 2023 14:42:21 +0000
+Message-ID: <272183.rc1415729590@nixpkgs.nixlore.dev>
+In-Reply-To: <272183.rc1415688539@nixpkgs.nixlore.dev>
+References: <272183@nixpkgs.nixlore.dev> <272183.rc1415688539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272214
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272183#discussion_r1415729590
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8c71a1ced27ff40e245e4529063e080b8fd81b0.
+> diff --git a/doc/preface.chapter.md b/doc/preface.chapter.md
+> @@ -6,11 +6,14 @@ The Nix Packages collection (Nixpkgs) is a set of thousands of packages for the
+> [...]
+>  
+> -This manual primarily describes how to write packages for the Nix Packages collection
+> -(Nixpkgs). Thus it’s mainly for packagers and developers who want to add packages to
+> -Nixpkgs. If you like to learn more about the Nix package manager and the Nix
+> -expression language, then you are kindly referred to the [Nix manual](https://nixos.org/nix/manual/).
+> -The NixOS distribution is documented in the [NixOS manual](https://nixos.org/nixos/manual/).
+> +This document is the user [_reference_](https://nix.dev/contributing/documentation/diataxis#reference) manual for Nixpkgs.
+> +Its purpose is to contain consise and complete listings of all functions, arguments and attributes with examples and cross-links.
+
+Stop weaseling? We're setting an expectation that will currently be broken anyway. Weasel words don't fix the problem.
+
+```suggestion
+It describes the **Nixpkgs machinery**, in a **concise** and orderly manner, the **entire** public interface and all relevant behaviors, with examples and cross links.
+```

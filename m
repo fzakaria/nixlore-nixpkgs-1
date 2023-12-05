@@ -1,22 +1,17 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] In-kernel Rust on Linux (Optional) (2nd Attempt)
-Date: Tue, 05 Dec 2023 09:52:44 +0000
-Message-ID: <272029.rc1415262926@nixpkgs.nixlore.dev>
-In-Reply-To: <272029.rc1414516190@nixpkgs.nixlore.dev>
-References: <272029@nixpkgs.nixlore.dev> <272029.rc1414516190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: enable debug info
+Date: Tue, 05 Dec 2023 09:52:53 +0000
+Message-ID: <272009.r1764583859@nixpkgs.nixlore.dev>
+In-Reply-To: <272009@nixpkgs.nixlore.dev>
+References: <272009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029#discussion_r1415262926
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272009#pullrequestreview-1764583859
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-> @@ -458,6 +460,8 @@ in {
->  
->      facetimehd = callPackage ../os-specific/linux/facetimehd { };
->  
-> +    rust-out-of-tree-module = if lib.versionAtLeast kernel.version "6.5" then callPackage ../os-specific/linux/rust-out-of-tree-module { } else null;
+Approved.
 
-Fixed!
+Reviewed-by: flokli <flokli@users.noreply.github.com>

@@ -1,26 +1,17 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: add shared libs and split llvm
-Date: Tue, 05 Dec 2023 01:30:44 +0000
-Message-ID: <271379.rc1414735806@nixpkgs.nixlore.dev>
-In-Reply-To: <271379.patch.fcab3fbd7127@nixpkgs.nixlore.dev>
-References: <271379@nixpkgs.nixlore.dev> <271379.patch.fcab3fbd7127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongosh: 2.0.1 -> 2.1.1
+Date: Tue, 05 Dec 2023 01:45:16 +0000
+Message-ID: <271147.c1839858660@nixpkgs.nixlore.dev>
+In-Reply-To: <271147@nixpkgs.nixlore.dev>
+References: <271147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271379#discussion_r1414735806
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271147#issuecomment-1839858660
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/circt/circt-llvm.nix b/pkgs/development/compilers/circt/circt-llvm.nix
-> @@ -0,0 +1,61 @@
-> +{ stdenv
-> +, cmake
-> +, python3
-> +, git
-> +, ninja
-> +, circt
-> +, llvm
-> +}:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Nitpick: remove unused parameters (`lib`, `coreutils`, `fetchFromGitHub`, `callPackage`)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3044

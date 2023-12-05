@@ -1,13 +1,13 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] phpExtensions.php-spx: change pname to spx
-Date: Tue, 05 Dec 2023 16:42:47 +0000
-Message-ID: <268098.rc1415957751@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 17:04:01 +0000
+Message-ID: <268098.rc1416001908@nixpkgs.nixlore.dev>
 In-Reply-To: <268098.rc1415929629@nixpkgs.nixlore.dev>
 References: <268098@nixpkgs.nixlore.dev> <268098.rc1415929629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268098#discussion_r1415957751
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268098#discussion_r1416001908
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    php-spx = callPackage ../development/php-packages/php-spx { };
 > +    php-spx = lib.warn "php-spx is deprecated, use spx instead" self.extensions.spx;
 
-Thanks @jtojnar!
+Indeed, thanks !

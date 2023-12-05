@@ -1,61 +1,46 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/users-groups: fix confusing error message
-Date: Tue, 05 Dec 2023 12:22:59 +0000
-Message-ID: <272250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/users-groups: fix confusing error message
+Date: Tue, 05 Dec 2023 12:23:00 +0000
+Message-ID: <272250.patch.ed8ab2376ea7@nixpkgs.nixlore.dev>
+In-Reply-To: <272250@nixpkgs.nixlore.dev>
+References: <272250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272250/commits/ed8ab2376ea793b851749f0b0e721c810eaf5fc9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-If we include users with unset groups, we get this very confusing message, with invalid Nix code:
+If we include users with unset groups, we get this very confusing
+message, with invalid Nix code:
 
        - The following users have a primary group that is undefined: qyliss
        Hint: Add this to your NixOS configuration:
          users.groups. = {};
 
-We don't need to include such users in this check, since they'll be caught anyway by this one:
+We don't need to include such users in this check, since they'll be
+caught anyway by this one:
 
        - users.users.qyliss.group is unset. This used to default to
        nogroup, but this is unsafe. For example you can create a group
        for this user with:
        users.users.qyliss.group = "qyliss";
        users.groups.qyliss = {};
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/users-groups.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272250
-base-commit: c3abd820f2cac2c2c0d825f80526a23935f76d69
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index 39aac9fb821b..2aed620eb154 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -475,7 +475,7 @@ let
+   sdInitrdUidsAreUnique = idsAreUnique (filterAttrs (n: u: u.uid != null) config.boot.initrd.systemd.users) "uid";
+   sdInitrdGidsAreUnique = idsAreUnique (filterAttrs (n: g: g.gid != null) config.boot.initrd.systemd.groups) "gid";
+   groupNames = lib.mapAttrsToList (n: g: g.name) cfg.groups;
+-  usersWithoutExistingGroup = lib.filterAttrs (n: u: !lib.elem u.group groupNames) cfg.users;
++  usersWithoutExistingGroup = lib.filterAttrs (n: u: u.group != "" && !lib.elem u.group groupNames) cfg.users;
+ 
+   spec = pkgs.writeText "users-groups.json" (builtins.toJSON {
+     inherit (cfg) mutableUsers;

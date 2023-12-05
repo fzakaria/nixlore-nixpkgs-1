@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tomcat10: 10.1.15 -> 10.1.16
-Date: Tue, 05 Dec 2023 18:34:15 +0000
-Message-ID: <270847.c1841385496@nixpkgs.nixlore.dev>
-In-Reply-To: <270847@nixpkgs.nixlore.dev>
-References: <270847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serverless: use buildNpmPackage
+Date: Tue, 05 Dec 2023 21:43:39 +0000
+Message-ID: <271034.c1841662640@nixpkgs.nixlore.dev>
+In-Reply-To: <271034@nixpkgs.nixlore.dev>
+References: <271034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270847#issuecomment-1841385496
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271034#issuecomment-1841662640
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #272317
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1285

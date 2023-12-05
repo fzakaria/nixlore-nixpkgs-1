@@ -1,322 +1,516 @@
 From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/25] jabref: convert to gradle setup hook
-Date: Tue, 05 Dec 2023 23:38:34 +0000
-Message-ID: <272380.patch.6d3d9669766d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/25] signald: convert to gradle setup hook
+Date: Tue, 05 Dec 2023 23:38:35 +0000
+Message-ID: <272380.patch.83d8edbedeb4@nixpkgs.nixlore.dev>
 In-Reply-To: <272380@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380/commits/6d3d9669766d4ea0af819de52d20708386456565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380/commits/83d8edbedeb471dc472bd46359a486597b37aa9f
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/jabref/default.nix |   88 +-
- pkgs/applications/office/jabref/deps.json   | 2143 +++++++++++++++++++
- 2 files changed, 2159 insertions(+), 72 deletions(-)
- create mode 100644 pkgs/applications/office/jabref/deps.json
+ ...g-during-gradle-build-inside-Nix-FOD.patch |  42 --
+ .../0002-buildconfig-local-deps-fixes.patch   |  71 ---
+ .../instant-messengers/signald/default.nix    |  89 +--
+ .../instant-messengers/signald/deps.json      | 528 ++++++++++++++++++
+ 4 files changed, 546 insertions(+), 184 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/signald/0001-Fetch-buildconfig-during-gradle-build-inside-Nix-FOD.patch
+ delete mode 100644 pkgs/applications/networking/instant-messengers/signald/0002-buildconfig-local-deps-fixes.patch
+ create mode 100644 pkgs/applications/networking/instant-messengers/signald/deps.json
 
-diff --git a/pkgs/applications/office/jabref/default.nix b/pkgs/applications/office/jabref/default.nix
-index 286ab63cbd0a..96ff199f964d 100644
---- a/pkgs/applications/office/jabref/default.nix
-+++ b/pkgs/applications/office/jabref/default.nix
-@@ -9,18 +9,9 @@
- , gtk3
- , jdk
- , gradle
--, perl
- , python3
+diff --git a/pkgs/applications/networking/instant-messengers/signald/0001-Fetch-buildconfig-during-gradle-build-inside-Nix-FOD.patch b/pkgs/applications/networking/instant-messengers/signald/0001-Fetch-buildconfig-during-gradle-build-inside-Nix-FOD.patch
+deleted file mode 100644
+index 4a49ff991e6b..000000000000
+--- a/pkgs/applications/networking/instant-messengers/signald/0001-Fetch-buildconfig-during-gradle-build-inside-Nix-FOD.patch
++++ /dev/null
+@@ -1,42 +0,0 @@
+-From 33d8de9ccce7eecb12542e0fc11131b5101e1aa8 Mon Sep 17 00:00:00 2001
+-From: Maximilian Bosch <maximilian@mbosch.me>
+-Date: Sat, 26 Feb 2022 12:33:13 +0100
+-Subject: [PATCH] Fetch buildconfig during gradle build inside Nix FOD
+-
+----
+- build.gradle | 7 ++++++-
+- 1 file changed, 6 insertions(+), 1 deletion(-)
+-
+-diff --git a/build.gradle b/build.gradle
+-index ea3fea1..01e444d 100644
+---- a/build.gradle
+-+++ b/build.gradle
+-@@ -82,6 +82,9 @@ static String getVersion() {
+- 
+- repositories {
+-     maven {url "https://gitlab.com/api/v4/groups/6853927/-/packages/maven"} // https://gitlab.com/groups/signald/-/packages
+-+    maven {
+-+      url "https://plugins.gradle.org/m2/"
+-+    }
+-     mavenCentral()
+- }
+- 
+-@@ -101,6 +104,8 @@ dependencies {
+-     implementation 'io.prometheus:simpleclient:0.16.0'
+-     implementation 'io.prometheus:simpleclient_hotspot:0.16.0'
+-     implementation 'io.prometheus:simpleclient_httpserver:0.16.0'
+-+    implementation 'com.github.gmazzo.buildconfig:com.github.gmazzo.buildconfig.gradle.plugin:3.0.3'
+-+    implementation 'org.jetbrains.kotlin:kotlin-scripting-jvm:1.7.10'
+-     implementation 'com.squareup.okhttp3:logging-interceptor:4.10.0'
+-     implementation 'io.sentry:sentry:6.11.0'
+-     testImplementation 'org.junit.jupiter:junit-jupiter:5.9.0'
+-@@ -170,4 +175,4 @@ allprojects {
+- runtime {
+-     options = ['--strip-java-debug-attributes', '--compress', '2', '--no-header-files', '--no-man-pages']
+-     modules = ['java.base', 'java.management', 'java.naming', 'java.sql', 'java.xml', 'jdk.crypto.ec', 'jdk.httpserver', 'java.desktop', 'jdk.unsupported']
+--}
+-\ No newline at end of file
+-+}
+--- 
+-2.38.3
+-
+diff --git a/pkgs/applications/networking/instant-messengers/signald/0002-buildconfig-local-deps-fixes.patch b/pkgs/applications/networking/instant-messengers/signald/0002-buildconfig-local-deps-fixes.patch
+deleted file mode 100644
+index bf583de53ba2..000000000000
+--- a/pkgs/applications/networking/instant-messengers/signald/0002-buildconfig-local-deps-fixes.patch
++++ /dev/null
+@@ -1,71 +0,0 @@
+-From 4bf0aef4003f7494103a93ae1c2957b2cd32bb59 Mon Sep 17 00:00:00 2001
+-From: Maximilian Bosch <maximilian@mbosch.me>
+-Date: Sat, 26 Feb 2022 12:36:15 +0100
+-Subject: [PATCH 2/2] buildconfig/local deps fixes
+-
+----
+- build.gradle | 26 ++++++++++++++++++--------
+- 1 file changed, 18 insertions(+), 8 deletions(-)
+-
+-diff --git a/build.gradle b/build.gradle
+-index ea3fea1..24415d8 100644
+---- a/build.gradle
+-+++ b/build.gradle
+-@@ -10,11 +10,21 @@ import org.gradle.nativeplatform.platform.internal.ArchitectureInternal
+- import org.gradle.nativeplatform.platform.internal.DefaultNativePlatform
+- import org.gradle.nativeplatform.platform.internal.OperatingSystemInternal
+- 
+-+buildscript {
+-+  repositories {
+-+    maven {
+-+      url(uri("@deps@"))
+-+    }
+-+  }
+-+  dependencies {
+-+    classpath "com.github.gmazzo:gradle-buildconfig-plugin:3.0.3"
+-+  }
+-+}
+-+
+- plugins {
+--   id 'com.github.gmazzo.buildconfig' version '3.0.3'
+--   id 'org.beryx.runtime' version '1.12.7'
+-    id 'application'
+- }
+-+apply plugin: "com.github.gmazzo.buildconfig"
+- 
+- compileJava.options.encoding = 'UTF-8'
+- 
+-@@ -82,7 +92,10 @@ static String getVersion() {
+- 
+- repositories {
+-     maven {url "https://gitlab.com/api/v4/groups/6853927/-/packages/maven"} // https://gitlab.com/groups/signald/-/packages
+--    mavenCentral()
+-+    mavenLocal()
+-+    maven {
+-+      url uri("@deps@")
+-+    }
+- }
+- 
+- dependencies {
+-@@ -101,6 +114,8 @@ dependencies {
+-     implementation 'io.prometheus:simpleclient:0.16.0'
+-     implementation 'io.prometheus:simpleclient_hotspot:0.16.0'
+-     implementation 'io.prometheus:simpleclient_httpserver:0.16.0'
+-+    implementation 'com.github.gmazzo.buildconfig:com.github.gmazzo.buildconfig.gradle.plugin:3.0.3'
+-+    implementation 'org.jetbrains.kotlin:kotlin-scripting-jvm:1.7.10'
+-     implementation 'com.squareup.okhttp3:logging-interceptor:4.10.0'
+-     implementation 'io.sentry:sentry:6.11.0'
+-     testImplementation 'org.junit.jupiter:junit-jupiter:5.9.0'
+-@@ -166,8 +181,3 @@ allprojects {
+-         }
+-     }
+- }
+--
+--runtime {
+--    options = ['--strip-java-debug-attributes', '--compress', '2', '--no-header-files', '--no-man-pages']
+--    modules = ['java.base', 'java.management', 'java.naming', 'java.sql', 'java.xml', 'jdk.crypto.ec', 'jdk.httpserver', 'java.desktop', 'jdk.unsupported']
+--}
+-\ No newline at end of file
+--- 
+-2.38.3
+-
+diff --git a/pkgs/applications/networking/instant-messengers/signald/default.nix b/pkgs/applications/networking/instant-messengers/signald/default.nix
+index 425e4b45ec61..44e849092ca8 100644
+--- a/pkgs/applications/networking/instant-messengers/signald/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signald/default.nix
+@@ -1,10 +1,7 @@
+ { lib, stdenv, fetchFromGitLab, jdk17_headless, coreutils, findutils, gnused,
+-gradle, git, perl, makeWrapper, substituteAll, jre_minimal
++gradle, git, makeWrapper, jre_minimal
  }:
  
--let
--  versionReplace = {
--    easybind = {
--      snapshot = "2.2.1-SNAPSHOT";
--      pin = "2.2.1-20230117.075740-16";
--    };
--  };
--in
- stdenv.mkDerivation rec {
-   version = "5.13";
-   pname = "jabref";
-@@ -47,36 +38,12 @@ stdenv.mkDerivation rec {
-     })
-   ];
+-# NOTE: when updating the package, please check if some of the hacks in `deps.installPhase`
+-# can be removed again!
+-
+ let
+   pname = "signald";
+   version = "0.23.2";
+@@ -16,8 +13,6 @@ let
+     sha256 = "sha256-EofgwZSDp2ZFhlKL2tHfzMr3EsidzuY4pkRZrV2+1bA=";
+   };
  
+-  gradleWithJdk = gradle.override { java = jdk17_headless; };
+-
+   jre' = jre_minimal.override {
+     jdk = jdk17_headless;
+     # from https://gitlab.com/signald/signald/-/blob/0.23.0/build.gradle#L173
+@@ -37,76 +32,19 @@ let
+     ];
+   };
+ 
+-  # fake build to pre-download deps into fixed-output derivation
 -  deps = stdenv.mkDerivation {
 -    pname = "${pname}-deps";
--    inherit src version postPatch;
--
--    nativeBuildInputs = [ gradle perl ];
+-    inherit src version;
+-    nativeBuildInputs = [ gradleWithJdk perl ];
+-    patches = [ ./0001-Fetch-buildconfig-during-gradle-build-inside-Nix-FOD.patch ];
 -    buildPhase = ''
 -      export GRADLE_USER_HOME=$(mktemp -d)
--      gradle --no-daemon downloadDependencies -Dos.arch=amd64
--      gradle --no-daemon downloadDependencies -Dos.arch=aarch64
+-      gradle --no-daemon build
 -    '';
--    # perl code mavenizes pathes (com.squareup.okio/okio/1.13.0/a9283170b7305c8d92d25aff02a6ab7e45d06cbe/okio-1.13.0.jar -> com/squareup/okio/okio/1.13.0/okio-1.13.0.jar)
 -    installPhase = ''
--      find $GRADLE_USER_HOME/caches/modules-2/ -type f -regex '.*\.\(jar\|pom\)' \
--        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/''${\($5 =~ s/-jvm//r)}" #e' \
--        | sh
--      mv $out/com/tobiasdiez/easybind/${versionReplace.easybind.pin} \
--        $out/com/tobiasdiez/easybind/${versionReplace.easybind.snapshot}
+-      find $GRADLE_USER_HOME/caches/modules-2 -type f -regex '.*\.\(jar\|pom\)' \
+-        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
+-        | sh -x
+-
+-      # WARNING: don't try this at home and wear safety-goggles while working with this!
+-      # We patch around in the dependency tree to resolve some spurious dependency resolution errors.
+-      # Whenever this package gets updated, please check if some of these hacks are obsolete!
+-
+-      # Mimic existence of okio-3.2.0.jar. Originally known as okio-jvm-3.2.0 (and renamed),
+-      # but gradle doesn't detect such renames, only fetches the latter and then fails
+-      # in `signald.buildPhase` because it cannot find `okio-3.2.0.jar`.
+-      pushd $out/com/squareup/okio/okio/3.2.0 &>/dev/null
+-        cp -v ../../okio-jvm/3.2.0/okio-jvm-3.2.0.jar okio-3.2.0.jar
+-      popd &>/dev/null
+-
+-      # For some reason gradle fetches 2.14.1 instead of 2.14.0 here even though 2.14.0 is required
+-      # according to `./gradlew -q dependencies`, so we pretend to have 2.14.0 available here.
+-      # According to the diff in https://github.com/FasterXML/jackson-dataformats-text/compare/jackson-dataformats-text-2.14.0...jackson-dataformats-text-2.14.1
+-      # the only relevant change is in the code itself (and in the tests/docs), so this seems
+-      # binary-compatible.
+-      cp -v \
+-        $out/com/fasterxml/jackson/dataformat/jackson-dataformat-toml/2.14.1/jackson-dataformat-toml-2.14.1.jar \
+-        $out/com/fasterxml/jackson/dataformat/jackson-dataformat-toml/2.14.0/jackson-dataformat-toml-2.14.0.jar
 -    '';
 -    # Don't move info to share/
 -    forceShare = [ "dummy" ];
+-    outputHashAlgo = "sha256";
 -    outputHashMode = "recursive";
--    outputHash = "sha256-lpFIhvPgkzIsHR6IVnn+oPhdSjo0yOIw7USo2+SJCVQ=";
+-    # Downloaded jars differ by platform
+-    outputHash = {
+-      x86_64-linux = "sha256-9DHykkvazVBN2kfw1Pbejizk/R18v5w8lRBHZ4aXL5Q=";
+-      aarch64-linux = "sha256-RgAiRbUojBc+9RN/HpAzzpTjkjZ6q+jebDsqvah5XBw=";
+-    }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+-  };
+-
+ in stdenv.mkDerivation {
+   inherit pname src version;
+ 
+-  patches = [
+-    (substituteAll {
+-      src = ./0002-buildconfig-local-deps-fixes.patch;
+-      inherit deps;
+-    })
+-  ];
+-
+-  passthru = {
+-    # Mostly for debugging purposes.
+-    inherit deps;
 +  mitmCache = gradle.fetchDeps {
 +    inherit pname;
 +    data = ./deps.json;
    };
  
-   postPatch = ''
--    # Pin the version
--    substituteInPlace build.gradle \
--      --replace 'com.tobiasdiez:easybind:${versionReplace.easybind.snapshot}' \
--        'com.tobiasdiez:easybind:${versionReplace.easybind.pin}'
--
-     # Disable update check
-     substituteInPlace src/main/java/org/jabref/preferences/JabRefPreferences.java \
-       --replace 'VERSION_CHECK_ENABLED, Boolean.TRUE' \
-@@ -85,30 +52,6 @@ stdenv.mkDerivation rec {
-     # Find OpenOffice/LibreOffice binary
-     substituteInPlace src/main/java/org/jabref/logic/openoffice/OpenOfficePreferences.java \
-       --replace '/usr' '/run/current-system/sw'
--
--    # Add back downloadDependencies task for deps download which is removed upstream in https://github.com/JabRef/jabref/pull/10326
--    cat <<EOF >> build.gradle
--    task downloadDependencies {
--      description "Pre-downloads *most* dependencies"
--      doLast {
--        configurations.getAsMap().each { name, config ->
--          println "Retrieving dependencies for $name"
--          try {
--            config.files
--          } catch (e) {
--            // some cannot be resolved, just log them
--            project.logger.info e.message
--          }
--        }
--      }
--    }
--    EOF
--  '';
--
--  preBuild = ''
--    # Use the local packages from -deps
--    sed -i -e '/repositories {/a maven { url uri("${deps}") }' build.gradle
--    sed -i -e '1i pluginManagement { repositories { maven { url uri("${deps}") } } }' settings.gradle
-   '';
- 
-   nativeBuildInputs = [
-@@ -124,19 +67,13 @@ stdenv.mkDerivation rec {
-     python3
-   ];
- 
 -  buildPhase = ''
 -    runHook preBuild
 -
 -    export GRADLE_USER_HOME=$(mktemp -d)
--    gradle \
--      --offline \
--      --no-daemon \
--      -PprojVersion="${version}" \
--      -PprojVersionInfo="${version} NixOS" \
--      -Dorg.gradle.java.home=${jdk} \
--      assemble
-+  gradleFlags = [
-+    "-PprojVersion=${version}"
-+    "-Dorg.gradle.java.home=${jdk}"
-+  ];
++  __darwinAllowLocalNetworking = true;
+ 
+-    gradle --offline --no-daemon distTar
++  gradleFlags = [ "-Dorg.gradle.java.home=${jdk17_headless}" ];
  
 -    runHook postBuild
-+  preBuild = ''
-+    gradleFlagsArray+=(-PprojVersionInfo="${version} NixOS")
+-  '';
++  gradleBuildTask = "distTar";
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -120,10 +58,19 @@ in stdenv.mkDerivation {
+     runHook postInstall
    '';
  
-   dontWrapGApps = true;
-@@ -178,6 +115,13 @@ stdenv.mkDerivation rec {
-     ln -sf $out/bin/JabRef $out/bin/jabref
-   '';
+-  nativeBuildInputs = [ git gradleWithJdk makeWrapper ];
++  nativeBuildInputs = [ git gradle makeWrapper ];
+ 
+   doCheck = true;
  
 +  gradleUpdateScript = ''
 +    runHook preBuild
 +
-+    gradle nixDownloadDeps -Dos.arch=amd64
-+    gradle nixDownloadDeps -Dos.arch=aarch64
++    SIGNALD_TARGET=x86_64-unknown-linux-gnu gradle nixDownloadDeps
++    SIGNALD_TARGET=aarch64-unknown-linux-gnu gradle nixDownloadDeps
++    SIGNALD_TARGET=x86_64-apple-darwin gradle nixDownloadDeps
++    SIGNALD_TARGET=aarch64-apple-darwin gradle nixDownloadDeps
 +  '';
 +
    meta = with lib; {
-     description = "Open source bibliography reference manager";
-     homepage = "https://www.jabref.org";
-diff --git a/pkgs/applications/office/jabref/deps.json b/pkgs/applications/office/jabref/deps.json
+     description = "Unofficial daemon for interacting with Signal";
+     longDescription = ''
+@@ -138,6 +85,6 @@ in stdenv.mkDerivation {
+     ];
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ expipiplus1 ];
+-    platforms = [ "x86_64-linux" "aarch64-linux" ];
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+   };
+ }
+diff --git a/pkgs/applications/networking/instant-messengers/signald/deps.json b/pkgs/applications/networking/instant-messengers/signald/deps.json
 new file mode 100644
-index 000000000000..6b510245eb29
+index 000000000000..c3ec7f1e80d0
 --- /dev/null
-+++ b/pkgs/applications/office/jabref/deps.json
-@@ -0,0 +1,2143 @@
++++ b/pkgs/applications/networking/instant-messengers/signald/deps.json
+@@ -0,0 +1,528 @@
 +{
 + "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
 + "!version": 1,
-+ "https://jitpack.io/com/github/sialcasa": {
-+  "mvvmFX#mvvmfx-parent/f195849ca9": {
-+   "pom": "sha256-5nTE66pGjgRswUpwK3guGpZb5iI4/2kmYy+wtGIsSz0="
++ "https://gitlab.com/api/v4/groups/6853927/-/packages/maven/org": {
++  "signald#libsignal-client-aarch64-apple-darwin/0.21.1": {
++   "jar": "sha256-GZyZBUokXraIAXXRoGMFoU48FzUym80J0XU2o/fbEgE=",
++   "module": "sha256-Z6k9Pt5ac5il2uK2ngQn0Mc8utSRChIl+pO7UeOmbJs=",
++   "pom": "sha256-b2SOa4rB+2SGAohZpsv7ZNUKPrcCBIONBiflsaLJA7A="
 +  },
-+  "mvvmFX#mvvmfx-validation/f195849ca9": {
-+   "jar": "sha256-Q3dcLohYshPQP3jWb0/Wh6IENg4CGn9Tl8tVvRHVhO0=",
-+   "pom": "sha256-MplYnkdrZQ8ptd0PuUqUcWe6SwKaoM4VdOOV1KMAPvs="
-+  }
-+ },
-+ "https://oss.sonatype.org/content/groups/public/com": {
-+  "tobiasdiez#easybind/2.2.1-20230117.075740-16/SNAPSHOT": {
-+   "jar": "sha256-eubEgC/aixBe3Ho3QWBsJltPkWwmSRFGdlpx/0dl158=",
-+   "module": "sha256-tgPZPbaK5Hy7JDPg3Yo5dh/zn+av+bgvbmklypPYZqc=",
-+   "pom": "sha256-NudbADyHMI49AKmZi2KOYbTzRW/uuPdiYDDJcwEEPhA="
++  "signald#libsignal-client-aarch64-unknown-linux-gnu/0.21.1": {
++   "jar": "sha256-qkF5S7OwiRTABFoAWsXn2WsRCKe+GIcDeX+ENFjbhQg=",
++   "module": "sha256-Y/ir3VC1oORyDy19ZOctnIcDxgm+tbZSbKKz9VcBh3E=",
++   "pom": "sha256-E5pDb3MphJnKuE6xfizHrJ4qWXu4Tfv1hWPzynRkx+g="
 +  },
-+  "tobiasdiez/easybind/2.2.1-SNAPSHOT/maven-metadata": {
-+   "xml": {
-+    "groupId": "com.tobiasdiez",
-+    "lastUpdated": "20230117075740"
-+   }
++  "signald#libsignal-client-x86_64-apple-darwin/0.21.1": {
++   "jar": "sha256-Xc+eIRMlTTReDigOlcPxD4sIm44cwKoJ63tGBxx10pk=",
++   "module": "sha256-g2GHQh5ThVjmHn7Fiq4j0cPQDpZWl4Lx8kNq8E754fQ=",
++   "pom": "sha256-AHphg71FAR4tLhOXJP0TfHtSRothQmXL9h6/Vy2fg2I="
++  },
++  "signald#libsignal-client-x86_64-unknown-linux-gnu/0.21.1": {
++   "jar": "sha256-b9C1XUATmYS+QyZZT0twxY8e5VBYPX4PGc4KwMuz3MY=",
++   "module": "sha256-LdJQ1bGMcVuW5gMxwXNfco0fk9EqKUR3/dcXK9/f+uI=",
++   "pom": "sha256-vQvRDMrMPzs26mkIGyWealXU9n+F1zUsYi+0mGmB4Pc="
++  },
++  "signald#signal-service-java-aarch64-apple-darwin/2.15.3_unofficial_65": {
++   "jar": "sha256-AWLSsBwoo2bA95cX7cUZr8djin+pzrg7uQklKB5HaX8=",
++   "module": "sha256-Kx4rUnEcn7UqES53q7SBDzM1SrPYRW9hLyy8bTUpGqE=",
++   "pom": "sha256-lIWISMl3ZO1DTH0UvwrFWsWNvTT2T/l8XMnbVu64b90="
++  },
++  "signald#signal-service-java-aarch64-unknown-linux-gnu/2.15.3_unofficial_65": {
++   "jar": "sha256-rnh3En9Apq4zZPNCWCpat3bJwjegnWmfKclyWq9WV38=",
++   "module": "sha256-+ul/buZ1z6UMjhTWY4wrhz9sYrOOiOvbuLg3qSpxJKI=",
++   "pom": "sha256-4Bt4nts4B+MZJMVAjrxB5b85TaHhEfcslDDegkCVy7Y="
++  },
++  "signald#signal-service-java-x86_64-apple-darwin/2.15.3_unofficial_65": {
++   "jar": "sha256-Hkig/2S8txhBKyyzRcloqwc5rMhDELTbRSzy4XGg7Sw=",
++   "module": "sha256-e/U5v2nGOG3VbIHh0GDFBdIRo+qp3SyiTcsrum9T7gk=",
++   "pom": "sha256-B+8twiic8oQYWENG9d9ETv4eyYfdEuT6U0aNj87rB48="
++  },
++  "signald#signal-service-java-x86_64-unknown-linux-gnu/2.15.3_unofficial_65": {
++   "jar": "sha256-+p3jm8+Bg96BUIQdGT6LHczAhMfSqQVm5OlP5g+bEEs=",
++   "module": "sha256-GKfQ5h9vzUQL+1pNejIPyb1yjhtVn8CkkAGyaUr5RBM=",
++   "pom": "sha256-MCAEHWahZHEhR7FP7tDKII+FZM41e3Sc3fVuWwN8GhI="
 +  }
 + },
 + "https://plugins.gradle.org/m2": {
-+  "com/adarshr#gradle-test-logger-plugin/4.0.0": {
-+   "jar": "sha256-5nhoOjPSvINWcb3U5YcQAErR2TFqqfmlTP4iQZpPbvk=",
-+   "module": "sha256-jERLLH/UQgDNSrMYJyJwHCCXWkOyPH6e35sCJgSavcI=",
-+   "pom": "sha256-ienBpTqmJS2mx9fZscN/t/j8qQuysaNq+Ti8cNni3GE="
++  "com/github/gmazzo#gradle-buildconfig-plugin/3.0.3": {
++   "jar": "sha256-ql6AIOvktizdRYn07XFhq1wkSlIJ5eWey7lFOP312to=",
++   "pom": "sha256-EVUqzLXaH59nxdNJoUjwxAP6MJKT85Vcc1qOvY1XH8I="
 +  },
-+  "com/adarshr/test-logger#com.adarshr.test-logger.gradle.plugin/4.0.0": {
-+   "pom": "sha256-sobTcqzS2uG4vHsg/ouoT49kiXMdiBpB83NqYCCFotc="
++  "com/github/gmazzo/buildconfig#com.github.gmazzo.buildconfig.gradle.plugin/3.0.3": {
++   "pom": "sha256-U2RlL3aMVri6eXtNL2AEDerbGlzB6lvG0gfFF88d7W4="
 +  },
-+  "com/github/andygoossens#gradle-modernizer-plugin/1.9.2": {
-+   "jar": "sha256-PTzh7ej2aFWPPQCOs+nbNiAcYgbDlZDmciyr1XlHnBk=",
-+   "module": "sha256-fpPjWPi71bCrOGIfkBU2QZfSguUT85C+oWjfvKqfbss=",
-+   "pom": "sha256-/jLkdoa/L/1ARpoP52+JmSmawj38yVpzyzDGf/hsKr4="
++  "com/github/gundy#semver4j/0.16.4": {
++   "jar": "sha256-3vm0Il+jchnhj4HQHw5S1z3KElejj1R1vp3Vj4dzZRA=",
++   "pom": "sha256-MgAdskQ7M53SH1t5/ynRreci0boIDCFL3oGfD3LRYE0="
 +  },
-+  "com/github/andygoossens/modernizer#com.github.andygoossens.modernizer.gradle.plugin/1.9.2": {
-+   "pom": "sha256-d45Z81rXBHHqcW+H8U+oFW1SuaUyJ4MlEFG6DnrRSy0="
++  "com/google/code/gson#gson-parent/2.8.6": {
++   "pom": "sha256-NzZGOFnsGSZyleiUlAroKo9oRBMDESL+Nc58/34wp3Q="
 +  },
-+  "com/google/code/findbugs#jsr305/3.0.2": {
-+   "jar": "sha256-dmrSoHg/JoeWLIrXTO7MOKKLn3Ki0IXuQ4t4E+ko0Mc=",
-+   "pom": "sha256-GYidvfGyVLJgGl7mRbgUepdGRIgil2hMeYr+XWPXjf4="
++  "com/google/code/gson#gson/2.8.6": {
++   "jar": "sha256-yPtIOQVNKAswM/gA0fWpfeLwKOuLoutFitKH5Tbz8l8=",
++   "pom": "sha256-IXRBWmRzMtMP2gS9HPxwij7MhOr3UX9ZYYjYJE4QORE="
 +  },
-+  "com/google/code/gson#gson-parent/2.10.1": {
-+   "pom": "sha256-QkjgiCQmxhUYI4XWCGw+8yYudplXGJ4pMGKAuFSCuDM="
++  "com/squareup#javapoet/1.11.1": {
++   "jar": "sha256-nL8hB75JnsbpWv02tY48oSKiQWbN03VzLlEmfWQFjpA=",
++   "pom": "sha256-+fP8Lz85koufe74oEXW3R9O1Wgkh8wLi4g0J7o5Bw+w="
 +  },
-+  "com/google/code/gson#gson/2.10.1": {
-+   "jar": "sha256-QkHBSncnw0/uplB+yAExij1KkPBw5FJWgQefuU7kxZM=",
-+   "pom": "sha256-0rEVY09cCF20ucn/wmWOieIx/b++IkISGhzZXU2Ujdc="
++  "com/squareup#kotlinpoet/1.0.1": {
++   "jar": "sha256-vqGIRbA8fGXPkfc5iLoBlQuuZ5nDxRgrVo/nHN2JSqE=",
++   "pom": "sha256-R0rbJYzTlWjOYNanxzBoFzo6BhZ25AGBBVKnXiPuxdU="
 +  },
-+  "com/google/gradle#osdetector-gradle-plugin/1.7.3": {
-+   "jar": "sha256-a0aS+ROiGx+2Axae54uo8+SrKvnXYq+cqIt5EmwcCtE=",
-+   "pom": "sha256-hGDJUBJ8o1mHZhYeOLT/jWO01p+4MQoW4As1E1ABDBE="
++  "de/undercouch#gradle-download-task/4.0.2": {
++   "jar": "sha256-lSy/zF8hvuzLWSXMW6ZIrwmDklhEHdRNCH1kpX006Ho=",
++   "pom": "sha256-YvKRaNwv+1gMRKpgIfZVBRqcsKSN/Ue8fk6MpvljrbA="
 +  },
-+  "kr/motd/maven#os-maven-plugin/1.7.1": {
-+   "jar": "sha256-9Hru+Ggh5SsrGHWJeL0EXwPXIikuMudHCCEixiKJUuA=",
-+   "pom": "sha256-S3WABEIrljPdMY8p54Tx0YC9ilkgzVCvGTCGH21qVHY="
++  "org/antlr#antlr4-master/4.5.2-1": {
++   "pom": "sha256-U1i0eNglVatXr9f8cjHWA7QPl3vnyjn0DF7FTnZ+tnQ="
 +  },
-+  "me/champeau/jmh#jmh-gradle-plugin/0.7.2": {
-+   "jar": "sha256-2Wcgmf+Pw/m/PU0BWGThWG8H7L0qihd6ZhhO8LaKumU=",
-+   "module": "sha256-bYSa50VKs5Fxjl/HDicWQY7z7SZEcjRb2Axt5k4AtsQ=",
-+   "pom": "sha256-FdkdAH98O7wCJseQSM3cRf/BJPoegAgu//jhAwxoSg8="
++  "org/antlr#antlr4-runtime/4.5.2-1": {
++   "jar": "sha256-6DFBMAS87tfZFcOhdZJ7Haq8SXS3uKb4e7zohtNVA5g=",
++   "pom": "sha256-k7rJtrxxTVWZBO1DJCeCqMvlQ86/AQS7PswXhqnLZh4="
 +  },
-+  "me/champeau/jmh#me.champeau.jmh.gradle.plugin/0.7.2": {
-+   "pom": "sha256-V+DCOsYJRa77WgxKkzm+poopU2TKR8epB5oDL3kBOrs="
++  "org/apache#apache/19": {
++   "pom": "sha256-kfejMJbqabrCy69tAf65NMrAAsSNjIz6nCQLQPHsId8="
 +  },
-+  "net/sf/jopt-simple#jopt-simple/5.0.4": {
-+   "jar": "sha256-3ybMWPI19HfbB/dTulo6skPr5Xidn4ns9o3WLqmmbCg=",
-+   "pom": "sha256-amd2O3avzZyAuV5cXiR4LRjMGw49m0VK0/h1THa3aBU="
++  "org/apache/commons#commons-lang3/3.8.1": {
++   "jar": "sha256-2sgH9lsHaY/zmxsHv+89h64/1G2Ru/iivAKyqDFhb2g=",
++   "pom": "sha256-7I4J91QRaFIFvQ2deHLMNiLmfHbfRKCiJ7J4vqBEWNU="
 +  },
-+  "org/apache#apache/16": {
-+   "pom": "sha256-n4X/L9fWyzCXqkf7QZ7n8OvoaRCfmKup9Oyj9J50pA4="
++  "org/apache/commons#commons-parent/47": {
++   "pom": "sha256-io7LVwVTv58f+uIRqNTKnuYwwXr+WSkzaPunvZtC/Lc="
 +  },
-+  "org/apache/commons#commons-math3/3.6.1": {
-+   "jar": "sha256-HlbXsFjSi2Wr0la4RY44hbZ0wdWI+kPNfRy7nH7yswg=",
-+   "pom": "sha256-+tcjNup9fdBtoQMUTjdA21CPpLF9nFTXhHc37cJKfmA="
++  "org/beryx#badass-runtime-plugin/1.12.7": {
++   "jar": "sha256-N3Mx2VyxIFb6U6Qt9/RfF4svqG1sWF9w74TRIz0RB0U=",
++   "pom": "sha256-9vIy9OpH3sXV5y4jWaQG+pMd8/M2fiVdMmkkCAPBtkk="
 +  },
-+  "org/apache/commons#commons-parent/39": {
-+   "pom": "sha256-h80n4aAqXD622FBZzphpa7G0TCuLZQ8FZ8ht9g+mHac="
-+  },
-+  "org/beryx#badass-jlink-plugin/3.0.1": {
-+   "jar": "sha256-dgjXY18yKiLff//d+IiBuTngqBDuUmoqTFPFN7/WT4Y=",
-+   "module": "sha256-b3ksJpweGUNdCWcOtY12cyOFm2Hpt9YcZLPMdHK8Qgo=",
-+   "pom": "sha256-OwPpihIF17Spe7jcvlkCs6AW4D+FACDzkjuIWomh2zM="
-+  },
-+  "org/beryx/jlink#org.beryx.jlink.gradle.plugin/3.0.1": {
-+   "pom": "sha256-MRg/jaYel0ILAf4NarvkrGfgYY5PxAEyfBu8HvoBCqw="
-+  },
-+  "org/fusesource#fusesource-pom/1.12": {
-+   "pom": "sha256-xA2WDarc73sBwbHGZXr7rE//teUxaPj8sLKLhOb9zKE="
-+  },
-+  "org/fusesource/jansi#jansi/2.4.0": {
-+   "jar": "sha256-bNkZkTI917L7KMqT16wSr1qGovUyeeKzWCezAxP9C58=",
-+   "pom": "sha256-rECp8tDB7mMfw7CO+OLwvRS6IgEcp2/xvPZftWnq3zU="
-+  },
-+  "org/gradle/toolchains#foojay-resolver/0.8.0": {
-+   "jar": "sha256-+Q5pNRY46QueyYSOdZ0hhjWQfAklQRkRUAN7CyLlFAw=",
-+   "module": "sha256-jDzPVNoHLGSkDgaIKqplIzbLKe7C6iMPBtaEOrs4TVE=",
-+   "pom": "sha256-pxZyrK0MCu4576V1P1yU+aSjWh2sBl4ii8rDQt6nxUg="
-+  },
-+  "org/gradle/toolchains/foojay-resolver-convention#org.gradle.toolchains.foojay-resolver-convention.gradle.plugin/0.8.0": {
-+   "pom": "sha256-O2ciN72cwejoyobvWnkgpnj2nQTS9L+9DFouedRcXLU="
-+  },
-+  "org/javamodularity#moduleplugin/1.8.15": {
-+   "jar": "sha256-TtYKjxlMndPuoesswP//5xo9gr+lr6YYszce8WDEdGI=",
-+   "module": "sha256-rVmC0YlFvQQqTzjgQ+m2X90tdaek+LtlZ8ivt57NSPo=",
-+   "pom": "sha256-BH+RV4mcE+kqwL9wlgswRdu77RoUOL6Y34YGIcjgk3A="
-+  },
-+  "org/javamodularity/moduleplugin#org.javamodularity.moduleplugin.gradle.plugin/1.8.15": {
-+   "pom": "sha256-FL6DuFvFUx4otorZSr54f4wPPdBGThV0XPJc9Nbjc1k="
++  "org/beryx/runtime#org.beryx.runtime.gradle.plugin/1.12.7": {
++   "pom": "sha256-95lWpL5pLmiBvaBnA0zUDOOqFX8ti9VWS5wAKWxrK3M="
 +  },
 +  "org/jetbrains#annotations/13.0": {
 +   "jar": "sha256-rOKhDcji1f00kl7KwD5JiLLA+FFlDJS4zvSbob0RFHg=",
 +   "pom": "sha256-llrrK+3/NpgZvd4b96CzuJuCR91pyIuGN112Fju4w5c="
 +  },
-+  "org/jetbrains/kotlin#kotlin-stdlib-common/1.9.0": {
-+   "jar": "sha256-KDJ0IEvXwCB4nsRvj45yr0JE1/VQszkqV+XKAGrXqiw=",
-+   "pom": "sha256-NmDTanD+s6vknxG5BjPkHTYnNXbwcbDhCdqbOg3wgqU="
++  "org/jetbrains/intellij/deps#trove4j/1.0.20181211": {
++   "jar": "sha256-r/t8haPIe9z2n/HbuE3hH2PckxKTk0vAjNerGN4INgE=",
++   "pom": "sha256-MQpqotkFNMMrj0bx/JjNDtrpXc38oj4oR+Xvqa4MAZo="
 +  },
-+  "org/jetbrains/kotlin#kotlin-stdlib-jdk7/1.9.0": {
-+   "jar": "sha256-t5eaeqyUBV8Nnx/TtHzl/+HLYDKoQrqfvnGG8IUokXg=",
-+   "pom": "sha256-wRB08MiYqYuGPGFEcdQ409+Soewzgqbjf5NdfXGVS1o="
++  "org/jetbrains/kotlin#kotlin-android-extensions/1.4.31": {
++   "jar": "sha256-SNfgjtYPscadJ/VyBaihHEcdaBM55nlEpL0L8sLht5A=",
++   "pom": "sha256-6ezdB6SaaAPWXoSb5064ff36iLtElaSDK1zJJbvv2BY="
 +  },
-+  "org/jetbrains/kotlin#kotlin-stdlib-jdk8/1.9.0": {
-+   "jar": "sha256-pZ+iT98f+1lLrs2/D9EAEPl3zqECNtSH/jRkl3pzd/o=",
-+   "pom": "sha256-ZNWY3YjiUEZnMeIDBKtvBsu7urfuMitHA7a1n4gcT5I="
++  "org/jetbrains/kotlin#kotlin-annotation-processing-gradle/1.4.31": {
++   "jar": "sha256-E11Hgji/ecK6L8FKIgRG3uj3TmiyP5ELwuTRmBorcG0=",
++   "pom": "sha256-GkmFH2YJ3/XRCK5UUb76mNEcNYUsz7XZiOmqeBiUw4I="
 +  },
-+  "org/jetbrains/kotlin#kotlin-stdlib/1.9.0": {
-+   "jar": "sha256-Na7/vi21qkRgcs7lD87ki3+p4vxRyjfAzH19C8OdlS4=",
-+   "pom": "sha256-N3UiY/Ysw+MlCFbiiO5Kc9QQLXJqd2JwNPlIBsjBCso="
++  "org/jetbrains/kotlin#kotlin-build-common/1.4.31": {
++   "jar": "sha256-2AXnlC+1fSIUHUODV8TAIv8bIa78+yRd3SLqa3SGKrQ=",
++   "pom": "sha256-DIaSpl7cpUpc/Pp9s+9OLx9nafNTf4jrMwWvw4PBwhw="
 +  },
-+  "org/openjdk/jmh#jmh-core/1.37": {
-+   "jar": "sha256-3A6vK78ANqcLYHmMeF1uA6na8GtouO2w8bqes0IbrrM=",
-+   "pom": "sha256-BEU74Abwb4bXxD88SS97TrM2JoDK5PHugLpl2yM3P1o="
++  "org/jetbrains/kotlin#kotlin-compiler-embeddable/1.4.31": {
++   "jar": "sha256-X0oOX3T+lrzUzRQxfISlbnsGpqwW2z2+cMOwaAdzOZ4=",
++   "pom": "sha256-DWc4Z/LPQirjQPVloRWgPrtcdVxVe9bZyiiGTcw4iyQ="
 +  },
-+  "org/openjdk/jmh#jmh-parent/1.37": {
-+   "pom": "sha256-DCTyFvNjfd52ORFPcCc6aX+FRvekxtWs1Mxtrum+9Mk="
++  "org/jetbrains/kotlin#kotlin-compiler-runner/1.4.31": {
++   "jar": "sha256-Ybrn0tzI82KaPrIUkKmsVTU8Io+iPdfids7u3jeHisE=",
++   "pom": "sha256-Yhlloc7kdCcFwWEjv1oN7mTkLZohXrDEvHMj40tEWxs="
 +  },
-+  "org/openjfx#javafx-plugin/0.1.0": {
-+   "jar": "sha256-Xq7sB5m0QGRrDKTP2iGaMttr4rpXktAyoNpKOlw4j6s=",
-+   "module": "sha256-rf+3RA0kntF8BJOD1nBp+UU7F3gncMAFtoKkNBbYNmE=",
-+   "pom": "sha256-NMjfVSfrWjXl8AmjzeH3oInEzkoOclgC8uy+UDu9PLY="
++  "org/jetbrains/kotlin#kotlin-daemon-client/1.4.31": {
++   "jar": "sha256-fQJ+9Vrx3JC8BiRn8sjBbAwMlhZ2JdtAnyEhCSjtZAk=",
++   "pom": "sha256-edI2i+n6TYGBCdixMynI1WMVJSzTV69R9YzgT6f0izw="
 +  },
-+  "org/openjfx/javafxplugin#org.openjfx.javafxplugin.gradle.plugin/0.1.0": {
-+   "pom": "sha256-1tASf/Q2PQAXPDV6mByec+/wPDCl0Ohq2CtgVPrvqEE="
++  "org/jetbrains/kotlin#kotlin-daemon-embeddable/1.4.31": {
++   "jar": "sha256-l9xXBLT9JbFamx7X/9hJiqWAeHf7ar5Ni2bW0Qs5zzY=",
++   "pom": "sha256-L94ntYnr0Y2EFnb7sh4/pi2ZD25eqqbKq1K0vgDj5+s="
 +  },
-+  "org/openrewrite#plugin/6.11.2": {
-+   "jar": "sha256-dAt66QGZroKUlK4Jfib2q09UNzq0d3eC9yAUMyfL9fs=",
-+   "module": "sha256-iA8IW7839ZimMSQz43weQHNo+4bEU9yqx6kC8n6u6n0=",
-+   "pom": "sha256-RimWO6LSfL3l71E84EzahIQGwql6NevGzjV13W2fCYM="
++  "org/jetbrains/kotlin#kotlin-gradle-plugin-api/1.4.31": {
++   "jar": "sha256-fAuO07UHXmM0/+rpg6Io9LFEUmMenUl9FhwMKiMN4mI=",
++   "pom": "sha256-MggUaX5sg1nwXU46eBVdL3MetImMyyXfUCKz+VT1vMc="
 +  },
-+  "org/openrewrite#rewrite-bom/8.23.1": {
-+   "pom": "sha256-8u0Wv2wmF542ps1nOlVp7peJ4Mrqlf0LCiEtVKJcTyI="
++  "org/jetbrains/kotlin#kotlin-gradle-plugin-model/1.4.31": {
++   "jar": "sha256-9ATALOZ7ahMo2s4i2TW+/cZmBdzdziaVEBvkZshZJqk=",
++   "pom": "sha256-6EvVpsF+h0q9cIlbQcWI9I/mmzcq6rQTTVW8V2Dzp8s="
 +  },
-+  "org/openrewrite/rewrite#org.openrewrite.rewrite.gradle.plugin/6.11.2": {
-+   "pom": "sha256-bWFob6WyvE+GbjsVgCm5iv3ZYtn6iw3k5xG+e10m4H4="
++  "org/jetbrains/kotlin#kotlin-gradle-plugin/1.4.31": {
++   "jar": "sha256-/MsDW9vopXkf6e2zvUknrFByoMf9/UzFWDukRv8dfc8=",
++   "pom": "sha256-UQ2wwA85guaiBXihK97GuNB7d8Mdag2amJJw1Jl71kQ="
++  },
++  "org/jetbrains/kotlin#kotlin-reflect/1.4.31": {
++   "jar": "sha256-kfrQtCl0p9WBHjCmHwVwbhdrFEI1cXxt5+geOngQKPI=",
++   "pom": "sha256-jkm6uEPdhV8xXIfjkMUpqcojkSHYv/uFs6z6L2BgNpc="
++  },
++  "org/jetbrains/kotlin#kotlin-script-runtime/1.4.31": {
++   "jar": "sha256-t/j6k4MVJ2wTV7xr+VUDTUZ+20JCuxKjlscPNqxI0/k=",
++   "pom": "sha256-BnvN9hLIGnhfkdeSR4VpM6ulX9gUEAk8US6Qp+VOs4c="
++  },
++  "org/jetbrains/kotlin#kotlin-scripting-common/1.4.31": {
++   "jar": "sha256-7Gb0SktBsyUsvAkcnXwJa8i7WaIRGCt913xmlPCXfzw=",
++   "pom": "sha256-SZt/nSwkShmt9lDZOmOKIUYYm555w57W2jok/N1EQOU="
++  },
++  "org/jetbrains/kotlin#kotlin-scripting-compiler-embeddable/1.4.31": {
++   "jar": "sha256-0t+NwkUxRqwnvOwBiQxM9rBNGIZbFtnTFWYcqoc4c5I=",
++   "pom": "sha256-08xMx05y+9GrwJI5/eU/y2DkqAiZqokUfHIqzjN3MRY="
++  },
++  "org/jetbrains/kotlin#kotlin-scripting-compiler-impl-embeddable/1.4.31": {
++   "jar": "sha256-oWYNbJIDA+MEgTI51PjKD/gB8iQl1C3454+twFe6fAY=",
++   "pom": "sha256-v1odNDN3icu4zbwipO9OGBnUod+yoRdRjnRc+PrrBVE="
++  },
++  "org/jetbrains/kotlin#kotlin-scripting-jvm/1.4.31": {
++   "jar": "sha256-/A0P+l0IOsnJS8f4aUmgV+L5cRISs/xyt0X2eLPM/6o=",
++   "pom": "sha256-ZwY1ME+KCaH0smigpfb/klIwc7DNootBdASK6tfLHyk="
++  },
++  "org/jetbrains/kotlin#kotlin-stdlib-common/1.4.31": {
++   "jar": "sha256-V5YvRDcadGtnghiggCqHEsYlUgbemmnt4hXjqksERwg=",
++   "pom": "sha256-FYKrEwto/LuJsukVVzwfmfi6O8aP3UUfazYtbFM1MYc="
++  },
++  "org/jetbrains/kotlin#kotlin-stdlib/1.4.31": {
++   "jar": "sha256-dqWZ2IsWforJCHm22qcixq00UrpxTJq6Gb0ZZUS5fxw=",
++   "pom": "sha256-hRnj56xe5wBSfuEEiOtDLxqhBtzN3nwGw7qyWKHdvU4="
++  },
++  "org/jetbrains/kotlin#kotlin-util-io/1.4.31": {
++   "jar": "sha256-742OP5+fXt4dcNPcIXRsiQySCi9APVaeHNW1KIE6XMA=",
++   "pom": "sha256-0JWe1skYAwhX/3VMyTLA44GDawd4IsoChO5uftTyItY="
++  },
++  "org/jetbrains/kotlin#kotlin-util-klib/1.4.31": {
++   "jar": "sha256-K8ihVTz6jLbeitaN50bY+thxQbF3SfCLpQcMaUxr2W0=",
++   "pom": "sha256-4VfHncwf0BzZaSstV21gbs9q8hGHhv6gTa/IBLpm93c="
++  },
++  "org/jetbrains/kotlinx#kotlinx-coroutines-core/1.3.8": {
++   "jar": "sha256-+Mi3SF1KV1445elJRVOdHU7M0yKKGZ4amqCU6MJhdO4=",
++   "pom": "sha256-JP+mW9+32JM0nLLnj7NxSkkN0KnAc3V0S7E26YBIB/0="
++  },
++  "org/ow2#ow2/1.5": {
++   "pom": "sha256-D4obEW52C4/mOJxRuE5LB6cPwRCC1Pk25FO1g91QtDs="
++  },
++  "org/ow2/asm#asm-analysis/9.1": {
++   "jar": "sha256-gaiAQbG4vtpaiplkYJgEbEhwlTgnDEne9oq/8lrDvjQ=",
++   "pom": "sha256-rFRUwRsDQxypUd9x+06GyMTIDfaXn5W3V8rtOrD0cVY="
++  },
++  "org/ow2/asm#asm-commons/9.1": {
++   "jar": "sha256-r8sm3B/BLAxKma2mcJCN2C4Y38SIyvXuklRplrRwwAw=",
++   "pom": "sha256-oPZRsnuK/pwOYS16Ambqy197HHh7xLWsgkXz16EYG38="
++  },
++  "org/ow2/asm#asm-tree/9.1": {
++   "jar": "sha256-/QCvpJ6VlddkYgWwnOy0p3ao/wugby1ZuPe/nHBLSnM=",
++   "pom": "sha256-tqANkgfANUYPgcfXDtQSU/DSFmUr7UX6GjBS/81QuUw="
++  },
++  "org/ow2/asm#asm-util/9.1": {
++   "jar": "sha256-OA4uzRb3zA8adrqboEkXm1dgpXsoKoekxlPK7/LNW9Y=",
++   "pom": "sha256-jd108aHiuTxwnZdtAgXnT7850AVwPJYmpe1cxXTK+88="
++  },
++  "org/ow2/asm#asm/9.1": {
++   "jar": "sha256-zaTeRV+rSP8Ly3xItGOUR9TehZp6/DCglKmG8JNr66I=",
++   "pom": "sha256-xoOpDdaPKxeIy9/EZH6pQF71kls3HBmfj9OdRNPO3o0="
++  },
++  "org/slf4j#slf4j-api/1.7.25": {
++   "jar": "sha256-GMSgCV1cHaa4F1kudnuyPSndL1YK1033X/OWHb3iW3k=",
++   "pom": "sha256-fNnXoLXZPf1GGhSIkbQ1Cc9AOpx/n7SQYNNVTfHIHh4="
++  },
++  "org/slf4j#slf4j-parent/1.7.25": {
++   "pom": "sha256-GPXFISDbA26I1hNviDnIMtB0vdqVx1bG9CkknS21SsY="
 +  },
 +  "org/sonatype/oss#oss-parent/7": {
 +   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
@@ -326,1978 +520,301 @@ index 000000000000..6b510245eb29
 +  }
 + },
 + "https://repo.maven.apache.org/maven2": {
-+  "at/favre/lib#hkdf/1.1.0": {
-+   "jar": "sha256-gexMVudA1EC8lCb6YAyu5Ku26fTO/1dunOznw4F8WgY=",
-+   "pom": "sha256-HCRX381QzRlXEdO38sd7YLFf+8YukrOvxTujzKawfHg="
++  "com/fasterxml#oss-parent/48": {
++   "pom": "sha256-EbuiLYYxgW4JtiOiAHR0U9ZJGmbqyPXAicc9ordJAU8="
 +  },
-+  "com/dlsc#dlsc-maven-parent/1.2.0": {
-+   "pom": "sha256-p8CBi7FQmIk6zmfeQXEziZyrn6ANUKNxDMQFmdaoQyA="
++  "com/fasterxml/jackson#jackson-base/2.14.0": {
++   "pom": "sha256-tZryboho1AOOURYUvXa7t0A2NXOVGWAvEOfaCTFYKw8="
 +  },
-+  "com/dlsc/gemsfx#gemsfx/2.6.0": {
-+   "jar": "sha256-aquYe1ejruKNQJPgtvxrm9RSicErcfs6qiYL//9zk24=",
-+   "pom": "sha256-edvfx3x1xd6lOE8D6aJDizzq1e5ZJBCtls2Q2TzmZ8M="
++  "com/fasterxml/jackson#jackson-base/2.14.1": {
++   "pom": "sha256-GAFdG6y6mhRiWovxlBH1v62C0AYN83snvQLngTLEZ24="
 +  },
-+  "com/dlsc/gemsfx#parent/2.6.0": {
-+   "pom": "sha256-nSHYQq+N0GgUmQ06p5Vtnsu+3BAua3y5Rser3CqNOZ8="
++  "com/fasterxml/jackson#jackson-bom/2.14.0": {
++   "pom": "sha256-SfD44IeIL07MwxErYBt91RKZRyOklDo3oQ7LgHMiZso="
 +  },
-+  "com/dlsc/pickerfx#parent/1.2.0": {
-+   "pom": "sha256-4lUHLdlg6zdXzIFKUCAi2JZ6qsn/65YQVIi1nVn6Bz4="
++  "com/fasterxml/jackson#jackson-bom/2.14.1": {
++   "pom": "sha256-eP35nlBQ/EhfQRfauMzL+2+mxoOF6184oJtlU3HUpsw="
 +  },
-+  "com/dlsc/pickerfx#pickerfx/1.2.0": {
-+   "jar": "sha256-Bb9i2x4nDgVrgCvnEgA2USFljBvuotFqgTGE8H9ZLSU=",
-+   "pom": "sha256-9+Gvj6sKVXhyzq9XmHKtd4E3hsvr15iqGS8QD0BV6VQ="
++  "com/fasterxml/jackson#jackson-parent/2.14": {
++   "pom": "sha256-CQat2FWuOfkjV9Y/SFiJsI/KTEOl/kM1ItdTROB1exk="
 +  },
-+  "com/dlsc/unitfx#unitfx-parent/1.0.10": {
-+   "pom": "sha256-z1bPD/5QLEIs94RW+7gVoiZHEnArhkw4YuLNaubj5wo="
++  "com/fasterxml/jackson/core#jackson-annotations/2.14.1": {
++   "jar": "sha256-0lW0uGP/jscUqPlvpVw0Yh1D27grgtP1dHZJakwJ4ec=",
++   "module": "sha256-JnpoC7csvXUsdreeuQiuDAq+sRT8scIKlnjwN4iYues=",
++   "pom": "sha256-id8WI4ax7eg6iATpCDlw0aYr310caenpkUdhtGf4CIM="
 +  },
-+  "com/dlsc/unitfx#unitfx/1.0.10": {
-+   "jar": "sha256-Sxhrmeu47j3uesKeevLS+/dkeQQ8cj+q1Zaad+WhnBg=",
-+   "pom": "sha256-6v50YYv2uOH3NAVfC75ayZ7hfLkWxfW8AJppE0uCOb8="
++  "com/fasterxml/jackson/core#jackson-core/2.14.1": {
++   "jar": "sha256-ARQYfilrNMkxwb+eWoQVK2K/q30YL1Yj85gtwto15SY=",
++   "module": "sha256-fIuANfkA8/HL2wa4x53CsYsR9q+hOwt0cZzuNJ/0wyk=",
++   "pom": "sha256-dHse68uLbe8o+u7cCSN0jxwVP8aksNjjsLyo3l/aY38="
 +  },
-+  "com/fasterxml#aalto-xml/1.3.2": {
-+   "jar": "sha256-3PLV9FMFbDzoSMr/QXkCG/uDte+zo9d5Qzxb1wl2Bos=",
-+   "pom": "sha256-5G98AijEtoWJ2njFJgySfvR5nydr9g5sGqxDOpjK9hw="
++  "com/fasterxml/jackson/core#jackson-databind/2.14.1": {
++   "jar": "sha256-QjoMgG3ks/petKKGmDBeOjd3xzHhvPobLzo3YMe253M=",
++   "module": "sha256-2BeXfIprCq7aUZ+yp7jcugKzjDwnICT62jLFzOfj08s=",
++   "pom": "sha256-etsj1tdG7c+UbRwGKxmP+aAmwOIrMHuNXXnB4IU4xjU="
 +  },
-+  "com/fasterxml#oss-parent/35": {
-+   "pom": "sha256-r8Be0hBk6srI3jACUwyxkiCL0RTrJIQX2tGIbL9UBW4="
++  "com/fasterxml/jackson/dataformat#jackson-dataformat-toml/2.14.0": {
++   "module": "sha256-CsCosk9G8UO74qeQCyh914XgMRuf7s92MG2Is1aJBl0=",
++   "pom": "sha256-UbvlEh00Ij7Yc8nN6DWTvDl+mCSkknNvv7wuA65QrhA="
 +  },
-+  "com/fasterxml#oss-parent/38": {
-+   "pom": "sha256-yD+PRd/cqNC2s2YcYLP4R4D2cbEuBvka1dHBodH5Zug="
++  "com/fasterxml/jackson/dataformat#jackson-dataformat-toml/2.14.1": {
++   "jar": "sha256-EwRbLsSlXKVS8JF5N83Qt7rp1a5AnJVfbw0We5HIYkE=",
++   "module": "sha256-fYt0DCgjZAjWkDDdCewOQgy08dBIZEhM/muNxnJro8g=",
++   "pom": "sha256-k3qvGFoaW0g5TmkQusBVM+iPu8ICREy5aZ2D4BpNprc="
 +  },
-+  "com/fasterxml#oss-parent/43": {
-+   "pom": "sha256-5VhcwcNwebLjgXqJl5RXNvFYgxhE1Z0OTTpFsnYR+SY="
++  "com/fasterxml/jackson/dataformat#jackson-dataformats-text/2.14.0": {
++   "pom": "sha256-6tGzXPQ8iianI2wDCKi/w+5InCkyiOBRPqvLXnIyS4o="
 +  },
-+  "com/fasterxml#oss-parent/44": {
-+   "pom": "sha256-PplVTpaDtHlO11OM10Rsk4wZtswb8F+dFIBzkGuQ/iI="
-+  },
-+  "com/fasterxml#oss-parent/50": {
-+   "pom": "sha256-9dpV3XuI+xcMRoAdF3dKZS+y9FgftbHQpfyGqhgrhXc="
-+  },
-+  "com/fasterxml#oss-parent/56": {
-+   "pom": "sha256-/UkfeIV0JBBtLj1gW815m1PTGlZc3IaEY8p+h120WlA="
-+  },
-+  "com/fasterxml#oss-parent/58": {
-+   "pom": "sha256-VnDmrBxN3MnUE8+HmXpdou+qTSq+Q5Njr57xAqCgnkA="
-+  },
-+  "com/fasterxml/jackson#jackson-base/2.16.1": {
-+   "pom": "sha256-jiOFFhGXyf4S3JlltMi1fz0QMhdRIgW1tgudxnW86o0="
-+  },
-+  "com/fasterxml/jackson#jackson-base/2.17.0": {
-+   "pom": "sha256-w9lEq1Kiy2/0VJ3O6wTUIajeYyo8yl3UVPq8f1KsMeI="
-+  },
-+  "com/fasterxml/jackson#jackson-bom/2.13.4.20221013": {
-+   "pom": "sha256-y2P4/5jHzL5THjdkviyR0nW4/P4pcs1nqn8KeBojmjY="
-+  },
-+  "com/fasterxml/jackson#jackson-bom/2.16.1": {
-+   "pom": "sha256-adi/myp9QsnPHXCtgr5C9qxv14iRim4ddXkuzcwRegs="
-+  },
-+  "com/fasterxml/jackson#jackson-bom/2.17.0": {
-+   "pom": "sha256-SWSsYtWw5Ne/Vuz4sscC+pkUGCpfwtLnZvTPdoZP0qU="
-+  },
-+  "com/fasterxml/jackson#jackson-parent/2.13": {
-+   "pom": "sha256-K7qJl4Fyrx7/y00UPQmSGj8wgspNzxIrHe2Yv1WyrVc="
-+  },
-+  "com/fasterxml/jackson#jackson-parent/2.16": {
-+   "pom": "sha256-i/YUKBIUiiq/aFCycvCvTD2P8RIe1gTEAvPzjJ5lRqs="
-+  },
-+  "com/fasterxml/jackson#jackson-parent/2.17": {
-+   "pom": "sha256-rubeSpcoOwQOQ/Ta1XXnt0eWzZhNiSdvfsdWc4DIop0="
-+  },
-+  "com/fasterxml/jackson/core#jackson-annotations/2.16.1": {
-+   "jar": "sha256-pHMHceakld03k6Qs24zmvduWx34V9AyY/Y2aeuCecoY=",
-+   "module": "sha256-oBBBBbhXmkrFKxTH+2qLPxPfU9iPT8lCoZrJy/6E9Zo=",
-+   "pom": "sha256-xt/2p4sBSYkppprzZObLeK73LSpFJUuS1klbKhmOwSk="
-+  },
-+  "com/fasterxml/jackson/core#jackson-annotations/2.17.0": {
-+   "jar": "sha256-hWJWmgAdRuhOojgCJX4zyPaLJOtHweDv0TOgNyxRKVk=",
-+   "module": "sha256-RkPjPFKL6kG0/F7A4vivbBzVlQAr4voTzE+pF2JXf7w=",
-+   "pom": "sha256-yHz4sMhDRDpM7E5pp4kTM10OR7FqGdI8IcI4JuCS+Mk="
-+  },
-+  "com/fasterxml/jackson/core#jackson-core/2.16.1": {
-+   "jar": "sha256-9fjvkGCeZP7ILrkI5JfcfYGy65g/5Qm4cCkqGTzeTfs=",
-+   "module": "sha256-S6CAt7eaIxoJv7AoTCyURJ7OumQzJlWRwe2CDWBzpuI=",
-+   "pom": "sha256-Hu0WEE2ArswTfEH+FuSj/1q5or+ossScV3L+Sl/S5s4="
-+  },
-+  "com/fasterxml/jackson/core#jackson-core/2.17.0": {
-+   "jar": "sha256-Vb4TD2poA4CIomGFbE44POeZV6D8GinsshOp79bvQ4k=",
-+   "module": "sha256-PSDo4ew+imyoB/J3vL2UM//DSs27X9PcJIWs8lKXlIc=",
-+   "pom": "sha256-lR2zV/nEmlyId8CJYMSoroa9jJqohwYmZL0E96/+6pU="
-+  },
-+  "com/fasterxml/jackson/core#jackson-databind/2.16.1": {
-+   "jar": "sha256-uvio6+6PRe9ozdXi3Tkjs+KWwJN7luwLSAaqOjG8zR0=",
-+   "module": "sha256-tDy1vynzVFuW6QV0jyU5FpXGIHEwMnxFGT/R3DdI2f8=",
-+   "pom": "sha256-fIprQo6kaI0BIGlWzMr7I6ySj8adcXp2vdd0M0jSjbg="
-+  },
-+  "com/fasterxml/jackson/core#jackson-databind/2.17.0": {
-+   "jar": "sha256-0O1bVMsbC7sIKOJM51KkOgBtwYizTjpK4yOKzHtjdBg=",
-+   "module": "sha256-fHs6Ikpqvls4uhoi/kVMCyVh80uyfnI8FwkluK0Akhs=",
-+   "pom": "sha256-itZM7RCQyt5O90sVYbmWOkUeM/Sc8/oCp4y7LaCvzxc="
-+  },
-+  "com/fasterxml/jackson/dataformat#jackson-dataformat-csv/2.16.1": {
-+   "jar": "sha256-7aBbHqTiDzaafnPVGbA8SFSX7HzJJDYiaPBvvXr3ob0=",
-+   "module": "sha256-wlMG3ZnsfpOimIdHqKgy+8UNxwm8NDxyzndbzQ8/h3U=",
-+   "pom": "sha256-nsHgPUHXk2//3LgE0sHQXCyDul7npvXYWwm0PkmH9Fs="
-+  },
-+  "com/fasterxml/jackson/dataformat#jackson-dataformat-smile/2.16.1": {
-+   "jar": "sha256-N2d0Ty435uZyw6mBdOaFZ5B9GOpcRRsgOhnnsK2TQ1Q=",
-+   "module": "sha256-Gstdx7Rb/kYEdBemRyijrWm2FsdTIcFpwGPD0CvhK0I=",
-+   "pom": "sha256-vWoXuvgb1M2uGZBp+MoPm7JGwV3YtkzsdDIBxtz+9qk="
-+  },
-+  "com/fasterxml/jackson/dataformat#jackson-dataformat-xml/2.16.1": {
-+   "jar": "sha256-uOc/oXHRJ2gyq78g67TfWX43dAX4de05gIzumsyj06w=",
-+   "module": "sha256-1w5SJRr2K5qfp47uA3tqJu4ZmTAphVNh8+EQKN5aR68=",
-+   "pom": "sha256-khKEVzDdd22UE76t2JQRSQ9UG4/a7wMdIL380dRH0uA="
-+  },
-+  "com/fasterxml/jackson/dataformat#jackson-dataformat-yaml/2.17.0": {
-+   "jar": "sha256-RrZazgNrAXQ3ELz8nn8EHt7S/IK6DT2D4ZsyyBjBi0w=",
-+   "module": "sha256-IT9a3fdRMt9CITThwUAswirxt0EiJfk/f1TuDlrt0Jc=",
-+   "pom": "sha256-eGjm/vOpdpC6N9WO4lfw5PejOaU1BHPwhI5scuRh2Mk="
-+  },
-+  "com/fasterxml/jackson/dataformat#jackson-dataformats-binary/2.16.1": {
-+   "pom": "sha256-2o7LvtR1bqPGKjNOR734F+omCJ8l2otbxdxcKZ6YCSs="
-+  },
-+  "com/fasterxml/jackson/dataformat#jackson-dataformats-text/2.16.1": {
-+   "pom": "sha256-1DusfWR8CD8XI4P8YinkAOSJY6TuCfTqD2LZAySVvJQ="
-+  },
-+  "com/fasterxml/jackson/dataformat#jackson-dataformats-text/2.17.0": {
-+   "pom": "sha256-xjxXKeuXzo1Qwi/kmg09d/89qYr4WHk4qeES3dGthQI="
-+  },
-+  "com/fasterxml/jackson/datatype#jackson-datatype-jdk8/2.16.1": {
-+   "jar": "sha256-qapcgPjdp3rY8DUApcAhq/cgrNYKrk4pOp6MKIXW3Cs=",
-+   "module": "sha256-ixUB9M569HwUmHZVBPzhXhaUduYJr1DnxpxmLMPk+ZI=",
-+   "pom": "sha256-8s/ApppgZcY1xfzBr2GTy/HQqrqljrTK2k0u1lrGFBU="
-+  },
-+  "com/fasterxml/jackson/datatype#jackson-datatype-jsr310/2.16.1": {
-+   "jar": "sha256-YoGXBoKo2j3brFS7IDybrfHCb1B/PsqkjvEDGFebya0=",
-+   "module": "sha256-kUcpUsDym3P6oCNeMXzrabXy+we+thRESrukR2sK+Yw=",
-+   "pom": "sha256-yd4rhj3RPkYjfRhcHmYEmE9uY0cYWeoNot/E6fLwj/E="
-+  },
-+  "com/fasterxml/jackson/datatype#jackson-datatype-jsr310/2.17.0": {
-+   "jar": "sha256-lOovIk42YywC2x5mgSfDAYysuFmvwV3fb0xYWRepM5Y=",
-+   "module": "sha256-DXg7+bYOzm6sjx8tuukW4HsxVYQX9y/OPkqrL4yW1MM=",
-+   "pom": "sha256-amzpD+KlIb5thcfoIh9k0eP4jxwaDwl67LZXRLFdypk="
-+  },
-+  "com/fasterxml/jackson/module#jackson-module-jaxb-annotations/2.16.1": {
-+   "jar": "sha256-YJYSSYlrXkm+pFZex7hgEA/zhyruHY5Bat4vgS8/yjY=",
-+   "module": "sha256-0pECVhl8P5iyv7Lk9OGSDyjab+Xe2ng/1FXeMZ7QMfI=",
-+   "pom": "sha256-zdtENElgsf6mNk1EYmApfXTO3fDhL2NjmWP0ci83HQQ="
-+  },
-+  "com/fasterxml/jackson/module#jackson-module-parameter-names/2.16.1": {
-+   "jar": "sha256-mzM+fmkFOAf0Kp2S/B5dpAWTjsxGgxRrix65xpZ/6o4=",
-+   "module": "sha256-WY9Np7a+PbFBVD4KBS25ZROVBDlrxP/Sy41H4XKzLuM=",
-+   "pom": "sha256-D2U6eU8WV+XpMaADp6NLfP+xlbXv07OcqfrEh0yPcsU="
-+  },
-+  "com/fasterxml/jackson/module#jackson-modules-base/2.16.1": {
-+   "pom": "sha256-iv0eHmPCIXlw+WhHArnWX1F7ctlKxmUgFB3j7WgfAtM="
-+  },
-+  "com/fasterxml/jackson/module#jackson-modules-java8/2.16.1": {
-+   "pom": "sha256-GIciU1hZ78rlq3XDBi3DLg3ejh6qbBgh9ZBSxCA8RKU="
-+  },
-+  "com/fasterxml/jackson/module#jackson-modules-java8/2.17.0": {
-+   "pom": "sha256-3AfGDsVkRInNBomkZKm5ap3V9qP7WePRyjPUbR2iv08="
-+  },
-+  "com/fasterxml/woodstox#woodstox-core/6.5.1": {
-+   "jar": "sha256-ySjWBmXGQV+xw5d1z5XPxE9/RYDPWrAbHDgOv/12iH8=",
-+   "pom": "sha256-SDllThaxcU509Rq8s3jYNWgUq49NUnPR3S8c6KOQrdw="
-+  },
-+  "com/github/ben-manes/caffeine#caffeine/2.9.3": {
-+   "jar": "sha256-Hgp7vvHdeRZTFD8/BdDkiZNL9UgeWKh8nmGc1Gtocps=",
-+   "module": "sha256-J9/TStZlaZDTxzF2NEsJkfLIJwn6swcJs93qj6MAMHA=",
-+   "pom": "sha256-b6TxwQGSgG+O8FtdS+e9n1zli4dvZDZNTpDD/AkjI9w="
-+  },
-+  "com/github/docker-java#docker-java-api/3.3.6": {
-+   "jar": "sha256-OoHkFFKR//tn68dcDhmlZBaTPpEtjyF8N4lAQk0jKbE=",
-+   "pom": "sha256-XeM/4+u6ofcEmOMLFKkS2eD1eZpIGhevE10a5snqmyk="
-+  },
-+  "com/github/docker-java#docker-java-parent/3.3.6": {
-+   "pom": "sha256-jdqBOGg4fuv3fOS/85xmT8ggtSDUHTOksZByq9bLWnI="
-+  },
-+  "com/github/docker-java#docker-java-transport-zerodep/3.3.6": {
-+   "jar": "sha256-/f1MfYHq+GWebOa9u5hiKGGdnHtlTb1chavQRPHeAzA=",
-+   "pom": "sha256-D7UCE9aHUCOHnIts1pH1ZR5ynFBiSXipDrmhQYq8Tpc="
-+  },
-+  "com/github/docker-java#docker-java-transport/3.3.6": {
-+   "jar": "sha256-MhUpuq96t/UMPppW83ttvNnvSgothGYRDiAqbgf4hZg=",
-+   "pom": "sha256-8HHKdfDnP5fCS/rKO+385yPOEa2FEk3I0eGDBv7T0qQ="
-+  },
-+  "com/github/hypfvieh#dbus-java-core/4.2.1": {
-+   "jar": "sha256-Onuf1UOhvpTemQCcNqwYA/CNbRI1dwbI9QQIVTFUadE=",
-+   "pom": "sha256-IXRgXAmRRZPObYk10FKvENIo1SuN2V1IYRhnE1zsjIY="
-+  },
-+  "com/github/hypfvieh#dbus-java-parent/4.2.1": {
-+   "pom": "sha256-eeJ6xZ6OgExWBdEMu45x2CHxorciTuc4B4LcV14Cdds="
-+  },
-+  "com/github/hypfvieh#dbus-java-transport-native-unixsocket/4.2.1": {
-+   "jar": "sha256-u2fem9CBSBI7kYRY78eAVRRr1a4VOEh89KAY3Q9kSDc=",
-+   "pom": "sha256-MnkIfkz4UMIYm8dSl7nnBVBSgRC+ML6Nb/eFxmGVpkU="
-+  },
-+  "com/github/javakeyring#java-keyring-parent/1.0.4": {
-+   "pom": "sha256-bByWW9rbWaDYGa9MtdDFiZ2GBt6bgtgRt9NWcGxTv0k="
-+  },
-+  "com/github/javakeyring#java-keyring/1.0.4": {
-+   "jar": "sha256-7c0NsZ5aIWJl2gNGFbi+8TgBaNSJFT85CtxIRJPJqlo=",
-+   "pom": "sha256-/wQyxT//a1/dcnAG08orA7lEUjl7g4+PFUby92u0OSM="
-+  },
-+  "com/github/tomtung#latex2unicode_2.13/0.3.2": {
-+   "jar": "sha256-sOJRyPXdNuZ1TOunDNRjBZ4pfgy9Iw3Jcc/bG1BY89Q=",
-+   "pom": "sha256-wRAxRUgycqScz7gHpv5MuKR31ENvyQT2kRoLUEvieAo="
-+  },
-+  "com/github/vatbub#mslinks/1.0.6.2": {
-+   "jar": "sha256-ue5zrbUjLnWQDg//nc7Cbzj+puROqxPbbudzEh9oRCA=",
-+   "pom": "sha256-hdVzY9II1Vxt0ZWTsws8qLZIAW3h2/sNsfcEz9dxNzU="
-+  },
-+  "com/github/weisj#jsvg/1.2.0": {
-+   "jar": "sha256-kS832F3qr1t0dwD1vTdhqTsUpRYZAOdDbP84a2F2EYo=",
-+   "pom": "sha256-L1qCkk25xJTbGD3ukkL1S2/TI6/bd0oX5GMlHfPle2A="
++  "com/fasterxml/jackson/dataformat#jackson-dataformats-text/2.14.1": {
++   "pom": "sha256-+jI/nD8sJtfMzU4hNgkQRRVNRdwcFmHU+HakcfVix1k="
 +  },
 +  "com/google/code/findbugs#jsr305/3.0.2": {
 +   "jar": "sha256-dmrSoHg/JoeWLIrXTO7MOKKLn3Ki0IXuQ4t4E+ko0Mc=",
 +   "pom": "sha256-GYidvfGyVLJgGl7mRbgUepdGRIgil2hMeYr+XWPXjf4="
 +  },
-+  "com/google/code/gson#gson-parent/2.10": {
-+   "pom": "sha256-+1OsCwbBkRbKYaw0S03+inwpzE+Bs1POiJSTpQOQBPs="
++  "com/google/protobuf#protobuf-bom/3.21.11": {
++   "pom": "sha256-b8t65uskGL00Pp3E4ED3nFk+9W957j0NKiEZzk/nr7Q="
 +  },
-+  "com/google/code/gson#gson/2.10": {
-+   "jar": "sha256-DN0WPONZiiD8BO7nGxQLJPbyo7NfCkmdu92YUug/v68=",
-+   "pom": "sha256-rGnZ8lQmDK6rOZjqrWDzVVmcJRIeGVFWv9/8ijVfxr0="
++  "com/google/protobuf#protobuf-bom/3.21.12": {
++   "pom": "sha256-O72GqUBXpnHmPVX532EsZBlz1ecNba4qtFYk/xrfUcU="
 +  },
-+  "com/google/errorprone#error_prone_annotations/2.10.0": {
-+   "jar": "sha256-oknU0l37htQebIL8M131gBifDJ/uq9xTIz/B5QYHJKE=",
-+   "pom": "sha256-1oDcn1eKd6bc2ZKywyUOsWinIUzyf48MrB8GUmcQwMw="
++  "com/google/protobuf#protobuf-javalite/3.21.11": {
++   "jar": "sha256-2HsppVT9lD3WH0lPJjeyDeKI27EsS87oXp/k4q2JRFM=",
++   "pom": "sha256-RnCf68zs39yLZXU+9Bs5E7cPC2Ipu7U5XYCYXtziW/U="
 +  },
-+  "com/google/errorprone#error_prone_annotations/2.26.1": {
-+   "jar": "sha256-3iXy2aIVZSm9dl9R2O/fwN+nMB4E77nMdbfxDPXQ4Ps=",
-+   "pom": "sha256-rqfpkeLf3LR/X71QhYdTX3gCvLni/C1Ou1C+QbaE2p8="
++  "com/google/protobuf#protobuf-javalite/3.21.12": {
++   "jar": "sha256-z2eKs/vJkvS0ZUqGwDVXwhkE1jUgK2doj8suykQsLUA=",
++   "pom": "sha256-JX9QiTSYkVb912RUQ9uf4lbX06pEx93oMCfYHW6MutQ="
 +  },
-+  "com/google/errorprone#error_prone_parent/2.10.0": {
-+   "pom": "sha256-B4kah8SQ+QDBIJe+6V7By24HHIp9+BBmY4fgx3Lwifo="
++  "com/google/protobuf#protobuf-parent/3.21.11": {
++   "pom": "sha256-kZpCn8dl43GYT5jpgoEcn6jMTqxgt0tEJM/NgMruCG8="
 +  },
-+  "com/google/errorprone#error_prone_parent/2.26.1": {
-+   "pom": "sha256-SmrQDTGwpa3Nmk9gUGXVtEX65KBMv4J+XRrBB34vgU0="
++  "com/google/protobuf#protobuf-parent/3.21.12": {
++   "pom": "sha256-fj44jW/7fyDmb/JfRbk3i0Igt7L9Jh9rO8IGs9/4u8g="
 +  },
-+  "com/google/guava#failureaccess/1.0.2": {
-+   "jar": "sha256-io+Bz5s1nj9t+mkaHndphcBh7y8iPJssgHU+G0WOgGQ=",
-+   "pom": "sha256-GevG9L207bs9B7bumU+Ea1TvKVWCqbVjRxn/qfMdA7I="
++  "com/googlecode/libphonenumber#libphonenumber-parent/8.12.54": {
++   "pom": "sha256-MzfHf0YxCWHoxuXPv4zgRDIXpDNqhqRneipt5U8mqHo="
 +  },
-+  "com/google/guava#guava-parent/26.0-android": {
-+   "pom": "sha256-+GmKtGypls6InBr8jKTyXrisawNNyJjUWDdCNgAWzAQ="
++  "com/googlecode/libphonenumber#libphonenumber/8.12.54": {
++   "jar": "sha256-sjeB0pk7ailmUzsvWOEfM5L8FB+J6NVYNdo4Nl3guuk=",
++   "pom": "sha256-/SZ9HcfjYSkf+MEAbrBvTv2isfEt/jhTXZVf/sDBl/E="
 +  },
-+  "com/google/guava#guava-parent/33.1.0-jre": {
-+   "pom": "sha256-D73wcsyo4Fa6MVQrt18MFJCRRABYbUukIuz8fR38ecY="
++  "com/kohlschutter#kohlschutter-parent-multirelease/1.5.1": {
++   "pom": "sha256-m8IGSgNZlu+KoTo39gEtr+wrj7Ixf0gK0vYOcUu/BTM="
 +  },
-+  "com/google/guava#guava/33.1.0-jre": {
-+   "jar": "sha256-NGrsDrjImHNgyKJk5w/xDC+6dgRG6yfoqwfnjnh6df4=",
-+   "module": "sha256-6qUNmCgORsANUYq/FUgp3pm1lm0bb+KLffHVvZB+dKg=",
-+   "pom": "sha256-VXQa0W+Yzubm3Ard3UOAacxeP/KaJuMXXU/qKHaSVLc="
++  "com/kohlschutter#kohlschutter-parent/1.5.1": {
++   "pom": "sha256-QOM4M3T7g/qqpHW7scFy920D5DLYbpgsnfTO+ZQDh40="
 +  },
-+  "com/google/guava#listenablefuture/9999.0-empty-to-avoid-conflict-with-guava": {
-+   "jar": "sha256-s3KgN9QjCqV/vv/e8w/WEj+cDC24XQrO0AyRuXTzP5k=",
-+   "pom": "sha256-GNSx2yYVPU5VB5zh92ux/gXNuGLvmVSojLzE/zi4Z5s="
++  "com/kohlschutter/junixsocket#junixsocket-common/2.6.1": {
++   "jar": "sha256-k9Eg4tSd31v97oJYdi/IdLJsZX8Cf41szBoFUVa/zeE=",
++   "pom": "sha256-RRjCFVtlyk9jbQJRRBK1kIFdbAsYKMsV8vUlXcA2Qzo="
 +  },
-+  "com/google/j2objc#j2objc-annotations/3.0.0": {
-+   "jar": "sha256-iCQVc0Z93KRP/U10qgTCu/0Rv3wX4MNCyUyd56cKfGQ=",
-+   "pom": "sha256-I7PQOeForYndEUaY5t1744P0osV3uId9gsc6ZRXnShc="
++  "com/kohlschutter/junixsocket#junixsocket-native-common/2.6.1": {
++   "jar": "sha256-Yfu9bP0rbfZcDnsZsW/091XWyx0zO1ZvQoZAfxLxhnA=",
++   "pom": "sha256-t4zAQTztX2+M2jYiG5Yg0Bq4PPJMlwN2vEqH31S4jAQ="
 +  },
-+  "com/googlecode/javaewah#JavaEWAH/1.2.3": {
-+   "jar": "sha256-1lImlJcTxMYaeE9BxRFn57Axb5N2Q5jrup5DNrPZVMI=",
-+   "pom": "sha256-5O1sZpYgNm+ZOSBln+CsfLyD11PbwNwOseUplzr5byM="
++  "com/kohlschutter/junixsocket#junixsocket/2.6.1": {
++   "pom": "sha256-crOETfvf8/Nc6WPPHBro4cxJa/SoJMYFYb6QQvVHtfQ="
 +  },
-+  "com/googlecode/plist#dd-plist/1.28": {
-+   "jar": "sha256-iO2Ocw9zhil0hRdsQ4cUbGkUo4wOWPwpbooBzcO2IeE=",
-+   "pom": "sha256-64AZrY6Ql2ztM0sYOyPxPxnQi9uuteSrKEpFoos4aIs="
++  "com/squareup/okhttp3#logging-interceptor/4.10.0": {
++   "jar": "sha256-JzuiGGNsNPegkcBZ0VlgBUPgPqi+7yxfxWUltHOWFg4=",
++   "module": "sha256-/MsMrtTFnKXjEketzz+Zu9FeWn8NI8me4UbeMd0BhSI=",
++   "pom": "sha256-t/v3nfpIMFDEygZTdhoh0A1YWBkVUHo9nVGctmJgv98="
 +  },
-+  "com/h2database#h2-mvstore/2.2.224": {
-+   "jar": "sha256-EMeCk8sHu+6zewzCyRmnkJ6VyeTu8EZ/Ib+WGySSIUw=",
-+   "pom": "sha256-csQffdVNSrUhROTkmFBYBJZfpifX6UYnqjN8RUtD9KY="
++  "com/squareup/okhttp3#okhttp/4.10.0": {
++   "jar": "sha256-dYDxT6FpEgbjcIGtP5IGOxYDsyjaC7MW8v7wLgVi5+w=",
++   "module": "sha256-bDBwggtZH17IwpSEl7Wmt0L0krcVvKz0t1EVs6j/qxU=",
++   "pom": "sha256-x/kgsofIOOHYHipj+Gd7svqZE3BYorEeZTWv3pyBoOU="
 +  },
-+  "com/ibm/icu#icu4j/72.1": {
-+   "jar": "sha256-PfVyskCmjRO1zXeK0jk+iF0mQRQ0zY8JisWYfqLmTOM=",
-+   "pom": "sha256-Pe8rKa9KGa2AXLFTBWklqJqQP5L77hre4S7S/BTETug="
++  "com/squareup/okio#okio-jvm/3.2.0": {
++   "jar": "sha256-tkK670xXAFXeTLPRZnsrFtztkB/4BmNFoGNpGqBgJaQ=",
++   "module": "sha256-p3jzkIXtar/NaHESmGxjhapXrC2IQLIdlGs8IJXzDqQ=",
++   "pom": "sha256-XEUflKdr6oYbbvK/hOj1cgBUWWjIZVWr3+0Tx8otSJ0="
 +  },
-+  "com/konghq#unirest-java-parent/3.14.5": {
-+   "pom": "sha256-LMc4Plsi7+Umtd0r7KhgCYl2G4jebQffDBf+a7UPJ8A="
++  "com/squareup/okio#okio/3.2.0": {
++   "module": "sha256-aB9c7BcN5FuVST6e5wWGjrNa34mO4G+W4i0ZclDBsQQ=",
++   "pom": "sha256-i0b1jZua6xF4Nh1YpoZfTa1mWTDF/3tV4LqmHvOpcqE="
 +  },
-+  "com/konghq#unirest-java/3.14.5": {
-+   "jar": "sha256-8MwzkiHp51loG9FDX1kY9GC+rexHRcJ6hxmvbaJtReU=",
-+   "pom": "sha256-qIJBno0orj+m1wqfldT6jQH4IicdBcI1egKu6r6v6pE="
++  "info/picocli#picocli/4.7.0": {
++   "jar": "sha256-P2/7EM6FPvL2+TS0Z8zBPJwXCLTYOhpWZP2wfgeOjhw=",
++   "pom": "sha256-TeCd0zhFd9Vzo9lP85jNe4SUbEJkDzhSva2X9yl0YXQ="
 +  },
-+  "com/oracle/ojdbc#ojdbc10/19.3.0.0": {
-+   "jar": "sha256-+iJonNP7sDf07IZBJevngyXzgR/FDPGUxr1w/n5RRWg=",
-+   "pom": "sha256-pfJtJo9fU2k9CvaVIXdzZ1/ktv5lXFVm+gZihXltP9Y="
++  "io/prometheus#parent/0.16.0": {
++   "pom": "sha256-citVEZCXsE1xFHnftg3VSye1kgoa63cCAnxEohX/xZY="
 +  },
-+  "com/oracle/ojdbc#ons/19.3.0.0": {
-+   "jar": "sha256-bj8kNwBxbE+i6d36oIyTlK1v2jpkDTvvA5Qfe1c9+dc=",
-+   "pom": "sha256-iS3lC3HfR+jb7pTomhpPLDYC+7rk/LFu+sxtdq6LnlI="
++  "io/prometheus#simpleclient/0.16.0": {
++   "jar": "sha256-IsN08jf3vE/bHw7C2jecC6AOaa0v/otq3lQ9cwYtN38=",
++   "pom": "sha256-/sCA0HqxWHXZccSugflR2mG1z/mZHPUOUwuo/KR3CXM="
 +  },
-+  "com/oracle/ojdbc#osdt_cert/19.3.0.0": {
-+   "jar": "sha256-+qDMpZTTVNW7H16sPa+hVoOHonV2gTqb1yPW/YdEvow=",
-+   "pom": "sha256-7BCuWrL03nbJmeAWpivQ4f49t9YwMLE1FQ6/ZzOWuog="
++  "io/prometheus#simpleclient_common/0.16.0": {
++   "jar": "sha256-66bsJs5+QMu4cl4F+4Mkep9PRJRbnnUi4zdd3me58Fk=",
++   "pom": "sha256-d/ARCc4VB710Q+InJzdnSydST6rLDcuW47jt4LarnrY="
 +  },
-+  "com/oracle/ojdbc#osdt_core/19.3.0.0": {
-+   "jar": "sha256-x6kMB6Euc9A8Ht1qAuaZABIT5pj+D1IloncczUarC2M=",
-+   "pom": "sha256-8ydgabF5+h8t8AXptZtyzyQp2Sfcke7yDKOuMEGKeZw="
++  "io/prometheus#simpleclient_hotspot/0.16.0": {
++   "jar": "sha256-E08VbP60TL04ZAZYBu9dtVQ8aK9XjR1+5ZKD4umFP3M=",
++   "pom": "sha256-0haTfecjEg+3pMiLksW+oZEa+4i6dtDUjxdprYW2dek="
 +  },
-+  "com/oracle/ojdbc#simplefan/19.3.0.0": {
-+   "jar": "sha256-UTjWWO3/DgEG8FWfaMcvuQ8c00OBSSmVt10AEuqeEvI=",
-+   "pom": "sha256-8kMWnRLNjdURbYO+vsySNSiNGGFySLkjOa3FIX/W5wE="
++  "io/prometheus#simpleclient_httpserver/0.16.0": {
++   "jar": "sha256-yrh94QtqR0FRzO68O2NDKalz/7YCzm7+8sD9l6kDZcg=",
++   "pom": "sha256-PGR/1vVhohsZ7ZcdBBn9Ri2fg/k0e8ChBaHCie6qqsQ="
 +  },
-+  "com/oracle/ojdbc#ucp/19.3.0.0": {
-+   "jar": "sha256-I9jevkCnZN901e2n6MHOmywZCjT3OcpNdR6qlBFNMcw=",
-+   "pom": "sha256-+SvQTVeVmp5ZlqjFSYluZRJ5ucW5VAE2EMpjN1zbItU="
++  "io/prometheus#simpleclient_tracer/0.16.0": {
++   "pom": "sha256-OBK7IrlfgbTDRg6eTnXDunL6ReRDqfzlMghCqr0OmcI="
 +  },
-+  "com/puppycrawl/tools#checkstyle/10.15.0": {
-+   "jar": "sha256-RI7oAzg3HwsbSuEhPw7bJI0rYEJnpb75l+ARDVxP8aE=",
-+   "pom": "sha256-UMoBscqFa2DqEzp9dA2RLUYqIhTpjpCzkBU5hf14K1A="
++  "io/prometheus#simpleclient_tracer_common/0.16.0": {
++   "jar": "sha256-6Ep4SsjiTxgu5i2oC2tcgUB3S3W/pL+cw9O4OQ22JfY=",
++   "pom": "sha256-X5AHXOz80RKB3pzLSJaNEhKyRnDWhP/IQEQaUq6HXv8="
 +  },
-+  "com/salesforce/maven#MavenBase/1.0.19": {
-+   "pom": "sha256-K6DjALx2Etaz4MDWYiw7Jv0M1s2s2JmuRWsyaw6F8c8="
++  "io/prometheus#simpleclient_tracer_otel/0.16.0": {
++   "jar": "sha256-oqhMWb7zeWu3+cbyrot96LkFMT7ygYCsPef/Yd1o3z8=",
++   "pom": "sha256-frl58dwz6L5OWtFDDlQJcYpBeDwmd5qzEFJg9rQ20EY="
 +  },
-+  "com/salesforce/maven#MavenParent/1.0.19": {
-+   "pom": "sha256-3OlrnKlw7dinNuI9yiDal9CakdYh1mzNzGylQAdehoU="
++  "io/prometheus#simpleclient_tracer_otel_agent/0.16.0": {
++   "jar": "sha256-etK7QN90p3LZ9URaPQNXm0nWs3pH1ekPbPP1ns9BrQY=",
++   "pom": "sha256-VSj4WIQ1SulNm8BnR+f1iS0JLAtVBVrnBWZo6gyhznw="
 +  },
-+  "com/squareup/okhttp3#okhttp/3.12.0": {
-+   "jar": "sha256-cXh/LFmeBEHHpEE5g7/dk9QLVuG63F4EE9akxIW6PzU=",
-+   "pom": "sha256-mklEjyDeMUc8RtcixQDFXhIPp4mCm7Sv3Aa7syzOqag="
++  "io/reactivex/rxjava3#rxjava/3.0.13": {
++   "jar": "sha256-WYq69x28lw3Qcn5tX094bcmZ31uXLL8mExajLhVbLGk=",
++   "module": "sha256-khiPWj8bL7xUkxB3AKetrnAsHXc8TO02auitkjj2q+g=",
++   "pom": "sha256-yZCmX0c2tGOe0X1nhMqUdtPClRuGUqAKVnbAKHw24OQ="
 +  },
-+  "com/squareup/okhttp3#parent/3.12.0": {
-+   "pom": "sha256-hkeC3bfMW1sPSzZ04ChLv+jVVbXVlozkN+epQvLpDKc="
++  "io/sentry#sentry/6.11.0": {
++   "jar": "sha256-77Huk5ks2xQSGMB71siYkzkvwzzcAaqHZjOuJNc8Wa4=",
++   "pom": "sha256-gOTkmRGslV0gUJp3OFODNyge4TUUFCIslXFpoyfWIfc="
 +  },
-+  "com/squareup/okio#okio-parent/1.15.0": {
-+   "pom": "sha256-NOCaPqKqzXId85lHDQWkeuza2AEmmiEhlf+/nSEFbbI="
++  "org/apache#apache/24": {
++   "pom": "sha256-LpO7q+NBOviaDDv7nmv3Hbyej5+xTMux14vQJ13xxSU="
 +  },
-+  "com/squareup/okio#okio/1.15.0": {
-+   "jar": "sha256-aT+jGafohDMAYCsgQCO3Z08Qbry1d/LdWAchK2YRi9I=",
-+   "pom": "sha256-8cELFIDRq3X7BRoHsnPjfNolJel+Fgfug+aDO3Dhv84="
++  "org/apache/logging#logging-parent/5": {
++   "pom": "sha256-3HYwz4LLMfTUdiFgVCIa/9UldG7pZUEkD0UvcyNwMCI="
 +  },
-+  "com/squareup/retrofit2#parent/2.6.1": {
-+   "pom": "sha256-hrrYjK2fQEK3mI3+nR5e8t6Uh4FK8sPDB6ilhdSmAp4="
++  "org/apache/logging/log4j#log4j-api/2.19.0": {
++   "jar": "sha256-XMskrZ+S52jQvEVtMGGnN5USYt+APgBNLK0Ja3WojWA=",
++   "pom": "sha256-DKkiQ2MurHxkRF8mO+UDBLdaerv7eIXNbIH1cRJ01KU="
 +  },
-+  "com/squareup/retrofit2#retrofit/2.6.1": {
-+   "jar": "sha256-b+36izjQWs9OUt3ku9dK7W2+A0h8XSZ/4Ehteih+lxI=",
-+   "pom": "sha256-6rtyWWf0U2/HGFSh5UW2EBKnbbnxSM/S/rTBLH6a3Xg="
++  "org/apache/logging/log4j#log4j-bom/2.19.0": {
++   "pom": "sha256-jGp6wVCpGKIpBzNf1VZpFHMe14E2l3DVJfZMDQf+h+c="
 +  },
-+  "com/sun/activation#all/1.2.2": {
-+   "pom": "sha256-GXPUmcwsEmSv8tbQUqHHFq5hPQGK4cL2EN1qTRwkV44="
++  "org/apache/logging/log4j#log4j-core/2.19.0": {
++   "jar": "sha256-tKF5b6t7/DbfAVwbQFJFkUeZfo0hWnGZ1x0F+edH5PQ=",
++   "pom": "sha256-c1r8+2E2GCqidn62RZdhr9MrgleR1OCJXqGpSyrbmzk="
 +  },
-+  "com/sun/activation#all/2.0.1": {
-+   "pom": "sha256-ZI1dYrYVP0LxkM7S1ucMHmRCVQyc/rZvvuCWHGYWssw="
-+  },
-+  "com/sun/activation#jakarta.activation/2.0.1": {
-+   "jar": "sha256-ueJLfdbgdJVWLqllMb4xMMltuk144d/Yitu96/QzKHE=",
-+   "pom": "sha256-igaFktsI5oUyBP8LYlowFDjjw26l8a5lur/tIIUCeBo="
-+  },
-+  "com/sun/istack#istack-commons-runtime/4.0.1": {
-+   "jar": "sha256-n5ERX0SThIhvVyvWLIgS7hAEJz1LXIXKxlF5rUwWmQ8=",
-+   "pom": "sha256-OPtqwbPZtUmt8h99yEzRXBu3x1zOtYEm6b0Wy+bd7u8="
-+  },
-+  "com/sun/istack#istack-commons-runtime/4.1.2": {
-+   "jar": "sha256-f9Z5I2H03QD4xWr0ogzswAZt7qSo897Dg0ivI/wilu4=",
-+   "pom": "sha256-EiKikL7dtvbpK8mZvOvDaW/NbXIhWFbSJHJ6e8LcOso="
-+  },
-+  "com/sun/istack#istack-commons-tools/4.0.1": {
-+   "jar": "sha256-NEhuoD6CKWZ9cS4RLhZK3u11NMqBcYuw5lMHK362B4Y=",
-+   "pom": "sha256-doe2Z9DL1OB5n8wqq9N64pJ7ORg4AATZR79eHV172M4="
-+  },
-+  "com/sun/istack#istack-commons/4.0.1": {
-+   "pom": "sha256-zDvPJtQsLgI6SpDkfzMXk+DZR2uvJyetndyLvnNSFsI="
-+  },
-+  "com/sun/istack#istack-commons/4.1.2": {
-+   "pom": "sha256-2Ig+twNkcB2uDjdEnIj9knUResPYYEDonxvj6dR+nJ0="
-+  },
-+  "com/sun/xml/bind#jaxb-bom-ext/3.0.2": {
-+   "pom": "sha256-jUSIUplsdYMRpbs9oecjTGqGefTRO1InWxSp9RevjBA="
-+  },
-+  "com/sun/xml/bind#jaxb-bom-ext/4.0.3": {
-+   "pom": "sha256-SkQftgU/yfRooSve6hy48Efq9kNzA34/BJrUMEJ/0PA="
-+  },
-+  "com/sun/xml/bind/external#relaxng-datatype/3.0.2": {
-+   "jar": "sha256-wYsnDxQPFerIy77dRsx3cn4C92haLi237BIgSZkNFms=",
-+   "pom": "sha256-8jwf3cYFxiEYtS/1SkTfU9CP4ypQSPtWKfn/yZ9bQQI="
-+  },
-+  "com/sun/xml/bind/external#rngom/3.0.2": {
-+   "jar": "sha256-qo64ztOBV2dT3QBxZXliuNjmDmMnYwmmb1TPn4o80xM=",
-+   "pom": "sha256-twSdFXrnU0PYywdBPmPIV4Q9TXsBXokXv0H5S7dP4ro="
-+  },
-+  "com/sun/xml/bind/mvn#jaxb-codemodel-parent/3.0.2": {
-+   "pom": "sha256-sMPbw6G+mLHxcPIoNWNEFzSKK+S0oDwLtNu7hD2Dt2o="
-+  },
-+  "com/sun/xml/bind/mvn#jaxb-external-parent/3.0.2": {
-+   "pom": "sha256-ExwRX0kx+YQ8rtDHeOD0Rb75zr+WvtiZNXh1DoyVYoE="
-+  },
-+  "com/sun/xml/bind/mvn#jaxb-parent/3.0.2": {
-+   "pom": "sha256-HfAhd4Qlf3/Dq0XIzuIU7CBYrnbEH7zZz4OU1emMlnM="
-+  },
-+  "com/sun/xml/bind/mvn#jaxb-parent/4.0.3": {
-+   "pom": "sha256-6WIwlX8fVlh/nP25dKNr7XcH6JYWtakKknss99NHZ28="
-+  },
-+  "com/sun/xml/bind/mvn#jaxb-runtime-parent/3.0.2": {
-+   "pom": "sha256-mFAJ3lm0JVXoj+4X8tRGfYT2widkb4Pm/Bsx80a4690="
-+  },
-+  "com/sun/xml/bind/mvn#jaxb-runtime-parent/4.0.3": {
-+   "pom": "sha256-PjQHp7FdgRMzJfEsVXN8xGeoyhGh5DsTotS9+HBW2no="
-+  },
-+  "com/sun/xml/bind/mvn#jaxb-txw-parent/3.0.2": {
-+   "pom": "sha256-DVq8zIBaLrvyXD8uwbPkLc3rFuqckFuYVnRiAWjBoKs="
-+  },
-+  "com/sun/xml/bind/mvn#jaxb-txw-parent/4.0.3": {
-+   "pom": "sha256-hU4ErXwT/9tlUbKQ6apsCN10JQdTvMgB4HZVB9EYfXw="
-+  },
-+  "com/sun/xml/dtd-parser#dtd-parser/1.4.5": {
-+   "jar": "sha256-pM1q3c7ULi+HDcyhcW9FnaUfBvL+SUMNLRKPFHyOkp0=",
-+   "pom": "sha256-sKYTLhmm4ALSU5VPat87YaJjVvz3f16PzEOpz9senUA="
-+  },
-+  "com/tngtech/archunit#archunit-junit5-api/1.2.1": {
-+   "jar": "sha256-zAxo/vGa3fpBwaGDYIsQdd6+/iueLzzcAfQJYZT2u0g=",
-+   "pom": "sha256-jpvGRO2Ygl/Jv1w/+Shsg2OMODLXAs+TcsZkhhQO3IU="
-+  },
-+  "com/tngtech/archunit#archunit-junit5-engine-api/1.2.1": {
-+   "jar": "sha256-60XLhCUj2ne8DlDQRPvWftuwaEwAjsApGJGzTBSCqPc=",
-+   "pom": "sha256-fBFqW8OgjDIiAIYwBl6aFQH/5GMMYXx53Ljmtp4ySWI="
-+  },
-+  "com/tngtech/archunit#archunit-junit5-engine/1.2.1": {
-+   "jar": "sha256-bGwGyDAtt5rkq9xKpWEPqZURFfaTgbNCy2O3qBmgefQ=",
-+   "pom": "sha256-LW4u2WZKQaaZxS5vbhjZpcojmXAOUjR6f6nAS3IMwDg="
-+  },
-+  "com/tngtech/archunit#archunit/1.2.1": {
-+   "jar": "sha256-eLPLD4NQmPImSlnnkdiF+AitgNJCXvKY3Cz+0DPGueg=",
-+   "pom": "sha256-GA8sOPoquiEKfyUHxdC1B1FghhfbFK/mvS8iqm/lDbU="
-+  },
-+  "com/vladsch/flexmark#flexmark-ext-emoji/0.64.8": {
-+   "jar": "sha256-AS0ttRRjr9hHAmJ+ST/tzkLrfesbrjCd3O/RgasoPL4=",
-+   "pom": "sha256-N1dSYA7KUGOae9HyFnK282sDFbYCoOcKDzoGRZZxQKk="
-+  },
-+  "com/vladsch/flexmark#flexmark-ext-gfm-strikethrough/0.64.8": {
-+   "jar": "sha256-/GytAm+9A2s//QRIJkNgpfG1cnVu80J/8CJxW3/F8cM=",
-+   "pom": "sha256-29iSNA0WNyOaf2bF5SGSELfNQX0f13HOk6llsD9xgog="
-+  },
-+  "com/vladsch/flexmark#flexmark-ext-ins/0.64.8": {
-+   "jar": "sha256-W2G4PDHLC9MnPL8SrtOIe2O4vcbfoXsD7PR5zxzhdr0=",
-+   "pom": "sha256-TPZAzDnlBtzCvF7Sk0ZOiet9u3X8chhlgre2M8ziWyE="
-+  },
-+  "com/vladsch/flexmark#flexmark-ext-superscript/0.64.8": {
-+   "jar": "sha256-RXkzMk0cqfKDvBWhhCd3xt8DhfMY/M6t5N5BYhOV5AI=",
-+   "pom": "sha256-+JfvOutkMsN/uIgBcgUxFtEa84rkcJyQiqcBVM0mGh4="
-+  },
-+  "com/vladsch/flexmark#flexmark-ext-tables/0.64.8": {
-+   "jar": "sha256-zfgtJuES6WrefjcBOK6xaSC34tQR0gxsFcsaz6zR7x8=",
-+   "pom": "sha256-+Lnuh0FZExL8I1PkfMjMbZIud2RInYOrrX0V8zU33PU="
-+  },
-+  "com/vladsch/flexmark#flexmark-ext-wikilink/0.64.8": {
-+   "jar": "sha256-8y73ee77TDuA1b6/PEt61yBvxG4IOlkBz1Hbe0U1/3k=",
-+   "pom": "sha256-Vr+s6mEz9k+F30Ir6iY/9USKNWCxfSIXw8LSvJRPtbo="
-+  },
-+  "com/vladsch/flexmark#flexmark-html2md-converter/0.64.8": {
-+   "jar": "sha256-PySpCo/t1nCPBr5yu8n19SEavEnDXulZGM57C0FlHmI=",
-+   "pom": "sha256-UrrKRFXJePTvC0NK2oOfmHQy9JaQFS7yDkxvHmYb7TA="
-+  },
-+  "com/vladsch/flexmark#flexmark-java/0.64.8": {
-+   "pom": "sha256-QHv3UvN2KqkIxfxNZkuJOZTRt4OqIKKWakP4bBVetDM="
-+  },
-+  "com/vladsch/flexmark#flexmark-jira-converter/0.64.8": {
-+   "jar": "sha256-zMHDqWWaEEt1pTojIenB1M7bBazYZ9Q2bYuOFke9N90=",
-+   "pom": "sha256-aO668VQ27ex78DMIQgcN0iOqcXQcaX17yQKVEdlG4II="
-+  },
-+  "com/vladsch/flexmark#flexmark-util-ast/0.64.8": {
-+   "jar": "sha256-pTQvZExqXzfVAvIlw6DLaZwmNiHILnINnAjrpanzuNM=",
-+   "pom": "sha256-M5IPcD8naQ/qq7CKQ07O8g073bpMbcF9m1EYACUHITM="
-+  },
-+  "com/vladsch/flexmark#flexmark-util-builder/0.64.8": {
-+   "jar": "sha256-r7nIjZ9lJFHnXxqwaa193XkdcS6yEcUdjSqDSUJAh10=",
-+   "pom": "sha256-ERKthdmLh0tJeVT6eySR9AXb4B2kso0x9XVMzFtqL6E="
-+  },
-+  "com/vladsch/flexmark#flexmark-util-collection/0.64.8": {
-+   "jar": "sha256-Ax/wFAjQ9UxiNdsY1FHcbmsVuFmw7B5A/zQpqCN1CCo=",
-+   "pom": "sha256-xHLCQN7mFbkqISQcG0Lzm/44ZYlcMChulWI82UBecms="
-+  },
-+  "com/vladsch/flexmark#flexmark-util-data/0.64.8": {
-+   "jar": "sha256-g861mJqwIFBUvxtCRG9Vy22hTBCqfCvaBdaiUEZw81M=",
-+   "pom": "sha256-26l1Ca96vWwSBNwLP2K0hpzxqON8np1mNW4QqyTkhfE="
-+  },
-+  "com/vladsch/flexmark#flexmark-util-dependency/0.64.8": {
-+   "jar": "sha256-5BrbXoFEaZtht41Q6wBO633oT5DExjYmYJ5s7l6ii0I=",
-+   "pom": "sha256-0EkP+0Tt80pQprn6nrXD3XPT9weOH03oruUhmyIURVY="
-+  },
-+  "com/vladsch/flexmark#flexmark-util-format/0.64.8": {
-+   "jar": "sha256-bJrIdoZHTt8BF7P4ONncs7ll+nK+SZjSF3tZgBNnn3M=",
-+   "pom": "sha256-q+B6AP/rbr+L6DoCzOTSdpHnRUlRvnatteV9qmJiSOE="
-+  },
-+  "com/vladsch/flexmark#flexmark-util-html/0.64.8": {
-+   "jar": "sha256-WxnmUGr/eRPHStclr3wrip8jlY5jJL8HEMWmRaRmMBc=",
-+   "pom": "sha256-QSOT8DUt+GmWg4KaaRDOIX7RtSyaucYZIg1OM9W0n7o="
-+  },
-+  "com/vladsch/flexmark#flexmark-util-misc/0.64.8": {
-+   "jar": "sha256-dEcsqBqQgOUeoaTxHCcImOPWwkLJInX6tH65k4Bsjys=",
-+   "pom": "sha256-7kzBaZZgo0M+YJAy20ar+0yTTlGmP3pYOewfi2qVwOE="
-+  },
-+  "com/vladsch/flexmark#flexmark-util-options/0.64.8": {
-+   "jar": "sha256-JIn0HpyvHZ+AYYM7MRslQDkly7Yx//K4wGkZKATW/Ig=",
-+   "pom": "sha256-GA5DN4dxzcVhlDhgQ8XX9Dsq7EW9N9CJwmYV0As5i2A="
-+  },
-+  "com/vladsch/flexmark#flexmark-util-sequence/0.64.8": {
-+   "jar": "sha256-biKXb+TpuN6U/VKZkeyy15zEgqrZSYU2dHCpO+HYJjE=",
-+   "pom": "sha256-bOq0Eg9oVbt9IeVyDhVuogqWkeURN9ZGj0uQZzUvg+8="
-+  },
-+  "com/vladsch/flexmark#flexmark-util-visitor/0.64.8": {
-+   "jar": "sha256-2bMAKoM6B4xF4TlWizBtqwrBF/+QRsah+eGAwBVFY/w=",
-+   "pom": "sha256-+kWiyg+uR7+nw6GXwiuhe2QiNZhZTDimzlknPlOQwXY="
-+  },
-+  "com/vladsch/flexmark#flexmark-util/0.64.8": {
-+   "jar": "sha256-HiTIkdrJUyu3Ir5xIscCb7R4aMPeNsAkAO7Y6a1TVyc=",
-+   "pom": "sha256-g4Eg9qTozQub7BiGcCnXjxFNV3zcvOppRr65fsmM5/g="
-+  },
-+  "com/vladsch/flexmark#flexmark/0.64.8": {
-+   "jar": "sha256-MTOHjRCPDhlk19Qn83mnQz4bcaRfnzwfq37QrAMB07A=",
-+   "pom": "sha256-wwO7cco5tSiAann47wLaSpTxklt11Bh3ojRNsbwiWpI="
-+  },
-+  "commons-beanutils#commons-beanutils/1.9.4": {
-+   "jar": "sha256-fZOMgXiQKARcCMBl6UvnX8KAUnYg1b1itRnVg4UyNoo=",
-+   "pom": "sha256-w1zKe2HUZ42VeMvAuQG4cXtTmr+SVEQdp4uP5g3gZNA="
-+  },
-+  "commons-cli#commons-cli/1.6.0": {
-+   "jar": "sha256-aeEjcFms1W8PhlTc3gnYoUEu7oKRi+9VZNUfj7J1cRs=",
-+   "pom": "sha256-x3AmC5U07xOUD6CHpbAZasVKZNDc1IXermbErapsF1g="
-+  },
-+  "commons-codec#commons-codec/1.15": {
-+   "jar": "sha256-s+n21jp5AQm/DQVmEfvtHPaQVYJt7+uYlKcTadJG7WM=",
-+   "pom": "sha256-yG7hmKNaNxVIeGD0Gcv2Qufk2ehxR3eUfb5qTjogq1g="
-+  },
-+  "commons-codec#commons-codec/1.16.0": {
-+   "jar": "sha256-VllfsgsLhbyR0NUD2tULt/G5r8Du1d/6bLslkpAASE0=",
-+   "pom": "sha256-bLWVeBnfOTlW/TEaOgw/XuwevEm6Wy0J8/ROYWf6PnQ="
-+  },
-+  "commons-codec#commons-codec/1.16.1": {
-+   "jar": "sha256-7Ie/tV8iy9GyHiGQ7toosrMS7SpDHuSfvcwBgS0EpeQ=",
-+   "pom": "sha256-uCbd2S+dfMZDcaAvoIMMFU1nyYNw6lSi0ZbnLrWQrSg="
-+  },
-+  "commons-collections#commons-collections/3.2.2": {
-+   "jar": "sha256-7urpF5FxRKaKdB1MDf9mqlxcX9hVk/8he87T/Iyng7g=",
-+   "pom": "sha256-1dgfzCiMDYxxHDAgB8raSqmiJu0aES1LqmTLHWMiFws="
-+  },
-+  "commons-digester#commons-digester/2.1": {
-+   "jar": "sha256-4LK5gKhPxlM8XOKR8ZF7MsUH9ivK1kGY//RDaMIZaj0=",
-+   "pom": "sha256-FaWcDnV8bAfD0baJ1zXI46nsVpXWzrapQdQGKrIpAbc="
-+  },
-+  "commons-io#commons-io/2.15.1": {
-+   "jar": "sha256-pYrxLuG2jP0uuwwnyu8WTwhDgaAOyBpIzCdf1+pU4VQ=",
-+   "pom": "sha256-Fxoa+CtnWetXQLO4gJrKgBE96vEVMDby9ERZAd/T+R0="
-+  },
-+  "commons-logging#commons-logging/1.2": {
-+   "jar": "sha256-2t3qHqC+D1aXirMAa4rJKDSv7vvZt+TmMW/KV98PpjY=",
-+   "pom": "sha256-yRq1qlcNhvb9B8wVjsa8LFAIBAKXLukXn+JBAHOfuyA="
-+  },
-+  "commons-validator#commons-validator/1.7": {
-+   "jar": "sha256-TXT0zk+2iyYX7a0Ibfbe/fkzhGfSN30sYuaQOOHE8C8=",
-+   "pom": "sha256-UztBf2dHU/bHn6v7/vlqRj6pw8yj16g/8Ot9dmgpP8k="
-+  },
-+  "de/rototor/jeuclid#jeuclid-core/3.1.11": {
-+   "jar": "sha256-YQbzzUZZnxpEzHn2z937hwY8CpX4z2+Z3g4uUIO/Opk=",
-+   "pom": "sha256-vS3A6dN1Fn8TOTnQdApdXprF/gWGTWGs4RJxfYC4vG4="
-+  },
-+  "de/rototor/jeuclid#jeuclid-parent/3.1.11": {
-+   "pom": "sha256-+T/FFx4EcsyDQLfOyXomFjolaNMpCEQFthjooVF1sNE="
-+  },
-+  "de/rototor/snuggletex#snuggletex-core/1.3.0": {
-+   "jar": "sha256-7w3dJvbdYAa7KBc+GclddBNORETGdloYAG4L05LcKxs=",
-+   "pom": "sha256-5ydOkNQLsH8QV1/YDte8jAhqgRA+HVhMALqxrjKphbs="
-+  },
-+  "de/rototor/snuggletex#snuggletex-jeuclid/1.3.0": {
-+   "jar": "sha256-XALsqU5bJFi/oQuYVVZQ443GGlUauebI5JN0v76dlhk=",
-+   "pom": "sha256-IbGfKgTq1ykaBhEdpQ8OmkmcyOtNY361+AOhCrYhP/I="
-+  },
-+  "de/rototor/snuggletex#snuggletex/1.3.0": {
-+   "pom": "sha256-9oYkdlBlNa7G36UyTmJQk8fYwY47yqx1nvlDDbeK/0Q="
-+  },
-+  "de/sandec#JMemoryBuddy/0.5.1": {
-+   "jar": "sha256-4Exc1XGjH2m7lnM0bQYhA9SPVJ/6wVu/bFyuqBhFOb4=",
-+   "pom": "sha256-2Iq74jW0dpXz85Q9xT1rkh3MJXDqZgw3PuOTc4XL8bE="
-+  },
-+  "de/saxsys#mvvmfx-parent/1.8.0": {
-+   "pom": "sha256-tp0rfN1IaPX4/rFgaV7mvP/PsIf7LYGeXXW7o1AjbJs="
-+  },
-+  "de/saxsys#mvvmfx/1.8.0": {
-+   "jar": "sha256-BCQbjfnK7uHeBTsMRi/m4cLeMXLw6fVCsDh5CsUJHV4=",
-+   "pom": "sha256-mASw53q9WQLcBOAT5LhQETFo2rjEV0kEZNK3XBud9JM="
-+  },
-+  "de/swiesend#secret-service/1.8.1-jdk17": {
-+   "jar": "sha256-A7ouzaiq01ipF9I23oVP10b25szZp0ti98UkdzMwo0Y=",
-+   "pom": "sha256-29pS9ELRHsCI5GAHXeBCgn0JEB93W8IoQoAZAtM3z+Y="
-+  },
-+  "de/undercouch#citeproc-java/3.0.0": {
-+   "jar": "sha256-ah2CFCjGIXZiGS9pLR3sgs25vWTFz7O+R5V+Luo/EPk=",
-+   "module": "sha256-0WU5hgCyIOsiGiDXydX+yX3ZBOO7p5hBVuhfWOv4mbo=",
-+   "pom": "sha256-0LpxAQH7jCteBQxlLPYr+KmZT+6PBv+jzi2BLdkABMk="
-+  },
-+  "dev/failsafe#failsafe-parent/3.3.2": {
-+   "pom": "sha256-52onlGrLqFePJthfAjPMDzlGiw58KYXcbXxs4BBVLYQ="
-+  },
-+  "dev/failsafe#failsafe/3.3.2": {
-+   "jar": "sha256-LF3Ieabax+o6eynXleJ71JuOeQiwXC8+VgU8GdeYUPU=",
-+   "pom": "sha256-elPaR8MAdPlyXIyfzWg8a/gTZ9QnO9+653PzPDR8aCs="
-+  },
-+  "eu/lestard#doc-annotations/0.2": {
-+   "jar": "sha256-Yl5U0tQDYG0hdD/PbYsHJD7yhEQ9pNwvpBKUQX34Glw=",
-+   "pom": "sha256-YT1F0/kGPP++cdD0u1U1yHa+JOOkeWTXEFWqCDRBJI4="
-+  },
-+  "info/debatty#java-string-similarity/2.0.0": {
-+   "jar": "sha256-h2dZheY30jG1eD0f6gvZR+cSZ79VetyTzj2uyKUZvSI=",
-+   "pom": "sha256-dgQpbIuuApGPJvekSKGwnzjluw2W1XhuTi3yF2B+9No="
-+  },
-+  "info/picocli#picocli/4.7.5": {
-+   "jar": "sha256-6DqQb7mbVwkdHWisEffD0lGL16ganHGyWeLADRVkyOg=",
-+   "pom": "sha256-fk6LD0t8pgdSCyDS8eWN9Pk0ymNsseuoKJz/LylWv9g="
-+  },
-+  "io/fabric8#kubernetes-client-bom/5.12.4": {
-+   "pom": "sha256-0jI5KonD79yFqymcWpToud01vALzQM6ERv9lmqFZE6A="
-+  },
-+  "io/github/classgraph#classgraph/4.8.168": {
-+   "jar": "sha256-IjPyDp2MY0qa8oQkYQAEHGdnDdb+OzWroXKHWACWWmg=",
-+   "pom": "sha256-98UQqlWYvLu+nMT8dqy/mnD0Z3rQkaJy46weuS31zvw="
-+  },
-+  "io/github/fastfilter#fastfilter/1.0.2": {
-+   "jar": "sha256-OPiCTQfIyTL6UMwBdfMsD/8vr7ORPNL5VxrDScljEUk=",
-+   "pom": "sha256-Z+W0AfZs90NI+mBkUbg7wuoYwrWGEKikE23e0Y6IeT4="
-+  },
-+  "io/github/fastfilter#fastfilter_java/1.0.2": {
-+   "pom": "sha256-YEBDeouTEBGJJsGgqK4aRWTisn1dFfM+jF6XgGGTGAw="
-+  },
-+  "io/github/java-diff-utils#java-diff-utils-parent/4.12": {
-+   "pom": "sha256-2BHPnxGMwsrRMMlCetVcF01MCm8aAKwa4cm8vsXESxk="
-+  },
-+  "io/github/java-diff-utils#java-diff-utils/4.12": {
-+   "jar": "sha256-mZCiA5d49rTMlHkBQcKGiGTqzuBiDGxFlFESGpAc1bU=",
-+   "pom": "sha256-wm4JftyOxoBdExmBfSPU5JbMEBXMVdxSAhEtj2qRZfw="
-+  },
-+  "io/micrometer#micrometer-core/1.9.17": {
-+   "jar": "sha256-w1DP3HbAg1bxKmDoQPLb6u6nVAcS1YtUvs1sMCqGFHo=",
-+   "pom": "sha256-A5aSALpYr0jxc6v17OILwK8Ic1BF+/4zAl9P2aiGqxY="
-+  },
-+  "io/netty#netty-bom/4.1.107.Final": {
-+   "pom": "sha256-w2mXVYv7ThHyAN2m7i5BpF8t+eGu9njtoI553Yk4whA="
-+  },
-+  "io/quarkus/gizmo#gizmo/1.0.11.Final": {
-+   "jar": "sha256-pUv7ttzOkpgTRZWzzR35YbxzJGiCXybuUpbytfiMC5k=",
-+   "pom": "sha256-/9w5IIbOwtuB0m4uvTYDRxHokpwoQ1uUdpGWCFNrOP0="
-+  },
-+  "jakarta/activation#jakarta.activation-api/1.2.2": {
-+   "jar": "sha256-oYepORA671hJp6+EvX4nvi0SDEEK8pFDc3X/4GH08J0=",
-+   "pom": "sha256-XlD+k4BoRx9QSn78QHGCNCW1IOq8b4DHLZNevVRoMJE="
-+  },
-+  "jakarta/activation#jakarta.activation-api/2.1.3": {
-+   "jar": "sha256-AbF21xihaSY+eCkGkfxHmXcYa8xrMzSHMlCE1lhvRic=",
-+   "pom": "sha256-slSZQMF7aGWjT2E1t3Iu2Mv+9tC2wNs3LDDwNGvIzVg="
-+  },
-+  "jakarta/annotation#jakarta.annotation-api/2.1.1": {
-+   "jar": "sha256-X2X9r0JO7itV4diCupuzdr6T+wmze4CL5uIuiFHJCf4=",
-+   "pom": "sha256-r2UOyh3huYdBAGrNglB+RAjP/t0v7jOg6kY9YVCNt+w="
-+  },
-+  "jakarta/inject#jakarta.inject-api/2.0.1": {
-+   "jar": "sha256-99yYBi/M8UEmq7dRtk+rEsMSVm6MvchINZi//OqTr3w=",
-+   "pom": "sha256-5/1yMuljB6V1sklMk2fWjPQ+yYJEqs48zCPhdz/6b9o="
-+  },
-+  "jakarta/platform#jakarta.jakartaee-bom/9.1.0": {
-+   "pom": "sha256-35jgJmIZ/buCVigm15o6IHdqi6Aqp4fw8HZaU4ZUyKQ="
-+  },
-+  "jakarta/platform#jakartaee-api-parent/9.1.0": {
-+   "pom": "sha256-p3AsSHAmgCeEtXl7YjMKi41lkr8PRzeyXGel6sgmWcA="
-+  },
-+  "jakarta/servlet#jakarta.servlet-api/6.0.0": {
-+   "jar": "sha256-wDTrGvsViYfbtTpf6gyt9hHI2ujardWcRNnVq3ASnO8=",
-+   "pom": "sha256-PVolnfvSuUDklcMFy6K2BhWSPcgXjgMrfvYMuyQThDk="
-+  },
-+  "jakarta/validation#jakarta.validation-api/3.0.2": {
-+   "jar": "sha256-KRwl5pEMxqfr2W1Ma66/bXw3Z2xUgsLZYUbpAbYsH8k=",
-+   "pom": "sha256-CnucYyeWiv4NgvfPT6y9p+FXloxYCNaby4AZhjspjcQ="
-+  },
-+  "jakarta/ws/rs#all/3.1.0": {
-+   "pom": "sha256-1P3UF4DgZarNWsCZzQSQFxk3zFEi3CyO8biKh7PJQkw="
-+  },
-+  "jakarta/ws/rs#jakarta.ws.rs-api/3.1.0": {
-+   "jar": "sha256-azs2KLi0rt2g0kwzVDNemFSX2O88UQuPMCjpINW4Zj0=",
-+   "pom": "sha256-xpejA+n/wxlj6xwnW793pYOn1IKWWsTxuybckeWV/78="
-+  },
-+  "jakarta/xml/bind#jakarta.xml.bind-api-parent/2.3.3": {
-+   "pom": "sha256-KA2lMXYBZtRBI2jQ3Yme9K6/0KfYK/IzUC4phWgGrak="
-+  },
-+  "jakarta/xml/bind#jakarta.xml.bind-api-parent/3.0.1": {
-+   "pom": "sha256-nx+11KAun4/dYu876rlLj+p7gWQ3SMhvaKMfQPd0rVY="
-+  },
-+  "jakarta/xml/bind#jakarta.xml.bind-api-parent/4.0.2": {
-+   "pom": "sha256-SCzbRtTdL1r33IhMim3nPd/+ba9UnvNqbAd/1uQe7Qg="
-+  },
-+  "jakarta/xml/bind#jakarta.xml.bind-api/2.3.3": {
-+   "jar": "sha256-wEU59HLppt0MdoXqgtZ3KCJpq457rKLhRQDjgeDGzsU=",
-+   "pom": "sha256-f+LKXc5LFKZGu/kh0TykLK8qLAZU2hVcdWOGXJiTlv0="
-+  },
-+  "jakarta/xml/bind#jakarta.xml.bind-api/3.0.1": {
-+   "jar": "sha256-uPtL7j/1tcHvdxRNhBExYBjXu9Qfzx7eBkb3l4VGuGc=",
-+   "pom": "sha256-onPayXQUEv2dzM6ZESmHBteJ5YLcs1GXB19v0qWw6+o="
-+  },
-+  "jakarta/xml/bind#jakarta.xml.bind-api/4.0.2": {
-+   "jar": "sha256-DWvP5Hdj6FBHrPfDmDNtyE/4XrytCny287nT6YEkVAY=",
-+   "pom": "sha256-q3Jz4mpUgks7czPUlW5uzSbeE6XrPZDuYwIxk6ktcr4="
-+  },
-+  "javax/measure#unit-api/2.1.2": {
-+   "jar": "sha256-XZ8donteeopyNap7V0jbSjSa0D0poaIAKaiFqYni9jo=",
-+   "pom": "sha256-Iwbk9m8ncc0FSEyu2lnyfIWPbl3kHVuFCOlzo2mBUHY="
-+  },
-+  "junit#junit/4.13.2": {
-+   "jar": "sha256-jklbY0Rp1k+4rPo0laBly6zIoP/1XOHjEAe+TBbcV9M=",
-+   "pom": "sha256-Vptpd+5GA8llwcRsMFj6bpaSkbAWDraWTdCSzYnq3ZQ="
-+  },
-+  "net/bytebuddy#byte-buddy-agent/1.14.12": {
-+   "jar": "sha256-KzCakwAJLgtpb3xHH9UdmWkAHfeEyKufB5l0N9dXrW0=",
-+   "pom": "sha256-ZpifcNNV1gD9TZJtiDXke30b7/Z47r7FnRljY7XNTCw="
-+  },
-+  "net/bytebuddy#byte-buddy-parent/1.14.12": {
-+   "pom": "sha256-m3/SvyklMayw6XTZVeSjbKQTMt0Nr+icJNj+Q5uuV7A="
-+  },
-+  "net/bytebuddy#byte-buddy-parent/1.14.9": {
-+   "pom": "sha256-Zrg0IlHTXyBj5pMW9juvywVjQv516SHA9GXC2WWTU14="
-+  },
-+  "net/bytebuddy#byte-buddy/1.14.12": {
-+   "jar": "sha256-lwY2E01hwYOxn49Y+mMeMNLyq8o0SzeEijk8rHhj3XA=",
-+   "pom": "sha256-XamVxw3nt/SoSKhUN8fd7oA9GrfKwtfY33GUw9XicU0="
-+  },
-+  "net/bytebuddy#byte-buddy/1.14.9": {
-+   "jar": "sha256-N3NS4lMoK/hvcxrJDtiDSOj0CmPOAzwAqFmC3n55Dm8=",
-+   "pom": "sha256-LWdykQ0WFpvUySKeijZc9U4ZK8Ygy8+n+EJx9dEV6BU="
-+  },
-+  "net/harawata#appdirs/1.2.2": {
-+   "jar": "sha256-wf0q5mJLk4+7/Cr4fTdlb6lTYRNW4lKOhN0EYor4B68=",
-+   "pom": "sha256-B+NZycEfUgyvAn17z9nAlpNf6AEj0lC1vr+vw8HDdWw="
-+  },
-+  "net/java/dev/jna#jna-platform/5.13.0": {
-+   "jar": "sha256-R017iPbpcAm27B2YwwJN2VwjGHxl2r+8NTMbysPRc90=",
-+   "pom": "sha256-Y7IMivBXyYGW+HieGiGm3d8Cqo84XmsEtLT58N8lcGY="
-+  },
-+  "net/java/dev/jna#jna-platform/5.14.0": {
-+   "jar": "sha256-rkys6zhAcwwlN/m3+1WgG6ulgChrQSKVFIi87lWMJEk=",
-+   "pom": "sha256-bLoOBPnuyxZIYAB5O7J+EDsPTQSF4FVOK0wK7RPS7RY="
-+  },
-+  "net/java/dev/jna#jna/5.13.0": {
-+   "jar": "sha256-ZtT4GaBipRodVie//CP6xV0Wd/Dgof66FEqr3WcKZLs=",
-+   "pom": "sha256-9RXCV4F49FJH7Mp6nh2xCVMbHELyQk4lPO6w9rjUI3Q="
-+  },
-+  "net/java/dev/jna#jna/5.14.0": {
-+   "jar": "sha256-NO0eHyf6iWvKUNvE6ZzzcylnzsOHp6DV40hsCWc/6MY=",
-+   "pom": "sha256-4E4llRUB3yWtx7Hc22xTNzyUiXuE0+FJISknY+4Hrj0="
-+  },
-+  "net/jcip#jcip-annotations/1.0": {
-+   "jar": "sha256-vlgFOSBgxxR0v2yaZ6CZRxJ00wuD7vhL/E4IiaTx3MA=",
-+   "pom": "sha256-XBnmhIzFUKlWZPsIIwS8X5/Pe2cvrwOvFjXw6TwmgXc="
-+  },
-+  "net/jodah#typetools/0.6.1": {
-+   "jar": "sha256-7+iqots4OhUeMYgQQAgEw5kr3lQ+dKTXLeon7VR0yvo=",
-+   "pom": "sha256-HxvbdkwDDZ3Q3MGAxHfDKgtwRuK6GDmAsSJXVeLegZ8="
-+  },
-+  "net/sf/jopt-simple#jopt-simple/5.0.4": {
-+   "jar": "sha256-3ybMWPI19HfbB/dTulo6skPr5Xidn4ns9o3WLqmmbCg=",
-+   "pom": "sha256-amd2O3avzZyAuV5cXiR4LRjMGw49m0VK0/h1THa3aBU="
-+  },
-+  "net/sf/saxon#Saxon-HE/12.4": {
-+   "jar": "sha256-V1+LaW47b5qno78BYRuL8bhFdrVc4pvBZlalOhR+9EE=",
-+   "pom": "sha256-op6LTcFteBhLSANZRkoazPbahWpP31vyugKtTistHBs="
-+  },
-+  "net/synedra#validatorfx/0.5.0": {
-+   "jar": "sha256-XfN+TrBpGSzyguSXe8pCcbaitVuzIhhUbsHzB/YlxgY=",
-+   "module": "sha256-/Tug0IOZVKYfG8oVdC20pC7lKUQngFYyF4Q5HjNcUo8=",
-+   "pom": "sha256-nEf1KmxKSozF0fdU1cQuGIyRvoiA9PxUb50jG6FE70E="
-+  },
-+  "org/abego/treelayout#org.abego.treelayout.core/1.0.3": {
-+   "jar": "sha256-+l4xOVw5wufUasoPgfcgYJMWB7L6Qb02A46yy2+5MyY=",
-+   "pom": "sha256-o7KyI3lDcDVeeSQzrwEvyZNmfAMxviusrYTbwJrOSgw="
-+  },
-+  "org/antlr#ST4/4.3.4": {
-+   "jar": "sha256-+SesOExG10n4texolypTrtIeADE1CSmWFu23O/oV/zM=",
-+   "pom": "sha256-nnwfPkiZGUQOjBMInlljcp1bf4D3AjO/uuMJxkmryj4="
-+  },
-+  "org/antlr#antlr-master/3.5.3": {
-+   "pom": "sha256-6p43JQ9cTC52tlOL6XtX8zSb2lhe31PzypfiB7OFuJU="
-+  },
-+  "org/antlr#antlr-runtime/3.5.3": {
-+   "jar": "sha256-aL+fWjPfyzQDNJXFh+Yja+9ON6pmEpGfWx6EO5Bmn7k=",
-+   "pom": "sha256-EymODgqvr0FP99RAZCfKtuxPv6NkJ/bXEDxDLzLAfSU="
-+  },
-+  "org/antlr#antlr4-master/4.11.1": {
-+   "pom": "sha256-cupd6Nq7ZhV4X9D+qqur1T3NrnD+FrzXx7lobApuAK0="
-+  },
-+  "org/antlr#antlr4-master/4.13.1": {
-+   "pom": "sha256-28/JebgFKPwMtFP8to28nSsGA6e+LNzpmrL8aHFGnRg="
-+  },
-+  "org/antlr#antlr4-runtime/4.11.1": {
-+   "jar": "sha256-4GxlU8HMwU02BS7EsPxvE7gIz5V7Wx3D9hv0AZlq2lk=",
-+   "pom": "sha256-xFbsKVkHjFkfvX72mtlACnJ5IAaNdGmJx0q4BO1oGzQ="
-+  },
-+  "org/antlr#antlr4-runtime/4.13.1": {
-+   "jar": "sha256-VGZdKDjMZkWDQ0aO/FOeRU/JW0aooEsTxqxD/JvmNQU=",
-+   "pom": "sha256-GSJrF7+jj5nqImsi6XQg4qjt4JqXQg+xrPGG2a2kZXE="
-+  },
-+  "org/antlr#antlr4/4.13.1": {
-+   "jar": "sha256-ziYdzmlSWDmqn8W9IyzhuBOnpAp1AwcTzEqA74Fw89U=",
-+   "pom": "sha256-ahWaEs/WYoqnNuw//ZM/qUEuXLy3zn7FIXo/9CDGapk="
-+  },
-+  "org/apache#apache/13": {
-+   "pom": "sha256-/1E9sDYf1BI3vvR4SWi8FarkeNTsCpSW+BEHLMrzhB0="
-+  },
-+  "org/apache#apache/16": {
-+   "pom": "sha256-n4X/L9fWyzCXqkf7QZ7n8OvoaRCfmKup9Oyj9J50pA4="
-+  },
-+  "org/apache#apache/19": {
-+   "pom": "sha256-kfejMJbqabrCy69tAf65NMrAAsSNjIz6nCQLQPHsId8="
-+  },
-+  "org/apache#apache/21": {
-+   "pom": "sha256-rxDBCNoBTxfK+se1KytLWjocGCZfoq+XoyXZFDU3s4A="
-+  },
-+  "org/apache#apache/23": {
-+   "pom": "sha256-vBBiTgYj82V3+sVjnKKTbTJA7RUvttjVM6tNJwVDSRw="
-+  },
-+  "org/apache#apache/29": {
-+   "pom": "sha256-PkkDcXSCC70N9jQgqXclWIY5iVTCoGKR+mH3J6w1s3c="
-+  },
-+  "org/apache#apache/30": {
-+   "pom": "sha256-Y91KOTqcDfyzFO/oOHGkHSQ7yNIAy8fy0ZfzDaeCOdg="
-+  },
-+  "org/apache#apache/31": {
-+   "pom": "sha256-VV0MnqppwEKv+SSSe5OB6PgXQTbTVe6tRFIkRS5ikcw="
-+  },
-+  "org/apache#apache/6": {
-+   "pom": "sha256-Eu21CW4T9Aw2LQvUCQJYn6lYZQUSP6Jnmc5QsRb6W7M="
-+  },
-+  "org/apache#apache/7": {
-+   "pom": "sha256-E5fOHbQzrcnyI9vwdJbRM2gUSHUfSuKeWPaOePtLbCU="
-+  },
-+  "org/apache/commons#commons-compress/1.24.0": {
-+   "pom": "sha256-g1qmZTLHql7G6F+FKJ2NP6raDGmLmLmxpBC4pUmcMMU="
-+  },
-+  "org/apache/commons#commons-compress/1.26.1": {
-+   "jar": "sha256-J7tdQPN8O7cgW0oFQCR98FdxXp9su9l9Ymq4tQMYuwQ=",
-+   "pom": "sha256-X0SKAh2IyW84QN/mGRKNYuXPticSzW5m3KincElFsG4="
-+  },
-+  "org/apache/commons#commons-csv/1.10.0": {
-+   "jar": "sha256-LQbmoHpja693etjmWSVvIRkQnd4jVRybgMVCLUJLgIw=",
-+   "pom": "sha256-JDVBrVAeQ+8Jus96hsh/fD7QGNNKgj/19U5ajFgRCU8="
-+  },
-+  "org/apache/commons#commons-lang3/3.14.0": {
-+   "jar": "sha256-e5a/PuaJSau1vEZVWawnDgVRWW+jRSP934kOxBjd4Tw=",
-+   "pom": "sha256-EQQ4hjutN8KPkGv4cBbjjHqMdYujIeCdEdxaI2Oo554="
-+  },
-+  "org/apache/commons#commons-lang3/3.8.1": {
-+   "jar": "sha256-2sgH9lsHaY/zmxsHv+89h64/1G2Ru/iivAKyqDFhb2g=",
-+   "pom": "sha256-7I4J91QRaFIFvQ2deHLMNiLmfHbfRKCiJ7J4vqBEWNU="
-+  },
-+  "org/apache/commons#commons-math3/3.2": {
-+   "jar": "sha256-YmipoOo+dp/Ek6IURmZMDvZo5IyT0SZ5H28/dXl4/uI=",
-+   "pom": "sha256-LNDbe843DBQEAlzAE8Efj9SfPzw0Cm0tz5nTY9eUimk="
-+  },
-+  "org/apache/commons#commons-parent/17": {
-+   "pom": "sha256-lucYuvU0h07mLOTULeJl8t2s2IORpUDgMNWdmPp8RAg="
-+  },
-+  "org/apache/commons#commons-parent/28": {
-+   "pom": "sha256-FHM6aOixILad5gzZbSIhRtzzLwPBxsxqdQsSabr+hsc="
-+  },
-+  "org/apache/commons#commons-parent/34": {
-+   "pom": "sha256-Oi5p0G1kHR87KTEm3J4uTqZWO/jDbIfgq2+kKS0Et5w="
-+  },
-+  "org/apache/commons#commons-parent/39": {
-+   "pom": "sha256-h80n4aAqXD622FBZzphpa7G0TCuLZQ8FZ8ht9g+mHac="
-+  },
-+  "org/apache/commons#commons-parent/45": {
-+   "pom": "sha256-nIhiPs+pHwEsZz7kYiwO60Nn5eDSItlg92zSCLGk/aY="
-+  },
-+  "org/apache/commons#commons-parent/47": {
-+   "pom": "sha256-io7LVwVTv58f+uIRqNTKnuYwwXr+WSkzaPunvZtC/Lc="
-+  },
-+  "org/apache/commons#commons-parent/51": {
-+   "pom": "sha256-m3edGLItjeVZYFVY57sKCjGz8Awqu5yHgRfDmKrKvso="
-+  },
-+  "org/apache/commons#commons-parent/52": {
-+   "pom": "sha256-ddvo806Y5MP/QtquSi+etMvNO18QR9VEYKzpBtu0UC4="
-+  },
-+  "org/apache/commons#commons-parent/56": {
-+   "pom": "sha256-VgxwUd3HaOE3LkCHlwdk5MATkDxdxutSwph3Nw2uJpQ="
-+  },
-+  "org/apache/commons#commons-parent/58": {
-+   "pom": "sha256-LUsS4YiZBjq9fHUni1+pejcp2Ah4zuy2pA2UbpwNVZA="
-+  },
-+  "org/apache/commons#commons-parent/61": {
-+   "pom": "sha256-0+wtNYSB/lEmDBNbtg+lIRwvXhhaFOp/eNA6Fr2QmNc="
-+  },
-+  "org/apache/commons#commons-parent/64": {
-+   "pom": "sha256-bxljiZToNXtO1zRpb5kgV++q+hI1ZzmYEzKZeY4szds="
-+  },
-+  "org/apache/commons#commons-parent/65": {
-+   "pom": "sha256-bPNJX8LmrJE6K38uA/tZCPs/Ip+wbTNY3EVnjVrz424="
-+  },
-+  "org/apache/commons#commons-parent/66": {
-+   "pom": "sha256-SP1tyEblax9AhmDRY+dTAPnjhLtjvkgqgIKiHXKo25w="
-+  },
-+  "org/apache/commons#commons-text/1.11.0": {
-+   "jar": "sha256-Ks8woHCxkWPVpIDq5BGigTQehwAg41NMbV1MhHJznjA=",
-+   "pom": "sha256-O0AZecBkEoXYUM8Ri04Y8EmsIj3Hherk0LNXKPxTTRE="
-+  },
-+  "org/apache/commons#commons-text/1.3": {
-+   "jar": "sha256-gYWzpTEQktg+0fGEwtCTsxBdcmu9doZ8MrNRFUK7mag=",
-+   "pom": "sha256-3usrqXAeSV3DHTJjPrhrlLJLCpbg3Gf7h+cGLxUwJ6o="
-+  },
-+  "org/apache/geronimo/genesis#genesis-default-flava/2.0": {
-+   "pom": "sha256-CObhRvTiRSZt/53YALEodd0jZ9P2ejSrZgoSbIESFfg="
-+  },
-+  "org/apache/geronimo/genesis#genesis-java5-flava/2.0": {
-+   "pom": "sha256-58U1i7u8J9qlsyf2O8EmUKdd3J+axtS/oSeJvh8sKds="
-+  },
-+  "org/apache/geronimo/genesis#genesis/2.0": {
-+   "pom": "sha256-ue0vndQ0YxFY13MI7lZIYiwinM7OFyLF43ekKWkj2uY="
-+  },
-+  "org/apache/httpcomponents#httpasyncclient/4.1.5": {
-+   "jar": "sha256-DBh3SJqdG6T6UPbPyrEdESNhiFjLMdVq+qta/dUGTZk=",
-+   "pom": "sha256-beSudsiSFXUj62TD2bFNvHSnWGNrQO5MxkVqwRmYKXU="
-+  },
-+  "org/apache/httpcomponents#httpclient/4.5.13": {
-+   "jar": "sha256-b+kCalZsalABYIzz/DIZZkH2weXhmG0QN8zb1fMe90M=",
-+   "pom": "sha256-eOua2nSSn81j0HrcT0kjaEGkXMKdX4F79FgB9RP9fmw="
-+  },
-+  "org/apache/httpcomponents#httpcomponents-asyncclient/4.1.5": {
-+   "pom": "sha256-6QGB4oDAJx/zE3QTQ+bwVAX66IJwL0WkzibewBbNnJ8="
-+  },
-+  "org/apache/httpcomponents#httpcomponents-client/4.5.13": {
-+   "pom": "sha256-nLpZTAjbcnHQwg6YRdYiuznmlYORC0Xn1d+C9gWNTdk="
-+  },
-+  "org/apache/httpcomponents#httpcomponents-core/4.4.13": {
-+   "pom": "sha256-xVTnAI5FF8fvVOAFzIt09Mh6VKDqLG9Xvl0Fad9Rk2s="
-+  },
-+  "org/apache/httpcomponents#httpcomponents-core/4.4.14": {
-+   "pom": "sha256-IJ7ZMctXmYJS3+AnyqnAOtpiBhNkIylnkTEWX4scutE="
-+  },
-+  "org/apache/httpcomponents#httpcomponents-parent/11": {
-+   "pom": "sha256-qQH4exFcVQcMfuQ+//Y+IOewLTCvJEOuKSvx9OUy06o="
-+  },
-+  "org/apache/httpcomponents#httpcomponents-parent/12": {
-+   "pom": "sha256-QgnwlZMhKYfCnWgBkXMJ3V5vcbU7Kx0ODw77mErRH6E="
-+  },
-+  "org/apache/httpcomponents#httpcore-nio/4.4.13": {
-+   "jar": "sha256-cfz76GkALEhWPMWXn8c0VxyNDRZ8zOQpcMky8zeYHxk=",
-+   "pom": "sha256-8yDynYbZgAPg8NxA1UNj3vuLpGJr5RoNMVhbyXYqFsw="
-+  },
-+  "org/apache/httpcomponents#httpcore/4.4.13": {
-+   "jar": "sha256-4G6J1AlDJF/Po57FN82/zjdirs3o+cWXeA0rAMK0NCQ=",
-+   "pom": "sha256-j4Etn6e3Kj1Kp/glJ4kypd80S0Km2DmJBYeUMaG/mpc="
-+  },
-+  "org/apache/httpcomponents#httpcore/4.4.14": {
-+   "jar": "sha256-+VYgnkUMsdDFF3bfvSPlPp3Y25oSmO1itwvwlEumOyg=",
-+   "pom": "sha256-VXFjmKl48QID+eJciu/AWA2vfwkHxu0K6tgexftrf9g="
-+  },
-+  "org/apache/httpcomponents#httpmime/4.5.13": {
-+   "jar": "sha256-BudU2ZJFuY3MKGDctD0g5zfWUNor8gd6EF9orMvVxcw=",
-+   "pom": "sha256-k0GN8hCu7VBQJUjbzysXwPHZFEMDDnL+++7RZSscKN0="
-+  },
-+  "org/apache/httpcomponents/client5#httpclient5-parent/5.1.3": {
-+   "pom": "sha256-onsUE67OkqOqR3SRX3WJ4MYXnXKNKsailddY7k+iTMU="
-+  },
-+  "org/apache/httpcomponents/client5#httpclient5/5.1.3": {
-+   "jar": "sha256-KMdZJU9ONTGeB4u2/+p1Z2YI3BLLJDsk+zyHMlIpd/4=",
-+   "pom": "sha256-GYirPRva4PUfIsg9yXuI+gdWGttiRGedi49xRs3ROq8="
-+  },
-+  "org/apache/httpcomponents/core5#httpcore5-h2/5.1.3": {
-+   "jar": "sha256-0OeLoVqo6+d5grZgrEsJqV1uA129vqdiV33ByOKTWAc=",
-+   "pom": "sha256-K8AxehSO3Jrv6j7BU1OU787T0TfWL3/1ZW0LA/lMB4Y="
-+  },
-+  "org/apache/httpcomponents/core5#httpcore5-parent/5.1.3": {
-+   "pom": "sha256-pnU4hlrg83RLIekcpH1GEFRzfFUtH/KdpxTIYMmS1bs="
-+  },
-+  "org/apache/httpcomponents/core5#httpcore5/5.1.3": {
-+   "jar": "sha256-8r8vLHdyFpyeMGmXGWZ60w+bRsTp14QZB96y0S2ZI/4=",
-+   "pom": "sha256-f8K4BFgJ8/J6ydTZ6ZudNGIbY3HPk8cxPs2Epa8Om64="
-+  },
-+  "org/apache/logging#logging-parent/10.6.0": {
-+   "pom": "sha256-+CdHWECmQIO1heyNu/cJO2/QJiQpPOw31W7fn8NUEJ4="
-+  },
-+  "org/apache/logging/log4j#log4j-api/2.23.1": {
-+   "jar": "sha256-kuwf02qzvAneYZjS18CRRoXA9xJ+qTGswy/S7N2C6ok=",
-+   "pom": "sha256-tnzD0JgJJwSaO+sA1Qbs4oh0ZzKw3sgSJFxZ9FP7HKE="
-+  },
-+  "org/apache/logging/log4j#log4j-bom/2.23.1": {
-+   "pom": "sha256-NyOW4EWNTNMsCWytq+DMkzDsEPT1f6O+LnT3m14XijU="
-+  },
-+  "org/apache/logging/log4j#log4j-to-slf4j/2.23.1": {
-+   "jar": "sha256-eTeoQFUVaRAjTjtCho9V5o/0t77Ltv/RAUb3L1v1TdU=",
-+   "pom": "sha256-BVZJuX0nP8asOjx61a/Y3tPA/OAEeyur7RKZ3Bpzk4I="
-+  },
-+  "org/apache/logging/log4j#log4j/2.23.1": {
-+   "pom": "sha256-bOFUBFU2S1PqIqGDQssSamOBYz9lPwlUZ/KqGYURps4="
-+  },
-+  "org/apache/lucene#lucene-analysis-common/9.10.0": {
-+   "jar": "sha256-vOhhPw3pPYblt1Z+ulUb5K+Ac3ObC9mpvXpCJc/cQk0=",
-+   "pom": "sha256-Srvab0oxxV8FIKvqyytdhZ9wBJzavpC6fkFeEpFtMS4="
-+  },
-+  "org/apache/lucene#lucene-core/9.10.0": {
-+   "jar": "sha256-r8GtQCslhKfBx86SjYu0bLuAD1xmzuiqhrdIGrF/sLU=",
-+   "pom": "sha256-PJXUTXgwFjqAngE5GonrCS0gQUnZ0k4t3JsatJsKBHQ="
-+  },
-+  "org/apache/lucene#lucene-highlighter/9.10.0": {
-+   "jar": "sha256-7ybMHN8UOfqqIE6Vy522/GnBet2umIRyJtWINNKn8Do=",
-+   "pom": "sha256-2dp1xDusYvIVdF1tMe07XAw4Zs+crm0HfEHBxrbbs+Y="
-+  },
-+  "org/apache/lucene#lucene-memory/9.10.0": {
-+   "jar": "sha256-OKPssbAQnWHOet9MFp3TZIXhqZP/2bMXiPjG9wTZQbk=",
-+   "pom": "sha256-PXwz38GDkdhWHYDEGhKbYd2dJw5OAbQL593wtjsuvvM="
-+  },
-+  "org/apache/lucene#lucene-queries/9.10.0": {
-+   "jar": "sha256-BkR8kzqupa4toz6JPM/RpBy0GgACueUi48UTO8E/nBE=",
-+   "pom": "sha256-9KRvTeo+5jnkr/uWw+ptSlC9IF7T94+I7b0mjF4jNAk="
-+  },
-+  "org/apache/lucene#lucene-queryparser/9.10.0": {
-+   "jar": "sha256-4vDlFZm22vZcQrhQ7xs5thfXlLYXasgdP/hZchHL7Ig=",
-+   "pom": "sha256-EB74pcAiq+IzQtQCU+nVmjfacjBTydGi4GO5AELX2b8="
-+  },
-+  "org/apache/lucene#lucene-sandbox/9.10.0": {
-+   "jar": "sha256-/VdPTmheCtOC7wdUYNLg4hFp8fr/gVeaMqWf3IIxl5U=",
-+   "pom": "sha256-0hLxwbL4qXWtYp8nvFg61n3mBTTT6d8zyCAg9ep88ok="
-+  },
-+  "org/apache/maven#maven-parent/34": {
-+   "pom": "sha256-Go+vemorhIrLJqlZlU7hFcDXnb51piBvs7jHwvRaI38="
-+  },
-+  "org/apache/maven/doxia#doxia-core/1.12.0": {
-+   "jar": "sha256-XknNgnvrvOpYKdOziD0XrRzhXr1jlK61CtUNff2Tn80=",
-+   "pom": "sha256-sDiPdIoIheE+fCxFOSH4u53U+1sZBb50VoVHbPNFbqM="
-+  },
-+  "org/apache/maven/doxia#doxia-logging-api/1.12.0": {
-+   "jar": "sha256-mFMGFiwKn0wwnUYQlEfzDwK/b8m8FqPgOdWeHavQGS8=",
-+   "pom": "sha256-ndmbQ1AiOEZYUxBpTERjGLFpK6dG7XFzdtWWGaJxI7Q="
-+  },
-+  "org/apache/maven/doxia#doxia-module-xdoc/1.12.0": {
-+   "jar": "sha256-6HMboApO3TSyDv+eSnKcIEXGLLeWw+SRaSYH3kR2qwE=",
-+   "pom": "sha256-+2nZW+S1WvLzsKm2jj6OYgY+aVlMH86+cFpaTbCZbSU="
-+  },
-+  "org/apache/maven/doxia#doxia-modules/1.12.0": {
-+   "pom": "sha256-q4/2u0eTz7pZsU+zg/81GjSbEJHQccZrH8vKco1QW9w="
-+  },
-+  "org/apache/maven/doxia#doxia-sink-api/1.12.0": {
-+   "jar": "sha256-XcpqqqnnDYoHZuFD3c+dsJ3l/eD7zHjLY11052TfzKU=",
-+   "pom": "sha256-JrUf3babXKbgRM2ii40cGje2+v0M+5v7FakZ3lfGcdU="
-+  },
-+  "org/apache/maven/doxia#doxia/1.12.0": {
-+   "pom": "sha256-LQKgvWTzMbdnzudFWzGTxvuCEQFDoRmFiryWh5il/Ck="
-+  },
-+  "org/apache/pdfbox#fontbox/3.0.2": {
-+   "jar": "sha256-ds8EEOkD49txQDKvu0WNWiO5IlO5/fiAA18J6orTraw=",
-+   "pom": "sha256-hthT5W8q+Yb6c1s/kH6jh6KXNCLH0F8TwDasuRNal90="
-+  },
-+  "org/apache/pdfbox#pdfbox-io/3.0.2": {
-+   "jar": "sha256-nW535C437zaC53aBEpwxRRXog9UKvB3aljguejHnDjg=",
-+   "pom": "sha256-yD3gYR+UMN4W2dakjfXJEPgrkfHgU1xB9Woy9iYwz0c="
-+  },
-+  "org/apache/pdfbox#pdfbox-parent/3.0.2": {
-+   "pom": "sha256-kN6rEjTjkUu8B07Ax3Y7+kFHgICziISpOwtVVxnWY0g="
-+  },
-+  "org/apache/pdfbox#pdfbox/3.0.2": {
-+   "jar": "sha256-yv4sysEB6ao63z9+p23/AuWIWislWLdfr/l0dvBIfuI=",
-+   "pom": "sha256-wMNAwn6AF2V+Y81PaJUG8U03Y10NFebRpAjysZFGax8="
-+  },
-+  "org/apache/pdfbox#xmpbox/3.0.2": {
-+   "jar": "sha256-GJLj3icM8GdIRgZW0G0/sNFfScVLfRs4hB5sl0WwGuQ=",
-+   "pom": "sha256-LOPcpcHUKiZOJw5rOrIcR5Dd0f2Vg3ZOkjfGoYqKkXc="
-+  },
-+  "org/apache/xbean#xbean-reflect/3.7": {
-+   "jar": "sha256-EE5em7WmafhnIvMigZYHAPfsjjIJ71GyPrm20j0WKcs=",
-+   "pom": "sha256-l5XBUyLF0ZrzNu69nhZPp9WJfEsASn1m4hY1oXPnSKk="
-+  },
-+  "org/apache/xbean#xbean/3.7": {
-+   "pom": "sha256-6nFxMt6EBLYvyQl6HzIVxwXVJdRXvppfEmU63GjDOrc="
++  "org/apache/logging/log4j#log4j/2.19.0": {
++   "pom": "sha256-FWJLoaVtv4ZGBgdFMlM2GPoytGQvcoUfy+kuE2vq7JQ="
 +  },
 +  "org/apiguardian#apiguardian-api/1.1.2": {
 +   "jar": "sha256-tQlEisUG1gcxnxglN/CzXXEAdYLsdBgyofER5bW3Czg=",
 +   "module": "sha256-4IAoExN1s1fR0oc06aT7QhbahLJAZByz7358fWKCI/w=",
 +   "pom": "sha256-MjVQgdEJCVw9XTdNWkO09MG3XVSemD71ByPidy5TAqA="
 +  },
-+  "org/assertj#assertj-core/3.13.2": {
-+   "jar": "sha256-2LaYBfg9lmaqZ9vjqbk3RoFgdo30B6I9eHR1LyzFuKw=",
-+   "pom": "sha256-aMUxi7Y+vrPoWy/olYk5tQBiVfjxG7JEL4gH7DvSZ6c="
++  "org/bouncycastle#bcprov-jdk15on/1.70": {
++   "jar": "sha256-jzwg4+LVZdJvM+jUhXo30Nf4rDm2KnAmSW/Ksb2sMNQ=",
++   "pom": "sha256-bfS1t22QYgF2ZK0MooXlcVSugDYHy4nJcLOcwOAWq7A="
 +  },
-+  "org/assertj#assertj-parent-pom/2.2.5": {
-+   "pom": "sha256-TeW1pTWrd9GKtRYTfuTfTKVQlYCSpb+VqkefdSIEBkY="
++  "org/checkerframework#checker-qual/3.5.0": {
++   "jar": "sha256-cpmQs/GKlWBvwlc4NraVi820TLUr+9G3qpwznP81paQ=",
++   "pom": "sha256-KDazuKeO2zGhgDWS5g/HZ7IfLRkHZGMbpu+gg3uzVyE="
 +  },
-+  "org/bouncycastle#bcprov-jdk18on/1.77": {
-+   "jar": "sha256-2ruYwk1yybn1hWM9HfnFzVjZrTc9DNaBNn5qYDpJXVg=",
-+   "pom": "sha256-rROCz80DvN2L4TkTwC9E/UadCnalPPLK71vhgK3DayM="
++  "org/flywaydb#flyway-core/9.10.2": {
++   "jar": "sha256-OAf+3K2+ykuLiUCW0R2+zX8qosfO2QrDmM9/fgWzhT4=",
++   "pom": "sha256-2xICRB2Ebg6wWLppHmJbvq4p7Dj7HgmRtdsbhrxoeSE="
 +  },
-+  "org/checkerframework#checker-qual/3.19.0": {
-+   "jar": "sha256-qCfEkYPzpjInfSegpGc2hss0FQdEe51XAmEJS9dIqmg=",
-+   "module": "sha256-U+GJnd48UTyh79N2q/+sDmkH6OhKvV+WYkJjTJXk0Vc=",
-+   "pom": "sha256-KbqcXOGpS3AL2CPE7WEvWCe1kPGaSXdf1+uPmX+Ko3E="
++  "org/flywaydb#flyway-parent/9.10.2": {
++   "pom": "sha256-HPI2yGyMqSFnUC8Fjw/IUagPpXG5UvEWUGhAqcIbOHg="
 +  },
-+  "org/checkerframework#checker-qual/3.42.0": {
-+   "jar": "sha256-zK7dM68LeJTZ8vO2RPTRnkOSjjKQLmGsTRB3eDD1qsc=",
-+   "module": "sha256-4PpiK33mPq4RBH726RtMKtDx8OE8uQP/UggKR/V6V0Y=",
-+   "pom": "sha256-v1/KqycvVMvPG753w72WPIIcmrrSBYcIvwvtPIdUlMo="
++  "org/jetbrains#annotations/13.0": {
++   "jar": "sha256-rOKhDcji1f00kl7KwD5JiLLA+FFlDJS4zvSbob0RFHg=",
++   "pom": "sha256-llrrK+3/NpgZvd4b96CzuJuCR91pyIuGN112Fju4w5c="
 +  },
-+  "org/codehaus/groovy#groovy-bom/3.0.21": {
-+   "pom": "sha256-ksw2r/0g9Wi1CSwLlOz1hd3rCigbbIunJWVwuxhdZTQ="
++  "org/jetbrains/kotlin#kotlin-stdlib-common/1.6.20": {
++   "jar": "sha256-jaQKJSDTDcsQEhdv6T0k6C0Io+NGw34DQ7D7b2T2vgE=",
++   "pom": "sha256-PgTMk1HVzsQqRcBg+HM/bpTrx+NZExClGOBuiFB4mcg="
 +  },
-+  "org/codehaus/groovy#groovy/3.0.21": {
-+   "jar": "sha256-XPNzDAwsFcKT93UN1xFO0npnH8lAFlu64DeKKB9bLV4=",
-+   "pom": "sha256-uOnopeJGLS/MFGzkHalgebiTHnDbPqudWdaJhj0Jaxc="
++  "org/jetbrains/kotlin#kotlin-stdlib-jdk7/1.6.10": {
++   "pom": "sha256-YSIR/5MPW1LHJP92NBfVqigd1+AyXDs1yNGBIKao300="
 +  },
-+  "org/codehaus/plexus#plexus-classworlds/2.6.0": {
-+   "jar": "sha256-Uvd8XsSfeHycQX6+1dbv2ZIvRKIC8hc3bk+UwNdPNUk=",
-+   "pom": "sha256-RppsWfku/6YsB5fOfVLSwDz47hA0uSPDYN14qfUFp7o="
++  "org/jetbrains/kotlin#kotlin-stdlib-jdk7/1.6.20": {
++   "jar": "sha256-qi+i6BNVxNmN2X2iFpv0AfhCJhN49bHL6hqhGFXWdiA=",
++   "pom": "sha256-iBveiiNwhuKOA0KLTvMmj0SspfoajHb4lUdIRVyuvSE="
 +  },
-+  "org/codehaus/plexus#plexus-component-annotations/2.1.0": {
-+   "jar": "sha256-veNhfOm1vPlYQSYEYIAEOvaks7rqQKOxU/Aue7wyrKw=",
-+   "pom": "sha256-BnC2BSVffcmkVNqux5EpGMzxtUdcv8o3Q2O1H8/U6gA="
++  "org/jetbrains/kotlin#kotlin-stdlib-jdk8/1.6.10": {
++   "pom": "sha256-Q6ZJ+nN7+zX6SvTm3jPi8IpdGRBNdYLqQNvNK2N5Csw="
 +  },
-+  "org/codehaus/plexus#plexus-container-default/2.1.0": {
-+   "jar": "sha256-bc6xJGsYgVO9y2+WLVQ9Ud22csygfK2Up4+6vJ7fCjk=",
-+   "pom": "sha256-i4wg5jC9zHlcyYUCTEwQRcFHvhFgUsLJdeMMYI9/O0U="
++  "org/jetbrains/kotlin#kotlin-stdlib-jdk8/1.6.20": {
++   "jar": "sha256-/asb8SDiteerbXiI6evAJOxrjKcpNhKWOV2rY0shNpU=",
++   "pom": "sha256-GEap+GBLC+HHGiEovb2diQJyAnlCf2ItK5pECsmjwwk="
 +  },
-+  "org/codehaus/plexus#plexus-containers/2.1.0": {
-+   "pom": "sha256-lNWu2zxGAjJlOWUnz4zn/JRLe9eeTrq5BzhkGOtaCNc="
++  "org/jetbrains/kotlin#kotlin-stdlib/1.6.20": {
++   "jar": "sha256-7rUcK2eyYjP9gdC8T4BE7ISXGIkJBXY87/2Eox4st5k=",
++   "pom": "sha256-oI6D3LDymFCYd94i1SZEZHbdsx6hx3Uw8sgfJNsWb5k="
 +  },
-+  "org/codehaus/plexus#plexus-utils/3.3.0": {
-+   "jar": "sha256-dtF0eSVA4nda+U0D0Q+y08d24s0KwOv0J9PlcAcruc4=",
-+   "pom": "sha256-ecl5IHP97jzb69YadrqMLdEWJKn4XRKLrla9oZ4gR1w="
-+  },
-+  "org/codehaus/plexus#plexus/5.1": {
-+   "pom": "sha256-o0PkT/V5au0OpgvhFFTJNc4gqxxfFkrMjaV0SC3Lx+k="
-+  },
-+  "org/codehaus/woodstox#stax2-api/4.2": {
-+   "jar": "sha256-ut9ggaC7Um/SwBlR3++tkbaEa23Q6wBIWH4w0d0zTmg=",
-+   "pom": "sha256-YhW0dL03FPG5z0216ig39LqvO42vkSEOh+qM6mWlCXw="
-+  },
-+  "org/codehaus/woodstox#stax2-api/4.2.1": {
-+   "jar": "sha256-Z4Vn5ItRpCxlxpnyZlOa09Z21LGlsK19iezoudV3JXk=",
-+   "pom": "sha256-edpBDIwPRqP46K2zDWwkzNYGW272v96HvZfpiB6gouc="
-+  },
-+  "org/controlsfx#controlsfx/11.2.1": {
-+   "jar": "sha256-63VY0JTDa4Yw6oqab40k+K9F0ak6N14R4gbXbAgiFDA=",
-+   "pom": "sha256-veC6xL8EPqp19uTOEbpXfHneak+5Mfd1e93Y36MwKTc="
-+  },
-+  "org/eclipse/angus#angus-activation-project/2.0.1": {
-+   "pom": "sha256-wxdtWY0dwW67QG/aGoexTEUBqjNfBa584+Rq6p6NsbU="
-+  },
-+  "org/eclipse/angus#angus-activation/2.0.1": {
-+   "jar": "sha256-siZ2GBWGjt+JZMHXHm0tVKsjjCeIUHBhtOBjOTO0wTE=",
-+   "pom": "sha256-Z8XrD/f1JeoaGY8C2v7nfg0qUxudkIBxvEBhOGrgQO8="
-+  },
-+  "org/eclipse/ee4j#project/1.0.5": {
-+   "pom": "sha256-kWtHlNjYIgpZo/32pk2+eUrrIzleiIuBrjaptaLFkaY="
-+  },
-+  "org/eclipse/ee4j#project/1.0.6": {
-+   "pom": "sha256-Tn2DKdjafc8wd52CQkG+FF8nEIky9aWiTrkHZ3vI1y0="
-+  },
-+  "org/eclipse/ee4j#project/1.0.7": {
-+   "pom": "sha256-IFwDmkLLrjVW776wSkg+s6PPlVC9db+EJg3I8oIY8QU="
-+  },
-+  "org/eclipse/ee4j#project/1.0.8": {
-+   "pom": "sha256-DQx7blSjXq9sJG4QfrGox6yP8KC4TEibB6NXcTrfZ0s="
-+  },
-+  "org/eclipse/ee4j#project/1.0.9": {
-+   "pom": "sha256-glN5k0oc8pJJ80ny0Yra95p7LLLb4jFRiXTh7nCUHBc="
-+  },
-+  "org/eclipse/jetty#jetty-bom/9.4.54.v20240208": {
-+   "pom": "sha256-00QQSm7mGdplmEA8JdA6qqrw9U6WRv01EkWN9Xyarrg="
-+  },
-+  "org/eclipse/jgit#org.eclipse.jgit-parent/6.9.0.202403050737-r": {
-+   "pom": "sha256-RLRxOI58JtkpSnpPJNmX7DTzaSFvMjVInkAbKlUdS1U="
-+  },
-+  "org/eclipse/jgit#org.eclipse.jgit/6.9.0.202403050737-r": {
-+   "jar": "sha256-YgmsZpG+KgYyDwIADYm+1z7fBfRdZe+aFVFHURq3fzw=",
-+   "pom": "sha256-d5jTR1SE+88OZAOlETeAHPEey2CRi2+vtyIRUiU5Ews="
-+  },
-+  "org/functionaljava#functionaljava/5.0": {
-+   "jar": "sha256-N3rRQOfSa6BPrfIZsJ1+HHS8AjL6QBCyDBx52xH5Zw4=",
-+   "pom": "sha256-R9OA2YVT2vdCc5tRC/3ElIp0GHftyypTlvwpGZaJzgk="
-+  },
-+  "org/fxmisc/flowless#flowless/0.7.2": {
-+   "jar": "sha256-VsrfwuST8d5gGZhYCx7WJW/BWO+MWjN55KRdwGckzw8=",
-+   "module": "sha256-l0+zKTCi9FClhhTqRgzUDE/UV25NKK6Ca8YTk6hMZjE=",
-+   "pom": "sha256-CouO13pqSfjRGZIu1DGJ+Uh3swjL1fQf5GIh3ucsi7Y="
-+  },
-+  "org/fxmisc/richtext#richtextfx/0.11.2": {
-+   "jar": "sha256-jeYtdfz5uFsvvp6ONe/GZAjIxdC1n6bcB/uLSBsoJCE=",
-+   "module": "sha256-V2XP/R3VuYQkk0Xpet9SwCiRewJwzji40UE77kLOz6A=",
-+   "pom": "sha256-Vahb2I6AB9CPU/POrDa9wNxLJPruAmqXwraXmfklEzw="
-+  },
-+  "org/fxmisc/undo#undofx/2.1.1": {
-+   "jar": "sha256-25cIxYqOLbRX+9Z/BRXkqVlVygsLj06no9y7/L0Z0tc=",
-+   "pom": "sha256-t2MMyZwGJaE4Mvzmb+wLKb0OmuwHD76DO461Jy3BhHU="
-+  },
-+  "org/fxmisc/wellbehaved#wellbehavedfx/0.3.3": {
-+   "jar": "sha256-4pEAWo4yM7A2RQ0SbLzScNW0Ujl3GZSVGcM8i6CeJXw=",
-+   "pom": "sha256-RxdpNVcNIb1oX5VaJavPbwFwmrtaN3Wsj6iVA3fKSZ0="
-+  },
-+  "org/gaul#modernizer-maven-annotations/2.7.0": {
-+   "jar": "sha256-noNA0HwiJuKKj10RVBiy4qsCE58vOWbc2RY/pZAuJn8=",
-+   "pom": "sha256-yoJ5IPQ10QCcug70IeWcw5F0GoYJ/vV0nTZgG/D2k7Q="
-+  },
-+  "org/gaul#modernizer-maven-parent/2.7.0": {
-+   "pom": "sha256-gAUSdml5uc61hhNSs3ZhZDJ/HNSPc2skbJX/x3U+Eo0="
-+  },
-+  "org/gaul#modernizer-maven-plugin/2.7.0": {
-+   "jar": "sha256-QcjLKxfxDnw79Q50lq1L/nMEp/3ZFERxhWChsr5EZPc=",
-+   "pom": "sha256-RjjOCZYGJo+Joi0e4qgp3FOg/Z9NtiYBjca5EKDSO+k="
-+  },
-+  "org/glassfish/grizzly#grizzly-bom/4.0.1": {
-+   "pom": "sha256-mm2yNlYQGV49O4GXFx4OVMM5gUNX5vmaJPW8QGP9uwQ="
-+  },
-+  "org/glassfish/grizzly#grizzly-framework/4.0.1": {
-+   "jar": "sha256-9vSRqXbwNZL2hsao4PxPIFRgXR0wF/t9j/Sd6aL7dp0=",
-+   "pom": "sha256-2dwKWG7j+v93SUXK9+wVK8QXzBxUD4w5mPLESqMNCaE="
-+  },
-+  "org/glassfish/grizzly#grizzly-http-server/4.0.1": {
-+   "jar": "sha256-gLG79NRUkndw789LIfoy0y2M2ugJKMK5b+gkCwttFcQ=",
-+   "pom": "sha256-m6yXc7fb67qrxiRBjoloRX5SEdwBTGbhjMsN4y7+P0Y="
-+  },
-+  "org/glassfish/grizzly#grizzly-http-servlet/4.0.1": {
-+   "jar": "sha256-1ZEIjRLmYpUNHCul35Hi2t0/k/HCPdkCJkEvwlBY8Xw=",
-+   "pom": "sha256-fqD4CtPGql+VUxdrv5GLN76A4CHMeqo9LkuV2ySvXmk="
-+  },
-+  "org/glassfish/grizzly#grizzly-http/4.0.1": {
-+   "jar": "sha256-SPcpFdeqWmqaaIMJPCnS/poMGz0MwJkJQtGV4ZiDqA8=",
-+   "pom": "sha256-2lhHmLixD4gckYv9UsHWb2U1hN4xEcNzNshf3sGheGc="
-+  },
-+  "org/glassfish/grizzly#grizzly-project/4.0.1": {
-+   "pom": "sha256-1bwcO6NciLv/9nlRP8YlLya9crqSrzzSseLvq7kbjGg="
-+  },
-+  "org/glassfish/hk2#external/3.1.0": {
-+   "pom": "sha256-oh3tpD6bZO1uigyuzMX6dGyOcLU2bkRx+McV2r7j/Zw="
-+  },
-+  "org/glassfish/hk2#hk2-api/3.1.0": {
-+   "jar": "sha256-kgJ30r2mEOLMU6BKT1s4+0hLAwzenI6MXAoS8SbW/5k=",
-+   "pom": "sha256-I+ad5ZlFefvsnR1FOKI12knh2rfMwXPcTZymGcRs+Jo="
-+  },
-+  "org/glassfish/hk2#hk2-locator/3.0.5": {
-+   "jar": "sha256-sFInfb3K74EPG0KxDpQWwj58z6DBlbClNE2AzBeGMew=",
-+   "pom": "sha256-fbjs2dCxJgwgfvn0l6mzoGnYJSMxN6BAThJFWeH7PQw="
-+  },
-+  "org/glassfish/hk2#hk2-parent/3.0.5": {
-+   "pom": "sha256-4wc+GDpLY13Hl4Q2wq1v9Xl+CK+8nB+jLTMpHMqcVuk="
-+  },
-+  "org/glassfish/hk2#hk2-parent/3.1.0": {
-+   "pom": "sha256-yOhpECjfgN2wyP5MGb7QmL/XVRF5VQemBeN/uEVr7e4="
-+  },
-+  "org/glassfish/hk2#hk2-utils/3.1.0": {
-+   "jar": "sha256-17fKc3GmdocxY+B/e1CMFzKkA2unAep/6CNJ+EnvuOc=",
-+   "pom": "sha256-KC/8KZjCw5ScuWuRABq1WMXQg8vf6eS9HG8s8elYKC4="
-+  },
-+  "org/glassfish/hk2#osgi-resource-locator/1.0.3": {
-+   "jar": "sha256-qrXXhJ98/Nosx8VBuhvTZRUdQidvFRyCU4ckXf3j3XQ=",
-+   "pom": "sha256-i2Yi64HlVymfvZqoVLxax20wf3rl53BYZImli7Uziyo="
-+  },
-+  "org/glassfish/hk2/external#aopalliance-repackaged/3.1.0": {
-+   "jar": "sha256-RMv2jdXiSe/CJK18RWwdiYtx0ISvvC0hfoQ2RLlrp5s=",
-+   "pom": "sha256-I+QCQveDcaQIPtCaMpEUPM21vRwbpVP9iEDlEMjPBwA="
-+  },
-+  "org/glassfish/jaxb#codemodel/3.0.2": {
-+   "jar": "sha256-aTwDgiR2QDufy2V4z2sHsgx/nQ02otJ8zPDAjcWH7ic=",
-+   "pom": "sha256-5osyFiDUZnkRXhg3kAvguBEK5FTzjguChwtcj9mYErk="
-+  },
-+  "org/glassfish/jaxb#jaxb-bom/3.0.2": {
-+   "pom": "sha256-BioTMvjLS+0N2c1Yu0zAdQH6RMkNqhf+wQefRQudVwM="
-+  },
-+  "org/glassfish/jaxb#jaxb-bom/4.0.3": {
-+   "pom": "sha256-Zg8EhAYlliYXiumpcrA86VFmXDPDM8q0U7EXi40NJBU="
-+  },
-+  "org/glassfish/jaxb#jaxb-core/3.0.2": {
-+   "jar": "sha256-+aNguTlZdkOyZ241/El6+1YdIOilExKKXABwNm2xG70=",
-+   "pom": "sha256-YMLhqbt6sWupylJsRx4DMNtXyHOeLAutDZkOntbHzo4="
-+  },
-+  "org/glassfish/jaxb#jaxb-core/4.0.3": {
-+   "jar": "sha256-1tdcQidSaE+/BN10ohaY/q4OSkBsKJK1rwLSPcl7KsY=",
-+   "pom": "sha256-crhKVGcO3sRAUgH3Heo7C/aYJbrkFjNtfzFAbGnHoyc="
-+  },
-+  "org/glassfish/jaxb#jaxb-runtime/3.0.2": {
-+   "jar": "sha256-ezo3hLnG40Oo04/BCGArqBAXfwPy2NHnJYsc73/Z1Mc=",
-+   "pom": "sha256-AY2B8CPynufFVdb1lyBuLUwvuAttvBhUWuite6+LGQc="
-+  },
-+  "org/glassfish/jaxb#jaxb-runtime/4.0.3": {
-+   "jar": "sha256-eV4tvdPmTIun5TLjX4MTZgOTGo6aO1/+sF+fSDratuA=",
-+   "pom": "sha256-sloOI7PxuK4yG6wnNyC3TCIqN0DdHj3h6W1ItF8ukW0="
-+  },
-+  "org/glassfish/jaxb#jaxb-xjc/3.0.2": {
-+   "jar": "sha256-qLkrrDG2MaGQwgzh9qDutnKVUjP/dAIe/lCcph0nO3c=",
-+   "pom": "sha256-2tovgbYhAbOknTPrHeF+KQZCBo7uk5bzS7XDZ4p7qKk="
-+  },
-+  "org/glassfish/jaxb#txw2/3.0.2": {
-+   "jar": "sha256-tLz5T7CnWUVuJSFyRRO67JS3jpMSdUSvFi48/wjZM0M=",
-+   "pom": "sha256-aZ+oKsMHb9ZNujfkw8DSJValP4R1ALK+EN/HKUI+eLk="
-+  },
-+  "org/glassfish/jaxb#txw2/4.0.3": {
-+   "jar": "sha256-3welGAG5leRK7JqV74ddlfu43ih0QX3mBm2E9zHLnpw=",
-+   "pom": "sha256-i4TetIZ5zAQrPL7GjXA9+c6May+SOdqKKOPKqp7a1Nk="
-+  },
-+  "org/glassfish/jaxb#xsom/3.0.2": {
-+   "jar": "sha256-RXBjIzVKYGMj/xEwy1deRMbU16rEQ5VkF018ys5syQo=",
-+   "pom": "sha256-4WK6+AKxr6D6VE2rOuYoVvK7AvnoWVvAwYjrfaatfoM="
-+  },
-+  "org/glassfish/jersey#project/3.1.5": {
-+   "pom": "sha256-qG4HZUqPTqHoQgJUPobD7SafpkgyqXLO2C08p5JkCek="
-+  },
-+  "org/glassfish/jersey/containers#jersey-container-grizzly2-http/3.1.5": {
-+   "jar": "sha256-CRUFmLl8UkVc5WpQbdEL5TbM6uEgrbYKUZFBVhkbSvE=",
-+   "pom": "sha256-YO+rDTz6F6XsD7Tq2FkbRjhM1KgJhwuIkpWKsJ7IziM="
-+  },
-+  "org/glassfish/jersey/containers#jersey-container-grizzly2-servlet/3.1.5": {
-+   "jar": "sha256-NmJ3F780m9H9NbOSPFvUBEyRNQL9UPE/vw6dnqTBvDQ=",
-+   "pom": "sha256-PN56Lc1NRb9jJmpPSMAtHP23D8eOUAa/MKaNOJhSeOo="
-+  },
-+  "org/glassfish/jersey/containers#jersey-container-servlet-core/3.1.5": {
-+   "jar": "sha256-0HhdH6ximojUY358LM52rhvfhWnT6MFWJaDCsn+r53k=",
-+   "pom": "sha256-S8Rp8T3VEcgew+RO5FmhKSNSf993i62d7GU1cYNWiSc="
-+  },
-+  "org/glassfish/jersey/containers#jersey-container-servlet/3.1.5": {
-+   "jar": "sha256-GDEXWGACsiKhBXGo3twMaIlWXGboQmH8nktnPXCv7OQ=",
-+   "pom": "sha256-bYYCMI286FDIaQVca8hy56G75XJ+cpkPDZitrkAh5cI="
-+  },
-+  "org/glassfish/jersey/containers#project/3.1.5": {
-+   "pom": "sha256-w0lqpSIlKKZlfbQpB8W21Xic+vEgpLAM8vMj7AiynZg="
-+  },
-+  "org/glassfish/jersey/core#jersey-client/3.1.5": {
-+   "jar": "sha256-4muCTOuB4MpLc8eBBEj7VWbvDBeshxrdk6ksKR5QUkM=",
-+   "pom": "sha256-5Ij1g6kL9sbEMHOPxl2vcu6tzDLiKtP7e8lKYv0C3Ew="
-+  },
-+  "org/glassfish/jersey/core#jersey-common/3.1.5": {
-+   "jar": "sha256-xyWPN0Qz31g+ULvlWD/W1mlDk6MikVAk9xnSGiGNwBI=",
-+   "pom": "sha256-/knk2CpaOF6H9YzdvJKUG+MWpOhfnorIlUORB9yuyho="
-+  },
-+  "org/glassfish/jersey/core#jersey-server/3.1.5": {
-+   "jar": "sha256-qbleTsxoqwZCycSmUEgmMO3smVvRp0DWIjYWooKwXnY=",
-+   "pom": "sha256-M24ILdVc0GTsiV42nLKSbawHHDwrva37cQCGCHuY4aI="
-+  },
-+  "org/glassfish/jersey/inject#jersey-hk2/3.1.5": {
-+   "jar": "sha256-DJSWz8a0+bIjxEyDtN8+3qeSTOTVK/+1XPGA6exLTus=",
-+   "pom": "sha256-3jrHm4cU7g1lUp0Cp62C5duJ52Runw7sq+2tNenvad4="
-+  },
-+  "org/glassfish/jersey/inject#project/3.1.5": {
-+   "pom": "sha256-aRrGuMI0wACq6GFyQwpKF6sLZlzSHGijpf+13gg0SEU="
-+  },
-+  "org/glassfish/jersey/media#jersey-media-jaxb/3.1.5": {
-+   "jar": "sha256-2Iuyf13SKPAPBh76KOkQvK5V7SdqPWhGSntF34Rj9s0=",
-+   "pom": "sha256-jWmzTdb7VDDtvUIP3/3tU/n7fBCm4tloba213xBqtfw="
-+  },
-+  "org/glassfish/jersey/media#project/3.1.5": {
-+   "pom": "sha256-B3StBF40WyM4BI1aabYx1qBEkSWqO3EIFTCny6WY5x8="
-+  },
-+  "org/glassfish/jersey/test-framework#jersey-test-framework-core/3.1.5": {
-+   "jar": "sha256-GmwP8JuRO4+DFQjA3d8k+pg+2XVFdYEXWBf3DLGGCTs=",
-+   "pom": "sha256-RL34Nhr024shPxcP1pRA+UVp4PxlbFrEDJJGU2HT/PQ="
-+  },
-+  "org/glassfish/jersey/test-framework#project/3.1.5": {
-+   "pom": "sha256-tR7CLcyzmCwMtbZPWIi7XRZBpRex1ukrHs0GlrXWiAM="
-+  },
-+  "org/glassfish/jersey/test-framework/providers#jersey-test-framework-provider-grizzly2/3.1.5": {
-+   "jar": "sha256-BFgys+mtbHeTEeUEW0WOWOFoNesKi2k+sT9jeDx7xL4=",
-+   "pom": "sha256-vSgHhW2X3Ybj7N5tOAyKuFtmbvhfxLQ9SpakI9DQT6g="
-+  },
-+  "org/glassfish/jersey/test-framework/providers#project/3.1.5": {
-+   "pom": "sha256-+wR6Cq8ol1omU6F9ut6avXmwygNpXG0eNONob5qdnHg="
-+  },
-+  "org/hamcrest#hamcrest-core/1.3": {
-+   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
-+   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
-+  },
-+  "org/hamcrest#hamcrest-core/2.2": {
-+   "jar": "sha256-CU9dkrS32ciiv1PMadNWJDronDSZRXvLS5L37Tv5WHk=",
-+   "pom": "sha256-9/3i//UQGl/Do54ogQuRHC2iAt3CvVB2X4nnxv+M590="
-+  },
-+  "org/hamcrest#hamcrest-library/2.2": {
-+   "jar": "sha256-OFFSOiAaDUglwlphpu3FBxKCWjm9PQM5G5jEjKPLOWw=",
-+   "pom": "sha256-9YrYNdJCZDElnYbk/jpPUWHmcdkWxcvs81c4vN6C/P8="
-+  },
-+  "org/hamcrest#hamcrest-parent/1.3": {
-+   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
-+  },
-+  "org/hamcrest#hamcrest/2.2": {
-+   "jar": "sha256-XmKEaonwXNeM2cGlU/NA0AJFg4DDIEVd0fj8VJeoocE=",
-+   "pom": "sha256-s2E3N2xLP8923DN+KhvFtpGirBqpZqtdJiCak4EvpX0="
-+  },
-+  "org/hdrhistogram#HdrHistogram/2.1.12": {
-+   "jar": "sha256-m0f7rkRP6qxLfgTw6ilFaeS8KCvGnYws4qw/I1dygeI=",
-+   "pom": "sha256-f7PnkMFU0bXiMXC7jL9/cO8ICa8XIp8dywENd5llEIA="
-+  },
-+  "org/jabref#afterburner.fx/2.0.0": {
-+   "jar": "sha256-PhxWSKv8xpaYIdi3BnPwxMV5qp8IBP/9/gwn1UTZDIM=",
-+   "module": "sha256-j0p3hue1SGir/mBWqjTFp/vJ7uk9vWg8B07GwyBIjm0=",
-+   "pom": "sha256-b1tEN8KM1NC5yV5HQ6wNwU9fQPQzpbHCqMJNxvnDH14="
-+  },
-+  "org/jacoco#org.jacoco.agent/0.8.10": {
-+   "jar": "sha256-MtYiEcCjI/UIIqdQpkfBIrKxtVn2NTPqLjJMAyQ4E3A=",
-+   "pom": "sha256-8Dj11h4Ka6MZsFBzsoShXIa7d0fko0lrJ/N6cRgLHNc="
-+  },
-+  "org/jacoco#org.jacoco.ant/0.8.10": {
-+   "jar": "sha256-p8jdZ0GsszfMB3GpvxdqpnwJpSpt4BHreg9eeMm9WHI=",
-+   "pom": "sha256-8J92Wz8N61zalBSG1r4ldS+XhC4/4yVTfWnoG7wTey8="
-+  },
-+  "org/jacoco#org.jacoco.build/0.8.10": {
-+   "pom": "sha256-49ew2Y3rqhRTOTwiA4GSEsUofrvEZ90LSiKtBGa9bDs="
-+  },
-+  "org/jacoco#org.jacoco.core/0.8.10": {
-+   "jar": "sha256-54lmfZOnUDk47peK5Pu8mhvM2jtUYpmyTYVQ2BbYDgg=",
-+   "pom": "sha256-k6Dt1RSc77OOYvS+NIF5FJBoCbxPM7shEoPcQ31x6ok="
-+  },
-+  "org/jacoco#org.jacoco.report/0.8.10": {
-+   "jar": "sha256-PjXBT3hTx8iNvgTPCG7gU6Vzn0GemACZCbvt7N3d1Qw=",
-+   "pom": "sha256-aoWwNquHV1jv3g+Y30EAhum51X2CYYiosUVgVC3yuuI="
-+  },
-+  "org/javassist#javassist/3.28.0-GA": {
-+   "jar": "sha256-V9Cp6ShvgvTqqFESUYaZf4Eb784OIGD/ChWnf1qd2ac=",
-+   "pom": "sha256-w2p8E9o6SFKqiBvfnbYLnk0a8UbsKvtTmPltWYP21d0="
-+  },
-+  "org/javassist#javassist/3.29.2-GA": {
-+   "jar": "sha256-qQ3bJRNd+eV+qb1OIk4hlVSSl1j5uumWXyn4HWCjKT8=",
-+   "pom": "sha256-Ehu5fA3qc0LXSJInrCe/8J2hJ6TkS14Vy09YyeccbIk="
-+  },
-+  "org/jbibtex#jbibtex/1.0.20": {
-+   "jar": "sha256-sOqDZn2darH89q2EieF6pRsA18CGRUrsNQFuL7Ucm7U=",
-+   "pom": "sha256-ZMsdu8KSZgmcYTnVsq8NXKfUxgVV/gABoBePhGjfnCo="
-+  },
-+  "org/jboss#jandex/2.4.2.Final": {
-+   "jar": "sha256-PyzlXH1x50RYFIjcUQWAaqgITAjm6RagGbq4+GmJlPA=",
-+   "pom": "sha256-6l4By7dQ+V1+DkR9PLk0NadCgZU9ldZTKzyEgHwo10c="
-+  },
-+  "org/jboss#jboss-parent/12": {
-+   "pom": "sha256-nlb1shiYpucR6FdiGsHvts88PeFlpKowfbmYgmrU/98="
-+  },
-+  "org/jboss#jboss-parent/39": {
-+   "pom": "sha256-BN/wdaAAlLYwYa9AfSgW2c3mZ5WsrjdqBUvf6Lox5mQ="
-+  },
-+  "org/jetbrains#annotations/24.0.1": {
-+   "jar": "sha256-YWZtvOfkLmyFtDwE/PuCk6Idy1WzyA6GknDOQsAaazU=",
-+   "pom": "sha256-mb7eKcAzHBlS7uBL+ZeN5TWpDJfi3v/6XgCTNRcZJbA="
-+  },
-+  "org/jetbrains#annotations/24.1.0": {
-+   "jar": "sha256-J6dw3HzlBQCRi7jDwGYMmCkGMOx5a1489rkPQDswM8Y=",
-+   "pom": "sha256-Ljf9cCCkNkueXZ93xbZ0Kjvqkn3VYMoeOQ3IFcnFCCA="
-+  },
-+  "org/jetbrains/intellij/deps#trove4j/1.0.20200330": {
-+   "jar": "sha256-xf1yW/+rUYRr88d9sTg8YKquv+G3/i8A0j/ht98KQ50=",
-+   "pom": "sha256-h3IcuqZaPJfYsbqdIHhA8WTJ/jh1n8nqEP/iZWX40+k="
-+  },
-+  "org/jetbrains/kotlin#kotlin-bom/1.9.22": {
-+   "pom": "sha256-GICVqDQdZtIs9LSZRMAFThWpS7j7m06rL2YabLjD4X4="
-+  },
-+  "org/jetbrains/kotlin#kotlin-compiler-embeddable/1.9.22": {
-+   "jar": "sha256-K/6t7lmrGYjDNtvW5l2ZH3Zq4d2Gg/Km3tX6oCefDKA=",
-+   "pom": "sha256-s9o0u29ClqzzoPRDRm8FBsbJnaXNliTW4LdFsiKHhOs="
-+  },
-+  "org/jetbrains/kotlin#kotlin-daemon-embeddable/1.9.22": {
-+   "jar": "sha256-kqV4ExcUR9U0Rh+hP+N9yM07f4bYPpsfe7GwvjBUH4s=",
-+   "pom": "sha256-9uo9z2v7Og0GmER8SKa88I2Oqs+D/JX+nUGBpeXjwrE="
-+  },
-+  "org/jetbrains/kotlin#kotlin-reflect/1.6.10": {
-+   "jar": "sha256-MnesECrheq0QpVq+x1/1aWyNEJeQOWQ0tJbnUIeFQgM=",
-+   "pom": "sha256-V5BVJCdKAK4CiqzMJyg/a8WSWpNKBGwcxdBsjuTW1ak="
-+  },
-+  "org/jetbrains/kotlin#kotlin-script-runtime/1.9.22": {
-+   "jar": "sha256-uAZwV59/ktRz2NWDTwsST3dVxFmP6UskQYOwKDSDRXQ=",
-+   "pom": "sha256-/ra0ns9pEG1MEoXnH5ob2noSfO9oMC4+n9yCmKTjR5U="
-+  },
-+  "org/jetbrains/kotlin#kotlin-stdlib/1.9.22": {
-+   "jar": "sha256-ar4UbCeGQTi4dMzM/l9TTj65I8maG3tdRUlO5WlPPgo=",
-+   "module": "sha256-9IIxS1B5wUVfb7DUJXp0XRAcYSTOlhUiuob53JCQHkc=",
-+   "pom": "sha256-zOLxUoXsgHijd0a1cwigVAQt1cwlQgxD9zt4V8JGjwM="
-+  },
-+  "org/jooq#jool/0.9.15": {
-+   "jar": "sha256-ow2WcZCZ603oewgVL5etsLo8/vmX2tys6LLk3NwZf4Q=",
-+   "pom": "sha256-/mCqsovG1YbUq0u/zSPc9KFXa/gzK2lEwhxaehS8x4M="
-+  },
-+  "org/jsoup#jsoup/1.17.2": {
-+   "jar": "sha256-9gszs46desk+qqaKbHD3BruZA2SUsuKt0r/uEdCaxvU=",
-+   "pom": "sha256-ejSdIXeQw3ML4wjO0eqe4yxOdPcgWOg8K2DloolU3Q0="
-+  },
-+  "org/jspecify#jspecify/0.3.0": {
-+   "jar": "sha256-4cfhgytglfz8vldIVwDHMw1T1OV+LFu/nHGBmwLpeL4=",
-+   "module": "sha256-M7jCLyQkwpAyQaf+olj8QasMTWiJd2V2xRkEdWLuQ6U=",
-+   "pom": "sha256-9LGyrWHKF/KNBjxWEJ0+g5g5oQswG8lzSVQ+zu5X8xY="
-+  },
-+  "org/junit#junit-bom/5.10.0": {
-+   "module": "sha256-6z7mEnYIAQaUqJgFbnQH0RcpYAOrpfXbgB30MLmIf88=",
-+   "pom": "sha256-4AbdiJT5/Ht1/DK7Ev5e2L5lZn1bRU+Z4uC4xbuNMLM="
-+  },
-+  "org/junit#junit-bom/5.10.1": {
-+   "module": "sha256-IbCvz//i7LN3D16wCuehn+rulOdx+jkYFzhQ2ueAZ7c=",
-+   "pom": "sha256-IcSwKG9LIAaVd/9LIJeKhcEArIpGtvHIZy+6qzN7w/I="
-+  },
-+  "org/junit#junit-bom/5.10.2": {
-+   "module": "sha256-3iOxFLPkEZqP5usXvtWjhSgWaYus5nBxV51tkn67CAo=",
-+   "pom": "sha256-Fp3ZBKSw9lIM/+ZYzGIpK/6fPBSpifqSEgckzeQ6mWg="
-+  },
-+  "org/junit#junit-bom/5.5.1": {
-+   "pom": "sha256-eHThBkE5sx4sWkZrPcEClwk2IWK98B8PSqq3OKuTLTM="
++  "org/junit#junit-bom/5.9.0": {
++   "module": "sha256-oFTq9QFrWLvN6GZgREp8DdPiyvhNKhrV/Ey1JZecGbk=",
++   "pom": "sha256-2D6H8Wds3kQZHuxc2mkEkjkvJpI7HkmBSMpznf7XUpU="
 +  },
 +  "org/junit#junit-bom/5.9.1": {
 +   "module": "sha256-kCbBZWaQ+hRa117Og2dCEaoSrYkwqRsQfC9c3s4vGxw=",
 +   "pom": "sha256-sWPBz8j8H9WLRXoA1YbATEbphtdZBOnKVMA6l9ZbSWw="
 +  },
-+  "org/junit#junit-bom/5.9.2": {
-+   "module": "sha256-qxN7pajjLJsGa/kSahx23VYUtyS6XAsCVJdyten0zx8=",
-+   "pom": "sha256-LtB9ZYRRMfUzaoZHbJpAVrWdC1i5gVqzZ5uw82819wU="
-+  },
-+  "org/junit#junit-bom/5.9.3": {
-+   "module": "sha256-tAH9JZAeWCpSSqU0PEs54ovFbiSWHBBpvytLv87ka5M=",
-+   "pom": "sha256-TQMpzZ5y8kIOXKFXJMv+b/puX9KIg2FRYnEZD9w0Ltc="
-+  },
-+  "org/junit/jupiter#junit-jupiter-api/5.10.2": {
-+   "jar": "sha256-r/93wYbNMXJ1gDhy+lEzqoAf1qxAvZHHimz4AJtLF8w=",
-+   "module": "sha256-QRtKlsKm2wmY1uWOiZNn8NElQWPzBBydmOeu38o3RBk=",
-+   "pom": "sha256-u12jBgImsbPOtUCEldxptZRlv1DX6+Y+75TyWQnPGQA="
-+  },
-+  "org/junit/jupiter#junit-jupiter-engine/5.10.2": {
-+   "jar": "sha256-tt812nUKVGrpMjdvEbPA34QfDJDHyylEzTmttDKIbks=",
-+   "module": "sha256-FD7yda5mlRGdeCEqkyRazrv5I1tTdbn0wdSvcy87Uwo=",
-+   "pom": "sha256-q+csj7+anI+e55usKbpkedMrDf+quICApQKRHSTTlGM="
-+  },
-+  "org/junit/jupiter#junit-jupiter-params/5.10.2": {
-+   "jar": "sha256-7bHkP/C4BnYm/7VeXp7sodmrJHgUGnx/JT0RWynMfPI=",
-+   "module": "sha256-IMLmXVKjnIVJbo4XDgjG7Sk1x/NeZRAT2WTcG7dcgns=",
-+   "pom": "sha256-8n19CW20igXW56/YQalUVEJOVcUj167RZoF4szpjy9c="
-+  },
-+  "org/junit/jupiter#junit-jupiter/5.10.2": {
-+   "jar": "sha256-Jj5DRH9LQPEmrWsdy9ffN5RIQTve244NJAxby7p8ek8=",
-+   "module": "sha256-cjF2bPGyuJLGehQsljkU5rc/u1BhpschROt/jnJ3DsE=",
-+   "pom": "sha256-1bcMXC10Ui2mEM04d28iW6wDSsJZGEO+6Xl6urOIDqs="
-+  },
-+  "org/junit/platform#junit-platform-commons/1.10.2": {
-+   "jar": "sha256-tWpewACked9Jc7GLuiTJj+Dbj6oUyJB9PvRR2Mcf2K4=",
-+   "module": "sha256-HoFCGmL4cryk0gIgs56hniexNfNre3gXBPkvrVQxlhg=",
-+   "pom": "sha256-8/glx8o72JcU1IlEfHfHbifqOPAoX195ahAAoX/KS+c="
-+  },
-+  "org/junit/platform#junit-platform-engine/1.10.2": {
-+   "jar": "sha256-kFy6m0mYzMKdEjkIWn+x/g4oAk11JhUjVtgQ7ewKSaM=",
-+   "module": "sha256-4dG63P7cJyRFQeC+XV6EtyoicNevYWhrJvEc/Edw2kI=",
-+   "pom": "sha256-EqqGyhwNZIoiXU58aWBUwfx26IeCxcOft983muI7728="
-+  },
-+  "org/junit/platform#junit-platform-launcher/1.10.2": {
-+   "jar": "sha256-rtT0L7kK2ps0fCMfE2VvwJEhuiDattxkamvZ1Nox5Ko=",
-+   "module": "sha256-/1YhIQJQJSv9rbYiu+LqZuzsMahnc2zqSz1K3yGcp/8=",
-+   "pom": "sha256-WjEXCOeQa7l0YpwayHC8EWV0ZbmJ2koHfkVBa9mHJeQ="
-+  },
-+  "org/kohsuke#pom/21": {
-+   "pom": "sha256-C8qSPq0O1GSp1AglUITbhghxsjIMrdDduczkbkwFvi4="
-+  },
-+  "org/kohsuke#wordnet-random-name/1.5": {
-+   "jar": "sha256-AgxW1yGfqdgrfi/Puj0kyX8HYYsqaVfZMIetcHK5khA=",
-+   "pom": "sha256-RG4Gql8gAlAWNo2W9yX5sXUss+w6sp4WzLydoyMZpwA="
-+  },
-+  "org/kordamp/ikonli#ikonli-bootstrapicons-pack/12.3.1": {
-+   "jar": "sha256-OgLyfRuGyubrnLgLOarbBmxaD9H+ppi5ce3nK9BdMe4=",
-+   "pom": "sha256-d0wPeMVNPKNg7wDAltsvKlndf7EV5RqC2c7cfGAgRxM="
-+  },
-+  "org/kordamp/ikonli#ikonli-core/12.3.1": {
-+   "jar": "sha256-GN0LOvW716ZKvvWvdGzkm71mvYDx+4l0PR46D4sP5Ws=",
-+   "pom": "sha256-MXGJdHSQH1Jt2wccCwJQtouDW3A73/Src5rEJEObYWo="
-+  },
-+  "org/kordamp/ikonli#ikonli-javafx/12.3.1": {
-+   "jar": "sha256-tx7z81LDaeDn8IwU74nKv4hC9JWh5smUkDfZXvSpDYo=",
-+   "pom": "sha256-7dl4yXjxkoOOVUh0EJibs/8oxpX70JBPNsT0E2GXzEQ="
-+  },
-+  "org/kordamp/ikonli#ikonli-material-pack/12.3.1": {
-+   "jar": "sha256-G8TzVs+yhQv6nEGB2qLb8zcI505bZGNRUIJpMs5hxVA=",
-+   "pom": "sha256-gAcPK4qbi/U63F7pO7qDGY5TL0PE8UhVEi0yFE66Sj8="
-+  },
-+  "org/kordamp/ikonli#ikonli-materialdesign-pack/12.3.1": {
-+   "jar": "sha256-FeIubWaDNfbf3LTQ5KqJix+/uD3AMxvvRXoe2kJggtE=",
-+   "pom": "sha256-j/6Z8wpYyG7I7ihokW5DMLRQ7kGJQcRn0K9t9phGlsA="
-+  },
-+  "org/kordamp/ikonli#ikonli-materialdesign2-pack/12.3.1": {
-+   "jar": "sha256-1Qfh07ZoZNeiol957eMgvssfduFtIAsGdW9KzmWCEMQ=",
-+   "pom": "sha256-GkIkc7zZStCyfgXp8HNHJPjcCXtbdAKBE8Bug1+/0OM="
-+  },
-+  "org/latencyutils#LatencyUtils/2.0.3": {
-+   "jar": "sha256-oyqf+gay9OAcU2D4+d97xdlFSl03PNjzYTR/paVxZew=",
-+   "pom": "sha256-jwwBU3kLhK9sCTFtVpvRBu4PAIuTk+gLpHj1v2Vziig="
-+  },
-+  "org/libreoffice#libreoffice/7.6.4": {
-+   "jar": "sha256-mTOuf6lh4qeFo1Iat1cVdyuuNUA2zeigI5mnc4OeGDY=",
-+   "pom": "sha256-fNpYEKQpmEYPgNrKCZ6YAJtcY0bqKgVJLsE7NPQZQbU="
-+  },
-+  "org/libreoffice#unoloader/7.6.4": {
-+   "jar": "sha256-1j+kVLLB04iy9GZeJhEpHZ8/YxWzy1QPA1sBzzUMbXQ=",
-+   "pom": "sha256-0Agwh7BhqHsyN8Q+dMWdNDgv5EoioiCbf/mmdfLX55s="
-+  },
-+  "org/mariadb/jdbc#mariadb-java-client/2.7.9": {
-+   "jar": "sha256-8siZYGTKh2mS9ZDXjqJfbE+siK0pdt/0cp2BbrrNbsU=",
-+   "pom": "sha256-Dh+6B9VnA7GEygOL/cvLxOMHeOUC52dF9fRB/SASFBg="
-+  },
-+  "org/mockito#mockito-bom/4.11.0": {
-+   "pom": "sha256-2FMadGyYj39o7V8YjN6pRQBq6pk+xd+eUk4NJ9YUkdo="
-+  },
-+  "org/mockito#mockito-core/5.11.0": {
-+   "jar": "sha256-8HbJax9JuNm8QuRrCWmq9WhMQMi1tnnUAOXYgAc6DgA=",
-+   "pom": "sha256-ugsbXXA1CUlPmo5EWCIjh54zSKTElmfwx35odG5IHHg="
-+  },
-+  "org/objenesis#objenesis-parent/3.3": {
-+   "pom": "sha256-MFw4SqLx4cf+U6ltpBw+w1JDuX1CjSSo93mBjMEL5P8="
-+  },
-+  "org/objenesis#objenesis/3.3": {
-+   "jar": "sha256-At/QsEOaVZHjW3CO0vVHTrCUj1Or90Y36Vm45O9pv+s=",
-+   "pom": "sha256-ugxA2iZpoEi24k73BmpHHw+8v8xQnmo+hWyk3fphStM="
-+  },
-+  "org/openjdk/jmh#jmh-core/1.36": {
-+   "jar": "sha256-+Ql0430NqIhrXAXm4+fiBVaQDXR8WkHBAjtHwzAepzw=",
-+   "pom": "sha256-mBI0JlrAQfFmsXxa3GsdRZ6JTKv/6vawnAB08PQDguQ="
-+  },
-+  "org/openjdk/jmh#jmh-generator-asm/1.36": {
-+   "jar": "sha256-dGCxG4I97nSz4ZYX011ZEbASRTA9bjHDD4NBfPwvVLU=",
-+   "pom": "sha256-V7u+h4OU+LP8G4DEEWHdSItCwNez1wpeR09CcbHqOkk="
-+  },
-+  "org/openjdk/jmh#jmh-generator-bytecode/1.36": {
-+   "jar": "sha256-M3ZUL4lQvNcGxRbOBiDR34IjCecJK4+TOJFygxgdWF0=",
-+   "pom": "sha256-URABHSX7lGay8Am/99fsCmLop6uvBomb+2tjBbBOKUQ="
-+  },
-+  "org/openjdk/jmh#jmh-generator-reflection/1.36": {
-+   "jar": "sha256-qccnYOEsGZ4qLCjxoSbr8MxbUcC1jUZHJZb8Mvf5JTQ=",
-+   "pom": "sha256-msCIMyyp0UcTCJk55zzaHn/0Q8fIx3usiFsIo7eHUUY="
-+  },
-+  "org/openjdk/jmh#jmh-parent/1.36": {
-+   "pom": "sha256-O2PObo/vrLMgN24F6fuzuuhqiJI5AIdZGJoLDVylxdY="
-+  },
-+  "org/openjfx#javafx-base/19": {
-+   "pom": "sha256-Aey9z45qdPR7FVUFTzHW8Vsh7yUi+IC47nVoMCG4e5U="
-+  },
-+  "org/openjfx#javafx-base/22": {
-+   "pom": "sha256-XPr4AKyei29O5+mOaRZvN0PAo+xyLhx8idLaEzmgQIE="
-+  },
-+  "org/openjfx#javafx-base/22/linux": {
-+   "jar": "sha256-guS1JYZGAz4MvYzoYKBZWGDIwNeOrfXKWQ9FNps7PQ8="
-+  },
-+  "org/openjfx#javafx-base/22/linux-aarch64": {
-+   "jar": "sha256-V/RTupEwEyrt1pOsAzUdsTU/869RxG/7lUUnp71Jygk="
-+  },
-+  "org/openjfx#javafx-controls/22": {
-+   "pom": "sha256-8AZSRCn/IPdz+tfjwXq9/qkkzMeqGamSoeQZPl/kCA8="
-+  },
-+  "org/openjfx#javafx-controls/22/linux": {
-+   "jar": "sha256-4E5POGe18PR56yKJsDgwPOn7TR3vImvJHCkYlpvzW2s="
-+  },
-+  "org/openjfx#javafx-controls/22/linux-aarch64": {
-+   "jar": "sha256-lrubCX8JhvuuwvMnReQ2C5s81ACnFGtJYwpoQtrks3E="
-+  },
-+  "org/openjfx#javafx-fxml/22": {
-+   "pom": "sha256-N2R+Lpsq+3hcJKu2GjjD5p02av/TUyv6J+jIrm92tPI="
-+  },
-+  "org/openjfx#javafx-fxml/22/linux": {
-+   "jar": "sha256-K5X/HQ+4GUIrIU2Xs423Bc2alyMK41P0kr3UiJujqdY="
-+  },
-+  "org/openjfx#javafx-fxml/22/linux-aarch64": {
-+   "jar": "sha256-6O1DY40U+OTRIkabO7E4SP8WJpgQ+HzeAgwEQstngZc="
-+  },
-+  "org/openjfx#javafx-graphics/22": {
-+   "pom": "sha256-snXDI9Pbr1/anOegMkG/JEvfeJ5GFON+pMPjww4P858="
-+  },
-+  "org/openjfx#javafx-graphics/22/linux": {
-+   "jar": "sha256-ACrpnQ8ML2Clh72fkRaP7lvZ2AJ4H0eXV1lWz0icJLs="
-+  },
-+  "org/openjfx#javafx-graphics/22/linux-aarch64": {
-+   "jar": "sha256-+9uVZeikBGWUwCjtAHX/UIU2XW8K5a855qOlV+InMWo="
-+  },
-+  "org/openjfx#javafx-media/22": {
-+   "pom": "sha256-vEijYpt55oTHD6hTfzwpQh5HX2+r0TObedWHcpMN5XA="
-+  },
-+  "org/openjfx#javafx-media/22/linux": {
-+   "jar": "sha256-kVG0rkkTRjBQ2WvTTIQOov6iPaJ471BRyvDn8ldkTRo="
-+  },
-+  "org/openjfx#javafx-media/22/linux-aarch64": {
-+   "jar": "sha256-ijZAJ9fOc6n4rfSkkxf86PNqTndJGJPmaYmpZt2PHjY="
-+  },
-+  "org/openjfx#javafx-swing/22": {
-+   "pom": "sha256-wPQryYkBk3076g85BuQT1HvgXNsaWu7FbRw5JD2DM5w="
-+  },
-+  "org/openjfx#javafx-swing/22/linux": {
-+   "jar": "sha256-JTdrxDkPNwbv3wlfQLGAZt9DWkNlufS99GGOWFZexZA="
-+  },
-+  "org/openjfx#javafx-swing/22/linux-aarch64": {
-+   "jar": "sha256-4VmmNrLKX0uia0YqDEg/5OUXHIrp8HYcHk1Nml9ZhbQ="
-+  },
-+  "org/openjfx#javafx-web/22": {
-+   "pom": "sha256-iart37SyLvVtJt/pOmmrx1NXNSxi1Y+1EkMPWM/q0BU="
-+  },
-+  "org/openjfx#javafx-web/22/linux": {
-+   "jar": "sha256-aodN6LOSTA7EKlLTUfIxBgAmwAjLKG8vCqy4PHc/KBk="
-+  },
-+  "org/openjfx#javafx-web/22/linux-aarch64": {
-+   "jar": "sha256-kZ35kB0DE4sbhHFpQl4JkHO/1HKexPGy1GKdecJtSqc="
-+  },
-+  "org/openjfx#javafx/19": {
-+   "pom": "sha256-3uMYnD1+670gSRMKUACQBOKE7GIJ5pDv/UhQAgcDMVs="
-+  },
-+  "org/openjfx#javafx/22": {
-+   "pom": "sha256-ZO+kxQXukz+S0/4hqQ7RVKKs1Dhif6hKHYG7jRZWN58="
-+  },
-+  "org/openrewrite#rewrite-bom/8.21.0": {
-+   "pom": "sha256-Azkt40r0B5flheYgsf23SFMWWIlmazmzaDVw1FLuew8="
-+  },
-+  "org/openrewrite#rewrite-core/8.21.0": {
-+   "jar": "sha256-6GSDE7y3VWH6HJz3LwkdsFniahLoImye+8+nuRsI76k=",
-+   "pom": "sha256-A/ew4svumksQ5JEhZ0b7LuijjcUa/JkjlA+d/kcSJBo="
-+  },
-+  "org/openrewrite#rewrite-gradle/8.21.0": {
-+   "jar": "sha256-XTHPQ9DTaKc4TnQiagPCyBFQTaLfCXOH2z5i9qObeXc=",
-+   "pom": "sha256-Y1eifRHVGfN6a6H/zd4RkoBc+U4sF10ozzespNEpJvs="
-+  },
-+  "org/openrewrite#rewrite-groovy/8.21.0": {
-+   "jar": "sha256-DdOshMdDc28F8L33l/WcSHOJGD2HMTE7uaK2/L/b5NQ=",
-+   "pom": "sha256-i/8dIEtMZ/b13X/xrzg1tWYevCpsEq6MteAQTpQE7VU="
-+  },
-+  "org/openrewrite#rewrite-java-11/8.21.0": {
-+   "jar": "sha256-63noiYXGCPXvh5C63ZFgE+X0DvI0ep2R0N28MNOrrcs=",
-+   "pom": "sha256-qux8ai9mgiRqmpAAVg71TGZtbwJyownpOglc9dOfIv0="
-+  },
-+  "org/openrewrite#rewrite-java-17/8.21.0": {
-+   "jar": "sha256-YYmKR/DtaGPZwkVE2FgoBpuQ3t3BXVgrjYBnYL6hWaw=",
-+   "pom": "sha256-yDjkf7A+AjW8nEw6Iib2ItX9tNbHhhz6XY8qqDov21g="
-+  },
-+  "org/openrewrite#rewrite-java-21/8.21.0": {
-+   "jar": "sha256-vzeB1BuAq69JMnA14hGapmmRpFSczMH0nlnoCTRy9ow=",
-+   "pom": "sha256-r6aBMHJ1c+5ylW0IOBqOMDfsa/32V4ZwpVrAWcuWHKY="
-+  },
-+  "org/openrewrite#rewrite-java-8/8.21.0": {
-+   "jar": "sha256-z6Of1uCO1N/o3P067MMmN4XJ8pg+Z2DA30eSUs3LF7U=",
-+   "pom": "sha256-7IQKBZa1bUslZiP/yByco2SfqixQoQVq12orrFHPDqk="
-+  },
-+  "org/openrewrite#rewrite-java/8.21.0": {
-+   "jar": "sha256-4zpbtRptMY7tffzefDhMW8tFv16SnZz0o+EGgMeWoZE=",
-+   "pom": "sha256-uylbeYK6uPlJwhN+EOrJbqvT0EorJmX+tg6kFfmHyv8="
-+  },
-+  "org/openrewrite#rewrite-kotlin/1.13.0": {
-+   "jar": "sha256-RaOAjSzUP0bDYILxlv3vM3WMWDO0+LXIHoFwIRvGGJU=",
-+   "pom": "sha256-n3bzjLFeL0EgpMIyWKbm15pLtd8yLbrc6VhZszsRJOQ="
-+  },
-+  "org/openrewrite#rewrite-maven/8.21.0": {
-+   "jar": "sha256-8SfV+EbDpE4Fd3OygACuHm4g4YRosHMdtBuoZkbNl3Q=",
-+   "pom": "sha256-kBLtw6s/7iHpVsBeu+CNjzQhSZgCz35bGQqJ8nLjbf4="
-+  },
-+  "org/openrewrite#rewrite-properties/8.21.0": {
-+   "jar": "sha256-xKVI0BqeyFYGiZHDg5V2PAk56idauyEPmvcqmfmEqTU=",
-+   "pom": "sha256-Q+MMeQxF+rOUx/urik29d7MVO5n3DTifk1WDaxg+4bM="
-+  },
-+  "org/openrewrite#rewrite-templating/1.6.3": {
-+   "jar": "sha256-gUQATASLXMbZTtHoGAAxH5A+zHydEcZSubaIgMgRHE4=",
-+   "module": "sha256-srYqszmlwMhSsBOwQgXg2tLxanpkleLg+L5JTItfyQ8=",
-+   "pom": "sha256-JlYrXvlmF1b3jE5wQlhMPXqo3UCazWYIF2DfVsPA69Y="
-+  },
-+  "org/openrewrite#rewrite-xml/8.21.0": {
-+   "jar": "sha256-vyVYEE7bPfGbrUZ5Tb6zBRDUqKsyQjsWCvcn/cxW+w4=",
-+   "pom": "sha256-Ed1qEe2ACbkIwi76pitZNljilzTTq2JAMLZBRQdBVPs="
-+  },
-+  "org/openrewrite#rewrite-yaml/8.21.0": {
-+   "jar": "sha256-C8j00wnD4IHxPpPz8m+ckOtKS+o4jn+GcQcfCDbSBa4=",
-+   "pom": "sha256-l/ku9K9CAgKXwrB/7npvHsSZ3yBQoYK34GP0LIxtUQE="
-+  },
-+  "org/openrewrite/meta#rewrite-analysis/2.5.0": {
-+   "jar": "sha256-/wYl8HtENRIN5D1Qnej6SKJrMHGC6O0qAqO9+PIKEXA=",
-+   "pom": "sha256-KJ/UbupGTtq8FE3q3ao/J4pM04i3t3PFlsBMj5s0EUA="
-+  },
-+  "org/openrewrite/recipe#rewrite-github-actions/2.1.7": {
-+   "jar": "sha256-+U58BXTuyk4b3glUSQNpazuJLDVWgVfgpx5imSpByQY=",
-+   "pom": "sha256-9tN8nQx7IKgMwlNmh0Qhu6dFQBAqmOXW2HuG9y/+3cQ="
-+  },
-+  "org/openrewrite/recipe#rewrite-java-dependencies/1.6.0": {
-+   "jar": "sha256-xEXEsREh7neaM4sehHO5FP2AmadbLdoVhDpBWe4dJMw=",
-+   "pom": "sha256-ju9CTQl7Uu6MX3zAlr8QGXcDPfJpjCteGMNflvPun6s="
-+  },
-+  "org/openrewrite/recipe#rewrite-logging-frameworks/2.5.0": {
-+   "jar": "sha256-XkUkAscaFk1HfLoxBS6KoVDPXW2XnkO84pc401lkPPw=",
-+   "pom": "sha256-Fr1EBxgNTmopE+Yv9mBXXkLPgwi+3b48TYTCBlhXljU="
-+  },
-+  "org/openrewrite/recipe#rewrite-migrate-java/2.11.0": {
-+   "jar": "sha256-G7KiDLRYWfiH61uT1KFByn5tSgoX7Lili3G1vtnGmtQ=",
-+   "pom": "sha256-1AUeb7KAgDV/Ny3jgzw3F8aGVlg4pS5GJ3JrGtwwzao="
-+  },
-+  "org/openrewrite/recipe#rewrite-recipe-bom/2.8.1": {
-+   "pom": "sha256-UhsIRURzoOk+BXcbmOqz/WgEB8mPtt4x6KVvnvUpnGg="
-+  },
-+  "org/openrewrite/recipe#rewrite-static-analysis/1.4.2": {
-+   "jar": "sha256-jQ+HQhy5s65fr8DJVx9zBwelxwc7NENwgkxYbEnP3WY=",
-+   "pom": "sha256-JWhucQZ6NSPReV1ZAjkjBbyTEL6hZhHJpRY/JN4mMBo="
-+  },
-+  "org/openrewrite/recipe#rewrite-testing-frameworks/2.6.0": {
-+   "jar": "sha256-yZeGKnv0lO04nA2wYX2RDbXQHdJ4FKOVtjz1azcPLdA=",
-+   "pom": "sha256-PTCTctbxw43Bf4rNg5LD0Etp2oCT/T64CA80/bpZo/I="
-+  },
-+  "org/openrewrite/tools#java-object-diff/1.0.1": {
-+   "jar": "sha256-jc8DgdMGxSI86kwKy4Sv1WkexutB4Lajbdooigx+xNw=",
-+   "pom": "sha256-WB1ijMi/jOggPdk0mFEiFkhqZeiG6KM7lLgZgdWrEe4="
-+  },
-+  "org/opentest4j#opentest4j/1.3.0": {
-+   "jar": "sha256-SOLfY2yrZWPO1k3N/4q7I1VifLI27wvzdZhoLd90Lxs=",
-+   "module": "sha256-SL8dbItdyU90ZSvReQD2VN63FDUCSM9ej8onuQkMjg0=",
-+   "pom": "sha256-m/fP/EEPPoNywlIleN+cpW2dQ72TfjCUhwbCMqlDs1U="
-+  },
-+  "org/ow2#ow2/1.5": {
-+   "pom": "sha256-D4obEW52C4/mOJxRuE5LB6cPwRCC1Pk25FO1g91QtDs="
-+  },
-+  "org/ow2#ow2/1.5.1": {
-+   "pom": "sha256-Mh3bt+5v5PU96mtM1tt0FU1r+kI5HB92OzYbn0hazwU="
-+  },
-+  "org/ow2/asm#asm-analysis/9.6": {
-+   "jar": "sha256-2Sgy18N+3AfGDiVZrGEYsx1kLjN6ZnHty3up+uaO27s=",
-+   "pom": "sha256-+j+ZUCHP9PQTkwbmz/7uoHU5EGRA0psZzAanpjahOFA="
-+  },
-+  "org/ow2/asm#asm-bom/9.5": {
-+   "pom": "sha256-cXVrNd2DfbY4gG8A9Ad+i7Nf6NgL1nToFBowfIEWNb8="
-+  },
-+  "org/ow2/asm#asm-commons/9.5": {
-+   "jar": "sha256-cu7p+6+53o2UY/IN1YSkjO635RUq1MmHv74X3UgRya4=",
-+   "pom": "sha256-im5GDu34zHuF0zx1YhPmpfeHX0qDg9U10ZnzIR7CNVw="
-+  },
-+  "org/ow2/asm#asm-tree/9.5": {
-+   "jar": "sha256-PDOmSBkQea6urrfBmkmxU5UvnkD+hvusUgVVTd2azZQ=",
-+   "pom": "sha256-pyqq+N0FGJn6CJ54PsfUgnrE19GHYgHG3uy6qUoNyVY="
-+  },
-+  "org/ow2/asm#asm-tree/9.6": {
-+   "jar": "sha256-xD7PF7U5x3fhXae1uGVTs3fi05poPeYoVWfVKDiI5+8=",
-+   "pom": "sha256-G8tIHX/Ba5VbtgygfIz6JCS87ni9xAW7oxx9b13C0RM="
-+  },
-+  "org/ow2/asm#asm-util/9.6": {
-+   "jar": "sha256-xjWnQC9Kqb9msvQjDOpiAloP4c1j6HKa3vybGZT6xMM=",
-+   "pom": "sha256-UsXB01dAR3nRqZtJqFv506CFAluFFstz2+93yK40AF4="
-+  },
-+  "org/ow2/asm#asm/9.0": {
-+   "jar": "sha256-Dfl1dJFK7pL9NJ0MtOAPM0XUWywjngu1DwqQ6tR4iOA=",
-+   "module": "sha256-ivgQlu06/6OaRyn8kApVtmOJSRHWfE1L7w6kJDk90/k=",
-+   "pom": "sha256-3gNVWQ3Rv8zNyNeQJK6ZKXLoVSaKztua1oLQheA6lK0="
-+  },
-+  "org/ow2/asm#asm/9.5": {
-+   "jar": "sha256-ti6EtZgHKXUbBFjFNM8TZvcnVCu40VhiEzVoKkYPA1M=",
-+   "pom": "sha256-LJzOuVHMZYbejZoWxnKtPkwwucMjAo16PDNmVg1WJ7E="
-+  },
-+  "org/ow2/asm#asm/9.6": {
-+   "jar": "sha256-PG+sJCTbPUqFO2afTj0dnDxVIjXhmjGWc/iHCDwjA6E=",
-+   "pom": "sha256-ku7iS8PIQ+SIHUbB3WUFRx7jFC+s+0ZrQoz+paVsa2A="
-+  },
-+  "org/postgresql#postgresql/42.7.3": {
-+   "jar": "sha256-omRMv7obqhRf9+jI71gqbu16fsTKeS9/BUEivex1Ymg=",
-+   "pom": "sha256-wqy2hFfZlqjkntB3flklW3RlCXZSOVHxAa25QHXhWIU="
-+  },
-+  "org/reactfx#reactfx/2.0-M5": {
-+   "jar": "sha256-ux/CCc2cBXsXpIAz03lPk3unpWazwIstuIh3cnaf3Wc=",
-+   "pom": "sha256-FdCXejrnQDKd3KigR9gDgnVo5WO+1MLABshBr3/mftE="
-+  },
-+  "org/reflections#reflections/0.10.2": {
-+   "jar": "sha256-k4otCP5UBQ12ELlE2N3DoJNVcQ2ea+CqyDjbwE6aKCU=",
-+   "pom": "sha256-tsqj6301vXVu1usKKoGGi408D29CJE/q5BdgrGYwbYc="
-+  },
-+  "org/rnorth/duct-tape#duct-tape/1.0.8": {
-+   "jar": "sha256-Mc7xLd7JedH4bXz3CMQaF9pSPQXGhf1mQunQsq3bckA=",
-+   "pom": "sha256-Jjb2bevm4SQ3Yy8jpnubyWGwNjMAnlJSeju8hx9AabQ="
-+  },
-+  "org/scala-lang#scala-library/2.13.8": {
-+   "jar": "sha256-oIgrglFBkMK6x9GkWYcqdfAF/A8+iLK8A5A2cUbjXbc=",
-+   "pom": "sha256-SucLPLDCFdaa6sKMkhLmgR+euXiVZ4I0BgiTNCCIDVI="
-+  },
-+  "org/slf4j#jul-to-slf4j/2.0.12": {
-+   "jar": "sha256-hPAoZMq4Zv+xlu0gIrG42mgupvs9ShYQaUKeg5HuKXk=",
-+   "pom": "sha256-cSxGGjt/ZQhXk27ruv6k8afSqsHlVheuJM4+vjkorEg="
-+  },
-+  "org/slf4j#slf4j-api/1.7.36": {
-+   "jar": "sha256-0+9XXj5JeWeNwBvx3M5RAhSTtNEft/G+itmCh3wWocA=",
-+   "pom": "sha256-+wRqnCKUN5KLsRwtJ8i113PriiXmDL0lPZhSEN7cJoQ="
-+  },
-+  "org/slf4j#slf4j-api/2.0.12": {
-+   "jar": "sha256-p5UCuKvfvXIoRqJ2kSJqQIhoLW01ZU+bgOKpzKz37Uc=",
-+   "pom": "sha256-Udh5pZmPWCJ0Dc9VIsDtaXGtXEpeowtw9bVGCT5rQmM="
-+  },
-+  "org/slf4j#slf4j-bom/2.0.12": {
-+   "pom": "sha256-SH70mE1wFY9Yw3zodmkxukx+VzdYZYhLdWORv9bQDDk="
-+  },
-+  "org/slf4j#slf4j-parent/1.7.36": {
-+   "pom": "sha256-uziNN/vN083mTDzt4hg4aTIY3EUfBAQMXfNgp47X6BI="
-+  },
-+  "org/slf4j#slf4j-parent/2.0.12": {
-+   "pom": "sha256-fGvEdX5NSZJN3w/sX1zkAvg6bGzz4QUtGVsSgqeFVd4="
-+  },
-+  "org/sonatype/oss#oss-parent/5": {
-+   "pom": "sha256-FnjUEgpYXYpjATGu7ExSTZKDmFg7fqthbufVqH9SDT0="
++  "org/junit/jupiter#junit-jupiter-api/5.9.0": {
++   "jar": "sha256-PjcLy7HoV/2l8LIDckEW0CsF54j6oeslGIFKzPnPtbE=",
++   "module": "sha256-n5LPF5V1xN9pgpRwTRDxLozHFdaC+yDtzYrbxB/H8PQ=",
++   "pom": "sha256-ap2MRpjcjGkE1qwfXRMBiqf4KESbxbjO94/BQxzgghc="
++  },
++  "org/junit/jupiter#junit-jupiter-engine/5.9.0": {
++   "jar": "sha256-24bLszUnGfoKl4AO39CcIEY8fyq0oEaZJEQwvYlUWDs=",
++   "module": "sha256-sVnltbYmIiOP1v0oZPigEsHfbbK7JvEMqA4dIqzOLx0=",
++   "pom": "sha256-qLfR7QMvuStDJY140jmwGcX1g02swIT5l4PjTD7hLL8="
++  },
++  "org/junit/jupiter#junit-jupiter-params/5.9.0": {
++   "jar": "sha256-uM73mC3VPfhMlXpumsie3pZ88ubZNA70xReG4gVIxBs=",
++   "module": "sha256-QUkSewrR3JKJdqY4WIer3wpD9oNlRLK614OUh2kJenE=",
++   "pom": "sha256-DDOljPiR2vvGIfPG2cyCMnCDHrOxib3juIbMMDmQ/Ww="
++  },
++  "org/junit/jupiter#junit-jupiter/5.9.0": {
++   "jar": "sha256-LbLkqitegv78vxjQryDICVpD6UrZq50WvYdVfNqjl90=",
++   "module": "sha256-a1AJDfWdSZ4ycr41ULiBJdXJGojhzbSaEsLwi+p6hds=",
++   "pom": "sha256-Imsy40Pt4WvSls+36xXhmaFOQBxUJulUOsUDrM1E3JI="
++  },
++  "org/junit/platform#junit-platform-commons/1.9.0": {
++   "jar": "sha256-5YlLcQCUtMqvxigLiCmkOft2SQHqCuGNBu2AOIswm3o=",
++   "module": "sha256-SyAzP4ruVOgwRY2B0EXrjRfcBCTTEzKNtQmpzCSZsXo=",
++   "pom": "sha256-MJp9efG/577WChoXCKqovXGGHBKdIWhNaO305NnILCA="
++  },
++  "org/junit/platform#junit-platform-engine/1.9.0": {
++   "jar": "sha256-quxzX3REqfwFXiBlmN49gpwk6ceo7qbv3usZYgh/6BE=",
++   "module": "sha256-/3Xx1hE/RdWyXyUpUE3tiDmGoBLJtD0hrUI5jknXEGM=",
++   "pom": "sha256-G2rN+hUNaWYlIHYAAcaONlhl1o7xMNGZblK5SD7IYWE="
++  },
++  "org/opentest4j#opentest4j/1.2.0": {
++   "jar": "sha256-WIEt5giY2Xb7ge87YtoFxmBMGP1KJJ9QRCgkefwoavI=",
++   "pom": "sha256-qW5nGBbB/4gDvex0ySQfAlvfsnfaXStO4CJmQFk2+ZQ="
++  },
++  "org/postgresql#postgresql/42.5.1": {
++   "jar": "sha256-iei/+os3uUh5RgEsaQzwTzEDlTBRwcGT2I7ja2jTZa4=",
++   "pom": "sha256-R8t/RdAe0XyJ5mNlrU4v8anBR5AX35QhAPSgjLYyIRw="
++  },
++  "org/reactivestreams#reactive-streams/1.0.3": {
++   "jar": "sha256-He4EgQctGckptiPhVeFNL2CF3AEVKaCg2+/ITPVx2GU=",
++   "pom": "sha256-zO1GcXX0JXgz9ssHUQ/5ezx1oG4aWNiCo515hT1RxgI="
++  },
++  "org/slf4j#slf4j-api/2.0.5": {
++   "jar": "sha256-9KKXRQkpGsxJ/aSnmw1Z4V4rUkCV1kIcZjkbkjh69Mk=",
++   "pom": "sha256-nvLaYxSfXZ7M9608lTzfwSTrbRR79444YA9Z9gXF1G4="
++  },
++  "org/slf4j#slf4j-nop/2.0.5": {
++   "jar": "sha256-qY7YTal6RbnblFVrKH4vWW6h3qz4j4qw0ivRt+jvANk=",
++   "pom": "sha256-uCIqkKiTH/PY63GgELA8JGCqBWfKaWQvUCXulWd/Ga4="
++  },
++  "org/slf4j#slf4j-parent/2.0.5": {
++   "pom": "sha256-FwsRsEgVAFw7TMbfeckYQ+C5UPhbWP++jUg+0hkTuYs="
 +  },
 +  "org/sonatype/oss#oss-parent/7": {
 +   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
 +  },
-+  "org/sonatype/oss#oss-parent/9": {
-+   "pom": "sha256-+0AmX5glSCEv+C42LllzKyGH7G8NgBgohcFO8fmCgno="
-+  },
-+  "org/springframework#spring-framework-bom/5.3.32": {
-+   "module": "sha256-R6cJH2l8pjEYXtQY8Morhu7wyCqhbRdx3exLLDu3s70=",
-+   "pom": "sha256-glr3ES49kupDa7DfeMGVFIhfXAFtD8YMiyTUdjoBWhA="
-+  },
-+  "org/testcontainers#testcontainers/1.19.7": {
-+   "jar": "sha256-xjfgJnjOvRKjAZqw/QWu9actBCkfC3OPGASZciMSgGw=",
-+   "pom": "sha256-cKoV/o9xafOk76fPgfcIpIHMucsuCUe2Qh9ZKwjTDkU="
-+  },
-+  "org/testfx#testfx-core/4.0.16-alpha": {
-+   "jar": "sha256-d0OENQCPIFYHClNrpQE9YxtPjBJv/1tTpJgh0Ml6dVE=",
-+   "pom": "sha256-WgPqJdnH2bzqrnSheRJYPpZEpfUPENk20ovgMHzuyhs="
-+  },
-+  "org/testfx#testfx-junit5/4.0.16-alpha": {
-+   "jar": "sha256-QFZZthIlFxY+GwQdr3WL6q7Y2PQKmtRXEkhiUTrSbZI=",
-+   "pom": "sha256-US6tI6KaaXRc4VgL44P/L1XE+2ts0tAoOjJCOo1sQcQ="
-+  },
-+  "org/tinylog#slf4j-tinylog/2.7.0": {
-+   "jar": "sha256-UdOqc6mGv8mFPuqRzXGHe5eJHwHIX2m0Kie1u5YpXeI=",
-+   "pom": "sha256-m/aklJduXebZ9Qqm8D2J3IVeBnG9MGvvgJdAMbEkHys="
-+  },
-+  "org/tinylog#tinylog-api/2.7.0": {
-+   "jar": "sha256-61ER4CprUyS1/U5DTL5rkxGb4FrS26PSHPAEWzqXVAw=",
-+   "pom": "sha256-tSUMtY3N/tHm3xrll9xpKdNfukezTEmqKOS4iTyhjSQ="
-+  },
-+  "org/tinylog#tinylog-impl/2.7.0": {
-+   "jar": "sha256-N+Uy9wagG7dqmEVMzXHR/6LoPyvv4cMJ5cZ+PEdL7bo=",
-+   "pom": "sha256-mfmyIjpFEnD+OiS3DkfSXS46HWyYW0AxzReI/l1jt8Q="
-+  },
-+  "org/xerial/snappy#snappy-java/1.1.10.5": {
-+   "jar": "sha256-Dz8YV+0zEWWD9IC031wCGINsR7+8nGIhwNc/NW3s83s=",
-+   "pom": "sha256-ZfW4PkjZ5JRIKtA/GEyeV680jXj0rr4AzWr9xnaB7Y0="
-+  },
-+  "org/xmlresolver#xmlresolver/5.2.2": {
-+   "jar": "sha256-78kr1+0ys+VwleCz6HIFHM+73MmAgx7zPonjgWGoUiI=",
-+   "module": "sha256-GwTrOc/sj9X44KtqVSGymabUTza3o8Vx+6lr5Tp26AU=",
-+   "pom": "sha256-4VopIlQ7OlXDF3TxDoPbdOk7L6kLPWMV3TocQqkfAHQ="
-+  },
-+  "org/xmlresolver#xmlresolver/5.2.2/data": {
-+   "jar": "sha256-FzkEvb14O6D6ySxbzAXaXQnwzn7tJDRmZuoKI5Rh+bQ="
-+  },
-+  "org/xmlunit#xmlunit-core/2.9.1": {
-+   "jar": "sha256-fnDyPU914F8O558Pa54Tts9R0082xfw6a4OUKd3h7+8=",
-+   "pom": "sha256-0n5OKjEqIVR+82BcgS5+YMiuyWTn+WDlDU3Dy2azkBI="
-+  },
-+  "org/xmlunit#xmlunit-matchers/2.9.1": {
-+   "jar": "sha256-uAyzm0wip1yGgQbGJoG/K64aWB9D82s1x74qz52d1GY=",
-+   "pom": "sha256-EuxNwYrSDy5ojDCKgHWYl4ZE8T2bsTrqkDKlUEvQIK0="
-+  },
-+  "org/xmlunit#xmlunit-parent/2.9.1": {
-+   "pom": "sha256-1+RY+9XGRFBIeOX7zglLHTB402mn/uF93ezj0Zn9qsA="
-+  },
-+  "org/yaml#snakeyaml/2.2": {
-+   "jar": "sha256-FGeTFEiggXaWrigFt7iyC/sIJlK/nE767VKJMNxJOJs=",
-+   "pom": "sha256-6YLq3HiMac8uTeUKn2MrGCwx26UGEoMNNI/EtLqN19Y="
-+  },
-+  "pt/davidafsilva/apple#jkeychain/1.1.0": {
-+   "jar": "sha256-DBAKBPcAbxpuRxOFMF2IORIFaO29gPV7eHtxq415sXM=",
-+   "module": "sha256-jMj9dmUna3xQ+fSqQtV4t40JKzy8ts0F/TKffE36A40=",
-+   "pom": "sha256-McjawxJZPkNy5BS90l5/ggozTuwD/itb0p4daocwRKg="
-+  },
-+  "tech/units#indriya/2.1.2": {
-+   "jar": "sha256-KGUPPEehW1AM1XkXaZKqWfbcQwqEKQqd7Svhly0r/eA=",
-+   "pom": "sha256-ydZchn1fU9Z4XogcMASiwBCmk9EcCT8y03eiwHWxz9c="
-+  },
-+  "tech/uom#uom-parent/2.1": {
-+   "pom": "sha256-iIrWpNud30ZNQcX1Jf0E95C5yTmoEPEWskVBw6ndFpM="
-+  },
-+  "tech/uom#uom-parent/2.1.1": {
-+   "pom": "sha256-rNe3raemg444OLgoG3V4Hoo+mKSZm79kjwsNiBHXSe0="
-+  },
-+  "tech/uom/lib#uom-lib-common/2.1": {
-+   "jar": "sha256-YYJfVNYd2pvalSU7QHZTvhz5/ZuUHaNGLJSjsW8rHIg=",
-+   "pom": "sha256-ZyShzOK9EVWuZmGJ5j6Hzyu2tScCqxqLZsgY18dufvg="
-+  },
-+  "tech/uom/lib#uom-lib/2.1": {
-+   "pom": "sha256-x71alqfCcTCj8zlti6X9PO7yPTE9k8wAexFAKlJzjbY="
-+  }
-+ },
-+ "https://sandec.jfrog.io": {
-+  "artifactory/repo/one/jpro/jproutils#tree-showing/0.2.2": {
-+   "jar": "sha256-UL0OKkyxsS6fmZUT19xz7XRE6xGDirJwOPh/42G7wk0=",
-+   "module": "sha256-MIj5KRKf67jwt1J/uusje3MSfHk6PB4wVAPLpTn3xC8=",
-+   "pom": "sha256-fP6x7y/1WE9jjIYlE+o+8IyFw0gTyzvHDOPTUyQLTMw="
++  "org/xerial#sqlite-jdbc/3.40.0.0": {
++   "jar": "sha256-46G5CXh7M7s34E8lLzfkq0ekieHB1FqAmgmCw3lEXBA=",
++   "pom": "sha256-fI0dETimo05pNXbQe29U4h840iC4YtnhQFyy4KqIpDo="
 +  }
 + }
 +}

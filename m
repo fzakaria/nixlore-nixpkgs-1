@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haredo: init at 1.0.5
-Date: Tue, 05 Dec 2023 23:16:06 +0000
-Message-ID: <269767.rc1416388109@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 23:17:18 +0000
+Message-ID: <269767.rc1416389004@nixpkgs.nixlore.dev>
 In-Reply-To: <269767.rc1413282624@nixpkgs.nixlore.dev>
 References: <269767@nixpkgs.nixlore.dev> <269767.rc1413282624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1416388109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1416389004
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,19 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if [[ -z "${checkTargets:-}" ]]; then
 > +        printf -- 'no tests found; doing nothing\n'
 
-something like this?
-
-```bash
-if [[ -z "${dontHaredoCheck-}" && -z "${checkPhase-}" ]]; then
-    checkPhase="haredoCheckPhase"
-fi
-```
-
-and 
-
-```bash
-if [[ -z "${checkTargets:-}" ]]; then
-  printf -- 'haredoCheckPhase ERROR: no check targets were found' 1>&2
-  exit 1
-fi
-```
+I think it a bit verbose to have to set both `useHaredoCheck` and `doCheck` for `haredoCheckPhase` to be used.

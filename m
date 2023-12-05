@@ -1,49 +1,54 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] https-dns-proxy: unstable-2022-05-05 -> 0-unstable-2024-11-18
-Date: Tue, 05 Dec 2023 20:40:11 +0000
-Message-ID: <272343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] https-dns-proxy: unstable-2022-05-05 -> 0-unstable-2024-11-18
+Date: Tue, 05 Dec 2023 20:40:12 +0000
+Message-ID: <272343.patch.94368ed5a50e@nixpkgs.nixlore.dev>
+In-Reply-To: <272343@nixpkgs.nixlore.dev>
+References: <272343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272343/commits/94368ed5a50e9f3d778ecc1bc68b9fb6e259a706
 X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    - build with HTTP3 support
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ht/https-dns-proxy/package.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272343
-base-commit: c0f8d90e52243f64044c72d665c7440cca046350
+diff --git a/pkgs/by-name/ht/https-dns-proxy/package.nix b/pkgs/by-name/ht/https-dns-proxy/package.nix
+index e4fc762bd82d..a37168689b58 100644
+--- a/pkgs/by-name/ht/https-dns-proxy/package.nix
++++ b/pkgs/by-name/ht/https-dns-proxy/package.nix
+@@ -5,26 +5,23 @@
+   cmake,
+   gtest,
+   c-ares,
+-  curl,
++  curlHTTP3,
+   libev,
+ }:
+ 
+ let
+-  # https-dns-proxy supports HTTP3 if curl has support, but as of 2022-08 curl doesn't work with that enabled
+-  # curl' = (curl.override { http3Support = true; });
+-  curl' = curl;
+-
++  curl' = curlHTTP3;
+ in
+ stdenv.mkDerivation rec {
+   pname = "https-dns-proxy";
+   # there are no stable releases (yet?)
+-  version = "unstable-2022-05-05";
++  version = "0-unstable-2024-11-18";
+ 
+   src = fetchFromGitHub {
+     owner = "aarond10";
+     repo = "https_dns_proxy";
+-    rev = "d310a378795790350703673388821558163944de";
+-    hash = "sha256-On4SKUeltPhzM/x+K9aKciKBw5lmVySxnmLi2tnKr3Y=";
++    rev = "484bd153bb85a51df1c5bede1b091be76537e0a7";
++    hash = "sha256-T4l3kQ2hPgmyKE7xzlkDDUD6AQi8dQPJQnw8NhUUhDY=";
+   };
+ 
+   postPatch = ''

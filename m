@@ -1,40 +1,41 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symfony-cli: 5.7.3 -> 5.7.4
-Date: Tue, 05 Dec 2023 15:45:41 +0000
-Message-ID: <272286.patch.2144d651ac70@nixpkgs.nixlore.dev>
-In-Reply-To: <272286@nixpkgs.nixlore.dev>
-References: <272286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nh: init at 3.4.12
+Date: Tue, 05 Dec 2023 15:45:56 +0000
+Message-ID: <272255.rc1415841562@nixpkgs.nixlore.dev>
+In-Reply-To: <272255.patch.b62d471f62a2@nixpkgs.nixlore.dev>
+References: <272255@nixpkgs.nixlore.dev> <272255.patch.b62d471f62a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272286/commits/2144d651ac707cfd301cab13448d43c167f95d26
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272255#discussion_r1415841562
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/symfony-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  pname = "nh";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ViperML";
+> +    repo = "nh";
+> +    rev = version;
+> +    hash = "sha256-V5TQ/1loQnegDjfLh61DxBWEQZivYEBq2kQpT0fn2cQ=";
+> +  };
 
-diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-index f150ebc0d450..c011c1048ecd 100644
---- a/pkgs/development/tools/symfony-cli/default.nix
-+++ b/pkgs/development/tools/symfony-cli/default.nix
-@@ -7,14 +7,14 @@
- 
- buildGoModule rec {
-   pname = "symfony-cli";
--  version = "5.7.3";
--  vendorHash = "sha256-xC5EHP4Zb9lgvbxVkoVBxdQ4+f34zqRf4XapntZMTTc=";
-+  version = "5.7.4";
-+  vendorHash = "sha256-2+Q93tm3ooOd/m6aUWAwFGh5CzARPNISNx0Tcrjc7NY=";
- 
-   src = fetchFromGitHub {
-     owner = "symfony-cli";
-     repo = "symfony-cli";
-     rev = "v${version}";
--    hash = "sha256-mxyGdyR1yZY+YOyf9ngk6P2oBmUL+IbwLWaCvZziSIM=";
-+    hash = "sha256-d4cI/Nyn2XPvdZFLY7GHIAcmIUnzgyehGxZPylUD3EU=";
-   };
- 
-   ldflags = [
+Seems as if you messed up the `rev`.
+
+I think best would be `refs/tags/v${version}`.
+
+```text
+source> building '/nix/store/jyqhkp4fdv8qa43ghkb3059c6v8cswb8-source.drv'
+source>
+source> trying https://github.com/ViperML/nh/archive/3.4.12.tar.gz
+source>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+source>                                  Dload  Upload   Total   Spent    Left  Speed
+source>   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+source>   0    14    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0
+source> curl: (22) The requested URL returned error: 404
+source> error: cannot download source from any mirror
+```

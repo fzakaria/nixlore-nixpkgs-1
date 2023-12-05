@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greetd: create cache dir for tuigreet
-Date: Tue, 05 Dec 2023 11:29:33 +0000
-Message-ID: <268497.c1840569612@nixpkgs.nixlore.dev>
-In-Reply-To: <268497@nixpkgs.nixlore.dev>
-References: <268497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] haskell.compiler: stop reliance on LLVM 6 & 7; haskell.compiler.ghc884: remove at 8.8.4; llvmPackages_7: remove at 7.1.0
+Date: Tue, 05 Dec 2023 12:33:45 +0000
+Message-ID: <268509.c1840708174@nixpkgs.nixlore.dev>
+In-Reply-To: <268509@nixpkgs.nixlore.dev>
+References: <268509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268497#issuecomment-1840569612
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268509#issuecomment-1840708174
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1283
+LLVM 6 remains to be removed, but that requires a bigger effort since a lot of stuff now uses LLVM 6 post LLVM-5-removal.

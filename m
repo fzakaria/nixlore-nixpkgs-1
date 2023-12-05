@@ -1,12 +1,12 @@
 From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vlang: weekly.2023.44 -> 0.4.3
-Date: Tue, 05 Dec 2023 20:55:52 +0000
-Message-ID: <272219.rc1416267837@nixpkgs.nixlore.dev>
-In-Reply-To: <272219.patch.2e38c42cbb60@nixpkgs.nixlore.dev>
-References: <272219@nixpkgs.nixlore.dev> <272219.patch.2e38c42cbb60@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 20:56:41 +0000
+Message-ID: <272219.rc1416268643@nixpkgs.nixlore.dev>
+In-Reply-To: <272219.rc1416267837@nixpkgs.nixlore.dev>
+References: <272219@nixpkgs.nixlore.dev> <272219.rc1416267837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272219#discussion_r1416267837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272219#discussion_r1416268643
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      hash = "sha256-5Y7/rlcoIHjbf79A1rqFysNFc5+p6CY09MRPQalo7Ak=";
 > +      rev = "5e691a82c01957870b451e06216a9fb3a4e83a18";
 
-This is a nitpick - Maybe add a note here that the person updating ``vlang`` should make sure to get the ``v.c`` commit that corresponds with ``vlang``'s version, if possible.
+Maybe an upstream issue should be made requesting that ``v.c`` is tagged and releases are made to correspond with ``vlang``.

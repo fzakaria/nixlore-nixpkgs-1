@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ofono: 2.1 -> 2.2
-Date: Tue, 05 Dec 2023 22:20:12 +0000
-Message-ID: <271413.merged.1701814812@nixpkgs.nixlore.dev>
-In-Reply-To: <271413@nixpkgs.nixlore.dev>
-References: <271413@nixpkgs.nixlore.dev>
+Subject: Re: Switch most users from abandoned `libelf` to `elfutils`
+Date: Tue, 05 Dec 2023 22:50:12 +0000
+Message-ID: <271473.c1841755533@nixpkgs.nixlore.dev>
+In-Reply-To: <271473@nixpkgs.nixlore.dev>
+References: <271473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271413
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271473#issuecomment-1841755533
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e2a071b85c090c8ff4ff1c179fa9c8a1d2233b8.
+`zstd` is only a build dependency on arch(and others) and it's not in the pc file therefore it's not necessary to propagate it

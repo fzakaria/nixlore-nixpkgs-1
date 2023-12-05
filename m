@@ -1,21 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: unbreak on darwin
-Date: Tue, 05 Dec 2023 02:08:39 +0000
-Message-ID: <272166.r1763784917@nixpkgs.nixlore.dev>
-In-Reply-To: <272166@nixpkgs.nixlore.dev>
-References: <272166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flowtime: remove unused dependencies
+Date: Tue, 05 Dec 2023 02:10:59 +0000
+Message-ID: <272124.r1763786524@nixpkgs.nixlore.dev>
+In-Reply-To: <272124@nixpkgs.nixlore.dev>
+References: <272124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272166#pullrequestreview-1763784917
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272124#pullrequestreview-1763786524
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+```nixpkgs-review pr --print-result 272124```
+1 package built:
+flowtime
 
-I’m less concerned about these patches breaking in the future because Mesa shouldn’t generally be used on Darwin anyway. If MoltenVK ever gets featureful enough to support Zink, things might be different, but that’s several years away at least.
+Result of `nixpkgs-review pr 272124` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
+  1 package built:
+
+- flowtime
+
+Reviewed-by: pokon548 <pokon548@users.noreply.github.com>

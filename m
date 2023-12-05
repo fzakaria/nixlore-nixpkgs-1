@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "leoluk" <leoluk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-template-rpm: remove
-Date: Tue, 05 Dec 2023 11:21:51 +0000
-Message-ID: <268735.merged.1701775311@nixpkgs.nixlore.dev>
-In-Reply-To: <268735@nixpkgs.nixlore.dev>
-References: <268735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio: 29.1.3 -> 30.0.0
+Date: Tue, 05 Dec 2023 12:33:26 +0000
+Message-ID: <269008.c1840707724@nixpkgs.nixlore.dev>
+In-Reply-To: <269008@nixpkgs.nixlore.dev>
+References: <269008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268735
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269008#issuecomment-1840707724
+X-GitHub-Login: leoluk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9675917c89a585f11bf0dee1cf20ca75874729b4.
+Some prior art/discussions on oneVPL:
+
+- https://github.com/NixOS/nixpkgs/pull/264621
+- https://github.com/NixOS/nixpkgs/issues/249596
+- https://github.com/NixOS/nixpkgs/pull/242359
+
+It should most definitely be its own package.

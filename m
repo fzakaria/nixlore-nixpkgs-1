@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox no WebGL and no audio (both firefox-esr and firefox)
-Date: Tue, 05 Dec 2023 15:05:58 +0000
-Message-ID: <272269.c1840977719@nixpkgs.nixlore.dev>
-In-Reply-To: <272269@nixpkgs.nixlore.dev>
-References: <272269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.awkward: unbreak on darwin
+Date: Tue, 05 Dec 2023 15:06:18 +0000
+Message-ID: <272191.merged.1701788778@nixpkgs.nixlore.dev>
+In-Reply-To: <272191@nixpkgs.nixlore.dev>
+References: <272191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272269#issuecomment-1840977719
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272191
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course, but I do not think this is a WSL issue. Installing firefox-bin does not solve either issue. Running normally and it works like a charm.
+Merged into master as 7a53b737471ebaf44684f6a8782606ebac668b1d.

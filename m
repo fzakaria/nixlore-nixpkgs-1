@@ -1,25 +1,20 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] cudaPackages: drop some runfile dependencies and fix a few builds
-Date: Tue, 05 Dec 2023 19:18:02 +0000
-Message-ID: <272063.rc1416172219@nixpkgs.nixlore.dev>
-In-Reply-To: <272063.rc1416166416@nixpkgs.nixlore.dev>
-References: <272063@nixpkgs.nixlore.dev> <272063.rc1416166416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gnomeExtensions.unite: 72 -> 77
+Date: Tue, 05 Dec 2023 19:18:17 +0000
+Message-ID: <272330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063#discussion_r1416172219
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272330
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-> @@ -55,8 +58,9 @@ setupCUDAToolkitCompilers() {
->  
->      # CMake's enable_language(CUDA) runs a compiler test and it doesn't account for
->      # CUDAToolkit_ROOT. We have to help it locate libcudart
-> -    if [[ -z "${nvccDontPrependCudartFlags-}" ]] ; then
-> -        export NVCC_APPEND_FLAGS+=" -L@cudartLib@/lib -L@cudartStatic@/lib -I@cudartInclude@/include"
-> +    local cudartFlags="@cudartFlags@"
-> +    if [[ -z "${nvccDontPrependCudartFlags-}" ]] && [[ -n "\${cudartFlags:-}" ]] ; then
+Bot-based backport to `release-23.11`, triggered by a label in #270321.
 
-Holy mother, I must've copied that from a nix expression
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272330
+base-commit: a804fc878d7ba1558b960b4c64b0903da426ac41

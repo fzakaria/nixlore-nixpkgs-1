@@ -1,67 +1,49 @@
 From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/25] jd-gui: convert to gradle setup hook
-Date: Tue, 05 Dec 2023 23:38:47 +0000
-Message-ID: <272380.patch.dcf6957b3222@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/25] pdftk: convert to gradle setup hook
+Date: Tue, 05 Dec 2023 23:38:48 +0000
+Message-ID: <272380.patch.9b877fd5ab7c@nixpkgs.nixlore.dev>
 In-Reply-To: <272380@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380/commits/dcf6957b32220fd783a31d36424b3366dd84bbff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380/commits/9b877fd5ab7c4ca14c817552d9672a2c309689c9
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/jd-gui/default.nix |  83 +++-------
- pkgs/tools/security/jd-gui/deps.json   | 210 +++++++++++++++++++++++++
- 2 files changed, 232 insertions(+), 61 deletions(-)
- create mode 100644 pkgs/tools/security/jd-gui/deps.json
+ pkgs/tools/typesetting/pdftk/default.nix |  66 +------
+ pkgs/tools/typesetting/pdftk/deps.json   | 215 +++++++++++++++++++++++
+ 2 files changed, 224 insertions(+), 57 deletions(-)
+ create mode 100644 pkgs/tools/typesetting/pdftk/deps.json
 
-diff --git a/pkgs/tools/security/jd-gui/default.nix b/pkgs/tools/security/jd-gui/default.nix
-index 7cc714d96773..a9ef78f3f5e4 100644
---- a/pkgs/tools/security/jd-gui/default.nix
-+++ b/pkgs/tools/security/jd-gui/default.nix
-@@ -7,8 +7,6 @@
- , gradle_6
- , makeDesktopItem
- , copyDesktopItems
--, perl
--, writeText
- , runtimeShell
- }:
+diff --git a/pkgs/tools/typesetting/pdftk/default.nix b/pkgs/tools/typesetting/pdftk/default.nix
+index 27d95c00c01b..9ecb87b86ff6 100644
+--- a/pkgs/tools/typesetting/pdftk/default.nix
++++ b/pkgs/tools/typesetting/pdftk/default.nix
+@@ -1,6 +1,6 @@
+-{ lib, stdenv, fetchFromGitLab, gradle, jre, perl, writeText, runtimeShell }:
++{ lib, stdenv, fetchFromGitLab, gradle, jre, runtimeShell }:
  
-@@ -16,6 +14,8 @@ let
-   pname = "jd-gui";
-   version = "1.6.6";
+-let
++stdenv.mkDerivation rec {
+   pname = "pdftk";
+   version = "3.3.3";
  
-+  name = "${pname}-${version}";
-+
-   src = fetchFromGitHub {
-     owner = "java-decompiler";
-     repo = pname;
-@@ -23,58 +23,7 @@ let
-     hash = "sha256-QHiZPYFwDQzbXVSuhwzQqBRXlkG9QVU+Jl6SKvBoCwQ=";
+@@ -11,66 +11,18 @@ let
+     hash = "sha256-ciKotTHSEcITfQYKFZ6sY2LZnXGChBJy0+eno8B3YHY=";
    };
  
--  patches = [
--    # https://github.com/java-decompiler/jd-gui/pull/362
--    (fetchpatch {
--      name = "nebula-plugin-gradle-6-compatibility.patch";
--      url = "https://github.com/java-decompiler/jd-gui/commit/91f805f9dc8ce0097460e63c8095ccea870687e6.patch";
--      hash = "sha256-9eaM9Mx2FaKIhGSOHjATKN/CrtvJeXyrH8Mdx8LNtpE=";
--    })
--  ];
--
 -  deps = stdenv.mkDerivation {
--    name = "${pname}-deps";
--    inherit src patches;
+-    pname = "${pname}-deps";
+-    inherit src version;
 -
--    nativeBuildInputs = [ jdk perl gradle_6 ];
+-    nativeBuildInputs = [ gradle perl ];
 -
 -    buildPhase = ''
--      export GRADLE_USER_HOME=$(mktemp -d);
--      gradle --no-daemon jar
+-      export GRADLE_USER_HOME=$(mktemp -d)
+-      gradle -Dfile.encoding=utf-8 shadowJar;
 -    '';
 -
 -    # Mavenize dependency paths
@@ -71,16 +53,19 @@ index 7cc714d96773..a9ef78f3f5e4 100644
 -        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
 -        | sh
 -    '';
--
++  nativeBuildInputs = [ gradle ];
+ 
 -    outputHashAlgo = "sha256";
 -    outputHashMode = "recursive";
--    outputHash = "sha256-gqUyZE+MoZRYCcJx95Qc4dZIC3DZvxee6UQhpfveDI4=";
--  };
--
+-    outputHash = "sha256-Mx5CdiRxuql22kbLozzr9Rs2E2Svzg2zN1138Xa0pMc=";
++  mitmCache = gradle.fetchDeps {
++    inherit pname;
++    data = ./deps.json;
+   };
+ 
 -  # Point to our local deps repo
 -  gradleInit = writeText "init.gradle" ''
 -    logger.lifecycle 'Replacing Maven repositories with ${deps}...'
--
 -    gradle.projectsLoaded {
 -      rootProject.allprojects {
 -        buildscript {
@@ -95,259 +80,249 @@ index 7cc714d96773..a9ef78f3f5e4 100644
 -        }
 -      }
 -    }
++  __darwinAllowLocalNetworking = true;
+ 
+-    settingsEvaluated { settings ->
+-      settings.pluginManagement {
+-        repositories {
+-          maven { url '${deps}' }
+-        }
+-      }
+-  }
 -  '';
-+  gradle = gradle_6;
++  gradleFlags = [ "-Dfile.encoding=utf-8" ];
  
-   desktopItem = makeDesktopItem {
-     name = "jd-gui";
-@@ -89,15 +38,27 @@ let
-   };
- 
- in stdenv.mkDerivation rec {
--  inherit pname version src patches;
--  name = "${pname}-${version}";
-+  inherit pname version src;
-+
-+  patches = [
-+    # https://github.com/java-decompiler/jd-gui/pull/362
-+    (fetchpatch {
-+      name = "nebula-plugin-gradle-6-compatibility.patch";
-+      url = "https://github.com/java-decompiler/jd-gui/commit/91f805f9dc8ce0097460e63c8095ccea870687e6.patch";
-+      hash = "sha256-9eaM9Mx2FaKIhGSOHjATKN/CrtvJeXyrH8Mdx8LNtpE=";
-+    })
-+  ];
- 
--  nativeBuildInputs = [ jdk gradle_6 copyDesktopItems ];
-+  nativeBuildInputs = [ jdk gradle copyDesktopItems ];
- 
+-in stdenv.mkDerivation rec {
+-  inherit pname version src;
+-
+-  nativeBuildInputs = [ gradle ];
+-
 -  buildPhase = ''
 -    export GRADLE_USER_HOME=$(mktemp -d)
--    gradle --offline --no-daemon --info --init-script ${gradleInit} jar
+-    gradle --offline --no-daemon --info --init-script ${gradleInit} shadowJar
 -  '';
-+  mitmCache = gradle.fetchDeps {
-+    inherit pname;
-+    data = ./deps.json;
-+  };
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  gradleBuildTask = "jar";
++  gradleBuildTask = "shadowJar";
  
-   installPhase = let
-     jar = "$out/share/jd-gui/${name}.jar";
-diff --git a/pkgs/tools/security/jd-gui/deps.json b/pkgs/tools/security/jd-gui/deps.json
+   installPhase = ''
+     mkdir -p $out/{bin,share/pdftk,share/man/man1}
+diff --git a/pkgs/tools/typesetting/pdftk/deps.json b/pkgs/tools/typesetting/pdftk/deps.json
 new file mode 100644
-index 000000000000..aea4ea642552
+index 000000000000..b257c8e8ba1f
 --- /dev/null
-+++ b/pkgs/tools/security/jd-gui/deps.json
-@@ -0,0 +1,210 @@
++++ b/pkgs/tools/typesetting/pdftk/deps.json
+@@ -0,0 +1,215 @@
 +{
 + "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
 + "!version": 1,
-+ "https://jcenter.bintray.com": {
-+  "com/bmuschko#gradle-docker-plugin/3.2.1": {
-+   "jar": "sha256-BfgdS5EdMR7nrEhJ6/eLMD4HdDQY1OiaVZVCK/OAIxQ=",
-+   "pom": "sha256-slOHkvEGJnUa9sjeAgdH/1E4kntOKfL69KjtOsFKzSE="
++ "https://plugins.gradle.org/m2": {
++  "com/diffplug/durian#durian-collect/1.2.0": {
++   "jar": "sha256-sZTAuIAhzBFsIcHcdvScLB/hda9by3TIume527+aSMw=",
++   "pom": "sha256-i7diCGoKT9KmRzu/kFx0R2OvodWaVjD3O7BLeHLAn/M="
 +  },
-+  "com/fifesoft#rsyntaxtextarea/3.0.4": {
-+   "jar": "sha256-76a7i/iJ6WnAwIGQ5AsolZbqDO3sA/7yNwGAdcsBSQU=",
-+   "pom": "sha256-Dat8ku0cJsdYs0EjYsDXjQy4v2RB2i5q4FqGPAO3W64="
++  "com/diffplug/durian#durian-core/1.2.0": {
++   "jar": "sha256-F+0KrLOjwWMjMyFou96thpTzKACytH1p1KTEmxFNXa4=",
++   "pom": "sha256-hwMg6QdVNxsBeW/oG6Ul/R3ui3A0b1VFUe7dQonwtmI="
 +  },
-+  "com/netflix/nebula#gradle-ospackage-plugin/8.5.6": {
-+   "jar": "sha256-sQK7oYx9F4OlcSgZj6/vNYr+/nIVufi783YpFCjvkGk=",
-+   "module": "sha256-CQGrawL62gDjdBsDaCwdRtgDDQQ0aexWDIrl8jrwsYw=",
-+   "pom": "sha256-zr2oKXDuN6bO9Ppzs81hOR+zFWseT5si55TrZ1yUdfs="
++  "com/diffplug/durian#durian-io/1.2.0": {
++   "jar": "sha256-CV/R3HeIjAc/C+OaAYFW7lJnInmLCd6eKF7yE14W6sQ=",
++   "pom": "sha256-NQkZQkMk4nUKPdwvobzmqQrIziklaYpgqbTR1uSSL/4="
 +  },
-+  "com/thoughtworks/xstream#xstream-parent/1.4.10": {
-+   "pom": "sha256-RncMfpQQkzv62s69yR5ekLAjxhoako27hXa2kh2DBsw="
++  "com/diffplug/spotless#com.diffplug.spotless.gradle.plugin/6.10.0": {
++   "pom": "sha256-KBM628w3hpIzn4fzKVkykdnjBnmrwpsBVCzmULjHoL4="
 +  },
-+  "com/thoughtworks/xstream#xstream/1.4.10": {
-+   "jar": "sha256-oVh/NfphdRNgfIbsnm5N5euKzfmjptf3RY+KjECwCFg=",
-+   "pom": "sha256-pKn/aI9xPaPqwEQS5QoMml4XPmkh/kRt2wfUkB2aNBc="
++  "com/diffplug/spotless#spotless-lib-extra/2.29.0": {
++   "jar": "sha256-m0zpiqT128dYUP5tmnnoeNMYvnGPmX5epAUsiFYhuqs=",
++   "module": "sha256-QW44lubwZ/WXlI70QVDJk43wV6NCt31X20gqj5aWgeg=",
++   "pom": "sha256-hf5PLJpFEVVtzqLbzFth9+f+VlxgedC5ItVmLJCIu+8="
 +  },
-+  "com/yuvimasory#orange-extensions/1.3.0": {
-+   "jar": "sha256-M1gGPRjFV56evw/eRWQOqy1FJ9HummKDyTZ5zqRG3YY=",
-+   "pom": "sha256-MBQbN96epg6iqwnPBCVAc4hHqKG8A1o7a9A2OsMvV7I="
++  "com/diffplug/spotless#spotless-lib/2.29.0": {
++   "jar": "sha256-G/rNp1jy4JDwLBVoR3PlORR/3od/rezZsAY3v536q8c=",
++   "module": "sha256-Rty7wtfX0d47lSZoX66uA20b/XwrvhL3izIuD1xLVk8=",
++   "pom": "sha256-v0UZJkr/2hRWrbjIHLazJ5AiMBqn/tdbNKlM34Oj4bo="
 +  },
-+  "commons-beanutils#commons-beanutils/1.7.0": {
-+   "jar": "sha256-JLyqIMy9x8hWzgwK6hRFZpQ0A+Lp8nvZd5zaHXaCPvQ=",
-+   "pom": "sha256-tqymRloosCdobwJdV3AvkK0NEo4U0c/OygvYcfAIStk="
++  "com/diffplug/spotless#spotless-plugin-gradle/6.10.0": {
++   "jar": "sha256-p8P8jOFdk311AFsuSclmXdp2UfLSLk7Kn7G03eR79As=",
++   "module": "sha256-m6j/efMjDs5rZomCishSor+pbZl8JXKjre7wtrFckq0=",
++   "pom": "sha256-+PCTwoomONZy0ML6LCljz5WFVKoeFHuuvLIEsViM4ns="
 +  },
-+  "commons-io#commons-io/2.6": {
-+   "jar": "sha256-+HfTBGYKwqFC84ZbrfyXHex+1zx0fH+NXS9ROcpzZRM=",
-+   "pom": "sha256-DCOGOJOiKR9aev29jRWSOzlIr9h+Vj+jQc3Pbq4zimA="
++  "com/fasterxml#oss-parent/38": {
++   "pom": "sha256-yD+PRd/cqNC2s2YcYLP4R4D2cbEuBvka1dHBodH5Zug="
 +  },
-+  "commons-logging#commons-logging/1.2": {
-+   "jar": "sha256-2t3qHqC+D1aXirMAa4rJKDSv7vvZt+TmMW/KV98PpjY=",
-+   "pom": "sha256-yRq1qlcNhvb9B8wVjsa8LFAIBAKXLukXn+JBAHOfuyA="
++  "com/fasterxml/jackson#jackson-base/2.11.2": {
++   "pom": "sha256-k0uchkLt8xBMUAKC+4EGxzxWeBw9xMdelr2NG7Ha3p0="
 +  },
-+  "edu/sc/seis/gradle#launch4j/2.4.4": {
-+   "jar": "sha256-Q3jZCBGaI9GKG9t0HAnL+KRhoNfFNSFo3PQHZmFC3FY=",
-+   "pom": "sha256-Cfk0ecS6AgtilLVZvLVOHdRNsB+iLGDZLa0o0zHJFqs="
++  "com/fasterxml/jackson#jackson-bom/2.11.2": {
++   "pom": "sha256-2qQsw65gqJH9ssh0ZxtiPc0tH+/Kd7z7OU/rHRInfME="
 +  },
-+  "junit#junit/4.12": {
-+   "jar": "sha256-WXIfCAXiI9hLkGd4h9n/Vn3FNNfFAsqQPAwrF/BcEWo=",
-+   "pom": "sha256-kPFj944/+28cetl96efrpO6iWAcUG4XW0SvmfKJUScQ="
++  "com/fasterxml/jackson#jackson-parent/2.11": {
++   "pom": "sha256-wbChPYz+Y7QLD66EWLmUYxae0MYPf8lj7z8FJXFQy+g="
 +  },
-+  "net/sf/launch4j#launch4j/3.12": {
-+   "pom": "sha256-rVGWVL75ed10qYwXKlR93sPNhWSAORnj296G05Srvpc="
++  "com/fasterxml/jackson/core#jackson-annotations/2.11.2": {
++   "jar": "sha256-kNYC0ZVd9QmxVpYYz/hpmUyvlIPLgqPMs5eCpc2lQSY=",
++   "pom": "sha256-AEEc6Dh0WAKZWB4oOuRaXtN7AFHm9WO2miVQeKtYk+4="
 +  },
-+  "net/sf/launch4j#launch4j/3.12/core": {
-+   "jar": "sha256-XUbxMJCI4cijjw9KV84ITUZBakNdG5OZW8OFKooysIU="
++  "com/fasterxml/jackson/core#jackson-core/2.11.2": {
++   "jar": "sha256-+NdoxOiIRSK+WIHdKpGuyBLQjU8FhStDQZDiLeZZ38k=",
++   "pom": "sha256-QL3NBekAYAtBM3NCz1xpwln9ii+en0p5aNYebvWeOYw="
 +  },
-+  "net/sf/launch4j#launch4j/3.12/workdir-linux64": {
-+   "jar": "sha256-XlgZsoDyUT9EfHBsXejU3OceVlxFMUv0+pv+0MXs57k="
++  "com/fasterxml/jackson/core#jackson-databind/2.11.2": {
++   "jar": "sha256-y4kLSq2O0hp7V+PI95JNvcoa7/nd0nyw/zckMDeuE0I=",
++   "pom": "sha256-9a5wZBwK4Svl+UaDjujKE9qIk+d7RNkNXuJfPfjhYQU="
 +  },
-+  "net/sf/proguard#proguard-base/6.1.0": {
-+   "jar": "sha256-gdCEOhP5zuZehDy8c/Km8U/MeyfHxgEDyLxx3umFp24=",
-+   "pom": "sha256-H39OO6GpBYFGL9Jn6eEWfiAcCk9h5pq1DUV/SMBQFXY="
++  "com/github/johnrengelman/shadow#com.github.johnrengelman.shadow.gradle.plugin/7.1.2": {
++   "pom": "sha256-lW5FCF5S6l7zLTRnHruE6xxBqDxFSa8m5oY18QYXmNM="
 +  },
-+  "net/sf/proguard#proguard-gradle/6.1.0": {
-+   "jar": "sha256-rQfrlm3lIewsMYLaYg0xpaNTTwXMjmDDlNG41EGCmvQ=",
-+   "pom": "sha256-tEDYJgbG4nVImE2JcLeF8LWCJhvDhhecWS2VMKO6TzQ="
++  "com/googlecode/concurrent-trees#concurrent-trees/2.6.1": {
++   "jar": "sha256-BONySYTipcv1VgbPo3KlvT08XSohUzpwBOPN5Tl2H6U=",
++   "pom": "sha256-Q8K5sULnBV0fKlgn8QlEkl0idH2XVrMlDAeqtHU4qXE="
 +  },
-+  "net/sf/proguard#proguard-parent/6.1.0": {
-+   "pom": "sha256-v7pHjLrr8KfIx139/iBxnls33nzAgA+iYjoFgOaJEXE="
++  "com/googlecode/javaewah#JavaEWAH/1.1.12": {
++   "jar": "sha256-sZIEMxrG4gS++vUIpo9S7GtGONnZus3b69Q1+cTVAPI=",
++   "pom": "sha256-BhhOmwWeCAkRgnE2r17Hj1fuTDvBn2MutWGw34+HiM4="
 +  },
-+  "org/abego/treelayout#org.abego.treelayout.core/1.0.1": {
-+   "jar": "sha256-grnjYxrMcIwRUhb6ePl3gNioHbt/FfjYIpGh3DqDsdA=",
-+   "pom": "sha256-fIy/ymTpcEQNTyh/NRapbABpKgOU/KHVexKpepbw6hE="
++  "commons-io#commons-io/2.11.0": {
++   "jar": "sha256-lhsvbYfbrMXVSr9Fq3puJJX4m3VZiWLYxyPOqbwhCQg=",
++   "pom": "sha256-LgFv1+MkS18sIKytg02TqkeQSG7h5FZGQTYaPoMe71k="
 +  },
-+  "org/antlr#ST4/4.0.8": {
-+   "jar": "sha256-WMqrxAyfdLC1mT/YaOD2SlDAdZCU5qJRqq+tmO38ejs=",
-+   "pom": "sha256-PAiQ3scRdOs7o9QEyp40GQH/awQhgIsAcTsNuxMGwXw="
++  "gradle/plugin/com/github/johnrengelman#shadow/7.1.2": {
++   "jar": "sha256-v3BcwupcAYCqhwoPqAs5vxOhTScSjh6zpLZ0vjT1jpA=",
++   "pom": "sha256-H6qwvkF9ezxBqXzKCsqKWwtkBvw7Etfyjiw0Ex3/k0o="
 +  },
-+  "org/antlr#antlr-master/3.5.2": {
-+   "pom": "sha256-QtkaUx6lEA6wm1QaoALDuQjo8oK9c7bi9S83HvEzG9Y="
++  "gradle/plugin/org/mikeneck#graalvm-native-image-plugin/1.4.1": {
++   "jar": "sha256-hxjq0IdN8UuGNB6IOkxkp3amRd0GbzcO2o+0xaPPZSI=",
++   "pom": "sha256-nNX2P1cnBVME1ZPa+uqiQK5dE/nZ3xn6meED8wc0lKo="
 +  },
-+  "org/antlr#antlr-runtime/3.5.2": {
-+   "jar": "sha256-zj/I7LEPOemjzdy7LONQ0nLZzT0LHhjm/nPDuTichzQ=",
-+   "pom": "sha256-RqnCIAu4sSvXEkqnpQl/9JCZkIMpyFGgTLIFFCCqfyU="
++  "org/apache#apache/23": {
++   "pom": "sha256-vBBiTgYj82V3+sVjnKKTbTJA7RUvttjVM6tNJwVDSRw="
 +  },
-+  "org/antlr#antlr4-runtime/4.5": {
-+   "jar": "sha256-tcQNVavm6kxWFPjxHoNy2YQ07TwRKNWLjuoduVWXN6s=",
-+   "pom": "sha256-hRz5esL2utOZacMOx95PhBu2R1J/Rl7CDMur+yKHIpg="
++  "org/apache/ant#ant-launcher/1.10.11": {
++   "jar": "sha256-2rUw33qYC1rI/X6NIIJDrg0+vW3gmxqiznVjYMwu0lY=",
++   "pom": "sha256-7SoGiCYb624I7FSzgxLx1ILM8aO4Y8R9KNW5CkRtHB4="
 +  },
-+  "org/antlr#antlr4/4.5": {
-+   "jar": "sha256-do7i3es2pP5kNMgFoTyVI41LZBPlL3ce0meKGEGOMNk=",
-+   "pom": "sha256-4Mhs6hXMEO/K6UuvsOEADmv8xBgUK11ybNe8OyL+dwI="
++  "org/apache/ant#ant-parent/1.10.11": {
++   "pom": "sha256-V6BTJoLzD6MHQWoiWSnVcQrNpy17Je4IyvmNyCzTXbY="
 +  },
-+  "org/apache#apache/13": {
-+   "pom": "sha256-/1E9sDYf1BI3vvR4SWi8FarkeNTsCpSW+BEHLMrzhB0="
++  "org/apache/ant#ant/1.10.11": {
++   "jar": "sha256-iMC4m7uq4B4Nn8rpO+eS9au+NAkQb47uhY/fNl28B1Q=",
++   "pom": "sha256-wiiU2ctGq/XOv27rK8z+TXjhju6jEaDqat3VnftLH+M="
 +  },
-+  "org/apache#apache/18": {
-+   "pom": "sha256-eDEwcoX9R1u8NrIK4454gvEcMVOx1ZMPhS1E7ajzPBc="
++  "org/apache/commons#commons-parent/52": {
++   "pom": "sha256-ddvo806Y5MP/QtquSi+etMvNO18QR9VEYKzpBtu0UC4="
 +  },
-+  "org/apache#apache/19": {
-+   "pom": "sha256-kfejMJbqabrCy69tAf65NMrAAsSNjIz6nCQLQPHsId8="
++  "org/apache/logging#logging-parent/3": {
++   "pom": "sha256-djouwrgJTUFh3rbCZLEmIIW5vjC/OjHCzhNyQuV3Iqc="
 +  },
-+  "org/apache#apache/21": {
-+   "pom": "sha256-rxDBCNoBTxfK+se1KytLWjocGCZfoq+XoyXZFDU3s4A="
++  "org/apache/logging/log4j#log4j-api/2.17.1": {
++   "jar": "sha256-sNikyKtPuLGIjQCVgicDsObUeTxBlVAgPanmkZYWHeQ=",
++   "pom": "sha256-HirO8yILKb4QrgmXKLFYsY2UP5Ghk8xFAbtC+SnB6Io="
 +  },
-+  "org/apache/ant#ant-launcher/1.10.6": {
-+   "jar": "sha256-wDqhjaSwHJ791kGYNkvC/PL7nqWElxYVup8aCaRoUCY=",
-+   "pom": "sha256-CGuKg9hhebR7pgMeuGiOlGiKAz/qmW8ttwltSLIn6KY="
++  "org/apache/logging/log4j#log4j-core/2.17.1": {
++   "jar": "sha256-yWfyI0h5gLk2TpSnx/mooB/T7nwZvb8LD5+MuFEfPUE=",
++   "pom": "sha256-C7s79tTSKhv6PDwJJ8KUEK8UoPsm47Ark3JvXH6Yqv0="
 +  },
-+  "org/apache/ant#ant-parent/1.10.6": {
-+   "pom": "sha256-n+ReOBBPxGOdqFs4WdeUqT7oMkIrx57D5zfA/QvWmiA="
++  "org/apache/logging/log4j#log4j/2.17.1": {
++   "pom": "sha256-lnq8AkRDqcsJaTVVmvXprW8P9hN1+Esn1EDS+nCAawk="
 +  },
-+  "org/apache/ant#ant-parent/1.9.1": {
-+   "pom": "sha256-kQ71Ysi7ahrZAOGY9U2pG4bQ0o3wG8Eah9tlbZBv1us="
++  "org/codehaus/groovy#groovy-xml/3.0.10": {
++   "jar": "sha256-vCrVETWWo6m7ZQ2mRx8biRUFQheCF0p/5g15DttinoU=",
++   "pom": "sha256-Zwf5O1jO4BxBc/uuhNLh2DDKQc00LZBgbNW3GKn/fSk="
 +  },
-+  "org/apache/ant#ant/1.10.6": {
-+   "jar": "sha256-bFy9iMELt61iTlY3oDdbAQ9AZ/ZJfNj85wtaXxDTtBo=",
-+   "pom": "sha256-AEhxs7RrtMSGoyTlA3CgnKBY72zLhOp6Ceyks/Djx1c="
++  "org/codehaus/groovy#groovy/3.0.10": {
++   "jar": "sha256-3/762oKUhlvlA1UVwDIPtnlEPShfSl+K2tzwDBEw6Ew=",
++   "pom": "sha256-SYKt9KbGxQVnsL489JSCXmwqJ9izhx2eGIIqdCcreao="
 +  },
-+  "org/apache/ant#ant/1.9.1": {
-+   "pom": "sha256-wtNC6vx3d7G97/vmCp5NeRIOvV34/PwOY7TesMcOPFQ="
++  "org/codehaus/plexus#plexus-utils/3.4.1": {
++   "jar": "sha256-UtheBLORhyKvEdEoVbSoJX35ag52yPTjhS5vqoUfNXs=",
++   "pom": "sha256-sUTP+bHGJZ/sT+5b38DzYNacI6vU6m5URTOpSbaeNYI="
 +  },
-+  "org/apache/commons#commons-compress/1.18": {
-+   "jar": "sha256-Xy3x5GeCXkysWZbUSJDEIBwAC0PAsjz/wHgtKKC+ubA=",
-+   "pom": "sha256-Zyxf6SvT6rQ+jVMzjK1coHO2Up3k6ys4hZo+qmyegRk="
++  "org/codehaus/plexus#plexus/8": {
++   "pom": "sha256-/6NJ2wTnq/ZYhb3FogYvQZfA/50/H04qpXILdyM/dCw="
 +  },
-+  "org/apache/commons#commons-compress/1.8": {
-+   "pom": "sha256-OPhEKHDCaR2YIlGfLP+46JxwQQBQt8RsuhdqiCGeRCk="
++  "org/eclipse/jgit#org.eclipse.jgit-parent/5.13.0.202109080827-r": {
++   "pom": "sha256-oY/X0MQf2o2PHEoktQAKhmRWFHokdG7mzEcx54ihje4="
 +  },
-+  "org/apache/commons#commons-lang3/3.9": {
-+   "jar": "sha256-3i4dzc8++ReozoWGYaBnJqmpRPKOM61/ngi+pE3DwjA=",
-+   "pom": "sha256-pAIkKbmEJbQwGBkVchJ5pS9hDzRki9rEh9TKy76N/rU="
++  "org/eclipse/jgit#org.eclipse.jgit/5.13.0.202109080827-r": {
++   "jar": "sha256-2r+DafDN+M8Xt/faS9qTIMVwu3VMiOC+t7hSgSz1zSU=",
++   "pom": "sha256-qEF3Rc+i2V1qlxHpQT/KmE/FZmt2J7rRVAzyfUYq6BM="
 +  },
-+  "org/apache/commons#commons-parent/33": {
-+   "pom": "sha256-U9ABE1Li5RBvN52vzNrHdU7G8PeCQ8AwXklp9azd+Ps="
++  "org/jdom#jdom2/2.0.6": {
++   "jar": "sha256-E0XxG6YG0VYD1nQFUajCGUfAIVZAdw7GcnH+eL6pfPU=",
++   "pom": "sha256-R7I6ef4za3QbgkNMbgSdaBZSVuQF51wQkh/XL6imXY0="
 +  },
-+  "org/apache/commons#commons-parent/34": {
-+   "pom": "sha256-Oi5p0G1kHR87KTEm3J4uTqZWO/jDbIfgq2+kKS0Et5w="
++  "org/jetbrains#annotations/13.0": {
++   "jar": "sha256-rOKhDcji1f00kl7KwD5JiLLA+FFlDJS4zvSbob0RFHg=",
++   "pom": "sha256-llrrK+3/NpgZvd4b96CzuJuCR91pyIuGN112Fju4w5c="
 +  },
-+  "org/apache/commons#commons-parent/42": {
-+   "pom": "sha256-zTE0lMZwtIPsJWlyrxaYszDlmPgHACNU63ZUefYEsJw="
++  "org/jetbrains/kotlin#kotlin-stdlib-common/1.3.21": {
++   "jar": "sha256-zqYfe2EYleZPWFaal1f8CrDVgvEHIR4ZMODOKgrdUqc=",
++   "pom": "sha256-HkQzMKGrEIPdEjMesYI7zaGM06YWLtxTagNeTeHXhz0="
 +  },
-+  "org/apache/commons#commons-parent/47": {
-+   "pom": "sha256-io7LVwVTv58f+uIRqNTKnuYwwXr+WSkzaPunvZtC/Lc="
++  "org/jetbrains/kotlin#kotlin-stdlib/1.3.21": {
++   "jar": "sha256-OLojcNnwb1BDPgayyndblEc8LieF9BCSYHmreTxysDQ=",
++   "pom": "sha256-nOHqMzlsW/5I7IQSoM1WHsyQnXHI+TZZZ6FPnyT9uaU="
 +  },
-+  "org/apache/commons#commons-parent/48": {
-+   "pom": "sha256-Hh996TcKe3kB8Sjx2s0UIr504/R/lViw954EwGN8oLQ="
++  "org/junit#junit-bom/5.7.2": {
++   "module": "sha256-87zrHFndT2mT9DBN/6WAFyuN9lp2zTb6T9ksBXjSitg=",
++   "pom": "sha256-zRSqqGmZH4ICHFhdVw0x/zQry6WLtEIztwGTdxuWSHs="
 +  },
-+  "org/bouncycastle#bcpg-jdk15on/1.62": {
-+   "jar": "sha256-+EduQ4RO2yAOoLL7OTWVLSI/O2syOmctcxYipLkpQ+A=",
-+   "pom": "sha256-372CfVICQmFhq7AdlCOOakMDsvzWkp5sUpWPjW3wciY="
-+  },
-+  "org/bouncycastle#bcprov-jdk15on/1.62": {
-+   "jar": "sha256-L6CrcbFU2imsE0CXvGu6zZCYfdTEAFUWFZ5klNHVLqI=",
-+   "pom": "sha256-cA/nligsj+84xi/Cw974WM5EmrXzwiCINjYXVth5viY="
-+  },
-+  "org/hamcrest#hamcrest-core/1.3": {
-+   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
-+   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
-+  },
-+  "org/hamcrest#hamcrest-parent/1.3": {
-+   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
-+  },
-+  "org/jd#jd-core/1.1.3": {
-+   "jar": "sha256-M/YP91x33AiQXnZ2lKOPe2q3kr0uWDH0HitWNUu4Bvs=",
-+   "pom": "sha256-n1Gs7cjKfNmu9LZ3nbLdOkFqcILMtO8Z67VHfBHG6wQ="
++  "org/mikeneck/graalvm-native-image#org.mikeneck.graalvm-native-image.gradle.plugin/1.4.1": {
++   "pom": "sha256-vxSiyLGrQgrTQ+r8tt9YEbEtbZsn+mBcM/7yz9QZeW8="
 +  },
 +  "org/ow2#ow2/1.5": {
 +   "pom": "sha256-D4obEW52C4/mOJxRuE5LB6cPwRCC1Pk25FO1g91QtDs="
 +  },
-+  "org/ow2/asm#asm/7.1": {
-+   "jar": "sha256-SrL6K20sycyx6qBeoynEB7R7E+0pFfYvjEuMyWJY1N4=",
-+   "pom": "sha256-Dyl0Lq2mWIpGxnn0maZ1Xks5OXZwBPK9nAIBnP0dMYA="
++  "org/ow2/asm#asm-analysis/9.2": {
++   "jar": "sha256-h4++UhcxwHLRTS1luYOxvq5q0G/aAAe2qLroH3P0M8Q=",
++   "pom": "sha256-dzzBor/BTGxKl5xRoHXAI0oL9pT8Or5PrPRU83oUXxs="
 +  },
-+  "org/redline-rpm#redline/1.2.9": {
-+   "jar": "sha256-zEe5s3Tr9DoPAmv4amdL9uNqVr04lqyIEcUIPTW79OE=",
-+   "pom": "sha256-k94nVXykHsKx/LMHxAhtdDtYdig/41FRUi8oaJjmfGw="
++  "org/ow2/asm#asm-commons/9.2": {
++   "jar": "sha256-vkzlMTiiOLtSLNeBz5Hzulzi9sqT7GLUahYqEnIl4KY=",
++   "pom": "sha256-AoJOg58qLw5ylZ/dMLSJckDwWvxD3kLXugsYQ3YBwHA="
 +  },
-+  "org/slf4j#slf4j-api/1.7.5": {
-+   "jar": "sha256-/jCCUkXSM2yFncONYMD8XzZo2/Kc1YaCjStWZ+w1W5E=",
-+   "pom": "sha256-r6+OdAGbIw0/Vv3XyT+xBwwNyjTz0tWrXeqfxha9XKQ="
++  "org/ow2/asm#asm-tree/9.2": {
++   "jar": "sha256-qr+b0jCRpOv8EJwfPufPPkuJ9rotP1HFJD8Ws8/64BE=",
++   "pom": "sha256-9h8+vqVSDd8Z9FKwPEJscjG92KgdesKHZctScSJaw3g="
 +  },
-+  "org/slf4j#slf4j-parent/1.7.5": {
-+   "pom": "sha256-xDvFoCLb/Z3oK+Iy3/5GIIy8feEsFDhbXagk4zHlNbs="
++  "org/ow2/asm#asm/9.2": {
++   "jar": "sha256-udT+TXGTjfOIOfDspCqqpkz4sxPWeNoDbwyzyhmbR/U=",
++   "pom": "sha256-37EqGyJL8Bvh/WBAIEZviUJBvLZF3M45Xt2M1vilDfQ="
++  },
++  "org/slf4j#slf4j-api/1.7.30": {
++   "jar": "sha256-zboHlk0btAoHYUhcax6ML4/Z6x0ZxTkorA1/lRAQXFc=",
++   "pom": "sha256-fgdHdR6bZ+Gdy1IG8E6iLMA9JQxCJCZALq3QNRPywxQ="
++  },
++  "org/slf4j#slf4j-parent/1.7.30": {
++   "pom": "sha256-EWR5VuSKDFv7OsM/bafoPzQQAraFfv0zWlBbaHvjS3U="
++  },
++  "org/sonatype/oss#oss-parent/5": {
++   "pom": "sha256-FnjUEgpYXYpjATGu7ExSTZKDmFg7fqthbufVqH9SDT0="
 +  },
 +  "org/sonatype/oss#oss-parent/7": {
 +   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
 +  },
-+  "org/sonatype/oss#oss-parent/9": {
-+   "pom": "sha256-+0AmX5glSCEv+C42LllzKyGH7G8NgBgohcFO8fmCgno="
++  "org/vafer#jdependency/2.7.0": {
++   "jar": "sha256-1j79V0b/QIlDp91++Frp8Jqn+2O7KxaRFCfObEW1n9A=",
++   "pom": "sha256-6yRCKwo+nofVrG6oCHeG+1HEsbvg0iXvdSFSxzaiBNA="
++  }
++ },
++ "https://repo.maven.apache.org/maven2/org": {
++  "apache#apache/23": {
++   "pom": "sha256-vBBiTgYj82V3+sVjnKKTbTJA7RUvttjVM6tNJwVDSRw="
 +  },
-+  "org/tukaani#xz/1.4": {
-+   "pom": "sha256-/kqLT1R/okQ0L7r0pOgPDEg3HYXMQBtYUViRKENiWJI="
++  "apache/commons#commons-lang3/3.12.0": {
++   "jar": "sha256-2RnZBEhsA3+NGTQS2gyS4iqfokIwudZ6V4VcXDHH6U4=",
++   "pom": "sha256-gtMfHcxFg+/9dE6XkWWxbaZL+GvKYj/F0bA+2U9FyFo="
 +  },
-+  "org/tukaani#xz/1.8": {
-+   "jar": "sha256-jHlks2/j8MvmRLBPy/+E5JHOgZF9svW/oMuo6VSK/10=",
-+   "pom": "sha256-8p51y4jrSsv35apcCe1V6sLLrmAdY6nzdSMfRUUsEBM="
++  "apache/commons#commons-parent/52": {
++   "pom": "sha256-ddvo806Y5MP/QtquSi+etMvNO18QR9VEYKzpBtu0UC4="
 +  },
-+  "org/vafer#jdeb/1.8": {
-+   "jar": "sha256-N0/gKgkxTabsghngBVmOdgMjoavktxXMM84+KpvNqTI=",
-+   "pom": "sha256-MQdFSRqXEzi0XcwhFMRt6GWvNOWLI96d2JJfEGFewBY="
++  "bouncycastle#bcprov-jdk18on/1.71": {
++   "jar": "sha256-80M6l9eA/p+j3D1WKkHezVmy5hfOiE3pBgNJrBR1AEU=",
++   "pom": "sha256-u90garzosxsfGnMBORtEO6bN4X5y3udcH9LkEBFsXIc="
 +  },
-+  "xmlpull#xmlpull/1.1.3.1": {
-+   "jar": "sha256-NOCO5iEWBxy7acDtcNFaelsgjWJ5jFnyEgu4kpMky2M=",
-+   "pom": "sha256-jxD/2N8NPpgZyMyEAnCcaySLxTqVTvbkVHDZrjpXNfs="
-+  },
-+  "xpp3#xpp3_min/1.1.4c": {
-+   "jar": "sha256-v8kOnjLQ6rHzl/uXS18VCoFRiDgqxB83KnFJ1bwXgAg=",
-+   "pom": "sha256-tbRqwMCdpBsE28dTRWtIkShWp/+7FJBnaRC1EMRx0T8="
++  "junit#junit-bom/5.7.1": {
++   "module": "sha256-mFTjiU1kskhSB+AEa8oHs9QtFp54L0+oyc4imnj67gQ=",
++   "pom": "sha256-C5sUo9YhBvr+jGinF7h7h60YaFiZRRt1PAT6QbaFd4Q="
 +  }
 + }
 +}

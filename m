@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 16.5.1 -> 16.5.3
-Date: Tue, 05 Dec 2023 00:14:28 +0000
-Message-ID: <272026.c1839781966@nixpkgs.nixlore.dev>
-In-Reply-To: <272026@nixpkgs.nixlore.dev>
-References: <272026@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.gluten:_0.3.0_=E2=86=92_0.5.0?=
+Date: Tue, 05 Dec 2023 00:15:02 +0000
+Message-ID: <271979.rc1414686031@nixpkgs.nixlore.dev>
+In-Reply-To: <271979.rc1414683981@nixpkgs.nixlore.dev>
+References: <271979@nixpkgs.nixlore.dev> <271979.rc1414683981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272026#issuecomment-1839781966
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271979#discussion_r1414686031
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #272163
+> diff --git a/pkgs/development/ocaml-modules/gluten/eio.nix b/pkgs/development/ocaml-modules/gluten/eio.nix
+> @@ -0,0 +1,12 @@
+> [...]
+> +  inherit (gluten) src version;
+> +
+> +  propagatedBuildInputs = [ gluten eio ];
+> +
+> +  meta = gluten.meta // {
+> +    description = "EIO runtime for gluten";
+> +  };
+> +}
+
+what does "meta-package" mean here?

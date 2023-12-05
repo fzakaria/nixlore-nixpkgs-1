@@ -1,27 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/screen: clean up module
-Date: Tue, 05 Dec 2023 12:06:37 +0000
-Message-ID: <262133.rc1415492863@nixpkgs.nixlore.dev>
-In-Reply-To: <262133.rc1414504886@nixpkgs.nixlore.dev>
-References: <262133@nixpkgs.nixlore.dev> <262133.rc1414504886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raspberrypi-eeprom: 2023.01.11-138c0 -> 2023.10.30-2712
+Date: Tue, 05 Dec 2023 14:45:44 +0000
+Message-ID: <262105.c1840936264@nixpkgs.nixlore.dev>
+In-Reply-To: <262105@nixpkgs.nixlore.dev>
+References: <262105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262133#discussion_r1415492863
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262105#issuecomment-1840936264
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/screen.nix b/nixos/modules/programs/screen.nix
-> @@ -1,33 +1,41 @@
-> [...]
-> +    # TODO: Added in 24.05, remove before 24.11
-> +    assertions = [
-> +      {
-> +        assertion = cfg.screenrc != null -> cfg.enable;
-> +        message = "`programs.screen.screenrc` has been configured, but `programs.screen.enable` is not true";
-> +      }
-> +    ];
-> +  } // lib.mkIf cfg.enable {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-How would you go about placing it outside without merging?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3050

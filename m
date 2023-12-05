@@ -1,26 +1,21 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "eth3lbert" <eth3lbert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: fix passthru adapter
-Date: Tue, 05 Dec 2023 02:16:04 +0000
-Message-ID: <264887.rc1414758999@nixpkgs.nixlore.dev>
-In-Reply-To: <264887.rc1404699447@nixpkgs.nixlore.dev>
-References: <264887@nixpkgs.nixlore.dev> <264887.rc1404699447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lapce: 0.2.8 -> 0.3.1
+Date: Tue, 05 Dec 2023 07:45:59 +0000
+Message-ID: <264957.c1840175570@nixpkgs.nixlore.dev>
+In-Reply-To: <264957@nixpkgs.nixlore.dev>
+References: <264957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264887#discussion_r1414758999
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264957#issuecomment-1840175570
+X-GitHub-Login: eth3lbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
-> @@ -38,6 +38,13 @@ let
->        "--bin=codelldb"
->      ];
->  
-> +    postFixup = ''
-> +      wrapProgram $out/bin/codelldb \
-> +        --set-default LLDB_DEBUGSERVER_PATH "${lldb.out}/bin/lldb-server"
-> +      ln -s ${lldb.lib} $out/lldb
-> +      ln -s $out/lib/libcodelldb.so $out/bin/libcodelldb.so
-
-Thanks for testing!
+Add workaround to #166205 for darwin:
+```
+  # Work around https://github.com/NixOS/nixpkgs/issues/166205.
+  env = lib.optionalAttrs stdenv.cc.isClang {
+    NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
+  };
+```

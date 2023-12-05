@@ -1,17 +1,15 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Elisp updates
-Date: Tue, 05 Dec 2023 06:16:53 +0000
-Message-ID: <272032.c1840079653@nixpkgs.nixlore.dev>
-In-Reply-To: <272032@nixpkgs.nixlore.dev>
-References: <272032@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_bcache-tools_1.0.7_=E2=86=92_1.1.0,_new_ups?= =?utf-8?q?tream?=
+Date: Tue, 05 Dec 2023 06:30:17 +0000
+Message-ID: <271977.c1840092058@nixpkgs.nixlore.dev>
+In-Reply-To: <271977@nixpkgs.nixlore.dev>
+References: <271977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272032#issuecomment-1840079653
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271977#issuecomment-1840092058
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this looks like it should target staging and ofborg has not triggered any builds for these changes.
-
-In the past, we've had permission to bypass `staging` and target `master` directly since these rebuilds are for Elisp packages.
+Sorry, should've been more clear here. I pinged `koverstreet` who's the creator of bcache and the evilpiepirate page/repos.

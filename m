@@ -1,65 +1,41 @@
 From: "ChaosAttractor" <lostattractor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] qq: use makewrapper instead of setting gappsWrapperArgs
-Date: Tue, 05 Dec 2023 11:56:40 +0000
-Message-ID: <272244.patch.4abe534795da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] qq: add libGL to runtime path
+Date: Tue, 05 Dec 2023 11:56:41 +0000
+Message-ID: <272244.patch.7e3940735af7@nixpkgs.nixlore.dev>
 In-Reply-To: <272244@nixpkgs.nixlore.dev>
 References: <272244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272244/commits/4abe534795daece815600969c867fd9521099329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272244/commits/7e3940735af718435c7f34cbc1f0f9c0105e8159
 X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`libEGL.so.1` is missing. Electron is using it by dlopen.
+This causes electron fallback to software rendering in X11 and crash directly under wayland.
+Beacuse it's a unfree software from a debian package. the path to `libEGL.so.1` is hard-coded so we should just wrapping it.
 ---
- .../networking/instant-messengers/qq/default.nix  | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+ pkgs/applications/networking/instant-messengers/qq/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/networking/instant-messengers/qq/default.nix b/pkgs/applications/networking/instant-messengers/qq/default.nix
-index af5cf167a62c..b372d708eb75 100644
+index b372d708eb75..ea7f6e53fc7d 100644
 --- a/pkgs/applications/networking/instant-messengers/qq/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/qq/default.nix
-@@ -19,7 +19,6 @@
- , at-spi2-core
- , autoPatchelfHook
- , wrapGAppsHook
--, makeWrapper
- }:
- 
- let
-@@ -43,8 +42,7 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
--    # makeBinaryWrapper not support shell wrapper specifically for `NIXOS_OZONE_WL`.
--    (wrapGAppsHook.override { inherit makeWrapper; })
-+    wrapGAppsHook
-     dpkg
-   ];
- 
-@@ -76,7 +74,9 @@ stdenv.mkDerivation {
-     substituteInPlace $out/share/applications/qq.desktop \
+@@ -11,6 +11,7 @@
+ , libgcrypt
+ , libkrb5
+ , mesa # for libgbm
++, libGL
+ , nss
+ , xorg
+ , systemd
+@@ -75,6 +76,7 @@ stdenv.mkDerivation {
        --replace "/opt/QQ/qq" "$out/bin/qq" \
        --replace "/usr/share" "$out/share"
--    ln -s $out/opt/QQ/qq $out/bin/qq
-+    makeWrapper $out/opt/QQ/qq $out/bin/qq \
-+      --prefix PATH : "${lib.makeBinPath [ gjs ]}" \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+     makeWrapper $out/opt/QQ/qq $out/bin/qq \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
+       --prefix PATH : "${lib.makeBinPath [ gjs ]}" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
  
-     # Remove bundled libraries
-     rm -r $out/opt/QQ/resources/app/sharp-lib
-@@ -91,13 +91,6 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
--  preFixup = ''
--    gappsWrapperArgs+=(
--      --prefix PATH : "${lib.makeBinPath [ gjs ]}"
--      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
--    )
--  '';
--
-   passthru.updateScript = ./update.sh;
- 
-   meta = with lib; {

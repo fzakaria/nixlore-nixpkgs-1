@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libao: backport upstream patch for `clang-16` support
-Date: Tue, 05 Dec 2023 11:41:30 +0000
-Message-ID: <272027.r1764856676@nixpkgs.nixlore.dev>
-In-Reply-To: <272027@nixpkgs.nixlore.dev>
-References: <272027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3.pkgs.buildPythonPackage: Separate runtime & build time dependencies
+Date: Tue, 05 Dec 2023 11:47:06 +0000
+Message-ID: <271597.rc1415459534@nixpkgs.nixlore.dev>
+In-Reply-To: <271597.patch.4d0cca465476@nixpkgs.nixlore.dev>
+References: <271597@nixpkgs.nixlore.dev> <271597.patch.4d0cca465476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272027#pullrequestreview-1764856676
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271597#discussion_r1415459534
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -192,10 +195,25 @@ let
+> [...]
+> +      in attrs.passthru.updateScript or [ update-python-libraries filename ];
+> +    }
+> +    // lib.optionalAttrs (dependencies != []) {
+> +      inherit dependencies;
+> +    }
+> +    // lib.optionalAttrs (optional-dependencies != {}) {
+> +      inherit optional-dependencies;
+> +    };
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+I am wondering if it would be nice to just expose those as empty lists to make wrappers around those easier?

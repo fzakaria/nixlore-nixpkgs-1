@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open62541: 1.3.8 -> 1.3.9
-Date: Tue, 05 Dec 2023 15:06:44 +0000
-Message-ID: <272265.merged.1701788804@nixpkgs.nixlore.dev>
-In-Reply-To: <272265@nixpkgs.nixlore.dev>
-References: <272265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] python311Packages.awkward: unbreak on darwin
+Date: Tue, 05 Dec 2023 15:06:50 +0000
+Message-ID: <272276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272265
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272276
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62ccfa22b85a8613af3f2df72cf8f8765a81bac7.
+Bot-based backport to `staging-23.11`, triggered by a label in #272191.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272276
+base-commit: cb7971b83c5e7ce04e84092fe989cf450dd73716

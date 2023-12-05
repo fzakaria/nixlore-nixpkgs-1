@@ -1,32 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dvc-render: 0.6.0 -> 1.0.0
-Date: Tue, 05 Dec 2023 15:51:19 +0000
-Message-ID: <272284.c1841067586@nixpkgs.nixlore.dev>
-In-Reply-To: <272284@nixpkgs.nixlore.dev>
-References: <272284@nixpkgs.nixlore.dev>
+Subject: Use the maintainer type in checkMeta
+Date: Tue, 05 Dec 2023 15:52:50 +0000
+Message-ID: <272290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272284#issuecomment-1841067586
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272290
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272284` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/NixOS/nixpkgs/blob/70475eb9dd8e0a3b7138cf829f96cb404fa1d94b/pkgs/stdenv/generic/check-meta.nix#L310
 
-  14 packages built:
+checkMeta currently uses  `listOf (attrsOf anything)` for `maintainers` leading to issues like
 
-- dvc (python311Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python311Packages.dvc.dist)
-- python310Packages.dvc
-- python310Packages.dvc-render
-- python310Packages.dvc-render.dist
-- python310Packages.dvc.dist
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
-- python311Packages.dvc-render
-- python311Packages.dvc-render.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
+https://github.com/NixOS/nixpkgs/pull/272199
+
+There is a [todo](https://github.com/NixOS/nixpkgs/blob/70475eb9dd8e0a3b7138cf829f96cb404fa1d94b/pkgs/stdenv/generic/check-meta.nix#L310) `use the maintainer type from lib/tests/maintainer-module.nix`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272290

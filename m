@@ -1,28 +1,21 @@
-From: "eth3lbert" <eth3lbert@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] groonga: add msgpack-c as default dependency
-Date: Tue, 05 Dec 2023 07:08:17 +0000
-Message-ID: <272203.c1840128051@nixpkgs.nixlore.dev>
-In-Reply-To: <272203@nixpkgs.nixlore.dev>
-References: <272203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitkraken: 9.9.2 -> 9.10.0
+Date: Tue, 05 Dec 2023 07:08:41 +0000
+Message-ID: <272139.c1840128453@nixpkgs.nixlore.dev>
+In-Reply-To: <272139@nixpkgs.nixlore.dev>
+References: <272139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272203#issuecomment-1840128051
-X-GitHub-Login: eth3lbert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272139#issuecomment-1840128453
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272203` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> > @nicolas-goudry please update commit messages to match contribution guidelines https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+> 
+> Sorry about that, it should be ok now.
 
-  10 packages built:
+no need to apologise
 
-- postgresql12JitPackages.pgroonga
-- postgresql12Packages.pgroonga
-- postgresql13JitPackages.pgroonga
-- postgresql13Packages.pgroonga
-- postgresql14JitPackages.pgroonga
-- postgresql14Packages.pgroonga
-- postgresqlJitPackages.pgroonga (postgresql15JitPackages.pgroonga)
-- postgresql15Packages.pgroonga
-- postgresql16JitPackages.pgroonga
-- postgresql16Packages.pgroonga
+Going to wait a few days to hear back from existing maintainers

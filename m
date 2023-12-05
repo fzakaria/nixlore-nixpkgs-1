@@ -1,49 +1,93 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlang: weekly.2023.44 -> 0.4.3
-Date: Tue, 05 Dec 2023 08:44:59 +0000
-Message-ID: <272219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlang: weekly.2023.44 -> 0.4.3
+Date: Tue, 05 Dec 2023 08:45:00 +0000
+Message-ID: <272219.patch.2e38c42cbb60@nixpkgs.nixlore.dev>
+In-Reply-To: <272219@nixpkgs.nixlore.dev>
+References: <272219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272219/commits/2e38c42cbb60da4446e82b13dafe393fab031c8c
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Can track version releases from now on rather than weekly.
-https://github.com/vlang/v/releases/tag/0.4.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/vlang/default.nix | 27 +++++++-------------
+ 1 file changed, 9 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272219
-base-commit: 9ed8ade77aef706a03d8cc3a5ad4f60848ac59a7
+diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
+index 2a8ea72b9f5b..66b871559057 100644
+--- a/pkgs/development/compilers/vlang/default.nix
++++ b/pkgs/development/compilers/vlang/default.nix
+@@ -1,20 +1,21 @@
+ { lib, stdenv, fetchFromGitHub, glfw, freetype, openssl, makeWrapper, upx, boehmgc, xorg, binaryen, darwin }:
+ 
+ let
+-  version = "weekly.2023.44";
++  version = "0.4.3";
+   ptraceSubstitution = ''
+     #include <sys/types.h>
+     #include <sys/ptrace.h>
+   '';
+-  # Required for bootstrap.
++  # vc is the V compiler's source translated to C (needed for boostrap).
++  # So we fix its rev to correspond to the V version.
+   vc = stdenv.mkDerivation {
+     pname = "v.c";
+-    version = "unstable-2023-10-30";
++    version = "0.4.3";
+     src = fetchFromGitHub {
+       owner = "vlang";
+       repo = "vc";
+-      rev = "66b89ab916c13c5781753797d1f4ff08e427bb6b";
+-      hash = "sha256-5Y7/rlcoIHjbf79A1rqFysNFc5+p6CY09MRPQalo7Ak=";
++      rev = "5e691a82c01957870b451e06216a9fb3a4e83a18";
++      hash = "sha256-Ti2b88NDG1pppj34BeK8+UsT2HiG/jcAF2mHgiBBRaI=";
+     };
+ 
+     # patch the ptrace reference for darwin
+@@ -30,8 +31,8 @@ let
+   markdown = fetchFromGitHub {
+     owner = "vlang";
+     repo = "markdown";
+-    rev = "61c47ea0a6c0c79e973a119dcbab3b8fdd0973ca";
+-    hash = "sha256-XBD30Pc9CGXzU1Gy6U0pDpTozYVwfgAvZRjIsnXp8ZM=";
++    rev = "0c280130cb7ec410b7d21810d1247956c15b72fc";
++    hash = "sha256-Fmhkrg9DBiWxInostNp+WfA3V5GgEIs5+KIYrqZosqY=";
+   };
+   boehmgcStatic = boehmgc.override {
+     enableStatic = true;
+@@ -45,7 +46,7 @@ stdenv.mkDerivation {
+     owner = "vlang";
+     repo = "v";
+     rev = version;
+-    hash = "sha256-1yFuheSyKfvm4GqKIbXycdzKx3XcD9LSmmuKlcJmteg=";
++    hash = "sha256-ZFBQD7SP38VnEMoOnwr/n8zZuLtR7GR3OCYhvfz3apI=";
+   };
+ 
+   propagatedBuildInputs = [ glfw freetype openssl ]
+@@ -76,11 +77,6 @@ stdenv.mkDerivation {
+     cp -r ${boehmgcStatic}/lib/* ./thirdparty/tcc/lib
+   '';
+ 
+-  # vcreate_test.v requires git, so we must remove it when building the tools.
+-  preInstall = ''
+-    mv cmd/tools/vcreate/vcreate_test.v $HOME/vcreate_test.v
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -102,11 +98,6 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  # Return vcreate_test.v and vtest.v, so the user can use it.
+-  postInstall = ''
+-    cp $HOME/vcreate_test.v $out/lib/cmd/tools/vcreate_test.v
+-  '';
+-
+   meta = with lib; {
+     homepage = "https://vlang.io/";
+     description = "Simple, fast, safe, compiled language for developing maintainable software";

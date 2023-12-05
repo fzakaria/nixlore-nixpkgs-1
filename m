@@ -1,15 +1,17 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "ggPeti" <ggPeti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix corretto meta.position
-Date: Tue, 05 Dec 2023 09:48:44 +0000
-Message-ID: <272226.c1840401671@nixpkgs.nixlore.dev>
-In-Reply-To: <272226@nixpkgs.nixlore.dev>
-References: <272226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] sgfutils: init at 0.25-unstable-2017-11-27
+Date: Tue, 05 Dec 2023 09:50:58 +0000
+Message-ID: <272206.r1764577749@nixpkgs.nixlore.dev>
+In-Reply-To: <272206@nixpkgs.nixlore.dev>
+References: <272206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272226#issuecomment-1840401671
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272206#pullrequestreview-1764577749
+X-GitHub-Login: ggPeti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin Do you mind having another look into this? Thanks.
+Approved.
+
+Reviewed-by: ggPeti <ggPeti@users.noreply.github.com>

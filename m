@@ -1,15 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-town: 9.0.1 -> 10.0.1
-Date: Tue, 05 Dec 2023 01:57:18 +0000
-Message-ID: <264991.merged.1701741438@nixpkgs.nixlore.dev>
-In-Reply-To: <264991@nixpkgs.nixlore.dev>
-References: <264991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: fix passthru adapter
+Date: Tue, 05 Dec 2023 02:05:58 +0000
+Message-ID: <264887.rc1414753609@nixpkgs.nixlore.dev>
+In-Reply-To: <264887.rc1404699447@nixpkgs.nixlore.dev>
+References: <264887@nixpkgs.nixlore.dev> <264887.rc1404699447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264991
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264887#discussion_r1414753609
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70ae97dae0bcfbfaf3bb283207b65a1e71b64d03.
+> diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+> @@ -38,6 +38,13 @@ let
+>        "--bin=codelldb"
+>      ];
+>  
+> +    postFixup = ''
+> +      wrapProgram $out/bin/codelldb \
+> +        --set-default LLDB_DEBUGSERVER_PATH "${lldb.out}/bin/lldb-server"
+> +      ln -s ${lldb.lib} $out/lldb
+> +      ln -s $out/lib/libcodelldb.so $out/bin/libcodelldb.so
+
+Thanks - Should be fixed now.

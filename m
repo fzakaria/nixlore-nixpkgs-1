@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ballerina: 2201.8.2 -> 2201.8.3
-Date: Tue, 05 Dec 2023 01:35:53 +0000
-Message-ID: <269746.merged.1701740153@nixpkgs.nixlore.dev>
-In-Reply-To: <269746@nixpkgs.nixlore.dev>
-References: <269746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/transmission: correct typo on systemd StateDirectory
+Date: Tue, 05 Dec 2023 01:45:39 +0000
+Message-ID: <270034.r1763766899@nixpkgs.nixlore.dev>
+In-Reply-To: <270034@nixpkgs.nixlore.dev>
+References: <270034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269746
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270034#pullrequestreview-1763766899
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b2c26e6aae788e64a851a0f24b3e00d7e62226c.
+Approved.
+
+Good catch. Thank you.
+
+Reviewed-by: ju1m <ju1m@users.noreply.github.com>

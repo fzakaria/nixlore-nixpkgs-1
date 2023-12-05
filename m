@@ -1,15 +1,17 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: 4.40.3 -> 4.40.4
-Date: Tue, 05 Dec 2023 07:03:48 +0000
-Message-ID: <272141.merged.1701759828@nixpkgs.nixlore.dev>
-In-Reply-To: <272141@nixpkgs.nixlore.dev>
-References: <272141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitkraken: 9.9.2 -> 9.10.0
+Date: Tue, 05 Dec 2023 07:04:39 +0000
+Message-ID: <272139.c1840124542@nixpkgs.nixlore.dev>
+In-Reply-To: <272139@nixpkgs.nixlore.dev>
+References: <272139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272141
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272139#issuecomment-1840124542
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0588d4d8b1d35326f3415e82ca9754c568fdb3f7.
+> @nicolas-goudry please update commit messages to match contribution guidelines https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+
+Sorry about that, it should be ok now.

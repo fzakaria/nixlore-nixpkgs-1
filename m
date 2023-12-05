@@ -1,52 +1,68 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] modemmanager: 1.20.6 -> 1.22.0, libmbim: 1.28.4 -> 1.30.0, libqmi: 1.32.4 -> 1.34.0
-Date: Tue, 05 Dec 2023 23:29:09 +0000
-Message-ID: <272378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libmbim: 1.28.4 -> 1.30.0
+Date: Tue, 05 Dec 2023 23:29:10 +0000
+Message-ID: <272378.patch.0d8901c01fff@nixpkgs.nixlore.dev>
+In-Reply-To: <272378@nixpkgs.nixlore.dev>
+References: <272378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272378/commits/0d8901c01fff0b208100854dd81f41844a69b859
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes #260700
-
-https://gitlab.freedesktop.org/mobile-broadband/libmbim/-/compare/1.28.4...1.30.0
-https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/compare/1.32.4...1.34.0
-https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/compare/1.20.6...1.22.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/libmbim/default.nix | 23 ++-----------------
+ 1 file changed, 2 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272378
-base-commit: eb4208b80cd7e8d79fc63e49ef11ba96c81e6e9e
+diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
+index 9965771c1531..8ceb1b3b03bf 100644
+--- a/pkgs/development/libraries/libmbim/default.nix
++++ b/pkgs/development/libraries/libmbim/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitLab
+-, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -19,7 +18,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libmbim";
+-  version = "1.28.4";
++  version = "1.30.0";
+ 
+   outputs = [ "out" "dev" ]
+     ++ lib.optionals withDocs [ "man" ];
+@@ -29,27 +28,9 @@ stdenv.mkDerivation rec {
+     owner = "mobile-broadband";
+     repo = "libmbim";
+     rev = version;
+-    hash = "sha256-aaYjvJ2OMTzkUyqWCyHdmsKJ3VGqBmKQzb1DWK/1cPU=";
++    hash = "sha256-sHTpu9WeMZroT+1I18ObEHWSzcyj/Relyz8UNe+WawI=";
+   };
+ 
+-  patches = [
+-    # Intel Mutual Authentication - FCC lock. Part of 1.30, backported to
+-    # openSUSE and Fedora and ChromeOS.
+-    # https://src.fedoraproject.org/rpms/libmbim/blob/rawhide/f/libmbim.spec
+-    (fetchpatch {
+-      url = "https://cgit.freedesktop.org/libmbim/libmbim/patch/?id=910db9cb2b6fde303d3b4720890cf6dc6fc00880";
+-      hash = "sha256-412sXdWb8WsSexe1scI/C57dwENgNWoREGO1GxSF4hs=";
+-    })
+-
+-    # Intel Tools. Allows tracing various commands. Part of 1.30, backported to
+-    # openSUSE, Fedora and ChromeOS.
+-    # https://src.fedoraproject.org/rpms/libmbim/blob/rawhide/f/libmbim.spec
+-    (fetchpatch {
+-      url = "https://cgit.freedesktop.org/libmbim/libmbim/patch/?id=8a6dec6ed11931601e605c9537da9904b3be5bc0";
+-      hash = "sha256-tU4zkUl5aZJE+g/qbnWprUHe/PmZvqVKB9qecSaUBhk=";
+-    })
+-  ];
+-
+   mesonFlags = [
+     "-Dudevdir=${placeholder "out"}/lib/udev"
+     (lib.mesonBool "introspection" withIntrospection)

@@ -1,52 +1,92 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.stim: 1.9.0 -> 1.12.1
-Date: Tue, 05 Dec 2023 10:45:10 +0000
-Message-ID: <272237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.stim: refactor
+Date: Tue, 05 Dec 2023 10:45:11 +0000
+Message-ID: <272237.patch.8d469635e4ad@nixpkgs.nixlore.dev>
+In-Reply-To: <272237@nixpkgs.nixlore.dev>
+References: <272237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272237/commits/8d469635e4add3dc3a5bcf3ab4228e0b8f998806
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/quantumlib/Stim/compare/refs/tags/v1.9.0...v1.12.1
-
-Changelog: https://github.com/quantumlib/Stim/releases/tag/v1.12.1
-
-## Description of changes
-Fix build (https://hydra.nixos.org/build/241793432)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/stim/default.nix           | 38 ++++++++++---------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272237
-base-commit: 9c08b4af637b08a85ab80d18631c68ad5ae13261
+diff --git a/pkgs/development/python-modules/stim/default.nix b/pkgs/development/python-modules/stim/default.nix
+index 734a3b3c9ff1..28e7cb5599b8 100644
+--- a/pkgs/development/python-modules/stim/default.nix
++++ b/pkgs/development/python-modules/stim/default.nix
+@@ -1,29 +1,28 @@
+ { lib
+-, pkgs
+ , buildPythonPackage
+-, pythonOlder
+-, pytestCheckHook
+-, pytest-xdist
+-, fetchFromGitHub
+-, numpy
+-, pybind11
+ , cirq-core
++, fetchFromGitHub
+ , matplotlib
+ , networkx
++, numpy
++, pandas
++, pybind11
++, pytest-xdist
++, pytestCheckHook
++, pythonOlder
+ , scipy
+ , setuptools
+ , wheel
+-, pandas
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "stim";
+   version = "1.9.0";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.6";
+ 
+-  src = pkgs.fetchFromGitHub {
++  src = fetchFromGitHub {
+     owner = "quantumlib";
+     repo = "Stim";
+     rev = "refs/tags/v${version}";
+@@ -57,14 +56,9 @@ buildPythonPackage rec {
+     pandas
+   ];
+ 
+-  meta = {
+-    description = "A tool for high performance simulation and analysis of quantum stabilizer circuits, especially quantum error correction (QEC) circuits.";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ chrispattison ];
+-    homepage = "https://github.com/quantumlib/stim";
+-  };
+-
+-  pythonImportsCheck = [ "stim" ];
++  pythonImportsCheck = [
++    "stim"
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -77,4 +71,12 @@ buildPythonPackage rec {
+     "glue/sample/src/sinter/collection_work_manager.py"
+     "glue/sample/src/sinter/worker_test.py"
+   ];
++
++  meta = with lib; {
++    description = "A tool for high performance simulation and analysis of quantum stabilizer circuits, especially quantum error correction (QEC) circuits";
++    homepage = "https://github.com/quantumlib/stim";
++    changelog = "https://github.com/quantumlib/Stim/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ chrispattison ];
++  };
+ }

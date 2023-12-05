@@ -1,15 +1,15 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fscan: 1.8.3 -> 1.8.3-build3
-Date: Tue, 05 Dec 2023 19:54:37 +0000
-Message-ID: <272280.merged.1701806077@nixpkgs.nixlore.dev>
-In-Reply-To: <272280@nixpkgs.nixlore.dev>
-References: <272280@nixpkgs.nixlore.dev>
+Subject: Re: `fscan` panic while port scanning
+Date: Tue, 05 Dec 2023 19:54:38 +0000
+Message-ID: <272266.closed.1701806078@nixpkgs.nixlore.dev>
+In-Reply-To: <272266@nixpkgs.nixlore.dev>
+References: <272266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272266
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa2ab930dd7c82bb91edd051db7a7222ae2bc3c8.
+Closed.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastmod: 0.4.3 -> 0.4.4
-Date: Tue, 05 Dec 2023 00:05:07 +0000
-Message-ID: <271656.merged.1701734707@nixpkgs.nixlore.dev>
-In-Reply-To: <271656@nixpkgs.nixlore.dev>
-References: <271656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] netbox: 3.6.3 -> 3.6.6
+Date: Tue, 05 Dec 2023 00:08:51 +0000
+Message-ID: <271906.merged.1701734931@nixpkgs.nixlore.dev>
+In-Reply-To: <271906@nixpkgs.nixlore.dev>
+References: <271906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271656
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271906
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 731b49b3feb06d7b37b935c833192ee09b9433a9.
+Merged into release-23.11 as f0749c1294b1391f835e164741640e374bc59224.

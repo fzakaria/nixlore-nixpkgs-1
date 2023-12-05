@@ -1,21 +1,27 @@
-From: "viperML" <viperML@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nh: init at 3.4.12
-Date: Tue, 05 Dec 2023 14:09:03 +0000
-Message-ID: <272255.c1840865339@nixpkgs.nixlore.dev>
-In-Reply-To: <272255@nixpkgs.nixlore.dev>
-References: <272255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Rename to Nixpkgs reference manual and restate purpose
+Date: Tue, 05 Dec 2023 14:10:13 +0000
+Message-ID: <272183.rc1415675393@nixpkgs.nixlore.dev>
+In-Reply-To: <272183.patch.f5dafbfa8303@nixpkgs.nixlore.dev>
+References: <272183@nixpkgs.nixlore.dev> <272183.patch.f5dafbfa8303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272255#issuecomment-1840865339
-X-GitHub-Login: viperML
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272183#discussion_r1415675393
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @viperML Are you willing to be added in the maintainers for it ?
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -1,13 +1,15 @@
+> [...]
+> 
+> -This directory houses the sources files for the Nixpkgs manual.
+> +This directory houses the sources files for the Nixpkgs reference manual.
+> 
+> -You can find the [rendered documentation for Nixpkgs `unstable` on nixos.org](https://nixos.org/manual/nixpkgs/unstable/).
+> -The rendering tool is [nixos-render-docs](../pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs), sometimes abbreviated `nrd`.
+> +Going forward, it should only contain [reference](https://nix.dev/contributing/documentation/diataxis#reference) documentation.
+> +For tutorials and guides, contribute to <https://nix.dev/> instead.
 
-Ok, feel free to add me on this PR or I will do a follow-up PR.
-
----
-
-The current nh version is `3.4.12`, but I didn't use git tags (just in the Cargo.toml). I just pushed a tag https://github.com/viperML/nh/tree/v3.4.12 so it can be consumed from fetchFromGitHub easily.
+Where do the _explanations_ go?

@@ -1,67 +1,49 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS 23.11: Remote nixos-rebuild switch broken, with systemd-boot when remote is aarch64-linux and the caller is x86_64-linux
-Date: Tue, 05 Dec 2023 23:00:51 +0000
-Message-ID: <272372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taler: fix hash
+Date: Tue, 05 Dec 2023 23:09:33 +0000
+Message-ID: <272373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272372
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272373
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Remote nixos-rebuild switch broken, with systemd-boot when remote is aarch64-linux and the caller is x86_64-linux.
+## Description of changes
 
-This problem appeared on NixOS 23.11 and is not present on 23.05. I bisected and the commit which caused the issue is this: https://github.com/NixOS/nixpkgs/commit/ecd89093e178e50ead57e3338f25e637dd29310b
+This fixes the build issues. Probably upstream changed something.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Have x86_64-linux machine, with flake that has configuration for aarch64-linux and systemd-boot is enabled.
-2. Issue `nixos-rebuild --flake .#aarch64-configuration --target-host root@ARM64MACHINE --fast boot`
-3. Get following kind of log, notice that various utilities cannot be found from PATH
-```
-copying 0 paths...
-/nix/store/577h7x2kcb8szhzi23yvnf3nc3psq45l-install-systemd-boot.sh: line 4: cat: command not found
-/nix/store/577h7x2kcb8szhzi23yvnf3nc3psq45l-install-systemd-boot.sh: line 4: grep: command not found
-/nix/store/577h7x2kcb8szhzi23yvnf3nc3psq45l-install-systemd-boot.sh: line 4: awk: command not found
-/nix/store/577h7x2kcb8szhzi23yvnf3nc3psq45l-install-systemd-boot.sh: line 5: sha256sum: command not found
-/nix/store/577h7x2kcb8szhzi23yvnf3nc3psq45l-install-systemd-boot.sh: line 5: cut: command not found
-/nix/store/577h7x2kcb8szhzi23yvnf3nc3psq45l-install-systemd-boot.sh: line 7: cp: command not found
-/nix/store/577h7x2kcb8szhzi23yvnf3nc3psq45l-install-systemd-boot.sh: line 8: /boot/loader/entries/: Is a directory
-warning: error(s) occurred while switching to the new configuration
-```
+## Things done
 
-### Expected behavior
-install-systemd-boot.sh would run correctly and no errors would be shown. nixos-rebuild boot would switch to new configuration on next boot without any errors.
-
-
-### Additional context
-When doing simiilar kind of remote rebuild to x86_64-linux machine from x86_64-linux machine, I didn't notice similar behaviour. I haven't tested, does this affect other bootloaders as well.
-
-### Notify maintainers
-
-@Profpatsch @thiagokokada 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.3, NixOS, 23.11 (Tapir), 23.11.1209.933d7dc15509`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/272372
+GitHub: https://github.com/NixOS/nixpkgs/pull/272373
+base-commit: ad7955279dd0dcab03e02767a5794668cb160c04

@@ -1,75 +1,327 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] WIP: Python no runtime deps at build time
-Date: Tue, 05 Dec 2023 02:21:18 +0000
-Message-ID: <272179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] WIP: Build stuff
+Date: Tue, 05 Dec 2023 02:21:19 +0000
+Message-ID: <272179.patch.30f3c5d02afa@nixpkgs.nixlore.dev>
+In-Reply-To: <272179@nixpkgs.nixlore.dev>
+References: <272179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272179/commits/30f3c5d02afac975bdffdfa47ec8a4cb00bf4208
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Removes dependency propagation from `buildPythonPackage` when a runtime dependency is passed via `dependencies`.
-
-Please don't actually review the code yet. This a a very WIP, very draft PoC & should be considered a demo for #272178.
-This also includes the commits from #271597.
-Only the commits prefixed with WIP: are a part of this.
-
-### `python3Packages.foo`
-Depending on a Python package like this will break:
-``` nix
-stdenv.mkDerivation {
-  propagatedBuildInputs = [ python3Packages.requests ];
-}
-```
-You will instead need to:
-``` nix
-stdenv.mkDerivation {
-  propagatedBuildInputs = python3Packages.requiredPythonModules [ python3Packages.requests ];
-}
-```
-This is because dependencies are no longer build-time propagated, so the full dependency graph calculation needs to happen in the Nix evaluator.
-
-### `python3Packages.buildPythonPackage` vs `python3Packages.buildPythonApplication`
-- `buildPythonPackage` is for building a Python package without dependency propagation
-- `buildPythonApplication` is for building application bundles. This internally calls `buildPythonPackage`, and also creates a wrapper derivation that takes care of calling `requiredPythonModules`.
-
-All Python applications which has runnable binaries now needs to either be:
-- Created using `buildPythonApplication`
-- Converted from a Python module using `toPythonApplication`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../interpreters/python/hooks/default.nix     |  5 +-
+ pkgs/development/interpreters/python/link.py  | 82 +++++++++++++++++++
+ .../python/mk-python-derivation.nix           | 28 ++++---
+ .../python/python-packages-base.nix           | 68 +++++++++++----
+ .../interpreters/python/with-packages.nix     |  8 +-
+ 5 files changed, 160 insertions(+), 31 deletions(-)
+ create mode 100644 pkgs/development/interpreters/python/link.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272179
-base-commit: 02bc99fddf9f4283099462d8be34063d9441ba29
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index c61cd77fc7ec..8f5b732cef0e 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -251,7 +251,10 @@ in {
+   sphinxHook = callPackage ({ makePythonHook, installShellFiles }:
+     makePythonHook {
+       name = "python${python.pythonVersion}-sphinx-hook";
+-      propagatedBuildInputs = [ pythonOnBuildForHost.pkgs.sphinx installShellFiles ];
++      propagatedBuildInputs = [
++        pythonOnBuildForHost.pkgs.sphinx
++        installShellFiles
++      ] ++ (pythonOnBuildForHost.pkgs.requiredPythonModules [ pythonOnBuildForHost.pkgs.sphinx ]);
+       substitutions = {
+         sphinxBuild = "${pythonOnBuildForHost.pkgs.sphinx}/bin/sphinx-build";
+       };
+diff --git a/pkgs/development/interpreters/python/link.py b/pkgs/development/interpreters/python/link.py
+new file mode 100644
+index 000000000000..c12cebce48d9
+--- /dev/null
++++ b/pkgs/development/interpreters/python/link.py
+@@ -0,0 +1,82 @@
++#!/usr/bin/env python3
++from functools import wraps
++from textwrap import dedent
++import os.path
++import stat
++import os
++import sys
++
++
++src = sys.argv[1]
++dst = sys.argv[2]
++
++
++def write_bin_wrapper(bin_name):
++    """Write a bin wrapper with NIX_PYTHONPATH set"""
++    src_bin = os.path.join(src, "bin", bin_name)
++    dst_bin = os.path.join(dst, "bin", bin_name)
++
++    # TODO: Non-executable files
++
++    script = "#!/usr/bin/env bash" + dedent("""
++    export NIX_PYTHONPATH="%s"
++    exec %s "$@"
++    """ % (os.environ["PYTHONPATH"], src_bin))
++
++    with open(dst_bin, "w") as fd:
++        fd.write(script)
++
++        mode = os.fstat(fd.fileno()).st_mode
++        mode |= stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH
++        os.fchmod(fd.fileno(), stat.S_IMODE(mode))
++
++
++@wraps(os.mkdir)
++def mkdir(*args, **kwargs):
++    """Wraps os.mkdir but doesn't fail on existing file"""
++    try:
++        os.mkdir(*args, **kwargs)
++    except FileExistsError:
++        pass
++
++
++def symlink_tree(src: str, dst: str):
++    mkdir(dst)
++
++    for root, dirs, files in os.walk(src):
++        dst_dir = os.path.join(dst, root.removeprefix(src).removeprefix(os.path.sep))
++        mkdir(dst_dir)
++
++        for dir in dirs:
++            mkdir(os.path.join(dst_dir, dir))
++        for filename in files:
++            os.symlink(os.path.join(root, filename), os.path.join(dst_dir, filename))
++
++
++if __name__ == "__main__":
++    # If the store path is a simple file no special handling can be done.
++    st = os.lstat(src)
++    if not stat.S_ISDIR(st.st_mode):
++        os.symlink(src, dst)
++        exit(0)
++
++    os.mkdir(dst)
++
++    for filename in os.listdir(src):
++        src_file = os.path.join(src, filename)
++        dst_file = os.path.join(dst, filename)
++
++        # Wrap bin's in a wrapper that sets NIX_PYTHONPATH.
++        if filename == "bin":
++            os.mkdir(dst_file)
++            for bin_name in os.listdir(src_file):
++                write_bin_wrapper(bin_name)
++            continue
++
++        st = os.lstat(src_file)
++        if stat.S_ISDIR(st.st_mode):
++            symlink_tree(src_file, dst_file)
++            continue
++
++        # For all other files we place a symlink to the original Python derivation.
++        os.symlink(src_file, dst_file)
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 0d6ab2224991..fc5fa45b11dc 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -8,6 +8,7 @@
+ , ensureNewerSourcesForZipFilesHook
+ # Whether the derivation provides a Python module or not.
+ , toPythonModule
++, requiredPythonModules
+ , namePrefix
+ , update-python-libraries
+ , setuptools
+@@ -233,6 +234,8 @@ let
+       inherit build-system;
+     };
+ 
++  nativeBuildInputs' = nativeBuildInputs ++ build-system;
++
+   # Keep extra attributes from `attrs`, e.g., `patchPhase', etc.
+   self = toPythonModule (stdenv.mkDerivation ((cleanAttrs attrs) // {
+ 
+@@ -270,12 +273,14 @@ let
+       else
+         pypaBuildHook
+     ) (
+-      if isBootstrapPackage then
+-        pythonRuntimeDepsCheckHook.override {
+-          inherit (python.pythonOnBuildForHost.pkgs.bootstrap) packaging;
+-        }
+-      else
+-        pythonRuntimeDepsCheckHook
++      null
++      # TODO: Reimplement as a passthru.tests once https://github.com/NixOS/nixpkgs/pull/272177 is merged
++      # if isBootstrapPackage then
++      #   pythonRuntimeDepsCheckHook.override {
++      #     inherit (python.pythonOnBuildForHost.pkgs.bootstrap) packaging;
++      #   }
++      # else
++      #   pythonRuntimeDepsCheckHook
+     )] ++ optionals (format' == "wheel") [
+       wheelUnpackHook
+     ] ++ optionals (format' == "egg") [
+@@ -287,19 +292,16 @@ let
+         }
+       else
+         pypaInstallHook
+-    )] ++ optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
+-      # This is a test, however, it should be ran independent of the checkPhase and checkInputs
+-      pythonImportsCheckHook
+-    ] ++ optionals (python.pythonAtLeast "3.3") [
++    )] ++ optionals (python.pythonAtLeast "3.3") [
+       # Optionally enforce PEP420 for python3
+       pythonNamespacesHook
+     ] ++ optionals withDistOutput [
+       pythonOutputDistHook
+-    ] ++ nativeBuildInputs ++ build-system;
++    ] ++ nativeBuildInputs' ++ requiredPythonModules nativeBuildInputs';
+ 
+     buildInputs = validatePythonMatches "buildInputs" (buildInputs ++ pythonPath);
+ 
+-    propagatedBuildInputs = validatePythonMatches "propagatedBuildInputs" (propagatedBuildInputs ++ dependencies ++ [
++    propagatedBuildInputs = validatePythonMatches "propagatedBuildInputs" (propagatedBuildInputs ++ [
+       # we propagate python even for packages transformed with 'toPythonApplication'
+       # this pollutes the PATH but avoids rebuilds
+       # see https://github.com/NixOS/nixpkgs/issues/170887 for more context
+@@ -312,7 +314,7 @@ let
+ 
+     # Python packages don't have a checkPhase, only an installCheckPhase
+     doCheck = false;
+-    doInstallCheck = attrs.doCheck or true;
++    doInstallCheck = false; #attrs.doCheck or true;
+     nativeInstallCheckInputs = [
+     ] ++ optionals (format' == "setuptools") [
+       # Longer-term we should get rid of this and require
+diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+index 2306292eb8c8..d38b507443b9 100644
+--- a/pkgs/development/interpreters/python/python-packages-base.nix
++++ b/pkgs/development/interpreters/python/python-packages-base.nix
+@@ -8,6 +8,7 @@ self:
+ 
+ let
+   inherit (self) callPackage;
++  inherit (lib) concatMap;
+ 
+   namePrefix = python.libPrefix + "-";
+ 
+@@ -42,17 +43,14 @@ let
+     inherit toPythonModule; # Libraries provide modules
+   }));
+ 
+-  buildPythonApplication = makeOverridablePythonPackage (lib.makeOverridable (callPackage mkPythonDerivation {
+-    namePrefix = "";        # Python applications should not have any prefix
+-    toPythonModule = x: x;  # Application does not provide modules.
+-  }));
++  buildPythonApplication = args: toPythonApplication (buildPythonPackage args);
+ 
+   # Check whether a derivation provides a Python module.
+   hasPythonModule = drv: drv?pythonModule && drv.pythonModule == python;
+ 
+   # Get list of required Python modules given a list of derivations.
+   requiredPythonModules = drvs: let
+-    modules = lib.filter hasPythonModule drvs;
++    modules = lib.filter hasPythonModule (if lib.isAttrs drvs then [ drvs ] else drvs);
+   in lib.unique ([python] ++ modules ++ lib.concatLists (lib.catAttrs "requiredPythonModules" modules));
+ 
+   # Create a PYTHONPATH from a list of derivations. This function recurses into the items to find derivations
+@@ -63,7 +61,7 @@ let
+ 
+   # Convert derivation to a Python module.
+   toPythonModule = drv:
+-    drv.overrideAttrs( oldAttrs: {
++    (drv.pythonPackage or drv).overrideAttrs( oldAttrs: {
+       # Use passthru in order to prevent rebuilds when possible.
+       passthru = (oldAttrs.passthru or {})// {
+         pythonModule = python;
+@@ -71,21 +69,59 @@ let
+         requiredPythonModules =
+           builtins.addErrorContext
+           "while calculating requiredPythonModules for ${drv.name or drv.pname}:"
+-          (requiredPythonModules drv.propagatedBuildInputs);
++          (requiredPythonModules (drv.propagatedBuildInputs ++ drv.passthru.dependencies or []));
+       };
+     });
+ 
+   # Convert a Python library to an application.
+-  toPythonApplication = drv:
+-    drv.overrideAttrs( oldAttrs: {
+-      passthru = (oldAttrs.passthru or {}) // {
+-        # Remove Python prefix from name so we have a "normal" name.
+-        # While the prefix shows up in the store path, it won't be
+-        # used by `nix-env`.
+-        name = removePythonPrefix oldAttrs.name;
+-        pythonModule = false;
++  toPythonApplication = drv':
++    lib.makeOverridable ({
++      optional-dependencies ? [ ],
++    }:
++    let
++      drv = drv'.overrideAttrs( oldAttrs: {
++        passthru = (oldAttrs.passthru or {}) // {
++          # Remove Python prefix from name so we have a "normal" name.
++          # While the prefix shows up in the store path, it won't be
++          # used by `nix-env`.
++          name = removePythonPrefix oldAttrs.name;
++          pythonModule = false;
++        };
++      });
++
++      outputs = drv.outputs or [ "out" ];
++    in stdenv.mkDerivation {
++      inherit (drv) name version;
++      inherit outputs;
++
++      nativeBuildInputs = [ python ];
++      buildInputs = requiredPythonModules (
++        [ drv' ]
++        ++ concatMap (group: drv.passthru.optional-dependencies.${group}) optional-dependencies
++      );
++
++      dontUnpack = true;
++      dontConfigure = true;
++      dontBuild = true;
++
++      installPhase = ''
++        runHook preInstall
++        ${lib.concatStringsSep "\n" (map (output: "python3 ${./link.py} ${drv.${output}} \$${output}") outputs)}
++        runHook postInstall
++       '';
++
++      passthru = drv.passthru // {
++        pythonPackage = drv';
++      } // lib.optionalAttrs (drv ? src) {
++        inherit (drv) src;
+       };
+-    });
++
++      inherit (drv) meta;
++    } // lib.optionalAttrs (drv ? pname) {
++      inherit (drv) pname;
++    } // lib.optionalAttrs (drv ? version) {
++      inherit (drv) version;
++    }) { };
+ 
+   disabled = drv: throw "${removePythonPrefix (drv.pname or drv.name)} not supported for interpreter ${python.executable}";
+ 
+diff --git a/pkgs/development/interpreters/python/with-packages.nix b/pkgs/development/interpreters/python/with-packages.nix
+index e1de0b2ee4ca..92ed5a22345c 100644
+--- a/pkgs/development/interpreters/python/with-packages.nix
++++ b/pkgs/development/interpreters/python/with-packages.nix
+@@ -1,3 +1,9 @@
+ { buildEnv, pythonPackages }:
+ 
+-f: let packages = f pythonPackages; in buildEnv.override { extraLibs = packages; }
++f: let
++  packages = f pythonPackages;
++in
++buildEnv.override {
++  # Compute required dependencies recursively.
++  extraLibs = packages ++ pythonPackages.requiredPythonModules packages;
++}

@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymiele: init at 0.1.7
-Date: Tue, 05 Dec 2023 20:29:22 +0000
-Message-ID: <272316.r1765998396@nixpkgs.nixlore.dev>
-In-Reply-To: <272316@nixpkgs.nixlore.dev>
-References: <272316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pynitrokey: convert to Python package
+Date: Tue, 05 Dec 2023 20:32:19 +0000
+Message-ID: <272302.r1766056239@nixpkgs.nixlore.dev>
+In-Reply-To: <272302@nixpkgs.nixlore.dev>
+References: <272302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272316#pullrequestreview-1765998396
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272302#pullrequestreview-1766056239
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>

@@ -1,23 +1,24 @@
-From: "bzm3r" <bzm3r@users.noreply.github.com>
+From: "datMaffin" <datMaffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: diagram explaining what it means for a dependency to be propagated
-Date: Tue, 05 Dec 2023 18:32:31 +0000
-Message-ID: <271797.rc1416122356@nixpkgs.nixlore.dev>
-In-Reply-To: <271797.rc1414563989@nixpkgs.nixlore.dev>
-References: <271797@nixpkgs.nixlore.dev> <271797.rc1414563989@nixpkgs.nixlore.dev>
+Subject: Re: Keyboard issues since upgrading to 23.11
+Date: Tue, 05 Dec 2023 18:47:46 +0000
+Message-ID: <271866.c1841415956@nixpkgs.nixlore.dev>
+In-Reply-To: <271866@nixpkgs.nixlore.dev>
+References: <271866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271797#discussion_r1416122356
-X-GitHub-Login: bzm3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271866#issuecomment-1841415956
+X-GitHub-Login: datMaffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/propagation.svg b/doc/stdenv/propagation.svg
+I just tried updating a different NixOS install. (that install was basically completely fresh).
+With 23.05 the keybinding worked perfectly, and after upgrading to 23.11, I saw the same issue.
 
-@roberth I'm okay with preserving the picture, but if we can keep the code simple enough, it might actually be easier/more helpful for a beginner to understand (in addition to the picture?). 
+Rolling back to 23.05 again, and the keybinding works perfectly again.
 
-(I say this speaking as a beginner.)
+That machine is running KDE Plasma Wayland.
 
-For instance, see the conceptual question I with infinisil above: https://github.com/NixOS/nixpkgs/pull/271797#discussion_r1414918783
-
-That question came about as I studied the code, not the picture (which conveys much less information, and I agree that is also helpful pedagogically).
+So I do think everyone can reproduce the issue:
+If you run KDE wayland, and never changed your keyboard config in the settings menu, you can just paste in my config. The `services.xserver.layout` is used by default on KDE Plasma Wayland.
+It's intended for a german keyboard layout, and if you press "<", the keys "jkui78" should print"{}<>[]".

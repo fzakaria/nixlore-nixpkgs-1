@@ -1,17 +1,22 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: diagram explaining what it means for a dependency to be propagated
-Date: Tue, 05 Dec 2023 15:16:07 +0000
-Message-ID: <271797.rc1415790672@nixpkgs.nixlore.dev>
-In-Reply-To: <271797.rc1414563989@nixpkgs.nixlore.dev>
-References: <271797@nixpkgs.nixlore.dev> <271797.rc1414563989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dockerTools: fix includeStorePaths when enableFakechroot
+Date: Tue, 05 Dec 2023 15:17:32 +0000
+Message-ID: <271976.rc1415792820@nixpkgs.nixlore.dev>
+In-Reply-To: <271976.patch.8353fad13da8@nixpkgs.nixlore.dev>
+References: <271976@nixpkgs.nixlore.dev> <271976.patch.8353fad13da8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271797#discussion_r1415790672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271976#discussion_r1415792820
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/propagation.svg b/doc/stdenv/propagation.svg
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -922,6 +922,7 @@ rec {
+>                    --sort name \
+>                    --exclude=./proc \
+>                    --exclude=./sys \
+> +                  --exclude=.${builtins.storeDir} \
 
-@Ericson2314 do you have any suggestions for an example here?
+Removing this again doesn't fail the test.

@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spade: init at 0.5.0
-Date: Tue, 05 Dec 2023 16:30:51 +0000
-Message-ID: <270468.merged.1701793851@nixpkgs.nixlore.dev>
-In-Reply-To: <270468@nixpkgs.nixlore.dev>
-References: <270468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
+Date: Tue, 05 Dec 2023 17:07:07 +0000
+Message-ID: <270537.rc1416006780@nixpkgs.nixlore.dev>
+In-Reply-To: <270537.rc1414733196@nixpkgs.nixlore.dev>
+References: <270537@nixpkgs.nixlore.dev> <270537.rc1414733196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270468
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#discussion_r1416006780
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fae7198d73783051aae436f84bb91bd9932a6f6d.
+> diff --git a/doc/using-nixpkgs.md b/doc/using-nixpkgs.md
+> @@ -5,4 +5,5 @@ using/platform-support.chapter.md
+>  using/configuration.chapter.md
+>  using/overlays.chapter.md
+>  using/overrides.chapter.md
+> +using/organizing.chapter.md
+
+How do I link to nix.dev documentation here? I assume you want these docs on nix.dev.

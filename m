@@ -1,15 +1,15 @@
-From: "mfenniak" <mfenniak@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.bismuth: Fix generated JS
-Date: Tue, 05 Dec 2023 01:10:42 +0000
-Message-ID: <269995.c1839828767@nixpkgs.nixlore.dev>
-In-Reply-To: <269995@nixpkgs.nixlore.dev>
-References: <269995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ballerina: 2201.8.2 -> 2201.8.3
+Date: Tue, 05 Dec 2023 01:35:53 +0000
+Message-ID: <269746.merged.1701740153@nixpkgs.nixlore.dev>
+In-Reply-To: <269746@nixpkgs.nixlore.dev>
+References: <269746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269995#issuecomment-1839828767
-X-GitHub-Login: mfenniak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269746
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With no objections to this change, is there anyone involved in this discussion that has the write access to go ahead and merge?
+Merged into master as 8b2c26e6aae788e64a851a0f24b3e00d7e62226c.

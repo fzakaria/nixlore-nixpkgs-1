@@ -1,29 +1,61 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymiele: init at 0.1.7
+Subject: [PATCH 19/24] cudaPackages.setupCudaHook: rewrite cudartFlags, remove infinite recursion in cudatoolkit
 Date: Tue, 05 Dec 2023 19:58:35 +0000
-Message-ID: <272316.rc1416211464@nixpkgs.nixlore.dev>
-In-Reply-To: <272316.patch.b61b6139746d@nixpkgs.nixlore.dev>
-References: <272316@nixpkgs.nixlore.dev> <272316.patch.b61b6139746d@nixpkgs.nixlore.dev>
+Message-ID: <272336.patch.4621c032c739@nixpkgs.nixlore.dev>
+In-Reply-To: <272336@nixpkgs.nixlore.dev>
+References: <272336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272316#discussion_r1416211464
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272336/commits/4621c032c7390e5fc5fa82b409d06f2f1d5617a8
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymiele/default.nix b/pkgs/development/python-modules/pymiele/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  version = "0.1.7";
-> +  format = "setuptools";
-> +
-> +  disabled = pythonOlder "3.9";
-> +
-> +  src = fetchPypi {
-> +    pname = "pymiele";
-> +    inherit version;
+We don't need to add the extra nvcc flags to locate cudart when using
+cudatoolkit because it comes in the merged layout and nvcc doesn't have
+any trouble locating dependencies in the same prefix
 
-```suggestion
-    inherit pname version;
-```
+(cherry picked from commit 182e6b41d08d37c8eb817212b88b37b671abfb22)
+---
+ pkgs/development/compilers/cudatoolkit/extension.nix   | 10 +++++++---
+ .../compilers/cudatoolkit/hooks/setup-cuda-hook.sh     |  5 +++--
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
+index be482e2cc799..d75d288f5577 100644
+--- a/pkgs/development/compilers/cudatoolkit/extension.nix
++++ b/pkgs/development/compilers/cudatoolkit/extension.nix
+@@ -69,9 +69,13 @@ final: prev: let
+           # - the cuda_runtime.h header, which is in the dev output
+           # - the dynamic library, which is in the lib output
+           # - the static library, which is in the static output
+-          substitutions.cudartInclude = "${final.cuda_cudart.dev}";
+-          substitutions.cudartLib = "${final.cuda_cudart.lib}";
+-          substitutions.cudartStatic = "${final.cuda_cudart.static}";
++          substitutions.cudartFlags = let cudart = final.cuda_cudart; in
++            builtins.concatStringsSep " " (final.lib.optionals (final ? cuda_cudart) ([
++              "-I${final.lib.getDev cudart}/include"
++              "-L${final.lib.getLib cudart}/lib"
++            ] ++ final.lib.optionals (builtins.elem "static" cudart.outputs) [
++              "-L${cudart.static}/lib"
++            ]));
+         }
+         ./hooks/setup-cuda-hook.sh)
+     { });
+diff --git a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
+index 5ea57594211c..0272e7938b9a 100644
+--- a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
++++ b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
+@@ -55,8 +55,9 @@ setupCUDAToolkitCompilers() {
+ 
+     # CMake's enable_language(CUDA) runs a compiler test and it doesn't account for
+     # CUDAToolkit_ROOT. We have to help it locate libcudart
+-    if [[ -z "${nvccDontPrependCudartFlags-}" ]] ; then
+-        export NVCC_APPEND_FLAGS+=" -L@cudartLib@/lib -L@cudartStatic@/lib -I@cudartInclude@/include"
++    local cudartFlags="@cudartFlags@"
++    if [[ -z "${nvccDontPrependCudartFlags-}" ]] && [[ -n "${cudartFlags:-}" ]] ; then
++        export NVCC_APPEND_FLAGS+=" $cudartFlags"
+     fi
+ }
+ 

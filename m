@@ -1,32 +1,31 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/24] cudaPackages.setupCudaHook: source only from nativeBuildInputs
-Date: Tue, 05 Dec 2023 19:58:38 +0000
-Message-ID: <272336.patch.cd88fe93b5f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/24] tiny-cuda-nn: cuda_cccl required with the newer cuda
+Date: Tue, 05 Dec 2023 19:58:39 +0000
+Message-ID: <272336.patch.d6191797e329@nixpkgs.nixlore.dev>
 In-Reply-To: <272336@nixpkgs.nixlore.dev>
 References: <272336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272336/commits/cd88fe93b5f82fd6c2fd443d12bf4b43d6755672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272336/commits/d6191797e3299ec3f073df5d6b5b128d2a73e866
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 37ec2cb6b173c7d5b78ec704db533454f9bc84ba)
+(cherry picked from commit b9635cfa4d659ca652ab4c400988d6c8b1e453c0)
 ---
- .../development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/science/math/tiny-cuda-nn/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-index 0272e7938b9a..0fa8883081c5 100644
---- a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-+++ b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-@@ -1,5 +1,8 @@
- # shellcheck shell=bash
+diff --git a/pkgs/development/libraries/science/math/tiny-cuda-nn/default.nix b/pkgs/development/libraries/science/math/tiny-cuda-nn/default.nix
+index d046c6864539..b613b112b2a8 100644
+--- a/pkgs/development/libraries/science/math/tiny-cuda-nn/default.nix
++++ b/pkgs/development/libraries/science/math/tiny-cuda-nn/default.nix
+@@ -15,6 +15,7 @@
  
-+# Only run the hook from nativeBuildInputs
-+(( "$hostOffset" == -1 && "$targetOffset" == 0)) || return 0
-+
- echo Sourcing setup-cuda-hook >&2
- 
- extendCUDAToolkit_ROOT() {
+   cuda-common-redist = with cudaPackages; [
+     cuda_cudart # cuda_runtime.h
++    cuda_cccl.dev # <nv/target>
+     libcublas # cublas_v2.h
+     libcusolver # cusolverDn.h
+     libcusparse # cusparse.h

@@ -1,13 +1,13 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] oneVPL for intel gpus
-Date: Tue, 05 Dec 2023 18:27:23 +0000
-Message-ID: <264621.rc1416116333@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 19:31:24 +0000
+Message-ID: <264621.rc1416185079@nixpkgs.nixlore.dev>
 In-Reply-To: <264621.rc1415391508@nixpkgs.nixlore.dev>
 References: <264621@nixpkgs.nixlore.dev> <264621.rc1415391508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#discussion_r1416116333
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#discussion_r1416185079
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,12 +22,10 @@ Content-Transfer-Encoding: 8bit
 > +    (enableFeature withVpl "libvpl")
 > +  ] ++ [
 
-it was introduced in [this commit](https://github.com/FFmpeg/FFmpeg/commit/7158f1e64d9b76afea78537a35c465447df0cff8) and these tags contain it:
+In that case, we must keep this an optionals and guard it behind versionAtLeast.
 
-- [n6.2-dev](https://github.com/FFmpeg/FFmpeg/releases/tag/n6.2-dev)
-- [n6.1](https://github.com/FFmpeg/FFmpeg/releases/tag/n6.1)
-- [n6.1-dev](https://github.com/FFmpeg/FFmpeg/releases/tag/n6.1-dev)
-- [n6.0.1](https://github.com/FFmpeg/FFmpeg/releases/tag/n6.0.1)
-- [n6.0](https://github.com/FFmpeg/FFmpeg/releases/tag/n6.0)
-
-So I assume that means version 6 was the first
+```suggestion
+  ] ++ optionals (versionAtLeast version "6.0") [
+    (enableFeature withVpl "libvpl")
+  ] ++ [
+```

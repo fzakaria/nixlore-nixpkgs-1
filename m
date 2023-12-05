@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "0z13" <0z13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] haskell.compiler: stop reliance on LLVM 6 & 7; haskell.compiler.ghc884: remove at 8.8.4; llvmPackages_7: remove at 7.1.0
-Date: Tue, 05 Dec 2023 12:33:45 +0000
-Message-ID: <268509.c1840708174@nixpkgs.nixlore.dev>
-In-Reply-To: <268509@nixpkgs.nixlore.dev>
-References: <268509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Opensearch Dashboards: init at 2.11
+Date: Tue, 05 Dec 2023 14:05:34 +0000
+Message-ID: <268062.closed.1701785134@nixpkgs.nixlore.dev>
+In-Reply-To: <268062@nixpkgs.nixlore.dev>
+References: <268062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268509#issuecomment-1840708174
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268062
+X-GitHub-Login: 0z13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLVM 6 remains to be removed, but that requires a bigger effort since a lot of stuff now uses LLVM 6 post LLVM-5-removal.
+Closed without merging.

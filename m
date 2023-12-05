@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haredo: init at 1.0.5
-Date: Tue, 05 Dec 2023 16:13:28 +0000
-Message-ID: <269767.rc1415889969@nixpkgs.nixlore.dev>
-In-Reply-To: <269767.rc1413282624@nixpkgs.nixlore.dev>
-References: <269767@nixpkgs.nixlore.dev> <269767.rc1413282624@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_mpv_0.36.0_=E2=86=92_0.37.0?=
+Date: Tue, 05 Dec 2023 16:33:06 +0000
+Message-ID: <270002.c1841157920@nixpkgs.nixlore.dev>
+In-Reply-To: <270002@nixpkgs.nixlore.dev>
+References: <270002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1415889969
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270002#issuecomment-1841157920
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/haredo/setup-hook.sh b/pkgs/by-name/ha/haredo/setup-hook.sh
-> @@ -0,0 +1,68 @@
-> [...]
-> +                checkTargets=("${dofile%".do"}")
-> +                break
-> +            }
-> +        done
-> +    fi
-> +
-> +    if [[ -z "${checkTargets:-}" ]]; then
-> +        printf -- 'no tests found; doing nothing\n'
-
-Thinking it over, i believe `exit 1` is actually fine since `doCheck` in `stdenv.mkDerivation` defaults to false.
+Just as an update, #271905 was merged, now it's only a matter of #269415 being merged and then the update can occur.

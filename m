@@ -1,19 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Don't depend on ffmpeg-full
-Date: Tue, 05 Dec 2023 14:07:58 +0000
-Message-ID: <271863.c1840862748@nixpkgs.nixlore.dev>
-In-Reply-To: <271863@nixpkgs.nixlore.dev>
-References: <271863@nixpkgs.nixlore.dev>
+Subject: Re: simple-scan: FileChooser dialog causes crash when saving
+Date: Tue, 05 Dec 2023 14:45:14 +0000
+Message-ID: <271991.c1840935155@nixpkgs.nixlore.dev>
+In-Reply-To: <271991@nixpkgs.nixlore.dev>
+References: <271991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271863#issuecomment-1840862748
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271991#issuecomment-1840935155
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyanmisaka thanks for the input.
+You can also set the variable manually `NIX_DEBUG_INFO_DIRS=$(nix-build -A gtk4.debug)/lib/debug`.
 
-Given that jellyfin appears to have put in a lot of work specifically to make heavy use of accelerated processing, I think a dependence on a fully-featured variant is justified. We'll either make an exception or introduce a jellyfin/hwaccel ffmpeg variant (jellyfin-ffmpeg uses a forked source anyways).
-
-(You can unsubscribe from this thread now if you'd like, we'll ping you directly should further questions arise.)
+But note that you will want to use `gdb` from Nixpkgs for that variable to work so also run `PATH="$(nix-build -A gdb)/bin:$PATH" coredumpctl gdb`

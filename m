@@ -1,15 +1,29 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediaelch: 2.10.4 -> 2.10.6
-Date: Tue, 05 Dec 2023 19:57:47 +0000
-Message-ID: <272233.merged.1701806267@nixpkgs.nixlore.dev>
-In-Reply-To: <272233@nixpkgs.nixlore.dev>
-References: <272233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymiele: init at 0.1.7
+Date: Tue, 05 Dec 2023 19:58:04 +0000
+Message-ID: <272316.rc1416210936@nixpkgs.nixlore.dev>
+In-Reply-To: <272316.patch.b61b6139746d@nixpkgs.nixlore.dev>
+References: <272316@nixpkgs.nixlore.dev> <272316.patch.b61b6139746d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272233
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272316#discussion_r1416210936
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95baebec73772220fc6268310fc200948ae08bcb.
+> diff --git a/pkgs/development/python-modules/pymiele/default.nix b/pkgs/development/python-modules/pymiele/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +, fetchPypi
+> +, pythonOlder
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pymiele";
+> +  version = "0.1.7";
+> +  format = "setuptools";
+
+```suggestion
+  pyproject = true;
+```

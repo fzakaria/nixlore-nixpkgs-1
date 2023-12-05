@@ -1,17 +1,27 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-23.11] tomcat10: 10.1.15 -> 10.1.16
-Date: Tue, 05 Dec 2023 19:22:13 +0000
-Message-ID: <272317.r1765940892@nixpkgs.nixlore.dev>
-In-Reply-To: <272317@nixpkgs.nixlore.dev>
-References: <272317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] cudaPackages: drop some runfile dependencies and fix a few builds
+Date: Tue, 05 Dec 2023 19:23:29 +0000
+Message-ID: <272063.rc1416177426@nixpkgs.nixlore.dev>
+In-Reply-To: <272063.rc1416172664@nixpkgs.nixlore.dev>
+References: <272063@nixpkgs.nixlore.dev> <272063.rc1416172664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272317#pullrequestreview-1765940892
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272063#discussion_r1416177426
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7318,9 +7318,13 @@ with pkgs;
+> [...]
+>    cudaPackages_12 = cudaPackages_12_0;
+>  
+> +  # Use the older cudaPackages for tensorflow and jax, as determined by cudnn
+> +  # compatibility: https://www.tensorflow.org/install/source#gpu
+> +  cudaPackagesGoogle = cudaPackages_11;
+> +
+>    # TODO: try upgrading once there is a cuDNN release supporting CUDA 12. No
+>    # such cuDNN release as of 2023-01-10.
 
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+OMG! Bad cherry-pick

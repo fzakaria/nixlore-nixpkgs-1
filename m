@@ -1,35 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Ensure all jobset attributes evaluate, and check that in CT
-Date: Tue, 05 Dec 2023 20:22:28 +0000
-Message-ID: <269356.rc1416236891@nixpkgs.nixlore.dev>
-In-Reply-To: <269356.rc1414468423@nixpkgs.nixlore.dev>
-References: <269356@nixpkgs.nixlore.dev> <269356.rc1414468423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
+Date: Tue, 05 Dec 2023 20:26:20 +0000
+Message-ID: <269551.c1841561069@nixpkgs.nixlore.dev>
+In-Reply-To: <269551@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356#discussion_r1416236891
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1841561069
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/tests/tasks.nix b/tests/tasks.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +          .PHONY: ${name}
-> +          default: ${name}
-> +          ${name}:
-> +          ${lib.concatStringsSep "\n"
-> +            (map (line: if line=="" then "" else "\t${line}")
-> +              (lib.splitString "\n" val))}
-> +          '')
-> +        targets)}
+Ok thanks. I still prefer the idea of putting a mini-doc in the error message to help people to quickly find the solution (e.g. if they don't have internet and forgot the name of the command `steam-run` to type, they can still continue to use their computer without booting another OS), and to provide better resilience to 404  errors… but I can understand that it is slightly easier to maintain. I just prefer to put the burden on the devs rather than on the user, but anyway, this is not so important. What matters is that this gets merged soon, I'm afraid now that it will stay forever in the state "waiting to write the nix.dev doc" ^^'
 
-> Why generate a makefile?
+> Pretty much just the text from the error message, but on nix.dev.
 
-Parallelism.
+> > 1. the small error message
+>
+> I don't think that should be part of nix.dev.
 
-`make -j` is the simplest tool that knows how to run tasks with dependencies in parallel.
+I'm lost now: aren't these two messages in contradiction? By small error message, I mean the ~10 lines message from the current PR, not a 4 pages documentation.
 
-Our ofborg-driven CT is already parallel, so if the single-entry-point tests are run serially any attempt to migrate the existing tests to the new entry point will cause a major usability regression.
+> Submitting them as a draft PR would be good as a first step, the docs team can then give feedback.
 
-Note that these twelve lines of code replace *far* more than twelve lines of code in https://github.com/nixos/ofborg
+Good idea. I'll try to find some time at some points, and study the structure a bit more.

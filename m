@@ -1,19 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Electron updates
-Date: Tue, 05 Dec 2023 10:08:11 +0000
-Message-ID: <271677.r1764630804@nixpkgs.nixlore.dev>
-In-Reply-To: <271677@nixpkgs.nixlore.dev>
-References: <271677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nv-codec-headers: 12.0.16.0 -> 12.1.14.0, ffmpeg: 6.0 -> 6.1, jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
+Date: Tue, 05 Dec 2023 10:08:56 +0000
+Message-ID: <271905.merged.1701770936@nixpkgs.nixlore.dev>
+In-Reply-To: <271905@nixpkgs.nixlore.dev>
+References: <271905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271677#pullrequestreview-1764630804
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271905
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. I just built teams-for-linux which uses electron and works fine (only took 983 mins)
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+Merged into staging as be6c8161de9281ccfe923c70def50676767202c8.

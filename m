@@ -1,15 +1,24 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: Remove test & runtime dependencies from build time closure tracking issue
-Date: Tue, 05 Dec 2023 21:07:21 +0000
-Message-ID: <272178.c1841612198@nixpkgs.nixlore.dev>
-In-Reply-To: <272178@nixpkgs.nixlore.dev>
-References: <272178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scripts/create-amis.sh: Update region list
+Date: Tue, 05 Dec 2023 21:08:12 +0000
+Message-ID: <272307.rc1416278590@nixpkgs.nixlore.dev>
+In-Reply-To: <272307.rc1416049224@nixpkgs.nixlore.dev>
+References: <272307@nixpkgs.nixlore.dev> <272307.rc1416049224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272178#issuecomment-1841612198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272307#discussion_r1416278590
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @FRidh
+> diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
+> @@ -27,31 +27,37 @@ var ${bucket:=nixos-amis}
+>  var ${service_role_name:=vmimport}
+>  
+>  # Output of the command:
+> -# > aws ec2 describe-regions --all-regions --query "Regions[].{Name:RegionName}" --output text | sort
+> +# $ nix-shell -I nixpkgs=. -p awscli --run 'aws ec2 describe-regions --region us-east-1 --all-regions --query "Regions[].{Name:RegionName}" --output text | sort | sed -e s/^/\ \ /'
+
+Figured as much.
+> somewhat

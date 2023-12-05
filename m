@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Dex support remote postgresql
-Date: Tue, 05 Dec 2023 21:33:19 +0000
-Message-ID: <263900.rc1416303093@nixpkgs.nixlore.dev>
-In-Reply-To: <263900.rc1375322950@nixpkgs.nixlore.dev>
-References: <263900@nixpkgs.nixlore.dev> <263900.rc1375322950@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/pulseaudio:_don't_create_config_file_or_e?= =?utf-8?q?nable_avahi_when_pulse=E2=80=A6?=
+Date: Tue, 05 Dec 2023 23:33:41 +0000
+Message-ID: <263661.r1766297984@nixpkgs.nixlore.dev>
+In-Reply-To: <263661@nixpkgs.nixlore.dev>
+References: <263661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263900#discussion_r1416303093
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263661#pullrequestreview-1766297984
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/dex.nix b/nixos/modules/services/web-apps/dex.nix
-> @@ -31,9 +40,17 @@ in
-> [...]
->  
-> +    mount_postgresql = mkOption {
-> +      type = types.bool;
-> +      default = false;
-> +      description = lib.mdDoc ''
-> +        Should we automatically mount /var/run/postgresql for a local postgresql server?
-> +      '';
-> +    };
+Approved.
 
-hmmm, true.
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

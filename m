@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio-client: 2023-09-07T22-48-55Z -> 2023-10-30T18-43-32Z
-Date: Tue, 05 Dec 2023 01:37:21 +0000
-Message-ID: <269521.merged.1701740241@nixpkgs.nixlore.dev>
-In-Reply-To: <269521@nixpkgs.nixlore.dev>
-References: <269521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utf8cpp_4: init at 4.0.2
+Date: Tue, 05 Dec 2023 01:47:27 +0000
+Message-ID: <269374.c1839860769@nixpkgs.nixlore.dev>
+In-Reply-To: <269374@nixpkgs.nixlore.dev>
+References: <269374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269521
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269374#issuecomment-1839860769
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b60e0314b9745722c406c8cf31201817d260b53.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3045

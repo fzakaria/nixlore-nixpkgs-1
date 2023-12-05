@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scripts/create-amis.sh: Update region list
-Date: Tue, 05 Dec 2023 21:08:58 +0000
-Message-ID: <272307.c1841614246@nixpkgs.nixlore.dev>
-In-Reply-To: <272307@nixpkgs.nixlore.dev>
-References: <272307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-cpugraph-plugin: 1.2.8 -> 1.2.10
+Date: Tue, 05 Dec 2023 21:10:50 +0000
+Message-ID: <272262.r1766113589@nixpkgs.nixlore.dev>
+In-Reply-To: <272262@nixpkgs.nixlore.dev>
+References: <272262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272307#issuecomment-1841614246
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272262#pullrequestreview-1766113589
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even better then!
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>

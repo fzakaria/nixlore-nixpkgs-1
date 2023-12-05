@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enscript: use system getopt for all builds; fix darwin
-Date: Tue, 05 Dec 2023 07:49:29 +0000
-Message-ID: <271830.c1840181649@nixpkgs.nixlore.dev>
-In-Reply-To: <271830@nixpkgs.nixlore.dev>
-References: <271830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radiotray-ng: add libsoup_3 and glib-networking; fix runtime
+Date: Tue, 05 Dec 2023 07:49:30 +0000
+Message-ID: <271975.c1840181683@nixpkgs.nixlore.dev>
+In-Reply-To: <271975@nixpkgs.nixlore.dev>
+References: <271975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271830#issuecomment-1840181649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271975#issuecomment-1840181683
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

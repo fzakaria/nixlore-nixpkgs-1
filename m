@@ -1,27 +1,22 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citations: 0.5.2 -> 0.6.2 fix build
-Date: Tue, 05 Dec 2023 14:56:34 +0000
-Message-ID: <272225.rc1415753863@nixpkgs.nixlore.dev>
-In-Reply-To: <272225.patch.6f74f673f622@nixpkgs.nixlore.dev>
-References: <272225@nixpkgs.nixlore.dev> <272225.patch.6f74f673f622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-23.11] python311Packages.django_5: 5.0b1 -> 5.0
+Date: Tue, 05 Dec 2023 15:00:17 +0000
+Message-ID: <272252.c1840967225@nixpkgs.nixlore.dev>
+In-Reply-To: <272252@nixpkgs.nixlore.dev>
+References: <272252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272225#discussion_r1415753863
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272252#issuecomment-1840967225
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/citations/default.nix b/pkgs/applications/misc/citations/default.nix
-> @@ -22,21 +22,18 @@
-> [...]
->      repo = finalAttrs.pname;
->      rev = finalAttrs.version;
-> -    hash = "sha256-QofsVqulFMiyYKci2vHdQAUJoIIgnPyTRizoBDvYG+g=";
-> +    hash = "sha256-RV9oQcXzRsNcvZc/8Xt7qZ/88DvHofC2Av0ftxzeF6Q=";
->    };
->  
->    cargoDeps = rustPlatform.importCargoLock {
->      lockFile = ./Cargo.lock;
+Result of `nixpkgs-review pr 272252` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Then the cargoHash should be used.
+  4 packages built:
+
+- python310Packages.django_5
+- python310Packages.django_5.dist
+- python311Packages.django_5
+- python311Packages.django_5.dist

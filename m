@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/65] default-gcc-version: 12 -> 13 if !isDarwin && !isAarch64
-Date: Tue, 05 Dec 2023 05:57:56 +0000
-Message-ID: <268097.rc1414916763@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 06:22:01 +0000
+Message-ID: <268097.rc1414932449@nixpkgs.nixlore.dev>
 In-Reply-To: <268097.rc1414895336@nixpkgs.nixlore.dev>
 References: <268097@nixpkgs.nixlore.dev> <268097.rc1414895336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097#discussion_r1414916763
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097#discussion_r1414932449
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    else pkg;
 > +
 
-> Can we select just those relevant to gcc 12->13?
+Sure such checks should certainly be stricter upstream than in distros.  So I don't see this comment as a big deal.
 
-I don't know of a guaranteed list of those.
-
-On a more philosophical level, I really wonder what is the point of distributions (rather than upstream developers) enabling compiler warnings.  Does anybody really expect package maintainers (rather than upstream authors) to fix compiler warnings?  Or even *do* anything about them except disable them?
-
-This is actually a serious question.  I sort of feel like we're building with `-Werror` due to momentum and nobody has ever sat down and given serious thought to *why* we do it.  Since it broke *so much stuff* during this upgrade I think it might be a good time to talk about it.
-
-Obviously upstream developers should be building with `-Werror`.  I'm talking about distributions here.
+For me the rule of thumb is what happens when such a check breaks a build, i.e. if there's someone (around nixpkgs) who's willing to look into it for that particular package (at least report it upstream), or if it will just get broken or the warning disabled.

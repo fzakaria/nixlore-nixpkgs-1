@@ -1,13 +1,13 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: fix passthru adapter
-Date: Tue, 05 Dec 2023 02:05:58 +0000
-Message-ID: <264887.rc1414753609@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 02:11:31 +0000
+Message-ID: <264887.rc1414756800@nixpkgs.nixlore.dev>
 In-Reply-To: <264887.rc1404699447@nixpkgs.nixlore.dev>
 References: <264887@nixpkgs.nixlore.dev> <264887.rc1404699447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264887#discussion_r1414753609
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264887#discussion_r1414756800
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      ln -s ${lldb.lib} $out/lldb
 > +      ln -s $out/lib/libcodelldb.so $out/bin/libcodelldb.so
 
-Thanks - Should be fixed now.
+Builds and works in VSCode. :rocket:

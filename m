@@ -1,19 +1,22 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] frankenphp: add darwin support
-Date: Tue, 05 Dec 2023 09:47:44 +0000
-Message-ID: <271678.c1840400020@nixpkgs.nixlore.dev>
-In-Reply-To: <271678@nixpkgs.nixlore.dev>
-References: <271678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] In-kernel Rust on Linux (Optional) (2nd Attempt)
+Date: Tue, 05 Dec 2023 09:52:44 +0000
+Message-ID: <272029.rc1415262926@nixpkgs.nixlore.dev>
+In-Reply-To: <272029.rc1414516190@nixpkgs.nixlore.dev>
+References: <272029@nixpkgs.nixlore.dev> <272029.rc1414516190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271678#issuecomment-1840400020
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029#discussion_r1415262926
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271678` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+> @@ -458,6 +460,8 @@ in {
+>  
+>      facetimehd = callPackage ../os-specific/linux/facetimehd { };
+>  
+> +    rust-out-of-tree-module = if lib.versionAtLeast kernel.version "6.5" then callPackage ../os-specific/linux/rust-out-of-tree-module { } else null;
 
-  1 package built:
-
-- frankenphp
+Fixed!

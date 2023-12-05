@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nb: 7.8.0 -> 7.9.0
-Date: Tue, 05 Dec 2023 23:49:03 +0000
-Message-ID: <272382.patch.c62ba7424b0e@nixpkgs.nixlore.dev>
-In-Reply-To: <272382@nixpkgs.nixlore.dev>
-References: <272382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-12-02 -> 2023-12-05
+Date: Tue, 05 Dec 2023 23:51:37 +0000
+Message-ID: <272381.c1841816251@nixpkgs.nixlore.dev>
+In-Reply-To: <272381@nixpkgs.nixlore.dev>
+References: <272381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272382/commits/c62ba7424b0e3c1b7aec0f8d2f425cfea19e9ca0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272381#issuecomment-1841816251
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/nb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 272381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/nb/default.nix b/pkgs/tools/misc/nb/default.nix
-index 56513d35c779..d9d7110e77ce 100644
---- a/pkgs/tools/misc/nb/default.nix
-+++ b/pkgs/tools/misc/nb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nb";
--  version = "7.8.0";
-+  version = "7.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "xwmx";
-     repo = "nb";
-     rev = version;
--    sha256 = "sha256-8TOEPPtwxbTlm5nGMjOmH8lvsDu0vNgvxaUOgKS1l/g=";
-+    sha256 = "sha256-5pKRZfLEFoB9abQdUTETMJhhgDFqlH/URipUv3cLnxQ=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+  1 package built:
+
+- exploitdb

@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/65] default-gcc-version: 12 -> 13 if !isDarwin && !isAarch64
-Date: Tue, 05 Dec 2023 06:22:01 +0000
-Message-ID: <268097.rc1414932449@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 06:23:56 +0000
+Message-ID: <268097.rc1414933905@nixpkgs.nixlore.dev>
 In-Reply-To: <268097.rc1414895336@nixpkgs.nixlore.dev>
 References: <268097@nixpkgs.nixlore.dev> <268097.rc1414895336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097#discussion_r1414932449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097#discussion_r1414933905
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    else pkg;
 > +
 
-Sure such checks should certainly be stricter upstream than in distros.  So I don't see this comment as a big deal.
-
-For me the rule of thumb is what happens when such a check breaks a build, i.e. if there's someone (around nixpkgs) who's willing to look into it for that particular package (at least report it upstream), or if it will just get broken or the warning disabled.
+As for the (potential) point of doing checks in distros &ndash; sometimes things in distros turn out differently than upstream anticipated, be it something around dependencies, configure flags, platform, ...

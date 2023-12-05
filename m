@@ -1,17 +1,17 @@
-From: "datMaffin" <datMaffin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keyboard issues since upgrading to 23.11
-Date: Tue, 05 Dec 2023 18:55:48 +0000
-Message-ID: <271866.c1841433079@nixpkgs.nixlore.dev>
-In-Reply-To: <271866@nixpkgs.nixlore.dev>
-References: <271866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: diagram explaining what it means for a dependency to be propagated
+Date: Tue, 05 Dec 2023 19:23:39 +0000
+Message-ID: <271797.rc1416177602@nixpkgs.nixlore.dev>
+In-Reply-To: <271797.rc1414563989@nixpkgs.nixlore.dev>
+References: <271797@nixpkgs.nixlore.dev> <271797.rc1414563989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271866#issuecomment-1841433079
-X-GitHub-Login: datMaffin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271797#discussion_r1416177602
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also confirm that the keybinding is also broken in KDE X11. However, it is broken in a slightly different way. (In X11 the capitalization of  all the letters still work)
+> diff --git a/doc/stdenv/propagation.svg b/doc/stdenv/propagation.svg
 
-So I would guess that it is probably a regression upstream. Maybe xkb is somehow broken?
+The text is trying to explain the concept in the domain, not trying to raise questions about implementation details that aren't quite relevant at this early stage of understanding, because I'm pretty sure they've been solved by memoization in `pkgs` attributes and other package sets in there.

@@ -1,37 +1,50 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_adguardhome_0.107.36_=E2=86=92_0.107.41?=
-Date: Tue, 05 Dec 2023 21:23:08 +0000
-Message-ID: <272355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 3.6.1 -> 3.6.4
+Date: Tue, 05 Dec 2023 21:25:09 +0000
+Message-ID: <272095.r1766137811@nixpkgs.nixlore.dev>
+In-Reply-To: <272095@nixpkgs.nixlore.dev>
+References: <272095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272355
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272095#pullrequestreview-1766137811
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: adguardhome
-- Latest released version: 0.107.41
+Approved.
 
-- Current version on the unstable channel: 0.107.36
-- Current version on the stable/release channel: 0.107.36
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@numkem @iagoq @rhoriguchi
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+LGTM, still runs fine for me.
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Result of `nixpkgs-review pr 272095` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+  24 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/272355
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batpipe
+- bat-extras.batwatch
+- bat-extras.prettybat
+- direnv
+- fish
+- fish.doc
+- fishPlugins.bass
+- fishPlugins.done
+- fishPlugins.fishtape
+- fishPlugins.fishtape_3
+- fishPlugins.fzf-fish
+- fishPlugins.humantime-fish
+- fishPlugins.pure
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+- oh-my-fish
+- rtx
+- swaynotificationcenter
+- vimPlugins.direnv-vim
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>

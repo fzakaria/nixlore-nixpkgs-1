@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Keyboard issues since upgrading to 23.11
-Date: Tue, 05 Dec 2023 10:25:30 +0000
-Message-ID: <271866.c1840462861@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 10:49:07 +0000
+Message-ID: <271866.c1840500387@nixpkgs.nixlore.dev>
 In-Reply-To: <271866@nixpkgs.nixlore.dev>
 References: <271866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271866#issuecomment-1840462861
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271866#issuecomment-1840500387
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I doubt it's related to #259891 or #264787: those are just renaming the XKB options.
-The [keymap.custom](https://hydra.nixos.org/job/nixos/release-23.11/nixos.tests.keymap.custom.x86_64-linux) test, which is using X.org, is passing, so it's likely a bug or breaking change in GNOME.
-GNOME breaking the XKB configuration does not really surprise me.
+@rnhmjoj But what about the warnings?

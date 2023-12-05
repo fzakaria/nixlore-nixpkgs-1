@@ -1,15 +1,25 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libplacebo: 5.264.1 -> 6.338.1
-Date: Tue, 05 Dec 2023 16:35:02 +0000
-Message-ID: <269415.c1841161868@nixpkgs.nixlore.dev>
-In-Reply-To: <269415@nixpkgs.nixlore.dev>
-References: <269415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] safeeyes: use the installed share files
+Date: Tue, 05 Dec 2023 16:59:41 +0000
+Message-ID: <269445.rc1415994995@nixpkgs.nixlore.dev>
+In-Reply-To: <269445.patch.2b52fc516d80@nixpkgs.nixlore.dev>
+References: <269445@nixpkgs.nixlore.dev> <269445.patch.2b52fc516d80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269415#issuecomment-1841161868
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269445#discussion_r1415994995
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#269415 has been merged! Now you can have the updated ffmpeg. Just to notice, jellyfin-ffmpeg is based on version 6.0.1, so you might need to add an exception there.
+> diff --git a/pkgs/applications/misc/safeeyes/default.nix b/pkgs/applications/misc/safeeyes/default.nix
+> @@ -25,6 +25,10 @@ buildPythonApplication rec {
+>      hash = "sha256-tvsBTf6+zKBzB5aL+LUcEvE4jmVHnnoY0L4xoKMJ0vM=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace setup.py --replace "sys.prefix" "'/'"
+
+```suggestion
+    substituteInPlace setup.py --replace "root_dir = sys.prefix" "root_dir = '/'"
+```

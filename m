@@ -1,62 +1,290 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pynitrokey: convert to Python package
-Date: Tue, 05 Dec 2023 16:59:18 +0000
-Message-ID: <272302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pynitrokey: convert to Python package
+Date: Tue, 05 Dec 2023 16:59:19 +0000
+Message-ID: <272302.patch.42d1ad0b9f28@nixpkgs.nixlore.dev>
+In-Reply-To: <272302@nixpkgs.nixlore.dev>
+References: <272302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272302/commits/42d1ad0b9f28dd8794831300c0ae792513ec05ba
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Make pynitrokey a Python package, so that it can be used from different Python versions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Make pynitrokey a Python package, so that it can be used from different
+Python versions.
 ---
+ .../python-modules/pynitrokey/default.nix     | 107 ++++++++++++++++++
+ pkgs/tools/security/nitrokey-app2/default.nix |   1 -
+ pkgs/tools/security/pynitrokey/default.nix    | 107 ------------------
+ pkgs/top-level/all-packages.nix               |   2 +-
+ pkgs/top-level/python-packages.nix            |   2 +
+ 5 files changed, 110 insertions(+), 109 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pynitrokey/default.nix
+ delete mode 100644 pkgs/tools/security/pynitrokey/default.nix
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- nitrokey-app2
-- nitrokey-app2.dist
-- pynitrokey (python311Packages.pynitrokey)
-- pynitrokey.dist (python311Packages.pynitrokey.dist)
-- python310Packages.pynitrokey
-- python310Packages.pynitrokey.dist
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272302
-base-commit: 7cb7b7f98d81c2b9b907eacf5c29ec61078e80e4
+diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
+new file mode 100644
+index 000000000000..4d91dc586c19
+--- /dev/null
++++ b/pkgs/development/python-modules/pynitrokey/default.nix
+@@ -0,0 +1,107 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonRelaxDepsHook
++, installShellFiles
++, libnitrokey
++, flit-core
++, certifi
++, cffi
++, click
++, cryptography
++, ecdsa
++, fido2
++, intelhex
++, nkdfu
++, python-dateutil
++, pyusb
++, requests
++, spsdk
++, tqdm
++, tlv8
++, typing-extensions
++, pyserial
++, protobuf
++, click-aliases
++, semver
++, nethsm
++, importlib-metadata
++}:
++
++let
++  pname = "pynitrokey";
++  version = "0.4.43";
++  mainProgram = "nitropy";
++in
++
++buildPythonPackage {
++  inherit pname version;
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-dYOdokqALDg4Xn7N6Yd0skM/tit+j5+xY73sm9k76hE=";
++  };
++
++  propagatedBuildInputs = [
++    certifi
++    cffi
++    click
++    cryptography
++    ecdsa
++    fido2
++    intelhex
++    nkdfu
++    python-dateutil
++    pyusb
++    requests
++    spsdk
++    tqdm
++    tlv8
++    typing-extensions
++    pyserial
++    protobuf
++    click-aliases
++    semver
++    nethsm
++    importlib-metadata
++  ];
++
++  nativeBuildInputs = [
++    flit-core
++    installShellFiles
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = true;
++
++  # pythonRelaxDepsHook runs in postBuild so cannot be used
++  pypaBuildFlags = [ "--skip-dependency-check" ];
++
++  # libnitrokey is not propagated to users of the pynitrokey Python package.
++  # It is only usable from the wrapped bin/nitropy
++  makeWrapperArgs = [
++    "--set LIBNK_PATH ${lib.makeLibraryPath [ libnitrokey ]}"
++  ];
++
++  # no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "pynitrokey" ];
++
++  postInstall = ''
++    installShellCompletion --cmd ${mainProgram} \
++      --bash <(_NITROPY_COMPLETE=bash_source $out/bin/${mainProgram}) \
++      --zsh <(_NITROPY_COMPLETE=zsh_source $out/bin/${mainProgram}) \
++      --fish <(_NITROPY_COMPLETE=fish_source $out/bin/${mainProgram})
++  '';
++
++  meta = with lib; {
++    description = "Python client for Nitrokey devices";
++    homepage = "https://github.com/Nitrokey/pynitrokey";
++    changelog = "https://github.com/Nitrokey/pynitrokey/releases/tag/v${version}";
++    license = with licenses; [ asl20 mit ];
++    maintainers = with maintainers; [ frogamic ];
++    inherit mainProgram;
++  };
++}
+diff --git a/pkgs/tools/security/nitrokey-app2/default.nix b/pkgs/tools/security/nitrokey-app2/default.nix
+index a3e3a82ec234..15e756a7053b 100644
+--- a/pkgs/tools/security/nitrokey-app2/default.nix
++++ b/pkgs/tools/security/nitrokey-app2/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , python3
+ , fetchFromGitHub
+-, pynitrokey
+ , wrapQtAppsHook
+ }:
+ 
+diff --git a/pkgs/tools/security/pynitrokey/default.nix b/pkgs/tools/security/pynitrokey/default.nix
+deleted file mode 100644
+index 2d1979c1b0c1..000000000000
+--- a/pkgs/tools/security/pynitrokey/default.nix
++++ /dev/null
+@@ -1,107 +0,0 @@
+-{ lib
+-, buildPythonApplication
+-, fetchPypi
+-, pythonRelaxDepsHook
+-, installShellFiles
+-, libnitrokey
+-, flit-core
+-, certifi
+-, cffi
+-, click
+-, cryptography
+-, ecdsa
+-, fido2
+-, intelhex
+-, nkdfu
+-, python-dateutil
+-, pyusb
+-, requests
+-, spsdk
+-, tqdm
+-, tlv8
+-, typing-extensions
+-, pyserial
+-, protobuf
+-, click-aliases
+-, semver
+-, nethsm
+-, importlib-metadata
+-}:
+-
+-let
+-  pname = "pynitrokey";
+-  version = "0.4.43";
+-  mainProgram = "nitropy";
+-in
+-
+-buildPythonApplication {
+-  inherit pname version;
+-  pyproject = true;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-dYOdokqALDg4Xn7N6Yd0skM/tit+j5+xY73sm9k76hE=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    certifi
+-    cffi
+-    click
+-    cryptography
+-    ecdsa
+-    fido2
+-    intelhex
+-    nkdfu
+-    python-dateutil
+-    pyusb
+-    requests
+-    spsdk
+-    tqdm
+-    tlv8
+-    typing-extensions
+-    pyserial
+-    protobuf
+-    click-aliases
+-    semver
+-    nethsm
+-    importlib-metadata
+-  ];
+-
+-  nativeBuildInputs = [
+-    flit-core
+-    installShellFiles
+-    pythonRelaxDepsHook
+-  ];
+-
+-  pythonRelaxDeps = true;
+-
+-  # pythonRelaxDepsHook runs in postBuild so cannot be used
+-  pypaBuildFlags = [ "--skip-dependency-check" ];
+-
+-  # libnitrokey is not propagated to users of the pynitrokey Python package.
+-  # It is only usable from the wrapped bin/nitropy
+-  makeWrapperArgs = [
+-    "--set LIBNK_PATH ${lib.makeLibraryPath [ libnitrokey ]}"
+-  ];
+-
+-  # no tests
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "pynitrokey" ];
+-
+-  postInstall = ''
+-    installShellCompletion --cmd ${mainProgram} \
+-      --bash <(_NITROPY_COMPLETE=bash_source $out/bin/${mainProgram}) \
+-      --zsh <(_NITROPY_COMPLETE=zsh_source $out/bin/${mainProgram}) \
+-      --fish <(_NITROPY_COMPLETE=fish_source $out/bin/${mainProgram})
+-  '';
+-
+-  meta = with lib; {
+-    description = "Python client for Nitrokey devices";
+-    homepage = "https://github.com/Nitrokey/pynitrokey";
+-    changelog = "https://github.com/Nitrokey/pynitrokey/releases/tag/v${version}";
+-    license = with licenses; [ asl20 mit ];
+-    maintainers = with maintainers; [ frogamic ];
+-    inherit mainProgram;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 187435820708..ff7e10037251 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41698,7 +41698,7 @@ with pkgs;
+ 
+   xrq = callPackage ../applications/misc/xrq { };
+ 
+-  pynitrokey = python3Packages.callPackage ../tools/security/pynitrokey { };
++  pynitrokey = with python3Packages; toPythonApplication pynitrokey;
+ 
+   nitrokey-app = libsForQt5.callPackage ../tools/security/nitrokey-app { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e965fe2441f2..4eb7a74997a2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9312,6 +9312,8 @@ self: super: with self; {
+ 
+   pyngrok = callPackage ../development/python-modules/pyngrok { };
+ 
++  pynitrokey = callPackage ../development/python-modules/pynitrokey { };
++
+   pynndescent = callPackage ../development/python-modules/pynndescent { };
+ 
+   pynobo = callPackage ../development/python-modules/pynobo { };

@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notejot: fix build with newer vala
-Date: Tue, 05 Dec 2023 22:34:08 +0000
-Message-ID: <272321.r1766231642@nixpkgs.nixlore.dev>
-In-Reply-To: <272321@nixpkgs.nixlore.dev>
-References: <272321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] last: 1499 -> 1518
+Date: Tue, 05 Dec 2023 22:40:04 +0000
+Message-ID: <272274.r1766240063@nixpkgs.nixlore.dev>
+In-Reply-To: <272274@nixpkgs.nixlore.dev>
+References: <272274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272321#pullrequestreview-1766231642
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272274#pullrequestreview-1766240063
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Tested fully functional.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>

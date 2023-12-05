@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] aichat: 0.9.0 -> 0.12.0
-Date: Tue, 05 Dec 2023 15:45:30 +0000
-Message-ID: <272285.patch.048399c20232@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aichat: fix build on aarch64-darwin
+Date: Tue, 05 Dec 2023 15:45:31 +0000
+Message-ID: <272285.patch.67c7894928f7@nixpkgs.nixlore.dev>
 In-Reply-To: <272285@nixpkgs.nixlore.dev>
 References: <272285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272285/commits/048399c2023243723da13813b9861af0c7557405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272285/commits/67c7894928f7e7beac65003d7fe261ba303afae0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/aichat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/aichat/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/misc/aichat/default.nix b/pkgs/tools/misc/aichat/default.nix
-index 2fd1f885bfb3..49296391001a 100644
+index 49296391001a..8e9cc20a14cf 100644
 --- a/pkgs/tools/misc/aichat/default.nix
 +++ b/pkgs/tools/misc/aichat/default.nix
-@@ -8,16 +8,16 @@
+@@ -24,6 +24,7 @@ rustPlatform.buildRustPackage rec {
+   ];
  
- rustPlatform.buildRustPackage rec {
-   pname = "aichat";
--  version = "0.9.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigoden";
-     repo = "aichat";
-     rev = "v${version}";
--    hash = "sha256-KY8GUUPZyb89b9mGd+EuYP8M7bKxt7oKQfaaX1R4BTE=";
-+    hash = "sha256-GWT3NYoEQ6fNLeTdBybJyQ0aqYbtaRzK1A3grUL+4jM=";
-   };
- 
--  cargoHash = "sha256-YTLiJ8/aTN3d2xkEqtiyP47KeDK88I2Raix8kmddDNE=";
-+  cargoHash = "sha256-Aah6OcQW2AW+70azLEyS4xnB3AFedvA5MZP+u8RrB9s=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.AppKit
+     darwin.apple_sdk.frameworks.CoreFoundation
+     darwin.apple_sdk.frameworks.Security
+   ];

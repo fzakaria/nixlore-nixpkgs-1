@@ -1,42 +1,27 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npmHooks.npmInstallHook: only overwrite npm cache for `npm pack` rather than for entire hook
-Date: Tue, 05 Dec 2023 20:54:47 +0000
-Message-ID: <272347.patch.7f735989896c@nixpkgs.nixlore.dev>
-In-Reply-To: <272347@nixpkgs.nixlore.dev>
-References: <272347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlang: weekly.2023.44 -> 0.4.3
+Date: Tue, 05 Dec 2023 20:55:52 +0000
+Message-ID: <272219.rc1416267837@nixpkgs.nixlore.dev>
+In-Reply-To: <272219.patch.2e38c42cbb60@nixpkgs.nixlore.dev>
+References: <272219@nixpkgs.nixlore.dev> <272219.patch.2e38c42cbb60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272347/commits/7f735989896cca318fd201c43d0e13b87b863bea
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272219#discussion_r1416267837
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 357c8cdb89715d68defb712f944be2c0fe9644e9)
----
- .../node/build-npm-package/hooks/npm-install-hook.sh        | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
+> @@ -1,20 +1,20 @@
+> [...]
+> -    version = "unstable-2023-10-30";
+> +    version = "0.4.3";
+>      src = fetchFromGitHub {
+>        owner = "vlang";
+>        repo = "vc";
+> -      rev = "66b89ab916c13c5781753797d1f4ff08e427bb6b";
+> -      hash = "sha256-5Y7/rlcoIHjbf79A1rqFysNFc5+p6CY09MRPQalo7Ak=";
+> +      rev = "5e691a82c01957870b451e06216a9fb3a4e83a18";
 
-diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-index a2f77bdc6d43..1e446bb1b051 100644
---- a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-+++ b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-@@ -5,16 +5,14 @@ npmInstallHook() {
- 
-     runHook preInstall
- 
--    # `npm pack` writes to cache
--    npm config delete cache
--
-     local -r packageOut="$out/lib/node_modules/$(@jq@ --raw-output '.name' package.json)"
- 
-+    # `npm pack` writes to cache so temporarily override it
-     while IFS= read -r file; do
-         local dest="$packageOut/$(dirname "$file")"
-         mkdir -p "$dest"
-         cp "${npmWorkspace-.}/$file" "$dest"
--    done < <(@jq@ --raw-output '.[0].files | map(.path) | join("\n")' <<< "$(npm pack --json --dry-run --loglevel=warn --no-foreground-scripts ${npmWorkspace+--workspace=$npmWorkspace} $npmPackFlags "${npmPackFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}")")
-+    done < <(@jq@ --raw-output '.[0].files | map(.path) | join("\n")' <<< "$(npm_config_cache="$HOME/.npm" npm pack --json --dry-run --loglevel=warn --no-foreground-scripts ${npmWorkspace+--workspace=$npmWorkspace} $npmPackFlags "${npmPackFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}")")
- 
-     # Based on code from Python's buildPythonPackage wrap.sh script, for
-     # supporting both the case when makeWrapperArgs is an array and a
+This is a nitpick - Maybe add a note here that the person updating ``vlang`` should make sure to get the ``v.c`` commit that corresponds with ``vlang``'s version, if possible.

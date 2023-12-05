@@ -1,19 +1,35 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Ensure all jobset attributes evaluate, and check that in CT
-Date: Tue, 05 Dec 2023 20:20:28 +0000
-Message-ID: <269356.c1841554065@nixpkgs.nixlore.dev>
-In-Reply-To: <269356@nixpkgs.nixlore.dev>
-References: <269356@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 20:22:28 +0000
+Message-ID: <269356.rc1416236891@nixpkgs.nixlore.dev>
+In-Reply-To: <269356.rc1414468423@nixpkgs.nixlore.dev>
+References: <269356@nixpkgs.nixlore.dev> <269356.rc1414468423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356#issuecomment-1841554065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356#discussion_r1416236891
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seeing a toplevel `tests` would make me think all of Nixpkgs tests are in there.
+> diff --git a/tests/tasks.nix b/tests/tasks.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +          .PHONY: ${name}
+> +          default: ${name}
+> +          ${name}:
+> +          ${lib.concatStringsSep "\n"
+> +            (map (line: if line=="" then "" else "\t${line}")
+> +              (lib.splitString "\n" val))}
+> +          '')
+> +        targets)}
 
-That's the point: all tests should be accessed via that entry point, and only that entry point.
+> Why generate a makefile?
 
-Of course tests can pull in things that aren't under that directory, just like `lib/tests` and `pkgs/test` already pull in things that aren't under those directories.
+Parallelism.
+
+`make -j` is the simplest tool that knows how to run tasks with dependencies in parallel.
+
+Our ofborg-driven CT is already parallel, so if the single-entry-point tests are run serially any attempt to migrate the existing tests to the new entry point will cause a major usability regression.
+
+Note that these twelve lines of code replace *far* more than twelve lines of code in https://github.com/nixos/ofborg

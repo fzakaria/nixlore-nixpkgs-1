@@ -1,27 +1,27 @@
 From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] circt: add shared libs and split llvm
-Date: Tue, 05 Dec 2023 02:08:03 +0000
-Message-ID: <271379.rc1414755088@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 02:09:00 +0000
+Message-ID: <271379.rc1414755545@nixpkgs.nixlore.dev>
 In-Reply-To: <271379.patch.fcab3fbd7127@nixpkgs.nixlore.dev>
 References: <271379@nixpkgs.nixlore.dev> <271379.patch.fcab3fbd7127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271379#discussion_r1414755088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271379#discussion_r1414755545
 X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/circt/circt-llvm.nix b/pkgs/development/compilers/circt/circt-llvm.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
+> @@ -60,20 +62,24 @@ stdenv.mkDerivation rec {
 > [...]
-> +stdenv.mkDerivation {
-> +  pname = circt.pname + "-llvm";
-> +  version = circt.version;
-> +  src = circt.src + /llvm;
+> +  passthru = {
+> +    updateScript = gitUpdater {
+> +      rev-prefix = "firtool-";
+> +    };
+> +    llvm = circt-llvm;
+>    };
+>  
 > +
-> +  requiredSystemFeatures = [ "big-parallel" ];
-> +
-> +  nativeBuildInputs = [ cmake ninja git pythonEnv ];
 
-Are `git` and `pythonEnv` required?
+Redundant blank line

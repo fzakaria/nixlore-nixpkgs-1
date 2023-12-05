@@ -1,21 +1,42 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snippetexpander: init at 1.0.1
-Date: Tue, 05 Dec 2023 22:38:47 +0000
-Message-ID: <269750.c1841742724@nixpkgs.nixlore.dev>
-In-Reply-To: <269750@nixpkgs.nixlore.dev>
-References: <269750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haredo: init at 1.0.5
+Date: Tue, 05 Dec 2023 23:16:06 +0000
+Message-ID: <269767.rc1416388109@nixpkgs.nixlore.dev>
+In-Reply-To: <269767.rc1413282624@nixpkgs.nixlore.dev>
+References: <269767@nixpkgs.nixlore.dev> <269767.rc1413282624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269750#issuecomment-1841742724
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#discussion_r1416388109
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thank you for your advice regarding sharing the `src` and `version`, I've now set things up so that the packages that depend on `snippetexpanderd` now inherit its `src` and `version` as the dependency is already there due to it being required for any of the others to be useful.
+> diff --git a/pkgs/by-name/ha/haredo/setup-hook.sh b/pkgs/by-name/ha/haredo/setup-hook.sh
+> @@ -0,0 +1,68 @@
+> [...]
+> +                checkTargets=("${dofile%".do"}")
+> +                break
+> +            }
+> +        done
+> +    fi
+> +
+> +    if [[ -z "${checkTargets:-}" ]]; then
+> +        printf -- 'no tests found; doing nothing\n'
 
-I've also retested which packages need `proxyVendor` and found that `snippetexpanderd` doesn't need it, but the other two go packages do.
+something like this?
 
-Prompted by your comment on the weirdness of the project's multiple go.mod files, I've taken another look at it and the next version will be using a single top level go.mod, although for a bunch of reasons I'll be retaining the multiple Makefile setup. Thanks for bringing this weirdness to my attention, much appreciated.
+```bash
+if [[ -z "${dontHaredoCheck-}" && -z "${checkPhase-}" ]]; then
+    checkPhase="haredoCheckPhase"
+fi
+```
 
-Thanks for your review so far, everything is updated and retested locally by myself, please could you take another look for me?
+and 
+
+```bash
+if [[ -z "${checkTargets:-}" ]]; then
+  printf -- 'haredoCheckPhase ERROR: no check targets were found' 1>&2
+  exit 1
+fi
+```

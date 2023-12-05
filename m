@@ -1,27 +1,61 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "TornaxO7" <tornax@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nh: init at 3.4.12
+Subject: [PATCH 2/2] rio: v0.0.28 -> v0.0.29
 Date: Tue, 05 Dec 2023 18:48:33 +0000
-Message-ID: <272255.rc1416141614@nixpkgs.nixlore.dev>
-In-Reply-To: <272255.rc1416126756@nixpkgs.nixlore.dev>
-References: <272255@nixpkgs.nixlore.dev> <272255.rc1416126756@nixpkgs.nixlore.dev>
+Message-ID: <272322.patch.7eca7b73fa37@nixpkgs.nixlore.dev>
+In-Reply-To: <272322@nixpkgs.nixlore.dev>
+References: <272322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272255#discussion_r1416141614
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272322/commits/7eca7b73fa3714563cc523c9d2921fcab2984397
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/nh \
-> +      --prefix PATH : ${lib.makeBinPath runtimeDeps} \
-> +      ${lib.optionalString use-nom "--set-default NH_NOM 1"}
-> +  '';
-> +
-> +  cargoHash = "sha256-1JcHgfwM3Gv7amyxGkwBI4sgWVlq4z02Pv6EkX/I4W0=";
+Co-authored-by: Thiago Kenji Okada <thiagokokada@gmail.com>
+---
+ pkgs/applications/terminal-emulators/rio/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Job done.
+diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
+index 0aeed26fb5be..37b37cae0faa 100644
+--- a/pkgs/applications/terminal-emulators/rio/default.nix
++++ b/pkgs/applications/terminal-emulators/rio/default.nix
+@@ -31,6 +31,8 @@ let
+   rlinkLibs = if stdenv.isDarwin then [
+     darwin.libobjc
+     darwin.apple_sdk_11_0.frameworks.AppKit
++    darwin.apple_sdk_11_0.frameworks.AVFoundation
++    darwin.apple_sdk_11_0.frameworks.Vision
+   ] else [
+     (lib.getLib gcc-unwrapped)
+     fontconfig
+@@ -49,16 +51,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "rio";
+-  version = "0.0.28";
++  version = "0.0.29";
+ 
+   src = fetchFromGitHub {
+     owner = "raphamorim";
+     repo = "rio";
+     rev = "v${version}";
+-    hash = "sha256-OkJYGX/yWOUb4cDwacDgDRgzc/fkAnNcCzUrHimiVgM=";
++    hash = "sha256-S+mqamTm8GHCyJF/L1V4XnhJDuhwo9n3Zf+UCKXg8p8=";
+   };
+ 
+-  cargoHash = "sha256-vcIv3EGM8LEdg//FM/d+gDLLQFWukEE1/wfLVTXqN9w=";
++  cargoHash = "sha256-aKj3L1s+FgN8T4IrBuTAQyzfKOPgCt2R0C6+YIv56Zw=";
+ 
+   nativeBuildInputs = [
+     ncurses
+@@ -112,7 +114,7 @@ rustPlatform.buildRustPackage rec {
+     description = "A hardware-accelerated GPU terminal emulator powered by WebGPU";
+     homepage = "https://raphamorim.io/rio";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ otavio oluceps ];
++    maintainers = with lib.maintainers; [ tornax otavio oluceps ];
+     platforms = lib.platforms.unix;
+     changelog = "https://github.com/raphamorim/rio/blob/v${version}/CHANGELOG.md";
+     mainProgram = "rio";

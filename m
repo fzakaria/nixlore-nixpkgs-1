@@ -1,15 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Flutter Flake
-Date: Tue, 05 Dec 2023 09:38:08 +0000
-Message-ID: <267263.c1840384596@nixpkgs.nixlore.dev>
-In-Reply-To: <267263@nixpkgs.nixlore.dev>
-References: <267263@nixpkgs.nixlore.dev>
+Subject: Re: gitkraken: commit graph not rendered
+Date: Tue, 05 Dec 2023 09:55:05 +0000
+Message-ID: <267434.c1840412402@nixpkgs.nixlore.dev>
+In-Reply-To: <267434@nixpkgs.nixlore.dev>
+References: <267434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267263#issuecomment-1840384596
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267434#issuecomment-1840412402
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maximoffua/flutter.nix/issues/1 see this maybe helpful
+I'm afraid it's hitting all repos, even freshly cloned ones and also after running `git fsck`. This doesn't seem to be the problem here :grimacing:

@@ -1,23 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "eth3lbert" <eth3lbert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbc: fix build with clang 16
-Date: Tue, 05 Dec 2023 07:08:11 +0000
-Message-ID: <272185.rc1414969803@nixpkgs.nixlore.dev>
-In-Reply-To: <272185.rc1414901931@nixpkgs.nixlore.dev>
-References: <272185@nixpkgs.nixlore.dev> <272185.rc1414901931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] groonga: add msgpack-c as default dependency
+Date: Tue, 05 Dec 2023 07:08:17 +0000
+Message-ID: <272203.c1840128051@nixpkgs.nixlore.dev>
+In-Reply-To: <272203@nixpkgs.nixlore.dev>
+References: <272203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272185#discussion_r1414969803
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272203#issuecomment-1840128051
+X-GitHub-Login: eth3lbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/cbc/default.nix b/pkgs/applications/science/math/cbc/default.nix
-> @@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [ zlib bzip2 ];
->  
-> +  env.CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++14";
-> +
+Result of `nixpkgs-review pr 272203` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Ah, indeed. Done.
+  10 packages built:
+
+- postgresql12JitPackages.pgroonga
+- postgresql12Packages.pgroonga
+- postgresql13JitPackages.pgroonga
+- postgresql13Packages.pgroonga
+- postgresql14JitPackages.pgroonga
+- postgresql14Packages.pgroonga
+- postgresqlJitPackages.pgroonga (postgresql15JitPackages.pgroonga)
+- postgresql15Packages.pgroonga
+- postgresql16JitPackages.pgroonga
+- postgresql16Packages.pgroonga

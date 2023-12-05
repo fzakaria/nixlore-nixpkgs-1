@@ -1,31 +1,47 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] gtk-doc: Fix build
-Date: Tue, 05 Dec 2023 02:21:21 +0000
-Message-ID: <272179.patch.170a0c13e410@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] input-remapper: Don't use hacky "we-have-finalattrs-at-home"
+Date: Tue, 05 Dec 2023 02:21:22 +0000
+Message-ID: <272179.patch.1be120ca1ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <272179@nixpkgs.nixlore.dev>
 References: <272179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272179/commits/170a0c13e410326756a726022aacd2a79e20ad60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272179/commits/1be120ca1ae242267e15dabe7d35d6d1462e6bad
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/documentation/gtk-doc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/inputmethods/input-remapper/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index b21bdfc500da..086d9ef32703 100644
---- a/pkgs/development/tools/documentation/gtk-doc/default.nix
-+++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -60,7 +60,7 @@ python3.pkgs.buildPythonApplication rec {
-     dblatex
-   ];
+diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
+index c90eb780e7d6..e1eb48503339 100644
+--- a/pkgs/tools/inputmethods/input-remapper/default.nix
++++ b/pkgs/tools/inputmethods/input-remapper/default.nix
+@@ -51,6 +51,9 @@ in
+   '' + lib.optionalString withDebugLogLevel ''
+     # if debugging
+     substituteInPlace inputremapper/logger.py --replace "logger.setLevel(logging.INFO)"  "logger.setLevel(logging.DEBUG)"
++  '' + ''
++    # set revision for --version output
++    echo "COMMIT_HASH = '${src.rev}'" > inputremapper/commit_hash.py
+   '';
  
--  pythonPath = with python3.pkgs; [
-+  pythonPath = with python3.pkgs; requiredPythonModules [
-     pygments # Needed for https://gitlab.gnome.org/GNOME/gtk-doc/blob/GTK_DOC_1_32/meson.build#L42
-     lxml
-   ];
+   doCheck = withDoCheck;
+@@ -144,14 +147,4 @@ in
+     maintainers = with maintainers; [ LunNova ];
+     mainProgram = "input-remapper-gtk";
+   };
+-}).overrideAttrs (final: prev: {
+-  # Set in an override as buildPythonApplication doesn't yet support
+-  # the `final:` arg yet from #119942 'overlay style overridable recursive attributes'
+-  # this ensures the rev matches the input src's rev after overriding
+-  # See https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293/7 for more
+-  # discussion
+-  postPatch = prev.postPatch or "" + ''
+-    # set revision for --version output
+-    echo "COMMIT_HASH = '${final.src.rev}'" > inputremapper/commit_hash.py
+-  '';
+ })

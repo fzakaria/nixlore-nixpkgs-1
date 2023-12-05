@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] ctranslate2: enable cuDNN only if it is available
-Date: Tue, 05 Dec 2023 14:08:18 +0000
-Message-ID: <272112.merged.1701785298@nixpkgs.nixlore.dev>
-In-Reply-To: <272112@nixpkgs.nixlore.dev>
-References: <272112@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: floorp-11.6.0
+Date: Tue, 05 Dec 2023 14:08:33 +0000
+Message-ID: <272209.c1840863937@nixpkgs.nixlore.dev>
+In-Reply-To: <272209@nixpkgs.nixlore.dev>
+References: <272209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272112
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272209#issuecomment-1840863937
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 7b586d37d41b3f156e499b7de012161a34614ac8.
+Closed by #270455.

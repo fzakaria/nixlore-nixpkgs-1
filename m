@@ -1,27 +1,27 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/transmission: fixes #258793
-Date: Tue, 05 Dec 2023 16:40:52 +0000
-Message-ID: <267319.rc1415953556@nixpkgs.nixlore.dev>
-In-Reply-To: <267319.rc1407499929@nixpkgs.nixlore.dev>
-References: <267319@nixpkgs.nixlore.dev> <267319.rc1407499929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] protonvpn-gui: 1.12.0 -> 4.1.0-unstable-2023-10-25, protonvpn-gui_legacy: init at 1.12.0
+Date: Tue, 05 Dec 2023 17:22:41 +0000
+Message-ID: <267259.rc1416031848@nixpkgs.nixlore.dev>
+In-Reply-To: <267259.rc1414657977@nixpkgs.nixlore.dev>
+References: <267259@nixpkgs.nixlore.dev> <267259.rc1414657977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267319#discussion_r1415953556
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259#discussion_r1416031848
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -349,10 +351,10 @@ in
+> diff --git a/pkgs/development/python-modules/proton-core/default.nix b/pkgs/development/python-modules/proton-core/default.nix
+> @@ -0,0 +1,73 @@
 > [...]
->          NoNewPrivileges = true;
->          PrivateDevices = true;
-> -        PrivateMounts = true;
-> +        PrivateMounts = mkDefault true;
->          PrivateNetwork = mkDefault false;
->          PrivateTmp = true;
-> -        PrivateUsers = true;
-> +        PrivateUsers = mkDefault true;
+> +    python-gnupg
+> +    requests
+> +  ];
+> +
+> +  pythonImportsCheck = [ "proton" ];
+> +
+> +  checkInputs = [
+> +    pytest-cov
 
-It still hides it away from the user, and they actively have to find the service file to discover this + it's not even sure it makes a difference for their setup. It's quite a small hint.
+Awesome, thank you!

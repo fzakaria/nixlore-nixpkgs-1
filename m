@@ -1,78 +1,36 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mesa: unbreak on darwin
-Date: Tue, 05 Dec 2023 00:29:20 +0000
-Message-ID: <272166.patch.3ae74fd1b2c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libGLU: fix on darwin
+Date: Tue, 05 Dec 2023 00:29:21 +0000
+Message-ID: <272166.patch.f8c8eafc3bd7@nixpkgs.nixlore.dev>
 In-Reply-To: <272166@nixpkgs.nixlore.dev>
 References: <272166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272166/commits/3ae74fd1b2c8c5ae03879a14c2ab5ce4ec4b2e0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272166/commits/f8c8eafc3bd7bad1495e6e88cb440aa2da2b1f14
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 35 +++++++++++++++++++--
- 1 file changed, 32 insertions(+), 3 deletions(-)
+Fixes a configuration issue:
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 173cc2016e5d..b4b70fcab4f5 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -133,6 +133,29 @@ self = stdenv.mkDerivation {
+    meson.build:33:8: ERROR: requires argument not a string, library with pkgconfig-generated file or pkgconfig-dependency object, got <ExtraFrameworkDependency opengl: True>
+---
+ pkgs/development/libraries/mesa-glu/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/mesa-glu/default.nix b/pkgs/development/libraries/mesa-glu/default.nix
+index dac12db94b62..bcff20f1847c 100644
+--- a/pkgs/development/libraries/mesa-glu/default.nix
++++ b/pkgs/development/libraries/mesa-glu/default.nix
+@@ -22,6 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
  
-     ./opencl.patch
-     ./disk_cache-include-dri-driver-path-in-cache-key.patch
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # https://gitlab.freedesktop.org/mesa/mesa/-/issues/8634
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/robclark/mesa/-/commit/44734d1fe98ef47019fe2c56d867d1645c526e4e.diff";
-+      hash = "sha256-ipaISEY5xcnGvrwFxNY80JVlYWddfiHofkYEBuPkyDY=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/robclark/mesa/-/commit/d2a46afbfc44121aa491a2b4d1a3249d26fc6a11.diff";
-+      hash = "sha256-i00s9oUhZXXf/A4cHwWN6uRDP70cHjz+kgVpiDM/eMw=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/robclark/mesa/-/commit/17cde1ee87cc0cbb896ca81949b8f192d5496271.diff";
-+      hash = "sha256-ao2pWQwMBskOjWJsjWqwFYAeqpTWAyJbEtSryDO+xyo=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/robclark/mesa/-/commit/4489d737d5c12eb0a3441ed0b303f9f1100a7166.diff";
-+      hash = "sha256-WxqwEngd79NHLedQOWMjjroaN0gr6Upd96uteSvr4Yw=";
-+    })
-+    # fixes a linking error
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/mesa/mesa/-/commit/c8b64452c076c1768beb23280de25faf2bcbe2c8.diff";
-+      hash = "sha256-mqivdzyoLtkfkAb+r57gjPwg8d7whgFAahiUhGVOOvo=";
-+    })
-   ];
+   outputs = [ "out" "dev" ];
  
-   postPatch = ''
-@@ -202,6 +225,15 @@ self = stdenv.mkDerivation {
-     # Enable RT for Intel hardware
-     # https://gitlab.freedesktop.org/mesa/mesa/-/issues/9080
-     (lib.mesonEnable "intel-clc" (stdenv.buildPlatform == stdenv.hostPlatform))
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # Disable features that are explicitly unsupported on the platform
-+    "-Dgbm=disabled"
-+    "-Dxlib-lease=disabled"
-+    "-Degl=disabled"
-+    "-Dgallium-vdpau=disabled"
-+    "-Dgallium-va=disabled"
-+    "-Dgallium-xa=disabled"
-+    "-Dlmsensors=disabled"
-   ] ++ lib.optionals enableOpenCL [
-     # Clover, old OpenCL frontend
-     "-Dgallium-opencl=icd"
-@@ -379,9 +411,6 @@ self = stdenv.mkDerivation {
-     license = licenses.mit; # X11 variant, in most files
-     platforms = platforms.mesaPlatforms;
-     maintainers = with maintainers; [ primeos vcunat ]; # Help is welcome :)
--
--    # https://gitlab.freedesktop.org/mesa/mesa/-/issues/8634
--    broken = stdenv.isDarwin;
-   };
- };
++  mesonFlags = lib.optionals stdenv.isDarwin [
++    "-Dgl_provider=gl" # glvnd is default
++  ];
++
+   enableParallelBuilding = true;
  
+   passthru = {

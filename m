@@ -1,15 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitkraken: 9.9.2 -> 9.10.0
-Date: Tue, 05 Dec 2023 06:31:02 +0000
-Message-ID: <272139.c1840092716@nixpkgs.nixlore.dev>
-In-Reply-To: <272139@nixpkgs.nixlore.dev>
-References: <272139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] libsForQt5.bismuth: Fix generated JS
+Date: Tue, 05 Dec 2023 06:32:29 +0000
+Message-ID: <272201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272139#issuecomment-1840092716
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272201
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nicolas-goudry please update commit messages to match contribution guidelines https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+Bot-based backport to `release-23.11`, triggered by a label in #269995.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272201
+base-commit: 1f39de03a7b65f29bbb71e0630af11f8e6a64377

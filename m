@@ -2,14 +2,14 @@ From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_request:_ffmpeg_6.0_=E2=86=92_6.1?=
 Date: Tue, 05 Dec 2023 16:25:35 +0000
-Message-ID: <266920.c1841141323@nixpkgs.nixlore.dev>
+Message-ID: <266920.closed.1701793535@nixpkgs.nixlore.dev>
 In-Reply-To: <266920@nixpkgs.nixlore.dev>
 References: <266920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266920#issuecomment-1841141323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266920
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#271905 Done.
+Closed.

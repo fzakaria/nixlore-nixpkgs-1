@@ -1,15 +1,15 @@
 From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cni-plugins: 1.3.0 -> 1.4.0
-Date: Tue, 05 Dec 2023 22:18:13 +0000
-Message-ID: <272200.merged.1701814693@nixpkgs.nixlore.dev>
-In-Reply-To: <272200@nixpkgs.nixlore.dev>
-References: <272200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ofono: 2.1 -> 2.2
+Date: Tue, 05 Dec 2023 22:20:14 +0000
+Message-ID: <272360.closed.1701814814@nixpkgs.nixlore.dev>
+In-Reply-To: <272360@nixpkgs.nixlore.dev>
+References: <272360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272360
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b113c75c1fe2624c52db5494c7d2aebd8fb43d1d.
+Closed without merging.

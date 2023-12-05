@@ -1,61 +1,35 @@
-From: "fastfailures" <fastfailures@users.noreply.github.com>
+From: "mode89" <mode89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bottom: command not found
-Date: Tue, 05 Dec 2023 10:27:04 +0000
-Message-ID: <272234@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_nvidia-container-toolkit_1.9.0_=E2=86=92_1.14.3?=
+Date: Tue, 05 Dec 2023 10:27:44 +0000
+Message-ID: <272235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272234
-X-GitHub-Login: fastfailures
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272235
+X-GitHub-Login: mode89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+- Package name: `nvidia-container-toolkit`
+- Latest released version: `1.14.3`
 
-`bottom` can be installed but not executed, I get `command not found`
+- Current version on the unstable channel: `1.9.0`
+- Current version on the stable/release channel: `1.9.0`
 
-### Steps To Reproduce
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Steps to reproduce the behavior:
-1. `nix-shell -p bottom`
-2. `bottom`
+**Notify maintainers**
 
-### Expected behavior
+@GTrunSec
+@aaronjheng
+@cpcloud
 
-`bottom` is executed
+Latest nvidia driver [introduces `libnvidia-gpucomp.so` library](https://forums.developer.nvidia.com/t/new-driver-component-libnvidia-gpucomp/267060), which `libGLX_nvidia.so` is linked against. [`nvidia-container-toolkit` of version `1.14.0` is required](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/release-notes.html#id4) for inclusion of `libnvidia-gpucomp.so` into a container. Without it, OpenGL inside container is broken.
 
-### Screenshots
-```console
-# nix-channel --list
-nixos https://nixos.org/channels/nixos-23.11
+-----
 
-# nix-shell -p bottom
-this path will be fetched (1.47 MiB download, 5.11 MiB unpacked):
-  /nix/store/x42k7d0ybad25sxi69105z13yip7qb5r-bottom-0.9.6
-copying path '/nix/store/x42k7d0ybad25sxi69105z13yip7qb5r-bottom-0.9.6' from 'https://cache.nixos.org'...
+Note for maintainers: Please tag this issue in your PR.
 
-# bottom
-bottom: command not found
-```
-### Additional context
-
-I've found this behavior in NixOS 23.05 and 23.11, both with `nix-shell -p` and installing bottom with configurations.nix.
-
-### Notify maintainers
-
-@berbiche @figsoda
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.64, NixOS, 23.11 (Tapir), 23.11.1209.933d7dc15509`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -64,4 +38,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/272234
+GitHub: https://github.com/NixOS/nixpkgs/issues/272235

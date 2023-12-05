@@ -1,35 +1,27 @@
-From: "TornaxO7" <tornax@proton.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add tornax
-Date: Tue, 05 Dec 2023 18:48:32 +0000
-Message-ID: <272322.patch.5f6ee819ca18@nixpkgs.nixlore.dev>
-In-Reply-To: <272322@nixpkgs.nixlore.dev>
-References: <272322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nh: init at 3.4.12
+Date: Tue, 05 Dec 2023 18:48:33 +0000
+Message-ID: <272255.rc1416141614@nixpkgs.nixlore.dev>
+In-Reply-To: <272255.rc1416126756@nixpkgs.nixlore.dev>
+References: <272255@nixpkgs.nixlore.dev> <272255.rc1416126756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272322/commits/5f6ee819ca183e5fbd3ffa8aeaf4220e4b8bf78e
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272255#discussion_r1416141614
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +  postFixup = ''
+> +    wrapProgram $out/bin/nh \
+> +      --prefix PATH : ${lib.makeBinPath runtimeDeps} \
+> +      ${lib.optionalString use-nom "--set-default NH_NOM 1"}
+> +  '';
+> +
+> +  cargoHash = "sha256-1JcHgfwM3Gv7amyxGkwBI4sgWVlq4z02Pv6EkX/I4W0=";
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fe5e27887fcd..3a23af8605a4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18526,6 +18526,12 @@
-     githubId = 1486805;
-     name = "Toon Nolten";
-   };
-+  tornax = {
-+    email = "tornax@pm.me";
-+    github = "TornaxO7";
-+    githubId = 50843046;
-+    name = "tornax";
-+  };
-   toschmidt = {
-     email = "tobias.schmidt@in.tum.de";
-     github = "toschmidt";
+Job done.

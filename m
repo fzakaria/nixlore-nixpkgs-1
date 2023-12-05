@@ -1,29 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Rename to Nixpkgs reference manual and restate purpose
-Date: Tue, 05 Dec 2023 14:38:51 +0000
-Message-ID: <272183.rc1415724300@nixpkgs.nixlore.dev>
-In-Reply-To: <272183.patch.f5dafbfa8303@nixpkgs.nixlore.dev>
-References: <272183@nixpkgs.nixlore.dev> <272183.patch.f5dafbfa8303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.2 -> 0.2.5
+Date: Tue, 05 Dec 2023 14:40:57 +0000
+Message-ID: <272218.r1765267375@nixpkgs.nixlore.dev>
+In-Reply-To: <272218@nixpkgs.nixlore.dev>
+References: <272218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272183#discussion_r1415724300
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272218#pullrequestreview-1765267375
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/preface.chapter.md b/doc/preface.chapter.md
-> @@ -6,11 +6,14 @@ The Nix Packages collection (Nixpkgs) is a set of thousands of packages for the
-> [...]
-> -The NixOS distribution is documented in the [NixOS manual](https://nixos.org/nixos/manual/).
-> +This document is the user [_reference_](https://nix.dev/contributing/documentation/diataxis#reference) manual for Nixpkgs.
-> +Its purpose is to contain consise and complete listings of all functions, arguments and attributes with examples and cross-links.
-> +
-> +To discover other kinds of documentation:
-> +- [nix.dev](https://nix.dev/): Documentation entry-point including tutorials and guides for the Nix package manager and the Nix expression language
-> +- [search.nixos.org](https://search.nixos.org): Nixpkgs package and NixOS option search
-> +- [NixOS manual](https://nixos.org/manual/nixos/stable/): Reference documentation for the NixOS Linux distribution
-
-```suggestion
-- [**NixOS** manual](https://nixos.org/manual/nixos/stable/): Reference documentation for the NixOS Linux distribution
-```
+They seem to be using `rusttls` instead of `native-tls` now, so the `openssl` dependency can be dropped?

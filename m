@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zlog: 1.2.16 -> 1.2.17
-Date: Tue, 05 Dec 2023 13:13:23 +0000
-Message-ID: <272260.patch.6277cae51b86@nixpkgs.nixlore.dev>
-In-Reply-To: <272260@nixpkgs.nixlore.dev>
-References: <272260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.kappa-{agents,binaries,library,server}: init at 4.1-unstable-2023-11-30
+Date: Tue, 05 Dec 2023 13:13:51 +0000
+Message-ID: <272170.rc1415590515@nixpkgs.nixlore.dev>
+In-Reply-To: <272170.patch.893f97d5c2b7@nixpkgs.nixlore.dev>
+References: <272170@nixpkgs.nixlore.dev> <272170.patch.893f97d5c2b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272260/commits/6277cae51b86179b6a8c6d5020f08d199ba4feba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272170#discussion_r1415590515
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/zlog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/kappa-server/default.nix b/pkgs/development/ocaml-modules/kappa-server/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  pname = "kappa-server";
+> +  inherit (kappa-binaries) version src;
+> +
+> +  nativeBuildInputs = [
+> +    atdgen
+> +  ];
+> +
+> +  propagatedBuildInputs = [
 
-diff --git a/pkgs/development/libraries/zlog/default.nix b/pkgs/development/libraries/zlog/default.nix
-index e67b8ee336ed..4baa18b9d46f 100644
---- a/pkgs/development/libraries/zlog/default.nix
-+++ b/pkgs/development/libraries/zlog/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2.16";
-+  version = "1.2.17";
-   pname = "zlog";
- 
-   src = fetchFromGitHub {
-     owner = "HardySimpson";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-wpaMbFKSwTIFe3p65pMJ6Pf2qKp1uYZCyyinGU4AxrQ=";
-+    sha256 = "sha256-ckpDMRLxObpl8N539DC5u2bPpmD7jM+KugurUfta6tg=";
-   };
- 
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+```suggestion
+  buildInputs = [
+```
+
+This derivation only produces a binary. The OCaml libraries used for building it need not be propagated.

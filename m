@@ -1,295 +1,88 @@
 From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] scenic-view: convert to gradle setup hook
-Date: Tue, 05 Dec 2023 23:38:49 +0000
-Message-ID: <272380.patch.9b470f383e4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] corretto: convert to gradle setup hook
+Date: Tue, 05 Dec 2023 23:38:50 +0000
+Message-ID: <272380.patch.5e0160dc08ca@nixpkgs.nixlore.dev>
 In-Reply-To: <272380@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380/commits/9b470f383e4cbd4e5364658c84ea90bf98cb90c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380/commits/5e0160dc08caf17cb5796393bb0205aab7b33046
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/scenic-view/default.nix |  67 +------
- pkgs/development/tools/scenic-view/deps.json  | 177 ++++++++++++++++++
- 2 files changed, 185 insertions(+), 59 deletions(-)
- create mode 100644 pkgs/development/tools/scenic-view/deps.json
+ .../compilers/corretto/mk-corretto.nix        | 48 +++++++++----------
+ 1 file changed, 22 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/tools/scenic-view/default.nix b/pkgs/development/tools/scenic-view/default.nix
-index 84d47390aa15..3fc74d7e3c73 100644
---- a/pkgs/development/tools/scenic-view/default.nix
-+++ b/pkgs/development/tools/scenic-view/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, openjdk, openjfx, gradle_7, makeDesktopItem, perl, writeText, makeWrapper }:
-+{ lib, stdenv, fetchFromGitHub, openjdk, openjfx, gradle_7, makeDesktopItem, makeWrapper }:
- let
-   jdk = openjdk.override (lib.optionalAttrs stdenv.isLinux {
-     enableJavaFX = true;
-@@ -17,57 +17,6 @@ let
+diff --git a/pkgs/development/compilers/corretto/mk-corretto.nix b/pkgs/development/compilers/corretto/mk-corretto.nix
+index c26614e47641..1059935ce20f 100644
+--- a/pkgs/development/compilers/corretto/mk-corretto.nix
++++ b/pkgs/development/compilers/corretto/mk-corretto.nix
+@@ -31,7 +31,9 @@ jdk.overrideAttrs (finalAttrs: oldAttrs: {
  
-   gradle = gradle_7;
+   dontConfigure = true;
  
--  deps = stdenv.mkDerivation {
--    name = "${pname}-deps";
--    inherit src;
--
--    nativeBuildInputs = [ jdk perl gradle ];
--
--    buildPhase = ''
--      export GRADLE_USER_HOME=$(mktemp -d);
--      gradle --no-daemon build
--    '';
--
--    # Mavenize dependency paths
--    # e.g. org.codehaus.groovy/groovy/2.4.0/{hash}/groovy-2.4.0.jar -> org/codehaus/groovy/groovy/2.4.0/groovy-2.4.0.jar
--    installPhase = ''
--      find $GRADLE_USER_HOME/caches/modules-2 -type f -regex '.*\.\(jar\|pom\)' \
--        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
--        | sh
--    '';
--
--    outputHashAlgo =  "sha256";
--    outputHashMode = "recursive";
--    outputHash = "0d6qs0wg2nfxyq85q46a8dcdqknz9pypb2qmvc8k2w8vcdac1y7n";
--  };
--
--  # Point to our local deps repo
--  gradleInit = writeText "init.gradle" ''
--    settingsEvaluated { settings ->
--      settings.pluginManagement {
--        repositories {
--          clear()
--          maven { url '${deps}' }
--        }
--      }
--    }
--    logger.lifecycle 'Replacing Maven repositories with ${deps}...'
--    gradle.projectsLoaded {
--      rootProject.allprojects {
--        buildscript {
--          repositories {
--            clear()
--            maven { url '${deps}' }
--          }
--        }
--        repositories {
--          clear()
--          maven { url '${deps}' }
--        }
--      }
--    }
+-  postPatch = ''
++  postPatch = let
++    extra_config = builtins.concatStringsSep " " extraConfig;
++  in ''
+     # The rpm/deb task definitions require a Gradle plugin which we don't
+     # have and so the build fails. We'll simply remove them here because
+     # they are not needed anyways.
+@@ -41,35 +43,29 @@ jdk.overrideAttrs (finalAttrs: oldAttrs: {
+     for file in $(find installers -name "build.gradle"); do
+       substituteInPlace $file --replace-warn "workingDir '/usr/bin'" "workingDir '.'"
+     done
 -  '';
 -
-   desktopItem = makeDesktopItem {
-     name = pname;
-     desktopName = pname;
-@@ -79,16 +28,16 @@ let
  
- in stdenv.mkDerivation rec {
-   inherit pname version src;
--  nativeBuildInputs = [ jdk gradle makeWrapper ];
-+  nativeBuildInputs = [ gradle makeWrapper ];
+-  buildPhase =
+-    let
+-      # The Linux installer is placed at linux/universal/tar whereas the MacOS
+-      # one is at mac/tar.
+-      task =
+-        if stdenv.isDarwin then
+-          ":installers:mac:tar:packageBuildResults"
+-        else ":installers:linux:universal:tar:packageBuildResults";
+-      extra_config = builtins.concatStringsSep " " extraConfig;
+-    in
+-    ''
+-      runHook preBuild
++    gradleFlagsArray+=(-Pcorretto.extra_config="${extra_config}")
++  '';
  
--  buildPhase = ''
--    runHook preBuild
-+  mitmCache = gradle.fetchDeps {
-+    inherit pname;
-+    data = ./deps.json;
-+  };
+-      # Corretto's actual built is triggered via `gradle`.
+-      gradle -Pcorretto.extra_config="${extra_config}" --console=plain --no-daemon ${task}
++  # since we dontConfigure, we must run this manually
++  preBuild = "gradleConfigureHook";
  
--    export GRADLE_USER_HOME=$(mktemp -d)
--    gradle --offline --no-daemon --info --init-script ${gradleInit} build
-+  __darwinAllowLocalNetworking = true;
+-      # Prepare for the installPhase so that it looks like if a normal
+-      # OpenJDK had been built.
+-      dir=build/jdkImageName/images
+-      mkdir -p $dir
+-      file=$(find ./installers -name 'amazon-corretto-${version}*.tar.gz')
+-      tar -xzf $file -C $dir
+-      mv $dir/amazon-corretto-* $dir/jdk
++  # The Linux installer is placed at linux/universal/tar whereas the MacOS
++  # one is at mac/tar.
++  gradleBuildTask =
++    if stdenv.isDarwin then
++      ":installers:mac:tar:build"
++    else ":installers:linux:universal:tar:packageBuildResults";
  
--    runHook postBuild
+-      runHook postBuild
 -    '';
-+  doCheck = true;
++  postBuild = ''
++    # Prepare for the installPhase so that it looks like if a normal
++    # OpenJDK had been built.
++    dir=build/jdkImageName/images
++    mkdir -p $dir
++    file=$(find ./installers -name 'amazon-corretto-${version}*.tar.gz')
++    tar -xzf $file -C $dir
++    mv $dir/amazon-corretto-* $dir/jdk
++  '' + oldAttrs.postBuild or "";
  
-   installPhase = ''
-     runHook preInstall
-diff --git a/pkgs/development/tools/scenic-view/deps.json b/pkgs/development/tools/scenic-view/deps.json
-new file mode 100644
-index 000000000000..c0b49afdd3d8
---- /dev/null
-+++ b/pkgs/development/tools/scenic-view/deps.json
-@@ -0,0 +1,177 @@
-+{
-+ "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
-+ "!version": 1,
-+ "https://plugins.gradle.org/m2": {
-+  "com/github/javaparser#javaparser-core/3.6.23": {
-+   "jar": "sha256-Jd6Y4JulJ3cBiHFxQWx1BmsMkK4QyER5wIy62OwC2ko=",
-+   "pom": "sha256-uS4cfUmFkaRUByoI4abESgjvT5YyH772jlPnQagyO84="
-+  },
-+  "com/github/javaparser#javaparser-parent/3.6.23": {
-+   "pom": "sha256-RrplfMwXfcIrmXLTDq3vB+pK2Y7C2ZJ4mi2pyMaOEMY="
-+  },
-+  "com/github/javaparser#javaparser-symbol-solver-core/3.6.23": {
-+   "jar": "sha256-xgZHY43ddl13bN0jDhzWlmT5BYVrnTUgHcpZFcHhhLM=",
-+   "pom": "sha256-IxlhRqtmo5sFxOIsoQ3rcpbBvmPuI5Vpax21wO7ayiQ="
-+  },
-+  "com/github/javaparser#javaparser-symbol-solver-logic/3.6.23": {
-+   "jar": "sha256-iUKL5AoLtSXiC5BwTUzmhE/Min2ePxCaSmIckIICKSo=",
-+   "pom": "sha256-+c70XJwzh7J95a0unepGR18S5nLrMTuo2hl9n5KTuUs="
-+  },
-+  "com/github/javaparser#javaparser-symbol-solver-model/3.6.23": {
-+   "jar": "sha256-Oyot02mnKEgZJIkaRC7gHztEFr9a84kGv+CXAEEHbRs=",
-+   "pom": "sha256-l9XodywQqD1zerqsIXaufDIYN2FzS1Nshd66kOdsfV0="
-+  },
-+  "com/google/code/findbugs#jsr305/3.0.2": {
-+   "jar": "sha256-dmrSoHg/JoeWLIrXTO7MOKKLn3Ki0IXuQ4t4E+ko0Mc=",
-+   "pom": "sha256-GYidvfGyVLJgGl7mRbgUepdGRIgil2hMeYr+XWPXjf4="
-+  },
-+  "com/google/errorprone#error_prone_annotations/2.0.18": {
-+   "jar": "sha256-y0z62HC/VjoHGZ8+vqV2Pw3sRA/NoLMYZAsf6qeIZWs=",
-+   "pom": "sha256-kUQScZLW9hLCNmgl3OrrI7DVMTC4Pgvx/+EH0UcKhIc="
-+  },
-+  "com/google/errorprone#error_prone_parent/2.0.18": {
-+   "pom": "sha256-zxSZVSebB9TxHoF5hcEWSmnpMNc9t0QbQ6bvU7vShsQ="
-+  },
-+  "com/google/gradle#osdetector-gradle-plugin/1.6.1": {
-+   "jar": "sha256-N/Sm2S8lh2Ls9i/XcYZSK77LXaGyDevHj4NhuFbfDac=",
-+   "pom": "sha256-i4MRE6lOCXvEnh7KTTJ/0iNAVwRU1Ey7ccJSuZ5sTD8="
-+  },
-+  "com/google/guava#guava-parent/23.4-jre": {
-+   "pom": "sha256-EO8XbFPNj5Wd7Wr3QFFumbX8IKogHjqRmLuSGUpqOTQ="
-+  },
-+  "com/google/guava#guava/23.4-jre": {
-+   "jar": "sha256-JmKjPwn+urUCPdv1J4DLjSpuDEmiTbgJStwOlEgBqBA=",
-+   "pom": "sha256-Iuu7g72VwApr6oeMtbm7imAuoSpmRnsM+k+XtBTqXQ4="
-+  },
-+  "com/google/j2objc#j2objc-annotations/1.1": {
-+   "jar": "sha256-KZSn63jycQvT07+2ObLJTiGc7awNTQhNUW54wW3d7PY=",
-+   "pom": "sha256-8MmMVx6Tp8tN0Y3w+jCPCWPnoGIKwtQkTmHnCdA61r4="
-+  },
-+  "kr/motd/maven#os-maven-plugin/1.6.0": {
-+   "jar": "sha256-HNnWwIn5ZnEbx9lWSXaz/+ZRAmFqUkdoHMIwlc+90aw=",
-+   "pom": "sha256-zRUfUQeKRnd7UPgoO4gqis4MCLu+F0RrP56mPIEi/Kg="
-+  },
-+  "org/beryx#badass-jlink-plugin/2.6.5": {
-+   "jar": "sha256-WXeNmHfVtqkDyRN2ZfzzSoHFprSdPDpxt70FDJVSWrA=",
-+   "pom": "sha256-ytOd1e29JuGnOxYHCShfkLTAjwmT85n2Qsley3Bs4LQ="
-+  },
-+  "org/beryx/jlink#org.beryx.jlink.gradle.plugin/2.6.5": {
-+   "pom": "sha256-n3jKnoCItgThUQZCBW3b+WsQZ+zn/SZuZwc/y/dsW/Y="
-+  },
-+  "org/codehaus#codehaus-parent/4": {
-+   "pom": "sha256-a4cjfejC4XQM+AYnx/POPhXeGTC7JQxVoeypT6PgFN8="
-+  },
-+  "org/codehaus/mojo#animal-sniffer-annotations/1.14": {
-+   "jar": "sha256-IGgyC9a610TDZzqwSPZ+ML749RiZb6OAAzVWYAZpkF0=",
-+   "pom": "sha256-GHnxmgWZHj7ZWRC5ZokzM5awxGeiFdxNH5ABhAS3KiY="
-+  },
-+  "org/codehaus/mojo#animal-sniffer-parent/1.14": {
-+   "pom": "sha256-9RVQoGsUEL1JYssOcd8Lkhpgp+9Hv6nEgloUvnIxbuo="
-+  },
-+  "org/codehaus/mojo#mojo-parent/34": {
-+   "pom": "sha256-Pjldb7xDwJo3dMrIaUzlJzmDBeo/1UktgOJa8n04Kpw="
-+  },
-+  "org/javamodularity#moduleplugin/1.4.0": {
-+   "jar": "sha256-DsRpRPMp5s7qu+4mT39lW3VOz+qXti1zeROvm/cnWkk=",
-+   "pom": "sha256-ys6MmZmVjsvuHC00/yZVxHvgOrtlFInDustCNl+e33s="
-+  },
-+  "org/javassist#javassist/3.23.1-GA": {
-+   "jar": "sha256-0rFMCXY1IzdGJPMqCdbjH8sXQIKpet21ri1YC0dP2AY=",
-+   "pom": "sha256-TBjLCfVKXn3uusVCUbXsZaXgSuRgZ/Mb3OMzwvDujJk="
-+  },
-+  "org/openjfx#javafx-plugin/0.0.7": {
-+   "jar": "sha256-cMNMLi/MFLDiEkJuYhbX7xktB+i4fw3O8y1drZ+6tK0=",
-+   "pom": "sha256-JVTXrl0EsYMJcp5LkHmy8iQKXTfr1GxrC97HZ8q/svk="
-+  },
-+  "org/openjfx/javafxplugin#org.openjfx.javafxplugin.gradle.plugin/0.0.7": {
-+   "pom": "sha256-SybdZ/HqOekf+cyybnONJwR1DlhFYYajVz9QadOIe1U="
-+  },
-+  "org/ow2#ow2/1.5": {
-+   "pom": "sha256-D4obEW52C4/mOJxRuE5LB6cPwRCC1Pk25FO1g91QtDs="
-+  },
-+  "org/ow2/asm#asm-analysis/7.0": {
-+   "jar": "sha256-6YH49lDE2QC7AzZQsY4SL6axYerdX4iXjQh1H3LuhHQ=",
-+   "pom": "sha256-xrVEd+nVuuHnrd/y4ky/kqr/L/CP1rwFlsOTPD+twss="
-+  },
-+  "org/ow2/asm#asm-commons/7.0": {
-+   "jar": "sha256-/tNI7wWVjj6EajrAdKEq9feTbvPSHORKYsT6CKdxkn0=",
-+   "pom": "sha256-9MaXiGzbSlskcgVKC140Nx6bSOYgvkDD7Ujh9LbVHrQ="
-+  },
-+  "org/ow2/asm#asm-tree/7.0": {
-+   "jar": "sha256-z9egh0+d42qZnBJ/7q37/m4E1Kce6VTXrz2FPwvkimw=",
-+   "pom": "sha256-05590S9P9TWgg50ZScOcdkQ1WkRwIgyUt2pcFoxXoGg="
-+  },
-+  "org/ow2/asm#asm-util/7.0": {
-+   "jar": "sha256-dfu8pEDvRj9BwrCrGoCr5n6RCsSG2mCnhjy8tbrn4UU=",
-+   "pom": "sha256-4HvOS7VdWgb0wQ2RL8ne6Km5wE7FSbu4208g2zRwb3U="
-+  },
-+  "org/ow2/asm#asm/7.0": {
-+   "jar": "sha256-uI72ZGizyXitDJf9bpCXnlYVW0rGkIm6ekTpqn/+ms8=",
-+   "pom": "sha256-g/ZbEIPVzk+Lp/lUXP6f8XgkWJyafMgsOkaVgB5PX2g="
-+  },
-+  "org/slf4j#slf4j-api/1.7.25": {
-+   "jar": "sha256-GMSgCV1cHaa4F1kudnuyPSndL1YK1033X/OWHb3iW3k=",
-+   "pom": "sha256-fNnXoLXZPf1GGhSIkbQ1Cc9AOpx/n7SQYNNVTfHIHh4="
-+  },
-+  "org/slf4j#slf4j-parent/1.7.25": {
-+   "pom": "sha256-GPXFISDbA26I1hNviDnIMtB0vdqVx1bG9CkknS21SsY="
-+  },
-+  "org/sonatype/oss#oss-parent/7": {
-+   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
-+  },
-+  "org/sonatype/oss#oss-parent/9": {
-+   "pom": "sha256-+0AmX5glSCEv+C42LllzKyGH7G8NgBgohcFO8fmCgno="
-+  }
-+ },
-+ "https://repo.maven.apache.org/maven2/org": {
-+  "openjfx#javafx-base/11.0.2": {
-+   "jar": "sha256-Hy+IiY9U8aKeK1jKrrChEFBZigdSTyls2a72wAu5PQ8=",
-+   "pom": "sha256-F/QWaIULgDukqDp+LZYDm2nwcniLvbqI4J/sgVegMpw="
-+  },
-+  "openjfx#javafx-base/11.0.2/linux": {
-+   "jar": "sha256-hMNW8TRL/TqnS1WiOgzgeLTF5qm+iFPajeQV5ez81Bs="
-+  },
-+  "openjfx#javafx-controls/11.0.2": {
-+   "jar": "sha256-YBBsLPUqfzHsobjQipUs9Lk7Wx2FSSp1XpeggIpp/5o=",
-+   "pom": "sha256-WI5hxbroHQl2C2DYz7E7ERtC09RwwKCpnaBqtq/XjQM="
-+  },
-+  "openjfx#javafx-controls/11.0.2/linux": {
-+   "jar": "sha256-wXIELPTOd/xon61lWSVrEbmcb7ic5f0bM9/DRLhqCpc="
-+  },
-+  "openjfx#javafx-fxml/11.0.2": {
-+   "pom": "sha256-hqY8PXMIR6kmAEQ3YosWH88GXj0vrzSjwTjK4j3FDxg="
-+  },
-+  "openjfx#javafx-fxml/11.0.2/linux": {
-+   "jar": "sha256-IsRLJbxYjfZiPgT6EnuLyCQj8flI6a/ySFr0pokOL5Q="
-+  },
-+  "openjfx#javafx-graphics/11.0.2": {
-+   "jar": "sha256-3ukAoYanC66CZoRcVrA62aJOaXy1K6PaQhxgSQibNjg=",
-+   "pom": "sha256-5O3+os2WNa3JLTqbp81ew6VqsbF+pKJWDRIr+97gU8g="
-+  },
-+  "openjfx#javafx-graphics/11.0.2/linux": {
-+   "jar": "sha256-+yCVZOUN49jQVdmzzWnUahbT7xjsVRYvwTANFAip1QI="
-+  },
-+  "openjfx#javafx-media/11.0.2": {
-+   "jar": "sha256-buLos8kx27mNmLuVqoIDP9tvQ839Vp5gYT21g0Yp0CU=",
-+   "pom": "sha256-ea0fX/vvejwnrd8jvXYICIN23mLl1w/tQRKKMu0f0Ps="
-+  },
-+  "openjfx#javafx-media/11.0.2/linux": {
-+   "jar": "sha256-SQgWhhxhQ6jpPDBRreX/ZcJ8h5zE0lSZmBQ3RnZDF9Y="
-+  },
-+  "openjfx#javafx-swing/11.0.2": {
-+   "pom": "sha256-huvlJlgb5jeG3hJxPMFL23wVAwzPacjJ7lluwyUtB7M="
-+  },
-+  "openjfx#javafx-swing/11.0.2/linux": {
-+   "jar": "sha256-5WLb2tBbKGTo3F75chsMmiyxcxWdpElqJ4K4zR5lsUw="
-+  },
-+  "openjfx#javafx-web/11.0.2": {
-+   "pom": "sha256-VPT4QZplXM2lGzDG+canNTR6h9myctpnwMndXps/UcU="
-+  },
-+  "openjfx#javafx-web/11.0.2/linux": {
-+   "jar": "sha256-FWUzbTr1okARbBPkPepcPZpnSWMnuCj6EL9n6unlsa8="
-+  },
-+  "openjfx#javafx/11.0.2": {
-+   "pom": "sha256-vGfwPQ2VsXURSpjv/7E+RORq2eOsGe/w6OBjpudnWtg="
-+  }
-+ }
-+}
+   installPhase = oldAttrs.installPhase + ''
+     # The installPhase will place everything in $out/lib/openjdk and

@@ -1,17 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rio: v0.0.28 -> v0.0.29
-Date: Tue, 05 Dec 2023 18:52:49 +0000
-Message-ID: <272322.r1765888025@nixpkgs.nixlore.dev>
-In-Reply-To: <272322@nixpkgs.nixlore.dev>
-References: <272322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [23.11] Use stable Nixpkgs URLs in release notes (backport)
+Date: Tue, 05 Dec 2023 18:53:49 +0000
+Message-ID: <272323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272322#pullrequestreview-1765888025
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272323
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Backport of https://github.com/NixOS/nixpkgs/pull/271343 to 23.11
 
-Please revert formatting changes.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272323
+base-commit: 443ee835f551176957ad86ff47f556436d13f5fe

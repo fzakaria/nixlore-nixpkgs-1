@@ -1,29 +1,37 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] abracadabra: 2.2.4 -> 2.3.1
-Date: Tue, 05 Dec 2023 21:22:17 +0000
-Message-ID: <272351.rc1416292460@nixpkgs.nixlore.dev>
-In-Reply-To: <272351.patch.ade66c695b97@nixpkgs.nixlore.dev>
-References: <272351@nixpkgs.nixlore.dev> <272351.patch.ade66c695b97@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_adguardhome_0.107.36_=E2=86=92_0.107.41?=
+Date: Tue, 05 Dec 2023 21:23:08 +0000
+Message-ID: <272355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272351#discussion_r1416292460
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272355
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/abracadabra/default.nix b/pkgs/applications/radio/abracadabra/default.nix
-> @@ -6,13 +6,13 @@
-> [...]
-> +  version = "2.3.1";
->  
->    src = fetchFromGitHub {
->      owner = "KejPi";
->      repo = "AbracaDABra";
->      rev = "v${version}";
-> -    sha256 = "sha256-gpZ6ckV//fhDlpAqmMwL4XNXX7xFmGi58fkOC4oRcDM=";
-> +    sha256 = "sha256-HRwgtNCrEzo6uXNJHG3PwpBAXVTppYUTmiwKWi3reho=";
+- Package name: adguardhome
+- Latest released version: 0.107.41
 
-```suggestion
-    hash = "sha256-HRwgtNCrEzo6uXNJHG3PwpBAXVTppYUTmiwKWi3reho=";
-```
+- Current version on the unstable channel: 0.107.36
+- Current version on the stable/release channel: 0.107.36
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@numkem @iagoq @rhoriguchi
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272355

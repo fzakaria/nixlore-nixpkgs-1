@@ -1,29 +1,19 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ccemux: mark broken (download fails hash validation)
-Date: Tue, 05 Dec 2023 05:50:33 +0000
-Message-ID: <272193.patch.7c16ebe6fd7b@nixpkgs.nixlore.dev>
-In-Reply-To: <272193@nixpkgs.nixlore.dev>
-References: <272193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] werkzeug: mark broken (download is 404)
+Date: Tue, 05 Dec 2023 05:51:29 +0000
+Message-ID: <272194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272193/commits/7c16ebe6fd7bdb327fb6e520adca5a3caaf98c65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272194
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/ccemux/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+The source code for this package can no longer be downloaded, and is
+not on cache.nixos.org.  This means that nobody but Hydra can build
+it, which is an unsafe situation.
 
-diff --git a/pkgs/applications/emulators/ccemux/default.nix b/pkgs/applications/emulators/ccemux/default.nix
-index 15fb0f88593f..d0a1429e6d3a 100644
---- a/pkgs/applications/emulators/ccemux/default.nix
-+++ b/pkgs/applications/emulators/ccemux/default.nix
-@@ -64,5 +64,6 @@ stdenv.mkDerivation rec {
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-     license = licenses.mit;
-     maintainers = with maintainers; [ CrazedProgrammer viluon ];
-+    broken = true; # download of CCEmuX-cct.jar fails hash validation
-   };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272194
+base-commit: ec6a7ec59fd4064c7b9535b9c2fe3c441197e3f7

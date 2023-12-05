@@ -1,19 +1,17 @@
 From: "reedrw" <reedrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gping: 1.15.1 -> 1.16.0
-Date: Tue, 05 Dec 2023 19:12:34 +0000
-Message-ID: <272312.c1841462500@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 19:12:41 +0000
+Message-ID: <272312.r1765926502@nixpkgs.nixlore.dev>
 In-Reply-To: <272312@nixpkgs.nixlore.dev>
 References: <272312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272312#issuecomment-1841462500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272312#pullrequestreview-1765926502
 X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- gping
+Reviewed-by: reedrw <reedrw@users.noreply.github.com>

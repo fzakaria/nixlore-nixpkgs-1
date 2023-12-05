@@ -1,61 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deltachat-desktop: 1.42.1 -> 1.42.2
-Date: Tue, 05 Dec 2023 00:26:05 +0000
-Message-ID: <272164.patch.12b773ae37c7@nixpkgs.nixlore.dev>
-In-Reply-To: <272164@nixpkgs.nixlore.dev>
-References: <272164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rectangle: 0.74 -> 0.75
+Date: Tue, 05 Dec 2023 00:28:51 +0000
+Message-ID: <272165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272164/commits/12b773ae37c7fdae524ea09bbfe15cf20bde759a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272165
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deltachat/deltachat-desktop/compare/v1.42.1...v1.42.2
+## Description of changes
 
-Changelog: https://github.com/deltachat/deltachat-desktop/blob/v1.42.2/CHANGELOG.md
-(cherry picked from commit 5dda2abb3f3395c57ca7a626fb092646f6b7ba64)
+https://github.com/rxhanson/Rectangle/releases/tag/v0.75
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../instant-messengers/deltachat-desktop/default.nix   | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-index a946ab60e4db..ab6b0ff5abc4 100644
---- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-@@ -23,12 +23,12 @@
- let
-   esbuild' = esbuild.override {
-     buildGoModule = args: buildGoModule (args // rec {
--      version = "0.14.54";
-+      version = "0.19.8";
-       src = fetchFromGitHub {
-         owner = "evanw";
-         repo = "esbuild";
-         rev = "v${version}";
--        hash = "sha256-qCtpy69ROCspRgPKmCV0YY/EOSWiNU/xwDblU0bQp4w=";
-+        hash = "sha256-f13YbgHFQk71g7twwQ2nSOGA0RG0YYM01opv6txRMuw=";
-       };
-       vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
-     });
-@@ -36,16 +36,16 @@ let
- in
- buildNpmPackage rec {
-   pname = "deltachat-desktop";
--  version = "1.42.1";
-+  version = "1.42.2";
- 
-   src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-desktop";
-     rev = "v${version}";
--    hash = "sha256-Ua4HN02203l2FgeMotqLjcRSEHFP/4OTrl8sPS/0C+k=";
-+    hash = "sha256-c8eK6YpxCP+Ga/VcqbbOUYuL1h4xspjglCZ1wiEAags=";
-   };
- 
--  npmDepsHash = "sha256-c9ZwShmHIoFJ2mAabKyYkYsCMXqxUf+tAS1a1/7s0qo=";
-+  npmDepsHash = "sha256-7xMSsKESK9BqQrMvxceEhsETwDFue0/viCNULtzzwGo=";
- 
-   postPatch = ''
-     test \
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272165
+base-commit: 3532bd963c2a1417e7d5d9a13b90f3ab8e6b6538

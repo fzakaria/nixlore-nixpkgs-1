@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-bamboo: init at 1.0.4
-Date: Mon, 04 Dec 2023 22:54:07 +0000
-Message-ID: <265085.merged.1701730447@nixpkgs.nixlore.dev>
-In-Reply-To: <265085@nixpkgs.nixlore.dev>
-References: <265085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cldr-annotations: 43.0 -> 44.0
+Date: Tue, 05 Dec 2023 01:12:37 +0000
+Message-ID: <265361.c1839830430@nixpkgs.nixlore.dev>
+In-Reply-To: <265361@nixpkgs.nixlore.dev>
+References: <265361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265085
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265361#issuecomment-1839830430
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 049a83fa3c3a614cd0f32ac3698448583f4341dd.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3043

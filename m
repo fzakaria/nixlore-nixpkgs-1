@@ -1,19 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "kingarrrt" <kingarrrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 16.5.1 -> 16.5.3
-Date: Mon, 04 Dec 2023 23:57:15 +0000
-Message-ID: <272026.r1763670745@nixpkgs.nixlore.dev>
-In-Reply-To: <272026@nixpkgs.nixlore.dev>
-References: <272026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvim: only wrap rc if not empty
+Date: Tue, 05 Dec 2023 00:00:20 +0000
+Message-ID: <271907.c1839768517@nixpkgs.nixlore.dev>
+In-Reply-To: <271907@nixpkgs.nixlore.dev>
+References: <271907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272026#pullrequestreview-1763670745
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271907#issuecomment-1839768517
+X-GitHub-Login: kingarrrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sure. I'd appreciate a CC on the PR.
 
-`nixpkgs-review` happy, macos 12 x86_64, nixos x86_64. `nixosTests.gitlab` passes, nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Looking deeper I now see that this change is in the wrong place anyway. I believe it would be helpful if, following the principle of least surprise, wrapRc defaults to false so that ~/.config/init.vim "just works".

@@ -1,23 +1,18 @@
 From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vlang: weekly.2023.44 -> 0.4.3
-Date: Tue, 05 Dec 2023 13:42:46 +0000
-Message-ID: <272219.rc1415634228@nixpkgs.nixlore.dev>
-In-Reply-To: <272219.rc1415632442@nixpkgs.nixlore.dev>
-References: <272219@nixpkgs.nixlore.dev> <272219.rc1415632442@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 13:46:42 +0000
+Message-ID: <272219.c1840825443@nixpkgs.nixlore.dev>
+In-Reply-To: <272219@nixpkgs.nixlore.dev>
+References: <272219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272219#discussion_r1415634228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272219#issuecomment-1840825443
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
-> @@ -76,11 +76,6 @@ stdenv.mkDerivation {
->      cp -r ${boehmgcStatic}/lib/* ./thirdparty/tcc/lib
->    '';
->  
-> -  # vcreate_test.v requires git, so we must remove it when building the tools.
+> P.s. I wanted to ask your opinion on rebasing from `gcc` to `tcc`? Would this be desirable? If so I can take a look at the code (for a later PR).
 
-I wonder if this might be important for build-time testing...
-I should probably see if we can get tests in this derivation at some point.
+If you're talking about the wrapper, I think we should stick to gcc for the optimizations.
+We really need ``vlang-unwrapped`` so we can have a wrapper like this for default and the option of having the regular unwrapped executables untouched.

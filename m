@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 2.0.1 -> 2.1.1
-Date: Tue, 05 Dec 2023 17:50:07 +0000
-Message-ID: <271147.c1841315604@nixpkgs.nixlore.dev>
-In-Reply-To: <271147@nixpkgs.nixlore.dev>
-References: <271147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: finalAttrs.doCheck -> finalAttrs.finalPackage.doCheck
+Date: Tue, 05 Dec 2023 17:58:55 +0000
+Message-ID: <271241.c1841328216@nixpkgs.nixlore.dev>
+In-Reply-To: <271241@nixpkgs.nixlore.dev>
+References: <271241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271147#issuecomment-1841315604
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271241#issuecomment-1841328216
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1284
+Yes, thank you for reminding me. Architecture improvements (like I suggested) should follow from things we find problematic in the code, not the opposite where we wait for beautiful elegant whatever before we solve our actual problems.

@@ -1,17 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.1.6 -> 0.1.7
-Date: Tue, 05 Dec 2023 22:30:01 +0000
-Message-ID: <272207.c1841730326@nixpkgs.nixlore.dev>
-In-Reply-To: <272207@nixpkgs.nixlore.dev>
-References: <272207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] warp: 0.6.1 -> 0.6.2
+Date: Tue, 05 Dec 2023 22:30:20 +0000
+Message-ID: <272370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272207#issuecomment-1841730326
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272370
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 272207` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #272168.
 
-I am able to build `python-lsp-ruff` on aarch64-darwin. Can you try again please ?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272370
+base-commit: a804fc878d7ba1558b960b4c64b0903da426ac41

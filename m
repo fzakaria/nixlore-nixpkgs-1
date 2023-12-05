@@ -1,32 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "UARTman" <UARTman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cbc: fix build with clang 16
-Date: Tue, 05 Dec 2023 03:00:59 +0000
-Message-ID: <272185.patch.999811113f40@nixpkgs.nixlore.dev>
-In-Reply-To: <272185@nixpkgs.nixlore.dev>
-References: <272185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
+Date: Tue, 05 Dec 2023 03:35:04 +0000
+Message-ID: <272092.rc1414831622@nixpkgs.nixlore.dev>
+In-Reply-To: <272092.rc1414473507@nixpkgs.nixlore.dev>
+References: <272092@nixpkgs.nixlore.dev> <272092.rc1414473507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272185/commits/999811113f4031f3c42a100c610fccae093ffb6e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#discussion_r1414831622
+X-GitHub-Login: UARTman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/cbc/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/gtkclipblock/default.nix b/pkgs/tools/misc/gtkclipblock/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  pname = "gtkclipblock";
+> +  version = "0.2.2";
+> +  src = source;
+> +  nativeBuildInputs = [ meson cmake ninja pkg-config ];
+> +  buildInputs = [ gtk2 gtk3 gtk4 ];
+> +  postPatch = ''
+> +    substituteInPlace subprojects/funchook-helper/subprojects/funchook/CMakeLists.txt \
+> +      --replace "GIT_REPOSITORY https://github.com/gdabah/distorm.git" "SOURCE_DIR ${distorm-src}"
 
-diff --git a/pkgs/applications/science/math/cbc/default.nix b/pkgs/applications/science/math/cbc/default.nix
-index 1909e4bb1d04..fb92b1cc98fb 100644
---- a/pkgs/applications/science/math/cbc/default.nix
-+++ b/pkgs/applications/science/math/cbc/default.nix
-@@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
-   };
- 
-   # or-tools has a hard dependency on Cbc static libraries, so we build both
--  configureFlags = [ "-C" "--enable-static" ];
-+  configureFlags = [ "-C" "--enable-static" ]
-+    ++ lib.optionals stdenv.cc.isClang [ "CXXFLAGS=-std=c++14" ];
- 
-   enableParallelBuilding = true;
- 
+`gtkclipblock` is a meson project with a git submodule to `funchook-helper` in its `subprojects` folder (`subprojects/funchook-helper`). `funchook-helper` is another meson project (hosted in a different repo) with a git submodule to `funchook` in *its* `subprojects` folder (`subprojects/funchook`). `funchook` is a CMake project that uses FetchContent to get `distorm` (the fourth git repo involved), hence the patch that redirects it to a fetchFromGitHub (because FetchContent can't fetch it when sandboxed).

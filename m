@@ -1,49 +1,78 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mesa: unbreak on darwin
-Date: Tue, 05 Dec 2023 00:29:19 +0000
-Message-ID: <272166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mesa: unbreak on darwin
+Date: Tue, 05 Dec 2023 00:29:20 +0000
+Message-ID: <272166.patch.3ae74fd1b2c8@nixpkgs.nixlore.dev>
+In-Reply-To: <272166@nixpkgs.nixlore.dev>
+References: <272166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272166/commits/3ae74fd1b2c8c5ae03879a14c2ab5ce4ec4b2e0e
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Unbreaks mesa on macOS, cc #233265
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mesa/default.nix | 35 +++++++++++++++++++--
+ 1 file changed, 32 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272166
-base-commit: 3532bd963c2a1417e7d5d9a13b90f3ab8e6b6538
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 173cc2016e5d..b4b70fcab4f5 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -133,6 +133,29 @@ self = stdenv.mkDerivation {
+ 
+     ./opencl.patch
+     ./disk_cache-include-dri-driver-path-in-cache-key.patch
++  ] ++ lib.optionals stdenv.isDarwin [
++    # https://gitlab.freedesktop.org/mesa/mesa/-/issues/8634
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/robclark/mesa/-/commit/44734d1fe98ef47019fe2c56d867d1645c526e4e.diff";
++      hash = "sha256-ipaISEY5xcnGvrwFxNY80JVlYWddfiHofkYEBuPkyDY=";
++    })
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/robclark/mesa/-/commit/d2a46afbfc44121aa491a2b4d1a3249d26fc6a11.diff";
++      hash = "sha256-i00s9oUhZXXf/A4cHwWN6uRDP70cHjz+kgVpiDM/eMw=";
++    })
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/robclark/mesa/-/commit/17cde1ee87cc0cbb896ca81949b8f192d5496271.diff";
++      hash = "sha256-ao2pWQwMBskOjWJsjWqwFYAeqpTWAyJbEtSryDO+xyo=";
++    })
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/robclark/mesa/-/commit/4489d737d5c12eb0a3441ed0b303f9f1100a7166.diff";
++      hash = "sha256-WxqwEngd79NHLedQOWMjjroaN0gr6Upd96uteSvr4Yw=";
++    })
++    # fixes a linking error
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/mesa/mesa/-/commit/c8b64452c076c1768beb23280de25faf2bcbe2c8.diff";
++      hash = "sha256-mqivdzyoLtkfkAb+r57gjPwg8d7whgFAahiUhGVOOvo=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -202,6 +225,15 @@ self = stdenv.mkDerivation {
+     # Enable RT for Intel hardware
+     # https://gitlab.freedesktop.org/mesa/mesa/-/issues/9080
+     (lib.mesonEnable "intel-clc" (stdenv.buildPlatform == stdenv.hostPlatform))
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Disable features that are explicitly unsupported on the platform
++    "-Dgbm=disabled"
++    "-Dxlib-lease=disabled"
++    "-Degl=disabled"
++    "-Dgallium-vdpau=disabled"
++    "-Dgallium-va=disabled"
++    "-Dgallium-xa=disabled"
++    "-Dlmsensors=disabled"
+   ] ++ lib.optionals enableOpenCL [
+     # Clover, old OpenCL frontend
+     "-Dgallium-opencl=icd"
+@@ -379,9 +411,6 @@ self = stdenv.mkDerivation {
+     license = licenses.mit; # X11 variant, in most files
+     platforms = platforms.mesaPlatforms;
+     maintainers = with maintainers; [ primeos vcunat ]; # Help is welcome :)
+-
+-    # https://gitlab.freedesktop.org/mesa/mesa/-/issues/8634
+-    broken = stdenv.isDarwin;
+   };
+ };
+ 

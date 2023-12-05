@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] magic-wormhole-rs: 0.6.0 -> 0.6.1
-Date: Tue, 05 Dec 2023 18:55:12 +0000
-Message-ID: <272273.merged.1701802512@nixpkgs.nixlore.dev>
-In-Reply-To: <272273@nixpkgs.nixlore.dev>
-References: <272273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citations: 0.5.2 -> 0.6.2 fix build
+Date: Tue, 05 Dec 2023 18:56:09 +0000
+Message-ID: <272225.rc1416149400@nixpkgs.nixlore.dev>
+In-Reply-To: <272225.rc1415753863@nixpkgs.nixlore.dev>
+References: <272225@nixpkgs.nixlore.dev> <272225.rc1415753863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272273
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272225#discussion_r1416149400
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as b01c6b9375ef276b2aec5d6eb92a911577243a16.
+> diff --git a/pkgs/applications/misc/citations/default.nix b/pkgs/applications/misc/citations/default.nix
+> @@ -22,21 +22,18 @@
+> [...]
+>      repo = finalAttrs.pname;
+>      rev = finalAttrs.version;
+> -    hash = "sha256-QofsVqulFMiyYKci2vHdQAUJoIIgnPyTRizoBDvYG+g=";
+> +    hash = "sha256-RV9oQcXzRsNcvZc/8Xt7qZ/88DvHofC2Av0ftxzeF6Q=";
+>    };
+>  
+>    cargoDeps = rustPlatform.importCargoLock {
+>      lockFile = ./Cargo.lock;
+
+`importCargoLock` doesn't need a hash, because lock file comes from `nixpkgs` ( EDIT corrected src to nixpkgs)

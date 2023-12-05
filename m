@@ -1,24 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: 1.18.1 -> 1.18.2
-Date: Tue, 05 Dec 2023 05:45:48 +0000
-Message-ID: <270085.c1840053951@nixpkgs.nixlore.dev>
-In-Reply-To: <270085@nixpkgs.nixlore.dev>
-References: <270085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] floorp: 11.6.0 -> 11.6.1
+Date: Tue, 05 Dec 2023 10:00:00 +0000
+Message-ID: <270455.rc1415272844@nixpkgs.nixlore.dev>
+In-Reply-To: <270455.patch.4a8c8831f46b@nixpkgs.nixlore.dev>
+References: <270455@nixpkgs.nixlore.dev> <270455.patch.4a8c8831f46b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270085#issuecomment-1840053951
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270455#discussion_r1415272844
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, Hydra has repeatedly issues with some tests being flaky, e.g. now
-```
- 8/28 xdg-desktop-portal:portals / test-portals-inhibit               ERROR            2.39s   killed by signal 6 SIGABRT
->>> XDP_UNINSTALLED=1 XDG_CURRENT_DESKTOP=test XDG_DATA_DIRS=/build/source/build/tests/share G_DEBUG=gc-friendly G_TEST_SRCDIR=/build/source/tests G_TEST_BUILDDIR=/build/source/build/tests MALLOC_PERTURB_=97 /build/source/build/tests/test-portals --verbose --keep-going --tap -p /portal/inhibit
+> diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
+> @@ -7,19 +7,19 @@
+> [...]
+> -  packageVersion = "11.6.0";
+> +  packageVersion = "11.6.1";
+>    applicationName = "Floorp";
+>    binaryName = "floorp";
+>  
+>    # Must match the contents of `browser/config/version.txt` in the source tree
+> -  version = "155.5.0";
+> +  version = "155.6.0";
 
-20/28 xdg-desktop-portal:portals / limited-portals-savefile           ERROR            0.93s   killed by signal 6 SIGABRT
->>> MALLOC_PERTURB_=241 XDP_UNINSTALLED=1 XDG_CURRENT_DESKTOP=limited XDG_DATA_DIRS=/build/source/build/tests/share G_DEBUG=gc-friendly G_TEST_SRCDIR=/build/source/tests G_TEST_BUILDDIR=/build/source/build/tests /build/source/build/tests/limited-portals --verbose --keep-going --tap -p /limited/savefile
+```suggestion
+  version = "115.6.0";
 ```
-
-It's a bit annoying, as it always blocks channel and moreover blocks various packages from building (and it's hard to restart them all without retrying also completely unrelated failures).

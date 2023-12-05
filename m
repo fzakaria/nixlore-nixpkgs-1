@@ -1,48 +1,54 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Niko" <97130632+Nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/network-interfaces: remove network-interfaces.target
-Date: Tue, 05 Dec 2023 00:52:06 +0000
-Message-ID: <272169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/network-interfaces: remove network-interfaces.target
+Date: Tue, 05 Dec 2023 00:52:07 +0000
+Message-ID: <272169.patch.9e2cd6f8728c@nixpkgs.nixlore.dev>
+In-Reply-To: <272169@nixpkgs.nixlore.dev>
+References: <272169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272169/commits/9e2cd6f8728c79b6298f8005292fae9bec0bcf97
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Seemingly nothing is using this and network-interfaces was deprecated all the way back in 2016: https://github.com/NixOS/nixpkgs/pull/18491
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
 ---
+ nixos/doc/manual/release-notes/rl-2405.section.md |  2 ++
+ nixos/modules/tasks/network-interfaces.nix        | 10 ----------
+ 2 files changed, 2 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272169
-base-commit: c9fc4e14e1ee916010031545fc75cbb6def53f6e
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 5c05ad780d90..4f01e74d849c 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -65,6 +65,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - `paperless`' `services.paperless.extraConfig` setting has been removed and converted to the freeform type and option named `services.paperless.settings`.
+ 
++- The legacy and long deprecated systemd target `network-interfaces.target` has been removed. Use `network.target` instead.
++
+ - `mkosi` was updated to v19. Parts of the user interface have changed. Consult the
+   [release notes](https://github.com/systemd/mkosi/releases/tag/v19) for a list of changes.
+ 
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 2b2d24a64cb2..ca0b219b3c93 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -1449,16 +1449,6 @@ in
+       listToAttrs
+     ];
+ 
+-    # The network-interfaces target is kept for backwards compatibility.
+-    # New modules must NOT use it.
+-    systemd.targets.network-interfaces =
+-      { description = "All Network Interfaces (deprecated)";
+-        wantedBy = [ "network.target" ];
+-        before = [ "network.target" ];
+-        after = [ "network-pre.target" ];
+-        unitConfig.X-StopOnReconfiguration = true;
+-      };
+-
+     systemd.services = {
+       network-local-commands = {
+         description = "Extra networking commands.";

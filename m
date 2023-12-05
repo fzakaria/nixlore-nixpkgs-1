@@ -1,66 +1,21 @@
 From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: Remove test & runtime dependencies from build time closure tracking issue
-Date: Tue, 05 Dec 2023 02:18:40 +0000
-Message-ID: <272178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] WIP: Python no runtime deps at build time
+Date: Tue, 05 Dec 2023 02:21:18 +0000
+Message-ID: <272179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272179
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a meta tracking issue to aggregate & track issues & PR related to Python build time & runtime separation.
+## Description of changes
+Removes dependency propagation from `buildPythonPackage` when a runtime dependency is passed via `dependencies`.
 
-## Related issues
-
-- [Python: build wheels in separate derivation](https://github.com/NixOS/nixpkgs/issues/170577)
-- [Python: run tests in separate derivation](https://github.com/NixOS/nixpkgs/issues/26400)
-
-## Motivations
-
-### Stop propagation of Python dependencies from applications
-When depending on applications that are written in Python in a nix-shell Python dependencies are propagated into `$PYTHONPATH`.
-This is very problematic when developing Python applications, and a number of packages (notably Poetry & PDM) have hacks that remove `$out/nix-support/propagated-build-inputs`.
-Those hacks could be entirely removed.
-
-### Reducing the number of rebuilds
-By not using build time propagation we don't even need to add runtime dependencies to the build.
-This will drastically cut down on the amount of rebuilds we have to do.
-
-### Reducing evaluation overhead
-Both through smaller build time closures, but also through possibly getting rid of the `packageOverrides` idiom (at least internally in nixpkgs).
-This [idiom is problematic](https://zimbatm.com/notes/1000-instances-of-nixpkgs) because it means we rebootstrap the Python package set every time it's used.
-
-By delaying composition we can even allow for things which today are not possible because they would lead to file collisions:
-``` nix
-python3Packages.buildPythonApplication {
-  dependencies = [
-    (python3Packages.requests.overridePythonAttrs(old: {
-      # This can actually work when we don't enforce propagation at build time!
-      # `requiredPythonModules` just needs to take the first dependency for a given name from the list.
-      # By putting something earlier in the `dependencies` list they get higher precedence.
-    }))
-  ];
-}
-```
-
-As per [the table in my comment](https://github.com/NixOS/nix/issues/7676#issuecomment-1833388223) a nixpkgs evaluation allocates an attrset with 26755 members 2491 times.
-I hunted this down and this is variants of pythonPackages being instantiated.
-That's only the tip of the iceberg.
-
-### Circular dependencies
-
-In Nix, build time propagation requires the build graph to be a DAG.
-This is not true for Python dependencies which sometimes has circular dependencies.
-
-By only depending on the minimal build time dependencies we can reduce the risk of build-time cycles happening to almost zero.
-Ensuring no infinite recursion happens would probably be the job of `requiredPythonModules`.
-
-## Expected breakage
-
-I've tried to keep breakage to a minimum, but something has to give for such a drastic semantic change.
-The good thing is that most of these issues can be fixed ahead of merging the breaking PR.
+Please don't actually review the code yet. This a a very WIP, very draft PoC & should be considered a demo for #272178.
+This also includes the commits from #271597.
+Only the commits prefixed with WIP: are a part of this.
 
 ### `python3Packages.foo`
 Depending on a Python package like this will break:
@@ -69,33 +24,15 @@ stdenv.mkDerivation {
   propagatedBuildInputs = [ python3Packages.requests ];
 }
 ```
-
 You will instead need to:
 ``` nix
 stdenv.mkDerivation {
   propagatedBuildInputs = python3Packages.requiredPythonModules [ python3Packages.requests ];
 }
 ```
-
 This is because dependencies are no longer build-time propagated, so the full dependency graph calculation needs to happen in the Nix evaluator.
 
-Note that you don't have to call `requiredPythonModules` manually when using `buildPythonPackage`/`buildPythonApplication`. 
-This quirk only applies when depending on `pythonPackages` in non-python contexts.
-There are a handful of those cases in nixpkgs but I suspect the most common case is in external development shells:
-``` nix
-pkgs.mkShell {
-  packages = [ 
-    python3
-    python3Packages.requests
-  ];
-}
-```
-
-In those cases you'll need to either call `requiredPythonModules` or use `withPackages`/`buildEnv`.
-
 ### `python3Packages.buildPythonPackage` vs `python3Packages.buildPythonApplication`
-
-In #272179 the distinction between these two functions becomes much more firm:
 - `buildPythonPackage` is for building a Python package without dependency propagation
 - `buildPythonApplication` is for building application bundles. This internally calls `buildPythonPackage`, and also creates a wrapper derivation that takes care of calling `requiredPythonModules`.
 
@@ -103,34 +40,36 @@ All Python applications which has runnable binaries now needs to either be:
 - Created using `buildPythonApplication`
 - Converted from a Python module using `toPythonApplication`
 
-## Pull requests
+## Things done
 
-I'm trying my best to allow us to work towards this goal _without_ breaking things unnecessarily.
-The first two pull requests in this list doesn't break any current behaviour.
-Those allow us to work towards the goal of splitting dependencies incrementally.
-
-The third PR introduces breaking behaviour, but manages to stay mostly compatible, with the breaking changes documented above being the notable exceptions.
-
-- [x] [buildPythonPackage: Separate runtime & build time dependencies](https://github.com/NixOS/nixpkgs/pull/271597)
-  Introduces argument separation between build, runtime & optional dependencies to `buildPythonPackage`.
-  This is a requisite change to start
-
-- [ ] [buildPythonPackage: Add support for running tests in a separate derivation](https://github.com/NixOS/nixpkgs/pull/272177)
-  Introduces a new argument to `buildPythonPackage` called `separateChecks`.
-  A `passthru.tests.python` attribute is added where the tests are run separately from building the package.
-
-- [ ] [WIP: Python no runtime deps at build time](https://github.com/NixOS/nixpkgs/pull/272179)
-  Removes propagation and introduces the previously mentioned distinction between `buildPythonPackage` & `buildPythonApplication`.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
-cc @FRidh @mweinelt 
-cc @DavHau @phaer
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/272178
+GitHub: https://github.com/NixOS/nixpkgs/pull/272179
+base-commit: 02bc99fddf9f4283099462d8be34063d9441ba29

@@ -1,20 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] pkcs11helper: 1.29.0 -> 1.30.0
-Date: Tue, 05 Dec 2023 09:15:58 +0000
-Message-ID: <272132.c1840336104@nixpkgs.nixlore.dev>
-In-Reply-To: <272132@nixpkgs.nixlore.dev>
-References: <272132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cni-plugins: 1.3.0 -> 1.4.0
+Date: Tue, 05 Dec 2023 09:16:30 +0000
+Message-ID: <272200.r1764458757@nixpkgs.nixlore.dev>
+In-Reply-To: <272200@nixpkgs.nixlore.dev>
+References: <272200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272132#issuecomment-1840336104
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272200#pullrequestreview-1764458757
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- gnupg-pkcs11-scd
-- pkcs11helper
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>

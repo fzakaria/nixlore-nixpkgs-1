@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "blinry" <blinry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serverless: use buildNpmPackage
-Date: Tue, 05 Dec 2023 21:43:39 +0000
-Message-ID: <271034.c1841662640@nixpkgs.nixlore.dev>
-In-Reply-To: <271034@nixpkgs.nixlore.dev>
-References: <271034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klog-time-tracker: init at 6.2
+Date: Tue, 05 Dec 2023 23:13:32 +0000
+Message-ID: <270583.c1841777631@nixpkgs.nixlore.dev>
+In-Reply-To: <270583@nixpkgs.nixlore.dev>
+References: <270583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271034#issuecomment-1841662640
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270583#issuecomment-1841777631
+X-GitHub-Login: blinry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1285
+That's in fact how it's currently done! Ready to be merged, from my perspective!

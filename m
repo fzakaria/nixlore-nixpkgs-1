@@ -1,15 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] python3Packages.tensorflow: move asserts to broken to unbreak eval
-Date: Tue, 05 Dec 2023 19:00:06 +0000
-Message-ID: <272115.merged.1701802806@nixpkgs.nixlore.dev>
-In-Reply-To: <272115@nixpkgs.nixlore.dev>
-References: <272115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Add contribution guidelines
+Date: Tue, 05 Dec 2023 19:00:14 +0000
+Message-ID: <272083.rc1416153572@nixpkgs.nixlore.dev>
+In-Reply-To: <272083.rc1415807415@nixpkgs.nixlore.dev>
+References: <272083@nixpkgs.nixlore.dev> <272083.rc1415807415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272115
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272083#discussion_r1416153572
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 868e5dd15da4deb919a547b20b2123569902e228.
+> diff --git a/lib/README.md b/lib/README.md
+> @@ -36,6 +36,64 @@ The [module system](https://nixos.org/manual/nixpkgs/#module-system) spans multi
+> [...]
+> +
+> +  See [running tests](#running-tests) for more details on the test suites.
+> +
+> +- **Write clean code**
+> +
+> +  Name variables well, even if they're internal.
+> +  Add code comments where the code isn't self-explanatory.
+> +
+
+Not a fan of that section, but sure we have it, let's reference it. Most of it should become obsolete with NixOS/rfcs#166 :)

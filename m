@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notejot: fix build with newer vala
-Date: Tue, 05 Dec 2023 18:50:09 +0000
-Message-ID: <272321.c1841420949@nixpkgs.nixlore.dev>
-In-Reply-To: <272321@nixpkgs.nixlore.dev>
-References: <272321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rio: v0.0.28 -> v0.0.29
+Date: Tue, 05 Dec 2023 18:51:55 +0000
+Message-ID: <272322.r1765886496@nixpkgs.nixlore.dev>
+In-Reply-To: <272322@nixpkgs.nixlore.dev>
+References: <272322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272321#issuecomment-1841420949
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272322#pullrequestreview-1765886496
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3051
+Reviewed-by: otavio <otavio@users.noreply.github.com>

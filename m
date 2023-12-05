@@ -1,23 +1,67 @@
-From: "bzm3r" <bzm3r@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: diagram explaining what it means for a dependency to be propagated
-Date: Tue, 05 Dec 2023 06:01:21 +0000
-Message-ID: <271797.rc1414918783@nixpkgs.nixlore.dev>
-In-Reply-To: <271797.rc1414563989@nixpkgs.nixlore.dev>
-References: <271797@nixpkgs.nixlore.dev> <271797.rc1414563989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.z3-solver: rename from z3
+Date: Tue, 05 Dec 2023 06:14:02 +0000
+Message-ID: <271924.c1840077198@nixpkgs.nixlore.dev>
+In-Reply-To: <271924@nixpkgs.nixlore.dev>
+References: <271924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271797#discussion_r1414918783
-X-GitHub-Login: bzm3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271924#issuecomment-1840077198
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/propagation.svg b/doc/stdenv/propagation.svg
+Result of `nixpkgs-review pr 271924` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> ...`hello` is in the `propagatedBuildInputs` of `bar`, any derivation with `bar` in its `buildInputs` will also get `hello` as a propagated `buildInputs`. In this case this allows `foo` to call `hello` without declaring it directly in `buildInputs`...Maybe this could be its own small section, along with a graph that mirrors these derivation names.
+2 packages added
+- python311Packages.z3-solver (init at 4.8.17)
+- python310Packages.z3-solver (init at 4.8.17)
 
-@infinisil I have a conceptual question for you: while it is not necessary for `foo` to refer to `hello` directly in its `buildInputs`, is it not better, in terms of making the code more readable (and less surprising), for `foo` to refer to `hello` regardless? 
+13 packages updated:
+- acl2
+- python3.10-deal
+- python3.10-deal-solver
+- python3.10-icontract
+- python3.10-pylddwrap
+- python3.11-angr
+- python3.11-angrcli
+- python3.11-angrop
+- python3.11-claripy
+- python3.11-deal
+- python3.11-deal-solver
+- python3.11-icontract
+- python3.11-pylddwrap
 
-What I would hope for is that regardless of of how many times I duplicate mentions of a dependency across a graph, propagation logic merges these mentions so that the dependency is built only once, and then *propagated* through all downstream dependencies (as long as the build/host platforms match appropriately).
+2 packages removed:
+- z3 (†4.8.17)
+- z3 (†4.8.17)
 
-Put differently: is propagation only a matter of "syntactical convenience" (dubious, in this example, as it hides helpful information), or is it a matter of minimizing how many times a shared dependency is built?
+27 packages built
+- acl2
+- python310Packages.deal
+- python310Packages.deal-solver
+- python310Packages.deal-solver.dist
+- python310Packages.deal.dist
+- python310Packages.icontract
+- python310Packages.icontract.dist
+- python310Packages.pylddwrap
+- python310Packages.pylddwrap.dist
+- python310Packages.z3-solver
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.deal
+- python311Packages.deal-solver
+- python311Packages.deal-solver.dist
+- python311Packages.deal.dist
+- python311Packages.icontract
+- python311Packages.icontract.dist
+- python311Packages.pylddwrap
+- python311Packages.pylddwrap.dist
+- python311Packages.z3-solver

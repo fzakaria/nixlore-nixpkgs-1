@@ -1,27 +1,17 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Tue, 05 Dec 2023 20:26:20 +0000
-Message-ID: <269551.c1841561069@nixpkgs.nixlore.dev>
+Date: Tue, 05 Dec 2023 20:37:38 +0000
+Message-ID: <269551.c1841575574@nixpkgs.nixlore.dev>
 In-Reply-To: <269551@nixpkgs.nixlore.dev>
 References: <269551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1841561069
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1841575574
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok thanks. I still prefer the idea of putting a mini-doc in the error message to help people to quickly find the solution (e.g. if they don't have internet and forgot the name of the command `steam-run` to type, they can still continue to use their computer without booting another OS), and to provide better resilience to 404  errors… but I can understand that it is slightly easier to maintain. I just prefer to put the burden on the devs rather than on the user, but anyway, this is not so important. What matters is that this gets merged soon, I'm afraid now that it will stay forever in the state "waiting to write the nix.dev doc" ^^'
+@tobiasBora @infinisil and I mean to put the current message (pretty much as-is) on nix.dev and only leave a "small" message (as in: ~a single line/sentence) telling the user briefly what's wrong with a link to the full message.
 
-> Pretty much just the text from the error message, but on nix.dev.
-
-> > 1. the small error message
->
-> I don't think that should be part of nix.dev.
-
-I'm lost now: aren't these two messages in contradiction? By small error message, I mean the ~10 lines message from the current PR, not a 4 pages documentation.
-
-> Submitting them as a draft PR would be good as a first step, the docs team can then give feedback.
-
-Good idea. I'll try to find some time at some points, and study the structure a bit more.
+A quick "you can't run regular binaries here" can often be enough for a user to realise that what tried do do couldn't work. If they've been through this before, they'll just retry with steam-run etc. If they haven't, they've got the link as a jump-off point.

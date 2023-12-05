@@ -1,21 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitkraken: 9.9.2 -> 9.10.0
-Date: Tue, 05 Dec 2023 07:08:41 +0000
-Message-ID: <272139.c1840128453@nixpkgs.nixlore.dev>
-In-Reply-To: <272139@nixpkgs.nixlore.dev>
-References: <272139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-google-nest: 5.1.1 -> 5.2.0
+Date: Tue, 05 Dec 2023 07:12:59 +0000
+Message-ID: <272197.r1764106291@nixpkgs.nixlore.dev>
+In-Reply-To: <272197@nixpkgs.nixlore.dev>
+References: <272197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272139#issuecomment-1840128453
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272197#pullrequestreview-1764106291
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @nicolas-goudry please update commit messages to match contribution guidelines https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-> 
-> Sorry about that, it should be ok now.
+Approved.
 
-no need to apologise
+Change looks good to me.
 
-Going to wait a few days to hear back from existing maintainers
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

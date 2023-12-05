@@ -1,19 +1,17 @@
-From: "starzation" <starzation@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hareThirdParty.hare-compress: init at unstable-2023-10-30
-Date: Tue, 05 Dec 2023 07:21:14 +0000
-Message-ID: <272000.c1840141854@nixpkgs.nixlore.dev>
-In-Reply-To: <272000@nixpkgs.nixlore.dev>
-References: <272000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enscript: use system getopt for all builds; fix darwin
+Date: Tue, 05 Dec 2023 07:49:29 +0000
+Message-ID: <271830.c1840181649@nixpkgs.nixlore.dev>
+In-Reply-To: <271830@nixpkgs.nixlore.dev>
+References: <271830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272000#issuecomment-1840141854
-X-GitHub-Login: starzation
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271830#issuecomment-1840181649
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- hareThirdParty.hare-compress
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3047

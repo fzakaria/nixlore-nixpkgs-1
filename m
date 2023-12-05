@@ -1,46 +1,20 @@
-From: "Yaya" <github@uwu.is>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab-container-registry: 3.85.0 -> 3.86.2
-Date: Tue, 05 Dec 2023 00:14:06 +0000
-Message-ID: <272162.patch.99fac2c58c03@nixpkgs.nixlore.dev>
-In-Reply-To: <272162@nixpkgs.nixlore.dev>
-References: <272162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] gitlab: 16.5.1 -> 16.5.3
+Date: Tue, 05 Dec 2023 00:14:27 +0000
+Message-ID: <272163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272162/commits/99fac2c58c0305457b867dcd79adb338246405d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272163
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/container-registry/-/blob/v3.86.2-gitlab/CHANGELOG.md
-(cherry picked from commit 189068ad42a3b61b1a2e96c74f3e20d14cc6d7e5)
----
- .../gitlab/gitlab-container-registry/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #272026.
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-index 44fc1630c196..2ce13dba4355 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "gitlab-container-registry";
--  version = "3.85.0";
-+  version = "3.86.2";
-   rev = "v${version}-gitlab";
- 
-   # nixpkgs-update: no auto update
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "gitlab-org";
-     repo = "container-registry";
-     inherit rev;
--    sha256 = "sha256-F20f1qDsI+moBAL+Tpx5AALgOi0vTH7hZ5RIvRMwY1s=";
-+    sha256 = "sha256-hZhlSZ/crwzc8KEkbMGY9zAYVbMT9p4y7Wm3B+F+iPU=";
-   };
- 
--  vendorHash = "sha256-JWuSJD2Mi0om9vA6+mYbArfr2lmGlRua6IM0DhDzSBk=";
-+  vendorHash = "sha256-3iBMn1kA/GZC/7FEFLd1/e7+mSsCOAo+zQo3dVpTHw4=";
- 
-   patches = [
-     ./Disable-inmemory-storage-driver-test.patch
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272163
+base-commit: f0749c1294b1391f835e164741640e374bc59224

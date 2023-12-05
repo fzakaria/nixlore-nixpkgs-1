@@ -1,23 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freetype: Add mingw32 hostPlatform build support.
-Date: Tue, 05 Dec 2023 18:04:16 +0000
-Message-ID: <272117.rc1416087115@nixpkgs.nixlore.dev>
-In-Reply-To: <272117.rc1414719967@nixpkgs.nixlore.dev>
-References: <272117@nixpkgs.nixlore.dev> <272117.rc1414719967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 1.5.11 -> 1.5.12
+Date: Tue, 05 Dec 2023 18:05:04 +0000
+Message-ID: <272306.c1841337109@nixpkgs.nixlore.dev>
+In-Reply-To: <272306@nixpkgs.nixlore.dev>
+References: <272306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272117#discussion_r1416087115
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272306#issuecomment-1841337109
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-> @@ -1,14 +1,24 @@
-> -{ lib, stdenv, fetchurl
-> -, buildPackages, pkgsHostHost
-> -, pkg-config, which, makeWrapper
-> -, zlib, bzip2, brotli, libpng, gnumake, glib
-> +{ lib
-
-Please split this into two commits instead.
+Result of `nixpkgs-review pr 272306` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

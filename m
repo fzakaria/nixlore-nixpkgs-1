@@ -1,49 +1,96 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] treewide: fix unexpected nixpkgs data scheme breakage
-Date: Tue, 05 Dec 2023 06:05:38 +0000
-Message-ID: <272199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] treewide(maintainers): fix team maintainers for ororatech
+Date: Tue, 05 Dec 2023 06:05:39 +0000
+Message-ID: <272199.patch.34c4aa733039@nixpkgs.nixlore.dev>
+In-Reply-To: <272199@nixpkgs.nixlore.dev>
+References: <272199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272199/commits/34c4aa733039e7081df183515405a13ccc9a49be
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This fixes various data integrity violations of reasonable expected schemes in nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is the only team in nixpkgs that unfortunately broke the maintainers schema.
 ---
+ pkgs/development/python-modules/cobs/default.nix      | 2 +-
+ pkgs/development/python-modules/dronecan/default.nix  | 2 +-
+ pkgs/development/python-modules/libpcap/default.nix   | 2 +-
+ pkgs/development/python-modules/pkg-about/default.nix | 2 +-
+ pkgs/development/python-modules/pycyphal/default.nix  | 2 +-
+ pkgs/development/tools/misc/yakut/default.nix         | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272199
-base-commit: 6225a5106080e3c6e150315e0b55c190ccd5044c
+diff --git a/pkgs/development/python-modules/cobs/default.nix b/pkgs/development/python-modules/cobs/default.nix
+index e5ba04c960fe..3324136ed28d 100644
+--- a/pkgs/development/python-modules/cobs/default.nix
++++ b/pkgs/development/python-modules/cobs/default.nix
+@@ -37,6 +37,6 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://github.com/cmcqueen/cobs-python/";
+     license = licenses.mit;
+-    maintainers = [ teams.ororatech ];
++    maintainers = teams.ororatech.members;
+   };
+ }
+diff --git a/pkgs/development/python-modules/dronecan/default.nix b/pkgs/development/python-modules/dronecan/default.nix
+index 51e7265725a4..1505103146ad 100644
+--- a/pkgs/development/python-modules/dronecan/default.nix
++++ b/pkgs/development/python-modules/dronecan/default.nix
+@@ -31,6 +31,6 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://dronecan.github.io/";
+     license = licenses.mit;
+-    maintainers = [ teams.ororatech ];
++    maintainers = teams.ororatech.members;
+   };
+ }
+diff --git a/pkgs/development/python-modules/libpcap/default.nix b/pkgs/development/python-modules/libpcap/default.nix
+index d094e7715fca..2da09a58df91 100644
+--- a/pkgs/development/python-modules/libpcap/default.nix
++++ b/pkgs/development/python-modules/libpcap/default.nix
+@@ -62,6 +62,6 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://github.com/karpierz/libpcap/";
+     license = licenses.bsd3;
+-    maintainers = [ teams.ororatech ];
++    maintainers = teams.ororatech.members;
+   };
+ }
+diff --git a/pkgs/development/python-modules/pkg-about/default.nix b/pkgs/development/python-modules/pkg-about/default.nix
+index 2c1e92c75d84..8cd0a5ef1f04 100644
+--- a/pkgs/development/python-modules/pkg-about/default.nix
++++ b/pkgs/development/python-modules/pkg-about/default.nix
+@@ -54,6 +54,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/karpierz/pkg_about/";
+     changelog = "https://github.com/karpierz/pkg_about/blob/${version}/CHANGES.rst";
+     license = licenses.zlib;
+-    maintainers = [ teams.ororatech ];
++    maintainers = teams.ororatech.members;
+   };
+ }
+diff --git a/pkgs/development/python-modules/pycyphal/default.nix b/pkgs/development/python-modules/pycyphal/default.nix
+index b5516bc144e0..c84b22b7b54d 100644
+--- a/pkgs/development/python-modules/pycyphal/default.nix
++++ b/pkgs/development/python-modules/pycyphal/default.nix
+@@ -44,6 +44,6 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://opencyphal.org/";
+     license = licenses.mit;
+-    maintainers = [ teams.ororatech ];
++    maintainers = teams.ororatech.members;
+   };
+ }
+diff --git a/pkgs/development/tools/misc/yakut/default.nix b/pkgs/development/tools/misc/yakut/default.nix
+index 4c993c19cdcf..c4589eefb4de 100644
+--- a/pkgs/development/tools/misc/yakut/default.nix
++++ b/pkgs/development/tools/misc/yakut/default.nix
+@@ -46,6 +46,6 @@ buildPythonApplication rec {
+     '';
+     homepage = "https://github.com/OpenCyphal/yakut/";
+     license = licenses.mit;
+-    maintainers = [ teams.ororatech ];
++    maintainers = teams.ororatech.members;
+   };
+ }

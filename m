@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ossec-client: 2.6 -> 3.7.0
-Date: Mon, 04 Dec 2023 23:41:39 +0000
-Message-ID: <270218.merged.1701733299@nixpkgs.nixlore.dev>
-In-Reply-To: <270218@nixpkgs.nixlore.dev>
-References: <270218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zulip: 0.8.2 -> 0.9.0
+Date: Tue, 05 Dec 2023 00:26:02 +0000
+Message-ID: <270349.merged.1701735962@nixpkgs.nixlore.dev>
+In-Reply-To: <270349@nixpkgs.nixlore.dev>
+References: <270349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270218
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270349
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca9bcc2e2a43eadbaf33f7388c03b3aae3f3bba7.
+Merged into master as 3ff9548c773ac925f827305858e3bd02337976ba.

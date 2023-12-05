@@ -1,50 +1,57 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/power-profiles-daemon: drop with lib
-Date: Tue, 05 Dec 2023 18:22:10 +0000
-Message-ID: <272314.patch.0588b4bda0da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/power-profiles-daemon: add package option
+Date: Tue, 05 Dec 2023 18:22:11 +0000
+Message-ID: <272314.patch.e9f0a62ef5a3@nixpkgs.nixlore.dev>
 In-Reply-To: <272314@nixpkgs.nixlore.dev>
 References: <272314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272314/commits/0588b4bda0daabbb6c2568c36092856de15c0aef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272314/commits/e9f0a62ef5a3eb1c73b2cabd2be1e4a74c80d10e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/power-profiles-daemon.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ .../services/hardware/power-profiles-daemon.nix       | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/services/hardware/power-profiles-daemon.nix b/nixos/modules/services/hardware/power-profiles-daemon.nix
-index 101da01b4a71..86b8e4267933 100644
+index 86b8e4267933..1d84bf8ac937 100644
 --- a/nixos/modules/services/hardware/power-profiles-daemon.nix
 +++ b/nixos/modules/services/hardware/power-profiles-daemon.nix
-@@ -1,7 +1,5 @@
- { config, lib, pkgs, ... }:
+@@ -2,7 +2,6 @@
  
--with lib;
--
  let
    cfg = config.services.power-profiles-daemon;
-   package = pkgs.power-profiles-daemon;
-@@ -15,8 +13,8 @@ in
+-  package = pkgs.power-profiles-daemon;
+ in
  
-     services.power-profiles-daemon = {
+ {
+@@ -22,6 +21,8 @@ in
+         '';
+       };
  
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = lib.mdDoc ''
-           Whether to enable power-profiles-daemon, a DBus daemon that allows
-@@ -31,7 +29,7 @@ in
++      package = lib.mkPackageOption pkgs "power-profiles-daemon" { };
++
+     };
  
-   ###### implementation
+   };
+@@ -40,13 +41,13 @@ in
+       }
+     ];
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
+-    environment.systemPackages = [ package ];
++    environment.systemPackages = [ cfg.package ];
  
-     assertions = [
-       { assertion = !config.services.tlp.enable;
+-    services.dbus.packages = [ package ];
++    services.dbus.packages = [ cfg.package ];
+ 
+-    services.udev.packages = [ package ];
++    services.udev.packages = [ cfg.package ];
+ 
+-    systemd.packages = [ package ];
++    systemd.packages = [ cfg.package ];
+ 
+   };
+ 

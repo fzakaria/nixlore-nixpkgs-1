@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open62541: 1.3.8 -> 1.3.9
-Date: Tue, 05 Dec 2023 15:07:36 +0000
-Message-ID: <272265.c1840980747@nixpkgs.nixlore.dev>
-In-Reply-To: <272265@nixpkgs.nixlore.dev>
-References: <272265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] geant4: unbreak for darwin
+Date: Tue, 05 Dec 2023 15:07:51 +0000
+Message-ID: <272173.merged.1701788871@nixpkgs.nixlore.dev>
+In-Reply-To: <272173@nixpkgs.nixlore.dev>
+References: <272173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272265#issuecomment-1840980747
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272173
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #272278
+Merged into release-23.11 as 620d2afa2bde9c694fdf43a58b592e52948e4651.

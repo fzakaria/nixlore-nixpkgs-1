@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 3.6.1 -> 3.6.4
-Date: Tue, 05 Dec 2023 22:10:00 +0000
-Message-ID: <272095.merged.1701814200@nixpkgs.nixlore.dev>
-In-Reply-To: <272095@nixpkgs.nixlore.dev>
-References: <272095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: 1.21.4 -> 1.21.5, go_1_20: 1.20.11 -> 1.20.12
+Date: Tue, 05 Dec 2023 22:10:41 +0000
+Message-ID: <272362.c1841701992@nixpkgs.nixlore.dev>
+In-Reply-To: <272362@nixpkgs.nixlore.dev>
+References: <272362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272095
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272362#issuecomment-1841701992
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf023a99cd58e3d71f7e39f3ac58799bc1036356.
+go_1_20 can go to master.

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: fix errors
-Date: Tue, 05 Dec 2023 15:31:56 +0000
-Message-ID: <272282.merged.1701790316@nixpkgs.nixlore.dev>
-In-Reply-To: <272282@nixpkgs.nixlore.dev>
-References: <272282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove simplejson dependency from Python uritemplate
+Date: Tue, 05 Dec 2023 15:33:13 +0000
+Message-ID: <272256.c1841033161@nixpkgs.nixlore.dev>
+In-Reply-To: <272256@nixpkgs.nixlore.dev>
+References: <272256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272282
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272256#issuecomment-1841033161
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acc179852700e95a8cfa59bbc08b626b1cc594c2.
+Sorry, I didn't check and opened #272258.

@@ -1,32 +1,30 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/tomcat: add anthonyroussel to maintainers
-Date: Tue, 05 Dec 2023 18:34:19 +0000
-Message-ID: <272317.patch.8dc3d99088d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixosTests.tomcat: add anthonyroussel to maintainers
+Date: Tue, 05 Dec 2023 18:34:20 +0000
+Message-ID: <272317.patch.4ab192e26000@nixpkgs.nixlore.dev>
 In-Reply-To: <272317@nixpkgs.nixlore.dev>
 References: <272317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272317/commits/8dc3d99088d6a6cb3ed72b836dcdcf960d39a2d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272317/commits/4ab192e2600002d8da635e1e7f7c9b4e4262ec2c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9a5f5ee7d3bae6c42b95c5b0f5d2a1bb5243a5d5)
+(cherry picked from commit b3c4d8ae8af158ddc33c0a8131a113dbb2056b96)
 ---
- nixos/modules/services/web-servers/tomcat.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/tomcat.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
-index 30d6b99fcfda..8430265eabce 100644
---- a/nixos/modules/services/web-servers/tomcat.nix
-+++ b/nixos/modules/services/web-servers/tomcat.nix
-@@ -8,7 +8,7 @@ in
+diff --git a/nixos/tests/tomcat.nix b/nixos/tests/tomcat.nix
+index a5f219e104ad..ff58ca8ac618 100644
+--- a/nixos/tests/tomcat.nix
++++ b/nixos/tests/tomcat.nix
+@@ -1,5 +1,6 @@
+ import ./make-test-python.nix ({ pkgs, ... }: {
+   name = "tomcat";
++  meta.maintainers = [ lib.maintainers.anthonyroussel ];
  
- {
-   meta = {
--    maintainers = with lib.maintainers; [ danbst ];
-+    maintainers = with lib.maintainers; [ danbst anthonyroussel ];
-   };
- 
-   ###### interface
+   nodes.machine = { pkgs, ... }: {
+     services.tomcat = {

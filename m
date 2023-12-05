@@ -1,50 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 3.6.1 -> 3.6.4
-Date: Tue, 05 Dec 2023 21:25:09 +0000
-Message-ID: <272095.r1766137811@nixpkgs.nixlore.dev>
-In-Reply-To: <272095@nixpkgs.nixlore.dev>
-References: <272095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neil: 0.2.62 -> 0.2.63
+Date: Tue, 05 Dec 2023 21:26:22 +0000
+Message-ID: <272261.c1841636796@nixpkgs.nixlore.dev>
+In-Reply-To: <272261@nixpkgs.nixlore.dev>
+References: <272261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272095#pullrequestreview-1766137811
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272261#issuecomment-1841636796
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 272261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, still runs fine for me.
+  1 package built:
 
----
-
-Result of `nixpkgs-review pr 272095` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  24 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.prettybat
-- direnv
-- fish
-- fish.doc
-- fishPlugins.bass
-- fishPlugins.done
-- fishPlugins.fishtape
-- fishPlugins.fishtape_3
-- fishPlugins.fzf-fish
-- fishPlugins.humantime-fish
-- fishPlugins.pure
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- oh-my-fish
-- rtx
-- swaynotificationcenter
-- vimPlugins.direnv-vim
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+- neil

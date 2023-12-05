@@ -1,33 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymiele: init at 0.1.7
+Subject: [PATCH 07/24] cudaPackages.cuda_nvcc: fix (getExe cuda_nvcc)
 Date: Tue, 05 Dec 2023 19:58:23 +0000
-Message-ID: <272316.rc1416211253@nixpkgs.nixlore.dev>
-In-Reply-To: <272316.patch.b61b6139746d@nixpkgs.nixlore.dev>
-References: <272316@nixpkgs.nixlore.dev> <272316.patch.b61b6139746d@nixpkgs.nixlore.dev>
+Message-ID: <272336.patch.a5f073781598@nixpkgs.nixlore.dev>
+In-Reply-To: <272336@nixpkgs.nixlore.dev>
+References: <272336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272316#discussion_r1416211253
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272336/commits/a5f073781598ef8c7a1064f3d7ab2a4ce9e0a641
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymiele/default.nix b/pkgs/development/python-modules/pymiele/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    pname = "pymiele";
-> +    inherit version;
-> +    hash = "sha256-nlilHcBdWpCIknhE/RRvcmuz1waNdmcPt++Vi3amvHg=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
+(cherry picked from commit 6c63202052bb23151ca77b613357c790c5542e42)
+---
+ pkgs/development/compilers/cudatoolkit/redist/overrides.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-```suggestion
-  nativeBuildInputs = [
-    setuptools
-  ];
-
-  propagatedBuildInputs = [
-```
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
+index a0ac0b0fcb1f..5cc560fa0fd2 100644
+--- a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
++++ b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
+@@ -51,7 +51,7 @@ in
+     ]
+   );
+ 
+-  cuda_nvcc = prev.cuda_nvcc.overrideAttrs (_: {
++  cuda_nvcc = prev.cuda_nvcc.overrideAttrs (oldAttrs: {
+     # Required by cmake's enable_language(CUDA) to build a test program
+     # When implementing cross-compilation support: this is
+     # final.pkgs.targetPackages.cudaPackages.cuda_cudart
+@@ -82,6 +82,10 @@ in
+     depsTargetTargetPropagated = [
+       final.setupCudaHook
+     ];
++
++    meta = (oldAttrs.meta or { }) // {
++      mainProgram = "nvcc";
++    };
+   });
+ 
+   cuda_nvprof = prev.cuda_nvprof.overrideAttrs (oldAttrs: {

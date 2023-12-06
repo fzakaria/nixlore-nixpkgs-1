@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox no WebGL and no audio (both firefox-esr and firefox)
-Date: Wed, 06 Dec 2023 12:01:53 +0000
-Message-ID: <272269.c1842734473@nixpkgs.nixlore.dev>
-In-Reply-To: <272269@nixpkgs.nixlore.dev>
-References: <272269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schildichat-{web,desktop}: remove due to lack of maintenance
+Date: Wed, 06 Dec 2023 12:03:29 +0000
+Message-ID: <272270.r1767372311@nixpkgs.nixlore.dev>
+In-Reply-To: <272270@nixpkgs.nixlore.dev>
+References: <272270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272269#issuecomment-1842734473
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272270#pullrequestreview-1767372311
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's basically no way to do this without issues. If we include our own graphics drivers, as nixGL currently does, it'll break on systems where the OS uses a different driver version (notably Nvidia). If we use the underlying OS' copy of the graphics drivers, that will cause weird linking errors and dependency mismatches. There's unfortunately no good solution here if you don't control the entire system.
+Changes requested.
+
+Agree with the decision here, LGTM other than the typo on the aliases file.

@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_25: init at 25.1
-Date: Wed, 06 Dec 2023 15:53:00 +0000
-Message-ID: <272493.c1843182495@nixpkgs.nixlore.dev>
-In-Reply-To: <272493@nixpkgs.nixlore.dev>
-References: <272493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.typing-booster-unwrapped: 2.24.4 -> 2.24.5
+Date: Wed, 06 Dec 2023 15:56:27 +0000
+Message-ID: <272498.r1767975808@nixpkgs.nixlore.dev>
+In-Reply-To: <272498@nixpkgs.nixlore.dev>
+References: <272498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272493#issuecomment-1843182495
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272498#pullrequestreview-1767975808
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272493` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- protobuf_25
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>

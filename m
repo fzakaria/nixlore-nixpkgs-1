@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hping: fix cross
-Date: Wed, 06 Dec 2023 21:16:31 +0000
-Message-ID: <267143.merged.1701897391@nixpkgs.nixlore.dev>
-In-Reply-To: <267143@nixpkgs.nixlore.dev>
-References: <267143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] protonvpn-gui: 1.12.0 -> 4.1.0-unstable-2023-10-25, protonvpn-gui_legacy: init at 1.12.0
+Date: Wed, 06 Dec 2023 21:45:47 +0000
+Message-ID: <267259.rc1418012838@nixpkgs.nixlore.dev>
+In-Reply-To: <267259.rc1416364724@nixpkgs.nixlore.dev>
+References: <267259@nixpkgs.nixlore.dev> <267259.rc1416364724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267143
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259#discussion_r1418012838
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff2fecf05af63cf991b5086439be90879ec060ab.
+> diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
+> @@ -1,74 +1,105 @@
+> [...]
+> -      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+> -      convert -resize $size'x'$size \
+> -        protonvpn_gui/assets/icons/protonvpn-logo.png \
+> -        $out/share/icons/hicolor/$size'x'$size/apps/protonvpn.png
+> -    done
+> +    mkdir -p $out/share/{applications,pixmaps}
+> +    install -Dm 755 ${src}/rpmbuild/SOURCES/protonvpn-app.desktop $out/share/applications
+> +    install -Dm 755 ${src}/rpmbuild/SOURCES/proton-vpn-logo.svg $out/share/pixmaps
+
+Shouldn't it be `-x`? This can be set in the `-m` part of the install command: `-m644`

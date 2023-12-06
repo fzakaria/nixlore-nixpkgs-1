@@ -1,41 +1,37 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_038/100]_pythonPackages.nbxmpp:_4.5.0_=E2=86=92_4.5.3?=
-Date: Wed, 06 Dec 2023 23:39:52 +0000
-Message-ID: <272575.patch.a4bce39b4d44@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_039/100]_gajim:_1.8.3_=E2=86=92_1.8.4?=
+Date: Wed, 06 Dec 2023 23:39:53 +0000
+Message-ID: <272575.patch.51e25dd17463@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/a4bce39b4d44b08ea8d1a96fbf7ff565fc7de6a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/51e25dd17463411dce57b6dd9511134c8241c27b
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d58facd6a4bf34ca2bcd290bfbe7791ba5baea4e)
+(cherry picked from commit 1efe2e5433608937c3709f3c198879d7c620e336)
 ---
- pkgs/development/python-modules/nbxmpp/default.nix | 4 ++--
+ .../networking/instant-messengers/gajim/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbxmpp/default.nix b/pkgs/development/python-modules/nbxmpp/default.nix
-index 47ed44420f03..d070b4317eed 100644
---- a/pkgs/development/python-modules/nbxmpp/default.nix
-+++ b/pkgs/development/python-modules/nbxmpp/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+index 89664fc333f2..458577b8d053 100644
+--- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+@@ -21,11 +21,11 @@
  
- buildPythonPackage rec {
-   pname = "nbxmpp";
--  version = "4.5.0";
-+  version = "4.5.3";
-   format = "pyproject";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gajim";
+-  version = "1.8.3";
++  version = "1.8.4";
  
-   disabled = pythonOlder "3.10";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "gajim";
-     repo = "python-nbxmpp";
-     rev = "refs/tags/${version}";
--    hash = "sha256-7TGP3J4qepnUV/3aC7FssSGu4PahB70DGWezjOy+/+w=";
-+    hash = "sha256-vAuHfG2/DVUDCxUb7UMRejIh4fQHGl67A+dncvcJ8jQ=";
+   src = fetchurl {
+     url = "https://gajim.org/downloads/${lib.versions.majorMinor version}/gajim-${version}.tar.gz";
+-    hash = "sha256-yyIs8TT6tNrqycgmYJVHdCQwUX5NlR2IHTW+Q+J9CIQ=";
++    hash = "sha256-WPzth7HOAbPVJpvN8zSZJGUzsBtACNlwHrHhDPlOScU=";
    };
  
-   nativeBuildInputs = [
+   format = "pyproject";

@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] home-assistant: Add adaptive_lighting custom component
-Date: Wed, 06 Dec 2023 03:15:47 +0000
-Message-ID: <268756.rc1416604164@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 03:16:04 +0000
+Message-ID: <268756.rc1416604301@nixpkgs.nixlore.dev>
 In-Reply-To: <268756.rc1399814700@nixpkgs.nixlore.dev>
 References: <268756@nixpkgs.nixlore.dev> <268756.rc1399814700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268756#discussion_r1416604164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268756#discussion_r1416604301
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +buildHomeAssistantComponent rec {
 > +  pname = "adaptive-lighting";
 
-Please rebase and drop `pname` and instead set `owner` and `domain` instead.
+> Can't we apply normal python normalization here?
 
-The domain name should be `adaptive_lighting`, same for the attribute name.
+No, we'll use canonical values that make sense for this ecosystem.

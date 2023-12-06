@@ -1,15 +1,29 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5Packages.polonium: init at 0.6.0
-Date: Wed, 06 Dec 2023 10:25:45 +0000
-Message-ID: <272445.c1842595766@nixpkgs.nixlore.dev>
-In-Reply-To: <272445@nixpkgs.nixlore.dev>
-References: <272445@nixpkgs.nixlore.dev>
+Subject: sc-im: make libxls optional as it appears unmaintied
+Date: Wed, 06 Dec 2023 10:28:55 +0000
+Message-ID: <272446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272445#issuecomment-1842595766
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272446
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolves https://github.com/NixOS/nixpkgs/issues/239369
+### Describe the bug
+
+libxls, one of the optional dependencies for sc-im has 6 open CVEs for arbitrary code execution, which were reported on github 5 months ago and the issue hasn't even been responded to. I think this dependency should be made optional and probably should not be included by default.
+
+### Notify maintainers
+
+@dotlambda 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272446

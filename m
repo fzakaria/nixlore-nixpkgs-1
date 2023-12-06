@@ -1,38 +1,69 @@
 From: "Ben LeMasurier" <ben.lemasurier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add benlemasurier
-Date: Wed, 06 Dec 2023 22:56:33 +0000
-Message-ID: <272565.patch.539939a3c869@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] polybar-pulseaudio-control: init at 3.1.1
+Date: Wed, 06 Dec 2023 22:56:34 +0000
+Message-ID: <272565.patch.2e07fed5a92f@nixpkgs.nixlore.dev>
 In-Reply-To: <272565@nixpkgs.nixlore.dev>
 References: <272565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272565/commits/539939a3c86945e8783377506a243036db49b2de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272565/commits/2e07fed5a92f927893779af4ad4d263fd5d78be2
 X-GitHub-Login: benlemasurier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../po/polybar-pulseaudio-control/package.nix | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/po/polybar-pulseaudio-control/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8e47896f003a..a1fdc4a2f3e8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2266,6 +2266,15 @@
-     githubId = 16821405;
-     name = "Ben Kuhn";
-   };
-+  benlemasurier = {
-+    email = "ben@crypt.ly";
-+    github = "benlemasurier";
-+    githubId = 47993;
-+    name = "Ben LeMasurier";
-+    keys = [{
-+      fingerprint = "0FD4 7407 EFD4 8FD8 8BF5  87B3 248D 430A E8E7 4189";
-+    }];
+diff --git a/pkgs/by-name/po/polybar-pulseaudio-control/package.nix b/pkgs/by-name/po/polybar-pulseaudio-control/package.nix
+new file mode 100644
+index 000000000000..a4063dd34f8c
+--- /dev/null
++++ b/pkgs/by-name/po/polybar-pulseaudio-control/package.nix
+@@ -0,0 +1,44 @@
++{ lib
++, bash
++, coreutils
++, fetchFromGitHub
++, gawk
++, makeWrapper
++, pulseaudio
++, stdenv
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "polybar-pulseaudio-control";
++  version = "3.1.1";
++
++  src = fetchFromGitHub {
++    owner = "marioortizmanero";
++    repo = "polybar-pulseaudio-control";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-egCBCnhnmHHKFeDkpaF9Upv/oZ0K3XGyutnp4slq9Vc=";
 +  };
-   benley = {
-     email = "benley@gmail.com";
-     github = "benley";
++
++  dontConfigure = true;
++  dontBuild = true;
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 pulseaudio-control.bash $out/bin/pulseaudio-control
++    wrapProgram "$out/bin/pulseaudio-control" \
++      --prefix PATH : "${lib.makeBinPath [ bash coreutils gawk pulseaudio ]}"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    mainProgram = "pulseaudio-control";
++    description = "Polybar module to control PulseAudio devices, also known as Pavolume";
++    homepage = "https://github.com/marioortizmanero/polybar-pulseaudio-control";
++    platforms = platforms.linux;
++    license = licenses.mit;
++    maintainers = with maintainers; [ benlemasurier ];
++  };
++})

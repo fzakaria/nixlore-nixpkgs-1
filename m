@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dbus-fast: 2.15.0 -> 2.20.0
-Date: Wed, 06 Dec 2023 20:23:27 +0000
-Message-ID: <272482.merged.1701894207@nixpkgs.nixlore.dev>
-In-Reply-To: <272482@nixpkgs.nixlore.dev>
-References: <272482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freetype: Add mingw32 hostPlatform build support.
+Date: Wed, 06 Dec 2023 20:23:31 +0000
+Message-ID: <272117.c1843632838@nixpkgs.nixlore.dev>
+In-Reply-To: <272117@nixpkgs.nixlore.dev>
+References: <272117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272482
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272117#issuecomment-1843632838
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20af1e4d028b69b8d0497d0e1c270c21b102b9ec.
+Needed to get qt6 cross compiling for mingw32 host platform
+https://github.com/NixOS/nixpkgs/issues/272538

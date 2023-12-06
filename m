@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lapce: 0.2.8 -> 0.3.1
-Date: Wed, 06 Dec 2023 09:41:09 +0000
-Message-ID: <264957.c1842525337@nixpkgs.nixlore.dev>
-In-Reply-To: <264957@nixpkgs.nixlore.dev>
-References: <264957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-swift: init at 0.4.0
+Date: Wed, 06 Dec 2023 09:43:00 +0000
+Message-ID: <264725.c1842528200@nixpkgs.nixlore.dev>
+In-Reply-To: <264725@nixpkgs.nixlore.dev>
+References: <264725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264957#issuecomment-1842525337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264725#issuecomment-1842528200
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

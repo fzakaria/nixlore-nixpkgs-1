@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/clamav: add scanner option
-Date: Tue, 05 Dec 2023 23:49:21 +0000
-Message-ID: <271965.c1841812748@nixpkgs.nixlore.dev>
-In-Reply-To: <271965@nixpkgs.nixlore.dev>
-References: <271965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.7.1 -> 1.7.2
+Date: Wed, 06 Dec 2023 00:24:58 +0000
+Message-ID: <272038.merged.1701822298@nixpkgs.nixlore.dev>
+In-Reply-To: <272038@nixpkgs.nixlore.dev>
+References: <272038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271965#issuecomment-1841812748
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272038
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-very interesting!
-If I find any problem, I'll be sure to use that (of course if you find anything as well, feel free to ping me).
+Merged into master as 9a75197f105f0ea821f01d80d29d6de7c8b76ce4.

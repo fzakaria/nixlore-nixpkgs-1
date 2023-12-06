@@ -1,17 +1,29 @@
 From: "UARTman" <UARTman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
-Date: Wed, 06 Dec 2023 09:50:00 +0000
-Message-ID: <272092.c1842538821@nixpkgs.nixlore.dev>
-In-Reply-To: <272092@nixpkgs.nixlore.dev>
-References: <272092@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 09:55:35 +0000
+Message-ID: <272092.rc1417026640@nixpkgs.nixlore.dev>
+In-Reply-To: <272092.rc1414468384@nixpkgs.nixlore.dev>
+References: <272092@nixpkgs.nixlore.dev> <272092.rc1414468384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#issuecomment-1842538821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#discussion_r1417026640
 X-GitHub-Login: UARTman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the recommended way of actually using this library with firefox? Is it different than described in the project's readme, or is there a way to do it via Nix entirely?
+> diff --git a/pkgs/tools/misc/gtkclipblock/default.nix b/pkgs/tools/misc/gtkclipblock/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    fetchSubmodules = true;
+> +  };
+> +in
+> +stdenv.mkDerivation {
+> +  pname = "gtkclipblock";
+> +  version = "0.2.2";
+> +  src = source;
+> +  nativeBuildInputs = [ meson cmake ninja pkg-config ];
 
-I know for certain that using it as described in the readme (`LD_PRELOAD=/nix/store/990wrh4f1ck0baiv6a0l93pc0wqmsl1a-gtkclipblock-0.2.2/lib/libgtkclipblock.so GTKCLIPBLOCK_HOOK=1 firefox`) does work and fixes the problem. The only way I can come up with to do it via nix entirely involves modifying Firefox or creating a wrapper package. I don't know if that is warranted (this is a hack, after all) or in scope (should probably go into separate PR) and also don't quite feel up to messing with firefox yet.
+Is there any way to make it less confusing/pass CMake to meson in a way that won't modify the build/install phases? Or at least get the commands that run each build/install to see what happens?
+
+I am also a bit confused as to how that ambiguity affects us practically speaking, because I definitely know the package builds/installs correctly (using meson) and the artifact produced works as advertised...

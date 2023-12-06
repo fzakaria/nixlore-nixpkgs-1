@@ -1,37 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.slack-sdk: 3.26.0 -> 3.26.1
-Date: Wed, 06 Dec 2023 12:52:14 +0000
-Message-ID: <272423.c1842813589@nixpkgs.nixlore.dev>
-In-Reply-To: <272423@nixpkgs.nixlore.dev>
-References: <272423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: set enableParallelChecking = false
+Date: Wed, 06 Dec 2023 12:54:08 +0000
+Message-ID: <272438.c1842819723@nixpkgs.nixlore.dev>
+In-Reply-To: <272438@nixpkgs.nixlore.dev>
+References: <272438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272423#issuecomment-1842813589
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272438#issuecomment-1842819723
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272423` at ed6062b5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks for the ping!
 
-  5 packages built successfully:
+> Note: I do not think this is a concurrency bug in Nix -- I think it's likely a concurrency bug in the _test apparatus_.
 
-- ntfy
-- python310Packages.slack-bolt
-- python310Packages.slack-sdk
-- python311Packages.slack-bolt
-- python311Packages.slack-sdk
+We use distinct local stores in each test (`tests/*.sh` file). You might tell somewhat from the store URIs, which include the test name.
+We don't have concurrency in the test scripts themselves, except for intentional concurrency which will not be disabled by this flag.
 
---------
+You may still merge this if you want to test my theory. If it succeeds consistently, then that might suggest the existence of some shared state not covered by `--store`, but I find this quite unlikely. Things like the gc lock and gc socket location are also tied to those unique stores via `NIX_STATE_DIR`.
 
-It seems that the local network was not working well.
+> open an issue upstream.
 
-Result of `nixpkgs-review pr 272423` at ed6062b5 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages failed to build:
-
-- ntfy
-- python310Packages.slack-bolt
-- python310Packages.slack-sdk <https://gist.github.com/natsukium/f0e78eae466013c0f0f1988c60a5f8ad>
-- python311Packages.slack-bolt
-- python311Packages.slack-sdk <https://gist.github.com/natsukium/dcc49eddfc3dff049ae426d233166014>
+Please do.

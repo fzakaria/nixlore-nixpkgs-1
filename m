@@ -1,31 +1,98 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] buddy: fix clang build
-Date: Wed, 06 Dec 2023 23:40:35 +0000
-Message-ID: <272575.patch.467acf8a506a@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] bisq-desktop: 1.9.12 -> 1.9.14
+Date: Wed, 06 Dec 2023 23:40:36 +0000
+Message-ID: <272575.patch.064e9dae1431@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/467acf8a506a7ffb7238f52df30f68648c7a24c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/064e9dae14313377859a62e789b20f9a20886c5a
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aca48610cc44c9849a447b1894d259dd6cfc23a3)
+(cherry picked from commit 09a4aa0e519a7e0eab98e664b4f16f85a28e9eed)
 ---
- pkgs/development/libraries/buddy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../blockchains/bisq-desktop/default.nix      | 30 ++++++++++---------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/buddy/default.nix b/pkgs/development/libraries/buddy/default.nix
-index 47b61fe03510..eb9d146291d9 100644
---- a/pkgs/development/libraries/buddy/default.nix
-+++ b/pkgs/development/libraries/buddy/default.nix
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ bison ];
-   patches = [ ./gcc-4.3.3-fixes.patch ];
-   configureFlags = [ "CFLAGS=-O3" "CXXFLAGS=-O3" ];
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=register";
-   NIX_LDFLAGS = "-lm";
-   doCheck = true;
+diff --git a/pkgs/applications/blockchains/bisq-desktop/default.nix b/pkgs/applications/blockchains/bisq-desktop/default.nix
+index 9560292e1b7e..8e6881f0d7e8 100644
+--- a/pkgs/applications/blockchains/bisq-desktop/default.nix
++++ b/pkgs/applications/blockchains/bisq-desktop/default.nix
+@@ -13,6 +13,7 @@
+ , tor
+ , zip
+ , xz
++, findutils
+ }:
  
+ let
+@@ -24,7 +25,9 @@ let
+     # whereas Nix only scans for hashes in uncompressed text.
+     # ${bisq-tor}
+ 
+-    JAVA_TOOL_OPTIONS="-XX:+UseG1GC -XX:MaxHeapFreeRatio=10 -XX:MinHeapFreeRatio=5 -XX:+UseStringDeduplication ${args}" bisq-desktop-wrapped "$@"
++    classpath=@out@/lib/desktop.jar:@out@/lib/*
++
++    exec "${openjdk11}/bin/java" -Djpackage.app-version=@version@ -XX:MaxRAM=8g -Xss1280k -XX:+UseG1GC -XX:MaxHeapFreeRatio=10 -XX:MinHeapFreeRatio=5 -XX:+UseStringDeduplication -Djava.net.preferIPv4Stack=true -classpath $classpath ${args} bisq.desktop.app.BisqAppMain "$@"
+   '';
+ 
+   bisq-tor = writeScript "bisq-tor" ''
+@@ -35,11 +38,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "bisq-desktop";
+-  version = "1.9.12";
++  version = "1.9.14";
+ 
+   src = fetchurl {
+     url = "https://github.com/bisq-network/bisq/releases/download/v${version}/Bisq-64bit-${version}.deb";
+-    sha256 = "0zzrl7dmd3m7pymwvl68gnjspbpzf1w17bcwr0ipgsszmr35k9rs";
++    sha256 = "0xbq94qbp59523xjp80bly38aisfwkfi0y9hmyhf8xlw084b82kz";
+   };
+ 
+   nativeBuildInputs = [
+@@ -50,6 +53,7 @@ stdenv.mkDerivation rec {
+     strip-nondeterminism
+     xz
+     zip
++    findutils
+   ];
+ 
+   desktopItems = [
+@@ -83,24 +87,22 @@ stdenv.mkDerivation rec {
+     mkdir -p native/linux/x64/
+     cp ${bisq-tor} ./tor
+     tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cJf native/linux/x64/tor.tar.xz tor
+-    zip -r opt/bisq/lib/app/desktop-${version}-all.jar native
+-    strip-nondeterminism opt/bisq/lib/app/desktop-${version}-all.jar
++    tor_jar_file=$(find ./opt/bisq/lib/app -name "tor-binary-linux64-*.jar")
++    zip -r $tor_jar_file native
++    strip-nondeterminism ./opt/bisq/lib/app/*.jar
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/lib $out/bin
+-    cp opt/bisq/lib/app/desktop-${version}-all.jar $out/lib
+-
+-    makeWrapper ${openjdk11}/bin/java $out/bin/bisq-desktop-wrapped \
+-      --add-flags "-jar $out/lib/desktop-${version}-all.jar bisq.desktop.app.BisqAppMain"
++    mkdir -p $out $out/bin
++    cp -r opt/bisq/lib/app $out/lib
+ 
+-    makeWrapper ${bisq-launcher ""} $out/bin/bisq-desktop \
+-      --prefix PATH : $out/bin
++    install -D -m 777 ${bisq-launcher ""} $out/bin/bisq-desktop
++    substituteAllInPlace $out/bin/bisq-desktop
+ 
+-    makeWrapper ${bisq-launcher "-Dglass.gtk.uiScale=2.0"} $out/bin/bisq-desktop-hidpi \
+-      --prefix PATH : $out/bin
++    install -D -m 777 ${bisq-launcher "-Dglass.gtk.uiScale=2.0"} $out/bin/bisq-desktop-hidpi
++    substituteAllInPlace $out/bin/bisq-desktop-hidpi
+ 
+     for n in 16 24 32 48 64 96 128 256; do
+       size=$n"x"$n

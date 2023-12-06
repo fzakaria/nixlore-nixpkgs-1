@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.securesystemslib: 0.30.0 -> 0.31.0
-Date: Wed, 06 Dec 2023 14:50:36 +0000
-Message-ID: <272462.merged.1701874236@nixpkgs.nixlore.dev>
-In-Reply-To: <272462@nixpkgs.nixlore.dev>
-References: <272462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildpack: 0.32.0 -> 0.32.1
+Date: Wed, 06 Dec 2023 14:51:26 +0000
+Message-ID: <272337.r1767782542@nixpkgs.nixlore.dev>
+In-Reply-To: <272337@nixpkgs.nixlore.dev>
+References: <272337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272462
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272337#pullrequestreview-1767782542
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ddaa67e2399b3121ae00c253dfe27bcdaf8f13c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

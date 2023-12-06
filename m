@@ -1,13 +1,13 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treecat: init at 1.0.2-unstable-2023-11-28
-Date: Wed, 06 Dec 2023 21:14:27 +0000
-Message-ID: <271013.rc1417985046@nixpkgs.nixlore.dev>
-In-Reply-To: <271013.rc1416544079@nixpkgs.nixlore.dev>
-References: <271013@nixpkgs.nixlore.dev> <271013.rc1416544079@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 21:49:33 +0000
+Message-ID: <271013.rc1418016077@nixpkgs.nixlore.dev>
+In-Reply-To: <271013.rc1416544024@nixpkgs.nixlore.dev>
+References: <271013@nixpkgs.nixlore.dev> <271013.rc1416544024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271013#discussion_r1417985046
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271013#discussion_r1418016077
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/tr/treecat/package.nix b/pkgs/by-name/tr/treecat/package.nix
 > @@ -0,0 +1,99 @@
 > [...]
-> +
-> +  preBuild = ''
-> +    HARECACHE="$(mktemp -d)"
-> +    export HARECACHE
-> +    export PREFIX="${builtins.placeholder "out"}"
-> +  '';
-> +
-> +  # Until #269767 is merged, we cannot make use of treecat's build framework: haredo.
+> +      owner = "~sircmpwn";
+> +      repo = "hare";
+> +      rev = "d94f355481a320fb2aec13ef62cb3bfe2416f5e4";
+> +      hash = "sha256-Mpl3VO4xvLCKHeYr/FPuS6jl8CkyeqDz18mQ6Zv05oc=";
+> +    };
+> +    # checkPhase needs the tzdata file added on the aforementioned PR.
+> +    doCheck = false;
+> +  })).override { harec = harec'; };
 
-Added `haredo` to `nativeBuildInputs`: now there's no need for overwriting the build, check and install phases. Thanks for the merge!
+> is merged onto master (it's already merged on staging)
+
+I assumed it was merged onto staging. Sometimes PR that depends on functionality currently in staging target staging to become a part of the staging->master merge

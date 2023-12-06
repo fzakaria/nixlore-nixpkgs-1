@@ -1,15 +1,39 @@
-From: "Grafcube" <Grafcube@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.2 -> 0.2.5
-Date: Wed, 06 Dec 2023 07:09:11 +0000
-Message-ID: <272218.c1842209071@nixpkgs.nixlore.dev>
-In-Reply-To: <272218@nixpkgs.nixlore.dev>
-References: <272218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pynvim: 0.4.3 -> 0.5.0
+Date: Wed, 06 Dec 2023 07:09:34 +0000
+Message-ID: <272418.c1842209642@nixpkgs.nixlore.dev>
+In-Reply-To: <272418@nixpkgs.nixlore.dev>
+References: <272418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272218#issuecomment-1842209071
-X-GitHub-Login: Grafcube
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272418#issuecomment-1842209642
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've removed the `openssl` dependency and checked that everything works.
+Result of `nixpkgs-review pr 272418` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  21 packages built:
+
+- gnvim
+- lunarvim
+- neovim
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- nvimpager
+- python310Packages.pynvim
+- python310Packages.pynvim-pp
+- python310Packages.pynvim-pp.dist
+- python310Packages.pynvim.dist
+- python311Packages.pynvim
+- python311Packages.pynvim-pp
+- python311Packages.pynvim-pp.dist
+- python311Packages.pynvim.dist
+- ranger
+- ranger.dist
+- termpdfpy
+- termpdfpy.dist
+- vimPlugins.sved
+- vimPluginsUpdater

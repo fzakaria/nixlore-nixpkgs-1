@@ -1,19 +1,17 @@
-From: "adtya" <adtya@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.1.127 -> 0.1.131
-Date: Wed, 06 Dec 2023 18:11:51 +0000
-Message-ID: <272457.c1843420306@nixpkgs.nixlore.dev>
-In-Reply-To: <272457@nixpkgs.nixlore.dev>
-References: <272457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
+Date: Wed, 06 Dec 2023 18:12:39 +0000
+Message-ID: <272092.c1843421714@nixpkgs.nixlore.dev>
+In-Reply-To: <272092@nixpkgs.nixlore.dev>
+References: <272092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272457#issuecomment-1843420306
-X-GitHub-Login: adtya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#issuecomment-1843421714
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272457` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> What's the recommended way of actually using this library with firefox? Is it different than described in the project's readme, or is there a way to do it via Nix entirely?
 
-  1 package built:
-
-- flyctl
+You can use some form of overrideAttrs.

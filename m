@@ -1,42 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.1.25 -> 3.1.26
-Date: Wed, 06 Dec 2023 21:43:20 +0000
-Message-ID: <272550.patch.031c0cec6988@nixpkgs.nixlore.dev>
-In-Reply-To: <272550@nixpkgs.nixlore.dev>
-References: <272550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] c-ares: update source URL
+Date: Wed, 06 Dec 2023 21:43:29 +0000
+Message-ID: <272551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272550/commits/031c0cec69887e61dade8a9e485c8b2ee8a19445
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272551
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.1.25...3.1.26
+Bot-based backport to `release-23.11`, triggered by a label in #272525.
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.1.26
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 1378b7a1add7..6d8588aa8ef2 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.1.25";
-+  version = "3.1.26";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     rev = "refs/tags/${version}";
--    hash = "sha256-DNMS22IatzdaqHDDNVnhdAGvXGcgnU6lnaLrhESh2x4=";
-+    hash = "sha256-EUfrIrn8vRAKN0RShiWDYd5L9/7cgmNJZT9lM/ee5/s=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/272551
+base-commit: 1884e469620902cb6a1ad7ce430cfadd7b32d93d

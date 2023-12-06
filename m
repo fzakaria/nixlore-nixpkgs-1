@@ -1,39 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pynvim: 0.4.3 -> 0.5.0
-Date: Wed, 06 Dec 2023 07:09:34 +0000
-Message-ID: <272418.c1842209642@nixpkgs.nixlore.dev>
-In-Reply-To: <272418@nixpkgs.nixlore.dev>
-References: <272418@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-23.11]_yggdrasil:_0.5.2_=E2=86=92?= =?utf-8?q?_0.5.4?=
+Date: Wed, 06 Dec 2023 07:15:46 +0000
+Message-ID: <272420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272418#issuecomment-1842209642
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272420
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272418` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #272389.
 
-  21 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- gnvim
-- lunarvim
-- neovim
-- neovim-qt
-- neovim-remote
-- neovim-remote.dist
-- nvimpager
-- python310Packages.pynvim
-- python310Packages.pynvim-pp
-- python310Packages.pynvim-pp.dist
-- python310Packages.pynvim.dist
-- python311Packages.pynvim
-- python311Packages.pynvim-pp
-- python311Packages.pynvim-pp.dist
-- python311Packages.pynvim.dist
-- ranger
-- ranger.dist
-- termpdfpy
-- termpdfpy.dist
-- vimPlugins.sved
-- vimPluginsUpdater
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272420
+base-commit: f2843282893b79bf0ef747f4c75f958af08608d9

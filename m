@@ -1,72 +1,50 @@
-From: "Manuel Frischknecht" <manuel.frischknecht@gmail.com>
+From: "RRvW" <RRvW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python-qt: 3.3.0 -> 3.4.2
-Date: Wed, 06 Dec 2023 23:11:25 +0000
-Message-ID: <272571.patch.2a2327f5085a@nixpkgs.nixlore.dev>
-In-Reply-To: <272571@nixpkgs.nixlore.dev>
-References: <272571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Release 23.05] vaultwarden: Add VW_VERSION env to fix version detection
+Date: Wed, 06 Dec 2023 23:25:43 +0000
+Message-ID: <272572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272571/commits/2a2327f5085a2e22b85a0e52e5834cc3c5afb9ea
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272572
+X-GitHub-Login: RRvW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python-qt` v. 3.3.0 wasn't compatible with Python 3.11 yet
-(it contained include statements for header files that were
-removed by 3.11 [1] and used a python tuple field that was
-replaced through a dedicated getter function [2]).
+At build time, vaultwarden looks at the VW_VERSION env variable to embed it's own version string. When this is unset, it still compiles, but responds with "null" as version info under `/api/config`, which leads to issues like https://github.com/dani-garcia/vaultwarden/discussions/3996, where the (mobile) clients crash, or https://github.com/NixOS/nixpkgs/issues/216409
 
-Switching to version 3.4.2 also means we can remove the
-`remove-unneeded-pydebug-include.patch`, as it has since
-been merged.
+Under Nix, this variable is unset, so this commit properly forces it.
 
-[1]: https://docs.python.org/3.11/whatsnew/3.11.html
+Note that this only affects vaultwarden <1.30, as present in NixOS 23.05. With the newer versions, the version is hardcoded:
+https://github.com/dani-garcia/vaultwarden/commit/cb4b683dcd51eff4508bcf50e34d657b8d2225d4#diff-0c15871c114078d2cdd4a58dc463a77a055ab8ae4ef41583685afcc4aa062e45R202
+Therefore this fix is only applicable to NixOS 23.05
 
-> The non-limited API files cellobject.h, classobject.h, code.h, context.h,
-> funcobject.h, genobject.h and longintrepr.h have been moved to the Include/cpython
-> directory. Moreover, the eval.h header file was removed. These files must not be
-> included directly, as they are already included in Python.h: Include Files.
-> If they have been included directly, consider including Python.h instead.
+## Description of changes
 
-[2]: https://github.com/python/cpython/issues/94936#issuecomment-1206497729
+vaultwarden: set VW_VERSION
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/python-qt/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/development/libraries/python-qt/default.nix b/pkgs/development/libraries/python-qt/default.nix
-index f0b7c8478e08..d238b8137d33 100644
---- a/pkgs/development/libraries/python-qt/default.nix
-+++ b/pkgs/development/libraries/python-qt/default.nix
-@@ -4,28 +4,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "python-qt";
--  version = "3.3.0";
-+  version = "3.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "MeVisLab";
-     repo = "pythonqt";
-     rev = "v${version}";
--    hash = "sha256-zbQ6X4Q2/QChaw3GAz/aVBj2JjWEz52YuPuHbBz935k=";
-+    hash = "sha256-xJYOD07ACOKtY3psmfHNSCjm6t0fr8JU9CrL0w5P5G0=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "remove-unneeded-pydebug-include.patch";
--      url = "https://github.com/MeVisLab/pythonqt/commit/a93104dea4d9c79351276ec963e931ca617625ec.patch";
--      includes = [ "src/PythonQt.cpp" ];
--      hash = "sha256-Tc4+6dIdvrda/z3Nz1s9Xz+ZWJLV2BQh8i552UynSI0=";
--    })
--  ];
--
-   # https://github.com/CsoundQt/CsoundQt/blob/develop/BUILDING.md#pythonqt
-   postPatch = ''
-     substituteInPlace build/python.prf \
--      --replace "unix:PYTHON_VERSION=2.7" "unix:PYTHON_VERSION=${python.pythonVersion}"
-+      --replace "PYTHON_VERSION=2.7" "PYTHON_VERSION=${python.pythonVersion}"
-   '';
- 
-   hardeningDisable = [ "all" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/272572
+base-commit: 0561103cedb11e7554cf34cea81e5f5d578a4753

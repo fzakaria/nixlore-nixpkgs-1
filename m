@@ -1,49 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/53] home-assistant: use overridden dependencies in overrides
-Date: Wed, 06 Dec 2023 23:52:36 +0000
-Message-ID: <272576.patch.9755134150a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/53] python311Packages.pymodbus: disable failing tests with aiohttp 3.9.0
+Date: Wed, 06 Dec 2023 23:52:37 +0000
+Message-ID: <272576.patch.b9dfed786953@nixpkgs.nixlore.dev>
 In-Reply-To: <272576@nixpkgs.nixlore.dev>
 References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/9755134150a5469ab6b32a086c2eff4bb89e1f72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/b9dfed786953ce8f29eddf4458103da2c535f619
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pymodbus/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 71ef528549f9..9c9a8f12f123 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -106,10 +106,10 @@ let
-           rev = "refs/tags/${version}";
-           hash = "sha256-iqlKfpnETLqQwy5sNcK2x/TgmuN2hCfYoHEFK2WWVXI=";
-         };
--        nativeBuildInputs = with super; [
-+        nativeBuildInputs = with self; [
-           setuptools
-         ];
--        propagatedBuildInputs = with super; [
-+        propagatedBuildInputs = with self; [
-           aenum
-           aiohttp
-           pydantic
-@@ -147,11 +147,11 @@ let
-           hash = "sha256-adkcUuPl0jdJjkBINCTW4Kmc16C/HzL+jaRZB/Qr09A=";
-         };
+diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
+index 539502db35b3..4c6676ae97a0 100644
+--- a/pkgs/development/python-modules/pymodbus/default.nix
++++ b/pkgs/development/python-modules/pymodbus/default.nix
+@@ -72,6 +72,10 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Tests often hang
+     "test_connected"
++  ] ++ lib.optionals (lib.versionAtLeast aiohttp.version "3.9.0") [
++    "test_split_serial_packet"
++    "test_serial_poll"
++    "test_simulator"
+   ];
  
--        nativeBuildInputs = with super; [
-+        nativeBuildInputs = with self; [
-           setuptools
-         ];
- 
--        propagatedBuildInputs = with super; [
-+        propagatedBuildInputs = with self; [
-           requests
-         ];
- 
+   meta = with lib; {

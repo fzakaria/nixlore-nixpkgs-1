@@ -1,65 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/53] python311Packages.pytraccar: clean-up
-Date: Wed, 06 Dec 2023 23:52:02 +0000
-Message-ID: <272576.patch.ba352f0b2df9@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/53] python311Packages.pytrafikverket: 0.3.8 -> 0.3.9.1
+Date: Wed, 06 Dec 2023 23:52:03 +0000
+Message-ID: <272576.patch.1c9eab8fe140@nixpkgs.nixlore.dev>
 In-Reply-To: <272576@nixpkgs.nixlore.dev>
 References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/ba352f0b2df9edc3133807e4ddd954f0c1b63b5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/1c9eab8fe140f0ea0b03862210f0b8d72c8fc1d6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog:
+- https://github.com/endor-force/pytrafikverket/releases/tag/0.3.9
+- https://github.com/endor-force/pytrafikverket/releases/tag/0.3.9.1
 ---
- pkgs/development/python-modules/pytraccar/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ .../python-modules/pytrafikverket/default.nix       | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytraccar/default.nix b/pkgs/development/python-modules/pytraccar/default.nix
-index 3a31942cb0e8..e622eeba73f6 100644
---- a/pkgs/development/python-modules/pytraccar/default.nix
-+++ b/pkgs/development/python-modules/pytraccar/default.nix
-@@ -4,7 +4,6 @@
+diff --git a/pkgs/development/python-modules/pytrafikverket/default.nix b/pkgs/development/python-modules/pytrafikverket/default.nix
+index 20b08ebd4431..c1c195fd5013 100644
+--- a/pkgs/development/python-modules/pytrafikverket/default.nix
++++ b/pkgs/development/python-modules/pytrafikverket/default.nix
+@@ -2,26 +2,29 @@
  , buildPythonPackage
- , fetchFromGitHub
- , poetry-core
--, pydantic
- , pytestCheckHook
- , pytest-asyncio
+ , fetchPypi
+ , aiohttp
+-, async-timeout
+ , lxml
  , pythonOlder
-@@ -13,14 +12,14 @@
++, setuptools
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pytraccar";
-   version = "2.0.0";
--  format = "pyproject";
+   pname = "pytrafikverket";
+-  version = "0.3.8";
+-  format = "setuptools";
++  version = "0.3.9.1";
 +  pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.11";
+   disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "ludeeus";
--    repo = pname;
--    rev = version;
-+    repo = "pytraccar";
-+    rev = "refs/tags/${version}";
-     hash = "sha256-7QGgI+DDYbordBx4LbtCvPWyEh6ur2RrSKMuDlwRlTo=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-3p2tKFuzgl+VFRRXV66MRgcL1XS8xxDqMOUZw+Ql/5E=";
++    hash = "sha256-F0BMpZVzSK0i+tdvN//KZQqgxFrfLf0SCNztKCs6BYQ=";
    };
  
-@@ -30,7 +29,6 @@ buildPythonPackage rec {
- 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
    propagatedBuildInputs = [
      aiohttp
--    pydantic
+-    async-timeout
+     lxml
    ];
  
-   nativeCheckInputs = [
-@@ -56,6 +54,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library to handle device information from Traccar";
-     homepage = "https://github.com/ludeeus/pytraccar";
-+    changelog = "https://github.com/ludeeus/pytraccar/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };

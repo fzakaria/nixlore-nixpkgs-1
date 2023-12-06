@@ -1,23 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Electron updates
-Date: Wed, 06 Dec 2023 20:42:31 +0000
-Message-ID: <271677.rc1417955849@nixpkgs.nixlore.dev>
-In-Reply-To: <271677.rc1417189161@nixpkgs.nixlore.dev>
-References: <271677@nixpkgs.nixlore.dev> <271677.rc1417189161@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 20:52:32 +0000
+Message-ID: <271677.c1843672101@nixpkgs.nixlore.dev>
+In-Reply-To: <271677@nixpkgs.nixlore.dev>
+References: <271677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271677#discussion_r1417955849
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271677#issuecomment-1843672101
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18488,9 +18488,10 @@ with pkgs;
->    electron_22 = electron_22-bin;
->    electron_23 = electron_23-bin;
->    electron_24 = electron_24-bin;
-> -  electron_25 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_25 then electron-source.electron_25 else electron_25-bin;
-> +  electron_25 = electron_25-bin;
+That's perfectly fine.
 
-According to https://endoflife.date/electron Electron 25 won't be EOL before January 2.
+I just thought of some sort of coordination chat because of how dependent `electron` is on the `chromium` derivation.
+
+It honestly slightly unsettles me how much but oh well.
+It makes sense, don't get me wrong.
+
+But it does have a couple of downsides from `chromium`'s perspective.
+
+Fun fact: I am technically a chromium maintainer, but don't use `chromium` (nor `ungoogled-chromium`) either 🫠
+
+---
+
+Are you fine with me merging this PR, or is there anything left blocking?

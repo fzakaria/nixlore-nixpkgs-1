@@ -1,52 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] presenterm: enable image support
-Date: Wed, 06 Dec 2023 09:29:48 +0000
-Message-ID: <272441.patch.eab201d80de3@nixpkgs.nixlore.dev>
-In-Reply-To: <272441@nixpkgs.nixlore.dev>
-References: <272441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] abracadabra: 2.2.4 -> 2.3.1
+Date: Wed, 06 Dec 2023 09:34:36 +0000
+Message-ID: <272351.rc1416996907@nixpkgs.nixlore.dev>
+In-Reply-To: <272351.rc1416292460@nixpkgs.nixlore.dev>
+References: <272351@nixpkgs.nixlore.dev> <272351.rc1416292460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272441/commits/eab201d80de3b43d080a2a63baaf238af232ecf8
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272351#discussion_r1416996907
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/presenterm/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/radio/abracadabra/default.nix b/pkgs/applications/radio/abracadabra/default.nix
+> @@ -6,13 +6,13 @@
+> [...]
+> +  version = "2.3.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "KejPi";
+>      repo = "AbracaDABra";
+>      rev = "v${version}";
+> -    sha256 = "sha256-gpZ6ckV//fhDlpAqmMwL4XNXX7xFmGi58fkOC4oRcDM=";
+> +    sha256 = "sha256-HRwgtNCrEzo6uXNJHG3PwpBAXVTppYUTmiwKWi3reho=";
 
-diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
-index df5342311cd1..47440166c915 100644
---- a/pkgs/by-name/pr/presenterm/package.nix
-+++ b/pkgs/by-name/pr/presenterm/package.nix
-@@ -1,4 +1,8 @@
--{ lib, fetchFromGitHub, rustPlatform }:
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
-+, libsixel
-+}:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "presenterm";
-@@ -7,12 +11,18 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "mfontanini";
-     repo = "presenterm";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-uwLVg/bURz2jLAQZgLujDR2Zewu5pcE9bwEBg/DQ4Iw=";
-   };
- 
-+  buildInputs = [
-+    libsixel
-+  ];
-+
-   cargoHash = "sha256-tEgXqvSyScO/J/56ykCda3ERrTDQj5jCxlMEDof/fCA=";
- 
-+  buildFeatures = [ "sixel" ];
-+
-   # Skip test that currently doesn't work
-   checkFlags = [ "--skip=execute::test::shell_code_execution" ];
- 
+`grep -R 'sha256 = "sha256-' pkgs  | wc -l` yields 7356 results. My point is that it simply should be done with one big search-and-replace at some point.

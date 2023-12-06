@@ -1,19 +1,24 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdrop: init at 0.2.4
-Date: Wed, 06 Dec 2023 06:33:53 +0000
-Message-ID: <271613.r1766749372@nixpkgs.nixlore.dev>
-In-Reply-To: <271613@nixpkgs.nixlore.dev>
-References: <271613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.z3-solver: rename from z3
+Date: Wed, 06 Dec 2023 07:20:46 +0000
+Message-ID: <271924.c1842226695@nixpkgs.nixlore.dev>
+In-Reply-To: <271924@nixpkgs.nixlore.dev>
+References: <271924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271613#pullrequestreview-1766749372
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271924#issuecomment-1842226695
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I found more files that need to be switched.
 
-Now we wait for OfBorg 🙂
+```
+pkgs/development/compilers/solc/default.nix
+pkgs/development/python-modules/qiskit-terra/default.nix
+pkgs/tools/security/amoco/default.nix
+```
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+`z3` is too short and hard to find.
+I wish there were a command to find the reverse dependencies.

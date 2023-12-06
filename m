@@ -1,37 +1,15 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "StarkZarn" <StarkZarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] nixos/esphome: fix bwrap
-Date: Wed, 06 Dec 2023 23:39:48 +0000
-Message-ID: <272575.patch.9e10159781ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] Merge pull request #271003 from NixOS/backport-270519-to-release-23.11
+Date: Wed, 06 Dec 2023 23:39:49 +0000
+Message-ID: <272575.patch.2d53a8e17d0b@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/9e10159781ff61299a984b1fad90b6f002d18b98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/2d53a8e17d0b3eb1084b2965accde9ca8150e834
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9f563e21ac4dfb62ca57ff5b5893e86e497cfd72)
----
- nixos/modules/services/home-automation/esphome.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/home-automation/esphome.nix b/nixos/modules/services/home-automation/esphome.nix
-index 080c8876382f..5827c75b5286 100644
---- a/nixos/modules/services/home-automation/esphome.nix
-+++ b/nixos/modules/services/home-automation/esphome.nix
-@@ -107,10 +107,10 @@ in
-         ProtectClock = true;
-         ProtectControlGroups = true;
-         ProtectHome = true;
--        ProtectHostname = true;
--        ProtectKernelLogs = true;
-+        ProtectHostname = false; # breaks bwrap
-+        ProtectKernelLogs = false; # breaks bwrap
-         ProtectKernelModules = true;
--        ProtectKernelTunables = true;
-+        ProtectKernelTunables = false; # breaks bwrap
-         ProtectProc = "invisible";
-         ProcSubset = "all"; # Using "pid" breaks bwrap
-         ProtectSystem = "strict";
+[nixlore: commit 2d53a8e17d0b3eb1084b2965accde9ca8150e834 is a merge and has no patch of its own.]

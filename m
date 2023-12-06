@@ -1,42 +1,22 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.1.127 -> 0.1.131
-Date: Wed, 06 Dec 2023 11:48:58 +0000
-Message-ID: <272457.patch.c79b2552db87@nixpkgs.nixlore.dev>
-In-Reply-To: <272457@nixpkgs.nixlore.dev>
-References: <272457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Adds support for `aarch64-linux`
+Date: Wed, 06 Dec 2023 11:49:32 +0000
+Message-ID: <272432.rc1417160378@nixpkgs.nixlore.dev>
+In-Reply-To: <272432.rc1416967819@nixpkgs.nixlore.dev>
+References: <272432@nixpkgs.nixlore.dev> <272432.rc1416967819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272457/commits/c79b2552db87a226a3a7e5be50d590900e15067f
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272432#discussion_r1417160378
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+> @@ -1,12 +1,23 @@
+> -{ callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
+> -  signal-desktop = {
+> +{ callPackage, stdenv }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
+> +  signal-desktop-aarch64 = rec {
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 862b7279f7e6..b9d804cf3a71 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.1.127";
-+  version = "0.1.131";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-ho2dbuejQWU7K4j107fV4Lf5r3grsePifaE+HbRdCys=";
-+    hash = "sha256-q24QQExHsIUkMQBhIdYN9ra6tSPfB21SxXnZzVJIpJk=";
-   };
- 
--  vendorHash = "sha256-qo1P2PSiWco3oKqKOCmCuM6QOz6a9ov2d2MpggBU4N8=";
-+  vendorHash = "sha256-UHG0pUJzA3I8uBbll+4fEpwpEvNBxoQYKr8wuupc8NQ=";
- 
-   subPackages = [ "." ];
- 
+So just one `version-aarch64` and one `version`? And then depending on the target architecture I choose which version to use? So basically what I have done before, but just two separate version variables?

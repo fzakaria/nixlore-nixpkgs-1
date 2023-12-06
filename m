@@ -1,33 +1,51 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.openai-triton: 2.0.0 -> 2.1.0
-Date: Wed, 06 Dec 2023 21:09:32 +0000
-Message-ID: <272364.c1843694716@nixpkgs.nixlore.dev>
-In-Reply-To: <272364@nixpkgs.nixlore.dev>
-References: <272364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] invidious: unstable-2023-11-21 -> unstable-2023-12-06
+Date: Wed, 06 Dec 2023 21:10:36 +0000
+Message-ID: <272546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272364#issuecomment-1843694716
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272546
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous run was with a rebase on master. Current branch:
+## Description of changes
 
-```
-❯ nix build --impure --expr 'with import (builtins.getFlake github:tfmoraes/nixpkgs/triton_2.1.0) { config = { cudaSupport = true; cudaCapabilities = [ "8.6" ]; allowUnfree = true; }; }; python3Packages.torch'
-...
-error: builder for '/nix/store/hvz0vfqk9j9agr2hj8bjk5ijvfx5a24f-python3.11-triton-2.1.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > patching file lib/Conversion/TritonGPUToLLVM/TritonGPUToLLVMPass.cpp
-       > patching file lib/Dialect/TritonGPU/Transforms/AccelerateMatmul.cpp
-       > patching file lib/Dialect/TritonGPU/Transforms/OptimizeDotOperands.cpp
-       > patching file lib/Dialect/TritonGPU/Transforms/Pipeline.cpp
-       > patching file python/test/unit/operators/test_matmul.py
-       > patching file test/TritonGPU/dot-operands.mlir
-       > patching file unittest/Dialect/TritonGPU/SwizzleTest.cpp
-       > substituteStream(): WARNING: pattern 'add_subdirectory(FileCheck)' doesn't match anything in file 'bin/CMakeLists.txt'
-       > substitute(): ERROR: file 'python/triton/compiler.py' does not exist
-       > /nix/store/wr08yanv2bjrphhi5aai12hf2qz5kvic-stdenv-linux/setup: line 131: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/hvz0vfqk9j9agr2hj8bjk5ijvfx5a24f-python3.11-triton-2.1.0.drv'
-```
+Update `invidious`.
+
+cc @sbruder @infinisil
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272546
+base-commit: ec1bb8495034086a7ddda26aefc0302feb08f510

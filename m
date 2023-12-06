@@ -1,62 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/53] python311Packages.bellows: 0.36.8 -> 0.37.1
-Date: Wed, 06 Dec 2023 23:52:15 +0000
-Message-ID: <272576.patch.c53f1ab31470@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/53] python311Packages.universal-silabs-flasher: 0.0.14 -> 0.0.15
+Date: Wed, 06 Dec 2023 23:52:16 +0000
+Message-ID: <272576.patch.a32700ea6769@nixpkgs.nixlore.dev>
 In-Reply-To: <272576@nixpkgs.nixlore.dev>
 References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/c53f1ab3147020d60cf747cc62d168f41027543b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/a32700ea6769eb0e3d1d250d0f4484bbc44df361
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/bellows/releases/tag/0.37.1
+https://github.com/NabuCasa/universal-silabs-flasher/releases/tag/v0.0.15
 ---
- .../python-modules/bellows/default.nix          | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ .../python-modules/universal-silabs-flasher/default.nix  | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 846b58a677b8..03ebff7aea5f 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -9,14 +9,15 @@
- , pytest-timeout
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- , voluptuous
- , zigpy
- }:
+diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
+index 420b9f078c15..3872cd5ce2a5 100644
+--- a/pkgs/development/python-modules/universal-silabs-flasher/default.nix
++++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
+@@ -6,7 +6,6 @@
+ # build-system
+ , setuptools
+ , setuptools-git-versioning
+-, wheel
+ 
+ # dependencies
+ , async-timeout
+@@ -27,20 +26,19 @@
  
  buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.36.8";
--  format = "setuptools";
-+  version = "0.37.1";
+   pname = "universal-silabs-flasher";
+-  version = "0.0.14";
+-  format = "pyproject";
++  version = "0.0.15";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-@@ -24,9 +25,19 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "bellows";
-     rev = "refs/tags/${version}";
--    hash = "sha256-+p3As+fi6mw9i5q2klFTM9QQ2JoQarwrphc6tB6C94M=";
-+    hash = "sha256-JkaCM9XOdGZE9/C2BUV3g9QL5+k/HlVYd4WsAMS2mgk=";
+   src = fetchFromGitHub {
+     owner = "NabuCasa";
+     repo = "universal-silabs-flasher";
+     rev = "v${version}";
+-    hash = "sha256-0c9b571gJXFOAe5ct8O/qy7D6rDosmBHDYEv6odLQ2s=";
++    hash = "sha256-5hA1i2XzKzQDRrZfOaA6I3X7hU+nSd7HpcHHNIzZO7g=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace '"setuptools-git-versioning<2"' "" \
-+      --replace 'dynamic = ["version"]' 'version = "${version}"'
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
+   nativeBuildInputs = [
+     setuptools
+     setuptools-git-versioning
+-    wheel
+   ];
+ 
    propagatedBuildInputs = [
-     click
-     click-log
+@@ -65,6 +63,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "universal_silabs_flasher" ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/NabuCasa/universal-silabs-flasher/releases/tag/v${version}";
+     description = "Flashes Silicon Labs radios running EmberZNet or CPC multi-pan firmware";
+     homepage = "https://github.com/NabuCasa/universal-silabs-flasher";
+     license = licenses.gpl3Only;

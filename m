@@ -1,17 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: caddy: setting configFile doesn't work
-Date: Wed, 06 Dec 2023 20:40:04 +0000
-Message-ID: <272532.c1843655941@nixpkgs.nixlore.dev>
-In-Reply-To: <272532@nixpkgs.nixlore.dev>
-References: <272532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] napi-rs-cli: 2.12.0 -> 2.17.0
+Date: Wed, 06 Dec 2023 20:43:57 +0000
+Message-ID: <272524.c1843660971@nixpkgs.nixlore.dev>
+In-Reply-To: <272524@nixpkgs.nixlore.dev>
+References: <272524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272532#issuecomment-1843655941
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272524#issuecomment-1843660971
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried with `pkgs.writeTextFile` too, it doesn't work. I extended `nixosTests.caddy` with an example (at least I think I did), and it fails.
+Result of `nixpkgs-review pr 272524` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It's pushed to https://github.com/flokli/nixpkgs/tree/caddy-regression-test, if someone does a PR fixing the issue feel free to cherry-pick it in ;-)
+  5 packages built:
+
+- matrix-appservice-slack
+- matrix-sdk-crypto-nodejs
+- matrix-sdk-crypto-nodejs-0_1_0-beta_3
+- mjolnir
+- napi-rs-cli

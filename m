@@ -1,22 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: init at 0.32.0
-Date: Wed, 06 Dec 2023 08:42:55 +0000
-Message-ID: <265288.rc1416928357@nixpkgs.nixlore.dev>
-In-Reply-To: <265288.rc1416234887@nixpkgs.nixlore.dev>
-References: <265288@nixpkgs.nixlore.dev> <265288.rc1416234887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use pypa/build to build setuptools projects
+Date: Wed, 06 Dec 2023 20:09:30 +0000
+Message-ID: <265291.c1843614302@nixpkgs.nixlore.dev>
+In-Reply-To: <265291@nixpkgs.nixlore.dev>
+References: <265291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265288#discussion_r1416928357
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265291#issuecomment-1843614302
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5694,6 +5694,8 @@ with pkgs;
->  
->    hyprshade = python311Packages.callPackage ../applications/window-managers/hyprwm/hyprshade { };
->  
-> +  hyprlandPlugins = recurseIntoAttrs (callPackage ../application/window-managers/hyprwm/hyprland/plugins.nix { });
-
-good catch fixed
+https://github.com/NixOS/nixpkgs/pull/271597#issuecomment-1843603739 is a better idea.

@@ -1,27 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treecat: init at 1.0.2-unstable-2023-11-28
-Date: Wed, 06 Dec 2023 01:50:40 +0000
-Message-ID: <271013.rc1416544079@nixpkgs.nixlore.dev>
-In-Reply-To: <271013.patch.7ac8a22e971e@nixpkgs.nixlore.dev>
-References: <271013@nixpkgs.nixlore.dev> <271013.patch.7ac8a22e971e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klog-time-tracker: init at 6.2
+Date: Wed, 06 Dec 2023 01:52:28 +0000
+Message-ID: <270583.r1766468219@nixpkgs.nixlore.dev>
+In-Reply-To: <270583@nixpkgs.nixlore.dev>
+References: <270583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271013#discussion_r1416544079
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270583#pullrequestreview-1766468219
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/treecat/package.nix b/pkgs/by-name/tr/treecat/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +
-> +  preBuild = ''
-> +    HARECACHE="$(mktemp -d)"
-> +    export HARECACHE
-> +    export PREFIX="${builtins.placeholder "out"}"
-> +  '';
-> +
-> +  # Until #269767 is merged, we cannot make use of treecat's build framework: haredo.
+Approved.
 
-should be merged soon :)
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

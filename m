@@ -1,15 +1,297 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Tue, 05 Dec 2023 21:47:57 +0000
-Message-ID: <269551.c1841669049@nixpkgs.nixlore.dev>
-In-Reply-To: <269551@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] safeeyes: use the installed share files
+Date: Wed, 06 Dec 2023 00:16:25 +0000
+Message-ID: <269445.c1841863941@nixpkgs.nixlore.dev>
+In-Reply-To: <269445@nixpkgs.nixlore.dev>
+References: <269445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1841669049
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269445#issuecomment-1841863941
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, ok. I missed some of the nuance of what you were asking. You didn't want me to write a full guide, just put this text, largely unmodified, on nix.dev, in a location whose primary purpose is to be a landing point for people encountering this error.
+`diff <(fd . result | sort) <(fd . results/safeeyes | sd 'results/safeeyes' 'result' | sd -s python3.11 python3.10 | sd 311 310 | sort)`
+```diff
+--- /dev/fd/63	2023-12-06 01:14:24.368556927 +0100
++++ /dev/fd/62	2023-12-06 01:14:24.369556913 +0100
+@@ -3,57 +3,14 @@
+ result/lib/
+ result/lib/python3.10/
+ result/lib/python3.10/site-packages/
+-result/lib/python3.10/site-packages/nix/
+-result/lib/python3.10/site-packages/nix/store/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/applications/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/applications/safeeyes.desktop
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/128x128/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/128x128/apps/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/128x128/apps/safeeyes.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/16x16/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/16x16/apps/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/16x16/apps/safeeyes.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/16x16/status/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/16x16/status/safeeyes_disabled.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/16x16/status/safeeyes_enabled.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/16x16/status/safeeyes_timer.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/24x24/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/24x24/apps/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/24x24/apps/safeeyes.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/24x24/status/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/24x24/status/safeeyes_disabled.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/24x24/status/safeeyes_enabled.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/24x24/status/safeeyes_timer.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/32x32/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/32x32/apps/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/32x32/apps/safeeyes.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/32x32/status/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/32x32/status/safeeyes_disabled.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/32x32/status/safeeyes_enabled.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/48x48/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/48x48/apps/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/48x48/apps/safeeyes.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/48x48/status/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/48x48/status/safeeyes_disabled.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/48x48/status/safeeyes_enabled.png
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/64x64/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/64x64/apps/
+-result/lib/python3.10/site-packages/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/share/icons/hicolor/64x64/apps/safeeyes.png
+ result/lib/python3.10/site-packages/safeeyes/
+-result/lib/python3.10/site-packages/safeeyes-2.1.5.dist-info/
+-result/lib/python3.10/site-packages/safeeyes-2.1.5.dist-info/direct_url.json
+-result/lib/python3.10/site-packages/safeeyes-2.1.5.dist-info/entry_points.txt
+-result/lib/python3.10/site-packages/safeeyes-2.1.5.dist-info/INSTALLER
+-result/lib/python3.10/site-packages/safeeyes-2.1.5.dist-info/LICENSE
+-result/lib/python3.10/site-packages/safeeyes-2.1.5.dist-info/METADATA
+-result/lib/python3.10/site-packages/safeeyes-2.1.5.dist-info/RECORD
+-result/lib/python3.10/site-packages/safeeyes-2.1.5.dist-info/REQUESTED
+-result/lib/python3.10/site-packages/safeeyes-2.1.5.dist-info/top_level.txt
+-result/lib/python3.10/site-packages/safeeyes-2.1.5.dist-info/WHEEL
++result/lib/python3.10/site-packages/safeeyes-2.1.6.dist-info/
++result/lib/python3.10/site-packages/safeeyes-2.1.6.dist-info/entry_points.txt
++result/lib/python3.10/site-packages/safeeyes-2.1.6.dist-info/LICENSE
++result/lib/python3.10/site-packages/safeeyes-2.1.6.dist-info/METADATA
++result/lib/python3.10/site-packages/safeeyes-2.1.6.dist-info/RECORD
++result/lib/python3.10/site-packages/safeeyes-2.1.6.dist-info/top_level.txt
++result/lib/python3.10/site-packages/safeeyes-2.1.6.dist-info/WHEEL
+ result/lib/python3.10/site-packages/safeeyes/config/
+ result/lib/python3.10/site-packages/safeeyes/config/locale/
+ result/lib/python3.10/site-packages/safeeyes/config/locale/ar/
+@@ -245,37 +202,38 @@
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/128x128/
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/128x128/apps/
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/128x128/apps/safeeyes.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/128x128/apps/io.github.slgobinath.SafeEyes.png
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/16x16/
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/16x16/apps/
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/16x16/apps/safeeyes.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/16x16/apps/io.github.slgobinath.SafeEyes.png
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/16x16/status/
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/16x16/status/safeeyes_disabled.png
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/16x16/status/safeeyes_enabled.png
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/16x16/status/safeeyes_timer.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/16x16/status/io.github.slgobinath.SafeEyes-disabled.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/16x16/status/io.github.slgobinath.SafeEyes-enabled.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/16x16/status/io.github.slgobinath.SafeEyes-timer.png
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/24x24/
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/24x24/apps/
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/24x24/apps/safeeyes.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/24x24/apps/io.github.slgobinath.SafeEyes.png
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/24x24/status/
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/24x24/status/safeeyes_disabled.png
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/24x24/status/safeeyes_enabled.png
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/24x24/status/safeeyes_timer.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/24x24/status/io.github.slgobinath.SafeEyes-disabled.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/24x24/status/io.github.slgobinath.SafeEyes-enabled.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/24x24/status/io.github.slgobinath.SafeEyes-timer.png
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/32x32/
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/32x32/apps/
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/32x32/apps/safeeyes.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/32x32/apps/io.github.slgobinath.SafeEyes.png
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/32x32/status/
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/32x32/status/safeeyes_disabled.png
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/32x32/status/safeeyes_enabled.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/32x32/status/io.github.slgobinath.SafeEyes-disabled.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/32x32/status/io.github.slgobinath.SafeEyes-enabled.png
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/48x48/
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/48x48/apps/
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/48x48/apps/safeeyes.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/48x48/apps/io.github.slgobinath.SafeEyes.png
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/48x48/status/
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/48x48/status/safeeyes_disabled.png
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/48x48/status/safeeyes_enabled.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/48x48/status/io.github.slgobinath.SafeEyes-disabled.png
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/48x48/status/io.github.slgobinath.SafeEyes-enabled.png
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/64x64/
+ result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/64x64/apps/
+-result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/64x64/apps/safeeyes.png
+-result/lib/python3.10/site-packages/safeeyes/platform/safeeyes.desktop
++result/lib/python3.10/site-packages/safeeyes/platform/icons/hicolor/64x64/apps/io.github.slgobinath.SafeEyes.png
++result/lib/python3.10/site-packages/safeeyes/platform/io.github.slgobinath.SafeEyes.desktop
++result/lib/python3.10/site-packages/safeeyes/platform/io.github.slgobinath.SafeEyes.metainfo.xml
+ result/lib/python3.10/site-packages/safeeyes/plugin_manager.py
+ result/lib/python3.10/site-packages/safeeyes/plugins/
+ result/lib/python3.10/site-packages/safeeyes/plugins/audiblealert/
+@@ -283,6 +241,7 @@
+ result/lib/python3.10/site-packages/safeeyes/plugins/audiblealert/icon.png
+ result/lib/python3.10/site-packages/safeeyes/plugins/audiblealert/plugin.py
+ result/lib/python3.10/site-packages/safeeyes/plugins/audiblealert/__pycache__/
++result/lib/python3.10/site-packages/safeeyes/plugins/audiblealert/__pycache__/plugin.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/audiblealert/__pycache__/plugin.cpython-310.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/donotdisturb/
+ result/lib/python3.10/site-packages/safeeyes/plugins/donotdisturb/config.json
+@@ -290,7 +249,9 @@
+ result/lib/python3.10/site-packages/safeeyes/plugins/donotdisturb/icon.png
+ result/lib/python3.10/site-packages/safeeyes/plugins/donotdisturb/plugin.py
+ result/lib/python3.10/site-packages/safeeyes/plugins/donotdisturb/__pycache__/
++result/lib/python3.10/site-packages/safeeyes/plugins/donotdisturb/__pycache__/dependency_checker.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/donotdisturb/__pycache__/dependency_checker.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/plugins/donotdisturb/__pycache__/plugin.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/donotdisturb/__pycache__/plugin.cpython-310.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/healthstats/
+ result/lib/python3.10/site-packages/safeeyes/plugins/healthstats/config.json
+@@ -298,13 +259,16 @@
+ result/lib/python3.10/site-packages/safeeyes/plugins/healthstats/icon.png
+ result/lib/python3.10/site-packages/safeeyes/plugins/healthstats/plugin.py
+ result/lib/python3.10/site-packages/safeeyes/plugins/healthstats/__pycache__/
++result/lib/python3.10/site-packages/safeeyes/plugins/healthstats/__pycache__/dependency_checker.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/healthstats/__pycache__/dependency_checker.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/plugins/healthstats/__pycache__/plugin.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/healthstats/__pycache__/plugin.cpython-310.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/mediacontrol/
+ result/lib/python3.10/site-packages/safeeyes/plugins/mediacontrol/config.json
+ result/lib/python3.10/site-packages/safeeyes/plugins/mediacontrol/icon.png
+ result/lib/python3.10/site-packages/safeeyes/plugins/mediacontrol/plugin.py
+ result/lib/python3.10/site-packages/safeeyes/plugins/mediacontrol/__pycache__/
++result/lib/python3.10/site-packages/safeeyes/plugins/mediacontrol/__pycache__/plugin.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/mediacontrol/__pycache__/plugin.cpython-310.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/mediacontrol/resource/
+ result/lib/python3.10/site-packages/safeeyes/plugins/mediacontrol/resource/pause.png
+@@ -313,12 +277,14 @@
+ result/lib/python3.10/site-packages/safeeyes/plugins/notification/icon.png
+ result/lib/python3.10/site-packages/safeeyes/plugins/notification/plugin.py
+ result/lib/python3.10/site-packages/safeeyes/plugins/notification/__pycache__/
++result/lib/python3.10/site-packages/safeeyes/plugins/notification/__pycache__/plugin.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/notification/__pycache__/plugin.cpython-310.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/screensaver/
+ result/lib/python3.10/site-packages/safeeyes/plugins/screensaver/config.json
+ result/lib/python3.10/site-packages/safeeyes/plugins/screensaver/icon.png
+ result/lib/python3.10/site-packages/safeeyes/plugins/screensaver/plugin.py
+ result/lib/python3.10/site-packages/safeeyes/plugins/screensaver/__pycache__/
++result/lib/python3.10/site-packages/safeeyes/plugins/screensaver/__pycache__/plugin.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/screensaver/__pycache__/plugin.cpython-310.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/screensaver/resource/
+ result/lib/python3.10/site-packages/safeeyes/plugins/screensaver/resource/lock.png
+@@ -328,22 +294,33 @@
+ result/lib/python3.10/site-packages/safeeyes/plugins/smartpause/icon.png
+ result/lib/python3.10/site-packages/safeeyes/plugins/smartpause/plugin.py
+ result/lib/python3.10/site-packages/safeeyes/plugins/smartpause/__pycache__/
++result/lib/python3.10/site-packages/safeeyes/plugins/smartpause/__pycache__/dependency_checker.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/smartpause/__pycache__/dependency_checker.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/plugins/smartpause/__pycache__/plugin.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/smartpause/__pycache__/plugin.cpython-310.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/trayicon/
+ result/lib/python3.10/site-packages/safeeyes/plugins/trayicon/config.json
+ result/lib/python3.10/site-packages/safeeyes/plugins/trayicon/icon.png
+ result/lib/python3.10/site-packages/safeeyes/plugins/trayicon/plugin.py
+ result/lib/python3.10/site-packages/safeeyes/plugins/trayicon/__pycache__/
++result/lib/python3.10/site-packages/safeeyes/plugins/trayicon/__pycache__/plugin.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/plugins/trayicon/__pycache__/plugin.cpython-310.pyc
+ result/lib/python3.10/site-packages/safeeyes/__pycache__/
++result/lib/python3.10/site-packages/safeeyes/__pycache__/core.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/__pycache__/core.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/__pycache__/__init__.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/__pycache__/__init__.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/__pycache__/__main__.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/__pycache__/__main__.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/__pycache__/model.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/__pycache__/model.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/__pycache__/plugin_manager.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/__pycache__/plugin_manager.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/__pycache__/rpc.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/__pycache__/rpc.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/__pycache__/safeeyes.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/__pycache__/safeeyes.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/__pycache__/utility.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/__pycache__/utility.cpython-310.pyc
+ result/lib/python3.10/site-packages/safeeyes/resource/
+ result/lib/python3.10/site-packages/safeeyes/resource/ic_plugin.png
+@@ -357,9 +334,13 @@
+ result/lib/python3.10/site-packages/safeeyes/ui/break_screen.py
+ result/lib/python3.10/site-packages/safeeyes/ui/__init__.py
+ result/lib/python3.10/site-packages/safeeyes/ui/__pycache__/
++result/lib/python3.10/site-packages/safeeyes/ui/__pycache__/about_dialog.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/ui/__pycache__/about_dialog.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/ui/__pycache__/break_screen.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/ui/__pycache__/break_screen.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/ui/__pycache__/__init__.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/ui/__pycache__/__init__.cpython-310.pyc
++result/lib/python3.10/site-packages/safeeyes/ui/__pycache__/settings_dialog.cpython-310.opt-1.pyc
+ result/lib/python3.10/site-packages/safeeyes/ui/__pycache__/settings_dialog.cpython-310.pyc
+ result/lib/python3.10/site-packages/safeeyes/ui/settings_dialog.py
+ result/lib/python3.10/site-packages/safeeyes/utility.py
+@@ -367,38 +348,38 @@
+ result/nix-support/propagated-build-inputs
+ result/share/
+ result/share/applications/
+-result/share/applications/safeeyes.desktop
++result/share/applications/io.github.slgobinath.SafeEyes.desktop
+ result/share/icons/
+ result/share/icons/hicolor/
+ result/share/icons/hicolor/128x128/
+ result/share/icons/hicolor/128x128/apps/
+-result/share/icons/hicolor/128x128/apps/safeeyes.png
++result/share/icons/hicolor/128x128/apps/io.github.slgobinath.SafeEyes.png
+ result/share/icons/hicolor/16x16/
+ result/share/icons/hicolor/16x16/apps/
+-result/share/icons/hicolor/16x16/apps/safeeyes.png
++result/share/icons/hicolor/16x16/apps/io.github.slgobinath.SafeEyes.png
+ result/share/icons/hicolor/16x16/status/
+-result/share/icons/hicolor/16x16/status/safeeyes_disabled.png
+-result/share/icons/hicolor/16x16/status/safeeyes_enabled.png
+-result/share/icons/hicolor/16x16/status/safeeyes_timer.png
++result/share/icons/hicolor/16x16/status/io.github.slgobinath.SafeEyes-disabled.png
++result/share/icons/hicolor/16x16/status/io.github.slgobinath.SafeEyes-enabled.png
++result/share/icons/hicolor/16x16/status/io.github.slgobinath.SafeEyes-timer.png
+ result/share/icons/hicolor/24x24/
+ result/share/icons/hicolor/24x24/apps/
+-result/share/icons/hicolor/24x24/apps/safeeyes.png
++result/share/icons/hicolor/24x24/apps/io.github.slgobinath.SafeEyes.png
+ result/share/icons/hicolor/24x24/status/
+-result/share/icons/hicolor/24x24/status/safeeyes_disabled.png
+-result/share/icons/hicolor/24x24/status/safeeyes_enabled.png
+-result/share/icons/hicolor/24x24/status/safeeyes_timer.png
++result/share/icons/hicolor/24x24/status/io.github.slgobinath.SafeEyes-disabled.png
++result/share/icons/hicolor/24x24/status/io.github.slgobinath.SafeEyes-enabled.png
++result/share/icons/hicolor/24x24/status/io.github.slgobinath.SafeEyes-timer.png
+ result/share/icons/hicolor/32x32/
+ result/share/icons/hicolor/32x32/apps/
+-result/share/icons/hicolor/32x32/apps/safeeyes.png
++result/share/icons/hicolor/32x32/apps/io.github.slgobinath.SafeEyes.png
+ result/share/icons/hicolor/32x32/status/
+-result/share/icons/hicolor/32x32/status/safeeyes_disabled.png
+-result/share/icons/hicolor/32x32/status/safeeyes_enabled.png
++result/share/icons/hicolor/32x32/status/io.github.slgobinath.SafeEyes-disabled.png
++result/share/icons/hicolor/32x32/status/io.github.slgobinath.SafeEyes-enabled.png
+ result/share/icons/hicolor/48x48/
+ result/share/icons/hicolor/48x48/apps/
+-result/share/icons/hicolor/48x48/apps/safeeyes.png
++result/share/icons/hicolor/48x48/apps/io.github.slgobinath.SafeEyes.png
+ result/share/icons/hicolor/48x48/status/
+-result/share/icons/hicolor/48x48/status/safeeyes_disabled.png
+-result/share/icons/hicolor/48x48/status/safeeyes_enabled.png
++result/share/icons/hicolor/48x48/status/io.github.slgobinath.SafeEyes-disabled.png
++result/share/icons/hicolor/48x48/status/io.github.slgobinath.SafeEyes-enabled.png
+ result/share/icons/hicolor/64x64/
+ result/share/icons/hicolor/64x64/apps/
+-result/share/icons/hicolor/64x64/apps/safeeyes.png
++result/share/icons/hicolor/64x64/apps/io.github.slgobinath.SafeEyes.png
+```
+The `Icon` in the desktop entry properly points at `io.github.slgobinath.SafeEyes`, LGTM.
+
+Thanks!

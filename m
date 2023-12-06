@@ -1,60 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/53] python311Packages.pytrafikverket: 0.3.8 -> 0.3.9.1
-Date: Wed, 06 Dec 2023 23:52:03 +0000
-Message-ID: <272576.patch.1c9eab8fe140@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/53] python311Packages.restrictedpython: 6.2 -> 7.0
+Date: Wed, 06 Dec 2023 23:52:04 +0000
+Message-ID: <272576.patch.8780a38bcf74@nixpkgs.nixlore.dev>
 In-Reply-To: <272576@nixpkgs.nixlore.dev>
 References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/1c9eab8fe140f0ea0b03862210f0b8d72c8fc1d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/8780a38bcf742aa49833034b5e360fe96c4075d2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-- https://github.com/endor-force/pytrafikverket/releases/tag/0.3.9
-- https://github.com/endor-force/pytrafikverket/releases/tag/0.3.9.1
----
- .../python-modules/pytrafikverket/default.nix       | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Changelog: https://github.com/zopefoundation/RestrictedPython/blob/7.0/CHANGES.rst
 
-diff --git a/pkgs/development/python-modules/pytrafikverket/default.nix b/pkgs/development/python-modules/pytrafikverket/default.nix
-index 20b08ebd4431..c1c195fd5013 100644
---- a/pkgs/development/python-modules/pytrafikverket/default.nix
-+++ b/pkgs/development/python-modules/pytrafikverket/default.nix
-@@ -2,26 +2,29 @@
- , buildPythonPackage
- , fetchPypi
- , aiohttp
--, async-timeout
- , lxml
+Fixes: CVE-2023-37271, CVE-2023-41039
+---
+ .../python-modules/restrictedpython/default.nix       | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/restrictedpython/default.nix b/pkgs/development/python-modules/restrictedpython/default.nix
+index 875771d8f8c6..169e28773b42 100644
+--- a/pkgs/development/python-modules/restrictedpython/default.nix
++++ b/pkgs/development/python-modules/restrictedpython/default.nix
+@@ -5,21 +5,26 @@
+ , pytestCheckHook
+ , pythonAtLeast
  , pythonOlder
 +, setuptools
  }:
  
  buildPythonPackage rec {
-   pname = "pytrafikverket";
--  version = "0.3.8";
+   pname = "restrictedpython";
+-  version = "6.2";
 -  format = "setuptools";
-+  version = "0.3.9.1";
++  version = "7.0";
 +  pyproject = true;
  
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-3p2tKFuzgl+VFRRXV66MRgcL1XS8xxDqMOUZw+Ql/5E=";
-+    hash = "sha256-F0BMpZVzSK0i+tdvN//KZQqgxFrfLf0SCNztKCs6BYQ=";
+     pname = "RestrictedPython";
+     inherit version;
+-    hash = "sha256-23Prfjs5ZQ8NIdEMyN2pwOKYbmIclLDF3jL7De46CK8=";
++    hash = "sha256-U3BK+7w1D9yPskVEE2e+Zxyfg4CGkgGy6EUudPzj2xQ=";
    };
  
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
-   propagatedBuildInputs = [
-     aiohttp
--    async-timeout
-     lxml
-   ];
- 
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-mock

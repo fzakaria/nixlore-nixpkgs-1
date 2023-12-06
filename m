@@ -1,29 +1,15 @@
-From: "gaykitty" <gaykitty@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sc-im: make libxls optional as it appears unmaintied
-Date: Wed, 06 Dec 2023 10:28:55 +0000
-Message-ID: <272446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: fix runtime error on darwin
+Date: Wed, 06 Dec 2023 10:30:32 +0000
+Message-ID: <272294.merged.1701858632@nixpkgs.nixlore.dev>
+In-Reply-To: <272294@nixpkgs.nixlore.dev>
+References: <272294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272446
-X-GitHub-Login: gaykitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272294
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-libxls, one of the optional dependencies for sc-im has 6 open CVEs for arbitrary code execution, which were reported on github 5 months ago and the issue hasn't even been responded to. I think this dependency should be made optional and probably should not be included by default.
-
-### Notify maintainers
-
-@dotlambda 
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/272446
+Merged into master as 6f6376ecad3b1c7e31246cc8dae6d5efebcea5cf.

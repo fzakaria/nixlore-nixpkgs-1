@@ -1,39 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libsForQt5.qcoro: 0.9.0 -> 0.10.0
-Date: Wed, 06 Dec 2023 06:28:23 +0000
-Message-ID: <272417.patch.2bf5d1fa458f@nixpkgs.nixlore.dev>
-In-Reply-To: <272417@nixpkgs.nixlore.dev>
-References: <272417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensorflow: Add aarch64-linux CUDA hash
+Date: Wed, 06 Dec 2023 06:32:54 +0000
+Message-ID: <272167.merged.1701844374@nixpkgs.nixlore.dev>
+In-Reply-To: <272167@nixpkgs.nixlore.dev>
+References: <272167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272417/commits/2bf5d1fa458ffb3487dd230888e8cc0f37e76040
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272167
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danvratil/qcoro/compare/v0.9.0...v0.10.0
----
- pkgs/development/libraries/qcoro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/qcoro/default.nix b/pkgs/development/libraries/qcoro/default.nix
-index 96cf2cd6fc8e..e178dd5240d6 100644
---- a/pkgs/development/libraries/qcoro/default.nix
-+++ b/pkgs/development/libraries/qcoro/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qcoro";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "danvratil";
-     repo = "qcoro";
-     rev = "v${version}";
--    sha256 = "sha256-kf2W/WAZCpLkq1UIy7iZri4vNaqjGjotB/Xsb+byZV4=";
-+    sha256 = "sha256-C4k5ClsMwzxURAQBGV5WBwlRr5N0SvUMJobZ+ROT0EY=";
-   };
- 
-   outputs = [ "out" "dev" ];
+Merged into master as 9be1bd0d2cee4022fb960fe13eb46d949906a6bb.

@@ -1,38 +1,42 @@
-From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] libLAS: apply upstream patch to fix compile error
-Date: Wed, 06 Dec 2023 23:40:49 +0000
-Message-ID: <272575.patch.9e1f2c9baba6@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] vscode-extensions.devsense.composer-php-vscode: 1.36.13428 -> 1.41.14332
+Date: Wed, 06 Dec 2023 23:40:50 +0000
+Message-ID: <272575.patch.9436c2971c36@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/9e1f2c9baba6e5c4de288fddb723ea3fc7cfd097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/9436c2971c3649da23155f897729396d223ca3d1
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libLAS/libLAS/pull/151
-(cherry picked from commit 4cd6f5a826e22c0e87919fc56dec8f83e3aa9533)
+(cherry picked from commit 7f1a76173f5276fc44b6e3aaca2041eb49ddbec2)
 ---
- pkgs/development/libraries/libLAS/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/editors/vscode/extensions/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libLAS/default.nix b/pkgs/development/libraries/libLAS/default.nix
-index 7f2c12a9dea2..195f77d19231 100644
---- a/pkgs/development/libraries/libLAS/default.nix
-+++ b/pkgs/development/libraries/libLAS/default.nix
-@@ -25,6 +25,13 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/libLAS/libLAS/commit/0d3b8d75f371a6b7c605bbe5293091cb64a7e2d3.patch";
-       hash = "sha256-gtNIazR+l1h+Xef+4qQc7EVi+Nlht3F8CrwkINothtA=";
-     })
-+    # remove on update. fix compile error in apps/las2col.c
-+    # https://github.com/libLAS/libLAS/pull/151
-+    (fetchpatch {
-+      name = "fflush-x2-is-not-an-fsync.patch";
-+      url = "https://github.com/libLAS/libLAS/commit/e789d43df4500da0c12d2f6d3ac1d031ed835493.patch";
-+      hash = "sha256-0zI0NvOt9C5BPrfAbgU1N1kj3rZFB7rf0KRj7yemyWI=";
-+    })
-   ];
- 
-   nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 5f3366ebc1fe..4beabd02b916 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -969,15 +969,15 @@ let
+         mktplcRef = {
+           name = "composer-php-vscode";
+           publisher = "devsense";
+-          version = "1.36.13428";
+-          sha256 = "sha256-dzRuD0XBWU+xUtr86eN8zbZ6bVIq1BP0/EqgQG4JbvY=";
++          version = "1.41.14332";
++          sha256 = "sha256-qRgncn6u40Igd40OZShRHXqdgjFqRLNb0hPirwc+DoU=";
+         };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/DEVSENSE.composer-php-vscode/changelog";
+           description = "A visual studio code extension for full development integration for Composer, the PHP package manager.";
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=DEVSENSE.composer-php-vscode";
+           homepage = "https://github.com/DEVSENSE/phptools-docs";
+-          license = lib.licenses.asl20;
++          license = lib.licenses.unfree;
+           maintainers = [ lib.maintainers.drupol ];
+         };
+       };

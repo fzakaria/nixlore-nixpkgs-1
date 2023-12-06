@@ -1,48 +1,44 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] expr: 1.15.4 -> 1.15.5
-Date: Wed, 06 Dec 2023 23:39:33 +0000
-Message-ID: <272575.patch.0acfddb0eea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] zellij: 0.39.1 -> 0.39.2
+Date: Wed, 06 Dec 2023 23:39:34 +0000
+Message-ID: <272575.patch.63a781147b91@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/0acfddb0eea2a5ad1d90e9c6b1ca4ea282d4ddc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/63a781147b917ddbc131be0f4f3a5917407973b6
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/antonmedv/expr/compare/v1.15.4...v1.15.5
-
-Changelog: https://github.com/antonmedv/expr/releases/tag/v1.15.5
-(cherry picked from commit 96727dd4e1467072a8ce41eae5834f036b18f59c)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+(cherry picked from commit 0e1eccf34c43d125af2cedffd7383ad9445c9b77)
 ---
- pkgs/development/interpreters/expr/default.nix | 6 +++---
+ pkgs/tools/misc/zellij/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/expr/default.nix b/pkgs/development/interpreters/expr/default.nix
-index cda9cc7b78e8..da0cc15b52f6 100644
---- a/pkgs/development/interpreters/expr/default.nix
-+++ b/pkgs/development/interpreters/expr/default.nix
-@@ -5,18 +5,18 @@
+diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
+index 624fa1d15d5d..160bb2bab62d 100644
+--- a/pkgs/tools/misc/zellij/default.nix
++++ b/pkgs/tools/misc/zellij/default.nix
+@@ -16,16 +16,16 @@
  
- buildGoModule rec {
-   pname = "expr";
--  version = "1.15.4";
-+  version = "1.15.5";
+ rustPlatform.buildRustPackage rec {
+   pname = "zellij";
+-  version = "0.39.1";
++  version = "0.39.2";
  
    src = fetchFromGitHub {
-     owner = "antonmedv";
-     repo = "expr";
+     owner = "zellij-org";
+     repo = "zellij";
      rev = "v${version}";
--    hash = "sha256-x96I6HHhm3RIrlg1/KVCIbFkelazGt0H2nk8juUWjKg=";
-+    hash = "sha256-DIJBVL1HAZyD+K+vKnB1O2cZJkBu0R2xueDO1OUHq3I=";
+-    hash = "sha256-nT4P/ZlquJz48T8LCRQd5menL8vtGMBSUgZNJYx0Pn4=";
++    hash = "sha256-FSLbRfxSWY0a9H9iHT3oQ2SXwB70AwyH0Cm8sDZGaUk=";
    };
  
-   sourceRoot = "${src.name}/repl";
+-  cargoHash = "sha256-jp3FS+sEvQY0DtVPCkJjAZlEc2bJOiA20+Pdt//yat4=";
++  cargoHash = "sha256-a5dFtK5czOGqE6mKeeI0kkY2da1kS3IRZ1NTluZ9Syc=";
  
--  vendorHash = "sha256-ZVB6P0WdjyDK9OlEgKjR3D3IVBkDbDx9bOpLC/H2JLs=";
-+  vendorHash = "sha256-D4JdFY9OweTigT0NIKmBbxrHn5FoVsj/EU6c0y9aaDo=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+   nativeBuildInputs = [
+     mandown

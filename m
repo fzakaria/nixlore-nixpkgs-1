@@ -1,23 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Systemd netboot
-Date: Wed, 06 Dec 2023 16:45:25 +0000
-Message-ID: <270611.rc1417651648@nixpkgs.nixlore.dev>
-In-Reply-To: <270611@nixpkgs.nixlore.dev>
-References: <270611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskellPackages.csound-expression-dynamic: unbreak
+Date: Wed, 06 Dec 2023 16:52:22 +0000
+Message-ID: <270705.rc1417660485@nixpkgs.nixlore.dev>
+In-Reply-To: <270705.rc1413081184@nixpkgs.nixlore.dev>
+References: <270705@nixpkgs.nixlore.dev> <270705.rc1413081184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270611#discussion_r1417651648
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270705#discussion_r1417660485
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
-> @@ -62,7 +62,7 @@ let
->            modules =
->              [ ../modules/installer/netboot/netboot.nix
->                ../modules/testing/test-instrumentation.nix
-> -              { key = "serial"; }
-> +              { key = "serial"; boot.initrd.systemd.enable = true; }
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -918,6 +918,24 @@ self: super: {
+> [...]
+> +      src = (pkgs.fetchFromGitHub {
+> +        owner = "spell-music";
+> +        repo = "csound-expression";
+> +        rev = "345df2c91c9831dd895f58951990165598504814";
+> +        hash = "sha256-6qPiKsZwZpqB2kmckKDKyQPTcWPIaVwi+EYs74tRod0=";
+> +      }) + "/csound-expression-dynamic";
+> +      editedCabalFile = null;
+> +      broken = false;
 
-Could we continue testing with the scripted stage-1 (additionally)? I love that we're enabling use of systemd stage-1, but I'd not like if the scripted stage-1 bitrotted before being removed :)
+Yeah, I suspected something like that.

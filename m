@@ -1,49 +1,69 @@
-From: "kingarrrt" <kingarrrt@users.noreply.github.com>
+From: "Arthur Noel" <arthur@ischium.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fzf: patch shebang in fzf-tmux
-Date: Wed, 06 Dec 2023 15:50:05 +0000
-Message-ID: <272497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fzf: make fzf-tmux self-contained
+Date: Wed, 06 Dec 2023 15:50:06 +0000
+Message-ID: <272497.patch.71f18f5ffb5b@nixpkgs.nixlore.dev>
+In-Reply-To: <272497@nixpkgs.nixlore.dev>
+References: <272497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272497/commits/71f18f5ffb5bf6a95fb9ca9c6ae13847a193926e
 X-GitHub-Login: kingarrrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I'm not sure why this doesn't happen in the fixup phase, so this is likely the wrong way of fixing it, but the `fzf-tmux` script needs its shebang patched, somehow.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fz/fzf/package.nix | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272497
-base-commit: f792ec7d1555d6b2af1889d21c5feeed9772f5e9
+diff --git a/pkgs/by-name/fz/fzf/package.nix b/pkgs/by-name/fz/fzf/package.nix
+index db71f7c02d57..5497ea48998b 100644
+--- a/pkgs/by-name/fz/fzf/package.nix
++++ b/pkgs/by-name/fz/fzf/package.nix
+@@ -4,7 +4,12 @@
+ , runtimeShell
+ , installShellFiles
+ , bc
++, bash
++, coreutils
++, gawk
++, gnused
+ , ncurses
++, tmux
+ , testers
+ , fzf
+ }:
+@@ -28,7 +33,7 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  buildInputs = [ ncurses ];
++  buildInputs = [ bash ncurses ];
+ 
+   ldflags = [
+     "-s" "-w" "-X main.version=${version} -X main.revision=${src.rev}"
+@@ -43,9 +48,22 @@ buildGoModule rec {
+         exit 1
+     fi
+ 
+-    # fzf-tmux depends on bc
++    sed -i \
++      -e "s/fzf-tmux/FZF-TMUX/g" \
++      -e "s/ (requires tmux 3.2 or above)//" \
++      -e "s|fzf=.*|fzf=$out/bin/fzf|" \
++      -e "/fzf executable not found/d" \
++      bin/fzf-tmux
+     substituteInPlace bin/fzf-tmux \
+-      --replace-fail "bc" "${lib.getExe bc}"
++      --replace-fail awk ${lib.getExe gawk} \
++      --replace-fail bc ${lib.getExe bc} \
++      --replace-fail cat ${lib.getExe' coreutils "cat"} \
++      --replace-fail "cut " "${lib.getExe' coreutils "cut"} " \
++      --replace-fail mkfifo ${lib.getExe' coreutils "mkfifo"} \
++      --replace-fail "sed " "${lib.getExe gnused} " \
++      --replace-fail "tmux " "${lib.getExe tmux} " \
++      --replace-fail tput ${lib.getExe' ncurses "tput"}
++    sed -i "s/FZF-TMUX/fzf-tmux/g" bin/fzf-tmux
+   '';
+ 
+   postInstall = ''

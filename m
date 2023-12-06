@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] capnproto: 1.0.1 -> 1.0.1.1
-Date: Wed, 06 Dec 2023 23:40:04 +0000
-Message-ID: <272575.patch.327ce5c2ea0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] linux-pam: fix cross-compilation from darwin
+Date: Wed, 06 Dec 2023 23:40:05 +0000
+Message-ID: <272575.patch.a75fb602da5c@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/327ce5c2ea0b9381dae32334ea3e0d93516f4b40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/a75fb602da5ca5cf7c33e1a086acc0c467c93d78
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6db5b06f027fae8e6d964fddb104bc97af0e3f23)
+(cherry picked from commit 4eed370ae9177d43f2e67c8c23993584882044d1)
 ---
- pkgs/development/libraries/capnproto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/pam/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/capnproto/default.nix b/pkgs/development/libraries/capnproto/default.nix
-index 05e80893ebb0..0312eeaf7eed 100644
---- a/pkgs/development/libraries/capnproto/default.nix
-+++ b/pkgs/development/libraries/capnproto/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index a35f40be5955..10864df2597b 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -26,6 +26,12 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "capnproto";
--  version = "1.0.1";
-+  version = "1.0.1.1";
++  # Case-insensitivity workaround for https://github.com/linux-pam/linux-pam/issues/569
++  postPatch = if stdenv.buildPlatform.isDarwin && stdenv.buildPlatform != stdenv.hostPlatform then ''
++    rm CHANGELOG
++    touch ChangeLog
++  '' else null;
++
+   outputs = [ "out" "doc" "man" /* "modules" */ ];
  
-   # release tarballs are missing some ekam rules
-   src = fetchFromGitHub {
-     owner = "capnproto";
-     repo = "capnproto";
-     rev = "v${version}";
--    sha256 = "sha256-ZruJikcMZuUBmNq+f6+wUl4Rr6MVFxmgcj1TSOKM1ZE=";
-+    sha256 = "sha256-LFpCQiepPG78iMq/d3NAN6cSZI1X0QgkKRIxeeZhfEQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+   depsBuildBuild = [ buildPackages.stdenv.cc ];

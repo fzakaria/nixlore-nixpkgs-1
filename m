@@ -1,35 +1,25 @@
-From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catdvi: fix generated code in configure script; fix darwin
-Date: Wed, 06 Dec 2023 05:12:16 +0000
-Message-ID: <272405.patch.9559cea14a91@nixpkgs.nixlore.dev>
-In-Reply-To: <272405@nixpkgs.nixlore.dev>
-References: <272405@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: catdvi
+Date: Wed, 06 Dec 2023 05:13:59 +0000
+Message-ID: <272384.c1842099336@nixpkgs.nixlore.dev>
+In-Reply-To: <272384@nixpkgs.nixlore.dev>
+References: <272384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272405/commits/9559cea14a91ffa63f5f90d7719b2c56233517f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272384#issuecomment-1842099336
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add an int to generated main function to fix implicit int error
----
- pkgs/tools/typesetting/tex/catdvi/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+does
+```console
+nix run github:NixOS/nixpkgs/9559cea14a91ffa63f5f90d7719b2c56233517f2#catdvi
+```
+work for you?
 
-diff --git a/pkgs/tools/typesetting/tex/catdvi/default.nix b/pkgs/tools/typesetting/tex/catdvi/default.nix
-index 924aa57ece99..1958a2f4c073 100644
---- a/pkgs/tools/typesetting/tex/catdvi/default.nix
-+++ b/pkgs/tools/typesetting/tex/catdvi/default.nix
-@@ -28,6 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
-+  # fix implicit-int compile error in test code used in configure script
-+  postPatch = ''
-+    sed -i 's/^main()/int main()/' configure
-+  '';
-+
-   hardeningDisable = [ "format" ];
- 
-   outputs = [ "out" ] ++ lib.optional (with stdenv; buildPlatform.canExecute hostPlatform) "dev";
+maybe something like
+```console
+nix profile install --impure --expr 'with import <nixpkgs> {}; catdvi.overrideAttrs { postPatch = "sed -i \"s/^main()/int main()/\" configure"; }'
+```
+will work while the PR is waiting to merge.

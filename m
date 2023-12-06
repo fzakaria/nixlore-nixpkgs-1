@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimix-cursors: init at 2021-09-18
-Date: Wed, 06 Dec 2023 22:41:12 +0000
-Message-ID: <266094.c1843804868@nixpkgs.nixlore.dev>
-In-Reply-To: <266094@nixpkgs.nixlore.dev>
-References: <266094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.modus-themes-nvim: init at 2023-11-07
+Date: Wed, 06 Dec 2023 22:41:13 +0000
+Message-ID: <266089.c1843804880@nixpkgs.nixlore.dev>
+In-Reply-To: <266089@nixpkgs.nixlore.dev>
+References: <266089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266094#issuecomment-1843804868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266089#issuecomment-1843804880
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

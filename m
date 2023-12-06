@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aeron-cpp: init at 1.42.1
-Date: Wed, 06 Dec 2023 23:22:17 +0000
-Message-ID: <268707.rc1418099961@nixpkgs.nixlore.dev>
-In-Reply-To: <268707.patch.0889431a75ef@nixpkgs.nixlore.dev>
-References: <268707@nixpkgs.nixlore.dev> <268707.patch.0889431a75ef@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 23:22:37 +0000
+Message-ID: <268707.rc1418100291@nixpkgs.nixlore.dev>
+In-Reply-To: <268707.rc1418099961@nixpkgs.nixlore.dev>
+References: <268707@nixpkgs.nixlore.dev> <268707.rc1418099961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268707#discussion_r1418099961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268707#discussion_r1418100291
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-please set `meta.sourceProvenance`
+also, please set `meta.mainProgram`

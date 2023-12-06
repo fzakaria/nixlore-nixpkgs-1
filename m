@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/home-automation: fix lovelace card entrypoint
-Date: Wed, 06 Dec 2023 11:19:34 +0000
-Message-ID: <272403.merged.1701861574@nixpkgs.nixlore.dev>
-In-Reply-To: <272403@nixpkgs.nixlore.dev>
-References: <272403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] fwupd: 1.9.9 -> 1.9.10
+Date: Wed, 06 Dec 2023 11:21:13 +0000
+Message-ID: <272367.merged.1701861673@nixpkgs.nixlore.dev>
+In-Reply-To: <272367@nixpkgs.nixlore.dev>
+References: <272367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272403
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272367
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 325eb628b89b9a8183256f62d017bfb499b19bd9.
+Merged into release-23.11 as f3948dd53becdbe04a5ecb993cb4f2ac9f1034eb.

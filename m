@@ -1,24 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.pynvim: 0.4.3 -> 0.5.0
-Date: Wed, 06 Dec 2023 07:19:29 +0000
-Message-ID: <272418.c1842224952@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 07:19:58 +0000
+Message-ID: <272418.c1842225629@nixpkgs.nixlore.dev>
 In-Reply-To: <272418@nixpkgs.nixlore.dev>
 References: <272418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272418#issuecomment-1842224952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272418#issuecomment-1842225629
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272418` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 272418` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package marked as broken and skipped:
-
-- nvimpager
-
-  20 packages built:
+  21 packages built:
 
 - gnvim
 - lunarvim
@@ -26,6 +22,7 @@ Result of `nixpkgs-review pr 272418` run on x86_64-darwin [1](https://github.com
 - neovim-qt
 - neovim-remote
 - neovim-remote.dist
+- nvimpager
 - python310Packages.pynvim
 - python310Packages.pynvim-pp
 - python310Packages.pynvim-pp.dist

@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.4.5 -> 1.4.7
-Date: Wed, 06 Dec 2023 20:19:40 +0000
-Message-ID: <272374.merged.1701893980@nixpkgs.nixlore.dev>
-In-Reply-To: <272374@nixpkgs.nixlore.dev>
-References: <272374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npmHooks.npmInstallHook: ignore rather than error for missing bin/man keys in package.json
+Date: Wed, 06 Dec 2023 20:20:26 +0000
+Message-ID: <272495.c1843628632@nixpkgs.nixlore.dev>
+In-Reply-To: <272495@nixpkgs.nixlore.dev>
+References: <272495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272374
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272495#issuecomment-1843628632
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 360cc539fbdb75458b53c379caae3014ce604e1f.
+> Would it make sense from an npm point of view to run a warning or the current error we generate is just a defect in nixpkgs and npm shouldn't care ?
+
+Correct, it's a defect from our end and `npm` does not require that those be set

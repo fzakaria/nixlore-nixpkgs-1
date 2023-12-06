@@ -1,91 +1,78 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/53] python311Packages.vehicle: 2.0.0 -> 2.2.1
-Date: Wed, 06 Dec 2023 23:52:06 +0000
-Message-ID: <272576.patch.3a8470fcf0b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/53] python311Packages.wyoming: 1.2.0 -> 1.3.0
+Date: Wed, 06 Dec 2023 23:52:07 +0000
+Message-ID: <272576.patch.bbd595780285@nixpkgs.nixlore.dev>
 In-Reply-To: <272576@nixpkgs.nixlore.dev>
 References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/3a8470fcf0b200378c05cd52afcad70434e65058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/bbd59578028582f5233141856da16a098a097db8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/frenck/python-vehicle/releases/tag/v2.1.0
-https://github.com/frenck/python-vehicle/releases/tag/v2.2.0
-https://github.com/frenck/python-vehicle/releases/tag/v2.2.1
+https://github.com/rhasspy/wyoming/releases/tag/1.3.0
 ---
- .../python-modules/vehicle/default.nix        | 26 +++++++++++--------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+ .../python-modules/wyoming/default.nix        | 33 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vehicle/default.nix b/pkgs/development/python-modules/vehicle/default.nix
-index a233b51773ac..f09e88842bee 100644
---- a/pkgs/development/python-modules/vehicle/default.nix
-+++ b/pkgs/development/python-modules/vehicle/default.nix
-@@ -3,17 +3,19 @@
- , aresponses
+diff --git a/pkgs/development/python-modules/wyoming/default.nix b/pkgs/development/python-modules/wyoming/default.nix
+index b7ae51379cdc..6ea7e190d03f 100644
+--- a/pkgs/development/python-modules/wyoming/default.nix
++++ b/pkgs/development/python-modules/wyoming/default.nix
+@@ -1,6 +1,12 @@
+ { lib
  , buildPythonPackage
- , fetchFromGitHub
-+, mashumaro
-+, orjson
- , poetry-core
--, pydantic
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-+, syrupy
- , yarl
- }:
+-, fetchPypi
++, fetchFromGitHub
++
++# build-system
++, setuptools
++
++# optional-dependencies
++, zeroconf
+ 
+ # tests
+ , wyoming-faster-whisper
+@@ -10,12 +16,24 @@
  
  buildPythonPackage rec {
-   pname = "vehicle";
--  version = "2.0.0";
-+  version = "2.2.1";
-   format = "pyproject";
+   pname = "wyoming";
+-  version = "1.2.0";
+-  format = "setuptools";
++  version = "1.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "rhasspy";
++    repo = "wyoming";
++    rev = "refs/tags/${version}";
++    hash = "sha256-UoXB+r72O9RaBvtXCEC1TAjjovYEYLqvv07GuQh0iCE=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
  
-   disabled = pythonOlder "3.11";
-@@ -22,16 +24,24 @@ buildPythonPackage rec {
-     owner = "frenck";
-     repo = "python-vehicle";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-EbjrAfbqVY336RHBWq81KM+oHixen+38aUTnWZQ+nCs=";
-+    hash = "sha256-mu30v4iZoOYfQZc1P45UZaor6hf+i+gOvGcVGcQYzTo=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-mgNhc8PMRrwfvGZEcgIvQ/P2dysdDo2juvZccvb2C/g=";
++  passthru.optional-dependencies = {
++    zeroconf = [
++      zeroconf
++    ];
    };
  
-+  postPatch = ''
-+    # Upstream doesn't set a version for the pyproject.toml
-+    substituteInPlace pyproject.toml \
-+      --replace "0.0.0" "${version}" \
-+      --replace "--cov" ""
-+  '';
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
- 
-   propagatedBuildInputs = [
-     aiohttp
--    pydantic
-+    mashumaro
-+    orjson
-     yarl
-   ];
- 
-@@ -39,15 +49,9 @@ buildPythonPackage rec {
-     aresponses
-     pytest-asyncio
-     pytestCheckHook
-+    syrupy
-   ];
- 
--  postPatch = ''
--    # Upstream doesn't set a version for the pyproject.toml
--    substituteInPlace pyproject.toml \
--      --replace "0.0.0" "${version}" \
--      --replace "--cov" ""
--  '';
--
    pythonImportsCheck = [
-     "vehicle"
-   ];
+@@ -34,8 +52,9 @@ buildPythonPackage rec {
+   };
+ 
+   meta = with lib; {
++    changelog = "https://github.com/rhasspy/wyoming/releases/tag/${version}";
+     description = "Protocol for Rhasspy Voice Assistant";
+-    homepage = "https://pypi.org/project/wyoming/";
++    homepage = "https://github.com/rhasspy/wyoming";
+     license = licenses.mit;
+     maintainers = with maintainers; [ hexa ];
+   };

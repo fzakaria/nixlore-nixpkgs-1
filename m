@@ -1,21 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: set 29 as default version and remove 28
-Date: Wed, 06 Dec 2023 14:48:23 +0000
-Message-ID: <270558.r1767774434@nixpkgs.nixlore.dev>
-In-Reply-To: <270558@nixpkgs.nixlore.dev>
-References: <270558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Systemd netboot
+Date: Wed, 06 Dec 2023 16:45:25 +0000
+Message-ID: <270611.rc1417651648@nixpkgs.nixlore.dev>
+In-Reply-To: <270611@nixpkgs.nixlore.dev>
+References: <270611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270558#pullrequestreview-1767774434
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270611#discussion_r1417651648
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
+> @@ -62,7 +62,7 @@ let
+>            modules =
+>              [ ../modules/installer/netboot/netboot.nix
+>                ../modules/testing/test-instrumentation.nix
+> -              { key = "serial"; }
+> +              { key = "serial"; boot.initrd.systemd.enable = true; }
 
-Alright, I asked in the Nix Emacs Matrix channel and so far, nobody has brought forth any concerns regarding requiring emacs28.
-
-I'm fine with removing emacs28 in that case, though I'd still prefer to keep it for a release.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Could we continue testing with the scripted stage-1 (additionally)? I love that we're enabling use of systemd stage-1, but I'd not like if the scripted stage-1 bitrotted before being removed :)

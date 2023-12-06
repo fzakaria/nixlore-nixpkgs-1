@@ -1,17 +1,15 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-atlas-exporter: init at 1.0.4
-Date: Wed, 06 Dec 2023 20:23:38 +0000
-Message-ID: <272311.c1843632992@nixpkgs.nixlore.dev>
-In-Reply-To: <272311@nixpkgs.nixlore.dev>
-References: <272311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpscan: 3.8.24 -> 3.8.25
+Date: Wed, 06 Dec 2023 20:23:46 +0000
+Message-ID: <272514.merged.1701894226@nixpkgs.nixlore.dev>
+In-Reply-To: <272514@nixpkgs.nixlore.dev>
+References: <272514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272311#issuecomment-1843632992
-X-GitHub-Login: clerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272514
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you also planning on writing a module?
-
-Yes I'm planning to do so, but it will take some time with testing etc.
+Merged into master as bedd46ac6525a682daf11fc45cc09b623dbf5485.

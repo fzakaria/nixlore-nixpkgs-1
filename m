@@ -1,15 +1,15 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kikit: use latest shapely
-Date: Wed, 06 Dec 2023 16:03:09 +0000
-Message-ID: <268277.closed.1701878589@nixpkgs.nixlore.dev>
-In-Reply-To: <268277@nixpkgs.nixlore.dev>
-References: <268277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] geos: 3.11.2 -> 3.12.1
+Date: Wed, 06 Dec 2023 16:05:20 +0000
+Message-ID: <268130.c1843204755@nixpkgs.nixlore.dev>
+In-Reply-To: <268130@nixpkgs.nixlore.dev>
+References: <268130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268130#issuecomment-1843204755
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build kikit python3Packages.pygeos

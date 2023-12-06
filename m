@@ -1,54 +1,38 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ugrep: 4.3.4 -> 4.3.5
-Date: Wed, 06 Dec 2023 22:28:29 +0000
-Message-ID: <272560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ugrep: 4.3.4 -> 4.3.5
+Date: Wed, 06 Dec 2023 22:28:30 +0000
+Message-ID: <272560.patch.8b218bf7d12f@nixpkgs.nixlore.dev>
+In-Reply-To: <272560@nixpkgs.nixlore.dev>
+References: <272560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272560/commits/8b218bf7d12f5bd119b7a143195d5a08cc074d90
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[https://github.com/Genivia/ugrep/releases/tag/v4.3.5](https://github.com/Genivia/ugrep/releases/tag/v4.3.5)
-
-[https://github.com/Genivia/ugrep/compare/v4.3.4...v4.3.5](https://github.com/Genivia/ugrep/compare/v4.3.4...v4.3.5)
-
-Also:
-To be able to use the `--index` flag beta feature this pkgs need to be merged: https://github.com/NixOS/nixpkgs/pull/270493
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/ugrep/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272560
-base-commit: cb46697e2a479ee6873cd22a3039360dc376064d
+diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
+index ff034c853a7a..21a01d69c172 100644
+--- a/pkgs/tools/text/ugrep/default.nix
++++ b/pkgs/tools/text/ugrep/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ugrep";
+-  version = "4.3.4";
++  version = "4.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Genivia";
+     repo = "ugrep";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-rA6qgjzlR7a7bf5v2q1vMx1QXcKgnK5wK1Ix9CfbPro=";
++    hash = "sha256-K3Q+xQzz7yk78uZMdmOXoFKAxJaAShlGrTqMAHef+Kw=";
+   };
+ 
+   buildInputs = [

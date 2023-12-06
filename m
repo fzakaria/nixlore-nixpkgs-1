@@ -1,17 +1,17 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "eryngion" <eryngion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitkraken: commit graph not rendered
-Date: Wed, 06 Dec 2023 17:53:47 +0000
-Message-ID: <267434.c1843388648@nixpkgs.nixlore.dev>
-In-Reply-To: <267434@nixpkgs.nixlore.dev>
-References: <267434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] qt5: cross compile with a clean separation of build and host binaries
+Date: Wed, 06 Dec 2023 19:37:48 +0000
+Message-ID: <267311.c1843570714@nixpkgs.nixlore.dev>
+In-Reply-To: <267311@nixpkgs.nixlore.dev>
+References: <267311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267434#issuecomment-1843388648
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311#issuecomment-1843570714
+X-GitHub-Login: eryngion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I understand, this has to do with hardware acceleration? Not sure why this hasn’t been added earlier…
+A compromise approach with less patches would be to build mixed-arch packages but still teach `qtbase` to use `qmake` from the `buildHost` version of itself, i.e. the `XQMAKESPEC` stuff in `qtbase-setup-hook.sh`. But I don't think that it's good packaging.
 
-Since I can’t reproduce the same logs as yours, would you be kind enough to test it locally on your machine so I can include this change in my PR? Send me the patch in your reply so I can apply it in my branch.
+UPD: nope, that won't be less patches, I somehow completely ignored that those boilerplate cmake changes are needed exactly for the purpose of finding binaries in separate `buildHost` packages.

@@ -1,27 +1,21 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: add pipewire config
-Date: Wed, 06 Dec 2023 20:32:35 +0000
-Message-ID: <272534.rc1417946597@nixpkgs.nixlore.dev>
-In-Reply-To: <272534.rc1417942767@nixpkgs.nixlore.dev>
-References: <272534@nixpkgs.nixlore.dev> <272534.rc1417942767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeNugetSource: do not substitute and build local, fix meta.description being overwritten, misc cleanup
+Date: Wed, 06 Dec 2023 20:33:48 +0000
+Message-ID: <272505.r1768570133@nixpkgs.nixlore.dev>
+In-Reply-To: <272505@nixpkgs.nixlore.dev>
+References: <272505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272534#discussion_r1417946597
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272505#pullrequestreview-1768570133
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
-> @@ -72,15 +74,75 @@ in {
-> [...]
-> +          '';
-> +        };
-> +      };
->      };
->    };
->  
->    imports = [
-> -    (lib.mkRemovedOptionModule ["services" "pipewire" "config"] ''
+Approved.
 
-yes, except that i renamed pipewire-pulse to just pulse
+LGTM, works with my projects. I don't recall a reason for copy vs. symlink.
+
+cc @NixOS/dotnet
+
+Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>

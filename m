@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING.md: Update markdown emphasising syntax
-Date: Wed, 06 Dec 2023 19:08:39 +0000
-Message-ID: <272398.merged.1701889719@nixpkgs.nixlore.dev>
-In-Reply-To: <272398@nixpkgs.nixlore.dev>
-References: <272398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: rename erlangPackage option to erlang
+Date: Wed, 06 Dec 2023 19:13:39 +0000
+Message-ID: <272388.merged.1701890019@nixpkgs.nixlore.dev>
+In-Reply-To: <272388@nixpkgs.nixlore.dev>
+References: <272388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272398
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272388
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4951246ecd98e8c7e9d950dc4a3037da2762eaf8.
+Merged into master as 7b050ed2769e475033464a143775d69d17e87f9c.

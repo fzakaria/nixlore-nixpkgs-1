@@ -1,15 +1,30 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugrep-indexer: init at 0.9.6
-Date: Wed, 06 Dec 2023 22:16:19 +0000
-Message-ID: <270493.c1843776725@nixpkgs.nixlore.dev>
-In-Reply-To: <270493@nixpkgs.nixlore.dev>
-References: <270493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Arcan updates
+Date: Wed, 06 Dec 2023 22:58:38 +0000
+Message-ID: <270301.c1843823420@nixpkgs.nixlore.dev>
+In-Reply-To: <270301@nixpkgs.nixlore.dev>
+References: <270301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270493#issuecomment-1843776725
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270301#issuecomment-1843823420
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: This will possibly become a part of ugrep when it becomes stable. See [https://github.com/Genivia/ugrep/releases/tag/v4.3.5](https://github.com/Genivia/ugrep/releases/tag/v4.3.5)
+Result of `nixpkgs-review pr 270301` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- arcan
+- arcan-all-wrapped
+- arcan-wrapped
+- cat9
+- cat9-wrapped
+- durden
+- durden-wrapped
+- pipeworld
+- pipeworld-wrapped
+- prio
+- prio-wrapped
+- xarcan

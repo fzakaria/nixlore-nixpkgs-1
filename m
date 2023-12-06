@@ -1,27 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] protonvpn-gui: 1.12.0 -> 4.1.0-unstable-2023-10-25, protonvpn-gui_legacy: init at 1.12.0
-Date: Wed, 06 Dec 2023 01:24:35 +0000
-Message-ID: <267259.rc1416512056@nixpkgs.nixlore.dev>
-In-Reply-To: <267259.rc1416364724@nixpkgs.nixlore.dev>
-References: <267259@nixpkgs.nixlore.dev> <267259.rc1416364724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobject-introspection: 1.76.1 -> 1.78.1
+Date: Wed, 06 Dec 2023 12:28:34 +0000
+Message-ID: <267257.c1842769786@nixpkgs.nixlore.dev>
+In-Reply-To: <267257@nixpkgs.nixlore.dev>
+References: <267257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259#discussion_r1416512056
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267257#issuecomment-1842769786
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
-> @@ -1,74 +1,105 @@
-> [...]
-> -      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-> -      convert -resize $size'x'$size \
-> -        protonvpn_gui/assets/icons/protonvpn-logo.png \
-> -        $out/share/icons/hicolor/$size'x'$size/apps/protonvpn.png
-> -    done
-> +    mkdir -p $out/share/{applications,pixmaps}
-> +    install -Dm 755 ${src}/rpmbuild/SOURCES/protonvpn-app.desktop $out/share/applications
-> +    install -Dm 755 ${src}/rpmbuild/SOURCES/proton-vpn-logo.svg $out/share/pixmaps
-
-How could this be done?
+This is part of https://github.com/NixOS/nixpkgs/pull/247766 as well.

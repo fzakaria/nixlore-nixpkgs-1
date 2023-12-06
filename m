@@ -1,34 +1,55 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "c4710n" <c4710n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/firmware: Omit removed rtl8723-bs package
-Date: Wed, 06 Dec 2023 01:23:28 +0000
-Message-ID: <272387.patch.b88aafd10805@nixpkgs.nixlore.dev>
-In-Reply-To: <272387@nixpkgs.nixlore.dev>
-References: <272387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elixir: rename erlangPackage option to erlang
+Date: Wed, 06 Dec 2023 01:36:36 +0000
+Message-ID: <272388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272387/commits/b88aafd1080559a7f2b7df849a16f6421fc48f40
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272388
+X-GitHub-Login: c4710n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/all-firmware.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
-index 6f58e848b38a..a97c8c418c86 100644
---- a/nixos/modules/hardware/all-firmware.nix
-+++ b/nixos/modules/hardware/all-firmware.nix
-@@ -48,10 +48,7 @@ in {
-         alsa-firmware
-         sof-firmware
-         libreelec-dvb-firmware
--      ] ++ optional pkgs.stdenv.hostPlatform.isAarch raspberrypiWirelessFirmware
--        ++ optionals (versionOlder config.boot.kernelPackages.kernel.version "4.13") [
--        rtl8723bs-firmware
--      ];
-+      ] ++ optional pkgs.stdenv.hostPlatform.isAarch raspberrypiWirelessFirmware;
-     })
-     (mkIf cfg.enableAllFirmware {
-       assertions = [{
+Noticed the new changes of elixir generic builder, and I think there is some inconsistency in the code here.
+
+In beam modules related code, we are using `elixir` / `erlang` instead of `elixirPackage` / `erlangPackage`. So, I think that renaming `erlangPackage` option to `erlang` would be better.
+
+> Considering that this part of the code was just modified yesterday, there hasn't been any compatibility handling done here.
+
+@happysalada @jozuas what do you think?
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272388
+base-commit: 2bea1bc0f98bb316e26d1a5a17df58fce54ca8c4

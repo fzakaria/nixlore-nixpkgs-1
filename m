@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildpack: 0.32.0 -> 0.32.1
-Date: Wed, 06 Dec 2023 14:51:31 +0000
-Message-ID: <272337.merged.1701874291@nixpkgs.nixlore.dev>
-In-Reply-To: <272337@nixpkgs.nixlore.dev>
-References: <272337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.71.0 -> 2.71.1
+Date: Wed, 06 Dec 2023 14:52:24 +0000
+Message-ID: <272368.merged.1701874344@nixpkgs.nixlore.dev>
+In-Reply-To: <272368@nixpkgs.nixlore.dev>
+References: <272368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272368
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b44c72f4478b8ac1e6d4c0d14b95f89aaee4c741.
+Merged into master as cdde532ee23257aacfbdf6c0bd9214a48bb6b10b.

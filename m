@@ -1,123 +1,124 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] tests.nixpkgs-check-by-name: Test for gradual transition
-Date: Wed, 06 Dec 2023 02:30:07 +0000
-Message-ID: <272395.patch.bb08bfc2d37f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] tests.nixpkgs-check-by-name: Fix and document behavior without --base
+Date: Wed, 06 Dec 2023 02:30:08 +0000
+Message-ID: <272395.patch.53b43ce0e322@nixpkgs.nixlore.dev>
 In-Reply-To: <272395@nixpkgs.nixlore.dev>
 References: <272395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272395/commits/bb08bfc2d37f9c1dbaf6f585fded65bf77a67e61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272395/commits/53b43ce0e322eb4fc8daaad8a5a597155d42379a
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This implements the ability to test gradual transitions in check
-strictness, and adds one such test for the empty non-auto-called
-arguments check.
+Previously, not passing `--base` would enforce the most strict checks.
+While there's currently no actual violation of these stricter checks,
+this does not match the previous behavior.
+
+This won't matter once CI passes `--base`, the code handling the
+optionality can be removed then.
 ---
- pkgs/test/nixpkgs-check-by-name/README.md                | 4 ++++
- pkgs/test/nixpkgs-check-by-name/src/main.rs              | 9 ++++++++-
- .../tests/override-empty-arg-gradual/all-packages.nix    | 3 +++
- .../override-empty-arg-gradual/base/all-packages.nix     | 3 +++
- .../tests/override-empty-arg-gradual/base/default.nix    | 1 +
- .../base/pkgs/by-name/no/nonDerivation/package.nix       | 1 +
- .../tests/override-empty-arg-gradual/default.nix         | 1 +
- .../tests/override-empty-arg-gradual/expected            | 0
- .../pkgs/by-name/no/nonDerivation/package.nix            | 1 +
- 9 files changed, 22 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/all-packages.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/all-packages.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/default.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/pkgs/by-name/no/nonDerivation/package.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/default.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/expected
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/pkgs/by-name/no/nonDerivation/package.nix
+ pkgs/test/nixpkgs-check-by-name/README.md       |  9 +++++++--
+ pkgs/test/nixpkgs-check-by-name/src/main.rs     | 16 +++++++++-------
+ pkgs/test/nixpkgs-check-by-name/src/version.rs  | 17 +++++++++++++++--
+ .../tests/override-empty-arg/base/default.nix   |  1 +
+ .../base/pkgs/by-name/README.md                 |  1 +
+ 5 files changed, 33 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/default.nix
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/pkgs/by-name/README.md
 
 diff --git a/pkgs/test/nixpkgs-check-by-name/README.md b/pkgs/test/nixpkgs-check-by-name/README.md
-index b098658fce4c..c906eaffc974 100644
+index c906eaffc974..8ed23204deca 100644
 --- a/pkgs/test/nixpkgs-check-by-name/README.md
 +++ b/pkgs/test/nixpkgs-check-by-name/README.md
-@@ -81,6 +81,10 @@ Tests are declared in [`./tests`](./tests) as subdirectories imitating Nixpkgs w
-   allowing the simulation of package overrides to the real [`pkgs/top-level/all-packages.nix`](../../top-level/all-packages.nix`).
-   The default is an empty overlay.
+@@ -10,8 +10,13 @@ This API may be changed over time if the CI workflow making use of it is adjuste
  
-+- `base` (optional):
-+  Contains another subdirectory imitating Nixpkgs with potentially any of the above structures.
-+  This will be used as the `--base` argument, allowing tests of gradual transitions.
+ - Command line: `nixpkgs-check-by-name [--base <BASE_NIXPKGS>] <NIXPKGS>`
+ - Arguments:
+-  - `<BASE_NIXPKGS>`: The path to the Nixpkgs to check against
+-  - `<NIXPKGS>`: The path to the Nixpkgs to check
++  - `<NIXPKGS>`: The path to the Nixpkgs to check.
++  - `<BASE_NIXPKGS>`: The path to the Nixpkgs to use as the base to compare `<NIXPKGS>` against.
++    This allows the strictness of checks to increase over time by only preventing _new_ violations from being introduced,
++    while allowing violations that already existed.
 +
- - `expected` (optional):
-   A file containing the expected standard output.
-   The default is expecting an empty standard output.
++    If not specified, all violations of stricter checks are allowed.
++    However, this flag will become required once CI passes it.
+ - Exit code:
+   - `0`: If the [validation](#validity-checks) is successful
+   - `1`: If the [validation](#validity-checks) is not successful
 diff --git a/pkgs/test/nixpkgs-check-by-name/src/main.rs b/pkgs/test/nixpkgs-check-by-name/src/main.rs
-index 53c24845cb20..bf3bfb193f18 100644
+index bf3bfb193f18..91e1992a52c9 100644
 --- a/pkgs/test/nixpkgs-check-by-name/src/main.rs
 +++ b/pkgs/test/nixpkgs-check-by-name/src/main.rs
-@@ -212,10 +212,17 @@ mod tests {
-     fn test_nixpkgs(name: &str, path: &Path, expected_errors: &str) -> anyhow::Result<()> {
-         let extra_nix_path = Path::new("tests/mock-nixpkgs.nix");
+@@ -75,14 +75,16 @@ pub fn process<W: io::Write>(
+     let main_result = check_nixpkgs(main_nixpkgs, eval_accessible_paths)?;
+     let check_result = main_result.result_map(|nixpkgs_version| {
+         if let Some(base) = base_nixpkgs {
+-            check_nixpkgs(base, eval_accessible_paths)?.result_map(|base_nixpkgs_version| {
+-                Ok(Nixpkgs::compare(base_nixpkgs_version, nixpkgs_version))
+-            })
++            check_nixpkgs(base, eval_accessible_paths, error_writer)?.result_map(
++                |base_nixpkgs_version| {
++                    Ok(Nixpkgs::compare(
++                        Some(base_nixpkgs_version),
++                        nixpkgs_version,
++                    ))
++                },
++            )
+         } else {
+-            Ok(Nixpkgs::compare(
+-                version::Nixpkgs::default(),
+-                nixpkgs_version,
+-            ))
++            Ok(Nixpkgs::compare(None, nixpkgs_version))
+         }
+     })?;
  
-+        let base_path = path.join("base");
-+        let base_nixpkgs = if base_path.exists() {
-+            Some(base_path.as_path())
-+        } else {
-+            None
-+        };
-+
-         // We don't want coloring to mess up the tests
-         let writer = temp_env::with_var("NO_COLOR", Some("1"), || -> anyhow::Result<_> {
-             let mut writer = vec![];
--            process(None, &path, &vec![&extra_nix_path], &mut writer)
-+            process(base_nixpkgs, &path, &vec![&extra_nix_path], &mut writer)
-                 .context(format!("Failed test case {name}"))?;
-             Ok(writer)
-         })?;
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/all-packages.nix
-new file mode 100644
-index 000000000000..d369dd7228dc
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/all-packages.nix
-@@ -0,0 +1,3 @@
-+self: super: {
-+  nonDerivation = self.callPackage ./pkgs/by-name/no/nonDerivation/package.nix { };
-+}
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/all-packages.nix
-new file mode 100644
-index 000000000000..d369dd7228dc
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/all-packages.nix
-@@ -0,0 +1,3 @@
-+self: super: {
-+  nonDerivation = self.callPackage ./pkgs/by-name/no/nonDerivation/package.nix { };
-+}
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/version.rs b/pkgs/test/nixpkgs-check-by-name/src/version.rs
+index 7f83bdf3ff67..c5cee95e0d53 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/version.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/version.rs
+@@ -16,12 +16,25 @@ impl Nixpkgs {
+     /// Compares two Nixpkgs versions against each other, returning validation errors only if the
+     /// `from` version satisfied the stricter checks, while the `to` version doesn't satisfy them
+     /// anymore.
+-    pub fn compare(from: Self, to: Self) -> Validation<()> {
++    pub fn compare(optional_from: Option<Self>, to: Self) -> Validation<()> {
+         validation::sequence_(
+             // We only loop over the current attributes,
+             // we don't need to check ones that were removed
+             to.attributes.into_iter().map(|(name, attr_to)| {
+-                Attribute::compare(&name, from.attributes.get(&name), &attr_to)
++                let attr_from = if let Some(from) = &optional_from {
++                    from.attributes.get(&name)
++                } else {
++                    // This pretends that if there's no base version to compare against, all
++                    // attributes existed without conforming to the new strictness check for
++                    // backwards compatibility.
++                    // TODO: Remove this case. This is only needed because the `--base`
++                    // argument is still optional, which doesn't need to be once CI is updated
++                    // to pass it.
++                    Some(&Attribute {
++                        empty_non_auto_called: EmptyNonAutoCalled::Invalid,
++                    })
++                };
++                Attribute::compare(&name, attr_from, &attr_to)
+             }),
+         )
+     }
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/default.nix
 new file mode 100644
 index 000000000000..2875ea6327ef
 --- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/default.nix
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/default.nix
 @@ -0,0 +1 @@
 +import ../../mock-nixpkgs.nix { root = ./.; }
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/pkgs/by-name/no/nonDerivation/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/pkgs/by-name/no/nonDerivation/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/pkgs/by-name/README.md
 new file mode 100644
-index 000000000000..a1b92efbbadb
+index 000000000000..b0d2b34e338a
 --- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/pkgs/by-name/no/nonDerivation/package.nix
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/pkgs/by-name/README.md
 @@ -0,0 +1 @@
-+{ someDrv }: someDrv
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/default.nix
-new file mode 100644
-index 000000000000..af25d1450122
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/default.nix
-@@ -0,0 +1 @@
-+import ../mock-nixpkgs.nix { root = ./.; }
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/expected
-new file mode 100644
-index 000000000000..e69de29bb2d1
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/pkgs/by-name/no/nonDerivation/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/pkgs/by-name/no/nonDerivation/package.nix
-new file mode 100644
-index 000000000000..a1b92efbbadb
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/pkgs/by-name/no/nonDerivation/package.nix
-@@ -0,0 +1 @@
-+{ someDrv }: someDrv
++(this is just here so the directory can get tracked by git)

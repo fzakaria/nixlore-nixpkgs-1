@@ -1,25 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] {wlroots_0_17, tinywl, dwl, waybox, wio}: update
-Date: Wed, 06 Dec 2023 17:27:17 +0000
-Message-ID: <269359.rc1417717118@nixpkgs.nixlore.dev>
-In-Reply-To: <269359.rc1417093331@nixpkgs.nixlore.dev>
-References: <269359@nixpkgs.nixlore.dev> <269359.rc1417093331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linien: init at 1.0.0
+Date: Wed, 06 Dec 2023 18:02:44 +0000
+Message-ID: <269358.r1768289611@nixpkgs.nixlore.dev>
+In-Reply-To: <269358@nixpkgs.nixlore.dev>
+References: <269358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359#discussion_r1417717118
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#pullrequestreview-1768289611
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14971,6 +14971,10 @@ with pkgs;
->  
->    whsniff = callPackage ../applications/networking/sniffers/whsniff { };
->  
-> +  wio = callPackage ../by-name/wi/wio/package.nix {
-> +    wlroots = wlroots_0_17;
-> +  };
-> +
+Approved.
 
-No. It is allowed.
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>

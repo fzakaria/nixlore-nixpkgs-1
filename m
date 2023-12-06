@@ -1,39 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pynvim: 0.4.3 -> 0.5.0
-Date: Wed, 06 Dec 2023 07:19:58 +0000
-Message-ID: <272418.c1842225629@nixpkgs.nixlore.dev>
-In-Reply-To: <272418@nixpkgs.nixlore.dev>
-References: <272418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: rename erlangPackage option to erlang
+Date: Wed, 06 Dec 2023 07:21:09 +0000
+Message-ID: <272388.c1842227562@nixpkgs.nixlore.dev>
+In-Reply-To: <272388@nixpkgs.nixlore.dev>
+References: <272388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272418#issuecomment-1842225629
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272388#issuecomment-1842227562
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272418` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  21 packages built:
-
-- gnvim
-- lunarvim
-- neovim
-- neovim-qt
-- neovim-remote
-- neovim-remote.dist
-- nvimpager
-- python310Packages.pynvim
-- python310Packages.pynvim-pp
-- python310Packages.pynvim-pp.dist
-- python310Packages.pynvim.dist
-- python311Packages.pynvim
-- python311Packages.pynvim-pp
-- python311Packages.pynvim-pp.dist
-- python311Packages.pynvim.dist
-- ranger
-- ranger.dist
-- termpdfpy
-- termpdfpy.dist
-- vimPlugins.sved
-- vimPluginsUpdater
+This sounds good to me. Happy to wait 24h just in case

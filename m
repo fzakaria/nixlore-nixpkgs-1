@@ -1,49 +1,41 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "Martin Madsen" <mj@blackbird.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] c-ares: update source URL
-Date: Wed, 06 Dec 2023 18:05:10 +0000
-Message-ID: <272525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] napi-rs-cli: 2.12.0 -> 2.16.5
+Date: Wed, 06 Dec 2023 18:05:11 +0000
+Message-ID: <272524.patch.75cbf2f03133@nixpkgs.nixlore.dev>
+In-Reply-To: <272524@nixpkgs.nixlore.dev>
+References: <272524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272525
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272524/commits/75cbf2f031338c8930bee795f5ef7a8bfabeab95
+X-GitHub-Login: martinjlowm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-c-ares has moved to the new URL in 2021[^1], and now old link only redirects to the new one. Moreover, old link is broken on IPv6-only networks (old domain resolves to IPv6 address, but this address refuses connections). This commit changes link to the current one.
+Versions above 2.12 adds a number of new features and bugfixes, particularly
+https://github.com/napi-rs/napi-rs/commit/3d48d4464bd3b5c7866183bad007fcc9269d8721
+that ensures re-exported types are written to the type definition file.
 
-[^1]: https://lists.haxx.se/pipermail/c-ares/2021-September/000001.html
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/napi-rs/napi-rs/compare/@napi-rs/cli@2.12.0...@napi-rs/cli@2.16.5
 ---
+ pkgs/development/tools/napi-rs-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272525
-base-commit: f7ae8d99bb0dd17e4d8d4cf037fd25865bb14715
+diff --git a/pkgs/development/tools/napi-rs-cli/default.nix b/pkgs/development/tools/napi-rs-cli/default.nix
+index e32658713866..c00ee2de2bfb 100644
+--- a/pkgs/development/tools/napi-rs-cli/default.nix
++++ b/pkgs/development/tools/napi-rs-cli/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "napi-rs-cli";
+-  version = "2.12.0";
++  version = "2.16.5";
+ 
+   src = fetchurl {
+     url = "https://registry.npmjs.org/@napi-rs/cli/-/cli-${version}.tgz";
+-    hash = "sha256-TGhPPv73tb3tr1cY9mUuN4FaVql5tGh436uJeTkbnJs=";
++    hash = "sha256-axNzUp25LD0mSMtMwp1U9VpNfgZlyvpOkFJm05of0nU=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];

@@ -1,27 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskellPackages.csound-expression-dynamic: unbreak
-Date: Wed, 06 Dec 2023 16:52:22 +0000
-Message-ID: <270705.rc1417660485@nixpkgs.nixlore.dev>
-In-Reply-To: <270705.rc1413081184@nixpkgs.nixlore.dev>
-References: <270705@nixpkgs.nixlore.dev> <270705.rc1413081184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doppler: 3.66.3 -> 3.66.5
+Date: Wed, 06 Dec 2023 19:13:24 +0000
+Message-ID: <270973.merged.1701890004@nixpkgs.nixlore.dev>
+In-Reply-To: <270973@nixpkgs.nixlore.dev>
+References: <270973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270705#discussion_r1417660485
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270973
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -918,6 +918,24 @@ self: super: {
-> [...]
-> +      src = (pkgs.fetchFromGitHub {
-> +        owner = "spell-music";
-> +        repo = "csound-expression";
-> +        rev = "345df2c91c9831dd895f58951990165598504814";
-> +        hash = "sha256-6qPiKsZwZpqB2kmckKDKyQPTcWPIaVwi+EYs74tRod0=";
-> +      }) + "/csound-expression-dynamic";
-> +      editedCabalFile = null;
-> +      broken = false;
-
-Yeah, I suspected something like that.
+Merged into master as ff827d7f2ef3c66c41aaa6b825d08b2fd86fbc20.

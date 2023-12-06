@@ -1,12 +1,12 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] chromium: 119.0.6045.199 -> 120.0.6099.71
-Date: Wed, 06 Dec 2023 14:48:43 +0000
-Message-ID: <272487.patch.ca726d0a8a74@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ungoogled-chromium: 119.0.6045.199-1 -> 120.0.6099.71-1
+Date: Wed, 06 Dec 2023 14:48:44 +0000
+Message-ID: <272487.patch.db8b5f058ef1@nixpkgs.nixlore.dev>
 In-Reply-To: <272487@nixpkgs.nixlore.dev>
 References: <272487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272487/commits/ca726d0a8a74bd04568357eee27e6d4ccbdd5733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272487/commits/db8b5f058ef1e7809f5838e86ade81483d304d42
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,18 +19,16 @@ This update includes 10 security fixes.
 
 CVEs:
 CVE-2023-6508 CVE-2023-6509 CVE-2023-6510 CVE-2023-6511 CVE-2023-6512
-
-Co-authored-by: emilylange <git@emilylange.de>
 ---
- .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../browsers/chromium/upstream-info.nix          | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 33831a5f9b1f..cdcd34bf98e6 100644
+index cdcd34bf98e6..351a1a919c13 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -9,15 +9,15 @@
-     };
+@@ -22,18 +22,18 @@
+   ungoogled-chromium = {
      deps = {
        gn = {
 -        hash = "sha256-4jWqtsOBh96xbYk1m06G9hj2eQwW6buUXsxWsa5W6/4=";
@@ -41,6 +39,12 @@ index 33831a5f9b1f..cdcd34bf98e6 100644
 -        version = "2023-09-12";
 +        version = "2023-10-23";
        };
+       ungoogled-patches = {
+-        hash = "sha256-ZcE5rmreXt4X+PuMalNRE7FakMIMOCyZQfhIhKDSxMg=";
+-        rev = "119.0.6045.199-1";
++        hash = "sha256-S0Kt9M21zyjIozJuyy4kBDt07kJxXBR7SoNzdvf0iPI=";
++        rev = "120.0.6099.71-1";
+       };
      };
 -    hash = "sha256-LqAORwZRyS9ASo0U+iVi9srEKYoSBG5upjqi5F65ITg=";
 -    hash_deb_amd64 = "sha256-9nZjyJnXvOO1iZea3mdsj5FYkylrWnhColZ+q+X/xcU=";
@@ -49,5 +53,4 @@ index 33831a5f9b1f..cdcd34bf98e6 100644
 +    hash_deb_amd64 = "sha256-xHwBLIU1QoDM0swG2DzRJ7BY9ESiqOrm4SwvK0mfIZc=";
 +    version = "120.0.6099.71";
    };
-   ungoogled-chromium = {
-     deps = {
+ }

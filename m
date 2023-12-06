@@ -1,26 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: set enableParallelChecking = false
-Date: Wed, 06 Dec 2023 12:54:08 +0000
-Message-ID: <272438.c1842819723@nixpkgs.nixlore.dev>
-In-Reply-To: <272438@nixpkgs.nixlore.dev>
-References: <272438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wip: nixos/kubernetes: fix k8s easyCerts with certmgr >= 2.0.1
+Date: Wed, 06 Dec 2023 12:56:50 +0000
+Message-ID: <272450.c1842828970@nixpkgs.nixlore.dev>
+In-Reply-To: <272450@nixpkgs.nixlore.dev>
+References: <272450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272438#issuecomment-1842819723
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272450#issuecomment-1842828970
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the ping!
-
-> Note: I do not think this is a concurrency bug in Nix -- I think it's likely a concurrency bug in the _test apparatus_.
-
-We use distinct local stores in each test (`tests/*.sh` file). You might tell somewhat from the store URIs, which include the test name.
-We don't have concurrency in the test scripts themselves, except for intentional concurrency which will not be disabled by this flag.
-
-You may still merge this if you want to test my theory. If it succeeds consistently, then that might suggest the existence of some shared state not covered by `--store`, but I find this quite unlikely. Things like the gc lock and gc socket location are also tied to those unique stores via `NIX_STATE_DIR`.
-
-> open an issue upstream.
-
-Please do.
+Just for context (because I didn't report a bug and instead asked on Matrix):
+Without this, certmgr fails to start with messages like
+```none
+Dec 06 06:49:41 nixos certmgr-pre-start[1586]: time="2023-12-06T06:49:41Z" level=warning msg="spec /nix/store/ms4brwbf269chbhkr7l9i0rhdlxv34kb-certmgr.d/apiServer.json has 'file' as part of authority field; this is deprecated in favor of a top level 'ca' field."
+Dec 06 06:49:41 nixos certmgr-pre-start[1586]: time="2023-12-06T06:49:41Z" level=error msg="Failed: while loading spec /nix/store/ms4brwbf269chbhkr7l9i0rhdlxv34kb-certmgr.d/apiServer.json: pathway /var/lib/kubernetes/secrets/ca.pem is already managed by spec /nix/store/ms4brwbf269chbhkr7l9i0rhdlxv34kb-certmgr.d/addonManager.json"
+```
+as e.g. reproduced by this vm
+```bash
+nix shell --print-build-logs git+https://gist.github.com/jcaesar/2ac7af652199c4ade89ab427df5c6ec2#nixosConfigurations.default.config.system.build.vm -c run-nixos-vm
+```

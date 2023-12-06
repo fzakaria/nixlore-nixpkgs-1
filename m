@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.spectral-cube: 0.6.3 -> 0.6.5
-Date: Wed, 06 Dec 2023 19:24:29 +0000
-Message-ID: <272533.patch.45437720520d@nixpkgs.nixlore.dev>
-In-Reply-To: <272533@nixpkgs.nixlore.dev>
-References: <272533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/fetchpijul: Add cacert dependency, set impureEnvVars, and enable strictDeps
+Date: Wed, 06 Dec 2023 19:26:02 +0000
+Message-ID: <272520.c1843554095@nixpkgs.nixlore.dev>
+In-Reply-To: <272520@nixpkgs.nixlore.dev>
+References: <272520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272533/commits/45437720520dbfa9a2e460ef6da0d70f171620b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272520#issuecomment-1843554095
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spectral-cube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/python-modules/spectral-cube/default.nix b/pkgs/development/python-modules/spectral-cube/default.nix
-index 98132c9f17d3..f0eda6956e2c 100644
---- a/pkgs/development/python-modules/spectral-cube/default.nix
-+++ b/pkgs/development/python-modules/spectral-cube/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "spectral-cube";
--  version = "0.6.3";
-+  version = "0.6.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-7wfvsravSkAGkTtuPE01wPW7wEHKVWT8kYQn93Q2B4M=";
-+    hash = "sha256-gJzrr3+/FsQN/HHDERxf/NECArwOaTqFwmI/Q2Z9HTM=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3055

@@ -1,64 +1,113 @@
-From: "jacob-pascual" <jacob-pascual@users.noreply.github.com>
+From: "Jacob Greenleaf" <jacob@jacobgreenleaf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/teamspeak3: SSH and HTTP ip+port options
-Date: Wed, 06 Dec 2023 16:43:32 +0000
-Message-ID: <272508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/teamspeak3: SSH and HTTP ip+port options
+Date: Wed, 06 Dec 2023 16:43:33 +0000
+Message-ID: <272508.patch.ed67e22139a4@nixpkgs.nixlore.dev>
+In-Reply-To: <272508@nixpkgs.nixlore.dev>
+References: <272508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272508/commits/ed67e22139a4e01338ce8b56ca2a3d4711d0199e
 X-GitHub-Login: jacob-pascual
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+ServerQuery actually listens on three separate addresses each
+corresponding to its own protocol (raw/telnet, ssh, and http). By only
+setting `query_addr` we only update what IP we listen on for the raw
+protocol, not ssh and http protocols which end up listening on the
+default wildcard address.
 
-ServerQuery actually listens on three separate addresses each corresponding to its own protocol (raw/telnet, ssh, and http). By only setting `query_addr` we only update what IP we listen on for the raw protocol, not ssh and http protocols which end up listening on the default wildcard address.
-
-This change simply makes it so that setting `queryIP` sets the IP for all three protocols by setting each corresponding option (`query_ip`, `query_ssh_ip` and `query_http_ip`).
-
-While I was here, I also added options for changing the ports on the SSH and HTTP listeners and fixed up the logic for opening their respective ports. 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I tested this on my machine that runs TeamSpeak server. 
-
-## Before
-
-```
-...|INFO    |Query         |   |listening for query on 100.118.149.162:10011
-...|INFO    |Query         |   |listening for ssh query on 0.0.0.0:10022, [::]:10022
-...|INFO    |Query         |   |listening for http query on 0.0.0.0:10080, [::]:10080
-```
-
-## After
-
-```
-...|INFO    |Query         |   |listening for query on 100.118.149.162:10011
-...|INFO    |Query         |   |listening for ssh query on 100.118.149.162:10022
-...|INFO    |Query         |   |listening for http query on 100.118.149.162:10080
-```
-
+This change simply makes it so that setting `queryIP` sets the IP for
+all three protocols by setting each corresponding option (`query_ip`,
+`query_ssh_ip` and `query_http_ip`).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/272508
-base-commit: 24682ced2e23fff4144b790c3a0d18382b713a8c
+ .../services/networking/teamspeak3.nix        | 42 +++++++++++++++----
+ 1 file changed, 33 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/networking/teamspeak3.nix b/nixos/modules/services/networking/teamspeak3.nix
+index f09ef1a959ed..ff41539a6d9b 100644
+--- a/nixos/modules/services/networking/teamspeak3.nix
++++ b/nixos/modules/services/networking/teamspeak3.nix
+@@ -50,7 +50,7 @@ in
+       };
+ 
+       defaultVoicePort = mkOption {
+-        type = types.int;
++        type = types.port;
+         default = 9987;
+         description = lib.mdDoc ''
+           Default UDP port for clients to connect to virtual servers - used for first virtual server, subsequent ones will open on incrementing port numbers by default.
+@@ -67,7 +67,7 @@ in
+       };
+ 
+       fileTransferPort = mkOption {
+-        type = types.int;
++        type = types.port;
+         default = 30033;
+         description = lib.mdDoc ''
+           TCP port opened for file transfers.
+@@ -84,10 +84,26 @@ in
+       };
+ 
+       queryPort = mkOption {
+-        type = types.int;
++        type = types.port;
+         default = 10011;
+         description = lib.mdDoc ''
+-          TCP port opened for ServerQuery connections.
++          TCP port opened for ServerQuery connections using the raw telnet protocol.
++        '';
++      };
++
++      querySshPort = mkOption {
++        type = types.port;
++        default = 10022;
++        description = lib.mdDoc ''
++          TCP port opened for ServerQuery connections using the SSH protocol.
++        '';
++      };
++
++      queryHttpPort = mkOption {
++        type = types.port;
++        default = 10080;
++        description = lib.mdDoc ''
++          TCP port opened for ServerQuery connections using the HTTP protocol.
+         '';
+       };
+ 
+@@ -128,7 +144,9 @@ in
+     ];
+ 
+     networking.firewall = mkIf cfg.openFirewall {
+-      allowedTCPPorts = [ cfg.fileTransferPort ] ++ optionals (cfg.openFirewallServerQuery) [ cfg.queryPort (cfg.queryPort + 11) ];
++      allowedTCPPorts = [ cfg.fileTransferPort ] ++ (map (port:
++        mkIf cfg.openFirewallServerQuery port
++      ) [cfg.queryPort cfg.querySshPort cfg.queryHttpPort]);
+       # subsequent vServers will use the incremented voice port, let's just open the next 10
+       allowedUDPPortRanges = [ { from = cfg.defaultVoicePort; to = cfg.defaultVoicePort + 10; } ];
+     };
+@@ -141,13 +159,19 @@ in
+       serviceConfig = {
+         ExecStart = ''
+           ${ts3}/bin/ts3server \
+-            dbsqlpath=${ts3}/lib/teamspeak/sql/ logpath=${cfg.logPath} \
+-            ${optionalString (cfg.voiceIP != null) "voice_ip=${cfg.voiceIP}"} \
++            dbsqlpath=${ts3}/lib/teamspeak/sql/ \
++            logpath=${cfg.logPath} \
++            license_accepted=1 \
+             default_voice_port=${toString cfg.defaultVoicePort} \
+-            ${optionalString (cfg.fileTransferIP != null) "filetransfer_ip=${cfg.fileTransferIP}"} \
+             filetransfer_port=${toString cfg.fileTransferPort} \
++            query_port=${toString cfg.queryPort} \
++            query_ssh_port=${toString cfg.querySshPort} \
++            query_http_port=${toString cfg.queryHttpPort} \
++            ${optionalString (cfg.voiceIP != null) "voice_ip=${cfg.voiceIP}"} \
++            ${optionalString (cfg.fileTransferIP != null) "filetransfer_ip=${cfg.fileTransferIP}"} \
+             ${optionalString (cfg.queryIP != null) "query_ip=${cfg.queryIP}"} \
+-            query_port=${toString cfg.queryPort} license_accepted=1
++            ${optionalString (cfg.queryIP != null) "query_ssh_ip=${cfg.queryIP}"} \
++            ${optionalString (cfg.queryIP != null) "query_http_ip=${cfg.queryIP}"} \
+         '';
+         WorkingDirectory = cfg.dataDir;
+         User = user;

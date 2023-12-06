@@ -1,73 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/53] python311Packages.pvo: 2.0.0 -> 2.1.1
-Date: Wed, 06 Dec 2023 23:51:55 +0000
-Message-ID: <272576.patch.3036b96a4b5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/53] python311Packages.pycfdns: 2.0.1 -> 3.0.0
+Date: Wed, 06 Dec 2023 23:51:56 +0000
+Message-ID: <272576.patch.a84652ea5719@nixpkgs.nixlore.dev>
 In-Reply-To: <272576@nixpkgs.nixlore.dev>
 References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/3036b96a4b5eb2a4ecf39991a70296b9c985ac74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/a84652ea571982ba7fd0ef7e24e63e1ca1f2bd99
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/python-pvoutput/compare/refs/tags/v2.0.0...v2.1.1
+Diff: https://github.com/ludeeus/pycfdns/compare/refs/tags/2.0.1...3.0.0
 
-Changelog:
-- https://github.com/frenck/python-pvoutput/releases/tag/v2.1.0
-- https://github.com/frenck/python-pvoutput/releases/tag/v2.1.1
+Changelog: https://github.com/ludeeus/pycfdns/releases/tag/3.0.0
 ---
- pkgs/development/python-modules/pvo/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../python-modules/pycfdns/default.nix        | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pvo/default.nix b/pkgs/development/python-modules/pvo/default.nix
-index 6963d3700013..d886bbd30ac9 100644
---- a/pkgs/development/python-modules/pvo/default.nix
-+++ b/pkgs/development/python-modules/pvo/default.nix
-@@ -4,16 +4,17 @@
+diff --git a/pkgs/development/python-modules/pycfdns/default.nix b/pkgs/development/python-modules/pycfdns/default.nix
+index e1af0553f5d0..339ade0ca71f 100644
+--- a/pkgs/development/python-modules/pycfdns/default.nix
++++ b/pkgs/development/python-modules/pycfdns/default.nix
+@@ -1,30 +1,36 @@
+ { lib
+ , aiohttp
+-, async-timeout
  , buildPythonPackage
  , fetchFromGitHub
- , poetry-core
--, pydantic
-+, mashumaro
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-+, syrupy
- , yarl
++, poetry-core
++, pythonOlder
  }:
  
  buildPythonPackage rec {
-   pname = "pvo";
--  version = "2.0.0";
-+  version = "2.1.1";
-   format = "pyproject";
+   pname = "pycfdns";
+-  version = "2.0.1";
+-  format = "setuptools";
++  version = "3.0.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.11";
  
-   disabled = pythonOlder "3.11";
-@@ -22,7 +23,7 @@ buildPythonPackage rec {
-     owner = "frenck";
-     repo = "python-pvoutput";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-SvsrvGwIAlj/8hdk90+rxigVrx6n3YInvF/4eux2H04=";
-+    hash = "sha256-Js8oPEMxJyWK1E6GDm1xwm2BilnV3WBM6Hibf6oFOKE=";
+   src = fetchFromGitHub {
+     owner = "ludeeus";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-f6kxYX/dg16OWYpw29dH4Z26ncLZCYyHKGc4fzoCld0=";
++    hash = "sha256-bLzDakxKq8fcjEKSxc6D5VN9gfAu1M3/zaAU2UYnwSs=";
    };
  
    postPatch = ''
-@@ -38,7 +39,7 @@ buildPythonPackage rec {
+-    substituteInPlace setup.py \
+-      --replace 'version="master",' 'version="${version}",'
++    substituteInPlace pyproject.toml \
++      --replace 'version="0",' 'version="${version}",'
+   '';
  
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
    propagatedBuildInputs = [
      aiohttp
--    pydantic
-+    mashumaro
-     yarl
+-    async-timeout
    ];
  
-@@ -46,6 +47,7 @@ buildPythonPackage rec {
-     aresponses
-     pytest-asyncio
-     pytestCheckHook
-+    syrupy
-   ];
- 
-   pythonImportsCheck = [
+   # Project has no tests

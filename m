@@ -1,78 +1,109 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] tests.nixpkgs-check-by-name: Implement gradual empty arg check migration
-Date: Wed, 06 Dec 2023 02:30:02 +0000
-Message-ID: <272395@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] tests.nixpkgs-check-by-name: Minor refactor, allow more simultaneous problems
+Date: Wed, 06 Dec 2023 02:30:03 +0000
+Message-ID: <272395.patch.b8e4d555b493@nixpkgs.nixlore.dev>
+In-Reply-To: <272395@nixpkgs.nixlore.dev>
+References: <272395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272395/commits/b8e4d555b4936adf93510c9e333798eecf32b5e7
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Context
+This makes it such that these two errors can both be thrown for a single
+package:
+- The attribute value not being a derivation
+- The attribute not being a proper callPackage
 
-This is part of the plan to migrate all packages to `pkgs/by-name` as detailed in https://github.com/NixOS/nixpkgs/issues/258650.
-
-In https://github.com/NixOS/nixpkgs/pull/256792 I implemented support for the `nixpkgs-check-by-name` tool to complain when there's an unnecessary definition in `all-packages.nix` with an empty second argument like
-```nix
-foo = ../by-name/fo/foo/package.nix { };
-```
-However this was never enabled in CI with `--version v1`.
-While at least in master there's no package where this applies, this is a perfect test case to make sure the tool can increase strictness over time without causing master breakages, as further detailed in https://github.com/NixOS/nixpkgs/issues/256788.
-
-After thinking about it for too long, I realised that this is actually pretty easy to do after the changes in https://github.com/NixOS/nixpkgs/pull/261939 and https://github.com/NixOS/nixpkgs/pull/257735.
-
-## Changes
-
-- The `--version` flag is removed again, it was never used in CI, and it's not part of the public interface, so this is fine
-- The `--base <NIXPKGS>` flag is introduced, allowing the tool to check against granular regressions. For the empty argument check this means that existing empty arguments can stay, but new ones can't be introduced.
-
-## Example
-
-If the base Nixpkgs has
-```nix
-# all-packages.nix
-{
-  foo = callPackage ../by-name/fo/foo/package.nix {
-    withGui = true;
-  };
-}
-```
-And the main Nixpkgs has
-```nix
-# all-packages.nix
-{
-  foo = callPackage ../by-name/fo/foo/package.nix { };
-}
-```
-Then the check fails because of the empty argument check.
-
-But if you go the other way, the check succeeds!
-
-## Implications
-
-While this isn't very useful for the empty argument check specifically, the same approach can be used to also ensure that all new packages using `callPackage` use `pkgs/by-name`.
-
-This means that we can have incremental (and automated!) PRs to do the migration, without worrying about the base branch always introducing new violations!
-
-## Things done
-
-- [x] Tidy code
-- [x] Updated documentation
-- [x] Added tests
-
-## Follow-up PR
-
-Once the new tooling version propagates to the nixos-unstable channel, update CI to pass the `--base` flag.
-
+The tests had to be adjusted to only throw the error they were testing
+for
 ---
+ pkgs/test/nixpkgs-check-by-name/src/eval.rs   | 42 +++++++++++--------
+ .../override-no-call-package/all-packages.nix |  2 +-
+ .../tests/override-no-file/all-packages.nix   |  2 +-
+ 3 files changed, 26 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272395
-base-commit: b29ed109fc69cb1548f3f1d6c5ec09974f5afab2
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+index 161d013374e7..08dc243359d5 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/eval.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+@@ -116,8 +116,18 @@ pub fn check_values(
+             let absolute_package_file = nixpkgs_path.join(&relative_package_file);
+ 
+             if let Some(attribute_info) = actual_files.get(package_name) {
+-                let valid = match &attribute_info.variant {
+-                    AttributeVariant::AutoCalled => true,
++                let check_result = if !attribute_info.is_derivation {
++                    NixpkgsProblem::NonDerivation {
++                        relative_package_file: relative_package_file.clone(),
++                        package_name: package_name.clone(),
++                    }
++                    .into()
++                } else {
++                    Success(())
++                };
++
++                check_result.and(match &attribute_info.variant {
++                    AttributeVariant::AutoCalled => Success(()),
+                     AttributeVariant::CallPackage { path, empty_arg } => {
+                         let correct_file = if let Some(call_package_path) = path {
+                             absolute_package_file == *call_package_path
+@@ -131,26 +141,22 @@ pub fn check_values(
+                         } else {
+                             true
+                         };
+-                        correct_file && non_empty
+-                    }
+-                    AttributeVariant::Other => false,
+-                };
+-
+-                if !valid {
+-                    NixpkgsProblem::WrongCallPackage {
+-                        relative_package_file: relative_package_file.clone(),
+-                        package_name: package_name.clone(),
++                        if correct_file && non_empty {
++                            Success(())
++                        } else {
++                            NixpkgsProblem::WrongCallPackage {
++                                relative_package_file: relative_package_file.clone(),
++                                package_name: package_name.clone(),
++                            }
++                            .into()
++                        }
+                     }
+-                    .into()
+-                } else if !attribute_info.is_derivation {
+-                    NixpkgsProblem::NonDerivation {
++                    AttributeVariant::Other => NixpkgsProblem::WrongCallPackage {
+                         relative_package_file: relative_package_file.clone(),
+                         package_name: package_name.clone(),
+                     }
+-                    .into()
+-                } else {
+-                    Success(())
+-                }
++                    .into(),
++                })
+             } else {
+                 NixpkgsProblem::UndefinedAttr {
+                     relative_package_file: relative_package_file.clone(),
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/all-packages.nix
+index 4fad280ae1c7..853c3a87db56 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/all-packages.nix
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/all-packages.nix
+@@ -1,3 +1,3 @@
+ self: super: {
+-  nonDerivation = null;
++  nonDerivation = self.someDrv;
+ }
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/all-packages.nix
+index 4c521d2d4468..dc07f69b40ee 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/all-packages.nix
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/all-packages.nix
+@@ -1,3 +1,3 @@
+ self: super: {
+-  nonDerivation = self.callPackage ({ }: { }) { };
++  nonDerivation = self.callPackage ({ someDrv }: someDrv) { };
+ }

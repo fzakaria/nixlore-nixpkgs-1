@@ -1,63 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/53] python310Packages.python-roborock: 0.35.3 -> 0.36.2
-Date: Wed, 06 Dec 2023 23:52:00 +0000
-Message-ID: <272576.patch.1a7f95b8e8ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/53] python311Packages.pytraccar: 1.0.0 -> 2.0.0
+Date: Wed, 06 Dec 2023 23:52:01 +0000
+Message-ID: <272576.patch.9e01de3b76a5@nixpkgs.nixlore.dev>
 In-Reply-To: <272576@nixpkgs.nixlore.dev>
 References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/1a7f95b8e8eeb24a7f2c99cb94ad881ab67b7a06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/9e01de3b76a567bd21fc6856943e86c477d732ab
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/humbertogontijo/python-roborock/blob/v0.36.2/CHANGELOG.md
+Diff: https://github.com/ludeeus/pytraccar/compare/1.0.0...2.0.0
 ---
- .../python-modules/python-roborock/default.nix            | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pytraccar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index 3fa39b27fba5..4df822ea6f22 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , aiohttp
--, alexapy
- , async-timeout
- , buildPythonPackage
- , click
-@@ -20,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/pytraccar/default.nix b/pkgs/development/python-modules/pytraccar/default.nix
+index f854589103a1..3a31942cb0e8 100644
+--- a/pkgs/development/python-modules/pytraccar/default.nix
++++ b/pkgs/development/python-modules/pytraccar/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "python-roborock";
--  version = "0.35.3";
-+  version = "0.36.2";
+   pname = "pytraccar";
+-  version = "1.0.0";
++  version = "2.0.0";
    format = "pyproject";
  
-   disabled = pythonOlder "3.10";
-@@ -29,12 +28,12 @@ buildPythonPackage rec {
-     owner = "humbertogontijo";
-     repo = "python-roborock";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3XTVHs+mLePudLnr+bAN4pHvHtUcE0D5Hw+50Vxhlzw=";
-+    hash = "sha256-FyoYAXWdNANxZJ9EKyfRrywKPJmSyt8QRPBlrk9jRIw=";
+   disabled = pythonOlder "3.8";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "ludeeus";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-ngyLe6sbTTQ7n4WdV06OlQnn/vqkD+JUruyMYS1Ym+Q=";
++    hash = "sha256-7QGgI+DDYbordBx4LbtCvPWyEh6ur2RrSKMuDlwRlTo=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace "poetry-core==1.6.1" "poetry-core"
-+      --replace "poetry-core==1.7.0" "poetry-core"
-   '';
- 
-   pythonRelaxDeps = [
-@@ -47,7 +46,6 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    alexapy
-     aiohttp
-     async-timeout
-     click
+   nativeBuildInputs = [

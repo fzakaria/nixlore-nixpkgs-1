@@ -1,98 +1,124 @@
-From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
+From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] bisq-desktop: 1.9.12 -> 1.9.14
-Date: Wed, 06 Dec 2023 23:40:36 +0000
-Message-ID: <272575.patch.064e9dae1431@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] cutter: fix build; switch from qt5 to qt6
+Date: Wed, 06 Dec 2023 23:40:37 +0000
+Message-ID: <272575.patch.a1df914ce697@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/064e9dae14313377859a62e789b20f9a20886c5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/a1df914ce697048fc68dfc1ae8af33ef59b075de
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 09a4aa0e519a7e0eab98e664b4f16f85a28e9eed)
+(cherry picked from commit e0a6355d722e9aebe7b0ba0685b17321564b7d9a)
 ---
- .../blockchains/bisq-desktop/default.nix      | 30 ++++++++++---------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ .../tools/analysis/rizin/cutter.nix           | 55 ++++++++++++++++---
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 47 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/bisq-desktop/default.nix b/pkgs/applications/blockchains/bisq-desktop/default.nix
-index 9560292e1b7e..8e6881f0d7e8 100644
---- a/pkgs/applications/blockchains/bisq-desktop/default.nix
-+++ b/pkgs/applications/blockchains/bisq-desktop/default.nix
-@@ -13,6 +13,7 @@
- , tor
- , zip
- , xz
-+, findutils
+diff --git a/pkgs/development/tools/analysis/rizin/cutter.nix b/pkgs/development/tools/analysis/rizin/cutter.nix
+index f274bff6cca7..f20f77eca7a2 100644
+--- a/pkgs/development/tools/analysis/rizin/cutter.nix
++++ b/pkgs/development/tools/analysis/rizin/cutter.nix
+@@ -1,18 +1,26 @@
+-{ fetchFromGitHub, lib, mkDerivation
++{ lib
++, fetchFromGitHub
++, fetchpatch
++, stdenv
+ # for passthru.plugins
+ , pkgs
+ # nativeBuildInputs
+-, qmake, pkg-config, cmake
++, cmake
++, pkg-config
++, wrapQtAppsHook
+ # Qt
+-, qtbase, qtsvg, qtwebengine, qttools
++, qt5compat
++, qtbase
++, qtsvg
++, qttools
++, qtwebengine
+ # buildInputs
+ , graphviz
+-, rizin
+ , python3
+-, wrapQtAppsHook
++, rizin
  }:
  
- let
-@@ -24,7 +25,9 @@ let
-     # whereas Nix only scans for hashes in uncompressed text.
-     # ${bisq-tor}
+-let cutter = mkDerivation rec {
++let cutter = stdenv.mkDerivation rec {
+   pname = "cutter";
+   version = "2.3.2";
  
--    JAVA_TOOL_OPTIONS="-XX:+UseG1GC -XX:MaxHeapFreeRatio=10 -XX:MinHeapFreeRatio=5 -XX:+UseStringDeduplication ${args}" bisq-desktop-wrapped "$@"
-+    classpath=@out@/lib/desktop.jar:@out@/lib/*
-+
-+    exec "${openjdk11}/bin/java" -Djpackage.app-version=@version@ -XX:MaxRAM=8g -Xss1280k -XX:+UseG1GC -XX:MaxHeapFreeRatio=10 -XX:MinHeapFreeRatio=5 -XX:+UseStringDeduplication -Djava.net.preferIPv4Stack=true -classpath $classpath ${args} bisq.desktop.app.BisqAppMain "$@"
-   '';
- 
-   bisq-tor = writeScript "bisq-tor" ''
-@@ -35,11 +38,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "bisq-desktop";
--  version = "1.9.12";
-+  version = "1.9.14";
- 
-   src = fetchurl {
-     url = "https://github.com/bisq-network/bisq/releases/download/v${version}/Bisq-64bit-${version}.deb";
--    sha256 = "0zzrl7dmd3m7pymwvl68gnjspbpzf1w17bcwr0ipgsszmr35k9rs";
-+    sha256 = "0xbq94qbp59523xjp80bly38aisfwkfi0y9hmyhf8xlw084b82kz";
+@@ -24,15 +32,43 @@ let cutter = mkDerivation rec {
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [
-@@ -50,6 +53,7 @@ stdenv.mkDerivation rec {
-     strip-nondeterminism
-     xz
-     zip
-+    findutils
+-  nativeBuildInputs = [ cmake qmake pkg-config python3 wrapQtAppsHook ];
+-  propagatedBuildInputs = [ python3.pkgs.pyside2 ];
+-  buildInputs = [ graphviz qtbase qttools qtsvg qtwebengine rizin python3 ];
++  patches = [
++    # tracking: https://github.com/rizinorg/cutter/pull/3268
++    (fetchpatch {
++      name = "cutter-simplify-python-binding-include-handling.patch";
++      url = "https://github.com/rizinorg/cutter/compare/7256fbb00e92ab12a24d14a92364db482ed295cb..ca5949d9d7c907185cf3d062d9fa71c34c5960d4.diff";
++      hash = "sha256-bqV2FTA8lMNpHBDXdenNx+1cLYa7MH47XKo1YatmLV4=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    python3
++    wrapQtAppsHook
++  ];
++
++  propagatedBuildInputs = [
++    python3.pkgs.pyside6
++  ];
++
++  buildInputs = [
++    graphviz
++    python3
++    qt5compat
++    qtbase
++    qtsvg
++    qttools
++    qtwebengine
++    rizin
++  ];
+ 
+   cmakeFlags = [
+     "-DCUTTER_USE_BUNDLED_RIZIN=OFF"
+     "-DCUTTER_ENABLE_PYTHON=ON"
+     "-DCUTTER_ENABLE_PYTHON_BINDINGS=ON"
+     "-DCUTTER_ENABLE_GRAPHVIZ=ON"
++    "-DCUTTER_QT6=ON"
    ];
  
-   desktopItems = [
-@@ -83,24 +87,22 @@ stdenv.mkDerivation rec {
-     mkdir -p native/linux/x64/
-     cp ${bisq-tor} ./tor
-     tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cJf native/linux/x64/tor.tar.xz tor
--    zip -r opt/bisq/lib/app/desktop-${version}-all.jar native
--    strip-nondeterminism opt/bisq/lib/app/desktop-${version}-all.jar
-+    tor_jar_file=$(find ./opt/bisq/lib/app -name "tor-binary-linux64-*.jar")
-+    zip -r $tor_jar_file native
-+    strip-nondeterminism ./opt/bisq/lib/app/*.jar
-   '';
+   preBuild = ''
+@@ -59,5 +95,6 @@ let cutter = mkDerivation rec {
+     license = licenses.gpl3;
+     mainProgram = "cutter";
+     maintainers = with maintainers; [ mic92 dtzWill ];
++    inherit (rizin.meta) platforms;
+   };
+ }; in cutter
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79e984e927dc..789b59d3a97e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19880,7 +19880,7 @@ with pkgs;
  
-   installPhase = ''
-     runHook preInstall
+   rizinPlugins = recurseIntoAttrs rizin.plugins;
  
--    mkdir -p $out/lib $out/bin
--    cp opt/bisq/lib/app/desktop-${version}-all.jar $out/lib
--
--    makeWrapper ${openjdk11}/bin/java $out/bin/bisq-desktop-wrapped \
--      --add-flags "-jar $out/lib/desktop-${version}-all.jar bisq.desktop.app.BisqAppMain"
-+    mkdir -p $out $out/bin
-+    cp -r opt/bisq/lib/app $out/lib
+-  cutter = libsForQt5.callPackage ../development/tools/analysis/rizin/cutter.nix { };
++  cutter = qt6.callPackage ../development/tools/analysis/rizin/cutter.nix { };
  
--    makeWrapper ${bisq-launcher ""} $out/bin/bisq-desktop \
--      --prefix PATH : $out/bin
-+    install -D -m 777 ${bisq-launcher ""} $out/bin/bisq-desktop
-+    substituteAllInPlace $out/bin/bisq-desktop
+   cutterPlugins = recurseIntoAttrs cutter.plugins;
  
--    makeWrapper ${bisq-launcher "-Dglass.gtk.uiScale=2.0"} $out/bin/bisq-desktop-hidpi \
--      --prefix PATH : $out/bin
-+    install -D -m 777 ${bisq-launcher "-Dglass.gtk.uiScale=2.0"} $out/bin/bisq-desktop-hidpi
-+    substituteAllInPlace $out/bin/bisq-desktop-hidpi
- 
-     for n in 16 24 32 48 64 96 128 256; do
-       size=$n"x"$n

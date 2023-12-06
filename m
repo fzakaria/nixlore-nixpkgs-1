@@ -1,24 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Plasma 5.27.10
-Date: Wed, 06 Dec 2023 08:51:42 +0000
-Message-ID: <272417.c1842449247@nixpkgs.nixlore.dev>
-In-Reply-To: <272417@nixpkgs.nixlore.dev>
-References: <272417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Adds support for `aarch64-linux`
+Date: Wed, 06 Dec 2023 08:52:07 +0000
+Message-ID: <272432.rc1416938890@nixpkgs.nixlore.dev>
+In-Reply-To: <272432.patch.60fd4b2aed0f@nixpkgs.nixlore.dev>
+References: <272432@nixpkgs.nixlore.dev> <272432.patch.60fd4b2aed0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272417#issuecomment-1842449247
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272432#discussion_r1416938890
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+> @@ -1,12 +1,24 @@
+> -{ callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
+> -  signal-desktop = {
+> +{ callPackage, stdenv }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
+> +  signal-desktop =
+> +    let
+> +      version = "6.40.0";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-272417-to-release-23.11 origin/release-23.11
-cd .worktree/backport-272417-to-release-23.11
-git switch --create backport-272417-to-release-23.11
-git cherry-pick -x fd0d901b59d408e95970901b04019ad6d2025661 2bf5d1fa458ffb3487dd230888e8cc0f37e76040
-```
+Can we either make seperate this into two version one for arm and for one x86 or have an update script that can bump both hashes? Signal updates very frequently and it's unclear if this third-party repo is able to keep up. Just now this would break my normal update procedure (nix-update).

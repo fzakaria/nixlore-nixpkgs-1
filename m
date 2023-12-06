@@ -1,44 +1,47 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Rename to Nixpkgs reference manual and restate purpose
-Date: Wed, 06 Dec 2023 02:56:25 +0000
-Message-ID: <272183.rc1416593597@nixpkgs.nixlore.dev>
-In-Reply-To: <272183.rc1416039944@nixpkgs.nixlore.dev>
-References: <272183@nixpkgs.nixlore.dev> <272183.rc1416039944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jadx: add quark-engine dependency
+Date: Wed, 06 Dec 2023 02:59:02 +0000
+Message-ID: <272399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272183#discussion_r1416593597
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272399
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -1,13 +1,15 @@
-> [...]
-> 
-> -This directory houses the sources files for the Nixpkgs manual.
-> +This directory houses the sources files for the Nixpkgs reference manual.
-> 
-> -You can find the [rendered documentation for Nixpkgs `unstable` on nixos.org](https://nixos.org/manual/nixpkgs/unstable/).
-> -The rendering tool is [nixos-render-docs](../pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs), sometimes abbreviated `nrd`.
-> +Going forward, it should only contain [reference](https://nix.dev/contributing/documentation/diataxis#reference) documentation.
-> +For tutorials and guides, contribute to <https://nix.dev/> instead.
+## Description of changes
 
-To repeat in other words what @roberth wrote: Reference documentation should live with or in the code, no one disputes that. How to use the code with help of reference documentation in practice however is a different story altogether. 
+Adds runtime dependency on quark-engine, a tool to assist reverse engineering android binaries.
 
-We tend to have many typical use cases that mix and match Nix, Nixpkgs, and NixOS, and sometimes don't (actively) involve some of them at all. Historically this resulted in bits and pieces of documentation ending up in many different places, such as NixOS hacks and workarounds in the Nix manual, or very specific details about Nix in the NixOS manual. And, except for the NixOS Wiki, there was no place to drop integrated examples. This led many people to just write things on their personal blogs.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I see this is the primary reason for the current state of affairs, where users have to open a thousand tabs to find everything they need. In my opinion there are two ways out of that:
-1. Only document things in a reference manual that actually concern that component, and have a place for overarching use cases.
+---
 
-    This is what we're doing right now. nix.dev is supposed to be the place for integration. It has the advantage that it caters better to both ends of the user spectrum: people who use everything in the Nix ecosystem indiscriminately, and in particular live on NixOS, and people who only use Nix as a tool embedded in some other ecosystem. Both get an overview in one place and can immediately dig down into specifics they care about.
-    
-    I think this strategy is slowly paying off.
- 
-2. Put everything in one big repository and put information where it seems fit, ideally in some structured format, and aggregate automatically.
+Add a :+1: [reaction] to [pull requests you find important].
 
-   Asymptotically this would likely be a lot less effort for everyone. But in the short term it seems to be a huge infrastructure investment, and as long as that isn't made it would probably just worsen the structurelessness. We've in fact been trying to come up with cheap partial solutions in the past year, and then resorted to just writing more documentation instead. Not even speaking of making such a large change as moving Nix into the Nixpkgs monorepo being quite a challenge in terms of coordination.
-   
-Which means that it's not exclusive, but can be thought of in sequence.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-That said, most of what anyone may want to write is already likely to fit best into in-tree documentation. nix.dev should be a thin wrapper around that, providing overview for beginners. The hard part at the moment is to find the right spot for contributions, and will take some time until we collectively figure that out.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272399
+base-commit: ba75066821491104c5104fd3b9503fb76d18ecf5

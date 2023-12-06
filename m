@@ -1,24 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Plasma 5.27.10
-Date: Wed, 06 Dec 2023 08:35:57 +0000
-Message-ID: <272417.c1842427484@nixpkgs.nixlore.dev>
-In-Reply-To: <272417@nixpkgs.nixlore.dev>
-References: <272417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] Plasma 5.27.10
+Date: Wed, 06 Dec 2023 08:36:10 +0000
+Message-ID: <272431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272417#issuecomment-1842427484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272431
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-23.11`, triggered by a label in #272417.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-272417-to-release-23.05 origin/release-23.05
-cd .worktree/backport-272417-to-release-23.05
-git switch --create backport-272417-to-release-23.05
-git cherry-pick -x fd0d901b59d408e95970901b04019ad6d2025661 2bf5d1fa458ffb3487dd230888e8cc0f37e76040
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272431
+base-commit: f2843282893b79bf0ef747f4c75f958af08608d9

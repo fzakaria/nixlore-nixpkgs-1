@@ -1,39 +1,27 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/hardware/ipu6: update all related packages
-Date: Wed, 06 Dec 2023 18:07:24 +0000
-Message-ID: <268618.c1843411917@nixpkgs.nixlore.dev>
-In-Reply-To: <268618@nixpkgs.nixlore.dev>
-References: <268618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubevpn: 2.0.1 -> 2.1.0
+Date: Wed, 06 Dec 2023 19:56:35 +0000
+Message-ID: <268649.rc1417910217@nixpkgs.nixlore.dev>
+In-Reply-To: <268649.rc1401325000@nixpkgs.nixlore.dev>
+References: <268649@nixpkgs.nixlore.dev> <268649.rc1401325000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268618#issuecomment-1843411917
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268649#discussion_r1417910217
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been doing some more testing. I think part of the issue is this:
+> diff --git a/pkgs/applications/networking/cluster/kubevpn/default.nix b/pkgs/applications/networking/cluster/kubevpn/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+>      repo   = "kubevpn";
+>      rev    = "v${version}";
+> -    sha256 = "sha256-vlUR/fr/PFUBzvxebssrcUgfgnDpFuLuJOl5SBEMKR8=";
+> +    sha256 = "sha256-TWvXXwEOAxku2+pesk8tSebRnrCwhwfiHpke/c9InWM=";
+>    };
+>  
+> -  vendorHash = "sha256-EcHHSOAr93M2kPhEaZSpvpZCq4pi1NCedo9hw1Mn0a4=";
+> +  vendorHash = null;
 
-```
-❯ ldd /nix/store/2xmpl42m1hhpqjkfqdarpgr0fb2vs99c-ipu6ep-camera-hal-unstable-2023-09-25/lib/libcamhal.so
-...
-	libia_cca.so => not found
-	libia_aiq.so => not found
-	libia_aiqb_parser.so => not found
-	libia_cmc_parser.so => not found
-	libia_exc.so => not found
-	libia_mkn.so => not found
-	libia_emd_decoder.so => not found
-	libia_bcomp.so => not found
-	libia_nvm.so => not found
-	libia_log.so => not found
-	libia_dvs.so => not found
-	libia_coordinate.so => not found
-	libia_ltm.so => not found
-	libia_lard.so => not found
-	libia_isp_bxt.so => not found
-	libbroxton_ia_pal.so => not found
-	libgcss.so.0 => not found
-...
-```
-All of these libraries should come from `ipu6-camera-bins` and for some reason they're not being found while building icamerasrc (likely related with them being in a folder for the ipu target now).
+The bot must have detected that the dependencies are vendored.

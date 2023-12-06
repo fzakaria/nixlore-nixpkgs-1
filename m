@@ -1,21 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: remove not matching substitute
-Date: Wed, 06 Dec 2023 10:22:19 +0000
-Message-ID: <272391.r1767199590@nixpkgs.nixlore.dev>
-In-Reply-To: <272391@nixpkgs.nixlore.dev>
-References: <272391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5Packages.polonium: init at 0.6.0
+Date: Wed, 06 Dec 2023 10:25:45 +0000
+Message-ID: <272445.c1842595766@nixpkgs.nixlore.dev>
+In-Reply-To: <272445@nixpkgs.nixlore.dev>
+References: <272445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272391#pullrequestreview-1767199590
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272445#issuecomment-1842595766
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] `pkgs.paperless` builds on `x86_64-linux`
-
-There should be a version of `substituteInPlace` that fails when substituting fails.
-
-Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
+resolves https://github.com/NixOS/nixpkgs/issues/239369

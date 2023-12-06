@@ -1,22 +1,21 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rio: v0.0.28 -> v0.0.29
-Date: Wed, 06 Dec 2023 15:15:00 +0000
-Message-ID: <272322.rc1417490319@nixpkgs.nixlore.dev>
-In-Reply-To: <272322.rc1416464634@nixpkgs.nixlore.dev>
-References: <272322@nixpkgs.nixlore.dev> <272322.rc1416464634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiounifi: 66 -> 67
+Date: Wed, 06 Dec 2023 15:15:13 +0000
+Message-ID: <272474.c1843090749@nixpkgs.nixlore.dev>
+In-Reply-To: <272474@nixpkgs.nixlore.dev>
+References: <272474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272322#discussion_r1417490319
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272474#issuecomment-1843090749
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -18526,6 +18526,12 @@
->      githubId = 1486805;
->      name = "Toon Nolten";
->    };
-> +  tornax = {
+Result of `nixpkgs-review pr 272474` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-done
+  3 packages built:
+
+- home-assistant-component-tests.unifi
+- python311Packages.aiounifi
+- python311Packages.aiounifi.dist

@@ -1,15 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Gerbil v0.18.1
-Date: Wed, 06 Dec 2023 20:09:35 +0000
-Message-ID: <272397.c1843614422@nixpkgs.nixlore.dev>
-In-Reply-To: <272397@nixpkgs.nixlore.dev>
-References: <272397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-server: init module
+Date: Wed, 06 Dec 2023 20:10:15 +0000
+Message-ID: <272501.rc1417924120@nixpkgs.nixlore.dev>
+In-Reply-To: <272501.patch.65544c693b19@nixpkgs.nixlore.dev>
+References: <272501@nixpkgs.nixlore.dev> <272501.patch.65544c693b19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272397#issuecomment-1843614422
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272501#discussion_r1417924120
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm? I think x86-64_darwin times out after one hour on OfBorg? (I am willing to just shrug it off if there is no reason to worry about that platform being broken and not just slower)
+> diff --git a/nixos/modules/services/monitoring/rustdesk-server.nix b/nixos/modules/services/monitoring/rustdesk-server.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  options.services.rustdesk-server = with lib; with types; {
+> +    enable = mkEnableOption "enable RustDesk";
+> +
+> +    package = mkOption {
+> +      type = package;
+> +      description = "The directus package to use";
+> +      default = pkgs.rustdesk-server;
+> +    };
+
+Just a question - was the "directus" part intentional, or just a copy paste error?
+
+```suggestion
+    package = mkPackageOption pkgs "rustdesk-server" { };
+```

@@ -1,37 +1,32 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] rxp: fix clang build
-Date: Wed, 06 Dec 2023 23:40:33 +0000
-Message-ID: <272575.patch.cf81a9a13605@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] rzip: fix clang build
+Date: Wed, 06 Dec 2023 23:40:34 +0000
+Message-ID: <272575.patch.31f6156e76c3@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/cf81a9a1360521eb781b658918fa09da67e25ca7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/31f6156e76c318fa5f693616fcd05637874f2296
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 54bd72c1d3f43aae39ff1534e955be47644a69a3)
+(cherry picked from commit 45f4341f16cee78b9cf6dd292a57bb40052fd9f7)
 ---
- pkgs/tools/text/xml/rxp/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/tools/compression/rzip/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/text/xml/rxp/default.nix b/pkgs/tools/text/xml/rxp/default.nix
-index 918a491ede38..b45c89af1c03 100644
---- a/pkgs/tools/text/xml/rxp/default.nix
-+++ b/pkgs/tools/text/xml/rxp/default.nix
-@@ -9,10 +9,13 @@ stdenv.mkDerivation rec {
-     sha256 = "0y365r36wzj4xn1dzhb03spxljnrx8vwqbiwnnwz4630129gzpm6";
-   };
+diff --git a/pkgs/tools/compression/rzip/default.nix b/pkgs/tools/compression/rzip/default.nix
+index 24f59d25a91f..3d744dfa35fd 100644
+--- a/pkgs/tools/compression/rzip/default.nix
++++ b/pkgs/tools/compression/rzip/default.nix
+@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration -Wno-error=int-conversion";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-int";
 +
-   meta = {
-     license = lib.licenses.gpl2Plus;
-     description = "A validating XML parser written in C";
-     homepage = "https://www.cogsci.ed.ac.uk/~richard/rxp.html";
-     platforms = lib.platforms.unix;
-+    mainProgram = "rxp";
-   };
- }
+   meta = with lib; {
+     homepage = "https://rzip.samba.org/";
+     description = "Compression program";

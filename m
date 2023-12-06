@@ -1,49 +1,51 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: stepbrobd change email and fingerprint
-Date: Wed, 06 Dec 2023 18:18:13 +0000
-Message-ID: <272528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: stepbrobd change email and fingerprint
+Date: Wed, 06 Dec 2023 18:18:14 +0000
+Message-ID: <272528.patch.a59cb4f44f5c@nixpkgs.nixlore.dev>
+In-Reply-To: <272528@nixpkgs.nixlore.dev>
+References: <272528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272528/commits/a59cb4f44f5c694b9fa548b7b6c5741481141fe9
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change email and gpg fingerprint for stepbrobd
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .mailmap                        | 2 ++
+ maintainers/maintainer-list.nix | 9 ++++-----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272528
-base-commit: ba4c65c1cc16e2763e3868c53a3d2209771f8a95
+diff --git a/.mailmap b/.mailmap
+index d2bf6d0e4769..ba9bcefb55e1 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -12,3 +12,5 @@ Sandro Jäckel <sandro.jaeckel@gmail.com> <sandro.jaeckel@sap.com>
+ superherointj <5861043+superherointj@users.noreply.github.com>
+ Vladimír Čunát <v@cunat.cz> <vcunat@gmail.com>
+ Vladimír Čunát <v@cunat.cz> <vladimir.cunat@nic.cz>
++Yifei Sun <ysun@hey.com> StepBroBD <Hi@StepBroBD.com>
++Yifei Sun <ysun@hey.com> <ysun+git@stepbrobd.com>
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cd8feea7c86b..2e701fc44bd3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17349,13 +17349,12 @@
+     name = "Stel Abrego";
+   };
+   stepbrobd = {
+-    name = "StepBroBD";
+-    github = "StepBroBD";
++    name = "Yifei Sun";
++    email = "ysun@hey.com";
++    github = "stepbrobd";
+     githubId = 81826728;
+-    email = "Hi@StepBroBD.com";
+-    matrix = "@stepbrobd:matrix.org";
+     keys = [{
+-      fingerprint = "5D8B FA8B 286A C2EF 6EE4  8598 F742 B72C 8926 1A51";
++      fingerprint = "AC7C 52E6 BA2F E8DE 8F0F  5D78 D973 170F 9B86 DB70";
+     }];
+   };
+   stephank = {

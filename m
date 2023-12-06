@@ -1,35 +1,27 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linien: init at 1.0.0
-Date: Wed, 06 Dec 2023 01:56:11 +0000
-Message-ID: <269358.c1841950934@nixpkgs.nixlore.dev>
-In-Reply-To: <269358@nixpkgs.nixlore.dev>
-References: <269358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {wlroots_0_17, tinywl, dwl, waybox, wio}: update
+Date: Wed, 06 Dec 2023 03:36:39 +0000
+Message-ID: <269359.rc1416614127@nixpkgs.nixlore.dev>
+In-Reply-To: <269359.patch.74cff0aa8d4b@nixpkgs.nixlore.dev>
+References: <269359@nixpkgs.nixlore.dev> <269359.patch.74cff0aa8d4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#issuecomment-1841950934
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359#discussion_r1416614127
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar now I have rebased onto latest master and tried to build and it was successful. I wonder if some latest `python-updates` fixed the previous issue?
-```
-f7baec0590c4 (HEAD -> linien) linien: init at 1.0.0
-2bea1bc0f98b (upstream/master, origin/master, origin/HEAD, master) Merge pull request #270726 from atorres1985-contrib/openshot
-```
-```
-Rewriting #!/nix/store/qp5zys77biz7imbk6yy85q5pdv7qk84j-python3-3.11.6/bin/python3.11 to #!/nix/store/qp5zys77biz7imbk6yy85q5pdv7qk84j-python3-3.11.6
-wrapping `/nix/store/v6g3if1sxmwyf0c59dh8nb2xcn35khx6-linien-gui-1.0.0/bin/linien'...
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-running install tests
-no Makefile or custom installCheckPhase, doing nothing
-pythonCatchConflictsPhase
-pythonRemoveBinBytecodePhase
-pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-postPatchMkspecs
-/nix/store/v6g3if1sxmwyf0c59dh8nb2xcn35khx6-linien-gui-1.0.0
-Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
-linien_gui.app                 INFO     Starting Linien GUI
-```
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix b/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix
+> @@ -51,20 +22,11 @@ wlroots.overrideAttrs
+> [...]
+> -      ]);
+> +    patches = lib.optionals enableNvidiaPatches [
+> +      "${hyprland.src}/nix/patches/wlroots-nvidia.patch"
+> +    ];
+>  
+> -    # don't need old.postPatch for hwdata's path in wlroots 0.16
+>      postPatch = lib.optionalString enableNvidiaPatches ''
+>        substituteInPlace render/gles2/renderer.c --replace "glFlush();" "glFinish();"
+
+I am not a fan of editing C code. It is better to use a patch file.

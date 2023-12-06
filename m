@@ -1,109 +1,64 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] tests.nixpkgs-check-by-name: Minor refactor, allow more simultaneous problems
-Date: Wed, 06 Dec 2023 02:30:03 +0000
-Message-ID: <272395.patch.b8e4d555b493@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] tests.nixpkgs-check-by-name: Introduce result_map
+Date: Wed, 06 Dec 2023 02:30:04 +0000
+Message-ID: <272395.patch.e98d22851b67@nixpkgs.nixlore.dev>
 In-Reply-To: <272395@nixpkgs.nixlore.dev>
 References: <272395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272395/commits/b8e4d555b4936adf93510c9e333798eecf32b5e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272395/commits/e98d22851b67a6125683f80735e4bc1042252aef
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it such that these two errors can both be thrown for a single
-package:
-- The attribute value not being a derivation
-- The attribute not being a proper callPackage
+Convenience function to run another validation over a successful validation result.
 
-The tests had to be adjusted to only throw the error they were testing
-for
+This will be usable in more locations in future commits, making the code
+nicer.
 ---
- pkgs/test/nixpkgs-check-by-name/src/eval.rs   | 42 +++++++++++--------
- .../override-no-call-package/all-packages.nix |  2 +-
- .../tests/override-no-file/all-packages.nix   |  2 +-
- 3 files changed, 26 insertions(+), 20 deletions(-)
+ pkgs/test/nixpkgs-check-by-name/src/main.rs       | 9 ++-------
+ pkgs/test/nixpkgs-check-by-name/src/validation.rs | 9 +++++++++
+ 2 files changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
-index 161d013374e7..08dc243359d5 100644
---- a/pkgs/test/nixpkgs-check-by-name/src/eval.rs
-+++ b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
-@@ -116,8 +116,18 @@ pub fn check_values(
-             let absolute_package_file = nixpkgs_path.join(&relative_package_file);
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/main.rs b/pkgs/test/nixpkgs-check-by-name/src/main.rs
+index 4cabf8f446f5..567da00333e6 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/main.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/main.rs
+@@ -86,14 +86,9 @@ pub fn check_nixpkgs<W: io::Write>(
+         );
+         Success(())
+     } else {
+-        match check_structure(&nixpkgs_path)? {
+-            Failure(errors) => Failure(errors),
+-            Success(package_names) =>
++        check_structure(&nixpkgs_path)?.result_map(|package_names|
+             // Only if we could successfully parse the structure, we do the evaluation checks
+-            {
+-                eval::check_values(version, &nixpkgs_path, package_names, eval_accessible_paths)?
+-            }
+-        }
++            eval::check_values(version, &nixpkgs_path, package_names, eval_accessible_paths))?
+     };
  
-             if let Some(attribute_info) = actual_files.get(package_name) {
--                let valid = match &attribute_info.variant {
--                    AttributeVariant::AutoCalled => true,
-+                let check_result = if !attribute_info.is_derivation {
-+                    NixpkgsProblem::NonDerivation {
-+                        relative_package_file: relative_package_file.clone(),
-+                        package_name: package_name.clone(),
-+                    }
-+                    .into()
-+                } else {
-+                    Success(())
-+                };
+     match check_result {
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/validation.rs b/pkgs/test/nixpkgs-check-by-name/src/validation.rs
+index e72793851521..b14bfb92eb2e 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/validation.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/validation.rs
+@@ -58,6 +58,15 @@ impl<A> Validation<A> {
+             Success(value) => Success(f(value)),
+         }
+     }
 +
-+                check_result.and(match &attribute_info.variant {
-+                    AttributeVariant::AutoCalled => Success(()),
-                     AttributeVariant::CallPackage { path, empty_arg } => {
-                         let correct_file = if let Some(call_package_path) = path {
-                             absolute_package_file == *call_package_path
-@@ -131,26 +141,22 @@ pub fn check_values(
-                         } else {
-                             true
-                         };
--                        correct_file && non_empty
--                    }
--                    AttributeVariant::Other => false,
--                };
--
--                if !valid {
--                    NixpkgsProblem::WrongCallPackage {
--                        relative_package_file: relative_package_file.clone(),
--                        package_name: package_name.clone(),
-+                        if correct_file && non_empty {
-+                            Success(())
-+                        } else {
-+                            NixpkgsProblem::WrongCallPackage {
-+                                relative_package_file: relative_package_file.clone(),
-+                                package_name: package_name.clone(),
-+                            }
-+                            .into()
-+                        }
-                     }
--                    .into()
--                } else if !attribute_info.is_derivation {
--                    NixpkgsProblem::NonDerivation {
-+                    AttributeVariant::Other => NixpkgsProblem::WrongCallPackage {
-                         relative_package_file: relative_package_file.clone(),
-                         package_name: package_name.clone(),
-                     }
--                    .into()
--                } else {
--                    Success(())
--                }
-+                    .into(),
-+                })
-             } else {
-                 NixpkgsProblem::UndefinedAttr {
-                     relative_package_file: relative_package_file.clone(),
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/all-packages.nix
-index 4fad280ae1c7..853c3a87db56 100644
---- a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/all-packages.nix
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/all-packages.nix
-@@ -1,3 +1,3 @@
- self: super: {
--  nonDerivation = null;
-+  nonDerivation = self.someDrv;
++    /// Map a `Validation<A>` to a `Result<B>` by applying a function `A -> Result<B>`
++    /// only if there is a `Success` value
++    pub fn result_map<B>(self, f: impl FnOnce(A) -> Result<B>) -> Result<B> {
++        match self {
++            Failure(err) => Ok(Failure(err)),
++            Success(value) => f(value),
++        }
++    }
  }
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/all-packages.nix
-index 4c521d2d4468..dc07f69b40ee 100644
---- a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/all-packages.nix
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/all-packages.nix
-@@ -1,3 +1,3 @@
- self: super: {
--  nonDerivation = self.callPackage ({ }: { }) { };
-+  nonDerivation = self.callPackage ({ someDrv }: someDrv) { };
- }
+ 
+ impl Validation<()> {

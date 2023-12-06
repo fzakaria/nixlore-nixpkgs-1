@@ -1,62 +1,83 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/53] python311Packages.elgato: 5.0.0 -> 5.1.1
-Date: Wed, 06 Dec 2023 23:51:50 +0000
-Message-ID: <272576.patch.6e0059f67849@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/53] python311Packages.unicode-rbnf: init at 1.0.0
+Date: Wed, 06 Dec 2023 23:51:51 +0000
+Message-ID: <272576.patch.790473b7727a@nixpkgs.nixlore.dev>
 In-Reply-To: <272576@nixpkgs.nixlore.dev>
 References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/6e0059f67849664fc71e4cd91992546b052b30f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/790473b7727adb2d7b2e1f34e4d1c5ca95fc8abc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/frenck/python-elgato/releases/tag/v5.1.1
+A pure Python implementation of ICU's rule-based number format engine.
 ---
- pkgs/development/python-modules/elgato/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../python-modules/unicode-rbnf/default.nix   | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/unicode-rbnf/default.nix
 
-diff --git a/pkgs/development/python-modules/elgato/default.nix b/pkgs/development/python-modules/elgato/default.nix
-index 3aeab819b76a..01973168b881 100644
---- a/pkgs/development/python-modules/elgato/default.nix
-+++ b/pkgs/development/python-modules/elgato/default.nix
-@@ -3,8 +3,9 @@
- , aresponses
- , buildPythonPackage
- , fetchFromGitHub
-+, mashumaro
-+, orjson
- , poetry-core
--, pydantic
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-@@ -13,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/unicode-rbnf/default.nix b/pkgs/development/python-modules/unicode-rbnf/default.nix
+new file mode 100644
+index 000000000000..934f51c67ddf
+--- /dev/null
++++ b/pkgs/development/python-modules/unicode-rbnf/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# build-system
++, setuptools
++
++# tests
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "unicode-rbnf";
++  version = "1.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "rhasspy";
++    repo = "unicode-rbnf";
++    rev = "v${version}";
++    hash = "sha256-xwnfqWwQJKCJ4G+8eVaySTJAHxhwKYAqLHaCsxtBIl0=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "unicode_rbnf"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    changelog = "https://github.com/rhasspy/unicode-rbnf/v${version}/master/CHANGELOG.md";
++    description = "A pure Python implementation of ICU's rule-based number format engine";
++    homepage = "https://github.com/rhasspy/unicode-rbnf";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 075586b9db5c..4ac9086431d5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15451,6 +15451,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "elgato";
--  version = "5.0.0";
-+  version = "5.1.1";
-   format = "pyproject";
+   unicodedata2 = callPackage ../development/python-modules/unicodedata2 { };
  
-   disabled = pythonOlder "3.11";
-@@ -22,7 +23,7 @@ buildPythonPackage rec {
-     owner = "frenck";
-     repo = "python-elgato";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TI5wu2FYVUMvgDkbktcwPLnTSD8XUSy8qwOCdrsiopk=";
-+    hash = "sha256-g0po3BtY2uiOmuyWVA+o08c3I86SE4zmvo1ps8HpNNw=";
-   };
++  unicode-rbnf = callPackage ../development/python-modules/unicode-rbnf { };
++
+   unicode-slugify = callPackage ../development/python-modules/unicode-slugify { };
  
-   postPatch = ''
-@@ -38,7 +39,8 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     aiohttp
--    pydantic
-+    mashumaro
-+    orjson
-     yarl
-   ];
- 
+   unicorn = callPackage ../development/python-modules/unicorn {

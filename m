@@ -1,17 +1,23 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refinery: fix homepage
-Date: Wed, 06 Dec 2023 19:27:17 +0000
-Message-ID: <272253.r1768464103@nixpkgs.nixlore.dev>
-In-Reply-To: <272253@nixpkgs.nixlore.dev>
-References: <272253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.miele: init at 0.1.19
+Date: Wed, 06 Dec 2023 19:33:55 +0000
+Message-ID: <272531.c1843565118@nixpkgs.nixlore.dev>
+In-Reply-To: <272531@nixpkgs.nixlore.dev>
+References: <272531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272253#pullrequestreview-1768464103
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272531#issuecomment-1843565118
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 272531` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+  5 packages built:
+
+- home-assistant-custom-components.miele
+- python310Packages.pymiele
+- python310Packages.pymiele.dist
+- python311Packages.pymiele
+- python311Packages.pymiele.dist

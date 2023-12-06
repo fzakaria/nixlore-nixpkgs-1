@@ -1,30 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/no-x-libs: add ghostscript
-Date: Wed, 06 Dec 2023 21:59:31 +0000
-Message-ID: <272552.patch.801ecec7851e@nixpkgs.nixlore.dev>
-In-Reply-To: <272552@nixpkgs.nixlore.dev>
-References: <272552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tor-browser: 13.0.5 -> 13.0.6, mullvad-browser: 13.0.4 -> 13.0.6
+Date: Wed, 06 Dec 2023 22:03:31 +0000
+Message-ID: <272511.c1843762176@nixpkgs.nixlore.dev>
+In-Reply-To: <272511@nixpkgs.nixlore.dev>
+References: <272511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272552/commits/801ecec7851effd8dbfc881cc2f7e506b8058b1f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272511#issuecomment-1843762176
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/no-x-libs.nix | 1 +
- 1 file changed, 1 insertion(+)
+> The commit msgs are ok, but the title of this PR contains a typo: it should be 13.0.5 -> 13.0.6 (and 13.0.4 -> 13.0.6 for mullvad-browser to be super nit-picky). Maybe fix it just in case someone sometime searches the PRs.
 
-diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
-index b2eb46f273b1..6cd46141dbc3 100644
---- a/nixos/modules/config/no-x-libs.nix
-+++ b/nixos/modules/config/no-x-libs.nix
-@@ -34,6 +34,7 @@ with lib;
-       ffmpeg_5 = super.ffmpeg_5.override { ffmpegVariant = "headless"; };
-       # dep of graphviz, libXpm is optional for Xpm support
-       gd = super.gd.override { withXorg = false; };
-+      ghostscript = super.ghostscript.override { cupsSupport = false; x11Support = false; };
-       gobject-introspection = super.gobject-introspection.override { x11Support = false; };
-       gpsd = super.gpsd.override { guiSupport = false; };
-       graphviz = super.graphviz-nox;
+Oh right, I actually did it that way in the last PR, too.

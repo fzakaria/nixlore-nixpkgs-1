@@ -1,27 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] presenterm: enable image support
-Date: Wed, 06 Dec 2023 14:34:14 +0000
-Message-ID: <272441.rc1417424154@nixpkgs.nixlore.dev>
-In-Reply-To: <272441.rc1417420272@nixpkgs.nixlore.dev>
-References: <272441@nixpkgs.nixlore.dev> <272441.rc1417420272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.renson-endura-delta: init at 1.7.1
+Date: Wed, 06 Dec 2023 14:38:09 +0000
+Message-ID: <272481.c1843016397@nixpkgs.nixlore.dev>
+In-Reply-To: <272481@nixpkgs.nixlore.dev>
+References: <272481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272441#discussion_r1417424154
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272481#issuecomment-1843016397
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
-> @@ -7,12 +11,18 @@ rustPlatform.buildRustPackage rec {
-> [...]
->  
-> +  buildInputs = [
-> +    libsixel
-> +  ];
-> +
->    cargoHash = "sha256-tEgXqvSyScO/J/56ykCda3ERrTDQj5jCxlMEDof/fCA=";
->  
-> +  cargoBuildFlags = ["--features" "sixel"];
+Result of `nixpkgs-review pr 272481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done !
+  5 packages built:
+
+- home-assistant-component-tests.renson
+- python310Packages.renson-endura-delta
+- python310Packages.renson-endura-delta.dist
+- python311Packages.renson-endura-delta
+- python311Packages.renson-endura-delta.dist

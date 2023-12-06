@@ -1,15 +1,42 @@
-From: "StarkZarn" <StarkZarn@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] Merge pull request #270946 from NixOS/backport-270778-to-release-23.11
-Date: Wed, 06 Dec 2023 23:40:01 +0000
-Message-ID: <272575.patch.255cd3b0375b@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] timg: 1.5.2 -> 1.5.3
+Date: Wed, 06 Dec 2023 23:40:02 +0000
+Message-ID: <272575.patch.32903b2dd310@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/255cd3b0375bf4e6e49432baeacc3122a5d15c56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/32903b2dd3102f97e0749a22bf1347eb673bb856
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 255cd3b0375bf4e6e49432baeacc3122a5d15c56 is a merge and has no patch of its own.]
+Release notes:
+https://github.com/hzeller/timg/releases/tag/v1.5.3
+
+(cherry picked from commit 1e1bd362e50cd3d8729a170b084340701bcdd550)
+---
+ pkgs/tools/graphics/timg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/timg/default.nix b/pkgs/tools/graphics/timg/default.nix
+index 43a2ae16ed34..2379e3c8188e 100644
+--- a/pkgs/tools/graphics/timg/default.nix
++++ b/pkgs/tools/graphics/timg/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "timg";
+-  version = "1.5.2";
++  version = "1.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "hzeller";
+     repo = "timg";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-e2Uy1jvS0+gdhto4Sgz6YlqEqXJ7KGUAA6iuixfvvJg=";
++    hash = "sha256-u52ipc3I57ldKXjmXqFuIXIYIrs5c9TSvgs1HfIu44U=";
+   };
+ 
+   buildInputs = [

@@ -1,19 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: caddy: setting configFile doesn't work
-Date: Wed, 06 Dec 2023 21:26:49 +0000
-Message-ID: <272532.c1843716793@nixpkgs.nixlore.dev>
-In-Reply-To: <272532@nixpkgs.nixlore.dev>
-References: <272532@nixpkgs.nixlore.dev>
+Subject: Re: Sunshine nvenc error `Cannot load libcuda.so.1`, defaulting to software encoding
+Date: Wed, 06 Dec 2023 21:27:11 +0000
+Message-ID: <272221.c1843717228@nixpkgs.nixlore.dev>
+In-Reply-To: <272221@nixpkgs.nixlore.dev>
+References: <272221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272532#issuecomment-1843716793
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272221#issuecomment-1843717228
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think fixing the writeTextDir case makes more sense. That's what people might have in their configs, and getting everyone to notice they now need to write it like this, and update configs is worse UX than fixing the usage that was documented.
+I don't have a (reliable) NVIDIA box anymore, but I think https://github.com/NixOS/nixpkgs/pull/235655 should resolve building with `config.cudaSupport`, it'll just take a rebase.
 
-Assuming it worked with 23.05 for example, but regressed with 23.11 again.
-
-That is, if this ever worked like this before. If it was broken all the time, no one could have a working config so it doesn't matter much :laughing:
+I would think that `autoAddOpenGLRunpathHook` _could_ expose `libcuda.so.1` if it were added with `config.cudaSupport` -- maybe give that a shot and see if it helps?

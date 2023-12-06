@@ -1,59 +1,46 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] inlyne: 0.3.1 -> 0.3.2
-Date: Wed, 06 Dec 2023 23:40:30 +0000
-Message-ID: <272575.patch.6a4d5693c49e@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] argc: 1.12.0 -> 1.14.0
+Date: Wed, 06 Dec 2023 23:40:31 +0000
+Message-ID: <272575.patch.7a461e5d86e6@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/6a4d5693c49eb051a63066d3d98c25760e2be756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/7a461e5d86e61ce59ab8d33084e406c3f0cb7db7
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/trimental/inlyne/compare/v0.3.1...v0.3.2
+Diff: https://github.com/sigoden/argc/compare/v1.12.0...v1.14.0
 
-Changelog: https://github.com/trimental/inlyne/releases/tag/v0.3.2
-(cherry picked from commit 083d4ff4c3d66a0859727f6a4a92ec45715e15f3)
+Changelog: https://github.com/sigoden/argc/releases/tag/v1.14.0
+(cherry picked from commit 10c6473b4071362496efa5ddc1ae8718d2d10614)
 ---
- pkgs/applications/misc/inlyne/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/tools/argc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/inlyne/default.nix b/pkgs/applications/misc/inlyne/default.nix
-index 5cecae9db664..01ce66abc7fb 100644
---- a/pkgs/applications/misc/inlyne/default.nix
-+++ b/pkgs/applications/misc/inlyne/default.nix
-@@ -13,16 +13,16 @@
+diff --git a/pkgs/development/tools/argc/default.nix b/pkgs/development/tools/argc/default.nix
+index b36331e8126f..43e9076110d9 100644
+--- a/pkgs/development/tools/argc/default.nix
++++ b/pkgs/development/tools/argc/default.nix
+@@ -6,16 +6,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "inlyne";
--  version = "0.3.1";
-+  version = "0.3.2";
+   pname = "argc";
+-  version = "1.12.0";
++  version = "1.14.0";
  
    src = fetchFromGitHub {
-     owner = "trimental";
+     owner = "sigoden";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-B+H3G4jVysqrzWIP+1hktSGnycZLizxhmBCO/lYIr0I=";
-+    hash = "sha256-DSi6iS1ySdvGf6FxZpsDOAFpAKx/APcZjxA3Qy0gQBU=";
+-    hash = "sha256-bF+NTiPrqWD1B/v44+XuxXotOPhUBCYyg6h+T/ydmGM=";
++    hash = "sha256-Li/K5/SLG6JuoRJDz2DQoj1Oi9LQgZWHNvtZ1HVbj88=";
    };
  
--  cargoHash = "sha256-LFL2DVKu/UM7effikZN/IhSD6DrlwO+CF+S60PXULa0=";
-+  cargoHash = "sha256-UzegSJGAOBUDN8WluN7fLWS7NfHhm9YY0Zuq6DCIqHo=";
+-  cargoHash = "sha256-T6NfjlHQhHwfcAnmr8R2WWXVKgMZZXFq6IvlvWOVACg=";
++  cargoHash = "sha256-D1T9FWTvwKtAYoqFlR2OmLRLGWhPJ9D8J7lq/QKcBoM=";
  
-   nativeBuildInputs = [
-     installShellFiles
-@@ -41,6 +41,12 @@ rustPlatform.buildRustPackage rec {
-     darwin.apple_sdk_11_0.frameworks.AppKit
-   ];
+   nativeBuildInputs = [ installShellFiles ];
  
-+  checkFlags = lib.optionals stdenv.isDarwin [
-+    # time out on darwin
-+    "--skip=interpreter::tests::centered_image_with_size_align_and_link"
-+    "--skip=watcher::tests::the_gauntlet"
-+  ];
-+
-   postInstall = ''
-     installShellCompletion --cmd inlyne \
-       --bash <($out/bin/inlyne --gen-completions bash) \

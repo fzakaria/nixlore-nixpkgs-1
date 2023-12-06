@@ -1,21 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.easyenergy: 1.0.0 -> 2.0.0
-Date: Wed, 06 Dec 2023 16:49:18 +0000
-Message-ID: <272473.c1843278637@nixpkgs.nixlore.dev>
-In-Reply-To: <272473@nixpkgs.nixlore.dev>
-References: <272473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiounifi: 66 -> 67
+Date: Wed, 06 Dec 2023 16:49:28 +0000
+Message-ID: <272474.c1843278886@nixpkgs.nixlore.dev>
+In-Reply-To: <272474@nixpkgs.nixlore.dev>
+References: <272474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272473#issuecomment-1843278637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272474#issuecomment-1843278886
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 272474` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   3 packages built:
 
-- home-assistant-component-tests.easyenergy
-- python311Packages.easyenergy
-- python311Packages.easyenergy.dist
+- home-assistant-component-tests.unifi
+- python311Packages.aiounifi
+- python311Packages.aiounifi.dist

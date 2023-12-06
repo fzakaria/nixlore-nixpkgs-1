@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: parse markdown files with multiple headings
-Date: Wed, 06 Dec 2023 22:54:31 +0000
-Message-ID: <272329.c1843819304@nixpkgs.nixlore.dev>
-In-Reply-To: <272329@nixpkgs.nixlore.dev>
-References: <272329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] normaliz: init at 3.10.1
+Date: Wed, 06 Dec 2023 22:59:07 +0000
+Message-ID: <272530.c1843823861@nixpkgs.nixlore.dev>
+In-Reply-To: <272530@nixpkgs.nixlore.dev>
+References: <272530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272329#issuecomment-1843819304
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272530#issuecomment-1843823861
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as of right now there is not really *any* documentation for nixos-render-docs :( the nixos/nixpkgs manuals uses all features of the `manual` mode, so if you take those as inspiration for your document you'll almost certainly find everything that's useful (and if you keep to the document structure and how things nest you won't run into surprises there)
+Hello @yannickulrich, welcome to nixpkgs!
+
+I've had a look at upstream, and this package currently seem to be missing a lot of [optional dependencies](https://github.com/Normaliz/Normaliz/tree/master#optional-packages), which seems to reduce the amount of features in the program by quite a bit? I don't know this program, so do you know to what degree these features should be considered optional, or whether this is core functionality? (most of these aren't trivial to add, because they aren't packaged yet)

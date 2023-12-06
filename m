@@ -1,36 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.fpdf2: init at 2.7.6
-Date: Wed, 06 Dec 2023 06:37:05 +0000
-Message-ID: <271076.rc1416739720@nixpkgs.nixlore.dev>
-In-Reply-To: <271076.patch.748843b8a825@nixpkgs.nixlore.dev>
-References: <271076@nixpkgs.nixlore.dev> <271076.patch.748843b8a825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libelf: unconditionally apply autoreconfHook
+Date: Wed, 06 Dec 2023 07:41:31 +0000
+Message-ID: <271470.r1766861743@nixpkgs.nixlore.dev>
+In-Reply-To: <271470@nixpkgs.nixlore.dev>
+References: <271470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271076#discussion_r1416739720
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271470#pullrequestreview-1766861743
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fpdf2/default.nix b/pkgs/development/python-modules/fpdf2/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    rev = version;
-> +    hash = "sha256-wiCKmS+GlrYV2/6TEdXUbmWIMWU4hyzswFJZR9EOWxc=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace setup.cfg \
-> +      --replace "--cov=fpdf --cov-report=xml" ""
-> +  '';
+Approved.
 
-```suggestion
-  '';
-  
-  nativeBuildInputs = [
-    setuptools
-  ];
-```
-It looks like some of the dependencies propagate setuptools, but we need to add it to nativeBuildInputs as well explicitly.
+Seems safe enough to me
 
-Besides this, LGTM.
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>

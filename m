@@ -1,49 +1,87 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] advcpmv: new package
-Date: Wed, 06 Dec 2023 19:42:14 +0000
-Message-ID: <272535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] advcpmv: init at 0.9-9.3
+Date: Wed, 06 Dec 2023 19:42:15 +0000
+Message-ID: <272535.patch.a13bc9c0a0c4@nixpkgs.nixlore.dev>
+In-Reply-To: <272535@nixpkgs.nixlore.dev>
+References: <272535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272535/commits/a13bc9c0a0c47cee393f75583e54d8ba1ecdd7fe
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #271508
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ad/advcpmv/package.nix | 62 +++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/ad/advcpmv/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272535
-base-commit: e862ac6b5ca280d3e41db71467f129839e47ee45
+diff --git a/pkgs/by-name/ad/advcpmv/package.nix b/pkgs/by-name/ad/advcpmv/package.nix
+new file mode 100644
+index 000000000000..5f9dd17f3539
+--- /dev/null
++++ b/pkgs/by-name/ad/advcpmv/package.nix
+@@ -0,0 +1,62 @@
++{ coreutils
++, fetchFromGitHub
++}:
++
++let
++  advcpmv-data = {
++    pname = "advcpmv";
++    patch-version = "0.9";
++    coreutils-version = "9.3";
++    version = "${advcpmv-data.patch-version}-${advcpmv-data.coreutils-version}";
++    src = fetchFromGitHub {
++      owner = "jarun";
++      repo = "advcpmv";
++      rev = "a1f8b505e691737db2f7f2b96275802c45f65c59";
++      hash = "sha256-IHfMu6PyGRPc87J/hbxMUdosmLq13K0oWa5fPLWKOvo=";
++    };
++    patch-file = advcpmv-data.src + "/advcpmv-${advcpmv-data.version}.patch";
++  };
++  coreutilsNoSingleBinary = coreutils.override { singleBinary = false; };
++in
++assert (advcpmv-data.coreutils-version == coreutils.version);
++coreutilsNoSingleBinary.overrideAttrs (old: {
++  inherit (advcpmv-data) pname version;
++
++  patches = (old.patches or [ ]) ++ [
++    advcpmv-data.patch-file
++  ];
++
++  outputs = [ "out" ]; # Since we don't need info files
++
++  configureFlags = (old.configureFlags or [ ]) ++ [
++    # To not conflict with regular coreutils
++    "--program-prefix=adv"
++  ];
++
++  # Only cpg and mvg are desired, the others are not touched and therefore can
++  # be removed. Equally, the info directory is removed.
++  postFixup = (old.postFixup or "") + ''
++    rm -rf $out/share/info
++    pushd $out/bin
++    mv advcp cpg
++    mv advmv mvg
++    rm adv*
++    mv cpg advcp
++    mv mvg advmv
++    ln -s advcp cpg
++    ln -s advcp acp
++    ln -s advmv mvg
++    ln -s advmv amv
++    popd
++  '';
++
++  meta = old.meta // {
++    homepage = "https://github.com/jarun/advcpmv";
++    description = "Patched cp and mv from Coreutils that provides progress bars";
++    longDescription = ''
++      Advanced Copy is a mod for the GNU cp and GNU mv tools which adds a
++      progress bar and provides some info on what's going on. It was written by
++      Florian Zwicke and released under the GPL.
++    '';
++  };
++})

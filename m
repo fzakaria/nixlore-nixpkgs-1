@@ -1,38 +1,37 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] rman: fix clang build
-Date: Wed, 06 Dec 2023 23:40:32 +0000
-Message-ID: <272575.patch.46e6f3d07742@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] rxp: fix clang build
+Date: Wed, 06 Dec 2023 23:40:33 +0000
+Message-ID: <272575.patch.cf81a9a13605@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/46e6f3d07742dccb5dd3ab055370d1d6af4f3032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/cf81a9a1360521eb781b658918fa09da67e25ca7
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eeb5eb2186b2b0e4ba6b65e068026b6b0a234fec)
+(cherry picked from commit 54bd72c1d3f43aae39ff1534e955be47644a69a3)
 ---
- pkgs/development/tools/misc/rman/default.nix | 3 +++
+ pkgs/tools/text/xml/rxp/default.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/rman/default.nix b/pkgs/development/tools/misc/rman/default.nix
-index 99f3d8c13e74..c3c044fef000 100644
---- a/pkgs/development/tools/misc/rman/default.nix
-+++ b/pkgs/development/tools/misc/rman/default.nix
-@@ -24,11 +24,14 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/text/xml/rxp/default.nix b/pkgs/tools/text/xml/rxp/default.nix
+index 918a491ede38..b45c89af1c03 100644
+--- a/pkgs/tools/text/xml/rxp/default.nix
++++ b/pkgs/tools/text/xml/rxp/default.nix
+@@ -9,10 +9,13 @@ stdenv.mkDerivation rec {
+     sha256 = "0y365r36wzj4xn1dzhb03spxljnrx8vwqbiwnnwz4630129gzpm6";
+   };
  
-   hardeningDisable = [ "format" ];
- 
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration -Wno-error=int-conversion";
 +
-   doCheck = false; # "check" target is probably meant to do "installcheck" or something
- 
    meta = {
-     description = "Parse formatted man pages and man page source from most flavors of UNIX and converts them to HTML, ASCII, TkMan, DocBook, and other formats";
-     license = "artistic";
-     platforms = lib.platforms.all;
-+    mainProgram = "rman";
+     license = lib.licenses.gpl2Plus;
+     description = "A validating XML parser written in C";
+     homepage = "https://www.cogsci.ed.ac.uk/~richard/rxp.html";
+     platforms = lib.platforms.unix;
++    mainProgram = "rxp";
    };
  }

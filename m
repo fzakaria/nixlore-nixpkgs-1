@@ -1,22 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.habluetooth: 0.6.1 -> 0.9.0
-Date: Wed, 06 Dec 2023 14:26:43 +0000
-Message-ID: <272470.c1842993178@nixpkgs.nixlore.dev>
-In-Reply-To: <272470@nixpkgs.nixlore.dev>
-References: <272470@nixpkgs.nixlore.dev>
+Subject: azure-cli: package extensions
+Date: Wed, 06 Dec 2023 14:26:51 +0000
+Message-ID: <272485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272470#issuecomment-1842993178
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272485
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272470` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  4 packages built:
+Azure CLI has a collection of extensions. Right now, these extensions cannot be installed using the packaged CLI. Would be great to have these extensions packaged, I frequently need them in my day job.
 
-- python310Packages.habluetooth
-- python310Packages.habluetooth.dist
-- python311Packages.habluetooth
-- python311Packages.habluetooth.dist
+@akechishiro @jonringer as maintainers of `azure-cli`
+
+**Metadata**
+
+* homepage URL: https://github.com/Azure/azure-cli-extensions
+* source URL: https://github.com/Azure/azure-cli-extensions
+* license: MIT
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272485

@@ -1,15 +1,33 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] _1password-gui-beta: 8.10.20-1 -> 8.10.22-21
-Date: Wed, 06 Dec 2023 21:09:22 +0000
-Message-ID: <272522.merged.1701896962@nixpkgs.nixlore.dev>
-In-Reply-To: <272522@nixpkgs.nixlore.dev>
-References: <272522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.openai-triton: 2.0.0 -> 2.1.0
+Date: Wed, 06 Dec 2023 21:09:32 +0000
+Message-ID: <272364.c1843694716@nixpkgs.nixlore.dev>
+In-Reply-To: <272364@nixpkgs.nixlore.dev>
+References: <272364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272522
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272364#issuecomment-1843694716
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 30d890815c0f7a81656993633476a149d488721f.
+The previous run was with a rebase on master. Current branch:
+
+```
+❯ nix build --impure --expr 'with import (builtins.getFlake github:tfmoraes/nixpkgs/triton_2.1.0) { config = { cudaSupport = true; cudaCapabilities = [ "8.6" ]; allowUnfree = true; }; }; python3Packages.torch'
+...
+error: builder for '/nix/store/hvz0vfqk9j9agr2hj8bjk5ijvfx5a24f-python3.11-triton-2.1.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > patching file lib/Conversion/TritonGPUToLLVM/TritonGPUToLLVMPass.cpp
+       > patching file lib/Dialect/TritonGPU/Transforms/AccelerateMatmul.cpp
+       > patching file lib/Dialect/TritonGPU/Transforms/OptimizeDotOperands.cpp
+       > patching file lib/Dialect/TritonGPU/Transforms/Pipeline.cpp
+       > patching file python/test/unit/operators/test_matmul.py
+       > patching file test/TritonGPU/dot-operands.mlir
+       > patching file unittest/Dialect/TritonGPU/SwizzleTest.cpp
+       > substituteStream(): WARNING: pattern 'add_subdirectory(FileCheck)' doesn't match anything in file 'bin/CMakeLists.txt'
+       > substitute(): ERROR: file 'python/triton/compiler.py' does not exist
+       > /nix/store/wr08yanv2bjrphhi5aai12hf2qz5kvic-stdenv-linux/setup: line 131: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/hvz0vfqk9j9agr2hj8bjk5ijvfx5a24f-python3.11-triton-2.1.0.drv'
+```

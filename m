@@ -1,41 +1,15 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "StarkZarn" <StarkZarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] yosys-synlig: 2023-10-26 -> 2023-11-28
-Date: Wed, 06 Dec 2023 23:40:14 +0000
-Message-ID: <272575.patch.cfe67eea99e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] Merge pull request #270995 from NixOS/backport-270945-to-release-23.11
+Date: Wed, 06 Dec 2023 23:40:15 +0000
+Message-ID: <272575.patch.840dbbe1ea3e@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/cfe67eea99e619bee921feb577449106921d3454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/840dbbe1ea3e32aeaf5bad98d9f17220fde0829e
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e8c5bfad809301408d18c9e923e133ad881b704a)
----
- pkgs/development/compilers/yosys/plugins/synlig.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/yosys/plugins/synlig.nix b/pkgs/development/compilers/yosys/plugins/synlig.nix
-index cc4ce429b311..f6232c1a9dfa 100644
---- a/pkgs/development/compilers/yosys/plugins/synlig.nix
-+++ b/pkgs/development/compilers/yosys/plugins/synlig.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
-   plugin = "synlig";
- 
-   # The module has automatic regular releases, with date + short git hash
--  GIT_VERSION = "2023-10-26-f0252f6";
-+  GIT_VERSION = "2023-11-28-b8ed72d";
- 
-   # Derive our package version from GIT_VERSION, remove hash, just keep date.
-   version = builtins.concatStringsSep "-" (
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "chipsalliance";
-     repo  = "synlig";
-     rev   = "${finalAttrs.GIT_VERSION}";
--    hash  = "sha256-BGZQbUcIImpz3SjFvMq3Pr1lseNLZnsMvpHy0IsICe4=";
-+    hash  = "sha256-jdA3PBodecqriGWU/BzWtQ5gyu62pZHv+1NvFrwsTTk=";
-     fetchSubmodules = false;  # we use all dependencies from nix
-   };
- 
+[nixlore: commit 840dbbe1ea3e32aeaf5bad98d9f17220fde0829e is a merge and has no patch of its own.]

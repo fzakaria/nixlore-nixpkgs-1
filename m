@@ -1,39 +1,30 @@
-From: "RRvW" <rrvanwijk@operamail.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vaultwarden: Add VW_VERSION env to fix version detection
-Date: Wed, 06 Dec 2023 23:25:44 +0000
-Message-ID: <272572.patch.d660adc963f3@nixpkgs.nixlore.dev>
-In-Reply-To: <272572@nixpkgs.nixlore.dev>
-References: <272572@nixpkgs.nixlore.dev>
+Subject: Package request: vim-doge
+Date: Wed, 06 Dec 2023 23:36:14 +0000
+Message-ID: <272573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272572/commits/d660adc963f340df05f506507457752a491aaffa
-X-GitHub-Login: RRvW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272573
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At build time, vaultwarden looks at the VW_VERSION env variable
-to embed it's own version string. When this is unset, it still compiles,
-but responds with "null" as version info under `/api/config`, which leads
-to issues like https://github.com/dani-garcia/vaultwarden/discussions/3996
+**Project description**
+(Do)cumentation (Ge)nerator for nearly 20 languages 📚 Generate proper code documentation with a single keypress. ⚡️🔥
 
-Under Nix, this variable is unset, so this commit properly forces it
+**Metadata**
+
+* homepage URL: https://github.com/kkoomen/vim-doge
+* source URL: https://github.com/kkoomen/vim-doge
+* license: gpl3+
+* platforms: all
 ---
- pkgs/tools/security/vaultwarden/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
-index 19dd26b0b3fa..2497fca81f46 100644
---- a/pkgs/tools/security/vaultwarden/default.nix
-+++ b/pkgs/tools/security/vaultwarden/default.nix
-@@ -11,6 +11,10 @@ rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
-   version = "1.28.1";
- 
-+  # the build step requires this env variable to figure out the version
-+  # if this is unset, the server will respond with "null" as version, which crashes newer mobile clients
-+  VW_VERSION = version;
-+
-   src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = pname;
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272573

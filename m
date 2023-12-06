@@ -1,38 +1,122 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] brave: 1.60.118 -> 1.60.125
-Date: Wed, 06 Dec 2023 23:40:54 +0000
-Message-ID: <272575.patch.ffa6a5bcd8dc@nixpkgs.nixlore.dev>
-In-Reply-To: <272575@nixpkgs.nixlore.dev>
-References: <272575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins.harpoon: set correct branch for harpoon and add harpoon2
+Date: Wed, 06 Dec 2023 23:48:17 +0000
+Message-ID: <272574.c1843870076@nixpkgs.nixlore.dev>
+In-Reply-To: <272574@nixpkgs.nixlore.dev>
+References: <272574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/ffa6a5bcd8dc133afd92a9555f304c991ce0d80f
-X-GitHub-Login: StarkZarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272574#issuecomment-1843870076
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-60-125/518691
-(cherry picked from commit 0295c486fa854220ee2bc019bb03e389483ea941)
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 272574` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index d51f3816ef75..9f192ec4f16d 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -92,11 +92,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.60.118";
-+  version = "1.60.125";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-Lo9F7z8gJJRId7LBfVTj18C65swDr8C7Mt1gNmXoSoY=";
-+    hash = "sha256-ZctJBLEpaOzRK8BppMK7aT0kx00e7zXO+y8U38CCxKo=";
-   };
- 
-   dontConfigure = true;
+  104 packages built:
+
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.actions-preview-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.auto-session
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufferline-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chadtree
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.codeium-vim
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.crates-nvim
+- vimPlugins.denops-vim
+- vimPlugins.executor-nvim
+- vimPlugins.fern-vim
+- vimPlugins.fidget-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.harpoon
+- vimPlugins.harpoon2
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.hotpot-nvim
+- vimPlugins.image-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.jellybeans-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.luasnip
+- vimPlugins.lush-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mkdnflow-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.monokai-pro-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neotest-haskell
+- vimPlugins.noice-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.nui-nvim
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-neoclip-lua
+- vimPlugins.nvim-remote-containers
+- vimPlugins.nvim-surround
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.liquidsoap
+- vimPlugins.nvim-treesitter-parsers.qmljs
+- vimPlugins.nvim-treesitter-parsers.rbs
+- vimPlugins.nvim-treesitter-parsers.vhs
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.onedark-nvim
+- vimPlugins.onenord-nvim
+- vimPlugins.orgmode
+- vimPlugins.other-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.playground
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.smartyank-nvim
+- vimPlugins.srcery-vim
+- vimPlugins.ssr
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-ui-select-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.text-case-nvim
+- vimPlugins.toggleterm-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.typst-vim
+- vimPlugins.unison
+- vimPlugins.vim-go
+- vimPlugins.vim-just
+- vimPlugins.vim-pluto
+- vimPlugins.vim-test
+- vimPlugins.vim-wakatime
+- vimPlugins.wtf-nvim
+- vimPlugins.zoomwintab-vim

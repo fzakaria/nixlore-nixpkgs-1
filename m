@@ -1,31 +1,27 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustdesk-server: init module
-Date: Wed, 06 Dec 2023 20:08:13 +0000
-Message-ID: <272501.c1843612649@nixpkgs.nixlore.dev>
-In-Reply-To: <272501@nixpkgs.nixlore.dev>
-References: <272501@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 20:09:26 +0000
+Message-ID: <272501.rc1417923345@nixpkgs.nixlore.dev>
+In-Reply-To: <272501.patch.65544c693b19@nixpkgs.nixlore.dev>
+References: <272501@nixpkgs.nixlore.dev> <272501.patch.65544c693b19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272501#issuecomment-1843612649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272501#discussion_r1417923345
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The CI says "error: attribute 'rustdesk-server' missing" although rustdesk-server is in unstable channel 🤔
+> diff --git a/nixos/modules/services/monitoring/rustdesk-server.nix b/nixos/modules/services/monitoring/rustdesk-server.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +        UDP (21116)
+> +      '';
+> +    };
+> +
+> +    relayIP = mkOption {
+> +      type = str;
+> +      description = ''
+> +        The RustDesk relay has to know its public facing IP
 
-```
-error: builder for '/nix/store/mn9kqzh7b0ff21f8y50yij0c8njaniiv-lazy-options.json.drv' failed with exit code 1;
-       last 10 log lines:
-       >
-       >             8|       description = "The directus package to use";
-       >             9|       default = pkgs.rustdesk-server;
-       >              |                 ^
-       >            10|     };
-       > Cacheable portion of option doc build failed.
-       > Usually this means that an option attribute that ends up in documentation (eg `default` or `description`) depends on the restricted module arguments `config` or `pkgs`.
-```
-
-I believe this is due to the lack of a `defaultText` for the package option. Things like `description`s, defaults, and other attributes that is used to build the manual should not depend on `pkgs`, as mentioned in the last error message.
-
-The easiest way to avoid it is to just swap the whole option out for `mkPackageOption`.
+I think this description should be reworded to describe what the option is, rather than why it exists and is required.

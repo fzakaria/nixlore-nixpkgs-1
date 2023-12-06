@@ -1,43 +1,42 @@
-From: "Javed Mohamed" <jav@saronic.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_yggdrasil:_0.5.2_=E2=86=92_0.5.4?=
-Date: Wed, 06 Dec 2023 07:15:47 +0000
-Message-ID: <272420.patch.0cf71195051e@nixpkgs.nixlore.dev>
-In-Reply-To: <272420@nixpkgs.nixlore.dev>
-References: <272420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pynvim: 0.4.3 -> 0.5.0
+Date: Wed, 06 Dec 2023 07:18:23 +0000
+Message-ID: <272418.c1842223340@nixpkgs.nixlore.dev>
+In-Reply-To: <272418@nixpkgs.nixlore.dev>
+References: <272418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272420/commits/0cf71195051e6e90379b3026f22750ae77f70d25
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272418#issuecomment-1842223340
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ba3d02db062f7aa726b2e9c29572ac47fca242b)
----
- pkgs/by-name/yg/yggdrasil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 272418` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/yg/yggdrasil/package.nix b/pkgs/by-name/yg/yggdrasil/package.nix
-index abdbdbc2e796..9ba083e0fb34 100644
---- a/pkgs/by-name/yg/yggdrasil/package.nix
-+++ b/pkgs/by-name/yg/yggdrasil/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "yggdrasil";
--  version = "0.5.2";
-+  version = "0.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "yggdrasil-network";
-     repo = "yggdrasil-go";
-     rev = "v${version}";
--    sha256 = "sha256-+E8CJs6m6iyMQNIqBbKLg8ghZR0FIuY5D1iDoUlaDyo=";
-+    sha256 = "sha256-or+XTt8V/1BuLSJ53w1aKqJfx3Pka6VmC4TpvpP83+0=";
-   };
- 
--  vendorHash = "sha256-FXlIrsl3fbWpEpwrY5moaJI0H0yXtrTQhHFu+ktWRVM=";
-+  vendorHash = "sha256-K7VJ+1x7+DgdwTjEgZ7sJ7SaCssBg+ukQupJ/1FN4F0=";
- 
-   subPackages = [ "cmd/genkeys" "cmd/yggdrasil" "cmd/yggdrasilctl" ];
- 
+  1 package marked as broken and skipped:
+
+- nvimpager
+
+  20 packages built:
+
+- gnvim
+- lunarvim
+- neovim
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- python310Packages.pynvim
+- python310Packages.pynvim-pp
+- python310Packages.pynvim-pp.dist
+- python310Packages.pynvim.dist
+- python311Packages.pynvim
+- python311Packages.pynvim-pp
+- python311Packages.pynvim-pp.dist
+- python311Packages.pynvim.dist
+- ranger
+- ranger.dist
+- termpdfpy
+- termpdfpy.dist
+- vimPlugins.sved
+- vimPluginsUpdater

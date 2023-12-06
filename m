@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qMasterPassword: 1.2.4 -> 2.0
-Date: Wed, 06 Dec 2023 16:14:24 +0000
-Message-ID: <271652.c1843219800@nixpkgs.nixlore.dev>
-In-Reply-To: <271652@nixpkgs.nixlore.dev>
-References: <271652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil: 0.18.0 -> 0.19.0
+Date: Wed, 06 Dec 2023 16:39:43 +0000
+Message-ID: <271730.merged.1701880783@nixpkgs.nixlore.dev>
+In-Reply-To: <271730@nixpkgs.nixlore.dev>
+References: <271730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271652#issuecomment-1843219800
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271730
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3054
+Merged into master as 24682ced2e23fff4144b790c3a0d18382b713a8c.

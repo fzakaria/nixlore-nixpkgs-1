@@ -1,27 +1,17 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rclip: init at 1.7.6
-Date: Wed, 06 Dec 2023 08:23:16 +0000
-Message-ID: <270808.rc1416906519@nixpkgs.nixlore.dev>
-In-Reply-To: <270808.rc1416746825@nixpkgs.nixlore.dev>
-References: <270808@nixpkgs.nixlore.dev> <270808.rc1416746825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskellPackages.csound-expression-dynamic: unbreak
+Date: Wed, 06 Dec 2023 10:44:41 +0000
+Message-ID: <270705.r1767242440@nixpkgs.nixlore.dev>
+In-Reply-To: <270705@nixpkgs.nixlore.dev>
+References: <270705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270808#discussion_r1416906519
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270705#pullrequestreview-1767242440
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rc/rclip/package.nix b/pkgs/by-name/rc/rclip/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
-> +
-> +  pythonImportsCheck = [ "rclip" ];
-> +
-> +  pytestFlagsArray = [
-> +    # requires network
-> +    "--ignore=tests/e2e/test_rclip.py"
-> +  ];
+Approved.
 
-Ok, made the changes.
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>

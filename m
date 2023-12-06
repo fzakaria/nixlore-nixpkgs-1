@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passExtensions.pass-file: init at 1.0.0
-Date: Wed, 06 Dec 2023 14:35:44 +0000
-Message-ID: <262046.c1843010558@nixpkgs.nixlore.dev>
-In-Reply-To: <262046@nixpkgs.nixlore.dev>
-References: <262046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llef: init at unstable-2023-10-18
+Date: Wed, 06 Dec 2023 19:15:07 +0000
+Message-ID: <261840.c1843539506@nixpkgs.nixlore.dev>
+In-Reply-To: <261840@nixpkgs.nixlore.dev>
+References: <261840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262046#issuecomment-1843010558
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261840#issuecomment-1843539506
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-262046-to-release-23.11 origin/release-23.11
-cd .worktree/backport-262046-to-release-23.11
-git switch --create backport-262046-to-release-23.11
-git cherry-pick -x 942620ba9e1cea9513413b70b8af802c216dbaa2 86498a74a769ab07f865f02c641e80fc47e7458b
-```
+I did as you requested @RaitoBezarius, but now there's another problem - LLDB 15 and 16 (LLEF specifically says they're targetting 15+) with LLEF are failing to launch because python cannot find the `lldb` package, even though when I try to inject lldb from `llvmPackages_14` everything works. This is on macOS Sonoma 14.0, MacBook with an M1 processor

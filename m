@@ -1,36 +1,32 @@
-From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] linux-pam: fix cross-compilation from darwin
-Date: Wed, 06 Dec 2023 23:40:05 +0000
-Message-ID: <272575.patch.a75fb602da5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] neomutt: fix build on x86_64-darwin
+Date: Wed, 06 Dec 2023 23:40:06 +0000
+Message-ID: <272575.patch.0ed8d7c21469@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/a75fb602da5ca5cf7c33e1a086acc0c467c93d78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/0ed8d7c21469bcf907d7f6aa9ed9f85048fe9a23
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4eed370ae9177d43f2e67c8c23993584882044d1)
+(cherry picked from commit da7e6f5447a6a4ad3627bcd81868d61e119820d3)
 ---
- pkgs/os-specific/linux/pam/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-index a35f40be5955..10864df2597b 100644
---- a/pkgs/os-specific/linux/pam/default.nix
-+++ b/pkgs/os-specific/linux/pam/default.nix
-@@ -26,6 +26,12 @@ stdenv.mkDerivation rec {
-     })
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79e984e927dc..5cbde426b15e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34032,7 +34032,7 @@ with pkgs;
  
-+  # Case-insensitivity workaround for https://github.com/linux-pam/linux-pam/issues/569
-+  postPatch = if stdenv.buildPlatform.isDarwin && stdenv.buildPlatform != stdenv.hostPlatform then ''
-+    rm CHANGELOG
-+    touch ChangeLog
-+  '' else null;
-+
-   outputs = [ "out" "doc" "man" /* "modules" */ ];
+   n8n = callPackage ../applications/networking/n8n { };
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  neomutt = callPackage ../applications/networking/mailreaders/neomutt { };
++  neomutt = darwin.apple_sdk_11_0.callPackage ../applications/networking/mailreaders/neomutt { };
+ 
+   neosay = callPackage ../applications/networking/instant-messengers/neosay { };
+ 

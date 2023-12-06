@@ -1,24 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/php: prevent the creation of symlinks of `bin` ending with `.bat`
-Date: Wed, 06 Dec 2023 13:05:19 +0000
-Message-ID: <272448.c1842841848@nixpkgs.nixlore.dev>
-In-Reply-To: <272448@nixpkgs.nixlore.dev>
-References: <272448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rio: v0.0.28 -> v0.0.29
+Date: Wed, 06 Dec 2023 13:05:47 +0000
+Message-ID: <272322.rc1417268976@nixpkgs.nixlore.dev>
+In-Reply-To: <272322.rc1416464634@nixpkgs.nixlore.dev>
+References: <272322@nixpkgs.nixlore.dev> <272322.rc1416464634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272448#issuecomment-1842841848
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272322#discussion_r1417268976
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What do you think of doing the opposite, selecting only `.php` symlinks and generate warnings if there is other types of symlink ?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -18526,6 +18526,12 @@
+>      githubId = 1486805;
+>      name = "Toon Nolten";
+>    };
+> +  tornax = {
 
-I think about it before submitting this PR, and I've looked at the most popular PHP projects:
-
-- https://github.com/sebastianbergmann/phpunit
-- https://github.com/phpstan/phpstan/
-- https://github.com/vimeo/psalm/
-- https://github.com/phpro/grumphp/tree/v2.x/bin
-
-And none of them are using a file ending with `.php`... so I went the other direction.
+may I ask what you mean with "flip"?

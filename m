@@ -1,20 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Arcan updates
-Date: Wed, 06 Dec 2023 01:23:57 +0000
-Message-ID: <270301.c1841924074@nixpkgs.nixlore.dev>
-In-Reply-To: <270301@nixpkgs.nixlore.dev>
-References: <270301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
+Date: Wed, 06 Dec 2023 02:11:57 +0000
+Message-ID: <270537.r1766502606@nixpkgs.nixlore.dev>
+In-Reply-To: <270537@nixpkgs.nixlore.dev>
+References: <270537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270301#issuecomment-1841924074
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#pullrequestreview-1766502606
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The move to top-level changes the espeak, ffmpeg and harfbuzz inputs. This seems to have been the intention for ffmpeg, but there is no indication of this being the case in the commit history.
+I'm not sure this callPackage will do the right thing with packages that depend on each other. I can imagine using this via an identity function or an import and then using a standard callPackage. 
 
-Originally I used the `-full` variants to ensure nothing was missed. However they work fine with the default ones.
-
-
-P.S.: I kept espeak-ng now.
+That being said, this is a good addition into our standard library, often needed.

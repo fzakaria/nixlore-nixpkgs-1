@@ -1,15 +1,15 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vcv-rack_2.4.0_=E2=86=92_2.4.1?=
-Date: Wed, 06 Dec 2023 12:24:16 +0000
-Message-ID: <270200.c1842763824@nixpkgs.nixlore.dev>
-In-Reply-To: <270200@nixpkgs.nixlore.dev>
-References: <270200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
+Date: Wed, 06 Dec 2023 18:04:54 +0000
+Message-ID: <270537.c1843407116@nixpkgs.nixlore.dev>
+In-Reply-To: <270537@nixpkgs.nixlore.dev>
+References: <270537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270200#issuecomment-1842763824
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#issuecomment-1843407116
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if I'll have time in the next few weeks, so this is free to pick
+@tomberek Yeah, the documentation I was asked to remove made this clearer, but `lib.packagesFromDirectory` is most helpful in combination with `lib.makeScope`.

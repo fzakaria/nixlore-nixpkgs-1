@@ -1,27 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nwjs: 0.54.1 -> 0.82.0
-Date: Tue, 05 Dec 2023 23:13:42 +0000
-Message-ID: <262424.rc1416386459@nixpkgs.nixlore.dev>
-In-Reply-To: <262424.patch.b4c8a38c0fc6@nixpkgs.nixlore.dev>
-References: <262424@nixpkgs.nixlore.dev> <262424.patch.b4c8a38c0fc6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haproxy: 2.9.2 -> 2.9.3; Enable QUIC support
+Date: Wed, 06 Dec 2023 08:23:31 +0000
+Message-ID: <262401.c1842410281@nixpkgs.nixlore.dev>
+In-Reply-To: <262401@nixpkgs.nixlore.dev>
+References: <262401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262424#discussion_r1416386459
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262401#issuecomment-1842410281
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
-> @@ -1,98 +1,134 @@
-> [...]
->    meta = with lib; {
->      description = "An app runtime based on Chromium and node.js";
->      homepage = "https://nwjs.io/";
-> -    platforms = ["i686-linux" "x86_64-linux"];
-> -    maintainers = [ maintainers.offline ];
-> +    platforms = [ "i686-linux" "x86_64-linux" ];
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> +    maintainers = [ maintainers.mikaelfangel ];
+Update on this:
 
-`mainProgram = "nw";`
+- Bumped to 2.9.0, it removes the need for some workarounds.
+- Enabled `USE_QUIC_OPENSSL_COMPAT` for OpenSSL. All providers enable QUIC now.
+- Default to QuicTLS, OpenSSL with QUIC compat does not seem to work nicely with mTLS, breakage of existing setups should still be zero.

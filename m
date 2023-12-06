@@ -1,23 +1,20 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Arcan updates
-Date: Wed, 06 Dec 2023 01:21:47 +0000
-Message-ID: <270301.rc1416510570@nixpkgs.nixlore.dev>
-In-Reply-To: <270301.rc1416497863@nixpkgs.nixlore.dev>
-References: <270301@nixpkgs.nixlore.dev> <270301.rc1416497863@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 01:23:57 +0000
+Message-ID: <270301.c1841924074@nixpkgs.nixlore.dev>
+In-Reply-To: <270301@nixpkgs.nixlore.dev>
+References: <270301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270301#discussion_r1416510570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270301#issuecomment-1841924074
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pipeworld/package.nix b/pkgs/by-name/pi/pipeworld/package.nix
-> @@ -5,13 +5,13 @@
->  
->  stdenvNoCC.mkDerivation (finalPackages: {
->    pname = "pipeworld";
-> -  version = "unstable-2023-03-02";
-> +  version = "unstable-2023-02-05";
+> The move to top-level changes the espeak, ffmpeg and harfbuzz inputs. This seems to have been the intention for ffmpeg, but there is no indication of this being the case in the commit history.
 
-It is an error, to be honest. The previous version should be 2023-**02-03** not 2023-**03-02**.
+Originally I used the `-full` variants to ensure nothing was missed. However they work fine with the default ones.
+
+
+P.S.: I kept espeak-ng now.

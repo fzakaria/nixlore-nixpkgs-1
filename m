@@ -1,22 +1,22 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taler: fix hash
-Date: Wed, 06 Dec 2023 00:22:20 +0000
-Message-ID: <272373.rc1416462625@nixpkgs.nixlore.dev>
-In-Reply-To: <272373.rc1416392899@nixpkgs.nixlore.dev>
-References: <272373@nixpkgs.nixlore.dev> <272373.rc1416392899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rio: v0.0.28 -> v0.0.29
+Date: Wed, 06 Dec 2023 00:25:11 +0000
+Message-ID: <272322.rc1416464634@nixpkgs.nixlore.dev>
+In-Reply-To: <272322.patch.5f6ee819ca18@nixpkgs.nixlore.dev>
+References: <272322@nixpkgs.nixlore.dev> <272322.patch.5f6ee819ca18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272373#discussion_r1416462625
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272322#discussion_r1416464634
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/taler/default.nix b/pkgs/applications/networking/taler/default.nix
-> @@ -24,7 +24,7 @@ in rec {
->        # "Server does not allow request for unadvertised object"
->        deepClone = true;
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -18526,6 +18526,12 @@
+>      githubId = 1486805;
+>      name = "Toon Nolten";
+>    };
+> +  tornax = {
 
-I think we’re gonna keep having issues every time they push commits to that repo, so I don’t think we can wait till 0.9.4 to fix it
-
-If you’re interested in investigating further you can set `fetchSubmodules = false;`, otherwise I’ll take a proper look at this when I’m at home later
+**Flip**

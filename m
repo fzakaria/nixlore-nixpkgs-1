@@ -1,17 +1,35 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npmHooks.npmInstallHook: ignore rather than error for missing bin/man keys in package.json
-Date: Wed, 06 Dec 2023 20:20:26 +0000
-Message-ID: <272495.c1843628632@nixpkgs.nixlore.dev>
-In-Reply-To: <272495@nixpkgs.nixlore.dev>
-References: <272495@nixpkgs.nixlore.dev>
+Subject: Re: caddy: setting configFile doesn't work
+Date: Wed, 06 Dec 2023 20:20:52 +0000
+Message-ID: <272532.c1843629159@nixpkgs.nixlore.dev>
+In-Reply-To: <272532@nixpkgs.nixlore.dev>
+References: <272532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272495#issuecomment-1843628632
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272532#issuecomment-1843629159
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it make sense from an npm point of view to run a warning or the current error we generate is just a defect in nixpkgs and npm shouldn't care ?
+I am pretty sure this documentation error has been introduced all the way back in #153147.
 
-Correct, it's a defect from our end and `npm` does not require that those be set
+The option docs simply switched from `pkgs.writeText` to `pkgs.writeTextDir`, but forgot to wrap add a ` + /Caddyfile;` at the end.
+
+And now we are somewhat stuck with behavior that expects it that way... sigh.
+
+```diff
+diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+index 497aa9ba956e..b4ccbb223a36 100644
+--- a/nixos/modules/services/web-servers/caddy/default.nix
++++ b/nixos/modules/services/web-servers/caddy/default.nix
+@@ -153,7 +153,7 @@ in
+           root * /var/www/wordpress
+           php_fastcgi unix//run/php/php-version-fpm.sock
+           file_server
+-        ''';
++        ''' + "/Caddyfile";
+       '';
+       description = lib.mdDoc ''
+         Override the configuration file used by Caddy. By default,
+```

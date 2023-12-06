@@ -1,69 +1,68 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/53] python311Packages.pycfdns: 2.0.1 -> 3.0.0
-Date: Wed, 06 Dec 2023 23:51:56 +0000
-Message-ID: <272576.patch.a84652ea5719@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/53] python311Packages.pykoplenti: 1.0.0 -> 1.2.2
+Date: Wed, 06 Dec 2023 23:51:57 +0000
+Message-ID: <272576.patch.8c0cbe163fa1@nixpkgs.nixlore.dev>
 In-Reply-To: <272576@nixpkgs.nixlore.dev>
 References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/a84652ea571982ba7fd0ef7e24e63e1ca1f2bd99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/8c0cbe163fa10e6bfbfd97cb95f4afcdf0b78fb0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ludeeus/pycfdns/compare/refs/tags/2.0.1...3.0.0
-
-Changelog: https://github.com/ludeeus/pycfdns/releases/tag/3.0.0
+https://github.com/stegm/pykoplenti/compare/refs/tags/v1.0.0...v1.2.2
 ---
- .../python-modules/pycfdns/default.nix        | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ .../python-modules/pykoplenti/default.nix         | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycfdns/default.nix b/pkgs/development/python-modules/pycfdns/default.nix
-index e1af0553f5d0..339ade0ca71f 100644
---- a/pkgs/development/python-modules/pycfdns/default.nix
-+++ b/pkgs/development/python-modules/pycfdns/default.nix
-@@ -1,30 +1,36 @@
- { lib
- , aiohttp
--, async-timeout
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/pykoplenti/default.nix b/pkgs/development/python-modules/pykoplenti/default.nix
+index 474b526abdd5..99f90e17b028 100644
+--- a/pkgs/development/python-modules/pykoplenti/default.nix
++++ b/pkgs/development/python-modules/pykoplenti/default.nix
+@@ -5,13 +5,14 @@
  , fetchFromGitHub
-+, poetry-core
-+, pythonOlder
+ , prompt-toolkit
+ , pycryptodome
++, pydantic
+ , pythonOlder
+ , setuptools
  }:
  
  buildPythonPackage rec {
-   pname = "pycfdns";
--  version = "2.0.1";
--  format = "setuptools";
-+  version = "3.0.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.11";
+   pname = "pykoplenti";
+-  version = "1.0.0";
++  version = "1.2.2";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "ludeeus";
+   disabled = pythonOlder "3.7";
+@@ -20,7 +21,7 @@ buildPythonPackage rec {
+     owner = "stegm";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-f6kxYX/dg16OWYpw29dH4Z26ncLZCYyHKGc4fzoCld0=";
-+    hash = "sha256-bLzDakxKq8fcjEKSxc6D5VN9gfAu1M3/zaAU2UYnwSs=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-XBOKf3i8xywU/1Kzl+VI1Qnkp9ohpSuDX3AnotD32oo=";
++    hash = "sha256-2sGkHCIGo1lzLurvQBmq+16sodAaK8v+mAbIH/Gd3+E=";
    };
  
-   postPatch = ''
--    substituteInPlace setup.py \
--      --replace 'version="master",' 'version="${version}",'
-+    substituteInPlace pyproject.toml \
-+      --replace 'version="0",' 'version="${version}",'
-   '';
+   nativeBuildInputs = [
+@@ -35,11 +36,17 @@ buildPythonPackage rec {
  
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
    propagatedBuildInputs = [
      aiohttp
--    async-timeout
+-    click
+-    prompt-toolkit
+     pycryptodome
++    pydantic
    ];
  
++  passthru.optional-dependencies = {
++    CLI = [
++      click
++      prompt-toolkit
++    ];
++  };
++
    # Project has no tests
+   doCheck = false;
+ 

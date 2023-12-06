@@ -1,34 +1,23 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: azure-cli: package extensions
-Date: Wed, 06 Dec 2023 14:26:51 +0000
-Message-ID: <272485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.thermopro-ble: 0.4.5 -> 0.5.0
+Date: Wed, 06 Dec 2023 14:27:09 +0000
+Message-ID: <272471.c1842994196@nixpkgs.nixlore.dev>
+In-Reply-To: <272471@nixpkgs.nixlore.dev>
+References: <272471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272485
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272471#issuecomment-1842994196
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 272471` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Azure CLI has a collection of extensions. Right now, these extensions cannot be installed using the packaged CLI. Would be great to have these extensions packaged, I frequently need them in my day job.
+  5 packages built:
 
-@akechishiro @jonringer as maintainers of `azure-cli`
-
-**Metadata**
-
-* homepage URL: https://github.com/Azure/azure-cli-extensions
-* source URL: https://github.com/Azure/azure-cli-extensions
-* license: MIT
-* platforms: unix
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/272485
+- home-assistant-component-tests.thermopro
+- python310Packages.thermopro-ble
+- python310Packages.thermopro-ble.dist
+- python311Packages.thermopro-ble
+- python311Packages.thermopro-ble.dist

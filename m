@@ -1,16 +1,20 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd functions changed or broken running networkd and NixOS 23.11
-Date: Wed, 06 Dec 2023 14:32:55 +0000
-Message-ID: <272426.c1843005304@nixpkgs.nixlore.dev>
-In-Reply-To: <272426@nixpkgs.nixlore.dev>
-References: <272426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.2 -> 0.2.5
+Date: Wed, 06 Dec 2023 14:33:20 +0000
+Message-ID: <272218.rc1417422490@nixpkgs.nixlore.dev>
+In-Reply-To: <272218.patch.3d3a4f69bb9b@nixpkgs.nixlore.dev>
+References: <272218@nixpkgs.nixlore.dev> <272218.patch.3d3a4f69bb9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272426#issuecomment-1843005304
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272218#discussion_r1417422490
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/issues/132646
-Potentially related: https://github.com/NixOS/nixpkgs/pull/130503
+> diff --git a/pkgs/development/tools/rust/cargo-leptos/default.nix b/pkgs/development/tools/rust/cargo-leptos/default.nix
+> @@ -30,9 +29,7 @@ rustPlatform.buildRustPackage rec {
+>  
+>    nativeBuildInputs = optionals (!isDarwin) [ pkg-config ];
+
+This can also be dropped, it was used only for openssl.

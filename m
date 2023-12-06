@@ -1,48 +1,231 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pipewire: add pipewire config
-Date: Wed, 06 Dec 2023 19:35:17 +0000
-Message-ID: <272534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pipewire: add pipewire config
+Date: Wed, 06 Dec 2023 19:35:18 +0000
+Message-ID: <272534.patch.8ba76f8dd460@nixpkgs.nixlore.dev>
+In-Reply-To: <272534@nixpkgs.nixlore.dev>
+References: <272534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272534/commits/8ba76f8dd46043c2928f39da7491da8b3b335f24
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This work, but i feel like this could be improved
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/desktops/pipewire/pipewire.nix   | 182 +++++++++++++++---
+ 1 file changed, 159 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272534
-base-commit: 0009d02d743d24318fececedcaedfac269c0ead1
+diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+index 04ac415c177c..da409030b3a3 100644
+--- a/nixos/modules/services/desktops/pipewire/pipewire.nix
++++ b/nixos/modules/services/desktops/pipewire/pipewire.nix
+@@ -4,6 +4,8 @@
+ with lib;
+ 
+ let
++  json = pkgs.formats.json {};
++  mapToFiles = location: config: concatMapAttrs (name: value: { "pipewire/${location}.conf.d/${name}.conf".source = json.generate "${name}" value;}) config;
+   cfg = config.services.pipewire;
+   enable32BitAlsaPlugins = cfg.alsa.support32Bit
+                            && pkgs.stdenv.isx86_64
+@@ -72,15 +74,140 @@ in {
+           https://github.com/PipeWire/pipewire/blob/master/NEWS
+         '';
+       };
++
++      extraConfig = {
++        pipewire = mkOption {
++          type = lib.types.attrsOf json.type;
++          default = {};
++          example = {
++            "10-clock-rate" = {
++              "context.properties" = {
++                "default.clock.rate" = 44100;
++              };
++            };
++            "11-no-upmixing" = {
++              "stream.properties" = {
++                "channelmix.upmix" = false;
++              };
++            };
++          };
++          description = lib.mdDoc ''
++            Additional configuration for the PipeWire server.
++
++            Every item in this attrset becomes a separate drop-in file in `/etc/pipewire/pipewire.conf.d`.
++
++            See `man pipewire.conf` for details, and [the PipeWire wiki][wiki] for examples.
++
++            See also:
++            - [PipeWire wiki - virtual devices][wiki-virtual-device] for creating virtual devices or remapping channels
++            - [PipeWire wiki - filter-chain][wiki-filter-chain] for creating more complex processing pipelines
++            - [PipeWire wiki - network][wiki-network] for streaming audio over a network
++
++            [wiki]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Config-PipeWire
++            [wiki-virtual-device]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Virtual-Devices
++            [wiki-filter-chain]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Filter-Chain
++            [wiki-network]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Network
++          '';
++        };
++        client = mkOption {
++          type = lib.types.attrsOf json.type;
++          default = {};
++          example = {
++            "10-no-resample" = {
++              "stream.properties" = {
++                "resample.disable" = true;
++              };
++            };
++          };
++          description = lib.mdDoc ''
++            Additional configuration for the PipeWire client library, used by most applications.
++
++            Every item in this attrset becomes a separate drop-in file in `/etc/pipewire/client.conf.d`.
++
++            See the [PipeWire wiki][wiki] for examples.
++
++            [wiki]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Config-client
++          '';
++        };
++        client-rt = mkOption {
++          type = lib.types.attrsOf json.type;
++          default = {};
++          example = {
++            "10-alsa-linear-volume" = {
++              "alsa.properties" = {
++                "alsa.volume-method" = "linear";
++              };
++            };
++          };
++          description = lib.mdDoc ''
++            Additional configuration for the PipeWire client library, used by real-time applications and legacy ALSA clients.
++
++            Every item in this attrset becomes a separate drop-in file in `/etc/pipewire/client-rt.conf.d`.
++
++            See the [PipeWire wiki][wiki] for examples of general configuration, and [PipeWire wiki - ALSA][wiki-alsa] for ALSA clients.
++
++            [wiki]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Config-client
++            [wiki-alsa]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Config-ALSA
++          '';
++        };
++        jack = mkOption {
++          type = lib.types.attrsOf json.type;
++          default = {};
++          example = {
++            "20-hide-midi" = {
++              "jack.properties" = {
++                "jack.show-midi" = false;
++              };
++            };
++          };
++          description = lib.mdDoc ''
++            Additional configuration for the PipeWire JACK server and client library.
++
++            Every item in this attrset becomes a separate drop-in file in `/etc/pipewire/jack.conf.d`.
++
++            See the [PipeWire wiki][wiki] for examples.
++
++            [wiki]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Config-JACK
++          '';
++        };
++        pipewire-pulse = mkOption {
++          type = lib.types.attrsOf json.type;
++          default = {};
++          example = {
++            "15-force-s16-info" = {
++              "pulse.rules" = [{
++                matches = [
++                  { "application.process.binary" = "my-broken-app"; }
++                ];
++                actions = {
++                  quirks = [ "force-s16-info" ];
++                };
++              }];
++            };
++          };
++          description = lib.mdDoc ''
++            Additional configuration for the PipeWire PulseAudio server.
++
++            Every item in this attrset becomes a separate drop-in file in `/etc/pipewire/pipewire-pulse.conf.d`.
++
++            See `man pipewire-pulse.conf` for details, and [the PipeWire wiki][wiki] for examples.
++
++            See also:
++            - [PipeWire wiki - PulseAudio tricks guide][wiki-tricks] for more examples.
++
++            [wiki]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Config-PulseAudio
++            [wiki-tricks]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Guide-PulseAudio-Tricks
++          '';
++        };
++      };
+     };
+   };
+ 
+   imports = [
+     (lib.mkRemovedOptionModule ["services" "pipewire" "config"] ''
+-      Overriding default Pipewire configuration through NixOS options never worked correctly and is no longer supported.
+-      Please create drop-in files in /etc/pipewire/pipewire.conf.d/ to make the desired setting changes instead.
++      Overriding default PipeWire configuration through NixOS options never worked correctly and is no longer supported.
++      Please create drop-in configuration files via `services.pipewire.extraConfig` instead.
+     '')
+-
+     (lib.mkRemovedOptionModule ["services" "pipewire" "media-session"] ''
+       pipewire-media-session is no longer supported upstream and has been removed.
+       Please switch to `services.pipewire.wireplumber` instead.
+@@ -133,26 +260,35 @@ in {
+     services.udev.packages = [ cfg.package ];
+ 
+     # If any paths are updated here they must also be updated in the package test.
+-    environment.etc."alsa/conf.d/49-pipewire-modules.conf" = mkIf cfg.alsa.enable {
+-      text = ''
+-        pcm_type.pipewire {
+-          libs.native = ${cfg.package}/lib/alsa-lib/libasound_module_pcm_pipewire.so ;
+-          ${optionalString enable32BitAlsaPlugins
+-            "libs.32Bit = ${pkgs.pkgsi686Linux.pipewire}/lib/alsa-lib/libasound_module_pcm_pipewire.so ;"}
+-        }
+-        ctl_type.pipewire {
+-          libs.native = ${cfg.package}/lib/alsa-lib/libasound_module_ctl_pipewire.so ;
+-          ${optionalString enable32BitAlsaPlugins
+-            "libs.32Bit = ${pkgs.pkgsi686Linux.pipewire}/lib/alsa-lib/libasound_module_ctl_pipewire.so ;"}
+-        }
+-      '';
+-    };
+-    environment.etc."alsa/conf.d/50-pipewire.conf" = mkIf cfg.alsa.enable {
+-      source = "${cfg.package}/share/alsa/alsa.conf.d/50-pipewire.conf";
+-    };
+-    environment.etc."alsa/conf.d/99-pipewire-default.conf" = mkIf cfg.alsa.enable {
+-      source = "${cfg.package}/share/alsa/alsa.conf.d/99-pipewire-default.conf";
+-    };
++    environment.etc = {
++      "alsa/conf.d/49-pipewire-modules.conf" = mkIf cfg.alsa.enable {
++        text = ''
++          pcm_type.pipewire {
++            libs.native = ${cfg.package}/lib/alsa-lib/libasound_module_pcm_pipewire.so ;
++            ${optionalString enable32BitAlsaPlugins
++              "libs.32Bit = ${pkgs.pkgsi686Linux.pipewire}/lib/alsa-lib/libasound_module_pcm_pipewire.so ;"}
++          }
++          ctl_type.pipewire {
++            libs.native = ${cfg.package}/lib/alsa-lib/libasound_module_ctl_pipewire.so ;
++            ${optionalString enable32BitAlsaPlugins
++              "libs.32Bit = ${pkgs.pkgsi686Linux.pipewire}/lib/alsa-lib/libasound_module_ctl_pipewire.so ;"}
++          }
++        '';
++      };
++
++      "alsa/conf.d/50-pipewire.conf" = mkIf cfg.alsa.enable {
++        source = "${cfg.package}/share/alsa/alsa.conf.d/50-pipewire.conf";
++      };
++
++      "alsa/conf.d/99-pipewire-default.conf" = mkIf cfg.alsa.enable {
++        source = "${cfg.package}/share/alsa/alsa.conf.d/99-pipewire-default.conf";
++      };
++    }
++    // mapToFiles "pipewire" cfg.extraConfig.pipewire
++    // mapToFiles "client" cfg.extraConfig.client
++    // mapToFiles "client-rt" cfg.extraConfig.client-rt
++    // mapToFiles "jack" cfg.extraConfig.jack
++    // mapToFiles "pipewire-pulse" cfg.extraConfig.pipewire-pulse;
+ 
+     environment.sessionVariables.LD_LIBRARY_PATH =
+       lib.mkIf cfg.jack.enable [ "${cfg.package.jack}/lib" ];

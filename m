@@ -1,25 +1,35 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] {wlroots_0_17, tinywl, dwl, waybox, wio}: update
-Date: Wed, 06 Dec 2023 10:50:22 +0000
-Message-ID: <269359.rc1417093331@nixpkgs.nixlore.dev>
-In-Reply-To: <269359.patch.55037435f8ba@nixpkgs.nixlore.dev>
-References: <269359@nixpkgs.nixlore.dev> <269359.patch.55037435f8ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linien: init at 1.0.0
+Date: Wed, 06 Dec 2023 13:41:03 +0000
+Message-ID: <269358.rc1417337465@nixpkgs.nixlore.dev>
+In-Reply-To: <269358.patch.81e1f42ca5e6@nixpkgs.nixlore.dev>
+References: <269358@nixpkgs.nixlore.dev> <269358.patch.81e1f42ca5e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359#discussion_r1417093331
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#discussion_r1417337465
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14971,6 +14971,10 @@ with pkgs;
->  
->    whsniff = callPackage ../applications/networking/sniffers/whsniff { };
->  
-> +  wio = callPackage ../by-name/wi/wio/package.nix {
-> +    wlroots = wlroots_0_17;
-> +  };
+> diff --git a/pkgs/by-name/li/linien-gui/package.nix b/pkgs/by-name/li/linien-gui/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
 > +
+> +  sourceRoot = "source/linien-gui";
+> +
+> +  nativeBuildInputs = with python3.pkgs; [
+> +    setuptools
+> +  ] ++ [
+> +    qt5.wrapQtAppsHook
+> +  ];
 
-Perhaps this package should be moved out of by-name because of this?
+```suggestion
+  ];
+  
+  # Makes qt-wayland appear in the qt paths injected by the wrapper - helps users
+  # with `QT_QPA_PLATFORM=wayland` in their environment.
+  buildInputs = [
+    qt5.qtwayland
+  ];
+```

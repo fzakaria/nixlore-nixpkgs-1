@@ -1,101 +1,101 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/53] python311Packages.zlib-ng: init at 0.2.0
-Date: Wed, 06 Dec 2023 23:52:17 +0000
-Message-ID: <272576.patch.a8117ff232ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/53] python311Packages.aiohttp-zlib-ng: init at 0.1.1
+Date: Wed, 06 Dec 2023 23:52:18 +0000
+Message-ID: <272576.patch.4d9830835f56@nixpkgs.nixlore.dev>
 In-Reply-To: <272576@nixpkgs.nixlore.dev>
 References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/a8117ff232ca9ffc4d511e181dc6e4e8dfa9f2cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/4d9830835f568f380b0bbf336ed386bfcf9a849b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Enable zlib_ng on aiohttp
 ---
- .../python-modules/zlib-ng/default.nix        | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/zlib-ng/default.nix
+ .../aiohttp-zlib-ng/default.nix               | 39 +++++++++++++++++++
+ .../python-modules/zlib-ng/default.nix        | 10 +++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiohttp-zlib-ng/default.nix
 
-diff --git a/pkgs/development/python-modules/zlib-ng/default.nix b/pkgs/development/python-modules/zlib-ng/default.nix
+diff --git a/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix b/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix
 new file mode 100644
-index 000000000000..36a8f98c0fb0
+index 000000000000..35be33c05482
 --- /dev/null
-+++ b/pkgs/development/python-modules/zlib-ng/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+
-+# build-system
-+, cmake
-+, setuptools
-+
-+# native dependencies
++, poetry-core
++, aiohttp
 +, zlib-ng
-+
-+# tests
-+, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "zlib-ng";
-+  version = "0.2.0";
++  pname = "aiohttp-zlib-ng";
++  version = "0.1.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "pycompression";
-+    repo = "python-zlib-ng";
++    owner = "bdraco";
++    repo = "aiohttp-zlib-ng";
 +    rev = "v${version}";
-+    hash = "sha256-dZnX94SOuV1/zTYUecnRe6DDKf5nAvydHn7gESVQ6hs=";
++    hash = "sha256-dTNwt4eX6ZQ8ySK2/9ziVbc3KFg2aL/EsiBWaJRC4x8=";
 +  };
 +
 +  nativeBuildInputs = [
-+    cmake
-+    setuptools
++    poetry-core
 +  ];
 +
-+  dontUseCmakeConfigure = true;
-+
-+  env.PYTHON_ZLIB_NG_LINK_DYNAMIC = true;
-+
-+  buildInputs = [
++  propagatedBuildInputs = [
++    aiohttp
 +    zlib-ng
 +  ];
 +
-+  pythonImportsCheck = [
-+    "zlib_ng"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    rm -rf src
-+  '';
++  pythonImportsCheck = [ "aiohttp_zlib_ng" ];
 +
 +  meta = with lib; {
-+    description = "A drop-in replacement for Python's zlib and gzip modules using zlib-ng";
-+    homepage = "https://github.com/pycompression/python-zlib-ng";
-+    changelog = "https://github.com/pycompression/python-zlib-ng/blob/${src.rev}/CHANGELOG.rst";
-+    license = licenses.psfl;
-+    maintainers = with maintainers; [ hexa ];
++    description = "Enable zlib_ng on aiohttp";
++    homepage = "https://github.com/bdraco/aiohttp-zlib-ng";
++    changelog = "https://github.com/bdraco/aiohttp-zlib-ng/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ];
 +  };
 +}
+diff --git a/pkgs/development/python-modules/zlib-ng/default.nix b/pkgs/development/python-modules/zlib-ng/default.nix
+index 36a8f98c0fb0..397309d086ae 100644
+--- a/pkgs/development/python-modules/zlib-ng/default.nix
++++ b/pkgs/development/python-modules/zlib-ng/default.nix
+@@ -50,6 +50,16 @@ buildPythonPackage rec {
+     rm -rf src
+   '';
+ 
++  disabledTests = [
++    # commandline tests fail to find the built module
++    "test_compress_fast_best_are_exclusive"
++    "test_compress_infile_outfile"
++    "test_compress_infile_outfile_default"
++    "test_decompress_cannot_have_flags_compression"
++    "test_decompress_infile_outfile"
++    "test_decompress_infile_outfile_error"
++  ];
++
+   meta = with lib; {
+     description = "A drop-in replacement for Python's zlib and gzip modules using zlib-ng";
+     homepage = "https://github.com/pycompression/python-zlib-ng";
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ac9086431d5..bc5c461f12db 100644
+index bc5c461f12db..889c309ec216 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16319,6 +16319,10 @@ self: super: with self; {
+@@ -250,6 +250,8 @@ self: super: with self; {
  
-   zipstream-ng = callPackage ../development/python-modules/zipstream-ng { };
+   aiohttp-wsgi = callPackage ../development/python-modules/aiohttp-wsgi { };
  
-+  zlib-ng = callPackage ../development/python-modules/zlib-ng {
-+    inherit (pkgs) zlib-ng;
-+  };
++  aiohttp-zlib-ng = callPackage ../development/python-modules/aiohttp-zlib-ng { };
 +
-   zm-py = callPackage ../development/python-modules/zm-py { };
+   aioitertools = callPackage ../development/python-modules/aioitertools { };
  
-   zodb = callPackage ../development/python-modules/zodb { };
+   aiobiketrax = callPackage ../development/python-modules/aiobiketrax { };

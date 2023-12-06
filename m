@@ -1,13 +1,13 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] protonvpn-gui: 1.12.0 -> 4.1.0-unstable-2023-10-25, protonvpn-gui_legacy: init at 1.12.0
-Date: Wed, 06 Dec 2023 15:49:50 +0000
-Message-ID: <267259.rc1417566995@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 17:42:56 +0000
+Message-ID: <267259.rc1417745470@nixpkgs.nixlore.dev>
 In-Reply-To: <267259.rc1416364724@nixpkgs.nixlore.dev>
 References: <267259@nixpkgs.nixlore.dev> <267259.rc1416364724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259#discussion_r1417566995
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259#discussion_r1417745470
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    install -Dm 755 ${src}/rpmbuild/SOURCES/protonvpn-app.desktop $out/share/applications
 > +    install -Dm 755 ${src}/rpmbuild/SOURCES/proton-vpn-logo.svg $out/share/pixmaps
 
-Ah I missed the different destinations, but shoudn't the chmod be fine if you set 755 here? +x set after that or do I miss something?
+Yeah, in fact, I have the same doubt. @pbsds wouldn't this be enough? Or is it necessary to run the `chmod +x` after this?

@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Plasma 5.27.10
-Date: Wed, 06 Dec 2023 08:51:29 +0000
-Message-ID: <272417.c1842448962@nixpkgs.nixlore.dev>
+Date: Wed, 06 Dec 2023 08:51:30 +0000
+Message-ID: <272417.c1842449000@nixpkgs.nixlore.dev>
 In-Reply-To: <272417@nixpkgs.nixlore.dev>
 References: <272417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272417#issuecomment-1842448962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272417#issuecomment-1842449000
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

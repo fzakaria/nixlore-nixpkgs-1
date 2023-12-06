@@ -1,15 +1,30 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ell: 0.59 -> 0.60
-Date: Tue, 05 Dec 2023 22:20:51 +0000
-Message-ID: <268838.closed.1701814851@nixpkgs.nixlore.dev>
-In-Reply-To: <268838@nixpkgs.nixlore.dev>
-References: <268838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.tapo: init at 2.11.0 python3Packages.plugp100: init at 3.13.1
+Date: Wed, 06 Dec 2023 03:12:25 +0000
+Message-ID: <268729.rc1416602662@nixpkgs.nixlore.dev>
+In-Reply-To: <268729.patch.d0cf4be18bcb@nixpkgs.nixlore.dev>
+References: <268729@nixpkgs.nixlore.dev> <268729.patch.d0cf4be18bcb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268838
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268729#discussion_r1416602662
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/plugp100/default.nix b/pkgs/development/python-modules/plugp100/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  semantic-version,
+> +  cryptography,
+> +  scapy,
+> +  fetchFromGitHub,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "plugp100";
+> +  version = "3.13.1";
+
+```suggestion
+  version = "3.13.1";
+  pyproject = true;l
+```

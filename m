@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.exrex: add dontWrapPythonPrograms
-Date: Wed, 06 Dec 2023 15:07:16 +0000
-Message-ID: <272421.merged.1701875236@nixpkgs.nixlore.dev>
-In-Reply-To: <272421@nixpkgs.nixlore.dev>
-References: <272421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-kms-plugin: 0.9.1 -> 0.9.2
+Date: Wed, 06 Dec 2023 15:08:06 +0000
+Message-ID: <272456.r1767824940@nixpkgs.nixlore.dev>
+In-Reply-To: <272456@nixpkgs.nixlore.dev>
+References: <272456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272421
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272456#pullrequestreview-1767824940
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69e9aba00a11f84fcc95ceca7a880032e9d0099d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

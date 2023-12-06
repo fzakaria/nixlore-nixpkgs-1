@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-scp: init at 1.6.11
+Subject: Re: [PATCH 0/1] wifi-qr: init at 2023-09-30
 Date: Wed, 06 Dec 2023 22:41:11 +0000
-Message-ID: <266097.c1843804829@nixpkgs.nixlore.dev>
-In-Reply-To: <266097@nixpkgs.nixlore.dev>
-References: <266097@nixpkgs.nixlore.dev>
+Message-ID: <266102.c1843804851@nixpkgs.nixlore.dev>
+In-Reply-To: <266102@nixpkgs.nixlore.dev>
+References: <266102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266097#issuecomment-1843804829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266102#issuecomment-1843804851
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

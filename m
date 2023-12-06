@@ -1,31 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "StarkZarn" <StarkZarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] postgresql12Packages.timescaledb: mark broken
-Date: Wed, 06 Dec 2023 23:40:41 +0000
-Message-ID: <272575.patch.5ea10a41d73c@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] Merge pull request #271050 from NixOS/backport-270783-to-release-23.11
+Date: Wed, 06 Dec 2023 23:40:42 +0000
+Message-ID: <272575.patch.bd9c59e7dc21@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/5ea10a41d73c495648a6e53509ee9f11c0f97675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/bd9c59e7dc2189c85958ac2900d61d459ce49e44
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 358670d6ae680c4b5552681b051ca7f8444ea1f1)
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 307171adeb39..dac2e77c0cf2 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -39,6 +39,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ marsam ];
-     platforms = postgresql.meta.platforms;
-     license = with licenses; if enableUnfree then tsl else asl20;
--    broken = versionOlder postgresql.version "12";
-+    broken = versionOlder postgresql.version "13";
-   };
- }
+[nixlore: commit bd9c59e7dc2189c85958ac2900d61d459ce49e44 is a merge and has no patch of its own.]

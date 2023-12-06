@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jozuas" <jozuas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: graalvm-ce: libstdc++.so.6 is not available to JNI Libraries
-Date: Wed, 06 Dec 2023 17:34:48 +0000
-Message-ID: <272464.c1843356193@nixpkgs.nixlore.dev>
-In-Reply-To: <272464@nixpkgs.nixlore.dev>
-References: <272464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: rename erlangPackage option to erlang
+Date: Wed, 06 Dec 2023 17:35:09 +0000
+Message-ID: <272388.c1843356763@nixpkgs.nixlore.dev>
+In-Reply-To: <272388@nixpkgs.nixlore.dev>
+References: <272388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272464#issuecomment-1843356193
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272388#issuecomment-1843356763
+X-GitHub-Login: jozuas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this happen with any JVM from Nixpkgs?
-
-I don't know how JNI works but if it relies on a dynamic linker, it will not work. Just like any other FHS-assuming binary out there.
+I haven't really contributed much to BEAM related nixpkgs code. I don't think my opinion would be adding any value to what you guys know 🙂.

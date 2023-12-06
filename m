@@ -1,43 +1,47 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] frogmouth: 0.9.0 -> 0.9.1
-Date: Wed, 06 Dec 2023 23:39:26 +0000
-Message-ID: <272575.patch.fd6ef902b030@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] risor: 1.1.1 -> 1.1.2
+Date: Wed, 06 Dec 2023 23:39:27 +0000
+Message-ID: <272575.patch.5b12e425fa30@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/fd6ef902b03027dd0b21223a92d961ea5c4640ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/5b12e425fa30afca7808bd73ed24d830298dc0a2
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Textualize/frogmouth/compare/v0.9.0...v0.9.1
+Diff: https://github.com/risor-io/risor/compare/v1.1.1...v1.1.2
 
-Changelog: https://github.com/Textualize/frogmouth/blob/v0.9.1/ChangeLog.md
-(cherry picked from commit a25408ccbae0b636420b0bdc7d9202e8aef1de64)
+Changelog: https://github.com/risor-io/risor/releases/tag/v1.1.2
+(cherry picked from commit d987641ce9192aacfa0ce0594f734fe49643791a)
 ---
- pkgs/tools/text/frogmouth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/risor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/text/frogmouth/default.nix b/pkgs/tools/text/frogmouth/default.nix
-index e4347989aa1b..9ec9134c661e 100644
---- a/pkgs/tools/text/frogmouth/default.nix
-+++ b/pkgs/tools/text/frogmouth/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/development/interpreters/risor/default.nix b/pkgs/development/interpreters/risor/default.nix
+index 5cb3854f30f0..1408b196f4a3 100644
+--- a/pkgs/development/interpreters/risor/default.nix
++++ b/pkgs/development/interpreters/risor/default.nix
+@@ -7,17 +7,17 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "frogmouth";
--  version = "0.9.0";
-+  version = "0.9.1";
-   format = "pyproject";
+ buildGo121Module rec {
+   pname = "risor";
+-  version = "1.1.1";
++  version = "1.1.2";
  
    src = fetchFromGitHub {
-     owner = "Textualize";
-     repo = "frogmouth";
+     owner = "risor-io";
+     repo = "risor";
      rev = "v${version}";
--    hash = "sha256-TMCeIwMEoNDQV9iue4XrdYQMmwofXDvdMMLTZKILQ9Q=";
-+    hash = "sha256-0fcCON/M9JklE7X9aRfzTkEFG4ckJqLoQlYCSrWHHGQ=";
+-    hash = "sha256-7bWtlLo1fJQ7ddcg0MFUfeCn8VNkSEENxmp0O8cNTBE=";
++    hash = "sha256-7/pGC2+7KKc+1JZrPnchG3/Zj15lfcvTppuFUcpu/aU=";
    };
  
-   # Per <https://github.com/srstevenson/xdg-base-dirs/tree/6.0.0#xdg-base-dirs>, the package is
+   proxyVendor = true;
+-  vendorHash = "sha256-cV6TOvcquAOr4WQ3IzWOVtLuwjQf1BA+QXzzDYnPsYQ=";
++  vendorHash = "sha256-6Zb30IXZsRQ0mvJOf4yDPkk7I+s18ok/V90mSKB/Ev4=";
+ 
+   subPackages = [
+     "cmd/risor"

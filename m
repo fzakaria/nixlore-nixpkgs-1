@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: enable multithreading for `xz` decompression
-Date: Wed, 06 Dec 2023 14:41:01 +0000
-Message-ID: <263446.merged.1701873661@nixpkgs.nixlore.dev>
-In-Reply-To: <263446@nixpkgs.nixlore.dev>
-References: <263446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptopp: 8.8.0 -> 8.9.0
+Date: Wed, 06 Dec 2023 18:40:15 +0000
+Message-ID: <263290.c1843474890@nixpkgs.nixlore.dev>
+In-Reply-To: <263290@nixpkgs.nixlore.dev>
+References: <263290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263446
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263290#issuecomment-1843474890
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 570af7d90933bcbad1384a9e7dee8a268f9867d9.
+@ofborg build gdal gdal.passthru.tests

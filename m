@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.openllm-core: 0.4.22 -> 0.4.34
-Date: Wed, 06 Dec 2023 06:12:41 +0000
-Message-ID: <272031.closed.1701843161@nixpkgs.nixlore.dev>
-In-Reply-To: <272031@nixpkgs.nixlore.dev>
-References: <272031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdrop: init at 0.2.4
+Date: Wed, 06 Dec 2023 06:33:53 +0000
+Message-ID: <271613.r1766749372@nixpkgs.nixlore.dev>
+In-Reply-To: <271613@nixpkgs.nixlore.dev>
+References: <271613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272031
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271613#pullrequestreview-1766749372
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Now we wait for OfBorg 🙂
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>

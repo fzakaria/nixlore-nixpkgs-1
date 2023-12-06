@@ -1,19 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "UARTman" <UARTman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-atlas-exporter: init at 1.0.4
-Date: Wed, 06 Dec 2023 20:45:46 +0000
-Message-ID: <272311.r1768588322@nixpkgs.nixlore.dev>
-In-Reply-To: <272311@nixpkgs.nixlore.dev>
-References: <272311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
+Date: Wed, 06 Dec 2023 20:45:57 +0000
+Message-ID: <272092.rc1417958773@nixpkgs.nixlore.dev>
+In-Reply-To: <272092.rc1414468384@nixpkgs.nixlore.dev>
+References: <272092@nixpkgs.nixlore.dev> <272092.rc1414468384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272311#pullrequestreview-1768588322
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#discussion_r1417958773
+X-GitHub-Login: UARTman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/gtkclipblock/default.nix b/pkgs/tools/misc/gtkclipblock/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    fetchSubmodules = true;
+> +  };
+> +in
+> +stdenv.mkDerivation {
+> +  pname = "gtkclipblock";
+> +  version = "0.2.2";
+> +  src = source;
+> +  nativeBuildInputs = [ meson cmake ninja pkg-config ];
 
-LGTM
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+Thanks! I've set it.

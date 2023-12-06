@@ -1,28 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] maintainers-list.nix: Document (current) invitation process, add get-maintainer.sh
-Date: Wed, 06 Dec 2023 22:27:52 +0000
-Message-ID: <267084.rc1418049827@nixpkgs.nixlore.dev>
-In-Reply-To: <267084.patch.b6010ec4f737@nixpkgs.nixlore.dev>
-References: <267084@nixpkgs.nixlore.dev> <267084.patch.b6010ec4f737@nixpkgs.nixlore.dev>
+Subject: Re: gitkraken: commit graph not rendered
+Date: Wed, 06 Dec 2023 23:31:14 +0000
+Message-ID: <267434.c1843855042@nixpkgs.nixlore.dev>
+In-Reply-To: <267434@nixpkgs.nixlore.dev>
+References: <267434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267084#discussion_r1418049827
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267434#issuecomment-1843855042
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/README.md b/maintainers/scripts/README.md
-> @@ -0,0 +1,22 @@
-> +# Maintainer scripts
-> +
-> +This folder contains various executable scripts for nixpkgs maintainers,
-> +and supporting data or nixlang files as needed.
+@sheepforce I have just been reminded that I had to disable the bundled git binary to make the graph work. Could you try to:
+1. Enable back the new commit graph (`Preferences > Experimental > New Commit Graph`)
+2. Set the « Git executable » to the non-bundled one (`Preferences > Experimental > Git Executable`)
 
-```suggestion
-This folder contains various executable scripts for nixpkgs maintainers,
-and supporting data or nixlang files as needed.
-These scripts generally aren't a stable interface and may changed or be removed.
-```
-
-I think generally files in the source shouldn't be relied upon, so just emphasising this here.
+Make sure that you don’t see the errors related to `libGL` with these settings. If you still see them, I believe a fix could be applied but it should be on its own PR IMO.

@@ -1,28 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iwd: fix broken dhcp dns configuration
-Date: Wed, 06 Dec 2023 18:59:06 +0000
-Message-ID: <270355.rc1417854073@nixpkgs.nixlore.dev>
-In-Reply-To: <270355.patch.d173469d3b24@nixpkgs.nixlore.dev>
-References: <270355@nixpkgs.nixlore.dev> <270355.patch.d173469d3b24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bimmer-connected: 0.14.3 -> 0.14.4
+Date: Wed, 06 Dec 2023 20:26:27 +0000
+Message-ID: <270365.c1843636677@nixpkgs.nixlore.dev>
+In-Reply-To: <270365@nixpkgs.nixlore.dev>
+References: <270365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270355#discussion_r1417854073
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270365#issuecomment-1843636677
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
-> @@ -48,33 +48,49 @@ in
-> [...]
-> +    (
-> +      let
-> +        needResolv = cfg.enable
-> +          && lib.hasAttrByPath [ "Network" "NameResolvingService" ] cfg.settings
-> +          && cfg.settings.Network.NameResolvingService == "resolvconf";
-> +      in
-> +      mkIf needResolv {
-> +        environment.systemPackages = [ pkgs.openresolv ];
-
-```suggestion
-```
+Superseded by 91a1f64c66a9fcfdbd664c773567762eca83a84e.

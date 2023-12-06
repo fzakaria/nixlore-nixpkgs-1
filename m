@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] c-ares: update source URL
-Date: Wed, 06 Dec 2023 21:43:29 +0000
-Message-ID: <272551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-ares: update source URL
+Date: Wed, 06 Dec 2023 21:43:30 +0000
+Message-ID: <272525.c1843737771@nixpkgs.nixlore.dev>
+In-Reply-To: <272525@nixpkgs.nixlore.dev>
+References: <272525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272525#issuecomment-1843737771
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #272525.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272551
-base-commit: 1884e469620902cb6a1ad7ce430cfadd7b32d93d
+Successfully created backport PR for `release-23.11`:
+- #272551

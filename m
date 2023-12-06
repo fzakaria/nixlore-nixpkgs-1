@@ -1,20 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "ParetoOptimalDev" <ParetoOptimalDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: 5.11.0 -> 5.12.0
-Date: Wed, 06 Dec 2023 16:26:07 +0000
-Message-ID: <272502.c1843239536@nixpkgs.nixlore.dev>
-In-Reply-To: <272502@nixpkgs.nixlore.dev>
-References: <272502@nixpkgs.nixlore.dev>
+Subject: Re: Package request: kodiPackages.sling
+Date: Wed, 06 Dec 2023 16:26:11 +0000
+Message-ID: <272503.c1843239648@nixpkgs.nixlore.dev>
+In-Reply-To: <272503@nixpkgs.nixlore.dev>
+References: <272503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272502#issuecomment-1843239536
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272503#issuecomment-1843239648
+X-GitHub-Login: ParetoOptimalDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- texlab
-- texlab.man
+I was going to do this myself, but I don't know how to get oauthlib into the main kodi derivation so I can then use it in propagatedBuildInputs. Probably just `kodi.buildInputs ++ [ pythonPackages.oauthlib ];`, but waiting on nixpkgs to finish cloning to test.

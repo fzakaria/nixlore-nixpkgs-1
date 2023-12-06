@@ -1,66 +1,44 @@
-From: "chayleaf" <chayleaf-git@pavluk.org>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] rz-ghidra: switch from qt5 to qt6
-Date: Wed, 06 Dec 2023 23:40:38 +0000
-Message-ID: <272575.patch.79a61fc83166@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] uni: 2.5.1 -> 2.6.0
+Date: Wed, 06 Dec 2023 23:40:39 +0000
+Message-ID: <272575.patch.596a28bf4034@nixpkgs.nixlore.dev>
 In-Reply-To: <272575@nixpkgs.nixlore.dev>
 References: <272575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/79a61fc831665fd644345956b7e6c1416bdac1f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272575/commits/596a28bf4034bcaa8f097bebb2d783cca188f9fb
 X-GitHub-Login: StarkZarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fd2031b77c571d7d92839b76351fb6489f07f324)
+https://github.com/arp242/uni/releases/tag/v2.6.0
+(cherry picked from commit 7694dd1fc0548c70d4bd2fbc334126416b44b539)
 ---
- pkgs/development/tools/analysis/rizin/default.nix   | 2 +-
- pkgs/development/tools/analysis/rizin/rz-ghidra.nix | 5 +++++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/uni/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
-index d4bd1e84b112..3112e438da05 100644
---- a/pkgs/development/tools/analysis/rizin/default.nix
-+++ b/pkgs/development/tools/analysis/rizin/default.nix
-@@ -109,7 +109,7 @@ let rizin = stdenv.mkDerivation rec {
-       jsdec = pkgs.callPackage ./jsdec.nix {
-         inherit rizin openssl;
-       };
--      rz-ghidra = pkgs.libsForQt5.callPackage ./rz-ghidra.nix {
-+      rz-ghidra = pkgs.qt6.callPackage ./rz-ghidra.nix {
-         inherit rizin openssl;
-         enableCutterPlugin = false;
-       };
-diff --git a/pkgs/development/tools/analysis/rizin/rz-ghidra.nix b/pkgs/development/tools/analysis/rizin/rz-ghidra.nix
-index d349a33af814..d2cb95f2d962 100644
---- a/pkgs/development/tools/analysis/rizin/rz-ghidra.nix
-+++ b/pkgs/development/tools/analysis/rizin/rz-ghidra.nix
-@@ -10,6 +10,7 @@
- # optional buildInputs
- , enableCutterPlugin ? true
- , cutter
-+, qt5compat
- , qtbase
- , qtsvg
- }:
-@@ -40,6 +41,7 @@ stdenv.mkDerivation rec {
-     rizin
-   ] ++ lib.optionals enableCutterPlugin [
-     cutter
-+    qt5compat
-     qtbase
-     qtsvg
-   ];
-@@ -54,9 +56,12 @@ stdenv.mkDerivation rec {
-   ];
+diff --git a/pkgs/applications/misc/uni/default.nix b/pkgs/applications/misc/uni/default.nix
+index 5f7db6f85bf7..72c4f84ba733 100644
+--- a/pkgs/applications/misc/uni/default.nix
++++ b/pkgs/applications/misc/uni/default.nix
+@@ -5,16 +5,16 @@
  
-   meta = with lib; {
-+    # errors out with undefined symbols from Cutter
-+    broken = enableCutterPlugin && stdenv.isDarwin;
-     description = "Deep ghidra decompiler and sleigh disassembler integration for rizin";
-     homepage = src.meta.homepage;
-     license = licenses.lgpl3;
-     maintainers = with maintainers; [ chayleaf ];
-+    inherit (rizin.meta) platforms;
+ buildGoModule rec {
+   pname = "uni";
+-  version = "2.5.1";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "arp242";
+     repo = "uni";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-kWiglMuJdcD7z2MDfz1MbItB8r9BJ7LUqfPfJa8QkLA=";
++    hash = "sha256-Ij/jUbXl3GkeNZmGJ82i++6VkOW46YFI9m83otY6M7Q=";
    };
- }
+ 
+-  vendorHash = "sha256-6HNFCUSJA6oduCx/SCUQQeCHGS7ohaWRunixdwMurBw=";
++  vendorHash = "sha256-88SSrGvZSs6Opi3IKSNNqptuOWMmtTQ4ZDR7ViuGugk=";
+ 
+   ldflags = [
+     "-s"

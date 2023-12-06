@@ -1,29 +1,20 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Rename to Nixpkgs reference manual and restate purpose
-Date: Wed, 06 Dec 2023 00:08:43 +0000
-Message-ID: <272183.rc1416455350@nixpkgs.nixlore.dev>
-In-Reply-To: <272183.rc1415675393@nixpkgs.nixlore.dev>
-References: <272183@nixpkgs.nixlore.dev> <272183.rc1415675393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taler: fix hash
+Date: Wed, 06 Dec 2023 00:11:20 +0000
+Message-ID: <272373.rc1416456735@nixpkgs.nixlore.dev>
+In-Reply-To: <272373.rc1416392899@nixpkgs.nixlore.dev>
+References: <272373@nixpkgs.nixlore.dev> <272373.rc1416392899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272183#discussion_r1416455350
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272373#discussion_r1416456735
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -1,13 +1,15 @@
-> [...]
-> 
-> -This directory houses the sources files for the Nixpkgs manual.
-> +This directory houses the sources files for the Nixpkgs reference manual.
-> 
-> -You can find the [rendered documentation for Nixpkgs `unstable` on nixos.org](https://nixos.org/manual/nixpkgs/unstable/).
-> -The rendering tool is [nixos-render-docs](../pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs), sometimes abbreviated `nrd`.
-> +Going forward, it should only contain [reference](https://nix.dev/contributing/documentation/diataxis#reference) documentation.
-> +For tutorials and guides, contribute to <https://nix.dev/> instead.
+> diff --git a/pkgs/applications/networking/taler/default.nix b/pkgs/applications/networking/taler/default.nix
+> @@ -24,7 +24,7 @@ in rec {
+>        # "Server does not allow request for unadvertised object"
+>        deepClone = true;
 
-I've seen at least two kinds of explanations:
-- Why is something the way it is: contributor and in-code documentation
-- How does something work / why is it meaningful or preferrable: Concepts (nix.dev)
+Sorry but the build just fails when I try without the deepClone.

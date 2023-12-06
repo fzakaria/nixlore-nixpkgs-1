@@ -1,41 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ajaxbits" <ajaxbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotestwaf: 0.4.8 -> 0.4.9
-Date: Wed, 06 Dec 2023 22:40:01 +0000
-Message-ID: <272562.patch.c8ee402168fe@nixpkgs.nixlore.dev>
-In-Reply-To: <272562@nixpkgs.nixlore.dev>
-References: <272562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] paperless-ngx: 2.0.1 -> 2.1.1
+Date: Wed, 06 Dec 2023 22:40:49 +0000
+Message-ID: <272563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272562/commits/c8ee402168fe78683643e6bd877507d9880f4ac5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272563
+X-GitHub-Login: ajaxbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wallarm/gotestwaf/compare/refs/tags/v0.4.8...v0.4.9
+## Description of changes
 
-Changelog: https://github.com/wallarm/gotestwaf/releases/tag/v0.4.9
+Bumps paperless-ngx to v2.1.1.
+
+With the addition of the `canvas` js library to paperless-ngx [here](https://github.com/paperless-ngx/paperless-ngx/commit/826322b6105c45c103f0da8d482121ecb3ff50d2), we need to add `pkg-config` and `pango` to the buildInputs. Note that the package only compiles if `pango` is in `buildInputs`, not `nativeBuildInputs`.
+
+I've tested this successfully on x86_linux, but there's an error compiling on my aarch64-darwin machine. This stems from errors in `mupdf`, propogating up to `img2pdf`. A PR is open to fix these issues currently: https://github.com/NixOS/nixpkgs/pull/272807#issuecomment-1847347779
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/gotestwaf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/gotestwaf/default.nix b/pkgs/tools/security/gotestwaf/default.nix
-index 8f9d8776687f..78ba5e06e4b9 100644
---- a/pkgs/tools/security/gotestwaf/default.nix
-+++ b/pkgs/tools/security/gotestwaf/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "gotestwaf";
--  version = "0.4.8";
-+  version = "0.4.9";
- 
-   src = fetchFromGitHub {
-     owner = "wallarm";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5cvyKCzisfuoMPuQpiRnIBCTw2yMdA1yavKNS9OwW58=";
-+    hash = "sha256-fBmn+p5uVGnI4lyL12cX4S8eda79k2Y0RPQG9iZQs2Q=";
-   };
- 
-   vendorHash = null;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272563
+base-commit: 6f6d03b28459437f43ba68bff6d27dc84300619c

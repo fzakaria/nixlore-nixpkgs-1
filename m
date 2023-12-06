@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.z3-solver: rename from z3
-Date: Wed, 06 Dec 2023 20:11:57 +0000
-Message-ID: <271924.c1843617497@nixpkgs.nixlore.dev>
-In-Reply-To: <271924@nixpkgs.nixlore.dev>
-References: <271924@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `samba` (cross-compilation) related to `heimdal`
+Date: Wed, 06 Dec 2023 20:19:38 +0000
+Message-ID: <271897.c1843627592@nixpkgs.nixlore.dev>
+In-Reply-To: <271897@nixpkgs.nixlore.dev>
+References: <271897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271924#issuecomment-1843617497
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271897#issuecomment-1843627592
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In principle one could try to do a full Nixpkgs instantiation and a referrers-closure query for the Z3 derivation file…But that sounds both painful and memory-hungry.
+This is fixed on `master`. Not sure what fixed it, but as of bf78e6a54601fc74d8d27fb918a420c84fb6f5b3 I can cross-compile `samba` for `armv7l`.

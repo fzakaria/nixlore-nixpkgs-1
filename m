@@ -1,15 +1,15 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "mitya57" <mitya57@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schildichat-{web,desktop}: remove due to lack of maintenance
-Date: Wed, 06 Dec 2023 12:09:35 +0000
-Message-ID: <272270.c1842744683@nixpkgs.nixlore.dev>
-In-Reply-To: <272270@nixpkgs.nixlore.dev>
-References: <272270@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.aiosql:_9.0_=E2=86=92_9.1?=
+Date: Wed, 06 Dec 2023 12:09:55 +0000
+Message-ID: <272447.c1842745092@nixpkgs.nixlore.dev>
+In-Reply-To: <272447@nixpkgs.nixlore.dev>
+References: <272447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272270#issuecomment-1842744683
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272447#issuecomment-1842745092
+X-GitHub-Login: mitya57
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've closed #267618 as it was a hacky solution with lingering wayland problems.
+@natsukium Done, thanks for the suggestion.

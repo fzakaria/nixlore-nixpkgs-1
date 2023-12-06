@@ -1,19 +1,24 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd functions changed or broken running networkd and NixOS 23.11
-Date: Wed, 06 Dec 2023 13:05:17 +0000
-Message-ID: <272426.c1842841792@nixpkgs.nixlore.dev>
-In-Reply-To: <272426@nixpkgs.nixlore.dev>
-References: <272426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/php: prevent the creation of symlinks of `bin` ending with `.bat`
+Date: Wed, 06 Dec 2023 13:05:19 +0000
+Message-ID: <272448.c1842841848@nixpkgs.nixlore.dev>
+In-Reply-To: <272448@nixpkgs.nixlore.dev>
+References: <272448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272426#issuecomment-1842841792
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272448#issuecomment-1842841848
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this expected behavior in 23.11?
+> What do you think of doing the opposite, selecting only `.php` symlinks and generate warnings if there is other types of symlink ?
 
-Seems like a bug to me. Can repro with networkd, can't repro without it. We're probably doing something wrong NSS-wise.
+I think about it before submitting this PR, and I've looked at the most popular PHP projects:
 
-Digging a bit more into that. I'll post an update later today.
+- https://github.com/sebastianbergmann/phpunit
+- https://github.com/phpstan/phpstan/
+- https://github.com/vimeo/psalm/
+- https://github.com/phpro/grumphp/tree/v2.x/bin
+
+And none of them are using a file ending with `.php`... so I went the other direction.

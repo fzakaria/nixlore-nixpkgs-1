@@ -1,26 +1,21 @@
-From: "farnoy" <farnoy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unbound tries to configure NetworkManager dns with a deprecated option
-Date: Wed, 06 Dec 2023 15:14:16 +0000
-Message-ID: <272489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.easyenergy: 1.0.0 -> 2.0.0
+Date: Wed, 06 Dec 2023 15:14:52 +0000
+Message-ID: <272473.c1843090130@nixpkgs.nixlore.dev>
+In-Reply-To: <272473@nixpkgs.nixlore.dev>
+References: <272473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272489
-X-GitHub-Login: farnoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272473#issuecomment-1843090130
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Unbound with `resolveLocalQueries` tries to set `networkmanager.dns = "unbound"` [here](https://github.com/NixOS/nixpkgs/blob/30d709aa1b9d620351fb457e6ed805a0d4908774/nixos/modules/services/networking/unbound.nix#L210C4-L210C38), but it's no longer a valid option
-```
-NetworkManager[1558]: <warn>  [1701874566.5971] dns-mgr: init: ns mode 'unbound' was removed. Update your configuration
-```
----
+Result of `nixpkgs-review pr 272473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Add a :+1: [reaction] to [issues you find important].
+  3 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/272489
+- home-assistant-component-tests.easyenergy
+- python311Packages.easyenergy
+- python311Packages.easyenergy.dist

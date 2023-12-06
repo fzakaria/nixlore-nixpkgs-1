@@ -1,240 +1,346 @@
-From: "janw4ld" <janw4ld@tutanota.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] googlfonts.*: init at unstable-2023-07-22 A collection of Google Fonts built from github:googlefonts/* repos. This was mainly created to package the croscore fonts <https://github.com/NixOS/nixpkgs/issues/238047> without having to fetch the entire github:google/fonts repo.
-Date: Wed, 06 Dec 2023 08:33:53 +0000
-Message-ID: <272429.patch.eb970e92ef13@nixpkgs.nixlore.dev>
-In-Reply-To: <272429@nixpkgs.nixlore.dev>
-References: <272429@nixpkgs.nixlore.dev>
+Subject: Build failure: eventlet
+Date: Wed, 06 Dec 2023 08:34:31 +0000
+Message-ID: <272430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272429/commits/eb970e92ef137867c1793212a62cf0e619cf9895
-X-GitHub-Login: kasimeka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272430
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/googlefonts/default.nix | 201 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |   2 +
- 2 files changed, 203 insertions(+)
- create mode 100644 pkgs/data/fonts/googlefonts/default.nix
+### Steps To Reproduce
 
-diff --git a/pkgs/data/fonts/googlefonts/default.nix b/pkgs/data/fonts/googlefonts/default.nix
-new file mode 100644
-index 000000000000..44b9c60bbf6a
---- /dev/null
-+++ b/pkgs/data/fonts/googlefonts/default.nix
-@@ -0,0 +1,201 @@
-+{
-+  stdenvNoCC
-+, lib
-+, fetchFromGitHub
-+, symlinkJoin
-+}: let
-+  version = "unstable-2023-07-22";
-+
-+  arimoSpec = {
-+    name = "arimo";
-+    rev = "302dc85954f887248b4ad442b0966e4ead1c1cf9";
-+    hash = "sha256-Z9CVdiWPHla7ybkNXx2z7xr+jvv5SCeo2dU7U8K9IMs=";
-+    longDescription = "A free font metric-compatible with Arial.";
-+    license = lib.licenses.asl20;
-+  };
-+
-+  tinosSpec = {
-+    name = "tinos";
-+    rev = "ba5282d4706054e82332d3863ac96e069b34f032";
-+    hash = "sha256-vxPFAoMGkL9WReFRyUUFxQ18KyAuzGzkOKOQ6On8zlo=";
-+    longDescription = "A free font metric-compatible with Times New Roman.";
-+  };
-+
-+  cousineSpec = {
-+    name = "cousine";
-+    rev = "134dfbb9d26045ab76936f9cb9d169ef6ff743f0";
-+    hash = "sha256-01ShGv3poLMI+DvpS0DFSuvhWYppC8pTvjQD28hQ4xk=";
-+    longDescription = "A free font metric-compatible with Courier New.";
-+  };
-+
-+  carlitoSpec = {
-+    name = "carlito";
-+    rev = "3a810cab78ebd6e2e4eed42af9e8453c4f9b850a";
-+    hash = "sha256-U4TvZZ7n7dr1/14oZkF1Eo96ZcdWIDWron70um77w+E=";
-+    longDescription = "A free font metric-compatible with Calibri.";
-+  };
-+
-+  roboto-flexSpec = {
-+    name = "roboto-flex";
-+    rev = "739e06dc46ebb14cddd88b9768a6c1504d4677f6";
-+    hash = "sha256-/FdsA+Qvx9oGUdk/XurZJNARJkvDX6LgjBU40wAllL8=";
-+    longDescription = "Roboto Flex is a variable font version of Roboto," +
-+      " Google's signature font family. It is a sans serif typeface" +
-+      " intended to work well in user interfaces.";
-+  };
-+
-+  open-sansSpec = {
-+    name = "open-sans";
-+    repo = "opensans";
-+    rev = "52bd0a97bdc86a8e913600d6f748a90d870c3e7c";
-+    hash = "sha256-yiJsvH0Ocdjjj5MvXHe7E/R0jfAIbAti5c3Z/QmWu5k=";
-+    longDescription = ''
-+      Variable font originally designed by Steve Matteson of Ascender
-+      Hebrew by Yanek Iontef
-+      Weight expansion by Micah Stupak
-+      Help and advice from Meir Sadan and Marc Foley
-+    '';
-+  };
-+
-+  oswaldSpec = {
-+    name = "oswald";
-+    repo = "oswaldfont";
-+    rev = "6e65651c229e897dc55fb8d17097ee7f75b2769b";
-+    hash = "sha256-4RNJLaOzcIjPGUVnImK5Ngoi5+XKuQaqZy0S4uUCKGM=";
-+    longDescription = "Oswald is a reworking of the classic gothic typeface" +
-+      " style historically represented by designs such as 'Franklyn Gothic'" +
-+      " , 'Alternate Gothic', 'News Gothic' and more. The characters of" +
-+      " Oswald have been re-drawn and reformed to better fit the pixel grid" +
-+      " of standard digital screens. Oswald is designed to be used freely" +
-+      " across the internet by web browsers on desktop computers, laptops" +
-+      " and mobile devices.";
-+  };
-+
-+  michromaSpec = {
-+    name = "michroma";
-+    repo = "michroma-font";
-+    rev = "07893d1b85a537a6ed4b96fdb091bee45eabe65f";
-+    hash = "sha256-EGe2VnlPmwQ2P49iqUbnc7n5jsPKYGuOVfOLBH97A2Y=";
-+    longDescription = "Michroma is a reworking and remodelling of the" +
-+      " rounded-square sans genre that is closely associated with a 1960s" +
-+      " feeling of the future. This is due to the popularity of " +
-+      " Microgramma, designed by Aldo Novarese and Alessandro Buttiin in" +
-+      " 1952, which pioneered the style; and the most famous typeface " +
-+      " family of the genre that came 10 years later in Novarese's Eurostile.";
-+  };
-+
-+  nunitoSpec = {
-+    name = "nunito";
-+    rev = "43d16f963c5c341c10efa0bfe7a82aa1bea8a938";
-+    hash = "sha256-9Ap+WaUd5chxS4cJbT86aTopKOvNpNsFawnx1h5HwDw=";
-+    longDescription = "Nunito is a well balanced Sans Serif with rounded" +
-+      " terminals. Nunito has been designed mainly to be used as a display" +
-+      " font but is useable as a text font too. Nunito has been designed to" +
-+      " be used freely across the internet by web browsers on desktop" +
-+      " computers, laptops and mobile devices.";
-+  };
-+
-+  mkFont = (font: let inherit ({
-+      # defaults that are overridden with `font` attributes
-+      inherit (font) name;  # `name` is the only required attr
-+      repo = name;
-+      longDescription = "A Google font.";
-+      license = lib.licenses.ofl;
-+      rev = "main";
-+      hash = "";
-+    } // font) name repo longDescription license rev hash;
-+    in stdenvNoCC.mkDerivation {
-+      inherit version;
-+      pname = "googlefonts." + name;
-+
-+      src = fetchFromGitHub {
-+        inherit repo rev hash;
-+        owner = "googlefonts";
-+        sparseCheckout = [ "/fonts/" ];
-+      } + "/fonts/";
-+
-+      dontBuild = true;
-+      dontConfigure = true;
-+      installPhase = ''
-+        set -e ; shopt -u nullglob
-+
-+        local out_font=$out/share/fonts/googlefonts/
-+
-+        if [ -d ttf/variable_ttf ]; then
-+          f=ttf/variable_ttf/
-+        elif [ -d variable ]; then
-+          f=variable/
-+        elif [ -d vf  ]; then
-+          f=vf/
-+        elif [ -d otf ]; then
-+          f=otf/
-+        elif [ -d ttf ]; then
-+          f=ttf/
-+        elif ls *.ttf || ls *.otf ; then
-+          f=./
-+        else
-+          echo "no precompiled fonts found"
-+          exit 1
-+        fi
-+
-+        echo "Installing ${name} from $f"
-+
-+        if [ -d "$f"unhinted/variable_ttf ]; then
-+          install -m444 -Dt $out_font "$f"unhinted/variable_ttf/*.ttf
-+        elif [ -d "$f"unhinted/otf ]; then
-+          install -m444 -Dt $out_font "$f"unhinted/otf/*.otf
-+        elif [ -d "$f"unhinted/ttf ]; then
-+          install -m444 -Dt $out_font "$f"unhinted/ttf/*.ttf
-+        elif ls "$f"*.ttf &>/dev/null; then
-+          install -m444 -Dt $out_font "$f"*.ttf
-+        elif ls "$f"*.otf &>/dev/null; then
-+          install -m444 -Dt $out_font "$f"*.otf
-+        else
-+          echo "no fonts found in $f"
-+          exit 1
-+        fi || {
-+          echo "something went very wrong, probably a bug in the script."
-+          exit 1
-+        }
-+      '';
-+
-+      meta = with lib; {
-+        inherit longDescription license;
-+        description = "A free font created or forked by Google";
-+        homepage = "https://github.com/googlefonts";
-+        platforms = platforms.all;
-+        maintainers = [ maintainers.janw4ld ];
-+      };
-+    });
-+
-+  mkFontPack = { fontList, name, description }: with lib; let
-+      getMetaAttr = attr: (map (f: f.meta."${attr}") fontList);
-+      foldl1 = fn: l: foldl fn (head l) (tail l);
-+    in (symlinkJoin {
-+      name = "googlefonts.${name}-${version}";
-+      paths = fontList;
-+    }).overrideAttrs {
-+      meta = {
-+        inherit description;
-+        license =  unique (getMetaAttr "license");
-+        platforms = foldl1 intersectLists (getMetaAttr "platforms");
-+        maintainers = unique (concatLists (getMetaAttr "maintainers"));
-+      };
-+    };
-+in rec {
-+  croscorePack = mkFontPack {
-+    name = "croscorePack";
-+    description =  "A pack of fonts metric-compatible with Arial," +
-+      " Times New Roman, Courier New and Calibri";
-+    fontList = [ arimo tinos cousine carlito ];
-+  };
-+  arimo = mkFont arimoSpec;
-+  tinos = mkFont tinosSpec;
-+  cousine = mkFont cousineSpec;
-+  carlito = mkFont carlitoSpec;
-+  roboto-flex = mkFont roboto-flexSpec;
-+  open-sans = mkFont open-sansSpec;
-+  oswald = mkFont oswaldSpec;
-+  michroma = mkFont michromaSpec;
-+  nunito = mkFont nunitoSpec;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff762e7deb25..0fd485051ee4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8797,6 +8797,8 @@ with pkgs;
- 
-   google-fonts = callPackage ../data/fonts/google-fonts { };
- 
-+  googlefonts = recurseIntoAttrs (callPackage ../data/fonts/googlefonts { });
-+
-   google-clasp = callPackage ../development/tools/google-clasp { };
- 
-   google-compute-engine = with python38.pkgs; toPythonApplication google-compute-engine;
+Steps to reproduce the behavior:
+1. build `eventlet`
+
+I used `python311Full` with `enableOptimizations = true;`.
+
+### Build log
+Build log
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.6, pytest-7.4.3, pluggy-1.3.0
+rootdir: /build/source
+collected 705 items / 18 deselected / 687 selected
+
+tests/api_test.py .........                                              [  1%]
+tests/backdoor_test.py ..s.                                              [  1%]
+tests/convenience_test.py ...........                                    [  3%]
+tests/dagpool_test.py ......................                             [  6%]
+tests/db_pool_test.py .....sssssssssssssssssssssssssssssssssssssssssssss [ 13%]
+sssssssssssssssssssssssssssssssssss                                      [ 19%]
+tests/debug_test.py .........                                            [ 20%]
+tests/env_test.py .....                                                  [ 21%]
+tests/event_test.py .......                                              [ 22%]
+tests/green_http_test.py ...                                             [ 22%]
+tests/green_profile_test.py .                                            [ 22%]
+tests/green_select_test.py .                                             [ 22%]
+tests/greendns_test.py ................................................. [ 29%]
+..............................                                           [ 34%]
+tests/greenio_test.py ...s......FEFFFF.................................. [ 41%]
+.                                                                        [ 41%]
+tests/greenpool_test.py ............................                     [ 45%]
+tests/greenthread_test.py .......................                        [ 49%]
+tests/hub_test.py .............s........                                 [ 52%]
+tests/mysqldb_test.py sssssssss                                          [ 53%]
+tests/openssl_test.py s                                                  [ 53%]
+tests/os_test.py .                                                       [ 53%]
+tests/patcher_psycopg_test.py s                                          [ 54%]
+tests/patcher_test.py .................................s..........       [ 60%]
+tests/pools_test.py .............                                        [ 62%]
+tests/queue_test.py .........................                            [ 65%]
+tests/semaphore_test.py .......                                          [ 66%]
+tests/socket_test.py .......                                             [ 67%]
+tests/ssl_test.py ...............                                        [ 70%]
+tests/subprocess_test.py .......                                         [ 71%]
+tests/test__event.py ..                                                  [ 71%]
+tests/test__greenness.py .                                               [ 71%]
+tests/test__refcount.py ..                                               [ 71%]
+tests/test__socket_errors.py ....                                        [ 72%]
+tests/thread_test.py ......                                              [ 73%]
+tests/timeout_test.py ......                                             [ 74%]
+tests/timer_test.py ..                                                   [ 74%]
+tests/tpool_test.py ..............................                       [ 78%]
+tests/websocket_new_test.py .....................                        [ 81%]
+tests/websocket_test.py ........................                         [ 85%]
+tests/wsgi_test.py ...................................................s. [ 93%]
+.......................                                                  [ 96%]
+tests/zmq_test.py ssssssssssssssssssssssss                               [100%]
+
+==================================== ERRORS ====================================
+____________ ERROR at teardown of TestGreenSocket.test_full_duplex _____________
+tests/__init__.py:208: in tearDown
+    verify_hub_empty()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def verify_hub_empty():
+
+        def format_listener(listener):
+            return 'Listener %r for greenlet %r with run callback %r' % (
+                listener, listener.greenlet, getattr(listener.greenlet, 'run', None))
+
+        from eventlet import hubs
+        hub = hubs.get_hub()
+        readers = hub.get_readers()
+        writers = hub.get_writers()
+        num_readers = len(readers)
+        num_writers = len(writers)
+        num_timers = hub.get_timers_count()
+>       assert num_readers == 0 and num_writers == 0, \
+            "Readers: %s (%d) Writers: %s (%d)" % (
+                ', '.join(map(format_listener, readers)), num_readers,
+                ', '.join(map(format_listener, writers)), num_writers,
+            )
+E       AssertionError: Readers: Listener FdListener('read', 17, <built-in method switch of GreenThread object at 0x7ffff5539d40>, <built-in method throw of GreenThread object at 0x7ffff5539d40>) for greenlet <GreenThread object at 0x7ffff5539d40 (otid=0x7ffff627e220) suspended active started> with run callback None (1) Writers:  (0)
+
+tests/__init__.py:260: AssertionError
+=================================== FAILURES ===================================
+_______________________ TestGreenSocket.test_full_duplex _______________________
+
+self = <tests.greenio_test.TestGreenSocket testMethod=test_full_duplex>
+
+    def test_full_duplex(self):
+        large_data = b'*' * 10 * min_buf_size()
+        listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        listener.bind(('127.0.0.1', 0))
+        listener.listen(50)
+        bufsized(listener)
+
+        def send_large(sock):
+            sock.sendall(large_data)
+
+        def read_large(sock):
+            result = sock.recv(len(large_data))
+            while len(result) < len(large_data):
+                result += sock.recv(len(large_data))
+            self.assertEqual(result, large_data)
+
+        def server():
+            (sock, addr) = listener.accept()
+            sock = bufsized(sock)
+            send_large_coro = eventlet.spawn(send_large, sock)
+            eventlet.sleep(0)
+            result = sock.recv(10)
+            expected = b'hello world'
+            while len(result) < len(expected):
+                result += sock.recv(10)
+            self.assertEqual(result, expected)
+            send_large_coro.wait()
+
+        server_evt = eventlet.spawn(server)
+        client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        client.connect(('127.0.0.1', listener.getsockname()[1]))
+        bufsized(client)
+        large_evt = eventlet.spawn(read_large, client)
+        eventlet.sleep(0)
+        client.sendall(b'hello world')
+        server_evt.wait()
+>       large_evt.wait()
+
+tests/greenio_test.py:426:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+eventlet/greenthread.py:181: in wait
+    return self._exit_event.wait()
+eventlet/event.py:125: in wait
+    result = hub.switch()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <eventlet.hubs.epolls.Hub object at 0x7ffff4da81d0>
+
+    def switch(self):
+        cur = greenlet.getcurrent()
+        assert cur is not self.greenlet, 'Cannot switch to MAINLOOP from MAINLOOP'
+        switch_out = getattr(cur, 'switch_out', None)
+        if switch_out is not None:
+            try:
+                switch_out()
+            except:
+                self.squelch_generic_exception(sys.exc_info())
+        self.ensure_greenlet()
+        try:
+            if self.greenlet.parent is not cur:
+                cur.parent = self.greenlet
+        except ValueError:
+            pass  # gets raised if there is a greenlet parent cycle
+        clear_sys_exc_info()
+>       return self.greenlet.switch()
+E       tests.TestIsTakingTooLong: 1
+
+eventlet/hubs/hub.py:313: TestIsTakingTooLong
+___________________ TestGreenSocket.test_invalid_connection ____________________
+tests/__init__.py:208: in tearDown
+    verify_hub_empty()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def verify_hub_empty():
+
+        def format_listener(listener):
+            return 'Listener %r for greenlet %r with run callback %r' % (
+                listener, listener.greenlet, getattr(listener.greenlet, 'run', None))
+
+        from eventlet import hubs
+        hub = hubs.get_hub()
+        readers = hub.get_readers()
+        writers = hub.get_writers()
+        num_readers = len(readers)
+        num_writers = len(writers)
+        num_timers = hub.get_timers_count()
+>       assert num_readers == 0 and num_writers == 0, \
+            "Readers: %s (%d) Writers: %s (%d)" % (
+                ', '.join(map(format_listener, readers)), num_readers,
+                ', '.join(map(format_listener, writers)), num_writers,
+            )
+E       AssertionError: Readers: Listener FdListener('read', 17, <built-in method switch of GreenThread object at 0x7ffff5539d40>, <built-in method throw of GreenThread object at 0x7ffff5539d40>) for greenlet <GreenThread object at 0x7ffff5539d40 (otid=0x7ffff627e220) suspended active started> with run callback None (1) Writers:  (0)
+
+tests/__init__.py:260: AssertionError
+___________ TestGreenSocket.test_nonblocking_accept_mark_as_reopened ___________
+tests/__init__.py:208: in tearDown
+    verify_hub_empty()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def verify_hub_empty():
+
+        def format_listener(listener):
+            return 'Listener %r for greenlet %r with run callback %r' % (
+                listener, listener.greenlet, getattr(listener.greenlet, 'run', None))
+
+        from eventlet import hubs
+        hub = hubs.get_hub()
+        readers = hub.get_readers()
+        writers = hub.get_writers()
+        num_readers = len(readers)
+        num_writers = len(writers)
+        num_timers = hub.get_timers_count()
+>       assert num_readers == 0 and num_writers == 0, \
+            "Readers: %s (%d) Writers: %s (%d)" % (
+                ', '.join(map(format_listener, readers)), num_readers,
+                ', '.join(map(format_listener, writers)), num_writers,
+            )
+E       AssertionError: Readers: Listener FdListener('read', 17, <built-in method switch of GreenThread object at 0x7ffff5539d40>, <built-in method throw of GreenThread object at 0x7ffff5539d40>) for greenlet <GreenThread object at 0x7ffff5539d40 (otid=0x7ffff627e220) suspended active started> with run callback None (1) Writers:  (0)
+
+tests/__init__.py:260: AssertionError
+_________________ TestGreenSocket.test_raised_multiple_readers _________________
+tests/__init__.py:208: in tearDown
+    verify_hub_empty()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def verify_hub_empty():
+
+        def format_listener(listener):
+            return 'Listener %r for greenlet %r with run callback %r' % (
+                listener, listener.greenlet, getattr(listener.greenlet, 'run', None))
+
+        from eventlet import hubs
+        hub = hubs.get_hub()
+        readers = hub.get_readers()
+        writers = hub.get_writers()
+        num_readers = len(readers)
+        num_writers = len(writers)
+        num_timers = hub.get_timers_count()
+>       assert num_readers == 0 and num_writers == 0, \
+            "Readers: %s (%d) Writers: %s (%d)" % (
+                ', '.join(map(format_listener, readers)), num_readers,
+                ', '.join(map(format_listener, writers)), num_writers,
+            )
+E       AssertionError: Readers: Listener FdListener('read', 17, <built-in method switch of GreenThread object at 0x7ffff5539d40>, <built-in method throw of GreenThread object at 0x7ffff5539d40>) for greenlet <GreenThread object at 0x7ffff5539d40 (otid=0x7ffff627e220) suspended active started> with run callback None (1) Writers:  (0)
+
+tests/__init__.py:260: AssertionError
+____________________ TestGreenSocket.test_recv_into_timeout ____________________
+tests/__init__.py:208: in tearDown
+    verify_hub_empty()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def verify_hub_empty():
+
+        def format_listener(listener):
+            return 'Listener %r for greenlet %r with run callback %r' % (
+                listener, listener.greenlet, getattr(listener.greenlet, 'run', None))
+
+        from eventlet import hubs
+        hub = hubs.get_hub()
+        readers = hub.get_readers()
+        writers = hub.get_writers()
+        num_readers = len(readers)
+        num_writers = len(writers)
+        num_timers = hub.get_timers_count()
+>       assert num_readers == 0 and num_writers == 0, \
+            "Readers: %s (%d) Writers: %s (%d)" % (
+                ', '.join(map(format_listener, readers)), num_readers,
+                ', '.join(map(format_listener, writers)), num_writers,
+            )
+E       AssertionError: Readers: Listener FdListener('read', 17, <built-in method switch of GreenThread object at 0x7ffff5539d40>, <built-in method throw of GreenThread object at 0x7ffff5539d40>) for greenlet <GreenThread object at 0x7ffff5539d40 (otid=0x7ffff627e220) suspended active started> with run callback None (1) Writers:  (0)
+
+tests/__init__.py:260: AssertionError
+
+[...]
+
+=========================== short test summary info ============================
+FAILED tests/greenio_test.py::TestGreenSocket::test_full_duplex - tests.TestIsTakingTooLong: 1
+FAILED tests/greenio_test.py::TestGreenSocket::test_invalid_connection - AssertionError: Readers: Listener FdListener('read', 17, <built-in method s...
+FAILED tests/greenio_test.py::TestGreenSocket::test_nonblocking_accept_mark_as_reopened - AssertionError: Readers: Listener FdListener('read', 17, <built-in method s...
+FAILED tests/greenio_test.py::TestGreenSocket::test_raised_multiple_readers - AssertionError: Readers: Listener FdListener('read', 17, <built-in method s...
+FAILED tests/greenio_test.py::TestGreenSocket::test_recv_into_timeout - AssertionError: Readers: Listener FdListener('read', 17, <built-in method s...
+ERROR tests/greenio_test.py::TestGreenSocket::test_full_duplex - AssertionError: Readers: Listener FdListener('read', 17, <built-in method s...
+= 5 failed, 562 passed, 120 skipped, 18 deselected, 1163 warnings, 1 error in 48.02s =
+```
+### Additional context
+
+The tests pass if one of these groups of tests are ignored:
+
+- `test_full_duplex`
+
+*or*
+
+- `test_invalid_connection`
+- `test_nonblocking_accept_mark_as_reopened`
+- `test_raised_multiple_readers`
+- `test_recv_into_timeout`
+
+### Notify maintainers
+
+- @SuperSandro2000
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.4, NixOS, 24.05 (Uakari), 24.05.20231204.d08f638`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.19.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/g95dxc3a9qslvkrmjbh8dqvbw8gwin1j-85zhg3l0s4cnw3n0a6p31gpkyljw8bv4-source`
+```
+---
+
+Workaround overlay
+```nix
+  nixpkgs = {
+    overlays = [
+      (final: prev: {
+        python311Full = prev.python311Full.override {
+          packageOverrides = finalPkgs: prevPkgs: {
+            # Disable failing tests https://github.com/NixOS/nixpkgs/issues/272430
+            eventlet = prevPkgs.eventlet.overridePythonAttrs (prevAttrs: {
+              disabledTests = prevAttrs.disabledTests ++ [
+                "test_full_duplex"
+              ];
+            });
+          };
+        };
+      })
+    ];
+  };
+```
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272430

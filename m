@@ -1,19 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linien: init at 1.0.0
-Date: Wed, 06 Dec 2023 13:43:25 +0000
-Message-ID: <269358.r1767600855@nixpkgs.nixlore.dev>
-In-Reply-To: <269358@nixpkgs.nixlore.dev>
-References: <269358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {wlroots_0_17, tinywl, dwl, waybox, wio}: update
+Date: Wed, 06 Dec 2023 17:27:17 +0000
+Message-ID: <269359.rc1417717118@nixpkgs.nixlore.dev>
+In-Reply-To: <269359.rc1417093331@nixpkgs.nixlore.dev>
+References: <269359@nixpkgs.nixlore.dev> <269359.rc1417093331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269358#pullrequestreview-1767600855
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359#discussion_r1417717118
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14971,6 +14971,10 @@ with pkgs;
+>  
+>    whsniff = callPackage ../applications/networking/sniffers/whsniff { };
+>  
+> +  wio = callPackage ../by-name/wi/wio/package.nix {
+> +    wlroots = wlroots_0_17;
+> +  };
+> +
 
-Weird, the issue I observed was because the `nixpkgs-review` shell injected many Python3.10 paths to `$PYTHONPATH` and these in turn created import issues with `linien-gui` that uses Python3.11.
-
-GUI seems to be functional, so this should be almost good to go. See the last code suggestion I gave.
+No. It is allowed.

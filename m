@@ -1,58 +1,81 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/53] python311Packages.apple-weatherkit: 1.0.4 -> 1.1.1
-Date: Wed, 06 Dec 2023 23:51:48 +0000
-Message-ID: <272576.patch.a49d07994f38@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/53] python311Packages.bimmer-connected: 0.14.3 -> 0.14.6
+Date: Wed, 06 Dec 2023 23:51:49 +0000
+Message-ID: <272576.patch.ca1c8cfe5c32@nixpkgs.nixlore.dev>
 In-Reply-To: <272576@nixpkgs.nixlore.dev>
 References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/a49d07994f3841e4ac71d17fb331c208ccd27d6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/ca1c8cfe5c3271ee878e9dd25800c913f4c3158d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tjhorner/python-weatherkit/compare/refs/tags/v1.0.4...v1.1.1
-
-Changelog: https://github.com/tjhorner/python-weatherkit/releases/tag/v1.1.1
+https://github.com/bimmerconnected/bimmer_connected/releases/tag/0.14.6
 ---
- .../development/python-modules/apple-weatherkit/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/bimmer-connected/default.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/apple-weatherkit/default.nix b/pkgs/development/python-modules/apple-weatherkit/default.nix
-index 89363e859bd0..f52b0fa5aea9 100644
---- a/pkgs/development/python-modules/apple-weatherkit/default.nix
-+++ b/pkgs/development/python-modules/apple-weatherkit/default.nix
-@@ -3,13 +3,14 @@
- , fetchFromGitHub
- , poetry-core
- , aiohttp
-+, aiohttp-retry
- , pythonOlder
- , pyjwt
+diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
+index af622dfd7624..ade9544f32d0 100644
+--- a/pkgs/development/python-modules/bimmer-connected/default.nix
++++ b/pkgs/development/python-modules/bimmer-connected/default.nix
+@@ -11,14 +11,15 @@
+ , pytestCheckHook
+ , python
+ , respx
++, setuptools
+ , time-machine
+ , tzdata
  }:
  
  buildPythonPackage rec {
-   pname = "apple-weatherkit";
--  version = "1.0.4";
-+  version = "1.1.1";
-   format = "pyproject";
+   pname = "bimmer-connected";
+-  version = "0.14.3";
+-  format = "setuptools";
++  version = "0.14.6";
++  pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -18,7 +19,7 @@ buildPythonPackage rec {
-     owner = "tjhorner";
-     repo = "python-weatherkit";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-G/0hyK2rjdSSnVnvAUGyDvsfNMHVgAD7NHfNFmdBCNA=";
-+    hash = "sha256-ZwHomiRkoV2Oi5c7qgTOKdu6R8dFfiVBi5XQMxrQvIU=";
+   disabled = pythonOlder "3.6";
+ 
+@@ -26,22 +27,28 @@ buildPythonPackage rec {
+     owner = "bimmerconnected";
+     repo = "bimmer_connected";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-I/MKjdEu69uis5f/Xuk4H6ynC71IQmfASLr07PdEBXE=";
++    hash = "sha256-/FL9czp5x/BcKSXXzT19kgGiPFd61BpU7HLtgyyHlIs=";
    };
  
    nativeBuildInputs = [
-@@ -27,6 +28,7 @@ buildPythonPackage rec {
+     pbr
++    setuptools
+   ];
+ 
+   PBR_VERSION = version;
  
    propagatedBuildInputs = [
-     aiohttp
-+    aiohttp-retry
+     httpx
+-    pillow
+     pycryptodome
      pyjwt
-   ] ++ pyjwt.optional-dependencies.crypto;
+   ];
  
++  passthru.optional-dependencies = {
++    china = [
++      pillow
++    ];
++  };
++
+   postInstall = ''
+     cp -R bimmer_connected/tests/responses $out/${python.sitePackages}/bimmer_connected/tests/
+   '';
+@@ -51,7 +58,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     respx
+     time-machine
+-  ];
++  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
+ 
+   preCheck = ''
+     export TZDIR=${tzdata}/${python.sitePackages}/tzdata/zoneinfo

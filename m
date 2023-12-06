@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "adtya" <adtya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
-Date: Wed, 06 Dec 2023 18:13:46 +0000
-Message-ID: <272092.rc1417795014@nixpkgs.nixlore.dev>
-In-Reply-To: <272092.rc1414468384@nixpkgs.nixlore.dev>
-References: <272092@nixpkgs.nixlore.dev> <272092.rc1414468384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.1.127 -> 0.1.131
+Date: Wed, 06 Dec 2023 18:15:28 +0000
+Message-ID: <272457.r1768328790@nixpkgs.nixlore.dev>
+In-Reply-To: <272457@nixpkgs.nixlore.dev>
+References: <272457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#discussion_r1417795014
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272457#pullrequestreview-1768328790
+X-GitHub-Login: adtya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gtkclipblock/default.nix b/pkgs/tools/misc/gtkclipblock/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    fetchSubmodules = true;
-> +  };
-> +in
-> +stdenv.mkDerivation {
-> +  pname = "gtkclipblock";
-> +  version = "0.2.2";
-> +  src = source;
-> +  nativeBuildInputs = [ meson cmake ninja pkg-config ];
+Approved.
 
-I will ask about it on Discourse.
+Reviewed-by: adtya <adtya@users.noreply.github.com>

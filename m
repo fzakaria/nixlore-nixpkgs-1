@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/fetchpijul: Add cacert dependency, set impureEnvVars, and enable strictDeps
-Date: Wed, 06 Dec 2023 19:26:02 +0000
-Message-ID: <272520.c1843554095@nixpkgs.nixlore.dev>
-In-Reply-To: <272520@nixpkgs.nixlore.dev>
-References: <272520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refinery: fix homepage
+Date: Wed, 06 Dec 2023 19:27:17 +0000
+Message-ID: <272253.r1768464103@nixpkgs.nixlore.dev>
+In-Reply-To: <272253@nixpkgs.nixlore.dev>
+References: <272253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272520#issuecomment-1843554095
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272253#pullrequestreview-1768464103
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3055
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

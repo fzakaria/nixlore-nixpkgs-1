@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.transaction: 3.1.0 -> 4.0
-Date: Wed, 06 Dec 2023 23:52:19 +0000
-Message-ID: <272577.patch.6bbe7d4d0715@nixpkgs.nixlore.dev>
-In-Reply-To: <272577@nixpkgs.nixlore.dev>
-References: <272577@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/53] python311Packages.ring-doorbell: expose listen extra
+Date: Wed, 06 Dec 2023 23:52:20 +0000
+Message-ID: <272576.patch.66822de73c92@nixpkgs.nixlore.dev>
+In-Reply-To: <272576@nixpkgs.nixlore.dev>
+References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272577/commits/6bbe7d4d0715409a86b3663c0fa90c1b3982c4ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576/commits/66822de73c9224a3405ea11b17a39735445ac427
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/transaction/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ring-doorbell/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/transaction/default.nix b/pkgs/development/python-modules/transaction/default.nix
-index 12a86a134457..acb0488e41cd 100644
---- a/pkgs/development/python-modules/transaction/default.nix
-+++ b/pkgs/development/python-modules/transaction/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/ring-doorbell/default.nix b/pkgs/development/python-modules/ring-doorbell/default.nix
+index ac7d76f4377e..03681c20b148 100644
+--- a/pkgs/development/python-modules/ring-doorbell/default.nix
++++ b/pkgs/development/python-modules/ring-doorbell/default.nix
+@@ -2,6 +2,7 @@
+ , asyncclick
+ , buildPythonPackage
+ , fetchPypi
++, firebase-messaging
+ , oauthlib
+ , poetry-core
+ , pytest-asyncio
+@@ -40,6 +41,12 @@ buildPythonPackage rec {
+     requests-oauthlib
+   ];
  
- buildPythonPackage rec {
-   pname = "transaction";
--  version = "3.1.0";
-+  version = "4.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ZdCx6pLb58Tjsjf7a9i0Heoj10Wee92MOIC//a+RL6Q=";
-+    hash = "sha256-aANduRP2DRvhL2Vj0gHaqzbIPnY94ViZ/4M48m5eYvI=";
-   };
- 
-   propagatedBuildInputs = [
++  passthru.optional-dependencies = {
++    listen = [
++      firebase-messaging
++    ];
++  };
++
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-mock

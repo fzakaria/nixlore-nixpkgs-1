@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-eval-jobs: 2.18.0 -> 2.19.0
-Date: Wed, 06 Dec 2023 11:42:51 +0000
-Message-ID: <272435.c1842706540@nixpkgs.nixlore.dev>
-In-Reply-To: <272435@nixpkgs.nixlore.dev>
-References: <272435@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.aiosql:_9.0_=E2=86=92_9.1?=
+Date: Wed, 06 Dec 2023 11:46:13 +0000
+Message-ID: <272447.r1767351677@nixpkgs.nixlore.dev>
+In-Reply-To: <272447@nixpkgs.nixlore.dev>
+References: <272447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272435#issuecomment-1842706540
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272447#pullrequestreview-1767351677
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-update fuck up.
+> so the package failed to import.
+
+Could you please add `pythonImportsCheck`? We can prevent such errors.

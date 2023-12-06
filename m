@@ -1,49 +1,20 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jadx: add quark-engine dependency
-Date: Wed, 06 Dec 2023 02:59:03 +0000
-Message-ID: <272399.patch.28d9f8f0324b@nixpkgs.nixlore.dev>
-In-Reply-To: <272399@nixpkgs.nixlore.dev>
-References: <272399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/home-assistant: fix custom lovelace module loading
+Date: Wed, 06 Dec 2023 03:11:05 +0000
+Message-ID: <272400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272399/commits/28d9f8f0324b799a3e34090e37936361938ef2cd
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272400
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/jadx/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #271785.
 
-diff --git a/pkgs/tools/security/jadx/default.nix b/pkgs/tools/security/jadx/default.nix
-index 10f67d5f0b35..a1fbd44b0232 100644
---- a/pkgs/tools/security/jadx/default.nix
-+++ b/pkgs/tools/security/jadx/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , gradle
- , jdk
-+, quark-engine
- , makeWrapper
- , perl
- , imagemagick
-@@ -114,7 +115,9 @@ in stdenv.mkDerivation (finalAttrs: {
-     cp -R build/jadx/lib $out
-     for prog in jadx jadx-gui; do
-       cp build/jadx/bin/$prog $out/bin
--      wrapProgram $out/bin/$prog --set JAVA_HOME ${jdk.home}
-+      wrapProgram $out/bin/$prog \
-+        --set JAVA_HOME ${jdk.home} \
-+        --prefix PATH : "${lib.makeBinPath [ quark-engine ]}"
-     done
- 
-     for size in 16 32 48; do
-@@ -153,6 +156,6 @@ in stdenv.mkDerivation (finalAttrs: {
-     ];
-     license = licenses.asl20;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ delroth ];
-+    maintainers = with maintainers; [ delroth emilytrau ];
-   };
- })
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272400
+base-commit: a804fc878d7ba1558b960b4c64b0903da426ac41

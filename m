@@ -1,42 +1,32 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haredo: init at 1.0.5
-Date: Wed, 06 Dec 2023 01:48:53 +0000
-Message-ID: <269767.r1766465648@nixpkgs.nixlore.dev>
-In-Reply-To: <269767@nixpkgs.nixlore.dev>
-References: <269767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Home Assistant Custom Component Errata
+Date: Wed, 06 Dec 2023 02:38:04 +0000
+Message-ID: <269940.c1841991500@nixpkgs.nixlore.dev>
+In-Reply-To: <269940@nixpkgs.nixlore.dev>
+References: <269940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269767#pullrequestreview-1766465648
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269940#issuecomment-1841991500
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Okay, according to a smol script among 955 domains there are only two repositories that are present among two different owners.
 
-Result of `nixpkgs-review pr 269767` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```
+955 domains
+midea-ac-py ['andersonshatch', 'mill1000']
+hon ['Andre0512', 'gvigroux']
+```
 
-  2 packages built:
+For midea-ac-py one is inactive, the other is a fork.
+For hon, there are indeed two competing integrations.
+- https://github.com/gvigroux/hon/tree/master/custom_components/hon
+- https://github.com/Andre0512/hon/tree/main/custom_components/hon
 
-- haredo
-- haredo.man
+Maybe we don't need to be overzealous here.
 
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] the list of `phases` is not overridden
-- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
-- [x] patches that are remotely available are fetched rather than vendored
+---
 
-LGTM, waiting for ofborg
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+My current thought is: Attribute name should be the domain name normalized according to [PEP503](https://peps.python.org/pep-0503/#normalized-names).

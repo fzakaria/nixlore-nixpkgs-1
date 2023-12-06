@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-swift: init at 0.4.0
-Date: Wed, 06 Dec 2023 09:43:00 +0000
-Message-ID: <264725.c1842528200@nixpkgs.nixlore.dev>
-In-Reply-To: <264725@nixpkgs.nixlore.dev>
-References: <264725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oneVPL for intel gpus
+Date: Wed, 06 Dec 2023 10:19:43 +0000
+Message-ID: <264621.c1842586601@nixpkgs.nixlore.dev>
+In-Reply-To: <264621@nixpkgs.nixlore.dev>
+References: <264621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264725#issuecomment-1842528200
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1842586601
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1287
+Is this feature enabled only when explicitly overriding withVpl?

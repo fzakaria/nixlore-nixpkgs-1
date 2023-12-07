@@ -1,16 +1,20 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fcitx5` unable to work in `tor-browser` in `xfce`
-Date: Thu, 07 Dec 2023 19:34:21 +0000
-Message-ID: <272670.c1845982908@nixpkgs.nixlore.dev>
-In-Reply-To: <272670@nixpkgs.nixlore.dev>
-References: <272670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: fix darwin builds
+Date: Thu, 07 Dec 2023 19:35:12 +0000
+Message-ID: <272716.c1845983983@nixpkgs.nixlore.dev>
+In-Reply-To: <272716@nixpkgs.nixlore.dev>
+References: <272716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272670#issuecomment-1845982908
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272716#issuecomment-1845983983
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to see it is working on wayland, but I am using xfce....
-Sorry I didn't mention that.
+Result of `nixpkgs-review pr 272716` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- bitcoin
+- bitcoind

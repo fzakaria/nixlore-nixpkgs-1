@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 2.0.1 -> 2.1.1
-Date: Thu, 07 Dec 2023 13:01:58 +0000
-Message-ID: <272563.rc1418932427@nixpkgs.nixlore.dev>
-In-Reply-To: <272563.patch.435b0778e223@nixpkgs.nixlore.dev>
-References: <272563@nixpkgs.nixlore.dev> <272563.patch.435b0778e223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyasuswrt: init at 0.1.20
+Date: Thu, 07 Dec 2023 13:05:08 +0000
+Message-ID: <272673.c1845311197@nixpkgs.nixlore.dev>
+In-Reply-To: <272673@nixpkgs.nixlore.dev>
+References: <272673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272563#discussion_r1418932427
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272673#issuecomment-1845311197
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-> @@ -46,14 +54,26 @@ let
-> [...]
->        xcbuild
->      ];
->  
-> +    buildInputs = [
-> +      cairo
-> +      giflib
-> +      libjpeg
-> +      libpng
+Result of `nixpkgs-review pr 272673` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-According to https://github.com/Automattic/node-canvas#compiling we only need this on darwin/bsd.
+  4 packages built:
+
+- python310Packages.pyasuswrt
+- python310Packages.pyasuswrt.dist
+- python311Packages.pyasuswrt
+- python311Packages.pyasuswrt.dist

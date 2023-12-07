@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.iso8601: 2.0.0 -> 2.1.0
-Date: Wed, 06 Dec 2023 21:57:53 +0000
-Message-ID: <263927.closed.1701899873@nixpkgs.nixlore.dev>
-In-Reply-To: <263927@nixpkgs.nixlore.dev>
-References: <263927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] added candy-icons icon package
+Date: Thu, 07 Dec 2023 05:23:43 +0000
+Message-ID: <264047.rc1418378732@nixpkgs.nixlore.dev>
+In-Reply-To: <264047.rc1382338978@nixpkgs.nixlore.dev>
+References: <264047@nixpkgs.nixlore.dev> <264047.rc1382338978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263927
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264047#discussion_r1418378732
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/data/icons/candy-icons/default.nix b/pkgs/data/icons/candy-icons/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +stdenvNoCC.mkDerivation {
+> +  pname = "candy-icons";
+> +  version = "0.6.8";
+> +
+> +  nativeBuildInputs = [ gtk3 ];
+> +
+> +  src = fetchzip {
+> +    url = "https://github.com/EliverLara/candy-icons/archive/37b4566b4bfcdad99131a236ef1fc74db89a302e.zip";
+
+Yes, I think it should be marked as unstable.

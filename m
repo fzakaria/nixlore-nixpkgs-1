@@ -1,31 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aeron-cpp: init at 1.42.1
-Date: Wed, 06 Dec 2023 23:28:29 +0000
-Message-ID: <268707.rc1418106423@nixpkgs.nixlore.dev>
-In-Reply-To: <268707.patch.0889431a75ef@nixpkgs.nixlore.dev>
-References: <268707@nixpkgs.nixlore.dev> <268707.patch.0889431a75ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/hardware/ipu6: update all related packages
+Date: Thu, 07 Dec 2023 08:30:12 +0000
+Message-ID: <268618.c1844887659@nixpkgs.nixlore.dev>
+In-Reply-To: <268618@nixpkgs.nixlore.dev>
+References: <268618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268707#discussion_r1418106423
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268618#issuecomment-1844887659
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aeron-cpp/package.nix b/pkgs/by-name/ae/aeron-cpp/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +  makeWrapper,
-> +  patchelf,
-> +  stdenv,
-> +  zlib
-> +}:
-> +
-> +let
-> +  version = "1.42.1";
+> All of these libraries should come from `ipu6-camera-bins` and for some reason they're not being found while building icamerasrc (likely related with them being in a folder for the ipu target now).
 
-Perhaps even 
-
-```suggestion
-  inherit (aeron) version;
-```
+Does it work if you patchelf them to these paths in the fixup phase, rather than trying to patch all consumers?

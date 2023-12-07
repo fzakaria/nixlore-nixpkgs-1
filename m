@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "clhodapp" <clhodapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/invidious: cleanup, allow for easy scaling and load balancing, add http3-ytproxy
-Date: Thu, 07 Dec 2023 18:40:32 +0000
-Message-ID: <265857.c1845911424@nixpkgs.nixlore.dev>
-In-Reply-To: <265857@nixpkgs.nixlore.dev>
-References: <265857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: 254.6 -> 255.2
+Date: Thu, 07 Dec 2023 19:07:44 +0000
+Message-ID: <265951.c1845947801@nixpkgs.nixlore.dev>
+In-Reply-To: <265951@nixpkgs.nixlore.dev>
+References: <265951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265857#issuecomment-1845911424
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265951#issuecomment-1845947801
+X-GitHub-Login: clhodapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1290
+I'll drop in here that ukify is non-experimental in 255. It would be super-nice to get a packaged ukify somewhere in nixpkgs at this point (`systemd-ukify` with python in its closure, a dedicated `ukify` package, etc.).

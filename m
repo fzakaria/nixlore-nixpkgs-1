@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: set 29 as default version and remove 28
-Date: Thu, 07 Dec 2023 13:04:03 +0000
-Message-ID: <270558.merged.1701954243@nixpkgs.nixlore.dev>
-In-Reply-To: <270558@nixpkgs.nixlore.dev>
-References: <270558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serverless: use buildNpmPackage
+Date: Thu, 07 Dec 2023 13:32:30 +0000
+Message-ID: <271034.c1845350568@nixpkgs.nixlore.dev>
+In-Reply-To: <271034@nixpkgs.nixlore.dev>
+References: <271034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270558
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271034#issuecomment-1845350568
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23ff652157838bdca86d3aa2951a5ca911e3c065.
+> The changed attribute path is not really indicated in the commit message.
+
+What do you mean here? I didn't get it.

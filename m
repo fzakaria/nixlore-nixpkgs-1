@@ -1,93 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.willow: refactor
-Date: Thu, 07 Dec 2023 07:00:52 +0000
-Message-ID: <272615.patch.ce6fd1930385@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.wagtail: 5.1.3 -> 5.2.2
+Date: Thu, 07 Dec 2023 07:00:53 +0000
+Message-ID: <272615.patch.e057e1b38be2@nixpkgs.nixlore.dev>
 In-Reply-To: <272615@nixpkgs.nixlore.dev>
 References: <272615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272615/commits/ce6fd19303851353d4ae7cd0e3a3127a4fc54d61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272615/commits/e057e1b38be207568b8b0302756a3b9eb374af48
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/wagtail/wagtail/blob/v5.2.2/CHANGELOG.txt
 ---
- .../python-modules/willow/default.nix         | 35 ++++++++++---------
- 1 file changed, 18 insertions(+), 17 deletions(-)
+ pkgs/development/python-modules/wagtail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
-index 7f5b06223ee6..2a6e479cfa1b 100644
---- a/pkgs/development/python-modules/willow/default.nix
-+++ b/pkgs/development/python-modules/willow/default.nix
-@@ -1,32 +1,24 @@
- { lib
- , buildPythonPackage
-+, defusedxml
- , fetchFromGitHub
--, pythonOlder
--
--# build-system
--, flit-core
--
--# dependencies
- , filetype
--, defusedxml
--
--# optional-dependencies
--, pillow-heif
--
--# tests
-+, flit-core
- , numpy
- , opencv4
- , pillow
-+, pillow-heif
- , pytestCheckHook
-+, pythonOlder
- , wand
- }:
+diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
+index 8fe5ba39ed51..f2f924b5c124 100644
+--- a/pkgs/development/python-modules/wagtail/default.nix
++++ b/pkgs/development/python-modules/wagtail/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "willow";
-   version = "1.7.0";
--  format = "pyproject";
-+  pyproject = true;
+   pname = "wagtail";
+-  version = "5.1.3";
++  version = "5.2.2";
+   format = "setuptools";
  
--  disabled = pythonOlder "2.7";
-+  disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "wagtail";
-@@ -48,19 +40,28 @@ buildPythonPackage rec {
-     heif = [
-       pillow-heif
-     ];
-+    pillow = [
-+      pillow
-+    ];
-+    wand = [
-+      wand
-+    ];
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-RfrHlOTCDH51sBgGnX+XYfJfqjYZ7zDfJAE8okq/mnQ=";
++    hash = "sha256-SOTCm3Kw5T60ejF41rDyxpmqKE0/Oiq/0vBPV49EtVo=";
    };
  
-   nativeCheckInputs = [
-     numpy
-     opencv4
-     pytestCheckHook
--    pillow
--    wand
--  ] ++ passthru.optional-dependencies.heif;
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
-+
-+  pythonImportsCheck = [
-+    "willow"
-+  ];
- 
-   meta = with lib; {
-     description = "A Python image library that sits on top of Pillow, Wand and OpenCV";
-     homepage = "https://github.com/torchbox/Willow/";
-+    changelog = "https://github.com/wagtail/Willow/blob/v${version}/docs/changelog.rst";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ desiderius ];
-   };
+   postPatch = ''

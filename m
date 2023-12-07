@@ -1,121 +1,47 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 535.129.03 -> 535.146.02
-Date: Thu, 07 Dec 2023 18:29:12 +0000
-Message-ID: <272734.c1845894359@nixpkgs.nixlore.dev>
-In-Reply-To: <272734@nixpkgs.nixlore.dev>
-References: <272734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nixpkgs: Properly validate and merge nixpkgs config
+Date: Thu, 07 Dec 2023 18:31:56 +0000
+Message-ID: <272686.c1845898263@nixpkgs.nixlore.dev>
+In-Reply-To: <272686@nixpkgs.nixlore.dev>
+References: <272686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272734#issuecomment-1845894359
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272686#issuecomment-1845898263
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`allowUnfreePredicate` should have a better type:
+```nix
+# configuration.nix
+{ lib, ... }: {
+  imports = [
+    {
+      nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+        "zsh-abbr"
+      ];
+    }
+    {
+      nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+        "slack"
+      ];
+    }
+  ];
+}
+```
+```
+$ nix-instantiate --eval nixos --arg configuration ./configuration.nix -A config.nixpkgs.config.allowUnfreePredicate
+<LAMBDA>
 
-  5 packages failed to build:
+$ gh pr checkout https://github.com/NixOS/nixpkgs/pull/272686
+Switched to branch 'feat/type-nixpkgs-config'
 
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_production
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_production.bin
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_production_open
+$ nix-instantiate --eval nixos --arg configuration ./configuration.nix -A config.nixpkgs.config.allowUnfreePredicate
+error: The option `nixpkgs.config.allowUnfreePredicate' is defined multiple times while it's expected to be unique.
 
-  95 packages built:
-
-- linuxKernel.packages.linux_4_19.nvidia_x11_production
-- linuxKernel.packages.linux_4_19.nvidia_x11_production.bin
-- linuxKernel.packages.linux_4_19.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_4_19.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_4_19.nvidia_x11_production_open
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production.bin
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production_open
-- linuxKernel.packages.linux_5_10.nvidia_x11_production
-- linuxKernel.packages.linux_5_10.nvidia_x11_production.bin
-- linuxKernel.packages.linux_5_10.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_5_10.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_5_10.nvidia_x11_production_open
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.bin
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production_open
-- linuxKernel.packages.linux_5_15.nvidia_x11_production
-- linuxKernel.packages.linux_5_15.nvidia_x11_production.bin
-- linuxKernel.packages.linux_5_15.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_5_15.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_5_15.nvidia_x11_production_open
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.bin
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production_open
-- linuxKernel.packages.linux_5_4.nvidia_x11_production
-- linuxKernel.packages.linux_5_4.nvidia_x11_production.bin
-- linuxKernel.packages.linux_5_4.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_5_4.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_5_4.nvidia_x11_production_open
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.bin
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production_open
-- linuxKernel.packages.linux_6_1.nvidia_x11_production
-- linuxKernel.packages.linux_6_1.nvidia_x11_production.bin
-- linuxKernel.packages.linux_6_1.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_6_1.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_production_open
-- linuxKernel.packages.linux_hardened.nvidia_x11_production (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production)
-- linuxKernel.packages.linux_hardened.nvidia_x11_production.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.bin)
-- linuxKernel.packages.linux_hardened.nvidia_x11_production.firmware (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.firmware)
-- linuxKernel.packages.linux_hardened.nvidia_x11_production.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.lib32)
-- linuxKernel.packages.linux_hardened.nvidia_x11_production_open (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production_open)
-- linuxKernel.packages.linux_6_5.nvidia_x11_production
-- linuxKernel.packages.linux_6_5.nvidia_x11_production.bin
-- linuxKernel.packages.linux_6_5.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_6_5.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_6_5.nvidia_x11_production_open
-- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_production
-- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_production.bin
-- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_production_open
-- linuxKernel.packages.linux_6_6.nvidia_x11_production
-- linuxKernel.packages.linux_6_6.nvidia_x11_production.bin
-- linuxKernel.packages.linux_6_6.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_6_6.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_6_6.nvidia_x11_production_open
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_production
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_production.bin
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_production_open
-- linuxKernel.packages.linux_libre.nvidia_x11_production
-- linuxKernel.packages.linux_libre.nvidia_x11_production.bin
-- linuxKernel.packages.linux_libre.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_libre.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_libre.nvidia_x11_production_open
-- linuxKernel.packages.linux_lqx.nvidia_x11_production
-- linuxKernel.packages.linux_lqx.nvidia_x11_production.bin
-- linuxKernel.packages.linux_lqx.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_lqx.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_lqx.nvidia_x11_production_open
-- linuxKernel.packages.linux_xanmod.nvidia_x11_production
-- linuxKernel.packages.linux_xanmod.nvidia_x11_production.bin
-- linuxKernel.packages.linux_xanmod.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_xanmod.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_xanmod.nvidia_x11_production_open
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production.bin)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production.firmware)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production.lib32)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production_open)
-- linuxKernel.packages.linux_zen.nvidia_x11_production
-- linuxKernel.packages.linux_zen.nvidia_x11_production.bin
-- linuxKernel.packages.linux_zen.nvidia_x11_production.firmware
-- linuxKernel.packages.linux_zen.nvidia_x11_production.lib32
-- linuxKernel.packages.linux_zen.nvidia_x11_production_open
+Definition values:
+- In `/home/tweagysil/src/nixpkgs/main/configuration.nix': <function>
+- In `/home/tweagysil/src/nixpkgs/main/configuration.nix': <function>
+Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
+```

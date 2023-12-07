@@ -1,37 +1,23 @@
-From: "0xb10c" <b10c@b10c.me>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoin: fix darwin builds
-Date: Thu, 07 Dec 2023 21:25:37 +0000
-Message-ID: <272767.patch.79a6b1ff789e@nixpkgs.nixlore.dev>
-In-Reply-To: <272767@nixpkgs.nixlore.dev>
-References: <272767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wyoming/{faster-whisper,piper}: hook up enable option
+Date: Thu, 07 Dec 2023 21:26:42 +0000
+Message-ID: <272765.r1771157524@nixpkgs.nixlore.dev>
+In-Reply-To: <272765@nixpkgs.nixlore.dev>
+References: <272765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272767/commits/79a6b1ff789e02a16fca2587d5bff33af8c1e94e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272765#pullrequestreview-1771157524
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bitcoin Core requires a MACOSX_DEPLOYMENT_TARGET of 10.13. The current
-default MACOSX_DEPLOYMENT_TARGET is 10.12.
+Approved.
 
-(cherry picked from commit 330b00b103978fdb03adcb4554ae676b2f8ebdb6)
----
- pkgs/applications/blockchains/bitcoin/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Tested this branch on my server: does exactly what I would expect:
+``nix
+services.wyoming.faster-whisper.servers.<name>.enable = false;
+``
+now correctly disables a server instance 👍
 
-diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
-index 1d0736244b68..83c1f35c5fbd 100644
---- a/pkgs/applications/blockchains/bitcoin/default.nix
-+++ b/pkgs/applications/blockchains/bitcoin/default.nix
-@@ -72,6 +72,10 @@ stdenv.mkDerivation rec {
-     install -Dm644 share/pixmaps/bitcoin256.png $out/share/pixmaps/bitcoin.png
-   '';
- 
-+  preConfigure = lib.optionalString stdenv.isDarwin ''
-+    export MACOSX_DEPLOYMENT_TARGET=10.13
-+  '';
-+
-   configureFlags = [
-     "--with-boost-libdir=${boost.out}/lib"
-     "--disable-bench"
+Reviewed-by: MayNiklas <MayNiklas@users.noreply.github.com>

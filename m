@@ -1,78 +1,49 @@
-From: "Dmitry Bogatov" <serenity@kaction.cc>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.pymyob: init at 1.2.24
-Date: Thu, 07 Dec 2023 15:46:55 +0000
-Message-ID: <272705.patch.bed408c1e52e@nixpkgs.nixlore.dev>
-In-Reply-To: <272705@nixpkgs.nixlore.dev>
-References: <272705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin-knots: 23.0.knots20220529 -> 25.1.knots20231115
+Date: Thu, 07 Dec 2023 15:48:33 +0000
+Message-ID: <272706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272705/commits/bed408c1e52e2ce6be2a0a246ad72f7ec34f49a1
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272706
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pymyob/default.nix         | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymyob/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pymyob/default.nix b/pkgs/development/python-modules/pymyob/default.nix
-new file mode 100644
-index 000000000000..956da04eddc6
---- /dev/null
-+++ b/pkgs/development/python-modules/pymyob/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
-+, requests
-+, requests-oauthlib
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pymyob";
-+  version = "1.2.24";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "uptick";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-+ltztCm3eGYB5Fn7AQNkB2RRFxOJGcewfDj9djetF9s=";
-+  };
-+
-+  nativeBuildInputs = [ setuptools ];
-+
-+  propagatedBuildInputs = [
-+    requests
-+    requests-oauthlib
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "myob" ];
-+
-+  meta = with lib; {
-+    description = "A Python API around MYOB's AccountRight API";
-+    homepage = "https://github.com/uptick/pymyob";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ kaction ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 426de38c0db1..c1abd1034dd9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10678,6 +10678,8 @@ self: super: with self; {
- 
-   python-myq = callPackage ../development/python-modules/python-myq { };
- 
-+  pymyob = callPackage ../development/python-modules/pymyob { };
-+
-   pymysensors = callPackage ../development/python-modules/pymysensors { };
- 
-   pymysql = callPackage ../development/python-modules/pymysql { };
+- version update
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272706
+base-commit: e816589ee37c8429af497424a7f91ced729ac237

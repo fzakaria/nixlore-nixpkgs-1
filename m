@@ -1,67 +1,64 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bump luarocks packages
-Date: Thu, 07 Dec 2023 13:09:18 +0000
-Message-ID: <272647.c1845317177@nixpkgs.nixlore.dev>
-In-Reply-To: <272647@nixpkgs.nixlore.dev>
-References: <272647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildPythonPackage: Reimplement `format = "setuptools"` in terms of `format = "pyproject"`
+Date: Thu, 07 Dec 2023 13:09:48 +0000
+Message-ID: <272678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272647#issuecomment-1845317177
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272678
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Status update:
+## Description of changes
 
-```console
-17 packages marked as broken and skipped:
-lua52Packages.gitsigns-nvim lua52Packages.telescope-manix lua52Packages.telescope-nvim lua53Packages.gitsigns-nvim lua53Packages.telescope-man
-ix lua53Packages.telescope-nvim lua54Packages.cqueues lua54Packages.gitsigns-nvim lua54Packages.http lua54Packages.ldoc lua54Packages.lush-nvi
-m lua54Packages.luuid lua54Packages.nvim-cmp lua54Packages.plenary-nvim lua54Packages.sqlite lua54Packages.telescope-manix lua54Packages.teles
-cope-nvim
+This change reimplements the behaviour of `format = "setuptools"` to use `pypaBuildHook`, allowing us to deprecate `setuptoolsBuildHook`.
 
-9 packages failed to build:
-lua51Packages.lua-resty-openidc lua51Packages.luuid lua52Packages.lua-resty-openidc lua52Packages.luuid lua53Packages.lua-resty-openidc lua53P
-ackages.luuid lua54Packages.lua-resty-openidc luajitPackages.lua-resty-openidc luajitPackages.luuid
+To accomplish compatibility with the any unchanged expressions `pyprojectSetuptoolsLegacyHook` was created.
 
-187 packages built:
-awesome awesome.doc fnlfmt knot-resolver knot-resolver.dev lua51Packages.busted lua51Packages.compat53 lua51Packages.cqueues lua51Packages.cya
-n lua51Packages.fennel lua51Packages.fidget-nvim lua51Packages.fzy lua51Packages.gitsigns-nvim lua51Packages.haskell-tools-nvim lua51Packages.
-http lua51Packages.ldoc lua51Packages.lrexlib-gnu lua51Packages.lrexlib-pcre lua51Packages.lrexlib-posix lua51Packages.lua-iconv lua51Packages
-.lua-messagepack lua51Packages.lua-resty-jwt lua51Packages.lua-resty-openssl lua51Packages.lua-resty-session lua51Packages.lua-rtoml lua51Pack
-ages.lua_cliargs lua51Packages.lualdap lua51Packages.lush-nvim lua51Packages.moonscript lua51Packages.nvim-cmp lua51Packages.plenary-nvim lua5
-1Packages.rustaceanvim lua51Packages.sqlite lua51Packages.teal-language-server lua51Packages.telescope-manix lua51Packages.telescope-nvim lua5
-1Packages.tl lua51Packages.toml-edit lua51Packages.vusted lua52Packages.busted lua52Packages.compat53 lua52Packages.cqueues lua52Packages.cyan
- lua52Packages.fennel lua52Packages.fidget-nvim lua52Packages.fzy lua52Packages.haskell-tools-nvim lua52Packages.http lua52Packages.ldoc lua52
-Packages.lrexlib-gnu lua52Packages.lrexlib-pcre lua52Packages.lrexlib-posix lua52Packages.lua-iconv lua52Packages.lua-messagepack lua52Package
-s.lua-resty-jwt lua52Packages.lua-resty-openssl lua52Packages.lua-resty-session lua52Packages.lua-rtoml lua52Packages.lua_cliargs lua52Package
-s.lualdap lua52Packages.lush-nvim lua52Packages.moonscript lua52Packages.nvim-cmp lua52Packages.plenary-nvim lua52Packages.rustaceanvim lua52P
-ackages.sqlite lua52Packages.teal-language-server lua52Packages.tl lua52Packages.toml-edit lua52Packages.vusted lua53Packages.busted lua53Pack
-ages.compat53 lua53Packages.cqueues lua53Packages.cyan lua53Packages.fennel lua53Packages.fidget-nvim lua53Packages.fzy lua53Packages.haskell-
-tools-nvim lua53Packages.http lua53Packages.ldoc lua53Packages.lrexlib-gnu lua53Packages.lrexlib-pcre lua53Packages.lrexlib-posix lua53Package
-s.lua-iconv lua53Packages.lua-messagepack lua53Packages.lua-resty-jwt lua53Packages.lua-resty-openssl lua53Packages.lua-resty-session lua53Pac
-kages.lua-rtoml lua53Packages.lua_cliargs lua53Packages.lualdap lua53Packages.lush-nvim lua53Packages.moonscript lua53Packages.nvim-cmp lua53P
-ackages.plenary-nvim lua53Packages.rustaceanvim lua53Packages.sqlite lua53Packages.teal-language-server lua53Packages.tl lua53Packages.toml-ed
-it lua53Packages.vusted lua54Packages.busted lua54Packages.compat53 lua54Packages.cyan lua54Packages.fennel lua54Packages.fidget-nvim lua54Pac
-kages.fzy lua54Packages.haskell-tools-nvim lua54Packages.lrexlib-gnu lua54Packages.lrexlib-pcre lua54Packages.lrexlib-posix lua54Packages.lua-
-iconv lua54Packages.lua-messagepack lua54Packages.lua-resty-jwt lua54Packages.lua-resty-openssl lua54Packages.lua-resty-session lua54Packages.
-lua-rtoml lua54Packages.lua_cliargs lua54Packages.lualdap lua54Packages.moonscript lua54Packages.rustaceanvim lua54Packages.teal-language-serv
-er lua54Packages.tl lua54Packages.toml-edit lua54Packages.vusted luajitPackages.busted luajitPackages.compat53 luajitPackages.cqueues luajitPa
-ckages.cyan luajitPackages.fennel luajitPackages.fidget-nvim luajitPackages.fzy luajitPackages.gitsigns-nvim luajitPackages.haskell-tools-nvim
- luajitPackages.http luajitPackages.ldoc luajitPackages.lrexlib-gnu luajitPackages.lrexlib-pcre luajitPackages.lrexlib-posix luajitPackages.lu
-a-iconv luajitPackages.lua-messagepack luajitPackages.lua-resty-jwt luajitPackages.lua-resty-openssl luajitPackages.lua-resty-session luajitPa
-ckages.lua-rtoml luajitPackages.lua_cliargs luajitPackages.lualdap luajitPackages.lush-nvim luajitPackages.moonscript luajitPackages.nvim-cmp 
-luajitPackages.plenary-nvim luajitPackages.rustaceanvim luajitPackages.sqlite luajitPackages.teal-language-server luajitPackages.telescope-man
-ix luajitPackages.telescope-nvim luajitPackages.tl luajitPackages.toml-edit luajitPackages.vusted mpvScripts.mpv-webm mudlet nvimpager rehex s
-ile sile.dev sile.doc sile.man vimPlugins.ChatGPT-nvim vimPlugins.cmp-fuzzy-buffer vimPlugins.cmp-fuzzy-path vimPlugins.fuzzy-nvim vimPlugins.
-haskell-tools-nvim vimPlugins.nvim-teal-maker vimPlugins.octo-nvim vimPlugins.rustaceanvim vimPlugins.telescope-cheat-nvim vimPlugins.telescop
-e-frecency-nvim vimPlugins.telescope-fzf-native-nvim vimPlugins.telescope-fzf-writer-nvim vimPlugins.telescope-fzy-native-nvim vimPlugins.tele
-scope-manix vimPlugins.telescope-media-files-nvim vimPlugins.telescope-nvim vimPlugins.telescope-symbols-nvim vimPlugins.telescope-undo-nvim v
-imPlugins.telescope-z-nvim vimPlugins.telescope-zoxide
-```
+The hook is responsible for three things:
+- Remaps `setupPyGlobalFlags` to `pypaBuildFlags`
+- Remaps `setupPyBuildFlags` to `pypaBuildFlags`
+- Patches `pyproject.toml` to opt out of the build-system declared and to use setuptools's legacy backend instead.
+  Tools such as Flit and older versions of Poetry generates setup.py files for backwards compatibility with older pre PEP-517 tooling. Such behaviour causes issues when we're building in PEP-517 mode, because `build` will try to import the defined build backend which was never added as a build input when `format = "setuptools"` was set.
+  When `format = "setuptools"` is passed to `buildPythonPackage` it will forcibly use setuptools PEP-517 legacy backend.
 
-2 broken lua packages left:
+## Things done
 
-- `lua-resty-openidc` -> Broken on `master`, too.
-- `luuid` -> Not broken on `master`. It appears that the update script has downgraded the package.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+cc @FRidh @mweinelt @jonringer @tjni
+cc @figsoda
+
+See related issues:
+- https://github.com/NixOS/nixpkgs/issues/253154
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272678
+base-commit: 7fed2c83f731619a619bb0ccdbad080f6d4e62bf

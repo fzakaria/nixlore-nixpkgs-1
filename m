@@ -1,32 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caido: init at 0.29.2
-Date: Thu, 07 Dec 2023 10:37:19 +0000
-Message-ID: <270664.rc1418747728@nixpkgs.nixlore.dev>
-In-Reply-To: <270664.patch.98cddee95bf2@nixpkgs.nixlore.dev>
-References: <270664@nixpkgs.nixlore.dev> <270664.patch.98cddee95bf2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serverless: use buildNpmPackage
+Date: Thu, 07 Dec 2023 11:53:40 +0000
+Message-ID: <271034.rc1418848946@nixpkgs.nixlore.dev>
+In-Reply-To: <271034.patch.64502c3e0916@nixpkgs.nixlore.dev>
+References: <271034@nixpkgs.nixlore.dev> <271034.patch.64502c3e0916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270664#discussion_r1418747728
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271034#discussion_r1418848946
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/caido/package.nix b/pkgs/by-name/ca/caido/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +      --replace 'Exec=AppRun' 'Exec=${pname}'
-> +    install -m 444 -D ${appimageContents}/caido.png \
-> +      $out/share/icons/hicolor/512x512/apps/caido.png
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A lightweight web security auditing toolkit.";
-> +    homepage = "https://caido.io/";
+> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+> @@ -120,6 +120,7 @@ mapAliases {
+>    reveal-md = pkgs.reveal-md; # added 2023-07-31
+>    inherit (pkgs) rtlcss; # added 2023-08-29
+>    s3http = throw "s3http was removed because it was abandoned upstream"; # added 2023-08-18
+> +  inherit (pkgs) serverless; # Added 2023-11-29
 
-Tool (e. g., `nix-update`) will take the `changelog` content and add the details to commit message and/or the PR description.
-
-```suggestion
-    homepage = "https://caido.io/";
-    changelog = "https://github.com/caido/caido/releases/tag/v${version}";
-```
+@pbsds this is the alias you wanted to see :)

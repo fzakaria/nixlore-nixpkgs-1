@@ -1,33 +1,47 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "arduano" <arduano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.lambda-term:_3.3.1_=E2=86=92_3.3.2?=
-Date: Thu, 07 Dec 2023 07:09:32 +0000
-Message-ID: <272618.patch.d7c52f502f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <272618@nixpkgs.nixlore.dev>
-References: <272618@nixpkgs.nixlore.dev>
+Subject: Documentation: system.fsPackages
+Date: Thu, 07 Dec 2023 07:14:36 +0000
+Message-ID: <272619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272618/commits/d7c52f502f4cb4e13845fcbd9b901fcb15d8f2f4
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272619
+X-GitHub-Login: arduano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/lambda-term/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Problem
 
-diff --git a/pkgs/development/ocaml-modules/lambda-term/default.nix b/pkgs/development/ocaml-modules/lambda-term/default.nix
-index a2294822a0ca..2846ff128451 100644
---- a/pkgs/development/ocaml-modules/lambda-term/default.nix
-+++ b/pkgs/development/ocaml-modules/lambda-term/default.nix
-@@ -2,8 +2,8 @@
- 
- let params =
-   if lib.versionAtLeast ocaml.version "4.08" then {
--    version = "3.3.1";
--    sha256 = "sha256-C124bhdrY+XzL93zzNEbCr+U+7CYBZDm0hlAw+iqat4=";
-+    version = "3.3.2";
-+    sha256 = "sha256-T2DDpHqLar1sgmju0PLvhAZef5VzOpPWcFVhuZlPQmM=";
-   } else {
-     version = "3.1.0";
-     sha256 = "1k0ykiz0vhpyyj9fkss29ajas4fh1xh449j702xkvayqipzj1mkg";
+There is unclear documentation for the exact purpose of `system.fsPackages`. The documentation doesn't seem to mention anything about it at all, and the description of the option mentions that the purpose is to "include filesystem packages". But the following two lines do the exact same thing:
+```
+system.fsPackages = with pkgs; [ sshfs hello ];
+environment.systemPackages = with pkgs; [ sshfs hello ];
+```
+Both include sshfs correctly with it mounting on startup successfully, and both include the hello command. Both also seem to install to the same location (when I run `which hello`).
+
+## Proposal
+
+Clearly explain the difference in the two directives, or possibly deprecate `system.fsPackages` if it's redundant
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272619

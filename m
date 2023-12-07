@@ -1,21 +1,21 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utf8cpp_4: init at 4.0.2
-Date: Thu, 07 Dec 2023 02:29:12 +0000
-Message-ID: <269374.r1769005999@nixpkgs.nixlore.dev>
-In-Reply-To: <269374@nixpkgs.nixlore.dev>
-References: <269374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Ensure all jobset attributes evaluate, and check that in CT
+Date: Thu, 07 Dec 2023 02:40:07 +0000
+Message-ID: <269356.rc1418240467@nixpkgs.nixlore.dev>
+In-Reply-To: <269356.rc1414474202@nixpkgs.nixlore.dev>
+References: <269356@nixpkgs.nixlore.dev> <269356.rc1414474202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269374#pullrequestreview-1769005999
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356#discussion_r1418240467
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is this needed?
+> diff --git a/pkgs/top-level/release-attrpaths-superset.nix b/pkgs/top-level/release-attrpaths-superset.nix
 
-Result of `nixpkgs-review pr 269374` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I have rolled back to before the point where the top-level entry point was added.  I've also linked this comment here:
 
-  1 package built:
+- https://github.com/NixOS/nixpkgs/issues/272591
 
-- utf8cpp_4
+so we don't lose this feedback.

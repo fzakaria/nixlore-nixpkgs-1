@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox no WebGL and no audio (both firefox-esr and firefox)
-Date: Thu, 07 Dec 2023 08:48:31 +0000
-Message-ID: <272269.c1844922780@nixpkgs.nixlore.dev>
-In-Reply-To: <272269@nixpkgs.nixlore.dev>
-References: <272269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakelan: code predates c99, use -std=c89; fix darwin
+Date: Thu, 07 Dec 2023 09:16:57 +0000
+Message-ID: <272461.c1844971820@nixpkgs.nixlore.dev>
+In-Reply-To: <272461@nixpkgs.nixlore.dev>
+References: <272461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272269#issuecomment-1844922780
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272461#issuecomment-1844971820
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, if you have any specific ideas on how to fix it, please propose those.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1288

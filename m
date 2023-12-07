@@ -1,43 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.dvc-data: 2.22.3 -> 2.22.6
-Date: Thu, 07 Dec 2023 14:46:20 +0000
-Message-ID: <272696.patch.63e5daf5f146@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.dvc-objects: 1.3.2 -> 1.4.9
+Date: Thu, 07 Dec 2023 14:46:21 +0000
+Message-ID: <272696.patch.79b21df7c40e@nixpkgs.nixlore.dev>
 In-Reply-To: <272696@nixpkgs.nixlore.dev>
 References: <272696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272696/commits/63e5daf5f14616fe2ab3bdefba8bf668fa3d2b79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272696/commits/79b21df7c40ea224ce296177fb0033b75cd8b6fa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/dvc-data/compare/refs/tags/2.22.3...2.22.6
-
-Changelog: https://github.com/iterative/dvc-data/releases/tag/2.22.6
+Changelog: https://github.com/iterative/dvc-objects/releases/tag/1.4.9
 ---
- pkgs/development/python-modules/dvc-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/dvc-objects/default.nix            | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvc-data/default.nix b/pkgs/development/python-modules/dvc-data/default.nix
-index 3c054f1ccb0c..edfad3b6c247 100644
---- a/pkgs/development/python-modules/dvc-data/default.nix
-+++ b/pkgs/development/python-modules/dvc-data/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/dvc-objects/default.nix b/pkgs/development/python-modules/dvc-objects/default.nix
+index 041d2b1a3db1..0458828812d3 100644
+--- a/pkgs/development/python-modules/dvc-objects/default.nix
++++ b/pkgs/development/python-modules/dvc-objects/default.nix
+@@ -8,6 +8,7 @@
+ , pytest-mock
+ , pytestCheckHook
+ , pythonOlder
++, reflink
+ , setuptools-scm
+ , shortuuid
+ , tqdm
+@@ -16,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "dvc-data";
--  version = "2.22.3";
-+  version = "2.22.6";
-   pyproject = true;
+   pname = "dvc-objects";
+-  version = "1.3.2";
++  version = "1.4.9";
+   format = "pyproject";
  
    disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+@@ -25,7 +26,7 @@ buildPythonPackage rec {
      owner = "iterative";
-     repo = "dvc-data";
+     repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-5x+I6Ds7x3JqaZ1oyddrsaX0kbMM8pO+rF3ckpRdcgc=";
-+    hash = "sha256-oHW80TqQe7LCvBpdB0kW8+vKCZ36/zXEssp7+kHUrTA=";
+-    hash = "sha256-30UnTbEHpGSgSGnhml7pXtPDivH9+NO7nvK4jEmRRUA=";
++    hash = "sha256-9fuxlZDy83nl+rnVEFdAza1NHun8PdewgowMl3G5wZU=";
    };
  
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -47,12 +48,18 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytest-mock
+     pytestCheckHook
++    reflink
+   ];
+ 
+   pythonImportsCheck = [
+     "dvc_objects"
+   ];
+ 
++  disabledTestPaths = [
++    # Disable benchmarking
++    "tests/benchmarks/"
++  ];
++
+   meta = with lib; {
+     description = "Library for DVC objects";
+     homepage = "https://github.com/iterative/dvc-objects";

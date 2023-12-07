@@ -1,51 +1,51 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Allow user to supply their `bootstrapFiles` set of tools
-Date: Thu, 07 Dec 2023 19:44:17 +0000
-Message-ID: <272750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] bluez: apply patch for CVE-2023-45866
+Date: Thu, 07 Dec 2023 19:50:43 +0000
+Message-ID: <272751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272750
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272751
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-Today `nixpkgs` provides an outdated set of `bootstrapFiles`: https://github.com/NixOS/nixpkgs/issues/253713
+#272672
 
-Specifically I keep hitting https://github.com/NixOS/nixpkgs/issues/253274 on any attempts to rebuild 32-bit packages.
+https://github.com/skysafe/reblog/tree/main/cve-2023-45866
 
-Currently I am patching the `pkgs/stdenv/linux/bootstrap-files/i686-unknown-linux-gnu.nix` to provide the working tools built locally:
-```diff
---- a/pkgs/stdenv/linux/bootstrap-files/i686-unknown-linux-gnu.nix
-+++ b/pkgs/stdenv/linux/bootstrap-files/i686-unknown-linux-gnu.nix
-@@ -1,12 +1,4 @@
- {
--  busybox = import <nix/fetchurl.nix> {
--    url = "http://tarballs.nixos.org/stdenv-linux/i686/4907fc9e8d0d82b28b3c56e3a478a288
-2f1d700f/busybox";
--    sha256 = "ef4c1be6c7ae57e4f654efd90ae2d2e204d6769364c46469fa9ff3761195cba1";
--    executable = true;
--  };
--
--  bootstrapTools = import <nix/fetchurl.nix> {
--    url = "http://tarballs.nixos.org/stdenv-linux/i686/c5aabb0d603e2c1ea05f5a93b3be8243
-7f5ebf31/bootstrap-tools.tar.xz";
--    sha256 = "b9bf20315f8c5c0411679c5326084420b522046057a0850367c67d9514794f1c";
--  };
-+  busybox = ./i686-linux/busybox;
-+  bootstrapTools = ./i686-linux/bootstrap-tools.tar.xz;
- }
-```
-I think it would be generally useful to be able to pass non-default tools for workaround purposes and testing purposes of new tools.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/272750
+GitHub: https://github.com/NixOS/nixpkgs/pull/272751
+base-commit: e58d06a139932685f999be9e9ed846e44b3d2c26

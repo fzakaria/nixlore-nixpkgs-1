@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 2.0.1 -> 2.1.1
-Date: Thu, 07 Dec 2023 12:58:16 +0000
-Message-ID: <272563.rc1418926997@nixpkgs.nixlore.dev>
-In-Reply-To: <272563.patch.435b0778e223@nixpkgs.nixlore.dev>
-References: <272563@nixpkgs.nixlore.dev> <272563.patch.435b0778e223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] bazel_6: fix: make patched bash a native binary
+Date: Thu, 07 Dec 2023 13:01:12 +0000
+Message-ID: <272676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272563#discussion_r1418926997
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272676
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-> @@ -46,14 +54,26 @@ let
-> [...]
-> +      pkg-config
-> +    ] ++ lib.optionals stdenv.isDarwin [
-> +      mupdf
-> +    ];
-> +
->      postPatch = ''
->        cd src-ui
->      '';
+Bot-based backport to `release-23.11`, triggered by a label in #268614.
 
-While we are at it, we should move this to the expected place right after the version and src inherit and before the npmDepsHash
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272676
+base-commit: b4372c4924d9182034066c823df76d6eaf1f4ec4

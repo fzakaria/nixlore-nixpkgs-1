@@ -1,17 +1,22 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refinery: fix homepage
-Date: Wed, 06 Dec 2023 23:57:01 +0000
-Message-ID: <272253.r1768865001@nixpkgs.nixlore.dev>
-In-Reply-To: <272253@nixpkgs.nixlore.dev>
-References: <272253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.ddterm: fix gjs path
+Date: Thu, 07 Dec 2023 00:00:31 +0000
+Message-ID: <272555.rc1418140930@nixpkgs.nixlore.dev>
+In-Reply-To: <272555.rc1418038643@nixpkgs.nixlore.dev>
+References: <272555@nixpkgs.nixlore.dev> <272555.rc1418038643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272253#pullrequestreview-1768865001
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272555#discussion_r1418140930
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+> @@ -49,6 +49,7 @@ super: lib.trivial.pipe super [
+>      nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
+>      buildInputs = [ vte ];
+>      postFixup = ''
+> +      substituteInPlace "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm" --replace "gjs" "${gjs}/bin/gjs"
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Oh I didn't know that, thanks

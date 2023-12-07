@@ -1,50 +1,88 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] botan: Enable Darwin platform, cleanup
-Date: Thu, 07 Dec 2023 19:42:56 +0000
-Message-ID: <272749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] botan: Enable Darwin platform, cleanup
+Date: Thu, 07 Dec 2023 19:42:57 +0000
+Message-ID: <272749.patch.f7ab5ad7c22b@nixpkgs.nixlore.dev>
+In-Reply-To: <272749@nixpkgs.nixlore.dev>
+References: <272749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272749/commits/f7ab5ad7c22b713336eb666af645996d3f3d6e06
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-> [!NOTE]
-> The changes proposed in PR have worked well on my Darwin machine, yet I'm currently uncertain whether the default clang for darwin is truly >14. Can someone with more expertise and knowledge in this field confirm?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/botan/2.0.nix     | 4 ++--
+ pkgs/development/libraries/botan/3.0.nix     | 6 ++----
+ pkgs/development/libraries/botan/generic.nix | 4 ++--
+ pkgs/top-level/all-packages.nix              | 5 +++--
+ 4 files changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272749
-base-commit: 776664d0cf3903a79e379985e86e65620c781a6d
+diff --git a/pkgs/development/libraries/botan/2.0.nix b/pkgs/development/libraries/botan/2.0.nix
+index e2b4aa880415..53b4e167a7d9 100644
+--- a/pkgs/development/libraries/botan/2.0.nix
++++ b/pkgs/development/libraries/botan/2.0.nix
+@@ -1,7 +1,7 @@
+-{ callPackage, fetchpatch, ... } @ args:
++{ callPackage, ... } @ args:
+ 
+ callPackage ./generic.nix (args // {
+   baseVersion = "2.19";
+   revision = "3";
+-  sha256 = "sha256-2uBH85nFpH8IfbXT2dno8RrkmF0UySjXHaGv+AGALVU=";
++  hash = "sha256-2uBH85nFpH8IfbXT2dno8RrkmF0UySjXHaGv+AGALVU=";
+ })
+diff --git a/pkgs/development/libraries/botan/3.0.nix b/pkgs/development/libraries/botan/3.0.nix
+index a9b6a7aa27d3..4c0eae63493a 100644
+--- a/pkgs/development/libraries/botan/3.0.nix
++++ b/pkgs/development/libraries/botan/3.0.nix
+@@ -1,9 +1,7 @@
+-{ callPackage, fetchpatch, lib, ... } @ args:
++{ callPackage, ... } @ args:
+ 
+ callPackage ./generic.nix (args // {
+   baseVersion = "3.2";
+   revision = "0";
+-  sha256 = "BJyEeDX89u86niBrM94F3TiZnDJeJHSCdypVmNnl7OM=";
+-  # reconsider removing this platform marking, when MacOS uses Clang 14.0+ by default.
+-  badPlatforms = lib.platforms.darwin;
++  hash = "sha256-BJyEeDX89u86niBrM94F3TiZnDJeJHSCdypVmNnl7OM=";
+ })
+diff --git a/pkgs/development/libraries/botan/generic.nix b/pkgs/development/libraries/botan/generic.nix
+index 795cd5189efe..8e053581e88b 100644
+--- a/pkgs/development/libraries/botan/generic.nix
++++ b/pkgs/development/libraries/botan/generic.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, python3, bzip2, zlib, gmp, boost
+ # Passed by version specific builders
+-, baseVersion, revision, sha256
++, baseVersion, revision, hash
+ , sourceExtension ? "tar.xz"
+ , extraConfigureFlags ? ""
+ , extraPatches ? [ ]
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+        "http://files.randombit.net/botan/v${baseVersion}/Botan-${version}.${sourceExtension}"
+        "http://botan.randombit.net/releases/Botan-${version}.${sourceExtension}"
+     ];
+-    inherit sha256;
++    inherit hash;
+   };
+   patches = extraPatches;
+   inherit postPatch;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 67aaee744cdf..0f67c017320b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20696,8 +20696,9 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   };
+ 
+-  # may add CoreServices and Security again, when MacOS uses Clang 14.0+ by default.
+-  botan3 = callPackage ../development/libraries/botan/3.0.nix { };
++  botan3 = callPackage ../development/libraries/botan/3.0.nix {
++    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
++  };
+ 
+   box2d = callPackage ../development/libraries/box2d { };
+ 

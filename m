@@ -1,87 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.devialet: init at 1.4.3
-Date: Thu, 07 Dec 2023 12:23:41 +0000
-Message-ID: <272665.patch.2922e53871fe@nixpkgs.nixlore.dev>
-In-Reply-To: <272665@nixpkgs.nixlore.dev>
-References: <272665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap: init at unstable-2023-12-06
+Date: Thu, 07 Dec 2023 12:23:43 +0000
+Message-ID: <272596.c1845250588@nixpkgs.nixlore.dev>
+In-Reply-To: <272596@nixpkgs.nixlore.dev>
+References: <272596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272665/commits/2922e53871fe1c80d0a1f9532744418f721babce
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272596#issuecomment-1845250588
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library to interact with Devialet API
+Nope, according to the eval the problem is the `package.json`. Yarn2nix really has a bad default here.
 
-https://github.com/fwestenberg/devialet
----
- .../python-modules/devialet/default.nix       | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/devialet/default.nix
+```
 
-diff --git a/pkgs/development/python-modules/devialet/default.nix b/pkgs/development/python-modules/devialet/default.nix
-new file mode 100644
-index 000000000000..086f27e42144
---- /dev/null
-+++ b/pkgs/development/python-modules/devialet/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, aiohttp
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "devialet";
-+  version = "1.4.3";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "fwestenberg";
-+    repo = "devialet";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-DVwf1zQXwPe8W2SzL9CnYE+gwLgPEnI+tQTfR+ijwF4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "devialet"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library to interact with the Devialet API";
-+    homepage = "https://github.com/fwestenberg/devialet";
-+    changelog = "https://github.com/fwestenberg/devialet/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9ace4959843c..13db98d5eebf 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2789,6 +2789,8 @@ self: super: with self; {
- 
-   detectron2 = callPackage ../development/python-modules/detectron2 { };
- 
-+  devialet = callPackage ../development/python-modules/devialet { };
-+
-   devito = callPackage ../development/python-modules/devito { };
- 
-   devolo-home-control-api = callPackage ../development/python-modules/devolo-home-control-api { };
+       … while realising the context of path '/nix/store/2mk2q4p45ffv13raqh77fhr2syjq5lp9-source/package.json'
+
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-7/lib/trivial.nix:313:24:
+
+          312|   importJSON = path:
+          313|     builtins.fromJSON (builtins.readFile path);
+             |                        ^
+          314|
+
+       error: path '/nix/store/p1d8z3rsp3mmywlrlddm0lsdq64xnrsv-source.drv' is not valid
+```
+
+I think we need to import the `package.json` into nixpkgs and set `packageJSON` on the main derivation.

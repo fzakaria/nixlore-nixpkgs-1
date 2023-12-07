@@ -1,52 +1,46 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] auto-patchelf: add support for __structuredAttrs
-Date: Thu, 07 Dec 2023 20:03:45 +0000
-Message-ID: <272752.patch.9faad7fb0b2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] auto-patchelf: improve deprecation check by searching all elements
+Date: Thu, 07 Dec 2023 20:03:46 +0000
+Message-ID: <272752.patch.45901c42fc91@nixpkgs.nixlore.dev>
 In-Reply-To: <272752@nixpkgs.nixlore.dev>
 References: <272752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752/commits/9faad7fb0b2a3a20aa0632573e78af02ff928f29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752/commits/45901c42fc91c1d1d46a811b9578b4d92da98135
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/setup-hooks/auto-patchelf.sh | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/build-support/setup-hooks/auto-patchelf.sh | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index 371389df427b..6930fcec9d1d 100644
+index 6930fcec9d1d..9f6366b3feae 100644
 --- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
 +++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -53,7 +53,18 @@ autoPatchelf() {
-         esac
-     done
- 
--    readarray -td' ' ignoreMissingDepsArray < <(echo -n "$autoPatchelfIgnoreMissingDeps")
-+    if [ -n "$__structuredAttrs" ]; then
-+        local ignoreMissingDepsArray=( "${autoPatchelfIgnoreMissingDeps[@]}" )
-+        local appendRunpathsArray=( "${appendRunpaths[@]}" )
-+        local runtimeDependenciesArray=( "${runtimeDependencies[@]}" )
-+        local patchelfFlagsArray=( "${patchelfFlags[@]}" )
-+    else
-+        readarray -td' ' ignoreMissingDepsArray < <(echo -n "$autoPatchelfIgnoreMissingDeps")
-+        local appendRunpathsArray=($appendRunpaths)
-+        local runtimeDependenciesArray=($runtimeDependencies)
-+        local patchelfFlagsArray=($patchelfFlags)
-+    fi
-+
-     if [ "$autoPatchelfIgnoreMissingDeps" == "1" ]; then
-         echo "autoPatchelf: WARNING: setting 'autoPatchelfIgnoreMissingDeps" \
-              "= true;' is deprecated and will be removed in a future release." \
-@@ -61,9 +72,6 @@ autoPatchelf() {
-         ignoreMissingDepsArray=( "*" )
+@@ -65,12 +65,17 @@ autoPatchelf() {
+         local patchelfFlagsArray=($patchelfFlags)
      fi
  
--    local appendRunpathsArray=($appendRunpaths)
--    local runtimeDependenciesArray=($runtimeDependencies)
--    local patchelfFlagsArray=($patchelfFlags)
+-    if [ "$autoPatchelfIgnoreMissingDeps" == "1" ]; then
+-        echo "autoPatchelf: WARNING: setting 'autoPatchelfIgnoreMissingDeps" \
+-             "= true;' is deprecated and will be removed in a future release." \
+-             "Use 'autoPatchelfIgnoreMissingDeps = [ \"*\" ];' instead." >&2
+-        ignoreMissingDepsArray=( "*" )
+-    fi
++    # Check if ignoreMissingDepsArray contains "1" and if so, replace it with
++    # "*", printing a deprecation warning.
++    for dep in "${ignoreMissingDepsArray[@]}"; do
++        if [ "$dep" == "1" ]; then
++            echo "autoPatchelf: WARNING: setting 'autoPatchelfIgnoreMissingDeps" \
++                 "= true;' is deprecated and will be removed in a future release." \
++                 "Use 'autoPatchelfIgnoreMissingDeps = [ \"*\" ];' instead." >&2
++            ignoreMissingDepsArray=( "*" )
++            break
++        fi
++    done
+ 
      @pythonInterpreter@ @autoPatchelfScript@                            \
          ${norecurse:+--no-recurse}                                      \
-         --ignore-missing "${ignoreMissingDepsArray[@]}"                 \

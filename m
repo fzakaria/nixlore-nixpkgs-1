@@ -1,73 +1,77 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] cudaPackages.cudnn: 8.9.6.50 -> 8.9.7.29
-Date: Thu, 07 Dec 2023 22:51:31 +0000
-Message-ID: <272784.patch.8a52a1a7ed0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] cudatoolkit: Replace vendored Qt plugins with symlinks
+Date: Thu, 07 Dec 2023 22:51:32 +0000
+Message-ID: <272784.patch.e90f5c93fc5a@nixpkgs.nixlore.dev>
 In-Reply-To: <272784@nixpkgs.nixlore.dev>
 References: <272784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272784/commits/8a52a1a7ed0efe293e3e2d75ac08d431855a3a9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272784/commits/e90f5c93fc5a7b148954adf5260b954dc6da874d
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 51c3e878ec53ac78787fbcafd02eafefd30f212b)
----
- .../cuda-modules/cudnn/releases.nix           | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+This resolves crashes in nsys-ui
 
-diff --git a/pkgs/development/cuda-modules/cudnn/releases.nix b/pkgs/development/cuda-modules/cudnn/releases.nix
-index f81afae1374f..fe1f1f8d91e9 100644
---- a/pkgs/development/cuda-modules/cudnn/releases.nix
-+++ b/pkgs/development/cuda-modules/cudnn/releases.nix
-@@ -59,18 +59,18 @@
-         hash = "sha256-njl3qhudBuuGC1gqyJM2MGdaAkMCnCWb/sW7VpmGfSA=";
-       }
-       {
--        version = "8.9.6.50";
-+        version = "8.9.7.29";
-         minCudaVersion = "11.0";
-         maxCudaVersion = "11.8";
--        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-sbsa/cudnn-linux-sbsa-8.9.6.50_cuda11-archive.tar.xz";
--        hash = "sha256-nlQWYSOJWci7o3wFGIuxrkoo8d3ddg4F2hU/qJySvBE=";
-+        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-sbsa/cudnn-linux-sbsa-8.9.7.29_cuda11-archive.tar.xz";
-+        hash = "sha256-kcN8+0WPVBQZ6YUQ8TqvWXXAIyxhPhi3djhUkAdO6hc=";
-       }
-       {
--        version = "8.9.6.50";
-+        version = "8.9.7.29";
-         minCudaVersion = "12.0";
-         maxCudaVersion = "12.2";
--        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-sbsa/cudnn-linux-sbsa-8.9.6.50_cuda12-archive.tar.xz";
--        hash = "sha256-L20O26RelmeynVfjohEADW3Vaj3VbFS2dTUadTKlXdg=";
-+        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-sbsa/cudnn-linux-sbsa-8.9.7.29_cuda12-archive.tar.xz";
-+        hash = "sha256-6Yt8gAEHheXVygHuTOm1sMjHNYfqb4ZIvjTT+NHUe9E=";
-       }
-     ];
-     # x86_64
-@@ -244,18 +244,18 @@
-         hash = "sha256-edd6dpx+cXWrx7XC7VxJQUjAYYqGQThyLIh/lcYjd3w=";
-       }
-       {
--        version = "8.9.6.50";
-+        version = "8.9.7.29";
-         minCudaVersion = "11.0";
-         maxCudaVersion = "11.8";
--        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-8.9.6.50_cuda11-archive.tar.xz";
--        hash = "sha256-oOLvVemfTNZH99HaqlqkUE/6M1ujAYbVwyiPL0ffBX4=";
-+        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-8.9.7.29_cuda11-archive.tar.xz";
-+        hash = "sha256-o+JQkCjOzaARfOWg9CEGNG6C6G05D0u5R1r8l2x3QC4=";
-       }
-       {
--        version = "8.9.6.50";
-+        version = "8.9.7.29";
-         minCudaVersion = "12.0";
-         maxCudaVersion = "12.2";
--        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-8.9.6.50_cuda12-archive.tar.xz";
--        hash = "sha256-FyIlnblSZbs4E0OKWhxuzZed6JrkU2YDkEBC4STTAtU=";
-+        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-8.9.7.29_cuda12-archive.tar.xz";
-+        hash = "sha256-R1MzYlx+QqevPKCy91BqEG4wyTsaoAgc2cE++24h47s=";
-       }
-     ];
-   };
+(cherry picked from commit a5b8caa346ba946749136c9896b40d25266958f0)
+---
+ .../cuda-modules/cudatoolkit/default.nix      | 31 ++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/cuda-modules/cudatoolkit/default.nix b/pkgs/development/cuda-modules/cudatoolkit/default.nix
+index e0868e2b1c2c..229602b6ddff 100644
+--- a/pkgs/development/cuda-modules/cudatoolkit/default.nix
++++ b/pkgs/development/cuda-modules/cudatoolkit/default.nix
+@@ -258,7 +258,7 @@ backendStdenv.mkDerivation rec {
+         rm $out/host-linux-x64/libstdc++.so*
+       ''}
+         ${
+-          lib.optionalString (lib.versionAtLeast version "11.8")
++          lib.optionalString (lib.versionAtLeast version "11.8" && lib.versionOlder version "12")
+             # error: auto-patchelf could not satisfy dependency libtiff.so.5 wanted by /nix/store/.......-cudatoolkit-12.0.1/host-linux-x64/Plugins/imageformats/libqtiff.so
+             # we only ship libtiff.so.6, so let's use qt plugins built by Nix.
+             # TODO: don't copy, come up with a symlink-based "merge"
+@@ -266,6 +266,21 @@ backendStdenv.mkDerivation rec {
+               rsync ${lib.getLib qt6Packages.qtimageformats}/lib/qt-6/plugins/ $out/host-linux-x64/Plugins/ -aP
+             ''
+         }
++        ${
++          lib.optionalString (lib.versionAtLeast version "12")
++            # Use Qt plugins built by Nix.
++            ''
++              for qtlib in $out/host-linux-x64/Plugins/*/libq*.so; do
++                qtdir=$(basename $(dirname $qtlib))
++                filename=$(basename $qtlib)
++                for qtpkgdir in ${lib.concatMapStringsSep " " (x: qt6Packages.${x}) ["qtbase" "qtimageformats" "qtsvg" "qtwayland"]}; do
++                  if [ -e $qtpkgdir/lib/qt-6/plugins/$qtdir/$filename ]; then
++                    ln -snf $qtpkgdir/lib/qt-6/plugins/$qtdir/$filename $qtlib
++                  fi
++                done
++              done
++            ''
++        }
+ 
+       rm -f $out/tools/CUDA_Occupancy_Calculator.xls # FIXME: why?
+ 
+@@ -336,6 +351,20 @@ backendStdenv.mkDerivation rec {
+       wrapProgram "$out/bin/$b" \
+         --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE"
+     done
++    ${
++      lib.optionalString (lib.versionAtLeast version "12")
++        # Check we don't have any lurking vendored qt libraries that weren't
++        # replaced during installPhase
++        ''
++          qtlibfiles=$(find $out -name "libq*.so" -type f)
++          if [ ! -z "$qtlibfiles" ]; then
++            echo "Found unexpected vendored Qt library files in $out" >&2
++            echo $qtlibfiles >&2
++            echo "These should be replaced with symlinks in installPhase" >&2
++            exit 1
++          fi
++        ''
++    }
+   '';
+ 
+   # cuda-gdb doesn't run correctly when not using sandboxing, so

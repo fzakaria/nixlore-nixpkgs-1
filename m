@@ -1,27 +1,28 @@
-From: "unclamped" <unclamped@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vibrantLinux: init at 2.1.10
-Date: Thu, 07 Dec 2023 05:01:19 +0000
-Message-ID: <272579.rc1418352601@nixpkgs.nixlore.dev>
-In-Reply-To: <272579.rc1418170026@nixpkgs.nixlore.dev>
-References: <272579@nixpkgs.nixlore.dev> <272579.rc1418170026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzip3: 1.3.2 -> 1.4.0
+Date: Thu, 07 Dec 2023 05:16:05 +0000
+Message-ID: <272601.r1769193685@nixpkgs.nixlore.dev>
+In-Reply-To: <272601@nixpkgs.nixlore.dev>
+References: <272601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272579#discussion_r1418352601
-X-GitHub-Login: unclamped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272601#pullrequestreview-1769193685
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libvibrant/package.nix b/pkgs/by-name/li/libvibrant/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "libvibrant";
-> +  version = "2100c09";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "libvibrant";
-> +    repo = pname;
+Approved.
 
-understood, thanks for the detailed explanation
+Built and tested the `bzip3` binary using `echo asdf | bzip3 -e | bzip3 -d`, seems to be working fine.
+
+Result of `nixpkgs-review pr 272601` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- bzip3
+- bzip3.bin
+- bzip3.dev
+- ugrep
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

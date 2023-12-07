@@ -1,24 +1,21 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/53] home-assistant: 2023.11.3 -> 2023.12.0
-Date: Thu, 07 Dec 2023 21:58:27 +0000
-Message-ID: <272576.c1846173473@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 21:58:57 +0000
+Message-ID: <272576.c1846174009@nixpkgs.nixlore.dev>
 In-Reply-To: <272576@nixpkgs.nixlore.dev>
 References: <272576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576#issuecomment-1846173473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576#issuecomment-1846174009
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 272576` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages marked as broken and skipped:
+  2 packages marked as broken and skipped:
 
-- expliot
-- expliot.dist
-- frigate
 - home-assistant-component-tests.datadog
 - home-assistant-component-tests.telegram_bot
 
@@ -26,8 +23,9 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 
 - nixos-install-tools
 
-  72 packages failed to build:
+  78 packages failed to build:
 
+- frigate
 - home-assistant-component-tests.accuweather
 - home-assistant-component-tests.airly
 - home-assistant-component-tests.airnow
@@ -38,12 +36,13 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 - home-assistant-component-tests.bsblan
 - home-assistant-component-tests.cast
 - home-assistant-component-tests.cloud
+- home-assistant-component-tests.conversation
 - home-assistant-component-tests.debugpy
 - home-assistant-component-tests.deconz
 - home-assistant-component-tests.default_config
+- home-assistant-component-tests.elgato
 - home-assistant-component-tests.emonitor
 - home-assistant-component-tests.foobot
-- home-assistant-component-tests.fritz
 - home-assistant-component-tests.gios
 - home-assistant-component-tests.google_assistant
 - home-assistant-component-tests.google_assistant_sdk
@@ -81,9 +80,11 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 - home-assistant-component-tests.rpi_power
 - home-assistant-component-tests.samsungtv
 - home-assistant-component-tests.script
+- home-assistant-component-tests.sensor
 - home-assistant-component-tests.smartthings
 - home-assistant-component-tests.spc
 - home-assistant-component-tests.syncthing
+- home-assistant-component-tests.system_log
 - home-assistant-component-tests.telegram
 - home-assistant-component-tests.toon
 - home-assistant-component-tests.totalconnect
@@ -98,10 +99,12 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 - python310Packages.aiohomekit.dist
 - python311Packages.aiohomekit
 - python311Packages.aiohomekit.dist
-- wyoming-openwakeword
-- wyoming-openwakeword.dist
+- python311Packages.elgato
+- python311Packages.elgato.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
 
-  944 packages built:
+  945 packages built:
 
 - calibre
 - catt
@@ -114,6 +117,8 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 - dpt-rp1-py.dist
 - esphome
 - esphome.dist
+- expliot
+- expliot.dist
 - gnomecast
 - gnomecast.dist
 - hassil (python311Packages.hassil)
@@ -211,7 +216,6 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 - home-assistant-component-tests.config
 - home-assistant-component-tests.configurator
 - home-assistant-component-tests.control4
-- home-assistant-component-tests.conversation
 - home-assistant-component-tests.coolmaster
 - home-assistant-component-tests.counter
 - home-assistant-component-tests.cover
@@ -259,7 +263,6 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 - home-assistant-component-tests.edl21
 - home-assistant-component-tests.efergy
 - home-assistant-component-tests.eight_sleep
-- home-assistant-component-tests.elgato
 - home-assistant-component-tests.elkm1
 - home-assistant-component-tests.elmax
 - home-assistant-component-tests.emulated_hue
@@ -310,6 +313,7 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 - home-assistant-component-tests.freebox
 - home-assistant-component-tests.freedns
 - home-assistant-component-tests.freedompro
+- home-assistant-component-tests.fritz
 - home-assistant-component-tests.fritzbox
 - home-assistant-component-tests.fritzbox_callmonitor
 - home-assistant-component-tests.fronius
@@ -632,7 +636,6 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 - home-assistant-component-tests.sense
 - home-assistant-component-tests.sensibo
 - home-assistant-component-tests.sensirion_ble
-- home-assistant-component-tests.sensor
 - home-assistant-component-tests.sensorpro
 - home-assistant-component-tests.sensorpush
 - home-assistant-component-tests.sentry
@@ -702,7 +705,6 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 - home-assistant-component-tests.syncthru
 - home-assistant-component-tests.synology_dsm
 - home-assistant-component-tests.system_health
-- home-assistant-component-tests.system_log
 - home-assistant-component-tests.tado
 - home-assistant-component-tests.tag
 - home-assistant-component-tests.tailscale
@@ -837,6 +839,8 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 - octoprint.dist
 - onthespot
 - onthespot.dist
+- opendrop
+- opendrop.dist
 - platformio
 - platformio-core
 - platformio-core.dist
@@ -957,8 +961,6 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 - python311Packages.devolo-home-control-api.dist
 - python311Packages.devolo-plc-api
 - python311Packages.devolo-plc-api.dist
-- python311Packages.elgato
-- python311Packages.elgato.dist
 - python311Packages.envoy-reader
 - python311Packages.envoy-reader.dist
 - python311Packages.envoy-utils
@@ -1045,5 +1047,7 @@ Result of `nixpkgs-review pr 272576` run on aarch64-linux [1](https://github.com
 - sublime-music.dist
 - tauon
 - unbook
+- wyoming-openwakeword
+- wyoming-openwakeword.dist
 - wyoming-piper
 - wyoming-piper.dist

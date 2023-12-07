@@ -1,35 +1,27 @@
-From: "0xb10c" <b10c@b10c.me>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoin: fix darwin builds
-Date: Thu, 07 Dec 2023 16:27:21 +0000
-Message-ID: <272716.patch.330b00b10397@nixpkgs.nixlore.dev>
-In-Reply-To: <272716@nixpkgs.nixlore.dev>
-References: <272716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap: init at unstable-2023-12-06
+Date: Thu, 07 Dec 2023 16:29:26 +0000
+Message-ID: <272596.rc1419245871@nixpkgs.nixlore.dev>
+In-Reply-To: <272596.patch.5474e93437e9@nixpkgs.nixlore.dev>
+References: <272596@nixpkgs.nixlore.dev> <272596.patch.5474e93437e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272716/commits/330b00b103978fdb03adcb4554ae676b2f8ebdb6
-X-GitHub-Login: 0xB10C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272596#discussion_r1419245871
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bitcoin Core requires a MACOSX_DEPLOYMENT_TARGET of 10.13. The current
-default MACOSX_DEPLOYMENT_TARGET is 10.12.
----
- pkgs/applications/blockchains/bitcoin/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  configurePhase = ''
+> +    cp -r $node_modules node_modules
+> +    chmod +w node_modules
+> +  '';
+> +
+> +  buildPhase = ''
+> +    yarn --offline build
+> +  '';
 
-diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
-index 1d0736244b68..83c1f35c5fbd 100644
---- a/pkgs/applications/blockchains/bitcoin/default.nix
-+++ b/pkgs/applications/blockchains/bitcoin/default.nix
-@@ -72,6 +72,10 @@ stdenv.mkDerivation rec {
-     install -Dm644 share/pixmaps/bitcoin256.png $out/share/pixmaps/bitcoin.png
-   '';
- 
-+  preConfigure = lib.optionalString stdenv.isDarwin ''
-+    export MACOSX_DEPLOYMENT_TARGET=10.13
-+  '';
-+
-   configureFlags = [
-     "--with-boost-libdir=${boost.out}/lib"
-     "--disable-bench"
+Missing pre and post hooks

@@ -1,49 +1,90 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/modules: Test optionless module errors from #131205
-Date: Thu, 07 Dec 2023 15:57:28 +0000
-Message-ID: <272709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/modules: Test optionless module errors from #131205
+Date: Thu, 07 Dec 2023 15:57:29 +0000
+Message-ID: <272709.patch.afb1a2e3764e@nixpkgs.nixlore.dev>
+In-Reply-To: <272709@nixpkgs.nixlore.dev>
+References: <272709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272709/commits/afb1a2e3764e517782364efdbc313d2266dfb395
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add tests for #131205.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/modules.nix                                    |  2 ++
+ lib/tests/modules.sh                               |  5 +++++
+ lib/tests/modules/error-mkOption-in-config.nix     | 14 ++++++++++++++
+ .../modules/error-mkOption-in-submodule-config.nix | 12 ++++++++++++
+ 4 files changed, 33 insertions(+)
+ create mode 100644 lib/tests/modules/error-mkOption-in-config.nix
+ create mode 100644 lib/tests/modules/error-mkOption-in-submodule-config.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272709
-base-commit: 676285f3fa53756925885f02f21b040ae0bba7df
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 4acbce39e94d..64939a1eae81 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -275,6 +275,8 @@ let
+                 "The option `${optText}' does not exist. Definition values:${defText}";
+           in
+             if attrNames options == [ "_module" ]
++              # No options were declared at all (`_module` is built in)
++              # but we do have unmatched definitions, and no freeformType (earlier conditions)
+               then
+                 let
+                   optionName = showOption prefix;
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 21d4978a1160..789d8e00dda8 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -94,6 +94,11 @@ checkConfigOutput '^true$' config.result ./module-argument-default.nix
+ # gvariant
+ checkConfigOutput '^true$' config.assertion ./gvariant.nix
+ 
++# https://github.com/NixOS/nixpkgs/pull/131205
++checkConfigError 'It seems as if you.re trying to declare an option by placing it into .config. rather than .options.' config.wrong1 ./error-mkOption-in-config.nix
++checkConfigError 'The option .sub.wrong2. does not exist. Definition values:' config.sub ./error-mkOption-in-submodule-config.nix
++checkConfigError '.*This can happen if you e.g. declared your options in .types.submodule.' config.sub ./error-mkOption-in-submodule-config.nix
++
+ # types.pathInStore
+ checkConfigOutput '".*/store/0lz9p8xhf89kb1c1kk6jxrzskaiygnlh-bash-5.2-p15.drv"' config.pathInStore.ok1 ./types.nix
+ checkConfigOutput '".*/store/0fb3ykw9r5hpayd05sr0cizwadzq1d8q-bash-5.2-p15"' config.pathInStore.ok2 ./types.nix
+diff --git a/lib/tests/modules/error-mkOption-in-config.nix b/lib/tests/modules/error-mkOption-in-config.nix
+new file mode 100644
+index 000000000000..2d78cd8db8ba
+--- /dev/null
++++ b/lib/tests/modules/error-mkOption-in-config.nix
+@@ -0,0 +1,14 @@
++{ lib, ... }:
++let
++  inherit (lib) mkOption;
++in
++{
++  wrong1 = mkOption {
++  };
++  # This is not actually reported separately, so could be omitted from the test
++  # but it makes the example more realistic.
++  # Making it parse this _config_ as options would too risky. What if it's not
++  # options but other values, that abort, throw, diverge, etc?
++  nest.wrong2 = mkOption {
++  };
++}
+diff --git a/lib/tests/modules/error-mkOption-in-submodule-config.nix b/lib/tests/modules/error-mkOption-in-submodule-config.nix
+new file mode 100644
+index 000000000000..91ac3d65780a
+--- /dev/null
++++ b/lib/tests/modules/error-mkOption-in-submodule-config.nix
+@@ -0,0 +1,12 @@
++{ lib, ... }:
++let
++  inherit (lib) mkOption;
++in
++{
++  options.sub = lib.mkOption {
++    type = lib.types.submodule {
++      wrong2 = mkOption {};
++    };
++    default = {};
++  };
++}

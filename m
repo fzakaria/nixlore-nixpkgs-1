@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schildichat-{web,desktop}: remove due to lack of maintenance
-Date: Thu, 07 Dec 2023 16:23:31 +0000
-Message-ID: <272270.merged.1701966211@nixpkgs.nixlore.dev>
-In-Reply-To: <272270@nixpkgs.nixlore.dev>
-References: <272270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: unstable-2023-11-21 -> unstable-2023-12-06
+Date: Thu, 07 Dec 2023 16:31:50 +0000
+Message-ID: <272546.c1845660638@nixpkgs.nixlore.dev>
+In-Reply-To: <272546@nixpkgs.nixlore.dev>
+References: <272546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272270
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272546#issuecomment-1845660638
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec1bb8495034086a7ddda26aefc0302feb08f510.
+> We should update to unstable-2023-12-06 though to include these two commits with important fixes:
+
+Done !

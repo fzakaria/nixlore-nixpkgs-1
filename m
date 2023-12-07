@@ -1,27 +1,15 @@
-From: "ajaxbits" <ajaxbits@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 2.0.1 -> 2.1.1
-Date: Thu, 07 Dec 2023 23:30:53 +0000
-Message-ID: <272563.rc1419765761@nixpkgs.nixlore.dev>
-In-Reply-To: <272563.rc1418932299@nixpkgs.nixlore.dev>
-References: <272563@nixpkgs.nixlore.dev> <272563.rc1418932299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 1.5.12 -> 1.5.13
+Date: Thu, 07 Dec 2023 23:35:26 +0000
+Message-ID: <272773.merged.1701992126@nixpkgs.nixlore.dev>
+In-Reply-To: <272773@nixpkgs.nixlore.dev>
+References: <272773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272563#discussion_r1419765761
-X-GitHub-Login: ajaxbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272773
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-> @@ -46,14 +54,26 @@ let
-> [...]
-> +      giflib
-> +      libjpeg
-> +      libpng
-> +      librsvg
-> +      pango
-> +      pkg-config
-> +    ] ++ lib.optionals stdenv.isDarwin [
-> +      mupdf
-
-Opened issue #272789 for this.
+Merged into master as cab687001b124040d107b510a5b2d3eef09894b5.

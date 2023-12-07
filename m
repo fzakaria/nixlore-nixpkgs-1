@@ -1,17 +1,17 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitkraken: commit graph not rendered
-Date: Thu, 07 Dec 2023 12:20:27 +0000
-Message-ID: <267434.c1845245523@nixpkgs.nixlore.dev>
-In-Reply-To: <267434@nixpkgs.nixlore.dev>
-References: <267434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] protonvpn-gui: 1.12.0 -> 4.1.0-unstable-2023-10-25, protonvpn-gui_legacy: init at 1.12.0
+Date: Thu, 07 Dec 2023 12:53:01 +0000
+Message-ID: <267259.c1845291013@nixpkgs.nixlore.dev>
+In-Reply-To: <267259@nixpkgs.nixlore.dev>
+References: <267259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267434#issuecomment-1845245523
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259#issuecomment-1845291013
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've filled an issue with GitKraken, to describe the broken behaviour of the bundled NodeGit on NixOS.
+> Also this probably should be updated to the latest commit `1177067f7162e8e529942489fe7714d7b28ce295`
 
-![image](https://github.com/NixOS/nixpkgs/assets/304639/41bf35c8-34e5-478f-8a62-9f0c5a16fdb5)
+I would prefer to update this later. Last time I picked a new commit for a component, [the application didn't work as expected](https://github.com/NixOS/nixpkgs/pull/267259#issuecomment-1821257353), so I'd rather wait for this to get merged and then dedicate more time into updating it properly.

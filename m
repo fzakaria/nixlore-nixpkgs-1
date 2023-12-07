@@ -1,13 +1,13 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "Arjun31415" <Arjun31415@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: Added update script
-Date: Thu, 07 Dec 2023 16:33:27 +0000
-Message-ID: <272645.rc1419253027@nixpkgs.nixlore.dev>
-In-Reply-To: <272645.patch.ab78929669fe@nixpkgs.nixlore.dev>
-References: <272645@nixpkgs.nixlore.dev> <272645.patch.ab78929669fe@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 16:39:03 +0000
+Message-ID: <272645.rc1419262917@nixpkgs.nixlore.dev>
+In-Reply-To: <272645.rc1419253027@nixpkgs.nixlore.dev>
+References: <272645@nixpkgs.nixlore.dev> <272645.rc1419253027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272645#discussion_r1419253027
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272645#discussion_r1419262917
+X-GitHub-Login: Arjun31415
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    x64-linux_version = "6.40.0";
 > +    aarch64-osx_version = "6.40.0";
 
-Why osx? This is also for Linux.
+Sorry, I was confused I'll change it

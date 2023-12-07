@@ -1,39 +1,23 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: maubot (assertion error)
-Date: Thu, 07 Dec 2023 10:10:36 +0000
-Message-ID: <272627.c1845054301@nixpkgs.nixlore.dev>
-In-Reply-To: <272627@nixpkgs.nixlore.dev>
-References: <272627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: 1.6.0-beta1 -> 1.6.0-beta2
+Date: Thu, 07 Dec 2023 10:11:59 +0000
+Message-ID: <272602.r1769721977@nixpkgs.nixlore.dev>
+In-Reply-To: <272602@nixpkgs.nixlore.dev>
+References: <272602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272627#issuecomment-1845054301
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272602#pullrequestreview-1769721977
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this isn't a build failure (as build failure is for packages failing to build, not module issues), but thanks for the notice. The problem is a missing `builtins.filter` when checking for local Postresql databases with credentials.
+Approved.
 
-It can be fixed by switching
+Result of `nixpkgs-review pr 272602` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-  postgresDBs = [
-    cfg.settings.database
-    cfg.settings.crypto_database
-    cfg.settings.plugin_databases.postgres
-  ];
-```
+  1 package built:
 
-to
+- opentofu
 
-```nix
-  postgresDBs = builtins.filter isPostgresql [
-    cfg.settings.database
-    cfg.settings.crypto_database
-    cfg.settings.plugin_databases.postgres
-  ];
-```
-
-in nixos/modules/services/matrix/maubot.nix
-
-I'll only be able to open a PR tomorrow, you can open it now if you want to try contributing, or you can wait for me to open it
+Reviewed-by: gmemstr <gmemstr@users.noreply.github.com>

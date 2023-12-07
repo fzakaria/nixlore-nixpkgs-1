@@ -1,33 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vulkan-loader, pkg-config: Fix MinGWW64 Builds
-Date: Thu, 07 Dec 2023 11:28:00 +0000
-Message-ID: <272607.rc1418813214@nixpkgs.nixlore.dev>
-In-Reply-To: <272607.patch.a0efdd21a1c4@nixpkgs.nixlore.dev>
-References: <272607@nixpkgs.nixlore.dev> <272607.patch.a0efdd21a1c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] x264: Add mingw32 hostPlatform support
+Date: Thu, 07 Dec 2023 11:33:07 +0000
+Message-ID: <272655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272607#discussion_r1418813214
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272655
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/pkg-config/default.nix b/pkgs/development/tools/misc/pkg-config/default.nix
-> @@ -35,8 +35,12 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  # Silence "incompatible integer to pointer conversion passing 'gsize'" when building with Clang.
-> -  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-int-conversion";
-> +  env.NIX_CFLAGS_COMPILE = builtins.toString (
-> +    # Silence "incompatible integer to pointer conversion passing 'gsize'" when building with Clang.
-> +    lib.optionals stdenv.cc.isClang ["-Wno-int-conversion"] ++
-> +    # Silence fprintf format errors when building for Windows.
-> +    lib.optionals stdenv.hostPlatform.isWindows ["-Wno-error=format"]
+Bot-based backport to `release-23.11`, triggered by a label in #272101.
 
-```suggestion
-    lib.optionals stdenv.cc.isClang ["-Wno-int-conversion"]
-    # Silence fprintf format errors when building for Windows.
-    ++ lib.optionals stdenv.hostPlatform.isWindows ["-Wno-error=format"]
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Make it a bit more consistent with the code style of this file (optional).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272655
+base-commit: 97e89ea9f29d4b60f77f7e8c4fff373701b00e2d

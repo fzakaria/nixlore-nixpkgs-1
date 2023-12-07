@@ -1,36 +1,27 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Upgrade openwrt packages
-Date: Thu, 07 Dec 2023 02:27:31 +0000
-Message-ID: <270761.rc1418232211@nixpkgs.nixlore.dev>
-In-Reply-To: <270761.rc1418196405@nixpkgs.nixlore.dev>
-References: <270761@nixpkgs.nixlore.dev> <270761.rc1418196405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treecat: init at 1.0.2-unstable-2023-11-28
+Date: Thu, 07 Dec 2023 05:44:34 +0000
+Message-ID: <271013.rc1418405519@nixpkgs.nixlore.dev>
+In-Reply-To: <271013.rc1416544024@nixpkgs.nixlore.dev>
+References: <271013@nixpkgs.nixlore.dev> <271013.rc1416544024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270761#discussion_r1418232211
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271013#discussion_r1418405519
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/netifd/default.nix b/pkgs/tools/networking/netifd/default.nix
-> @@ -1,17 +1,49 @@
+> diff --git a/pkgs/by-name/tr/treecat/package.nix b/pkgs/by-name/tr/treecat/package.nix
+> @@ -0,0 +1,99 @@
 > [...]
-> +    uci
-> +    ubus
-> +    json_c
-> +    udebug
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    libnl.dev
+> +      owner = "~sircmpwn";
+> +      repo = "hare";
+> +      rev = "d94f355481a320fb2aec13ef62cb3bfe2416f5e4";
+> +      hash = "sha256-Mpl3VO4xvLCKHeYr/FPuS6jl8CkyeqDz18mQ6Zv05oc=";
+> +    };
+> +    # checkPhase needs the tzdata file added on the aforementioned PR.
+> +    doCheck = false;
+> +  })).override { harec = harec'; };
 
-Quoth [the manual](https://nixos.org/manual/nixpkgs/unstable/#ssec-stdenv-dependencies-overview):
-> Add dependencies to nativeBuildInputs if they are executed during the build:
-> - those which are needed on $PATH during the build, for example cmake and pkg-config
-> - [setup hooks](https://nixos.org/manual/nixpkgs/unstable/#ssec-setup-hooks), for example [makeWrapper](https://nixos.org/manual/nixpkgs/unstable/#fun-makeWrapper)
-> - interpreters needed by [patchShebangs](https://nixos.org/manual/nixpkgs/unstable/#patch-shebangs.sh) for build scripts (with the --build flag), which can be the case for e.g. perl
-
-It's not *executed* during the build, so it shouldn't be a version of `libnl.dev` built for the builder's native platform.
-As-is, attempts at cross compiling `netifd` would likely fail because the header and pkg-config files are for the wrong architecture... and so will the compiled shared objects for `libnl` found by pkg-config.
-
-Side note: `libnl.out` is a propagated build input of `libnl.dev` (because the `.pc` files give the path to the `.so`s) so you don't need both in `buildInputs`.
+as you discussed in https://github.com/NixOS/nixpkgs/pull/271476#issuecomment-1843897863 it seems courteous to wait :)

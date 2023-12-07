@@ -1,17 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sticky: 1.17 -> 1.19
-Date: Thu, 07 Dec 2023 23:21:47 +0000
-Message-ID: <272731.c1846256017@nixpkgs.nixlore.dev>
-In-Reply-To: <272731@nixpkgs.nixlore.dev>
-References: <272731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.boolByOr: init
+Date: Thu, 07 Dec 2023 23:22:02 +0000
+Message-ID: <272764.rc1419760938@nixpkgs.nixlore.dev>
+In-Reply-To: <272764.patch.8d3978c14935@nixpkgs.nixlore.dev>
+References: <272764@nixpkgs.nixlore.dev> <272764.patch.8d3978c14935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272731#issuecomment-1846256017
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272764#discussion_r1419760938
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not install `share/applications/sticky.desktop`, `share/dbus-1/services/org.x.sticky.service`, etc.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -275,6 +275,22 @@ rec {
+> [...]
+> +          (result: def:
+> +            # We don't need to worry about ||'s short-circuit behavior influencing strictness,
+> +            # because def.value is always evaluated before anyways
+> +            result || def.value
+> +          )
+> +          false
+> +          defs;
+> +    };
 
-(For the meson changes, having https://github.com/linuxmint/sticky/pull/118/files will be nice otherwise we will actually need lots of hacks)
+Should `bool` have type merging instead?
+`bias = true;` => or
+`bias = false;` => and

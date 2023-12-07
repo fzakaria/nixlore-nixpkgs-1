@@ -1,42 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.img2pdf: drop runtime dependencies on colord
-Date: Thu, 07 Dec 2023 00:44:45 +0000
-Message-ID: <272580.patch.07c0aaf37ff5@nixpkgs.nixlore.dev>
-In-Reply-To: <272580@nixpkgs.nixlore.dev>
-References: <272580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vibrantLinux: init at 2.1.10
+Date: Thu, 07 Dec 2023 00:53:38 +0000
+Message-ID: <272579.rc1418169895@nixpkgs.nixlore.dev>
+In-Reply-To: <272579.patch.0906f092402a@nixpkgs.nixlore.dev>
+References: <272579@nixpkgs.nixlore.dev> <272579.patch.0906f092402a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272580/commits/07c0aaf37ff53b90e7cd4d96c34e4416a5ea727d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272579#discussion_r1418169895
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/img2pdf/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/li/libvibrant/package.nix b/pkgs/by-name/li/libvibrant/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "A simple library to adjust color saturation of X11 outputs.";
+> +    homepage = "https://github.com/libvibrant/libvibrant";
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
+> +    mainProgram = "vibrant-cli";
+> +  };
+> +}
 
-diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
-index 3bfbb03fc675..1a69525d8438 100644
---- a/pkgs/development/python-modules/img2pdf/default.nix
-+++ b/pkgs/development/python-modules/img2pdf/default.nix
-@@ -17,6 +17,7 @@
- , numpy
- , poppler_utils
- , pytestCheckHook
-+, runCommand
- , scipy
- }:
- 
-@@ -41,7 +42,10 @@ buildPythonPackage rec {
-       srgbProfile = if stdenv.isDarwin then
-         "/System/Library/ColorSync/Profiles/sRGB Profile.icc"
-       else
--        "${colord}/share/color/icc/colord/sRGB.icc";
-+        # break runtime dependency chain all of colord dependencies
-+        runCommand "sRGC.icc" { } ''
-+          cp ${colord}/share/color/icc/colord/sRGB.icc $out
-+        '';
-     })
-     (fetchpatch {
-       # https://gitlab.mister-muffin.de/josch/img2pdf/issues/178
+```suggestion
+}
+
+```

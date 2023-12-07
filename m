@@ -1,49 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wyoming/{faster-whisper,piper}: hook up enable option
-Date: Thu, 07 Dec 2023 21:16:47 +0000
-Message-ID: <272765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wyoming/{faster-whisper,piper}: hook up enable option
+Date: Thu, 07 Dec 2023 21:16:48 +0000
+Message-ID: <272765.patch.de0e28497657@nixpkgs.nixlore.dev>
+In-Reply-To: <272765@nixpkgs.nixlore.dev>
+References: <272765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272765/commits/de0e28497657771ae16cce96bb946cdb1439ae3b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The option implies that an instance can be enabled/disabled, but up until now this wasn't the case, because I forgot to hook it up to the systemd unit.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/audio/wyoming/faster-whisper.nix | 1 +
+ nixos/modules/services/audio/wyoming/piper.nix          | 1 +
+ 2 files changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272765
-base-commit: 6cb8f045bf95959cde8845ac3bd24a9ef21b3333
+diff --git a/nixos/modules/services/audio/wyoming/faster-whisper.nix b/nixos/modules/services/audio/wyoming/faster-whisper.nix
+index eda409f1f800..dd7f62744cd0 100644
+--- a/nixos/modules/services/audio/wyoming/faster-whisper.nix
++++ b/nixos/modules/services/audio/wyoming/faster-whisper.nix
+@@ -121,6 +121,7 @@ in
+   in mkIf (cfg.servers != {}) {
+     systemd.services = mapAttrs' (server: options:
+       nameValuePair "wyoming-faster-whisper-${server}" {
++        inherit (options) enable;
+         description = "Wyoming faster-whisper server instance ${server}";
+         after = [
+           "network-online.target"
+diff --git a/nixos/modules/services/audio/wyoming/piper.nix b/nixos/modules/services/audio/wyoming/piper.nix
+index 698828aa6cba..2828fdf07892 100644
+--- a/nixos/modules/services/audio/wyoming/piper.nix
++++ b/nixos/modules/services/audio/wyoming/piper.nix
+@@ -116,6 +116,7 @@ in
+   in mkIf (cfg.servers != {}) {
+     systemd.services = mapAttrs' (server: options:
+       nameValuePair "wyoming-piper-${server}" {
++        inherit (options) enable;
+         description = "Wyoming Piper server instance ${server}";
+         after = [
+           "network-online.target"

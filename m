@@ -1,19 +1,21 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMFFull: remove legacy CSM attribute, add `tlsSupport`
-Date: Thu, 07 Dec 2023 19:03:02 +0000
-Message-ID: <272340.c1845941608@nixpkgs.nixlore.dev>
-In-Reply-To: <272340@nixpkgs.nixlore.dev>
-References: <272340@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: parse markdown files with multiple headings
+Date: Thu, 07 Dec 2023 19:05:05 +0000
+Message-ID: <272329.c1845944290@nixpkgs.nixlore.dev>
+In-Reply-To: <272329@nixpkgs.nixlore.dev>
+References: <272329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272340#issuecomment-1845941608
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272329#issuecomment-1845944290
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but on pretty much every nixos rebuild it requires a twenty minute ovmf recompile
+Thanks for the hint. Indeed, what I needed was _chapters_ not parts.
 
-But this wouldn't be a problem if the same override is in nixpkgs, no? Because it would be a part of the already built derivations you wouldn't need to build it.
+I can now have [sub-headings](https://github.com/ibizaman/selfhostblocks/commit/5a3e072f3494a5e23b3e23cf706935d35928a3d5) and I could remove [a patch I added](https://github.com/ibizaman/selfhostblocks/commit/25462c657e473d5a9c22ec436aeaddb5be513aa5) because, essentially, I was wrong to use parts instead of chapters. I now understand that parts is really a way to just split a long file into multiple ones and not how to break a book into chapters.
 
-I think it's disingenuous to call it OVMFFull when it removes part of the capability. It may not be interesting to test CSM but it is a supported feature and is what I'd expect if I was requesting the full package.
+Now, documentation for my project looks beautiful! https://shb.skarabox.com/
+
+Thank you @pennae

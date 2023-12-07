@@ -1,32 +1,49 @@
 From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] guix: add foo-dogsquared to meta.maintainers
-Date: Thu, 07 Dec 2023 09:05:07 +0000
-Message-ID: <272632.patch.4d53ae41f5fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] guix: add parameters for certain configure flags
+Date: Thu, 07 Dec 2023 09:05:08 +0000
+Message-ID: <272632.patch.15c261025d35@nixpkgs.nixlore.dev>
 In-Reply-To: <272632@nixpkgs.nixlore.dev>
 References: <272632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272632/commits/4d53ae41f5fe60769318db0465ca54b80fa0952d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272632/commits/15c261025d35f6e525609d95ea702a362049f5f6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df46b418951994499f8b6c4cc12db65f807ea50f)
+This is in preparation for the Nix module where it will allow the user
+to set custom store and state directory.
+
+(cherry picked from commit 092aaf841806e8a5fcdfea566bbaae2e25cea069)
 ---
- pkgs/by-name/gu/guix/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gu/guix/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/gu/guix/package.nix b/pkgs/by-name/gu/guix/package.nix
-index e20a969f8347..358c82ffa8d2 100644
+index 358c82ffa8d2..6549a9b8e276 100644
 --- a/pkgs/by-name/gu/guix/package.nix
 +++ b/pkgs/by-name/gu/guix/package.nix
-@@ -132,7 +132,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.gnu.org/software/guix";
-     license = licenses.gpl3Plus;
-     mainProgram = "guix";
--    maintainers = with maintainers; [ cafkafk ];
-+    maintainers = with maintainers; [ cafkafk foo-dogsquared ];
-     platforms = platforms.linux;
-   };
- }
+@@ -28,6 +28,10 @@
+ , bzip2
+ , libgcrypt
+ , sqlite
++
++, stateDir ? "/var"
++, storeDir ? "/gnu/store"
++, confDir ? "/etc"
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -100,8 +104,9 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   configureFlags = [
+-    "--localstatedir=/var"
+-    "--sysconfdir=/etc"
++    "--with-store-dir=${storeDir}"
++    "--localstatedir=${stateDir}"
++    "--sysconfdir=${confDir}"
+     "--with-bash-completion-dir=$(out)/etc/bash_completion.d"
+   ];
+ 

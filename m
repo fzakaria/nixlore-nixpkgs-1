@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] devcontainers-cli: init at 0.54.1
-Date: Thu, 07 Dec 2023 06:28:57 +0000
-Message-ID: <271392.rc1418451569@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 06:41:03 +0000
+Message-ID: <271392.rc1418460958@nixpkgs.nixlore.dev>
 In-Reply-To: <271392.rc1414611800@nixpkgs.nixlore.dev>
 References: <271392@nixpkgs.nixlore.dev> <271392.rc1414611800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271392#discussion_r1418451569
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271392#discussion_r1418460958
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  hash = "sha256-L6sVDmKuFmrf9Bm9M54ABmmWFVB8ZlqU+5gAeITBS1Q=";
 > +in
 
-It's better to leave like this or use the finalAttrs pattern.
+I don't mind putting `version` there, that makes sense. Alternatively finalAttrs. But I feel like it's a bit confusing to put `pname` and `hash` there as well, considering that both are only used once. It had me looking around for where else they were used.

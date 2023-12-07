@@ -1,49 +1,107 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: use lib.splitVersion
-Date: Thu, 07 Dec 2023 06:44:38 +0000
-Message-ID: <272614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: use lib.splitVersion
+Date: Thu, 07 Dec 2023 06:44:39 +0000
+Message-ID: <272614.patch.815143af0f67@nixpkgs.nixlore.dev>
+In-Reply-To: <272614@nixpkgs.nixlore.dev>
+References: <272614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272614/commits/815143af0f676f4d4dd97d8655244a99f4b174c6
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-should be 0 rebuilds
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/wpsoffice/default.nix    | 4 ++--
+ pkgs/development/compilers/openjdk/openjfx/17.nix | 4 ++--
+ pkgs/development/python-modules/torch/default.nix | 2 +-
+ pkgs/games/armagetronad/default.nix               | 2 +-
+ pkgs/os-specific/linux/nvidia-x11/default.nix     | 2 +-
+ pkgs/tools/admin/colmena/default.nix              | 2 +-
+ 6 files changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272614
-base-commit: 53755e6dbd153ffc4724addb354d59a0993eeebc
+diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
+index 87c0183e7e3d..d336b9cd5ba5 100644
+--- a/pkgs/applications/office/wpsoffice/default.nix
++++ b/pkgs/applications/office/wpsoffice/default.nix
+@@ -24,10 +24,10 @@ stdenv.mkDerivation rec {
+   version = "11.1.0.11711";
+ 
+   src = if useChineseVersion then fetchurl {
+-    url = "https://wps-linux-personal.wpscdn.cn/wps/download/ep/Linux2019/${lib.last (lib.splitString "." version)}/wps-office_${version}_amd64.deb";
++    url = "https://wps-linux-personal.wpscdn.cn/wps/download/ep/Linux2019/${lib.last (lib.splitVersion version)}/wps-office_${version}_amd64.deb";
+     hash = "sha256-JHSTZZnOZoTpj8zF4C5PmjTkftEdxbeaqweY3ITiJto=";
+   } else fetchurl {
+-    url = "https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/linux/${lib.last (lib.splitString "." version)}/wps-office_${version}.XA_amd64.deb";
++    url = "https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/linux/${lib.last (lib.splitVersion version)}/wps-office_${version}.XA_amd64.deb";
+     hash = "sha256-2apkSE/8Wm6/OQ4x5n1PE1emhovqOgD0NVTY5QZZTYA=";
+   };
+ 
+diff --git a/pkgs/development/compilers/openjdk/openjfx/17.nix b/pkgs/development/compilers/openjdk/openjfx/17.nix
+index 65d6697c6ef7..b91bde152554 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/17.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/17.nix
+@@ -14,8 +14,8 @@ let
+     java = openjdk17_headless;
+   });
+ 
+-  dashed-icu-version = lib.concatStringsSep "-" (lib.splitString "." (lib.getVersion icu71));
+-  underscored-icu-version = lib.concatStringsSep "_" (lib.splitString "." (lib.getVersion icu71));
++  dashed-icu-version = lib.concatStringsSep "-" (lib.splitVersion (lib.getVersion icu71));
++  underscored-icu-version = lib.concatStringsSep "_" (lib.splitVersion (lib.getVersion icu71));
+   icu-data = fetchurl {
+     url = "https://github.com/unicode-org/icu/releases/download/release-${dashed-icu-version}/icu4c-${underscored-icu-version}-data-bin-l.zip";
+     hash = "sha256-pVWIy0BkICsthA5mxhR9SJQHleMNnaEcGl/AaLi5qZM=";
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index b648e2d7bf36..986b57c8548e 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -180,7 +180,7 @@ in buildPythonPackage rec {
+     # Strangely, this is never set in cmake
+     substituteInPlace cmake/public/LoadHIP.cmake \
+       --replace "set(ROCM_PATH \$ENV{ROCM_PATH})" \
+-        "set(ROCM_PATH \$ENV{ROCM_PATH})''\nset(ROCM_VERSION ${lib.concatStrings (lib.intersperse "0" (lib.splitString "." rocmPackages.clr.version))})"
++        "set(ROCM_PATH \$ENV{ROCM_PATH})''\nset(ROCM_VERSION ${lib.concatStrings (lib.intersperse "0" (lib.splitVersion rocmPackages.clr.version))})"
+   ''
+   # Detection of NCCL version doesn't work particularly well when using the static binary.
+   + lib.optionalString cudaSupport ''
+diff --git a/pkgs/games/armagetronad/default.nix b/pkgs/games/armagetronad/default.nix
+index 275b878d2619..fb0117f3e93e 100644
+--- a/pkgs/games/armagetronad/default.nix
++++ b/pkgs/games/armagetronad/default.nix
+@@ -82,7 +82,7 @@ let
+   let
+     # Split the version into the major and minor parts
+     versionParts = lib.splitString "-" version;
+-    splitVersion = lib.splitString "." (builtins.elemAt versionParts 0);
++    splitVersion = lib.splitVersion (builtins.elemAt versionParts 0);
+     majorVersion = builtins.concatStringsSep "." (lib.lists.take 2 splitVersion);
+ 
+     minorVersionPart =  parts: sep: expectedSize:
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index d9caae7f457f..90e726b080a4 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -66,7 +66,7 @@ rec {
+     openSha256 = "sha256-K14Av5fCda1J9o5pkQBhmwW34d2hgqrF3J99FWPsNjM=";
+     settingsSha256 = "sha256-jCRfeB1w6/dA27gaz6t5/Qo7On0zbAPIi74LYLel34s=";
+     persistencedSha256 = "sha256-WviDU6B50YG8dO64CGvU3xK8WFUX8nvvVYm/fuGyroM=";
+-    url = "https://developer.nvidia.com/downloads/vulkan-beta-${lib.concatStrings (lib.splitString "." version)}-linux";
++    url = "https://developer.nvidia.com/downloads/vulkan-beta-${lib.concatStrings (lib.splitVersion version)}-linux";
+   };
+ 
+   # data center driver compatible with current default cudaPackages
+diff --git a/pkgs/tools/admin/colmena/default.nix b/pkgs/tools/admin/colmena/default.nix
+index ceb544753b21..6cb763c88d1e 100644
+--- a/pkgs/tools/admin/colmena/default.nix
++++ b/pkgs/tools/admin/colmena/default.nix
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   passthru = {
+     # We guarantee CLI and Nix API stability for the same minor version
+-    apiVersion = builtins.concatStringsSep "." (lib.take 2 (lib.splitString "." version));
++    apiVersion = builtins.concatStringsSep "." (lib.take 2 (lib.splitVersion version));
+ 
+     tests.version = testers.testVersion { package = colmena; };
+   };

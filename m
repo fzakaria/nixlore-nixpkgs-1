@@ -1,26 +1,23 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] raspberrypi-eeprom: 2023.01.11-138c0 -> 2023.10.30-2712
-Date: Thu, 07 Dec 2023 03:03:59 +0000
-Message-ID: <262105.rc1418254074@nixpkgs.nixlore.dev>
-In-Reply-To: <262105.patch.243f28ac34e2@nixpkgs.nixlore.dev>
-References: <262105@nixpkgs.nixlore.dev> <262105.patch.243f28ac34e2@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 03:05:13 +0000
+Message-ID: <262105.r1769036472@nixpkgs.nixlore.dev>
+In-Reply-To: <262105@nixpkgs.nixlore.dev>
+References: <262105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262105#discussion_r1418254074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262105#pullrequestreview-1769036472
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix b/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
-> @@ -51,9 +51,9 @@ stdenvNoCC.mkDerivation rec {
->    '';
->  
->    meta = with lib; {
-> -    description = "Installation scripts and binaries for the closed sourced Raspberry Pi 4 EEPROMs";
-> -    homepage = "https://www.raspberrypi.org/documentation/hardware/raspberrypi/booteeprom.md";
-> +    description = "Installation scripts and binaries for the closed sourced Raspberry Pi 4 and Raspberry Pi 5 bootloader EEPROMs";
+Result of `nixpkgs-review pr 262105` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    description = "Installation scripts and binaries for the closed sourced Raspberry Pi 4 and 5 bootloader EEPROMs";
-```
+  1 package built:
+
+- raspberrypi-eeprom
+
+Seems to work, but i don't think any automated updates will work properly. The proposed changes intend to make the automatic updates by r-ryantm be more likely to work.
+
+Please let me know if this is a bad idea or not.

@@ -1,58 +1,59 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "Martin Wimpress" <martin@wimpress.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lima-bin: 0.18.0 -> 0.19.0
-Date: Thu, 07 Dec 2023 09:18:53 +0000
-Message-ID: <272637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lima-bin: 0.18.0 -> 0.19.0
+Date: Thu, 07 Dec 2023 09:18:54 +0000
+Message-ID: <272637.patch.e5d396dad7ad@nixpkgs.nixlore.dev>
+In-Reply-To: <272637@nixpkgs.nixlore.dev>
+References: <272637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272637/commits/e5d396dad7ad7ed53cdf4b8b1f41536abbb8377c
 X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This release fixes the disk image corruption issue with `--vm-type=vz` on aarch64-darwin (https://github.com/lima-vm/lima/pull/2026)
-
-- Add limactl disk resize command
-- Fix the disk image corruption issue on ARM Mac
-- Skip checking the qemu binary signature on macOS 11 and older
-- Increase the limit on the number of the file descriptors
-- Switch away from SSH to vsock (vz) and virtio serial (qemu)
-- Fix SELinux issues
-- nerdctl: Update from [v1.6.2]→[v1.7.0]→[v1.7.1]
-- AlmaLinux, Rocky Linux, Oracle Linux: update to 9.3 and 8.9
-- Arch Linux: update to 20231115.191878
-- CentOS Stream 8: update to 20231127.0
-- CentOS Stream 9: update to 20231128.1
-- Debian 11, 12: update to 20231013-1532
-- Fedora: update to 39
-- Ubuntu 22.04: update to release-20231026
-- Add template://experimental/gentoo
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/272637
-base-commit: 7a8ee53fdb0e3add3327bf0f9c380827f557bf8e
+ pkgs/applications/virtualization/lima/bin.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/lima/bin.nix b/pkgs/applications/virtualization/lima/bin.nix
+index 03a162f9b7f1..ab863b63f9af 100644
+--- a/pkgs/applications/virtualization/lima/bin.nix
++++ b/pkgs/applications/virtualization/lima/bin.nix
+@@ -9,31 +9,31 @@
+ }:
+ 
+ let
+-  version = "0.18.0";
++  version = "0.19.0";
+ 
+   dist = {
+     aarch64-darwin = rec {
+       archSuffix = "Darwin-arm64";
+       url = "https://github.com/lima-vm/lima/releases/download/v${version}/lima-${version}-${archSuffix}.tar.gz";
+-      sha256 = "6c58ca1b7803c2eeb1eaeb124db57fdc426b45fa65ce41a3fd83856c9be5c233";
++      sha256 = "d7b62ee446607c989610b1cd5f9ad5eaa3d1b9aa2b47210f198713b8f8bf9889";
+     };
+ 
+     x86_64-darwin = rec {
+       archSuffix = "Darwin-x86_64";
+       url = "https://github.com/lima-vm/lima/releases/download/v${version}/lima-${version}-${archSuffix}.tar.gz";
+-      sha256 = "e19b1067dcfc7d9d34d692d26b84e2b8589c3b39ac3316efc7b25fa82dcafbc6";
++      sha256 = "e68b034023b52f3c61b6804e5f921d72981768925d6c2937e69904ecef46c6bd";
+     };
+ 
+     aarch64-linux = rec {
+       archSuffix = "Linux-aarch64";
+       url = "https://github.com/lima-vm/lima/releases/download/v${version}/lima-${version}-${archSuffix}.tar.gz";
+-      sha256 = "1a1113a8e3a6f6f12dd01a7bbf30017d3cccf1ed7705e61c06149d8fab57654e";
++      sha256 = "8709ed5c483dc227d65adf215a9cb7127c71e25da3a78dfa7f82b7dcfbbb8afb";
+     };
+ 
+     x86_64-linux = rec {
+       archSuffix = "Linux-x86_64";
+       url = "https://github.com/lima-vm/lima/releases/download/v${version}/lima-${version}-${archSuffix}.tar.gz";
+-      sha256 = "efd100c65173d0dff885e61778fa61737a609fc543d8260b491c8090c000bd3b";
++      sha256 = "fca174037ecc69810947b7cb444dfab2661407e8e5e7409321fa590a84250996";
+     };
+   };
+ in

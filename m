@@ -1,47 +1,155 @@
-From: "gaykitty" <gaykitty@users.noreply.github.com>
+From: "gaykitty" <126119280+gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stargazer: Implement full upstream test suite in nixosTests.stargazer
-Date: Thu, 07 Dec 2023 22:20:54 +0000
-Message-ID: <272779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stargazer: Implement full upstream test suite in nixosTests.stargazer
+Date: Thu, 07 Dec 2023 22:20:55 +0000
+Message-ID: <272779.patch.40eccbfa8702@nixpkgs.nixlore.dev>
+In-Reply-To: <272779@nixpkgs.nixlore.dev>
+References: <272779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272779/commits/40eccbfa87020e2fa954f7e38a21ca1f58eff332
 X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/web-servers/stargazer.nix | 108 ++++++++++++++++++++++++--
+ 1 file changed, 102 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272779
-base-commit: 1b045c70aa316aaaeeaabe6676ad063fd4be2750
+diff --git a/nixos/tests/web-servers/stargazer.nix b/nixos/tests/web-servers/stargazer.nix
+index 6365d6a4fff1..f56d1b8c9454 100644
+--- a/nixos/tests/web-servers/stargazer.nix
++++ b/nixos/tests/web-servers/stargazer.nix
+@@ -1,4 +1,41 @@
+ { pkgs, lib, ... }:
++let
++  test_script = pkgs.stdenv.mkDerivation rec {
++    pname = "stargazer-test-script";
++    inherit (pkgs.stargazer) version src;
++    buildInputs = with pkgs; [ (python3.withPackages (ps: with ps; [ cryptography ])) ];
++    dontBuild = true;
++    doCheck = false;
++    installPhase = ''
++      mkdir -p $out/bin
++      cp scripts/gemini-diagnostics $out/bin/test
++    '';
++  };
++  test_env = pkgs.stdenv.mkDerivation rec {
++    pname = "stargazer-test-env";
++    inherit (pkgs.stargazer) version src;
++    buildPhase = ''
++      cc test_data/cgi-bin/loop.c -o test_data/cgi-bin/loop
++    '';
++    doCheck = false;
++    installPhase = ''
++      mkdir -p $out
++      cp -r * $out/
++    '';
++  };
++  scgi_server = pkgs.stdenv.mkDerivation rec {
++    pname = "stargazer-test-scgi-server";
++    inherit (pkgs.stargazer) version src;
++    buildInputs = with pkgs; [ python3 ];
++    dontConfigure = true;
++    dontBuild = true;
++    doCheck = false;
++    installPhase = ''
++      mkdir -p $out/bin
++      cp scripts/scgi-server $out/bin/scgi-server
++    '';
++  };
++in
+ {
+   name = "stargazer";
+   meta = with lib.maintainers; { maintainers = [ gaykitty ]; };
+@@ -7,25 +44,84 @@
+     geminiserver = { pkgs, ... }: {
+       services.stargazer = {
+         enable = true;
++        connectionLogging = false;
++        requestTimeout = 1;
+         routes = [
+           {
+             route = "localhost";
+-            root = toString (pkgs.writeTextDir "index.gmi" ''
+-              # Hello NixOS!
+-            '');
++            root = "${test_env}/test_data/test_site";
++          }
++          {
++            route = "localhost=/en.gmi";
++            root = "${test_env}/test_data/test_site";
++            lang = "en";
++            charset = "ascii";
++          }
++          {
++            route = "localhost~/(.*).gemini";
++            root = "${test_env}/test_data/test_site";
++            rewrite = "\\1.gmi";
++            lang = "en";
++            charset = "ascii";
++          }
++          {
++            route = "localhost=/plain.txt";
++            root = "${test_env}/test_data/test_site";
++            lang = "en";
++            charset = "ascii";
++            cert-path = "/var/lib/gemini/certs/localhost.crt";
++            key-path = "/var/lib/gemini/certs/localhost.key";
++          }
++          {
++            route = "localhost:/cgi-bin";
++            root = "${test_env}/test_data";
++            cgi = true;
++            cgi-timeout = 5;
++          }
++          {
++            route = "localhost:/scgi";
++            scgi = true;
++            scgi-address = "127.0.0.1:1099";
++          }
++          {
++            route = "localhost=/root";
++            redirect = "..";
++            permanent = true;
++          }
++          {
++            route = "localhost=/priv.gmi";
++            root = "${test_env}/test_data/test_site";
++            client-cert = "${test_env}/test_data/client_cert/good.crt";
++          }
++          {
++            route = "example.com~(.*)";
++            redirect = "gemini://localhost";
++            rewrite = "\\1";
++          }
++          {
++            route = "localhost:/no-exist";
++            root = "./does_not_exist";
+           }
+         ];
+       };
++      systemd.services.scgi_server = {
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++        serviceConfig = {
++          ExecStart = "${scgi_server}/bin/scgi-server";
++        };
++      };
+     };
+   };
+ 
+   testScript = { nodes, ... }: ''
++    geminiserver.wait_for_unit("scgi_server")
++    geminiserver.wait_for_open_port(1099)
+     geminiserver.wait_for_unit("stargazer")
+     geminiserver.wait_for_open_port(1965)
+ 
+-    with subtest("check is serving over gemini"):
+-      response = geminiserver.succeed("${pkgs.gemget}/bin/gemget --header -o - gemini://localhost:1965")
++    with subtest("stargazer test suite"):
++      response = geminiserver.succeed("sh -c 'cd ${test_env}; ${test_script}/bin/test'")
+       print(response)
+-      assert "Hello NixOS!" in response
+   '';
+ }

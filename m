@@ -1,31 +1,30 @@
-From: "ibizaman" <ibizapeanut@gmail.com>
+From: "Zh40Le1ZOOB" <Zh40Le1ZOOB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add myself as maintainer for the restic tests
-Date: Thu, 07 Dec 2023 05:48:15 +0000
-Message-ID: <272610.patch.8610e082e04a@nixpkgs.nixlore.dev>
-In-Reply-To: <272610@nixpkgs.nixlore.dev>
-References: <272610@nixpkgs.nixlore.dev>
+Subject: Package request: vscode-extensions.huacnlee.autocorrect
+Date: Thu, 07 Dec 2023 06:09:40 +0000
+Message-ID: <272611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272610/commits/8610e082e04a6dde08af882fbaac74723ae75d5e
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272611
+X-GitHub-Login: Zh40Le1ZOOB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/restic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/nixos/tests/restic.nix b/nixos/tests/restic.nix
-index 4111720cf6be..4b126a3d76d1 100644
---- a/nixos/tests/restic.nix
-+++ b/nixos/tests/restic.nix
-@@ -43,7 +43,7 @@ import ./make-test-python.nix (
-     name = "restic";
- 
-     meta = with pkgs.lib.maintainers; {
--      maintainers = [ bbigras i077 ];
-+      maintainers = [ bbigras i077 ibizaman ];
-     };
- 
-     nodes = {
+**Metadata**
+
+* homepage URL: https://marketplace.visualstudio.com/items?itemName=huacnlee.autocorrect
+* source URL: https://github.com/huacnlee/autocorrect
+* license: mit
+* platforms: darwin, linux, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272611

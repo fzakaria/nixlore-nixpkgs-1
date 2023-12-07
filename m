@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clipcat: 0.11.0 -> 0.13.0
-Date: Thu, 07 Dec 2023 15:07:45 +0000
-Message-ID: <272034.merged.1701961665@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 15:08:40 +0000
+Message-ID: <272034.c1845517518@nixpkgs.nixlore.dev>
 In-Reply-To: <272034@nixpkgs.nixlore.dev>
 References: <272034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272034
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272034#issuecomment-1845517518
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bfb47ae12af981cf237ea7993a896216c932db8.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-272034-to-release-23.11 origin/release-23.11
+cd .worktree/backport-272034-to-release-23.11
+git switch --create backport-272034-to-release-23.11
+git cherry-pick -x 1e42700bb25a9628a43cb88961e3569e37724ad6
+```

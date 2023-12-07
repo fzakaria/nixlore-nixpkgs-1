@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_[Backport_release-23.11]_mozillavpn:_2.16.1_?= =?utf-8?q?=E2=86=92_2.19.0?=
-Date: Thu, 07 Dec 2023 06:29:25 +0000
-Message-ID: <272613.c1844727077@nixpkgs.nixlore.dev>
-In-Reply-To: <272613@nixpkgs.nixlore.dev>
-References: <272613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap: init at unstable-2023-12-06
+Date: Thu, 07 Dec 2023 06:41:39 +0000
+Message-ID: <272596.rc1418461373@nixpkgs.nixlore.dev>
+In-Reply-To: <272596.rc1418302960@nixpkgs.nixlore.dev>
+References: <272596@nixpkgs.nixlore.dev> <272596.rc1418302960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272613#issuecomment-1844727077
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272596#discussion_r1418461373
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mozillavpn mozillavpn.passthru.tests
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+> @@ -7,4 +7,6 @@
+>    mini-graph-card = callPackage ./mini-graph-card {};
+>  
+>    mini-media-player = callPackage ./mini-media-player {};
+> +
+> +  zigbee2mqtt-networkmap = callPackage ./zigbee2mqtt-networkmapmini-media-player {};
+
+Fixed.

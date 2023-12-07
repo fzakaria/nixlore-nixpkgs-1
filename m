@@ -1,27 +1,30 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rio: v0.0.28 -> v0.0.29
-Date: Thu, 07 Dec 2023 13:22:26 +0000
-Message-ID: <272322.c1845335964@nixpkgs.nixlore.dev>
-In-Reply-To: <272322@nixpkgs.nixlore.dev>
-References: <272322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.spectral-cube: 0.6.3 -> 0.6.5
+Date: Thu, 07 Dec 2023 13:24:29 +0000
+Message-ID: <272533.c1845339047@nixpkgs.nixlore.dev>
+In-Reply-To: <272533@nixpkgs.nixlore.dev>
+References: <272533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272322#issuecomment-1845335964
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272533#issuecomment-1845339047
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TornaxO7 see if this helps?
+Result of `nixpkgs-review pr 272533` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```diff
-modified   pkgs/applications/terminal-emulators/Rio/default.nix
-@@ -31,6 +31,7 @@ let
-   rlinkLibs = if stdenv.isDarwin then [
-     darwin.libobjc
-     darwin.apple_sdk_11_0.frameworks.AppKit
-+    darwin.apple_sdk_11_0.frameworks.VisionKit
-   ] else [
-     (lib.getLib gcc-unwrapped)
-     fontconfig
-```
+  12 packages built:
+
+- python310Packages.glueviz
+- python310Packages.glueviz.dist
+- python310Packages.pvextractor
+- python310Packages.pvextractor.dist
+- python310Packages.spectral-cube
+- python310Packages.spectral-cube.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist

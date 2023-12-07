@@ -1,20 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jack Wilsdon" <jack.wilsdon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] gnomeExtensions.ddterm: fix gjs path
-Date: Thu, 07 Dec 2023 11:49:03 +0000
-Message-ID: <272657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.ddterm: fix gjs path
+Date: Thu, 07 Dec 2023 11:49:04 +0000
+Message-ID: <272657.patch.6c2f89e0d0a1@nixpkgs.nixlore.dev>
+In-Reply-To: <272657@nixpkgs.nixlore.dev>
+References: <272657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272657/commits/6c2f89e0d0a17c95fb0809a3a0e13cfcc4d52140
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #272555.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ebbfa91857401809e42636fca535877f2587841a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/272657
-base-commit: db85fc4f24403a6c9cf6e28e172ae7407766b92d
+ pkgs/desktops/gnome/extensions/extensionOverrides.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+index b3718cbd17f3..abbeb15f7dcd 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
++++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+@@ -49,6 +49,7 @@ super: lib.trivial.pipe super [
+     nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
+     buildInputs = [ vte ];
+     postFixup = ''
++      substituteInPlace "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm" --replace "gjs" "${gjs}/bin/gjs"
+       wrapGApp "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm"
+     '';
+   }))

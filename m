@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paraview: fix strlcat symbol provided by glibc 2.38
-Date: Thu, 07 Dec 2023 09:50:40 +0000
-Message-ID: <270488.c1845023814@nixpkgs.nixlore.dev>
-In-Reply-To: <270488@nixpkgs.nixlore.dev>
-References: <270488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.emacspeak: 56.0 -> 58.0
+Date: Thu, 07 Dec 2023 13:14:24 +0000
+Message-ID: <270555.merged.1701954864@nixpkgs.nixlore.dev>
+In-Reply-To: <270555@nixpkgs.nixlore.dev>
+References: <270555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270488#issuecomment-1845023814
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270555
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #272642
+Merged into master as 5271b9c12d3ab792a5f8bb15f8f86c37c1b278b4.

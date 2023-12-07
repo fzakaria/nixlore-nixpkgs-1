@@ -1,24 +1,19 @@
-From: "wkordalski" <wkordalski@users.noreply.github.com>
+From: "ajaxbits" <ajaxbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lapce wrongly compiled
-Date: Thu, 07 Dec 2023 22:51:00 +0000
-Message-ID: <272771.c1846228816@nixpkgs.nixlore.dev>
-In-Reply-To: <272771@nixpkgs.nixlore.dev>
-References: <272771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paperless-ngx: 2.0.1 -> 2.1.1
+Date: Thu, 07 Dec 2023 22:51:14 +0000
+Message-ID: <272563.c1846229016@nixpkgs.nixlore.dev>
+In-Reply-To: <272563@nixpkgs.nixlore.dev>
+References: <272563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272771#issuecomment-1846228816
-X-GitHub-Login: wkordalski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272563#issuecomment-1846229016
+X-GitHub-Login: ajaxbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a quick fix, one can use an overlay:
+Result of `nixpkgs-review pr 272563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-final: prev:
-{
-  lapce = prev.lapce.overrideAttrs (old: {
-    env.RELEASE_TAG_NAME = "v${old.version}";
-  });
-}
-```
+  1 package built:
+
+- paperless-ngx

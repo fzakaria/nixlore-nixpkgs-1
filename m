@@ -1,55 +1,45 @@
-From: "pkel" <pkel@users.noreply.github.com>
+From: "Patrik Keller" <git@pkel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/netdata: add missing dependency for syslog alarms
-Date: Thu, 07 Dec 2023 16:10:25 +0000
-Message-ID: <272714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/netdata: add missing dependency for syslog alarms
+Date: Thu, 07 Dec 2023 16:10:26 +0000
+Message-ID: <272714.patch.3f50868d1040@nixpkgs.nixlore.dev>
+In-Reply-To: <272714@nixpkgs.nixlore.dev>
+References: <272714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272714/commits/3f50868d1040827184d52173cfe59aeb8de96a50
 X-GitHub-Login: pkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Netdata depends on the `logger` utility for dispatching health alarms to syslog. This dependency was missing in the systemd units environment.
+Netdata depends on the `logger` utility for dispatching health alarms to
+syslog. This dependency was missing in the systemd units environment.
 
 Issue: https://github.com/NixOS/nixpkgs/issues/272702
 Docs: https://learn.netdata.cloud/docs/alerting/notifications/agent-dispatched-notifications/syslog
 Docs, archived: https://archive.is/mkQa4
-
-## Description of changes
-
-Add `util-linux` to `systemd.units.netdata.path`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/monitoring/netdata.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272714
-base-commit: 88dc6b0b820f444555dd27991217d420ca17397e
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index 78b12537e27f..525508e4c0bf 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -205,7 +205,15 @@ in {
+       description = "Real time performance monitoring";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      path = (with pkgs; [ curl gawk iproute2 which procps bash ])
++      path = (with pkgs; [
++          curl
++          gawk
++          iproute2
++          which
++          procps
++          bash
++          util-linux # provides logger command; required for syslog health alarms
++      ])
+         ++ lib.optional cfg.python.enable (pkgs.python3.withPackages cfg.python.extraPackages)
+         ++ lib.optional config.virtualisation.libvirtd.enable (config.virtualisation.libvirtd.package);
+       environment = {

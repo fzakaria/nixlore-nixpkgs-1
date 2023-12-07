@@ -1,23 +1,20 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.*: Explicitly pass buildPythonPackage format parameter
-Date: Thu, 07 Dec 2023 04:04:27 +0000
-Message-ID: <272599.patch.a438294b2f51@nixpkgs.nixlore.dev>
-In-Reply-To: <272599@nixpkgs.nixlore.dev>
-References: <272599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] wash-cli: init at 0.24.0
+Date: Thu, 07 Dec 2023 04:06:04 +0000
+Message-ID: <272600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272599/commits/a438294b2f511e8f20bf4bac40b06a7aacc094c0
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272600
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Long term we should move everything over to `pyproject = true`, but in
-the mean time we can work towards deprecating the implicit `format` paremeter.
+Bot-based backport to `release-23.11`, triggered by a label in #269385.
 
-cc https://github.com/NixOS/nixpkgs/issues/253154
-cc @mweinelt @figsoda
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
-[nixlore: this commit changes 2269 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/a438294b2f511e8f20bf4bac40b06a7aacc094c0.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/272600
+base-commit: 1ed863a65c91f77e027955818bf6679f4c966320

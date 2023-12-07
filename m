@@ -1,33 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Ptival" <Ptival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMFFull: remove legacy CSM attribute, add `tlsSupport`
-Date: Thu, 07 Dec 2023 18:34:51 +0000
-Message-ID: <272340.c1845903286@nixpkgs.nixlore.dev>
-In-Reply-To: <272340@nixpkgs.nixlore.dev>
-References: <272340@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coq-ext-lib:_0.11.8_=E2=86=92_0.12.?= =?utf-8?q?0?=
+Date: Thu, 07 Dec 2023 18:44:47 +0000
+Message-ID: <272216.r1770831955@nixpkgs.nixlore.dev>
+In-Reply-To: <272216@nixpkgs.nixlore.dev>
+References: <272216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272340#issuecomment-1845903286
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272216#pullrequestreview-1770831955
+X-GitHub-Login: Ptival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An OVMF has a build cost. Please remove csmSupport from full IMHO.
+Approved.
 
-Le jeu. 7 déc. 2023, 18:33, lodi ***@***.***> a écrit :
-
-> Incidentally, I noticed that some extra options were added to the OVMF
-> derivation and now OVMFFull isn't really "Full". It's missing a tlsSupport
-> = true; line to be the absolute full experience. I don't personally have
-> any need for any of that extra stuff so I thought OVMFSecure would be a
-> good middle ground to support the Windows guest use case.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/272340#issuecomment-1845901566>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AACMZRCNN5E4NFFOWNTYJA3YIIDYTAVCNFSM6AAAAABAII77GSVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMYTQNBVHEYDCNJWGY>
-> .
-> You are receiving this because your review was requested.Message ID:
-> ***@***.***>
->
+Reviewed-by: Ptival <Ptival@users.noreply.github.com>

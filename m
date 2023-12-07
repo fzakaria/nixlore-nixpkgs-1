@@ -1,76 +1,34 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "Yann Hamdaoui" <yann.hamdaoui@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] cuda-modules: tidy generic-builder/manifest installPhase and postPatchelf
-Date: Thu, 07 Dec 2023 22:51:22 +0000
-Message-ID: <272784.patch.6c0c6a01cc11@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] Add ignore dependency for cuda_compat
+Date: Thu, 07 Dec 2023 22:51:23 +0000
+Message-ID: <272784.patch.d883056ec9b5@nixpkgs.nixlore.dev>
 In-Reply-To: <272784@nixpkgs.nixlore.dev>
 References: <272784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272784/commits/6c0c6a01cc11f47bf5c389690105e77e17319892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272784/commits/d883056ec9b5abc86e972d7913d637f1ec95808a
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6179d88b7d98b7114840facfafb709b1f37b9aa8)
----
- .../generic-builders/manifest.nix             | 29 ++++++++++---------
- 1 file changed, 15 insertions(+), 14 deletions(-)
+After testing on a Jetson device, it turns out `cuda_compat` requires libnvdla_runtime.so which can't be satisfied by autoPatchElf, as it is provided by the runtime driver. This commit simply adds this library to the list of dependency to be ignored by autoPatchElf.
 
-diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-index 01398d116511..7ddecb7ed723 100644
---- a/pkgs/development/cuda-modules/generic-builders/manifest.nix
-+++ b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-@@ -60,8 +60,6 @@ backendStdenv.mkDerivation (
-     # Keep better track of dependencies.
-     strictDeps = true;
- 
--    # TODO(@connorbaker): Update `cuda-redist-find-features` to produce an attrset of boolean values for the
--    # outputs instead of `has*` attributes.
-     # NOTE: Outputs are evaluated jointly with meta, so in the case that this is an unsupported platform,
-     # we still need to provide a list of outputs.
-     outputs =
-@@ -173,10 +171,15 @@ backendStdenv.mkDerivation (
-         rm -r lib
-         mv lib_new lib
-       ''
-+      # Create the primary output, out, and move the other outputs into it.
-       + ''
-         mkdir -p "$out"
-         mv * "$out"
--        ${strings.concatMapStringsSep "\n" mkMoveToOutputCommand (builtins.tail finalAttrs.outputs)}
-+      ''
-+      # Move the outputs into their respective outputs.
-+      + strings.concatMapStringsSep "\n" mkMoveToOutputCommand (builtins.tail finalAttrs.outputs)
-+      # Post-install hook
-+      + ''
-         runHook postInstall
-       '';
- 
-@@ -197,17 +200,15 @@ backendStdenv.mkDerivation (
-     postPhases = ["postPatchelf"];
- 
-     # For each output, create a symlink to it in the out output.
--    # NOTE: We must recreate the out output here, because the setup hook will have deleted it
--    # if it was empty.
--    postPatchelf =
--      let
--        # Note the double dollar sign -- we want to interpolate the variable in bash, not the string.
--        mkJoinWithOutOutputCommand = output: ''${meta.getExe lndir} "${"$" + output}" "$out"'';
--      in
--      ''
--        mkdir -p "$out"
--        ${strings.concatMapStringsSep "\n" mkJoinWithOutOutputCommand (builtins.tail finalAttrs.outputs)}
--      '';
-+    # NOTE: We must recreate the out output here, because the setup hook will have deleted it if it was empty.
-+    postPatchelf = ''
-+      mkdir -p "$out"
-+      for output in $(getAllOutputNames); do
-+        if [[ "$output" != "out" ]]; then
-+          ${meta.getExe lndir} "''${!output}" "$out"
-+        fi
-+      done
-+    '';
- 
-     # Make the CUDA-patched stdenv available
-     passthru.stdenv = backendStdenv;
+(cherry picked from commit a3ac436cfb2d494729ad40d75e4762dc3c4de83b)
+---
+ pkgs/development/cuda-modules/cuda/overrides.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
+index 061d5da16bb5..fd32978bfb59 100644
+--- a/pkgs/development/cuda-modules/cuda/overrides.nix
++++ b/pkgs/development/cuda-modules/cuda/overrides.nix
+@@ -45,7 +45,7 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
+   cuda_compat = prev.cuda_compat.overrideAttrs (
+     prevAttrs: {
+       env.autoPatchelfIgnoreMissingDeps =
+-        prevAttrs.env.autoPatchelfIgnoreMissingDeps + " libnvrm_gpu.so libnvrm_mem.so";
++        prevAttrs.env.autoPatchelfIgnoreMissingDeps + " libnvrm_gpu.so libnvrm_mem.so libnvdla_runtime.so";
+       # `cuda_compat` only works on aarch64-linux, and only when building for Jetson devices.
+       brokenConditions = prevAttrs.brokenConditions // {
+         "Trying to use cuda_compat on aarch64-linux targeting non-Jetson devices" =

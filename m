@@ -1,17 +1,29 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellhub-agent: 0.13.4 -> 0.13.6
-Date: Thu, 07 Dec 2023 19:10:35 +0000
-Message-ID: <272695.r1770870256@nixpkgs.nixlore.dev>
-In-Reply-To: <272695@nixpkgs.nixlore.dev>
-References: <272695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw: Fix MinGW Build
+Date: Thu, 07 Dec 2023 19:11:54 +0000
+Message-ID: <272684.rc1419491088@nixpkgs.nixlore.dev>
+In-Reply-To: <272684.patch.3ffc6d1fc869@nixpkgs.nixlore.dev>
+References: <272684@nixpkgs.nixlore.dev> <272684.patch.3ffc6d1fc869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272695#pullrequestreview-1770870256
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272684#discussion_r1419491088
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
+> @@ -19,21 +19,22 @@ stdenv.mkDerivation rec {
+>    # Fix linkage issues on X11 (https://github.com/NixOS/nixpkgs/issues/142583)
+>    patches = lib.optional (!waylandSupport) ./x11.patch;
+>  
+> -  propagatedBuildInputs = [ (if stdenv.isDarwin then OpenGL else libGL) ];
+> +  propagatedBuildInputs = [ ]
+> +                          ++ lib.optionals stdenv.isDarwin [ OpenGL ]
+> +                          ++ lib.optionals stdenv.isLinux [ libGL ];
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+```suggestion
+  propagatedBuildInputs =
+    lib.optionals stdenv.isDarwin [ OpenGL ]
+    ++ lib.optionals stdenv.isLinux [ libGL ];
+```

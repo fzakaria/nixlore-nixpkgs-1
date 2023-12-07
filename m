@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Electron updates
-Date: Thu, 07 Dec 2023 11:50:04 +0000
-Message-ID: <271677.rc1418845071@nixpkgs.nixlore.dev>
-In-Reply-To: <271677.rc1417189161@nixpkgs.nixlore.dev>
-References: <271677@nixpkgs.nixlore.dev> <271677.rc1417189161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.grafanalib: init at 0.7.0
+Date: Thu, 07 Dec 2023 12:58:21 +0000
+Message-ID: <271882.c1845298524@nixpkgs.nixlore.dev>
+In-Reply-To: <271882@nixpkgs.nixlore.dev>
+References: <271882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271677#discussion_r1418845071
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271882#issuecomment-1845298524
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18488,9 +18488,10 @@ with pkgs;
->    electron_22 = electron_22-bin;
->    electron_23 = electron_23-bin;
->    electron_24 = electron_24-bin;
-> -  electron_25 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_25 then electron-source.electron_25 else electron_25-bin;
-> +  electron_25 = electron_25-bin;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please see #272658
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3060

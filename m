@@ -1,75 +1,148 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] [Backport release-23.11] cuda-modules
-Date: Thu, 07 Dec 2023 22:51:15 +0000
-Message-ID: <272784@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] cudaPackages: regen & move manifests to cuda-modules
+Date: Thu, 07 Dec 2023 22:51:16 +0000
+Message-ID: <272784.patch.2b3b9474b94e@nixpkgs.nixlore.dev>
+In-Reply-To: <272784@nixpkgs.nixlore.dev>
+References: <272784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272784/commits/2b3b9474b94e69150a36c44494ee56e9b719bec2
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!Important]
-> This PR must be rebased to target `staging-23.11` after the following PRs are merged:
->
-> - #273040
->
-
-> [!Important]
-> This PR is an amalgamation of changes and subsequent which landed in `master` as part of the work surrounding #256324. This PR includes:
->
-> - #256324
-> - #273748
-> - #270976
-> - #270999
-> - #267247
-> - #273779
-> - #273781
-> - #273604
-> - #271923
-> - #273873
->
-> PRs to be included once merged:
->
-> - #272752
-> - #274319
->
-
-## Description of changes
-
-## Things done
-
-Backport of #256324.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 4a25023c2ef6f05904d27867aab8e71c034198a9)
 ---
+ .../redist/manifests/redistrib_11.4.4.json    |  862 -------
+ .../redist/manifests/redistrib_11.5.2.json    |  873 -------
+ .../redist/manifests/redistrib_11.6.2.json    |  873 -------
+ .../redist/manifests/redistrib_11.7.0.json    |  879 -------
+ .../redist/manifests/redistrib_11.8.0.json    | 1074 ---------
+ .../redist/manifests/redistrib_12.0.1.json    | 1128 ---------
+ .../redist/manifests/redistrib_12.1.1.json    | 1127 ---------
+ .../redist/manifests/redistrib_12.2.0.json    | 1151 ---------
+ .../manifests/redistrib_features_11.4.4.json  | 1518 ------------
+ .../manifests/redistrib_features_11.5.2.json  | 1536 ------------
+ .../manifests/redistrib_features_11.6.2.json  | 1546 -------------
+ .../manifests/redistrib_features_11.7.0.json  | 1565 -------------
+ .../manifests/redistrib_features_11.8.0.json  | 1938 ----------------
+ .../manifests/redistrib_features_12.0.1.json  | 2050 -----------------
+ .../manifests/redistrib_features_12.1.1.json  | 2050 -----------------
+ .../manifests/redistrib_features_12.2.0.json  | 2030 ----------------
+ .../cuda/manifests/feature_11.4.4.json        | 1212 ++++++++++
+ .../cuda/manifests/feature_11.5.2.json        | 1224 ++++++++++
+ .../cuda/manifests/feature_11.6.2.json        | 1224 ++++++++++
+ .../cuda/manifests/feature_11.7.1.json        | 1244 ++++++++++
+ .../cuda/manifests/feature_11.8.0.json        | 1540 +++++++++++++
+ .../cuda/manifests/feature_12.0.1.json        | 1622 +++++++++++++
+ .../cuda/manifests/feature_12.1.1.json        | 1622 +++++++++++++
+ .../cuda/manifests/feature_12.2.2.json        | 1600 +++++++++++++
+ .../cuda/manifests/redistrib_11.4.4.json      |  862 +++++++
+ .../cuda/manifests/redistrib_11.5.2.json      |  873 +++++++
+ .../cuda/manifests/redistrib_11.6.2.json      |  873 +++++++
+ .../cuda/manifests/redistrib_11.7.1.json      |  885 +++++++
+ .../cuda/manifests/redistrib_11.8.0.json      | 1074 +++++++++
+ .../cuda/manifests/redistrib_12.0.1.json      | 1127 +++++++++
+ .../cuda/manifests/redistrib_12.1.1.json      | 1127 +++++++++
+ .../cuda/manifests/redistrib_12.2.2.json      | 1151 +++++++++
+ .../cutensor/manifests/feature_1.3.3.json     |   44 +
+ .../cutensor/manifests/feature_1.4.0.json     |   44 +
+ .../cutensor/manifests/feature_1.5.0.json     |   44 +
+ .../cutensor/manifests/feature_1.6.2.json     |   44 +
+ .../cutensor/manifests/feature_1.7.0.json     |   44 +
+ .../cutensor/manifests/redistrib_1.3.3.json   |   32 +
+ .../cutensor/manifests/redistrib_1.4.0.json   |   32 +
+ .../cutensor/manifests/redistrib_1.5.0.json   |   32 +
+ .../cutensor/manifests/redistrib_1.6.2.json   |   32 +
+ .../cutensor/manifests/redistrib_1.7.0.json   |   32 +
+ 42 files changed, 19640 insertions(+), 22200 deletions(-)
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.4.4.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.5.2.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.6.2.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.7.0.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.8.0.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_12.0.1.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_12.1.1.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_12.2.0.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.4.4.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.5.2.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.6.2.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.7.0.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.8.0.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.0.1.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.1.1.json
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.2.0.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_11.4.4.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_11.5.2.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_11.6.2.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_11.7.1.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_11.8.0.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_12.0.1.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_12.1.1.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_12.2.2.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_11.4.4.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_11.5.2.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_11.6.2.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_11.7.1.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_11.8.0.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_12.0.1.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_12.1.1.json
+ create mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_12.2.2.json
+ create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/feature_1.3.3.json
+ create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/feature_1.4.0.json
+ create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/feature_1.5.0.json
+ create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/feature_1.6.2.json
+ create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/feature_1.7.0.json
+ create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.3.3.json
+ create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.4.0.json
+ create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.5.0.json
+ create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.6.2.json
+ create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.7.0.json
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 1321988 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.4.4.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.4.4.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.5.2.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.5.2.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.6.2.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.6.2.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.7.0.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.7.0.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.8.0.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.8.0.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_12.0.1.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_12.0.1.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_12.1.1.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_12.1.1.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_12.2.0.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_12.2.0.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.4.4.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.4.4.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.5.2.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.5.2.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.6.2.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.6.2.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.7.0.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.7.0.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.8.0.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.8.0.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.0.1.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.0.1.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.1.1.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.1.1.json
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.2.0.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.2.0.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_11.4.4.json b/pkgs/development/cuda-modules/cuda/manifests/feature_11.4.4.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_11.5.2.json b/pkgs/development/cuda-modules/cuda/manifests/feature_11.5.2.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_11.6.2.json b/pkgs/development/cuda-modules/cuda/manifests/feature_11.6.2.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_11.7.1.json b/pkgs/development/cuda-modules/cuda/manifests/feature_11.7.1.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_11.8.0.json b/pkgs/development/cuda-modules/cuda/manifests/feature_11.8.0.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_12.0.1.json b/pkgs/development/cuda-modules/cuda/manifests/feature_12.0.1.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_12.1.1.json b/pkgs/development/cuda-modules/cuda/manifests/feature_12.1.1.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_12.2.2.json b/pkgs/development/cuda-modules/cuda/manifests/feature_12.2.2.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.4.4.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.4.4.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.5.2.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.5.2.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.6.2.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.6.2.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.7.1.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.7.1.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.8.0.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_11.8.0.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.0.1.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.0.1.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.1.1.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.1.1.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.2.2.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.2.2.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/feature_1.3.3.json b/pkgs/development/cuda-modules/cutensor/manifests/feature_1.3.3.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/feature_1.4.0.json b/pkgs/development/cuda-modules/cutensor/manifests/feature_1.4.0.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/feature_1.5.0.json b/pkgs/development/cuda-modules/cutensor/manifests/feature_1.5.0.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/feature_1.6.2.json b/pkgs/development/cuda-modules/cutensor/manifests/feature_1.6.2.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/feature_1.7.0.json b/pkgs/development/cuda-modules/cutensor/manifests/feature_1.7.0.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.3.3.json b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.3.3.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.4.0.json b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.4.0.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.5.0.json b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.5.0.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.6.2.json b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.6.2.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.7.0.json b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_1.7.0.json
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272784
-base-commit: 86106d953af7f0d32679c73733723164a9863de2
+The whole patch: https://github.com/NixOS/nixpkgs/commit/2b3b9474b94e69150a36c44494ee56e9b719bec2.patch

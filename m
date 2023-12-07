@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap: init at unstable-2023-12-06
-Date: Thu, 07 Dec 2023 16:57:25 +0000
-Message-ID: <272596.merged.1701968245@nixpkgs.nixlore.dev>
-In-Reply-To: <272596@nixpkgs.nixlore.dev>
-References: <272596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.39.2 -> 2.40.0
+Date: Thu, 07 Dec 2023 16:58:32 +0000
+Message-ID: <272713.c1845709544@nixpkgs.nixlore.dev>
+In-Reply-To: <272713@nixpkgs.nixlore.dev>
+References: <272713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272596
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272713#issuecomment-1845709544
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42da68c40fb677791c10b1fff8f8febc87bba88e.
+> Just want to call out this issue I created over here [nix-community/home-manager#4744](https://github.com/nix-community/home-manager/issues/4744) as related.
+
+Yep, saw it mentioned in your docs, thank you! I'll create a PR for the home-manager module for the migration.

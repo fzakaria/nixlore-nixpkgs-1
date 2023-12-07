@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flowtime: remove unused dependencies
-Date: Thu, 07 Dec 2023 14:08:39 +0000
-Message-ID: <272124.c1845407025@nixpkgs.nixlore.dev>
-In-Reply-To: <272124@nixpkgs.nixlore.dev>
-References: <272124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Adds support for `aarch64-linux`
+Date: Thu, 07 Dec 2023 14:18:32 +0000
+Message-ID: <272432.merged.1701958712@nixpkgs.nixlore.dev>
+In-Reply-To: <272432@nixpkgs.nixlore.dev>
+References: <272432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272124#issuecomment-1845407025
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272432
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lets add a short comment to that
-```
-# error: incompatible pointer to integer conversion
-broken = stdenv.isDarwin;
-```
+Merged into master as 46e35b98e78b72128a56ed9810dd1a31adcac908.

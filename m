@@ -1,47 +1,57 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] surge-XT: 1.2.0 -> 1.2.3
-Date: Thu, 07 Dec 2023 14:15:47 +0000
-Message-ID: <272690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] surge-XT: 1.2.0 -> 1.2.3
+Date: Thu, 07 Dec 2023 14:15:48 +0000
+Message-ID: <272690.patch.db096f64e9e9@nixpkgs.nixlore.dev>
+In-Reply-To: <272690@nixpkgs.nixlore.dev>
+References: <272690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272690/commits/db096f64e9e9c9e6512c35e3dc00c690f37bfbd9
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/surge-XT/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272690
-base-commit: 449c6fb06be60edd4233bb9fe748a0754df185b1
+diff --git a/pkgs/applications/audio/surge-XT/default.nix b/pkgs/applications/audio/surge-XT/default.nix
+index b10b52e7d1c4..7c36c190128d 100644
+--- a/pkgs/applications/audio/surge-XT/default.nix
++++ b/pkgs/applications/audio/surge-XT/default.nix
+@@ -17,7 +17,7 @@
+ let
+   juce-lv2 = stdenv.mkDerivation {
+     pname = "juce-lv2";
+-    version = "unstable-2022-03-30";
++    version = "unstable-2023-03-04";
+ 
+     # lv2 branch
+     src = fetchFromGitHub {
+@@ -37,14 +37,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "surge-XT";
+-  version = "1.2.0";
++  version = "1.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "surge-synthesizer";
+     repo = "surge";
+     rev = "release_xt_${version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-LRYKkzeEuuRbMmvU3E0pHAnotOd4DyIJ7rTb+fpW0H4=";
++    sha256 = "sha256-DGzdzoCjMGEDltEwlPvLk2tyMVRH1Ql2Iq1ypogw/m0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -64,6 +64,8 @@ stdenv.mkDerivation rec {
+     libXrandr
+   ];
+ 
++  enableParallelBuilding = true;
++
+   cmakeFlags = [
+     "-DJUCE_SUPPORTS_LV2=ON"
+     "-DSURGE_JUCE_PATH=${juce-lv2}"

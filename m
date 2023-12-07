@@ -1,39 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-swift: init at 0.4.0
-Date: Thu, 07 Dec 2023 10:04:33 +0000
-Message-ID: <264725.r1769708143@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 10:04:47 +0000
+Message-ID: <264725.merged.1701943487@nixpkgs.nixlore.dev>
 In-Reply-To: <264725@nixpkgs.nixlore.dev>
 References: <264725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264725#pullrequestreview-1769708143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264725
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 264725` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cargo-swift
-
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] the list of `phases` is not overridden
-- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
-- [x] patches that are remotely available are fetched rather than vendored
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Merged into master as ff449af1527cbaeef1b9c457f9acc10b37ae8856.

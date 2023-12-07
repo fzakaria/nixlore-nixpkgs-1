@@ -1,31 +1,20 @@
-From: "Isidor Zeuner" <nix@quidecco.pl>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ladspa-sdk: fix test when /tmp is not writable
-Date: Thu, 07 Dec 2023 22:00:06 +0000
-Message-ID: <272775.patch.85b501f46df9@nixpkgs.nixlore.dev>
-In-Reply-To: <272775@nixpkgs.nixlore.dev>
-References: <272775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] wasm-bindgen-cli: 0.2.88 -> 0.2.89
+Date: Thu, 07 Dec 2023 22:00:13 +0000
+Message-ID: <272776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272775/commits/85b501f46df9c8dcecfacd6dfed1efdbbfd4cac1
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272776
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ladspa-sdk/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-23.11`, triggered by a label in #271267.
 
-diff --git a/pkgs/applications/audio/ladspa-sdk/default.nix b/pkgs/applications/audio/ladspa-sdk/default.nix
-index 8055683a3fcf..34f7be934c2e 100644
---- a/pkgs/applications/audio/ladspa-sdk/default.nix
-+++ b/pkgs/applications/audio/ladspa-sdk/default.nix
-@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
- 
-   patchPhase = ''
-     sed -i 's@/usr/@$(out)/@g'  Makefile
-+    substituteInPlace Makefile \
-+      --replace /tmp/test.wav $NIX_BUILD_TOP/${sourceRoot}/test.wav
-   '';
- 
-   makeFlags = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272776
+base-commit: a24421da00be9ebfdade97135db98a1fac5173d4

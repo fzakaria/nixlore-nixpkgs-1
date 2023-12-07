@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpi-imager: 1.8.3 -> 1.8.4
-Date: Thu, 07 Dec 2023 11:59:38 +0000
-Message-ID: <272659.patch.78489e052c38@nixpkgs.nixlore.dev>
-In-Reply-To: <272659@nixpkgs.nixlore.dev>
-References: <272659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] wakelan: code predates c99, use -std=c89; fix darwin
+Date: Thu, 07 Dec 2023 12:01:34 +0000
+Message-ID: <272660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272659/commits/78489e052c38e1e18da49532b6a53e33953f46d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272660
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rpi-imager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #272461.
 
-diff --git a/pkgs/tools/misc/rpi-imager/default.nix b/pkgs/tools/misc/rpi-imager/default.nix
-index 455113c45e68..cadea00d9016 100644
---- a/pkgs/tools/misc/rpi-imager/default.nix
-+++ b/pkgs/tools/misc/rpi-imager/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rpi-imager";
--  version = "1.8.3";
-+  version = "1.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = finalAttrs.pname;
-     rev = "refs/tags/v${finalAttrs.version}";
--    sha256 = "sha256-+8jSKYy3w+S7BP7q+K5UYXa8Fp6uNEya47ssYkVCHH4=";
-+    sha256 = "sha256-ZuS/fhPpVlLSdaD+t+qIw6fdEbi7c82X+BxcgWlPntg=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272660
+base-commit: db85fc4f24403a6c9cf6e28e172ae7407766b92d

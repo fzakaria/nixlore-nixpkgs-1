@@ -1,22 +1,15 @@
-From: "UARTman" <UARTman@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
-Date: Thu, 07 Dec 2023 13:40:25 +0000
-Message-ID: <272092.rc1418981582@nixpkgs.nixlore.dev>
-In-Reply-To: <272092.rc1418016529@nixpkgs.nixlore.dev>
-References: <272092@nixpkgs.nixlore.dev> <272092.rc1418016529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.warpinator: 1.6.4 -> 1.8.1
+Date: Thu, 07 Dec 2023 13:43:22 +0000
+Message-ID: <272484.merged.1701956602@nixpkgs.nixlore.dev>
+In-Reply-To: <272484@nixpkgs.nixlore.dev>
+References: <272484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#discussion_r1418981582
-X-GitHub-Login: UARTman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272484
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8974,6 +8974,8 @@ with pkgs;
->  
->    gtdialog = callPackage ../development/libraries/gtdialog { };
->  
-> +  gtkclipblock = callPackage ../tools/misc/gtkclipblock { stdenv = gcc13Stdenv; };
-
-Done.
+Merged into master as 13e6786d2fbcde9aa64e1878c3c74e491a7d5881.

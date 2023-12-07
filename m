@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greetd: create cache dir for tuigreet
-Date: Thu, 07 Dec 2023 09:04:42 +0000
-Message-ID: <268497.c1844953902@nixpkgs.nixlore.dev>
-In-Reply-To: <268497@nixpkgs.nixlore.dev>
-References: <268497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/65] default-gcc-version: 12 -> 13 if !isDarwin && !isAarch64
+Date: Thu, 07 Dec 2023 09:11:37 +0000
+Message-ID: <268097.merged.1701940297@nixpkgs.nixlore.dev>
+In-Reply-To: <268097@nixpkgs.nixlore.dev>
+References: <268097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268497#issuecomment-1844953902
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #272631
+Merged into staging as 59048500b27505ef81b13bc0716a2822be616b4e.

@@ -1,40 +1,44 @@
-From: "happysalada" <raphael@megzari.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] unstructured-api: 0.0.57 -> 0.0.59
-Date: Thu, 07 Dec 2023 09:52:22 +0000
-Message-ID: <272643.patch.095a498eb5ea@nixpkgs.nixlore.dev>
-In-Reply-To: <272643@nixpkgs.nixlore.dev>
-References: <272643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wavebox: 10.119.8-2 -> 10.120.10-2
+Date: Thu, 07 Dec 2023 09:53:35 +0000
+Message-ID: <272644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272643/commits/095a498eb5ea62b2f66901b3677038803d3418d5
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272644
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/unstructured-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/unstructured-api/default.nix b/pkgs/servers/unstructured-api/default.nix
-index 7fb028de5fc9..a2f32b9418b0 100644
---- a/pkgs/servers/unstructured-api/default.nix
-+++ b/pkgs/servers/unstructured-api/default.nix
-@@ -21,7 +21,7 @@ let
-     safetensors
-     uvicorn
-   ] ++ packages.unstructured.optional-dependencies.local-inference);
--  version = "0.0.57";
-+  version = "0.0.59";
-   unstructured_api_nltk_data = symlinkJoin {
-     name = "unstructured_api_nltk_data";
- 
-@@ -35,7 +35,7 @@ in stdenvNoCC.mkDerivation {
-     owner = "Unstructured-IO";
-     repo = "unstructured-api";
-     rev = version;
--    hash = "sha256-FdRrGqF1cJImFVNs/tZo1457f9yhhpwxGGmpAdZUWso=";
-+    hash = "sha256-AYccSOPY3tW6ho1SNSYYDhKJXKtE3sUaT4g1toOfHSw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+New upstream release based on Chromium 120.0.6099.62.
+
+- https://wavebox.io/blog/version-10-120-10-released/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272644
+base-commit: 109cce41553293234a302a6c5549c5bb00cc259c

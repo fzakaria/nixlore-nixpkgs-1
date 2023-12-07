@@ -1,41 +1,82 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emilua: 0.4.3 -> 0.5.1
-Date: Thu, 07 Dec 2023 19:42:24 +0000
-Message-ID: <272748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emilua: 0.4.3 -> 0.5.1
+Date: Thu, 07 Dec 2023 19:42:25 +0000
+Message-ID: <272748.patch.7df084e92593@nixpkgs.nixlore.dev>
+In-Reply-To: <272748@nixpkgs.nixlore.dev>
+References: <272748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272748/commits/7df084e92593817c73863f15ea1962492f327ed4
 X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-version update
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/272748
-base-commit: 43b086d53492c3fdcbc6128132d5e88fa7f71576
+ pkgs/development/interpreters/emilua/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
+index a938d19736ec..f1ab50951df4 100644
+--- a/pkgs/development/interpreters/emilua/default.nix
++++ b/pkgs/development/interpreters/emilua/default.nix
+@@ -7,7 +7,6 @@
+ , re2c
+ , gperf
+ , gawk
+-, xxd
+ , pkg-config
+ , boost182
+ , fmt
+@@ -18,6 +17,8 @@
+ , libcap
+ , liburing
+ , openssl
++, cereal
++, cmake
+ , asciidoctor
+ }:
+ 
+@@ -40,13 +41,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "emilua";
+-  version = "0.4.3";
++  version = "0.5.1";
+ 
+   src = fetchFromGitLab {
+       owner = "emilua";
+       repo = "emilua";
+       rev = "v${version}";
+-      hash = "sha256-vZITPQ1qUHhw24c0HKdR6VenviOc6JizQQ8w7K94irc=";
++      hash = "sha256-5NzxZHdQGw3qLEzW/mv1sLCuqehn5pjUYkCna4PUzDQ=";
+   };
+ 
+   buildInputs = [
+@@ -59,16 +60,17 @@ stdenv.mkDerivation rec {
+     libcap
+     liburing
+     openssl
++    cereal
+   ];
+ 
+   nativeBuildInputs = [
+     re2c
+     gperf
+     gawk
+-    xxd
+     pkg-config
+     asciidoctor
+     meson
++    cmake
+     ninja
+   ];
+ 
+@@ -84,7 +86,6 @@ stdenv.mkDerivation rec {
+     "-Denable_http=true"
+     "-Denable_file_io=true"
+     "-Denable_io_uring=true"
+-    "-Denable_linux_namespaces=true"
+     "-Denable_tests=true"
+     "-Denable_manpages=true"
+   ];

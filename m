@@ -1,36 +1,19 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/jenkins: set StateDirectory if home is /var/lib/jenkins
-Date: Thu, 07 Dec 2023 13:09:52 +0000
-Message-ID: <272679.patch.70808d0217b2@nixpkgs.nixlore.dev>
-In-Reply-To: <272679@nixpkgs.nixlore.dev>
-References: <272679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdenlive: Use ffmpeg-full for mlt
+Date: Thu, 07 Dec 2023 13:10:18 +0000
+Message-ID: <272656.r1770097396@nixpkgs.nixlore.dev>
+In-Reply-To: <272656@nixpkgs.nixlore.dev>
+References: <272656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272679/commits/70808d0217b2860d3f5bf2d662fff8667433ba91
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272656#pullrequestreview-1770097396
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will cause systemd to chown /var/lib/jenkins to the user that
-the jenkins systemd service runs as, fixing permission issues when
-mounting /var/lib/jenkins from another data volume.
+Approved.
 
-It uses the same logic that garage is using, too, checking for the
-prefix.
----
- .../modules/services/continuous-integration/jenkins/default.nix  | 1 +
- 1 file changed, 1 insertion(+)
+I can confirm that this makes the option available and rendering to AV1 works.
 
-diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
-index e96743784e04..d69cf4587aab 100644
---- a/nixos/modules/services/continuous-integration/jenkins/default.nix
-+++ b/nixos/modules/services/continuous-integration/jenkins/default.nix
-@@ -236,6 +236,7 @@ in {
- 
-       serviceConfig = {
-         User = cfg.user;
-+        StateDirectory = mkIf (hasPrefix "/var/lib/jenkins" cfg.home) "jenkins";
-       };
-     };
-   };
+Reviewed-by: kevincox <kevincox@users.noreply.github.com>

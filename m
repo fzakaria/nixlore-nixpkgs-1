@@ -1,41 +1,20 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastgron: 0.7.0 -> 0.7.7
-Date: Thu, 07 Dec 2023 06:24:19 +0000
-Message-ID: <272612.patch.e55fb6aab2ba@nixpkgs.nixlore.dev>
-In-Reply-To: <272612@nixpkgs.nixlore.dev>
-References: <272612@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/4]_[Backport_release-23.11]_mozillavpn:_2.16.1_?= =?utf-8?q?=E2=86=92_2.19.0?=
+Date: Thu, 07 Dec 2023 06:28:43 +0000
+Message-ID: <272613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272612/commits/e55fb6aab2bab00c807b5dcb687d446743a74b40
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272613
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adamritter/fastgron/compare/v0.7.0...v0.7.7
+Bot-based backport to `release-23.11`, triggered by a label in #258960.
 
-Changelog: https://github.com/adamritter/fastgron/releases/tag/v0.7.7
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/tools/fastgron/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/fastgron/default.nix b/pkgs/development/tools/fastgron/default.nix
-index 77c09fef99f3..3e30d87d0dde 100644
---- a/pkgs/development/tools/fastgron/default.nix
-+++ b/pkgs/development/tools/fastgron/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastgron";
--  version = "0.7.0";
-+  version = "0.7.7";
- 
-   src = fetchFromGitHub {
-     owner = "adamritter";
-     repo = "fastgron";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-IBs6oC+dbssAkUGk84vXteSlO6j88LZlmlmcV77M2YM=";
-+    hash = "sha256-dAfFSQ/UbAovQQr5AnCsyQtq1JkdQjvlG/SbuFnTx0E=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/272613
+base-commit: 1ed863a65c91f77e027955818bf6679f4c966320

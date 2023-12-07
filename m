@@ -1,15 +1,15 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: add libGL.so.1 to vscode executable
-Date: Thu, 07 Dec 2023 01:01:43 +0000
-Message-ID: <272028.c1843963340@nixpkgs.nixlore.dev>
-In-Reply-To: <272028@nixpkgs.nixlore.dev>
-References: <272028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2023/12/02 major updates (python312Packages, pythonRuntimeDepsCheckHook)
+Date: Thu, 07 Dec 2023 01:04:05 +0000
+Message-ID: <271586.c1843965299@nixpkgs.nixlore.dev>
+In-Reply-To: <271586@nixpkgs.nixlore.dev>
+References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272028#issuecomment-1843963340
-X-GitHub-Login: lorenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586#issuecomment-1843965299
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, `--add-needed ${libglvnd}/lib/libEGL.so.1`
+Latest eval report: https://shells.darmstadt.ccc.de/~hexa/64.html

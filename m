@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `pkgs.emacsPackages.nongnuDevelPackages`
-Date: Thu, 07 Dec 2023 08:04:50 +0000
-Message-ID: <272051.c1844852477@nixpkgs.nixlore.dev>
-In-Reply-To: <272051@nixpkgs.nixlore.dev>
-References: <272051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radiotray-ng: add libsoup_3 and glib-networking; fix runtime
+Date: Thu, 07 Dec 2023 08:07:44 +0000
+Message-ID: <271975.merged.1701936464@nixpkgs.nixlore.dev>
+In-Reply-To: <271975@nixpkgs.nixlore.dev>
+References: <271975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272051#issuecomment-1844852477
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271975
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the same about the others.
+Merged into master as ea6c4c1d97ac481299289337e03d11b5a0b25adf.

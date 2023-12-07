@@ -1,27 +1,15 @@
-From: "nzbr" <nzbr@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xstow: 1.1.0 -> 1.1.1
-Date: Thu, 07 Dec 2023 01:29:29 +0000
-Message-ID: <272377.rc1418188723@nixpkgs.nixlore.dev>
-In-Reply-To: <272377.rc1417191032@nixpkgs.nixlore.dev>
-References: <272377@nixpkgs.nixlore.dev> <272377.rc1417191032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] samba: fix cross compilation
+Date: Thu, 07 Dec 2023 01:30:19 +0000
+Message-ID: <272196.c1843989147@nixpkgs.nixlore.dev>
+In-Reply-To: <272196@nixpkgs.nixlore.dev>
+References: <272196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272377#discussion_r1418188723
-X-GitHub-Login: nzbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272196#issuecomment-1843989147
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/xstow/default.nix b/pkgs/tools/misc/xstow/default.nix
-> @@ -23,11 +32,11 @@ stdenv.mkDerivation rec {
-> [...]
->    meta = with lib; {
-> -    broken = stdenv.isDarwin;
->      description = "A replacement of GNU Stow written in C++";
-> -    homepage = "https://xstow.sourceforge.net";
-> +    homepage = "https://github.com/majorkingleo/xstow";
->      license = licenses.gpl2Only;
->      maintainers = with maintainers; [ nzbr ];
-> +    broken = stdenv.isDarwin;
-
-It was marked as broken in #173671, but I unfortunately don't have a mac to find out what exactly the problem is
+Fixes `samba` cross-compilation to `armv7l-linux` for me when applied on 23.11.

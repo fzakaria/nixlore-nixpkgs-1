@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enscript: use system getopt for all builds; fix darwin
-Date: Thu, 07 Dec 2023 03:36:59 +0000
-Message-ID: <271830.rc1418269088@nixpkgs.nixlore.dev>
-In-Reply-To: <271830.rc1417978421@nixpkgs.nixlore.dev>
-References: <271830@nixpkgs.nixlore.dev> <271830.rc1417978421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qMasterPassword: 1.2.4 -> 2.0
+Date: Thu, 07 Dec 2023 03:40:37 +0000
+Message-ID: <271652.rc1418271901@nixpkgs.nixlore.dev>
+In-Reply-To: <271652.patch.71ae5a5023ed@nixpkgs.nixlore.dev>
+References: <271652@nixpkgs.nixlore.dev> <271652.patch.71ae5a5023ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271830#discussion_r1418269088
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271652#discussion_r1418271901
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/enscript/0001-use-system-getopt.patch b/pkgs/tools/text/enscript/0001-use-system-getopt.patch
-> @@ -0,0 +1,1412 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -40950,7 +40950,12 @@ with pkgs;
 > [...]
-> ++noinst_HEADERS = regex.h xalloc.h
-> + EXTRA_DIST = ChangeLog.old strerror.c memmove.c memcpy.c strtol.c	\
-> + 	strtoul.c gettext.h
+>  
+> -  qMasterPassword = libsForQt5.callPackage ../applications/misc/qMasterPassword { };
+> +  qMasterPassword = qt6Packages.callPackage ../applications/misc/qMasterPassword { };
 > +
-> +diff --git a/compat/getopt.c b/compat/getopt.c
-> +deleted file mode 100644
-> +index 752f28a..0000000
-> +--- a/compat/getopt.c
+> +  qMasterPassword-wayland = qt6Packages.callPackage ../applications/misc/qMasterPassword {
+> +    x11Support = false;
+> +    waylandSupport = true;
+> +  };
 
-i disagree but changed the code to just remove the conflicting header in the postPatch. that seems like the simplest option that i hope will satisfy everyone.
+Please split this into a separate commit: `qMasterPassword-wayland: init at ...`

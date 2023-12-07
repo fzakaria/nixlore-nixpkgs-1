@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] added candy-icons icon package
-Date: Thu, 07 Dec 2023 05:23:43 +0000
-Message-ID: <264047.rc1418378732@nixpkgs.nixlore.dev>
-In-Reply-To: <264047.rc1382338978@nixpkgs.nixlore.dev>
-References: <264047@nixpkgs.nixlore.dev> <264047.rc1382338978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: fix IDs and update github handles
+Date: Thu, 07 Dec 2023 07:39:18 +0000
+Message-ID: <264035.merged.1701934758@nixpkgs.nixlore.dev>
+In-Reply-To: <264035@nixpkgs.nixlore.dev>
+References: <264035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264047#discussion_r1418378732
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264035
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/candy-icons/default.nix b/pkgs/data/icons/candy-icons/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +stdenvNoCC.mkDerivation {
-> +  pname = "candy-icons";
-> +  version = "0.6.8";
-> +
-> +  nativeBuildInputs = [ gtk3 ];
-> +
-> +  src = fetchzip {
-> +    url = "https://github.com/EliverLara/candy-icons/archive/37b4566b4bfcdad99131a236ef1fc74db89a302e.zip";
-
-Yes, I think it should be marked as unstable.
+Merged into master as 4ce1a2ab6fb9494914a2d696aa3a848027cd394d.

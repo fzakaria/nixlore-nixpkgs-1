@@ -1,22 +1,19 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.ddterm: fix gjs path
-Date: Thu, 07 Dec 2023 00:00:31 +0000
-Message-ID: <272555.rc1418140930@nixpkgs.nixlore.dev>
-In-Reply-To: <272555.rc1418038643@nixpkgs.nixlore.dev>
-References: <272555@nixpkgs.nixlore.dev> <272555.rc1418038643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitkraken: 9.9.2 -> 9.10.0
+Date: Thu, 07 Dec 2023 00:16:23 +0000
+Message-ID: <272139.c1843924854@nixpkgs.nixlore.dev>
+In-Reply-To: <272139@nixpkgs.nixlore.dev>
+References: <272139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272555#discussion_r1418140930
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272139#issuecomment-1843924854
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-> @@ -49,6 +49,7 @@ super: lib.trivial.pipe super [
->      nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
->      buildInputs = [ vte ];
->      postFixup = ''
-> +      substituteInPlace "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm" --replace "gjs" "${gjs}/bin/gjs"
+> it should be possible to patch gitkranen so that it always uses git from nixpkgs
 
-Oh I didn't know that, thanks
+That would be so great. I’m not at all an expert in nix software packaging, but I did try to mess with the `installPhase` to link the `git` binary from nixpkgs to the bundled `git` binary of Gitkraken (located under `share/resources/app.asar.unpacked/git/bin/git`) without success, I always get a `Permission denied` error. The files belong to `root`, and it seems that the user is `nixbld` in this phase.
+
+Not sure how to do that. Did you have something particular in mind?

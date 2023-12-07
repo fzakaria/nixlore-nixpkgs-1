@@ -1,57 +1,80 @@
 From: "unclamped" <clear6860@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libvibrant: init at 2100c09
-Date: Thu, 07 Dec 2023 00:32:06 +0000
-Message-ID: <272579.patch.0906f092402a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vibrantLinux: init at 2.1.10
+Date: Thu, 07 Dec 2023 00:32:07 +0000
+Message-ID: <272579.patch.2d5fcca24d1b@nixpkgs.nixlore.dev>
 In-Reply-To: <272579@nixpkgs.nixlore.dev>
 References: <272579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272579/commits/0906f092402a1636f225a83ad0590a9401664c99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272579/commits/2d5fcca24d1b2a559fb977b0706c5dfa29ce56a5
 X-GitHub-Login: unclamped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libvibrant/package.nix | 32 ++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/li/libvibrant/package.nix
+ pkgs/by-name/vi/vibrantlinux/package.nix | 55 ++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/vi/vibrantlinux/package.nix
 
-diff --git a/pkgs/by-name/li/libvibrant/package.nix b/pkgs/by-name/li/libvibrant/package.nix
+diff --git a/pkgs/by-name/vi/vibrantlinux/package.nix b/pkgs/by-name/vi/vibrantlinux/package.nix
 new file mode 100644
-index 000000000000..f9802bddafa8
+index 000000000000..d15031b3651d
 --- /dev/null
-+++ b/pkgs/by-name/li/libvibrant/package.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/vi/vibrantlinux/package.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, cmake
++, qt5
 +, makeWrapper
++, libvibrant
 +, libX11
 +, libXrandr
++, libxcb
 +, linuxPackages
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libvibrant";
-+  version = "2100c09";
++  pname = "vibrantLinux";
++  version = "2.1.10";
 +
 +  src = fetchFromGitHub {
 +    owner = "libvibrant";
-+    repo = "libvibrant";
++    repo = "vibrantLinux";
 +    rev = version;
-+    hash = "sha256-nVODwP/PQgYBTHnSplgrkdNOLsF7N+vZ8iPL7gArVNY=";
++    hash = "sha256-rvJiVId6221hTrfEIvVO9HTMhaZ6KY44Bu3a5MinPHI=";
 +  };
 +
-+  buildInputs = [ libX11 libXrandr linuxPackages.nvidia_x11.settings.libXNVCtrl ];
-+  nativeBuildInputs = [ cmake makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++  ] ++ (with qt5; [
++    qmake
++    wrapQtAppsHook
++  ]);
++
++  buildInputs = [
++    libX11
++    libXrandr
++    libxcb
++    libvibrant
++    linuxPackages.nvidia_x11.settings.libXNVCtrl
++  ] ++ (with qt5; [
++    qtbase
++    qttools
++  ]);
++
++  postPatch = ''
++    substituteInPlace vibrantLinux.pro \
++      --replace '$$(PREFIX)' '$$PREFIX'
++  '';
 +
 +  meta = with lib; {
-+    description = "A simple library to adjust color saturation of X11 outputs";
-+    homepage = "https://github.com/libvibrant/libvibrant";
++    description = "A tool to automate managing your screen's saturation depending on what programs are running";
++    homepage = "https://github.com/libvibrant/vibrantLinux";
 +    license = licenses.mit;
++    maintainers = with maintainers; [ unclamped ];
 +    platforms = platforms.linux;
-+    mainProgram = "vibrant-cli";
++    mainProgram = "vibrantLinux";
 +  };
 +}

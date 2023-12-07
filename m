@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: add libGL.so.1 to vscode executable
-Date: Thu, 07 Dec 2023 22:23:00 +0000
-Message-ID: <272028.c1846201027@nixpkgs.nixlore.dev>
-In-Reply-To: <272028@nixpkgs.nixlore.dev>
-References: <272028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatoolkit: Replace vendored Qt plugins with symlinks
+Date: Thu, 07 Dec 2023 22:25:12 +0000
+Message-ID: <271923.c1846203226@nixpkgs.nixlore.dev>
+In-Reply-To: <271923@nixpkgs.nixlore.dev>
+References: <271923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272028#issuecomment-1846201027
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271923#issuecomment-1846203226
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #272780
+> @graham33 sorry about the merge conflicts! I just merged #256324.
+> 
+> The file you'll want to edit now is https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/cuda-modules/cudatoolkit/default.nix.
+
+Should be sorted now, hopefully!

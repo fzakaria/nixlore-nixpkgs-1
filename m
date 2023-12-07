@@ -1,32 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.boolByOr: init
-Date: Thu, 07 Dec 2023 23:05:59 +0000
-Message-ID: <272764.rc1419751726@nixpkgs.nixlore.dev>
-In-Reply-To: <272764.patch.8d3978c14935@nixpkgs.nixlore.dev>
-References: <272764@nixpkgs.nixlore.dev> <272764.patch.8d3978c14935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] default-gcc-version: 12 -> 13 if stdenv.isAarch64
+Date: Thu, 07 Dec 2023 23:06:25 +0000
+Message-ID: <272674.c1846242641@nixpkgs.nixlore.dev>
+In-Reply-To: <272674@nixpkgs.nixlore.dev>
+References: <272674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272764#discussion_r1419751726
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272674#issuecomment-1846242641
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -275,6 +275,22 @@ rec {
-> [...]
-> +      description = "boolean (any)";
-> +      descriptionClass = "noun";
-> +      check = isBool;
-> +      merge = loc: defs:
-> +        foldl'
-> +          (result: def:
-> +            # We don't need to worry about ||'s short-circuit behavior influencing strictness,
-> +            # because def.value is always evaluated before anyways
+> https://gcc.gnu.org/bugzilla/show_bug.cgi?id=110280 (fixed in GCC 13.2.1, 14.0)
 
-```suggestion
-            # Under the assumption that .check always runs before merge, we can assume that all defs.*.value
-            # have been forced, and therefore we assume we don't introduce order-dependent strictness here
-```
+Looks like GCC 13.2.1 isn't released yet? https://gcc.gnu.org/gcc-13/
 
-Yes we need to worry. Don't take any of this for granted, e.g. we might make types first class.
+If you know which commit fixed it we could cherry-pick that.

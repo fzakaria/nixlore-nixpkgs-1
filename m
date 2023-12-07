@@ -1,49 +1,43 @@
-From: "wkordalski" <wkordalski@users.noreply.github.com>
+From: "Wojciech Kordalski" <wkordalski@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lapce: pass correct version during lapce compilation
-Date: Thu, 07 Dec 2023 22:28:51 +0000
-Message-ID: <272782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lapce: fix derivation so that Lapce detects its version correctly
+Date: Thu, 07 Dec 2023 22:28:52 +0000
+Message-ID: <272782.patch.aecf87df1c07@nixpkgs.nixlore.dev>
+In-Reply-To: <272782@nixpkgs.nixlore.dev>
+References: <272782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272782/commits/aecf87df1c074249329b2753891ad45c4d19d9d0
 X-GitHub-Login: wkordalski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The build process of Lapce detects Lapce version
+being built by reading `RELEASE_TAG_NAME`
+environment variable.
 
-Does fix described in [this issue comment](https://github.com/NixOS/nixpkgs/issues/272771#issue-2031569405).
+It is then used, e.g., to download proper version
+of `lapce-proxy` during remote development.
 
-## Things done
+This commit sets this environment variable in
+Lapce derivation.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Nick Cao <nickcao@nichi.co>
 ---
+ pkgs/applications/editors/lapce/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272782
-base-commit: 016851b51f31ec4edd5feaa52179f7bd82f70bf4
+diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
+index 6b955bdb180b..e65d557fac83 100644
+--- a/pkgs/applications/editors/lapce/default.nix
++++ b/pkgs/applications/editors/lapce/default.nix
+@@ -97,6 +97,9 @@ rustPlatform.buildRustPackage rec {
+   # Get openssl-sys to use pkg-config
+   OPENSSL_NO_VENDOR = 1;
+ 
++  # This variable is read by build script, so that Lapce editor knows its version
++  env.RELEASE_TAG_NAME = "v${version}";
++
+   buildInputs = [
+     glib
+     gtk3

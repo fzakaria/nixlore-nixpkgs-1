@@ -1,15 +1,15 @@
-From: "anilanar" <anilanar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: add libGL.so.1 to vscode executable
-Date: Thu, 07 Dec 2023 00:47:46 +0000
-Message-ID: <272028.c1843951347@nixpkgs.nixlore.dev>
-In-Reply-To: <272028@nixpkgs.nixlore.dev>
-References: <272028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.olefile: 0.46 -> 0.47
+Date: Thu, 07 Dec 2023 00:50:41 +0000
+Message-ID: <271827.c1843953788@nixpkgs.nixlore.dev>
+In-Reply-To: <271827@nixpkgs.nixlore.dev>
+References: <271827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272028#issuecomment-1843951347
-X-GitHub-Login: anilanar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271827#issuecomment-1843953788
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lorenz Do you mean wayland needs a `--add-needed ${libglvnd}/lib/libEGL.so` ?
+Part of #271586

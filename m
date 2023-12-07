@@ -1,61 +1,47 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse: 23.10.3.5 -> 23.11.1.2711
-Date: Thu, 07 Dec 2023 12:10:22 +0000
-Message-ID: <272662.patch.93140287fc35@nixpkgs.nixlore.dev>
-In-Reply-To: <272662@nixpkgs.nixlore.dev>
-References: <272662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netpbm: 11.4.4 -> 11.4.5
+Date: Thu, 07 Dec 2023 12:12:18 +0000
+Message-ID: <272663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272662/commits/93140287fc3589edb45beb21349f6f7c060f6c40
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272663
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/clickhouse/default.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-index 19a0b5e92340..629842669388 100644
---- a/pkgs/servers/clickhouse/default.nix
-+++ b/pkgs/servers/clickhouse/default.nix
-@@ -28,7 +28,7 @@ let
-     else llvmPackages.stdenv).mkDerivation;
- in mkDerivation rec {
-   pname = "clickhouse";
--  version = "23.10.3.5";
-+  version = "23.11.1.2711";
- 
-   src = fetchFromGitHub rec {
-     owner = "ClickHouse";
-@@ -36,7 +36,7 @@ in mkDerivation rec {
-     rev = "v${version}-stable";
-     fetchSubmodules = true;
-     name = "clickhouse-${rev}.tar.gz";
--    hash = "sha256-H3nIhBydLBxSesGrvqmwHmBoQGCGQlWgVVUudKLLkIY=";
-+    hash = "sha256-xRg9NzUkjTbR2Lp6DgDzcUp2Hrc4sfgkot7KxPw2Uy8=";
-     postFetch = ''
-       # delete files that make the source too big
-       rm -rf $out/contrib/llvm-project/llvm/test
-@@ -61,6 +61,20 @@ in mkDerivation rec {
-     '';
-   };
- 
-+  patches = [
-+    # They updated the Cargo.toml without updating the Cargo.lock :/
-+    (fetchpatch {
-+      url = "https://github.com/ClickHouse/ClickHouse/commit/bccd33932b5fe17ced2dc2f27813da0b1c034afa.patch";
-+      revert = true;
-+      hash = "sha256-4idwr+G8WGuT/VILKtDIJIvbCvi6pZokJFze4dP6ExE=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/ClickHouse/ClickHouse/commit/b6bd5ecb199ef8a10e3008a4ea3d96087db8a8c1.patch";
-+      revert = true;
-+      hash = "sha256-nbb/GV2qWEZ+BEfT6/9//yZf4VWdhOdJCI3PLeh6o0M=";
-+    })
-+  ];
-+
-   strictDeps = true;
-   nativeBuildInputs = [
-     cmake
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272663
+base-commit: 4a609ec5d195ed770a1b30fa49ba19a0947cd819

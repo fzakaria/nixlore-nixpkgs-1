@@ -1,43 +1,39 @@
-From: "pks-t" <pks-t@users.noreply.github.com>
+From: "Patrick Steinhardt" <ps@pks.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kodiPackages.netflix: 1.22.3 -> 1.23.1
-Date: Thu, 07 Dec 2023 18:51:03 +0000
-Message-ID: <272739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kodiPackages.netflix: 1.22.3 -> 1.23.0
+Date: Thu, 07 Dec 2023 18:51:04 +0000
+Message-ID: <272739.patch.8106e2d74e8b@nixpkgs.nixlore.dev>
+In-Reply-To: <272739@nixpkgs.nixlore.dev>
+References: <272739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272739/commits/8106e2d74e8b476d6588ecfc6b3eb2f0590de15f
 X-GitHub-Login: pks-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/CastagnaIT/plugin.video.netflix/releases/tag/v1.23.0
-https://github.com/CastagnaIT/plugin.video.netflix/releases/tag/v1.23.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/272739
-base-commit: b0437674626647ea3f35862de3565e128a4eff2c
+ pkgs/applications/video/kodi/addons/netflix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/kodi/addons/netflix/default.nix b/pkgs/applications/video/kodi/addons/netflix/default.nix
+index 3352ae4c63d3..a94cdb9d2756 100644
+--- a/pkgs/applications/video/kodi/addons/netflix/default.nix
++++ b/pkgs/applications/video/kodi/addons/netflix/default.nix
+@@ -3,13 +3,13 @@
+ buildKodiAddon rec {
+   pname = "netflix";
+   namespace = "plugin.video.netflix";
+-  version = "1.22.3";
++  version = "1.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "CastagnaIT";
+     repo = namespace;
+     rev = "v${version}";
+-    sha256 = "sha256-8NGj8n1p8euqYYdPDSeFh2ZE9lly5ThSmg69yXY3Te8=";
++    sha256 = "sha256-hMGL1DojtSFOV6dX7MC+68aXnN+DEDieQN7GJBbGiZM=";
+   };
+ 
+   propagatedBuildInputs = [

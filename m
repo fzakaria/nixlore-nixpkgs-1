@@ -1,41 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.wn: disable on unsupported Python releases
-Date: Thu, 07 Dec 2023 07:03:12 +0000
-Message-ID: <272616.patch.b39187d6dada@nixpkgs.nixlore.dev>
-In-Reply-To: <272616@nixpkgs.nixlore.dev>
-References: <272616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/caddy: use caddyfile adapter by default with explicit configFile
+Date: Thu, 07 Dec 2023 07:08:06 +0000
+Message-ID: <272617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272616/commits/b39187d6dadaeb511cbb0fbdd087188fc17ed877
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272617
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wn/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #272542.
 
-diff --git a/pkgs/development/python-modules/wn/default.nix b/pkgs/development/python-modules/wn/default.nix
-index 1e0cb595d06d..5b020a58d393 100644
---- a/pkgs/development/python-modules/wn/default.nix
-+++ b/pkgs/development/python-modules/wn/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , pytestCheckHook
-+, pythonOlder
- , flit-core
- , requests
- , tomli
-@@ -10,7 +11,9 @@
- buildPythonPackage rec {
-   pname = "wn";
-   version = "0.9.5";
--  format = "pyproject";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272617
+base-commit: 1ed863a65c91f77e027955818bf6679f4c966320

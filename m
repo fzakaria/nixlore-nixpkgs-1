@@ -1,49 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ajaxbits" <ajaxbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.boolByOr: init
-Date: Thu, 07 Dec 2023 23:18:24 +0000
-Message-ID: <272764.rc1419758893@nixpkgs.nixlore.dev>
-In-Reply-To: <272764.patch.8d3978c14935@nixpkgs.nixlore.dev>
-References: <272764@nixpkgs.nixlore.dev> <272764.patch.8d3978c14935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paperless-ngx: 2.0.1 -> 2.1.1
+Date: Thu, 07 Dec 2023 23:21:07 +0000
+Message-ID: <272563.c1846255512@nixpkgs.nixlore.dev>
+In-Reply-To: <272563@nixpkgs.nixlore.dev>
+References: <272563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272764#discussion_r1419758893
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272563#issuecomment-1846255512
+X-GitHub-Login: ajaxbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -275,6 +275,22 @@ rec {
->        merge = mergeEqualOption;
->      };
->  
-> +    anyBool = mkOptionType {
+Ok, I think this is ready for review as it builds nicely on x86_64 linux and tests all pass. There are still compilation errors on aarch64-darwin, but I don't know if I can track down the error in a timely manner. Details [here](https://github.com/NixOS/nixpkgs/pull/272563#discussion_r1419750168). 
 
-Not sure I like `allBool`, which would be for the "and" behavior.
-How about `enableBool`? It corresponds quite well to the typical "enable" scenario where `default = false;` and everyone just sets a default prio `true` if they need it, and duplicates merge happily.
-
-The only name that's "high level" like `anyBool` I can think of now is this one. Maybe it's too high level.
-
-```suggestion
-    enableBool = mkOptionType {
-```
-
-If you don't like it, I think my preferred name would be the opposite of `boolAnd` (but not by a large margin). The pragmatic:
-
-```suggestion
-    boolOr = mkOptionType {
-```
-
-And to dump my last ideas...
-
-The middle ground:
-
-```suggestion
-    boolByOr = mkOptionType {
-```
-
-or the explicit:
-
-```suggestion
-    boolMergedByOr = mkOptionType {
-```
+Let me know if the above issues should block this PR. But in the meantime, I'm marking this ready for review.

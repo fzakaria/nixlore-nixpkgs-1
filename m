@@ -1,31 +1,53 @@
-From: "Jack Wilsdon" <jack.wilsdon@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.ddterm: fix gjs path
-Date: Thu, 07 Dec 2023 11:49:04 +0000
-Message-ID: <272657.patch.6c2f89e0d0a1@nixpkgs.nixlore.dev>
-In-Reply-To: <272657@nixpkgs.nixlore.dev>
-References: <272657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "electron_25: eol"
+Date: Thu, 07 Dec 2023 11:49:08 +0000
+Message-ID: <272658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272657/commits/6c2f89e0d0a17c95fb0809a3a0e13cfcc4d52140
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272658
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ebbfa91857401809e42636fca535877f2587841a)
----
- pkgs/desktops/gnome/extensions/extensionOverrides.nix | 1 +
- 1 file changed, 1 insertion(+)
+This reverts commit 9652f98da0717bbd5a8e1166196e13dd9f7b25b6.
 
-diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-index b3718cbd17f3..abbeb15f7dcd 100644
---- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-+++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-@@ -49,6 +49,7 @@ super: lib.trivial.pipe super [
-     nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
-     buildInputs = [ vte ];
-     postFixup = ''
-+      substituteInPlace "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm" --replace "gjs" "${gjs}/bin/gjs"
-       wrapGApp "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm"
-     '';
-   }))
+## Description of changes
+
+Currently testing locally. This revives the electron desktop application. @dotlambda
+
+Also see this thread https://github.com/NixOS/nixpkgs/pull/271677#discussion_r1417189161
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272658
+base-commit: 03dddf04c5d2a44031c4c66973e08dff1467c4b6

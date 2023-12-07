@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hareThirdParty.hare-compress: init at unstable-2023-10-30
-Date: Thu, 07 Dec 2023 11:14:10 +0000
-Message-ID: <272000.c1845154695@nixpkgs.nixlore.dev>
-In-Reply-To: <272000@nixpkgs.nixlore.dev>
-References: <272000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mikutter: fix build against current glib
+Date: Thu, 07 Dec 2023 11:43:15 +0000
+Message-ID: <271685.c1845195619@nixpkgs.nixlore.dev>
+In-Reply-To: <271685@nixpkgs.nixlore.dev>
+References: <271685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272000#issuecomment-1845154695
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271685#issuecomment-1845195619
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Should I start a PR with these changes in your stead?
+> 
+> If so: Can I assume keeping your commits as-is and linking your work here works for you w.r.t. attribution?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3059
+you can take the changes, no attribution is necessary.

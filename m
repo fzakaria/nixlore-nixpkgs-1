@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.spectral-cube: 0.6.3 -> 0.6.5
-Date: Thu, 07 Dec 2023 14:28:06 +0000
-Message-ID: <272533.merged.1701959286@nixpkgs.nixlore.dev>
-In-Reply-To: <272533@nixpkgs.nixlore.dev>
-References: <272533@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.17.4_=E2=86=92_1.17.5?=
+Date: Thu, 07 Dec 2023 14:29:08 +0000
+Message-ID: <272527.r1770290880@nixpkgs.nixlore.dev>
+In-Reply-To: <272527@nixpkgs.nixlore.dev>
+References: <272527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272527#pullrequestreview-1770290880
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 621f4a90bd7b6d68adfaec3b8759489f47ac5f6d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

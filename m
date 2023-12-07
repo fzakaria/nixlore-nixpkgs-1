@@ -1,46 +1,153 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "Yann Hamdaoui" <yann.hamdaoui@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] auto-patchelf: improve deprecation check by searching all elements
-Date: Thu, 07 Dec 2023 20:03:46 +0000
-Message-ID: <272752.patch.45901c42fc91@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Test __structuredAttrs support in autoPatchelf
+Date: Thu, 07 Dec 2023 20:03:47 +0000
+Message-ID: <272752.patch.00d0418804e9@nixpkgs.nixlore.dev>
 In-Reply-To: <272752@nixpkgs.nixlore.dev>
 References: <272752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752/commits/45901c42fc91c1d1d46a811b9578b4d92da98135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752/commits/00d0418804e96e381d40a07bf784e408c4d206f4
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit adds a test for the newly added support for
+__structuredAttrs in autoPatchelf(hook). It copied a reasonably
+small-closure binary derivation that makes use of autoPatchelf, stripped
+it down for the purpose of the test, and check that autoPatchelf
+correctly set the interpreter and runpath whether __structuredAttrs is
+set to true or not.
 ---
- pkgs/build-support/setup-hooks/auto-patchelf.sh | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/test/auto-patchelf-hook/default.nix |  6 ++
+ pkgs/test/auto-patchelf-hook/package.nix | 96 ++++++++++++++++++++++++
+ pkgs/test/default.nix                    |  2 +
+ 3 files changed, 104 insertions(+)
+ create mode 100644 pkgs/test/auto-patchelf-hook/default.nix
+ create mode 100644 pkgs/test/auto-patchelf-hook/package.nix
 
-diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index 6930fcec9d1d..9f6366b3feae 100644
---- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
-+++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -65,12 +65,17 @@ autoPatchelf() {
-         local patchelfFlagsArray=($patchelfFlags)
-     fi
+diff --git a/pkgs/test/auto-patchelf-hook/default.nix b/pkgs/test/auto-patchelf-hook/default.nix
+new file mode 100644
+index 000000000000..6e05e729fba8
+--- /dev/null
++++ b/pkgs/test/auto-patchelf-hook/default.nix
+@@ -0,0 +1,6 @@
++{ lib, callPackage }:
++
++lib.recurseIntoAttrs {
++  withStructuredAttrs = callPackage ./package.nix { __structuredAttrs = true; };
++  withoutStructuredAttrs = callPackage ./package.nix { __structuredAttrs = false; };
++}
+diff --git a/pkgs/test/auto-patchelf-hook/package.nix b/pkgs/test/auto-patchelf-hook/package.nix
+new file mode 100644
+index 000000000000..be03ee68c039
+--- /dev/null
++++ b/pkgs/test/auto-patchelf-hook/package.nix
+@@ -0,0 +1,96 @@
++# This is a test for autoPatchelfHook. To test it, we just need a simple binary
++# which uses the hook. We took the derivation from tonelib-jam, which sounds
++# like a good candidate with a small closure, and trimmed it down.
++
++{ stdenv
++, lib
++, fetchurl
++, autoPatchelfHook
++, dpkg
++, freetype
++, curl
++# This test checks that the behavior of autoPatchelfHook is correct whether
++# __structuredAttrs
++# (https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-structuredAttrs)
++# is set or not. Hence __structuredAttrs is provided as a parameter.
++, __structuredAttrs
++}:
++
++let runtimeDependencies = [
++  (lib.getLib curl)
++  "/some/dep"
++  "/some/other/dep"
++]
++# A dependency with space only works with __structuredAttrs set to true.
++++ lib.lists.optional __structuredAttrs "/some/dep with space";
++in
++
++stdenv.mkDerivation {
++  name = "auto-patchelf-test";
++
++  src = fetchurl {
++    url = "https://tonelib.net/download/221222/ToneLib-Jam-amd64.deb";
++    sha256 = "sha256-c6At2lRPngQPpE7O+VY/Hsfw+QfIb3COIuHfbqqIEuM=";
++  };
++
++  unpackCmd = ''
++    dpkg -x $curSrc source
++  '';
++
++  nativeBuildInputs = [
++    dpkg
++    autoPatchelfHook
++  ];
++
++  installPhase = ''
++    mv usr $out
++  '';
++
++  buildInputs = [
++    freetype
++  ];
++
++  autoPatchelfIgnoreMissingDeps = [
++    "libGL.so.1"
++    "libasound.so.2"
++  ];
++
++  inherit runtimeDependencies;
++
++  # Additional phase performing the actual test.
++  installCheckPhase =
++    let allDeps = runtimeDependencies ++ [ (lib.getLib freetype) ];
++    in
++    ''
++      local binary="$out/bin/ToneLib-Jam"
++      local interpreter=$(patchelf --print-interpreter $binary)
++      local runpath=$(patchelf --print-rpath $binary)
++      local glibcStorePath="${stdenv.cc.libc}"
++
++      # Check that the glibc path is a prefix of the interpreter. If
++      # autoPatchelfHook ran correctly, the binary should have set the interpreter
++      # to point to the store.
++      echo "[auto-patchelf-hook-test]: Check that the interpreter is in the store"
++      test "''${interpreter#$glibcStorePath}" != "$interpreter"
++
++      readarray -td':' runpathArray < <(echo -n "$runpath")
++
++      echo "[auto-patchelf-hook-test]: Check that the runpath has the right number of entries"
++      test "''${#runpathArray[@]}" -eq ${builtins.toString (builtins.length allDeps)}
++
++      echo "[auto-patchelf-hook-test]: Check that the runpath contains the expected runtime deps"
++    ''
++    + lib.strings.concatStringsSep "\n"
++      (lib.lists.imap0
++        (i: path:
++          let iAsStr = builtins.toString i; in
++          ''
++            echo "[auto-patchelf-hook-test]: Check that entry ${iAsStr} is ${path}"
++            test "''${paths[${iAsStr}]}" = "$path"
++          '')
++        allDeps
++      );
++
++  doInstallCheck = true;
++  inherit __structuredAttrs;
++}
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index 29dc4b5192ec..3aed10deacf2 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -167,4 +167,6 @@ with pkgs;
+   pkgs-lib = recurseIntoAttrs (import ../pkgs-lib/tests { inherit pkgs; });
  
--    if [ "$autoPatchelfIgnoreMissingDeps" == "1" ]; then
--        echo "autoPatchelf: WARNING: setting 'autoPatchelfIgnoreMissingDeps" \
--             "= true;' is deprecated and will be removed in a future release." \
--             "Use 'autoPatchelfIgnoreMissingDeps = [ \"*\" ];' instead." >&2
--        ignoreMissingDepsArray=( "*" )
--    fi
-+    # Check if ignoreMissingDepsArray contains "1" and if so, replace it with
-+    # "*", printing a deprecation warning.
-+    for dep in "${ignoreMissingDepsArray[@]}"; do
-+        if [ "$dep" == "1" ]; then
-+            echo "autoPatchelf: WARNING: setting 'autoPatchelfIgnoreMissingDeps" \
-+                 "= true;' is deprecated and will be removed in a future release." \
-+                 "Use 'autoPatchelfIgnoreMissingDeps = [ \"*\" ];' instead." >&2
-+            ignoreMissingDepsArray=( "*" )
-+            break
-+        fi
-+    done
- 
-     @pythonInterpreter@ @autoPatchelfScript@                            \
-         ${norecurse:+--no-recurse}                                      \
+   nixpkgs-check-by-name = callPackage ./nixpkgs-check-by-name { };
++
++  auto-patchelf-hook = callPackage ./auto-patchelf-hook { };
+ }

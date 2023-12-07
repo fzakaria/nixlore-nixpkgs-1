@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sequencer" <sequencer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimage-run: add libthai
-Date: Thu, 07 Dec 2023 03:28:39 +0000
-Message-ID: <271170.merged.1701919719@nixpkgs.nixlore.dev>
-In-Reply-To: <271170@nixpkgs.nixlore.dev>
-References: <271170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: add shared libs and split llvm
+Date: Thu, 07 Dec 2023 04:13:24 +0000
+Message-ID: <271379.rc1418308485@nixpkgs.nixlore.dev>
+In-Reply-To: <271379.patch.fcab3fbd7127@nixpkgs.nixlore.dev>
+References: <271379@nixpkgs.nixlore.dev> <271379.patch.fcab3fbd7127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271170
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271379#discussion_r1418308485
+X-GitHub-Login: sequencer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c8b681c744b58fb9052e76cc142485a40cc0e07.
+> diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
+> @@ -60,18 +61,21 @@ stdenv.mkDerivation rec {
+> [...]
+> -  installPhase = ''
+> -    runHook preInstall
+> -    mkdir -p $out/bin
+> -    mv bin/{{fir,hls}tool,circt-{as,dis,lsp-server,opt,reduce,translate}} $out/bin
+> -    runHook postInstall
+> -  '';
+> -
+> +  # temporary disable check because we cannot use llvm-lit.
+
+Lit is fixed?

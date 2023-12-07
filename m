@@ -1,51 +1,52 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] auto-patchelf: add support for __structuredAttrs
-Date: Thu, 07 Dec 2023 20:03:44 +0000
-Message-ID: <272752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] auto-patchelf: add support for __structuredAttrs
+Date: Thu, 07 Dec 2023 20:03:45 +0000
+Message-ID: <272752.patch.9faad7fb0b2a@nixpkgs.nixlore.dev>
+In-Reply-To: <272752@nixpkgs.nixlore.dev>
+References: <272752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752/commits/9faad7fb0b2a3a20aa0632573e78af02ff928f29
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As discovered in #256324, `autoPatchelf` doesn't work correctly when `__structuredAttrs` is true. This patch fixes that.
-
-This PR is tagged with a CUDA label because it being merged allows refactoring the work-around hack in #256324 where `autoPatchelfIgnoreMissingDeps` was moved inside `env` to ensure it was not treated as an array.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/setup-hooks/auto-patchelf.sh | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272752
-base-commit: ca419b65e358ef242843ecdf61f1583ead776a32
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+index 371389df427b..6930fcec9d1d 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+@@ -53,7 +53,18 @@ autoPatchelf() {
+         esac
+     done
+ 
+-    readarray -td' ' ignoreMissingDepsArray < <(echo -n "$autoPatchelfIgnoreMissingDeps")
++    if [ -n "$__structuredAttrs" ]; then
++        local ignoreMissingDepsArray=( "${autoPatchelfIgnoreMissingDeps[@]}" )
++        local appendRunpathsArray=( "${appendRunpaths[@]}" )
++        local runtimeDependenciesArray=( "${runtimeDependencies[@]}" )
++        local patchelfFlagsArray=( "${patchelfFlags[@]}" )
++    else
++        readarray -td' ' ignoreMissingDepsArray < <(echo -n "$autoPatchelfIgnoreMissingDeps")
++        local appendRunpathsArray=($appendRunpaths)
++        local runtimeDependenciesArray=($runtimeDependencies)
++        local patchelfFlagsArray=($patchelfFlags)
++    fi
++
+     if [ "$autoPatchelfIgnoreMissingDeps" == "1" ]; then
+         echo "autoPatchelf: WARNING: setting 'autoPatchelfIgnoreMissingDeps" \
+              "= true;' is deprecated and will be removed in a future release." \
+@@ -61,9 +72,6 @@ autoPatchelf() {
+         ignoreMissingDepsArray=( "*" )
+     fi
+ 
+-    local appendRunpathsArray=($appendRunpaths)
+-    local runtimeDependenciesArray=($runtimeDependencies)
+-    local patchelfFlagsArray=($patchelfFlags)
+     @pythonInterpreter@ @autoPatchelfScript@                            \
+         ${norecurse:+--no-recurse}                                      \
+         --ignore-missing "${ignoreMissingDepsArray[@]}"                 \

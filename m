@@ -1,52 +1,80 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "ibizaman" <ibizapeanut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add niceness options to restic
-Date: Thu, 07 Dec 2023 05:48:13 +0000
-Message-ID: <272610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add niceness options to restic
+Date: Thu, 07 Dec 2023 05:48:14 +0000
+Message-ID: <272610.patch.d190ecd3a07f@nixpkgs.nixlore.dev>
+In-Reply-To: <272610@nixpkgs.nixlore.dev>
+References: <272610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272610/commits/d190ecd3a07f5377dedeb74158dc948ee1e0fc5c
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds `nice` and `ionice` support for restic. Inspired by:
-- https://restic.readthedocs.io/en/latest/faq.html#how-to-prioritize-restic-s-io-and-cpu-time
-- https://github.com/HubbeKing/restic-kubernetes/blob/master/backup.sh#L6
-- https://github.com/NixOS/nixpkgs/blob/8610e082e04a6dde08af882fbaac74723ae75d5e/nixos/modules/services/backup/btrbk.nix#L102-L111
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [x] [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - [ ] and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - [ ] or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - [ ] made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) **(Tested on my server)**
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/backup/restic.nix | 36 ++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272610
-base-commit: 26a318452796c13502a1b3ec4aa2c352e8d15bbf
+diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+index e3eb504e0adf..7ea4c9de6def 100644
+--- a/nixos/modules/services/backup/restic.nix
++++ b/nixos/modules/services/backup/restic.nix
+@@ -256,6 +256,24 @@ in
+             having to manually specify most options.
+           '';
+         };
++
++        niceness = mkOption {
++          description = lib.mdDoc "Niceness for instances of restic. Also applies to remote ones connecting via ssh when positive. Only used for `restic backup`, `restic forget` and `restic check` commands.";
++          type = types.ints.between (-20) 19;
++          default = 10;
++        };
++
++        ioSchedulingClass = mkOption {
++          description = lib.mdDoc "IO scheduling class for restic (see ionice(1) for a quick description). Applies to local instances, and remote ones connecting by ssh if set to idle. Only used for `restic backup`, `restic forget` and `restic check` commands.";
++          type = types.enum [ "idle" "best-effort" "realtime" ];
++          default = "best-effort";
++        };
++
++        ioPriority = mkOption {
++          description = lib.mdDoc "IO scheduling priority for restic (see ionice(1) for a quick description). If null, the value is derived from (niceness + 20) / 5. Only used for `restic backup`, `restic forget` and `restic check` commands.";
++          type = types.nullOr (types.ints.between 0 7);
++          default = null;
++        };
+       };
+     }));
+     default = { };
+@@ -296,9 +314,21 @@ in
+             excludeFlags = optional (backup.exclude != []) "--exclude-file=${pkgs.writeText "exclude-patterns" (concatStringsSep "\n" backup.exclude)}";
+             filesFromTmpFile = "/run/restic-backups-${name}/includes";
+             doBackup = (backup.dynamicFilesFrom != null) || (backup.paths != null && backup.paths != []);
++            niceness =
++              let
++                ioniceClass = {
++                  "idle" = 3;
++                  "best-effort" = 2;
++                  "realtime" = 1;
++                }.${backup.ioSchedulingClass};
++              in
++                ''${pkgs.util-linux}/bin/ionice -t ''
++                + '' -c ${toString ioniceClass} ''
++                + '' ${optionalString (backup.ioPriority != null) "-n ${toString backup.ioPriority}"} ''
++                + '' ${optionalString (backup.niceness >= 1) "${pkgs.coreutils}/bin/nice -n ${toString backup.niceness}"} '';
+             pruneCmd = optionals (builtins.length backup.pruneOpts > 0) [
+-              (resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts))
+-              (resticCmd + " check " + (concatStringsSep " " backup.checkOpts))
++              (niceness + " " + resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts))
++              (niceness + " " + resticCmd + " check " + (concatStringsSep " " backup.checkOpts))
+             ];
+             # Helper functions for rclone remotes
+             rcloneRemoteName = builtins.elemAt (splitString ":" backup.repository) 1;
+@@ -330,7 +360,7 @@ in
+             after = [ "network-online.target" ];
+             serviceConfig = {
+               Type = "oneshot";
+-              ExecStart = (optionals doBackup [ "${resticCmd} backup ${concatStringsSep " " (backup.extraBackupArgs ++ excludeFlags)} --files-from=${filesFromTmpFile}" ])
++              ExecStart = (optionals doBackup [ "${niceness} ${resticCmd} backup ${concatStringsSep " " (backup.extraBackupArgs ++ excludeFlags)} --files-from=${filesFromTmpFile}" ])
+                 ++ pruneCmd;
+               User = backup.user;
+               RuntimeDirectory = "restic-backups-${name}";

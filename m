@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.livestreamer{,-curses}: drop
-Date: Thu, 07 Dec 2023 02:15:48 +0000
-Message-ID: <267456.merged.1701915348@nixpkgs.nixlore.dev>
-In-Reply-To: <267456@nixpkgs.nixlore.dev>
-References: <267456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.voluptuous: 0.13.1 -> 0.14.1
+Date: Thu, 07 Dec 2023 06:15:38 +0000
+Message-ID: <267164.c1844680500@nixpkgs.nixlore.dev>
+In-Reply-To: <267164@nixpkgs.nixlore.dev>
+References: <267164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267456
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267164#issuecomment-1844680500
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7c0bb18319da67f022dbb4fd67ab51fa5bb0e14.
+Part of #271586

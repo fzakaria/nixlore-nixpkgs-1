@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: Remove test & runtime dependencies from build time closure tracking issue
-Date: Thu, 07 Dec 2023 08:37:40 +0000
-Message-ID: <272178.c1844897496@nixpkgs.nixlore.dev>
-In-Reply-To: <272178@nixpkgs.nixlore.dev>
-References: <272178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] c-ares: update source URL
+Date: Thu, 07 Dec 2023 08:41:54 +0000
+Message-ID: <272551.merged.1701938514@nixpkgs.nixlore.dev>
+In-Reply-To: <272551@nixpkgs.nixlore.dev>
+References: <272551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272178#issuecomment-1844897496
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272551
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where would you do the patching/wrapping of executables in this case? Still in the installed derivation minus the Python run-time dependencies?
+Merged into release-23.11 as 68c6ea0f17a4c27965589f36e4295095d29002c7.

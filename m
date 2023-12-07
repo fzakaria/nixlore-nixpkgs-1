@@ -1,23 +1,37 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "lodi" <lodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pcsclite: 1.9.5 -> 2.0.1
-Date: Thu, 07 Dec 2023 17:18:36 +0000
-Message-ID: <272529.rc1419323192@nixpkgs.nixlore.dev>
-In-Reply-To: <272529.patch.56603eb6ae5a@nixpkgs.nixlore.dev>
-References: <272529@nixpkgs.nixlore.dev> <272529.patch.56603eb6ae5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMFFull: remove legacy CSM attribute, add `tlsSupport`
+Date: Thu, 07 Dec 2023 17:23:47 +0000
+Message-ID: <272340.c1845776398@nixpkgs.nixlore.dev>
+In-Reply-To: <272340@nixpkgs.nixlore.dev>
+References: <272340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272529#discussion_r1419323192
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272340#issuecomment-1845776398
+X-GitHub-Login: lodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
-> @@ -43,11 +42,9 @@ stdenv.mkDerivation rec {
->      "--with-systemdsystemunitdir=${placeholder "bin"}/lib/systemd/system"
->    ];
->  
-> -  postConfigure = ''
-> -    sed -i -re '/^#define *PCSCLITE_HP_DROPDIR */ {
+I think this needs to be a top level package so that this particular set of options is tested and cached for the common use case of running a Windows 10/11 VM with passthrough GPU.  I'm currently using the setup below to enable a windows 11 gaming vm, but on pretty much every nixos rebuild it requires a twenty minute ovmf recompile.  The two existing attributes are both unusable for me; `pkgs.OVMF` is missing TPM support, and `pkgs.OVMFFull` hangs on startup.
 
-Note for reviewers: removed because can be adjusted upstream since 2.x, see https://salsa.debian.org/rousseau/PCSC/-/blob/master/ChangeLog#L15
+```nix
+  virtualisation = {
+    libvirtd = {
+      enable = true;
+      qemu = {
+        ovmf = {
+          enable = true;
+
+          # csm breaks w11 boot
+          packages = [(pkgs.OVMF.override {
+            secureBoot = true;
+            tpmSupport = true;
+            csmSupport = false;
+          }).fd ];
+        };
+        ...
+      }
+    }
+  }
+}
+```

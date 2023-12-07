@@ -1,21 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] auto-patchelf: add support for __structuredAttrs
-Date: Thu, 07 Dec 2023 21:39:54 +0000
-Message-ID: <272752.r1771174633@nixpkgs.nixlore.dev>
-In-Reply-To: <272752@nixpkgs.nixlore.dev>
-References: <272752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 4.0.1 -> 4.0.2
+Date: Thu, 07 Dec 2023 21:43:13 +0000
+Message-ID: <272559.c1846156329@nixpkgs.nixlore.dev>
+In-Reply-To: <272559@nixpkgs.nixlore.dev>
+References: <272559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752#pullrequestreview-1771174633
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272559#issuecomment-1846156329
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-At first glance, this look right to me.
-
-cc @jtojnar @infinisil @Mic92
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Because of OptiX, I guess?
+https://github.com/NixOS/nixpkgs/pull/272559/files#diff-377fc776c320e609a911ad42d8707b87dfd28ed4fd22beaedcdb4a977cd8e408R246-R249

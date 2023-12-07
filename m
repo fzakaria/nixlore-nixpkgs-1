@@ -1,62 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rita: init at 4.8.0
-Date: Thu, 07 Dec 2023 10:33:29 +0000
-Message-ID: <272649.patch.56b521174f07@nixpkgs.nixlore.dev>
-In-Reply-To: <272649@nixpkgs.nixlore.dev>
-References: <272649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.universal-silabs-flasher: 0.0.14 -> 0.0.15
+Date: Thu, 07 Dec 2023 10:33:51 +0000
+Message-ID: <272606.c1845093352@nixpkgs.nixlore.dev>
+In-Reply-To: <272606@nixpkgs.nixlore.dev>
+References: <272606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272649/commits/56b521174f07eda0f4a89dfbf83e77dc6c7fee5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272606#issuecomment-1845093352
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Framework for detecting command and control communication through network traffic analysis
+Result of `nixpkgs-review pr 272606` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/activecm/rita
----
- pkgs/by-name/ri/rita/package.nix | 34 ++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/ri/rita/package.nix
+  10 packages built:
 
-diff --git a/pkgs/by-name/ri/rita/package.nix b/pkgs/by-name/ri/rita/package.nix
-new file mode 100644
-index 000000000000..d64002072a41
---- /dev/null
-+++ b/pkgs/by-name/ri/rita/package.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "rita";
-+  version = "4.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "activecm";
-+    repo = "rita";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-w86fGRH9pIqONgvdYpsHDNkE0BAuhzArET+NLIpRg/w=";
-+  };
-+
-+  vendorHash = "sha256-KyC7VPgWlgKD6KWWRo3hFQHl2HjTub+VSMtJCpYE6Zk=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=github.com/activecm/rita/config.Version=${version}"
-+    "-X=github.com/activecm/rita/config.ExactVersion=${version}"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Framework for detecting command and control communication through network traffic analysis";
-+    homepage = "https://github.com/activecm/rita";
-+    changelog = "https://github.com/activecm/rita/releases/tag/v${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+    mainProgram = "rita";
-+  };
-+}
+- home-assistant-component-tests.homeassistant_green
+- home-assistant-component-tests.homeassistant_hardware
+- home-assistant-component-tests.homeassistant_sky_connect
+- home-assistant-component-tests.homeassistant_yellow
+- home-assistant-component-tests.otbr
+- home-assistant-component-tests.zha
+- python310Packages.universal-silabs-flasher
+- python310Packages.universal-silabs-flasher.dist
+- python311Packages.universal-silabs-flasher
+- python311Packages.universal-silabs-flasher.dist

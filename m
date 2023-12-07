@@ -1,77 +1,47 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caffe: fix eval when CUDNN is not available
-Date: Thu, 07 Dec 2023 21:03:43 +0000
-Message-ID: <272761.patch.855a7ba029ea@nixpkgs.nixlore.dev>
-In-Reply-To: <272761@nixpkgs.nixlore.dev>
-References: <272761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron_28-bin: init at v28.0.0
+Date: Thu, 07 Dec 2023 21:08:25 +0000
+Message-ID: <272762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272761/commits/855a7ba029eaf78c959c88b36fdf5760742b2b1e
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272762
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/math/caffe/default.nix            | 27 ++++++++++---------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
-index 42c160393595..6595f0b846dd 100644
---- a/pkgs/applications/science/math/caffe/default.nix
-+++ b/pkgs/applications/science/math/caffe/default.nix
-@@ -26,24 +26,17 @@ let
-   # The default for cudatoolkit 10.1 is CUDNN 8.0.5, the last version to support CUDA 10.1.
-   # However, this caffe does not build with CUDNN 8.x, so we use CUDNN 7.6.5 instead.
-   # Earlier versions of cudatoolkit use pre-8.x CUDNN, so we use the default.
--  cudnn = if lib.versionOlder cudatoolkit.version "10.1"
--    then cudaPackages.cudnn
--    else cudaPackages.cudnn_7_6;
--in
--
--assert leveldbSupport -> (leveldb != null && snappy != null);
--assert cudnnSupport -> cudaSupport;
--assert ncclSupport -> cudaSupport;
--assert pythonSupport -> (python != null && numpy != null);
-+  hasCudnn =
-+    if lib.versionOlder cudatoolkit.version "10.1"
-+    then cudaPackages ? cudnn
-+    else cudaPackages ? cudnn_7_6;
- 
--let
-   toggle = bool: if bool then "ON" else "OFF";
- 
-   test_model_weights = fetchurl {
-     url = "http://dl.caffe.berkeleyvision.org/bvlc_reference_caffenet.caffemodel";
-     sha256 = "472d4a06035497b180636d8a82667129960371375bd10fcb6df5c6c7631f25e0";
-   };
--
- in
- 
- stdenv.mkDerivation rec {
-@@ -74,7 +67,8 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ boost gflags glog protobuf hdf5-cpp opencv4 blas ]
-                 ++ lib.optional cudaSupport cudatoolkit
--                ++ lib.optional cudnnSupport cudnn
-+                ++ lib.optional (lib.versionOlder cudatoolkit.version "10.1" && hasCudnn) cudaPackages.cudnn
-+                ++ lib.optional (lib.versionAtLeast cudatoolkit.version "10.1" && hasCudnn) cudaPackages.cudnn_7_6
-                 ++ lib.optional lmdbSupport lmdb
-                 ++ lib.optional ncclSupport nccl
-                 ++ lib.optionals leveldbSupport [ leveldb snappy ]
-@@ -154,7 +148,14 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "http://caffe.berkeleyvision.org/";
-     maintainers = with maintainers; [ ];
--    broken = (pythonSupport && (python.isPy310)) || cudaSupport;
-+    broken =
-+      (pythonSupport && (python.isPy310))
-+      || cudaSupport
-+      || !(leveldbSupport -> (leveldb != null && snappy != null))
-+      || !(cudnnSupport -> (hasCudnn && cudaSupport))
-+      || !(ncclSupport -> cudaSupport)
-+      || !(pythonSupport -> (python != null && numpy != null))
-+    ;
-     license = licenses.bsd2;
-     platforms = platforms.linux ++ platforms.darwin;
-   };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272762
+base-commit: 6cb8f045bf95959cde8845ac3bd24a9ef21b3333

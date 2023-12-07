@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2023/12/02 major updates (python312Packages, pythonRuntimeDepsCheckHook)
-Date: Thu, 07 Dec 2023 15:54:12 +0000
-Message-ID: <271586.c1845597881@nixpkgs.nixlore.dev>
-In-Reply-To: <271586@nixpkgs.nixlore.dev>
-References: <271586@nixpkgs.nixlore.dev>
+Subject: Re: haskell stack having build issue
+Date: Thu, 07 Dec 2023 17:35:25 +0000
+Message-ID: <271599.c1845794680@nixpkgs.nixlore.dev>
+In-Reply-To: <271599@nixpkgs.nixlore.dev>
+References: <271599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586#issuecomment-1845597881
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271599#issuecomment-1845794680
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense. But I think now that elasticsearch has been on 8.x for a while we should only keep one and update all references. Can you take care of that?
+I noticed that these two problems are in fact separated. The fix `use system: true` for stack works as expected. The problem with `hls` is because I didn't override the ghc version for the `haskell-language-server` package. My apologies.

@@ -1,23 +1,29 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] raspberrypi-eeprom: 2023.01.11-138c0 -> 2023.10.30-2712
-Date: Thu, 07 Dec 2023 03:05:13 +0000
-Message-ID: <262105.r1769036472@nixpkgs.nixlore.dev>
-In-Reply-To: <262105@nixpkgs.nixlore.dev>
-References: <262105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: init at 1.13.0
+Date: Thu, 07 Dec 2023 07:25:26 +0000
+Message-ID: <262139.rc1418492809@nixpkgs.nixlore.dev>
+In-Reply-To: <262139.patch.6af690aaf118@nixpkgs.nixlore.dev>
+References: <262139@nixpkgs.nixlore.dev> <262139.patch.6af690aaf118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262105#pullrequestreview-1769036472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262139#discussion_r1418492809
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262105` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "opentelemetry-cpp";
+> +  version = "1.12.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "open-telemetry";
+> +    repo = finalAttrs.pname;
 
-  1 package built:
-
-- raspberrypi-eeprom
-
-Seems to work, but i don't think any automated updates will work properly. The proposed changes intend to make the automatic updates by r-ryantm be more likely to work.
-
-Please let me know if this is a bad idea or not.
+```suggestion
+    repo = "opentelemetry-cpp";
+```

@@ -1,37 +1,41 @@
-From: "sevanspowell" <sevanspowell@users.noreply.github.com>
+From: "Samuel Evans-Powell" <mail@sevanspowell.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vulkan-loader, pkg-config: Fix MinGWW64 Builds
-Date: Thu, 07 Dec 2023 05:23:39 +0000
-Message-ID: <272607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pkg-config: Fix MinGW build
+Date: Thu, 07 Dec 2023 05:23:40 +0000
+Message-ID: <272607.patch.209c66f3b775@nixpkgs.nixlore.dev>
+In-Reply-To: <272607@nixpkgs.nixlore.dev>
+References: <272607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272607/commits/209c66f3b775f326db43cbe0c907051e800c191c
 X-GitHub-Login: sevanspowell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Fixed MinGWW64 builds of pkg-config and vulkan-loader by making minor changes to the respective derivations.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-linux.pkgsCross.mingwW64
-  - [x] aarch64-linux.pkgsCross.mingwW64
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- MinGW build of pkg-config was failing due to fprintf format
+errors (-Werror=format=, see
+https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wformat).
+  - Added "-Wno-error=format" flag to silence this error.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/272607
-base-commit: 23ff652157838bdca86d3aa2951a5ca911e3c065
+ pkgs/development/tools/misc/pkg-config/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/pkg-config/default.nix b/pkgs/development/tools/misc/pkg-config/default.nix
+index 5da91bccc120..221e28cc8e41 100644
+--- a/pkgs/development/tools/misc/pkg-config/default.nix
++++ b/pkgs/development/tools/misc/pkg-config/default.nix
+@@ -35,8 +35,12 @@ stdenv.mkDerivation rec {
+          "ac_cv_func_posix_getgrgid_r=yes"
+        ];
+ 
+-  # Silence "incompatible integer to pointer conversion passing 'gsize'" when building with Clang.
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-int-conversion";
++  env.NIX_CFLAGS_COMPILE = builtins.toString (
++    # Silence "incompatible integer to pointer conversion passing 'gsize'" when building with Clang.
++    lib.optionals stdenv.cc.isClang ["-Wno-int-conversion"] ++
++    # Silence fprintf format errors when building for Windows.
++    lib.optionals stdenv.hostPlatform.isWindows ["-Wno-error=format"]
++  );
+ 
+   enableParallelBuilding = true;
+   doCheck = true;

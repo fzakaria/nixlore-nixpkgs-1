@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-im: make libxls optional
-Date: Thu, 07 Dec 2023 10:58:49 +0000
-Message-ID: <272449.c1845130967@nixpkgs.nixlore.dev>
-In-Reply-To: <272449@nixpkgs.nixlore.dev>
-References: <272449@nixpkgs.nixlore.dev>
+Subject: Re: kdenlive: Unsupported video codec: libaom-av1
+Date: Thu, 07 Dec 2023 10:59:00 +0000
+Message-ID: <272526.c1845131222@nixpkgs.nixlore.dev>
+In-Reply-To: <272526@nixpkgs.nixlore.dev>
+References: <272526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272449#issuecomment-1845130967
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272526#issuecomment-1845131222
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message should explain why it's being disabled by default.
+Is this related to https://forum.kde.org/viewtopic.php%3Ff=272&t=172796.html ?

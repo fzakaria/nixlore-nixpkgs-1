@@ -1,15 +1,17 @@
-From: "tanshihaj" <tanshihaj@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: add procps as nativeCheckInputs, required for 'pgrep'
-Date: Thu, 07 Dec 2023 19:03:26 +0000
-Message-ID: <272736.closed.1701975806@nixpkgs.nixlore.dev>
-In-Reply-To: <272736@nixpkgs.nixlore.dev>
-References: <272736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.13.4 -> 0.13.6
+Date: Thu, 07 Dec 2023 19:10:35 +0000
+Message-ID: <272695.r1770870256@nixpkgs.nixlore.dev>
+In-Reply-To: <272695@nixpkgs.nixlore.dev>
+References: <272695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272736
-X-GitHub-Login: tanshihaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272695#pullrequestreview-1770870256
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>

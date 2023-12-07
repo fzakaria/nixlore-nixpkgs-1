@@ -1,111 +1,38 @@
-From: "Caleb Chase" <caleb@chasecaleb.com>
+From: "chasecaleb" <chasecaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sauce-connect: 4.5.4 -> 4.9.1
-Date: Thu, 07 Dec 2023 21:56:37 +0000
-Message-ID: <272774.patch.d31e17fa566a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sauce-connect: 4.5.4 -> 4.9.1
+Date: Thu, 07 Dec 2023 21:57:53 +0000
+Message-ID: <272774.c1846172775@nixpkgs.nixlore.dev>
 In-Reply-To: <272774@nixpkgs.nixlore.dev>
 References: <272774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272774/commits/d31e17fa566a3f5b71933f4e71c025de16219c70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272774#issuecomment-1846172775
 X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest version on Linux is actually 4.9.2, but latest on Mac is 4.9.1,
-so only updating to 4.9.1 for consistency between the two.
+Proof that I ran `nixpkgs-review` successfully as well as proof that the new version runs (`sc --version`):
+```
+> nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
+$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
+$ git worktree add /home/caleb/.cache/nixpkgs-review/rev-c628cea6f2c022d2107867e0da724af0d2b051c9-1/nixpkgs 12536a0cb51f29a211db96b2d5ac03175e3f6075
+Preparing worktree (detached HEAD 12536a0cb51f)
+Updating files: 100% (38361/38361), done.
+HEAD is now at 12536a0cb51f Merge pull request #272716 from 0xB10C/2023-13-fix-bitcoin-core-darwin-build
+$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f <nixpkgs> --nix-path nixpkgs=/home/caleb/.cache/nixpkgs-review/rev-c628cea6f2c022d2107867e0da724af0d2b051c9-1/nixpkgs nixpkgs-overlays=/run/user/1000/tmpjqhd55jy -qaP --xml --out-path --show-trace --no-allow-import-from-derivation
+$ git merge --no-commit --no-ff c628cea6f2c022d2107867e0da724af0d2b051c9
+Automatic merge went well; stopped before committing as requested
+$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f <nixpkgs> --nix-path nixpkgs=/home/caleb/.cache/nixpkgs-review/rev-c628cea6f2c022d2107867e0da724af0d2b051c9-1/nixpkgs nixpkgs-overlays=/run/user/1000/tmpjqhd55jy -qaP --xml --out-path --show-trace --no-allow-import-from-derivation --meta
+1 package updated:
+sauce-connect (4.5.4 → 4.9.1)
 
-Also added passthru.updateScript to keep this package up to date in the
-future, with associated refactoring to make that possible.
----
- .../tools/sauce-connect/default.nix           | 36 ++++++++++---------
- .../development/tools/sauce-connect/update.sh | 27 ++++++++++++++
- 2 files changed, 47 insertions(+), 16 deletions(-)
- create mode 100755 pkgs/development/tools/sauce-connect/update.sh
+$ nix build --nix-path nixpkgs=/home/caleb/.cache/nixpkgs-review/rev-c628cea6f2c022d2107867e0da724af0d2b051c9-1/nixpkgs nixpkgs-overlays=/run/user/1000/tmpjqhd55jy --extra-experimental-features nix-command no-url-literals --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed -f /home/caleb/.cache/nixpkgs-review/rev-c628cea6f2c022d2107867e0da724af0d2b051c9-1/build.nix
+1 package built:
+sauce-connect
 
-diff --git a/pkgs/development/tools/sauce-connect/default.nix b/pkgs/development/tools/sauce-connect/default.nix
-index 69a532ccb5c0..ef47a2e318cd 100644
---- a/pkgs/development/tools/sauce-connect/default.nix
-+++ b/pkgs/development/tools/sauce-connect/default.nix
-@@ -2,20 +2,24 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sauce-connect";
--  version = "4.5.4";
--
--  src = fetchurl (
--    if stdenv.hostPlatform.system == "x86_64-linux" then {
--      url = "https://saucelabs.com/downloads/sc-${version}-linux.tar.gz";
--      sha256 = "1w8fw47q4bzpk5jfagmc0cbp69jdd6jcv2xl1gx91cbp7xd8mcbf";
--    } else if stdenv.hostPlatform.system == "i686-linux" then {
--      url = "https://saucelabs.com/downloads/sc-${version}-linux32.tar.gz";
--      sha256 = "1h9n1mzmrmlrbd0921b0sgg7m8z0w71pdb5sif6h1b9f97cp353x";
--    } else {
--      url = "https://saucelabs.com/downloads/sc-${version}-osx.zip";
--      sha256 = "0rkyd402f1n92ad3w1460j1a4m46b29nandv4z6wvg2pasyyf2lj";
--    }
--  );
-+  version = "4.9.1";
-+
-+  passthru = {
-+    sources = {
-+      x86_64-linux = fetchurl {
-+        url = "https://saucelabs.com/downloads/sc-${version}-linux.tar.gz";
-+        hash = "sha256-S3vzng6b0giB6Zceaxi62pQOEHysIR/vVQmswkEZ0/M=";
-+      };
-+      x86_64-darwin = fetchurl {
-+        url = "https://saucelabs.com/downloads/sc-${version}-osx.zip";
-+        hash = "sha256-6tJayqo+p7PMz8M651ikHz6tEjGjRIffOqQBchkpW5Q=";
-+      };
-+      aarch64-darwin = passthru.sources.x86_64-darwin;
-+    };
-+  };
-+
-+  src = passthru.sources.${stdenv.hostPlatform.system}
-+    or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
-   nativeBuildInputs = [ unzip ];
- 
-@@ -38,7 +42,7 @@ stdenv.mkDerivation rec {
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = licenses.unfree;
-     homepage = "https://docs.saucelabs.com/reference/sauce-connect/";
--    maintainers = with maintainers; [offline];
--    platforms = platforms.linux ++ platforms.darwin;
-+    maintainers = with maintainers; [ offline ];
-+    platforms = builtins.attrNames passthru.sources;
-   };
- }
-diff --git a/pkgs/development/tools/sauce-connect/update.sh b/pkgs/development/tools/sauce-connect/update.sh
-new file mode 100755
-index 000000000000..d74cbe577b3c
---- /dev/null
-+++ b/pkgs/development/tools/sauce-connect/update.sh
-@@ -0,0 +1,27 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p common-updater-scripts curl jq
-+# API documentation: https://docs.saucelabs.com/dev/api/connect/
-+
-+set -Eeuo pipefail
-+shopt -s lastpipe
-+die() {
-+    echo -e "${BASH_SOURCE[0]}:${BASH_LINENO[0]}" ERROR: "$@" >&2
-+    exit 1
-+}
-+# shellcheck disable=2154
-+trap 's=$?; die "$BASH_COMMAND"; exit $s' ERR
-+
-+# Versions may not be updated simultaneously across all platforms, so need to figure out the latest
-+# version that includes both platforms. For example, currently the latest on Linux is 4.9.2 while
-+# Mac is 4.9.1.
-+response=$(curl -fsSL 'https://api.us-west-1.saucelabs.com/rest/v1/public/tunnels/info/versions?all=true')
-+all_versions=$(jq --exit-status --raw-output \
-+    '.all_downloads | to_entries[] | select(.value | has("linux") and has("osx")) | .key' \
-+    <<< "$response")
-+latest_version=$(sort --version-sort <<< "$all_versions" | tail -n 1)
-+for platform in x86_64-linux x86_64-darwin; do
-+    update-source-version sauce-connect 0 "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" \
-+        --source-key="passthru.sources.$platform"
-+    update-source-version sauce-connect "$latest_version" \
-+        --source-key="passthru.sources.$platform"
-+done
+$ /nix/store/frs3bna4fwzacqfi7mi3zbcryx9pgwi4-nix-2.17.1/bin/nix-shell /home/caleb/.cache/nixpkgs-review/rev-c628cea6f2c022d2107867e0da724af0d2b051c9-1/shell.nix --nix-path nixpkgs=/home/caleb/.cache/nixpkgs-review/rev-c628cea6f2c022d2107867e0da724af0d2b051c9-1/nixpkgs nixpkgs-overlays=/run/user/1000/tmpjqhd55jy
+
+[nix-shell:~/.cache/nixpkgs-review/rev-c628cea6f2c022d2107867e0da724af0d2b051c9-1]$ sc --version
+Sauce Connect 4.9.1, build 2600 55cc68ff
+```

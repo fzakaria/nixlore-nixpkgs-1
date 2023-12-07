@@ -1,15 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pcsclite: 1.9.5 -> 2.0.1
-Date: Thu, 07 Dec 2023 14:51:28 +0000
-Message-ID: <272529.c1845482085@nixpkgs.nixlore.dev>
-In-Reply-To: <272529@nixpkgs.nixlore.dev>
-References: <272529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/network-interfaces: remove network-interfaces.target
+Date: Thu, 07 Dec 2023 14:55:45 +0000
+Message-ID: <272169.c1845493189@nixpkgs.nixlore.dev>
+In-Reply-To: <272169@nixpkgs.nixlore.dev>
+References: <272169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272529#issuecomment-1845482085
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272169#issuecomment-1845493189
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased against staging
+> Why not add a warning or an assert failure for now and remove the whole code in 24.11?
+
+That would be here https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/systemd.nix#L431-L452

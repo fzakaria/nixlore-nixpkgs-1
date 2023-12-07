@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] libwacom: disable tests if isPower
-Date: Thu, 07 Dec 2023 11:18:02 +0000
-Message-ID: <271346.merged.1701947882@nixpkgs.nixlore.dev>
-In-Reply-To: <271346@nixpkgs.nixlore.dev>
-References: <271346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cudaPackages.setupCudaHook: propagate deps and the hook
+Date: Thu, 07 Dec 2023 15:59:36 +0000
+Message-ID: <271078.r1770519454@nixpkgs.nixlore.dev>
+In-Reply-To: <271078@nixpkgs.nixlore.dev>
+References: <271078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271346
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271078#pullrequestreview-1770519454
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 639be0b0c13494bc633e6f44505580030ae370c9.
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>

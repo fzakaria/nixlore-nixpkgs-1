@@ -1,31 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimix-cursors: init at 2021-09-18
-Date: Wed, 06 Dec 2023 23:41:17 +0000
-Message-ID: <266094.rc1418119011@nixpkgs.nixlore.dev>
-In-Reply-To: <266094.patch.63dce721985f@nixpkgs.nixlore.dev>
-References: <266094@nixpkgs.nixlore.dev> <266094.patch.63dce721985f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indiepass-desktop: init at unstable-2023-05-19
+Date: Thu, 07 Dec 2023 01:56:49 +0000
+Message-ID: <266345.rc1418206768@nixpkgs.nixlore.dev>
+In-Reply-To: <266345.patch.0eb84808b9d0@nixpkgs.nixlore.dev>
+References: <266345@nixpkgs.nixlore.dev> <266345.patch.0eb84808b9d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266094#discussion_r1418119011
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266345#discussion_r1418206768
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vimix-cursors/package.nix b/pkgs/by-name/vi/vimix-cursors/package.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/by-name/in/indiepass-desktop/package.nix b/pkgs/by-name/in/indiepass-desktop/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +, xcursorgen
+> +, makeWrapper
+> +, electron
 > +}:
-> +let
-> +  py = python3.withPackages (ps: with ps; [ cairosvg ]);
-> +in
-> +stdenvNoCC.mkDerivation {
-> +  pname = "vimix-cursors";
-> +  version = "unstable-2021-09-18";
+> +
+> +buildNpmPackage rec {
+> +  pname = "indiepass-desktop";
+> +  # 1.4.0
+> +  version = "unstable-2023-05-19";
 
-Creating unstable releases for packages that take a long time between releases is fine, but the convention seems to be to prefix the unstable version with the last released version: https://github.com/NixOS/nixpkgs/tree/master/pkgs#package-naming
-
-The last version was [`2020-02-24`](https://github.com/vinceliuice/Vimix-cursors/releases/tag/2020-02-24), so I believe this version tag should be `2020-02-24-unstable-2021-09-18`
-
-The commit message should also be updated to reflect this
+```suggestion
+  version = "1.4.0-unstable-2023-05-19";
+```

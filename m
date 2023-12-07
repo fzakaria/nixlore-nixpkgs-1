@@ -1,17 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: 6.5.3 -> 6.6.1
-Date: Thu, 07 Dec 2023 14:52:57 +0000
-Message-ID: <272687.r1770345197@nixpkgs.nixlore.dev>
-In-Reply-To: <272687@nixpkgs.nixlore.dev>
-References: <272687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maturinBuildHook: use dist dir relative to cargoRoot; python312Packages.pendulum: init at 3.0.0b1
+Date: Thu, 07 Dec 2023 14:54:14 +0000
+Message-ID: <272661.c1845488852@nixpkgs.nixlore.dev>
+In-Reply-To: <272661@nixpkgs.nixlore.dev>
+References: <272661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272687#pullrequestreview-1770345197
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272661#issuecomment-1845488852
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+fixes https://github.com/NixOS/nixpkgs/issues/246882

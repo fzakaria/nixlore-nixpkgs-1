@@ -1,17 +1,15 @@
-From: "0xB10C" <0xB10C@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 25.1 -> 26.0
-Date: Thu, 07 Dec 2023 07:20:42 +0000
-Message-ID: <272548.r1769368731@nixpkgs.nixlore.dev>
-In-Reply-To: <272548@nixpkgs.nixlore.dev>
-References: <272548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.20 -> 0.4.21
+Date: Thu, 07 Dec 2023 07:30:57 +0000
+Message-ID: <272227.c1844812766@nixpkgs.nixlore.dev>
+In-Reply-To: <272227@nixpkgs.nixlore.dev>
+References: <272227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272548#pullrequestreview-1769368731
-X-GitHub-Login: 0xB10C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272227#issuecomment-1844812766
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0xB10C <0xB10C@users.noreply.github.com>
+Great! that sounds good to me

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Snapshot cannot play camera stream
-Date: Wed, 06 Dec 2023 12:30:25 +0000
-Message-ID: <261217.c1842772220@nixpkgs.nixlore.dev>
-In-Reply-To: <261217@nixpkgs.nixlore.dev>
-References: <261217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.django-stubs: 4.2.3 -> 4.2.4
+Date: Thu, 07 Dec 2023 07:07:41 +0000
+Message-ID: <261363.c1844789150@nixpkgs.nixlore.dev>
+In-Reply-To: <261363@nixpkgs.nixlore.dev>
+References: <261363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261217#issuecomment-1842772220
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261363#issuecomment-1844789150
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-23-11-released/36210/34
+Part of #271586

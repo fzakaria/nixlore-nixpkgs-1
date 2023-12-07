@@ -1,130 +1,49 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sticky: 1.17 -> 1.19
-Date: Thu, 07 Dec 2023 18:04:17 +0000
-Message-ID: <272731.patch.d74222ce8876@nixpkgs.nixlore.dev>
-In-Reply-To: <272731@nixpkgs.nixlore.dev>
-References: <272731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: use upstreamed patches for macOS fixes
+Date: Thu, 07 Dec 2023 18:05:32 +0000
+Message-ID: <272732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272731/commits/d74222ce8876483958b4def75751431bf65db4b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272732
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/sticky/compare/1.17...1.19
----
- pkgs/applications/misc/sticky/default.nix | 63 +++++++++++------------
- 1 file changed, 30 insertions(+), 33 deletions(-)
+There should be no functional difference, except using patches from main slightly reduces risk of the patches becoming unavailable for download.
 
-diff --git a/pkgs/applications/misc/sticky/default.nix b/pkgs/applications/misc/sticky/default.nix
-index 57dafc0e3ba0..6571bca3bfa6 100644
---- a/pkgs/applications/misc/sticky/default.nix
-+++ b/pkgs/applications/misc/sticky/default.nix
-@@ -1,76 +1,73 @@
--{ lib
--, python3
-+{ stdenv
-+, lib
- , fetchFromGitHub
-+, gobject-introspection
-+, meson
-+, ninja
-+, python3
- , wrapGAppsHook
- , cinnamon
- , glib
- , gspell
- , gtk3
--, gobject-introspection
- , gitUpdater
- }:
- 
--python3.pkgs.buildPythonApplication rec {
-+stdenv.mkDerivation rec {
-   pname = "sticky";
--  version = "1.17";
--  format = "other";
-+  version = "1.19";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Am62Azm27irIUQEpZVY8ZP2pslH1eaiyRBdq4eSakQA=";
-+    hash = "sha256-nvnft62vZ9ivijYnQGULW7ff2aAVJiIx9xq09My2NxE=";
-   };
- 
-   postPatch = ''
-+    sed -i -e "s|/usr/bin|$out/bin|" data/org.x.sticky.service
-+    sed -i -e "s|/usr/lib|$out/lib|" usr/bin/sticky
-     sed -i -e "s|/usr/share|$out/share|" usr/lib/sticky/*.py
-   '';
- 
-   nativeBuildInputs = [
-     gobject-introspection
-+    meson
-+    ninja
-+    python3.pkgs.wrapPython
-     wrapGAppsHook
-   ];
- 
-   buildInputs = [
--    glib
-     cinnamon.xapp
-+    glib
-     gspell
-+    gtk3
-+    python3 # for patchShebangs
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  pythonPath = with python3.pkgs; [
-     pygobject3
-     xapp
-   ];
- 
--  postBuild = ''
--    glib-compile-schemas usr/share/glib-2.0/schemas
--  '';
--
--  # hook for gobject-introspection doesn't like strictDeps
--  # https://github.com/NixOS/nixpkgs/issues/56943
--  strictDeps = false;
-+  postInstall = ''
-+    # https://github.com/linuxmint/sticky/pull/118
-+    cp -r ../etc $out
-+    cp -r ../usr/* $out
- 
--  # no tests
--  doCheck = false;
-+    glib-compile-schemas $out/share/glib-2.0/schemas
-+  '';
- 
-   dontWrapGApps = true;
- 
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin
--    mv usr/lib $out
--    mv usr/share $out
--    patchShebangs $out/lib/sticky
--    mv $out/lib/sticky/sticky.py $out/bin/sticky
--    sed -i -e "1aimport sys;sys.path.append('$out/lib/sticky')" $out/bin/sticky
--
--    runHook postInstall
--  '';
--
--  # Arguments to be passed to `makeWrapper`, only used by buildPython*
-   preFixup = ''
--    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+    buildPythonPath "$out $pythonPath"
-+
-+    chmod +x $out/bin/sticky
-+    wrapProgram $out/bin/sticky \
-+      --prefix PYTHONPATH : "$program_PYTHONPATH" \
-+      ''${gappsWrapperArgs[@]}
-   '';
- 
-   passthru = {
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272732
+base-commit: 025a27814833fa8d12a858773c88da9d6b504048

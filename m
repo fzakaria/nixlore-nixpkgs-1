@@ -1,16 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-toolsai.jupyter: patch to avoid writing to read-only store
-Date: Thu, 07 Dec 2023 01:49:53 +0000
-Message-ID: <266634.c1844028421@nixpkgs.nixlore.dev>
-In-Reply-To: <266634@nixpkgs.nixlore.dev>
-References: <266634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kddejong.vscode-cfn-lint: 0.21.0 -> 0.25.1
+Date: Thu, 07 Dec 2023 02:02:43 +0000
+Message-ID: <266968.r1768975680@nixpkgs.nixlore.dev>
+In-Reply-To: <266968@nixpkgs.nixlore.dev>
+References: <266968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266634#issuecomment-1844028421
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266968#pullrequestreview-1768975680
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #272584
+Approved.
+
+Result of `nixpkgs-review pr 266968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.kddejong.vscode-cfn-lint
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] home-assistant: 2023.11.3 -> 2023.12.0
-Date: Thu, 07 Dec 2023 16:39:26 +0000
-Message-ID: <272576.c1845673138@nixpkgs.nixlore.dev>
-In-Reply-To: <272576@nixpkgs.nixlore.dev>
-References: <272576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] default-gcc-version: 12 -> 13 if stdenv.isAarch64
+Date: Thu, 07 Dec 2023 16:40:52 +0000
+Message-ID: <272674.r1770599758@nixpkgs.nixlore.dev>
+In-Reply-To: <272674@nixpkgs.nixlore.dev>
+References: <272674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576#issuecomment-1845673138
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272674#pullrequestreview-1770599758
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can get rid of the implicit matter dependency with a32aac1ecb6d, but that again breaks tests on home-assistant core.
+Approved.
 
-As it is, home-assistant would now require allowing insecure packages to build, which would prevent it from being cached. Not an accceptable outcome.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

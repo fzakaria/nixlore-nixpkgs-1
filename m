@@ -1,23 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitwarden: 2023.10.1 -> 2023.12.0
-Date: Thu, 07 Dec 2023 22:30:18 +0000
-Message-ID: <272541.r1771237995@nixpkgs.nixlore.dev>
-In-Reply-To: <272541@nixpkgs.nixlore.dev>
-References: <272541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 25.1 -> 26.0
+Date: Thu, 07 Dec 2023 22:33:41 +0000
+Message-ID: <272548.c1846212311@nixpkgs.nixlore.dev>
+In-Reply-To: <272548@nixpkgs.nixlore.dev>
+References: <272548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272541#pullrequestreview-1771237995
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272548#issuecomment-1846212311
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> No, it doesn't. The issue is in `wallet/test/wallet_tests.cpp.test` not in Python functional tests.
 
-Verified build and basic functionality of desktop app.
-
-Verified build and `bw --help` for CLI.
-
-I did build by cherry-picking these commits onto nixos-unstable (2c7f3c0fb7c08a0814627611d9d7d45ab6d75335) branch since didn’t feel like waiting for electron to build.
-
-Reviewed-by: amarshall <amarshall@users.noreply.github.com>
+Opened the upstream issue here: https://github.com/bitcoin/bitcoin/issues/29026

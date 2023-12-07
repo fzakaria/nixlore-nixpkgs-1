@@ -1,15 +1,17 @@
-From: "Silverdev2482" <Silverdev2482@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Factorio: Add Hugepages support
-Date: Thu, 07 Dec 2023 03:01:27 +0000
-Message-ID: <265887.c1844147376@nixpkgs.nixlore.dev>
-In-Reply-To: <265887@nixpkgs.nixlore.dev>
-References: <265887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intiface-central: init at 2.5.3
+Date: Thu, 07 Dec 2023 18:37:50 +0000
+Message-ID: <265961.c1845907492@nixpkgs.nixlore.dev>
+In-Reply-To: <265961@nixpkgs.nixlore.dev>
+References: <265961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265887#issuecomment-1844147376
-X-GitHub-Login: Silverdev2482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265961#issuecomment-1845907492
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not gotten to adding that functionality. it could be made an issue to add it then merge this pr. It should be better than nothing.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1289

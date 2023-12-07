@@ -1,19 +1,17 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/guix: init
-Date: Thu, 07 Dec 2023 12:31:21 +0000
-Message-ID: <264331.c1845261883@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 12:35:29 +0000
+Message-ID: <264331.c1845267214@nixpkgs.nixlore.dev>
 In-Reply-To: <264331@nixpkgs.nixlore.dev>
 References: <264331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264331#issuecomment-1845261883
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264331#issuecomment-1845267214
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been backported to 23.11 (#272632). Now, it's a matter of waiting for it to land in `nixos-23.11` branch (or whatever stable branch you're using).
+Yes, new modules are [backwards-compatible changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
 
-----
-
-Also I didn't know you can backport module additions. Nice.
+Meanwhile, this makes the change in the 24.05 release note obsolete.

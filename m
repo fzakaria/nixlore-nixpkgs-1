@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.python-roborock: 0.35.3 -> 0.35.4
-Date: Thu, 07 Dec 2023 07:09:48 +0000
-Message-ID: <265321.closed.1701932988@nixpkgs.nixlore.dev>
-In-Reply-To: <265321@nixpkgs.nixlore.dev>
-References: <265321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: add prompt.enable
+Date: Thu, 07 Dec 2023 14:07:06 +0000
+Message-ID: <265532.c1845404521@nixpkgs.nixlore.dev>
+In-Reply-To: <265532@nixpkgs.nixlore.dev>
+References: <265532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265321
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265532#issuecomment-1845404521
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-23.11`:
+- #272689

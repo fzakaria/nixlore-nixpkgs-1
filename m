@@ -1,49 +1,39 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-desktop-portal: disable known flaky tests (set `TEST_IN_CI`)
-Date: Thu, 07 Dec 2023 13:30:14 +0000
-Message-ID: <272685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-desktop-portal: disable known flaky tests (set `TEST_IN_CI`)
+Date: Thu, 07 Dec 2023 13:30:15 +0000
+Message-ID: <272685.patch.9116e87e6906@nixpkgs.nixlore.dev>
+In-Reply-To: <272685@nixpkgs.nixlore.dev>
+References: <272685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272685/commits/9116e87e69066a3cef0a0bb5ac975e9c4006b526
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a few tests that are fkay in hydra. Most fauly one seems to be `monitor` test from `test-portals-inhibit` suite. Upstream already skips it for `TEST_IN_CI` case. Let's set the variable as well to skip these tests.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+There are a few tests that are fkay in hydra. Most fauly one seems to be
+`monitor` test from `test-portals-inhibit` suite. Upstream already skips
+it for `TEST_IN_CI` case. Let's set the variable as well to skip these
+tests.
 ---
+ pkgs/development/libraries/xdg-desktop-portal/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272685
-base-commit: 5271b9c12d3ab792a5f8bb15f8f86c37c1b278b4
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+index e760151f216a..905675c40659 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+@@ -117,6 +117,12 @@ stdenv.mkDerivation (finalAttrs: {
+   preCheck = ''
+     # For test_trash_file
+     export HOME=$(mktemp -d)
++
++    # Upstream disables a few tests in CI upstream as they are known to
++    # be flaky. Let's disable those downstream as hydra exhibits similar
++    # flakes:
++    #   https://github.com/NixOS/nixpkgs/pull/270085#issuecomment-1840053951
++    export TEST_IN_CI=1
+   '';
+ 
+   passthru = {

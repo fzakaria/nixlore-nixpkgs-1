@@ -1,15 +1,15 @@
-From: "StarkZarn" <StarkZarn@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Merge branch 'NixOS:master' into master
-Date: Thu, 07 Dec 2023 15:59:32 +0000
-Message-ID: <272711.patch.2016253e4a4e@nixpkgs.nixlore.dev>
-In-Reply-To: <272711@nixpkgs.nixlore.dev>
-References: <272711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin-knots: 23.0.knots20220529 -> 25.1.knots20231115
+Date: Thu, 07 Dec 2023 16:04:29 +0000
+Message-ID: <272706.merged.1701965069@nixpkgs.nixlore.dev>
+In-Reply-To: <272706@nixpkgs.nixlore.dev>
+References: <272706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272711/commits/2016253e4a4ed0f7cd9b20e97e0126b8ef1fd4bb
-X-GitHub-Login: StarkZarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272706
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2016253e4a4ed0f7cd9b20e97e0126b8ef1fd4bb is a merge and has no patch of its own.]
+Merged into master as da4935399ef715ee13919b3b54e1a811e2b32ac1.

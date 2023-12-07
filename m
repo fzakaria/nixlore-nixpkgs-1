@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] caffe: fix eval when CUDNN is not available
-Date: Thu, 07 Dec 2023 21:29:30 +0000
-Message-ID: <272770.merged.1701984570@nixpkgs.nixlore.dev>
-In-Reply-To: <272770@nixpkgs.nixlore.dev>
-References: <272770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.1.26 -> 3.1.27
+Date: Thu, 07 Dec 2023 21:29:43 +0000
+Message-ID: <272680.r1771161452@nixpkgs.nixlore.dev>
+In-Reply-To: <272680@nixpkgs.nixlore.dev>
+References: <272680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272770
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272680#pullrequestreview-1771161452
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 6037ea8691bb5ac7e5a0af930eb7510507f83337.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

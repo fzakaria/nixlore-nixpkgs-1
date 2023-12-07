@@ -1,15 +1,17 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flowtime: remove unused dependencies
-Date: Thu, 07 Dec 2023 19:07:37 +0000
-Message-ID: <272124.c1845947629@nixpkgs.nixlore.dev>
-In-Reply-To: <272124@nixpkgs.nixlore.dev>
-References: <272124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMFFull: remove legacy CSM attribute, add `tlsSupport`
+Date: Thu, 07 Dec 2023 19:07:41 +0000
+Message-ID: <272340.r1770866148@nixpkgs.nixlore.dev>
+In-Reply-To: <272340@nixpkgs.nixlore.dev>
+References: <272340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272124#issuecomment-1845947629
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272340#pullrequestreview-1770866148
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds @SuperSandro2000 isn't it better to use `platforms = platforms.linux` ?
+Changes requested.
+
+I preferred this as written originally than by removing CSM from Full.

@@ -1,19 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arduino-ide: Init at 2.2.1
-Date: Thu, 07 Dec 2023 21:21:36 +0000
-Message-ID: <272554.c1846131092@nixpkgs.nixlore.dev>
+Date: Thu, 07 Dec 2023 21:22:48 +0000
+Message-ID: <272554.r1771152482@nixpkgs.nixlore.dev>
 In-Reply-To: <272554@nixpkgs.nixlore.dev>
 References: <272554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272554#issuecomment-1846131092
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272554#pullrequestreview-1771152482
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272554` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- arduino-ide
+Reviewed-by: kloenk <kloenk@users.noreply.github.com>

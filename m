@@ -1,19 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "systemd: enable debug info"
-Date: Fri, 08 Dec 2023 16:41:43 +0000
-Message-ID: <272947.r1772793022@nixpkgs.nixlore.dev>
-In-Reply-To: <272947@nixpkgs.nixlore.dev>
-References: <272947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] libblockdev: 3.0.3 -> 3.0.4
+Date: Fri, 08 Dec 2023 16:43:17 +0000
+Message-ID: <272927.r1772795237@nixpkgs.nixlore.dev>
+In-Reply-To: <272927@nixpkgs.nixlore.dev>
+References: <272927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272947#pullrequestreview-1772793022
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272927#pullrequestreview-1772795237
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-This is fine since you've done it already, but it would have taken exactly the same amount of effort to leave the popular platforms that we know work enabled.
+Simple version + hash change. LGTM
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>

@@ -1,43 +1,31 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/screen: change screenrc assertion to warning
-Date: Fri, 08 Dec 2023 04:10:53 +0000
-Message-ID: <272819.patch.422a4e7a29cb@nixpkgs.nixlore.dev>
-In-Reply-To: <272819@nixpkgs.nixlore.dev>
-References: <272819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] csharpier: init at 0.26.4
+Date: Fri, 08 Dec 2023 04:12:27 +0000
+Message-ID: <272806.rc1419907573@nixpkgs.nixlore.dev>
+In-Reply-To: <272806.patch.8f18726e976b@nixpkgs.nixlore.dev>
+References: <272806@nixpkgs.nixlore.dev> <272806.patch.8f18726e976b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272819/commits/422a4e7a29cb7bab6db4f7309da68b3f123cbe50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272806#discussion_r1419907573
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/screen.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/cs/csharpier/package.nix b/pkgs/by-name/cs/csharpier/package.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +
+> +  nugetSha256 = "sha256-9ieSAWulfJZz0INRf95Nz5C865sM8kffK2UGZ1NZ6Z0=";
+> +
+> +  meta = with lib; {
+> +    description = "CSharpier is an opinionated code formatter for c#. ";
+> +    homepage = "https://csharpier.com/";
+> +    changelog = "https://github.com/belav/csharpier/blob/main/CHANGELOG.md";
+> +    license = licenses.free;
 
-diff --git a/nixos/modules/programs/screen.nix b/nixos/modules/programs/screen.nix
-index 41bfb5d7809a..acd8ed06e815 100644
---- a/nixos/modules/programs/screen.nix
-+++ b/nixos/modules/programs/screen.nix
-@@ -24,11 +24,15 @@ in
- 
-   config = {
-     # TODO: Added in 24.05, remove before 24.11
--    assertions = [
--      {
--        assertion = cfg.screenrc != null -> cfg.enable;
--        message = "`programs.screen.screenrc` has been configured, but `programs.screen.enable` is not true";
--      }
-+    warnings = [
-+      (lib.mkIf (cfg.screenrc != null && !cfg.enable)
-+        ''
-+          `programs.screen.screenrc` has been configured, but `programs.screen.enable` is not true.
-+
-+          This would have the effect of creating `/etc/screenrc` before 24.05,
-+          but it now needs to be explicitly enabled via `programs.screen.screenrc`
-+        ''
-+      )
-     ];
-   } // lib.mkIf cfg.enable {
-     environment.etc.screenrc = {
+[Upstream seems to specify MIT license](https://github.com/belav/csharpier/blob/main/LICENSE)
+
+```suggestion
+    license = licenses.mit;
+```

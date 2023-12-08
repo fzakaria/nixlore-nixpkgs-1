@@ -1,53 +1,76 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] consul/vault: pin updater to freely licensed versions
-Date: Fri, 08 Dec 2023 18:53:38 +0000
-Message-ID: <272974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] consul/vault: pin updater to freely licensed versions
+Date: Fri, 08 Dec 2023 18:53:39 +0000
+Message-ID: <272974.patch.879a84f7f778@nixpkgs.nixlore.dev>
+In-Reply-To: <272974@nixpkgs.nixlore.dev>
+References: <272974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272974/commits/879a84f7f7785d57b984f5ee1b13365b27df465a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-With consul v1.17 and vault v1.15, upstream has relicensed to BSL 1.1, an unfree license.
-
-Alternatively, we could have multiple versions per package (e.g. `consul_1_16` being free and `consul_1_17` being unfree), but that's a more involved change.
-
-This change will avoid automatically upgrading the nixpkgs release until someone is willing to move us to unfree or handle a larger refactor.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/consul/default.nix       | 12 ++++++++++--
+ pkgs/tools/security/vault/default.nix | 12 +++++++++++-
+ 2 files changed, 21 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272974
-base-commit: 8ba995cb305900425103687cfd346ffd6beaf35d
+diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+index 2d449c531cc8..5895c5b306eb 100644
+--- a/pkgs/servers/consul/default.nix
++++ b/pkgs/servers/consul/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
++{ lib, buildGoModule, fetchFromGitHub, nixosTests, nix-update-script }:
+ 
+ buildGoModule rec {
+   pname = "consul";
+@@ -20,7 +20,15 @@ buildGoModule rec {
+     hash = "sha256-XxT+66CNuDeVBoaNhlgET5bJYB/KDCjcO0RDmyI6S9o=";
+   };
+ 
+-  passthru.tests.consul = nixosTests.consul;
++  passthru = {
++    tests.consul = nixosTests.consul;
++
++    updateScript = nix-update-script {
++       extraArgs = [
++        "-vr" "v\(1\.16.*\)"
++       ];
++     };
++  };
+ 
+   # This corresponds to paths with package main - normally unneeded but consul
+   # has a split module structure in one repo
+diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+index c13f33f9115e..7cc674f3ea90 100644
+--- a/pkgs/tools/security/vault/default.nix
++++ b/pkgs/tools/security/vault/default.nix
+@@ -2,6 +2,7 @@
+ , makeWrapper
+ , gawk
+ , glibc
++, nix-update-script
+ }:
+ 
+ buildGoModule rec {
+@@ -40,7 +41,16 @@ buildGoModule rec {
+       --prefix PATH ${lib.makeBinPath [ gawk glibc ]}
+   '';
+ 
+-  passthru.tests = { inherit (nixosTests) vault vault-postgresql vault-dev vault-agent; };
++
++  passthru = {
++    tests = { inherit (nixosTests) vault vault-postgresql vault-dev vault-agent; };
++
++    updateScript = nix-update-script {
++       extraArgs = [
++        "-vr" "v\(1\.14.*\)"
++       ];
++     };
++  };
+ 
+   meta = with lib; {
+     homepage = "https://www.vaultproject.io/";

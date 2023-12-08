@@ -1,68 +1,47 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] darwin."10.13.6": Override the scope
-Date: Fri, 08 Dec 2023 22:21:59 +0000
-Message-ID: <273006.patch.fd2ece5c4e1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] darwin-stubs: Point to locally generated stubs
+Date: Fri, 08 Dec 2023 22:22:00 +0000
+Message-ID: <273006.patch.7e049e63c866@nixpkgs.nixlore.dev>
 In-Reply-To: <273006@nixpkgs.nixlore.dev>
 References: <273006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273006/commits/fd2ece5c4e1c2567f95b69020fa9f97c2656d196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273006/commits/7e049e63c866e677c1f10d492226447a453c3088
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Releases with dependencies on other releases, e.g., libresolv depends on
-Libinfo, mDNSResponder and configdHeaders, were getting those releases
-from pkgs.darwin rather than pkgs.darwin."10.13.6". By making the scope
-of callPackage overridable we can manipulate which packages are used to
-supply dependencies.
----
- .../darwin/apple-source-releases/default.nix  | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+Get the stubs from GitHub so Hydra will be able to build these changes.
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index e96a81d19339..4c233b2c5f69 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -221,14 +221,20 @@ let
-   macosPackages_11_0_1 = import ./macos-11.0.1.nix { inherit applePackage'; };
-   developerToolsPackages_11_3_1 = import ./developer-tools-11.3.1.nix { inherit applePackage'; };
- 
--  applePackage' = namePath: version: sdkName: sha256:
-+  applePackage'' = extra: namePath: version: sdkName: sha256:
-     let
-       pname = builtins.head (lib.splitString "/" namePath);
-       appleDerivation' = stdenv: appleDerivation'' stdenv pname version sdkName sha256;
-       appleDerivation = appleDerivation' stdenv;
--      callPackage = self.newScope { inherit appleDerivation' appleDerivation; python3 = pkgs.buildPackages.python3Minimal; };
-+      callPackage = self.newScope
-+        ({ inherit appleDerivation' appleDerivation;
-+           python3 = pkgs.buildPackages.python3Minimal;
-+         } // extra
-+        );
-     in callPackage (./. + "/${namePath}");
- 
-+  applePackage' = applePackage'' {};
+TODO: PR to NixOS/darwin-stubs and point the source there as an
+      authoritative location.
+---
+ .../darwin/darwin-stubs/10.13.6.nix            | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/darwin-stubs/10.13.6.nix
+
+diff --git a/pkgs/os-specific/darwin/darwin-stubs/10.13.6.nix b/pkgs/os-specific/darwin/darwin-stubs/10.13.6.nix
+new file mode 100644
+index 000000000000..8d288c067bd9
+--- /dev/null
++++ b/pkgs/os-specific/darwin/darwin-stubs/10.13.6.nix
+@@ -0,0 +1,18 @@
++{ stdenvNoCC, fetchurl }:
 +
-   applePackage = namePath: sdkName: sha256: let
-     pname = builtins.head (lib.splitString "/" namePath);
-     version = versions.${sdkName}.${pname};
-@@ -324,13 +330,10 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
- 
-     # To enable splitting up the SDK bump into reviewable chunks before
-     # switching to it wholesale.
--    "10.13.6" = let applePackageMapping = namePath: version: sdkName: sha256:
--                      applePackage' ( { }."${namePath}"
--                                      or namePath
--                                    )
--                                    version
--                                    sdkName
--                                    sha256;
-+    "10.13.6" = let applePackageMapping = namePath: applePackage''
-+                      self."10.13.6" # Have packages depend on each other
-+                                     # rather than previous versions.
-+                      { }."${namePath}" or namePath;
-                  in import ./macos-10.13.6.nix
-                       { applePackage' = applePackageMapping; };
- }
++stdenvNoCC.mkDerivation rec {
++  pname = "darwin-stubs";
++  version = "10.13.6";
++
++  src = fetchurl {
++    url = "https://github.com/toonn/darwin-stubs/archive/macOS-10.13.tar.gz";
++    sha256 = "sha256-aNPybi1326JbW3MxsmhttGKIQ4s0XBit850Ptoj5beI=";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir $out
++    mv stubs/${version}/* $out
++  '';
++}

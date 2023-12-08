@@ -1,19 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Emacs_Magit_doesn=E2=80=99t_work_on_23.11?=
-Date: Fri, 08 Dec 2023 17:18:16 +0000
-Message-ID: <272019.c1847551787@nixpkgs.nixlore.dev>
-In-Reply-To: <272019@nixpkgs.nixlore.dev>
-References: <272019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.galois: 0.3.6 -> 0.3.7
+Date: Fri, 08 Dec 2023 18:21:42 +0000
+Message-ID: <271742.merged.1702059702@nixpkgs.nixlore.dev>
+In-Reply-To: <271742@nixpkgs.nixlore.dev>
+References: <271742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272019#issuecomment-1847551787
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271742
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tested it inside an already-existing local Git repo?
-
-And yes, I have tested it here and now in a XTerm via `emacs -Q -nw`.
-
-(Of course I  am using my AMD machine.)
+Merged into master as 8437ac1c7026f07116c2239ca5e467635b2282bf.

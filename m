@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: Rename to Nixpkgs reference manual and restate purpose
-Date: Fri, 08 Dec 2023 00:16:14 +0000
-Message-ID: <272183.rc1419789912@nixpkgs.nixlore.dev>
-In-Reply-To: <272183.rc1415675393@nixpkgs.nixlore.dev>
-References: <272183@nixpkgs.nixlore.dev> <272183.rc1415675393@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2023 00:20:15 +0000
+Message-ID: <272183.rc1419791951@nixpkgs.nixlore.dev>
+In-Reply-To: <272183.rc1415688539@nixpkgs.nixlore.dev>
+References: <272183@nixpkgs.nixlore.dev> <272183.rc1415688539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272183#discussion_r1419789912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272183#discussion_r1419791951
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -1,13 +1,15 @@
+> diff --git a/doc/preface.chapter.md b/doc/preface.chapter.md
+> @@ -6,11 +6,14 @@ The Nix Packages collection (Nixpkgs) is a set of thousands of packages for the
 > [...]
-> 
-> -This directory houses the sources files for the Nixpkgs manual.
-> +This directory houses the sources files for the Nixpkgs reference manual.
-> 
-> -You can find the [rendered documentation for Nixpkgs `unstable` on nixos.org](https://nixos.org/manual/nixpkgs/unstable/).
-> -The rendering tool is [nixos-render-docs](../pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs), sometimes abbreviated `nrd`.
-> +Going forward, it should only contain [reference](https://nix.dev/contributing/documentation/diataxis#reference) documentation.
-> +For tutorials and guides, contribute to <https://nix.dev/> instead.
+>  
+> -This manual primarily describes how to write packages for the Nix Packages collection
+> -(Nixpkgs). Thus it’s mainly for packagers and developers who want to add packages to
+> -Nixpkgs. If you like to learn more about the Nix package manager and the Nix
+> -expression language, then you are kindly referred to the [Nix manual](https://nixos.org/nix/manual/).
+> -The NixOS distribution is documented in the [NixOS manual](https://nixos.org/nixos/manual/).
+> +This document is the user [_reference_](https://nix.dev/contributing/documentation/diataxis#reference) manual for Nixpkgs.
+> +Its purpose is to contain consise and complete listings of all functions, arguments and attributes with examples and cross-links.
 
-Added a mention that explanations should go to nix.dev, and that contributor docs should go next to the source code: 83423d2589901dd4603fcf3af2573f92b8cbe7a4
+Agreeing with @fricklerhandwerk's final suggestion, applying! d792bf392e72d015da3f8e49590d2b59d3b56066

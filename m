@@ -1,27 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomnatong: init at 5.07
-Date: Fri, 08 Dec 2023 12:56:45 +0000
-Message-ID: <269224.rc1420400814@nixpkgs.nixlore.dev>
-In-Reply-To: <269224.rc1420161238@nixpkgs.nixlore.dev>
-References: <269224@nixpkgs.nixlore.dev> <269224.rc1420161238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openjdk{8,11,17,20,21},openjfx{17,21}: bumps
+Date: Fri, 08 Dec 2023 13:56:51 +0000
+Message-ID: <269464.closed.1702043811@nixpkgs.nixlore.dev>
+In-Reply-To: <269464@nixpkgs.nixlore.dev>
+References: <269464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269224#discussion_r1420400814
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269464
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nomnatong/package.nix b/pkgs/by-name/no/nomnatong/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    python3Packages.afdko
-> +    python3Packages.fonttools
-> +  ];
-> +
-> +  sourceRoot = "source/src";
-
-fixed
+Closed without merging.

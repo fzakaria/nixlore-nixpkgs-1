@@ -1,65 +1,133 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] darwin."10.13.6": Override the scope
-Date: Fri, 08 Dec 2023 22:24:21 +0000
-Message-ID: <273010.patch.858c16954bc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] darwin."10.13.6".ICU: Make build compatible across versions
+Date: Fri, 08 Dec 2023 22:24:22 +0000
+Message-ID: <273010.patch.3f04f59330c3@nixpkgs.nixlore.dev>
 In-Reply-To: <273010@nixpkgs.nixlore.dev>
 References: <273010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273010/commits/858c16954bc189e4305856ba691914c33450c5ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273010/commits/3f04f59330c3fe89b484e275f1dc3ad40ca20bc4
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Releases with dependencies on other releases, e.g., libresolv depends on
-Libinfo, mDNSResponder and configdHeaders, were getting those releases
-from pkgs.darwin rather than pkgs.darwin."10.13.6". By making the scope
-of callPackage overridable we can manipulate which packages are used to
-supply dependencies.
+Version 62107.0.1 changed to using `macosx.internal` where previous
+versions used `macosx`. By attempting to substitute both variants the
+expression supports all versions of ICU.
 ---
- .../darwin/apple-source-releases/default.nix   | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../apple-source-releases/ICU/10.13.6.nix     | 89 +++++++++++++++++++
+ .../darwin/apple-source-releases/default.nix  |  4 +-
+ 2 files changed, 92 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/ICU/10.13.6.nix
 
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/10.13.6.nix b/pkgs/os-specific/darwin/apple-source-releases/ICU/10.13.6.nix
+new file mode 100644
+index 000000000000..2582203829e0
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-source-releases/ICU/10.13.6.nix
+@@ -0,0 +1,89 @@
++{ appleDerivation, lib, stdenv, buildPackages, python3 }:
++
++let
++  formatVersionNumeric = version:
++    let
++      versionParts = lib.versions.splitVersion version;
++      major = lib.toInt (lib.elemAt versionParts 0);
++      minor = lib.toInt (lib.elemAt versionParts 1);
++      patch = if lib.length versionParts > 2 then lib.toInt (lib.elemAt versionParts 2) else 0;
++    in toString (major * 10000 + minor * 100 + patch);
++in
++
++appleDerivation {
++  nativeBuildInputs = [ python3 ];
++
++  depsBuildBuild = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ buildPackages.stdenv.cc ];
++
++  postPatch = ''
++    # 62107.0.1 added the .internal suffix. Having both patterns makes the
++    # build work across versions at the cost of a warning about a non-match.
++    substituteInPlace makefile \
++      --replace "/usr/bin/" "" \
++      --replace "xcrun --sdk macosx --find" "echo -n" \
++      --replace "xcrun --sdk macosx --show-sdk-path" "echo -n /dev/null" \
++      --replace "xcrun --sdk macosx.internal --show-sdk-path" "echo -n /dev/null" \
++      --replace "-install_name " "-install_name $out"
++
++    substituteInPlace icuSources/config/mh-darwin \
++      --replace "-install_name " "-install_name $out/"
++
++    # drop using impure /var/db/timezone/icutz
++    substituteInPlace makefile \
++      --replace '-DU_TIMEZONE_FILES_DIR=\"\\\"$(TZDATA_LOOKUP_DIR)\\\"\" -DU_TIMEZONE_PACKAGE=\"\\\"$(TZDATA_PACKAGE)\\\"\"' ""
++
++    # FIXME: This will cause `ld: warning: OS version (12.0) too small, changing to 13.0.0`, APPLE should fix it.
++    substituteInPlace makefile \
++      --replace "ZIPPERING_LDFLAGS=-Wl,-iosmac_version_min,12.0" "ZIPPERING_LDFLAGS="
++
++    # skip test for missing encodingSamples data
++    substituteInPlace icuSources/test/cintltst/ucsdetst.c \
++      --replace "&TestMailFilterCSS" "NULL"
++
++    patchShebangs icuSources
++  '' + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
++
++    # This looks like a bug in the makefile. It defines ENV_BUILDHOST to
++    # propagate the correct value of CC, CXX, etc, but has the following double
++    # expansion that results in the empty string.
++    substituteInPlace makefile \
++      --replace '$($(ENV_BUILDHOST))' '$(ENV_BUILDHOST)'
++  '';
++
++  # APPLE is using makefile to save its default configuration and call ./configure, so we hack makeFlags
++  # instead of configuring ourself, trying to stay abreast of APPLE.
++  dontConfigure = true;
++  makeFlags = [
++    "DSTROOT=$(out)"
++
++    # remove /usr prefix on include and lib
++    "PRIVATE_HDR_PREFIX="
++    "libdir=/lib/"
++
++    "DATA_INSTALL_DIR=/share/icu/"
++    "DATA_LOOKUP_DIR=$(DSTROOT)$(DATA_INSTALL_DIR)"
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ # darwin* platform properties are only defined on darwin
++    # hack to use our lower macos version
++    "MAC_OS_X_VERSION_MIN_REQUIRED=${formatVersionNumeric stdenv.hostPlatform.darwinMinVersion}"
++    "ICU_TARGET_VERSION=-m${stdenv.hostPlatform.darwinPlatform}-version-min=${stdenv.hostPlatform.darwinMinVersion}"
++  ]
++  ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "CROSS_BUILD=YES"
++    "BUILD_TYPE="
++    "RC_ARCHS=${stdenv.hostPlatform.darwinArch}"
++    "HOSTCC=cc"
++    "HOSTCXX=c++"
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "CXX=${stdenv.cc.targetPrefix}c++"
++    "HOSTISYSROOT="
++    "OSX_HOST_VERSION_MIN_STRING=${stdenv.buildPlatform.darwinMinVersion}"
++  ];
++
++  doCheck = true;
++  checkTarget = "check";
++
++  postInstall = ''
++    # we don't need all those in usr/local
++    rm -rf $out/usr
++  '';
++}
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index 02fda17d27d5..f9aae502e88b 100644
+index f9aae502e88b..38f322ee8ff5 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
 +++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -221,14 +221,17 @@ let
-   macosPackages_11_0_1 = import ./macos-11.0.1.nix { inherit applePackage'; };
-   developerToolsPackages_11_3_1 = import ./developer-tools-11.3.1.nix { inherit applePackage'; };
- 
--  applePackage' = namePath: version: sdkName: sha256:
-+  applePackage'' = extra: namePath: version: sdkName: sha256:
-     let
-       pname = builtins.head (lib.splitString "/" namePath);
-       appleDerivation' = stdenv: appleDerivation'' stdenv pname version sdkName sha256;
-       appleDerivation = appleDerivation' stdenv;
--      callPackage = self.newScope { inherit appleDerivation' appleDerivation; };
-+      callPackage = self.newScope
-+        ({ inherit appleDerivation' appleDerivation; } // extra);
-     in callPackage (./. + "/${namePath}");
- 
-+  applePackage' = applePackage'' {};
-+
-   applePackage = namePath: sdkName: sha256: let
-     pname = builtins.head (lib.splitString "/" namePath);
-     version = versions.${sdkName}.${pname};
-@@ -326,13 +329,10 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
- 
-     # To enable splitting up the SDK bump into reviewable chunks before
-     # switching to it wholesale.
--    "10.13.6" = let applePackageMapping = namePath: version: sdkName: sha256:
--                      applePackage' ( { }."${namePath}"
--                                      or namePath
--                                    )
--                                    version
--                                    sdkName
--                                    sha256;
-+    "10.13.6" = let applePackageMapping = namePath: applePackage''
-+                      self."10.13.6" # Have packages depend on each other
-+                                     # rather than previous versions.
-+                      { }."${namePath}" or namePath;
+@@ -332,7 +332,9 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
+     "10.13.6" = let applePackageMapping = namePath: applePackage''
+                       self."10.13.6" # Have packages depend on each other
+                                      # rather than previous versions.
+-                      { }."${namePath}" or namePath;
++                      { ICU = "ICU/10.13.6.nix";
++                      }."${namePath}"
++                      or namePath;
                   in import ./macos-10.13.6.nix
                        { applePackage' = applePackageMapping; };
  }

@@ -1,15 +1,25 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "RaHoni" <RaHoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2023-09-20T22-49-55Z -> 2023-11-01T18-37-25Z
-Date: Fri, 08 Dec 2023 13:08:08 +0000
-Message-ID: <264926.merged.1702040888@nixpkgs.nixlore.dev>
-In-Reply-To: <264926@nixpkgs.nixlore.dev>
-References: <264926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oneVPL for intel gpus
+Date: Fri, 08 Dec 2023 13:34:55 +0000
+Message-ID: <264621.c1847174910@nixpkgs.nixlore.dev>
+In-Reply-To: <264621@nixpkgs.nixlore.dev>
+References: <264621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264926
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1847174910
+X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8e4d529df9826b23a1b2977713e0496b41ec7f5.
+Without overriding withVPL
+```
+❯ nix path-info -Sh  .#ffmpeg
+/nix/store/2n5aqxbl1a9v1azlm48ffdrl19a8crsb-ffmpeg-6.1-bin       490.6M
+/nix/store/rbfmrvqjg3jansapsw2f2hz0lyil8qyv-ffmpeg-6.1-man         1.3M
+```
+with overriding withVpl
+```
+/nix/store/mn05fi75dj88dwipcw7x3vizf2acril5-ffmpeg-6.1-bin          491.3M
+/nix/store/syp49jg5a85kvnxn5rnbc0wsjbspa2x5-ffmpeg-6.1-man         1.3M
+```

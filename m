@@ -1,15 +1,19 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.ChipcardPCSC: 1.4.14 -> 1.4.16
-Date: Fri, 08 Dec 2023 23:40:25 +0000
-Message-ID: <272754.merged.1702078825@nixpkgs.nixlore.dev>
-In-Reply-To: <272754@nixpkgs.nixlore.dev>
-References: <272754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 1.21.1-0 -> 1.21.2-0
+Date: Fri, 08 Dec 2023 23:41:13 +0000
+Message-ID: <273035.r1773302137@nixpkgs.nixlore.dev>
+In-Reply-To: <273035@nixpkgs.nixlore.dev>
+References: <273035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272754
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273035#pullrequestreview-1773302137
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13849335b2cfdef907c660824e0ed8bb566b6581.
+Approved.
+
+Still works
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>

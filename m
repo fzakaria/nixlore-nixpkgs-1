@@ -1,15 +1,33 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 5.16.6.24664 -> 5.16.10.25689
-Date: Fri, 08 Dec 2023 23:24:59 +0000
-Message-ID: <272873.merged.1702077899@nixpkgs.nixlore.dev>
-In-Reply-To: <272873@nixpkgs.nixlore.dev>
-References: <272873@nixpkgs.nixlore.dev>
+Subject: Package request: qspeakers
+Date: Fri, 08 Dec 2023 23:25:16 +0000
+Message-ID: <273037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272873
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273037
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5496347877955efc31fb17c6f60c68a7aa4c174a.
+**Project description**
+
+qspeakers seems to be the only maintained loudspeaker enclosure designer. 
+That is, a program that lets you calculate the enclosure of a self build loudspeaker. 
+
+**Metadata**
+
+* homepage URL: https://github.com/be1/qspeakers/
+* source URL: https://github.com/be1/qspeakers/
+* license: GPL3
+* platforms: Everywhere where QtWidgets runs
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273037

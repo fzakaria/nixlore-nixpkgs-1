@@ -1,27 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] `lib.lists.sortOn`: init
-Date: Fri, 08 Dec 2023 21:17:05 +0000
-Message-ID: <272744.rc1421033328@nixpkgs.nixlore.dev>
-In-Reply-To: <272744.rc1421028790@nixpkgs.nixlore.dev>
-References: <272744@nixpkgs.nixlore.dev> <272744.rc1421028790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pint: init at 0.51.0
+Date: Fri, 08 Dec 2023 21:22:42 +0000
+Message-ID: <272939.rc1421036774@nixpkgs.nixlore.dev>
+In-Reply-To: <272939.patch.3b9470078c77@nixpkgs.nixlore.dev>
+References: <272939@nixpkgs.nixlore.dev> <272939.patch.3b9470078c77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272744#discussion_r1421033328
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272939#discussion_r1421036774
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -612,6 +619,45 @@ rec {
+> diff --git a/pkgs/by-name/pi/pint/package.nix b/pkgs/by-name/pi/pint/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +    **Performance**:
+> +  ];
 > +
-> +    Besides convenience, the passed function `f` is only evaluated once per item,
-> +    unlike an unprepared [`sort`](#function-library-lib.lists.sort) using
-> +    `f p < f q`.
+> +  doCheck = false;
 > +
-> +    However, if `f` is cheap, then such a `sort` may be cheaper, because `sort`
-> +    does not allocate an intermediate list of `(a, b)` pairs.
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +    tests.version = testers.testVersion {
+> +      inherit version;
 
-Removed it. Less is more. Ready for review!
+This function already sources the version to test for from the package
+
+https://github.com/NixOS/nixpkgs/blob/366b54b81097701b05276d1b9b63622c558abe17/pkgs/build-support/testers/default.nix#L59-L61
+
+```suggestion
+```

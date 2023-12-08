@@ -1,74 +1,49 @@
-From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] redocly-cli: init at 1.5.0
-Date: Fri, 08 Dec 2023 13:13:00 +0000
-Message-ID: <272904.patch.d7e1784f32dd@nixpkgs.nixlore.dev>
-In-Reply-To: <272904@nixpkgs.nixlore.dev>
-References: <272904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.flet: 0.10.1 -> 0.15.0
+Date: Fri, 08 Dec 2023 13:14:55 +0000
+Message-ID: <272905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272904/commits/d7e1784f32dd0ff7b6e23c67cc511c27b67d8cd1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272905
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 92de1d2e263e0b0984c8497420fb4243784a9694)
----
- pkgs/by-name/re/redocly-cli/package.nix | 48 +++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/re/redocly-cli/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/re/redocly-cli/package.nix b/pkgs/by-name/re/redocly-cli/package.nix
-new file mode 100644
-index 000000000000..18d853c58da9
---- /dev/null
-+++ b/pkgs/by-name/re/redocly-cli/package.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+, makeWrapper
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "redocly-cli";
-+  version = "1.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Redocly";
-+    repo = "redocly-cli";
-+    rev = "@redocly/cli@${version}";
-+    hash = "sha256-Wi3IxPeNqD1s1Q0Pi9cCus6jCQM0noBTHIAp9HUSpZk=";
-+  };
-+
-+  npmDepsHash = "sha256-BcjQ9z2i1YBt6lBqgkRcv29P/WZeuGjVSeVmekaFugM=";
-+
-+  npmBuildScript = "prepare";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postInstall = ''
-+    rm $out/lib/node_modules/@redocly/cli/node_modules/@redocly/{cli,openapi-core}
-+    cp -R packages/cli $out/lib/node_modules/@redocly/cli/node_modules/@redocly/cli
-+    cp -R packages/core $out/lib/node_modules/@redocly/cli/node_modules/@redocly/openapi-core
-+
-+    mkdir $out/bin
-+    makeWrapper $out/lib/node_modules/@redocly/cli/node_modules/@redocly/cli/bin/cli.js $out/bin/redocly-cli --set REDOCLY_TELEMETRY off
-+  '';
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/bin/redocly-cli --version
-+    runHook postInstallCheck
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Redocly CLI makes OpenAPI easy. Lint/validate to any standard, generate beautiful docs, and more.";
-+    homepage = "https://github.com/Redocly/redocly-cli";
-+    license = lib.licenses.mit;
-+    mainProgram = "redocly-cli";
-+    maintainers = with lib.maintainers; [ szlend ];
-+  };
-+}
+Supersedes #265781. Also fixes `python311Packages.flet`.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272905
+base-commit: 3c10c699b99efb4faab06a15920b488916a7464f

@@ -1,17 +1,21 @@
-From: "potjesoep" <potjesoep@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ns-usbloader: fix dependencies for gtk file picker
-Date: Fri, 08 Dec 2023 15:07:52 +0000
-Message-ID: <272882.c1847343039@nixpkgs.nixlore.dev>
-In-Reply-To: <272882@nixpkgs.nixlore.dev>
-References: <272882@nixpkgs.nixlore.dev>
+Subject: Re: installing python311Packages.libtorrent-rasterbar doesn't bring libtorrent into scope
+Date: Fri, 08 Dec 2023 15:09:00 +0000
+Message-ID: <272866.c1847344791@nixpkgs.nixlore.dev>
+In-Reply-To: <272866@nixpkgs.nixlore.dev>
+References: <272866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272882#issuecomment-1847343039
-X-GitHub-Login: potjesoep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272866#issuecomment-1847344791
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would love @NekoNoor to test this package before it gets merged. While from my testing it should fix their issue, I do not have a plasma desktop and may still be pulling items from GNOME by accident.
+Try making your Python able to see the package:
 
-thanks for fixing it so quickly! how would i test an unmerged change like this easily? i'm not super experienced with nix yet.
+```bash
+nix-shell -p '(python3.withPackages(ps: with ps; [ libtorrent-rasterbar ]))' --run "python -c \"import libtorrent;\""
+```
+
+See more [here](https://nixos.wiki/wiki/Python).

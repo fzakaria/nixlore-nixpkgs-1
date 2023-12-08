@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/51] terraform-providers: update 2023-12-08
-Date: Fri, 08 Dec 2023 12:11:01 +0000
-Message-ID: <272814.merged.1702037461@nixpkgs.nixlore.dev>
-In-Reply-To: <272814@nixpkgs.nixlore.dev>
-References: <272814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupdf: fix bin libmupdf.dylib loading on darwin
+Date: Fri, 08 Dec 2023 12:14:14 +0000
+Message-ID: <272807.c1847072301@nixpkgs.nixlore.dev>
+In-Reply-To: <272807@nixpkgs.nixlore.dev>
+References: <272807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272814
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272807#issuecomment-1847072301
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a6d3373898c5fbd3ab8626e965f8b80cc932bb4.
+@ofborg eval
+
+The ofborg-eval-lib-tests failure seems transient and unrelated to this PR. Requesting a new eval

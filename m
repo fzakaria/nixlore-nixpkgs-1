@@ -1,21 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.energyzero: 2.0.0 -> 2.1.0
-Date: Fri, 08 Dec 2023 11:01:56 +0000
-Message-ID: <272845.c1846967311@nixpkgs.nixlore.dev>
-In-Reply-To: <272845@nixpkgs.nixlore.dev>
-References: <272845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-23.11] llvmPackages: Deduping
+Date: Fri, 08 Dec 2023 11:03:55 +0000
+Message-ID: <272881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272845#issuecomment-1846967311
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272881
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #268812.
 
-  3 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- home-assistant-component-tests.energyzero
-- python311Packages.energyzero
-- python311Packages.energyzero.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272881
+base-commit: 9ca3b099d8140a400f44a160261f2ad03322804c

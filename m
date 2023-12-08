@@ -1,36 +1,62 @@
 From: "TornaxO7" <tornax@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add tornax
-Date: Fri, 08 Dec 2023 22:40:04 +0000
-Message-ID: <273021.patch.e302c038a456@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rio: v0.0.28 -> v0.0.29
+Date: Fri, 08 Dec 2023 22:40:05 +0000
+Message-ID: <273021.patch.d92a8c8f13fe@nixpkgs.nixlore.dev>
 In-Reply-To: <273021@nixpkgs.nixlore.dev>
 References: <273021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273021/commits/e302c038a4568cd656ceea556c8c664df894bdb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273021/commits/d92a8c8f13fe68fd3839a9c96c124e5c57adcb01
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5f6ee819ca183e5fbd3ffa8aeaf4220e4b8bf78e)
+Co-authored-by: Thiago Kenji Okada <thiagokokada@gmail.com>
+(cherry picked from commit 7eca7b73fa3714563cc523c9d2921fcab2984397)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/terminal-emulators/rio/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 41c14150f792..da0d25dc5a81 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18312,6 +18312,12 @@
-     githubId = 1486805;
-     name = "Toon Nolten";
+diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
+index 0aeed26fb5be..37b37cae0faa 100644
+--- a/pkgs/applications/terminal-emulators/rio/default.nix
++++ b/pkgs/applications/terminal-emulators/rio/default.nix
+@@ -31,6 +31,8 @@ let
+   rlinkLibs = if stdenv.isDarwin then [
+     darwin.libobjc
+     darwin.apple_sdk_11_0.frameworks.AppKit
++    darwin.apple_sdk_11_0.frameworks.AVFoundation
++    darwin.apple_sdk_11_0.frameworks.Vision
+   ] else [
+     (lib.getLib gcc-unwrapped)
+     fontconfig
+@@ -49,16 +51,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "rio";
+-  version = "0.0.28";
++  version = "0.0.29";
+ 
+   src = fetchFromGitHub {
+     owner = "raphamorim";
+     repo = "rio";
+     rev = "v${version}";
+-    hash = "sha256-OkJYGX/yWOUb4cDwacDgDRgzc/fkAnNcCzUrHimiVgM=";
++    hash = "sha256-S+mqamTm8GHCyJF/L1V4XnhJDuhwo9n3Zf+UCKXg8p8=";
    };
-+  tornax = {
-+    email = "tornax@pm.me";
-+    github = "TornaxO7";
-+    githubId = 50843046;
-+    name = "tornax";
-+  };
-   toschmidt = {
-     email = "tobias.schmidt@in.tum.de";
-     github = "toschmidt";
+ 
+-  cargoHash = "sha256-vcIv3EGM8LEdg//FM/d+gDLLQFWukEE1/wfLVTXqN9w=";
++  cargoHash = "sha256-aKj3L1s+FgN8T4IrBuTAQyzfKOPgCt2R0C6+YIv56Zw=";
+ 
+   nativeBuildInputs = [
+     ncurses
+@@ -112,7 +114,7 @@ rustPlatform.buildRustPackage rec {
+     description = "A hardware-accelerated GPU terminal emulator powered by WebGPU";
+     homepage = "https://raphamorim.io/rio";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ otavio oluceps ];
++    maintainers = with lib.maintainers; [ tornax otavio oluceps ];
+     platforms = lib.platforms.unix;
+     changelog = "https://github.com/raphamorim/rio/blob/v${version}/CHANGELOG.md";
+     mainProgram = "rio";

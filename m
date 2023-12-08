@@ -1,15 +1,16 @@
-From: "JulianFP" <JulianFP@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update androidStudioPackages.stable and androidStudioPackages.canary
-Date: Fri, 08 Dec 2023 23:16:04 +0000
-Message-ID: <272499.c1847960980@nixpkgs.nixlore.dev>
-In-Reply-To: <272499@nixpkgs.nixlore.dev>
-References: <272499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 3.6.1 -> 3.6.4
+Date: Fri, 08 Dec 2023 23:20:21 +0000
+Message-ID: <272095.c1847963787@nixpkgs.nixlore.dev>
+In-Reply-To: <272095@nixpkgs.nixlore.dev>
+References: <272095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272499#issuecomment-1847960980
-X-GitHub-Login: JulianFP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272095#issuecomment-1847963787
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @kirillrdy and @alapshin could you maybe review this PR? I am pinging you because you reviewed the last update to the android studio packages.
+Successfully created backport PR for `release-23.05`:
+- #273036

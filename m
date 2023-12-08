@@ -1,23 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3.pkgs.buildPythonPackage: Separate runtime & build time dependencies
-Date: Fri, 08 Dec 2023 11:45:14 +0000
-Message-ID: <271597.rc1420326748@nixpkgs.nixlore.dev>
-In-Reply-To: <271597.rc1415392938@nixpkgs.nixlore.dev>
-References: <271597@nixpkgs.nixlore.dev> <271597.rc1415392938@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2023 11:47:36 +0000
+Message-ID: <271597.c1847043075@nixpkgs.nixlore.dev>
+In-Reply-To: <271597@nixpkgs.nixlore.dev>
+References: <271597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271597#discussion_r1420326748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271597#issuecomment-1847043075
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1471,9 +1471,11 @@ with python311Packages;
->  buildPythonPackage rec {
->    name = "mypackage";
->    src = ./path/to/package/source;
-> -  propagatedBuildInputs = [
-> +  dependencies = [
+> * The naming is already confusing between `buildPythonPackage`/`buildPythonApplication`
 
-maybe buildSystemDependencies? Maybe someone else has a smart idea for something more nix-y.
+💯
+I have done a lot with nixpkgs python and it is still hard for me to remember which I am supposed to use.
+
+---
+
+Also if we can get away with not fragmenting things and just shove this under the current system without breaking everything then I would be super happy.

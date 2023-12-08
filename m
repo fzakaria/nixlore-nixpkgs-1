@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNimPackage: allow overriding nim package args
-Date: Fri, 08 Dec 2023 13:40:42 +0000
-Message-ID: <272439.c1847181801@nixpkgs.nixlore.dev>
-In-Reply-To: <272439@nixpkgs.nixlore.dev>
-References: <272439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rio: v0.0.28 -> v0.0.29
+Date: Fri, 08 Dec 2023 13:47:35 +0000
+Message-ID: <272322.c1847190171@nixpkgs.nixlore.dev>
+In-Reply-To: <272322@nixpkgs.nixlore.dev>
+References: <272322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272439#issuecomment-1847181801
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272322#issuecomment-1847190171
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3061
+How about leaving the broken darwin build and fixing it at another pr (if there's a way), marking it as `broken = stdenv.isDarwin;`.

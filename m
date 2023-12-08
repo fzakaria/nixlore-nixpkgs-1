@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: use upstreamed patches for macOS fixes
-Date: Fri, 08 Dec 2023 07:46:24 +0000
-Message-ID: <272732.c1846710781@nixpkgs.nixlore.dev>
-In-Reply-To: <272732@nixpkgs.nixlore.dev>
-References: <272732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] wrangler: Fix broken workerd on linux
+Date: Fri, 08 Dec 2023 07:50:15 +0000
+Message-ID: <272831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272732#issuecomment-1846710781
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272831
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there's no functional difference, what about saving some rebuilds by targeting `staging` or `staging-next`?
+Bot-based backport to `release-23.11`, triggered by a label in #272014.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272831
+base-commit: a47395a9eec720e37091d1c94a31fde6089dc72b

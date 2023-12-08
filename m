@@ -1,23 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.meteofrance-api: 1.2.0 -> 1.3.0
-Date: Fri, 08 Dec 2023 10:07:39 +0000
-Message-ID: <272852.c1846900419@nixpkgs.nixlore.dev>
-In-Reply-To: <272852@nixpkgs.nixlore.dev>
-References: <272852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] element-{desktop,web}: 1.11.50 -> 1.11.51
+Date: Fri, 08 Dec 2023 10:08:06 +0000
+Message-ID: <272861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272852#issuecomment-1846900419
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272861
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.05`, triggered by a label in #272341.
 
-  5 packages built:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- home-assistant-component-tests.meteo_france
-- python310Packages.meteofrance-api
-- python310Packages.meteofrance-api.dist
-- python311Packages.meteofrance-api
-- python311Packages.meteofrance-api.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272861
+base-commit: 9b4d8f74c3654622aa3bfde1b4e0d4ffc40db214

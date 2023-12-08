@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enscript: use system getopt for all builds; fix darwin
-Date: Fri, 08 Dec 2023 01:10:31 +0000
-Message-ID: <271830.c1846345167@nixpkgs.nixlore.dev>
-In-Reply-To: <271830@nixpkgs.nixlore.dev>
-References: <271830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: enable debug info
+Date: Fri, 08 Dec 2023 04:00:23 +0000
+Message-ID: <272009.c1846513734@nixpkgs.nixlore.dev>
+In-Reply-To: <272009@nixpkgs.nixlore.dev>
+References: <272009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271830#issuecomment-1846345167
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272009#issuecomment-1846513734
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #272805
+Can we revert this? This seems like something that only needs to be enabled by the few who need it, and that creates problems in other cases.

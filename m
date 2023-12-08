@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 115.4.2 -> 115.5.1
-Date: Fri, 08 Dec 2023 17:21:57 +0000
-Message-ID: <272778.c1847556182@nixpkgs.nixlore.dev>
-In-Reply-To: <272778@nixpkgs.nixlore.dev>
-References: <272778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "systemd: enable debug info"
+Date: Fri, 08 Dec 2023 17:23:02 +0000
+Message-ID: <272947.c1847557417@nixpkgs.nixlore.dev>
+In-Reply-To: <272947@nixpkgs.nixlore.dev>
+References: <272947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272778#issuecomment-1847556182
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272947#issuecomment-1847557417
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+> - Built on platform(s)
+>   - [x] x86_64-linux
+>   - [x] aarch64-linux

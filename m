@@ -1,49 +1,175 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libbitcoin{,client,explorer,network,protocol}: 3.5.0 -> 3.8.0
-Date: Fri, 08 Dec 2023 22:57:18 +0000
-Message-ID: <273030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libbitcoin{,client,explorer,network,protocol}: 3.5.0 -> 3.8.0
+Date: Fri, 08 Dec 2023 22:57:19 +0000
+Message-ID: <273030.patch.057a7ef32482@nixpkgs.nixlore.dev>
+In-Reply-To: <273030@nixpkgs.nixlore.dev>
+References: <273030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273030/commits/057a7ef32482e1bb6f1f7232aaaf905e96cd048b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/libbitcoin/libbitcoin-system/releases/tag/v3.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/libbitcoin/fix-gcc11-compilation.patch      | 12 ------------
+ pkgs/tools/misc/libbitcoin/libbitcoin-client.nix     |  9 +++------
+ pkgs/tools/misc/libbitcoin/libbitcoin-explorer.nix   |  9 +++------
+ pkgs/tools/misc/libbitcoin/libbitcoin-network.nix    |  9 +++------
+ pkgs/tools/misc/libbitcoin/libbitcoin-protocol.nix   |  9 +++------
+ pkgs/tools/misc/libbitcoin/libbitcoin.nix            |  6 ++----
+ 6 files changed, 14 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/tools/misc/libbitcoin/fix-gcc11-compilation.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273030
-base-commit: 016851b51f31ec4edd5feaa52179f7bd82f70bf4
+diff --git a/pkgs/tools/misc/libbitcoin/fix-gcc11-compilation.patch b/pkgs/tools/misc/libbitcoin/fix-gcc11-compilation.patch
+deleted file mode 100644
+index fe1b9777275e..000000000000
+--- a/pkgs/tools/misc/libbitcoin/fix-gcc11-compilation.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/include/bitcoin/bitcoin/wallet/dictionary.hpp b/include/bitcoin/bitcoin/wallet/dictionary.hpp
+-index 632f1afc..63a51764 100644
+---- a/include/bitcoin/bitcoin/wallet/dictionary.hpp
+-+++ b/include/bitcoin/bitcoin/wallet/dictionary.hpp
+-@@ -19,6 +19,7 @@
+- #ifndef LIBBITCOIN_WALLET_DICTIONARY_HPP
+- #define LIBBITCOIN_WALLET_DICTIONARY_HPP
+- 
+-+#include <cstddef>
+- #include <array>
+- #include <vector>
+- #include <bitcoin/bitcoin/compat.hpp>
+diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin-client.nix b/pkgs/tools/misc/libbitcoin/libbitcoin-client.nix
+index a940fba29676..266ef9accca6 100644
+--- a/pkgs/tools/misc/libbitcoin/libbitcoin-client.nix
++++ b/pkgs/tools/misc/libbitcoin/libbitcoin-client.nix
+@@ -1,18 +1,15 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook
+ , boost, libbitcoin, libbitcoin-protocol }:
+ 
+-let
++stdenv.mkDerivation rec {
+   pname = "libbitcoin-client";
+-  version = "3.5.0";
+-
+-in stdenv.mkDerivation {
+-  name = "${pname}-${version}";
++  version = "3.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "libbitcoin";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0a9c00f1pfi8wczbfd1djkvr7di3iw1ynak6if910w01dkhbm6v4";
++    hash = "sha256-5qbxixaozHFsOcBxnuGEfNJyGL8UaYCOPwPakfc0bAg=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin-explorer.nix b/pkgs/tools/misc/libbitcoin/libbitcoin-explorer.nix
+index 7d00e4c09add..48c8e9a4f721 100644
+--- a/pkgs/tools/misc/libbitcoin/libbitcoin-explorer.nix
++++ b/pkgs/tools/misc/libbitcoin/libbitcoin-explorer.nix
+@@ -1,18 +1,15 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook
+ , boost, libbitcoin-client, libbitcoin-network }:
+ 
+-let
++stdenv.mkDerivation rec {
+   pname = "libbitcoin-explorer";
+-  version = "3.5.0";
+-
+-in stdenv.mkDerivation {
+-  name = "${pname}-${version}";
++  version = "3.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "libbitcoin";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "033nrdzrha4kypxk4biixjsbjd16r4m2mjvpid4gdj5hzbbj1p93";
++    hash = "sha256-NUAtjrfRbZg5ewQo4PZ1HEoG8GRrsPcNb78UYMHqdyo=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin-network.nix b/pkgs/tools/misc/libbitcoin/libbitcoin-network.nix
+index 5d330ee3cacc..ee9cb1da687f 100644
+--- a/pkgs/tools/misc/libbitcoin/libbitcoin-network.nix
++++ b/pkgs/tools/misc/libbitcoin/libbitcoin-network.nix
+@@ -1,18 +1,15 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook
+ , boost, libbitcoin, zeromq }:
+ 
+-let
++stdenv.mkDerivation rec {
+   pname = "libbitcoin-network";
+-  version = "3.5.0";
+-
+-in stdenv.mkDerivation {
+-  name = "${pname}-${version}";
++  version = "3.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "libbitcoin";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0vqg3i40kwmbys4lyp82xvg2nx3ik4qhc66gcm8k66a86wpj9ji6";
++    hash = "sha256-zDT92bvA779mzTodpKugCoxapB6vY2jCMSGZEkJLTXQ=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin-protocol.nix b/pkgs/tools/misc/libbitcoin/libbitcoin-protocol.nix
+index 06f6546e964d..57e55400aa27 100644
+--- a/pkgs/tools/misc/libbitcoin/libbitcoin-protocol.nix
++++ b/pkgs/tools/misc/libbitcoin/libbitcoin-protocol.nix
+@@ -1,18 +1,15 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook
+ , boost, libbitcoin, secp256k1, zeromq }:
+ 
+-let
++stdenv.mkDerivation rec {
+   pname = "libbitcoin-protocol";
+-  version = "3.5.0";
+-
+-in stdenv.mkDerivation {
+-  name = "${pname}-${version}";
++  version = "3.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "libbitcoin";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1ln9r04hlnc7qmv17rakyhrnzw1a541pg5jc1sw3ccn90a5x6cfv";
++    hash = "sha256-xf0qQQnZ8h6ent1sgkVTo55+9drZM8Zbx0deYZnLBho=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin.nix b/pkgs/tools/misc/libbitcoin/libbitcoin.nix
+index 347d6eae7ce4..70a0f9bff6ef 100644
+--- a/pkgs/tools/misc/libbitcoin/libbitcoin.nix
++++ b/pkgs/tools/misc/libbitcoin/libbitcoin.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libbitcoin";
+-  version = "3.6.0";
++  version = "3.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1rppyp3zpb6ymwangjpblwf6qh4y3d1hczrjx8aavmrq7hznnrhq";
++    hash = "sha256-7fxj2hnuGRUS4QSQ1w0s3looe9pMvE2U50/yhNyBMf0=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+@@ -18,8 +18,6 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  patches = [ ./fix-gcc11-compilation.patch ];
+-
+   configureFlags = [
+     "--with-tests=no"
+     "--with-boost=${boost.dev}"

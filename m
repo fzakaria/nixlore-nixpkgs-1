@@ -1,37 +1,30 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/40] darwin."10.13.6".darwin-stubs: Adopt
-Date: Fri, 08 Dec 2023 22:33:47 +0000
-Message-ID: <273017.patch.a989ba4f2ab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/40] darwin."10.13.6".hfs: Adopt
+Date: Fri, 08 Dec 2023 22:33:48 +0000
+Message-ID: <273017.patch.f69160ab4800@nixpkgs.nixlore.dev>
 In-Reply-To: <273017@nixpkgs.nixlore.dev>
 References: <273017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/a989ba4f2ab93969e62b9b2af414f5bd96e22182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/f69160ab48001d10dde753f35a75c588f02f55e8
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/darwin-stubs/10.13.6.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/os-specific/darwin/apple-source-releases/hfs/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/darwin/darwin-stubs/10.13.6.nix b/pkgs/os-specific/darwin/darwin-stubs/10.13.6.nix
-index 8d288c067bd9..298b9fd6240d 100644
---- a/pkgs/os-specific/darwin/darwin-stubs/10.13.6.nix
-+++ b/pkgs/os-specific/darwin/darwin-stubs/10.13.6.nix
-@@ -1,4 +1,4 @@
--{ stdenvNoCC, fetchurl }:
-+{ lib, stdenvNoCC, fetchurl }:
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "darwin-stubs";
-@@ -15,4 +15,8 @@ stdenvNoCC.mkDerivation rec {
-     mkdir $out
-     mv stubs/${version}/* $out
-   '';
-+
-+  meta = {
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/hfs/default.nix b/pkgs/os-specific/darwin/apple-source-releases/hfs/default.nix
+index 093e8525e587..77f5f61b3289 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/hfs/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/hfs/default.nix
+@@ -42,6 +42,7 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) {
+   meta = {
+     # Seems nobody wants its binary, so we didn't implement building.
+     broken = !headersOnly;
 +    maintainers = with lib.maintainers; [ toonn ];
-+  };
+     platforms = lib.platforms.darwin;
+   };
  }

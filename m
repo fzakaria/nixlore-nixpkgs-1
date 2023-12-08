@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnote: 0.9.2 -> 0.9.3
-Date: Fri, 08 Dec 2023 15:11:54 +0000
-Message-ID: <272793.merged.1702048314@nixpkgs.nixlore.dev>
-In-Reply-To: <272793@nixpkgs.nixlore.dev>
-References: <272793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-center: 0.3.3 -> 0.4.1
+Date: Fri, 08 Dec 2023 15:11:55 +0000
+Message-ID: <272899.c1847349748@nixpkgs.nixlore.dev>
+In-Reply-To: <272899@nixpkgs.nixlore.dev>
+References: <272899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272793
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272899#issuecomment-1847349748
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ebea5d994a29c6822b464e9f7bba38ea092ac06.
+Result of `nixpkgs-review pr 272899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mission-center

@@ -1,52 +1,46 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] diffoscope: 252 -> 253, diffoscope: various improvements to the missing tools
-Date: Fri, 08 Dec 2023 23:02:58 +0000
-Message-ID: <273033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] diffoscope: add `acl` in the minimal package
+Date: Fri, 08 Dec 2023 23:02:59 +0000
+Message-ID: <273033.patch.c1cd33667c5e@nixpkgs.nixlore.dev>
+In-Reply-To: <273033@nixpkgs.nixlore.dev>
+References: <273033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273033/commits/c1cd33667c5eaa0eec5d9fe1453ab2ab7c86c8f7
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- https://diffoscope.org/news/diffoscope-253-released/
-- add `acl`
-- explain why docx2txt cannot be added
-- organize per family the remaining missing tools
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`acl` is a pretty ubiquitious package on Linux and provides `getfacl`.
 ---
+ pkgs/tools/misc/diffoscope/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273033
-base-commit: 016851b51f31ec4edd5feaa52179f7bd82f70bf4
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 61617044792b..76017127b1c1 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , abootimg
++, acl
+ , apksigcopier
+ , apksigner
+ , apktool
+@@ -115,13 +116,13 @@ python3.pkgs.buildPythonApplication rec {
+   # aapt2
+   # dexdump
+   # docx2txt
+-  # getfacl
+   # lipo
+   # otool
+   # r2pipe
+   #
+   # We filter automatically all packages for the host platform (some dependencies are not supported on Darwin, aarch64, etc.).
+   pythonPath = lib.filter (lib.meta.availableOn stdenv.hostPlatform) ([
++    acl
+     binutils-unwrapped-all-targets
+     bzip2
+     cdrkit

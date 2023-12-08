@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbang: 0.111.0 -> 0.112.4
-Date: Fri, 08 Dec 2023 18:08:45 +0000
-Message-ID: <269011.closed.1702058925@nixpkgs.nixlore.dev>
-In-Reply-To: <269011@nixpkgs.nixlore.dev>
-References: <269011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] cp-p: init
+Date: Fri, 08 Dec 2023 23:59:45 +0000
+Message-ID: <269005.rc1421127284@nixpkgs.nixlore.dev>
+In-Reply-To: <269005.rc1400960916@nixpkgs.nixlore.dev>
+References: <269005@nixpkgs.nixlore.dev> <269005.rc1400960916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269011
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269005#discussion_r1421127284
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/misc/cp-p/default.nix b/pkgs/tools/misc/cp-p/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/Naheel-Azawy/cp-p";
+> +    description = "cp (and mv), with progress";
+> +    license = with lib.licenses; [ gpl3Only ];
+> +    maintainers = with lib.maintainers; [ ];
+> +    platforms = lib.platforms.all;
+
+No, it is not.

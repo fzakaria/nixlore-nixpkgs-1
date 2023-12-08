@@ -1,17 +1,15 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Fri, 08 Dec 2023 22:06:56 +0000
-Message-ID: <272380.c1847902304@nixpkgs.nixlore.dev>
-In-Reply-To: <272380@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rio: v0.0.28 -> v0.0.29
+Date: Fri, 08 Dec 2023 22:09:42 +0000
+Message-ID: <272322.merged.1702073382@nixpkgs.nixlore.dev>
+In-Reply-To: <272322@nixpkgs.nixlore.dev>
+References: <272322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-1847902304
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272322
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Then maybe use the gradle coordination:
-
-This gives an improvement of 46.123%, down to 100kb for this particular deps.json! It would be possible to squeeze another 0.3% if snapshots didn't exist, but whatever, that doesn't matter much.
+Merged into master as eaa482cddd4d6c05bb7a19f15717d32b068575a8.

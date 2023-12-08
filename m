@@ -1,49 +1,39 @@
-From: "judemille" <judemille@users.noreply.github.com>
+From: "Julia DeMille" <me@jdemille.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/31] Update tmuxPlugins, en masse.
-Date: Fri, 08 Dec 2023 17:19:59 +0000
-Message-ID: <272954@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/31] tmuxPlugins.battery: unstable-2019-07-04 -> unstable-2023-12-01
+Date: Fri, 08 Dec 2023 17:20:00 +0000
+Message-ID: <272954.patch.27eb51fedc9f@nixpkgs.nixlore.dev>
+In-Reply-To: <272954@nixpkgs.nixlore.dev>
+References: <272954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954/commits/27eb51fedc9ff3a1f20955d9874fec9c06cf1811
 X-GitHub-Login: judemille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Everything in tmuxPlugins, that has a new revision, has been updated.
-The group seemed neglected, so I gave it some love.
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Julia DeMille <me@jdemille.com>
 ---
+ pkgs/misc/tmux-plugins/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272954
-base-commit: 6f6845e9a17d6f42eefc5794de6dd8ef0ab5b6ec
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 167fe8f9475c..c08d584e5273 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -54,12 +54,12 @@ in rec {
+ 
+   battery = mkTmuxPlugin {
+     pluginName = "battery";
+-    version = "unstable-2019-07-04";
++    version = "unstable-2023-12-01";
+     src = fetchFromGitHub {
+       owner = "tmux-plugins";
+       repo = "tmux-battery";
+-      rev = "f8b8e8451990365e0c98c38c184962e4f83b793b";
+-      sha256 = "1bhdzsx3kdjqjmm1q4j8937lrpkzf71irr3fqhdbddsghwrrmwim";
++      rev = "48fae59ba4503cf345d25e4e66d79685aa3ceb75";
++      hash = "sha256-yKMTuRiNnGC3tAbZeWzMEudzhBSJhji8sZh96rFxpb8=";
+     };
+   };
+ 

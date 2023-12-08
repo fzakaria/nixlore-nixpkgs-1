@@ -1,47 +1,88 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dnf-plugins-core: init at 4.4.3
-Date: Fri, 08 Dec 2023 22:08:36 +0000
-Message-ID: <272997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.dnf4: don't wrap, add py output
+Date: Fri, 08 Dec 2023 22:08:37 +0000
+Message-ID: <272997.patch.168f0d503472@nixpkgs.nixlore.dev>
+In-Reply-To: <272997@nixpkgs.nixlore.dev>
+References: <272997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272997/commits/168f0d503472bd1284b89675b3fc1d1c2282a0f7
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dnf4/default.nix           | 30 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272997
-base-commit: b885dbbe43ebb7c6869c92a486f620375b08ae42
+diff --git a/pkgs/development/python-modules/dnf4/default.nix b/pkgs/development/python-modules/dnf4/default.nix
+index 2638b29c15bf..87bd9a1b7d45 100644
+--- a/pkgs/development/python-modules/dnf4/default.nix
++++ b/pkgs/development/python-modules/dnf4/default.nix
+@@ -10,12 +10,16 @@
+ , sphinx
+ }:
+ 
++let
++  pyMajor = lib.versions.major python.version;
++in
++
+ buildPythonPackage rec {
+   pname = "dnf4";
+   version = "4.18.2";
+   format = "other";
+ 
+-  outputs = [ "out" "man" ];
++  outputs = [ "out" "man" "py" ];
+ 
+   src = fetchFromGitHub {
+     owner = "rpm-software-management";
+@@ -36,7 +40,8 @@ buildPythonPackage rec {
+     substituteInPlace etc/tmpfiles.d/CMakeLists.txt \
+       --replace "DESTINATION /usr/lib/tmpfiles.d" "DESTINATION $out/usr/lib/tmpfiles.d"
+     substituteInPlace dnf/const.py.in \
+-      --replace "/etc" "$out/etc"
++      --replace "/etc" "$out/etc" \
++      --replace "/var/tmp" "/tmp"
+     substituteInPlace doc/CMakeLists.txt \
+       --replace 'SPHINX_BUILD_NAME "sphinx-build-3"' 'SPHINX_BUILD_NAME "${sphinx}/bin/sphinx-build"'
+   '';
+@@ -54,21 +59,32 @@ buildPythonPackage rec {
+   ];
+ 
+   cmakeFlags = [
+-    "-DPYTHON_DESIRED=${lib.head (lib.splitString ["."] python.version)}"
++    "-DPYTHON_DESIRED=${pyMajor}"
+   ];
+ 
++  dontWrapPythonPrograms = true;
++
+   postBuild = ''
+     make doc-man
+   '';
+ 
+   postInstall = ''
+     # See https://github.com/rpm-software-management/dnf/blob/41a287e2bd60b4d1100c329a274776ff32ba8740/dnf.spec#L218-L220
+-    ln -s dnf-3 $out/bin/dnf
+-    ln -s dnf-3 $out/bin/dnf4
+-    mv $out/bin/dnf-automatic-3 $out/bin/dnf-automatic
++    ln -s dnf-${pyMajor} $out/bin/dnf
++    ln -s dnf-${pyMajor} $out/bin/dnf4
++    mv $out/bin/dnf-automatic-${pyMajor} $out/bin/dnf-automatic
++
+     # See https://github.com/rpm-software-management/dnf/blob/41a287e2bd60b4d1100c329a274776ff32ba8740/dnf.spec#L231-L232
+     ln -s $out/etc/dnf/dnf.conf $out/etc/yum.conf
+-    ln -s dnf-3 $out/bin/yum
++    ln -s dnf-${pyMajor} $out/bin/yum
++
++    mkdir -p $out/share/bash-completion/completions
++    mv $out/etc/bash_completion.d/dnf $out/share/bash-completion/completions/dnf
++    rm -r $out/etc/bash_completion.d
++  '';
++
++  postFixup = ''
++    moveToOutput "lib/${python.libPrefix}" "$py"
+   '';
+ 
+   meta = with lib; {

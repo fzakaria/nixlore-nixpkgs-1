@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/51] terraform-providers.cloudinit: 2.3.2 -> 2.3.3
-Date: Fri, 08 Dec 2023 02:47:21 +0000
-Message-ID: <272814.patch.e9c3c8ea06b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/51] terraform-providers.consul: 2.19.0 -> 2.20.0
+Date: Fri, 08 Dec 2023 02:47:22 +0000
+Message-ID: <272814.patch.2c759ef54734@nixpkgs.nixlore.dev>
 In-Reply-To: <272814@nixpkgs.nixlore.dev>
 References: <272814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272814/commits/e9c3c8ea06b48b186179150c27b06018adcd77f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272814/commits/2c759ef54734abdc01b696308d916511c25d2832
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 9b0bf8868f20..867c05dc3143 100644
+index 867c05dc3143..8202ec1a014c 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -244,13 +244,13 @@
-     "vendorHash": "sha256-0hq4dR1KqnE2IXMwif2/NVKQKRO/QplW/A6sB4pJ+FM="
+@@ -272,13 +272,13 @@
+     "vendorHash": "sha256-UJHDX/vx3n/RTuQ50Y6TAhpEEFk9yBoaz8yK02E8Fhw="
    },
-   "cloudinit": {
--    "hash": "sha256-fdtUKD8XC1Y72IzrsCfTZYVYZwLqY3gV2sajiw4Krzw=",
-+    "hash": "sha256-etZeCGtYhO0szRGxnj1c3/WOelxScWiHEA9w1Jb7bEE=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/cloudinit",
+   "consul": {
+-    "hash": "sha256-mGLI/TAovyBvowI6AwRPcmYqwnPEe4ibDhFj1t7I+oM=",
++    "hash": "sha256-Glgig56QdXZ9VNZx25/60YPChg9MtLq/S95nuAco3m0=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/consul",
      "owner": "hashicorp",
-     "repo": "terraform-provider-cloudinit",
--    "rev": "v2.3.2",
-+    "rev": "v2.3.3",
+     "repo": "terraform-provider-consul",
+-    "rev": "v2.19.0",
++    "rev": "v2.20.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-h4CO3sC41RPSmkTlWUCiRvQ1NRZkT2v1uHFOemvBN8s="
-+    "vendorHash": "sha256-MFhKJEuylDnyj9ltugxGXgfIxBT3/mYaxB0JmTJxK3M="
+-    "vendorHash": "sha256-sOnEgGTboK+vbNQYUOP0TxLe2JsqBUFo6/k55paIsmM="
++    "vendorHash": "sha256-OKKcyx5JAQGMoUMRxIbe3lg825vhwCcWcPNZqo+/gl4="
    },
-   "cloudscale": {
-     "hash": "sha256-SDivLkP1y/qBVNSiyCjV6zPTbLUplxzD3gNxzkjC51M=",
+   "ct": {
+     "hash": "sha256-c1cqTfMlZ5fXDNMYLsk4447X0p/qIQYvRTqVY8cSs+E=",

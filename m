@@ -1,21 +1,23 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser: fix support for input methods
-Date: Fri, 08 Dec 2023 22:01:47 +0000
-Message-ID: <272972.c1847897077@nixpkgs.nixlore.dev>
-In-Reply-To: <272972@nixpkgs.nixlore.dev>
-References: <272972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netdata: add missing dependency for syslog alarms
+Date: Fri, 08 Dec 2023 22:03:53 +0000
+Message-ID: <272714.rc1421062498@nixpkgs.nixlore.dev>
+In-Reply-To: <272714.patch.3f50868d1040@nixpkgs.nixlore.dev>
+References: <272714@nixpkgs.nixlore.dev> <272714.patch.3f50868d1040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272972#issuecomment-1847897077
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272714#discussion_r1421062498
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Sadly, it also doesn't work for me in xfce...
-> 
-> :/ It's a bit outdated, but can you try #260871?
+> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+> @@ -205,7 +205,7 @@ in {
+>        description = "Real time performance monitoring";
+>        after = [ "network.target" ];
+>        wantedBy = [ "multi-user.target" ];
+> -      path = (with pkgs; [ curl gawk iproute2 which procps bash ])
+> +      path = (with pkgs; [ curl gawk iproute2 which procps bash util-linux ])
 
-I also tried it and `fcitx5` also work in this version!
-
-I have been playing with the current .nix file a little bit, the only thing that make `fcitx5` not working is the `-i` flag of `env` which make all the environment variable empty. Maybe I think it can further protect user's privacy. And `NIX_PROFILES` is necessary for `fcitx5` to work.
+Please add a comment to explain what it is used for, e.g. `logger`.

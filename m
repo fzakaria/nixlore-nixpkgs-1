@@ -1,40 +1,38 @@
 From: "Julia DeMille" <me@jdemille.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/31] tmuxPlugins.jump: 2020-06-26 -> unstable-2023-05-09
-Date: Fri, 08 Dec 2023 17:20:10 +0000
-Message-ID: <272954.patch.986b2d5e973e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/31] tmuxPlugins.logging: unstable-2019-04-19 -> 2.1.0-unstable-2021-06-10
+Date: Fri, 08 Dec 2023 17:20:11 +0000
+Message-ID: <272954.patch.906f49290101@nixpkgs.nixlore.dev>
 In-Reply-To: <272954@nixpkgs.nixlore.dev>
 References: <272954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954/commits/986b2d5e973e55aeabe53a9e07cf44fb5e67867a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954/commits/906f49290101b470d7fd192e6677d7daf38a9055
 X-GitHub-Login: judemille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Julia DeMille <me@jdemille.com>
 ---
  pkgs/misc/tmux-plugins/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 0f304a8f45e4..75342fd17da7 100644
+index 75342fd17da7..207d0237640b 100644
 --- a/pkgs/misc/tmux-plugins/default.nix
 +++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -330,13 +330,13 @@ in rec {
+@@ -352,12 +352,12 @@ in rec {
  
-   jump = mkTmuxPlugin {
-     pluginName = "jump";
--    version = "2020-06-26";
-+    version = "unstable-2023-05-09";
-     rtpFilePath = "tmux-jump.tmux";
+   logging = mkTmuxPlugin {
+     pluginName = "logging";
+-    version = "unstable-2019-04-19";
++    version = "2.1.0-unstable-2021-06-10";
      src = fetchFromGitHub {
-       owner = "schasse";
-       repo = "tmux-jump";
--      rev = "416f613d3eaadbe1f6f9eda77c49430527ebaffb";
--      sha256 = "1xbzdyhsgaq2in0f8f491gwjmx6cxpkf2c35d2dk0kg4jfs505sz";
-+      rev = "2ff4940f043cd4ad80fa25c6efa33063fb3b386b";
-+      hash = "sha256-zgFQKQgESThZGoLRjqZGjxeu/C0HMduUOr7jcgELM7s=";
+       owner = "tmux-plugins";
+       repo = "tmux-logging";
+-      rev = "b085ad423b5d59a2c8b8d71772352e7028b8e1d0";
+-      sha256 = "0p0sawysalhi8k2a5hdxniqx6kb24kd8rnvfzkjqigzid5ik37js";
++      rev = "b5c5f7b9bc679ca161a442e932d6186da8d3538f";
++      hash = "sha256-NTDUXxy0Y0dp7qmcH5qqqENGvhzd3lLrIii5u0lYHJk=";
      };
-     postInstall = ''
-       sed -i -e 's|ruby|${pkgs.ruby}/bin/ruby|g' $target/scripts/tmux-jump.sh
+   };
+ 

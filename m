@@ -1,17 +1,16 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsd-finger: set meta.mainProgram
-Date: Fri, 08 Dec 2023 08:23:23 +0000
-Message-ID: <272795.r1771779099@nixpkgs.nixlore.dev>
-In-Reply-To: <272795@nixpkgs.nixlore.dev>
-References: <272795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libtensorflow: 2.13.0 -> 2.14.0
+Date: Fri, 08 Dec 2023 08:25:35 +0000
+Message-ID: <272838.c1846754219@nixpkgs.nixlore.dev>
+In-Reply-To: <272838@nixpkgs.nixlore.dev>
+References: <272838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272795#pullrequestreview-1771779099
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#issuecomment-1846754219
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Thank you for this work @zeuner !
+About ml_dtypes, maybe you could directly go for 2.15.0 ?

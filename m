@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.govee-led-wez: init at 0.0.15, home-assistant.custom-components.govee-lan: init at unstable-2023-06-10
-Date: Fri, 08 Dec 2023 12:14:08 +0000
-Message-ID: <270272.rc1420355961@nixpkgs.nixlore.dev>
-In-Reply-To: <270272.rc1416607694@nixpkgs.nixlore.dev>
-References: <270272@nixpkgs.nixlore.dev> <270272.rc1416607694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iwd: fix broken dhcp dns configuration
+Date: Fri, 08 Dec 2023 14:06:02 +0000
+Message-ID: <270355.r1772419396@nixpkgs.nixlore.dev>
+In-Reply-To: <270355@nixpkgs.nixlore.dev>
+References: <270355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270272#discussion_r1420355961
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270355#pullrequestreview-1772419396
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/govee-lan/default.nix b/pkgs/servers/home-assistant/custom-components/govee-lan/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +, fetchFromGitHub
-> +, govee-led-wez
-> +}:
-> +
-> +buildHomeAssistantComponent {
-> +  pname = "govee_lan";
-> +  version = "unstable-2023-06-10";
-> +  format = "other";
-
-applied that and rebased on master
+diff LGTM, have you tested whether the current changes fix your issue?

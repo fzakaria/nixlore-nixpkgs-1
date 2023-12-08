@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabby: init at 0.6.0
-Date: Fri, 08 Dec 2023 21:52:21 +0000
-Message-ID: <272948.r1773202838@nixpkgs.nixlore.dev>
-In-Reply-To: <272948@nixpkgs.nixlore.dev>
-References: <272948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xc: 0.5.0 -> 0.6.0
+Date: Fri, 08 Dec 2023 21:55:45 +0000
+Message-ID: <272849.merged.1702072545@nixpkgs.nixlore.dev>
+In-Reply-To: <272849@nixpkgs.nixlore.dev>
+References: <272849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272948#pullrequestreview-1773202838
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272849
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work for me however it shows `New version (v0.6.0) available` when visiting localhost:8080
+Merged into master as a5af75db3e652b6e91ebeb5411c9a21728186ca2.

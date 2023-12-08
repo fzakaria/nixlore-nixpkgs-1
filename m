@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 2.0.1 -> 2.1.1
-Date: Fri, 08 Dec 2023 19:55:59 +0000
-Message-ID: <272563.r1773092436@nixpkgs.nixlore.dev>
-In-Reply-To: <272563@nixpkgs.nixlore.dev>
-References: <272563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] netlify-cli: Set meta.mainProgram
+Date: Fri, 08 Dec 2023 19:56:14 +0000
+Message-ID: <272980.merged.1702065374@nixpkgs.nixlore.dev>
+In-Reply-To: <272980@nixpkgs.nixlore.dev>
+References: <272980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272563#pullrequestreview-1773092436
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272980
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into release-23.11 as ed80826f82f2228e8a94db57bb60777a6956f2a0.

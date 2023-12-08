@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libva-utils: 2.20.0 -> 2.20.1
-Date: Fri, 08 Dec 2023 13:23:25 +0000
-Message-ID: <272869.r1772333001@nixpkgs.nixlore.dev>
-In-Reply-To: <272869@nixpkgs.nixlore.dev>
-References: <272869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkSSLCert: 2.77.0 -> 2.78.0
+Date: Fri, 08 Dec 2023 13:24:32 +0000
+Message-ID: <272891.c1847161234@nixpkgs.nixlore.dev>
+In-Reply-To: <272891@nixpkgs.nixlore.dev>
+References: <272891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272869#pullrequestreview-1772333001
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272891#issuecomment-1847161234
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 272891` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  1 package built:
+
+- checkSSLCert

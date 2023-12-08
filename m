@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: Rename to Nixpkgs reference manual and restate purpose
-Date: Fri, 08 Dec 2023 00:24:33 +0000
-Message-ID: <272183.rc1419794038@nixpkgs.nixlore.dev>
-In-Reply-To: <272183.rc1415711027@nixpkgs.nixlore.dev>
-References: <272183@nixpkgs.nixlore.dev> <272183.rc1415711027@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2023 00:26:12 +0000
+Message-ID: <272183.rc1419794986@nixpkgs.nixlore.dev>
+In-Reply-To: <272183.rc1416041620@nixpkgs.nixlore.dev>
+References: <272183@nixpkgs.nixlore.dev> <272183.rc1416041620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272183#discussion_r1419794038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272183#discussion_r1419794986
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +To discover other kinds of documentation:
 > +- [nix.dev](https://nix.dev/): Documentation entry-point including tutorials and guides for the Nix package manager and the Nix expression language
 
-Applied @fricklerhandwerk's final suggestion
+I don't think that makes sense, `nix.dev` is not just for Nix itself. Shouldn't be a concern anymore with the updated description of nix.dev from https://github.com/NixOS/nixpkgs/pull/272183#discussion_r1416460985

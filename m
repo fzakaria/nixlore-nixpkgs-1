@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: enable debug info
-Date: Fri, 08 Dec 2023 16:38:08 +0000
-Message-ID: <272009.c1847499060@nixpkgs.nixlore.dev>
-In-Reply-To: <272009@nixpkgs.nixlore.dev>
-References: <272009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] droidcam: 2.0.0 -> 2.1.0
+Date: Fri, 08 Dec 2023 16:59:53 +0000
+Message-ID: <271636.merged.1702054793@nixpkgs.nixlore.dev>
+In-Reply-To: <271636@nixpkgs.nixlore.dev>
+References: <271636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272009#issuecomment-1847499060
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271636
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't say we couldn't, but writing that code takes more time, while the revert is quick.
-
-How long does it take to conservatively write `separateDebugInfo = stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64`?  We don't need to be exhaustive at first, but we could stay at near 100% coverage with no more effort than a revert.
+Merged into master as b7065a137d824002eee31b34c7c46b23d1f93c11.

@@ -1,24 +1,17 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] raspberrypi-eeprom: 2023.01.11-138c0 -> 2023.10.30-2712
-Date: Fri, 08 Dec 2023 08:58:11 +0000
-Message-ID: <262105.rc1420125078@nixpkgs.nixlore.dev>
-In-Reply-To: <262105.rc1418254074@nixpkgs.nixlore.dev>
-References: <262105@nixpkgs.nixlore.dev> <262105.rc1418254074@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2023 08:59:25 +0000
+Message-ID: <262105.c1846796345@nixpkgs.nixlore.dev>
+In-Reply-To: <262105@nixpkgs.nixlore.dev>
+References: <262105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262105#discussion_r1420125078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262105#issuecomment-1846796345
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix b/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
-> @@ -51,9 +51,9 @@ stdenvNoCC.mkDerivation rec {
->    '';
->  
->    meta = with lib; {
-> -    description = "Installation scripts and binaries for the closed sourced Raspberry Pi 4 EEPROMs";
-> -    homepage = "https://www.raspberrypi.org/documentation/hardware/raspberrypi/booteeprom.md";
-> +    description = "Installation scripts and binaries for the closed sourced Raspberry Pi 4 and Raspberry Pi 5 bootloader EEPROMs";
+> It just won't automatically work for that new Pi.
 
-Its common to be faithful to upstream, but some liberty for the sake of brevity or adding context/discoverability is always welcome. :)
+Sorry for not being precise. Yes version bumps will likely work, but new assets may not get picked up and put where they should go. Please evaluate https://github.com/NixOS/nixpkgs/pull/262105#discussion_r1420123275

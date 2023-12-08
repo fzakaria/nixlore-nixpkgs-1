@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: enable debug info
-Date: Fri, 08 Dec 2023 10:45:39 +0000
-Message-ID: <272009.c1846946780@nixpkgs.nixlore.dev>
-In-Reply-To: <272009@nixpkgs.nixlore.dev>
-References: <272009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cryptomator: Add secret service and appindicator
+Date: Fri, 08 Dec 2023 10:59:37 +0000
+Message-ID: <271871.merged.1702033177@nixpkgs.nixlore.dev>
+In-Reply-To: <271871@nixpkgs.nixlore.dev>
+References: <271871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272009#issuecomment-1846946780
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271871
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, let's revert this for now. It can always be reenabled after tested with some less common architectures, but there's no need to keep them broken until separateDebugInfo = yes on them is figured out.
+Merged into master as 41d3b54ff3511edbce77ff2a3aa6c11932c350a0.

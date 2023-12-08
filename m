@@ -1,27 +1,17 @@
-From: "nzbr" <nzbr@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xstow: 1.1.0 -> 1.1.1
-Date: Fri, 08 Dec 2023 03:29:32 +0000
-Message-ID: <272377.rc1419891208@nixpkgs.nixlore.dev>
-In-Reply-To: <272377.rc1417191032@nixpkgs.nixlore.dev>
-References: <272377@nixpkgs.nixlore.dev> <272377.rc1417191032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 2.22.3 -> 2.23.0
+Date: Fri, 08 Dec 2023 04:46:09 +0000
+Message-ID: <272335.r1771525209@nixpkgs.nixlore.dev>
+In-Reply-To: <272335@nixpkgs.nixlore.dev>
+References: <272335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272377#discussion_r1419891208
-X-GitHub-Login: nzbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272335#pullrequestreview-1771525209
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/xstow/default.nix b/pkgs/tools/misc/xstow/default.nix
-> @@ -23,11 +32,11 @@ stdenv.mkDerivation rec {
-> [...]
->    meta = with lib; {
-> -    broken = stdenv.isDarwin;
->      description = "A replacement of GNU Stow written in C++";
-> -    homepage = "https://xstow.sourceforge.net";
-> +    homepage = "https://github.com/majorkingleo/xstow";
->      license = licenses.gpl2Only;
->      maintainers = with maintainers; [ nzbr ];
-> +    broken = stdenv.isDarwin;
+Approved.
 
-@thexyno just tested it on their mac. After the update it seems to build just fine on aarch64-darwin and x86_64-darwin (through rosetta2), so i removed the line altogether
+Reviewed-by: aaronjheng <aaronjheng@users.noreply.github.com>

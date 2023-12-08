@@ -1,12 +1,12 @@
 From: "Julia DeMille" <me@jdemille.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/31] tmuxPlugins.sessionist: unstable-2017-12-03 -> 2.3.0-unstable-2023-05-02
-Date: Fri, 08 Dec 2023 17:20:22 +0000
-Message-ID: <272954.patch.3032f9d3d3b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/31] tmuxPlugins.sidebar: unstable-2018-11-30 -> 0.7.0-unstable-2022-12-08
+Date: Fri, 08 Dec 2023 17:20:23 +0000
+Message-ID: <272954.patch.df0b3bbb8003@nixpkgs.nixlore.dev>
 In-Reply-To: <272954@nixpkgs.nixlore.dev>
 References: <272954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954/commits/3032f9d3d3b89c605ecc04071279262c2dfaa135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954/commits/df0b3bbb8003099dfee27aaa0f1ca685efd435c3
 X-GitHub-Login: judemille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 2bdef93db4a3..519af18b6567 100644
+index 519af18b6567..fb0beed56e99 100644
 --- a/pkgs/misc/tmux-plugins/default.nix
 +++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -547,12 +547,12 @@ in rec {
+@@ -558,12 +558,12 @@ in rec {
  
-   sessionist = mkTmuxPlugin {
-     pluginName = "sessionist";
--    version = "unstable-2017-12-03";
-+    version = "2.3.0-unstable-2023-05-02";
+   sidebar = mkTmuxPlugin {
+     pluginName = "sidebar";
+-    version = "unstable-2018-11-30";
++    version = "0.7.0-unstable-2022-12-08";
      src = fetchFromGitHub {
        owner = "tmux-plugins";
-       repo = "tmux-sessionist";
--      rev = "09ec86be38eae98ffc27bd0dde605ed10ae0dc89";
--      sha256 = "030q2mmj8akbc26jnqn8n7fckg1025p0ildx4wr401b6p1snnlw4";
-+      rev = "a315c423328d9bdf5cf796435ce7075fa5e1bffb";
-+      hash = "sha256-iC8NvuLujTXw4yZBaenHJ+2uM+HA9aW5b2rQTA8e69s=";
+       repo = "tmux-sidebar";
+-      rev = "aacbdb45bc5ab69db448a72de4155d0b8dbac677";
+-      sha256 = "1bp90zbv19kbbiik0bgb893ybss1jqsnk3353a631993xjwsih7c";
++      rev = "a41d72c019093fd6a1216b044e111dd300684f1a";
++      hash = "sha256-5+ISvoXXYDDfzSoPBO6v6Wt7IWsRVb9DcPgnO02rYd4=";
      };
    };
  

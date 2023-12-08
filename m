@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.05]_webkitgtk:_2.42.2_?= =?utf-8?q?=E2=86=92_2.42.3?=
-Date: Fri, 08 Dec 2023 13:29:14 +0000
-Message-ID: <272874.merged.1702042154@nixpkgs.nixlore.dev>
-In-Reply-To: <272874@nixpkgs.nixlore.dev>
-References: <272874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-23.11] llvmPackages: Deduping
+Date: Fri, 08 Dec 2023 13:29:31 +0000
+Message-ID: <272881.merged.1702042171@nixpkgs.nixlore.dev>
+In-Reply-To: <272881@nixpkgs.nixlore.dev>
+References: <272881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272874
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272881
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as de82376a59d95f3fd54e602cbb97057d7a877121.
+Merged into release-23.11 as 357f2203132b749d87d379dfe05245204b2dfe93.

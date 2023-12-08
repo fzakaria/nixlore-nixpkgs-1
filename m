@@ -1,21 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Emacs_Magit_doesn=E2=80=99t_work_on_23.11?=
-Date: Fri, 08 Dec 2023 15:48:57 +0000
-Message-ID: <272019.c1847415724@nixpkgs.nixlore.dev>
-In-Reply-To: <272019@nixpkgs.nixlore.dev>
-References: <272019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: enable debug info
+Date: Fri, 08 Dec 2023 16:26:11 +0000
+Message-ID: <272009.c1847479801@nixpkgs.nixlore.dev>
+In-Reply-To: <272009@nixpkgs.nixlore.dev>
+References: <272009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272019#issuecomment-1847415724
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272009#issuecomment-1847479801
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Atemu try to call it with `M-:` then `(require 'magit)` and finally `M-x magit`.
+I didn't say we couldn't, but writing that code takes more time, while the revert is quick.
 
-That's what I did; I wouldn't know how to do it differently with my example.
-
-Though note that this is on aarch64-*darwin*. I don't have access to GUI Linux right now. An issue as obvious as this should happen here aswell though.
-
-Does the same happen inside a terminal frame?
+I pushed a revert at https://github.com/NixOS/nixpkgs/pull/272947, happy to review another commit that introduces debuginfo for known-working platforms afterwards, but no need to keep staging broken until someone does do that.

@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openjdk{8,11,17,20,21},openjfx{17,21}: bumps
-Date: Fri, 08 Dec 2023 13:56:51 +0000
-Message-ID: <269464.closed.1702043811@nixpkgs.nixlore.dev>
-In-Reply-To: <269464@nixpkgs.nixlore.dev>
-References: <269464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostree: support cross compilation
+Date: Fri, 08 Dec 2023 15:05:43 +0000
+Message-ID: <269169.c1847339680@nixpkgs.nixlore.dev>
+In-Reply-To: <269169@nixpkgs.nixlore.dev>
+References: <269169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269464
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269169#issuecomment-1847339680
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Instead of this, adding `INTROSPECTION_SCANNER_ENV` to `makeFlags` should also work.
+
+ostree's building fine for me with that approach 👍️

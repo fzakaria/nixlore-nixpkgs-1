@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lapce: pass correct version during lapce compilation
-Date: Fri, 08 Dec 2023 22:06:13 +0000
-Message-ID: <272782.c1847901452@nixpkgs.nixlore.dev>
-In-Reply-To: <272782@nixpkgs.nixlore.dev>
-References: <272782@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop window is blank
+Date: Fri, 08 Dec 2023 22:06:15 +0000
+Message-ID: <272843.c1847901489@nixpkgs.nixlore.dev>
+In-Reply-To: <272843@nixpkgs.nixlore.dev>
+References: <272843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272782#issuecomment-1847901452
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272843#issuecomment-1847901489
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-greetings @wkordalski !
- 
-can you please format commit messages to match contribution guidelines https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+It should be `rm -rf ~/.config/Element/GPUCache`, as in https://github.com/NixOS/nixpkgs/issues/244486#issuecomment-1643916313

@@ -1,68 +1,108 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] recoll: fix darwin build
-Date: Fri, 08 Dec 2023 09:39:57 +0000
-Message-ID: <272854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] recoll: fix darwin build
+Date: Fri, 08 Dec 2023 09:39:58 +0000
+Message-ID: <272854.patch.2dfa764fba0b@nixpkgs.nixlore.dev>
+In-Reply-To: <272854@nixpkgs.nixlore.dev>
+References: <272854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272854/commits/2dfa764fba0be12de6f47f4a7bc2c07ceed78421
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-possibly fixes: #272594
-builds and creates a gui on darwin, not sure how much functionality works or doesn't.
-
-the executables in bin were being double wrapped, explicitly by wrapProgram, then implicitly by the qt Framework. just add the needed flags to `qtWrapperArgs` and removed the wrapProgram from the postInstall script. verified single wrap and have correct env vars set.
-
-Result of `nixpkgs-review pr 272854` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.recoll
-- recoll (python311Packages.recoll)
-
-<hr>
-
-Result of `nixpkgs-review pr 272854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.recoll
-- recoll (python311Packages.recoll)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../recoll/0001-no-qtgui-darwin-bundle.patch  | 48 +++++++++++++++++++
+ pkgs/applications/search/recoll/default.nix   |  6 ++-
+ 2 files changed, 53 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/search/recoll/0001-no-qtgui-darwin-bundle.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272854
-base-commit: aa4e6947d2a4a297e90aa8b3907579d37d94fa82
+diff --git a/pkgs/applications/search/recoll/0001-no-qtgui-darwin-bundle.patch b/pkgs/applications/search/recoll/0001-no-qtgui-darwin-bundle.patch
+new file mode 100644
+index 000000000000..1f3a71fb3c9b
+--- /dev/null
++++ b/pkgs/applications/search/recoll/0001-no-qtgui-darwin-bundle.patch
+@@ -0,0 +1,48 @@
++From 9a0102fe1da038ebe08107ead991964df11b0271 Mon Sep 17 00:00:00 2001
++From: annalee <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
++Date: Mon, 19 Feb 2024 03:31:20 +0000
++Subject: [PATCH] no qtgui darwin bundle
++
++---
++ qtgui/recoll.pro.in | 11 +++++++++--
++ 1 file changed, 9 insertions(+), 2 deletions(-)
++
++diff --git a/qtgui/recoll.pro.in b/qtgui/recoll.pro.in
++index a0ef314..6dbc3b5 100644
++--- a/qtgui/recoll.pro.in
+++++ b/qtgui/recoll.pro.in
++@@ -180,7 +180,7 @@ windows {
++   }
++ }
++ 
++-macx: {
+++if (false) {
++   QCBUILDLOC=Qt_6_4_2_for_macOS
++ 
++   # QT += webkit webkitwidgets
++@@ -375,7 +375,7 @@ macx: {
++   QMAKE_BUNDLE_DATA = APP_EXAMPLES APP_EXAMPLES_MAC APP_FILTERS APP_IMAGES APP_DOC
++ }
++ 
++-unix:!macx {
+++unix {
++ 
++ VPATH = @srcdir@
++ 
++@@ -400,6 +400,13 @@ VPATH = @srcdir@
++   SOURCES += crontool.cpp \
++         rtitool.cpp
++ 
+++  macx {
+++    SOURCES += ../utils/closefrom.cpp \
+++    ../utils/execmd.cpp \
+++    ../utils/netcon.cpp \
+++    ../utils/rclionice.cpp
+++  }
+++
++   FORMS  += crontool.ui \
++         rtitool.ui
++ 
++-- 
++2.43.0
++
+diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
+index 1172834ec66c..8b1dd15b4aa6 100644
+--- a/pkgs/applications/search/recoll/default.nix
++++ b/pkgs/applications/search/recoll/default.nix
+@@ -105,6 +105,8 @@ mkDerivation rec {
+   patches = [
+     # fix "No/bad main configuration file" error
+     ./fix-datadir.patch
++    # use the same configure based build for darwin as linux
++    ./0001-no-qtgui-darwin-bundle.patch
+   ];
+ 
+   nativeBuildInputs = [
+@@ -150,7 +152,6 @@ mkDerivation rec {
+         substituteInPlace $f --replace /usr/bin/perl   ${lib.getBin (perl.passthru.withPackages (p: [ p.ImageExifTool ]))}/bin/perl
+       fi
+     done
+-    wrapProgram $out/bin/recoll      --prefix PATH : "${filterPath}"
+     wrapProgram $out/bin/recollindex --prefix PATH : "${filterPath}"
+     wrapProgram $out/share/recoll/filters/rclaudio.py \
+       --prefix PYTHONPATH : $PYTHONPATH
+@@ -158,9 +159,12 @@ mkDerivation rec {
+       --prefix PERL5LIB : "${with perlPackages; makeFullPerlPath [ ImageExifTool ]}"
+   '' + lib.optionalString stdenv.isLinux ''
+     substituteInPlace  $f --replace '"lyx"' '"${lib.getBin lyx}/bin/lyx"'
++    wrapProgram $out/bin/recoll --prefix PATH : "${filterPath}"
+   '' + lib.optionalString (stdenv.isDarwin && withGui) ''
+     mkdir $out/Applications
+     mv $out/bin/recoll.app $out/Applications
++    wrapProgram  $out/Applications/recoll.app/Contents/MacOS/recoll --prefix PATH : "${filterPath}"
++    ln -s ../Applications/recoll.app/Contents/MacOS/recoll $out/bin/recoll
+   '';
+ 
+   enableParallelBuilding = true;

@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge-XT: 1.2.0 -> 1.2.3
-Date: Fri, 08 Dec 2023 23:55:39 +0000
-Message-ID: <272690.merged.1702079739@nixpkgs.nixlore.dev>
-In-Reply-To: <272690@nixpkgs.nixlore.dev>
-References: <272690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmbootstrap: 2.0.0 -> 2.1.0
+Date: Fri, 08 Dec 2023 23:55:40 +0000
+Message-ID: <273042.c1847984666@nixpkgs.nixlore.dev>
+In-Reply-To: <273042@nixpkgs.nixlore.dev>
+References: <273042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272690
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273042#issuecomment-1847984666
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2709babda61d9618d0d59cd22600351e0e1459f8.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- pmbootstrap
+- pmbootstrap.dist

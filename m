@@ -1,19 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/modules: Test optionless module errors from #131205
-Date: Fri, 08 Dec 2023 19:06:05 +0000
-Message-ID: <272709.c1847681495@nixpkgs.nixlore.dev>
-In-Reply-To: <272709@nixpkgs.nixlore.dev>
-References: <272709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: 0.28.0 -> 0.29.1
+Date: Fri, 08 Dec 2023 19:06:10 +0000
+Message-ID: <272951.r1773001092@nixpkgs.nixlore.dev>
+In-Reply-To: <272951@nixpkgs.nixlore.dev>
+References: <272951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272709#issuecomment-1847681495
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272951#pullrequestreview-1773001092
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's hilarious.
-
-I've added the test files.
-
-EDIT: and fixed the trailing newlines after configuring vscode
+Changes requested.

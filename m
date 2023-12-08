@@ -1,17 +1,15 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-23.11] samba: fix cross compilation
-Date: Fri, 08 Dec 2023 06:22:11 +0000
-Message-ID: <272196.r1771598037@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2023 06:22:33 +0000
+Message-ID: <272196.merged.1702016553@nixpkgs.nixlore.dev>
 In-Reply-To: <272196@nixpkgs.nixlore.dev>
 References: <272196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272196#pullrequestreview-1771598037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272196
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Merged into release-23.11 as a47395a9eec720e37091d1c94a31fde6089dc72b.

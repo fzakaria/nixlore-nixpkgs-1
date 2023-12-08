@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] fish: 3.6.1 -> 3.6.4
-Date: Fri, 08 Dec 2023 23:23:30 +0000
-Message-ID: <273036.reopened.1702077810@nixpkgs.nixlore.dev>
-In-Reply-To: <273036@nixpkgs.nixlore.dev>
-References: <273036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvino: fix build by providing ocl-icd for libOpenCL.so.1
+Date: Fri, 08 Dec 2023 23:24:24 +0000
+Message-ID: <272812.c1847966342@nixpkgs.nixlore.dev>
+In-Reply-To: <272812@nixpkgs.nixlore.dev>
+References: <272812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273036
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272812#issuecomment-1847966342
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Does this need a backport?

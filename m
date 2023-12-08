@@ -1,15 +1,15 @@
 From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/40] Merge branch 'introduce-10.7-Libm' into introduce-10.13-Libsystem
-Date: Fri, 08 Dec 2023 22:34:02 +0000
-Message-ID: <273017.patch.a3b147c58703@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_37/40]_Merge_branch_'introduce-10.13-libplatform'_into_i?= =?utf-8?q?ntroduce-10.13-Libsy=E2=80=A6?=
+Date: Fri, 08 Dec 2023 22:34:03 +0000
+Message-ID: <273017.patch.274d6ebd70b0@nixpkgs.nixlore.dev>
 In-Reply-To: <273017@nixpkgs.nixlore.dev>
 References: <273017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/a3b147c5870358f8ac972a86ba5c7607e738db58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/274d6ebd70b0741148b9dca1dfcdf563ee5c0352
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a3b147c5870358f8ac972a86ba5c7607e738db58 is a merge and has no patch of its own.]
+[nixlore: commit 274d6ebd70b0741148b9dca1dfcdf563ee5c0352 is a merge and has no patch of its own.]

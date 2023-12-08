@@ -1,50 +1,114 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libtensorflow: 2.13.0 -> 2.14.0
-Date: Fri, 08 Dec 2023 08:21:29 +0000
-Message-ID: <272838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] abseil-cpp_202301: init at 20230125.4
+Date: Fri, 08 Dec 2023 08:21:30 +0000
+Message-ID: <272838.patch.16c200931838@nixpkgs.nixlore.dev>
+In-Reply-To: <272838@nixpkgs.nixlore.dev>
+References: <272838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838/commits/16c2009318387e94f08848c1aecb403615ab704c
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated the version and adapted scripts and patches to make it build. Basic tests also succeeded. There remains a warning about `ml_dtypes`, which might be expected (see https://github.com/NixOS/nixpkgs/pull/258546#issuecomment-1743309427)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ .../libraries/abseil-cpp/202301.nix           | 62 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 -
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 64 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/abseil-cpp/202301.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272838
-base-commit: a79205061ea62ed3ba3286227c420bc0fd23fbe0
+diff --git a/pkgs/development/libraries/abseil-cpp/202301.nix b/pkgs/development/libraries/abseil-cpp/202301.nix
+new file mode 100644
+index 000000000000..43ae8a96099c
+--- /dev/null
++++ b/pkgs/development/libraries/abseil-cpp/202301.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  cmake,
++  gtest,
++  static ? stdenv.hostPlatform.isStatic,
++  cxxStandard ? null,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "abseil-cpp";
++  version = "20230125.4";
++
++  src = fetchFromGitHub {
++    owner = "abseil";
++    repo = "abseil-cpp";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-7C/QIXYRyUyNVVE0tqmv8b5g/uWc58iBI5jzdtddQ+U=";
++  };
++
++  patches = [
++    # Fixes: clang++: error: unsupported option '-msse4.1' for target 'aarch64-apple-darwin'
++    # https://github.com/abseil/abseil-cpp/pull/1707
++    (fetchpatch {
++      name = "fix-compile-breakage-on-darwin";
++      url = "https://github.com/abseil/abseil-cpp/commit/6dee153242d7becebe026a9bed52f4114441719d.patch";
++      hash = "sha256-r6QnHPnwPwOE/hv4kLNA3FqNq2vU/QGmwAc5q0/q1cs=";
++    })
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Don’t propagate the path to CoreFoundation. Otherwise, it’s impossible to build packages
++    # that require a different SDK other than the default one.
++    ./cmake-core-foundation.patch
++  ];
++
++  cmakeFlags = [
++    "-DABSL_BUILD_TEST_HELPERS=ON"
++    "-DABSL_USE_EXTERNAL_GOOGLETEST=ON"
++    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
++  ]
++  ++ lib.optionals (cxxStandard != null) [
++    "-DCMAKE_CXX_STANDARD=${cxxStandard}"
++  ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ gtest ];
++
++  meta = with lib; {
++    description = "Open-source collection of C++ code designed to augment the C++ standard library";
++    homepage = "https://abseil.io/";
++    license = licenses.asl20;
++    platforms = platforms.all;
++    maintainers = [ maintainers.andersk ];
++    # Requires LFS64 APIs. 202401 and later are fine.
++    broken = stdenv.hostPlatform.isMusl;
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 58e7cf890438..bc8eedd514af 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -383,7 +383,6 @@ mapAliases {
+ 
+   AusweisApp2 = ausweisapp; # Added 2023-11-08
+   a4term = a4; # Added 2023-10-06
+-  abseil-cpp_202301 = throw "abseil-cpp_202301 has been removed as it was unused in tree"; # Added 2025-08-09
+   acorn = throw "acorn has been removed as the upstream project was archived"; # Added 2024-04-27
+   acousticbrainz-client = throw "acousticbrainz-client has been removed since the AcousticBrainz project has been shut down"; # Added 2024-06-04
+   adminer-pematon = adminneo; # Added 2025-02-20
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd93bce55693..948cef19b86f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7339,6 +7339,8 @@ with pkgs;
+   ### DEVELOPMENT / LIBRARIES
+ 
+   abseil-cpp_202103 = callPackage ../development/libraries/abseil-cpp/202103.nix { };
++  # TODO: consider dropping after tensorflow-build 2.17 has been merged
++  abseil-cpp_202301 = callPackage ../development/libraries/abseil-cpp/202301.nix { };
+   abseil-cpp_202401 = callPackage ../development/libraries/abseil-cpp/202401.nix { };
+   abseil-cpp_202407 = callPackage ../development/libraries/abseil-cpp/202407.nix { };
+   abseil-cpp = abseil-cpp_202501;

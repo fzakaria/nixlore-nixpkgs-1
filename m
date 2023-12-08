@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.easyenergy: 2.0.0 -> 2.1.0
-Date: Fri, 08 Dec 2023 11:26:30 +0000
-Message-ID: <272846.merged.1702034790@nixpkgs.nixlore.dev>
-In-Reply-To: <272846@nixpkgs.nixlore.dev>
-References: <272846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] warzone2100: 4.4.0 -> 4.4.1
+Date: Fri, 08 Dec 2023 11:26:33 +0000
+Message-ID: <272701.c1847005543@nixpkgs.nixlore.dev>
+In-Reply-To: <272701@nixpkgs.nixlore.dev>
+References: <272701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272846
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272701#issuecomment-1847005543
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2a1b612834cf93b8fc8d826fe0a9ef27ea8fc1c.
+Contacted upstream https://github.com/Warzone2100/warzone2100/issues/3565

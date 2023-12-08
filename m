@@ -1,19 +1,25 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fcitx5` unable to work in `tor-browser` in `xfce`
-Date: Fri, 08 Dec 2023 14:23:00 +0000
-Message-ID: <272670.c1847264136@nixpkgs.nixlore.dev>
-In-Reply-To: <272670@nixpkgs.nixlore.dev>
-References: <272670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lapce: pass correct version during lapce compilation
+Date: Fri, 08 Dec 2023 14:23:06 +0000
+Message-ID: <272782.rc1420538906@nixpkgs.nixlore.dev>
+In-Reply-To: <272782.patch.aecf87df1c07@nixpkgs.nixlore.dev>
+References: <272782@nixpkgs.nixlore.dev> <272782.patch.aecf87df1c07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272670#issuecomment-1847264136
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272782#discussion_r1420538906
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I thinks the issue is due to the wrapper wiping GTK_IM_MODULE and other input method related environment variables.
+> diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
+> @@ -97,6 +97,9 @@ rustPlatform.buildRustPackage rec {
+>    # Get openssl-sys to use pkg-config
+>    OPENSSL_NO_VENDOR = 1;
+>  
+> +  # This variable is read by build script, so that Lapce editor knows its version
+> +  RELEASE_TAG_NAME = "v${version}";
 
-I think so, too. The question is do we want to figure out which environment variables we need to pass-through, and potentially do this for other features that might currently be limited, or do we just want to remove this complex wrapper and just allow Tor Browser to see all environment variables?
-
-One other "issue" that is probably related to this is that, at least on Gnome, I see the default Gnome title bar in Tor Browser, while in Mullvad Browser it uses the more compact combined title bar that directly contains all tabs.
+```suggestion
+  env.RELEASE_TAG_NAME = "v${version}";
+```

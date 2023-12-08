@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redocly-cli: init at 1.5.0
-Date: Fri, 08 Dec 2023 13:12:59 +0000
-Message-ID: <272320.c1847147115@nixpkgs.nixlore.dev>
-In-Reply-To: <272320@nixpkgs.nixlore.dev>
-References: <272320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitkraken: 9.9.2 -> 9.10.0
+Date: Fri, 08 Dec 2023 13:36:31 +0000
+Message-ID: <272139.c1847176789@nixpkgs.nixlore.dev>
+In-Reply-To: <272139@nixpkgs.nixlore.dev>
+References: <272139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272320#issuecomment-1847147115
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272139#issuecomment-1847176789
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #272904
+@kirillrdy I don’t understand why the `ofborg-eval` check failed. Everything is working fine when I build. Is it because I made several changes to the PR?

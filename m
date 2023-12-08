@@ -1,20 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.11] redocly-cli: init at 1.5.0
-Date: Fri, 08 Dec 2023 13:12:58 +0000
-Message-ID: <272904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] yq-go: 4.40.1 -> 4.40.4
+Date: Fri, 08 Dec 2023 13:12:59 +0000
+Message-ID: <272879.merged.1702041179@nixpkgs.nixlore.dev>
+In-Reply-To: <272879@nixpkgs.nixlore.dev>
+References: <272879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272904
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272879
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #272320.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272904
-base-commit: 9ca3b099d8140a400f44a160261f2ad03322804c
+Merged into release-23.11 as 30ca06f05c9a9520a5fa32d4015b97624a4c0567.

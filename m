@@ -1,17 +1,27 @@
-From: "potjesoep" <potjesoep@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ns-usbloader: fix dependencies for gtk file picker
-Date: Fri, 08 Dec 2023 16:00:11 +0000
-Message-ID: <272882.c1847444048@nixpkgs.nixlore.dev>
-In-Reply-To: <272882@nixpkgs.nixlore.dev>
-References: <272882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gamemode: 1.7 -> 1.8.1
+Date: Fri, 08 Dec 2023 16:00:12 +0000
+Message-ID: <272943.rc1420711859@nixpkgs.nixlore.dev>
+In-Reply-To: <272943.patch.30a6b77c41d3@nixpkgs.nixlore.dev>
+References: <272943@nixpkgs.nixlore.dev> <272943.patch.30a6b77c41d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272882#issuecomment-1847444048
-X-GitHub-Login: potjesoep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272943#discussion_r1420711859
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you have flakes enabled, it can be run by `nix run github:soupglasses/nixpkgs/ns-usbloader/fix-file-picker#ns-usbloader`.
+> diff --git a/pkgs/tools/games/gamemode/default.nix b/pkgs/tools/games/gamemode/default.nix
+> @@ -66,24 +58,20 @@ stdenv.mkDerivation rec {
+> [...]
+>      appstream
+>    ];
+>  
+> -  # Move static libraries to $static so $lib only contains dynamic libraries.
+> -  postInstall = ''
+> -    moveToOutput lib/*.a "$static"
+> -  '';
+> -
 
-it works! :)
+GameMode no longer generates static libraries

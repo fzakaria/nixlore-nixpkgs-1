@@ -1,38 +1,52 @@
-From: "Melvyn" <melvyn2@dnsense.pub>
+From: "trevorriles" <trevorriles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sshServe: use bash as default shell for nix-ssh user
-Date: Fri, 08 Dec 2023 22:46:15 +0000
-Message-ID: <273024.patch.de12dd74d20b@nixpkgs.nixlore.dev>
-In-Reply-To: <273024@nixpkgs.nixlore.dev>
-References: <273024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ceph: fix modprobe error when mounting cephfs
+Date: Fri, 08 Dec 2023 22:46:33 +0000
+Message-ID: <273025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273024/commits/de12dd74d20baa343ad631e6089de8777cbbced1
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273025
+X-GitHub-Login: trevorriles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the user-set default shell (which is intended for non-system users) for the nix-ssh user can lead to unpredictable behavior, such as `fish` complaining about the unwritable home directory on every connection. Bash is guaranteed to be available and work as expected, so explicitly use it instead.
----
- nixos/modules/services/misc/nix-ssh-serve.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes bug where the `modprobe` binary is not available in mount(8) because of the SUID wrapper.
 
-diff --git a/nixos/modules/services/misc/nix-ssh-serve.nix b/nixos/modules/services/misc/nix-ssh-serve.nix
-index b656692ca01c..cf9d6339c69b 100644
---- a/nixos/modules/services/misc/nix-ssh-serve.nix
-+++ b/nixos/modules/services/misc/nix-ssh-serve.nix
-@@ -1,4 +1,4 @@
--{ config, lib, ... }:
-+{ config, lib, pkgs, ... }:
- 
- with lib;
- let cfg = config.nix.sshServe;
-@@ -46,7 +46,7 @@ in {
-       description = "Nix SSH store user";
-       isSystemUser = true;
-       group = "nix-ssh";
--      useDefaultShell = true;
-+      shell = pkgs.bashInteractive;
-     };
-     users.groups.nix-ssh = {};
- 
+More info in the discource thread:
+https://discourse.nixos.org/t/while-mounting-ceph-filesystem-got-a-modprobe-not-found/23465
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273025
+base-commit: a87dd3d3d9ea483ccddc51ffc300ef0f336e2b96

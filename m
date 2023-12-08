@@ -1,51 +1,84 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/38] Backport 271078 to staging 23.11
-Date: Fri, 08 Dec 2023 23:52:24 +0000
-Message-ID: <273040@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/38] opensubdiv: drop the cudatoolkit.run file, and respect cudaFlags
+Date: Fri, 08 Dec 2023 23:52:25 +0000
+Message-ID: <273040.patch.867c84da3acd@nixpkgs.nixlore.dev>
+In-Reply-To: <273040@nixpkgs.nixlore.dev>
+References: <273040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040/commits/867c84da3acdffe3d39d8720fea5e5e859f8d1be
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/272336. Incorporates #272063, #273048, https://github.com/NixOS/nixpkgs/pull/272964 and https://github.com/NixOS/nixpkgs/pull/272812
-
-This probably goes into staging before https://github.com/NixOS/nixpkgs/pull/272784
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit e5b174bedb0af5f8da2be151f241b6d0174f6bfb)
 ---
+ .../libraries/opensubdiv/default.nix          | 30 +++++++++++++------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273040
-base-commit: 7c4d1178636d88770d4d9cb0509465ce85e46bb7
+diff --git a/pkgs/development/libraries/opensubdiv/default.nix b/pkgs/development/libraries/opensubdiv/default.nix
+index b0ff4b528864..b946d8ab718a 100644
+--- a/pkgs/development/libraries/opensubdiv/default.nix
++++ b/pkgs/development/libraries/opensubdiv/default.nix
+@@ -1,9 +1,7 @@
+ { config, lib, stdenv, fetchFromGitHub, cmake, pkg-config, xorg, libGLU
+ , libGL, glew, ocl-icd, python3
+-, cudaSupport ? config.cudaSupport, cudatoolkit
+-  # For visibility mostly. The whole approach to cuda architectures and capabilities
+-  # will be reworked soon.
+-, cudaArch ? "compute_37"
++, cudaSupport ? config.cudaSupport
++, cudaPackages
+ , openclSupport ? !cudaSupport
+ , darwin
+ }:
+@@ -21,7 +19,11 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    cudaPackages.cuda_nvcc
++  ];
+   buildInputs =
+     [ libGLU libGL python3
+       # FIXME: these are not actually needed, but the configure script wants them.
+@@ -30,21 +32,31 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optional (openclSupport && !stdenv.isDarwin) ocl-icd
+     ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [OpenCL Cocoa CoreVideo IOKit AppKit AGL ])
+-    ++ lib.optional cudaSupport cudatoolkit;
++    ++ lib.optional cudaSupport [
++      cudaPackages.cuda_cudart
++    ];
++
++  # It's important to set OSD_CUDA_NVCC_FLAGS,
++  # because otherwise OSD might piggyback unwanted architectures:
++  # https://github.com/PixarAnimationStudios/OpenSubdiv/blob/7d0ab5530feef693ac0a920585b5c663b80773b3/CMakeLists.txt#L602
++  preConfigure = lib.optionalString cudaSupport ''
++    cmakeFlagsArray+=(
++      -DOSD_CUDA_NVCC_FLAGS="${lib.concatStringsSep " " cudaPackages.cudaFlags.gencode}"
++    )
++  '';
+ 
+   cmakeFlags =
+     [ "-DNO_TUTORIALS=1"
+       "-DNO_REGRESSION=1"
+       "-DNO_EXAMPLES=1"
+       "-DNO_METAL=1" # don’t have metal in apple sdk
++      (lib.cmakeBool "NO_OPENCL" (!openclSupport))
++      (lib.cmakeBool "NO_CUDA" (!cudaSupport))
+     ] ++ lib.optionals (!stdenv.isDarwin) [
+       "-DGLEW_INCLUDE_DIR=${glew.dev}/include"
+       "-DGLEW_LIBRARY=${glew.dev}/lib"
+     ] ++ lib.optionals cudaSupport [
+-      "-DOSD_CUDA_NVCC_FLAGS=--gpu-architecture=${cudaArch}"
+-      "-DCUDA_HOST_COMPILER=${cudatoolkit.cc}/bin/cc"
+     ] ++ lib.optionals (!openclSupport) [
+-      "-DNO_OPENCL=1"
+     ];
+ 
+   preBuild = let maxBuildCores = 16; in lib.optionalString cudaSupport ''

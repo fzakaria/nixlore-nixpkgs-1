@@ -1,32 +1,32 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/38] cudaPackages.setupCudaHook: disable the guard for 23.11
-Date: Fri, 08 Dec 2023 23:53:00 +0000
-Message-ID: <273040.patch.270e8cb169f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/38] cudaPackages.cudatoolkit: propagate the hook to nativeBuildInputs correctly
+Date: Fri, 08 Dec 2023 23:53:01 +0000
+Message-ID: <273040.patch.d8ed2baa7c48@nixpkgs.nixlore.dev>
 In-Reply-To: <273040@nixpkgs.nixlore.dev>
 References: <273040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040/commits/270e8cb169f4a6c43c253d388ac65e3b99e07588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040/commits/d8ed2baa7c48a75470e2093e6dfdf497ffa31d4c
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 810599277409a7d564c159983f3bb4a51aed1ea3)
 ---
- .../compilers/cudatoolkit/hooks/setup-cuda-hook.sh            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/cudatoolkit/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-index 7b7b3bdde80e..4f1009adfc02 100644
---- a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-+++ b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-@@ -1,7 +1,7 @@
- # shellcheck shell=bash
- 
--# Only run the hook from nativeBuildInputs
--(( "$hostOffset" == -1 && "$targetOffset" == 0)) || return 0
-+# Starting with 24.05: only run the hook from nativeBuildInputs
-+# (( "$hostOffset" == -1 && "$targetOffset" == 0)) || return 0
- 
- guard=Sourcing
- reason=
+diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+index 681549fa62db..0725fd56faf6 100644
+--- a/pkgs/development/compilers/cudatoolkit/common.nix
++++ b/pkgs/development/compilers/cudatoolkit/common.nix
+@@ -88,7 +88,7 @@ backendStdenv.mkDerivation rec {
+   ] ++ lib.optionals (lib.versionAtLeast version "11.8") [
+     qt6Packages.wrapQtAppsHook
+   ];
+-  depsTargetTargetPropagated = [
++  propagatedBuildInputs = [
+     setupCudaHook
+   ];
+   buildInputs = lib.optionals (lib.versionOlder version "11") [

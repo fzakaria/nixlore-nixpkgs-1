@@ -1,74 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {libqalculate, qalculate-gtk, qalculate-qt}: 4.8.1 -> 4.9.0
-Date: Fri, 08 Dec 2023 02:27:43 +0000
-Message-ID: <271142.c1846458031@nixpkgs.nixlore.dev>
-In-Reply-To: <271142@nixpkgs.nixlore.dev>
-References: <271142@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.hpack:_0.10.0_=E2=86=92_0.11.0?=
+Date: Fri, 08 Dec 2023 05:13:39 +0000
+Message-ID: <271374.merged.1702012419@nixpkgs.nixlore.dev>
+In-Reply-To: <271374@nixpkgs.nixlore.dev>
+References: <271374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271142#issuecomment-1846458031
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271374
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271142` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  56 packages built:
-
-- albert
-- breath-theme
-- cantor
-- colloid-kde
-- graphite-kde-theme
-- labplot
-- latte-dock
-- layan-kde
-- libqalculate
-- libqalculate.dev
-- libqalculate.doc
-- libsForQt5.applet-window-appmenu
-- libsForQt5.bismuth
-- libsForQt5.kde-cli-tools
-- libsForQt5.kdeplasma-addons
-- libsForQt5.kdev-php
-- libsForQt5.kdev-python
-- libsForQt5.kdevelop
-- libsForQt5.kdevelop-unwrapped
-- libsForQt5.khotkeys
-- libsForQt5.khotkeys.bin
-- libsForQt5.khotkeys.dev
-- libsForQt5.kinfocenter
-- libsForQt5.kmenuedit
-- libsForQt5.krohnkite
-- libsForQt5.kwin-dynamic-workspaces
-- libsForQt5.kwin-tiling
-- libsForQt5.kzones
-- libsForQt5.parachute
-- libsForQt5.plasma-bigscreen
-- libsForQt5.plasma-browser-integration
-- libsForQt5.plasma-desktop
-- libsForQt5.plasma-disks
-- libsForQt5.plasma-disks.bin
-- libsForQt5.plasma-disks.dev
-- libsForQt5.plasma-mobile
-- libsForQt5.plasma-remotecontrollers
-- libsForQt5.plasma-workspace
-- libsForQt5.plasma-workspace.dev
-- libsForQt5.powerdevil
-- libsForQt5.systemsettings
-- libsForQt5.systemsettings.bin
-- libsForQt5.systemsettings.dev
-- libsForQt5.xdg-desktop-portal-kde
-- lightly-boehs
-- lightly-qt
-- nordic
-- nordic.sddm
-- pop-launcher
-- qalculate-gtk
-- qalculate-qt
-- qogir-kde
-- rofi-calc
-- utterly-nord-plasma
-- wacomtablet
-- whitesur-kde
+Merged into master as 26117abbca9b30e96c001d3aaf2eab79c8b3b808.

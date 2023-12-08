@@ -1,23 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Ensure all jobset attributes evaluate, and check that in CT
-Date: Fri, 08 Dec 2023 01:11:03 +0000
-Message-ID: <269356.r1771365205@nixpkgs.nixlore.dev>
-In-Reply-To: <269356@nixpkgs.nixlore.dev>
-References: <269356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utf8cpp_4: init at 4.0.2
+Date: Fri, 08 Dec 2023 02:05:02 +0000
+Message-ID: <269374.c1846442855@nixpkgs.nixlore.dev>
+In-Reply-To: <269374@nixpkgs.nixlore.dev>
+References: <269374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269356#pullrequestreview-1771365205
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269374#issuecomment-1846442855
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+A breaking change was introduced in V4 building system. See https://github.com/nemtrif/utfcpp/issues/112. I was not sure how big the impact will be.
 
-There's some minor things I could complain about, but overall this is fine!
-
-Note that immediately this does just increase the load on ofborg, but it's not by much, and this enables further follow-up PR's, so I'd say let's go for it.
-
-I can merge once you rebase!
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+The 4.0.3 version released a few days ago appears to have fixed this issue. I will try to do a bump later.

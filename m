@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.qiskit-terra: fix cargo deps hash
-Date: Fri, 08 Dec 2023 10:50:51 +0000
-Message-ID: <269188.merged.1702032651@nixpkgs.nixlore.dev>
-In-Reply-To: <269188@nixpkgs.nixlore.dev>
-References: <269188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_16.libclc: fix cross eval
+Date: Fri, 08 Dec 2023 11:04:53 +0000
+Message-ID: <269270.c1846971003@nixpkgs.nixlore.dev>
+In-Reply-To: <269270@nixpkgs.nixlore.dev>
+References: <269270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269188
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269270#issuecomment-1846971003
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a36592ee682ba6072a56592914ce05c4ccbce49.
+Successfully created backport PR for `release-23.11`:
+- #272883

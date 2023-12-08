@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keycloak: Allow setting `hostname-url`
-Date: Thu, 07 Dec 2023 11:08:34 +0000
-Message-ID: <267906.c1845146959@nixpkgs.nixlore.dev>
-In-Reply-To: <267906@nixpkgs.nixlore.dev>
-References: <267906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mupdf: fix darwin dylib
+Date: Fri, 08 Dec 2023 02:23:04 +0000
+Message-ID: <267998.c1846455060@nixpkgs.nixlore.dev>
+In-Reply-To: <267998@nixpkgs.nixlore.dev>
+References: <267998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267906#issuecomment-1845146959
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267998#issuecomment-1846455060
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #272654
+It looks like I still hecked up Darwin a bit for `mutool` etc... Fix for that is in #272807

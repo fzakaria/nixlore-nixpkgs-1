@@ -1,47 +1,43 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/40] darwin."10.13.6".xnu: Drop outdated substitutes
-Date: Fri, 08 Dec 2023 22:33:39 +0000
-Message-ID: <273017.patch.6454d19ac289@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/40] darwin."10.13.6".xnu: Raise SDK and HOST_OS versions
+Date: Fri, 08 Dec 2023 22:33:40 +0000
+Message-ID: <273017.patch.8a1897b7e960@nixpkgs.nixlore.dev>
 In-Reply-To: <273017@nixpkgs.nixlore.dev>
 References: <273017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/6454d19ac289f96970b4db6405ebd01afe3cf1fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/8a1897b7e9608462691f177ca96ba5012954a55e
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We need to raise the `HOST_OS_VERSION` to at least `10.12` according to
+an `ld` warning. Since we're bumping anyway I don't see a good reason
+not to bump these all the way to the source releases we'll be packaging.
 ---
- .../darwin/apple-source-releases/xnu/10.13.6.nix            | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix
-index fceb3d6ba6cd..28594f2b18d2 100644
+index 28594f2b18d2..f0601555775c 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix
 +++ b/pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix
-@@ -21,8 +21,7 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
+@@ -53,7 +53,7 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
+   '';
  
-     substituteInPlace makedefs/MakeInc.cmd \
-       --replace "/usr/bin/" "" \
--      --replace "/bin/" "" \
--      --replace "-Werror " ""
-+      --replace "/bin/" ""
- 
-     substituteInPlace makedefs/MakeInc.def \
-       --replace "-c -S -m" "-c -m"
-@@ -38,14 +37,11 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
- 
-     substituteInPlace libsyscall/xcodescripts/mach_install_mig.sh \
-       --replace "/usr/include" "/include" \
--      --replace "/usr/local/include" "/include" \
-       --replace 'MIG=`' "# " \
-       --replace 'MIGCC=`' "# " \
--      --replace " -o 0" "" \
-       --replace '$SRC/$mig' '-I$DSTROOT/include $SRC/$mig' \
-       --replace '$SRC/servers/netname.defs' '-I$DSTROOT/include $SRC/servers/netname.defs' \
-       --replace '$BUILT_PRODUCTS_DIR/mig_hdr' '$BUILT_PRODUCTS_DIR' \
--      --replace 'MACHINE_ARCH=armv7' 'MACHINE_ARCH=arm64' # this might break the comments saying 32-bit is required
- 
-     patchShebangs .
-   '' + lib.optionalString stdenv.isAarch64 ''
+   PLATFORM = "MacOSX";
+-  SDKVERSION = "10.11";
++  SDKVERSION = "10.13.6";
+   CC = "${stdenv.cc.targetPrefix or ""}cc";
+   CXX = "${stdenv.cc.targetPrefix or ""}c++";
+   MIG = "mig";
+@@ -63,7 +63,7 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
+   NM = "${stdenv.cc.bintools.targetPrefix or ""}nm";
+   UNIFDEF = "unifdef";
+   DSYMUTIL = "dsymutil";
+-  HOST_OS_VERSION = "10.10";
++  HOST_OS_VERSION = "10.13.6";
+   HOST_CC = "${buildPackages.stdenv.cc.targetPrefix or ""}cc";
+   HOST_FLEX = "flex";
+   HOST_BISON = "bison";

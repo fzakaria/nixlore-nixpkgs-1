@@ -1,15 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcc: 0.28.0 -> 0.29.1
-Date: Fri, 08 Dec 2023 19:06:10 +0000
-Message-ID: <272951.r1773001092@nixpkgs.nixlore.dev>
-In-Reply-To: <272951@nixpkgs.nixlore.dev>
-References: <272951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wg-access-server: init at 0.12.1
+Date: Fri, 08 Dec 2023 19:10:57 +0000
+Message-ID: <272895.c1847687068@nixpkgs.nixlore.dev>
+In-Reply-To: <272895@nixpkgs.nixlore.dev>
+References: <272895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272951#pullrequestreview-1773001092
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895#issuecomment-1847687068
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 272895` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wg-access-server

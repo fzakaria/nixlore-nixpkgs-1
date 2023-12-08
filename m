@@ -1,34 +1,53 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos/syncthing: respect the dataDir option"
-Date: Fri, 08 Dec 2023 09:23:23 +0000
-Message-ID: <272850.patch.ce5094283865@nixpkgs.nixlore.dev>
-In-Reply-To: <272850@nixpkgs.nixlore.dev>
-References: <272850@nixpkgs.nixlore.dev>
+Subject: systemd: systemd-analyze plot doesn't include initrd units
+Date: Fri, 08 Dec 2023 09:29:44 +0000
+Message-ID: <272851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272850/commits/ce5094283865950f81c22036b93a11703dcaf925
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272851
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 869fb5679742ba24ca8ec00a255aefc8762bfef2.
----
- nixos/modules/services/networking/syncthing.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 99d4d9eeffcc..03d1e8328ddd 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -659,9 +659,7 @@ in {
-             ${cfg.package}/bin/syncthing \
-               -no-browser \
-               -gui-address=${if isUnixGui then "unix://" else ""}${cfg.guiAddress} \
--              -config=${cfg.configDir} \
--              -data=${cfg.dataDir} \
--              ${escapeShellArgs cfg.extraFlags}
-+              -home=${cfg.configDir} ${escapeShellArgs cfg.extraFlags}
-           '';
-           MemoryDenyWriteExecute = true;
-           NoNewPrivileges = true;
+it's this bug which I've been informed doesn't happen to everyone https://github.com/systemd/systemd/issues/29389
+
+@ElvishJerricco
+
+### Steps To Reproduce
+
+The following unrelated reproducer may exhibit the bug, however I'm away from my computer and can't check if it actually does; merely that this bug was annoying me while developing something extremely similar:
+
+https://gist.github.com/lf-/3ad92d06adfec348fa7090e4b5188c51
+
+Just git clone it and nix run :)
+
+### Expected behavior
+
+Should see initrd units
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272851

@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wdt: unstable-2023-07-11 -> unstable-2023-12-01
-Date: Fri, 08 Dec 2023 13:51:53 +0000
-Message-ID: <272820.merged.1702043513@nixpkgs.nixlore.dev>
-In-Reply-To: <272820@nixpkgs.nixlore.dev>
-References: <272820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladspa-sdk: fix test when /tmp is not writable
+Date: Fri, 08 Dec 2023 13:52:07 +0000
+Message-ID: <272775.rc1420471363@nixpkgs.nixlore.dev>
+In-Reply-To: <272775.rc1420368188@nixpkgs.nixlore.dev>
+References: <272775@nixpkgs.nixlore.dev> <272775.rc1420368188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272820
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272775#discussion_r1420471363
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7619aa4c414cb32744a42b6fc94fc7db0001ebc.
+> diff --git a/pkgs/applications/audio/ladspa-sdk/default.nix b/pkgs/applications/audio/ladspa-sdk/default.nix
+> @@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
+>  
+>    patchPhase = ''
+>      sed -i 's@/usr/@$(out)/@g'  Makefile
+> +    sed -i "s@/tmp/test.wav@$NIX_BUILD_TOP/${sourceRoot}/test.wav@" Makefile
+
+done

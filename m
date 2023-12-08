@@ -1,31 +1,73 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: olive-editor
-Date: Fri, 08 Dec 2023 22:45:38 +0000
-Message-ID: <272832.c1847934743@nixpkgs.nixlore.dev>
-In-Reply-To: <272832@nixpkgs.nixlore.dev>
-References: <272832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sshServe: use bash as default shell for nix-ssh user
+Date: Fri, 08 Dec 2023 22:46:14 +0000
+Message-ID: <273024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272832#issuecomment-1847934743
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273024
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds on latest master eaa482cddd4d6c05bb7a19f15717d32b068575a8
+## Description of changes
+Using the user-set default shell (which is intended for non-system users) for the nix-ssh user can lead to unpredictable behavior, such as `fish` complaining about the unwritable home directory on every connection. Bash is guaranteed to be available and work as expected, so explicitly use it instead.
 
-```
- nix-build -A olive-editor
-/nix/store/94h96rkraldhyhjxqfk7q0dfiyxq2rqg-olive-editor-unstable-2023-06-12
-```
+Current issue, when `users.defaultUserShell = pkgs.fish;`:
+```sh
+> nix store ping --store 'ssh-ng://nix-ssh@host?ssh-key=nix-builder.key'
+Store URL: ssh-ng://nix-ssh@host
+error: can not save history
+warning-path: Unable to locate data directory derived from $HOME: '/var/empty/.local/share/fish'.
+warning-path: The error was 'Operation not permitted'.
+warning-path: Please set $HOME to a directory where you have write access.
 
+error: can not save universal variables or functions
+warning-path: Unable to locate config directory derived from $HOME: '/var/empty/.config/fish'.
+warning-path: The error was 'Operation not permitted'.
+warning-path: Please set $HOME to a directory where you have write access.
+
+Version: 2.18.1
+Trusted: 1
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.4, NixOS, 24.05 (Uakari), 24.05.20231208.26117ab`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(kirillvr): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Store operations don't completely fail, but do spam useless errors like this.
+
+When only setting `users.users."nix-ssh".useDefaultShell = false;`:
+```sh
+> nix store ping --store 'ssh-ng://nix-ssh@host?ssh-key=nix-builder.key'
+Store URL: ssh-ng://nix-ssh@host
+error: cannot open connection to remote store 'ssh-ng://nix-ssh@host': error: protocol mismatch, got 'This account is currently not available.'
 ```
+Setting `users.users."nix-ssh".shell = pkgs.bashInteractive;`:
+```sh
+> nix store ping --store 'ssh-ng://nix-ssh@host?ssh-key=nix-builder.key'
+Store URL: ssh-ng://nix-ssh@host
+Version: 2.18.1
+Trusted: 1
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273024
+base-commit: a87dd3d3d9ea483ccddc51ffc300ef0f336e2b96

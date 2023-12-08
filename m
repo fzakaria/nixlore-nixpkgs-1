@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/51] terraform-providers.buildkite: 1.0.6 -> 1.1.1
-Date: Fri, 08 Dec 2023 02:47:19 +0000
-Message-ID: <272814.patch.446333d8c76e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/51] terraform-providers.cloudflare: 4.19.0 -> 4.20.0
+Date: Fri, 08 Dec 2023 02:47:20 +0000
+Message-ID: <272814.patch.c3f79816fec1@nixpkgs.nixlore.dev>
 In-Reply-To: <272814@nixpkgs.nixlore.dev>
 References: <272814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272814/commits/446333d8c76e6e971877bc440b8cd328d773cbf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272814/commits/c3f79816fec142479c641f262d492a9b84d7e0e9
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index c2c34a4b35fc..622e3408564e 100644
+index 622e3408564e..9b0bf8868f20 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -190,13 +190,13 @@
-     "vendorHash": "sha256-/dOiXO2aPkuZaFiwv/6AXJdIADgx8T7eOwvJfBBoqg8="
+@@ -226,13 +226,13 @@
+     "vendorHash": "sha256-dR/7rtDNj9bIRh6JMwXhWvLiAhXfrGnqS9QvfDH9eGw="
    },
-   "buildkite": {
--    "hash": "sha256-+H2ivPSrNBybUSYX2sLL4V8uqLTsJZp7AN1AYQQ/f90=",
-+    "hash": "sha256-BKlDhEN2F2WrLmAagCAhteCWR1RY0y49MOPAEvUsnHo=",
-     "homepage": "https://registry.terraform.io/providers/buildkite/buildkite",
-     "owner": "buildkite",
-     "repo": "terraform-provider-buildkite",
--    "rev": "v1.0.6",
-+    "rev": "v1.1.1",
-     "spdx": "MIT",
--    "vendorHash": "sha256-GzHqmSS0yWH+pNGA7ZbfpRkjUsc2F9vlJ9XEOjKxFS4="
-+    "vendorHash": "sha256-fnB4yXzY6cr72v8MCGzkvNLxBSi3RDvQzyKk0eZ6CVs="
+   "cloudflare": {
+-    "hash": "sha256-FdKz6EmpxhqM+wcCAuwTCOCxhV0LI4+7d12fNxOSd7Q=",
++    "hash": "sha256-KaFn0r5p7bE9kAK6g/SMyqfoF6vMWyP6bRqihW+a5a8=",
+     "homepage": "https://registry.terraform.io/providers/cloudflare/cloudflare",
+     "owner": "cloudflare",
+     "repo": "terraform-provider-cloudflare",
+-    "rev": "v4.19.0",
++    "rev": "v4.20.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-PwIFz2T+iXR6+A/yrF4+kxWr2SxLDUY8XDO5aTeg89M="
++    "vendorHash": "sha256-sEy+G+IXwfLBCp1Rfw48mBH7WilsfoCQF5XbtF8fOCI="
    },
-   "checkly": {
-     "hash": "sha256-HfmEh+7RmCIjBvacBW6sX3PL295oHOo8Z+5YsFyl0/4=",
+   "cloudfoundry": {
+     "hash": "sha256-yEqsdgTSlwppt6ILRZQ6Epyh5WVN6Il3xsBOa/NfIdo=",

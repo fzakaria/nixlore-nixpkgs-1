@@ -1,71 +1,51 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gawk: remove libsigsegv
-Date: Fri, 08 Dec 2023 17:54:11 +0000
-Message-ID: <272962.patch.72f9789c8924@nixpkgs.nixlore.dev>
-In-Reply-To: <272962@nixpkgs.nixlore.dev>
-References: <272962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/ft2-clone: cleanup
+Date: Fri, 08 Dec 2023 17:57:18 +0000
+Message-ID: <272963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272962/commits/72f9789c8924a98f3d8e7b3366aae945bcd1c24f
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272963
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/linux/default.nix    |  5 +----
- pkgs/tools/text/gawk/default.nix | 10 +---------
- 2 files changed, 2 insertions(+), 13 deletions(-)
+## Description of changes
+- Remove unused `config` argument
+- Don't enable the xserver again, since the import `./common/x11.nix` already takes care of that
+- Remove an empty line at the end
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index 35cdb6311df3..cbe15273f424 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -638,10 +638,7 @@ in
-             gawk gmp gnumake gnused gnutar gnugrep gnupatch patchelf ed file
-           ]
-         # Library dependencies
--        ++ map getLib (
--            [ attr acl zlib gnugrep.pcre2 libidn2 libunistring ]
--            ++ lib.optional (gawk.libsigsegv != null) gawk.libsigsegv
--          )
-+        ++ map getLib [ attr acl zlib gnugrep.pcre2 libidn2 libunistring ]
-         # More complicated cases
-         ++ (map (x: getOutput x (getLibc prevStage)) [ "out" "dev" "bin" ] )
-         ++  [ linuxHeaders # propagated from .dev
-diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
-index 80b968c83cd3..6af3572c5bd7 100644
---- a/pkgs/tools/text/gawk/default.nix
-+++ b/pkgs/tools/text/gawk/default.nix
-@@ -1,6 +1,4 @@
- { lib, stdenv, fetchurl
--# TODO: links -lsigsegv but loses the reference for some reason
--, withSigsegv ? (false && stdenv.hostPlatform.system != "x86_64-cygwin"), libsigsegv
- , interactive ? false, readline
- , autoreconfHook # no-pma fix
- 
-@@ -39,12 +37,10 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook ]
-     ++ lib.optional (doCheck && stdenv.isLinux) glibcLocales;
- 
--  buildInputs = lib.optional withSigsegv libsigsegv
--    ++ lib.optional interactive readline
-+  buildInputs = lib.optional interactive readline
-     ++ lib.optional stdenv.isDarwin locale;
- 
-   configureFlags = [
--    (if withSigsegv then "--with-libsigsegv-prefix=${libsigsegv}" else "--without-libsigsegv")
-     (if interactive then "--with-readline=${readline.dev}" else "--without-readline")
-   ];
- 
-@@ -59,10 +55,6 @@ stdenv.mkDerivation rec {
-     ln -s gawk.1 "''${!outputMan}"/share/man/man1/awk.1
-   '';
- 
--  passthru = {
--    libsigsegv = if withSigsegv then libsigsegv else null; # for stdenv bootstrap
--  };
--
-   meta = with lib; {
-     homepage = "https://www.gnu.org/software/gawk/";
-     description = "GNU implementation of the Awk programming language";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272963
+base-commit: 869d88db9b1aee20665260a4964f558bec91018a

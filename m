@@ -1,31 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_17: 17.0.2 -> 17.0.6
-Date: Fri, 08 Dec 2023 15:15:48 +0000
-Message-ID: <272931.patch.99fa28912a52@nixpkgs.nixlore.dev>
-In-Reply-To: <272931@nixpkgs.nixlore.dev>
-References: <272931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvc: 1.10.4 -> 1.11.0
+Date: Fri, 08 Dec 2023 15:17:57 +0000
+Message-ID: <272707.merged.1702048677@nixpkgs.nixlore.dev>
+In-Reply-To: <272707@nixpkgs.nixlore.dev>
+References: <272707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272931/commits/99fa28912a521a1c6c0b699cf0c2ce03426328db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272707
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/17/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
-index 950affae3029..8109f27586cb 100644
---- a/pkgs/development/compilers/llvm/17/default.nix
-+++ b/pkgs/development/compilers/llvm/17/default.nix
-@@ -25,7 +25,7 @@
-   #   rev-version = /* human readable version; i.e. "unstable-2022-26-07" */;
-   #   sha256 = /* checksum for this release, can omit if specifying your own `monorepoSrc` */;
-   # }
--, officialRelease ? { version = "17.0.2"; sha256 = "08w6mksm7mkws3hhhsy5gg881b4whr6abrshmh6q4c32qlni94nn"; }
-+, officialRelease ? { version = "17.0.6"; sha256 = "sha256-8MEDLLhocshmxoEBRSKlJ/GzJ8nfuzQ8qn0X/vLA+ag="; }
-   # i.e.:
-   # {
-   #   version = /* i.e. "15.0.0" */;
+Merged into master as 195821f0e8451132cd0e708ea5ada99d8f90dc63.

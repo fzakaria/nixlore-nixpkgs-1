@@ -1,44 +1,33 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/38] blender: drop cudatoolkit.runfile
-Date: Fri, 08 Dec 2023 23:52:30 +0000
-Message-ID: <273040.patch.32b15d38aa66@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/38] catboost: downgrade to cudaPackages_11 because of unsupported architectures (compute_35)
+Date: Fri, 08 Dec 2023 23:52:31 +0000
+Message-ID: <273040.patch.65f38d5fdfcd@nixpkgs.nixlore.dev>
 In-Reply-To: <273040@nixpkgs.nixlore.dev>
 References: <273040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040/commits/32b15d38aa669d8362d746a699b90846f295b712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040/commits/65f38d5fdfcd99aad7536b59901c7768d3e8a997
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 238138417344ba277e80ed451ce5f80f47dd86f2)
+(cherry picked from commit 5c2a368f87f0f3b0585255aaa5a2d1547da4c29c)
 ---
- pkgs/applications/misc/blender/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 24ea7287160b..bdfd867f5567 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -52,7 +52,10 @@ stdenv.mkDerivation (finalAttrs: rec {
-   nativeBuildInputs =
-     [ cmake makeWrapper python310Packages.wrapPython llvmPackages.llvm.dev
-     ]
--    ++ lib.optionals cudaSupport [ addOpenGLRunpath ]
-+    ++ lib.optionals cudaSupport [
-+      addOpenGLRunpath
-+      cudaPackages.cuda_nvcc
-+    ]
-     ++ lib.optionals waylandSupport [ pkg-config ];
-   buildInputs =
-     [ boost ffmpeg gettext glew ilmbase
-@@ -87,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: rec {
-       llvmPackages.openmp SDL Cocoa CoreGraphics ForceFeedback OpenAL OpenGL
-     ])
-     ++ lib.optional jackaudioSupport libjack2
--    ++ lib.optional cudaSupport cudaPackages.cudatoolkit
-+    ++ lib.optionals cudaSupport [ cudaPackages.cuda_cudart ]
-     ++ lib.optional colladaSupport opencollada
-     ++ lib.optional spaceNavSupport libspnav;
-   pythonPath = with python310Packages; [ numpy requests zstandard ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4aef78c94d43..cd0a3eb17de1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20806,6 +20806,9 @@ with pkgs;
+     # catboost requires clang 12+ for build
+     # after bumping the default version of llvm, check for compatibility with the cuda backend and pin it.
+     inherit (llvmPackages_12) stdenv;
++
++    # https://github.com/catboost/catboost/issues/2540
++    cudaPackages = cudaPackages_11;
+   };
+ 
+   ndn-cxx = callPackage ../development/libraries/ndn-cxx { };

@@ -1,15 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "starzation" <starzation@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] warzone2100: 4.4.0 -> 4.4.1
-Date: Fri, 08 Dec 2023 06:31:28 +0000
-Message-ID: <272701.c1846616061@nixpkgs.nixlore.dev>
-In-Reply-To: <272701@nixpkgs.nixlore.dev>
-References: <272701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] badlion-client: 3.15.0 -> 4.1.2
+Date: Fri, 08 Dec 2023 06:41:21 +0000
+Message-ID: <272828.c1846626743@nixpkgs.nixlore.dev>
+In-Reply-To: <272828@nixpkgs.nixlore.dev>
+References: <272828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272701#issuecomment-1846616061
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272828#issuecomment-1846626743
+X-GitHub-Login: starzation
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build warzone2100 warzone2100.tests
+Result of `nixpkgs-review pr 272828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- badlion-client

@@ -1,40 +1,41 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] darwin."10.13.6": Add configdHeaders
-Date: Fri, 08 Dec 2023 22:19:16 +0000
-Message-ID: <273003.patch.cd288372d5aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] darwin."10.13.6".configd: Adopt
+Date: Fri, 08 Dec 2023 22:19:17 +0000
+Message-ID: <273003.patch.bbd47d11ff13@nixpkgs.nixlore.dev>
 In-Reply-To: <273003@nixpkgs.nixlore.dev>
 References: <273003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273003/commits/cd288372d5aa29ec1d8b9abbd46093e2e3191bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273003/commits/bbd47d11ff13a3e9292921253c4bd09b76767339
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-configdHeaders is a dependency of libresolv, which is a dependency of
-configd so we need the headersOnly variant to break the circular
-dependency.
 ---
- .../darwin/apple-source-releases/default.nix           | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../darwin/apple-source-releases/configd/default.nix       | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index 4c233b2c5f69..6652a6b64a6a 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -335,5 +335,13 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
-                                      # rather than previous versions.
-                       { }."${namePath}" or namePath;
-                  in import ./macos-10.13.6.nix
--                      { applePackage' = applePackageMapping; };
-+                      { applePackage' = applePackageMapping; }
-+                 // { configdHeaders = applePackageMapping
-+                        "configd" "963.50.8" "macos-10.13.6"
-+                        "18bfmylqpff3f2davs1g5a9ciawigysrx9pjvrzcrc4b751aqimn"
-+                        { headersOnly = true;
-+                          Security = null;
-+                          xpc = null;
-+                        };
-+                    };
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix b/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix
+index 998bc867e757..accb210ea7a3 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix
+@@ -10,8 +10,6 @@ let
+   '';
+ in
+ appleDerivation' stdenv {
+-  meta.broken = stdenv.cc.nativeLibc;
+-
+   nativeBuildInputs = lib.optionals (!headersOnly) [ bootstrap_cmds ];
+   buildInputs = lib.optionals (!headersOnly) [ privateHeaders launchd ppp xpc IOKit eap8021x ];
+ 
+@@ -181,4 +179,9 @@ appleDerivation' stdenv {
+     mkdir -p $out/Library/Frameworks/
+     mv SystemConfiguration.fproj/SystemConfiguration.framework $out/Library/Frameworks
+   '';
++
++  meta = {
++    broken = stdenv.cc.nativeLibc;
++    maintainers = with lib.maintainers; [ toonn ];
++  };
  }

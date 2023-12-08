@@ -1,66 +1,51 @@
-From: "Fang-Pen Lin" <hello@fangpenlin.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-provider-aws: init at 1.28.11
-Date: Fri, 08 Dec 2023 22:18:06 +0000
-Message-ID: <273001.patch.24d741035f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <273001@nixpkgs.nixlore.dev>
-References: <273001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opentofu: 1.6.0-beta2 -> 1.6.0-beta3
+Date: Fri, 08 Dec 2023 22:18:11 +0000
+Message-ID: <273002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273001/commits/24d741035f6bfb863c4dfdd18c2713d0f8b5cfb6
-X-GitHub-Login: fangpenlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273002
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/cl/cloud-provider-aws/package.nix | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/cl/cloud-provider-aws/package.nix
+Diff: https://github.com/opentofu/opentofu/compare/v1.6.0-beta2...v1.6.0-beta3
 
-diff --git a/pkgs/by-name/cl/cloud-provider-aws/package.nix b/pkgs/by-name/cl/cloud-provider-aws/package.nix
-new file mode 100644
-index 000000000000..505da7b01b95
---- /dev/null
-+++ b/pkgs/by-name/cl/cloud-provider-aws/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nixosTests,
-+  ...
-+}:
-+buildGoModule rec {
-+  pname = "cloud-provider-aws";
-+  version = "1.28.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "kubernetes";
-+    repo = "cloud-provider-aws";
-+    tag = "v${version}";
-+    hash = "sha256-wsbhJLkJyenc59wwCy+M0cpRqarO7UxLFS6dy6FDY/A=";
-+  };
-+
-+  subPackages = [
-+    "cmd/aws-cloud-controller-manager"
-+    "cmd/ecr-credential-provider"
-+  ];
-+
-+  env.CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-s -w -X k8s.io/component-base/version.gitVersion=v${version} -X main.gitVersion=v${version}"
-+  ];
-+
-+  vendorHash = "sha256-ZZ28dx5QZLU4bOOgno0bfsFooa7fR/laIomjEKShKLQ=";
-+
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Kubernetes tools for AWS services, such as ECR Credential Provider or EBS CSI Driver";
-+    homepage = "https://github.com/kubernetes/cloud-provider-aws/";
-+    changelog = "https://github.com/kubernetes/cloud-provider-aws/blob/${src.rev}/docs/CHANGELOG.md";
-+    maintainers = with lib.maintainers; [ fangpen ];
-+    license = lib.licenses.asl20;
-+  };
-+}
+Changelog: https://github.com/opentofu/opentofu/blob/v1.6.0-beta3/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273002
+base-commit: a87dd3d3d9ea483ccddc51ffc300ef0f336e2b96

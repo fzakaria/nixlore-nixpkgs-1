@@ -1,19 +1,19 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 3.6.1 -> 3.7.1
-Date: Fri, 08 Dec 2023 16:40:48 +0000
-Message-ID: <272903.r1772791715@nixpkgs.nixlore.dev>
-In-Reply-To: <272903@nixpkgs.nixlore.dev>
-References: <272903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "systemd: enable debug info"
+Date: Fri, 08 Dec 2023 16:41:43 +0000
+Message-ID: <272947.r1772793022@nixpkgs.nixlore.dev>
+In-Reply-To: <272947@nixpkgs.nixlore.dev>
+References: <272947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272903#pullrequestreview-1772791715
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272947#pullrequestreview-1772793022
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Simple version + hash. LGTM
+This is fine since you've done it already, but it would have taken exactly the same amount of effort to leave the popular platforms that we know work enabled.
 
-Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

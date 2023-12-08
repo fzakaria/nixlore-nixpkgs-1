@@ -1,133 +1,61 @@
-From: "toonn" <toonn@toonn.io>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] darwin."10.13.6".ICU: Make build compatible across versions
-Date: Fri, 08 Dec 2023 22:24:22 +0000
-Message-ID: <273010.patch.3f04f59330c3@nixpkgs.nixlore.dev>
-In-Reply-To: <273010@nixpkgs.nixlore.dev>
-References: <273010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: 17.0.2 -> 17.0.6
+Date: Fri, 08 Dec 2023 22:25:02 +0000
+Message-ID: <272931.c1847917912@nixpkgs.nixlore.dev>
+In-Reply-To: <272931@nixpkgs.nixlore.dev>
+References: <272931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273010/commits/3f04f59330c3fe89b484e275f1dc3ad40ca20bc4
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272931#issuecomment-1847917912
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 62107.0.1 changed to using `macosx.internal` where previous
-versions used `macosx`. By attempting to substitute both variants the
-expression supports all versions of ICU.
----
- .../apple-source-releases/ICU/10.13.6.nix     | 89 +++++++++++++++++++
- .../darwin/apple-source-releases/default.nix  |  4 +-
- 2 files changed, 92 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/ICU/10.13.6.nix
+Result of `nixpkgs-review pr 272931` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/10.13.6.nix b/pkgs/os-specific/darwin/apple-source-releases/ICU/10.13.6.nix
-new file mode 100644
-index 000000000000..2582203829e0
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/ICU/10.13.6.nix
-@@ -0,0 +1,89 @@
-+{ appleDerivation, lib, stdenv, buildPackages, python3 }:
-+
-+let
-+  formatVersionNumeric = version:
-+    let
-+      versionParts = lib.versions.splitVersion version;
-+      major = lib.toInt (lib.elemAt versionParts 0);
-+      minor = lib.toInt (lib.elemAt versionParts 1);
-+      patch = if lib.length versionParts > 2 then lib.toInt (lib.elemAt versionParts 2) else 0;
-+    in toString (major * 10000 + minor * 100 + patch);
-+in
-+
-+appleDerivation {
-+  nativeBuildInputs = [ python3 ];
-+
-+  depsBuildBuild = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ buildPackages.stdenv.cc ];
-+
-+  postPatch = ''
-+    # 62107.0.1 added the .internal suffix. Having both patterns makes the
-+    # build work across versions at the cost of a warning about a non-match.
-+    substituteInPlace makefile \
-+      --replace "/usr/bin/" "" \
-+      --replace "xcrun --sdk macosx --find" "echo -n" \
-+      --replace "xcrun --sdk macosx --show-sdk-path" "echo -n /dev/null" \
-+      --replace "xcrun --sdk macosx.internal --show-sdk-path" "echo -n /dev/null" \
-+      --replace "-install_name " "-install_name $out"
-+
-+    substituteInPlace icuSources/config/mh-darwin \
-+      --replace "-install_name " "-install_name $out/"
-+
-+    # drop using impure /var/db/timezone/icutz
-+    substituteInPlace makefile \
-+      --replace '-DU_TIMEZONE_FILES_DIR=\"\\\"$(TZDATA_LOOKUP_DIR)\\\"\" -DU_TIMEZONE_PACKAGE=\"\\\"$(TZDATA_PACKAGE)\\\"\"' ""
-+
-+    # FIXME: This will cause `ld: warning: OS version (12.0) too small, changing to 13.0.0`, APPLE should fix it.
-+    substituteInPlace makefile \
-+      --replace "ZIPPERING_LDFLAGS=-Wl,-iosmac_version_min,12.0" "ZIPPERING_LDFLAGS="
-+
-+    # skip test for missing encodingSamples data
-+    substituteInPlace icuSources/test/cintltst/ucsdetst.c \
-+      --replace "&TestMailFilterCSS" "NULL"
-+
-+    patchShebangs icuSources
-+  '' + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-+
-+    # This looks like a bug in the makefile. It defines ENV_BUILDHOST to
-+    # propagate the correct value of CC, CXX, etc, but has the following double
-+    # expansion that results in the empty string.
-+    substituteInPlace makefile \
-+      --replace '$($(ENV_BUILDHOST))' '$(ENV_BUILDHOST)'
-+  '';
-+
-+  # APPLE is using makefile to save its default configuration and call ./configure, so we hack makeFlags
-+  # instead of configuring ourself, trying to stay abreast of APPLE.
-+  dontConfigure = true;
-+  makeFlags = [
-+    "DSTROOT=$(out)"
-+
-+    # remove /usr prefix on include and lib
-+    "PRIVATE_HDR_PREFIX="
-+    "libdir=/lib/"
-+
-+    "DATA_INSTALL_DIR=/share/icu/"
-+    "DATA_LOOKUP_DIR=$(DSTROOT)$(DATA_INSTALL_DIR)"
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ # darwin* platform properties are only defined on darwin
-+    # hack to use our lower macos version
-+    "MAC_OS_X_VERSION_MIN_REQUIRED=${formatVersionNumeric stdenv.hostPlatform.darwinMinVersion}"
-+    "ICU_TARGET_VERSION=-m${stdenv.hostPlatform.darwinPlatform}-version-min=${stdenv.hostPlatform.darwinMinVersion}"
-+  ]
-+  ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "CROSS_BUILD=YES"
-+    "BUILD_TYPE="
-+    "RC_ARCHS=${stdenv.hostPlatform.darwinArch}"
-+    "HOSTCC=cc"
-+    "HOSTCXX=c++"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "CXX=${stdenv.cc.targetPrefix}c++"
-+    "HOSTISYSROOT="
-+    "OSX_HOST_VERSION_MIN_STRING=${stdenv.buildPlatform.darwinMinVersion}"
-+  ];
-+
-+  doCheck = true;
-+  checkTarget = "check";
-+
-+  postInstall = ''
-+    # we don't need all those in usr/local
-+    rm -rf $out/usr
-+  '';
-+}
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index f9aae502e88b..38f322ee8ff5 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -332,7 +332,9 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
-     "10.13.6" = let applePackageMapping = namePath: applePackage''
-                       self."10.13.6" # Have packages depend on each other
-                                      # rather than previous versions.
--                      { }."${namePath}" or namePath;
-+                      { ICU = "ICU/10.13.6.nix";
-+                      }."${namePath}"
-+                      or namePath;
-                  in import ./macos-10.13.6.nix
-                       { applePackage' = applePackageMapping; };
- }
+  43 packages built:
+
+- clang-tools_17
+- clang_17 (llvmPackages_17.clang ,llvmPackages_17.libstdcxxClang)
+- lld_17 (llvmPackages_17.lld)
+- lld_17.dev (llvmPackages_17.lld.dev)
+- lld_17.lib (llvmPackages_17.lld.lib)
+- lldb_17 (llvmPackages_17.lldb)
+- lldb_17.dev (llvmPackages_17.lldb.dev)
+- lldb_17.lib (llvmPackages_17.lldb.lib)
+- llvmPackages_17.bintools
+- llvmPackages_17.bintools-unwrapped
+- llvmPackages_17.bintoolsNoLibc
+- llvmPackages_17.clang-manpages
+- llvmPackages_17.libclang (llvmPackages_17.clang-unwrapped)
+- llvmPackages_17.libclang.dev (llvmPackages_17.clang-unwrapped.dev)
+- llvmPackages_17.libclang.lib (llvmPackages_17.clang-unwrapped.lib)
+- llvmPackages_17.libclang.python (llvmPackages_17.clang-unwrapped.python)
+- llvmPackages_17.clangNoCompilerRt
+- llvmPackages_17.clangNoCompilerRtWithLibc
+- llvmPackages_17.clangNoLibc
+- llvmPackages_17.clangNoLibcxx
+- llvmPackages_17.clangUseLLVM
+- llvmPackages_17.compiler-rt (llvmPackages_17.compiler-rt-libc ,llvmPackages_17.compiler-rt-no-libc)
+- llvmPackages_17.compiler-rt.dev (llvmPackages_17.compiler-rt-libc.dev)
+- llvmPackages_17.libcxx
+- llvmPackages_17.libcxx.dev
+- llvmPackages_17.libcxxClang
+- llvmPackages_17.libcxxStdenv
+- llvmPackages_17.libcxxabi
+- llvmPackages_17.libcxxabi.dev
+- llvm_17 (llvmPackages_17.llvm)
+- llvm_17.dev (llvmPackages_17.llvm.dev)
+- llvm_17.lib (llvmPackages_17.llvm.lib)
+- llvm_17.python (llvmPackages_17.llvm.python)
+- llvmPackages_17.libunwind
+- llvmPackages_17.libunwind.dev
+- llvmPackages_17.lldb-manpages
+- llvmPackages_17.llvm-manpages
+- llvmPackages_17.openmp
+- llvmPackages_17.openmp.dev
+- llvmPackages_17.stdenv
+- tests.cc-wrapper.llvmTests.llvmPackages_17.clang
+- tests.cc-wrapper.llvmTests.llvmPackages_17.libcxx
+- tests.cc-wrapper.supported

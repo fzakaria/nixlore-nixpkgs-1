@@ -1,141 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.harpoon: set correct branch for harpoon and add harpoon2
-Date: Fri, 08 Dec 2023 11:18:00 +0000
-Message-ID: <272574.c1846987388@nixpkgs.nixlore.dev>
-In-Reply-To: <272574@nixpkgs.nixlore.dev>
-References: <272574@nixpkgs.nixlore.dev>
+Subject: Build failure: jetbrains-jdk: generates link to non-existing file
+Date: Fri, 08 Dec 2023 11:18:54 +0000
+Message-ID: <272884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272574#issuecomment-1846987388
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272884
+X-GitHub-Login: dev-null-undefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272574` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
+Maybe related to #210753 
 
-  123 packages built:
+build jetbrains.jdk from master branch
 
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.actions-preview-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.ale
-- vimPlugins.auto-session
-- vimPlugins.barbar-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.bufferline-nvim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.chadtree
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.coc-lua
-- vimPlugins.codeium-vim
-- vimPlugins.completion-treesitter
-- vimPlugins.conform-nvim
-- vimPlugins.conjure
-- vimPlugins.crates-nvim
-- vimPlugins.denops-vim
-- vimPlugins.deol-nvim
-- vimPlugins.dropbar-nvim
-- vimPlugins.executor-nvim
-- vimPlugins.fern-vim
-- vimPlugins.fidget-nvim
-- vimPlugins.flit-nvim
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.gitsigns-nvim
-- vimPlugins.gruvbox-community
-- vimPlugins.harpoon
-- vimPlugins.harpoon2
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.hotpot-nvim
-- vimPlugins.image-nvim
-- vimPlugins.indent-blankline-nvim
-- vimPlugins.jellybeans-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.leap-nvim
-- vimPlugins.lsp-zero-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.luasnip
-- vimPlugins.lush-nvim
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.mkdnflow-nvim
-- vimPlugins.molten-nvim
-- vimPlugins.monokai-pro-nvim
-- vimPlugins.multicursors-nvim
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neogit
-- vimPlugins.neoscroll-nvim
-- vimPlugins.neotest-haskell
-- vimPlugins.noice-nvim
-- vimPlugins.none-ls-nvim
-- vimPlugins.nui-nvim
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lsp-notify
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-navbuddy
-- vimPlugins.nvim-navic
-- vimPlugins.nvim-neoclip-lua
-- vimPlugins.nvim-remote-containers
-- vimPlugins.nvim-surround
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-parsers.elixir
-- vimPlugins.nvim-treesitter-parsers.gitcommit
-- vimPlugins.nvim-treesitter-parsers.gleam
-- vimPlugins.nvim-treesitter-parsers.liquidsoap
-- vimPlugins.nvim-treesitter-parsers.qmljs
-- vimPlugins.nvim-treesitter-parsers.rbs
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.vhs
-- vimPlugins.nvim-treesitter-parsers.wing
-- vimPlugins.octo-nvim
-- vimPlugins.oil-nvim
-- vimPlugins.onedark-nvim
-- vimPlugins.onenord-nvim
-- vimPlugins.orgmode
-- vimPlugins.other-nvim
-- vimPlugins.overseer-nvim
-- vimPlugins.playground
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.rustaceanvim
-- vimPlugins.smartyank-nvim
-- vimPlugins.srcery-vim
-- vimPlugins.ssr
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-file-browser-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-manix
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-ui-select-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.text-case-nvim
-- vimPlugins.toggleterm-nvim
-- vimPlugins.typescript-tools-nvim
-- vimPlugins.typst-vim
-- vimPlugins.unison
-- vimPlugins.vim-gitgutter
-- vimPlugins.vim-go
-- vimPlugins.vim-just
-- vimPlugins.vim-oscyank
-- vimPlugins.vim-pluto
-- vimPlugins.vim-test
-- vimPlugins.vim-wakatime
-- vimPlugins.vimtex
-- vimPlugins.wtf-nvim
-- vimPlugins.zoomwintab-vim
+```console
+[user@system:~]$ nix build .#jetbrains.jdk
+[user@system:~]$ file result/share/man
+result/share/man: broken symbolic link to ../lib/openjdk/man
+```
+
+### Notify maintainers
+
+@GenericNerdyUsername - Hope you don't mind the ping, sorry if you do
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.62, NixOS, 23.11 (Tapir), 23.11.20231112.e44462d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/0y446mjvwzrhv723jh0lpkaz9gw8jzbq-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/272884

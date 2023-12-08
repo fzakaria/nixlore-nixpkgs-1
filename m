@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "chasecaleb" <chasecaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sauce-connect: 4.5.4 -> 4.9.1
-Date: Fri, 08 Dec 2023 18:14:48 +0000
-Message-ID: <272774.rc1420866138@nixpkgs.nixlore.dev>
-In-Reply-To: <272774.patch.d31e17fa566a@nixpkgs.nixlore.dev>
-References: <272774@nixpkgs.nixlore.dev> <272774.patch.d31e17fa566a@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2023 18:17:02 +0000
+Message-ID: <272774.rc1420867913@nixpkgs.nixlore.dev>
+In-Reply-To: <272774.rc1420866138@nixpkgs.nixlore.dev>
+References: <272774@nixpkgs.nixlore.dev> <272774.rc1420866138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272774#discussion_r1420866138
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272774#discussion_r1420867913
+X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +      aarch64-drawin = passthru.sources.x86_64-darwin;
 
-```suggestion
-      aarch64-darwin = passthru.sources.x86_64-darwin;
-```
+:facepalm: Thanks

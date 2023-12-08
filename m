@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] auto-patchelf: add support for __structuredAttrs
-Date: Fri, 08 Dec 2023 07:32:57 +0000
-Message-ID: <272752.c1846690860@nixpkgs.nixlore.dev>
-In-Reply-To: <272752@nixpkgs.nixlore.dev>
-References: <272752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webex: 43.8.0.26955 -> 43.11.0.27795
+Date: Fri, 08 Dec 2023 07:36:19 +0000
+Message-ID: <272821.r1771702309@nixpkgs.nixlore.dev>
+In-Reply-To: <272821@nixpkgs.nixlore.dev>
+References: <272821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752#issuecomment-1846690860
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272821#pullrequestreview-1771702309
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ran into this issue earlier... I'll try to find what package it was and get a minimal repo.
+Approved.
+
+Tested, everything is working. Should be backported to 23.11.
+
+Reviewed-by: uvNikita <uvNikita@users.noreply.github.com>

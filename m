@@ -1,30 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.flet: 0.10.1 -> 0.15.0
-Date: Fri, 08 Dec 2023 20:52:42 +0000
-Message-ID: <272905.c1847830410@nixpkgs.nixlore.dev>
-In-Reply-To: <272905@nixpkgs.nixlore.dev>
-References: <272905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabby: init at 0.6.0
+Date: Fri, 08 Dec 2023 20:52:44 +0000
+Message-ID: <272948.c1847830449@nixpkgs.nixlore.dev>
+In-Reply-To: <272948@nixpkgs.nixlore.dev>
+References: <272948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272905#issuecomment-1847830410
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272948#issuecomment-1847830449
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272905` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 272948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  12 packages built:
+  1 package built:
 
-- python310Packages.flet
-- python310Packages.flet-core
-- python310Packages.flet-core.dist
-- python310Packages.flet-runtime
-- python310Packages.flet-runtime.dist
-- python310Packages.flet.dist
-- python311Packages.flet
-- python311Packages.flet-core
-- python311Packages.flet-core.dist
-- python311Packages.flet-runtime
-- python311Packages.flet-runtime.dist
-- python311Packages.flet.dist
+- tabby

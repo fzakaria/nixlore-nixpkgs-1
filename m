@@ -1,29 +1,49 @@
-From: "nixdrin" <nixdrin@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.rider: fix dotnet linking
-Date: Fri, 08 Dec 2023 14:37:15 +0000
-Message-ID: <272842.rc1420567679@nixpkgs.nixlore.dev>
-In-Reply-To: <272842.patch.33207dd7fcb3@nixpkgs.nixlore.dev>
-References: <272842@nixpkgs.nixlore.dev> <272842.patch.33207dd7fcb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libnvme: apply ns scan payload alignment patch
+Date: Fri, 08 Dec 2023 14:40:45 +0000
+Message-ID: <272925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272842#discussion_r1420567679
-X-GitHub-Login: nixdrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272925
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-> @@ -183,12 +184,13 @@ rec {
-> [...]
-> -        openssl
->          libxcrypt
->          lttng-ust_2_12
->          musl
-> +        openssl
-> +        stdenv.cc.cc
->        ];
-> +      extraLdPath = [ icu openssl ];
+## Description of changes
 
-This feels like a regression from https://github.com/NixOS/nixpkgs/pull/257890/commits/bcdfa1884623c42ed83fe541e5a60b8ee652692c if we have to add things to the LD_LIBRARY_PATH again. Typically this suggests that some binaries are not being correctly patched.
+This applies the patch to fix https://github.com/linux-nvme/libnvme/pull/727 which is part 1 of solving #272909.
 
-I'm a bit confused why the `autoPatchelf` that I added back then is gone completely (even without your changes in this PR)...
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272925
+base-commit: f37be82593a90a414e879253e8624588b51153e7

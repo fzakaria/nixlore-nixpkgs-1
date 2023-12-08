@@ -1,20 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: 0.3.3 -> 0.4.1
-Date: Fri, 08 Dec 2023 13:12:09 +0000
-Message-ID: <272899.c1847146172@nixpkgs.nixlore.dev>
-In-Reply-To: <272899@nixpkgs.nixlore.dev>
-References: <272899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] redocly-cli: init at 1.5.0
+Date: Fri, 08 Dec 2023 13:12:58 +0000
+Message-ID: <272904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272899#issuecomment-1847146172
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272904
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As I said in #268732 you need to patch another file.
+Bot-based backport to `release-23.11`, triggered by a label in #272320.
 
-Oh I had completely forgot about this.
-I saw that [lapce has `gl_loader` as will in its dependencies](https://github.com/NixOS/nixpkgs/blob/b482c6ff1bac463adbac30d952b2aef72f074a25/pkgs/applications/editors/lapce/Cargo.lock#L1823-L1831) but doesn't seem to include any patch. But maybe the situation is not the same there.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-The file that you mentioned is outside of the `mission-center` repo right ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272904
+base-commit: 9ca3b099d8140a400f44a160261f2ad03322804c

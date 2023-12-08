@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] wasm-bindgen-cli: 0.2.88 -> 0.2.89
-Date: Fri, 08 Dec 2023 01:31:01 +0000
-Message-ID: <272776.merged.1701999061@nixpkgs.nixlore.dev>
-In-Reply-To: <272776@nixpkgs.nixlore.dev>
-References: <272776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sauce-connect: 4.5.4 -> 4.9.1
+Date: Fri, 08 Dec 2023 01:31:31 +0000
+Message-ID: <272774.rc1419835347@nixpkgs.nixlore.dev>
+In-Reply-To: <272774.rc1419817215@nixpkgs.nixlore.dev>
+References: <272774@nixpkgs.nixlore.dev> <272774.rc1419817215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272776
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272774#discussion_r1419835347
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 4a1c17cc00435b3f0f44fe99e030dd003c567e62.
+> diff --git a/pkgs/development/tools/sauce-connect/default.nix b/pkgs/development/tools/sauce-connect/default.nix
+> @@ -2,20 +2,25 @@
+> [...]
+> +      };
+> +    };
+> +  };
+> +
+> +  src =
+> +    if builtins.elem stdenv.hostPlatform.system lib.platforms.linux
+> +    then passthru.sources.linux
+> +    else passthru.sources.darwin;
+
+Set `platforms = builtins.attrNames passthru.sources;`.

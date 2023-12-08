@@ -1,68 +1,84 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/40] darwin."10.13.6": Override the scope
-Date: Fri, 08 Dec 2023 22:33:28 +0000
-Message-ID: <273017.patch.fd2ece5c4e1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/40] darwin."10.13.6".CommonCrypto: Add header
+Date: Fri, 08 Dec 2023 22:33:29 +0000
+Message-ID: <273017.patch.e16fd6d8f6fd@nixpkgs.nixlore.dev>
 In-Reply-To: <273017@nixpkgs.nixlore.dev>
 References: <273017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/fd2ece5c4e1c2567f95b69020fa9f97c2656d196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/e16fd6d8f6fdea895c8a6a310f18909bcadb2df5
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Releases with dependencies on other releases, e.g., libresolv depends on
-Libinfo, mDNSResponder and configdHeaders, were getting those releases
-from pkgs.darwin rather than pkgs.darwin."10.13.6". By making the scope
-of callPackage overridable we can manipulate which packages are used to
-supply dependencies.
 ---
- .../darwin/apple-source-releases/default.nix  | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ .../CommonCrypto/10.13.6.nix                  | 43 +++++++++++++++++++
+ .../darwin/apple-source-releases/default.nix  |  4 +-
+ 2 files changed, 46 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/CommonCrypto/10.13.6.nix
 
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/CommonCrypto/10.13.6.nix b/pkgs/os-specific/darwin/apple-source-releases/CommonCrypto/10.13.6.nix
+new file mode 100644
+index 000000000000..91ba0ed2aaa6
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-source-releases/CommonCrypto/10.13.6.nix
+@@ -0,0 +1,43 @@
++{ lib, appleDerivation', stdenvNoCC }:
++
++appleDerivation' stdenvNoCC {
++  installPhase = ''
++    mkdir -p $out/include/CommonCrypto
++    cp include/* $out/include/CommonCrypto
++  '';
++
++  appleHeaders = ''
++    CommonCrypto/CommonBaseXX.h
++    CommonCrypto/CommonBigNum.h
++    CommonCrypto/CommonCMACSPI.h
++    CommonCrypto/CommonCRC.h
++    CommonCrypto/CommonCrypto.h
++    CommonCrypto/CommonCryptoError.h
++    CommonCrypto/CommonCryptoPriv.h
++    CommonCrypto/CommonCryptor.h
++    CommonCrypto/CommonCryptorSPI.h
++    CommonCrypto/CommonDH.h
++    CommonCrypto/CommonDigest.h
++    CommonCrypto/CommonDigestSPI.h
++    CommonCrypto/CommonECCryptor.h
++    CommonCrypto/CommonHMAC.h
++    CommonCrypto/CommonHMacSPI.h
++    CommonCrypto/CommonKeyDerivation.h
++    CommonCrypto/CommonKeyDerivationSPI.h
++    CommonCrypto/CommonNumerics.h
++    CommonCrypto/CommonRSACryptor.h
++    CommonCrypto/CommonRSACryptorSPI.h
++    CommonCrypto/CommonRandom.h
++    CommonCrypto/CommonRandomSPI.h
++    CommonCrypto/CommonSymmetricKeywrap.h
++    CommonCrypto/aes.h
++    CommonCrypto/lionCompat.h
++    CommonCrypto/module.modulemap
++  '';
++
++  meta = with lib; {
++    maintainers = with maintainers; [ copumpkin ];
++    platforms   = platforms.darwin;
++    license     = licenses.apsl20;
++  };
++}
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index e96a81d19339..4c233b2c5f69 100644
+index 4c233b2c5f69..e39c0630f6b1 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
 +++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -221,14 +221,20 @@ let
-   macosPackages_11_0_1 = import ./macos-11.0.1.nix { inherit applePackage'; };
-   developerToolsPackages_11_3_1 = import ./developer-tools-11.3.1.nix { inherit applePackage'; };
- 
--  applePackage' = namePath: version: sdkName: sha256:
-+  applePackage'' = extra: namePath: version: sdkName: sha256:
-     let
-       pname = builtins.head (lib.splitString "/" namePath);
-       appleDerivation' = stdenv: appleDerivation'' stdenv pname version sdkName sha256;
-       appleDerivation = appleDerivation' stdenv;
--      callPackage = self.newScope { inherit appleDerivation' appleDerivation; python3 = pkgs.buildPackages.python3Minimal; };
-+      callPackage = self.newScope
-+        ({ inherit appleDerivation' appleDerivation;
-+           python3 = pkgs.buildPackages.python3Minimal;
-+         } // extra
-+        );
-     in callPackage (./. + "/${namePath}");
- 
-+  applePackage' = applePackage'' {};
-+
-   applePackage = namePath: sdkName: sha256: let
-     pname = builtins.head (lib.splitString "/" namePath);
-     version = versions.${sdkName}.${pname};
-@@ -324,13 +330,10 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
- 
-     # To enable splitting up the SDK bump into reviewable chunks before
-     # switching to it wholesale.
--    "10.13.6" = let applePackageMapping = namePath: version: sdkName: sha256:
--                      applePackage' ( { }."${namePath}"
--                                      or namePath
--                                    )
--                                    version
--                                    sdkName
--                                    sha256;
-+    "10.13.6" = let applePackageMapping = namePath: applePackage''
-+                      self."10.13.6" # Have packages depend on each other
-+                                     # rather than previous versions.
-+                      { }."${namePath}" or namePath;
+@@ -333,7 +333,9 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
+     "10.13.6" = let applePackageMapping = namePath: applePackage''
+                       self."10.13.6" # Have packages depend on each other
+                                      # rather than previous versions.
+-                      { }."${namePath}" or namePath;
++                      { CommonCrypto = "CommonCrypto/10.13.6.nix";
++                      }."${namePath}"
++                      or namePath;
                   in import ./macos-10.13.6.nix
                        { applePackage' = applePackageMapping; };
  }

@@ -1,37 +1,25 @@
-From: "Lin Jian" <me@linj.tech>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: set 29 as default version
-Date: Fri, 08 Dec 2023 20:15:18 +0000
-Message-ID: <272984.patch.458d70557d7b@nixpkgs.nixlore.dev>
-In-Reply-To: <272984@nixpkgs.nixlore.dev>
-References: <272984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvme: apply ns scan payload alignment patch
+Date: Fri, 08 Dec 2023 20:15:29 +0000
+Message-ID: <272925.rc1420990101@nixpkgs.nixlore.dev>
+In-Reply-To: <272925.rc1420934763@nixpkgs.nixlore.dev>
+References: <272925@nixpkgs.nixlore.dev> <272925.rc1420934763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272984/commits/458d70557d7ba3f476764641748a8ef8f7d0aff6
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272925#discussion_r1420990101
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/os-specific/linux/libnvme/default.nix b/pkgs/os-specific/linux/libnvme/default.nix
+> @@ -35,6 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://github.com/linux-nvme/libnvme/commit/ff742e792725c316ba6de0800188bf36751bd1d1.patch";
+>        hash = "sha256-IUjPUBmGQC4oAKFFlBrjonqD2YdyNPC9siK4t/t2slE=";
+>      })
+> +    # included in next release
+> +    (fetchpatch {
+> +      url = "https://github.com/linux-nvme/libnvme/pull/727.patch";
+> +      hash = "sha256:0SrR1++QTXNq+X4YOpW3JzEjFdSSBdqPl/xI2zdcvTs=";
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c8a3fc6a79c9..1758116337ce 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31370,10 +31370,10 @@ with pkgs;
-     emacs29-macport
-   ;
- 
--  emacs-macport = emacs28-macport;
--  emacs = emacs28;
--  emacs-gtk = emacs28-gtk3;
--  emacs-nox = emacs28-nox;
-+  emacs-macport = emacs29-macport;
-+  emacs = emacs29;
-+  emacs-gtk = emacs29-gtk3;
-+  emacs-nox = emacs29-nox;
- 
-   emacsPackagesFor = emacs: import ./emacs-packages.nix {
-     inherit (lib) makeScope makeOverridable dontRecurseIntoAttrs;
+Functionally identical, but I changed it.

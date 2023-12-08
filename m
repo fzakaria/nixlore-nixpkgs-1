@@ -1,15 +1,28 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pint: init at 0.51.0
-Date: Fri, 08 Dec 2023 21:13:27 +0000
-Message-ID: <272939.r1773164393@nixpkgs.nixlore.dev>
-In-Reply-To: <272939@nixpkgs.nixlore.dev>
-References: <272939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] `lib.lists.sortOn`: init
+Date: Fri, 08 Dec 2023 21:13:50 +0000
+Message-ID: <272744.rc1421031448@nixpkgs.nixlore.dev>
+In-Reply-To: <272744.patch.50793752a71b@nixpkgs.nixlore.dev>
+References: <272744@nixpkgs.nixlore.dev> <272744.patch.50793752a71b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272939#pullrequestreview-1773164393
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272744#discussion_r1421031448
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -612,6 +619,45 @@ rec {
+> [...]
+> +    **Performance**:
+> +
+> +    Besides convenience, the passed function `f` is only evaluated once per item,
+> +    unlike an unprepared [`sort`](#function-library-lib.lists.sort) using
+> +    `f p < f q`.
+> +
+> +    However, if `f` is cheap, then such a `sort` may be cheaper, because `sort`
+> +    does not allocate an intermediate list of `(a, b)` pairs.
+
+```suggestion
+```

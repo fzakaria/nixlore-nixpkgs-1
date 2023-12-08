@@ -1,19 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: 43.8.0.26955 -> 43.11.0.27795
-Date: Fri, 08 Dec 2023 07:36:19 +0000
-Message-ID: <272821.r1771702309@nixpkgs.nixlore.dev>
-In-Reply-To: <272821@nixpkgs.nixlore.dev>
-References: <272821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directx-headers: 1.610.2 -> 1.611.0
+Date: Fri, 08 Dec 2023 07:38:57 +0000
+Message-ID: <272823.merged.1702021137@nixpkgs.nixlore.dev>
+In-Reply-To: <272823@nixpkgs.nixlore.dev>
+References: <272823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272821#pullrequestreview-1771702309
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272823
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested, everything is working. Should be backported to 23.11.
-
-Reviewed-by: uvNikita <uvNikita@users.noreply.github.com>
+Merged into staging as 0aa7efbc17e7286eb16eaed9b754318cf1ae80ac.

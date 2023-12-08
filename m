@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xmpp-bridge: init at 0.6.0
-Date: Fri, 08 Dec 2023 20:52:19 +0000
-Message-ID: <268002.rc1421017237@nixpkgs.nixlore.dev>
-In-Reply-To: <268002.patch.5b8f923cab93@nixpkgs.nixlore.dev>
-References: <268002@nixpkgs.nixlore.dev> <268002.patch.5b8f923cab93@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2023 23:45:03 +0000
+Message-ID: <268002.rc1421113684@nixpkgs.nixlore.dev>
+In-Reply-To: <268002.rc1421017237@nixpkgs.nixlore.dev>
+References: <268002@nixpkgs.nixlore.dev> <268002.rc1421017237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268002#discussion_r1421017237
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268002#discussion_r1421113684
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    description = "Connect command-line programs to XMPP ";
 
-nit:
-
-```suggestion
-    description = "Connect command-line programs to XMPP";
-```
+Not nit.

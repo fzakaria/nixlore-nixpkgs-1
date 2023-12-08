@@ -1,72 +1,42 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/38] cudaPackages_11_3.saxpy: fallback to the cudatoolkit runfile
+Subject: [PATCH 1/1] terragrunt: 0.53.8 -> 0.54.0
 Date: Fri, 08 Dec 2023 23:52:46 +0000
-Message-ID: <273040.patch.94623d5a96bc@nixpkgs.nixlore.dev>
-In-Reply-To: <273040@nixpkgs.nixlore.dev>
-References: <273040@nixpkgs.nixlore.dev>
+Message-ID: <273041.patch.a7757a699d5c@nixpkgs.nixlore.dev>
+In-Reply-To: <273041@nixpkgs.nixlore.dev>
+References: <273041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040/commits/94623d5a96bc9b02e776cfa66dfb92f4e806d1f4
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273041/commits/a7757a699d5c5cc34eb2bba47614b5155d6e44eb
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e084a6c648fecd473ff6190a5acac3369b292530)
 ---
- .../compilers/cudatoolkit/saxpy/default.nix   | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/applications/networking/cluster/terragrunt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/cudatoolkit/saxpy/default.nix b/pkgs/development/compilers/cudatoolkit/saxpy/default.nix
-index f347b43d1d11..2da6da29004d 100644
---- a/pkgs/development/compilers/cudatoolkit/saxpy/default.nix
-+++ b/pkgs/development/compilers/cudatoolkit/saxpy/default.nix
-@@ -1,12 +1,13 @@
- { autoAddOpenGLRunpathHook
- , backendStdenv
- , cmake
--, cuda_cccl
--, cuda_cudart
-+, cuda_cccl ? null
-+, cuda_cudart ? null
- , cudaFlags
--, cuda_nvcc
-+, cuda_nvcc ? null
-+, cudatoolkit ? null
- , lib
--, libcublas
-+, libcublas ? null
- , setupCudaHook
- , stdenv
- }:
-@@ -17,23 +18,24 @@ backendStdenv.mkDerivation {
+diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
+index e0bfdd444efd..25abb629cdf0 100644
+--- a/pkgs/applications/networking/cluster/terragrunt/default.nix
++++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
+@@ -5,16 +5,16 @@
  
-   src = ./.;
+ buildGoModule rec {
+   pname = "terragrunt";
+-  version = "0.53.8";
++  version = "0.54.0";
  
--  buildInputs = [
-+  buildInputs = lib.optionals (cuda_cudart != null) [
-     libcublas
-     cuda_cudart
-     cuda_cccl
-+  ] ++ lib.optionals (cuda_cudart == null) [
-+    cudatoolkit
-   ];
-   nativeBuildInputs = [
-     cmake
+   src = fetchFromGitHub {
+     owner = "gruntwork-io";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-qjtyzwcpkZ1+jfwbpYGEXPLeh5+7iNNRRmn8VvZBIEo=";
++    hash = "sha256-PcQuPV0wZa+CgikI9grdsGqNwXlXnu/kM+h4KfPW7SU=";
+   };
  
--    # NOTE: this needs to be pkgs.buildPackages.cudaPackages_XX_Y.cuda_nvcc for
--    # cross-compilation to work. This should work automatically once we move to
--    # spliced scopes. Delete this comment once that happens
--    cuda_nvcc
--
-     # Alternatively, we could remove the propagated hook from cuda_nvcc and add
-     # directly:
-     # setupCudaHook
-     autoAddOpenGLRunpathHook
-+  ] ++ lib.optionals (cuda_nvcc != null) [
-+    cuda_nvcc
-+  ] ++ lib.optionals (cuda_nvcc == null) [
-+    cudatoolkit
-   ];
+-  vendorHash = "sha256-Eu4BOi9ClzNps20OT4L/AXxKZ5zL9ipSmfDunO6CxNs=";
++  vendorHash = "sha256-OIkrDvNk4XD11j/+BdOkzbw86cYUj0Vz7pZ5/vIZopY=";
  
-   cmakeFlags = [
+   doCheck = false;
+ 

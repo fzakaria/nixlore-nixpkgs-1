@@ -1,15 +1,15 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Merge remote-tracking branch 'origin/master'
-Date: Fri, 08 Dec 2023 12:42:10 +0000
-Message-ID: <272898.patch.ff0aef85bdbd@nixpkgs.nixlore.dev>
-In-Reply-To: <272898@nixpkgs.nixlore.dev>
-References: <272898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala-lint: unstable-2023-11-12 -> unstable-2023-12-05
+Date: Fri, 08 Dec 2023 12:42:49 +0000
+Message-ID: <272810.merged.1702039369@nixpkgs.nixlore.dev>
+In-Reply-To: <272810@nixpkgs.nixlore.dev>
+References: <272810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272898/commits/ff0aef85bdbd5eb201dbe1401b7f264f7fca2a29
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272810
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ff0aef85bdbd5eb201dbe1401b7f264f7fca2a29 is a merge and has no patch of its own.]
+Merged into master as 891b01a1a459bb4d10105a6ab7247148aab9f556.

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: set 29 as default version and remove 28
-Date: Fri, 08 Dec 2023 00:35:46 +0000
-Message-ID: <270558.c1846318934@nixpkgs.nixlore.dev>
-In-Reply-To: <270558@nixpkgs.nixlore.dev>
-References: <270558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serverless: use buildNpmPackage
+Date: Fri, 08 Dec 2023 01:13:16 +0000
+Message-ID: <271034.c1846350792@nixpkgs.nixlore.dev>
+In-Reply-To: <271034@nixpkgs.nixlore.dev>
+References: <271034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270558#issuecomment-1846318934
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271034#issuecomment-1846350792
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted in #272785. Please resubmit into staging.
+I meant that the transition from `nodePackages.serverless` -> `serverless` is not easily grep-able in the commit messages, but i just browsed the git log and saw that this is common convention for transition to buildNpmPackage.

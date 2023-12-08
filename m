@@ -1,15 +1,27 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostree: support cross compilation
-Date: Fri, 08 Dec 2023 11:52:00 +0000
-Message-ID: <269169.c1847047674@nixpkgs.nixlore.dev>
-In-Reply-To: <269169@nixpkgs.nixlore.dev>
-References: <269169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomnatong: init at 5.07
+Date: Fri, 08 Dec 2023 12:56:45 +0000
+Message-ID: <269224.rc1420400814@nixpkgs.nixlore.dev>
+In-Reply-To: <269224.rc1420161238@nixpkgs.nixlore.dev>
+References: <269224@nixpkgs.nixlore.dev> <269224.rc1420161238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269169#issuecomment-1847047674
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269224#discussion_r1420400814
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does that actually work? Since the makefile does an unconditional set `=` rather than providing a default with `?=`
+> diff --git a/pkgs/by-name/no/nomnatong/package.nix b/pkgs/by-name/no/nomnatong/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    python3Packages.afdko
+> +    python3Packages.fonttools
+> +  ];
+> +
+> +  sourceRoot = "source/src";
+
+fixed

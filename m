@@ -1,33 +1,46 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: qspeakers
-Date: Fri, 08 Dec 2023 23:25:16 +0000
-Message-ID: <273037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] fish: 3.6.1 -> 3.6.4
+Date: Fri, 08 Dec 2023 23:26:01 +0000
+Message-ID: <273036.r1773290548@nixpkgs.nixlore.dev>
+In-Reply-To: <273036@nixpkgs.nixlore.dev>
+References: <273036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273037
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273036#pullrequestreview-1773290548
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-qspeakers seems to be the only maintained loudspeaker enclosure designer. 
-That is, a program that lets you calculate the enclosure of a self build loudspeaker. 
+Result of `nixpkgs-review pr 273036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  24 packages built:
 
-* homepage URL: https://github.com/be1/qspeakers/
-* source URL: https://github.com/be1/qspeakers/
-* license: GPL3
-* platforms: Everywhere where QtWidgets runs
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batpipe
+- bat-extras.batwatch
+- bat-extras.prettybat
+- direnv
+- fish
+- fish.doc
+- fishPlugins.bass
+- fishPlugins.done
+- fishPlugins.fishtape
+- fishPlugins.fishtape_3
+- fishPlugins.fzf-fish
+- fishPlugins.humantime-fish
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+- oh-my-fish
+- rtx
+- swaynotificationcenter
+- vimPlugins.cmp-fish
+- vimPlugins.direnv-vim
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/273037
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>

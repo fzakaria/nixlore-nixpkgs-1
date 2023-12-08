@@ -1,22 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
-Date: Fri, 08 Dec 2023 00:44:12 +0000
-Message-ID: <270537.rc1419803107@nixpkgs.nixlore.dev>
-In-Reply-To: <270537.rc1414733196@nixpkgs.nixlore.dev>
-References: <270537@nixpkgs.nixlore.dev> <270537.rc1414733196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeFontsConf: add impureFontDirectories argument
+Date: Fri, 08 Dec 2023 01:44:21 +0000
+Message-ID: <270245.c1846427808@nixpkgs.nixlore.dev>
+In-Reply-To: <270245@nixpkgs.nixlore.dev>
+References: <270245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#discussion_r1419803107
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270245#issuecomment-1846427808
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/using-nixpkgs.md b/doc/using-nixpkgs.md
-> @@ -5,4 +5,5 @@ using/platform-support.chapter.md
->  using/configuration.chapter.md
->  using/overlays.chapter.md
->  using/overrides.chapter.md
-> +using/organizing.chapter.md
-
-Once merged you can just link to the nix.dev page where it's hosted directly (not 100% sure that's what you're asking though)
+@xworld21 what's the plan ? how did you merge this kind of PR before ? 
+I can rebuild my config with i if that helps.

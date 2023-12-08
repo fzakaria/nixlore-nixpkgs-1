@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tor-browser: 13.0.5 -> 13.0.6, mullvad-browser: 13.0.4 -> 13.0.6
-Date: Fri, 08 Dec 2023 09:55:30 +0000
-Message-ID: <272511.c1846884247@nixpkgs.nixlore.dev>
-In-Reply-To: <272511@nixpkgs.nixlore.dev>
-References: <272511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.11.50 -> 1.11.51
+Date: Fri, 08 Dec 2023 10:05:40 +0000
+Message-ID: <272341.merged.1702029940@nixpkgs.nixlore.dev>
+In-Reply-To: <272341@nixpkgs.nixlore.dev>
+References: <272341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272511#issuecomment-1846884247
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272341
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #272858
+Merged into master as e9ef8a102c555da4f8f417fe5cf5bd539d8a38b7.

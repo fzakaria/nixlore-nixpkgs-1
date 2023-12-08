@@ -1,51 +1,75 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "Sofi" <sofi+git@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ns-usbloader: fix dependencies for gtk file picker
-Date: Fri, 08 Dec 2023 11:04:29 +0000
-Message-ID: <272882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ns-usbloader: fix dependencies for gtk file picker
+Date: Fri, 08 Dec 2023 11:04:30 +0000
+Message-ID: <272882.patch.c67b995a8899@nixpkgs.nixlore.dev>
+In-Reply-To: <272882@nixpkgs.nixlore.dev>
+References: <272882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272882/commits/c67b995a88998fb3b0117504d74bf3b286f157e3
 X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds in the relevant dependencies for the GTK file picker for non-GNOME users. This also fixes running `ns-usbloader` with sudo, but this is really not recommended.
-
-Closes #272798
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/ns-usbloader/default.nix             | 24 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272882
-base-commit: 91729ca7c0232d3fd9b3536de0414fb91b04f034
+diff --git a/pkgs/applications/misc/ns-usbloader/default.nix b/pkgs/applications/misc/ns-usbloader/default.nix
+index b86ae37363ee..f50f14d5e2b8 100644
+--- a/pkgs/applications/misc/ns-usbloader/default.nix
++++ b/pkgs/applications/misc/ns-usbloader/default.nix
+@@ -4,6 +4,8 @@
+ , copyDesktopItems
+ , makeDesktopItem
+ , makeWrapper
++, wrapGAppsHook
++, gvfs
+ , maven
+ , jre
+ }:
+@@ -40,18 +42,25 @@ maven.buildMavenPackage rec {
+   nativeBuildInputs = [
+     copyDesktopItems
+     makeWrapper
++    wrapGAppsHook
++    gvfs
+   ];
+ 
++  # Don't wrap binaries twice.
++  dontWrapGApps = true;
++
++  ### Issues:
++  # * Set us to only use software rendering with `-Dprism.order=sw`, had a hard time
++  #   getting `prism_es2` happy with NixOS's GL/GLES.
++  # * Currently, there's also a lot of `Failed to build parent project for org.openjfx:javafx-*`
++  #   at build, but jar runs fine when using `jreWithJavaFX`.
++
+   installPhase = ''
+     runHook preInstall
+ 
+     mkdir -p $out/share/java
+     install -Dm644 target/ns-usbloader-${version}.jar $out/share/java/ns-usbloader.jar
+ 
+-    mkdir -p $out/bin
+-    makeWrapper ${jreWithJavaFX}/bin/java $out/bin/ns-usbloader \
+-      --append-flags "-jar $out/share/java/ns-usbloader.jar"
+-
+     mkdir -p $out/lib/udev/rules.d
+     install -Dm644 ${./99-ns-usbloader.rules} $out/lib/udev/rules.d/99-ns-usbloader.rules
+ 
+@@ -64,6 +73,13 @@ maven.buildMavenPackage rec {
+     runHook postInstall
+   '';
+ 
++  preFixup = ''
++    mkdir -p $out/bin
++    makeWrapper ${jreWithJavaFX}/bin/java $out/bin/ns-usbloader \
++      --append-flags "-Dprism.order=sw -jar $out/share/java/ns-usbloader.jar" \
++      "''${gappsWrapperArgs[@]}"
++  '';
++
+   desktopItems = [
+     (makeDesktopItem {
+       type = "Application";

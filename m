@@ -1,35 +1,44 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lib.callPackageWith: Optimize levenshtein sort
-Date: Fri, 08 Dec 2023 22:36:31 +0000
-Message-ID: <273018.patch.0bb4c53b2ebe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/btrbk: Optimize sort
+Date: Fri, 08 Dec 2023 22:36:32 +0000
+Message-ID: <273018.patch.e22a57f97de2@nixpkgs.nixlore.dev>
 In-Reply-To: <273018@nixpkgs.nixlore.dev>
 References: <273018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273018/commits/0bb4c53b2ebe10f3e25a849a5c21593cea8593a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273018/commits/e22a57f97de2db1535f821f3d5a11174bbf5ecd9
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably not significant because of the limits already applied.
-This is mostly cleanup.
+This avoids computing the prio more than necessary.
+The test evaluates to the same derivation hash.
 
-(cherry picked from commit 016993237f083abba26f436eb201ac35ecc3ebd3)
+(cherry picked from commit 7438f4e0de4f41a562c4292a035f406129208bfd)
 ---
- lib/customisation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/backup/btrbk.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 08fc5db0614d..2bf9935a80ba 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -162,7 +162,7 @@ rec {
-         # levenshteinAtMost is only fast for 2 or less.
-         (lib.filter (lib.strings.levenshteinAtMost 2 arg))
-         # Put strings with shorter distance first
--        (lib.sort (x: y: lib.strings.levenshtein x arg < lib.strings.levenshtein y arg))
-+        (lib.sortOn (lib.strings.levenshtein arg))
-         # Only take the first couple results
-         (lib.take 3)
-         # Quote all entries
+diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
+index 1e90ef54d33f..3cbbf0f1bd5c 100644
+--- a/nixos/modules/services/backup/btrbk.nix
++++ b/nixos/modules/services/backup/btrbk.nix
+@@ -13,7 +13,7 @@ let
+     mkIf
+     mkOption
+     optionalString
+-    sort
++    sortOn
+     types
+     ;
+ 
+@@ -37,7 +37,7 @@ let
+   genConfig = set:
+     let
+       pairs = mapAttrsToList (name: value: { inherit name value; }) set;
+-      sortedPairs = sort (a: b: prioOf a < prioOf b) pairs;
++      sortedPairs = sortOn prioOf pairs;
+     in
+       concatMap genPair sortedPairs;
+   genSection = sec: secName: value:

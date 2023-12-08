@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-opensky: 0.2.1 -> 1.0.0
-Date: Fri, 08 Dec 2023 09:52:41 +0000
-Message-ID: <272853.c1846880134@nixpkgs.nixlore.dev>
-In-Reply-To: <272853@nixpkgs.nixlore.dev>
-References: <272853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] auto-patchelf: add support for __structuredAttrs
+Date: Fri, 08 Dec 2023 09:53:57 +0000
+Message-ID: <272752.c1846881947@nixpkgs.nixlore.dev>
+In-Reply-To: <272752@nixpkgs.nixlore.dev>
+References: <272752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272853#issuecomment-1846880134
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752#issuecomment-1846881947
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272853` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Can we have a test for this? 😃
 
-  3 packages built:
+I’d love to write one! Unfortunately I don’t know how to write tests for Nix things, much less bash in Nix things.
 
-- home-assistant-component-tests.opensky
-- python311Packages.python-opensky
-- python311Packages.python-opensky.dist
+Do you have a reference you’d recommend that I could look at? That or any docs for how to do so would be greatly appreciated!

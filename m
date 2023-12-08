@@ -1,19 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] tor-browser: 13.0.5 -> 13.0.6, mullvad-browser: 13.0.4 -> 13.0.6
-Date: Fri, 08 Dec 2023 11:33:52 +0000
-Message-ID: <272857.r1772166187@nixpkgs.nixlore.dev>
-In-Reply-To: <272857@nixpkgs.nixlore.dev>
-References: <272857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paperless-ngx: 2.0.1 -> 2.1.1
+Date: Fri, 08 Dec 2023 11:41:37 +0000
+Message-ID: <272563.c1847035775@nixpkgs.nixlore.dev>
+In-Reply-To: <272563@nixpkgs.nixlore.dev>
+References: <272563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272857#pullrequestreview-1772166187
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272563#issuecomment-1847035775
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please don't move `postPatch`. It's idiomatic to place this next to other phase related definitions, as before.
 
-Other than the issue that's fixed by #272885, this PR looks good and the browsers run well on my machine.
-
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+Nope, the standard place for it is right after src and before any hashes it influences.

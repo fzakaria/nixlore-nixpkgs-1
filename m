@@ -1,75 +1,17 @@
-From: "Sofi" <sofi+git@mailbox.org>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ns-usbloader: fix dependencies for gtk file picker
-Date: Fri, 08 Dec 2023 11:04:30 +0000
-Message-ID: <272882.patch.c67b995a8899@nixpkgs.nixlore.dev>
-In-Reply-To: <272882@nixpkgs.nixlore.dev>
-References: <272882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libtensorflow: 2.13.0 -> 2.14.0
+Date: Fri, 08 Dec 2023 11:04:32 +0000
+Message-ID: <272838.c1846970344@nixpkgs.nixlore.dev>
+In-Reply-To: <272838@nixpkgs.nixlore.dev>
+References: <272838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272882/commits/c67b995a88998fb3b0117504d74bf3b286f157e3
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#issuecomment-1846970344
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/ns-usbloader/default.nix             | 24 +++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+> About ml_dtypes, maybe you could directly go for 2.15.0 ?
 
-diff --git a/pkgs/applications/misc/ns-usbloader/default.nix b/pkgs/applications/misc/ns-usbloader/default.nix
-index b86ae37363ee..f50f14d5e2b8 100644
---- a/pkgs/applications/misc/ns-usbloader/default.nix
-+++ b/pkgs/applications/misc/ns-usbloader/default.nix
-@@ -4,6 +4,8 @@
- , copyDesktopItems
- , makeDesktopItem
- , makeWrapper
-+, wrapGAppsHook
-+, gvfs
- , maven
- , jre
- }:
-@@ -40,18 +42,25 @@ maven.buildMavenPackage rec {
-   nativeBuildInputs = [
-     copyDesktopItems
-     makeWrapper
-+    wrapGAppsHook
-+    gvfs
-   ];
- 
-+  # Don't wrap binaries twice.
-+  dontWrapGApps = true;
-+
-+  ### Issues:
-+  # * Set us to only use software rendering with `-Dprism.order=sw`, had a hard time
-+  #   getting `prism_es2` happy with NixOS's GL/GLES.
-+  # * Currently, there's also a lot of `Failed to build parent project for org.openjfx:javafx-*`
-+  #   at build, but jar runs fine when using `jreWithJavaFX`.
-+
-   installPhase = ''
-     runHook preInstall
- 
-     mkdir -p $out/share/java
-     install -Dm644 target/ns-usbloader-${version}.jar $out/share/java/ns-usbloader.jar
- 
--    mkdir -p $out/bin
--    makeWrapper ${jreWithJavaFX}/bin/java $out/bin/ns-usbloader \
--      --append-flags "-jar $out/share/java/ns-usbloader.jar"
--
-     mkdir -p $out/lib/udev/rules.d
-     install -Dm644 ${./99-ns-usbloader.rules} $out/lib/udev/rules.d/99-ns-usbloader.rules
- 
-@@ -64,6 +73,13 @@ maven.buildMavenPackage rec {
-     runHook postInstall
-   '';
- 
-+  preFixup = ''
-+    mkdir -p $out/bin
-+    makeWrapper ${jreWithJavaFX}/bin/java $out/bin/ns-usbloader \
-+      --append-flags "-Dprism.order=sw -jar $out/share/java/ns-usbloader.jar" \
-+      "''${gappsWrapperArgs[@]}"
-+  '';
-+
-   desktopItems = [
-     (makeDesktopItem {
-       type = "Application";
+In the process of doing so. When I saw 2.15.0, I had already started working on 2.14.0, so I decided to finish it first in order to get all the clang-related changes right. Hope to get it adapted to 2.15.0, soon.

@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] certmgr-selfsigned: fix fetchpatch hash
-Date: Fri, 08 Dec 2023 01:25:15 +0000
-Message-ID: <272553.merged.1701998715@nixpkgs.nixlore.dev>
-In-Reply-To: <272553@nixpkgs.nixlore.dev>
-References: <272553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwarden: 2023.10.1 -> 2023.12.0
+Date: Fri, 08 Dec 2023 01:56:28 +0000
+Message-ID: <272541.r1771426074@nixpkgs.nixlore.dev>
+In-Reply-To: <272541@nixpkgs.nixlore.dev>
+References: <272541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272553
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272541#pullrequestreview-1771426074
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 85ba693acdebcb825634fa6cdbab340081accaf8.
+Approved.
+
+Didn't test on my machine but looks good to me
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

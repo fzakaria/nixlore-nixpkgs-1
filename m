@@ -1,35 +1,29 @@
 From: "ewuuwe" <oswald.xaver@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] maintainers: add ewuuwe
-Date: Fri, 08 Dec 2023 21:34:19 +0000
-Message-ID: <272993.patch.aa7dad9e8efd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] fix missing newline at the end of default.nix
+Date: Fri, 08 Dec 2023 21:34:20 +0000
+Message-ID: <272993.patch.aab87b6b1f11@nixpkgs.nixlore.dev>
 In-Reply-To: <272993@nixpkgs.nixlore.dev>
 References: <272993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272993/commits/aa7dad9e8efd5a55da3cf07ffde40ff0e297cca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272993/commits/aab87b6b1f1192b171aa7642b42db6b854d2a521
 X-GitHub-Login: EwuUwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/system/gnome-resources/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index aa09b1fe5e45..0749174e65a1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5676,6 +5676,12 @@
-     githubId = 454695;
-     name = "Artur Taranchiev";
+diff --git a/pkgs/tools/system/gnome-resources/default.nix b/pkgs/tools/system/gnome-resources/default.nix
+index 93c25e9b19d4..d84403acdf60 100644
+--- a/pkgs/tools/system/gnome-resources/default.nix
++++ b/pkgs/tools/system/gnome-resources/default.nix
+@@ -74,4 +74,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ ewuuwe ];
+     platforms = platforms.linux;
    };
-+  ewuuwe = {
-+    email = "ewu.uweq@pm.me";
-+    github = "ewuuwe";
-+    githubId = 63652646;
-+    name = "Xaver Oswald";
-+  };
-   exarkun = {
-     email = "exarkun@twistedmatrix.com";
-     github = "exarkun";
+-}
+\ No newline at end of file
++}

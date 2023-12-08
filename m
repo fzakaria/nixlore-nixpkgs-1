@@ -1,50 +1,51 @@
-From: "cottand" <cottand@users.noreply.github.com>
+From: "Cottand" <nico.dc@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nomad_1_7: init at 1.7.1
-Date: Fri, 08 Dec 2023 18:51:04 +0000
-Message-ID: <272973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nomad_1_7: init at 1.7.0
+Date: Fri, 08 Dec 2023 18:51:05 +0000
+Message-ID: <272973.patch.8959708ee6cf@nixpkgs.nixlore.dev>
+In-Reply-To: <272973@nixpkgs.nixlore.dev>
+References: <272973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272973/commits/8959708ee6cf3a47ae3e7f80146761618b3142e5
 X-GitHub-Login: cottand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[1.7.0 release notes
-](https://github.com/hashicorp/nomad/releases/tag/v1.7.0)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/networking/cluster/nomad/default.nix | 11 +++++++++++
+ pkgs/top-level/all-packages.nix                       |  1 +
+ 2 files changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272973
-base-commit: 8ba995cb305900425103687cfd346ffd6beaf35d
+diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+index f5f3961ade48..2ca0ca8d9fd6 100644
+--- a/pkgs/applications/networking/cluster/nomad/default.nix
++++ b/pkgs/applications/networking/cluster/nomad/default.nix
+@@ -83,4 +83,15 @@ rec {
+       export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
+     '';
+   };
++
++  nomad_1_7 = generic {
++    buildGoModule = buildGo121Module;
++    version = "1.7.0";
++    sha256 = "sha256-7l7HBs5FymSTDXQzHCPpD35bFyz7zsA0ZnYiwTkd2Ts=";
++    vendorHash = "sha256-MZmhFdZZBkKZDgON1ewVm9Z9jZ1EULp/yMT9q6fCqIw=";
++    passthru.tests.nomad = nixosTests.nomad;
++    preCheck = ''
++      export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
++    '';
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 47e6879dd8aa..5323378006e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11242,6 +11242,7 @@ with pkgs;
+     nomad_1_4
+     nomad_1_5
+     nomad_1_6
++    nomad_1_7
+     ;
+ 
+   nomad-autoscaler = callPackage ../applications/networking/cluster/nomad-autoscaler { };

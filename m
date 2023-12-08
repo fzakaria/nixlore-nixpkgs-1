@@ -1,31 +1,30 @@
 From: "Samuel Grayson" <sam@samgrayson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] Fix syntax error
-Date: Fri, 08 Dec 2023 20:25:10 +0000
-Message-ID: <272985.patch.90f24700d505@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] Add passthru to Firefox
+Date: Fri, 08 Dec 2023 20:25:11 +0000
+Message-ID: <272985.patch.6b49b5db9a97@nixpkgs.nixlore.dev>
 In-Reply-To: <272985@nixpkgs.nixlore.dev>
 References: <272985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272985/commits/90f24700d505a9599d588b26efd3f4e1e939054e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272985/commits/6b49b5db9a977f507c50e481145cb6829fa986f6
 X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/mailreaders/thunderbird/packages.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/firefox/common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 784cb3f70ba5..486e0e83ef8a 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -29,7 +29,7 @@ let
-       license = licenses.mpl20;
-     };
-     
--    passthru.icu73.overrideAttrs (attrs: {
-+    passthru.icu73 = icu73.overrideAttrs (attrs: {
-       # standardize vtzone output
-       # Work around ICU-22132 https://unicode-org.atlassian.net/browse/ICU-22132
-       # https://bugzilla.mozilla.org/show_bug.cgi?id=1790071
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 3787c618a6aa..93c6b33df816 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -18,6 +18,7 @@
+ , extraBuildInputs ? []
+ , extraMakeFlags ? []
+ , extraPassthru ? {}
++, passthru ? {}
+ , tests ? []
+ }:
+ 

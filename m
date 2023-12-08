@@ -1,43 +1,64 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [23.11] cinnamon.cinnamon-screensaver: Fix broken theming with pygobject 3.46
-Date: Fri, 08 Dec 2023 12:50:56 +0000
-Message-ID: <272900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cinnamon.cinnamon-screensaver: Fix broken theming with pygobject 3.46
+Date: Fri, 08 Dec 2023 12:50:57 +0000
+Message-ID: <272900.patch.9bf9dead9ddd@nixpkgs.nixlore.dev>
+In-Reply-To: <272900@nixpkgs.nixlore.dev>
+References: <272900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272900/commits/9bf9dead9ddd2d40587995776d0621b2a7d6fd0f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports:
+pygobject!231 ("Fix incompatibility for CssProvider.load_from_data()
+(GTK 4.10)") breaks theming here since they eliminated any return value
+from GtkCssProvider.load_from_data.
 
-- #269073
-- #272691
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 12f3bd8ac3b7ac016fdde5648632db984cfb521b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/272900
-base-commit: 9ca3b099d8140a400f44a160261f2ad03322804c
+ .../cinnamon/cinnamon-screensaver/default.nix   |  5 +++++
+ ...fix-broken-theming-with-pygobject-3-46.patch | 17 +++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/desktops/cinnamon/cinnamon-screensaver/fix-broken-theming-with-pygobject-3-46.patch
+
+diff --git a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
+index 956a87773d6d..91c495563058 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
+@@ -38,6 +38,11 @@ stdenv.mkDerivation rec {
+     hash = "sha256-d7h9OJ39HVQNCHNr13M1ybDFoU3Xnd1PEczGLHZU/lU=";
+   };
+ 
++  patches = [
++    # See https://github.com/linuxmint/cinnamon-screensaver/issues/446#issuecomment-1819580053
++    ./fix-broken-theming-with-pygobject-3-46.patch
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     wrapGAppsHook
+diff --git a/pkgs/desktops/cinnamon/cinnamon-screensaver/fix-broken-theming-with-pygobject-3-46.patch b/pkgs/desktops/cinnamon/cinnamon-screensaver/fix-broken-theming-with-pygobject-3-46.patch
+new file mode 100644
+index 000000000000..c594826d5261
+--- /dev/null
++++ b/pkgs/desktops/cinnamon/cinnamon-screensaver/fix-broken-theming-with-pygobject-3-46.patch
+@@ -0,0 +1,17 @@
++diff --git a/src/cinnamon-screensaver-main.py b/src/cinnamon-screensaver-main.py
++index 05b727c..a185159 100755
++--- a/src/cinnamon-screensaver-main.py
+++++ b/src/cinnamon-screensaver-main.py
++@@ -139,9 +139,9 @@ class Main(Gtk.Application):
++ 
++             fallback_prov = Gtk.CssProvider()
++ 
++-            if fallback_prov.load_from_data(fallback_css.encode()):
++-                Gtk.StyleContext.add_provider_for_screen (Gdk.Screen.get_default(), fallback_prov, 600)
++-                Gtk.StyleContext.reset_widgets(Gdk.Screen.get_default())
+++            fallback_prov.load_from_data(fallback_css.encode())
+++            Gtk.StyleContext.add_provider_for_screen (Gdk.Screen.get_default(), fallback_prov, 600)
+++            Gtk.StyleContext.reset_widgets(Gdk.Screen.get_default())
++ 
++ if __name__ == "__main__":
++     setproctitle.setproctitle('cinnamon-screensaver')

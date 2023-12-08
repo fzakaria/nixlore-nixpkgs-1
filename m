@@ -1,52 +1,148 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.attrsets.longestValidPathPrefix: init
-Date: Fri, 08 Dec 2023 22:19:51 +0000
-Message-ID: <273004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.attrsets.longestValidPathPrefix: init
+Date: Fri, 08 Dec 2023 22:19:52 +0000
+Message-ID: <273004.patch.72bd4bbb58f6@nixpkgs.nixlore.dev>
+In-Reply-To: <273004@nixpkgs.nixlore.dev>
+References: <273004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273004/commits/72bd4bbb58f6867a00af2a0ddaae2d601c1ee2c7
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Allows finding the most specific path that exists.
 This is useful for error messages relating to attribute paths.
-
-Also document the related `hasAttrByPath`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/attrsets.nix   | 65 ++++++++++++++++++++++++++++++++++++++++++++++
+ lib/tests/misc.nix | 40 ++++++++++++++++++++++++++++
+ 2 files changed, 105 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273004
-base-commit: a87dd3d3d9ea483ccddc51ffc300ef0f336e2b96
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 3d4366ce1814..4a10728da02f 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -80,6 +80,71 @@ rec {
+     in
+       hasAttrByPath' 0 e;
+ 
++  /*
++    Return the longest prefix of an attribute path that refers to an existing attribute in a nesting of attribute sets.
++
++    Can be used after [`mapAttrsRecursiveCond`](#function-library-lib.attrsets.mapAttrsRecursiveCond) to apply a condition,
++    although this will evaluate the predicate function on sibling attributes as well.
++
++    Note that the empty attribute path is valid for all values, so this function only throws an exception if any of its inputs does.
++
++    **Laws**:
++    1.  ```nix
++        attrsets.longestValidPathPrefix [] x == []
++        ```
++
++    2.  ```nix
++        hasAttrByPath (attrsets.longestValidPathPrefix p x) x == true
++        ```
++
++    Example:
++      x = { a = { b = 3; }; }
++      attrsets.longestValidPathPrefix ["a" "b" "c"] x
++      => ["a" "b"]
++      attrsets.longestValidPathPrefix ["a"] x
++      => ["a"]
++      attrsets.longestValidPathPrefix ["z" "z"] x
++      => []
++      attrsets.longestValidPathPrefix ["z" "z"] (throw "no need")
++      => []
++
++    Type:
++      attrsets.longestValidPathPrefix :: [String] -> Value -> [String]
++  */
++  longestValidPathPrefix =
++    # A list of strings representing the longest possible path that may be returned.
++    attrPath:
++    # The nested attribute set to check.
++    v:
++    let
++      lenAttrPath = length attrPath;
++      getPrefixForSetAtIndex =
++        # The nested attribute set to check, if it is an attribute set, which
++        # is not a given.
++        remainingSet:
++        # The index of the attribute we're about to check, as well as
++        # the length of the prefix we've already checked.
++        remainingPathIndex:
++
++          if remainingPathIndex == lenAttrPath then
++            # All previously checked attributes exist, and no attr names left,
++            # so we return the whole path.
++            attrPath
++          else
++            let
++              attr = elemAt attrPath remainingPathIndex;
++            in
++            if remainingSet ? ${attr} then
++              getPrefixForSetAtIndex
++                remainingSet.${attr}      # advance from the set to the attribute value
++                (remainingPathIndex + 1)  # advance the path
++            else
++              # The attribute doesn't exist, so we return the prefix up to the
++              # previously checked length.
++              take remainingPathIndex attrPath;
++    in
++      getPrefixForSetAtIndex v 0;
++
+   /* Create a new attribute set with `value` set at the nested attribute location specified in `attrPath`.
+ 
+      Example:
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 608af656d02c..b97f080cca3a 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -697,6 +697,46 @@ runTests {
+     expected = false;
+   };
+ 
++  testLongestValidPathPrefix_empty_empty = {
++    expr = attrsets.longestValidPathPrefix [ ] { };
++    expected = [ ];
++  };
++
++  testLongestValidPathPrefix_empty_nonStrict = {
++    expr = attrsets.longestValidPathPrefix [ ] (throw "do not use");
++    expected = [ ];
++  };
++
++  testLongestValidPathPrefix_zero = {
++    expr = attrsets.longestValidPathPrefix [ "a" (throw "do not use") ] { d = null; };
++    expected = [ ];
++  };
++
++  testLongestValidPathPrefix_zero_b = {
++    expr = attrsets.longestValidPathPrefix [ "z" "z" ] "remarkably harmonious";
++    expected = [ ];
++  };
++
++  testLongestValidPathPrefix_one = {
++    expr = attrsets.longestValidPathPrefix [ "a" "b" "c" ] { a = null; };
++    expected = [ "a" ];
++  };
++
++  testLongestValidPathPrefix_two = {
++    expr = attrsets.longestValidPathPrefix [ "a" "b" "c" ] { a.b = null; };
++    expected = [ "a" "b" ];
++  };
++
++  testLongestValidPathPrefix_three = {
++    expr = attrsets.longestValidPathPrefix [ "a" "b" "c" ] { a.b.c = null; };
++    expected = [ "a" "b" "c" ];
++  };
++
++  testLongestValidPathPrefix_three_extra = {
++    expr = attrsets.longestValidPathPrefix [ "a" "b" "c" ] { a.b.c.d = throw "nope"; };
++    expected = [ "a" "b" "c" ];
++  };
++
+   testFindFirstIndexExample1 = {
+     expr = lists.findFirstIndex (x: x > 3) (abort "index found, so a default must not be evaluated") [ 1 6 4 ];
+     expected = 1;

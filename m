@@ -1,45 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yq-go: 4.40.3 -> 4.40.4
-Date: Fri, 08 Dec 2023 10:56:12 +0000
-Message-ID: <272879.patch.05621082f2a1@nixpkgs.nixlore.dev>
-In-Reply-To: <272879@nixpkgs.nixlore.dev>
-References: <272879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] tor-browser: 13.0.5 -> 13.0.6, mullvad-browser: 13.0.4 -> 13.0.6
+Date: Fri, 08 Dec 2023 10:59:37 +0000
+Message-ID: <272857.c1846964502@nixpkgs.nixlore.dev>
+In-Reply-To: <272857@nixpkgs.nixlore.dev>
+References: <272857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272879/commits/05621082f2a110d5353339d8b13539d135f61764
-X-GitHub-Login: simonzkl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272857#issuecomment-1846964502
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mikefarah/yq/compare/v4.40.3...v4.40.4
+Result of `nixpkgs-review pr 272857` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/mikefarah/yq/raw/v4.40.4/release_notes.txt
----
- pkgs/development/tools/yq-go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  2 packages built:
 
-diff --git a/pkgs/development/tools/yq-go/default.nix b/pkgs/development/tools/yq-go/default.nix
-index 35066727de98..ada98eb33b47 100644
---- a/pkgs/development/tools/yq-go/default.nix
-+++ b/pkgs/development/tools/yq-go/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "yq-go";
--  version = "4.40.3";
-+  version = "4.40.4";
- 
-   src = fetchFromGitHub {
-     owner = "mikefarah";
-     repo = "yq";
-     rev = "v${version}";
--    hash = "sha256-id8KhHOOpRruANLGxdHIvs86ZEIDzhdbXtgXqWtl5Tc=";
-+    hash = "sha256-cEOOaQAduL9a+EwWigzPDN1ABM6wEjEc8dV4ESFkMXA=";
-   };
- 
--  vendorHash = "sha256-9gLtVO4HFra1FaFjTwE02x8q1MkrI/Vo/mYZ2iIa7cU=";
-+  vendorHash = "sha256-kFDW8HrBhSuflAbuC6Zs/61OLXPsfPQfYU7Laa7eK9c=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- mullvad-browser
+- tor-browser-bundle-bin

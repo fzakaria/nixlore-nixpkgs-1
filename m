@@ -1,15 +1,27 @@
-From: "reedriley" <reedriley@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/starship: change module logic that sets STARSHIP_CONFIG to not override user config
-Date: Fri, 08 Dec 2023 04:21:50 +0000
-Message-ID: <268156.c1846526674@nixpkgs.nixlore.dev>
-In-Reply-To: <268156@nixpkgs.nixlore.dev>
-References: <268156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add writable option to services.ttyd
+Date: Fri, 08 Dec 2023 09:07:08 +0000
+Message-ID: <268504.rc1420140918@nixpkgs.nixlore.dev>
+In-Reply-To: <268504.patch.192b2c317326@nixpkgs.nixlore.dev>
+References: <268504@nixpkgs.nixlore.dev> <268504.patch.192b2c317326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268156#issuecomment-1846526674
-X-GitHub-Login: reedriley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268504#discussion_r1420140918
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy to tweak this or discuss further - what needs to happen to unblock this?
+> diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
+> @@ -75,6 +76,12 @@ in
+>          description = lib.mdDoc "Signal to send to the command on session close.";
+>        };
+>  
+> +      writable = mkOption {
+> +        type = types.bool;
+> +        default = false;
+
+```suggestion
+        type = types.nullOr types.bool;
+        default = null;
+```

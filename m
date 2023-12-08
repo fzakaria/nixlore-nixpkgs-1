@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Kernel updates for 2023-12-08
-Date: Fri, 08 Dec 2023 09:46:38 +0000
-Message-ID: <272839.c1846871843@nixpkgs.nixlore.dev>
-In-Reply-To: <272839@nixpkgs.nixlore.dev>
-References: <272839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/syncthing: respect the dataDir option"
+Date: Fri, 08 Dec 2023 09:49:34 +0000
+Message-ID: <272850.c1846875678@nixpkgs.nixlore.dev>
+In-Reply-To: <272850@nixpkgs.nixlore.dev>
+References: <272850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272839#issuecomment-1846871843
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272850#issuecomment-1846875678
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As usual, nixosTests.latestKernel.login works.
+It could be done like that, but I think it should be a priority to fix the breaking change on the release channel - a revert is a simpler way of doing that.
+
+Also, it's almost 5AM where I am and I'm worried of breaking something on-top of what's already broken, and should get some sleep 😅

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] protonvpn-gui: 1.12.0 -> 4.1.0-unstable-2023-10-25, protonvpn-gui_legacy: init at 1.12.0
-Date: Fri, 08 Dec 2023 06:24:22 +0000
-Message-ID: <267259.c1846610424@nixpkgs.nixlore.dev>
-In-Reply-To: <267259@nixpkgs.nixlore.dev>
-References: <267259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.tree-sitter: 0.20.2 -> 0.20.4
+Date: Fri, 08 Dec 2023 15:47:35 +0000
+Message-ID: <267166.merged.1702050455@nixpkgs.nixlore.dev>
+In-Reply-To: <267166@nixpkgs.nixlore.dev>
+References: <267166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259#issuecomment-1846610424
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267166
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for your efforts!
+Merged into master as 9a41f21ea290998430f3b14db5292225aadc0d07.

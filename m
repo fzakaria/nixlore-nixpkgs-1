@@ -1,39 +1,36 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/51] terraform-providers.snowflake: 0.75.0 -> 0.77.0
-Date: Fri, 08 Dec 2023 02:47:50 +0000
-Message-ID: <272814.patch.4b63e3d3bd27@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/51] terraform-providers.sumologic: 2.27.0 -> 2.28.0
+Date: Fri, 08 Dec 2023 02:47:51 +0000
+Message-ID: <272814.patch.f8b299012ed2@nixpkgs.nixlore.dev>
 In-Reply-To: <272814@nixpkgs.nixlore.dev>
 References: <272814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272814/commits/4b63e3d3bd2723ec71844b9ad1fb3b3b858fd6b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272814/commits/f8b299012ed2a20c080ae5bab81dda2d019933f5
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 53d67827efd0..b5ff23f4ca2b 100644
+index b5ff23f4ca2b..705de5b01088 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1071,13 +1071,13 @@
-     "vendorHash": null
+@@ -1116,11 +1116,11 @@
+     "vendorHash": "sha256-9M1DsE/FPQK8TG7xCJWbU3HAJCK3p/7lxdzjO1oAfWs="
    },
-   "snowflake": {
--    "hash": "sha256-O5Nt+CcVppo5w4gD+NQ/XrRbkJicIzQrh5gffjPNvvw=",
-+    "hash": "sha256-Fox0BkmyRgAon0NH2HG50XqLRFUHwu6rnVrBwE11QqQ=",
-     "homepage": "https://registry.terraform.io/providers/Snowflake-Labs/snowflake",
-     "owner": "Snowflake-Labs",
-     "repo": "terraform-provider-snowflake",
--    "rev": "v0.75.0",
-+    "rev": "v0.77.0",
-     "spdx": "MIT",
--    "vendorHash": "sha256-VD3zXfaa2fmq85a/k7LPbDVS1gA5xHC2F3Ojqpmt8MI="
-+    "vendorHash": "sha256-iSSy6N7YwE76AmJ7s1nA/EBTdFAvA7G4rfl6Pc2QBSI="
+   "sumologic": {
+-    "hash": "sha256-5/PaEGKG8M/XifRelqV1aL6ARXRVvOYY/uka+grijzg=",
++    "hash": "sha256-HMjghu/2Q7rPkVKO5qtKAqEZFexbK3lfiylwB8Q2sYw=",
+     "homepage": "https://registry.terraform.io/providers/SumoLogic/sumologic",
+     "owner": "SumoLogic",
+     "repo": "terraform-provider-sumologic",
+-    "rev": "v2.27.0",
++    "rev": "v2.28.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": "sha256-iNBM4Y24vDGPKyb5cppSogk145F0/pAFmOzEeiWgfLI="
    },
-   "sops": {
-     "hash": "sha256-ZastswL5AVurQY3xn6yx3M1BMvQ9RjfcZdXX0S/oZqw=",

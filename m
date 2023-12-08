@@ -1,15 +1,15 @@
 From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_31/40]_Merge_branch_'introduce-10.13-darwin-stubs'_into_?= =?utf-8?q?introduce-10.13-Libs=E2=80=A6?=
-Date: Fri, 08 Dec 2023 22:33:57 +0000
-Message-ID: <273017.patch.273dffb94d46@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/40] Merge branch 'introduce-10.13-hfs' into introduce-10.13-Libsystem
+Date: Fri, 08 Dec 2023 22:33:58 +0000
+Message-ID: <273017.patch.db092dbf741b@nixpkgs.nixlore.dev>
 In-Reply-To: <273017@nixpkgs.nixlore.dev>
 References: <273017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/273dffb94d4698db1c574a2c1b2bc86482e76856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/db092dbf741b73c9c52e6579d973b56a480261d6
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 273dffb94d4698db1c574a2c1b2bc86482e76856 is a merge and has no patch of its own.]
+[nixlore: commit db092dbf741b73c9c52e6579d973b56a480261d6 is a merge and has no patch of its own.]

@@ -1,20 +1,19 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fcitx5` unable to work in `tor-browser` in `xfce`
-Date: Fri, 08 Dec 2023 12:55:54 +0000
-Message-ID: <272670.c1847119294@nixpkgs.nixlore.dev>
-In-Reply-To: <272670@nixpkgs.nixlore.dev>
-References: <272670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 9.9.3 -> 9.10.0
+Date: Fri, 08 Dec 2023 12:57:04 +0000
+Message-ID: <272896.c1847120618@nixpkgs.nixlore.dev>
+In-Reply-To: <272896@nixpkgs.nixlore.dev>
+References: <272896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272670#issuecomment-1847119294
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272896#issuecomment-1847120618
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amalgame21 can you check if you also get this issue with `mullvad-browser`?
+Result of `nixpkgs-review pr 272896` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-While both browsers use the same code-base the packages in nixpkgs currently are a bit different.
-`tor-browser` uses a bit of a more isolating wrapper script.
+  1 package built:
 
-I've proposed to change this here: https://github.com/NixOS/nixpkgs/pull/260871
+- cnspec

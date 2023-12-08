@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] graplang: init at 1.46
-Date: Fri, 08 Dec 2023 12:25:14 +0000
-Message-ID: <272864.rc1420367060@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2023 12:25:26 +0000
+Message-ID: <272864.rc1420367262@nixpkgs.nixlore.dev>
 In-Reply-To: <272864.patch.0f67ac5c4fd7@nixpkgs.nixlore.dev>
 References: <272864@nixpkgs.nixlore.dev> <272864.patch.0f67ac5c4fd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272864#discussion_r1420367060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272864#discussion_r1420367262
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,9 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,29 @@
 > +{ lib, stdenv, fetchurl
 > +, flex, bison }:
+> +
+> +stdenv.mkDerivation {
 
 ```suggestion
-{ lib
-, stdenv
-, fetchurl
-, flex
-, bison 
-}:
+stdenv.mkDerivation (finalAttrs: {
 ```

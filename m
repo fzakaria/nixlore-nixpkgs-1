@@ -1,54 +1,84 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/40] darwin."10.13.6".xnu: Complete versions in fake availability.pl
-Date: Fri, 08 Dec 2023 22:33:42 +0000
-Message-ID: <273017.patch.0b3bd1ee542e@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/40] darwin."10.13.6".libdispatch: Drop private headers
+Date: Fri, 08 Dec 2023 22:33:43 +0000
+Message-ID: <273017.patch.48ed9c52e708@nixpkgs.nixlore.dev>
 In-Reply-To: <273017@nixpkgs.nixlore.dev>
 References: <273017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/0b3bd1ee542e9ce11c3e4fffe1cad5db066f895b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/48ed9c52e708916d42268b99f3aa3326f65e882e
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are the versions from `AvailabilityVersions/availability.pl` for
-macOS 10.13.6. The only reason we create the shell script is to avoid a
-dependency on Perl in the bootstrap.
+These are not part of the SDK so we shouldn't need them in general.
 
-We should consider packaging AvailabilityVersions so the script becomes
-something that consumes `availability.pl`, that way we don't need to
-keep the versions synchronized manually.
+TODO: Evaluate whether CF still needs these and add a privateHeaders
+      output.
 ---
- .../darwin/apple-source-releases/xnu/10.13.6.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../darwin/apple-source-releases/default.nix  |  4 +-
+ .../libdispatch/10.13.6.nix                   | 39 +++++++++++++++++++
+ 2 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/libdispatch/10.13.6.nix
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix
-index c9b38fe8d2fd..576d2864f10e 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix
-@@ -74,9 +74,9 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
- 
-   env.NIX_CFLAGS_COMPILE = "-Wno-error";
- 
--  preBuild = let macosVersion =
--    "10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10 10.11" +
--    lib.optionalString stdenv.isAarch64 " 10.12 10.13 10.14 10.15 11.0";
-+  preBuild = let
-+    macosVersions = "10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10 10.10.2 10.10.3 10.11 10.11.2 10.11.3 10.11.4 10.12 10.12.1 10.12.2 10.12.4 10.13 10.13.1 10.13.2 10.13.4";
-+    iosVersions = "2.0 2.1 2.2 3.0 3.1 3.2 4.0 4.1 4.2 4.3 5.0 5.1 6.0 6.1 7.0 7.1 8.0 8.1 8.2 8.3 8.4 9.0 9.1 9.2 9.3 10.0 10.1 10.2 10.3 11.0 11.1 11.2 11.3 11.4";
-    in ''
-     # This is a bit of a hack...
-     mkdir -p sdk/usr/local/libexec
-@@ -84,9 +84,9 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
-     cat > sdk/usr/local/libexec/availability.pl <<EOF
-       #!$SHELL
-       if [ "\$1" == "--macosx" ]; then
--        echo ${macosVersion}
-+        echo ${macosVersions}
-       elif [ "\$1" == "--ios" ]; then
--        echo 2.0 2.1 2.2 3.0 3.1 3.2 4.0 4.1 4.2 4.3 5.0 5.1 6.0 6.1 7.0 8.0 9.0
-+        echo ${iosVersions}
-       fi
-     EOF
-     chmod +x sdk/usr/local/libexec/availability.pl
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
+index 4c233b2c5f69..df256b3cc493 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
+@@ -333,7 +333,9 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
+     "10.13.6" = let applePackageMapping = namePath: applePackage''
+                       self."10.13.6" # Have packages depend on each other
+                                      # rather than previous versions.
+-                      { }."${namePath}" or namePath;
++                      { libdispatch = "libdispatch/10.13.6.nix";
++                      }."${namePath}"
++                      or namePath;
+                  in import ./macos-10.13.6.nix
+                       { applePackage' = applePackageMapping; };
+ }
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libdispatch/10.13.6.nix b/pkgs/os-specific/darwin/apple-source-releases/libdispatch/10.13.6.nix
+new file mode 100644
+index 000000000000..7f09e19f4cf7
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-source-releases/libdispatch/10.13.6.nix
+@@ -0,0 +1,39 @@
++{ appleDerivation', stdenvNoCC }:
++
++appleDerivation' stdenvNoCC {
++  dontConfigure = true;
++  dontBuild = true;
++  installPhase = ''
++    mkdir -p $out/include/dispatch $out/include/os
++
++    cp -r dispatch/*.h $out/include/dispatch
++    cp -r os/object*.h  $out/include/os
++
++    # gcc compatability. Source: https://stackoverflow.com/a/28014302/3714556
++    substituteInPlace $out/include/dispatch/object.h \
++      --replace-fail 'typedef void (^dispatch_block_t)(void);' \
++                     '#ifdef __clang__
++                      typedef void (^dispatch_block_t)(void);
++                      #else
++                      typedef void* dispatch_block_t;
++                      #endif'
++  '';
++
++  appleHeaders = ''
++    dispatch/base.h
++    dispatch/block.h
++    dispatch/data.h
++    dispatch/dispatch.h
++    dispatch/group.h
++    dispatch/introspection.h
++    dispatch/io.h
++    dispatch/object.h
++    dispatch/once.h
++    dispatch/queue.h
++    dispatch/semaphore.h
++    dispatch/source.h
++    dispatch/time.h
++    os/object.h
++    os/object_private.h
++  '';
++}

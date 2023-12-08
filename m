@@ -1,24 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 252 -> 253
-Date: Fri, 08 Dec 2023 19:55:19 +0000
-Message-ID: <272981.c1847767094@nixpkgs.nixlore.dev>
-In-Reply-To: <272981@nixpkgs.nixlore.dev>
-References: <272981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paperless-ngx: 2.0.1 -> 2.1.1
+Date: Fri, 08 Dec 2023 19:55:59 +0000
+Message-ID: <272563.r1773092436@nixpkgs.nixlore.dev>
+In-Reply-To: <272563@nixpkgs.nixlore.dev>
+References: <272563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272981#issuecomment-1847767094
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272563#pullrequestreview-1773092436
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

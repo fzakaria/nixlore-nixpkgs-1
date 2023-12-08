@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.glean-parser: 9.0.0 -> 10.0.3
-Date: Fri, 08 Dec 2023 17:27:48 +0000
-Message-ID: <265785.merged.1702056468@nixpkgs.nixlore.dev>
-In-Reply-To: <265785@nixpkgs.nixlore.dev>
-References: <265785@nixpkgs.nixlore.dev>
+Subject: Re: nixosConfigurations with `environment.noXlibs` can't be built with `nixos-rebuild build-vm`
+Date: Fri, 08 Dec 2023 20:14:36 +0000
+Message-ID: <265675.c1847788718@nixpkgs.nixlore.dev>
+In-Reply-To: <265675@nixpkgs.nixlore.dev>
+References: <265675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265785
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265675#issuecomment-1847788718
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e31defbbbfdcc92cd0c5c1476cb3288dab0b43b.
+do you want to prepare a pr for that in https://github.com/NixOS/nixpkgs/blob/c89d45747b4ba510caa6b2704b574484b6f93e96/nixos/modules/config/no-x-libs.nix#L64 ?

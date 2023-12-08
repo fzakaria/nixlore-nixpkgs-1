@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "simonzkl" <simonzkl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Backport #272063 to staging 23.11
-Date: Fri, 08 Dec 2023 17:59:07 +0000
-Message-ID: <272336.c1847599520@nixpkgs.nixlore.dev>
-In-Reply-To: <272336@nixpkgs.nixlore.dev>
-References: <272336@nixpkgs.nixlore.dev>
+Subject: Re: redoc-cli: crashes with MODULE_NOT_FOUND
+Date: Fri, 08 Dec 2023 18:19:59 +0000
+Message-ID: <272217.c1847631368@nixpkgs.nixlore.dev>
+In-Reply-To: <272217@nixpkgs.nixlore.dev>
+References: <272217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272336#issuecomment-1847599520
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272217#issuecomment-1847631368
+X-GitHub-Login: simonzkl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please cherry pick #272964
+Marked as broken and replaced with redocly-cli in https://github.com/NixOS/nixpkgs/pull/272320.

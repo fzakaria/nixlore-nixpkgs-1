@@ -1,15 +1,17 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emilua: 0.4.3 -> 0.5.1
-Date: Fri, 08 Dec 2023 12:39:53 +0000
-Message-ID: <272748.closed.1702039193@nixpkgs.nixlore.dev>
-In-Reply-To: <272748@nixpkgs.nixlore.dev>
-References: <272748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trino-cli: 422 -> 434
+Date: Fri, 08 Dec 2023 12:40:20 +0000
+Message-ID: <272836.r1772257570@nixpkgs.nixlore.dev>
+In-Reply-To: <272836@nixpkgs.nixlore.dev>
+References: <272836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272748
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272836#pullrequestreview-1772257570
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: cpcloud <cpcloud@users.noreply.github.com>

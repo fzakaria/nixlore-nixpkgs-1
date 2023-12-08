@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] netlify-cli: Set meta.mainProgram
-Date: Fri, 08 Dec 2023 19:56:14 +0000
-Message-ID: <272980.merged.1702065374@nixpkgs.nixlore.dev>
-In-Reply-To: <272980@nixpkgs.nixlore.dev>
-References: <272980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] emacs: set 29 as default version and remove 28
+Date: Fri, 08 Dec 2023 20:07:10 +0000
+Message-ID: <272822.closed.1702066030@nixpkgs.nixlore.dev>
+In-Reply-To: <272822@nixpkgs.nixlore.dev>
+References: <272822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272980
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272822
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as ed80826f82f2228e8a94db57bb60777a6956f2a0.
+Closed without merging.

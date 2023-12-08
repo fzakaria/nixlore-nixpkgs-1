@@ -1,47 +1,39 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mxkrsv" <mxkrsv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] colima: 0.6.6 -> 0.6.7
-Date: Fri, 08 Dec 2023 22:59:13 +0000
-Message-ID: <273031.patch.e377a77e8d79@nixpkgs.nixlore.dev>
-In-Reply-To: <273031@nixpkgs.nixlore.dev>
-References: <273031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cutter: add qtwayland to build inputs
+Date: Fri, 08 Dec 2023 23:00:13 +0000
+Message-ID: <273032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273031/commits/e377a77e8d795a199b01d7cb080efd09b059177a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273032
+X-GitHub-Login: mxkrsv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/colima/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-index 3e849287a4be..f55cc5faecd9 100644
---- a/pkgs/applications/virtualization/colima/default.nix
-+++ b/pkgs/applications/virtualization/colima/default.nix
-@@ -17,13 +17,13 @@
- 
- buildGoModule rec {
-   pname = "colima";
--  version = "0.6.6";
-+  version = "0.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "abiosoft";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-kUSRo8fBgeGWVo8aZrdNtbsQKWrBE+qXSi/3NilbRas=";
-+    hash = "sha256-7s/e/fV6azT26oeEJhh6PPcnI/cjpmEHf9TsZHspcwE=";
-     # We need the git revision
-     leaveDotGit = true;
-     postFetch = ''
-@@ -35,7 +35,7 @@ buildGoModule rec {
-   nativeBuildInputs = [ installShellFiles makeWrapper ]
-     ++ lib.optionals stdenv.isDarwin [ darwin.DarwinTools ];
- 
--  vendorHash = "sha256-7DIhSjHpaCyHyXKhR8KWQc2YGaD8CMq+BZHF4zIkL50=";
-+  vendorHash = "sha256-ET9n15+YK8ByodePztee6tKdFvvgk7jEKSUjRYSEpq8=";
- 
-   # disable flaky Test_extractZones
-   # https://hydra.nixos.org/build/212378003/log
+Added `qtwayland` to Linux `buildInputs`, which is needed after the move to Qt 6 (#268874, #174946).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273032
+base-commit: 016851b51f31ec4edd5feaa52179f7bd82f70bf4

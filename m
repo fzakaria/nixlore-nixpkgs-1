@@ -1,82 +1,49 @@
-From: "gmacon" <gmacon@users.noreply.github.com>
+From: "judemille" <judemille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bap: Error loading z3ml on darwin
-Date: Fri, 08 Dec 2023 17:16:22 +0000
-Message-ID: <272953@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/31] Update tmuxPlugins, en masse.
+Date: Fri, 08 Dec 2023 17:19:59 +0000
+Message-ID: <272954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272953
-X-GitHub-Login: gmacon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954
+X-GitHub-Login: judemille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-The `bap` tool is failing to load `libz3.dylib` because it doesn't exist.
+Everything in tmuxPlugins, that has a new revision, has been updated.
+The group seemed neglected, so I gave it some love.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-On a darwin machine:
-```
-nix build github:NixOS/nixpkgs/ec750fd01963ab6b20ee1f0cb488754e8036d89d#ocamlPackages.bap
-./result/bin/bap .
-echo $?
-```
-(That's the commit of nixpkgs that's pinned in my project's flake.lock, but git says there were no changes to the bap derivation between that commit and `master`.)
-
-### Expected behavior
-
-bap prints nothing and exits successfully
-
-### Screenshots
-Here's what happens for me:
-```console
-$ nix build github:NixOS/nixpkgs/ec750fd01963ab6b20ee1f0cb488754e8036d89d#ocamlPackages.bap
-$ ./result/bin/bap .
-Failed to load plugin "primus-symbolic-executor": Failed to load z3ml: error loading shared library: Dynlink.Error (Dynlink.Cannot_open_dll "Failure(\"dlopen(/var/folders/m9/hhy3f7td5y7_0try7slr3czr001dz5/T/z3ml953701.cmxs, 0x000A): Library not loaded: '/nix/store/h2p3jkzblpb2sqdxgd11yww7dldgb243-z3-4.8.17-ocaml/lib/ocaml/4.14.1/site-lib/stublibs/libz3.dylib'\\n  Referenced from: '/private/var/folders/m9/hhy3f7td5y7_0try7slr3czr001dz5/T/z3ml953701.cmxs'\\n  Reason: tried: '/nix/store/h2p3jkzblpb2sqdxgd11yww7dldgb243-z3-4.8.17-ocaml/lib/ocaml/4.14.1/site-lib/stublibs/libz3.dylib' (no such file), '/usr/local/lib/libz3.dylib' (no such file), '/usr/lib/libz3.dylib' (no such file)\")")
-Failed to load 1 plugins, details follow:
-The plugin `/nix/store/l6sjrwiqkx6sjw23hjz6dpa6kx1j8in6-ocaml4.14.1-bap-2.5.0/lib/bap/primus_symbolic_executor.plugin' has failed with the following error:
-Failed to load z3ml: error loading shared library: Dynlink.Error (Dynlink.Cannot_open_dll "Failure(\"dlopen(/var/folders/m9/hhy3f7td5y7_0try7slr3czr001dz5/T/z3ml953701.cmxs, 0x000A): Library not loaded: '/nix/store/h2p3jkzblpb2sqdxgd11yww7dldgb243-z3-4.8.17-ocaml/lib/ocaml/4.14.1/site-lib/stublibs/libz3.dylib'\\n  Referenced from: '/private/var/folders/m9/hhy3f7td5y7_0try7slr3czr001dz5/T/z3ml953701.cmxs'\\n  Reason: tried: '/nix/store/h2p3jkzblpb2sqdxgd11yww7dldgb243-z3-4.8.17-ocaml/lib/ocaml/4.14.1/site-lib/stublibs/libz3.dylib' (no such file), '/usr/local/lib/libz3.dylib' (no such file), '/usr/lib/libz3.dylib' (no such file)\")")
-
-$ echo $?
-1
-```
-### Additional context
-```console
-$ ls -l /nix/store/h2p3jkzblpb2sqdxgd11yww7dldgb243-z3-4.8.17-ocaml/lib/ocaml/4.14.1/site-lib/stublibs
-.r-xr-xr-x 426k root 31 Dec  1969 dllz3ml.so
-.r--r--r--    3 root 31 Dec  1969 dllz3ml.so.owner
-```
-I think the presence of the `.so` file there is suspicious.
-
-I tried overriding the derivation to add the `fixDarwinDylibNames` hook, but that didn't fix the problem.
-
-I also mentioned this problem [on Matrix](https://matrix.to/#/!lheuhImcToQZYTQTuI:nixos.org/$VGgoUNxpuBj2IzOqn6prZGjvJrafIc_IOUCiusjdTiw?via=nixos.org&via=matrix.org&via=nixos.dev) but didn't get any responses there.
-
-### Notify maintainers
-
-@maurer
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.6.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - channels(gmacon3): `"nixpkgs-22.11-darwin"`
- - channels(root): `"nixpkgs-23.05-darwin"`
- - nixpkgs: `/Users/gmacon3/.nix-defexpr/channels/nixpkgs`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/272953
+GitHub: https://github.com/NixOS/nixpkgs/pull/272954
+base-commit: 6f6845e9a17d6f42eefc5794de6dd8ef0ab5b6ec

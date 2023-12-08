@@ -1,38 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xsimd: 11.2.0 -> 12.1.1
-Date: Fri, 08 Dec 2023 21:06:23 +0000
-Message-ID: <272992.patch.59169c5dc342@nixpkgs.nixlore.dev>
-In-Reply-To: <272992@nixpkgs.nixlore.dev>
-References: <272992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.7.4 -> 5.7.5
+Date: Fri, 08 Dec 2023 21:06:41 +0000
+Message-ID: <272929.merged.1702069601@nixpkgs.nixlore.dev>
+In-Reply-To: <272929@nixpkgs.nixlore.dev>
+References: <272929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272992/commits/59169c5dc342c8a8a660bf1ed5854da0966bb74c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272929
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/xtensor-stack/xsimd/compare/11.2.0...12.1.1
----
- pkgs/development/libraries/xsimd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/xsimd/default.nix b/pkgs/development/libraries/xsimd/default.nix
-index 3a9a90fbe2bc..87da2c546b86 100644
---- a/pkgs/development/libraries/xsimd/default.nix
-+++ b/pkgs/development/libraries/xsimd/default.nix
-@@ -7,12 +7,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xsimd";
--  version = "11.2.0";
-+  version = "12.1.1";
-   src = fetchFromGitHub {
-     owner = "xtensor-stack";
-     repo = "xsimd";
-     rev = finalAttrs.version;
--    sha256 = "sha256-CzgfxXGZXoJ56dX+mDPsHZC31YudrZXpX2tovh/Vjr0=";
-+    hash = "sha256-ofUFieeRtpnzNv3Ad5oYwKWb2XcqQHoj601TIhydJyI=";
-   };
-   patches = [
-     # Ideally, Accelerate/Accelerate.h should be used for this implementation,
+Merged into master as bfe017d95728a07fb56301cd0f517d3ba70cc3ab.

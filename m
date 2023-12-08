@@ -1,49 +1,208 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_17.libclc: init
-Date: Fri, 08 Dec 2023 14:37:00 +0000
-Message-ID: <272924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_17.libclc: init
+Date: Fri, 08 Dec 2023 14:37:01 +0000
+Message-ID: <272924.patch.f6da64f8dbd8@nixpkgs.nixlore.dev>
+In-Reply-To: <272924@nixpkgs.nixlore.dev>
+References: <272924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272924/commits/f6da64f8dbd835774998ac336933d2a0147fa310
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This probably shouldn't be copied into `llvmPackages_git`, since `spirv-llvm-translator` doesn't use the upstream version of LLVM. It is, however, required to bump `llvmPackages_latest`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/compilers/llvm/16/default.nix |  2 +-
+ .../compilers/llvm/16/libclc/default.nix      | 54 -------------------
+ .../16/libclc/libclc-gnu-install-dirs.patch   | 10 ----
+ .../development/compilers/llvm/17/default.nix |  6 +++
+ .../compilers/llvm/common/libclc.nix          | 53 ++++++++++++++++++
+ .../libclc/libclc-gnu-install-dirs.patch      | 10 ++++
+ 6 files changed, 70 insertions(+), 65 deletions(-)
+ delete mode 100644 pkgs/development/compilers/llvm/16/libclc/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/16/libclc/libclc-gnu-install-dirs.patch
+ create mode 100644 pkgs/development/compilers/llvm/common/libclc.nix
+ create mode 100644 pkgs/development/compilers/llvm/common/libclc/libclc-gnu-install-dirs.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272924
-base-commit: a143707fc8e5e4597afc66f0c5daf1a2d6511da9
+diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
+index 5ecb89a3a264..580821cc0d2c 100644
+--- a/pkgs/development/compilers/llvm/16/default.nix
++++ b/pkgs/development/compilers/llvm/16/default.nix
+@@ -281,7 +281,7 @@ in let
+     # Has to be in tools despite mostly being a library,
+     # because we use a native helper executable from a
+     # non-cross build in cross builds.
+-    libclc = callPackage ./libclc {
++    libclc = callPackage ../common/libclc.nix {
+       inherit buildLlvmTools;
+     };
+   });
+diff --git a/pkgs/development/compilers/llvm/16/libclc/default.nix b/pkgs/development/compilers/llvm/16/libclc/default.nix
+deleted file mode 100644
+index 2ceca9aaf7fd..000000000000
+--- a/pkgs/development/compilers/llvm/16/libclc/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ lib, stdenv, version, runCommand, monorepoSrc, llvm, buildPackages, buildLlvmTools, ninja, cmake, python3 }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "libclc";
+-  inherit version;
+-
+-  src = runCommand "${pname}-src-${version}" {} ''
+-    mkdir -p "$out"
+-    cp -r ${monorepoSrc}/cmake "$out"
+-    cp -r ${monorepoSrc}/${pname} "$out"
+-  '';
+-
+-  sourceRoot = "${src.name}/${pname}";
+-
+-  outputs = [ "out" "dev" ];
+-
+-  patches = [
+-    ./libclc-gnu-install-dirs.patch
+-  ];
+-
+-  # cmake expects all required binaries to be in the same place, so it will not be able to find clang without the patch
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace 'find_program( LLVM_CLANG clang PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+-                'find_program( LLVM_CLANG clang PATHS "${buildLlvmTools.clang.cc}/bin" NO_DEFAULT_PATH )' \
+-      --replace 'find_program( LLVM_AS llvm-as PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+-                'find_program( LLVM_AS llvm-as PATHS "${buildLlvmTools.llvm}/bin" NO_DEFAULT_PATH )' \
+-      --replace 'find_program( LLVM_LINK llvm-link PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+-                'find_program( LLVM_LINK llvm-link PATHS "${buildLlvmTools.llvm}/bin" NO_DEFAULT_PATH )' \
+-      --replace 'find_program( LLVM_OPT opt PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+-                'find_program( LLVM_OPT opt PATHS "${buildLlvmTools.llvm}/bin" NO_DEFAULT_PATH )' \
+-      --replace 'find_program( LLVM_SPIRV llvm-spirv PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+-                'find_program( LLVM_SPIRV llvm-spirv PATHS "${buildPackages.spirv-llvm-translator}/bin" NO_DEFAULT_PATH )'
+-  '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace 'COMMAND prepare_builtins' 'COMMAND ${buildLlvmTools.libclc.dev}/bin/prepare_builtins'
+-  '';
+-
+-  nativeBuildInputs = [ cmake ninja python3 ];
+-  buildInputs = [ llvm ];
+-  strictDeps = true;
+-
+-  postInstall = ''
+-    install -Dt $dev/bin prepare_builtins
+-  '';
+-
+-  meta = with lib; {
+-    broken = stdenv.isDarwin;
+-    homepage = "http://libclc.llvm.org/";
+-    description = "Implementation of the library requirements of the OpenCL C programming language";
+-    license = licenses.mit;
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/development/compilers/llvm/16/libclc/libclc-gnu-install-dirs.patch b/pkgs/development/compilers/llvm/16/libclc/libclc-gnu-install-dirs.patch
+deleted file mode 100644
+index 1e5108a27c38..000000000000
+--- a/pkgs/development/compilers/llvm/16/libclc/libclc-gnu-install-dirs.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+---- a/libclc.pc.in
+-+++ b/libclc.pc.in
+-@@ -1,5 +1,5 @@
+--includedir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_INCLUDEDIR@
+--libexecdir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_DATADIR@/clc
+-+includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
+-+libexecdir=@CMAKE_INSTALL_FULL_DATADIR@/clc
+- 
+- Name: libclc
+- Description: Library requirements of the OpenCL C programming language
+diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
+index 8109f27586cb..2c422da8f9f8 100644
+--- a/pkgs/development/compilers/llvm/17/default.nix
++++ b/pkgs/development/compilers/llvm/17/default.nix
+@@ -269,6 +269,12 @@ in let
+       nixSupport.cc-cflags = [ "-fno-exceptions" ];
+     });
+ 
++    # Has to be in tools despite mostly being a library,
++    # because we use a native helper executable from a
++    # non-cross build in cross builds.
++    libclc = callPackage ../common/libclc.nix {
++      inherit buildLlvmTools;
++    };
+   });
+ 
+   libraries = lib.makeExtensible (libraries: let
+diff --git a/pkgs/development/compilers/llvm/common/libclc.nix b/pkgs/development/compilers/llvm/common/libclc.nix
+new file mode 100644
+index 000000000000..c91930963b20
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/common/libclc.nix
+@@ -0,0 +1,53 @@
++{ lib, stdenv, version, runCommand, monorepoSrc, llvm, buildPackages, buildLlvmTools, ninja, cmake, python3 }:
++
++stdenv.mkDerivation rec {
++  pname = "libclc";
++  inherit version;
++
++  src = runCommand "${pname}-src-${version}" {} ''
++    mkdir -p "$out"
++    cp -r ${monorepoSrc}/cmake "$out"
++    cp -r ${monorepoSrc}/${pname} "$out"
++  '';
++
++  sourceRoot = "${src.name}/${pname}";
++
++  outputs = [ "out" "dev" ];
++
++  patches = [
++    ./libclc/libclc-gnu-install-dirs.patch
++  ];
++
++  # cmake expects all required binaries to be in the same place, so it will not be able to find clang without the patch
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace 'find_program( LLVM_CLANG clang PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
++                'find_program( LLVM_CLANG clang PATHS "${buildLlvmTools.clang.cc}/bin" NO_DEFAULT_PATH )' \
++      --replace 'find_program( LLVM_AS llvm-as PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
++                'find_program( LLVM_AS llvm-as PATHS "${buildLlvmTools.llvm}/bin" NO_DEFAULT_PATH )' \
++      --replace 'find_program( LLVM_LINK llvm-link PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
++                'find_program( LLVM_LINK llvm-link PATHS "${buildLlvmTools.llvm}/bin" NO_DEFAULT_PATH )' \
++      --replace 'find_program( LLVM_OPT opt PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
++                'find_program( LLVM_OPT opt PATHS "${buildLlvmTools.llvm}/bin" NO_DEFAULT_PATH )' \
++      --replace 'find_program( LLVM_SPIRV llvm-spirv PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
++                'find_program( LLVM_SPIRV llvm-spirv PATHS "${buildPackages.spirv-llvm-translator.override { inherit (buildLlvmTools) llvm; }}/bin" NO_DEFAULT_PATH )'
++  '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++    substituteInPlace CMakeLists.txt \
++      --replace 'COMMAND prepare_builtins' 'COMMAND ${buildLlvmTools.libclc.dev}/bin/prepare_builtins'
++  '';
++
++  nativeBuildInputs = [ cmake ninja python3 ];
++  buildInputs = [ llvm ];
++  strictDeps = true;
++
++  postInstall = ''
++    install -Dt $dev/bin prepare_builtins
++  '';
++
++  meta = with lib; {
++    homepage = "http://libclc.llvm.org/";
++    description = "Implementation of the library requirements of the OpenCL C programming language";
++    license = licenses.mit;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/development/compilers/llvm/common/libclc/libclc-gnu-install-dirs.patch b/pkgs/development/compilers/llvm/common/libclc/libclc-gnu-install-dirs.patch
+new file mode 100644
+index 000000000000..1e5108a27c38
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/common/libclc/libclc-gnu-install-dirs.patch
+@@ -0,0 +1,10 @@
++--- a/libclc.pc.in
+++++ b/libclc.pc.in
++@@ -1,5 +1,5 @@
++-includedir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_INCLUDEDIR@
++-libexecdir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_DATADIR@/clc
+++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
+++libexecdir=@CMAKE_INSTALL_FULL_DATADIR@/clc
++ 
++ Name: libclc
++ Description: Library requirements of the OpenCL C programming language

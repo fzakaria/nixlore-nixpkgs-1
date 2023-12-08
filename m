@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.django-stubs: 4.2.3 -> 4.2.4
-Date: Thu, 07 Dec 2023 07:07:41 +0000
-Message-ID: <261363.closed.1701932861@nixpkgs.nixlore.dev>
-In-Reply-To: <261363@nixpkgs.nixlore.dev>
-References: <261363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] octodns: init at 1.4.0
+Date: Fri, 08 Dec 2023 08:57:29 +0000
+Message-ID: <261266.rc1420124424@nixpkgs.nixlore.dev>
+In-Reply-To: <261266.patch.87c91fb4b64f@nixpkgs.nixlore.dev>
+References: <261266@nixpkgs.nixlore.dev> <261266.patch.87c91fb4b64f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261363
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266#discussion_r1420124424
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/networking/octodns/default.nix b/pkgs/tools/networking/octodns/default.nix
+
+Regarding the commit message: `octodns: init at 1.2,1` -> `octodns: init at 1.4.0`.

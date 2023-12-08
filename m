@@ -1,17 +1,16 @@
-From: "zedseven" <zedseven@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] endlines: init at 1.9.2
-Date: Fri, 08 Dec 2023 14:06:45 +0000
-Message-ID: <271173.c1847222878@nixpkgs.nixlore.dev>
-In-Reply-To: <271173@nixpkgs.nixlore.dev>
-References: <271173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix.nix: Support new Nix 2.20 command syntax
+Date: Fri, 08 Dec 2023 15:25:13 +0000
+Message-ID: <271423.c1847370395@nixpkgs.nixlore.dev>
+In-Reply-To: <271423@nixpkgs.nixlore.dev>
+References: <271423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271173#issuecomment-1847222878
-X-GitHub-Login: zedseven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271423#issuecomment-1847370395
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is anything else required to be able to merge this?
-
-All checks have passed and it's been reviewed by two reviewers.
+Successfully created backport PR for `release-23.05`:
+- #272935

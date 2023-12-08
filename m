@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: 0.3.3 -> 0.4.1
-Date: Fri, 08 Dec 2023 13:22:35 +0000
-Message-ID: <272899.rc1420433665@nixpkgs.nixlore.dev>
-In-Reply-To: <272899.rc1420428244@nixpkgs.nixlore.dev>
-References: <272899@nixpkgs.nixlore.dev> <272899.rc1420428244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libva-utils: 2.20.0 -> 2.20.1
+Date: Fri, 08 Dec 2023 13:23:25 +0000
+Message-ID: <272869.r1772333001@nixpkgs.nixlore.dev>
+In-Reply-To: <272869@nixpkgs.nixlore.dev>
+References: <272869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272899#discussion_r1420433665
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272869#pullrequestreview-1772333001
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mission-center/default.nix b/pkgs/applications/misc/mission-center/default.nix
-> @@ -104,14 +106,11 @@ stdenv.mkDerivation rec {
->    ];
->  
->    postPatch = ''
+Approved.
 
-That was quick !
-Works fine :)
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

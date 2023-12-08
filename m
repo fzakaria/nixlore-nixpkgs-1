@@ -1,17 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "emacs: set 29 as default version and remove 28"
-Date: Fri, 08 Dec 2023 12:26:48 +0000
-Message-ID: <272785.c1847086138@nixpkgs.nixlore.dev>
-In-Reply-To: <272785@nixpkgs.nixlore.dev>
-References: <272785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cyclonedx: 0.3.8 -> 0.4.1
+Date: Fri, 08 Dec 2023 12:28:24 +0000
+Message-ID: <272894.c1847087986@nixpkgs.nixlore.dev>
+In-Reply-To: <272894@nixpkgs.nixlore.dev>
+References: <272894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272785#issuecomment-1847086138
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272894#issuecomment-1847087986
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If the rebuilds of its reverse dependencies are so cheap, why not make them preferLocalBuild?
+Result of `nixpkgs-review pr 272894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can this be done on CI? If yes, then fine.
+  1 package built:
+
+- cargo-cyclonedx

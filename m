@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/guix: fix user activation script
-Date: Fri, 08 Dec 2023 15:01:27 +0000
-Message-ID: <272893.c1847333178@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2023 15:01:31 +0000
+Message-ID: <272893.c1847333272@nixpkgs.nixlore.dev>
 In-Reply-To: <272893@nixpkgs.nixlore.dev>
 References: <272893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272893#issuecomment-1847333178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272893#issuecomment-1847333272
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

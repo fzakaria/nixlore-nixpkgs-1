@@ -1,30 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apktool: add changelog to meta
-Date: Fri, 08 Dec 2023 10:30:06 +0000
-Message-ID: <272867.patch.722357216e30@nixpkgs.nixlore.dev>
-In-Reply-To: <272867@nixpkgs.nixlore.dev>
-References: <272867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: better advice when default version is missing
+Date: Fri, 08 Dec 2023 10:31:14 +0000
+Message-ID: <272834.c1846929710@nixpkgs.nixlore.dev>
+In-Reply-To: <272834@nixpkgs.nixlore.dev>
+References: <272834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272867/commits/722357216e30d49b4f682bc697725b75d0857103
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272834#issuecomment-1846929710
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/apktool/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
+and getting notifications for everything in this pull request. Unfortunately, they
+cannot be automatically unsubscribed from the issue (removing review request does not
+unsubscribe), therefore development cannot continue in this pull request anymore.
 
-diff --git a/pkgs/development/tools/apktool/default.nix b/pkgs/development/tools/apktool/default.nix
-index 8ba23227888b..e6b62a8e8417 100644
---- a/pkgs/development/tools/apktool/default.nix
-+++ b/pkgs/development/tools/apktool/default.nix
-@@ -36,6 +36,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A tool for reverse engineering Android apk files";
-     homepage = "https://ibotpeaches.github.io/Apktool/";
-+    changelog = "https://github.com/iBotPeaches/Apktool/releases/tag/v${version}";
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-     license = licenses.asl20;
-     maintainers = with maintainers; [ offline ];
+Please open a new pull request with your changes, link back to this one and ping the
+people actually involved in here over there.
+
+In order to avoid this in the future, there are instructions for how to properly
+rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
+Setting your pull request to draft prior to rebasing is strongly recommended.
+In draft status, you can preview the list of people that are about to be requested
+for review, which allows you to sidestep this issue.
+This is not a bulletproof method though, as OfBorg still does review requests even on draft PRs.

@@ -1,20 +1,19 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "sochotnicky" <sochotnicky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] {tor,mullvad}-browser: add missing libGL required for wayland
-Date: Fri, 08 Dec 2023 11:42:16 +0000
-Message-ID: <272885.c1847036419@nixpkgs.nixlore.dev>
-In-Reply-To: <272885@nixpkgs.nixlore.dev>
-References: <272885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic: 0.8.0 -> 0.8.1
+Date: Fri, 08 Dec 2023 11:42:59 +0000
+Message-ID: <272582.r1772178468@nixpkgs.nixlore.dev>
+In-Reply-To: <272582@nixpkgs.nixlore.dev>
+References: <272582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272885#issuecomment-1847036419
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272582#pullrequestreview-1772178468
+X-GitHub-Login: sochotnicky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272885` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Ran nixpkgs-review, both wayland & X11 versions work. Icon is now also showing up as expected.
 
-- mullvad-browser
-- tor-browser-bundle-bin
+Reviewed-by: sochotnicky <sochotnicky@users.noreply.github.com>

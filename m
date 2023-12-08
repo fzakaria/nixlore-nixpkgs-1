@@ -1,40 +1,36 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/51] terraform-providers.acme: 2.18.0 -> 2.19.0
-Date: Fri, 08 Dec 2023 02:47:14 +0000
-Message-ID: <272814.patch.ef9e0285a94a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/51] terraform-providers.bigip: 1.20.0 -> 1.20.1
+Date: Fri, 08 Dec 2023 02:47:15 +0000
+Message-ID: <272814.patch.bfe1427558da@nixpkgs.nixlore.dev>
 In-Reply-To: <272814@nixpkgs.nixlore.dev>
 References: <272814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272814/commits/ef9e0285a94a2d6adb5f99af75af5fb5dcbb8bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272814/commits/bfe1427558da6c0e87147cb97743cb8b197840b6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 610f97a5403d..9a48443add86 100644
+index 9a48443add86..04632488b088 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -9,14 +9,14 @@
+@@ -163,11 +163,11 @@
      "vendorHash": null
    },
-   "acme": {
--    "hash": "sha256-Yw+mkmRmetNKQhS5jpJ946ISj6Ga+G6hFArT0iVWNJ0=",
-+    "hash": "sha256-hDZY+AY+MRHNbceVdAzLso9isUo/6/qTCk9hSZLBd2g=",
-     "homepage": "https://registry.terraform.io/providers/vancluever/acme",
-     "owner": "vancluever",
-     "proxyVendor": true,
-     "repo": "terraform-provider-acme",
--    "rev": "v2.18.0",
-+    "rev": "v2.19.0",
+   "bigip": {
+-    "hash": "sha256-eiwnIsGVGrOxSwrZj+UAq5sl2w2eT6tDCVQSnMBc/lk=",
++    "hash": "sha256-IfUMVksaXCzQD05khAY6s0qbAPd79omIzq6FCcMMjpg=",
+     "homepage": "https://registry.terraform.io/providers/F5Networks/bigip",
+     "owner": "F5Networks",
+     "repo": "terraform-provider-bigip",
+-    "rev": "v1.20.0",
++    "rev": "v1.20.1",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-xpcloyR34rkarjJM2PWiLzFaJCpXWqPCP49Pmnk29nY="
-+    "vendorHash": "sha256-1OfGAuzd+rLAgLmzzkm3Biru0vb/xd3C5DJQcXwdlME="
+     "vendorHash": null
    },
-   "age": {
-     "hash": "sha256-bJrzjvkrCX93bNqCA+FdRibHnAw6cb61StqtwUY5ok4=",

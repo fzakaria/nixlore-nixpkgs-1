@@ -1,36 +1,49 @@
-From: "toonn" <toonn@toonn.io>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] darwin."10.13.6".xnu: Drop redundant substitutes
-Date: Fri, 08 Dec 2023 22:31:24 +0000
-Message-ID: <273016.patch.1f7fee580fb3@nixpkgs.nixlore.dev>
-In-Reply-To: <273016@nixpkgs.nixlore.dev>
-References: <273016@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/40] Introduce 10.13 Libsystem
+Date: Fri, 08 Dec 2023 22:33:26 +0000
+Message-ID: <273017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273016/commits/1f7fee580fb34719c798a1ff38099c346ee52750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: paparodeo <170618376+paparodeo@users.noreply.github.com>
----
- .../darwin/apple-source-releases/xnu/10.13.6.nix            | 6 ------
- 1 file changed, 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix
-index d34532118933..ab3b5739423a 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/xnu/10.13.6.nix
-@@ -32,12 +32,6 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
-     substituteInPlace makedefs/MakeInc.top \
-       --replace-fail "MEMORY_SIZE := " 'MEMORY_SIZE := 1073741824 # '
- 
--    substituteInPlace libkern/kxld/Makefile \
--      --replace-fail "-Werror " ""
--
--    substituteInPlace SETUP/kextsymboltool/Makefile \
--      --replace-fail "-lstdc++" "-lc++ -lc++abi"
--
-     substituteInPlace libsyscall/xcodescripts/mach_install_mig.sh \
-       --replace-fail "/usr/include" "/include" \
-       --replace-fail 'MIG=`' "# " \
+Update the header list according to new and dropped headers.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273017
+base-commit: db091571fe083f5428bc310a7ac44b18cb15b0b5

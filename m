@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomnatong: init at 5.07
-Date: Fri, 08 Dec 2023 09:25:42 +0000
-Message-ID: <269224.rc1420165989@nixpkgs.nixlore.dev>
-In-Reply-To: <269224.rc1412766036@nixpkgs.nixlore.dev>
-References: <269224@nixpkgs.nixlore.dev> <269224.rc1412766036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.qiskit-terra: fix cargo deps hash
+Date: Fri, 08 Dec 2023 10:50:51 +0000
+Message-ID: <269188.merged.1702032651@nixpkgs.nixlore.dev>
+In-Reply-To: <269188@nixpkgs.nixlore.dev>
+References: <269188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269224#discussion_r1420165989
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269188
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nomnatong/package.nix b/pkgs/by-name/no/nomnatong/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  ];
-> +
-> +  sourceRoot = ".";
-> +
-> +  dontUnpack = true;
-> +
-> +  postInstall = ''
-> +    for i in ''${srcs[@]}; do
-
-with `__structuredAttrs` it would be correct ;)
+Merged into master as 9a36592ee682ba6072a56592914ce05c4ccbce49.

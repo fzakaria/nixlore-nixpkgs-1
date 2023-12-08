@@ -1,36 +1,37 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] darwin."10.13.6".launchd: Introduce 842.92.1 from macOS 10.9.2
-Date: Fri, 08 Dec 2023 22:25:34 +0000
-Message-ID: <273011.patch.89b95af87047@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] darwin."10.13.6".launchd: Adopt
+Date: Fri, 08 Dec 2023 22:25:35 +0000
+Message-ID: <273011.patch.f27e3d2f1e80@nixpkgs.nixlore.dev>
 In-Reply-To: <273011@nixpkgs.nixlore.dev>
 References: <273011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273011/commits/89b95af8704774fa332134c5a70cb3ddb4c82d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273011/commits/f27e3d2f1e8095943648d8820901782f03e6761c
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apple hasn't released launchd since this version of macOS so we have
-nothing more recent to depend on.
 ---
- pkgs/os-specific/darwin/apple-source-releases/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../darwin/apple-source-releases/launchd/default.nix        | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index 4c233b2c5f69..b4b2b782d385 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -335,5 +335,10 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
-                                      # rather than previous versions.
-                       { }."${namePath}" or namePath;
-                  in import ./macos-10.13.6.nix
--                      { applePackage' = applePackageMapping; };
-+                      { applePackage' = applePackageMapping; }
-+                 // { launchd = applePackageMapping
-+                        "launchd" "842.92.1" "macos-10.9.2"
-+                        "sha256-dmV0UK7hG9wvTr+F4Z47nCFXcVZCV+cQ46WbE0DBtJs="
-+                        {};
-+                    };
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/launchd/default.nix b/pkgs/os-specific/darwin/apple-source-releases/launchd/default.nix
+index 67e051d56853..0ea2351084f7 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/launchd/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/launchd/default.nix
+@@ -1,4 +1,4 @@
+-{ appleDerivation', stdenvNoCC }:
++{ lib, appleDerivation', stdenvNoCC }:
+ 
+ appleDerivation' stdenvNoCC {
+   # No clue why the same file has two different names. Ask Apple!
+@@ -23,4 +23,8 @@ appleDerivation' stdenvNoCC {
+     vproc_internal.h
+     vproc_priv.h
+   '';
++
++  meta = {
++    maintainers = with lib.maintainers; [ toonn ];
++  };
  }

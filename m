@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] emacs: set 29 as default version and remove 28
-Date: Fri, 08 Dec 2023 07:13:50 +0000
-Message-ID: <272822.c1846667652@nixpkgs.nixlore.dev>
-In-Reply-To: <272822@nixpkgs.nixlore.dev>
-References: <272822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snac2: 2.42 -> 2.43
+Date: Fri, 08 Dec 2023 07:13:52 +0000
+Message-ID: <272712.r1771674733@nixpkgs.nixlore.dev>
+In-Reply-To: <272712@nixpkgs.nixlore.dev>
+References: <272712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272822#issuecomment-1846667652
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272712#pullrequestreview-1771674733
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm OK with keeping it in `staging-next` as a compromise (it comes earlier to master than staging).  The last eval already contains the change due to getting merges from master.  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

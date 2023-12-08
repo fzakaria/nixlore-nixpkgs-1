@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/51] terraform-providers.spotinst: 1.149.0 -> 1.151.1
-Date: Fri, 08 Dec 2023 02:47:49 +0000
-Message-ID: <272814.patch.e4b88c6bfcc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/51] terraform-providers.snowflake: 0.75.0 -> 0.77.0
+Date: Fri, 08 Dec 2023 02:47:50 +0000
+Message-ID: <272814.patch.4b63e3d3bd27@nixpkgs.nixlore.dev>
 In-Reply-To: <272814@nixpkgs.nixlore.dev>
 References: <272814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272814/commits/e4b88c6bfcc46457be726d86f95d815a76e961e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272814/commits/4b63e3d3bd2723ec71844b9ad1fb3b3b858fd6b3
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 1aa2be0693be..53d67827efd0 100644
+index 53d67827efd0..b5ff23f4ca2b 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1089,13 +1089,13 @@
-     "vendorHash": "sha256-8W1PK4T98iK1N6EB6AVjvr1P9Ja51+kSOmYAEosxrh8="
+@@ -1071,13 +1071,13 @@
+     "vendorHash": null
    },
-   "spotinst": {
--    "hash": "sha256-mYLIOnWI1yzfmuKikDib4PIDLJulGBqvo2OkGmUt7fw=",
-+    "hash": "sha256-NSbMR8wkiAYC0KiCukEnKG7nIye4KMzpIIYnnwEh6jY=",
-     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
-     "owner": "spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.149.0",
-+    "rev": "v1.151.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-6UUXMcfyIiZWc7HSy3P8gc7i1L9cVjifwREfmw05Qco="
-+    "vendorHash": "sha256-TDOgH9G6Hr3+mwL5JhAlcbsV3auzyJTu9qgV0s9AArE="
+   "snowflake": {
+-    "hash": "sha256-O5Nt+CcVppo5w4gD+NQ/XrRbkJicIzQrh5gffjPNvvw=",
++    "hash": "sha256-Fox0BkmyRgAon0NH2HG50XqLRFUHwu6rnVrBwE11QqQ=",
+     "homepage": "https://registry.terraform.io/providers/Snowflake-Labs/snowflake",
+     "owner": "Snowflake-Labs",
+     "repo": "terraform-provider-snowflake",
+-    "rev": "v0.75.0",
++    "rev": "v0.77.0",
+     "spdx": "MIT",
+-    "vendorHash": "sha256-VD3zXfaa2fmq85a/k7LPbDVS1gA5xHC2F3Ojqpmt8MI="
++    "vendorHash": "sha256-iSSy6N7YwE76AmJ7s1nA/EBTdFAvA7G4rfl6Pc2QBSI="
    },
-   "stackpath": {
-     "hash": "sha256-aCaoRxlV/UxYobHC5OqFO8nt9oQgyug1AuJffhnwauc=",
+   "sops": {
+     "hash": "sha256-ZastswL5AVurQY3xn6yx3M1BMvQ9RjfcZdXX0S/oZqw=",

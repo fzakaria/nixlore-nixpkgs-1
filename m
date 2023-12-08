@@ -1,52 +1,65 @@
-From: "trevorriles" <trevorriles@users.noreply.github.com>
+From: "Trevor Riles" <trevor@trevorriles.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ceph: fix modprobe error when mounting cephfs
-Date: Fri, 08 Dec 2023 22:46:33 +0000
-Message-ID: <273025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ceph: fix modprobe error when mounting cephfs
+Date: Fri, 08 Dec 2023 22:46:34 +0000
+Message-ID: <273025.patch.108070b21e79@nixpkgs.nixlore.dev>
+In-Reply-To: <273025@nixpkgs.nixlore.dev>
+References: <273025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273025/commits/108070b21e79bb47e98278ec22c4c5aebed75957
 X-GitHub-Login: trevorriles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes bug where the `modprobe` binary is not available in mount(8) because of the SUID wrapper.
+Fixes bug where the `modprobe` binary is not available in mount(8)
+because of the SUID wrapper.
 
 More info in the discource thread:
 https://discourse.nixos.org/t/while-mounting-ceph-filesystem-got-a-modprobe-not-found/23465
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/ceph/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273025
-base-commit: a87dd3d3d9ea483ccddc51ffc300ef0f336e2b96
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index 241bf71985a0..087a3265087e 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -26,10 +26,12 @@
+ , cryptsetup
+ , cunit
+ , doxygen
++, gnugrep
+ , gperf
+ , graphviz
+ , gtest
+ , icu
++, kmod
+ , libcap
+ , libcap_ng
+ , libnl
+@@ -250,9 +252,11 @@ in rec {
+       ceph-python-env
+       cryptsetup
+       cunit
++      gnugrep
+       gperf
+       gtest
+       icu
++      kmod
+       libcap
+       libnl
+       libxml2
+@@ -295,9 +299,9 @@ in rec {
+     pythonPath = [ ceph-python-env "${placeholder "out"}/${ceph-python-env.sitePackages}" ];
+ 
+     preConfigure =''
+-      substituteInPlace src/common/module.c --replace "/sbin/modinfo"  "modinfo"
+-      substituteInPlace src/common/module.c --replace "/sbin/modprobe" "modprobe"
+-      substituteInPlace src/common/module.c --replace "/bin/grep" "grep"
++      substituteInPlace src/common/module.c --replace "/sbin/modinfo"  "${kmod}/bin/modinfo"
++      substituteInPlace src/common/module.c --replace "/sbin/modprobe" "${kmod}/bin/modprobe"
++      substituteInPlace src/common/module.c --replace "/bin/grep" "${gnugrep}/bin/grep"
+ 
+       # install target needs to be in PYTHONPATH for "*.pth support" check to succeed
+       # set PYTHONPATH, so the build system doesn't silently skip installing ceph-volume and others

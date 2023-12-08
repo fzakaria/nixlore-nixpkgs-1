@@ -1,47 +1,91 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wg-access-server: init at 0.12.1
-Date: Fri, 08 Dec 2023 12:20:51 +0000
-Message-ID: <272895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wg-access-server: init at 0.12.1
+Date: Fri, 08 Dec 2023 12:20:52 +0000
+Message-ID: <272895.patch.28106064d742@nixpkgs.nixlore.dev>
+In-Reply-To: <272895@nixpkgs.nixlore.dev>
+References: <272895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895/commits/28106064d742529bc355b5329c1bc9c5bf8649ad
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wg/wg-access-server/package.nix | 66 ++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/wg/wg-access-server/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272895
-base-commit: 2afc5f70016d7cbbadf55206b399827b5d801359
+diff --git a/pkgs/by-name/wg/wg-access-server/package.nix b/pkgs/by-name/wg/wg-access-server/package.nix
+new file mode 100644
+index 000000000000..f5647c581978
+--- /dev/null
++++ b/pkgs/by-name/wg/wg-access-server/package.nix
+@@ -0,0 +1,66 @@
++{ lib
++, buildGoModule
++, buildNpmPackage
++, fetchFromGitHub
++, makeWrapper
++, iptables
++}:
++
++buildGoModule rec {
++  pname = "wg-access-server";
++  version = "0.12.1";
++
++  src = fetchFromGitHub {
++    owner = "freifunkMUC";
++    repo = "wg-access-server";
++    rev = "v${version}";
++    hash = "sha256-AhFqEmHrx9MCdjnB/YA3qU7KsaMyLO+vo53VWUrcL8I=";
++  };
++
++  proxyVendor = true; # darwin/linux hash mismatch
++  vendorHash = "sha256-YwFq0KxUctU3ElZBo/b68pyp4lJnFGL9ClKIwUzdngM=";
++
++  CGO_ENABLED = 1;
++
++  ldflags = [ "-s" "-w" ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  checkFlags = [ "-skip=TestDNSProxy_ServeDNS" ];
++
++  ui = buildNpmPackage {
++    inherit version src;
++    pname = "wg-access-server-ui";
++
++    npmDepsHash = "sha256-04AkSDSKsr20Jbx5BJy36f8kWNlzzplu/xnoDTkU8OQ=";
++
++    sourceRoot = "${src.name}/website";
++
++    installPhase = ''
++      mv build $out
++    '';
++  };
++
++  postPatch = ''
++    substituteInPlace internal/services/website_router.go \
++        --replace-fail 'website/build' "${ui}"
++  '';
++
++  preBuild = ''
++    VERSION=v${version} go generate buildinfo/buildinfo.go
++  '';
++
++  postInstall = ''
++    mkdir -p $out/
++    wrapProgram  $out/bin/wg-access-server \
++      --prefix PATH : ${lib.makeBinPath [ iptables ]}
++  '';
++
++  meta = with lib; {
++    description = "An all-in-one WireGuard VPN solution with a web ui for connecting devices";
++    homepage = "https://github.com/freifunkMUC/wg-access-server";
++    license = licenses.mit;
++    maintainers = with maintainers; [ xanderio ];
++    mainProgram = "wg-access-server";
++  };
++}

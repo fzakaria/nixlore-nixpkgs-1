@@ -1,31 +1,38 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] `lib.lists.sortOn`: init
+Subject: Re: [PATCH 0/1] pint: init at 0.51.0
 Date: Fri, 08 Dec 2023 21:05:18 +0000
-Message-ID: <272744.rc1421026042@nixpkgs.nixlore.dev>
-In-Reply-To: <272744.patch.50793752a71b@nixpkgs.nixlore.dev>
-References: <272744@nixpkgs.nixlore.dev> <272744.patch.50793752a71b@nixpkgs.nixlore.dev>
+Message-ID: <272939.rc1421026043@nixpkgs.nixlore.dev>
+In-Reply-To: <272939.patch.3b9470078c77@nixpkgs.nixlore.dev>
+References: <272939@nixpkgs.nixlore.dev> <272939.patch.3b9470078c77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272744#discussion_r1421026042
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272939#discussion_r1421026043
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -612,6 +619,45 @@ rec {
+> diff --git a/pkgs/by-name/pi/pint/package.nix b/pkgs/by-name/pi/pint/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  /*
-> +    Sort a list based on the default comparison of a derived property `b`.
+> +  subPackages = [ "cmd/pint" ];
 > +
-> +    The items are returned in `b`-increasing order.
-> +
-> +    **Performance**:
-> +
-> +    Besides convenience, the passed function `f` is only evaluated once per item,
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X=main.version=${version}"
+> +    "-X=main.commit=${src.rev}"
+> +  ];
 
 ```suggestion
-    The passed function `f` is only evaluated once per item,
-```
 
-The "besides convenience" is confusing, not sure what you mean by it :thinking:
+  CGO_ENABLED = 0;
+  
+  ldflags = [
+    "-s"
+    "-w"
+    "-buildid="
+    "-X=main.version=${version}"
+    "-X=main.commit=${src.rev}"
+  ];
+```

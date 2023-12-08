@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wakapi: 2.9.2 -> 2.10.0
-Date: Fri, 08 Dec 2023 11:53:22 +0000
-Message-ID: <272888.patch.2eba918af35c@nixpkgs.nixlore.dev>
-In-Reply-To: <272888@nixpkgs.nixlore.dev>
-References: <272888@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-23.11]_coqPackages.coq-ext-lib:_0?= =?utf-8?q?.11.8_=E2=86=92_0.12.0?=
+Date: Fri, 08 Dec 2023 11:57:13 +0000
+Message-ID: <272889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272888/commits/2eba918af35c7e3a2d4c8470b266221a16813c45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272889
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wakapi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #272216.
 
-diff --git a/pkgs/tools/misc/wakapi/default.nix b/pkgs/tools/misc/wakapi/default.nix
-index 9cf4efb0df33..954924c3ca22 100644
---- a/pkgs/tools/misc/wakapi/default.nix
-+++ b/pkgs/tools/misc/wakapi/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "wakapi";
--  version = "2.9.2";
-+  version = "2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "muety";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-BRIcStqRzwoFG9HkWBpfumeCzbrSI0Hg//a0iDQtNw8=";
-+    sha256 = "sha256-CyMzhEKaTiLODjXbHqkqEJNeCsssCjmdVOzg3vXVjJY=";
-   };
- 
--  vendorHash = "sha256-SqkE4vTT+QoLhKrQcGa2L5WmD+fCX7vli4FjgwLnqjg=";
-+  vendorHash = "sha256-+FYeaIQXHZyrik/9OICl2zk+OA8X9bry7JCQbdf9QGs=";
- 
-   # Not a go module required by the project, contains development utilities
-   excludedPackages = [ "scripts" ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272889
+base-commit: 9ca3b099d8140a400f44a160261f2ad03322804c

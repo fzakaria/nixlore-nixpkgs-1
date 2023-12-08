@@ -1,68 +1,84 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] darwin."10.13.6": Override the scope
-Date: Fri, 08 Dec 2023 22:27:52 +0000
-Message-ID: <273013.patch.fd2ece5c4e1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] darwin."10.13.6".libdispatch: Drop private headers
+Date: Fri, 08 Dec 2023 22:27:53 +0000
+Message-ID: <273013.patch.48ed9c52e708@nixpkgs.nixlore.dev>
 In-Reply-To: <273013@nixpkgs.nixlore.dev>
 References: <273013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273013/commits/fd2ece5c4e1c2567f95b69020fa9f97c2656d196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273013/commits/48ed9c52e708916d42268b99f3aa3326f65e882e
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Releases with dependencies on other releases, e.g., libresolv depends on
-Libinfo, mDNSResponder and configdHeaders, were getting those releases
-from pkgs.darwin rather than pkgs.darwin."10.13.6". By making the scope
-of callPackage overridable we can manipulate which packages are used to
-supply dependencies.
+These are not part of the SDK so we shouldn't need them in general.
+
+TODO: Evaluate whether CF still needs these and add a privateHeaders
+      output.
 ---
- .../darwin/apple-source-releases/default.nix  | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ .../darwin/apple-source-releases/default.nix  |  4 +-
+ .../libdispatch/10.13.6.nix                   | 39 +++++++++++++++++++
+ 2 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/darwin/apple-source-releases/libdispatch/10.13.6.nix
 
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index e96a81d19339..4c233b2c5f69 100644
+index 4c233b2c5f69..df256b3cc493 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
 +++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -221,14 +221,20 @@ let
-   macosPackages_11_0_1 = import ./macos-11.0.1.nix { inherit applePackage'; };
-   developerToolsPackages_11_3_1 = import ./developer-tools-11.3.1.nix { inherit applePackage'; };
- 
--  applePackage' = namePath: version: sdkName: sha256:
-+  applePackage'' = extra: namePath: version: sdkName: sha256:
-     let
-       pname = builtins.head (lib.splitString "/" namePath);
-       appleDerivation' = stdenv: appleDerivation'' stdenv pname version sdkName sha256;
-       appleDerivation = appleDerivation' stdenv;
--      callPackage = self.newScope { inherit appleDerivation' appleDerivation; python3 = pkgs.buildPackages.python3Minimal; };
-+      callPackage = self.newScope
-+        ({ inherit appleDerivation' appleDerivation;
-+           python3 = pkgs.buildPackages.python3Minimal;
-+         } // extra
-+        );
-     in callPackage (./. + "/${namePath}");
- 
-+  applePackage' = applePackage'' {};
-+
-   applePackage = namePath: sdkName: sha256: let
-     pname = builtins.head (lib.splitString "/" namePath);
-     version = versions.${sdkName}.${pname};
-@@ -324,13 +330,10 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
- 
-     # To enable splitting up the SDK bump into reviewable chunks before
-     # switching to it wholesale.
--    "10.13.6" = let applePackageMapping = namePath: version: sdkName: sha256:
--                      applePackage' ( { }."${namePath}"
--                                      or namePath
--                                    )
--                                    version
--                                    sdkName
--                                    sha256;
-+    "10.13.6" = let applePackageMapping = namePath: applePackage''
-+                      self."10.13.6" # Have packages depend on each other
-+                                     # rather than previous versions.
-+                      { }."${namePath}" or namePath;
+@@ -333,7 +333,9 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
+     "10.13.6" = let applePackageMapping = namePath: applePackage''
+                       self."10.13.6" # Have packages depend on each other
+                                      # rather than previous versions.
+-                      { }."${namePath}" or namePath;
++                      { libdispatch = "libdispatch/10.13.6.nix";
++                      }."${namePath}"
++                      or namePath;
                   in import ./macos-10.13.6.nix
                        { applePackage' = applePackageMapping; };
  }
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libdispatch/10.13.6.nix b/pkgs/os-specific/darwin/apple-source-releases/libdispatch/10.13.6.nix
+new file mode 100644
+index 000000000000..7f09e19f4cf7
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-source-releases/libdispatch/10.13.6.nix
+@@ -0,0 +1,39 @@
++{ appleDerivation', stdenvNoCC }:
++
++appleDerivation' stdenvNoCC {
++  dontConfigure = true;
++  dontBuild = true;
++  installPhase = ''
++    mkdir -p $out/include/dispatch $out/include/os
++
++    cp -r dispatch/*.h $out/include/dispatch
++    cp -r os/object*.h  $out/include/os
++
++    # gcc compatability. Source: https://stackoverflow.com/a/28014302/3714556
++    substituteInPlace $out/include/dispatch/object.h \
++      --replace-fail 'typedef void (^dispatch_block_t)(void);' \
++                     '#ifdef __clang__
++                      typedef void (^dispatch_block_t)(void);
++                      #else
++                      typedef void* dispatch_block_t;
++                      #endif'
++  '';
++
++  appleHeaders = ''
++    dispatch/base.h
++    dispatch/block.h
++    dispatch/data.h
++    dispatch/dispatch.h
++    dispatch/group.h
++    dispatch/introspection.h
++    dispatch/io.h
++    dispatch/object.h
++    dispatch/once.h
++    dispatch/queue.h
++    dispatch/semaphore.h
++    dispatch/source.h
++    dispatch/time.h
++    os/object.h
++    os/object_private.h
++  '';
++}

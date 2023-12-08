@@ -1,19 +1,19 @@
-From: "ear7h" <ear7h@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkg-config for libraw asks for libstdc++ on darwin
-Date: Fri, 08 Dec 2023 13:32:33 +0000
-Message-ID: <272906.c1847171993@nixpkgs.nixlore.dev>
-In-Reply-To: <272906@nixpkgs.nixlore.dev>
-References: <272906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-center: 0.3.3 -> 0.4.1
+Date: Fri, 08 Dec 2023 13:33:19 +0000
+Message-ID: <272899.c1847172915@nixpkgs.nixlore.dev>
+In-Reply-To: <272899@nixpkgs.nixlore.dev>
+References: <272899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272906#issuecomment-1847171993
-X-GitHub-Login: ear7h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272899#issuecomment-1847172915
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My workaround for this is to add `gcc.cc.lib` in `buildInputs` or `nix-shell` command:
+Result of `nixpkgs-review pr 272899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-nix-shell -p pkg-config libraw gcc.cc.lib
-```
+  1 package built:
+
+- mission-center

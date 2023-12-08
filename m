@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/syncthing: respect the dataDir option"
-Date: Fri, 08 Dec 2023 09:40:05 +0000
-Message-ID: <272850.c1846863513@nixpkgs.nixlore.dev>
-In-Reply-To: <272850@nixpkgs.nixlore.dev>
-References: <272850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.29.0 -> 1.31.0
+Date: Fri, 08 Dec 2023 09:42:35 +0000
+Message-ID: <272756.merged.1702028555@nixpkgs.nixlore.dev>
+In-Reply-To: <272756@nixpkgs.nixlore.dev>
+References: <272756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272850#issuecomment-1846863513
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272756
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think implementing the suggested change is more feasible than reverting the previous one, waiting the revert PR (this one) to be merged, then creating a new PR to guard the breaking change behind a `stateVersion` comparison.
+Merged into master as 0c4e2b66480003a5287a832137265f7fee1c5f4f.

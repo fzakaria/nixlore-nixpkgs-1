@@ -1,27 +1,15 @@
-From: "chasecaleb" <chasecaleb@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sauce-connect: 4.5.4 -> 4.9.1
-Date: Fri, 08 Dec 2023 18:17:02 +0000
-Message-ID: <272774.rc1420867913@nixpkgs.nixlore.dev>
-In-Reply-To: <272774.rc1420866138@nixpkgs.nixlore.dev>
-References: <272774@nixpkgs.nixlore.dev> <272774.rc1420866138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] llvmPackages_17: init
+Date: Fri, 08 Dec 2023 18:17:32 +0000
+Message-ID: <272913.merged.1702059452@nixpkgs.nixlore.dev>
+In-Reply-To: <272913@nixpkgs.nixlore.dev>
+References: <272913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272774#discussion_r1420867913
-X-GitHub-Login: chasecaleb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272913
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sauce-connect/default.nix b/pkgs/development/tools/sauce-connect/default.nix
-> @@ -2,20 +2,24 @@
-> [...]
-> +        url = "https://saucelabs.com/downloads/sc-${version}-linux.tar.gz";
-> +        hash = "sha256-S3vzng6b0giB6Zceaxi62pQOEHysIR/vVQmswkEZ0/M=";
-> +      };
-> +      x86_64-darwin = fetchurl {
-> +        url = "https://saucelabs.com/downloads/sc-${version}-osx.zip";
-> +        hash = "sha256-6tJayqo+p7PMz8M651ikHz6tEjGjRIffOqQBchkpW5Q=";
-> +      };
-> +      aarch64-drawin = passthru.sources.x86_64-darwin;
-
-:facepalm: Thanks
+Merged into release-23.11 as ff6e38cd45dbce94416a0fd1f72916406136d399.

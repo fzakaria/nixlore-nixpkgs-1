@@ -1,49 +1,20 @@
-From: "K900" <me@0upti.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] linux-rt_6_1: 6.1.64-rt17 -> 6.1.65-rt18
-Date: Fri, 08 Dec 2023 10:36:44 +0000
-Message-ID: <272871.patch.ed45e3619715@nixpkgs.nixlore.dev>
-In-Reply-To: <272871@nixpkgs.nixlore.dev>
-References: <272871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [Backport release-23.11] Kernel updates for 2023-12-08
+Date: Fri, 08 Dec 2023 10:36:50 +0000
+Message-ID: <272872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272871/commits/ed45e3619715c11c4bbdd8ca6283c666f94e0162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272872
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a9524a1a80a2899bc91e6ff0bdfe494cc539af13)
----
- pkgs/os-specific/linux/kernel/linux-rt-6.1.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #272839.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-index 8aaf8c5ecb16..e57b2859b8cb 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "6.1.64-rt17"; # updated by ./update-rt.sh
-+  version = "6.1.65-rt18"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -18,14 +18,14 @@ in buildLinux (args // {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
--    sha256 = "1ry7dp39010hfja1wial6r6q6ilgygwm7gdz22bg4rzaycwam7b2";
-+    sha256 = "02mj394ina3npp6qqinc4pc6afp5pg1rlbjc90g4p902d29jjwj0";
-   };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "1vvn21bprsqqzmqvcmj1jx3xn1dc6kih5fib9qpcyrh0j1c7s077";
-+      sha256 = "0axy543q47xv5nsrw6prmy9dqvbp27wkn2brwygl05nl8grjvhr8";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/272872
+base-commit: 6187db40c83ed278fea784c47a62dab36077b96e

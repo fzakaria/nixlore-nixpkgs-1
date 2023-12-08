@@ -1,42 +1,39 @@
 From: "Julia DeMille" <me@jdemille.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/31] tmuxPlugins.better-mouse-mode: unstable-2021-08-02 -> unstable-2017-10-16
-Date: Fri, 08 Dec 2023 17:20:02 +0000
-Message-ID: <272954.patch.23760e0eaddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/31] tmuxPlugins.copycat: unstable-2020-01-09 -> unstable-2020-07-24
+Date: Fri, 08 Dec 2023 17:20:03 +0000
+Message-ID: <272954.patch.8f47ff877273@nixpkgs.nixlore.dev>
 In-Reply-To: <272954@nixpkgs.nixlore.dev>
 References: <272954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954/commits/23760e0eaddb317b7290cdc0b749477f1eeb4550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954/commits/8f47ff877273e4807e905f2dc812458781f1fb9b
 X-GitHub-Login: judemille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version was previously unstable-2021-08-02, despite referencing a commit
-made 2017-10-16. That commit is still latest, so the version has been
-updated to unstable-2017-10-16.
-
 Signed-off-by: Julia DeMille <me@jdemille.com>
 ---
- pkgs/misc/tmux-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/tmux-plugins/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 820a985c0eb3..774b302b944a 100644
+index 774b302b944a..1389ed241b44 100644
 --- a/pkgs/misc/tmux-plugins/default.nix
 +++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -65,12 +65,12 @@ in rec {
+@@ -165,12 +165,12 @@ in rec {
  
-   better-mouse-mode = mkTmuxPlugin {
-     pluginName = "better-mouse-mode";
--    version = "unstable-2021-08-02";
-+    version = "unstable-2017-10-16";
+   copycat = mkTmuxPlugin {
+     pluginName = "copycat";
+-    version = "unstable-2020-01-09";
++    version = "unstable-2020-07-24";
      src = fetchFromGitHub {
-       owner = "NHDaly";
-       repo = "tmux-better-mouse-mode";
-       rev = "aa59077c635ab21b251bd8cb4dc24c415e64a58e";
--      sha256 = "06346ih3hzwszhkj25g4xv5av7292s6sdbrdpx39p0n3kgf5mwww";
-+      hash = "sha256-nPNa3JvDgptGvy2vpo0WSZytyu7kFSEn/Jp/OGA0ZBg=";
+       owner = "tmux-plugins";
+       repo = "tmux-copycat";
+-      rev = "77ca3aab2aed8ede3e2b941079b1c92dd221cf5f";
+-      sha256 = "1bchwzhai8k5rk32n4lrmh56rw944jqxr8imjk74hyaa7bbn81ds";
++      rev = "d7f7e6c1de0bc0d6915f4beea5be6a8a42045c09";
++      hash = "sha256-2dMu/kbKLI/+kO05+qmeuJtAvvO7k9SSF+o2MHNllFk=";
      };
-     rtpFilePath = "scroll_copy_mode.tmux";
-     meta = {
+   };
+ 

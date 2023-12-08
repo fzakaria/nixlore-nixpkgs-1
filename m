@@ -1,37 +1,49 @@
-From: "toonn" <toonn@toonn.io>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] darwin."10.13.6".Libm: Adopt
-Date: Fri, 08 Dec 2023 22:28:54 +0000
-Message-ID: <273014.patch.2111dfec11e3@nixpkgs.nixlore.dev>
-In-Reply-To: <273014@nixpkgs.nixlore.dev>
-References: <273014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Introduce 10.13 libplatform
+Date: Fri, 08 Dec 2023 22:29:37 +0000
+Message-ID: <273015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273014/commits/2111dfec11e350483a381299cb5df06f5cfb6cf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273015
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../darwin/apple-source-releases/Libm/default.nix           | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libm/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libm/default.nix
-index 931bebeae5dd..e1d88a2b3084 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/Libm/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/Libm/default.nix
-@@ -1,4 +1,4 @@
--{ appleDerivation', stdenvNoCC }:
-+{ lib, appleDerivation', stdenvNoCC }:
- 
- appleDerivation' stdenvNoCC {
-   patches = [
-@@ -15,4 +15,8 @@ appleDerivation' stdenvNoCC {
-     cp Source/Intel/fenv.h $out/include
-     cp Source/complex.h    $out/include
-   '';
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [ toonn ];
-+  };
- }
+Missing some headers but they aren't in the SDK either.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273015
+base-commit: 5c954f70b7058c2f11edec1c96713d0f683b3d1c

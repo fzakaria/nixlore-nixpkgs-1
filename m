@@ -1,28 +1,29 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netlify-cli: Set meta.mainProgram
-Date: Fri, 08 Dec 2023 18:56:23 +0000
-Message-ID: <272976.patch.f58acfc56c54@nixpkgs.nixlore.dev>
-In-Reply-To: <272976@nixpkgs.nixlore.dev>
-References: <272976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: 0.28.0 -> 0.29.1
+Date: Fri, 08 Dec 2023 19:05:02 +0000
+Message-ID: <272951.rc1420910635@nixpkgs.nixlore.dev>
+In-Reply-To: <272951.patch.c2bb5fcd30b0@nixpkgs.nixlore.dev>
+References: <272951@nixpkgs.nixlore.dev> <272951.patch.c2bb5fcd30b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272976/commits/f58acfc56c5454450ac7233869f183e7a32c22f3
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272951#discussion_r1420910635
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/netlify-cli/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
+> @@ -20,15 +20,15 @@
+> [...]
+>    disabled = !stdenv.isLinux;
+>  
+>    src = fetchFromGitHub {
+>      owner = "iovisor";
+>      repo = "bcc";
+>      rev = "v${version}";
+> -    sha256 = "sha256-+ecSaVroDC2bWbio4JsuwEvHQdCMpxLt7hIkeREMJs8=";
+> +    sha256 = "sha256-+HYCweAI5axx0ZNFd/jLRXkUinRLDmKWMpLTk7FrEe0=";
 
-diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
-index f6f403a66d6e..d5b06686a88d 100644
---- a/pkgs/development/web/netlify-cli/default.nix
-+++ b/pkgs/development/web/netlify-cli/default.nix
-@@ -14,4 +14,5 @@ in
-     reconstructLock = true;
-     passthru.tests.test = callPackage ./test.nix { };
-     meta.maintainers = with lib.maintainers; [ roberth ];
-+    meta.mainProgram = "netlify";
-   }
+```suggestion
+    hash = "sha256-+HYCweAI5axx0ZNFd/jLRXkUinRLDmKWMpLTk7FrEe0=";
+```

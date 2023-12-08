@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.nengo: 3.2.0 -> 4.0.0
-Date: Fri, 08 Dec 2023 17:51:36 +0000
-Message-ID: <268243.closed.1702057896@nixpkgs.nixlore.dev>
-In-Reply-To: <268243@nixpkgs.nixlore.dev>
-References: <268243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zapzap: init at 4.5.5.2
+Date: Fri, 08 Dec 2023 19:59:59 +0000
+Message-ID: <268553.rc1420977923@nixpkgs.nixlore.dev>
+In-Reply-To: <268553.patch.4ecb17e4cf84@nixpkgs.nixlore.dev>
+References: <268553@nixpkgs.nixlore.dev> <268553.patch.4ecb17e4cf84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268243
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268553#discussion_r1420977923
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    install -Dm555 share/applications/com.rtosta.zapzap.desktop -t $out/share/applications/
+> +    install -Dm555 share/icons/com.rtosta.zapzap.svg -t $out/share/icons/hicolor/scalable/
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "WhatsApp desktop application for Linux ";
+
+```suggestion
+    description = "WhatsApp desktop application for Linux";
+```

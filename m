@@ -1,13 +1,13 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mission-center: 0.3.3 -> 0.4.1
-Date: Fri, 08 Dec 2023 13:17:34 +0000
-Message-ID: <272899.rc1420428244@nixpkgs.nixlore.dev>
-In-Reply-To: <272899.patch.c5dd7489e97f@nixpkgs.nixlore.dev>
-References: <272899@nixpkgs.nixlore.dev> <272899.patch.c5dd7489e97f@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2023 13:22:35 +0000
+Message-ID: <272899.rc1420433665@nixpkgs.nixlore.dev>
+In-Reply-To: <272899.rc1420428244@nixpkgs.nixlore.dev>
+References: <272899@nixpkgs.nixlore.dev> <272899.rc1420428244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272899#discussion_r1420428244
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272899#discussion_r1420433665
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,9 +18,5 @@ Content-Transfer-Encoding: 8bit
 >  
 >    postPatch = ''
 
-```suggestion
-  postPatch = ''
-    substituteInPlace $cargoDepsCopy/gl_loader-*/src/glad.c \
-      --replace "libGL.so.1" "${libGL}/lib/libGL.so.1"
-
-```
+That was quick !
+Works fine :)

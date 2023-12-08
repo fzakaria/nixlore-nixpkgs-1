@@ -1,61 +1,49 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17: 17.0.2 -> 17.0.6
-Date: Fri, 08 Dec 2023 22:25:02 +0000
-Message-ID: <272931.c1847917912@nixpkgs.nixlore.dev>
-In-Reply-To: <272931@nixpkgs.nixlore.dev>
-References: <272931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Introduce 10.9.2 launchd
+Date: Fri, 08 Dec 2023 22:25:31 +0000
+Message-ID: <273011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272931#issuecomment-1847917912
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273011
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272931` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  43 packages built:
+Apple hasn't released launchd since this version of macOS so we have nothing more recent to depend on.
 
-- clang-tools_17
-- clang_17 (llvmPackages_17.clang ,llvmPackages_17.libstdcxxClang)
-- lld_17 (llvmPackages_17.lld)
-- lld_17.dev (llvmPackages_17.lld.dev)
-- lld_17.lib (llvmPackages_17.lld.lib)
-- lldb_17 (llvmPackages_17.lldb)
-- lldb_17.dev (llvmPackages_17.lldb.dev)
-- lldb_17.lib (llvmPackages_17.lldb.lib)
-- llvmPackages_17.bintools
-- llvmPackages_17.bintools-unwrapped
-- llvmPackages_17.bintoolsNoLibc
-- llvmPackages_17.clang-manpages
-- llvmPackages_17.libclang (llvmPackages_17.clang-unwrapped)
-- llvmPackages_17.libclang.dev (llvmPackages_17.clang-unwrapped.dev)
-- llvmPackages_17.libclang.lib (llvmPackages_17.clang-unwrapped.lib)
-- llvmPackages_17.libclang.python (llvmPackages_17.clang-unwrapped.python)
-- llvmPackages_17.clangNoCompilerRt
-- llvmPackages_17.clangNoCompilerRtWithLibc
-- llvmPackages_17.clangNoLibc
-- llvmPackages_17.clangNoLibcxx
-- llvmPackages_17.clangUseLLVM
-- llvmPackages_17.compiler-rt (llvmPackages_17.compiler-rt-libc ,llvmPackages_17.compiler-rt-no-libc)
-- llvmPackages_17.compiler-rt.dev (llvmPackages_17.compiler-rt-libc.dev)
-- llvmPackages_17.libcxx
-- llvmPackages_17.libcxx.dev
-- llvmPackages_17.libcxxClang
-- llvmPackages_17.libcxxStdenv
-- llvmPackages_17.libcxxabi
-- llvmPackages_17.libcxxabi.dev
-- llvm_17 (llvmPackages_17.llvm)
-- llvm_17.dev (llvmPackages_17.llvm.dev)
-- llvm_17.lib (llvmPackages_17.llvm.lib)
-- llvm_17.python (llvmPackages_17.llvm.python)
-- llvmPackages_17.libunwind
-- llvmPackages_17.libunwind.dev
-- llvmPackages_17.lldb-manpages
-- llvmPackages_17.llvm-manpages
-- llvmPackages_17.openmp
-- llvmPackages_17.openmp.dev
-- llvmPackages_17.stdenv
-- tests.cc-wrapper.llvmTests.llvmPackages_17.clang
-- tests.cc-wrapper.llvmTests.llvmPackages_17.libcxx
-- tests.cc-wrapper.supported
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273011
+base-commit: 55d72a7bfc730c54e046b4413930b3e9e486c978

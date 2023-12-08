@@ -1,61 +1,50 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/38] cudaPackages.setupCudaHook: rewrite cudartFlags, remove infinite recursion in cudatoolkit
+Subject: [PATCH 0/1] terragrunt: 0.53.8 -> 0.54.0
 Date: Fri, 08 Dec 2023 23:52:45 +0000
-Message-ID: <273040.patch.c5e5690513f4@nixpkgs.nixlore.dev>
-In-Reply-To: <273040@nixpkgs.nixlore.dev>
-References: <273040@nixpkgs.nixlore.dev>
+Message-ID: <273041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040/commits/c5e5690513f4740adc520300e102856eb6e3c3a7
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273041
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't need to add the extra nvcc flags to locate cudart when using
-cudatoolkit because it comes in the merged layout and nvcc doesn't have
-any trouble locating dependencies in the same prefix
+## Description of changes
 
-(cherry picked from commit 182e6b41d08d37c8eb817212b88b37b671abfb22)
+https://github.com/gruntwork-io/terragrunt/releases/tag/v0.54.0
+https://github.com/gruntwork-io/terragrunt/compare/v0.53.8...v0.54.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/cudatoolkit/extension.nix   | 10 +++++++---
- .../compilers/cudatoolkit/hooks/setup-cuda-hook.sh     |  5 +++--
- 2 files changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
-index be482e2cc799..d75d288f5577 100644
---- a/pkgs/development/compilers/cudatoolkit/extension.nix
-+++ b/pkgs/development/compilers/cudatoolkit/extension.nix
-@@ -69,9 +69,13 @@ final: prev: let
-           # - the cuda_runtime.h header, which is in the dev output
-           # - the dynamic library, which is in the lib output
-           # - the static library, which is in the static output
--          substitutions.cudartInclude = "${final.cuda_cudart.dev}";
--          substitutions.cudartLib = "${final.cuda_cudart.lib}";
--          substitutions.cudartStatic = "${final.cuda_cudart.static}";
-+          substitutions.cudartFlags = let cudart = final.cuda_cudart; in
-+            builtins.concatStringsSep " " (final.lib.optionals (final ? cuda_cudart) ([
-+              "-I${final.lib.getDev cudart}/include"
-+              "-L${final.lib.getLib cudart}/lib"
-+            ] ++ final.lib.optionals (builtins.elem "static" cudart.outputs) [
-+              "-L${cudart.static}/lib"
-+            ]));
-         }
-         ./hooks/setup-cuda-hook.sh)
-     { });
-diff --git a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-index 5ea57594211c..0272e7938b9a 100644
---- a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-+++ b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-@@ -55,8 +55,9 @@ setupCUDAToolkitCompilers() {
- 
-     # CMake's enable_language(CUDA) runs a compiler test and it doesn't account for
-     # CUDAToolkit_ROOT. We have to help it locate libcudart
--    if [[ -z "${nvccDontPrependCudartFlags-}" ]] ; then
--        export NVCC_APPEND_FLAGS+=" -L@cudartLib@/lib -L@cudartStatic@/lib -I@cudartInclude@/include"
-+    local cudartFlags="@cudartFlags@"
-+    if [[ -z "${nvccDontPrependCudartFlags-}" ]] && [[ -n "${cudartFlags:-}" ]] ; then
-+        export NVCC_APPEND_FLAGS+=" $cudartFlags"
-     fi
- }
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273041
+base-commit: 5a1e4b8949058da52daacc2090883c742d2d7038

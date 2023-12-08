@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.openai-triton: 2.0.0 -> 2.1.0
-Date: Fri, 08 Dec 2023 13:56:47 +0000
-Message-ID: <272364.rc1420477035@nixpkgs.nixlore.dev>
-In-Reply-To: <272364.patch.2b25625c1f60@nixpkgs.nixlore.dev>
-References: <272364@nixpkgs.nixlore.dev> <272364.patch.2b25625c1f60@nixpkgs.nixlore.dev>
+Date: Fri, 08 Dec 2023 14:06:49 +0000
+Message-ID: <272364.rc1420495634@nixpkgs.nixlore.dev>
+In-Reply-To: <272364.rc1420477035@nixpkgs.nixlore.dev>
+References: <272364@nixpkgs.nixlore.dev> <272364.rc1420477035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272364#discussion_r1420477035
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272364#discussion_r1420495634
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  ptxas = "${pkgsTargetTarget.cudaPackages.cuda_nvcc}/bin/ptxas"; # Make sure cudaPackages is the right version each update (See python/setup.py)
 > +  ptxas = "${cudaPackages.cuda_nvcc}/bin/ptxas"; # Make sure cudaPackages is the right version each update (See python/setup.py)
 
-Is the comment above still relevant now that you removed `pkgsTargetTarget` ?
+True. Removed.

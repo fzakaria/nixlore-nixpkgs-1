@@ -1,15 +1,24 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] redocly-cli: init at 1.5.0
-Date: Fri, 08 Dec 2023 14:25:21 +0000
-Message-ID: <272904.merged.1702045521@nixpkgs.nixlore.dev>
-In-Reply-To: <272904@nixpkgs.nixlore.dev>
-References: <272904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-center: 0.3.3 -> 0.4.1
+Date: Fri, 08 Dec 2023 14:25:41 +0000
+Message-ID: <272899.rc1420549418@nixpkgs.nixlore.dev>
+In-Reply-To: <272899.rc1420532131@nixpkgs.nixlore.dev>
+References: <272899@nixpkgs.nixlore.dev> <272899.rc1420532131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272904
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272899#discussion_r1420549418
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 7b5db6580c0bb4d901510959132c6ff95c8965bf.
+> diff --git a/pkgs/applications/misc/mission-center/default.nix b/pkgs/applications/misc/mission-center/default.nix
+> @@ -86,6 +87,7 @@ stdenv.mkDerivation rec {
+>      blueprint-compiler
+>      cairo
+>      cmake
+> +    dbus
+>      desktop-file-utils
+>      dmidecode
+
+Done !

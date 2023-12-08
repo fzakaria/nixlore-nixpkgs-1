@@ -1,51 +1,50 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "Robert Obryk" <robryk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/certspotter: depend on network-online and retry starting
-Date: Fri, 08 Dec 2023 23:32:25 +0000
-Message-ID: <273038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/certspotter: depend on network-online and retry starting
+Date: Fri, 08 Dec 2023 23:32:26 +0000
+Message-ID: <273038.patch.3d0cbe75683a@nixpkgs.nixlore.dev>
+In-Reply-To: <273038@nixpkgs.nixlore.dev>
+References: <273038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273038/commits/3d0cbe75683ac70d547d0d25c5742c9b45a47b2c
 X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Currently Certspotter fails to start if it's unable to fetch the loglist (see SSLMate/certspotter#83). `network.target` is considered up earlier than we have routable connection to the Internet. `network-online.target` has unclear meaning (see https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/) that is likely closer to what we want. So, in addition to depending on `network-online.target` (which should significantly reduce the number of spurious failures), we enable retries.
-
-@chayleaf
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Currently Certspotter fails to start if it's unable to fetch the loglist
+(see SSLMate/certspotter#83). `network.target` is considered up earlier
+than we have routable connection to the Internet. `network-online.target`
+has unclear meaning (see https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/)
+that is likely closer to what we want. So, in addition to depending on
+`network-online.target` (which should significantly reduce the number of
+spurious failures), we enable retries.
 ---
+ nixos/modules/services/monitoring/certspotter.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273038
-base-commit: 5496347877955efc31fb17c6f60c68a7aa4c174a
+diff --git a/nixos/modules/services/monitoring/certspotter.nix b/nixos/modules/services/monitoring/certspotter.nix
+index 5551f0e37c51..3bdb875dd4a9 100644
+--- a/nixos/modules/services/monitoring/certspotter.nix
++++ b/nixos/modules/services/monitoring/certspotter.nix
+@@ -115,7 +115,9 @@ in
+ 
+     systemd.services.certspotter = {
+       description = "Cert Spotter - Certificate Transparency Monitor";
+-      after = [ "network.target" ];
++      after = [
++        "network-online.target" # https://github.com/SSLMate/certspotter/issues/83
++      ];
+       wantedBy = [ "multi-user.target" ];
+       environment.CERTSPOTTER_CONFIG_DIR = configDir;
+       environment.SENDMAIL_PATH = if cfg.sendmailPath != null then cfg.sendmailPath else "/run/current-system/sw/bin/false";
+@@ -134,6 +136,9 @@ in
+         User = "certspotter";
+         Group = "certspotter";
+         StateDirectory = "certspotter";
++        # see https://github.com/SSLMate/certspotter/issues/83
++        Restart = "on-failure";
++        RestartSec = "5m";
+       };
+     };
+   };

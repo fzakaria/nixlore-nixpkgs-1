@@ -1,42 +1,35 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nwjs: 0.54.1 -> 0.82.0
-Date: Thu, 07 Dec 2023 16:48:26 +0000
-Message-ID: <262424.c1845687891@nixpkgs.nixlore.dev>
-In-Reply-To: <262424@nixpkgs.nixlore.dev>
-References: <262424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raspberrypi-eeprom: 2023.01.11-138c0 -> 2023.10.30-2712
+Date: Fri, 08 Dec 2023 08:56:21 +0000
+Message-ID: <262105.rc1420123275@nixpkgs.nixlore.dev>
+In-Reply-To: <262105.rc1418253402@nixpkgs.nixlore.dev>
+References: <262105@nixpkgs.nixlore.dev> <262105.rc1418253402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262424#issuecomment-1845687891
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262105#discussion_r1420123275
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works well enough on my GNOME setup, but Wayland on Sway should probably support `NIXOS_OZONE_WL`.
-I managed to make it work like so:
-```nix
-{pkgs ? import (fetchTarball "https://github.com/MikaelFangel/nixpkgs-upstream/archive/update-nwjs.tar.gz") {}}:
-pkgs.nwjs.overrideAttrs (oldAttrs: {
-  buildInputs =
-    (oldAttrs.buildInputs or [])
-    ++ [
-      (pkgs.wrapGAppsHook.override {
-        makeWrapper = pkgs.makeWrapper;
-      })
-    ];
-  preFixup = ''
-    gappsWrapperArgs+=(
-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-    )
-  '';
-})
-```
+> diff --git a/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix b/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
+> @@ -24,18 +24,18 @@ stdenvNoCC.mkDerivation rec {
+> [...]
+> +    mkdir -p "$out/bin" "$out/lib/firmware/raspberrypi/bootloader-"{2711,2712}
+>  
+> -    cp rpi-eeprom-config rpi-eeprom-update rpi-eeprom-digest $out/bin
+> -    cp -r firmware/{beta,critical,old,stable} $out/share/rpi-eeprom
+> -    cp -P firmware/default firmware/latest $out/share/rpi-eeprom
+> +    cp rpi-eeprom-config rpi-eeprom-update rpi-eeprom-digest "$out/bin"
+> +    cp -rP firmware-2711/{beta,critical,default,latest,stable,old} "$out/lib/firmware/raspberrypi/bootloader-2711"
+> +    cp -rP firmware-2712/{beta,critical,default,latest,stable}     "$out/lib/firmware/raspberrypi/bootloader-2712"
 
-Without overriding makeWrapper, I get an error like
+Then how about?
+```suggestion
+    mkdir -p $out/lib/firmware/raspberrypi
+    for dirname in firmware-*; do
+        dirname_suffix="${dirname/#firmware-}"
+        cp -rP "$dirname" "$out/lib/firmware/raspberrypi/bootloader-$dirname_suffix"
+    done
 ```
-[1207/174457.298986:ERROR:zip.cc(179)] Cannot open '/home/winston/${NIXOS_OZONE_WL:+${WAYLAND_DISPLAY:+--ozone-platform-hint=auto': FILE_ERROR_NOT_FOUND: No such file or directory (2)
-```
-
-I looked to [Signal](https://github.com/NixOS/nixpkgs/blob/ec1bb8495034086a7ddda26aefc0302feb08f510/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix#L82) for a workaround.
-
-Just using `makeWrapper` leads to `./result/bin/nw: error while loading shared libraries: libgobject-2.0.so.0: cannot open shared object file: No such file or directory`, so I assume `wrapGAppsHook` is needed.
+This uses some arcane [shell parameter expansion](https://stackoverflow.com/a/52233591)

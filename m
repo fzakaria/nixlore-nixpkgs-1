@@ -1,32 +1,49 @@
-From: "itsvic-dev" <itsvic-dev@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Swift-MesonLSP
-Date: Fri, 08 Dec 2023 22:22:32 +0000
-Message-ID: <273008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Introduce 10.13 hfs
+Date: Fri, 08 Dec 2023 22:23:06 +0000
+Message-ID: <273009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273008
-X-GitHub-Login: itsvic-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273009
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-Swift-MesonLSP is a language server for the Meson build system, used by the [Meson vscode extension](https://marketplace.visualstudio.com/items?itemName=mesonbuild.mesonbuild). It's written in Swift (who would've guessed), and while the extension does automatically download the language server, it appears to require an FHS environment, judging by the most descriptive error, `zsh: no such file or directory: /home/vic/.config/Code/User/globalStorage/mesonbuild.mesonbuild/lsp/Swift-MesonLSP` (the file does indeed exist).
+From macOS version 10.13.3 to 10.15.3, Apple's sources for hfs do not include the headers we need. So we are falling back to the most recent available version predating macOS 10.13.6.
 
-**Metadata**
+## Things done
 
-* homepage URL: https://github.com/JCWasmx86/Swift-MesonLSP
-* source URL: https://github.com/JCWasmx86/Swift-MesonLSP
-* license: gpl3
-* platforms: linux, possibly darwin?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/273008
+GitHub: https://github.com/NixOS/nixpkgs/pull/273009
+base-commit: db091571fe083f5428bc310a7ac44b18cb15b0b5

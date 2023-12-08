@@ -1,53 +1,55 @@
-From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
+From: "Sam Grayson" <sam@samgrayson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] betterbird: work around ICU-22132
-Date: Fri, 08 Dec 2023 20:25:06 +0000
-Message-ID: <272985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] betterbird: work around ICU-22132
+Date: Fri, 08 Dec 2023 20:25:07 +0000
+Message-ID: <272985.patch.5c7e79be4520@nixpkgs.nixlore.dev>
+In-Reply-To: <272985@nixpkgs.nixlore.dev>
+References: <272985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272985/commits/5c7e79be4520e7c0049356b03033ad81a91c51e7
 X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To trigger the buggy behavior, go to Menu > Events and Tasks > Calendar, and the calendar UI element will not render at all.
-
-Go to Menu > Tools > Developer Tools > Error Console, and see that there is a JS exception "TypeError: zone is null".
-
-## Description of changes
-
 Apply the same fix to Betterbird that #243179 applied to Thunderbird
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../mailreaders/betterbird/default.nix         | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/272985
-base-commit: 8373dd3c6f0c5807bed1fd2e1db10f63c8a1f353
+diff --git a/pkgs/applications/networking/mailreaders/betterbird/default.nix b/pkgs/applications/networking/mailreaders/betterbird/default.nix
+index 7febb62a0f39..6f7f3106c64d 100644
+--- a/pkgs/applications/networking/mailreaders/betterbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/betterbird/default.nix
+@@ -7,6 +7,8 @@
+ , libdbusmenu-gtk3
+ , runtimeShell
+ , thunderbirdPackages
++, icu
++, fetchpatch2
+ }:
+ 
+ let
+@@ -110,6 +112,22 @@ in ((buildMozillaMach {
+   webrtcSupport = false;
+ 
+   pgoSupport = false; # console.warn: feeds: "downloadFeed: network connection unavailable"
++
++  # Betterbird is broken the same way Thunderbird is regarding VTZONE parsing in
++  # [this issue][1] which is ultimately due to a [bug in Unicode ICU][2].
++  # Therefore, Betterbird should apply the same patch that Thunderbird does at
++  # present (see ../thunderbird/packages.nix, or [permalink][3]).
++  #
++  # [1]: https://bugzilla.mozilla.org/show_bug.cgi?id=1843007
++  # [2]: https://unicode-org.atlassian.net/browse/ICU-22132
++  # [3]: https://github.com/NixOS/nixpkgs/blob/2c7f3c0fb7c08a0814627611d9d7d45ab6d75335/pkgs/applications/networking/mailreaders/thunderbird/packages.nix#L82
++  icu = icu.overrideAttrs (attrs: {
++    patches = attrs.patches ++ [(fetchpatch2 {
++      url = "https://hg.mozilla.org/mozilla-central/raw-file/fb8582f80c558000436922fb37572adcd4efeafc/intl/icu-patches/bug-1790071-ICU-22132-standardize-vtzone-output.diff";
++      stripLen = 3;
++      hash = "sha256-MGNnWix+kDNtLuACrrONDNcFxzjlUcLhesxwVZFzPAM=";
++    })];
++  });
+ }).overrideAttrs (oldAttrs: {
+   postInstall = oldAttrs.postInstall or "" + ''
+     mv $out/lib/thunderbird/* $out/lib/betterbird

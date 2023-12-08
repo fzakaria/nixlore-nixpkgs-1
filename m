@@ -1,51 +1,59 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pmbootstrap: 2.0.0 -> 2.1.0
-Date: Fri, 08 Dec 2023 23:55:28 +0000
-Message-ID: <273042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pmbootstrap: 2.0.0 -> 2.1.0
+Date: Fri, 08 Dec 2023 23:55:29 +0000
+Message-ID: <273042.patch.a9d02214b099@nixpkgs.nixlore.dev>
+In-Reply-To: <273042@nixpkgs.nixlore.dev>
+References: <273042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273042/commits/a9d02214b0991bd50aacd59c2e6758fb23af973a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Development of pmbootstrap has moved to Sourcehut ([announcement](https://postmarketos.org/blog/2022/07/25/considering-sourcehut/), [repository](https://git.sr.ht/~postmarketos/pmbootstrap)).
-
-Tested by installing and running a QEMU VM for the GNOME Mobile and Phosh interfaces using the host QEMU, since the guest QEMU (the default) tries to read from `/usr/share/xkb` and crashes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
 ---
+ pkgs/tools/misc/pmbootstrap/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273042
-base-commit: 53aea4e8a46c52b0d16051a7abfb785a59a42bb9
+diff --git a/pkgs/tools/misc/pmbootstrap/default.nix b/pkgs/tools/misc/pmbootstrap/default.nix
+index 43a803dfa3e5..6f11a2b3f3b5 100644
+--- a/pkgs/tools/misc/pmbootstrap/default.nix
++++ b/pkgs/tools/misc/pmbootstrap/default.nix
+@@ -1,21 +1,20 @@
+ { stdenv, lib, git, openssl, buildPythonApplication, pytestCheckHook, ps
+-, fetchPypi, fetchFromGitLab, sudo }:
++, fetchPypi, fetchFromSourcehut, sudo }:
+ 
+ buildPythonApplication rec {
+   pname = "pmbootstrap";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-nN4KUP9l3g5Q+QeWr4Fju2GiOyu2f7u94hz/VJlCYdw=";
++    hash = "sha256-buCfQsi10LezDzYeplArmFRSc3vbjtl+FuTm/VUS2us=";
+   };
+ 
+-  repo = fetchFromGitLab {
+-    domain = "gitlab.com";
+-    owner = "postmarketOS";
++  repo = fetchFromSourcehut {
++    owner = "~postmarketos";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-UkgCNob4nazFO8xXyosV+11Sj4yveYBfgh7aw+/6Rlg=";
++    hash = "sha256-3GZ4PeMnG/a46WwvWPQFeYbJPp+NGU7A98QasnlMIL0=";
+   };
+ 
+   pmb_test = "${repo}/test";
+@@ -45,6 +44,7 @@ buildPythonApplication rec {
+     "test_chroot_arguments"
+     "test_chroot_interactive_shell"
+     "test_chroot_interactive_shell_user"
++    "test_chroot_mount"
+     "test_clean_worktree"
+     "test_config_user"
+     "test_cross_compile_distcc"

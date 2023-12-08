@@ -1,44 +1,36 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/btrbk: Optimize sort
-Date: Fri, 08 Dec 2023 22:36:32 +0000
-Message-ID: <273018.patch.e22a57f97de2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lib.sort: Make doc consistent with sortOn
+Date: Fri, 08 Dec 2023 22:36:33 +0000
+Message-ID: <273018.patch.905e9cd876c6@nixpkgs.nixlore.dev>
 In-Reply-To: <273018@nixpkgs.nixlore.dev>
 References: <273018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273018/commits/e22a57f97de2db1535f821f3d5a11174bbf5ecd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273018/commits/905e9cd876c6b5eb9e0413e6fe67364d3ecad0c3
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids computing the prio more than necessary.
-The test evaluates to the same derivation hash.
-
-(cherry picked from commit 7438f4e0de4f41a562c4292a035f406129208bfd)
+(cherry picked from commit 50793752a71b35bc0dab203db7d6ad18281e2e1e)
 ---
- nixos/modules/services/backup/btrbk.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/lists.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
-index 1e90ef54d33f..3cbbf0f1bd5c 100644
---- a/nixos/modules/services/backup/btrbk.nix
-+++ b/nixos/modules/services/backup/btrbk.nix
-@@ -13,7 +13,7 @@ let
-     mkIf
-     mkOption
-     optionalString
--    sort
-+    sortOn
-     types
-     ;
+diff --git a/lib/lists.nix b/lib/lists.nix
+index 83821ce75918..9397acf148fc 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -596,8 +596,11 @@ rec {
+      default comparison on a function-derived property, and may be more efficient.
  
-@@ -37,7 +37,7 @@ let
-   genConfig = set:
-     let
-       pairs = mapAttrsToList (name: value: { inherit name value; }) set;
--      sortedPairs = sort (a: b: prioOf a < prioOf b) pairs;
-+      sortedPairs = sortOn prioOf pairs;
-     in
-       concatMap genPair sortedPairs;
-   genSection = sec: secName: value:
+      Example:
+-       sort (a: b: a < b) [ 5 3 7 ]
++       sort (p: q: p < q) [ 5 3 7 ]
+        => [ 3 5 7 ]
++
++     Type:
++       sort :: (a -> a -> Bool) -> [a] -> [a]
+   */
+   sort = builtins.sort or (
+     strictLess: list:

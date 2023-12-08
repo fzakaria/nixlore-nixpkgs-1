@@ -1,137 +1,115 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/38] cudaPackages_12.cutensor: init and fix
-Date: Fri, 08 Dec 2023 23:52:34 +0000
-Message-ID: <273040.patch.ea94f71f50c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/38] python3Packages.cupy: fix (use older cutensor)
+Date: Fri, 08 Dec 2023 23:52:35 +0000
+Message-ID: <273040.patch.10a73aa0c74b@nixpkgs.nixlore.dev>
 In-Reply-To: <273040@nixpkgs.nixlore.dev>
 References: <273040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040/commits/ea94f71f50c2311ce9b9dd41ce4e12792b95834c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040/commits/10a73aa0c74b3add81eb0cf6d847788bdb105711
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0dc161b2f806aa3d9dd7bee4f3dbb5289bc98eeb)
+(cherry picked from commit ee108108fcbe21999ecc1f36ac730c15376dc824)
 ---
- .../science/math/cutensor/generic.nix         | 29 ++++++++++++++-----
- pkgs/top-level/cuda-packages.nix              | 15 +++++++++-
- 2 files changed, 36 insertions(+), 8 deletions(-)
+ .../python-modules/cupy/default.nix           | 46 +++++++++++++++----
+ pkgs/top-level/python-packages.nix            |  3 +-
+ 2 files changed, 39 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/cutensor/generic.nix b/pkgs/development/libraries/science/math/cutensor/generic.nix
-index c957fcdd99d4..02fe13851620 100644
---- a/pkgs/development/libraries/science/math/cutensor/generic.nix
-+++ b/pkgs/development/libraries/science/math/cutensor/generic.nix
-@@ -1,7 +1,11 @@
- { stdenv
- , lib
- , libPath
-+, cuda_cudart
-+, cudaMajorVersion
-+, cuda_nvcc
- , cudatoolkit
-+, libcublas
- , fetchurl
- , autoPatchelfHook
+diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
+index e5de149fca14..71defbb99b98 100644
+--- a/pkgs/development/python-modules/cupy/default.nix
++++ b/pkgs/development/python-modules/cupy/default.nix
+@@ -11,11 +11,34 @@
+ , cudaPackages
  , addOpenGLRunpath
-@@ -17,7 +21,7 @@ let
- in
+ , pythonOlder
++, symlinkJoin
+ }:
  
- stdenv.mkDerivation {
--  pname = "cudatoolkit-${cudatoolkit.majorVersion}-cutensor";
-+  pname = "cutensor-cu${cudaMajorVersion}";
-   inherit version;
+ let
+-  inherit (cudaPackages) cudatoolkit cudnn cutensor nccl;
+-in buildPythonPackage rec {
++  inherit (cudaPackages) cudnn cutensor nccl;
++  cudatoolkit-joined = symlinkJoin {
++    name = "cudatoolkit-joined-${cudaPackages.cudaVersion}";
++    paths = with cudaPackages; [
++      cuda_cccl # <nv/target>
++      cuda_cccl.dev
++      cuda_cudart
++      cuda_nvcc.dev # <crt/host_defines.h>
++      cuda_nvprof
++      cuda_nvrtc
++      cuda_nvtx
++      cuda_profiler_api
++      libcublas
++      libcufft
++      libcurand
++      libcusolver
++      libcusparse
++
++      # Missing:
++      # cusparselt
++    ];
++  };
++in
++buildPythonPackage rec {
+   pname = "cupy";
+   version = "12.2.0";
  
-   src = fetchurl {
-@@ -32,20 +36,27 @@ stdenv.mkDerivation {
+@@ -32,27 +55,32 @@ in buildPythonPackage rec {
+   # very short builds and a few extremely long ones, so setting both ends up
+   # working nicely in practice.
+   preConfigure = ''
+-    export CUDA_PATH=${cudatoolkit}
+     export CUPY_NUM_BUILD_JOBS="$NIX_BUILD_CORES"
+     export CUPY_NUM_NVCC_THREADS="$NIX_BUILD_CORES"
+   '';
+ 
    nativeBuildInputs = [
-     autoPatchelfHook
++    setuptools
++    wheel
      addOpenGLRunpath
-+    cuda_nvcc
+     cython
++    cudaPackages.cuda_nvcc
    ];
  
-   buildInputs = [
-     stdenv.cc.cc.lib
--  ];
+-  LDFLAGS = "-L${cudatoolkit}/lib/stubs";
 -
 -  propagatedBuildInputs = [
 -    cudatoolkit
-+    cuda_cudart
-+    libcublas
++  buildInputs = [
++    cudatoolkit-joined
+     cudnn
+     cutensor
+     nccl
++  ];
++
++  NVCC = "${lib.getExe cudaPackages.cuda_nvcc}"; # FIXME: splicing/buildPackages
++  CUDA_PATH = "${cudatoolkit-joined}";
++  LDFLAGS = "-L${cudaPackages.cuda_cudart}/lib/stubs";
++
++  propagatedBuildInputs = [
+     fastrlock
+     numpy
+-    setuptools
+-    wheel
    ];
  
-   # Set RUNPATH so that libcuda in /run/opengl-driver(-32)/lib can be found.
-   # See the explanation in addOpenGLRunpath.
-   installPhase = ''
-     mkdir -p "$out" "$dev"
-+
-+    if [[ ! -d "${libPath}" ]] ; then
-+      echo "Cutensor: ${libPath} does not exist, only found:" >&2
-+      find "$(dirname ${libPath})"/ -maxdepth 1 >&2
-+      echo "This cutensor release might not support your cudatoolkit version" >&2
-+      exit 1
-+    fi
-+
-     mv include "$dev"
-     mv ${libPath} "$out/lib"
+   nativeCheckInputs = [
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ef6bc8dfacba..326f59a8a08a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2447,7 +2447,8 @@ self: super: with self; {
  
-@@ -58,7 +69,7 @@ stdenv.mkDerivation {
-   '';
+   cufflinks = callPackage ../development/python-modules/cufflinks { };
  
-   passthru = {
--    inherit cudatoolkit;
-+    cudatoolkit = lib.warn "cutensor.passthru: cudaPackages.cudatoolkit is deprecated" cudatoolkit;
-     majorVersion = lib.versions.major version;
-   };
+-  cupy = callPackage ../development/python-modules/cupy { };
++  # cupy 12.2.0 possibly incompatible with cutensor 2.0 that comes with cudaPackages_12
++  cupy = callPackage ../development/python-modules/cupy { cudaPackages = pkgs.cudaPackages_11; };
  
-@@ -66,7 +77,11 @@ stdenv.mkDerivation {
-     description = "cuTENSOR: A High-Performance CUDA Library For Tensor Primitives";
-     homepage = "https://developer.nvidia.com/cutensor";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
-+    license = licenses.unfreeRedistributable // {
-+      shortName = "cuTENSOR EULA";
-+      name = "cuTENSOR SUPPLEMENT TO SOFTWARE LICENSE AGREEMENT FOR NVIDIA SOFTWARE DEVELOPMENT KITS";
-+      url = "https://docs.nvidia.com/cuda/cutensor/license.html";
-+    };
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ obsidian-systems-maintenance ];
-   };
-diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index a2f49a98ccd5..3912422785bc 100644
---- a/pkgs/top-level/cuda-packages.nix
-+++ b/pkgs/top-level/cuda-packages.nix
-@@ -24,6 +24,7 @@ let
+   curio = callPackage ../development/python-modules/curio { };
  
-     buildCuTensorPackage = final.callPackage ../development/libraries/science/math/cutensor/generic.nix;
- 
-+    # FIXME: Include non-x86_64 platforms
-     cuTensorVersions = {
-       "1.2.2.5" = {
-         hash = "sha256-lU7iK4DWuC/U3s1Ct/rq2Gr3w4F2U7RYYgpmF05bibY=";
-@@ -31,12 +32,24 @@ let
-       "1.5.0.3" = {
-         hash = "sha256-T96+lPC6OTOkIs/z3QWg73oYVSyidN0SVkBWmT9VRx0=";
-       };
-+      "2.0.0.7" = {
-+        hash = "sha256-32M4rtGOW2rgxJUhBT0WBtKkHhh9f17M+RgK9rvE72g=";
-+      };
-     };
- 
-     inherit (final) cudaMajorMinorVersion cudaMajorVersion;
- 
-+    cudaToCutensor = {
-+      "10" = "1.2.25";
-+      "11" = "1.5.0.3";
-+      "12" = "2.0.0.7";
-+    };
-+
-+    versionNewer = lib.flip lib.versionOlder;
-+    latestVersion = (builtins.head (lib.sort versionNewer (builtins.attrNames cuTensorVersions)));
-+
-     cutensor = buildCuTensorPackage rec {
--      version = if cudaMajorMinorVersion == "10.1" then "1.2.2.5" else "1.5.0.3";
-+      version = cudaToCutensor.${cudaMajorVersion} or latestVersion;
-       inherit (cuTensorVersions.${version}) hash;
-       # This can go into generic.nix
-       libPath = "lib/${if cudaMajorVersion == "10" then cudaMajorMinorVersion else cudaMajorVersion}";

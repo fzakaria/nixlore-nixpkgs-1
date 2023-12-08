@@ -1,38 +1,32 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "itsvic-dev" <itsvic-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-domain-list-community: 20231201183121 -> 20231208065009
-Date: Fri, 08 Dec 2023 22:22:08 +0000
-Message-ID: <273007.patch.7b3fda9cc1a5@nixpkgs.nixlore.dev>
-In-Reply-To: <273007@nixpkgs.nixlore.dev>
-References: <273007@nixpkgs.nixlore.dev>
+Subject: Package request: Swift-MesonLSP
+Date: Fri, 08 Dec 2023 22:22:32 +0000
+Message-ID: <273008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273007/commits/7b3fda9cc1a5a9b2c3ef9b148ab3428bb2fbc130
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273008
+X-GitHub-Login: itsvic-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/v2fly/domain-list-community/compare/20231201183121...20231208065009
----
- pkgs/data/misc/v2ray-domain-list-community/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-index 88ff72c28c76..235c26c737b0 100644
---- a/pkgs/data/misc/v2ray-domain-list-community/default.nix
-+++ b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-@@ -3,12 +3,12 @@
- let
-   generator = pkgsBuildBuild.buildGoModule rec {
-     pname = "v2ray-domain-list-community";
--    version = "20231201183121";
-+    version = "20231208065009";
-     src = fetchFromGitHub {
-       owner = "v2fly";
-       repo = "domain-list-community";
-       rev = version;
--      hash = "sha256-BOq4hT8K+m/bdAj6f1TbT3BvAn05bH3EdphcaWqFYFk=";
-+      hash = "sha256-Z5yUtkumr/JuKzq47QdPuHSJOSxD2XsK9sYE1hUhoyY=";
-     };
-     vendorHash = "sha256-6167kRAC5m5FlBr7uk+qKUcjWsb45P5Vvovyb6hHSVQ=";
-     meta = with lib; {
+Swift-MesonLSP is a language server for the Meson build system, used by the [Meson vscode extension](https://marketplace.visualstudio.com/items?itemName=mesonbuild.mesonbuild). It's written in Swift (who would've guessed), and while the extension does automatically download the language server, it appears to require an FHS environment, judging by the most descriptive error, `zsh: no such file or directory: /home/vic/.config/Code/User/globalStorage/mesonbuild.mesonbuild/lsp/Swift-MesonLSP` (the file does indeed exist).
+
+**Metadata**
+
+* homepage URL: https://github.com/JCWasmx86/Swift-MesonLSP
+* source URL: https://github.com/JCWasmx86/Swift-MesonLSP
+* license: gpl3
+* platforms: linux, possibly darwin?
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273008

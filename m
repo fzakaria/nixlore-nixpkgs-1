@@ -1,31 +1,30 @@
-From: "toonn" <toonn@toonn.io>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/40] darwin."10.13.6".Libsystem: Adopt
-Date: Fri, 08 Dec 2023 22:34:06 +0000
-Message-ID: <273017.patch.d6adaadc1f24@nixpkgs.nixlore.dev>
-In-Reply-To: <273017@nixpkgs.nixlore.dev>
-References: <273017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obsidian-export: init at 23.12.0
+Date: Fri, 08 Dec 2023 22:36:24 +0000
+Message-ID: <272989.rc1421079209@nixpkgs.nixlore.dev>
+In-Reply-To: <272989.patch.c05edb05f95b@nixpkgs.nixlore.dev>
+References: <272989@nixpkgs.nixlore.dev> <272989.patch.c05edb05f95b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273017/commits/d6adaadc1f24853408a81668f055e4947fa6b25b
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272989#discussion_r1421079209
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../darwin/apple-source-releases/Libsystem/10.13.6.nix          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ob/obsidian-export/package.nix b/pkgs/by-name/ob/obsidian-export/package.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  cargoSha256 = "sha256-lkqoMFasHpfhmVd3dlYd/TKIBIDzqMbsxfigpeJq0w8=";
+> +
+> +  meta = with lib; {
+> +    description = "Rust library and CLI to export an Obsidian vault to regular Markdown";
+> +    homepage = "https://github.com/zoni/${pname}";
+> +    license = licenses.bsd2Patent;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ programmerino ];
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/10.13.6.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/10.13.6.nix
-index 80cd648b97fd..bf9888d2288a 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/10.13.6.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/10.13.6.nix
-@@ -179,7 +179,7 @@ appleDerivation' stdenv {
- 
-   meta = with lib; {
-     description = "The Mac OS libc/libSystem (tapi library with pure headers)";
--    maintainers = with maintainers; [ copumpkin gridaphobe ];
-+    maintainers = with maintainers; [ copumpkin gridaphobe toonn ];
-     platforms   = platforms.darwin;
-     license     = licenses.apsl20;
-   };
+```suggestion
+    maintainers = with maintainers; [ programmerino ];
+    mainProgram = "obsidian-export";
+```

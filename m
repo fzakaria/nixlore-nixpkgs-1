@@ -1,47 +1,44 @@
 From: "ewuuwe" <oswald.xaver@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] Update version 1.2.0 -> 1.2.1, update license
-Date: Fri, 08 Dec 2023 21:34:21 +0000
-Message-ID: <272993.patch.26a09d8980b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] Fix double wrapping
+Date: Fri, 08 Dec 2023 21:34:22 +0000
+Message-ID: <272993.patch.7e67497d5229@nixpkgs.nixlore.dev>
 In-Reply-To: <272993@nixpkgs.nixlore.dev>
 References: <272993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272993/commits/26a09d8980b6f479ea1fc6968c642d1236f76962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272993/commits/7e67497d5229008da1cc3b410f146906b8ca4648
 X-GitHub-Login: EwuUwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/gnome-resources/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/system/gnome-resources/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/tools/system/gnome-resources/default.nix b/pkgs/tools/system/gnome-resources/default.nix
-index d84403acdf60..083836d275f0 100644
+index 083836d275f0..6a9b59ff7eba 100644
 --- a/pkgs/tools/system/gnome-resources/default.nix
 +++ b/pkgs/tools/system/gnome-resources/default.nix
-@@ -20,13 +20,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "gnome-resources";
--  version = "1.2.0";
-+  version = "1.2.1";
+@@ -56,16 +56,13 @@ stdenv.mkDerivation rec {
+     systemd
+   ];
  
-   src = fetchFromGitHub {
-     owner = "nokyan";
-     repo = "resources";
-     rev = "v${version}";
--    hash = "sha256-faZ6MDOu/y4+DX9ObjPyVkxKwmLffMJZ93Adf/t8nxQ=";
-+    hash = "sha256-OVz1vsmOtH/5sEuyl2BfDqG2/9D1HGtHA0FtPntKQT0=";
-   };
+-  wrapperPath = lib.makeBinPath ([
+-    dmidecode
+-  ]);
+-
+-  postFixup = ''
+-    # Ensure all dependencies are in PATH
+-    wrapProgram $out/bin/resources \
+-      --prefix PATH : "${wrapperPath}"
++  postPatch = ''
++    substituteInPlace src/utils/memory.rs \
++      --replace '"dmidecode"' '"${dmidecode}/bin/dmidecode"'
+   '';
  
-   cargoDeps = rustPlatform.importCargoLock {
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
++  mesonFlags = [ "-Dprofile=default" ];
++
    meta = with lib; {
      homepage = "https://github.com/nokyan/resources";
      description = "Monitor your system resources and processes";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-     mainProgram = "resources";
-     maintainers = with maintainers; [ ewuuwe ];
-     platforms = platforms.linux;

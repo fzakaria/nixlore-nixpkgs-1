@@ -1,23 +1,15 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emilua: 0.4.3 -> 0.5.1
-Date: Fri, 08 Dec 2023 00:20:26 +0000
-Message-ID: <272748.rc1419792037@nixpkgs.nixlore.dev>
-In-Reply-To: <272748.rc1419769090@nixpkgs.nixlore.dev>
-References: <272748@nixpkgs.nixlore.dev> <272748.rc1419769090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] maptool: fix JS (extract application JARs from package)
+Date: Fri, 08 Dec 2023 00:20:40 +0000
+Message-ID: <272790.merged.1701994840@nixpkgs.nixlore.dev>
+In-Reply-To: <272790@nixpkgs.nixlore.dev>
+References: <272790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272748#discussion_r1419792037
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272790
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-> @@ -18,6 +17,8 @@
->  , libcap
->  , liburing
->  , openssl
-> +, cereal
-> +, cmake
-
-The new version uses cereal, and pkg-config does not recognize it, only cmake does, which is used in the project for such cases.
+Merged into release-23.11 as e368d168baf1ec0e68e3299f25005a95e41ed096.

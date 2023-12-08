@@ -1,45 +1,23 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.shd101wyy.markdown-preview-enhanced: 0.6.10 -> 0.8.10
-Date: Fri, 08 Dec 2023 10:06:21 +0000
-Message-ID: <272860.patch.1bfd34640daf@nixpkgs.nixlore.dev>
-In-Reply-To: <272860@nixpkgs.nixlore.dev>
-References: <272860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.meteofrance-api: 1.2.0 -> 1.3.0
+Date: Fri, 08 Dec 2023 10:07:39 +0000
+Message-ID: <272852.c1846900419@nixpkgs.nixlore.dev>
+In-Reply-To: <272852@nixpkgs.nixlore.dev>
+References: <272852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272860/commits/1bfd34640daf5ead257484580846ae46189e3da2
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272852#issuecomment-1846900419
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix            | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 272852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index eca8d53c66b9..12a7c1768aed 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3136,15 +3136,17 @@ let
-         mktplcRef = {
-           publisher = "shd101wyy";
-           name = "markdown-preview-enhanced";
--          version = "0.6.10";
--          sha256 = "sha256-nCsl7ZYwuTvNZSTUMR6jEywClmcPm8xW6ABu9220wJI=";
-+          version = "0.8.10";
-+          sha256 = "sha256-BjTV2uH9QqCS1VJ94XXgzNMJb4FB4Ee+t/5uAQfJCuM=";
-         };
-         meta = {
-           description = "Provides a live preview of markdown using either markdown-it or pandoc";
-           longDescription = ''
--            Markdown Preview Enhanced provides you with many useful functionalities
--            such as automatic scroll sync, math typesetting, mermaid, PlantUML,
--            pandoc, PDF export, code chunk, presentation writer, etc.
-+            Markdown Preview Enhanced is an extension that provides you with
-+            many useful functionalities such as automatic scroll sync, math
-+            typesetting, mermaid, PlantUML, pandoc, PDF export, code chunk,
-+            presentation writer, etc. A lot of its ideas are inspired by
-+            Markdown Preview Plus and RStudio Markdown.
-           '';
-           homepage = "https://github.com/shd101wyy/vscode-markdown-preview-enhanced";
-           license = lib.licenses.ncsa;
+  5 packages built:
+
+- home-assistant-component-tests.meteo_france
+- python310Packages.meteofrance-api
+- python310Packages.meteofrance-api.dist
+- python311Packages.meteofrance-api
+- python311Packages.meteofrance-api.dist

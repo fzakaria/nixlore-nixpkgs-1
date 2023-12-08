@@ -1,25 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gti: 1.8.0 -> 1.9.1
-Date: Fri, 08 Dec 2023 12:32:57 +0000
-Message-ID: <270622.r1772246984@nixpkgs.nixlore.dev>
-In-Reply-To: <270622@nixpkgs.nixlore.dev>
-References: <270622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: set 29 as default version and remove 28
+Date: Fri, 08 Dec 2023 14:48:42 +0000
+Message-ID: <270558.c1847314136@nixpkgs.nixlore.dev>
+In-Reply-To: <270558@nixpkgs.nixlore.dev>
+References: <270558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270622#pullrequestreview-1772246984
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270558#issuecomment-1847314136
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> For keeping the old 28, a natural question is how long it should be kept.
 
-Result of `nixpkgs-review pr 270622` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+( ~ @jian-lin )
 
-  1 package built:
-
-- gti
-
-Works as expected, man page renders correctly.
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Until it causes trouble and then it can get sniped away? Like on first signs of Problems arising from it. I'm not sure.

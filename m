@@ -1,42 +1,39 @@
 From: "Julia DeMille" <me@jdemille.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/31] tmuxPlugins.onedark-theme: unstable-2020-06-07 -> unstable-2020-02-25
-Date: Fri, 08 Dec 2023 17:20:16 +0000
-Message-ID: <272954.patch.c532d90a6056@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/31] tmuxPlugins.pain-control: unstable-2020-02-18 -> unstable-2021-08-09
+Date: Fri, 08 Dec 2023 17:20:17 +0000
+Message-ID: <272954.patch.d764a1669e99@nixpkgs.nixlore.dev>
 In-Reply-To: <272954@nixpkgs.nixlore.dev>
 References: <272954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954/commits/c532d90a6056b1354bde504ce005bf41892edaf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954/commits/d764a1669e9938da289fbc9fc1373c5b3c861fb1
 X-GitHub-Login: judemille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same thing as with better-mouse-mode. The commit is from the date I'm
-updating to. Whoever put this derivation in, did not properly version
-it.
-
 Signed-off-by: Julia DeMille <me@jdemille.com>
 ---
- pkgs/misc/tmux-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/tmux-plugins/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index f46506415943..d75a80a1b8a0 100644
+index d75a80a1b8a0..0e8769447d32 100644
 --- a/pkgs/misc/tmux-plugins/default.nix
 +++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -437,12 +437,12 @@ in rec {
-   onedark-theme = mkTmuxPlugin {
-     pluginName = "onedark-theme";
-     rtpFilePath = "tmux-onedark-theme.tmux";
--    version = "unstable-2020-06-07";
-+    version = "unstable-2020-02-25";
+@@ -448,12 +448,12 @@ in rec {
+ 
+   pain-control = mkTmuxPlugin {
+     pluginName = "pain-control";
+-    version = "unstable-2020-02-18";
++    version = "unstable-2021-08-09";
      src = fetchFromGitHub {
-       owner = "odedlaz";
-       repo = "tmux-onedark-theme";
-       rev = "3607ef889a47dd3b4b31f66cda7f36da6f81b85c";
--      sha256 = "19jljshwp2p83b634cd1mw69091x42jj0dg40ipw61qy6642h2m5";
-+      hash = "sha256-pQooiDEeB8NvBOQ1IKUgPSSQDK+hMTLMGuiKy6GWVKY=";
+       owner = "tmux-plugins";
+       repo = "tmux-pain-control";
+-      rev = "2db63de3b08fc64831d833240749133cecb67d92";
+-      sha256 = "0w7a6n4n86ysiqcqj12j2hg9r5fznvbp3dz8pzas9q1k3avlk0zk";
++      rev = "32b760f6652f2305dfef0acd444afc311cf5c077";
++      hash = "sha256-2VI9w7Naj9OHF3iuV63Ij4QcYhbrtngyJ3GpeyzIKxs=";
      };
    };
  

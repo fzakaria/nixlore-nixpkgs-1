@@ -1,27 +1,15 @@
-From: "ajaxbits" <ajaxbits@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 2.0.1 -> 2.1.1
-Date: Fri, 08 Dec 2023 15:11:47 +0000
-Message-ID: <272563.rc1420625373@nixpkgs.nixlore.dev>
-In-Reply-To: <272563.rc1418932299@nixpkgs.nixlore.dev>
-References: <272563@nixpkgs.nixlore.dev> <272563.rc1418932299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnote: 0.9.2 -> 0.9.3
+Date: Fri, 08 Dec 2023 15:11:54 +0000
+Message-ID: <272793.merged.1702048314@nixpkgs.nixlore.dev>
+In-Reply-To: <272793@nixpkgs.nixlore.dev>
+References: <272793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272563#discussion_r1420625373
-X-GitHub-Login: ajaxbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272793
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-> @@ -46,14 +54,26 @@ let
-> [...]
-> +      giflib
-> +      libjpeg
-> +      libpng
-> +      librsvg
-> +      pango
-> +      pkg-config
-> +    ] ++ lib.optionals stdenv.isDarwin [
-> +      mupdf
-
-Looks like this will also be resolved with this pr: https://github.com/NixOS/nixpkgs/pull/272807
+Merged into master as 9ebea5d994a29c6822b464e9f7bba38ea092ac06.

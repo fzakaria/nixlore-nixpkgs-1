@@ -1,45 +1,43 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] mpvScripts: Add `updateScript` to (almost) every drv
-Date: Sat, 09 Dec 2023 20:54:01 +0000
-Message-ID: <273195@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] mpvScripts.buildLua: Expose `meta.position`
+Date: Sat, 09 Dec 2023 20:54:02 +0000
+Message-ID: <273195.patch.b3b5d76be332@nixpkgs.nixlore.dev>
+In-Reply-To: <273195@nixpkgs.nixlore.dev>
+References: <273195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273195/commits/b3b5d76be332d79c1b077a3b25cbdf9661daee37
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Expose `meta.position` in `mpvScripts.buildLua`
-  This is undocumented, but seems required for `common-update-scripts` to work.
-- Fixed `mpvScripts.mpv-webm.updateScript`
-  `nix-update` seems not to work even with the `buildLua` fix.
-- Add `updateScript` to `chapterskip`, `convert`, `cutter`, `inhibit-gnome`, `mpris`, `mpv-playlistmanager`, `mpvacious`, `quality-menu`, `simple-mpv-ui`, `thumbfast`, `thumbnail`, `uosc`, `visualizer`, `vr-reversal`, and `webtorrent-mpv-hook`.
-  The following packages do not have `updateScript`:
-  - `acompressor`, `auto{crop, deint, load}`: part of `mpv`, inherit its `src` and `version`;
-  - `blacklistExtensions`, `seekTo`: Already happening in #272108
-
-
-## Things done
-
-- [x] Ran the update scripts of all derivations under `mpvScripts`:
-    nix-shell maintainers/scripts/update.nix --argstr path mpvScripts
-- [x] Tested compilation of all affected packages using `nixpkgs-review`
-  ~~⚠ Currently failing in `check-meta.nix`~~
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  No change in outputs
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
+Undocumented in the nixpkgs manual, but apparently needed for `common-updaters`
+and related tools such as `nix-update`.
 ---
+ pkgs/applications/video/mpv/scripts/buildLua.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273195
-base-commit: 0b157469b7afebfe31e008e532c48540c78082a9
+diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
+index 4c1e1957c097..c92cdc96f29f 100644
+--- a/pkgs/applications/video/mpv/scripts/buildLua.nix
++++ b/pkgs/applications/video/mpv/scripts/buildLua.nix
+@@ -56,6 +56,17 @@ lib.makeOverridable (args: stdenvNoCC.mkDerivation (extendedBy
+     '';
+ 
+     passthru = { inherit scriptName; };
+-    meta.platforms = lib.platforms.all;
++    meta = {
++      platforms = lib.platforms.all;
++    } // (
++      let pos =
++        if (args.meta or {}) ? description then
++          builtins.unsafeGetAttrPos "description" args.meta
++        else
++          builtins.unsafeGetAttrPos "pname" args;
++      in lib.optionalAttrs
++        (pos != null)
++        { position = "${pos.file}:${toString pos.line}"; }
++    );
+   })
+ ))

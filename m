@@ -1,36 +1,34 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/grafana: create plugins directory in provisioning
-Date: Sat, 09 Dec 2023 12:52:24 +0000
-Message-ID: <273130.patch.80976285d980@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/grafana: fix deprecation warning by using grafana server instead of grafana-server
+Date: Sat, 09 Dec 2023 12:52:25 +0000
+Message-ID: <273130.patch.3b2f54d2667f@nixpkgs.nixlore.dev>
 In-Reply-To: <273130@nixpkgs.nixlore.dev>
 References: <273130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273130/commits/80976285d980407ebdca589ce933cd1db269f155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273130/commits/3b2f54d2667ffe1da302922f70f32406edca8244
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error message was:
-msg="Failed to read plugin provisioning files from directory" path=/nix/store/gs2cy8n6ndsa1f7msf7ndl8f85xl1pzg-grafana-provisioning/plugins
- error="open /nix/store/gs2cy8n6ndsa1f7msf7ndl8f85xl1pzg-grafana-provisioning/plugins: no such file or directory"
+Deprecation warning: The standalone 'grafana-server' program is deprecated and will be removed in the future. Please update all uses of 'grafana-server' to 'grafana server'
 
-(cherry picked from commit cff247a127aa8764bda9b029bb0123a3c55eb714)
+(cherry picked from commit 8c972ce2c0c854bdfbd36d1b7fe94e6225dab968)
 ---
  nixos/modules/services/monitoring/grafana.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index f84d677f14d8..386e21526fa3 100644
+index 386e21526fa3..05073d6c0c12 100644
 --- a/nixos/modules/services/monitoring/grafana.nix
 +++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -74,7 +74,7 @@ let
-     fi
-   '';
-   provisionConfDir = pkgs.runCommand "grafana-provisioning" { nativeBuildInputs = [ pkgs.xorg.lndir ]; } ''
--    mkdir -p $out/{datasources,dashboards,notifiers,alerting}
-+    mkdir -p $out/{alerting,datasources,dashboards,notifiers,plugins}
-     ${ln { src = datasourceFileOrDir;    dir = "datasources"; filename = "datasource"; }}
-     ${ln { src = dashboardFileOrDir;     dir = "dashboards";  filename = "dashboard"; }}
-     ${ln { src = notifierFileOrDir;      dir = "notifiers";   filename = "notifier"; }}
+@@ -1836,7 +1836,7 @@ in
+         set -o errexit -o pipefail -o nounset -o errtrace
+         shopt -s inherit_errexit
+ 
+-        exec ${cfg.package}/bin/grafana-server -homepath ${cfg.dataDir} -config ${configFile}
++        exec ${cfg.package}/bin/grafana server -homepath ${cfg.dataDir} -config ${configFile}
+       '';
+       serviceConfig = {
+         WorkingDirectory = cfg.dataDir;

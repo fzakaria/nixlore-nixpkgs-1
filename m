@@ -1,17 +1,27 @@
-From: "mailbun" <mailbun@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_minetest_5.7.0_=E2=86=92_5.8.0?=
-Date: Sat, 09 Dec 2023 22:18:16 +0000
-Message-ID: <273207.c1848742601@nixpkgs.nixlore.dev>
-In-Reply-To: <273207@nixpkgs.nixlore.dev>
-References: <273207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: devendor bundled git
+Date: Sat, 09 Dec 2023 22:21:08 +0000
+Message-ID: <273098.rc1421597992@nixpkgs.nixlore.dev>
+In-Reply-To: <273098.patch.53c6ef9577a0@nixpkgs.nixlore.dev>
+References: <273098@nixpkgs.nixlore.dev> <273098.patch.53c6ef9577a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273207#issuecomment-1848742601
-X-GitHub-Login: mailbun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273098#discussion_r1421597992
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am able to build that version and current dev version using overrides, but they seemingly moved input library irrlicht (their engine) uses to libXi (xinput2), that is also the same one that is needed for mobile controls, so it either throws errors that it needs libXi or builds in touchscreen mode if I override dependencies to include libXi package.
+> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+> @@ -103,9 +106,11 @@ let
+>        comment = "Graphical Git client from Axosoft";
+>      }) ];
+>  
+> -    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook ];
+> +    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook cacert ];
+>      buildInputs = [ gtk3 gnome.adwaita-icon-theme ];
+>  
+> +    env.GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
 
-My educated guess is that it needs changes in postPatch of [irrlichtmt](https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/libraries/irrlichtmt) dependency while also changing dependencies of both minetest and irrlichtmt to always include libXi
+sorry, i just realised, this probably doesn't actually work,
+these are set at build time, but i assume we want to set it at runtime

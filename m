@@ -1,49 +1,88 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/invoiceplane: Remove deprecated extraConfig
-Date: Sat, 09 Dec 2023 09:46:57 +0000
-Message-ID: <273101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/invoiceplane: Remove deprecated extraConfig
+Date: Sat, 09 Dec 2023 09:46:58 +0000
+Message-ID: <273101.patch.4217b9cd9aaa@nixpkgs.nixlore.dev>
+In-Reply-To: <273101@nixpkgs.nixlore.dev>
+References: <273101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273101/commits/4217b9cd9aaa04e740df1df11273de2acb525bc6
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Remove deprecated `extraConfig` since the module now uses the `settings` option.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2411.section.md   |  3 ++
+ .../services/web-apps/invoiceplane.nix        | 30 +------------------
+ 2 files changed, 4 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273101
-base-commit: c51180147c34c78f7011d749c988d919d28c6112
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 2338cf6e6fee..bbd902ec14f8 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -18,6 +18,9 @@
+   nvimpager settings: user commands in `-c` and `--cmd` now override the
+   respective default settings because they are executed later.
+ 
++- The Invoiceplane module now only accepts the structured `settings` option.
++  `extraConfig` is now removed.
++
+ - Legacy package `stalwart-mail_0_6` was dropped, please note the
+   [manual upgrade process](https://github.com/stalwartlabs/mail-server/blob/main/UPGRADING.md)
+   before changing the package to `pkgs.stalwart-mail` in
+diff --git a/nixos/modules/services/web-apps/invoiceplane.nix b/nixos/modules/services/web-apps/invoiceplane.nix
+index 4d0e25958e35..c3dbb88619b3 100644
+--- a/nixos/modules/services/web-apps/invoiceplane.nix
++++ b/nixos/modules/services/web-apps/invoiceplane.nix
+@@ -39,10 +39,7 @@ let
+ 
+   extraConfig = hostName: cfg: let
+     settings = mapAttrsToList (k: v: "${k}=${mkPhpValue v}") cfg.settings;
+-  in pkgs.writeText "extraConfig.php" ''
+-    ${concatStringsSep "\n" settings}
+-    ${toString cfg.extraConfig}
+-  '';
++  in pkgs.writeText "extraConfig.php" (concatStringsSep "\n" settings);
+ 
+   pkg = hostName: cfg: pkgs.stdenv.mkDerivation rec {
+     pname = "invoiceplane-${hostName}";
+@@ -182,25 +179,6 @@ let
+           '';
+         };
+ 
+-        extraConfig = mkOption {
+-          type = types.nullOr types.lines;
+-          default = null;
+-          example = ''
+-            SETUP_COMPLETED=true
+-            DISABLE_SETUP=true
+-            IP_URL=https://invoice.example.com
+-          '';
+-          description = ''
+-            InvoicePlane configuration. Refer to
+-            <https://github.com/InvoicePlane/InvoicePlane/blob/master/ipconfig.php.example>
+-            for details on supported values.
+-
+-            **Note**: Please pass structured settings via
+-            `services.invoiceplane.sites.${name}.settings` instead, this option
+-            will get deprecated in the future.
+-          '';
+-        };
+-
+         settings = mkOption {
+           type = types.attrsOf types.anything;
+           default = {};
+@@ -269,12 +247,6 @@ in
+   # implementation
+   config = mkIf (eachSite != {}) (mkMerge [{
+ 
+-    warnings = flatten (mapAttrsToList (hostName: cfg: [
+-      (optional (cfg.extraConfig != null) ''
+-        services.invoiceplane.sites."${hostName}".extraConfig will be deprecated in future releases, please use the settings option now.
+-      '')
+-    ]) eachSite);
+-
+     assertions = flatten (mapAttrsToList (hostName: cfg: [
+       { assertion = cfg.database.createLocally -> cfg.database.user == user;
+         message = ''services.invoiceplane.sites."${hostName}".database.user must be ${user} if the database is to be automatically provisioned'';

@@ -1,19 +1,21 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: 20230517 -> 20231103
-Date: Sat, 09 Dec 2023 00:08:23 +0000
-Message-ID: <262271.r1773321401@nixpkgs.nixlore.dev>
-In-Reply-To: <262271@nixpkgs.nixlore.dev>
-References: <262271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raspberrypi-eeprom: 2023.01.11-138c0 -> 2023.10.30-2712
+Date: Sat, 09 Dec 2023 01:16:51 +0000
+Message-ID: <262105.c1848067147@nixpkgs.nixlore.dev>
+In-Reply-To: <262105@nixpkgs.nixlore.dev>
+References: <262105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262271#pullrequestreview-1773321401
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262105#issuecomment-1848067147
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 262105` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I can confirm that latest changes does not introduce the performance regression I saw in the past. We can proceed once CI is green.
+  1 package built:
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+- raspberrypi-eeprom
+
+LGTM, thanks!

@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fnc: 0.15 -> 0.16
-Date: Sat, 09 Dec 2023 00:20:26 +0000
-Message-ID: <270376.c1847998607@nixpkgs.nixlore.dev>
+Date: Sat, 09 Dec 2023 11:38:24 +0000
+Message-ID: <270376.c1848384246@nixpkgs.nixlore.dev>
 In-Reply-To: <270376@nixpkgs.nixlore.dev>
 References: <270376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270376#issuecomment-1847998607
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270376#issuecomment-1848384246
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build fnc fnc.passthru.tests
+Result of `nixpkgs-review pr 270376` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fnc

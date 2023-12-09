@@ -1,26 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/modules: Test optionless module errors from #131205
-Date: Sat, 09 Dec 2023 13:07:14 +0000
-Message-ID: <272709.rc1421416557@nixpkgs.nixlore.dev>
-In-Reply-To: <272709.rc1421411877@nixpkgs.nixlore.dev>
-References: <272709@nixpkgs.nixlore.dev> <272709.rc1421411877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbitcoin{,client,explorer,network,protocol}: 3.5.0 -> 3.8.0
+Date: Sat, 09 Dec 2023 13:13:09 +0000
+Message-ID: <273030.c1848407277@nixpkgs.nixlore.dev>
+In-Reply-To: <273030@nixpkgs.nixlore.dev>
+References: <273030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272709#discussion_r1421416557
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273030#issuecomment-1848407277
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/modules/error-mkOption-in-submodule-config.nix b/lib/tests/modules/error-mkOption-in-submodule-config.nix
-> @@ -0,0 +1,12 @@
-> +{ lib, ... }:
-> +let
-> +  inherit (lib) mkOption;
-> +in
-> +{
-> +  options.sub = lib.mkOption {
-> +    type = lib.types.submodule {
-> +      wrong2 = mkOption {};
+Result of `nixpkgs-review pr 273030` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah it doesn't look bad!
+  5 packages built:
+
+- libbitcoin
+- libbitcoin-client
+- libbitcoin-explorer
+- libbitcoin-network
+- libbitcoin-protocol

@@ -1,32 +1,16 @@
-From: "matthewpi" <matthewpi@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] {wlroots_0_17, tinywl, dwl, waybox, wio}: update
-Date: Sat, 09 Dec 2023 03:12:50 +0000
-Message-ID: <269359.c1848198032@nixpkgs.nixlore.dev>
-In-Reply-To: <269359@nixpkgs.nixlore.dev>
-References: <269359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thelounge: migrate to prefetch-yarn-deps
+Date: Sat, 09 Dec 2023 22:25:55 +0000
+Message-ID: <269310.c1848763710@nixpkgs.nixlore.dev>
+In-Reply-To: <269310@nixpkgs.nixlore.dev>
+References: <269310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359#issuecomment-1848198032
-X-GitHub-Login: matthewpi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269310#issuecomment-1848763710
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- dwl
-- dwl.man
-- grimblast
-- hyprland
-- hyprland.dev
-- hyprland.man
-- hyprshot
-- tinywl
-- waybar
-- waybox
-- wio
-- wlroots (wlroots_0_17)
-- wlroots.examples (wlroots_0_17.examples)
-- xdg-desktop-portal-hyprland
+Just going to re-run the eval since it's been a bit of time since they ran.
+@ofborg eval

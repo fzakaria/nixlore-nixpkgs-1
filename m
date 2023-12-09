@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdrop: init at 0.2.4
-Date: Sat, 09 Dec 2023 09:58:04 +0000
-Message-ID: <271613.merged.1702115884@nixpkgs.nixlore.dev>
-In-Reply-To: <271613@nixpkgs.nixlore.dev>
-References: <271613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texstudio: 4.6.3 -> 4.7.0
+Date: Sat, 09 Dec 2023 12:31:37 +0000
+Message-ID: <271841.closed.1702125097@nixpkgs.nixlore.dev>
+In-Reply-To: <271841@nixpkgs.nixlore.dev>
+References: <271841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271613
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271841
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f3c762a95f284c0173948b569c3c047acc289f9.
+Closed without merging.

@@ -1,42 +1,21 @@
-From: "nicoo" <nicoo@mur.at>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpvScripts.thumbfast: bring `mpv` in `PATH` instead of patching its path in
-Date: Sat, 09 Dec 2023 21:23:40 +0000
-Message-ID: <273202.patch.41fe0777299e@nixpkgs.nixlore.dev>
-In-Reply-To: <273202@nixpkgs.nixlore.dev>
-References: <273202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainer-list: fix data published without consent
+Date: Sat, 09 Dec 2023 21:24:14 +0000
+Message-ID: <273146.c1848690360@nixpkgs.nixlore.dev>
+In-Reply-To: <273146@nixpkgs.nixlore.dev>
+References: <273146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273202/commits/41fe0777299eb131745747323241b2085569184b
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273146#issuecomment-1848690360
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be more robust against upstream changes,
-and does not require a rebuild after every mpv rebuild.
----
- pkgs/applications/video/mpv/scripts/thumbfast.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+> GitHub already publishes your username anywhere you commit with your email address, and the GitHub ID is publicly available based on the username.
 
-diff --git a/pkgs/applications/video/mpv/scripts/thumbfast.nix b/pkgs/applications/video/mpv/scripts/thumbfast.nix
-index ad0c2d574807..4899f556e8b2 100644
---- a/pkgs/applications/video/mpv/scripts/thumbfast.nix
-+++ b/pkgs/applications/video/mpv/scripts/thumbfast.nix
-@@ -11,13 +11,12 @@ buildLua {
-     hash = "sha256-5u5WBvWOEydJrnr/vilEgW4+fxkxM6wNjb9Fyyxx/1c=";
-   };
- 
--  postPatch = ''
--    substituteInPlace thumbfast.lua \
--      --replace 'mpv_path = "mpv"' 'mpv_path = "${lib.getExe mpv-unwrapped}"'
--  '';
--
-   scriptPath = "thumbfast.lua";
- 
-+  passthru.extraWrapperArgs = [
-+    "--prefix" "PATH" ":" "${lib.getBin mpv-unwrapped}/bin"
-+  ];
-+
-   meta = {
-     description = "High-performance on-the-fly thumbnailer for mpv";
-     homepage = "https://github.com/po5/thumbfast";
+This was already discussed in the offending PR. I won't explain the GDPR again and again. If we want a post-GDPR Nixpkgs, let's state that clearly and remove misleading lines that suggest something else (https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix#L52).
+
+> I'd suggest a different approach: If you want to be listed as a maintainer, you must consent to us listing the one thing that is critical for follow-ups: you GitHub username.
+
+If this becomes policy, it should be possible to submit new packages without a maintainer entry. Otherwise, this would essentially translate to: "go away, we'd rather go without your contributions". Be sure to discuss this with those who value my contributions.

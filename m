@@ -1,30 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: devendor bundled git
-Date: Sat, 09 Dec 2023 19:07:36 +0000
-Message-ID: <273098.rc1421508511@nixpkgs.nixlore.dev>
-In-Reply-To: <273098.patch.53c6ef9577a0@nixpkgs.nixlore.dev>
-References: <273098@nixpkgs.nixlore.dev> <273098.patch.53c6ef9577a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] root: 6.26.10 -> 6.26.14
+Date: Sat, 09 Dec 2023 19:09:15 +0000
+Message-ID: <273135.r1773790431@nixpkgs.nixlore.dev>
+In-Reply-To: <273135@nixpkgs.nixlore.dev>
+References: <273135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273098#discussion_r1421508511
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273135#pullrequestreview-1773790431
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-> @@ -127,10 +130,23 @@ let
-> [...]
-> -      for file in $(find . -type f \( -name \*.node -o -name ${pname} -o -name \*.so\* \) ); do
-> +      for file in $(find . -type f \( -name \*.node -o -name ${pname} -o -name git -o -name git-\* -o -name scalar -o -name \*.so\* \) ); do
->          patchelf --set-rpath ${libPath}:$out/share/${pname} $file || true
->        done
->        popd
-> +
-> +      pushd $out/share/${pname}/resources/app.asar.unpacked/git
-> +      for dir in bin lib libexec share; do
+Approved.
 
-this seems like overkill, 
-I think this was done  because bundle git had some directory that nix didn't have.
+The issue should be this one: https://root.cern/about/security/#2023-11-26-open-port-for-control-of-web-gui-allows-read-and-write-access-to-file-system and we are not affected by default, but let's get that in
 
-do we know what is that directory is used for ?
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>

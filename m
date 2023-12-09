@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostree: support cross compilation
-Date: Fri, 08 Dec 2023 18:16:52 +0000
-Message-ID: <269169.merged.1702059412@nixpkgs.nixlore.dev>
-In-Reply-To: <269169@nixpkgs.nixlore.dev>
-References: <269169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomnatong: init at 5.07
+Date: Sat, 09 Dec 2023 01:11:10 +0000
+Message-ID: <269224.merged.1702084270@nixpkgs.nixlore.dev>
+In-Reply-To: <269224@nixpkgs.nixlore.dev>
+References: <269224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269169
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269224
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dca0fe66a0e96d02ecd41e0b204dd237cd55a891.
+Merged into master as 0aca9bc27e9e239c1d20c073930038f84436da70.

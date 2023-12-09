@@ -1,15 +1,15 @@
-From: "benmanns" <benmanns@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dioxus-cli: 0.4.1 -> 0.4.3
-Date: Sat, 09 Dec 2023 17:17:20 +0000
-Message-ID: <273172.c1848586011@nixpkgs.nixlore.dev>
-In-Reply-To: <273172@nixpkgs.nixlore.dev>
-References: <273172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 3.1.0 -> 3.1.1
+Date: Sat, 09 Dec 2023 17:17:25 +0000
+Message-ID: <273153.merged.1702142245@nixpkgs.nixlore.dev>
+In-Reply-To: <273153@nixpkgs.nixlore.dev>
+References: <273153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273172#issuecomment-1848586011
-X-GitHub-Login: benmanns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273153
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some doc tests that seem to be breaking. Checking on them now.
+Merged into master as 9cc373611195eb5afb9d70526c17b851af603243.

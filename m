@@ -1,133 +1,84 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] mpvScripts.buildLua: Expose to nixpkgs users
-Date: Sat, 09 Dec 2023 16:10:26 +0000
-Message-ID: <273158.patch.6b186414ded0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] mpvScripts: Make into a scope
+Date: Sat, 09 Dec 2023 16:10:27 +0000
+Message-ID: <273158.patch.614afa6014f7@nixpkgs.nixlore.dev>
 In-Reply-To: <273158@nixpkgs.nixlore.dev>
 References: <273158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273158/commits/6b186414ded05f306218883a861f958386450252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273158/commits/614afa6014f7d289f606c46c6840c81976948a3a
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/mpv/scripts/default.nix             | 91 ++++++++++---------
- 1 file changed, 46 insertions(+), 45 deletions(-)
+ .../video/mpv/scripts/default.nix             | 41 ++++++++++---------
+ 1 file changed, 21 insertions(+), 20 deletions(-)
 
 diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
-index a3de7e315a2b..3c1af55a2921 100644
+index 3c1af55a2921..98860e1f2cba 100644
 --- a/pkgs/applications/video/mpv/scripts/default.nix
 +++ b/pkgs/applications/video/mpv/scripts/default.nix
-@@ -5,64 +5,65 @@
+@@ -1,6 +1,6 @@
+ { lib
+-, callPackage
+ , config
++, newScope
+ , runCommand
  }:
  
- let
--  buildLua = callPackage ./buildLua.nix { };
--
-   unionOfDisjoints = lib.fold lib.attrsets.unionOfDisjoint {};
- 
--  addTests = name: drv: let
--    inherit (drv) scriptName;
--    scriptPath = "share/mpv/scripts/${scriptName}";
--    fullScriptPath = "${drv}/${scriptPath}";
--
--  in drv.overrideAttrs (old: { passthru = (old.passthru or {}) // { tests = unionOfDisjoints [
--    (old.passthru.tests or {})
-+  addTests = name: drv:
-+    if ! lib.isDerivation drv then
-+      drv
-+    else let
-+      inherit (drv) scriptName;
-+      scriptPath = "share/mpv/scripts/${scriptName}";
-+      fullScriptPath = "${drv}/${scriptPath}";
-+    in drv.overrideAttrs (old: { passthru = (old.passthru or {}) // { tests = unionOfDisjoints [
-+      (old.passthru.tests or {})
- 
--    {
--      scriptName-is-valid = runCommand "mpvScripts.${name}.passthru.tests.scriptName-is-valid" {
--        meta.maintainers = with lib.maintainers; [ nicoo ];
--        preferLocalBuild = true;
--      } ''
--        if [ -e "${fullScriptPath}" ]; then
--          touch $out
--        else
--          echo "mpvScripts.\"${name}\" does not contain a script named \"${scriptName}\"" >&2
--          exit 1
--        fi
--      '';
--    }
-+      {
-+        scriptName-is-valid = runCommand "mpvScripts.${name}.passthru.tests.scriptName-is-valid" {
-+          meta.maintainers = with lib.maintainers; [ nicoo ];
-+          preferLocalBuild = true;
-+        } ''
-+          if [ -e "${fullScriptPath}" ]; then
-+            touch $out
-+          else
-+            echo "mpvScripts.\"${name}\" does not contain a script named \"${scriptName}\"" >&2
-+            exit 1
-+          fi
-+        '';
-+      }
- 
--    # can't check whether `fullScriptPath` is a directory, in pure-evaluation mode
--    (with lib; optionalAttrs (! any (s: hasSuffix s drv.passthru.scriptName) [ ".js" ".lua" ".so" ]) {
--      single-main-in-script-dir = runCommand "mpvScripts.${name}.passthru.tests.single-main-in-script-dir" {
--        meta.maintainers = with lib.maintainers; [ nicoo ];
--        preferLocalBuild = true;
--      } ''
--        die() {
--          echo "$@" >&2
--          exit 1
--        }
-+      # can't check whether `fullScriptPath` is a directory, in pure-evaluation mode
-+      (with lib; optionalAttrs (! any (s: hasSuffix s drv.passthru.scriptName) [ ".js" ".lua" ".so" ]) {
-+        single-main-in-script-dir = runCommand "mpvScripts.${name}.passthru.tests.single-main-in-script-dir" {
-+          meta.maintainers = with lib.maintainers; [ nicoo ];
-+          preferLocalBuild = true;
-+        } ''
-+          die() {
-+            echo "$@" >&2
-+            exit 1
-+          }
- 
--        cd "${drv}/${scriptPath}"  # so the glob expands to filenames only
--        mains=( main.* )
--        if [ "''${#mains[*]}" -eq 1 ]; then
--          touch $out
--        elif [ "''${#mains[*]}" -eq 0 ]; then
--          die "'${scriptPath}' contains no 'main.*' file"
--        else
--          die "'${scriptPath}' contains multiple 'main.*' files:" "''${mains[*]}"
--        fi
--      '';
--    })
--  ]; }; });
-+          cd "${drv}/${scriptPath}"  # so the glob expands to filenames only
-+          mains=( main.* )
-+          if [ "''${#mains[*]}" -eq 1 ]; then
-+            touch $out
-+          elif [ "''${#mains[*]}" -eq 0 ]; then
-+            die "'${scriptPath}' contains no 'main.*' file"
-+          else
-+            die "'${scriptPath}' contains multiple 'main.*' files:" "''${mains[*]}"
-+          fi
-+        '';
-+      })
-+    ]; }; });
+@@ -56,33 +56,34 @@ let
+     ]; }; });
  in
  
- lib.recurseIntoAttrs
--  (lib.mapAttrs addTests ({
-+  (lib.mapAttrs addTests (rec {
-     inherit (callPackage ./mpv.nix { inherit buildLua; })
+-lib.recurseIntoAttrs
+-  (lib.mapAttrs addTests (rec {
+-    inherit (callPackage ./mpv.nix { inherit buildLua; })
++lib.recurseIntoAttrs (lib.makeScope newScope (self:
++  let inherit (self) callPackage;
++  in lib.mapAttrs addTests {
++    inherit (callPackage ./mpv.nix { })
        acompressor autocrop autodeint autoload;
-     inherit (callPackage ./occivink.nix { inherit buildLua; })
+-    inherit (callPackage ./occivink.nix { inherit buildLua; })
++    inherit (callPackage ./occivink.nix { })
        blacklistExtensions seekTo;
  
-+    buildLua = callPackage ./buildLua.nix { };
-     chapterskip = callPackage ./chapterskip.nix { inherit buildLua; };
-     convert = callPackage ./convert.nix { inherit buildLua; };
-     cutter = callPackage ./cutter.nix { inherit buildLua; };
+     buildLua = callPackage ./buildLua.nix { };
+-    chapterskip = callPackage ./chapterskip.nix { inherit buildLua; };
+-    convert = callPackage ./convert.nix { inherit buildLua; };
+-    cutter = callPackage ./cutter.nix { inherit buildLua; };
++    chapterskip = callPackage ./chapterskip.nix { };
++    convert = callPackage ./convert.nix { };
++    cutter = callPackage ./cutter.nix { };
+     inhibit-gnome = callPackage ./inhibit-gnome.nix { };
+     mpris = callPackage ./mpris.nix { };
+-    mpv-playlistmanager = callPackage ./mpv-playlistmanager.nix { inherit buildLua; };
+-    mpv-webm = callPackage ./mpv-webm.nix { inherit buildLua; };
+-    mpvacious = callPackage ./mpvacious.nix { inherit buildLua; };
+-    quality-menu = callPackage ./quality-menu.nix { inherit buildLua; };
+-    simple-mpv-webui = callPackage ./simple-mpv-webui.nix { inherit buildLua; };
++    mpv-playlistmanager = callPackage ./mpv-playlistmanager.nix { };
++    mpv-webm = callPackage ./mpv-webm.nix { };
++    mpvacious = callPackage ./mpvacious.nix { };
++    quality-menu = callPackage ./quality-menu.nix { };
++    simple-mpv-webui = callPackage ./simple-mpv-webui.nix { };
+     sponsorblock = callPackage ./sponsorblock.nix { };
+-    sponsorblock-minimal = callPackage ./sponsorblock-minimal.nix { inherit buildLua; };
+-    thumbfast = callPackage ./thumbfast.nix { inherit buildLua; };
+-    thumbnail = callPackage ./thumbnail.nix { inherit buildLua; };
+-    uosc = callPackage ./uosc.nix { inherit buildLua; };
+-    visualizer = callPackage ./visualizer.nix { inherit buildLua; };
++    sponsorblock-minimal = callPackage ./sponsorblock-minimal.nix { };
++    thumbfast = callPackage ./thumbfast.nix { };
++    thumbnail = callPackage ./thumbnail.nix { };
++    uosc = callPackage ./uosc.nix { };
++    visualizer = callPackage ./visualizer.nix { };
+     vr-reversal = callPackage ./vr-reversal.nix { };
+     webtorrent-mpv-hook = callPackage ./webtorrent-mpv-hook.nix { };
+-  }))
++  }
+   // lib.optionalAttrs config.allowAliases {
+   youtube-quality = throw "'youtube-quality' is no longer maintained, use 'quality-menu' instead"; # added 2023-07-14
+-}
++  }))

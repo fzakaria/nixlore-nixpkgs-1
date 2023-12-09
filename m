@@ -1,31 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/65] default-gcc-version: 12 -> 13 if !isDarwin && !isAarch64
-Date: Sat, 09 Dec 2023 23:12:35 +0000
-Message-ID: <268097.c1848776664@nixpkgs.nixlore.dev>
-In-Reply-To: <268097@nixpkgs.nixlore.dev>
-References: <268097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zapzap: init at 4.5.5.2
+Date: Sat, 09 Dec 2023 23:27:25 +0000
+Message-ID: <268553.rc1421608611@nixpkgs.nixlore.dev>
+In-Reply-To: <268553.rc1420994515@nixpkgs.nixlore.dev>
+References: <268553@nixpkgs.nixlore.dev> <268553.rc1420994515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268097#issuecomment-1848776664
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268553#discussion_r1421608611
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `python311.pkgs.pyarrow`, can you please follow up?
+> diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    dbus-python
+> +    pyqt6
+> +    pyqt6-webengine
+> +    pyqt6-sip
+> +  ];
+> +
+> +  prePatch = "export HOME=$(mktemp -d)";
+> +
 
-```
-error: The ‘env’ attribute set cannot contain any attributes passed to derivation. The following attributes are overlapping: NIX_CFLAGS_COMPILE
-```
-
-Traced back to
-
-```
-  google-cloud-cpp = disable-warnings-if-gcc13 (callPackage ../development/libraries/google-cloud-cpp { });
-```
-
-which sets 
-
-```
-  # https://hydra.nixos.org/build/222679737/nixlog/3/tail
-  NIX_CFLAGS_COMPILE = if stdenv.isAarch64 then "-Wno-error=maybe-uninitialized" else null;
+I've moved out above to the correct phase because we don't need it that early and generally prePatch should only prepare files to apply patches.

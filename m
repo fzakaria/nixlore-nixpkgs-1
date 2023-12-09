@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmodsecurity: 3.0.10 -> 3.0.11
-Date: Sat, 09 Dec 2023 23:52:07 +0000
-Message-ID: <273078.merged.1702165927@nixpkgs.nixlore.dev>
-In-Reply-To: <273078@nixpkgs.nixlore.dev>
-References: <273078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] webex: 43.8.0.26955 -> 43.11.0.27795
+Date: Sat, 09 Dec 2023 23:53:59 +0000
+Message-ID: <273228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273078
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273228
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26f6d43dcd5f44f935fa91caed78fc44ef8b3a54.
+Bot-based backport to `release-23.11`, triggered by a label in #272821.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273228
+base-commit: 98ca82c313df5205aa3e41a7ec59bee13551303a

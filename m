@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17: 17.0.2 -> 17.0.6
-Date: Sat, 09 Dec 2023 11:23:53 +0000
-Message-ID: <272931.c1848379717@nixpkgs.nixlore.dev>
-In-Reply-To: <272931@nixpkgs.nixlore.dev>
-References: <272931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] rio: v0.0.28 -> v0.0.29
+Date: Sat, 09 Dec 2023 11:27:06 +0000
+Message-ID: <273021.r1773680605@nixpkgs.nixlore.dev>
+In-Reply-To: <273021@nixpkgs.nixlore.dev>
+References: <273021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272931#issuecomment-1848379717
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273021#pullrequestreview-1773680605
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Approved.
+
+Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>

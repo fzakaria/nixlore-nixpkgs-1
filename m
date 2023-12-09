@@ -1,27 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] cp-p: init
-Date: Fri, 08 Dec 2023 23:59:45 +0000
-Message-ID: <269005.rc1421127284@nixpkgs.nixlore.dev>
-In-Reply-To: <269005.rc1400960916@nixpkgs.nixlore.dev>
-References: <269005@nixpkgs.nixlore.dev> <269005.rc1400960916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/certspotter: restart on failure; run after network-online
+Date: Sat, 09 Dec 2023 00:44:34 +0000
+Message-ID: <268820.rc1421177162@nixpkgs.nixlore.dev>
+In-Reply-To: <268820.patch.b9ad319430b8@nixpkgs.nixlore.dev>
+References: <268820@nixpkgs.nixlore.dev> <268820.patch.b9ad319430b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269005#discussion_r1421127284
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268820#discussion_r1421177162
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/cp-p/default.nix b/pkgs/tools/misc/cp-p/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/Naheel-Azawy/cp-p";
-> +    description = "cp (and mv), with progress";
-> +    license = with lib.licenses; [ gpl3Only ];
-> +    maintainers = with lib.maintainers; [ ];
-> +    platforms = lib.platforms.all;
+> diff --git a/nixos/modules/services/monitoring/certspotter.nix b/nixos/modules/services/monitoring/certspotter.nix
+> @@ -133,6 +133,8 @@ in
+>        serviceConfig = {
+>          User = "certspotter";
+>          Group = "certspotter";
+> +        Restart = "on-failure";
+> +        RestartSec = "10s";
 
-No, it is not.
+I'd suggest a longer duration (a couple of minutes maybe?), to minimize logspam if not for any other reason. Failing that, one can set it up so that the rate of retries slows down (using `RestartSteps` and `RestartMaxDelaySec`).

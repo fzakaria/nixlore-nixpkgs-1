@@ -1,36 +1,36 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] mpvScripts.thumbfast: Add `updateScript`
-Date: Sat, 09 Dec 2023 20:54:13 +0000
-Message-ID: <273195.patch.76767f5188ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] mpvScripts.thumbnail: Add `updateScript`
+Date: Sat, 09 Dec 2023 20:54:14 +0000
+Message-ID: <273195.patch.d89554dc42a8@nixpkgs.nixlore.dev>
 In-Reply-To: <273195@nixpkgs.nixlore.dev>
 References: <273195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273195/commits/76767f5188ed01c8c6f7bc4b6ec3f7c56f2f747b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273195/commits/d89554dc42a86d30c39041a1c06c4e326dd6a547
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/scripts/thumbfast.nix | 3 ++-
+ pkgs/applications/video/mpv/scripts/thumbnail.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/video/mpv/scripts/thumbfast.nix b/pkgs/applications/video/mpv/scripts/thumbfast.nix
-index 4899f556e8b2..d8a9f33cb981 100644
---- a/pkgs/applications/video/mpv/scripts/thumbfast.nix
-+++ b/pkgs/applications/video/mpv/scripts/thumbfast.nix
+diff --git a/pkgs/applications/video/mpv/scripts/thumbnail.nix b/pkgs/applications/video/mpv/scripts/thumbnail.nix
+index 4ed545363839..40c4fa8776d8 100644
+--- a/pkgs/applications/video/mpv/scripts/thumbnail.nix
++++ b/pkgs/applications/video/mpv/scripts/thumbnail.nix
 @@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildLua, mpv-unwrapped }:
-+{ lib, fetchFromGitHub, unstableGitUpdater, buildLua, mpv-unwrapped }:
+-{ lib, buildLua, fetchFromGitHub, python3 }:
++{ lib, buildLua, fetchFromGitHub, gitUpdater, python3 }:
  
- buildLua {
-   pname = "mpv-thumbfast";
-@@ -10,6 +10,7 @@ buildLua {
-     rev = "03e93feee5a85bf7c65db953ada41b4826e9f905";
-     hash = "sha256-5u5WBvWOEydJrnr/vilEgW4+fxkxM6wNjb9Fyyxx/1c=";
+ buildLua rec {
+   pname = "mpv-thumbnail-script";
+@@ -10,6 +10,7 @@ buildLua rec {
+     rev = version;
+     sha256 = "sha256-J24Rou7BTE7zoiPlBkWuO9dtYJiuzkuwB4FROuzXzag=";
    };
-+  passthru.updateScript = unstableGitUpdater {};
++  passthru.updateScript = gitUpdater {};
  
-   scriptPath = "thumbfast.lua";
- 
+   nativeBuildInputs = [ python3 ];
+   postPatch = "patchShebangs concat_files.py";

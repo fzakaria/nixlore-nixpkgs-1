@@ -1,40 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swagger-codegen3: 3.0.50 -> 3.0.51
-Date: Sat, 09 Dec 2023 04:18:15 +0000
-Message-ID: <273061.patch.af15b33dceeb@nixpkgs.nixlore.dev>
-In-Reply-To: <273061@nixpkgs.nixlore.dev>
-References: <273061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] libpeas, libpeas2: Fix Python loader
+Date: Sat, 09 Dec 2023 04:20:18 +0000
+Message-ID: <273060.c1848221947@nixpkgs.nixlore.dev>
+In-Reply-To: <273060@nixpkgs.nixlore.dev>
+References: <273060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273061/commits/af15b33dceebd0964de00833417ae3ec5915c997
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273060#issuecomment-1848221947
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/swagger-codegen3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 273060` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/swagger-codegen3/default.nix b/pkgs/tools/networking/swagger-codegen3/default.nix
-index 128ef836d5ff..06e826f4fbd4 100644
---- a/pkgs/tools/networking/swagger-codegen3/default.nix
-+++ b/pkgs/tools/networking/swagger-codegen3/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, jre, makeWrapper, testers, swagger-codegen3 }:
- 
- stdenv.mkDerivation rec {
--  version = "3.0.50";
-+  version = "3.0.51";
-   pname = "swagger-codegen";
- 
-   jarfilename = "${pname}-cli-${version}.jar";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://maven/io/swagger/codegen/v3/${pname}-cli/${version}/${jarfilename}";
--    sha256 = "sha256-UbUXzNpLXMZdcZO/xLdC425LOV2jsZdqcqHTNShwNMY=";
-+    sha256 = "sha256-gdzxPtr5HGt9PCKPe6Y1GRoorwDmDjfs/P45HubLQks=";
-   };
- 
-   dontUnpack = true;
+  50 packages built:
+
+- astroid
+- boatswain
+- budgie.budgie-control-center
+- budgie.budgie-control-center.debug
+- budgie.budgie-desktop
+- budgie.budgie-desktop-with-plugins
+- budgie.budgie-gsettings-overrides
+- budgiePlugins.budgie-analogue-clock-applet
+- budgiePlugins.budgie-user-indicator-redux
+- calls
+- calls.devdoc
+- cinnamon.xviewer
+- endeavour
+- entangle
+- gedit
+- gedit.devdoc
+- gitg
+- gnome-builder
+- gnome-builder.devdoc
+- gnome.cheese
+- gnome.cheese.devdoc
+- gnome.cheese.man
+- gnome.eog
+- gnome.eog.dev
+- gnome.eog.devdoc
+- gnome.geary
+- gnome.pomodoro
+- gnome.totem
+- gtkd
+- libpeas
+- libpeas.dev
+- libpeas.devdoc
+- libpeas2
+- libpeas2.dev
+- libpeas2.devdoc
+- liferea
+- mate.eom
+- mate.pluma
+- microdnf
+- midori
+- midori-unwrapped
+- pantheon.elementary-code
+- pitivi
+- pragha
+- rhythmbox
+- tilix
+- vala-language-server
+- valent
+- xed-editor
+- xplayer

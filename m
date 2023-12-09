@@ -1,30 +1,17 @@
-From: "nicoo" <nicoo@mur.at>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] memtree: Add missing `mainProgram` metadata
-Date: Sat, 09 Dec 2023 14:06:59 +0000
-Message-ID: <273143.patch.4c3cb3378815@nixpkgs.nixlore.dev>
-In-Reply-To: <273143@nixpkgs.nixlore.dev>
-References: <273143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmodsecurity: 3.0.10 -> 3.0.11
+Date: Sat, 09 Dec 2023 14:07:56 +0000
+Message-ID: <273078.r1773704208@nixpkgs.nixlore.dev>
+In-Reply-To: <273078@nixpkgs.nixlore.dev>
+References: <273078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273143/commits/4c3cb337881549b2b4464b7c1bb0827d61bd2789
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273078#pullrequestreview-1773704208
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memtree/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/me/memtree/package.nix b/pkgs/by-name/me/memtree/package.nix
-index bc82a9063dcf..68e990456e75 100644
---- a/pkgs/by-name/me/memtree/package.nix
-+++ b/pkgs/by-name/me/memtree/package.nix
-@@ -41,6 +41,7 @@ python3Packages.buildPythonApplication {
-     description = "Render cgroups tree annotated by memory usage";
-     homepage = "https://github.com/nbraud/memtree";
-     maintainers = with maintainers; [ nicoo ];
-+    mainProgram = "memtree";
-     platforms = platforms.linux;
-   };
- }
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>

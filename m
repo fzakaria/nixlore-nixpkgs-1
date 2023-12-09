@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] root: 6.26.10 -> 6.26.14
-Date: Sat, 09 Dec 2023 19:09:32 +0000
-Message-ID: <273135.merged.1702148972@nixpkgs.nixlore.dev>
-In-Reply-To: <273135@nixpkgs.nixlore.dev>
-References: <273135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-lsp: 0.11.0 -> 0.12.0
+Date: Sat, 09 Dec 2023 19:09:58 +0000
+Message-ID: <273141.merged.1702148998@nixpkgs.nixlore.dev>
+In-Reply-To: <273141@nixpkgs.nixlore.dev>
+References: <273141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273135
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273141
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as b8f33c044e51de6dde3ad80a9676945e0e4e3227.
+Merged into master as 24a2bc2f30646827e37c06f8b8c7fe05b679441b.

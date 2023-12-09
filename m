@@ -1,15 +1,20 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mpvScripts.cutter:_unstable-2021-02-03_?= =?utf-8?q?=E2=86=92_2023-11-09?=
-Date: Sat, 09 Dec 2023 19:32:31 +0000
-Message-ID: <273176.c1848642638@nixpkgs.nixlore.dev>
-In-Reply-To: <273176@nixpkgs.nixlore.dev>
-References: <273176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clucene_core_1: drop
+Date: Sat, 09 Dec 2023 19:37:40 +0000
+Message-ID: <273154.c1848643576@nixpkgs.nixlore.dev>
+In-Reply-To: <273154@nixpkgs.nixlore.dev>
+References: <273154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273176#issuecomment-1848642638
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273154#issuecomment-1848643576
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the rebase-noise, moved the `updateScript` work to a separate branch.
+Result of `nixpkgs-review pr 273154` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- clucene_core
+- sword

@@ -1,121 +1,49 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qmk: add smoke test
-Date: Sat, 09 Dec 2023 00:51:30 +0000
-Message-ID: <273047.patch.93fe0bfdef03@nixpkgs.nixlore.dev>
-In-Reply-To: <273047@nixpkgs.nixlore.dev>
-References: <273047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cudaPackages.cudatoolkit: fix the setupCudaHook not being propagated correctly
+Date: Sat, 09 Dec 2023 00:56:33 +0000
+Message-ID: <273048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273047/commits/93fe0bfdef031bec84aa6c766dc12e2b329f74a4
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273048
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/qmk/default.nix    |  3 ++
- pkgs/tools/misc/qmk/smoke-test.nix | 74 ++++++++++++++++++++++++++++++
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/tools/misc/qmk/smoke-test.nix
+## Description of changes
 
-diff --git a/pkgs/tools/misc/qmk/default.nix b/pkgs/tools/misc/qmk/default.nix
-index fa0177d86d8f..d62c4a3e4eb3 100644
---- a/pkgs/tools/misc/qmk/default.nix
-+++ b/pkgs/tools/misc/qmk/default.nix
-@@ -11,6 +11,7 @@
- , gnumake
- , teensy-loader-cli
- , makeSetupHook
-+, callPackage
- }:
- 
- let
-@@ -64,6 +65,8 @@ python3.pkgs.buildPythonApplication rec {
-   # no tests implemented
-   doCheck = false;
- 
-+  passthru.tests.smoke-test = callPackage ./smoke-test.nix { };
-+
-   meta = with lib; {
-     homepage = "https://github.com/qmk/qmk_cli";
-     description = "A program to help users work with QMK Firmware";
-diff --git a/pkgs/tools/misc/qmk/smoke-test.nix b/pkgs/tools/misc/qmk/smoke-test.nix
-new file mode 100644
-index 000000000000..e6499dfc29b0
---- /dev/null
-+++ b/pkgs/tools/misc/qmk/smoke-test.nix
-@@ -0,0 +1,74 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, qmk
-+}:
-+
-+# Ensure toolchains are capable of compiling for QMK platforms
-+# Use handwired/onekey/*:default as a proxy for each MCU platform supported by QMK
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "qmk-firmware-smoke-test";
-+  version = "0.23.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "qmk";
-+    repo = "qmk_firmware";
-+    rev = finalAttrs.version;
-+    hash = "sha256-qIC87D2YdI2TV5rDRc22a3M7sJMP+qs4QFMHhJXGs2M=";
-+    fetchSubmodules = true;
-+  };
-+
-+  postPatch = ''
-+    patchShebangs .
-+  '';
-+
-+  nativeBuildInputs = [ qmk ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    qmkKeyboards=$(find keyboards/handwired/onekey -name 'info.json' | sed 's|keyboards/\(.*\)/info.json|\1:default|')
-+
-+    # RISC-V cross with picolibc not currently supported in nixpkgs
-+    qmkDisableKeyboards=( "handwired/onekey/sipeed_longan_nano:default" )
-+
-+    for del in ''${qmkDisableKeyboards[@]}
-+    do
-+      qmkKeyboards=("''${qmkKeyboards[@]/$del}")
-+    done
-+    echo "building qmk keyboards"
-+    echo "$qmkKeyboards"
-+
-+    export MAKEFLAGS="SKIP_VERSION=1"
-+    qmk mass-compile -j ''${NIX_BUILD_CORES:-0} $qmkKeyboards || touch .failed
-+    # Generate the step summary markdown
-+    ./util/ci/generate_failure_markdown.sh || true
-+    # Exit with failure if the compilation stage failed
-+    [ ! -f .failed ] || exit 1
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/qmk_firmware/firmware
-+    find . \( \
-+      -name '*.bin' \
-+      -or -name '*.hex' \
-+      -or -name '*.uf2' \
-+      -or -name 'failed.*' \) \
-+      -exec install -m444 {} $out/share/qmk_firmware/firmware/ \;
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Open-source keyboard firmware for Atmel AVR and Arm USB families";
-+    homepage = "https://qmk.fm";
-+    license = with licenses; [ gpl2Only gpl3Only bsd3 ];
-+    platforms = platforms.unix;
-+    inherit (qmk.meta) maintainers;
-+  };
-+})
+Missed in https://github.com/NixOS/nixpkgs/pull/271078. Here's an example of a related error: https://hercules-ci.com/accounts/github/SomeoneSerge/derivations/%2Fnix%2Fstore%2F064plchffmjm075mhb0m3s00q3977hpl-suitesparse-5.13.0.drv/log?via-job=0a87e961-e83f-43e5-89fd-0fa01863101b
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273048
+base-commit: d54e864217bb1688bc4b19d2f17bda0922986b97

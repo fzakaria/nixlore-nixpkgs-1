@@ -1,19 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/modules: Test optionless module errors from #131205
-Date: Sat, 09 Dec 2023 12:30:04 +0000
-Message-ID: <272709.r1773689803@nixpkgs.nixlore.dev>
-In-Reply-To: <272709@nixpkgs.nixlore.dev>
-References: <272709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: 2.7.5 -> 2.7.6
+Date: Sat, 09 Dec 2023 12:31:08 +0000
+Message-ID: <273022.c1848396968@nixpkgs.nixlore.dev>
+In-Reply-To: <273022@nixpkgs.nixlore.dev>
+References: <273022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272709#pullrequestreview-1773689803
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273022#issuecomment-1848396968
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 273022` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-One minor suggestion, but other than that LGTM and thanks a lot! :)
+  4 packages built:
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+- caddy
+- styx
+- styx.lib
+- styx.themes

@@ -1,44 +1,38 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] upx: add update script
-Date: Sat, 09 Dec 2023 21:59:30 +0000
-Message-ID: <273209.patch.59adfe40d229@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] upx: 4.2.0 -> 4.2.1
+Date: Sat, 09 Dec 2023 21:59:31 +0000
+Message-ID: <273209.patch.f68954929762@nixpkgs.nixlore.dev>
 In-Reply-To: <273209@nixpkgs.nixlore.dev>
 References: <273209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273209/commits/59adfe40d229176970af951a545cac567d9e1653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273209/commits/f68954929762454e8feb0fc8e39598e5306de936
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/upx/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/tools/compression/upx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/compression/upx/default.nix b/pkgs/tools/compression/upx/default.nix
-index 9af509100e00..ffe97c0aa59b 100644
+index ffe97c0aa59b..cd69bbcfb08c 100644
 --- a/pkgs/tools/compression/upx/default.nix
 +++ b/pkgs/tools/compression/upx/default.nix
-@@ -1,4 +1,9 @@
--{ lib, stdenv, fetchFromGitHub, cmake }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, nix-update-script
-+}:
+@@ -7,13 +7,13 @@
  
  stdenv.mkDerivation rec {
    pname = "upx";
-@@ -13,6 +18,10 @@ stdenv.mkDerivation rec {
+-  version = "4.2.0";
++  version = "4.2.1";
+   src = fetchFromGitHub {
+     owner = "upx";
+     repo = pname;
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-PRfIJSjmeXjbslqWnKrHUPdOJfZU08nr4wXoAnP9qm0=";
++    sha256 = "sha256-s4cZAb0rhCJrHI//IXLNYLhOzX1NRmN/t5IFgurwI30=";
+   };
  
    nativeBuildInputs = [ cmake ];
- 
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = with lib; {
-     homepage = "https://upx.github.io/";
-     description = "The Ultimate Packer for eXecutables";

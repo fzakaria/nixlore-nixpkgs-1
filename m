@@ -1,26 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/modules: Test optionless module errors from #131205
-Date: Sat, 09 Dec 2023 19:38:55 +0000
-Message-ID: <272709.rc1421561903@nixpkgs.nixlore.dev>
-In-Reply-To: <272709.rc1421412533@nixpkgs.nixlore.dev>
-References: <272709@nixpkgs.nixlore.dev> <272709.rc1421412533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unicode-character-database: do not include env-vars
+Date: Sat, 09 Dec 2023 19:40:22 +0000
+Message-ID: <272585.r1773837517@nixpkgs.nixlore.dev>
+In-Reply-To: <272585@nixpkgs.nixlore.dev>
+References: <272585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272709#discussion_r1421561903
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272585#pullrequestreview-1773837517
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/modules/error-mkOption-in-config.nix b/lib/tests/modules/error-mkOption-in-config.nix
-> @@ -0,0 +1,10 @@
-> +{ lib, ... }:
-> +let
-> +  inherit (lib) mkOption;
-> +in
-> +{
-> +  wrong1 = mkOption {
-> +  };
-> +  nest.wrong2 = mkOption {
+Approved.
 
-Done, and added comments to say that it currently throws for `config` anyway.
+Thank you! I'd merge this if I had the permissions. :-)
+
+Reviewed-by: iblech <iblech@users.noreply.github.com>

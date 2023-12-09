@@ -1,27 +1,31 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17.libclc: init
-Date: Sat, 09 Dec 2023 11:57:59 +0000
-Message-ID: <272924.c1848389367@nixpkgs.nixlore.dev>
-In-Reply-To: <272924@nixpkgs.nixlore.dev>
-References: <272924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrbk: Add required stream_compress packages
+Date: Sat, 09 Dec 2023 12:06:52 +0000
+Message-ID: <272646.rc1421409917@nixpkgs.nixlore.dev>
+In-Reply-To: <272646.rc1420437488@nixpkgs.nixlore.dev>
+References: <272646@nixpkgs.nixlore.dev> <272646.rc1420437488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272924#issuecomment-1848389367
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272646#discussion_r1421409917
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272924` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
+> @@ -84,6 +87,18 @@ let
+> [...]
+> +    bzip2 = pkgs.bzip2;
+> +    pbzip2 = pkgs.pbzip2;
+> +    bzip3 = pkgs.bzip3;
+> +    xz = pkgs.xz;
+> +    lzo = pkgs.lzo;
+> +    lz4 = pkgs.lz4;
+> +    zstd = pkgs.zstd;
+> +  };
 
-  4 packages marked as broken and skipped:
-
-- llvmPackages.libclc
-- llvmPackages.libclc.dev
-- llvmPackages_16.libclc
-- llvmPackages_16.libclc.dev
-
-  2 packages built:
-
-- llvmPackages_17.libclc
-- llvmPackages_17.libclc.dev
+this is probably good covered by the enum type of stream_compress? what do you think
+```
+       error: A definition for option `services.btrbk.instances.remote_myhost.settings.stream_compress' is not of type `one of "gzip", "pigz", "bzip2", "pbzip2", "bzip3", "xz", "lzo", "lz4", "zstd", "no"'. Definition values:
+       - In `/home/onny/projects/nixpkgs/vm-btrbk.nix': "lz5"
+ ```

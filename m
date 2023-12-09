@@ -1,17 +1,33 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafx2: fixup desktop file
-Date: Sat, 09 Dec 2023 00:47:48 +0000
-Message-ID: <271093.c1848018316@nixpkgs.nixlore.dev>
-In-Reply-To: <271093@nixpkgs.nixlore.dev>
-References: <271093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] appimageTools.wrapAppImage: remove version from `pname`
+Date: Sat, 09 Dec 2023 01:49:24 +0000
+Message-ID: <271071.rc1421204452@nixpkgs.nixlore.dev>
+In-Reply-To: <271071.rc1412049720@nixpkgs.nixlore.dev>
+References: <271071@nixpkgs.nixlore.dev> <271071.rc1412049720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271093#issuecomment-1848018316
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#discussion_r1421204452
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+> @@ -27,13 +27,13 @@
+> [...]
+>  with builtins;
+>  let
+> -  pname = if args ? name && args.name != null then args.name else args.pname;
+> -  versionStr = lib.optionalString (version != null) ("-" + version);
+> -  name = pname + versionStr;
+> +  name = if args ? name && args.name != null then args.name else "${pname}-${version}";
+> +  pname = if args ? pname && args.pname != null then args.pname else lib.getName args.name;
+> +  version = if args ? version && args.version != null then args.version else lib.getVersion args.name;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1294
+> but it has nothing to do with *the concern I voiced here*.
+
+Then _please_ reply to our questions about what it _is_ you prefer. Both i ask clarifying questions (https://github.com/NixOS/nixpkgs/pull/271071#discussion_r1412737161) abd the parallel effort asks clarifying questions (https://github.com/NixOS/nixpkgs/pull/262506#issuecomment-1817481064). The only feedback I'm working with is:
+
+* > I've tried adding pname support to appimage tools "properly" a little while ago but haven't found the time to finish it yet.
+* > Please split this out into two PRs.
+* > I don't think we should ever "infer" pname from a name

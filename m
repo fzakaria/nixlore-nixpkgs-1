@@ -1,39 +1,92 @@
-From: "networkException" <git@nwex.de>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] chromedriver: 119.0.6045.105 -> 120.0.6099.71
-Date: Sat, 09 Dec 2023 12:58:31 +0000
-Message-ID: <273132.patch.3d40a42f1c68@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] chromium: fix build for chromium >=120
+Date: Sat, 09 Dec 2023 12:58:32 +0000
+Message-ID: <273132.patch.bd0447257be9@nixpkgs.nixlore.dev>
 In-Reply-To: <273132@nixpkgs.nixlore.dev>
 References: <273132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273132/commits/3d40a42f1c68613c7311b473178a2b4005be86bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273132/commits/bd0447257be926709a9fe311d1853684ba84a229
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4a34a5f2d4587892bdc1df6cde4cd1b6c285bdbe)
+(cherry picked from commit 17ca7f65295805d8ebfeef2b81b68122fb30886e)
 ---
- .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../chromium/chromium-120-llvm-16.patch       | 43 +++++++++++++++++++
+ .../networking/browsers/chromium/common.nix   |  4 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/chromium/chromium-120-llvm-16.patch
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 9ee4c2a2451e..c7ca030a6534 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -27,11 +27,11 @@
-   };
-   stable = {
-     chromedriver = {
--      sha256_darwin = "08jlxh2xngd8dn1r88d6ryl1mjmhba36ma7yla93yds02bsi845i";
-+      sha256_darwin = "020qzjy8aq7y4gxpn2vjw71k7p3bvqhsvqkja99n2wndw8w0l6sf";
-       sha256_darwin_aarch64 =
--        "137nzad2h2hqpzwqk7jimb23sw2rwz9j2iz7c5cz7v2wzaqw3qsk";
--      sha256_linux = "1xkzqc7cja56b4rdbqv1b2996k9jqicvykzcsnic04m9il18p3ns";
--      version = "119.0.6045.105";
-+        "1byi0k7kxg6x23j8161ndrm73j9v4wrpk3ydygnvk48biw54nl2i";
-+      sha256_linux = "1dvakqyn5s75k5hcjrydqgp003m5l7abvyd9b2whjbasa1my5ijz";
-+      version = "120.0.6099.71";
-     };
-     deps = {
-       gn = {
+diff --git a/pkgs/applications/networking/browsers/chromium/chromium-120-llvm-16.patch b/pkgs/applications/networking/browsers/chromium/chromium-120-llvm-16.patch
+new file mode 100644
+index 000000000000..99a8c521a08a
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/chromium/chromium-120-llvm-16.patch
+@@ -0,0 +1,43 @@
++diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
++index de1cd6e..bb5700b 100644
++--- a/build/config/compiler/BUILD.gn
+++++ b/build/config/compiler/BUILD.gn
++@@ -616,24 +616,6 @@ config("compiler") {
++       }
++     }
++ 
++-    # TODO(crbug.com/1488374): This causes binary size growth and potentially
++-    # other problems.
++-    # TODO(crbug.com/1491036): This isn't supported by Cronet's mainline llvm version.
++-    if (default_toolchain != "//build/toolchain/cros:target" &&
++-        !llvm_android_mainline) {
++-      cflags += [
++-        "-mllvm",
++-        "-split-threshold-for-reg-with-hint=0",
++-      ]
++-      if (use_thin_lto && is_a_target_toolchain) {
++-        if (is_win) {
++-          ldflags += [ "-mllvm:-split-threshold-for-reg-with-hint=0" ]
++-        } else {
++-          ldflags += [ "-Wl,-mllvm,-split-threshold-for-reg-with-hint=0" ]
++-        }
++-      }
++-    }
++-
++     # TODO(crbug.com/1235145): Investigate why/if this should be needed.
++     if (is_win) {
++       cflags += [ "/clang:-ffp-contract=off" ]
++@@ -800,13 +782,6 @@ config("compiler") {
++       if (is_apple) {
++         ldflags += [ "-Wcrl,object_path_lto" ]
++       }
++-      if (!is_chromeos) {
++-        # TODO(https://crbug.com/972449): turn on for ChromeOS when that
++-        # toolchain has this flag.
++-        # We only use one version of LLVM within a build so there's no need to
++-        # upgrade debug info, which can be expensive since it runs the verifier.
++-        ldflags += [ "-Wl,-mllvm,-disable-auto-upgrade-debug-info" ]
++-      }
++     }
++ 
++     # TODO(https://crbug.com/1211155): investigate why this isn't effective on
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index e17a43966cca..b890bce8a322 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -195,6 +195,7 @@ let
+       # (we currently package 1.26 in Nixpkgs while Chromium bundles 1.21):
+       # Source: https://bugs.chromium.org/p/angleproject/issues/detail?id=7582#c1
+       ./patches/angle-wayland-include-protocol.patch
++    ] ++ lib.optionals (!chromiumVersionAtLeast "120") [
+       # We need to revert this patch to build M114+ with LLVM 16:
+       (githubPatch {
+         # Reland [clang] Disable autoupgrading debug info in ThinLTO builds
+@@ -202,6 +203,9 @@ let
+         sha256 = "sha256-Vryjg8kyn3cxWg3PmSwYRG6zrHOqYWBMSdEMGiaPg6M=";
+         revert = true;
+       })
++    ] ++ lib.optionals (chromiumVersionAtLeast "120") [
++      # We need to revert this patch to build M120+ with LLVM 16:
++      ./chromium-120-llvm-16.patch
+     ];
+ 
+     postPatch = ''

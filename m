@@ -1,43 +1,37 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] mpvScripts.buildLua: Expose `meta.position`
-Date: Sat, 09 Dec 2023 20:54:02 +0000
-Message-ID: <273195.patch.b3b5d76be332@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] mpvScripts.chapterskip: Add `updateScript`
+Date: Sat, 09 Dec 2023 20:54:03 +0000
+Message-ID: <273195.patch.2403dae1fa31@nixpkgs.nixlore.dev>
 In-Reply-To: <273195@nixpkgs.nixlore.dev>
 References: <273195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273195/commits/b3b5d76be332d79c1b077a3b25cbdf9661daee37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273195/commits/2403dae1fa3125eba4bf3e8e770ae6c066cabb3c
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Undocumented in the nixpkgs manual, but apparently needed for `common-updaters`
-and related tools such as `nix-update`.
 ---
- pkgs/applications/video/mpv/scripts/buildLua.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/applications/video/mpv/scripts/chapterskip.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
-index 4c1e1957c097..c92cdc96f29f 100644
---- a/pkgs/applications/video/mpv/scripts/buildLua.nix
-+++ b/pkgs/applications/video/mpv/scripts/buildLua.nix
-@@ -56,6 +56,17 @@ lib.makeOverridable (args: stdenvNoCC.mkDerivation (extendedBy
-     '';
+diff --git a/pkgs/applications/video/mpv/scripts/chapterskip.nix b/pkgs/applications/video/mpv/scripts/chapterskip.nix
+index bffc27bd1eac..5d13dee44625 100644
+--- a/pkgs/applications/video/mpv/scripts/chapterskip.nix
++++ b/pkgs/applications/video/mpv/scripts/chapterskip.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, unstableGitUpdater
+ , buildLua }:
  
-     passthru = { inherit scriptName; };
--    meta.platforms = lib.platforms.all;
-+    meta = {
-+      platforms = lib.platforms.all;
-+    } // (
-+      let pos =
-+        if (args.meta or {}) ? description then
-+          builtins.unsafeGetAttrPos "description" args.meta
-+        else
-+          builtins.unsafeGetAttrPos "pname" args;
-+      in lib.optionalAttrs
-+        (pos != null)
-+        { position = "${pos.file}:${toString pos.line}"; }
-+    );
-   })
- ))
+ buildLua {
+@@ -12,6 +13,7 @@ buildLua {
+     rev   = "b26825316e3329882206ae78dc903ebc4613f039";
+     hash  = "sha256-OTrLQE3rYvPQamEX23D6HttNjx3vafWdTMxTiWpDy90=";
+   };
++  passthru.updateScript = unstableGitUpdater {};
+ 
+   meta = {
+     homepage = "https://github.com/po5/chapterskip";

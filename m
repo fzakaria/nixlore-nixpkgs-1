@@ -1,60 +1,36 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "mailbun" <mailbun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qspeakers: init at 1.6.9
-Date: Sat, 09 Dec 2023 21:46:15 +0000
-Message-ID: <273206.patch.adfca3e5dfb3@nixpkgs.nixlore.dev>
-In-Reply-To: <273206@nixpkgs.nixlore.dev>
-References: <273206@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_minetest_5.7.0_=E2=86=92_5.8.0?=
+Date: Sat, 09 Dec 2023 21:46:28 +0000
+Message-ID: <273207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273206/commits/adfca3e5dfb3d651a81e7387b5d50d437e7f8716
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273207
+X-GitHub-Login: mailbun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qs/qspeakers/package.nix | 35 +++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/qs/qspeakers/package.nix
+- Package name: minetest (and minetestserver)
+- Latest released version: 5.8.0
 
-diff --git a/pkgs/by-name/qs/qspeakers/package.nix b/pkgs/by-name/qs/qspeakers/package.nix
-new file mode 100644
-index 000000000000..ffee7775154f
---- /dev/null
-+++ b/pkgs/by-name/qs/qspeakers/package.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, libsForQt5
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "qspeakers";
-+  version = "1.6.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "be1";
-+    repo = "qspeakers";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-V4rcDUJU27ijzsc6zhsEiQ/7SdvHmGR2402iIazrMfE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    libsForQt5.qmake
-+    libsForQt5.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    libsForQt5.qtcharts
-+    libsForQt5.qttools
-+  ];
-+
-+  meta = {
-+    description = "A loudspeaker enclosure designer";
-+    homepage = "https://github.com/be1/qspeakers";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "qspeakers";
-+    maintainers = with lib.maintainers; [ tomasajt ];
-+  };
-+})
+- Current version on the unstable channel: 5.7.0
+- Current version on the stable/release channel: 5.7.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@PyroLagus @fpletz @fgaz
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273207

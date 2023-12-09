@@ -1,26 +1,54 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "leon-barrett" <leon-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: devendor bundled git
-Date: Sat, 09 Dec 2023 23:28:57 +0000
-Message-ID: <273098.rc1421608723@nixpkgs.nixlore.dev>
-In-Reply-To: <273098.rc1421597992@nixpkgs.nixlore.dev>
-References: <273098@nixpkgs.nixlore.dev> <273098.rc1421597992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] web-ext: fix build by setting NODE_ENV
+Date: Sat, 09 Dec 2023 23:29:03 +0000
+Message-ID: <273222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273098#discussion_r1421608723
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273222
+X-GitHub-Login: leon-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-> @@ -103,9 +106,11 @@ let
->        comment = "Graphical Git client from Axosoft";
->      }) ];
->  
-> -    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook ];
-> +    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook cacert ];
->      buildInputs = [ gtk3 gnome.adwaita-icon-theme ];
->  
-> +    env.GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+## Description of changes
+The [package docs say](https://github.com/mozilla/web-ext/blob/7.6.2/CONTRIBUTING.md#build-web-ext) to set `NODE_ENV=production` when running `npm build`.
 
-Hmm Those are only set at built time. So either something captures them during build or test is not right.  Is there a public repository you can reproduce issue with ?
+Without this change, when I run web-ext, it hits a branch that tries to import a dev dependency and fails with this error:
+```
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'git-rev-sync' ...
+```
+With this change, web-ext runs as expected.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273222
+base-commit: cd17fb8b3bfd63bf4a54512cfdd987887e1f15eb

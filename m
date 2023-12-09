@@ -1,40 +1,67 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] maintainers/scripts/get-maintainer.sh: Fix (some) `shellcheck` lints
-Date: Sat, 09 Dec 2023 13:52:25 +0000
-Message-ID: <273140.patch.23fd95b86281@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] maintainers/scripts: Add README
+Date: Sat, 09 Dec 2023 13:52:26 +0000
+Message-ID: <273140.patch.6a578532fba2@nixpkgs.nixlore.dev>
 In-Reply-To: <273140@nixpkgs.nixlore.dev>
 References: <273140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273140/commits/23fd95b862819dad635b025b41014b3feb21ac75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273140/commits/6a578532fba230ae02a7eb330a3bc7bee6776a75
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/get-maintainer.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/README.md         |  7 +++++++
+ maintainers/scripts/README.md | 26 ++++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 maintainers/scripts/README.md
 
-diff --git a/maintainers/scripts/get-maintainer.sh b/maintainers/scripts/get-maintainer.sh
-index fca638b7b892..81fd6e38d901 100755
---- a/maintainers/scripts/get-maintainer.sh
-+++ b/maintainers/scripts/get-maintainer.sh
-@@ -5,7 +5,7 @@
- set -euo pipefail
+diff --git a/maintainers/README.md b/maintainers/README.md
+index 5bb9c58db024..f121ec756413 100644
+--- a/maintainers/README.md
++++ b/maintainers/README.md
+@@ -165,3 +165,10 @@ team after giving the existing members a few days to respond.
  
- declare -A SELECTORS=( [handle]= [email]= [github]= [githubId]= [matrix]= [name]= )
--MAINTAINERS_DIR="$(dirname $0)/.."
-+MAINTAINERS_DIR="$(dirname "$0")/.."
- 
- die() {
-   tput setaf 1 # red
-@@ -31,7 +31,7 @@ parseArgs() {
-     shift
-   fi
-   [ -z "${SELECTORS[$selector]-n}" ] || {
--    echo "Valid selectors are: ${!SELECTORS[@]}" >&2
-+    echo "Valid selectors are:" "${!SELECTORS[@]}" >&2
-     die "invalid selector '$selector'"
-   }
- 
+ *Important:* If a team says it is a closed group, do not merge additions
+ to the team without an approval by at least one existing member.
++
++
++# Maintainer scripts
++
++Various utility scripts, which are mainly useful for nixpkgs maintainers,
++are available under `./scripts/`.  See its [README](./scripts/README.md)
++for further information.
+diff --git a/maintainers/scripts/README.md b/maintainers/scripts/README.md
+new file mode 100644
+index 000000000000..394dc723d017
+--- /dev/null
++++ b/maintainers/scripts/README.md
+@@ -0,0 +1,26 @@
++# Maintainer scripts
++
++This folder contains various executable scripts for nixpkgs maintainers,
++and supporting data or nixlang files as needed.
++
++What follows is a (very incomplete) overview of available scripts.
++
++
++## Metadata
++
++### `get-maintainer.sh`
++
++`get-maintainer.sh [selector] value` returns a JSON object describing
++a given nixpkgs maintainer, equivalent to `lib.maintainers.${x} // { handle = x; }`.
++
++This allows looking up a maintainer's attrset (including GitHub and Matrix
++handles, email address etc.) based on any of their handles, more correctly and
++robustly than text search through `maintainers-list.nix`.
++
++The maintainer is designated by a `selector` which must be one of:
++- `handle` (default): the maintainer's attribute name in `lib.maintainers`;
++- `email`, `name`, `github`, `githubId`, `matrix`, `name`:
++  attributes of the maintainer's object, matched exactly;
++  see [`maintainer-list.nix`] for the fields' definition.
++
++[`maintainer-list.nix`]: ../maintainer-list.nix

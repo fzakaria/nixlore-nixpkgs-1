@@ -1,49 +1,49 @@
-From: "notohh" <notohh@users.noreply.github.com>
+From: "notohh" <github@notohh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] spotify-player: 0.15.2 -> 0.16.2
-Date: Sat, 09 Dec 2023 10:06:05 +0000
-Message-ID: <273106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] spotify-player: 0.15.2 -> 0.16.1
+Date: Sat, 09 Dec 2023 10:06:06 +0000
+Message-ID: <273106.patch.dbc60b414172@nixpkgs.nixlore.dev>
+In-Reply-To: <273106@nixpkgs.nixlore.dev>
+References: <273106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273106/commits/dbc60b414172904b88478926e85abbac6aa6d439
 X-GitHub-Login: notohh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-supersedes #271839
-there are breaking changes in the release notes [here](https://github.com/aome510/spotify-player/releases/tag/v0.16.2)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/spotify-player/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273106
-base-commit: f30d9555bd817a08ece67db7445a7ff2b9396071
+diff --git a/pkgs/applications/audio/spotify-player/default.nix b/pkgs/applications/audio/spotify-player/default.nix
+index aa13693541e1..78b04c0d433d 100644
+--- a/pkgs/applications/audio/spotify-player/default.nix
++++ b/pkgs/applications/audio/spotify-player/default.nix
+@@ -33,16 +33,16 @@ assert lib.assertOneOf "withAudioBackend" withAudioBackend [ "" "alsa" "pulseaud
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "spotify-player";
+-  version = "0.15.2";
++  version = "0.16.1";
+ 
+   src = fetchFromGitHub {
+     owner = "aome510";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-yYn8xuJE0mILF7poiTbHCmFswP/xG+BbL+AASrLpbAs=";
++    hash = "sha256-wetodRX3bKU7DxDrBR5ordtIsO90u0W25UFV05gN7eQ=";
+   };
+ 
+-  cargoHash = "sha256-/q7xrsuRym5oDCGJRpBTdBach2CAbhCCC3cPFzCT4PU=";
++  cargoHash = "sha256-4J10XG+L/2CrHT2lzrwx/8jltFoLV7AXSFntRVNV/aQ=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -99,4 +99,4 @@ rustPlatform.buildRustPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dit7ya xyven1 ];
+   };
+-}
++}
+\ No newline at end of file

@@ -1,33 +1,17 @@
-From: "Colin" <colin@uninsane.org>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wob: fix cross compilation
-Date: Sat, 09 Dec 2023 20:18:36 +0000
-Message-ID: <273190.patch.96601cae2e46@nixpkgs.nixlore.dev>
-In-Reply-To: <273190@nixpkgs.nixlore.dev>
-References: <273190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vals: 0.28.0 -> 0.30.0
+Date: Sat, 09 Dec 2023 20:23:45 +0000
+Message-ID: <273157.r1773846866@nixpkgs.nixlore.dev>
+In-Reply-To: <273157@nixpkgs.nixlore.dev>
+References: <273157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273190/commits/96601cae2e46699f4ed6babe2f19a77de3dff000
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273157#pullrequestreview-1773846866
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/wob/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/wayland/wob/default.nix b/pkgs/tools/wayland/wob/default.nix
-index 3dc21b64fb11..f51ae7dc7657 100644
---- a/pkgs/tools/wayland/wob/default.nix
-+++ b/pkgs/tools/wayland/wob/default.nix
-@@ -28,8 +28,8 @@ stdenv.mkDerivation rec {
-   depsBuildBuild = [
-     pkg-config
-   ];
--  nativeBuildInputs = [ meson ninja pkg-config cmocka scdoc wayland-scanner ];
--  buildInputs = [ inih wayland wayland-protocols ]
-+  nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-scanner ];
-+  buildInputs = [ cmocka inih wayland wayland-protocols ]
-     ++ lib.optional stdenv.isLinux libseccomp;
- 
-   mesonFlags = lib.optional stdenv.isLinux "-Dseccomp=enabled";
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>

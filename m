@@ -1,17 +1,27 @@
-From: "mxkrsv" <mxkrsv@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cutter: add qtwayland to build inputs
-Date: Sat, 09 Dec 2023 11:57:19 +0000
-Message-ID: <273032.c1848389222@nixpkgs.nixlore.dev>
-In-Reply-To: <273032@nixpkgs.nixlore.dev>
-References: <273032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17.libclc: init
+Date: Sat, 09 Dec 2023 11:57:59 +0000
+Message-ID: <272924.c1848389367@nixpkgs.nixlore.dev>
+In-Reply-To: <272924@nixpkgs.nixlore.dev>
+References: <272924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273032#issuecomment-1848389222
-X-GitHub-Login: mxkrsv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272924#issuecomment-1848389367
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we need a backport?
+Result of `nixpkgs-review pr 272924` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, the commit breaking Wayland landed in the 23.11.
+  4 packages marked as broken and skipped:
+
+- llvmPackages.libclc
+- llvmPackages.libclc.dev
+- llvmPackages_16.libclc
+- llvmPackages_16.libclc.dev
+
+  2 packages built:
+
+- llvmPackages_17.libclc
+- llvmPackages_17.libclc.dev

@@ -1,20 +1,15 @@
-From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jetbrains-jdk: generates link to non-existing file
-Date: Sat, 09 Dec 2023 19:13:01 +0000
-Message-ID: <272884.c1848619560@nixpkgs.nixlore.dev>
-In-Reply-To: <272884@nixpkgs.nixlore.dev>
-References: <272884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonobuoy: 0.56.14 -> 0.57.1
+Date: Sat, 09 Dec 2023 19:27:19 +0000
+Message-ID: <272983.c1848641111@nixpkgs.nixlore.dev>
+In-Reply-To: <272983@nixpkgs.nixlore.dev>
+References: <272983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272884#issuecomment-1848619560
-X-GitHub-Login: dev-null-undefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272983#issuecomment-1848641111
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can't reproduce this. What does `nix build nixpkgs#jetbrains.jdk` give for you?
-
-My bad in naming the PR, the package does build but the man output of it points to broken symlink
-
-I am building on master branch, commit ff932567f6177d1a4ac2c7c73db3a3e750bc4bf7 system x86_64-linux.
-@GenericNerdyUsername
+Regarding the `rev`, is there a specific reason we need to use the actual commit? Most package will just use `${src.rev}`, `none` or `unkown`. Not sure this is worth writing a custom update script.

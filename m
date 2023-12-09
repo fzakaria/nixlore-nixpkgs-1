@@ -1,23 +1,19 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/certspotter: restart on failure; run after network-online
-Date: Sat, 09 Dec 2023 02:26:50 +0000
-Message-ID: <268820.rc1421213441@nixpkgs.nixlore.dev>
-In-Reply-To: <268820.rc1421177162@nixpkgs.nixlore.dev>
-References: <268820@nixpkgs.nixlore.dev> <268820.rc1421177162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: don't configure the database if `createDatabase == false`
+Date: Sat, 09 Dec 2023 11:27:16 +0000
+Message-ID: <268849.r1773680621@nixpkgs.nixlore.dev>
+In-Reply-To: <268849@nixpkgs.nixlore.dev>
+References: <268849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268820#discussion_r1421213441
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268849#pullrequestreview-1773680621
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/certspotter.nix b/nixos/modules/services/monitoring/certspotter.nix
-> @@ -133,6 +133,8 @@ in
->        serviceConfig = {
->          User = "certspotter";
->          Group = "certspotter";
-> +        Restart = "on-failure";
-> +        RestartSec = "10s";
+For context, there was a discussion in the past on when to declare dependencies (because `requires` will cause problems when undefined services are listed in there): https://github.com/NixOS/nixpkgs/pull/237544
 
-restarting is a cheap operation in this case, and ~10 second delays are very common (just `grep Restart nixpkgs`)
+If you declare `createDatabase = false;`, I'd expect that the module leaves the entire task of configuring the database connection to me.
+
+I think the correct fix is to add an assertion here that ensures that the system user is equal to the database user (and thus the PAM authentication used by `createDatabase = true;` will work again) and ask everybody who doesn't do that (system user == db user == db name) to configure it themselves.

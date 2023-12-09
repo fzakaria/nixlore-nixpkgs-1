@@ -1,42 +1,73 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.scat: unbreak
-Date: Sat, 09 Dec 2023 22:31:36 +0000
-Message-ID: <273211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.scat: unbreak
+Date: Sat, 09 Dec 2023 22:31:37 +0000
+Message-ID: <273211.patch.d3fcf59b678b@nixpkgs.nixlore.dev>
+In-Reply-To: <273211@nixpkgs.nixlore.dev>
+References: <273211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273211/commits/d3fcf59b678b58cb667e17174f91e63701670479
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix build failure due to strict version constraints
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change (`haskellPackages.scat`)
-- [x] Tested basic functionality of all binary files
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/273211
-base-commit: 4e4b31df114b5ffe1a9cc41a54855ec603e5e96a
+ .../haskell-modules/configuration-common.nix    | 17 ++++++++++++-----
+ .../configuration-hackage2nix/broken.yaml       |  1 -
+ .../haskell-modules/hackage-packages.nix        |  1 -
+ 3 files changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 023eaaa1e2db..795677ec2d67 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1314,12 +1314,19 @@ self: super: {
+     testToolDepends = (drv.testToolDepends or []) ++ [pkgs.postgresql];
+   }) super.beam-postgres;
+ 
+-  # Fix for base >= 4.11
+   scat = overrideCabal (drv: {
+-    patches = [(fetchpatch {
+-      url    = "https://github.com/redelmann/scat/pull/6.diff";
+-      sha256 = "07nj2p0kg05livhgp1hkkdph0j0a6lb216f8x348qjasy0lzbfhl";
+-    })];
++    patches = [
++      # Fix build with base >= 4.11
++      (fetchpatch {
++        url = "https://github.com/redelmann/scat/commit/429f22944b7634b8789cb3805292bcc2b23e3e9f.diff";
++        hash = "sha256-FLr1KfBaSYzI6MiZIBY1CkgAb5sThvvgjrSAN8EV0h4=";
++      })
++      # Fix build with vector >= 0.13
++      (fetchpatch {
++        url = "https://github.com/redelmann/scat/commit/e21cc9c17b5b605b5bc0aacad66d44bbe0beb8c4.diff";
++        hash = "sha256-MifHb2EKZx8skOcs+2t54CzxAS4PaEC0OTEfq4yVXzk=";
++      })
++    ];
+   }) super.scat;
+ 
+   # Fix build with attr-2.4.48 (see #53716)
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 27db7e3c351d..17a1b3c3ee6f 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4793,7 +4793,6 @@ broken-packages:
+   - scale # failure in job https://hydra.nixos.org/build/233222189 at 2023-09-02
+   - scaleimage # failure in job https://hydra.nixos.org/build/233240688 at 2023-09-02
+   - scalendar # failure in job https://hydra.nixos.org/build/233206581 at 2023-09-02
+-  - scat # failure in job https://hydra.nixos.org/build/233199202 at 2023-09-02
+   - scc # failure in job https://hydra.nixos.org/build/233247446 at 2023-09-02
+   - scgi # failure in job https://hydra.nixos.org/build/233247314 at 2023-09-02
+   - schedevr # failure in job https://hydra.nixos.org/build/233240124 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 54bdfa337a64..1d5e1858e67d 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -262949,7 +262949,6 @@ self: {
+        platforms = lib.platforms.x86;
+        hydraPlatforms = lib.platforms.none;
+        mainProgram = "scat";
+-       broken = true;
+      }) {};
+ 
+   "scc" = callPackage

@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-interpreter: update dependencies
-Date: Sat, 09 Dec 2023 17:23:41 +0000
-Message-ID: <271539.c1848587646@nixpkgs.nixlore.dev>
-In-Reply-To: <271539@nixpkgs.nixlore.dev>
-References: <271539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] bazel_4: fix CLang 16 Werror-s on darwin
+Date: Sat, 09 Dec 2023 18:24:47 +0000
+Message-ID: <271177.c1848606850@nixpkgs.nixlore.dev>
+In-Reply-To: <271177@nixpkgs.nixlore.dev>
+References: <271177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271539#issuecomment-1848587646
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271177#issuecomment-1848606850
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running nixpkgs-review would've revealed breakage in home-assistant's openai component.
-
-What kind of testing are you doing? From the PR template I have to assume next to none.
+@ofborg build bazel_4

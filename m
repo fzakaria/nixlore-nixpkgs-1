@@ -1,26 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.plugwise: 0.35.4 -> 0.36.2
-Date: Sat, 09 Dec 2023 09:34:13 +0000
-Message-ID: <273095.c1848347176@nixpkgs.nixlore.dev>
-In-Reply-To: <273095@nixpkgs.nixlore.dev>
-References: <273095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.diffusers: init at 0.24.0
+Date: Sat, 09 Dec 2023 09:37:10 +0000
+Message-ID: <273097.c1848348048@nixpkgs.nixlore.dev>
+In-Reply-To: <273097@nixpkgs.nixlore.dev>
+References: <273097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273095#issuecomment-1848347176
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273097#issuecomment-1848348048
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273095` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 273097` at cbafd8f0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  2 packages failed to build:
 
-- home-assistant-component-tests.plugwise
+- python310Packages.diffusers <https://gist.github.com/natsukium/04463982a9ff84be6ce33c46622b4f56>
+- python311Packages.diffusers <https://gist.github.com/natsukium/79508f637bb075329d68524efa8dd1d3>
 
-  4 packages built:
+--------
 
-- python310Packages.plugwise
-- python310Packages.plugwise.dist
-- python311Packages.plugwise
-- python311Packages.plugwise.dist
+Result of `nixpkgs-review pr 273097` at cbafd8f0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python310Packages.diffusers
+- python311Packages.diffusers

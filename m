@@ -1,37 +1,20 @@
-From: "Sebastian Sinnlos" <sinnlos@sinnlosinc.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: missing ocm-dir applys also from 26.0.8 onward
-Date: Sat, 09 Dec 2023 13:01:48 +0000
-Message-ID: <273136.patch.0734011c02f7@nixpkgs.nixlore.dev>
-In-Reply-To: <273136@nixpkgs.nixlore.dev>
-References: <273136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] treewide: fix team maintainers for ororatech
+Date: Sat, 09 Dec 2023 13:08:09 +0000
+Message-ID: <273137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273136/commits/0734011c02f7013e68955174617d51d11e0cd051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273137
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ocmProviderIsNotAStaticDirAnymore applys also to nextcloud26 form 26.0.8
-onwards til EOL in 2024-03
+Bot-based backport to `release-23.11`, triggered by a label in #272199.
 
-(cherry picked from commit 71dd9c3d538195abdcdaf6b1afdcf72193dcaf0a)
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index d3d318304ee9..dfd674479d3a 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -61,7 +61,9 @@ let
-   pgsqlLocal = cfg.database.createLocally && cfg.config.dbtype == "pgsql";
- 
-   # https://github.com/nextcloud/documentation/pull/11179
--  ocmProviderIsNotAStaticDirAnymore = versionAtLeast cfg.package.version "27.1.2";
-+  ocmProviderIsNotAStaticDirAnymore = versionAtLeast cfg.package.version "27.1.2"
-+    || (versionOlder cfg.package.version "27.0.0"
-+      && versionAtLeast cfg.package.version "26.0.8");
- 
- in {
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/273137
+base-commit: 868852e1865ce66ebd076501e32ff4404c018896

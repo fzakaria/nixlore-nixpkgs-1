@@ -1,15 +1,28 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] caddy: 2.7.5 -> 2.7.6
-Date: Sat, 09 Dec 2023 22:08:26 +0000
-Message-ID: <273168.merged.1702159706@nixpkgs.nixlore.dev>
-In-Reply-To: <273168@nixpkgs.nixlore.dev>
-References: <273168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: devendor bundled git
+Date: Sat, 09 Dec 2023 22:08:40 +0000
+Message-ID: <273098.rc1421577047@nixpkgs.nixlore.dev>
+In-Reply-To: <273098.patch.53c6ef9577a0@nixpkgs.nixlore.dev>
+References: <273098@nixpkgs.nixlore.dev> <273098.patch.53c6ef9577a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273168
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273098#discussion_r1421577047
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 3248ae6982d3af3f4a3b178cea1829705dd3ac5f.
+> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+> @@ -103,9 +106,11 @@ let
+>        comment = "Graphical Git client from Axosoft";
+>      }) ];
+>  
+> -    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook ];
+> +    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook cacert ];
+>      buildInputs = [ gtk3 gnome.adwaita-icon-theme ];
+>  
+> +    GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+
+```suggestion
+    env.GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+```

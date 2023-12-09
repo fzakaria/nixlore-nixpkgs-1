@@ -1,55 +1,89 @@
-From: "mrnossiom" <mrnossiom@users.noreply.github.com>
+From: "Milo Moisson" <milomoisson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workstyle, dconf, rnix-lsp, marksman, macchanger, restic: add meta.mainProgram
-Date: Sat, 09 Dec 2023 12:24:49 +0000
-Message-ID: <273125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feat(workstyle,dconf,rnix-lsp,marksman,macchanger,restic): add meta.mainProgram
+Date: Sat, 09 Dec 2023 12:24:50 +0000
+Message-ID: <273125.patch.a66dd462a826@nixpkgs.nixlore.dev>
+In-Reply-To: <273125@nixpkgs.nixlore.dev>
+References: <273125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273125/commits/a66dd462a826c9248ed25f5a93a2376d39375d81
 X-GitHub-Login: mrnossiom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added `meta.mainProgram` on
-- workstyle
-- dconf
-- rnix-lsp
-- marksman
-- macchanger
-- restic
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/window-managers/i3/workstyle.nix           | 1 +
+ pkgs/development/libraries/dconf/default.nix                 | 1 +
+ pkgs/development/tools/language-servers/rnix-lsp/default.nix | 1 +
+ pkgs/development/tools/marksman/default.nix                  | 1 +
+ pkgs/os-specific/linux/macchanger/default.nix                | 1 +
+ pkgs/tools/backup/restic/default.nix                         | 1 +
+ 6 files changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273125
-base-commit: a1743eb1c9edd1db289ffd4cfb31f6b0105151e9
+diff --git a/pkgs/applications/window-managers/i3/workstyle.nix b/pkgs/applications/window-managers/i3/workstyle.nix
+index 5bbac8a3c65d..b546a8af5e9d 100644
+--- a/pkgs/applications/window-managers/i3/workstyle.nix
++++ b/pkgs/applications/window-managers/i3/workstyle.nix
+@@ -28,5 +28,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/pierrechevalier83/workstyle";
+     license = licenses.mit;
+     maintainers = with maintainers; [ FlorianFranzen ];
++    mainProgram = "workstyle";
+   };
+ }
+diff --git a/pkgs/development/libraries/dconf/default.nix b/pkgs/development/libraries/dconf/default.nix
+index e4333f4c2800..1516e9caef09 100644
+--- a/pkgs/development/libraries/dconf/default.nix
++++ b/pkgs/development/libraries/dconf/default.nix
+@@ -76,5 +76,6 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21Plus;
+     platforms = platforms.unix;
+     maintainers = teams.gnome.members;
++    mainProgram = "dconf";
+   };
+ }
+diff --git a/pkgs/development/tools/language-servers/rnix-lsp/default.nix b/pkgs/development/tools/language-servers/rnix-lsp/default.nix
+index c7ab04d7cdcf..41b50afb01d9 100644
+--- a/pkgs/development/tools/language-servers/rnix-lsp/default.nix
++++ b/pkgs/development/tools/language-servers/rnix-lsp/default.nix
+@@ -19,5 +19,6 @@ rustPlatform.buildRustPackage rec {
+     description = "A work-in-progress language server for Nix, with syntax checking and basic completion";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
++    mainProgram = "rnix-lsp";
+   };
+ }
+diff --git a/pkgs/development/tools/marksman/default.nix b/pkgs/development/tools/marksman/default.nix
+index 236f19b6989c..497456c33201 100644
+--- a/pkgs/development/tools/marksman/default.nix
++++ b/pkgs/development/tools/marksman/default.nix
+@@ -54,5 +54,6 @@ buildDotnetModule rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ stasjok plusgut ];
+     platforms = dotnet-sdk.meta.platforms;
++    mainProgram = "marksman";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/macchanger/default.nix b/pkgs/os-specific/linux/macchanger/default.nix
+index c862fd4e1675..e998bfad9361 100644
+--- a/pkgs/os-specific/linux/macchanger/default.nix
++++ b/pkgs/os-specific/linux/macchanger/default.nix
+@@ -44,5 +44,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Plus;
+     homepage = "https://github.com/alobbs/macchanger";
+     platforms = platforms.linux;
++    mainProgram = "macchanger";
+   };
+ }
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index a3223c04e297..72220f17d26e 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -48,5 +48,6 @@ buildGoModule rec {
+     platforms = platforms.linux ++ platforms.darwin;
+     license = licenses.bsd2;
+     maintainers = [ maintainers.mbrgm maintainers.dotlambda ];
++    mainProgram = "restic";
+   };
+ }

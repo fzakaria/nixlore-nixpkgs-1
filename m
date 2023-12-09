@@ -1,24 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dash: 2.14.1 -> 2.14.2
-Date: Sat, 09 Dec 2023 15:04:52 +0000
-Message-ID: <271227.rc1421433028@nixpkgs.nixlore.dev>
-In-Reply-To: <271227.rc1421133516@nixpkgs.nixlore.dev>
-References: <271227@nixpkgs.nixlore.dev> <271227.rc1421133516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] open-interpreter: update dependencies
+Date: Sat, 09 Dec 2023 17:23:41 +0000
+Message-ID: <271539.c1848587646@nixpkgs.nixlore.dev>
+In-Reply-To: <271539@nixpkgs.nixlore.dev>
+References: <271539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271227#discussion_r1421433028
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271539#issuecomment-1848587646
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-> @@ -65,12 +64,12 @@ buildPythonPackage rec {
->  
->      export HOME=$(mktemp -d)
->  
-> -    yarn config --offline set yarn-offline-mirror ${yarnDeps}
-> +    yarn config --offline set yarn-offline-mirror $yarnOfflineCache
+Running nixpkgs-review would've revealed breakage in home-assistant's openai component.
 
-Thanks for the heads up
-Didn't know about `__structuredAttrs`
+What kind of testing are you doing? From the PR template I have to assume next to none.

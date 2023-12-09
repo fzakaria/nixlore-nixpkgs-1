@@ -1,17 +1,20 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildFHSEnv, steam: various fixes
-Date: Sat, 09 Dec 2023 06:27:45 +0000
-Message-ID: <273068.c1848262890@nixpkgs.nixlore.dev>
-In-Reply-To: <273068@nixpkgs.nixlore.dev>
-References: <273068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] spotdl: 4.2.2 -> 4.2.4
+Date: Sat, 09 Dec 2023 06:40:24 +0000
+Message-ID: <273074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273068#issuecomment-1848262890
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273074
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, the tmpfs on `/tmp` was being overridden by later binds. Fixed that, but now I have the issue that `/tmp/dumps` doesn't carry through to the host anymore if it wasn't already present on the host.
+Bot-based backport to `release-23.11`, triggered by a label in #272641.
 
-I guess what I really need is a way for the steam package to tell `buildFHSEnv` that it wants to run a command on the host before `bwrap`, so I can create it.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273074
+base-commit: 950f7c7bd15c37f4485864d8fab4afc4b4d8e3eb

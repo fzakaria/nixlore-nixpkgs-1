@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] rio: v0.0.28 -> v0.0.29
-Date: Sat, 09 Dec 2023 16:57:48 +0000
-Message-ID: <273021.merged.1702141068@nixpkgs.nixlore.dev>
-In-Reply-To: <273021@nixpkgs.nixlore.dev>
-References: <273021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.img2pdf: drop runtime dependencies on colord
+Date: Sat, 09 Dec 2023 16:58:04 +0000
+Message-ID: <272580.merged.1702141084@nixpkgs.nixlore.dev>
+In-Reply-To: <272580@nixpkgs.nixlore.dev>
+References: <272580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273021
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272580
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as f33536f3403c64bfd8f54f002b88cc2f568e10a9.
+Merged into master as 56c295d176e50eb878851c339312fe286231c807.

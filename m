@@ -1,47 +1,50 @@
-From: "fleaz" <mail@felixbreidenstein.de>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.brother-ql: apply patch for Pillow>=10.0
-Date: Sat, 09 Dec 2023 00:07:49 +0000
-Message-ID: <273044.patch.48c5f85442c4@nixpkgs.nixlore.dev>
-In-Reply-To: <273044@nixpkgs.nixlore.dev>
-References: <273044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bruno: 1.3.1 -> 1.4.0
+Date: Sat, 09 Dec 2023 00:17:51 +0000
+Message-ID: <273045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273044/commits/48c5f85442c450b5e7bffaa511c0f256ffe418c9
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273045
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-brother_ql is unmaintained since a few years and the code was not working
-with a recent PIL library
----
- pkgs/development/python-modules/brother-ql/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/brother-ql/default.nix b/pkgs/development/python-modules/brother-ql/default.nix
-index 37002f9b447f..4bdafe08b3d9 100644
---- a/pkgs/development/python-modules/brother-ql/default.nix
-+++ b/pkgs/development/python-modules/brother-ql/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchPypi
-+, fetchpatch
- , buildPythonPackage
- , future
- , packbits
-@@ -25,6 +26,15 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ future packbits pillow pyusb click attrs ];
- 
-+  patches = [
-+    (fetchpatch {
-+      # Make compatible with Pillow>=10.0; https://github.com/pklaus/brother_ql/pull/143
-+      name = "brother-ql-pillow10-compat.patch";
-+      url = "https://github.com/pklaus/brother_ql/commit/a7e1b94b41f3a6e0f8b365598bc34fb47ca95a6d.patch";
-+      hash = "sha256-v3YhmsUWBwE/Vli1SbTQO8q1zbtWYI9iMlVFvz5sxmg=";
-+    })
-+  ];
-+
-   meta = with lib; {
-     description = "Python package for the raster language protocol of the Brother QL series label printers";
-     longDescription = ''
+https://github.com/usebruno/bruno/releases/tag/v1.4.0
+https://github.com/usebruno/bruno/compare/v1.3.1...v1.4.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273045
+base-commit: 3441be91ae148f3ca3dbd4287ebb2461d619c7b1

@@ -1,12 +1,12 @@
 From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] gnome.totem: Do not set PYTHONPATH
-Date: Sat, 09 Dec 2023 04:01:27 +0000
-Message-ID: <273060.patch.3a50e0e6cba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] mate.pluma: Patch missing dependencies for plugins
+Date: Sat, 09 Dec 2023 04:01:28 +0000
+Message-ID: <273060.patch.9d7136ff2abd@nixpkgs.nixlore.dev>
 In-Reply-To: <273060@nixpkgs.nixlore.dev>
 References: <273060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273060/commits/3a50e0e6cba81bca08cb203aee56a42f4db31d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273060/commits/9d7136ff2abdc93000fe6070e4969dfc02379ce2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
 ---
- pkgs/desktops/gnome/core/totem/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/desktops/mate/pluma/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/desktops/gnome/core/totem/default.nix b/pkgs/desktops/gnome/core/totem/default.nix
-index 24c637909a32..1f6755002f01 100644
---- a/pkgs/desktops/gnome/core/totem/default.nix
-+++ b/pkgs/desktops/gnome/core/totem/default.nix
-@@ -91,9 +91,7 @@ stdenv.mkDerivation rec {
-     adwaita-icon-theme
-     gnome-desktop
-     gsettings-desktop-schemas
--    # for plug-ins
-     python3Packages.pygobject3
--    python3Packages.dbus-python
+diff --git a/pkgs/desktops/mate/pluma/default.nix b/pkgs/desktops/mate/pluma/default.nix
+index 665e1b49a436..ed7d54e9469b 100644
+--- a/pkgs/desktops/mate/pluma/default.nix
++++ b/pkgs/desktops/mate/pluma/default.nix
+@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
+     itstool
+     perl
+     pkg-config
++    python3.pkgs.wrapPython
+     wrapGAppsHook
    ];
  
-   nativeCheckInputs = [
-@@ -124,8 +122,6 @@ stdenv.mkDerivation rec {
-     runHook postCheck
-   '';
+@@ -47,6 +48,16 @@ stdenv.mkDerivation rec {
  
--  wrapPrefixVariables = [ "PYTHONPATH" ];
--
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = "totem";
+   enableParallelBuilding = true;
+ 
++  pythonPath = with python3.pkgs; [
++    pycairo
++    six
++  ];
++
++  postFixup = ''
++    buildPythonPath "$pythonPath"
++    patchPythonScript $out/lib/pluma/plugins/snippets/Snippet.py
++  '';
++
+   passthru.updateScript = mateUpdateScript { inherit pname; };
+ 
+   meta = with lib; {

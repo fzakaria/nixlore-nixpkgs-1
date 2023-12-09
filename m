@@ -1,25 +1,23 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_mpvScripts.uosc:_4.7.0_=E2=86=92_5.1.1?=
-Date: Sat, 09 Dec 2023 18:26:46 +0000
-Message-ID: <270962.r1773785338@nixpkgs.nixlore.dev>
-In-Reply-To: <270962@nixpkgs.nixlore.dev>
-References: <270962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixseparatedebuginfod: init at 0.3.0, plus module and nixos test
+Date: Sat, 09 Dec 2023 20:01:37 +0000
+Message-ID: <271030.rc1421564199@nixpkgs.nixlore.dev>
+In-Reply-To: <271030.patch.dece72548ee0@nixpkgs.nixlore.dev>
+References: <271030@nixpkgs.nixlore.dev> <271030.patch.dece72548ee0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270962#pullrequestreview-1773785338
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271030#discussion_r1421564199
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/development/nixseparatedebuginfod.nix b/nixos/modules/services/development/nixseparatedebuginfod.nix
+> @@ -0,0 +1,94 @@
+> +{ pkgs, lib, config, ... }:
+> +let
+> +  cfg = config.services.nixseparatedebuginfod;
+> +  url = "127.0.0.1:${toString cfg.port}";
+> +  recentNix = lib.lists.findFirst
 
-Looks good to me!
-
-Result of `nixpkgs-review pr 270962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mpvScripts.uosc
-
-Reviewed-by: apfelkuchen6 <apfelkuchen6@users.noreply.github.com>
+I'd highly recommend to use a proper assert and a `cfg.package` rather than a "too smart" logic that could be surprising to the user.

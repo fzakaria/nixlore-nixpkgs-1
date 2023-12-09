@@ -1,17 +1,20 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.scat: unbreak
-Date: Sat, 09 Dec 2023 23:37:57 +0000
-Message-ID: <273211.r1773903954@nixpkgs.nixlore.dev>
-In-Reply-To: <273211@nixpkgs.nixlore.dev>
-References: <273211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gnomeExtensions: autoupdate
+Date: Sat, 09 Dec 2023 23:42:22 +0000
+Message-ID: <273223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273211#pullrequestreview-1773903954
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273223
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #271849.
 
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273223
+base-commit: 98ca82c313df5205aa3e41a7ec59bee13551303a

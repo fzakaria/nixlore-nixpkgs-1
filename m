@@ -1,41 +1,46 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mpvScripts: make into a scope
-Date: Sat, 09 Dec 2023 16:10:24 +0000
-Message-ID: <273158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mpvScripts: Avoid mixing `//` and `callPackage`
+Date: Sat, 09 Dec 2023 16:10:25 +0000
+Message-ID: <273158.patch.81d6df026874@nixpkgs.nixlore.dev>
+In-Reply-To: <273158@nixpkgs.nixlore.dev>
+References: <273158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273158/commits/81d6df0268747d1a32ea85d37b4276fd23a9795d
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- make `mpvScripts` into a scope, simplifying imports in `default.nix`
-- expose `mpvScripts.buildLua` to nixpkgs users
-
-This PR is **blocked on #273155**, as it includes its changes (to avoid a merge conflict)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all affected packages with `nixpkgs-review`
-- [x] Checked there was no change in derivations' outputs
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
+This will avoid an infinite recursion issue when turned into a scope
 ---
+ pkgs/applications/video/mpv/scripts/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273158
-base-commit: 73365029fd28c80c84f5425d0d6f6387c1faff08
+diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
+index 3520138a7d60..a3de7e315a2b 100644
+--- a/pkgs/applications/video/mpv/scripts/default.nix
++++ b/pkgs/applications/video/mpv/scripts/default.nix
+@@ -58,6 +58,11 @@ in
+ 
+ lib.recurseIntoAttrs
+   (lib.mapAttrs addTests ({
++    inherit (callPackage ./mpv.nix { inherit buildLua; })
++      acompressor autocrop autodeint autoload;
++    inherit (callPackage ./occivink.nix { inherit buildLua; })
++      blacklistExtensions seekTo;
++
+     chapterskip = callPackage ./chapterskip.nix { inherit buildLua; };
+     convert = callPackage ./convert.nix { inherit buildLua; };
+     cutter = callPackage ./cutter.nix { inherit buildLua; };
+@@ -76,9 +81,7 @@ lib.recurseIntoAttrs
+     visualizer = callPackage ./visualizer.nix { inherit buildLua; };
+     vr-reversal = callPackage ./vr-reversal.nix { };
+     webtorrent-mpv-hook = callPackage ./webtorrent-mpv-hook.nix { };
+-  }
+-  // (callPackage ./mpv.nix      { inherit buildLua; })
+-  // (callPackage ./occivink.nix { inherit buildLua; })))
++  }))
+   // lib.optionalAttrs config.allowAliases {
+   youtube-quality = throw "'youtube-quality' is no longer maintained, use 'quality-menu' instead"; # added 2023-07-14
+ }

@@ -1,60 +1,39 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] scripts/README: Add example for `get-maintainer.sh`
-Date: Sat, 09 Dec 2023 13:52:29 +0000
-Message-ID: <273140.patch.b6010ec4f737@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_9/9]_alacritty-theme:_unstable-2023-10-26_=E2=86=92_2023?= =?utf-8?q?-11-07?=
+Date: Sat, 09 Dec 2023 13:52:30 +0000
+Message-ID: <273140.patch.5e76aecd3eb5@nixpkgs.nixlore.dev>
 In-Reply-To: <273140@nixpkgs.nixlore.dev>
 References: <273140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273140/commits/b6010ec4f7375a146ae9e3a67dba376dd8bd7896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273140/commits/5e76aecd3eb58cdab7fc4f0f4470b0166eba133f
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/README.md | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ pkgs/data/themes/alacritty-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/scripts/README.md b/maintainers/scripts/README.md
-index dc965f912f57..2b99a4e75114 100644
---- a/maintainers/scripts/README.md
-+++ b/maintainers/scripts/README.md
-@@ -18,6 +18,37 @@ This allows looking up a maintainer's attrset (including GitHub and Matrix
- handles, email address etc.) based on any of their handles, more correctly and
- robustly than text search through `maintainers-list.nix`.
+diff --git a/pkgs/data/themes/alacritty-theme/default.nix b/pkgs/data/themes/alacritty-theme/default.nix
+index 203b260e251b..e8dd692eb6e4 100644
+--- a/pkgs/data/themes/alacritty-theme/default.nix
++++ b/pkgs/data/themes/alacritty-theme/default.nix
+@@ -6,13 +6,13 @@
  
-+```
-+❯ ./get-maintainer.sh nicoo
-+{
-+  "email": "nicoo@debian.org",
-+  "github": "nbraud",
-+  "githubId": 1155801,
-+  "keys": [
-+    {
-+      "fingerprint": "E44E 9EA5 4B8E 256A FB73 49D3 EC9D 3708 72BC 7A8C"
-+    }
-+  ],
-+  "name": "nicoo",
-+  "handle": "nicoo"
-+}
-+
-+❯ ./get-maintainer.sh name 'Silvan Mosberger'
-+{
-+  "email": "contact@infinisil.com",
-+  "github": "infinisil",
-+  "githubId": 20525370,
-+  "keys": [
-+    {
-+      "fingerprint": "6C2B 55D4 4E04 8266 6B7D  DA1A 422E 9EDA E015 7170"
-+    }
-+  ],
-+  "matrix": "@infinisil:matrix.org",
-+  "name": "Silvan Mosberger",
-+  "handle": "infinisil"
-+}
-+```
-+
- The maintainer is designated by a `selector` which must be one of:
- - `handle` (default): the maintainer's attribute name in `lib.maintainers`;
- - `email`, `name`, `github`, `githubId`, `matrix`, `name`:
+ stdenvNoCC.mkDerivation (self: {
+   name = "alacritty-theme";
+-  version = "unstable-2023-10-26";
++  version = "unstable-2023-11-07";
+ 
+   src = fetchFromGitHub {
+     owner = "alacritty";
+     repo = "alacritty-theme";
+-    rev = "e1b08b5bc06d07dd65f5e72b12fd7f736e0e7928";
+-    hash = "sha256-wf0aT2uGe/6Ifv//lQStTm24yt2FX3kWQq5ebdmdPJ0=";
++    rev = "808b81b2e88884e8eca5d951b89f54983fa6c237";
++    hash = "sha256-g5tM6VBPLXin5s7X0PpzWOOGTEwHpVUurWOPqM/O13A=";
+   };
+ 
+   dontConfigure = true;

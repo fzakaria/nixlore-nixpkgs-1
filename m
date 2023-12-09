@@ -1,41 +1,35 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/9]_alacritty-theme:_unstable-2023-10-26_=E2=86=92_2023?= =?utf-8?q?-11-07?=
-Date: Sat, 09 Dec 2023 13:52:21 +0000
-Message-ID: <273140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] maintainer-list: Document automatic invites to @NixOS/nixpkgs-maintainers
+Date: Sat, 09 Dec 2023 13:52:22 +0000
+Message-ID: <273140.patch.ee441324d727@nixpkgs.nixlore.dev>
+In-Reply-To: <273140@nixpkgs.nixlore.dev>
+References: <273140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273140/commits/ee441324d7272e71da4d03211d9efa42575b5640
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `alacritty-theme` to current git rev, adding [catppuccin] themes.
-
-[catppuccin]: https://github.com/catppuccin/catppuccin/blob/main/README.md
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of reverse-dependencies using `nixpkgs-review`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273140
-base-commit: 6ac78f1174be76d961c393d0d1b61967243cf010
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3c12412e7a64..d501421a967d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26,8 +26,10 @@
+     - `githubId` is your GitHub user ID, which can be found at `https://api.github.com/users/<userhandle>`,
+     - `keys` is a list of your PGP/GPG key fingerprints.
+ 
+-    Specifying a GitHub account ensures that you automatically get a review request on
+-    pull requests that modify a package for which you are a maintainer.
++    Specifying a GitHub account ensures that you automatically:
++    - get invited to the @NixOS/nixpkgs-maintainers team ;
++    - once you are part of the @NixOS org, OfBorg will request you review
++      pull requests that modify a package for which you are a maintainer.
+ 
+     `handle == github` is strongly preferred whenever `github` is an acceptable attribute name and is short and convenient.
+ 

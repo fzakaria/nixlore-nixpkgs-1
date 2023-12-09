@@ -1,22 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gnome-resources: init at 1.2.1
-Date: Sat, 09 Dec 2023 18:45:01 +0000
-Message-ID: <272993.rc1421505251@nixpkgs.nixlore.dev>
-In-Reply-To: <272993.patch.99817acca6f9@nixpkgs.nixlore.dev>
-References: <272993@nixpkgs.nixlore.dev> <272993.patch.99817acca6f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_vulkan_beta: 535.43.19 -> 535.43.20
+Date: Sat, 09 Dec 2023 18:54:39 +0000
+Message-ID: <272986.r1773788246@nixpkgs.nixlore.dev>
+In-Reply-To: <272986@nixpkgs.nixlore.dev>
+References: <272986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272993#discussion_r1421505251
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272986#pullrequestreview-1773788246
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/gnome-resources/default.nix b/pkgs/tools/system/gnome-resources/default.nix
-> @@ -0,0 +1,72 @@
-> +{ pkgs
-> +, fetchFromGitHub
+Approved.
 
-```suggestion
-{ fetchFromGitHub
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

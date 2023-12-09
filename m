@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jasonrm" <jasonrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.bc-python-hcl2: 0.3.51 -> 0.4.1
-Date: Sat, 09 Dec 2023 00:25:44 +0000
-Message-ID: <267156.closed.1702081544@nixpkgs.nixlore.dev>
-In-Reply-To: <267156@nixpkgs.nixlore.dev>
-References: <267156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aichat: Fix build and update
+Date: Sat, 09 Dec 2023 06:02:59 +0000
+Message-ID: <267390.c1848254200@nixpkgs.nixlore.dev>
+In-Reply-To: <267390@nixpkgs.nixlore.dev>
+References: <267390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267156
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267390#issuecomment-1848254200
+X-GitHub-Login: jasonrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+An automated PR #272285 was opened for 0.9.0 -> 0.11.0, but it lacks the fix for Darwin.

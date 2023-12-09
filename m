@@ -1,48 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.11] {ungoogled-,}chromium,chromedriver: 119.0.6045.199/105 -> 120.0.6099.71
-Date: Sat, 09 Dec 2023 22:32:12 +0000
-Message-ID: <273116.c1848767662@nixpkgs.nixlore.dev>
-In-Reply-To: <273116@nixpkgs.nixlore.dev>
-References: <273116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainer-list: fix data published without consent
+Date: Sat, 09 Dec 2023 22:32:27 +0000
+Message-ID: <273146.c1848767723@nixpkgs.nixlore.dev>
+In-Reply-To: <273146@nixpkgs.nixlore.dev>
+References: <273146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273116#issuecomment-1848767662
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273146#issuecomment-1848767723
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273116` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I would like this PR to focus on the mitigation we should put in place regarding the specific case rather than going on general policy but I want to address a single thing.
 
-  23 packages built:
+> If this becomes policy, it should be possible to submit new packages without a maintainer entry. Otherwise, this would essentially translate to: "go away, we'd rather go without your contributions". Be sure to discuss this with those who value my contributions.
 
-- chromedriver
-- chromium
-- chromium.sandbox
-- fast-cli
-- google-chrome
-- mermaid-cli
-- mermaid-filter
-- netflix
-- percollate
-- playwright-test
-- puppeteer-cli
-- python310Packages.pytest-playwright
-- python310Packages.pytest-playwright.dist
-- python311Packages.pytest-playwright
-- python311Packages.pytest-playwright.dist
-- selendroid
-- selenium-server-standalone
-- sharedown
-- sitespeed-io
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vhs
-- wayback
-
----
-```
-nix-build nixos/tests/chromium.nix -A ungoogled -A stable
-/nix/store/kzv1vzi0ymqly2mgprgh14f9f729pnkq-vm-test-run-chromium-ungoogled
-/nix/store/wamnmkp4g05aic9z5zzd9swg9y48hqg8-vm-test-run-chromium-stable
-```
+Well, I would argue that we would rather go without an introduction of a package or a NixOS module or a NixOS test that is maintained with insufficient data to reach out to folks. Sending contributions without being in the maintainer-list is completely fine in general. But introducing things is not a gift, it is a responsibility.

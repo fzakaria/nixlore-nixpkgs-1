@@ -1,71 +1,113 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] top-level: use callPackages where inheriting packages
-Date: Sat, 09 Dec 2023 02:37:49 +0000
-Message-ID: <273054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] top-level: use callPackages where inheriting packages
+Date: Sat, 09 Dec 2023 02:37:50 +0000
+Message-ID: <273054.patch.99159b6f7ed2@nixpkgs.nixlore.dev>
+In-Reply-To: <273054@nixpkgs.nixlore.dev>
+References: <273054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273054/commits/99159b6f7ed2f73baafe07e12cb96b6dd1d18194
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 otherwise they cannot be overwritten
-
-Similar to #263660
-```
- ➜ nix edit prefetch-yarn-deps
-error:
-       … while evaluating the attribute 'prefetch-yarn-deps.override'
-
-         at /home/sandro/src/nixpkgs/pkgs/top-level/all-packages.nix:1034:66:
-
-         1033|
-         1034|   inherit (callPackage ../build-support/node/fetch-yarn-deps { })
-             |                                                                  ^
-         1035|     prefetch-yarn-deps
-
-       error: attribute 'override' missing
-
-       at /home/sandro/.config/nixpkgs/overlays/default.nix:663:24:
-
-          662|
-          663|   prefetch-yarn-deps = prev.prefetch-yarn-deps.override { nix = prev.nixVersions.stable; };
-             |                        ^
-          664|
-```
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273054
-base-commit: 184031664700df62a97ac26aa79224ce246f7079
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dadc9464cea4..b3bc0078b15b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1041,7 +1041,7 @@ with pkgs;
+ 
+   fetchpijul = callPackage ../build-support/fetchpijul { };
+ 
+-  inherit (callPackage ../build-support/node/fetch-yarn-deps { })
++  inherit (callPackages ../build-support/node/fetch-yarn-deps { })
+     prefetch-yarn-deps
+     fetchYarnDeps;
+ 
+@@ -1919,7 +1919,7 @@ with pkgs;
+ 
+   immich-cli = callPackage ../tools/misc/immich-cli { };
+ 
+-  inherit (callPackage ../tools/networking/ivpn/default.nix {}) ivpn ivpn-service;
++  inherit (callPackages ../tools/networking/ivpn/default.nix {}) ivpn ivpn-service;
+ 
+   jobber = callPackage ../tools/system/jobber { };
+ 
+@@ -4406,7 +4406,7 @@ with pkgs;
+   buttercup-desktop = callPackage ../tools/security/buttercup-desktop { };
+ 
+   charles = charles4;
+-  inherit (callPackage ../applications/networking/charles {})
++  inherit (callPackages ../applications/networking/charles {})
+     charles3
+     charles4
+   ;
+@@ -4759,7 +4759,7 @@ with pkgs;
+ 
+   copyright-update = callPackage ../tools/text/copyright-update { };
+ 
+-  inherit (callPackage ../tools/misc/coreboot-utils { })
++  inherit (callPackages ../tools/misc/coreboot-utils { })
+     msrtool
+     cbmem
+     ifdtool
+@@ -6878,7 +6878,7 @@ with pkgs;
+ 
+   cirrusgo = callPackage ../tools/security/cirrusgo { };
+ 
+-  inherit (callPackage ../applications/networking/remote/citrix-workspace { })
++  inherit (callPackages ../applications/networking/remote/citrix-workspace { })
+     citrix_workspace_23_02_0
+     citrix_workspace_23_07_0
+     citrix_workspace_23_09_0
+@@ -8469,7 +8469,7 @@ with pkgs;
+ 
+   gaphor = python3Packages.callPackage ../tools/misc/gaphor { };
+ 
+-  inherit (callPackage ../tools/filesystems/garage {
++  inherit (callPackages ../tools/filesystems/garage {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   })
+     garage
+@@ -11136,7 +11136,7 @@ with pkgs;
+ 
+   netbootxyz-efi = callPackage ../tools/misc/netbootxyz-efi { };
+ 
+-  inherit (callPackage ../servers/web-apps/netbox { })
++  inherit (callPackages ../servers/web-apps/netbox { })
+     netbox netbox_3_5 netbox_3_6;
+ 
+   netbox2netshot = callPackage ../tools/admin/netbox2netshot { };
+@@ -11199,7 +11199,7 @@ with pkgs;
+ 
+   grocy = callPackage ../servers/grocy { };
+ 
+-  inherit (callPackage ../servers/nextcloud {})
++  inherit (callPackages ../servers/nextcloud {})
+     nextcloud26 nextcloud27 nextcloud28;
+ 
+   nextcloud26Packages = callPackage ../servers/nextcloud/packages {
+@@ -11232,7 +11232,7 @@ with pkgs;
+ 
+   noip = callPackage ../tools/networking/noip { };
+ 
+-  inherit (callPackage ../applications/networking/cluster/nomad { })
++  inherit (callPackages ../applications/networking/cluster/nomad { })
+     nomad
+     nomad_1_4
+     nomad_1_5
+@@ -12142,7 +12142,7 @@ with pkgs;
+ 
+   plujain-ramp = callPackage ../applications/audio/plujain-ramp { };
+ 
+-  inherit (callPackage ../servers/plik { })
++  inherit (callPackages ../servers/plik { })
+     plik plikd;
+ 
+   plex = callPackage ../servers/plex { };

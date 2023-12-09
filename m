@@ -1,40 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slint-lsp: 1.3.0 -> 1.3.2
-Date: Sat, 09 Dec 2023 02:53:51 +0000
-Message-ID: <273055.patch.8ad13826f02e@nixpkgs.nixlore.dev>
-In-Reply-To: <273055@nixpkgs.nixlore.dev>
-References: <273055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: 17.0.2 -> 17.0.6
+Date: Sat, 09 Dec 2023 02:55:20 +0000
+Message-ID: <272931.c1848103583@nixpkgs.nixlore.dev>
+In-Reply-To: <272931@nixpkgs.nixlore.dev>
+References: <272931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273055/commits/8ad13826f02e9c83a0b9fde57801d3598401daef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272931#issuecomment-1848103583
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/slint-lsp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 272931` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/misc/slint-lsp/default.nix b/pkgs/development/tools/misc/slint-lsp/default.nix
-index 36145a05e592..ac26ead01cff 100644
---- a/pkgs/development/tools/misc/slint-lsp/default.nix
-+++ b/pkgs/development/tools/misc/slint-lsp/default.nix
-@@ -25,14 +25,14 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "slint-lsp";
--  version = "1.3.0";
-+  version = "1.3.2";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-ikOKpQHMLPCC2IfqWvW0I1auiCdyIZZMu6nMGle/bE0=";
-+    sha256 = "sha256-zNTel91c1ECg4z7xIu37GcSWHTxTKtxpGjH3TpiFQ1k=";
-   };
- 
--  cargoHash = "sha256-tprtlG/M2ItE7Ay/9QWrZQHdVEPYD9hDJ+uPR8pq1Xk=";
-+  cargoHash = "sha256-pT3z6t1W/DitH/GJJIJhQawslodKzIkCyO0yd9OlvAg=";
- 
-   nativeBuildInputs = [ cmake pkg-config fontconfig ];
-   buildInputs = rpathLibs ++ [ xorg.libxcb.dev ]
+  24 packages marked as broken and skipped:
+
+- clang-tools_17
+- clang_17
+- llvmPackages_17.clang
+- llvmPackages_17.clangNoLibc
+- llvmPackages_17.clangNoLibcxx
+- llvmPackages_17.clangUseLLVM
+- llvmPackages_17.compiler-rt
+- llvmPackages_17.compiler-rt-libc
+- llvmPackages_17.compiler-rt-libc.dev
+- llvmPackages_17.compiler-rt-no-libc
+- llvmPackages_17.compiler-rt-no-libc.dev
+- llvmPackages_17.compiler-rt.dev
+- llvmPackages_17.libcxx
+- llvmPackages_17.libcxx.dev
+- llvmPackages_17.libcxxClang
+- llvmPackages_17.libcxxStdenv
+- llvmPackages_17.libcxxabi
+- llvmPackages_17.libcxxabi.dev
+- llvmPackages_17.libstdcxxClang
+- llvmPackages_17.libunwind
+- llvmPackages_17.libunwind.dev
+- llvmPackages_17.stdenv
+- tests.cc-wrapper.llvmTests.llvmPackages_17.clang
+- tests.cc-wrapper.llvmTests.llvmPackages_17.libcxx
+
+  21 packages built:
+
+- lld_17 (llvmPackages_17.lld)
+- lld_17.dev (llvmPackages_17.lld.dev)
+- lld_17.lib (llvmPackages_17.lld.lib)
+- lldb_17 (llvmPackages_17.lldb)
+- lldb_17.dev (llvmPackages_17.lldb.dev)
+- lldb_17.lib (llvmPackages_17.lldb.lib)
+- llvmPackages_17.clang-manpages
+- llvmPackages_17.libclang (llvmPackages_17.clang-unwrapped)
+- llvmPackages_17.libclang.dev (llvmPackages_17.clang-unwrapped.dev)
+- llvmPackages_17.libclang.lib (llvmPackages_17.clang-unwrapped.lib)
+- llvmPackages_17.libclang.python (llvmPackages_17.clang-unwrapped.python)
+- llvmPackages_17.clangNoCompilerRt
+- llvmPackages_17.clangNoCompilerRtWithLibc
+- llvm_17 (llvmPackages_17.llvm)
+- llvm_17.dev (llvmPackages_17.llvm.dev)
+- llvm_17.lib (llvmPackages_17.llvm.lib)
+- llvm_17.python (llvmPackages_17.llvm.python)
+- llvmPackages_17.lldb-manpages
+- llvmPackages_17.llvm-manpages
+- llvmPackages_17.openmp
+- llvmPackages_17.openmp.dev

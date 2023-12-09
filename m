@@ -1,27 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: devendor bundled git
-Date: Sat, 09 Dec 2023 22:21:08 +0000
-Message-ID: <273098.rc1421597992@nixpkgs.nixlore.dev>
-In-Reply-To: <273098.patch.53c6ef9577a0@nixpkgs.nixlore.dev>
-References: <273098@nixpkgs.nixlore.dev> <273098.patch.53c6ef9577a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] mpvScripts: Add `updateScript` to (almost) every drv
+Date: Sat, 09 Dec 2023 22:21:10 +0000
+Message-ID: <273195.c1848744062@nixpkgs.nixlore.dev>
+In-Reply-To: <273195@nixpkgs.nixlore.dev>
+References: <273195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273098#discussion_r1421597992
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273195#issuecomment-1848744062
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-> @@ -103,9 +106,11 @@ let
->        comment = "Graphical Git client from Axosoft";
->      }) ];
->  
-> -    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook ];
-> +    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook cacert ];
->      buildInputs = [ gtk3 gnome.adwaita-icon-theme ];
->  
-> +    env.GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+Result of `nixpkgs-review pr 273195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-sorry, i just realised, this probably doesn't actually work,
-these are set at build time, but i assume we want to set it at runtime
+  1 package failed to build:
+
+- mpvScripts.convert

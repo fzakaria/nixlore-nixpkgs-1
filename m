@@ -1,36 +1,52 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] systemd: re-enable debug splitting (and disable debug section compression)
-Date: Sat, 09 Dec 2023 09:21:53 +0000
-Message-ID: <273096.patch.48c9ee5c875e@nixpkgs.nixlore.dev>
-In-Reply-To: <273096@nixpkgs.nixlore.dev>
-References: <273096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.diffusers: init at 0.24.0
+Date: Sat, 09 Dec 2023 09:22:17 +0000
+Message-ID: <273097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273096/commits/48c9ee5c875ee1f013e7bf28c693199d2f25d87c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273097
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 87db00c618be..e9d456484fdc 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -377,6 +377,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   outputs = [ "out" "dev" ] ++ (lib.optional (!buildLibsOnly) "man");
- 
-+
-+  # Current `bpftool` can't handle BPF objects with compressed secrtions
-+  # at least on i686-linux:
-+  #   https://github.com/NixOS/nixpkgs/pull/272009#issuecomment-1846205807
-+  dontCompressDebugSections = true;
-+  separateDebugInfo = true;
-+
-   nativeBuildInputs =
-     [
-       pkg-config
+🤗 Diffusers: State-of-the-art diffusion models for image and audio generation in PyTorch
+https://github.com/huggingface/diffusers
+
+supersedes of https://github.com/NixOS/nixpkgs/pull/262469
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273097
+base-commit: 29c52e1af8d996a102b8882dafb324051cb531ad

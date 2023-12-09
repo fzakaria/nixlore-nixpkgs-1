@@ -1,47 +1,84 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] got: 0.94 -> 0.95, cleanup
-Date: Sat, 09 Dec 2023 18:50:01 +0000
-Message-ID: <273182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] got: 0.94 -> 0.95, cleanup
+Date: Sat, 09 Dec 2023 18:50:02 +0000
+Message-ID: <273182.patch.d7bcf97d774a@nixpkgs.nixlore.dev>
+In-Reply-To: <273182@nixpkgs.nixlore.dev>
+References: <273182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273182/commits/d7bcf97d774ade58ab33836aa421ea3dca27bf86
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/got/default.nix        | 31 +++++++++++++------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273182
-base-commit: 68f23b0bbe1953968f94b007dec4a0f5529acbbf
+diff --git a/pkgs/applications/version-management/got/default.nix b/pkgs/applications/version-management/got/default.nix
+index ee694403f294..671a6d329573 100644
+--- a/pkgs/applications/version-management/got/default.nix
++++ b/pkgs/applications/version-management/got/default.nix
+@@ -1,27 +1,38 @@
+-{ lib, stdenv, fetchurl
+-, pkg-config, openssl, libbsd, libevent, libuuid, libossp_uuid, libmd, zlib, ncurses, bison
++{ lib
++, stdenv
++, fetchurl
++, pkg-config
++, openssl
++, libbsd
++, libevent
++, libuuid
++, libossp_uuid
++, libmd
++, zlib
++, ncurses
++, bison
+ , autoPatchelfHook
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "got";
+-  version = "0.94";
++  version = "0.95";
+ 
+   src = fetchurl {
+-    url = "https://gameoftrees.org/releases/portable/got-portable-${version}.tar.gz";
+-    hash = "sha256-hG0/a+sk6uZCxR908YfZCW44qx/SIwwGO9mUaxxHZ3k=";
++    url = "https://gameoftrees.org/releases/portable/got-portable-${finalAttrs.version}.tar.gz";
++    hash = "sha256-5on9ff76OAFmoaKTwVM0hUCGLiAZGJzt6+jCx2Nygg4=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config bison ]
+     ++ lib.optionals stdenv.isLinux [ autoPatchelfHook ];
+ 
+   buildInputs = [ openssl libbsd libevent libuuid libmd zlib ncurses ]
+-  ++ lib.optionals stdenv.isDarwin [ libossp_uuid ];
++    ++ lib.optionals stdenv.isDarwin [ libossp_uuid ];
+ 
+   configureFlags = [ "--enable-gotd" ];
+ 
+   preConfigure = lib.optionalString stdenv.isDarwin ''
+-    # The configure script assumes dependencies on Darwin are install via
++    # The configure script assumes dependencies on Darwin are installed via
+     # Homebrew or MacPorts and hardcodes assumptions about the paths of
+     # dependencies which fails the nixpkgs configurePhase.
+     substituteInPlace configure --replace 'xdarwin' 'xhomebrew'
+@@ -38,7 +49,7 @@ stdenv.mkDerivation rec {
+ 
+   installCheckPhase = ''
+     runHook preInstallCheck
+-    test "$($out/bin/got --version)" = '${pname} ${version}'
++    test "$($out/bin/got --version)" = "${finalAttrs.pname} ${finalAttrs.version}"
+     runHook postInstallCheck
+   '';
+ 
+@@ -59,4 +70,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ abbe afh ];
+   };
+-}
++})

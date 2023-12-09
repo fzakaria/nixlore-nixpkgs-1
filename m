@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: 0.3.3 -> 0.4.1
-Date: Sat, 09 Dec 2023 17:19:15 +0000
-Message-ID: <272899.merged.1702142355@nixpkgs.nixlore.dev>
-In-Reply-To: <272899@nixpkgs.nixlore.dev>
-References: <272899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gnome-resources: init at 1.2.1
+Date: Sat, 09 Dec 2023 17:23:37 +0000
+Message-ID: <272993.c1848587630@nixpkgs.nixlore.dev>
+In-Reply-To: <272993@nixpkgs.nixlore.dev>
+References: <272993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272899
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272993#issuecomment-1848587630
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68f23b0bbe1953968f94b007dec4a0f5529acbbf.
+Please remove Cargo.lock. It's not needed since there is no git deps and use fetchCargoTarball instead.

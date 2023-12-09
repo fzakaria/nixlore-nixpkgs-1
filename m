@@ -1,42 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] bazel_7: init at 7.0.0
-Date: Sat, 09 Dec 2023 11:25:18 +0000
-Message-ID: <262152.c1848380021@nixpkgs.nixlore.dev>
-In-Reply-To: <262152@nixpkgs.nixlore.dev>
-References: <262152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: 20230517 -> 20231103
+Date: Sat, 09 Dec 2023 19:40:39 +0000
+Message-ID: <262271.merged.1702150839@nixpkgs.nixlore.dev>
+In-Reply-To: <262271@nixpkgs.nixlore.dev>
+References: <262271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262152#issuecomment-1848380021
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262271
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If merged with latest master it starts to fail on darwin like so
-`x86_64-darwin`:
-```
-...
-ld: warning: dylib (/nix/store/x4s0wi6d2z38wa0jb4yf769sl1c0c50z-libcxx-16.0.6/lib/libc++.dylib) was built for newer macOS version (10.12) than being linked (10.11)
-Undefined symbols for architecture x86_64:
-  "vtable for std::out_of_range", referenced from:
-      std::out_of_range::out_of_range[abi:v160006](char const*) in libijar_cc_binary_main.lo(classfile.o)
-  NOTE: a missing vtable usually means the first non-inline virtual member function has no definition.
-  "___cxa_end_catch", referenced from:
-      std::__1::basic_stringbuf<char, std::__1::char_traits<char>, std::__1::allocator<char>>::overflow(int) in libijar_cc_binary_main.lo(classfile.o)
-      std::__1::basic_ostream<char, std::__1::char_traits<char>>& std::__1::__put_character_sequence[abi:v160006]<char, std::__1::char_traits<char>>(std::__1::basic_ostream<char, std::__1::char_traits<char>>&, char const*, unsigned long) in libijar_cc_binary_main.lo(classfile.o)
-...
-```
-`aarch64-darwin`:
-```
-...
-Undefined symbols for architecture arm64:
-  "vtable for std::out_of_range", referenced from:
-      std::out_of_range::out_of_range[abi:v160006](char const*) in libijar_cc_binary_main.lo(classfile.o)
-  NOTE: a missing vtable usually means the first non-inline virtual member function has no definition.
-  "___cxa_end_catch", referenced from:
-      std::__1::basic_stringbuf<char, std::__1::char_traits<char>, std::__1::allocator<char>>::overflow(int) in libijar_cc_binary_main.lo(classfile.o)
-      std::__1::basic_ostream<char, std::__1::char_traits<char>>& std::__1::__put_character_sequence[abi:v160006]<char, std::__1::char_traits<char>>(std::__1::basic_ostream<char, std::__1::char_traits<char>>&, char const*, unsigned long) in libijar_cc_binary_main.lo(classfile.o)
-  "typeinfo for std::bad_array_new_length", referenced from:
-      std::__throw_bad_array_new_length[abi:v160006]() in libijar_cc_binary_main.lo(classfile.o)
-...
-```
+Merged into master as f05b8cf0f74d0b99175762f6da662aae130eaa64.

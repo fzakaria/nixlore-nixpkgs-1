@@ -1,52 +1,49 @@
-From: "cottand" <cottand@users.noreply.github.com>
+From: "Cottand" <nico.dc@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nomad_1_6: 1.6.3 -> 1.6.4, add cottand to maintainers
-Date: Sat, 09 Dec 2023 08:39:11 +0000
-Message-ID: <273089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nomad: add cottand to maintainers
+Date: Sat, 09 Dec 2023 08:39:12 +0000
+Message-ID: <273089.patch.67ff144b06b4@nixpkgs.nixlore.dev>
+In-Reply-To: <273089@nixpkgs.nixlore.dev>
+References: <273089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273089/commits/67ff144b06b4abd777577cbcb09895ece3b3986f
 X-GitHub-Login: cottand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Release notes for 1.6.4
-](https://github.com/hashicorp/nomad/releases/tag/v1.6.4)
-
-I also added myself as a maintainer. If that is better done as part of a separate PR, let me know!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                        | 6 ++++++
+ pkgs/applications/networking/cluster/nomad/default.nix | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273089
-base-commit: 1a6f704d3a05efba4f1f55f69f4bab5c188f8cc4
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index aa09b1fe5e45..82159af524e7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3737,6 +3737,12 @@
+     githubId = 1740337;
+     name = "Chris Ostrouchov";
+   };
++  cottand = {
++    email = "nico@dcotta.eu";
++    github = "cottand";
++    githubId = 45274424;
++    name = "Nico D'Cotta";
++  };
+   couchemar = {
+     email = "couchemar@yandex.ru";
+     github = "couchemar";
+diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+index f5f3961ade48..1f7007fd3e66 100644
+--- a/pkgs/applications/networking/cluster/nomad/default.nix
++++ b/pkgs/applications/networking/cluster/nomad/default.nix
+@@ -41,7 +41,7 @@ let
+         homepage = "https://www.nomadproject.io/";
+         description = "A Distributed, Highly Available, Datacenter-Aware Scheduler";
+         license = licenses.mpl20;
+-        maintainers = with maintainers; [ rushmorem pradeepchhetri endocrimes amaxine techknowlogick ];
++        maintainers = with maintainers; [ rushmorem pradeepchhetri endocrimes amaxine techknowlogick cottand ];
+       };
+     } // attrs');
+ in

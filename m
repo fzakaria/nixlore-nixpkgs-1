@@ -1,67 +1,71 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] maintainers/scripts: Add README
-Date: Sat, 09 Dec 2023 13:52:26 +0000
-Message-ID: <273140.patch.6a578532fba2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] maintainers/scripts/get-maintainer.sh: Put inline documentation at the top of the file
+Date: Sat, 09 Dec 2023 13:52:27 +0000
+Message-ID: <273140.patch.a30c979f3786@nixpkgs.nixlore.dev>
 In-Reply-To: <273140@nixpkgs.nixlore.dev>
 References: <273140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273140/commits/6a578532fba230ae02a7eb330a3bc7bee6776a75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273140/commits/a30c979f37866155ee72fa6e296129b8cb21a86b
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/README.md         |  7 +++++++
- maintainers/scripts/README.md | 26 ++++++++++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 maintainers/scripts/README.md
+ maintainers/scripts/get-maintainer.sh | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/maintainers/README.md b/maintainers/README.md
-index 5bb9c58db024..f121ec756413 100644
---- a/maintainers/README.md
-+++ b/maintainers/README.md
-@@ -165,3 +165,10 @@ team after giving the existing members a few days to respond.
+diff --git a/maintainers/scripts/get-maintainer.sh b/maintainers/scripts/get-maintainer.sh
+index 81fd6e38d901..3061d2ccc72f 100755
+--- a/maintainers/scripts/get-maintainer.sh
++++ b/maintainers/scripts/get-maintainer.sh
+@@ -2,9 +2,21 @@
+ #!nix-shell -i bash -p jq ncurses
+ # shellcheck shell=bash
  
- *Important:* If a team says it is a closed group, do not merge additions
- to the team without an approval by at least one existing member.
++# Get a nixpkgs maintainer's metadata as a JSON object
++#  see HELP_MESSAGE just below, or README.md.
 +
+ set -euo pipefail
+ 
+ declare -A SELECTORS=( [handle]= [email]= [github]= [githubId]= [matrix]= [name]= )
++HELP_MESSAGE="usage: '$0' [selector] value
++examples:
++  get-maintainer.sh nicoo
++  get-maintainer.sh githubId 1155801
 +
-+# Maintainer scripts
++\`selector\` defaults to 'handle', can be one of:
++  ${!SELECTORS[*]}
++"
 +
-+Various utility scripts, which are mainly useful for nixpkgs maintainers,
-+are available under `./scripts/`.  See its [README](./scripts/README.md)
-+for further information.
-diff --git a/maintainers/scripts/README.md b/maintainers/scripts/README.md
-new file mode 100644
-index 000000000000..394dc723d017
---- /dev/null
-+++ b/maintainers/scripts/README.md
-@@ -0,0 +1,26 @@
-+# Maintainer scripts
-+
-+This folder contains various executable scripts for nixpkgs maintainers,
-+and supporting data or nixlang files as needed.
-+
-+What follows is a (very incomplete) overview of available scripts.
-+
-+
-+## Metadata
-+
-+### `get-maintainer.sh`
-+
-+`get-maintainer.sh [selector] value` returns a JSON object describing
-+a given nixpkgs maintainer, equivalent to `lib.maintainers.${x} // { handle = x; }`.
-+
-+This allows looking up a maintainer's attrset (including GitHub and Matrix
-+handles, email address etc.) based on any of their handles, more correctly and
-+robustly than text search through `maintainers-list.nix`.
-+
-+The maintainer is designated by a `selector` which must be one of:
-+- `handle` (default): the maintainer's attribute name in `lib.maintainers`;
-+- `email`, `name`, `github`, `githubId`, `matrix`, `name`:
-+  attributes of the maintainer's object, matched exactly;
-+  see [`maintainer-list.nix`] for the fields' definition.
-+
-+[`maintainer-list.nix`]: ../maintainer-list.nix
+ MAINTAINERS_DIR="$(dirname "$0")/.."
+ 
+ die() {
+@@ -20,7 +32,7 @@ listAsJSON() {
+ 
+ parseArgs() {
+   [ $# -gt 0 -a $# -lt 3 ] || {
+-      usage
++      echo "$HELP_MESSAGE"
+       die "invalid number of arguments (must be 1 or 2)"
+   }
+ 
+@@ -39,17 +51,6 @@ parseArgs() {
+   shift
+ }
+ 
+-usage() {
+-    local name="$(basename "$0")"
+-    cat <<MSG
+-usage: '$0' [selector] value
+-example: $name nicoo; $name githubId 1155801
+-
+-selector defaults to 'handle', can be one of:
+-  ${!SELECTORS[*]}
+-MSG
+-}
+-
+ query() {
+   # explode { a: A, b: B, ... } into A + {handle: a}, B + {handle: b}, ...
+   local explode="to_entries[] | .value + { \"handle\": .key }"

@@ -1,22 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.scat: unbreak
-Date: Sat, 09 Dec 2023 23:34:53 +0000
-Message-ID: <273211.rc1421609197@nixpkgs.nixlore.dev>
-In-Reply-To: <273211.rc1421604114@nixpkgs.nixlore.dev>
-References: <273211@nixpkgs.nixlore.dev> <273211.rc1421604114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
+Date: Sat, 09 Dec 2023 23:35:06 +0000
+Message-ID: <273220.c1848781123@nixpkgs.nixlore.dev>
+In-Reply-To: <273220@nixpkgs.nixlore.dev>
+References: <273220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273211#discussion_r1421609197
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1848781123
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -262949,7 +262949,6 @@ self: {
->         platforms = lib.platforms.x86;
->         hydraPlatforms = lib.platforms.none;
->         mainProgram = "scat";
-> -       broken = true;
-
-Ah right, I forgot about this.
+Prompted by https://github.com/NixOS/nixpkgs/pull/273146 and the prior PR https://github.com/NixOS/nixpkgs/pull/272199.

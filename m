@@ -1,18 +1,31 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spurious warnings about unbound STARSHIP_PREEXEC_READY variable at terminal startup
-Date: Sat, 09 Dec 2023 14:56:56 +0000
-Message-ID: <272444.c1848431626@nixpkgs.nixlore.dev>
-In-Reply-To: <272444@nixpkgs.nixlore.dev>
-References: <272444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: fix unexpected nixpkgs data scheme breakage
+Date: Sat, 09 Dec 2023 14:59:09 +0000
+Message-ID: <272199.c1848432115@nixpkgs.nixlore.dev>
+In-Reply-To: <272199@nixpkgs.nixlore.dev>
+References: <272199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272444#issuecomment-1848431626
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272199#issuecomment-1848432115
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I am missing something, but you are the one who approved upstream PR to fix it back in September:
-https://github.com/starship/starship/pull/5438
-So waiting for `1.17.0` starship version with that fix seems like the best solution.
-Or set `STARSHIP_PREEXEC_READY` yourself to avoid it in the meantime.
+> I am surprised that you are employing GDPR law towards that mean, your information was publicly available in the commit history.
+> 
+
+GDPR is exactly about making sure that information found _somewhere_ will _not_ be arbitrary used an different ways not expected and/or wanted by the person that published them. I'm not sure why `nixpkgs` explicitly refers to the GDPR (https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix#L52) if there is strong aversion within the maintainers against actually following it.
+
+> If it's not possible for you to add your GitHub account which you are using to contribute, I'd advise considering contributing by sending patches via email to another contributor who can pick them up and removing yourself from maintainers as it makes it quite difficult to integrate you.
+>
+
+I'm surprised to see `nixpkgs` would want to make contributions harder for someone who likes to send in bugfixes etc.
+
+When my entry was added, I explicitly stated that I want to keep control over how to contact me in context of maintainership. I received positive feedback about that and it was added. So it's surprising that there is now a rather strong urge to surpass what was consented to earlier.
+
+I can offer an (also optional) Matrix handle if it helps.
+
+> If this was an optional field, I can send the changes to make it mandatory and uniform.
+
+I guess the people who decided about making everything apart from the name optional had their reasons for it, so why change it? It's not an improvement to increase dependence on GitHub, so it was a very reasonable decision to allow maintainership even for those who plan to move away from that platform.

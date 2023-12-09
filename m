@@ -1,42 +1,20 @@
-From: "nicoo" <nicoo@mur.at>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] mpvScripts: Immediately error on collisions between `scope` and `aliases`
-Date: Sat, 09 Dec 2023 16:10:29 +0000
-Message-ID: <273158.patch.ef51456d0f2b@nixpkgs.nixlore.dev>
-In-Reply-To: <273158@nixpkgs.nixlore.dev>
-References: <273158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gnome.pomodoro: 0.24.0 -> 0.24.1
+Date: Sat, 09 Dec 2023 16:11:48 +0000
+Message-ID: <273159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273158/commits/ef51456d0f2b01674d62f658ff5f5b286e27d24b
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273159
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes mistakes more obvious, and ensures the error happens
-independently of config.allowAliases, so any build will catch it.
----
- pkgs/applications/video/mpv/scripts/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #272868.
 
-diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
-index 2c310cd410b6..158a7c491007 100644
---- a/pkgs/applications/video/mpv/scripts/default.nix
-+++ b/pkgs/applications/video/mpv/scripts/default.nix
-@@ -84,13 +84,15 @@ let
-     webtorrent-mpv-hook = callPackage ./webtorrent-mpv-hook.nix { };
-   };
- 
--  aliases = lib.optionalAttrs config.allowAliases {
-+  aliases = {
-     youtube-quality = throw "'youtube-quality' is no longer maintained, use 'quality-menu' instead"; # added 2023-07-14
-   };
- in
- 
- with lib; pipe scope [
-   (makeScope newScope)
--  (attrsets.unionOfDisjoint aliases)
-+  (self:
-+    assert builtins.intersectAttrs self aliases == {};
-+    self // optionalAttrs config.allowAliases aliases)
-   recurseIntoAttrs
- ]
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273159
+base-commit: 8ae56eaea9054590c57f9509341601f05cbb92d7

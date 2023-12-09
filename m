@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.11] {ungoogled-,}chromium,chromedriver: 119.0.6045.199/105 -> 120.0.6099.71
-Date: Sat, 09 Dec 2023 22:33:23 +0000
-Message-ID: <273116.merged.1702161203@nixpkgs.nixlore.dev>
-In-Reply-To: <273116@nixpkgs.nixlore.dev>
-References: <273116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Haskell package compact is not broken.
+Date: Sat, 09 Dec 2023 22:34:25 +0000
+Message-ID: <273212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273116
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273212
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 901fc6ea49ca9e9bbf636c48e2611588802e7b16.
+I can't reproduce any build or test failure of the marked-broken Haskell package "compact."
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273212
+base-commit: de378a96cd98766c657909554b4d54d690ec8f1c

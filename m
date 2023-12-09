@@ -1,67 +1,51 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: drop XEN on 32-bit
-Date: Sat, 09 Dec 2023 19:58:06 +0000
-Message-ID: <273186.patch.4c057436bdfd@nixpkgs.nixlore.dev>
-In-Reply-To: <273186@nixpkgs.nixlore.dev>
-References: <273186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib: 2.78.1 -> 2.78.3
+Date: Sat, 09 Dec 2023 19:59:52 +0000
+Message-ID: <273187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273186/commits/4c057436bdfdad97068cb39a36b2461f6191b214
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273187
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't build anymore and I doubt anyone wants to maintain it:
-https://hydra.nixos.org/build/243596962/nixlog/1
+Changes:
+- https://gitlab.gnome.org/GNOME/glib/-/releases/2.78.3
+- https://gitlab.gnome.org/GNOME/glib/-/releases/2.78.2
 
-(cherry picked from commit 096639c548e2b0256309c92c53542e052eaa3761)
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../linux/kernel/common-config.nix            | 34 +++++++++----------
- 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 2954ee8f78b9..639732c79202 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -672,23 +672,23 @@ let
-       VBOXGUEST = option no;
-       DRM_VBOXVIDEO = option no;
- 
--      XEN                         = option yes;
--      XEN_DOM0                    = option yes;
--      PCI_XEN                     = option yes;
--      HVC_XEN                     = option yes;
--      HVC_XEN_FRONTEND            = option yes;
--      XEN_SYS_HYPERVISOR          = option yes;
--      SWIOTLB_XEN                 = option yes;
--      XEN_BACKEND                 = option yes;
--      XEN_BALLOON                 = option yes;
--      XEN_BALLOON_MEMORY_HOTPLUG  = option yes;
--      XEN_EFI                     = option yes;
--      XEN_HAVE_PVMMU              = option yes;
--      XEN_MCE_LOG                 = option yes;
--      XEN_PVH                     = option yes;
--      XEN_PVHVM                   = option yes;
--      XEN_SAVE_RESTORE            = option yes;
--      XEN_SELFBALLOONING          = whenOlder "5.3" yes;
-+      XEN                         = mkIf stdenv.is64bit (option yes);
-+      XEN_DOM0                    = mkIf stdenv.is64bit (option yes);
-+      PCI_XEN                     = mkIf stdenv.is64bit (option yes);
-+      HVC_XEN                     = mkIf stdenv.is64bit (option yes);
-+      HVC_XEN_FRONTEND            = mkIf stdenv.is64bit (option yes);
-+      XEN_SYS_HYPERVISOR          = mkIf stdenv.is64bit (option yes);
-+      SWIOTLB_XEN                 = mkIf stdenv.is64bit (option yes);
-+      XEN_BACKEND                 = mkIf stdenv.is64bit (option yes);
-+      XEN_BALLOON                 = mkIf stdenv.is64bit (option yes);
-+      XEN_BALLOON_MEMORY_HOTPLUG  = mkIf stdenv.is64bit (option yes);
-+      XEN_EFI                     = mkIf stdenv.is64bit (option yes);
-+      XEN_HAVE_PVMMU              = mkIf stdenv.is64bit (option yes);
-+      XEN_MCE_LOG                 = mkIf stdenv.is64bit (option yes);
-+      XEN_PVH                     = mkIf stdenv.is64bit (option yes);
-+      XEN_PVHVM                   = mkIf stdenv.is64bit (option yes);
-+      XEN_SAVE_RESTORE            = mkIf stdenv.is64bit (option yes);
-+      XEN_SELFBALLOONING          = mkIf stdenv.is64bit (whenOlder "5.3" yes);
- 
-       # Enable device detection on virtio-mmio hypervisors
-       VIRTIO_MMIO_CMDLINE_DEVICES = yes;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273187
+base-commit: ad1e07c64b56485b279c4f98fc308f06e2da5b2b

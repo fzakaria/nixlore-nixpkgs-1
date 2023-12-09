@@ -1,59 +1,90 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql: libpq-only lib output
-Date: Sat, 09 Dec 2023 18:06:56 +0000
-Message-ID: <273175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql: libpq-only lib output
+Date: Sat, 09 Dec 2023 18:06:57 +0000
+Message-ID: <273175.patch.984f71077ffb@nixpkgs.nixlore.dev>
+In-Reply-To: <273175@nixpkgs.nixlore.dev>
+References: <273175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273175/commits/984f71077ffb99537719d582099732ccc64eef9e
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This change makes it so only `libpq.*` is moved to the `lib` output.
-
-Advantages:
-- Smaller `postgresql.lib`
-- Potentially less workarounds patching `$lib`->`$out`. In theory we should only have to do this for libpq now.
-
-Disadvantages:
-- It's not clear what `LIBDIR =` in `pg_config` should point to since there are now two `/lib`s. It could potentially break some builds that rely on `pg_config`.
-- Potentially a breaking change for `postgresql.lib` users.
-
-Previous discussions: #61580 #234470
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/default.nix | 26 ++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273175
-base-commit: 68f23b0bbe1953968f94b007dec4a0f5529acbbf
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index ec2f95f5bd55..656cb109b91d 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -7,7 +7,7 @@ let
+       , pkg-config, libxml2, tzdata, libkrb5, substituteAll, darwin
+ 
+       # This is important to obtain a version of `libpq` that does not depend on systemd.
+-      , enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd && !stdenv.hostPlatform.isStatic
++      , enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd && !stdenv.buildPlatform.isDarwin && !stdenv.hostPlatform.isStatic
+       , gssSupport ? with stdenv.hostPlatform; !isWindows && !isStatic
+ 
+       # for postgresql.pkgs
+@@ -87,7 +87,7 @@ let
+       "--with-libxml"
+       "--with-icu"
+       "--sysconfdir=/etc"
+-      "--libdir=$(lib)/lib"
++      "--libdir=$(out)/lib"
+       "--with-system-tzdata=${tzdata}/share/zoneinfo"
+       "--enable-debug"
+       (lib.optionalString enableSystemd "--with-systemd")
+@@ -166,7 +166,7 @@ let
+       # Hardcode the path to pgxs so pg_config returns the path in $out
+       substituteInPlace "src/common/config_info.c" --replace HARDCODED_PGXS_PATH "$out/lib"
+     '' + lib.optionalString jitSupport ''
+-        # Force lookup of jit stuff in $out instead of $lib
++        # Hardcode lookup of jit stuff in $out
+         substituteInPlace src/backend/jit/jit.c --replace pkglib_path \"$out/lib\"
+         substituteInPlace src/backend/jit/llvm/llvmjit.c --replace pkglib_path \"$out/lib\"
+         substituteInPlace src/backend/jit/llvm/llvmjit_inline.cpp --replace pkglib_path \"$out/lib\"
+@@ -174,10 +174,7 @@ let
+ 
+     postInstall =
+       ''
+-        moveToOutput "lib/pgxs" "$out" # looks strange, but not deleting it
+-        moveToOutput "lib/libpgcommon*.a" "$out"
+-        moveToOutput "lib/libpgport*.a" "$out"
+-        moveToOutput "lib/libecpg*" "$out"
++        moveToOutput "lib/libpq.*" "$lib"
+ 
+         # Prevent a retained dependency on gcc-wrapper.
+         substituteInPlace "$out/lib/pgxs/src/Makefile.global" --replace ${stdenv'.cc}/bin/ld ld
+@@ -193,11 +190,6 @@ let
+           done
+         fi
+       '' + lib.optionalString jitSupport ''
+-        # Move the bitcode and libllvmjit.so library out of $lib; otherwise, every client that
+-        # depends on libpq.so will also have libLLVM.so in its closure too, bloating it
+-        moveToOutput "lib/bitcode" "$out"
+-        moveToOutput "lib/llvmjit*" "$out"
+-
+         # In the case of JIT support, prevent a retained dependency on clang-wrapper
+         substituteInPlace "$out/lib/pgxs/src/Makefile.global" --replace ${self.llvmPackages.stdenv.cc}/bin/clang clang
+         nuke-refs $out/lib/llvmjit_types.bc $(find $out/lib/bitcode -type f)
+@@ -221,7 +213,15 @@ let
+         ''}
+       '';
+ 
+-    postFixup = lib.optionalString (!stdenv'.isDarwin && stdenv'.hostPlatform.libc == "glibc")
++    postFixup = ''
++        substituteInPlace "$out/lib/pkgconfig/libpq.pc" \
++          --replace 'libdir=''${exec_prefix}/lib' \
++                    "libdir=$lib/lib"
++      ''
++      + lib.optionalString stdenv'.isDarwin ''
++        install_name_tool -id $lib/lib/libpq.5.dylib $lib/lib/libpq.5.dylib
++      ''
++      + lib.optionalString (!stdenv'.isDarwin && stdenv'.hostPlatform.libc == "glibc")
+       ''
+         # initdb needs access to "locale" command from glibc.
+         wrapProgram $out/bin/initdb --prefix PATH ":" ${glibc.bin}/bin

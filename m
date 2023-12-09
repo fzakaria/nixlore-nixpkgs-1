@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] when: init at 1.1.45
-Date: Sat, 09 Dec 2023 11:56:01 +0000
-Message-ID: <268055.r1773685679@nixpkgs.nixlore.dev>
+Date: Sat, 09 Dec 2023 12:06:08 +0000
+Message-ID: <268055.c1848391518@nixpkgs.nixlore.dev>
 In-Reply-To: <268055@nixpkgs.nixlore.dev>
 References: <268055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268055#pullrequestreview-1773685679
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268055#issuecomment-1848391518
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@drupol is it okay now?

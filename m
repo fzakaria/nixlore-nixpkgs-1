@@ -1,29 +1,17 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "wilsonehusin" <wilsonehusin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] colima: 0.6.5 -> 0.6.7
-Date: Sat, 09 Dec 2023 05:37:06 +0000
-Message-ID: <273031.rc1421268228@nixpkgs.nixlore.dev>
-In-Reply-To: <273031.patch.e377a77e8d79@nixpkgs.nixlore.dev>
-References: <273031@nixpkgs.nixlore.dev> <273031.patch.e377a77e8d79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonobuoy: 0.56.14 -> 0.57.1
+Date: Sat, 09 Dec 2023 05:39:30 +0000
+Message-ID: <272983.r1773514932@nixpkgs.nixlore.dev>
+In-Reply-To: <272983@nixpkgs.nixlore.dev>
+References: <272983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273031#discussion_r1421268228
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272983#pullrequestreview-1773514932
+X-GitHub-Login: wilsonehusin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-> @@ -17,13 +17,13 @@
-> [...]
-> +  version = "0.6.6";
->  
->    src = fetchFromGitHub {
->      owner = "abiosoft";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-lIYLoCFYOwu1iqGgE/jhaqrXAL5ooFHDUnwL56qcGIE=";
-> +    sha256 = "sha256-kUSRo8fBgeGWVo8aZrdNtbsQKWrBE+qXSi/3NilbRas=";
+Approved.
 
-```suggestion
-    hash = "sha256-kUSRo8fBgeGWVo8aZrdNtbsQKWrBE+qXSi/3NilbRas=";
-```
+Reviewed-by: wilsonehusin <wilsonehusin@users.noreply.github.com>

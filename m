@@ -1,32 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.28.08 -> 6.28.10
-Date: Sat, 09 Dec 2023 12:29:50 +0000
-Message-ID: <272727.r1773689804@nixpkgs.nixlore.dev>
-In-Reply-To: <272727@nixpkgs.nixlore.dev>
-References: <272727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: Test optionless module errors from #131205
+Date: Sat, 09 Dec 2023 12:30:04 +0000
+Message-ID: <272709.r1773689803@nixpkgs.nixlore.dev>
+In-Reply-To: <272709@nixpkgs.nixlore.dev>
+References: <272709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272727#pullrequestreview-1773689804
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272709#pullrequestreview-1773689803
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-This looks okay.
+One minor suggestion, but other than that LGTM and thanks a lot! :)
 
-Result of `nixpkgs-review pr 272727` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- hepmc3
-- ns-3
-- python310Packages.hepmc3
-- python311Packages.hepmc3
-- root
-- root.debug
-- xfitter
-- yoda-with-root
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

@@ -1,19 +1,24 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unicode-character-database: do not include env-vars
-Date: Sat, 09 Dec 2023 19:40:22 +0000
-Message-ID: <272585.r1773837517@nixpkgs.nixlore.dev>
-In-Reply-To: <272585@nixpkgs.nixlore.dev>
-References: <272585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins.harpoon: set correct branch for harpoon and add harpoon2
+Date: Sat, 09 Dec 2023 19:41:19 +0000
+Message-ID: <272574.rc1421562201@nixpkgs.nixlore.dev>
+In-Reply-To: <272574.rc1421496151@nixpkgs.nixlore.dev>
+References: <272574@nixpkgs.nixlore.dev> <272574.rc1421496151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272585#pullrequestreview-1773837517
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272574#discussion_r1421562201
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+> @@ -340,7 +340,8 @@ https://github.com/sjl/gundo.vim/,,
+>  https://github.com/junegunn/gv.vim/,,
+>  https://github.com/m4xshen/hardtime.nvim/,HEAD,
+>  https://git.sr.ht/~sircmpwn/hare.vim,HEAD,
+> -https://github.com/ThePrimeagen/harpoon/,,
+> +https://github.com/ThePrimeagen/harpoon/,master,
+> +https://github.com/ThePrimeagen/harpoon/,harpoon2,harpoon2
 
-Thank you! I'd merge this if I had the permissions. :-)
-
-Reviewed-by: iblech <iblech@users.noreply.github.com>
+Indeed ! Done :)

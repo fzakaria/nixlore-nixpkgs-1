@@ -1,91 +1,86 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] libpeas, libpeas2: Fix Python loader
-Date: Sat, 09 Dec 2023 04:01:19 +0000
-Message-ID: <273060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] libpeas: Fix Python loader
+Date: Sat, 09 Dec 2023 04:01:20 +0000
+Message-ID: <273060.patch.4422e611fe76@nixpkgs.nixlore.dev>
+In-Reply-To: <273060@nixpkgs.nixlore.dev>
+References: <273060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273060/commits/4422e611fe76cd1d692e3d9122b7249924ae713f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes  #146239
-
-## Description of changes
-
-As per the discussion in https://github.com/NixOS/nixpkgs/pull/261152, this fixes loading plugins using the Python loader by adding PyGObject to the Python path before it tries to load the library, similarly to how `nautilus-python` does it.
-
-The code for the Python loader is similar in both versions with only the line numbers changing so it can apply to both.
-
-I added `wrapGAppsHook` to `libpeas` as it ships a demo app (`peas-demo`) that already includes a Python plugin that fails to run as the GObject Introspection paths aren't set.
-
-For the other apps that got rebuilt by `nixpkgs-review`:
-
-(edit bobby285271: some of these do have python plugins, but for now we will focus on pkgs touched in this PR)
-
-- [x] `astroid`: No Python plugins.
-- [x] `boatswain`: No Python plugins.
-- [x] `budgie.budgie-control-center`: Rev-dep of budgie-desktop, does not use Peas.
-- [x] `budgie.budgie-desktop`: No Python plugins, this PR was already part of https://github.com/NixOS/nixpkgs/pull/261152 so it should still work.
-- [x] `calls`: No Python plugins.
-- [x] `cinnamon`.xviewer: No Python plugins.
-- [x] `endeavour`: No Python plugins.
-- [x] `entangle`: Only Python standard library and `gi` imports.
-- [x] `gedit`: Only Python standard library and `gi` imports.
-- [x] `gitg`: No Python plugins.
-- [x] `gnome-builder`: No Python plugins.
-- [x] `gnome.cheese`: No Python plugins.
-- [x] `gnome.eog`: No Python plugins.
-- [x] `gnome.geary`: No Python plugins.
-- [x] `gnome.pomodoro`: No Python plugins.
-- [x] `gnome.totem`: Only Python standard library and `gi` imports (`dbus-python` seems to not be used anymore?).
-- [x] `liferea`: Only Python standard library and `gi` imports.
-- [x] `midori`: No Python plugins.
-- [x] `mate.eom`: No Python plugins.
-- [x] `mate.pluma`: "Snippets" plugin can't find `six`, fixed on this PR.
-- [x] `microdnf`: No Python plugins.
-- [x] `pantheon`.elementary-code: No Python plugins.
-- [x] `pitivi`: No Python plugins.
-- [x] `rhythmbox`: Only Python standard library and `gi` imports, the Zeitgeist plugin fails to load if Zeitgeist isn't installed (?).
-- [x] `tilix`: Rev-dep of gtkd, no Python plugins.
-- [x] `vala-language-server`: Depends on `gnome-builder`, does not use Peas.
-- [x] `valent`: No Python plugins.
-- [x] `xed-editor`: Only Python standard library and `gi` imports.
-- [x] `xplayer`: Only Python standard library and `gi` imports.
-
-@bobby285271 @jtojnar
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
 ---
+ pkgs/development/libraries/libpeas/default.nix     | 13 +++++++++++++
+ pkgs/development/libraries/libpeas/fix-paths.patch | 14 ++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/libraries/libpeas/fix-paths.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273060
-base-commit: c2b01772442bfd937abcc9bfa216536af55e962c
+diff --git a/pkgs/development/libraries/libpeas/default.nix b/pkgs/development/libraries/libpeas/default.nix
+index 70d33d86ad19..f0b6023117d9 100644
+--- a/pkgs/development/libraries/libpeas/default.nix
++++ b/pkgs/development/libraries/libpeas/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, substituteAll
+ , meson
+ , ninja
+ , pkg-config
+@@ -12,6 +13,7 @@
+ , gobject-introspection
+ , python3
+ , ncurses
++, wrapGAppsHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -25,6 +27,16 @@ stdenv.mkDerivation rec {
+     sha256 = "KXy5wszNjoYXYj0aPoQVtFMLjlqJPjUnu/0e3RMje0w=";
+   };
+ 
++  patches = [
++    # Make PyGObject’s gi library available.
++    (substituteAll {
++      src = ./fix-paths.patch;
++      pythonPaths = lib.concatMapStringsSep ", " (pkg: "'${pkg}/${python3.sitePackages}'") [
++        python3.pkgs.pygobject3
++      ];
++    })
++  ];
++
+   depsBuildBuild = [
+     pkg-config
+   ];
+@@ -36,6 +48,7 @@ stdenv.mkDerivation rec {
+     gettext
+     gi-docgen
+     gobject-introspection
++    wrapGAppsHook
+   ];
+ 
+   buildInputs = [
+diff --git a/pkgs/development/libraries/libpeas/fix-paths.patch b/pkgs/development/libraries/libpeas/fix-paths.patch
+new file mode 100644
+index 000000000000..c54cdd8873f5
+--- /dev/null
++++ b/pkgs/development/libraries/libpeas/fix-paths.patch
+@@ -0,0 +1,14 @@
++diff --git a/loaders/python/peas-plugin-loader-python.c b/loaders/python/peas-plugin-loader-python.c
++index 26edbf3..0d65ada 100644
++--- a/loaders/python/peas-plugin-loader-python.c
+++++ b/loaders/python/peas-plugin-loader-python.c
++@@ -248,6 +248,9 @@ peas_plugin_loader_python_initialize (PeasPluginLoader *loader)
++       goto python_init_error;
++     }
++ 
+++  /* Add PyGObject to path */
+++  PyRun_SimpleString("import site; import functools; functools.reduce(lambda k, p: site.addsitedir(p, k), [@pythonPaths@], site._init_pathinfo())");
+++
++   /* Initialize PyGObject */
++   pygobject_init (PYGOBJECT_MAJOR_VERSION,
++                   PYGOBJECT_MINOR_VERSION,

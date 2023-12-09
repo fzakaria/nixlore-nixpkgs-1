@@ -1,31 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "yannickulrich" <yannickulrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: patch shebang in fzf-tmux
-Date: Sat, 09 Dec 2023 12:36:28 +0000
-Message-ID: <272497.r1773690466@nixpkgs.nixlore.dev>
-In-Reply-To: <272497@nixpkgs.nixlore.dev>
-References: <272497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] normaliz: init at 3.10.1
+Date: Sat, 09 Dec 2023 13:03:02 +0000
+Message-ID: <272530.rc1421416136@nixpkgs.nixlore.dev>
+In-Reply-To: <272530.rc1418042416@nixpkgs.nixlore.dev>
+References: <272530@nixpkgs.nixlore.dev> <272530.rc1418042416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272497#pullrequestreview-1773690466
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272530#discussion_r1421416136
+X-GitHub-Login: yannickulrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -39882,6 +39882,8 @@ with pkgs;
+>      inherit (linuxPackages) nvidia_x11;
+>    };
+>  
+> +  normaliz = callPackage ../applications/science/math/normaliz { };
 
-This change is indeed wrong because it replaces `/usr/bin/env bash` with a shell from the build platform rather than the host platform. If you e.g. build on an x86_64-linux machine `pkgsCross.aarch64-multiplatform.fzf`, you can still execute `$out/bin/fzf-tmux` because the x86_64-linux bash is used.
-
-As you can see in
-https://github.com/NixOS/nixpkgs/blob/cb57a83355ee93eb23c0c83981108434aff67421/pkgs/build-support/setup-hooks/patch-shebangs.sh#L80
-for files in `/nix/store` the `HOST_PATH` is used rather than the `PATH` to replace executables with absolute paths and `$HOST_PATH` only contains the buildInputs, i.e. `ncurses`, but no bash.
-Because of that, `newPath` in
-https://github.com/NixOS/nixpkgs/blob/cb57a83355ee93eb23c0c83981108434aff67421/pkgs/build-support/setup-hooks/patch-shebangs.sh#L109
-is empty and thus nothing will be patched.
-
-The correct fix should be adding `bash` to `buildInputs`.
-Also, when looking at `fzf-tmux` there needs far more stuff to be patched to be truly self-contained, at least
-
-* coreutils for `dirname`, `cat`, `mkfifo` and probably more
-* tmux
-* perhaps also `fzf` to not rely on it being in `$PATH` for this to work
+I'm sorry, I'm not sure what you want me to do here. Do you want me to move the entire package to `pkgs/by-name/no/normaliz`? Is the old sorting by category completely discontinued or should I eg. symlink it to `pkgs/applications/science/math/`

@@ -1,15 +1,26 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] diffoscope: 252 -> 253, diffoscope: various improvements to the missing tools
-Date: Sat, 09 Dec 2023 13:02:48 +0000
-Message-ID: <273033.merged.1702126968@nixpkgs.nixlore.dev>
-In-Reply-To: <273033@nixpkgs.nixlore.dev>
-References: <273033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: Test optionless module errors from #131205
+Date: Sat, 09 Dec 2023 13:07:14 +0000
+Message-ID: <272709.rc1421416557@nixpkgs.nixlore.dev>
+In-Reply-To: <272709.rc1421411877@nixpkgs.nixlore.dev>
+References: <272709@nixpkgs.nixlore.dev> <272709.rc1421411877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273033
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272709#discussion_r1421416557
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6bd197825800e91bc93b5f12a4efe49791563f1.
+> diff --git a/lib/tests/modules/error-mkOption-in-submodule-config.nix b/lib/tests/modules/error-mkOption-in-submodule-config.nix
+> @@ -0,0 +1,12 @@
+> +{ lib, ... }:
+> +let
+> +  inherit (lib) mkOption;
+> +in
+> +{
+> +  options.sub = lib.mkOption {
+> +    type = lib.types.submodule {
+> +      wrong2 = mkOption {};
+
+Yeah it doesn't look bad!

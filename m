@@ -1,19 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eprover: 3.0 -> 3.0.03
-Date: Sat, 09 Dec 2023 19:47:38 +0000
-Message-ID: <273184.r1773838179@nixpkgs.nixlore.dev>
-In-Reply-To: <273184@nixpkgs.nixlore.dev>
-References: <273184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: drop XEN on 32-bit
+Date: Sat, 09 Dec 2023 19:57:24 +0000
+Message-ID: <273169.merged.1702151844@nixpkgs.nixlore.dev>
+In-Reply-To: <273169@nixpkgs.nixlore.dev>
+References: <273169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273184#pullrequestreview-1773838179
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273169
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I justed tested compilation and execution of the relevant binary and everything seems to work, though I'm not otherwise familiar with eprover.
-
-Reviewed-by: iblech <iblech@users.noreply.github.com>
+Merged into master as ae8f3892341bb78588dd79ac14c6d76da3c63465.

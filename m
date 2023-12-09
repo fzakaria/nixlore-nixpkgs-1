@@ -1,48 +1,36 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] mpvScripts.convert: Add `updateScript`
-Date: Sat, 09 Dec 2023 20:54:05 +0000
-Message-ID: <273195.patch.4109990857cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] mpvScripts.cutter: Add `updateScript`
+Date: Sat, 09 Dec 2023 20:54:06 +0000
+Message-ID: <273195.patch.4c968b42042c@nixpkgs.nixlore.dev>
 In-Reply-To: <273195@nixpkgs.nixlore.dev>
 References: <273195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273195/commits/4109990857cfa65d03c9cec9622508257e8fc45a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273195/commits/4c968b42042c059d4eaaab02234fd5a90b570a2e
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/scripts/convert.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/applications/video/mpv/scripts/cutter.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/video/mpv/scripts/convert.nix b/pkgs/applications/video/mpv/scripts/convert.nix
-index 4f90b0c62ed0..aaf9afcc0d52 100644
---- a/pkgs/applications/video/mpv/scripts/convert.nix
-+++ b/pkgs/applications/video/mpv/scripts/convert.nix
-@@ -1,14 +1,22 @@
--{ lib, fetchgit, buildLua
--, yad, mkvtoolnix-cli, libnotify }:
-+{ lib
-+, fetchgit
-+, unstableGitUpdater
-+
-+, buildLua
-+, libnotify
-+, mkvtoolnix-cli
-+, yad
-+}:
+diff --git a/pkgs/applications/video/mpv/scripts/cutter.nix b/pkgs/applications/video/mpv/scripts/cutter.nix
+index 4c385b766c78..69eba782cc1d 100644
+--- a/pkgs/applications/video/mpv/scripts/cutter.nix
++++ b/pkgs/applications/video/mpv/scripts/cutter.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildLua, fetchFromGitHub, makeWrapper }:
++{ lib, buildLua, fetchFromGitHub, makeWrapper, unstableGitUpdater }:
  
  buildLua {
-   pname = "mpv-convert-script";
--  version = "2016-03-18";
-+  version = "unstable-2015-07-02";
-   src = fetchgit {
-     url = "https://gist.github.com/Zehkul/25ea7ae77b30af959be0";
-     rev = "f95cee43e390e843a47e8ec9d1711a12a8cd343d";
-     sha256 = "13m7l4sy2r8jv2sfrb3vvqvnim4a9ilnv28q5drlg09v298z3mck";
+   pname = "video-cutter";
+@@ -10,6 +10,7 @@ buildLua {
+     rev = "01a0396c075d5f8bbd1de5b571e6231f8899ab65";
+     sha256 = "sha256-veoRFzUCRH8TrvR7x+WWoycpDyxqrJZ/bnp61dVc0pE=";
    };
 +  passthru.updateScript = unstableGitUpdater {};
  
-   patches = [ ./convert.patch ];
+   nativeBuildInputs = [ makeWrapper ];
  

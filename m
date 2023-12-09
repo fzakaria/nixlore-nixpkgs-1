@@ -1,42 +1,54 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-23.05] {ungoogled-,}chromium,chromedriver: 119.0.6045.199/105 -> 120.0.6099.71
-Date: Sat, 09 Dec 2023 12:58:28 +0000
-Message-ID: <273132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] chromium: 119.0.6045.199 -> 120.0.6099.71
+Date: Sat, 09 Dec 2023 12:58:29 +0000
+Message-ID: <273132.patch.778b25872f80@nixpkgs.nixlore.dev>
+In-Reply-To: <273132@nixpkgs.nixlore.dev>
+References: <273132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273132/commits/778b25872f809010af13c4b4e288b69b6a445966
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+https://chromereleases.googleblog.com/2023/12/stable-channel-update-for-desktop.html
+https://chromereleases.googleblog.com/2023/12/stable-channel-update-for-desktop_6.html
 
-Manual backport of #272487 (and 17ca7f65295805d8ebfeef2b81b68122fb30886e from #271677)
+This update includes 10 security fixes.
 
-## Things done
+CVEs:
+CVE-2023-6508 CVE-2023-6509 CVE-2023-6510 CVE-2023-6511 CVE-2023-6512
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: emilylange <git@emilylange.de>
+(cherry picked from commit ca726d0a8a74bd04568357eee27e6d4ccbdd5733)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/273132
-base-commit: 9322d4396e311236acdda51e6a4a01a0ae65a6c6
+ .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 505d4b54b16f..b754c999deab 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -35,15 +35,15 @@
+     };
+     deps = {
+       gn = {
+-        rev = "991530ce394efb58fcd848195469022fa17ae126";
+-        sha256 = "1zpbaspb2mncbsabps8n1iwzc67nhr79ndc9dnqxx1w1qfvaldg2";
++        rev = "e4702d7409069c4f12d45ea7b7f0890717ca3f4b";
++        sha256 = "1fbkpdsxbma41yja4s27j4i3f1pa38784f8knhq9plzawwc6w2bp";
+         url = "https://gn.googlesource.com/gn";
+-        version = "2023-09-12";
++        version = "2023-10-23";
+       };
+     };
+-    sha256 = "0f11p5gf98islrp6w10ji8lw9jpnc8jzl54d9902zjai0r3hx81f";
+-    sha256bin64 = "1if5zzjsnzjnl917hnkb569mi4cgdikxx6lpi6sy7g6pk7466xpn";
+-    version = "119.0.6045.199";
++    sha256 = "0jpmrp6cgm8xbsdrl219h5hr7yi0dan2qrhbwrkx3xxn2wi1v1nq";
++    sha256bin64 = "15r1kx4jnbrcw7kfma528ks5ic17s4ydh1ncsb680himhln02z64";
++    version = "120.0.6099.71";
+   };
+   ungoogled-chromium = {
+     deps = {

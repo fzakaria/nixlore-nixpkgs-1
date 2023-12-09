@@ -1,17 +1,26 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
-Date: Sat, 09 Dec 2023 23:24:00 +0000
-Message-ID: <273220.r1773903145@nixpkgs.nixlore.dev>
-In-Reply-To: <273220@nixpkgs.nixlore.dev>
-References: <273220@nixpkgs.nixlore.dev>
+Date: Sat, 09 Dec 2023 23:24:29 +0000
+Message-ID: <273220.rc1421608343@nixpkgs.nixlore.dev>
+In-Reply-To: <273220.patch.6498631cd995@nixpkgs.nixlore.dev>
+References: <273220@nixpkgs.nixlore.dev> <273220.patch.6498631cd995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#pullrequestreview-1773903145
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#discussion_r1421608343
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3,12 +3,12 @@
+>      handle = {
+>        # Required
+>        name = "Your name";
+> +      github = "GithubUsername";
+> +      githubId = your-github-id;
+>  
+> -      # Optional, but at least one of email, matrix or githubId must be given
+> +      # Optional.
 
-Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>
+Nit: no punctuation needed here

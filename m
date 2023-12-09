@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: 1.21.1-0 -> 1.21.2-0
-Date: Sat, 09 Dec 2023 11:31:11 +0000
-Message-ID: <273035.merged.1702121471@nixpkgs.nixlore.dev>
-In-Reply-To: <273035@nixpkgs.nixlore.dev>
-References: <273035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 6.28.08 -> 6.28.10
+Date: Sat, 09 Dec 2023 11:33:24 +0000
+Message-ID: <272727.c1848383051@nixpkgs.nixlore.dev>
+In-Reply-To: <272727@nixpkgs.nixlore.dev>
+References: <272727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273035
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272727#issuecomment-1848383051
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24539a3392b63959b6cb2f215fd69fdd6357d59b.
+@ofborg build root

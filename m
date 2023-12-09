@@ -1,56 +1,66 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_09/10]_shotwell:_0.32.3_=E2=86=92_0.32.4?=
-Date: Sat, 09 Dec 2023 12:27:21 +0000
-Message-ID: <273127.patch.64e3e7eeaea5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_10/10]_snapshot:_45.0_=E2=86=92_45.1?=
+Date: Sat, 09 Dec 2023 12:27:22 +0000
+Message-ID: <273127.patch.640248f313fc@nixpkgs.nixlore.dev>
 In-Reply-To: <273127@nixpkgs.nixlore.dev>
 References: <273127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273127/commits/64e3e7eeaea58240c3f6a0da1fc6cf8718f0ed2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273127/commits/640248f313fc06fad9fe77a77206c75a25a57e17
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/shotwell/-/compare/shotwell-0.32.3...shotwell-0.32.4
+https://gitlab.gnome.org/GNOME/snapshot/-/compare/45.0...45.1
 ---
- pkgs/applications/graphics/shotwell/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../graphics/snapshot/default.nix             | 20 +++++--------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
-index 6f624747d688..d93423e07521 100644
---- a/pkgs/applications/graphics/shotwell/default.nix
-+++ b/pkgs/applications/graphics/shotwell/default.nix
-@@ -38,13 +38,13 @@
- 
- # for dependencies see https://wiki.gnome.org/Apps/Shotwell/BuildingAndInstalling
+diff --git a/pkgs/applications/graphics/snapshot/default.nix b/pkgs/applications/graphics/snapshot/default.nix
+index a47016e379da..4b0c5f5f2cc2 100644
+--- a/pkgs/applications/graphics/snapshot/default.nix
++++ b/pkgs/applications/graphics/snapshot/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , cargo
+ , desktop-file-utils
+ , meson
+@@ -17,24 +16,15 @@
+ , gnome
+ }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "shotwell";
--  version = "0.32.3";
-+  version = "0.32.4";
+   pname = "snapshot";
+-  version = "45.0";
++  version = "45.1";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-4AD+5bPzYseRFPDs/44is0yaKGW1nkGi2j5NxdLKLDw=";
-+    url = "mirror://gnome/sources/shotwell/${lib.versions.majorMinor finalAttrs.version}/shotwell-${finalAttrs.version}.tar.xz";
-+    sha256 = "sha256-3iqUUIRtHOwUxqEDA3X9SeGvJNySCtZIA0QST5zLhW8=";
+-    url = "mirror://gnome/sources/snapshot/${lib.versions.major version}/snapshot-${version}.tar.xz";
+-    hash = "sha256-7keO4JBzGgsIJLZrsXRr2ADcv+h6yDWEmUSa85z822c=";
++    url = "mirror://gnome/sources/snapshot/${lib.versions.major finalAttrs.version}/snapshot-${finalAttrs.version}.tar.xz";
++    hash = "sha256-/kRifa7zrZbBaaLlRhDmZxj4k9cN/SXUDTBskYQ7zjk=";
    };
  
+-  patches = [
+-    # Fix portal requests
+-    # https://gitlab.gnome.org/GNOME/snapshot/-/merge_requests/168
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/snapshot/-/commit/6aec0f56d6bb994731c1309ac6e2cb822b82067e.patch";
+-      hash = "sha256-6tnOhhTQ3Rfl3nCw/rliLKkvZknvZKCQyeMKaTxYmok=";
+-    })
+-  ];
+-
    nativeBuildInputs = [
-@@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     updateScript = gnome.updateScript {
--      packageName = pname;
-+      packageName = "shotwell";
-       versionPolicy = "odd-unstable";
-     };
-   };
-@@ -103,4 +103,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [];
-     platforms = platforms.linux;
+     cargo
+     desktop-file-utils
+@@ -75,4 +65,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     mainProgram = "snapshot";
    };
 -}
 +})

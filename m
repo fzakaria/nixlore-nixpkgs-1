@@ -1,32 +1,49 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] protonup-ng: add cafkafk to maintainers
-Date: Sat, 09 Dec 2023 16:16:36 +0000
-Message-ID: <273160.patch.889014629c11@nixpkgs.nixlore.dev>
-In-Reply-To: <273160@nixpkgs.nixlore.dev>
-References: <273160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] GNOME staging updates 2023-12-09
+Date: Sat, 09 Dec 2023 16:20:54 +0000
+Message-ID: <273161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273160/commits/889014629c115ddecb28c12147522c81aa69c359
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273161
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- pkgs/development/python-modules/protonup-ng/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/protonup-ng/default.nix b/pkgs/development/python-modules/protonup-ng/default.nix
-index 62a7d2ce53c3..b791c8bb05cc 100644
---- a/pkgs/development/python-modules/protonup-ng/default.nix
-+++ b/pkgs/development/python-modules/protonup-ng/default.nix
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/cloudishBenne/protonup-ng";
-     description = "CLI program and API to automate the installation and update of GloriousEggroll's Proton-GE";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = with maintainers; [ Madouura cafkafk ];
-     mainProgram = "protonup";
-   };
- }
+Fixes https://github.com/NixOS/nixpkgs/issues/271991
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273161
+base-commit: 051d0ec1db7498bbe07a548924059e9588c2cf06

@@ -1,23 +1,32 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "LucyChrono" <LucyChrono@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
-Date: Sat, 09 Dec 2023 23:24:59 +0000
-Message-ID: <273220.rc1421608396@nixpkgs.nixlore.dev>
-In-Reply-To: <273220.patch.6498631cd995@nixpkgs.nixlore.dev>
-References: <273220@nixpkgs.nixlore.dev> <273220.patch.6498631cd995@nixpkgs.nixlore.dev>
+Subject: Package request: zsa keymapp
+Date: Sat, 09 Dec 2023 23:27:36 +0000
+Message-ID: <273221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#discussion_r1421608396
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273221
+X-GitHub-Login: LucyChrono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3,12 +3,12 @@
->      handle = {
->        # Required
->        name = "Your name";
-> +      github = "GithubUsername";
-> +      githubId = your-github-id;
+**Project description**
 
-Might be good to link to how you can find this. I don't think I ever had to deal with my GitHub ID before contributing to nixpkgs.
+Keymapping software for ZSA products
+
+**Metadata**
+
+* homepage URL: https://www.zsa.io/flash/#flash-keymapp
+* source URL: https://www.zsa.io/flash/#flash-keymapp
+* license: mit, bsd, gpl2+ , ...
+* platforms: Ubuntu 20.04+
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273221

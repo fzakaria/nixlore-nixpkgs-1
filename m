@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] Home Assistant Custom Component Errata
-Date: Sat, 09 Dec 2023 21:58:13 +0000
-Message-ID: <272401.merged.1702159093@nixpkgs.nixlore.dev>
-In-Reply-To: <272401@nixpkgs.nixlore.dev>
-References: <272401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/php: prevent the creation of symlinks of `bin` ending with `.bat`
+Date: Sat, 09 Dec 2023 22:10:40 +0000
+Message-ID: <272448.c1848734016@nixpkgs.nixlore.dev>
+In-Reply-To: <272448@nixpkgs.nixlore.dev>
+References: <272448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272401
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272448#issuecomment-1848734016
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as b85929bc22fb8da046de0c55f83299f75ceab7ce.
+@gaelreyrol Good for you?

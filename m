@@ -1,49 +1,73 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gosmore: refactor
-Date: Sat, 09 Dec 2023 16:57:20 +0000
-Message-ID: <273167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gosmore: fix src, build with gcc 13
+Date: Sat, 09 Dec 2023 16:57:21 +0000
+Message-ID: <273167.patch.bcf9e13dffab@nixpkgs.nixlore.dev>
+In-Reply-To: <273167@nixpkgs.nixlore.dev>
+References: <273167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273167/commits/bcf9e13dffab2157ed75aeca697b63d3114f3eaa
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The package now fetches from `openstreetmap/svn-archive` on GitHub, and builds with GCC 13.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gosmore/default.nix | 22 ++++++++++++----------
+ pkgs/top-level/all-packages.nix            |  2 +-
+ 2 files changed, 13 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273167
-base-commit: a7622619d63f2f9b48e819909ae15ee243951d82
+diff --git a/pkgs/applications/misc/gosmore/default.nix b/pkgs/applications/misc/gosmore/default.nix
+index bd87e7b4aeb6..2bc778ff9cb2 100644
+--- a/pkgs/applications/misc/gosmore/default.nix
++++ b/pkgs/applications/misc/gosmore/default.nix
+@@ -1,24 +1,26 @@
+-{ lib, stdenv, fetchsvn, libxml2, gtk2, curl, pkg-config } :
++{ lib, stdenv, fetchFromGitHub, libxml2, gtk2, curl, pkg-config }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gosmore";
+-  version = "31801";
+-  # the gosmore svn repository does not lock revision numbers of its externals
+-  # so we explicitly disable them to avoid breaking the hash
+-  # especially as the externals appear to be unused
+-  src = fetchsvn {
+-    url = "http://svn.openstreetmap.org/applications/rendering/gosmore";
+-    sha256 = "0qsckpqx7i7f8gkqhkzdamr65250afk1rpnh3nbman35kdv3dsxi";
+-    rev = version;
+-    ignoreExternals = true;
++  version = "unstable-2014-03-17";
++
++  src = fetchFromGitHub {
++    owner = "openstreetmap";
++    repo = "svn-archive";
++    rev = "89b1fbfbc9e9a8b5e78795fd40bdfa60550322fc";
++    sparseCheckout = [ "applications/rendering/gosmore" ];
++    hash = "sha256-MfuJVsyGWspGNAFD6Ktbbyawb4bPwUITe7WkyFs6JxI=";
+   };
+ 
++  sourceRoot = "${src.name}/applications/rendering/gosmore";
++
+   buildInputs = [ libxml2 gtk2 curl ];
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   prePatch = ''
+     sed -e '/curl.types.h/d' -i *.{c,h,hpp,cpp}
++    sed -e "24i #include <ctime>" -e "s/data/dat/g" -i jni/libgosm.cpp
+   '';
+ 
+   patches = [ ./pointer_int_comparison.patch ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 47e6879dd8aa..6b956505cdc8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32302,7 +32302,7 @@ with pkgs;
+ 
+   gostatic = callPackage ../applications/misc/gostatic { };
+ 
+-  gosmore = callPackage ../applications/misc/gosmore { stdenv = gcc10StdenvCompat; };
++  gosmore = callPackage ../applications/misc/gosmore { };
+ 
+   gossa = callPackage ../applications/networking/gossa { };
+ 

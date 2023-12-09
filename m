@@ -1,41 +1,40 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_memtree:_unstable-2023-11-04_=E2=86=92_2023-11-22?=
-Date: Sat, 09 Dec 2023 14:06:56 +0000
-Message-ID: <273143@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_memtree:_unstable-2023-11-04_=E2=86=92_2023-11-22?=
+Date: Sat, 09 Dec 2023 14:06:57 +0000
+Message-ID: <273143.patch.5d66497260d6@nixpkgs.nixlore.dev>
+In-Reply-To: <273143@nixpkgs.nixlore.dev>
+References: <273143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273143/commits/5d66497260d67c0392c0e6c9a09c6fe8ac10d43a
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Update `memtree` from unstable-2023-11-04 to 2023-11-22;
-- Replace its custom `checkPhase` with `pytestCheckHook`;
-- Add the `mainProgram` metadata field.
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ pkgs/by-name/me/memtree/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273143
-base-commit: 61b691834e5ce9590c44690e73392ee7e001d45a
+diff --git a/pkgs/by-name/me/memtree/package.nix b/pkgs/by-name/me/memtree/package.nix
+index 2165b46e2b48..7f7d650c422d 100644
+--- a/pkgs/by-name/me/memtree/package.nix
++++ b/pkgs/by-name/me/memtree/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3Packages.buildPythonApplication {
+   pname = "memtree";
+-  version = "unstable-2023-11-04";
++  version = "unstable-2023-11-22";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "nbraud";
+     repo = "memtree";
+-    rev = "093caeef26ee944b5bf4408710f63494e442b5ff";
+-    hash = "sha256-j4LqWy7DxeV7pjwnCfpkHwug4p48kux6BM6oDJmvuUo=";
++    rev = "edc09d91dcd72f175d6adc1d08b261dd95cc4fbf";
++    hash = "sha256-YLZm0wjkjaTw/lHY5k4cqPXCgINe+49SGPLZq+eRdI4=";
+   };
+ 
+   nativeBuildInputs = with python3Packages; [

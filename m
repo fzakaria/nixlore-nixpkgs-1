@@ -1,12 +1,12 @@
 From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] gnome-builder: Do not set PYTHONPATH
-Date: Sat, 09 Dec 2023 04:01:23 +0000
-Message-ID: <273060.patch.6faa06862f26@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] astroid: Remove pygobject3 from PYTHONPATH
+Date: Sat, 09 Dec 2023 04:01:24 +0000
+Message-ID: <273060.patch.8bb04333fabd@nixpkgs.nixlore.dev>
 In-Reply-To: <273060@nixpkgs.nixlore.dev>
 References: <273060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273060/commits/6faa06862f2660d1e46020c5e1575c97f71f0650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273060/commits/8bb04333fabd283695173e941feb6ccadbad3555
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
 ---
- pkgs/applications/editors/gnome-builder/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/applications/networking/mailreaders/astroid/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
-index fc3f3fd27474..da36d5f111f7 100644
---- a/pkgs/applications/editors/gnome-builder/default.nix
-+++ b/pkgs/applications/editors/gnome-builder/default.nix
-@@ -73,7 +73,6 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     python3
--    python3.pkgs.wrapPython
-     wrapGAppsHook4
-   ];
- 
-@@ -137,12 +136,8 @@ stdenv.mkDerivation rec {
-       meson test --print-errorlogs
+diff --git a/pkgs/applications/networking/mailreaders/astroid/default.nix b/pkgs/applications/networking/mailreaders/astroid/default.nix
+index 739f45fd4ee9..518d47a9a40a 100644
+--- a/pkgs/applications/networking/mailreaders/astroid/default.nix
++++ b/pkgs/applications/networking/mailreaders/astroid/default.nix
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+     sed -i "s~ -geom 10x10~~g" src/config.cc
    '';
  
--  pythonPath = with python3.pkgs; requiredPythonModules [ pygobject3 ];
--
+-  pythonPath = with python3.pkgs; requiredPythonModules [ pygobject3 ] ++ extraPythonPackages;
++  pythonPath = with python3.pkgs; requiredPythonModules extraPythonPackages;
    preFixup = ''
--    buildPythonPath "$out $pythonPath"
+     buildPythonPath "$out $pythonPath"
      gappsWrapperArgs+=(
--      --prefix PYTHONPATH : "$program_PYTHONPATH"
-       # For sysprof-agent
-       --prefix PATH : "${sysprof}/bin"
-     )

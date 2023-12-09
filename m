@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tektoncd-cli: 0.32.2 -> 0.33.0
-Date: Sat, 09 Dec 2023 05:01:27 +0000
-Message-ID: <273063.patch.147275079aef@nixpkgs.nixlore.dev>
-In-Reply-To: <273063@nixpkgs.nixlore.dev>
-References: <273063@nixpkgs.nixlore.dev>
+Subject: `libnvidia-pkcs11.so` missing RPATH entry for `libcrypto.so.1.1`
+Date: Sat, 09 Dec 2023 05:01:54 +0000
+Message-ID: <273064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273063/commits/147275079aefc3ce66b656d694e8b29255ef5971
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273064
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/tektoncd-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The RPATH of `libnvidia-pkcs11.so`, as installed by the standard nvidia package (`pkgs.linuxPackages.nvidia_x11.out`) in nixos 23.11, has no entry for `libcrypto.so.1.1`, causing it to fail if anyone actually used that particular interface.
 
-diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-index 9bda0fedf0b1..7c7f9d8992ab 100644
---- a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-+++ b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tektoncd-cli";
--  version = "0.32.2";
-+  version = "0.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "tektoncd";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-CNjZpiIKkky4BVmz6pN5tdADIt6hlnWY8ig9Rdt6qmI=";
-+    sha256 = "sha256-PjtZrN0AmD2Ll0Jgvw/7ZNb5/TqYdsngrdLjLfprPa0=";
-   };
- 
-   vendorHash = null;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```
+$ ldd /run/opengl-driver/lib/libnvidia-pkcs11.so
+	linux-vdso.so.1 (0x00007ffc75dd6000)
+	libcrypto.so.1.1 => not found
+```
+### Expected behavior
+The nvidia package should set proper RPATHs on the installed libraries.
+
+### Additional context
+I ran into this because I was trying to clean up the steam package of issues, and steam's `pressure-vessel` does a lot of sanity checking of its environment and reported the issue from inside the FHS environment.
+
+### Notify maintainers
+@jonringer @kiskae @edwtjo
+
+### Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.64, NixOS, 23.11 (Tapir), 23.11.20231202.933d7dc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273064

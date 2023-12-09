@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmpp-bridge: init at 0.6.0
-Date: Fri, 08 Dec 2023 23:45:03 +0000
-Message-ID: <268002.rc1421113684@nixpkgs.nixlore.dev>
-In-Reply-To: <268002.rc1421017237@nixpkgs.nixlore.dev>
-References: <268002@nixpkgs.nixlore.dev> <268002.rc1421017237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] compfy: init at 1.7.0; picom-allusive: remove
+Date: Sat, 09 Dec 2023 10:22:35 +0000
+Message-ID: <268039.c1848363387@nixpkgs.nixlore.dev>
+In-Reply-To: <268039@nixpkgs.nixlore.dev>
+References: <268039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268002#discussion_r1421113684
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268039#issuecomment-1848363387
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xm/xmpp-bridge/package.nix b/pkgs/by-name/xm/xmpp-bridge/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    install -D -m 0755 build/xmpp-bridge "$out/bin/xmpp-bridge"
-> +    installManPage xmpp-bridge.1
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Connect command-line programs to XMPP ";
-
-Not nit.
+Any reason why this was closed?

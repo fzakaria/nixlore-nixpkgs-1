@@ -1,20 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: File set library tracking issue and feature requests
-Date: Sat, 09 Dec 2023 13:33:37 +0000
-Message-ID: <266356.c1848411929@nixpkgs.nixlore.dev>
-In-Reply-To: <266356@nixpkgs.nixlore.dev>
-References: <266356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scriv: 1.4.0 -> 1.5.0
+Date: Sat, 09 Dec 2023 17:03:27 +0000
+Message-ID: <266502.c1848582548@nixpkgs.nixlore.dev>
+In-Reply-To: <266502@nixpkgs.nixlore.dev>
+References: <266502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266356#issuecomment-1848411929
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266502#issuecomment-1848582548
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that `readFileType` supports in all supported versions?
-Hardly a problem.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-If you're stuck on an old version, please upgrade. If you can't upgrade, please let us know what is the problem _with that_.
-
-I consider such hacks a waste of human potential. Let's move forward instead of in circles.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3064

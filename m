@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] couchdb3: 3.3.2 -> 3.3.3
-Date: Sat, 09 Dec 2023 11:32:26 +0000
-Message-ID: <273117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] couchdb3: 3.3.2 -> 3.3.3
+Date: Sat, 09 Dec 2023 11:32:27 +0000
+Message-ID: <273117.patch.bfe6b074c9c1@nixpkgs.nixlore.dev>
+In-Reply-To: <273117@nixpkgs.nixlore.dev>
+References: <273117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273117/commits/bfe6b074c9c1f5f6d301ea8735a4c67f016dde6f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #272349.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2a4c0e2f12cfbf70ecd3bc95d64b939d9e22437d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/273117
-base-commit: 9322d4396e311236acdda51e6a4a01a0ae65a6c6
+ pkgs/servers/http/couchdb/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/couchdb/3.nix b/pkgs/servers/http/couchdb/3.nix
+index 3ce5272c1d93..b6d1ce59b8ba 100644
+--- a/pkgs/servers/http/couchdb/3.nix
++++ b/pkgs/servers/http/couchdb/3.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "couchdb";
+-  version = "3.3.2";
++  version = "3.3.3";
+ 
+   src = fetchurl {
+     url = "mirror://apache/couchdb/source/${version}/apache-${pname}-${version}.tar.gz";
+-    hash = "sha256-PWgj1C0Qzw1PhsnE/lnJkyyJ1oV4/LbEtCeNx2kwjao=";
++    hash = "sha256-eiAHtfZz1L4iolyaER2QZpGdhy3bkTWn3OwBIimb054=";
+   };
+ 
+   postPatch = ''

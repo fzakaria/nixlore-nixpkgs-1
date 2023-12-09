@@ -1,23 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] swayimg: 0.11 -> 0.12
-Date: Sat, 09 Dec 2023 21:35:59 +0000
-Message-ID: <273178.r1773860195@nixpkgs.nixlore.dev>
-In-Reply-To: <273178@nixpkgs.nixlore.dev>
-References: <273178@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mpvScripts.visualizer:_unstable-2021-07-10_?= =?utf-8?q?=E2=86=92_2023-08-13?=
+Date: Sat, 09 Dec 2023 21:36:57 +0000
+Message-ID: <273200.c1848708071@nixpkgs.nixlore.dev>
+In-Reply-To: <273200@nixpkgs.nixlore.dev>
+References: <273200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273178#pullrequestreview-1773860195
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273200#issuecomment-1848708071
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 273178` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- swayimg
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Rebased due to merge conflict

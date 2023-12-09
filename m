@@ -1,15 +1,32 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixosConfigurations with `environment.noXlibs` can't be built with `nixos-rebuild build-vm`
-Date: Fri, 08 Dec 2023 20:14:36 +0000
-Message-ID: <265675.c1847788718@nixpkgs.nixlore.dev>
-In-Reply-To: <265675@nixpkgs.nixlore.dev>
-References: <265675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.m2crypto: 0.39.0 -> 0.40.1
+Date: Sat, 09 Dec 2023 00:30:52 +0000
+Message-ID: <265884.c1848005822@nixpkgs.nixlore.dev>
+In-Reply-To: <265884@nixpkgs.nixlore.dev>
+References: <265884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265675#issuecomment-1847788718
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265884#issuecomment-1848005822
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you want to prepare a pr for that in https://github.com/NixOS/nixpkgs/blob/c89d45747b4ba510caa6b2704b574484b6f93e96/nixos/modules/config/no-x-libs.nix#L64 ?
+Result of `nixpkgs-review pr 265884` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- dnsviz
+- dnsviz.dist
+- python310Packages.debianbts
+- python310Packages.debianbts.dist
+- python310Packages.m2crypto
+- python310Packages.m2crypto.dist
+- python310Packages.pysimplesoap
+- python310Packages.pysimplesoap.dist
+- python311Packages.debianbts
+- python311Packages.debianbts.dist
+- python311Packages.m2crypto
+- python311Packages.m2crypto.dist
+- python311Packages.pysimplesoap
+- python311Packages.pysimplesoap.dist

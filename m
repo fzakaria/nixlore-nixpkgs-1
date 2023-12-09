@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dash: 2.14.1 -> 2.14.2
-Date: Sat, 09 Dec 2023 00:18:54 +0000
-Message-ID: <271227.rc1421133516@nixpkgs.nixlore.dev>
-In-Reply-To: <271227.patch.0b660fdd45b0@nixpkgs.nixlore.dev>
-References: <271227@nixpkgs.nixlore.dev> <271227.patch.0b660fdd45b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafx2: fixup desktop file
+Date: Sat, 09 Dec 2023 00:47:48 +0000
+Message-ID: <271093.c1848018316@nixpkgs.nixlore.dev>
+In-Reply-To: <271093@nixpkgs.nixlore.dev>
+References: <271093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271227#discussion_r1421133516
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271093#issuecomment-1848018316
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-> @@ -65,12 +64,12 @@ buildPythonPackage rec {
->  
->      export HOME=$(mktemp -d)
->  
-> -    yarn config --offline set yarn-offline-mirror ${yarnDeps}
-> +    yarn config --offline set yarn-offline-mirror $yarnOfflineCache
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    yarn config --offline set yarn-offline-mirror ${yarnOfflineCache}
-```
-
-`yarnOfflineCache` is not considered as environment variable with `__structuredAttrs` enabled.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1294

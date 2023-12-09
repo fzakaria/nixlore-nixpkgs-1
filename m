@@ -1,22 +1,60 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/syncthing: respect the dataDir option"
-Date: Sat, 09 Dec 2023 01:55:25 +0000
-Message-ID: <272850.c1848083744@nixpkgs.nixlore.dev>
-In-Reply-To: <272850@nixpkgs.nixlore.dev>
-References: <272850@nixpkgs.nixlore.dev>
+Subject: NixOS won't resume from `swapDevice` if `boot.initrd.systemd` is enabled
+Date: Sat, 09 Dec 2023 01:58:55 +0000
+Message-ID: <273053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272850#issuecomment-1848083744
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273053
+X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, after thinking about this more today, the original PR should've added a new option `databaseDir` like suggested in #264029 instead of using `dataDir` in a context where it doesn't make sense. I don't think there's any better solution other than reverting for now.
+### Describe the bug
+The description of `boot.resumeDevice` says
+> ... If left empty, the swap partitions are used. ...
 
-If we did try to redefine `dataDir` guarded by `stateVersion`, then anyone who was still on an old `stateVersion` would have the old behaviour of `dataDir`. This would require users to update their `stateVersion` if they wanted to configure where db files go, so it would just be better to add a new option anyway. A user shouldn't ever have to update their `stateVersion` to use a new option.
+And it's implemented [here](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/system/boot/stage-1.nix#L321).
 
-This was a really easy mistake to make with how `dataDir` was named. It would have made things much clearer if it was named `homeDir`.
+However, when `boot.initrd.systemd` is enabled, as I know ,resume device is set [here](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/system/boot/systemd/initrd.nix#L559), which does not check the swap partitions.
 
-*but still a bit confusing, because `--home` doesn't actually expect a user home directory:*
-https://github.com/syncthing/syncthing/blob/6069cf39e5ab08c084244c84d37503bb5dd0f913/lib/locations/locations.go#L47-L48
+Maybe we should not auto use swap partitions if `boot.resumeDevice` is empty?
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set `boot.initrd.systemd` to enable and left `boot.resumeDevice` as default(`""`).
+2. Set a swap device and suspend the system to disk.
+3. Power up the system, and found that it's not resumed.
+
+### Expected behavior
+System should resume after the power up.
+
+### Additional context
+https://github.com/NixOS/nixpkgs/pull/168477
+https://github.com/NixOS/nixpkgs/pull/4244
+
+### Notify maintainers
+
+@dasJ
+@abbradar
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.4, NixOS, 24.05 (Uakari), 24.05.20231204.2c7f3c0`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `not found`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273053

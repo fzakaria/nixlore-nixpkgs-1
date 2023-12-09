@@ -1,15 +1,27 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] compfy: init at 1.7.0; picom-allusive: remove
-Date: Sat, 09 Dec 2023 10:22:35 +0000
-Message-ID: <268039.c1848363387@nixpkgs.nixlore.dev>
-In-Reply-To: <268039@nixpkgs.nixlore.dev>
-References: <268039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] when: init at 1.1.45
+Date: Sat, 09 Dec 2023 11:54:36 +0000
+Message-ID: <268055.rc1421408454@nixpkgs.nixlore.dev>
+In-Reply-To: <268055.patch.38fe5aa51199@nixpkgs.nixlore.dev>
+References: <268055@nixpkgs.nixlore.dev> <268055.patch.38fe5aa51199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268039#issuecomment-1848363387
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268055#discussion_r1421408454
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any reason why this was closed?
+> diff --git a/pkgs/by-name/wh/when/package.nix b/pkgs/by-name/wh/when/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postBuild = ''
+> +     runHook preInstall
+> + 
+> +     install -Dm755 when $out/bin/when
+> +     pod2man $src/when when.1
+> +  '';
+
+No need to runHook in a postBuild

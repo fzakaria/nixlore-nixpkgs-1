@@ -1,71 +1,31 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] maintainers/scripts/get-maintainer.sh: Put inline documentation at the top of the file
-Date: Sat, 09 Dec 2023 13:52:27 +0000
-Message-ID: <273140.patch.a30c979f3786@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] maintainers/scripts: Document this is not a stable interfact to nixpkgs
+Date: Sat, 09 Dec 2023 13:52:28 +0000
+Message-ID: <273140.patch.aaf7144b7291@nixpkgs.nixlore.dev>
 In-Reply-To: <273140@nixpkgs.nixlore.dev>
 References: <273140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273140/commits/a30c979f37866155ee72fa6e296129b8cb21a86b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273140/commits/aaf7144b7291cddda1be3ae014e6ad1d9576b2cb
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Silvan Mosberger <github@infinisil.com>
 ---
- maintainers/scripts/get-maintainer.sh | 25 +++++++++++++------------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ maintainers/scripts/README.md | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/scripts/get-maintainer.sh b/maintainers/scripts/get-maintainer.sh
-index 81fd6e38d901..3061d2ccc72f 100755
---- a/maintainers/scripts/get-maintainer.sh
-+++ b/maintainers/scripts/get-maintainer.sh
-@@ -2,9 +2,21 @@
- #!nix-shell -i bash -p jq ncurses
- # shellcheck shell=bash
+diff --git a/maintainers/scripts/README.md b/maintainers/scripts/README.md
+index 394dc723d017..dc965f912f57 100644
+--- a/maintainers/scripts/README.md
++++ b/maintainers/scripts/README.md
+@@ -2,6 +2,7 @@
  
-+# Get a nixpkgs maintainer's metadata as a JSON object
-+#  see HELP_MESSAGE just below, or README.md.
-+
- set -euo pipefail
+ This folder contains various executable scripts for nixpkgs maintainers,
+ and supporting data or nixlang files as needed.
++These scripts generally aren't a stable interface and may changed or be removed.
  
- declare -A SELECTORS=( [handle]= [email]= [github]= [githubId]= [matrix]= [name]= )
-+HELP_MESSAGE="usage: '$0' [selector] value
-+examples:
-+  get-maintainer.sh nicoo
-+  get-maintainer.sh githubId 1155801
-+
-+\`selector\` defaults to 'handle', can be one of:
-+  ${!SELECTORS[*]}
-+"
-+
- MAINTAINERS_DIR="$(dirname "$0")/.."
+ What follows is a (very incomplete) overview of available scripts.
  
- die() {
-@@ -20,7 +32,7 @@ listAsJSON() {
- 
- parseArgs() {
-   [ $# -gt 0 -a $# -lt 3 ] || {
--      usage
-+      echo "$HELP_MESSAGE"
-       die "invalid number of arguments (must be 1 or 2)"
-   }
- 
-@@ -39,17 +51,6 @@ parseArgs() {
-   shift
- }
- 
--usage() {
--    local name="$(basename "$0")"
--    cat <<MSG
--usage: '$0' [selector] value
--example: $name nicoo; $name githubId 1155801
--
--selector defaults to 'handle', can be one of:
--  ${!SELECTORS[*]}
--MSG
--}
--
- query() {
-   # explode { a: A, b: B, ... } into A + {handle: a}, B + {handle: b}, ...
-   local explode="to_entries[] | .value + { \"handle\": .key }"

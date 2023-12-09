@@ -1,22 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clucene_core_1: drop
-Date: Sat, 09 Dec 2023 19:42:54 +0000
-Message-ID: <273154.c1848644717@nixpkgs.nixlore.dev>
-In-Reply-To: <273154@nixpkgs.nixlore.dev>
-References: <273154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eprover: 3.0 -> 3.0.03
+Date: Sat, 09 Dec 2023 19:47:38 +0000
+Message-ID: <273184.r1773838179@nixpkgs.nixlore.dev>
+In-Reply-To: <273184@nixpkgs.nixlore.dev>
+References: <273184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273154#issuecomment-1848644717
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273184#pullrequestreview-1773838179
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273154` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+I justed tested compilation and execution of the relevant binary and everything seems to work, though I'm not otherwise familiar with eprover.
 
-- bibletime
-- clucene_core
-- sword
-- xiphos
+Reviewed-by: iblech <iblech@users.noreply.github.com>

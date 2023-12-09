@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] home-assistant: 2023.11.3 -> 2023.12.0
-Date: Sat, 09 Dec 2023 18:41:44 +0000
-Message-ID: <272576.c1848610847@nixpkgs.nixlore.dev>
-In-Reply-To: <272576@nixpkgs.nixlore.dev>
-References: <272576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gnome-resources: init at 1.2.1
+Date: Sat, 09 Dec 2023 18:45:01 +0000
+Message-ID: <272993.rc1421505251@nixpkgs.nixlore.dev>
+In-Reply-To: <272993.patch.99817acca6f9@nixpkgs.nixlore.dev>
+References: <272993@nixpkgs.nixlore.dev> <272993.patch.99817acca6f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576#issuecomment-1848610847
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272993#discussion_r1421505251
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda WDYT?
+> diff --git a/pkgs/tools/system/gnome-resources/default.nix b/pkgs/tools/system/gnome-resources/default.nix
+> @@ -0,0 +1,72 @@
+> +{ pkgs
+> +, fetchFromGitHub
+
+```suggestion
+{ fetchFromGitHub
+```

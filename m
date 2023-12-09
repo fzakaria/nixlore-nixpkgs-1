@@ -1,52 +1,67 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qmk: fixup avr CFLAGS for darwin, add smoke test
-Date: Sat, 09 Dec 2023 00:51:27 +0000
-Message-ID: <273047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "avrlibc: hook up libdir for cc-wrapper"
+Date: Sat, 09 Dec 2023 00:51:28 +0000
+Message-ID: <273047.patch.a9b1b37c18fd@nixpkgs.nixlore.dev>
+In-Reply-To: <273047@nixpkgs.nixlore.dev>
+References: <273047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273047/commits/a9b1b37c18fdac22b49cde6b8b4f4b2e3f77ceb6
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Gets avr platforms to work and test that each QMK platform successfully compiles. I had to partially revert #220442 once the smoke test could reveal the changes weren't completely compatible with some avr platforms I didn't test. Tested that the firmware flashes and works with a Pro Micro (`atmega32u4`).
-
-Continues from #271919
-Resolves #270986
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit b2844f89d10d4a2665aed231144950c354f275a6.
 ---
+ pkgs/build-support/bintools-wrapper/default.nix | 6 ++++++
+ pkgs/build-support/cc-wrapper/default.nix       | 6 ++++++
+ pkgs/development/misc/avr/libc/default.nix      | 1 -
+ 3 files changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273047
-base-commit: 884a94700a39cad55b334ab2288fc46ae96e5183
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index dd6032fc52cf..ccd342eaa0d1 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -301,6 +301,12 @@ stdenv.mkDerivation {
+       hardening_unsupported_flags+=" relro bindnow"
+     ''
+ 
++    + optionalString (libc != null && targetPlatform.isAvr) ''
++      for isa in avr5 avr3 avr4 avr6 avr25 avr31 avr35 avr51 avrxmega2 avrxmega4 avrxmega5 avrxmega6 avrxmega7 tiny-stack; do
++        echo "-L${getLib libc}/avr/lib/$isa" >> $out/nix-support/libc-cflags
++      done
++    ''
++
+     + optionalString stdenv.targetPlatform.isDarwin ''
+       echo "-arch ${targetPlatform.darwinArch}" >> $out/nix-support/libc-ldflags
+     ''
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 539c29a0a774..8ac11436c5f7 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -649,6 +649,12 @@ stdenv.mkDerivation {
+       hardening_unsupported_flags+=" stackprotector"
+     ''
+ 
++    + optionalString (libc != null && targetPlatform.isAvr) ''
++      for isa in avr5 avr3 avr4 avr6 avr25 avr31 avr35 avr51 avrxmega2 avrxmega4 avrxmega5 avrxmega6 avrxmega7 tiny-stack; do
++        echo "-B${getLib libc}/avr/lib/$isa" >> $out/nix-support/libc-crt1-cflags
++      done
++    ''
++
+     + optionalString stdenv.targetPlatform.isDarwin ''
+         echo "-arch ${targetPlatform.darwinArch}" >> $out/nix-support/cc-cflags
+     ''
+diff --git a/pkgs/development/misc/avr/libc/default.nix b/pkgs/development/misc/avr/libc/default.nix
+index d7e9f0efe999..9b3ac75d1104 100644
+--- a/pkgs/development/misc/avr/libc/default.nix
++++ b/pkgs/development/misc/avr/libc/default.nix
+@@ -19,7 +19,6 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     incdir = "/avr/include";
+-    libdir = "/avr/lib";
+   };
+ 
+   meta = with lib; {

@@ -1,8 +1,8 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: Added update script
-Date: Sat, 09 Dec 2023 14:49:41 +0000
-Message-ID: <272645.closed.1702133381@nixpkgs.nixlore.dev>
+Date: Sat, 09 Dec 2023 14:52:43 +0000
+Message-ID: <272645.reopened.1702133563@nixpkgs.nixlore.dev>
 In-Reply-To: <272645@nixpkgs.nixlore.dev>
 References: <272645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

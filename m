@@ -1,27 +1,16 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "amalgame21" <amalgame21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gnome-resources: init at 1.2.1
-Date: Sat, 09 Dec 2023 07:51:15 +0000
-Message-ID: <272993.rc1421323095@nixpkgs.nixlore.dev>
-In-Reply-To: <272993.patch.99817acca6f9@nixpkgs.nixlore.dev>
-References: <272993@nixpkgs.nixlore.dev> <272993.patch.99817acca6f9@nixpkgs.nixlore.dev>
+Subject: Re: `fcitx5` unable to work in `tor-browser` in `xfce`
+Date: Sat, 09 Dec 2023 07:57:40 +0000
+Message-ID: <272670.c1848311810@nixpkgs.nixlore.dev>
+In-Reply-To: <272670@nixpkgs.nixlore.dev>
+References: <272670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272993#discussion_r1421323095
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272670#issuecomment-1848311810
+X-GitHub-Login: amalgame21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/gnome-resources/default.nix b/pkgs/tools/system/gnome-resources/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  wrapperPath = lib.makeBinPath ([
-> +    dmidecode
-> +  ]);
-> +
-> +  postFixup = ''
-> +    # Ensure all dependencies are in PATH
-> +    wrapProgram $out/bin/resources \
-> +      --prefix PATH : "${wrapperPath}"
-
-This introduces double wrapper. At least you should add it to the gapps wrapper. I would prefer to patch the path directly. See https://github.com/NixOS/nixpkgs/pull/272899/files#diff-fae1573573a7335447ad23a3de60070fe61024bc57067ccb4a69e64ad1d5d1eeR112 for example.
+I can confirm that "ONLY" `NIX_PROFILES` is required for `fcitx5` to work properly.
+`GTK_IM_MODULE` and `XMODIFIERS` are not required in my case.

@@ -1,17 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.conduit:_6.2.0_=E2=86=92_6.2.1?=
-Date: Sat, 09 Dec 2023 23:09:46 +0000
-Message-ID: <272824.r1773902299@nixpkgs.nixlore.dev>
-In-Reply-To: <272824@nixpkgs.nixlore.dev>
-References: <272824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/screen: change screenrc assertion to warning
+Date: Sat, 09 Dec 2023 23:25:03 +0000
+Message-ID: <272819.c1848779159@nixpkgs.nixlore.dev>
+In-Reply-To: <272819@nixpkgs.nixlore.dev>
+References: <272819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272824#pullrequestreview-1773902299
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272819#issuecomment-1848779159
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
+@Ma27 The module used to generate the screenrc file without respecting whether the module was enabled. Now that it's guarded behind `cfg.enable`, I think it would be reasonable to warn whoever might rely on the screenrc who has forgot to enable the module. However, making it impossible to configure the module without enabling it is also not good, as mentioned in Sandro's comment.

@@ -1,12 +1,12 @@
 From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {gnome-,}resources: merge, fix up
-Date: Sun, 10 Dec 2023 16:17:53 +0000
-Message-ID: <273374.rc1421777816@nixpkgs.nixlore.dev>
+Date: Sun, 10 Dec 2023 16:19:56 +0000
+Message-ID: <273374.rc1421778094@nixpkgs.nixlore.dev>
 In-Reply-To: <273374.rc1421776544@nixpkgs.nixlore.dev>
 References: <273374@nixpkgs.nixlore.dev> <273374.rc1421776544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273374#discussion_r1421777816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273374#discussion_r1421778094
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/utils/memory.rs \
 > +      --replace '"dmidecode"' '"${dmidecode}/bin/dmidecode"'
 
-Good catch. I thought it should also be patched.
+And maybe it doesn't need to be in the buildInputs? What is systemd for?

@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [release-23.11] nixos/home-assistant: various fixes
-Date: Sun, 10 Dec 2023 14:16:00 +0000
-Message-ID: <273351.merged.1702217760@nixpkgs.nixlore.dev>
-In-Reply-To: <273351@nixpkgs.nixlore.dev>
-References: <273351@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_setup-hooks/separate-debug-info.sh:_provide_`do?= =?utf-8?q?ntCompressDebugSection=E2=80=A6?=
+Date: Sun, 10 Dec 2023 14:20:52 +0000
+Message-ID: <273096.rc1421759857@nixpkgs.nixlore.dev>
+In-Reply-To: <273096.patch.48c9ee5c875e@nixpkgs.nixlore.dev>
+References: <273096@nixpkgs.nixlore.dev> <273096.patch.48c9ee5c875e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273351
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273096#discussion_r1421759857
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as e4e2a842524fae32efac9649aeb1edfed7e7ae72.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -377,6 +377,13 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    outputs = [ "out" "dev" ] ++ (lib.optional (!buildLibsOnly) "man");
+>  
+> +
+> +  # Current `bpftool` can't handle BPF objects with compressed secrtions
+
+```suggestion
+  # Current `bpftool` can't handle BPF objects with compressed sections
+```

@@ -1,65 +1,42 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etcd_3_5: 3.5.10 -> 3.5.11
-Date: Sun, 10 Dec 2023 01:58:01 +0000
-Message-ID: <273248.patch.ad7d50a02f0c@nixpkgs.nixlore.dev>
-In-Reply-To: <273248@nixpkgs.nixlore.dev>
-References: <273248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.selda: unbreak
+Date: Sun, 10 Dec 2023 02:01:11 +0000
+Message-ID: <273249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273248/commits/ad7d50a02f0cb532ffbc3c9b03ffa4f46f8be423
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273249
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/etcd/3.5.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/etcd/3.5.nix b/pkgs/servers/etcd/3.5.nix
-index e5d9a677f950..226547087412 100644
---- a/pkgs/servers/etcd/3.5.nix
-+++ b/pkgs/servers/etcd/3.5.nix
-@@ -1,13 +1,13 @@
- { lib, buildGoModule, fetchFromGitHub, symlinkJoin, nixosTests }:
- 
- let
--  version = "3.5.10";
-+  version = "3.5.11";
- 
-   src = fetchFromGitHub {
-     owner = "etcd-io";
-     repo = "etcd";
-     rev = "v${version}";
--    hash = "sha256-X/de8YA55SZ6p8r/pV8CGxfDKN8voJlyA0r4ckan6ZE=";
-+    hash = "sha256-OjAWi5EXy1d1O6HLBzHcSfeCNmZZLNtrQXpTJ075B0I=";
-   };
- 
-   CGO_ENABLED = 0;
-@@ -25,7 +25,7 @@ let
- 
-     inherit CGO_ENABLED meta src version;
- 
--    vendorHash = "sha256-kFR6RvHoNM4SZOgJd7inUuw5GfRLM+3WsKU73We8UzU=";
-+    vendorHash = "sha256-1/ma737hGdek+263w5OuO5iN5DTA8fpb6m0Fefyww20=";
- 
-     modRoot = "./server";
- 
-@@ -45,7 +45,7 @@ let
- 
-     inherit CGO_ENABLED meta src version;
- 
--    vendorHash = "sha256-oVabZ2JZlLKHFCuAeeWRTrcSCxzz05HlvDu/YSMKuCs=";
-+    vendorHash = "sha256-AMN8iWTIFeT0HLqxYrp7sieT0nEKBNwFXV9mZG3xG5I=";
- 
-     modRoot = "./etcdutl";
-   };
-@@ -55,7 +55,7 @@ let
- 
-     inherit CGO_ENABLED meta src version;
- 
--    vendorHash = "sha256-0j35caQfLh7kwDKgmTe1novqKfz/3JlQLbUk3+GFPhk=";
-+    vendorHash = "sha256-zwafVpNBvrRUbL0qkDK9TOyo8KCiGjpZhvdUrgklG5Y=";
- 
-     modRoot = "./etcdctl";
-   };
+Support for GHC 9.4 and text ≥ 2 has been implemented but still unreleased on Hackage.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273249
+base-commit: 35e9f7d4e656c11cda8a52c4fed672a86e44d25d

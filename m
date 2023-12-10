@@ -1,27 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "david-r-cox" <david-r-cox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20231101 -> 20231201
-Date: Sun, 10 Dec 2023 22:58:07 +0000
-Message-ID: <273082.c1849115303@nixpkgs.nixlore.dev>
-In-Reply-To: <273082@nixpkgs.nixlore.dev>
-References: <273082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-typify: init at 0.0.14
+Date: Sun, 10 Dec 2023 22:58:51 +0000
+Message-ID: <273252.c1849115465@nixpkgs.nixlore.dev>
+In-Reply-To: <273252@nixpkgs.nixlore.dev>
+References: <273252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273082#issuecomment-1849115303
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273252#issuecomment-1849115465
+X-GitHub-Login: david-r-cox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273082` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 273252` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  9 packages built:
+  1 package built:
 
-- catppuccin-papirus-folders
-- deepin.deepin-desktop-theme
-- deepin.deepin-icon-theme
-- epapirus-icon-theme
-- mame
-- mame-tools (mame-tools.tools ,mame.tools)
-- papirus-icon-theme
-- papirus-maia-icon-theme
-- papirus-nord
+- cargo-typify

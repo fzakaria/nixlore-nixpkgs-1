@@ -1,19 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Xyz00777" <Xyz00777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] remove cov-core, nose-cov and fix their dependencies
-Date: Sun, 10 Dec 2023 16:37:11 +0000
-Message-ID: <267495.rc1421780621@nixpkgs.nixlore.dev>
-In-Reply-To: <267495.patch.3b962763f499@nixpkgs.nixlore.dev>
-References: <267495@nixpkgs.nixlore.dev> <267495.patch.3b962763f499@nixpkgs.nixlore.dev>
+Subject: Re: immersed-vr from unstable fails to run
+Date: Sun, 10 Dec 2023 21:34:11 +0000
+Message-ID: <267408.c1849091966@nixpkgs.nixlore.dev>
+In-Reply-To: <267408@nixpkgs.nixlore.dev>
+References: <267408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267495#discussion_r1421780621
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267408#issuecomment-1849091966
+X-GitHub-Login: Xyz00777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylti/default.nix b/pkgs/development/python-modules/pylti/default.nix
-> @@ -12,7 +12,6 @@
->  , pytest
-
-This package is 2.7 only and has no reverse deps. We could also remove it.
+these and a few additional configurations where neede on my system to make it work :)
+`
+  hardware.opengl = {
+    enable = true;
+    driSupport = true;
+    driSupport32Bit = true;
+    extraPackages = with pkgs; [
+      libva
+      vaapiVdpau
+      libvdpau-va-gl
+    ];
+  };
+  networking.firewall.allowedTCPPorts = [
+    21000
+    21013
+    ];
+`
+after that it worked :)

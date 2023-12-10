@@ -1,38 +1,38 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] x16.emulator: 44 -> 45
-Date: Sun, 10 Dec 2023 20:20:09 +0000
-Message-ID: <273409.patch.61bd5e07615f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] x16.rom: 45 -> 46
+Date: Sun, 10 Dec 2023 20:20:10 +0000
+Message-ID: <273409.patch.7d416c7e15ff@nixpkgs.nixlore.dev>
 In-Reply-To: <273409@nixpkgs.nixlore.dev>
 References: <273409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273409/commits/61bd5e07615fec93037ae254d41326ffcb082f3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273409/commits/7d416c7e15ff6204541c02ce1a9b884417c8abc7
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/x1/x16/package.nix | 4 ++--
+ pkgs/by-name/x1/x16/rom.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/x1/x16/package.nix b/pkgs/by-name/x1/x16/package.nix
-index b01b706f746b..d99e55abecfe 100644
---- a/pkgs/by-name/x1/x16/package.nix
-+++ b/pkgs/by-name/x1/x16/package.nix
+diff --git a/pkgs/by-name/x1/x16/rom.nix b/pkgs/by-name/x1/x16/rom.nix
+index 4a85b138ef2f..7d17bb8272ce 100644
+--- a/pkgs/by-name/x1/x16/rom.nix
++++ b/pkgs/by-name/x1/x16/rom.nix
 @@ -8,13 +8,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "x16-emulator";
--  version = "44";
-+  version = "45";
+   pname = "x16-rom";
+-  version = "45";
++  version = "46";
  
    src = fetchFromGitHub {
      owner = "X16Community";
-     repo = "x16-emulator";
+     repo = "x16-rom";
      rev = "r${finalAttrs.version}";
--    hash = "sha256-NDtfbhqGldxtvWQf/t6UnMRjI2DR7JYKbm2KFAMZhHY=";
-+    hash = "sha256-5iVoN3V2uLzNgAQ5TlJju9K2u4M65kALWtytyrY1eiQ=";
+-    hash = "sha256-gZAs383Lft2Ee9Cp2+Daxa/swwtNYI/T/7kNtn5ROSY=";
++    hash = "sha256-PcLHIT84NbH+ejq8SY/UN+TYtRFWtqQBHwHqToFUol8=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [

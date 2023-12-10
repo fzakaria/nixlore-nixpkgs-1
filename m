@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.grafanalib: init at 0.7.0
-Date: Sun, 10 Dec 2023 06:12:49 +0000
-Message-ID: <271882.r1773971695@nixpkgs.nixlore.dev>
-In-Reply-To: <271882@nixpkgs.nixlore.dev>
-References: <271882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hareThirdParty.hare-compress: init at unstable-2023-10-30
+Date: Sun, 10 Dec 2023 06:35:24 +0000
+Message-ID: <272000.r1773973511@nixpkgs.nixlore.dev>
+In-Reply-To: <272000@nixpkgs.nixlore.dev>
+References: <272000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271882#pullrequestreview-1773971695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272000#pullrequestreview-1773973511
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 271882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 272000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package built:
 
-- python310Packages.grafanalib
-- python310Packages.grafanalib.dist
-- python311Packages.grafanalib
-- python311Packages.grafanalib.dist
+- hareThirdParty.hare-compress
 
 - [x] package path fits guidelines
 - [x] package name fits guidelines
 - [x] package version fits guidelines
 - [x] package builds on x86_64-linux
-- [x] executables tested on x86_64-linux
+- [ ] executables tested on x86_64-linux
+  * N/A
 - [x] `meta.description` is set and fits guidelines
 - [x] `meta.license` fits upstream license
 - [x] `meta.platforms` is set
@@ -39,6 +37,9 @@ Result of `nixpkgs-review pr 271882` run on x86_64-linux [1](https://github.com/
 - [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
 - [x] patches that are remotely available are fetched rather than vendored
 
-Runs fine and LGTM, just a nit
+LGTM, just a question: are these files intentional?
+
+* `results/hareThirdParty.hare-compress/src/hare/third-party/compress/flate/+test.ha`
+* `results/hareThirdParty.hare-compress/src/hare/third-party/compress/zlib/+test.ha`
 
 Reviewed-by: pbsds <pbsds@users.noreply.github.com>

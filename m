@@ -1,49 +1,70 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "arthsmn" <arth.sh@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.sponsorblock-minimal: init at unstable-2023-08-20
-Date: Sun, 10 Dec 2023 17:09:02 +0000
-Message-ID: <273387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.sponsorblock-minimal: init at unstable-2023-08-20
+Date: Sun, 10 Dec 2023 17:09:03 +0000
+Message-ID: <273387.patch.a8ecd7a07a37@nixpkgs.nixlore.dev>
+In-Reply-To: <273387@nixpkgs.nixlore.dev>
+References: <273387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273387/commits/a8ecd7a07a37f52f6827ac964353329ba9001649
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a simplified script to integrate mpv with Sponsorblock. This one is more limited, can only skip segments, but it also doesn't depend on python.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/mpv/scripts/default.nix             |  1 +
+ .../mpv/scripts/sponsorblock-minimal.nix      | 32 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273387
-base-commit: a81c0c887bb921d81cbbd4916c3e226a654f964d
+diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
+index 4083c52b3d90..4ca70c401fa8 100644
+--- a/pkgs/applications/video/mpv/scripts/default.nix
++++ b/pkgs/applications/video/mpv/scripts/default.nix
+@@ -20,6 +20,7 @@ in lib.recurseIntoAttrs
+     quality-menu = callPackage ./quality-menu.nix { inherit buildLua; };
+     simple-mpv-webui = callPackage ./simple-mpv-webui.nix { inherit buildLua; };
+     sponsorblock = callPackage ./sponsorblock.nix { };
++    sponsorblock-minimal = callPackage ./sponsorblock-minimal.nix { inherit buildLua; };
+     thumbfast = callPackage ./thumbfast.nix { inherit buildLua; };
+     thumbnail = callPackage ./thumbnail.nix { inherit buildLua; };
+     uosc = callPackage ./uosc.nix { inherit buildLua; };
+diff --git a/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix b/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix
+new file mode 100644
+index 000000000000..f7f8049cbba3
+--- /dev/null
++++ b/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildLua
++, fetchFromGitea
++, curl
++}:
++
++buildLua {
++  pname = "mpv_sponsorblock_minimal";
++  version = "unstable-2023-08-20";
++  scriptPath = "sponsorblock_minimal.lua";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "jouni";
++    repo = "mpv_sponsorblock_minimal";
++    rev = "ca2844b8cf7674bfccd282d389a50427742251d3";
++    hash = "sha256-28HWZ6nOhKiE+5Ya1N3Vscd8aeH9OKS0t72e/xPfFQQ=";
++  };
++
++  preInstall = ''
++    substituteInPlace sponsorblock_minimal.lua \
++      --replace "curl" "${lib.getExe curl}"
++  '';
++
++  meta = with lib; {
++    description = "A minimal script to skip sponsored segments of YouTube videos";
++    homepage = "https://codeberg.org/jouni/mpv_sponsorblock_minimal";
++    license = licenses.gpl3Only;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ arthsmn ];
++  };
++}

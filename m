@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] appimageTools.wrapAppImage: remove version from `pname`
-Date: Sun, 10 Dec 2023 11:46:15 +0000
-Message-ID: <271071.rc1421735081@nixpkgs.nixlore.dev>
+Date: Sun, 10 Dec 2023 12:19:53 +0000
+Message-ID: <271071.rc1421740119@nixpkgs.nixlore.dev>
 In-Reply-To: <271071.rc1421732795@nixpkgs.nixlore.dev>
 References: <271071@nixpkgs.nixlore.dev> <271071.rc1421732795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#discussion_r1421735081
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#discussion_r1421740119
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,8 +22,4 @@ Content-Transfer-Encoding: 8bit
 >    mkdir -p $out/bin
 >    ln -s ${bin} $out/bin/${pname}
 
-No. We can get rid of it right now. If you're explicitly passing a `name` with a version in it, you will get an executable with exactly that name; that's how it should work.
-
-If you've got pname and version, you should simply pass those and you will get "correct" behaviour.
-
-We should not add code for potential wrong usages that violates the principle of least surprise. It's conceivable for example that an intended package name may look like a version or that a user might want the executable to be versioned. Those use-cases should not be forbidden because someone might perhaps use it wrong.
+Great. With https://github.com/NixOS/nixpkgs/pull/271071#discussion_r1412737161 answered the fix becomes quite simple, please view 49ea55661e278c5fa6d05e86ba2cdb9a1ef0a94f

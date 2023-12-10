@@ -1,24 +1,20 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-device: remove warning about mdadm
-Date: Sun, 10 Dec 2023 10:05:19 +0000
-Message-ID: <273308.r1774003406@nixpkgs.nixlore.dev>
-In-Reply-To: <273308@nixpkgs.nixlore.dev>
-References: <273308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] libbacktrace: disable tests on musl
+Date: Sun, 10 Dec 2023 10:07:10 +0000
+Message-ID: <273309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273308#pullrequestreview-1774003406
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273309
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jeesh, I hate mdadm.conf format.
+Bot-based backport to `release-23.11`, triggered by a label in #270774.
 
-Double checking the man page it shows the syntax without `=`:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-```
- PROGRAM /usr/sbin/handle-mdadm-events
-```
-
-Did you test your change? I can imagine mdadm being lax about the syntax, but still ... 
-Is there an existing test you could augment?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273309
+base-commit: f60005902eea0c8176274147228f3e3490abfd14

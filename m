@@ -1,15 +1,15 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "Lenchog" <Lenchog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] zsh-fzf-tab: fix build with clang 16
-Date: Sun, 10 Dec 2023 19:52:35 +0000
-Message-ID: <273396.reopened.1702237955@nixpkgs.nixlore.dev>
-In-Reply-To: <273396@nixpkgs.nixlore.dev>
-References: <273396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update librm to 2.4.118
+Date: Sun, 10 Dec 2023 19:55:10 +0000
+Message-ID: <273282.closed.1702238110@nixpkgs.nixlore.dev>
+In-Reply-To: <273282@nixpkgs.nixlore.dev>
+References: <273282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273396
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273282
+X-GitHub-Login: Lenchog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

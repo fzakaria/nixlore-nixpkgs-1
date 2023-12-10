@@ -1,34 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/tests/home-assistant: check for lovelace resources in config
-Date: Sun, 10 Dec 2023 13:46:58 +0000
-Message-ID: <273351.patch.308cddf828f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/home-assistant: fix broken reference in option example
+Date: Sun, 10 Dec 2023 13:46:59 +0000
+Message-ID: <273351.patch.62f830fe6c59@nixpkgs.nixlore.dev>
 In-Reply-To: <273351@nixpkgs.nixlore.dev>
 References: <273351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273351/commits/308cddf828f8498577192ab28dbd52fd484b5c69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273351/commits/62f830fe6c59c01bd4b8e837ec0bb49b1ac54041
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was recently fixed, but the test was not updated.
-
-(cherry picked from commit 4324d082b2476b43a12aa857b27771cb456c64dd)
+(cherry picked from commit 04c2893d58e7fc78f1f0b287058cdbb45db24acb)
 ---
- nixos/tests/home-assistant.nix | 2 +-
+ nixos/modules/services/home-automation/home-assistant.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
-index 9200723f35e7..05fb2fa1e06a 100644
---- a/nixos/tests/home-assistant.nix
-+++ b/nixos/tests/home-assistant.nix
-@@ -182,7 +182,7 @@ in {
-         hass.wait_until_succeeds("journalctl -u home-assistant.service | grep -q 'We found a custom integration prometheus_sensor which has not been tested by Home Assistant'")
- 
-     with subtest("Check that lovelace modules are referenced and fetchable"):
--        hass.succeed("grep -q 'mini-graph-card-bundle.js' '${configDir}/ui-lovelace.yaml'")
-+        hass.succeed("grep -q 'mini-graph-card-bundle.js' '${configDir}/configuration.yaml'")
-         hass.succeed("curl --fail http://localhost:8123/local/nixos-lovelace-modules/mini-graph-card-bundle.js")
- 
-     with subtest("Check that optional dependencies are in the PYTHONPATH"):
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+index 8a469f7a015b..a7e712301d93 100644
+--- a/nixos/modules/services/home-automation/home-assistant.nix
++++ b/nixos/modules/services/home-automation/home-assistant.nix
+@@ -157,7 +157,7 @@ in {
+       default = [];
+       example = literalExpression ''
+         with pkgs.home-assistant-custom-components; [
+-          prometheus-sensor
++          prometheus_sensor
+         ];
+       '';
+       description = lib.mdDoc ''

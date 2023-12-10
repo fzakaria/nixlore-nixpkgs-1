@@ -1,17 +1,21 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonobuoy: 0.56.14 -> 0.57.1
-Date: Sun, 10 Dec 2023 09:55:06 +0000
-Message-ID: <272983.c1848914367@nixpkgs.nixlore.dev>
-In-Reply-To: <272983@nixpkgs.nixlore.dev>
-References: <272983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Added update script
+Date: Sun, 10 Dec 2023 10:24:19 +0000
+Message-ID: <272645.c1848921688@nixpkgs.nixlore.dev>
+In-Reply-To: <272645@nixpkgs.nixlore.dev>
+References: <272645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272983#issuecomment-1848914367
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272645#issuecomment-1848921688
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure if we can backport the minor version bump or only the patch? The [changelog](https://github.com/vmware-tanzu/sonobuoy/releases/tag/v0.57.0) isn't really helpful..
+> I am unable to leave comment on the changes, so I am writing it here.
+> 
+> Line 20 of the script should be aarch64 update I believe.
+> 
+> Also could you let me know what is the use case of `nix-update` over just replacing with `sed` so that I can leverage the same in future scripts, and how does it work with the bot auto-updating ?
 
-@wilsonehusin what's your opinion on this one?
+It's also doing hash prefetching in this case. In general it can also do a few other things: https://github.com/Mic92/nix-update/

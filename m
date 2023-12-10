@@ -1,45 +1,34 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/home-assistant: fix custom lovelace module loading
-Date: Sun, 10 Dec 2023 13:46:57 +0000
-Message-ID: <273351.patch.9c4b38866909@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/tests/home-assistant: check for lovelace resources in config
+Date: Sun, 10 Dec 2023 13:46:58 +0000
+Message-ID: <273351.patch.308cddf828f8@nixpkgs.nixlore.dev>
 In-Reply-To: <273351@nixpkgs.nixlore.dev>
 References: <273351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273351/commits/9c4b38866909c55fe6af2e2fe2eb04f53f1df313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273351/commits/308cddf828f8498577192ab28dbd52fd484b5c69
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-based on https://community.home-assistant.io/t/ui-lovelace-yaml-and-custom-resources/240178/4
+This was recently fixed, but the test was not updated.
 
-Tested on a home-assistant server and before the card was not loaded at all.
-After this it threw an error that my config is wrong.
-
-(cherry picked from commit 663dbfb82d631c8fcc4b6c46a4db3760a99e1c36)
+(cherry picked from commit 4324d082b2476b43a12aa857b27771cb456c64dd)
 ---
- nixos/modules/services/home-automation/home-assistant.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ nixos/tests/home-assistant.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-index b4e3eecc37d8..8a469f7a015b 100644
---- a/nixos/modules/services/home-automation/home-assistant.nix
-+++ b/nixos/modules/services/home-automation/home-assistant.nix
-@@ -11,14 +11,12 @@ let
-   # options shown in settings.
-   # We post-process the result to add support for YAML functions, like secrets or includes, see e.g.
-   # https://www.home-assistant.io/docs/configuration/secrets/
--  filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ null ])) cfg.config or {};
-+  filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ null ])) (lib.recursiveUpdate customLovelaceModulesResources (cfg.config or {}));
-   configFile = pkgs.runCommandLocal "configuration.yaml" { } ''
-     cp ${format.generate "configuration.yaml" filteredConfig} $out
-     sed -i -e "s/'\!\([a-z_]\+\) \(.*\)'/\!\1 \2/;s/^\!\!/\!/;" $out
-   '';
--  lovelaceConfig = if (cfg.lovelaceConfig == null) then {}
--    else (lib.recursiveUpdate customLovelaceModulesResources cfg.lovelaceConfig);
--  lovelaceConfigFile = format.generate "ui-lovelace.yaml" lovelaceConfig;
-+  lovelaceConfigFile = format.generate "ui-lovelace.yaml" cfg.lovelaceConfig;
+diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
+index 9200723f35e7..05fb2fa1e06a 100644
+--- a/nixos/tests/home-assistant.nix
++++ b/nixos/tests/home-assistant.nix
+@@ -182,7 +182,7 @@ in {
+         hass.wait_until_succeeds("journalctl -u home-assistant.service | grep -q 'We found a custom integration prometheus_sensor which has not been tested by Home Assistant'")
  
-   # Components advertised by the home-assistant package
-   availableComponents = cfg.package.availableComponents;
+     with subtest("Check that lovelace modules are referenced and fetchable"):
+-        hass.succeed("grep -q 'mini-graph-card-bundle.js' '${configDir}/ui-lovelace.yaml'")
++        hass.succeed("grep -q 'mini-graph-card-bundle.js' '${configDir}/configuration.yaml'")
+         hass.succeed("curl --fail http://localhost:8123/local/nixos-lovelace-modules/mini-graph-card-bundle.js")
+ 
+     with subtest("Check that optional dependencies are in the PYTHONPATH"):

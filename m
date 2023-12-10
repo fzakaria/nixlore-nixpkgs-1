@@ -1,17 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainer-list: fix data published without consent
-Date: Sun, 10 Dec 2023 12:50:46 +0000
-Message-ID: <273146.c1848956647@nixpkgs.nixlore.dev>
-In-Reply-To: <273146@nixpkgs.nixlore.dev>
-References: <273146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qspeakers: init at 1.6.9
+Date: Sun, 10 Dec 2023 12:50:52 +0000
+Message-ID: <273206.rc1421744827@nixpkgs.nixlore.dev>
+In-Reply-To: <273206.patch.adfca3e5dfb3@nixpkgs.nixlore.dev>
+References: <273206@nixpkgs.nixlore.dev> <273206.patch.adfca3e5dfb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273146#issuecomment-1848956647
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273206#discussion_r1421744827
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe a better solution would be a defined magic value for the data fields which is documented as "no consent given". This way, not giving consent would be explicit and (in contrast to the comment solution) also machine readable. From a GDPR perspective, this might be mandated anyways.
+> diff --git a/pkgs/by-name/qs/qspeakers/package.nix b/pkgs/by-name/qs/qspeakers/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "A loudspeaker enclosure designer";
+> +    homepage = "https://github.com/be1/qspeakers";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ tomasajt ];
+> +  };
 
-I think that's a good idea if we end up with GitHub accounts really not being mandatory! Let's see what comes out of the discussion in https://github.com/NixOS/nixpkgs/pull/273220 first though
+`meta.mainProgram` should be set
